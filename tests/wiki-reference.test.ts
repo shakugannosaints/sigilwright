@@ -4,6 +4,7 @@ import zh from '../src/i18n/zh-CN.json'
 import en from '../src/i18n/en-US.json'
 import { setLocale, getLocale } from '../src/i18n'
 import { R } from '../src/core/registry'
+import { BAL } from '../src/content/economy/balance'
 import { runCommands } from '../src/core/commands/parse'
 import { tryEvaluate } from '../src/core/math/expr'
 import { emptyDoc } from '../src/core/sigil/types'
@@ -60,6 +61,21 @@ it('searches unread articles by prose, formulas and command aliases in both lang
   setLocale('en-US')
   expect(searchWiki('COUNTED LOOPS')[0]?.id).toBe('console-loop')
   expect(searchWiki('retention').map(e => e.id)).toContain('overlap')
+})
+it('documents ley coefficients and caps from the same balance values used by rule settlement', () => {
+  const entry = WIKI_ENTRIES.find(e => e.id === 'ley')!
+  const ctx = { tol: .02, maxLines: 20, tune: (_key: string, base: number) => base }
+  for (const lang of ['zh-CN', 'en-US'] as const) {
+    setLocale(lang)
+    const text = wikiEntryText(entry)
+    for (const id of ['ley.line', 'ley.cross', 'ley.ratio']) {
+      const params = R.leyRules.must(id).params!(ctx)
+      expect(text).toContain(`${Number(params.v.toPrecision(3))}%`)
+      if (params.cap) expect(text).toContain(`min(${params.cap},`)
+    }
+    expect(text).toContain(`${BAL.ch5.rules.ratioTol * 100}%`)
+    expect(searchWiki(lang === 'zh-CN' ? '间距对数' : 'adjacent gap pairs').map(e => e.id)).toContain('ley')
+  }
 })
 it('documents all registered commands without exposing testing codes', () => {
   const block: WikiBlock = { kind: 'commands' }, text = wikiBlockText(block)

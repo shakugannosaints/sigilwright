@@ -36,7 +36,7 @@
 
 执行 `node node_modules/vitest/vitest.mjs run tests/bonus-descriptions.test.ts --maxWorkers=2`，20 项全部通过。
 
-执行 `node node_modules/vitest/vitest.mjs run tests/terminology.test.ts tests/rule-display.test.ts tests/localization.test.ts tests/glossary.test.tsx tests/chapter4.test.ts tests/chapter4_economy.test.ts tests/chapter5.test.ts tests/sidebar-bonuses.test.ts tests/i18n.test.ts --maxWorkers=2`，86 项通过，5 项原有失败：
+首次执行 `node node_modules/vitest/vitest.mjs run tests/terminology.test.ts tests/rule-display.test.ts tests/localization.test.ts tests/glossary.test.tsx tests/chapter4.test.ts tests/chapter4_economy.test.ts tests/chapter5.test.ts tests/sidebar-bonuses.test.ts tests/i18n.test.ts --maxWorkers=2`，86 项通过，5 项原有失败（后续处理见下节）：
 
 - `chapter5.test.ts:134` 使用旧资金量，地脉精研无法购买；预期 8 级，实际 0 级。修改前已复现。
 - `sidebar-bonuses.test.ts:124,148` 仍预期旧地脉倍率 ×1.8；现行共线算法结算 ×1.4。修改前已复现。
@@ -44,3 +44,23 @@
 - `i18n.test.ts:82` 通用正向措辞检查仍命中相同六条加工说明，之前三线共点修正前后也均失败；本次未修改这些条目。
 
 合计 106 项通过、5 项已存在的失败。`tsc --noEmit` 通过。没有以这些检查代替浏览器交互或完整游戏生产流程验收。
+
+## WIKI 同步与原有失败复核
+
+WIKI 的术语索引直接使用共享词条，花室容量、盛放作用对象及明点所在层口径已自动同步。独立文章新增中英文地脉公式：共线有效支撑数为节点数减二并封顶；交汇按额外线路数封顶；间距按命中的相邻间距对数除以节点数减二分配，再与图形倍率结算。基础系数、计数上限及相对误差从实际 `BAL.ch5` 读取，明确当前系数由精研和星位提高、以阵位图详情为准。子阵文章补充玄镜的线性等级公式及永久保留规则。保留三线共点原有探索尺度，未加入此前移除的额外判定提示。
+
+逐项复现上述五项失败后，确认均为过时预期或测试环境配置问题，没有发现这五项对应的实际功能缺陷：
+
+| 失败 | 核对结果 | 测试修正 |
+| --- | --- | --- |
+| 地脉精研购买为 0 级 | 当前首级价格为 `1e132` 洞见，旧测试只有 `1e40`；研究门槛满足，资金不足 | 先验证不足时确实购买 0 级，再逐级支付当前完整账单，验证实际购买与最终倍率 |
+| 地脉实例倍率 | 三个不同点在等距线路上只有一个有效支撑，间距阵律未命中；当前倍率为 ×1.4 | 更新旧 ×1.8 预期，保留实际节点、侧栏、阵位资格的比较 |
+| 地镜增幅倍率 | 同一三点等距线路应将增幅倍率乘 ×1.4 | 更新旧 ×1.8 预期，保留地镜开关与吞吐结算的核对 |
+| 大数吞吐显示 | 默认记数法为科学记数，原测试却硬编码标准记数；蓝图实际遵循设置 | 显式通过 `setSettings` 保存设置，分别验证科学、标准、中文记数；SSR 读取当前 Zustand 状态以模拟客户端订阅 |
+| 加工说明的措辞检查 | 状态消息需要说明未就绪原因；技术定义需要保留几何去重、局部配色及供给守恒的限制 | 只将两个状态键及四个具体技术定义列为例外，保留其他能力文案检查；同时执行加工几何与供给结算测试 |
+
+最终执行：
+
+`node node_modules/vitest/vitest.mjs run tests/wiki-reference.test.ts tests/wiki-tooltip.test.tsx tests/chapter5.test.ts tests/sidebar-bonuses.test.ts tests/i18n.test.ts tests/bonus-descriptions.test.ts tests/glossary.test.tsx tests/terminology.test.ts tests/ink-processing.test.ts --maxWorkers=2`
+
+9 个文件、112 项测试全部通过。`tsc --noEmit` 和 `git diff --check` 通过。本轮验证范围为相关单元测试、SSR 渲染及类型检查，未执行全量测试或浏览器交互验收。

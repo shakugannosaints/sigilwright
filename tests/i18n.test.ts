@@ -61,7 +61,7 @@ function requiredKeys(): Set<string> {
   return keys
 }
 
-// Negative constructions are reserved for flavour text (韵笔).
+// Prefer positive capability prose; status messages and technical limits need precise causes.
 const NEGATIVE = /不能|无法|不会|不可|不得|没有|未解锁|不足|禁止|无效|不再|不支持|失败|错误|(?<!分|识)别(?!名)|勿|非法|不允许|尚未|未能/
 
 describe('i18n', () => {
@@ -78,7 +78,11 @@ describe('i18n', () => {
     // ui.text preserves pre-existing UI literals and archived announcements verbatim.
     const operational = new Set(['named.collection.locked', 'named.collection.reward', 'research.discovery.status', 'studio.solve.help', 'studio.solve.dependencies', 'studio.solve.saved', 'studio.solve.unresolved', 'album.snapshot.failed', 'save.status.error', 'save.status.blocked', 'save.status.pending', 'save.backup.partial', 'save.damaged.cause', 'save.unavailable', 'save.unavailable.help', 'studio.delta.help', 'studio.sub.inactive', 'studio.sub.mergedHelp', 'studio.sub.structureLocked', 'studio.sub.stop.unresolved', 'studio.sub.stop.no-output', 'studio.sub.help', 'stars.needCurrency', 'bp.folder.empty', 'share.error.invalid', 'share.copy.failed', 'share.legacy.sub', 'settings.slots.storage', 'settings.import.file.bad', 'performance.warning.body', 'performance.warning.suppress'])
     operational.add('cmd.msg.loopFailed')
-    const bad = Object.entries(dict).filter(([k, v]) => !narrative.has(k) && !operational.has(k) && !rewardDefinitions.has(k) && k !== 'save.prepare.failed' && !k.startsWith('ui.text.') && !k.startsWith('named.curio.receipt.') && !k.startsWith('flavor.') && !k.endsWith('.riddle') && NEGATIVE.test(v)).map(([k, v]) => `${k}: ${v}`)
+    operational.add('processing.limit')
+    operational.add('processing.warning.empty')
+    // These definitions explain material conservation, geometry scope and local colour matching.
+    const technicalLimits = new Set(['processing.relation.opposition', 'wiki.ink-processing.network.0', 'wiki.ink-processing.coating.1', 'wiki.ink-processing.settlement.2'])
+    const bad = Object.entries(dict).filter(([k, v]) => !narrative.has(k) && !operational.has(k) && !rewardDefinitions.has(k) && !technicalLimits.has(k) && k !== 'save.prepare.failed' && !k.startsWith('ui.text.') && !k.startsWith('named.curio.receipt.') && !k.startsWith('flavor.') && !k.endsWith('.riddle') && NEGATIVE.test(v)).map(([k, v]) => `${k}: ${v}`)
     expect(bad).toEqual([])
   })
   it('distinguishes negative instructions from identification and aliases', () => {

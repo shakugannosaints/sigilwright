@@ -1,4 +1,5 @@
 import { R } from '../../core/registry'
+import { BAL } from '../../content/economy/balance'
 import { t } from '../../i18n'
 import { MAX_LOOP_COMMANDS, MAX_LOOP_ITERATIONS, MAX_LOOP_SHAPES } from '../../core/commands/script'
 import { OVERLAP_FREE, OVERLAP_RETAIN } from '../../core/sigil/overlap'
@@ -15,6 +16,9 @@ import { WIKI_ENTRIES, WIKI_GROUPS, type WikiBlock, type WikiEntry } from './wik
 export function wikiText(key: string): string {
   return t(key, { iterations: MAX_LOOP_ITERATIONS, commands: MAX_LOOP_COMMANDS, shapes: MAX_LOOP_SHAPES,
     free: OVERLAP_FREE, retain: OVERLAP_RETAIN, feedReference: INK_FEED_REFERENCE, amplifierInkGain: AMPLIFIER_INK_GAIN,
+    leyLine: BAL.ch5.rules.line * 100, leyCross: (BAL.ch5.rules.cross - 1) * 100,
+    leyRatio: BAL.ch5.rules.ratio * 100, leyRatioTol: BAL.ch5.rules.ratioTol * 100,
+    leySupportCap: BAL.ch5.supportCap, leyCrossCap: BAL.ch5.crossCap,
     regionGain: REGION_GAIN, processingDensity: REGION_COLOR.density,
     processingSpeedStability: PROCESSING.speed.stability, processingSpeedHarmony: PROCESSING.speed.harmony,
     processingSpeedCoordination: PROCESSING.speed.coordination, processingSpeedAffinity: PROCESSING.speed.affinity,

@@ -131,7 +131,17 @@ describe('ley map in the economy', () => {
     expect(g.ley().model.active.length).toBe(1)
     expect(g.nodeEnv(s.blueprint.nodes.find(n => n.id === gens[0].id)!).ley).toBeCloseTo(1.4, 6)
     g.state.res.insight = g.state.res.insight.max('1e40')
-    expect(g.researchN('r.d.ley.line')).toBe(8)
+    expect(g.researchReady('r.d.ley.line')).toBe(true)
+    expect(g.researchCost('r.d.ley.line').insight.gt(g.state.res.insight)).toBe(true)
+    expect(g.researchN('r.d.ley.line')).toBe(0)
+    const levels = R.research.must('r.d.ley.line').levels!
+    for (let level = 0; level < levels; level++) {
+      // Pay the current multi-currency bill instead of relying on an obsolete fixture budget.
+      for (const [currency, cost] of Object.entries(g.researchCost('r.d.ley.line')))
+        g.state.res[currency] = cost
+      expect(g.researchN('r.d.ley.line', 1)).toBe(1)
+    }
+    expect(g.researchLevel('r.d.ley.line')).toBe(levels)
     expect(g.nodeEnv(s.blueprint.nodes.find(n => n.id === gens[0].id)!).ley).toBeCloseTo(1.8, 6)
     expect(g.flow.produce.mana ?? 0).toBeGreaterThan(Number(before))
     expect(g.leySealFactor()).toBeGreaterThan(1)

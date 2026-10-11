@@ -562,6 +562,10 @@ export const WIKI_ENTRIES: WikiEntry[] = [
           {
             "kind": "text",
             "key": "wiki.sub.practice.0"
+          },
+          {
+            "kind": "text",
+            "key": "wiki.sub.practice.1"
           }
         ]
       }
@@ -1477,6 +1481,14 @@ export const WIKI_ENTRIES: WikiEntry[] = [
           {
             "kind": "text",
             "key": "wiki.ley.multiplier.1"
+          },
+          {
+            "kind": "formula",
+            "key": "wiki.ley.multiplier.2"
+          },
+          {
+            "kind": "text",
+            "key": "wiki.ley.multiplier.3"
           }
         ]
       }

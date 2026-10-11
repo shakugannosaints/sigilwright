@@ -20,8 +20,15 @@ vi.mock('../src/ui/studio/studioStore', async importOriginal => {
   return { ...actual, useStudio: Object.assign((selector: (s: ReturnType<typeof actual.useStudio.getState>) => unknown) => selector(actual.useStudio.getState()), actual.useStudio) }
 })
 
+// Match client subscriptions during SSR, including changes made through persisted settings.
+vi.mock('../src/ui/store', async importOriginal => {
+  const actual = await importOriginal<typeof import('../src/ui/store')>()
+  return { ...actual, useUI: Object.assign((selector: (s: ReturnType<typeof actual.useUI.getState>) => unknown) => selector(actual.useUI.getState()), actual.useUI) }
+})
+
 let runtime: typeof import('../src/ui/runtime')
 let studio: typeof import('../src/ui/studio/studioStore')
+let ui: typeof import('../src/ui/store')
 let GlobalBonuses: typeof import('../src/ui/studio/GlobalBonuses')['GlobalBonuses']
 let InstanceBonuses: typeof import('../src/ui/studio/GlobalBonuses')['InstanceBonuses']
 let AnalysisPanel: typeof import('../src/ui/studio/AnalysisPanel')['AnalysisPanel']
@@ -30,6 +37,7 @@ beforeAll(async () => {
   vi.stubGlobal('localStorage', { getItem: (k: string) => values.get(k) ?? null, setItem: (k: string, v: string) => { values.set(k, v) }, removeItem: (k: string) => { values.delete(k) } })
   runtime = await import('../src/ui/runtime')
   studio = await import('../src/ui/studio/studioStore')
+  ui = await import('../src/ui/store')
   ;({ GlobalBonuses, InstanceBonuses } = await import('../src/ui/studio/GlobalBonuses'))
   ;({ AnalysisPanel } = await import('../src/ui/studio/AnalysisPanel'))
 })
@@ -39,6 +47,7 @@ beforeEach(() => {
   for (const rule of R.rules.all()) g.state.rules[rule.id] = 'mastered'
   runtime.replaceGame(g)
   studio.useStudio.getState().set({ trial: undefined, designId: undefined })
+  ui.useUI.getState().setSettings({ numberFormat: 'scientific' })
 })
 afterAll(() => { vi.restoreAllMocks(); vi.unstubAllGlobals() })
 const triangle = () => addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: 0.6, rot: Math.PI / 2 }).doc
@@ -121,8 +130,9 @@ describe('editor contribution coverage', () => {
     g.setLey({ pos: { [node]: { x: -0.5, y: 0 }, [other]: { x: 0, y: 0 }, [support]: { x: 0.5, y: 0 } }, lines: [{ id: 'ley1', a: { x: -0.5, y: 0 }, b: { x: 0.5, y: 0 } }] })
     studio.useStudio.getState().set({ designId: did })
     const html = instances()
-    expect(g.nodeEnv(g.state.blueprint.nodes.find(n => n.id === node)!).ley).toBeCloseTo(1.8)
-    expect(html).toContain(fmtMul(1.8))
+    // Three distinct points provide one support; equal gaps add no ratio bonus.
+    expect(g.nodeEnv(g.state.blueprint.nodes.find(n => n.id === node)!).ley).toBeCloseTo(1.4)
+    expect(html).toContain(fmtMul(1.4))
     expect(html).toContain(t('studio.bonuses.instance.active'))
     expect(html).toContain(t('studio.bonuses.instance.inactive'))
     expect(html).toContain(t(R.leyRules.all().find(r => r.evaluate(g.ley().model, g.leyCtx())[node] > 1)!.nameKey))
@@ -145,11 +155,11 @@ describe('editor contribution coverage', () => {
     const env = g.nodeEnv(g.state.blueprint.nodes.find(n => n.id === node)!)
     expect(instances()).toContain(fmtMul(env.analysis!.m))
     expect(instances()).toContain(t('studio.bonuses.leyLens'))
-    expect(env.analysis!.m).toBeCloseTo(g.analysisFor(did)!.m * 1.8)
+    expect(env.analysis!.m).toBeCloseTo(g.analysisFor(did)!.m * 1.4)
     const capacity = amplifierCapacity(env)
     expect(capacity.div(g.stats.getD('ampT.mul').mul(env.analysis!.T)).toNumber()).toBeCloseTo(g.stats.getD('output.mul').toNumber())
     expect(instances()).toContain(`${fmt(capacity)}/s`)
-    expect(local(g.analysisFor(did)!)).toContain(`T ${fmt(capacity, 'standard', true)}/s`)
+    expect(local(g.analysisFor(did)!)).toContain(`T ${fmt(capacity, ui.useUI.getState().settings.numberFormat, true)}/s`)
     const blueprint = () => renderToStaticMarkup(createElement(ReactFlowProvider, null,
       createElement(SigilNode, { id: node, type: 'sigil', data: { nodeId: node }, selected: false,
         dragging: false, draggable: true, selectable: true, deletable: true, isConnectable: true,
@@ -161,10 +171,12 @@ describe('editor contribution coverage', () => {
     expect(blueprint()).toContain(fmtMul(g.analysisFor(did)!.m))
     expect(blueprint()).not.toContain(fmtMul(env.analysis!.m))
   })
-  it('renders the blueprint capacity and saturated gauge despite a huge element scale', async () => {
+  it.each(['scientific', 'standard', 'chinese'] as const)('renders the blueprint capacity and saturated gauge in %s despite a huge element scale', async numberFormat => {
     const { ReactFlowProvider } = await import('@xyflow/react')
     const { SigilNode } = await import('../src/ui/blueprint/nodes')
     const g = runtime.game
+    ui.useUI.getState().setSettings({ numberFormat })
+    expect(JSON.parse(localStorage.getItem('sigilwright.settings.v1')!).numberFormat).toBe(numberFormat)
     g.state.research.push('r.amplifier')
     g.state.upgrades['u.slots'] = 1
     g.invalidate()
@@ -184,7 +196,7 @@ describe('editor contribution coverage', () => {
       createElement(SigilNode, { id: nodeId, type: 'sigil', data: { nodeId }, selected: false,
         dragging: false, draggable: true, selectable: true, deletable: true, isConnectable: true,
         zIndex: 0, positionAbsoluteX: 300, positionAbsoluteY: 0 })))
-    expect(markup).toContain(`${fmt(capacity, 'standard', true)}/s`)
+    expect(markup).toContain(`${fmt(capacity, numberFormat, true)}/s`)
     expect(markup).toContain('width:100%')
   })
 })
