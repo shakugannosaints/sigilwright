@@ -1,5 +1,7 @@
 # 技术交接
 
+- 进入游戏时的离线结算可在准备／结算阶段请求跳过；`runtime.skipOfflineSettlement` 固定点击时已展示的持久快照，当前 Worker 批次返回后发送 `skip`，舍弃点击后才完成的未提交批次。`SaveSimulationEngine` 直接按快照净产速乘剩余时间，清除游标并报告 `skippedSeconds`；该路径不能调用 `tick`、使魔、购买、重置或订单完成处理。累计魔力／灵感和经过时间仍更新，自动操作在恢复普通 tick 后继续；旧游标与新增离线区间分别处理，共用本次跳过请求，快照仅用于其所属区间，防止刷新重领。
+
 - 所有可缩放画布统一为 Ctrl／⌘ + 滚轮围绕指针缩放，普通滚轮上下平移，Shift + 滚轮左右平移；原生滚动列表保留浏览器滚动。`ui/kit/wheelGesture.ts` 统一像素／行／页增量与 Shift 横向增量，工坊、星图、地脉蓝图和 `PanCanvas` 共用；工坊使用非 passive 原生监听以阻止浏览器页面缩放。阵位图由 React Flow 的 `panOnScroll` 与 `zoomActivationKeyCode` 实现，保留触控板捏合和原有拖动方式。地脉蓝图相机仅属于视图，工具栏复位不会修改地脉布局。
 
 - 悬停说明使用 `TipBody` 的首句摘要，完整定义／公式在知识库中阅读；`facts` 默认保留当前费用、速率或暂停原因，可传 `null` 将推导明细移到正文。名词点击或 Enter／空格通过 `openWiki` 定位 `term-index` 下的稳定 `wiki-term-{id}` 锚点；所有问号使用 `Help`，`article` 可指定已有主题，否则完整说明在临时的 `context` 文章展示。上下文保留源位置的原文及点击时数值快照，按名词关联到机制文章；只存 UI 内存，换存档清理，打开时关闭阻挡弹窗。术语索引从 `GLOSSARY` 读取定义及 `calculationText`，Ctrl+F 还索引每个独立释义。避免重新在悬停加入公式／长韵笔，或用不可点击的裸问号；回归为 `tests/wiki-tooltip.test.tsx` 及扩展的 `wiki-reference.mjs` 浏览器核验，含触屏定位。

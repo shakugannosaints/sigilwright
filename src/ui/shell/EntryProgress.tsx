@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { fmtDuration, t, useLocale } from '../../i18n'
-import { cancelSaveLoading, enterPreparedGame, type EntryProgress as Progress } from '../runtime'
+import { cancelSaveLoading, enterPreparedGame, skipOfflineSettlement, type EntryProgress as Progress } from '../runtime'
 import { useUI } from '../store'
 import { Shell } from './Modals'
 import './entryProgress.css'
@@ -18,9 +18,11 @@ export function EntryProgress({ progress }: { progress:Progress }) {
     </>}
     {progress.phase!=='error'&&<p className="dim">{t('save.entry.wait',{time:fmtDuration(Math.max(0,now-progress.startedAt))})}</p>}
     <p className="dim">{t('save.entry.help')}</p>
+    {(progress.phase==='analysis'||progress.phase==='offline')&&<p className="dim">{t('save.entry.skip.help')}</p>}
     {progress.detail&&<details><summary>{t('save.damaged.cause')}</summary><code>{progress.detail}</code></details>}
     <div className="entry-actions">
       {progress.phase==='error'&&<button className="btn primary" onClick={()=>void enterPreparedGame()}>{t('save.retry')}</button>}
+      {(progress.phase==='analysis'||progress.phase==='offline')&&<button className="btn primary" disabled={progress.skipRequested} onClick={skipOfflineSettlement}>{t(progress.skipRequested?'save.entry.skipping':'save.entry.skip')}</button>}
       <button className="btn ghost" onClick={back}>{t('save.entry.back')}</button>
     </div>
   </Shell>

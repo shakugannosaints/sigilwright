@@ -58,6 +58,7 @@ export interface OfflineReport {
   seconds: number
   capped: boolean
   gains: Record<string, Decimal>
+  skippedSeconds?: number
 }
 
 const problems = validateRegistry()
@@ -548,18 +549,28 @@ async function settleTitleSimulation(geometry:boolean):Promise<boolean> {
     loadBlocked=true;saveFailed(error);setSaveStatus(slots.active,{...saveStatus(),phase:'blocked'});stopTitleSimulation();return false
   } finally {if(geometry)saveLoading=false;slotsChanged()}
 }
-export interface EntryProgress {phase:'analysis'|'offline'|'handoff'|'error';done:number;total:number;startedAt:number;detail?:string}
+export interface EntryProgress {phase:'analysis'|'offline'|'handoff'|'error';done:number;total:number;startedAt:number;detail?:string;skipRequested?:boolean}
+let entrySkipRequested=false
+let entrySkipSnapshot:string|undefined
 let entryProgress:EntryProgress|null=null
 const entryListeners=new Set<()=>void>()
 export const getEntryProgress=()=>entryProgress
 export const onEntryProgress=(fn:()=>void)=>{entryListeners.add(fn);return()=>{entryListeners.delete(fn)}}
 function setEntryProgress(progress:EntryProgress|null):void {entryProgress=progress;for(const fn of entryListeners)fn()}
+export function skipOfflineSettlement():void {
+  if(!entryProgress||entrySkipRequested||entryProgress.phase==='error'||entryProgress.phase==='handoff')return
+  // Freeze the last displayed checkpoint, including rates-affecting purchases and remaining time.
+  // A Worker batch that finishes after this click must not add further automation or rewards.
+  if(game.state.offlineProgress)entrySkipSnapshot=serialize(game.state)
+  entrySkipRequested=true
+  setEntryProgress({...entryProgress,skipRequested:true})
+}
 
 /** The already displayed game stays inert until its real offline interval and caches are complete. */
 export async function enterPreparedGame():Promise<boolean> {
   if(!awaitingEntry)return canPlaySave()&&await settleTitleSimulation(true)
   if(loadBlocked||saveStorageBlocked||saveLoading||saveTransition)return false
-  saveLoading=true;entryCancelled=false;loadingCancelled=false
+  saveLoading=true;entryCancelled=false;loadingCancelled=false;entrySkipRequested=false;entrySkipSnapshot=undefined
   const startedAt=Date.now(),entryAt=startedAt,current=game
   const waiting=()=>Math.max(0,(entryAt-Math.max(waitingSince,current.state.lastSeen))/1000)
   let finalReport:SimulationReply['report']
@@ -581,12 +592,15 @@ export async function enterPreparedGame():Promise<boolean> {
     let rounds=0
     while(true) {
       while(reply.progress) {
-        setEntryProgress({phase:'offline',...reply.progress,startedAt})
-        reply=await owner.send({kind:'advance',now:entryAt})
+        setEntryProgress({phase:'offline',...reply.progress,startedAt,skipRequested:entrySkipRequested})
+        const skipping=entrySkipRequested
+        reply=await owner.send({kind:skipping?'skip':'advance',raw:skipping?entrySkipSnapshot:undefined,now:entryAt})
+        if(!skipping&&entrySkipSnapshot)reply=await owner.send({kind:'skip',raw:entrySkipSnapshot,now:entryAt})
         await checkpoint(reply)
+        if(entrySkipRequested)entrySkipSnapshot=undefined
         if(reply.report) {
           const r=reply.report
-          finalReport={seconds:(finalReport?.seconds??0)+r.seconds,capped:!!finalReport?.capped||r.capped,gains:Object.fromEntries([...new Set([...Object.keys(finalReport?.gains??{}),...Object.keys(r.gains)])].map(id=>[id,new Decimal(finalReport?.gains[id]??0).add(r.gains[id]??0).toString()]))}
+          finalReport={seconds:(finalReport?.seconds??0)+r.seconds,capped:!!finalReport?.capped||r.capped,skippedSeconds:(finalReport?.skippedSeconds??0)+(r.skippedSeconds??0),gains:Object.fromEntries([...new Set([...Object.keys(finalReport?.gains??{}),...Object.keys(r.gains)])].map(id=>[id,new Decimal(finalReport?.gains[id]??0).add(r.gains[id]??0).toString()]))}
         }
       }
       // After a reload, finish the older durable interval before accounting for newly absent time.

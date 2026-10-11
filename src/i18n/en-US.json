@@ -3826,7 +3826,7 @@
  "wiki.offline.intro": "Offline progress advances the save under actual production and automation rules, up to the offline time cap.",
  "wiki.offline.simulation.title": "Advancing time",
  "wiki.offline.simulation.0": "Settled duration = min(actual absence, offline cap in hours × 3600)\nResource change in a constant-rate interval = actual per-second rate × interval duration",
- "wiki.offline.simulation.1": "Time advancement recalculates at automation, supply-switching and ink-order completion boundaries. Enabled familiars may invest or reset during absence, so final gains follow the full sequence of events. Speedrun mode uses online timing and its own progression rules.",
+ "wiki.offline.simulation.1": "Time advancement recalculates at automation, supply-switching and ink-order completion boundaries. Enabled familiars may invest or reset during absence, so final gains follow the full sequence of events. Speedrun mode uses online timing and its own progression rules. You can skip step-by-step settlement at any time: keep completed gains and settle the remaining capped duration at current per-second rates. Automatic research, purchases, resets and order completion are deferred until normal gameplay resumes.",
  "wiki.offline.estimate.title": "Reading estimates",
  "wiki.offline.estimate.0": "Estimates use current designs, routing, reserves and enabled automation. Recheck after changing production. For a simple deficit at a constant rate, use missing resources divided by income per second.",
  "wiki.album.title": "Portfolio works & staged recognition",
@@ -4033,5 +4033,9 @@
  "codex.requirement.album": "Complete the {stage} stage of graduation work {slot}.",
  "codex.requirement.firstThree": "Complete all stages of the first three graduation works.",
  "codex.requirement.ending": "Complete graduation and reach the ending.",
- "codex.requirement.ink": "Enter the ink world."
+ "codex.requirement.ink": "Enter the ink world.",
+ "save.entry.skip": "Skip step-by-step settlement",
+ "save.entry.skipping": "Finishing at current rates…",
+ "save.entry.skip.help": "Keep settled gains and calculate the remaining time at current per-second rates. Automatic research, purchases and resets resume after entering the game.",
+ "offline.skipped": "{time} was settled directly at the rates in effect when skipped."
 }

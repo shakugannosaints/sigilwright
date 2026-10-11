@@ -211,3 +211,62 @@ it('never creates an offline cursor or counts preparation time for speedruns',()
   expect(reply.progress).toBeUndefined();expect(reply.report).toBeUndefined()
   expect(deserialize(reply.raw).speedrun!.elapsed).toBe(0)
 })
+
+it('skips the whole capped interval at current rates without automation, then resumes automation live',()=>{
+  const initial=deployed()
+  initial.state.rules['core.tri']='mastered'
+  initial.state.stars=['s.ink','s.ring','s.condense'];initial.state.res.mana=new Decimal(1e8)
+  const engine=new SaveSimulationEngine(),now=initial.state.lastSeen+24*3600_000
+  const begin=engine.compute({id:1,kind:'begin',raw:serialize(initial.state),now,offline:true})
+  const before=new Game(deserialize(begin.raw)),seconds=before.state.offlineProgress!.remaining,rate=before.rate('mana')
+  expect(rate.gt(0)).toBe(true)
+  const tick=vi.spyOn(Game.prototype,'tick'),steps=vi.spyOn(Game.prototype,'tickSteps'),automation=vi.spyOn(Game.prototype,'runFamiliars')
+  const reply=engine.compute({id:2,kind:'skip',now}),after=new Game(deserialize(reply.raw))
+  expect(after.state.res.mana.eq(before.state.res.mana.add(rate.mul(seconds)))).toBe(true)
+  expect(after.state.run.manaTotal.eq(before.state.run.manaTotal.add(rate.mul(seconds)))).toBe(true)
+  expect(after.state.life.manaTotal.eq(before.state.life.manaTotal.add(rate.mul(seconds)))).toBe(true)
+  expect(after.state.run.time).toBe(before.state.run.time+seconds)
+  expect(after.state.upgrades).toEqual(before.state.upgrades)
+  expect(after.state.research).toEqual(before.state.research)
+  expect(after.state.offlineProgress).toBeUndefined();expect(reply.progress).toBeUndefined()
+  expect(reply.report).toMatchObject({seconds,capped:true,skippedSeconds:seconds})
+  expect(tick).not.toHaveBeenCalled();expect(steps).not.toHaveBeenCalled();expect(automation).not.toHaveBeenCalled()
+  const repeated=engine.compute({id:3,kind:'skip',now})
+  expect(repeated.raw).toBe(reply.raw);expect(repeated.report).toBeUndefined()
+  after.tick(.5,0)
+  expect(after.state.upgrades['u.ink']).toBeGreaterThan(before.state.upgrades['u.ink']??0)
+})
+
+it('keeps completed gains when skipping a restored partial interval and reports the entire reward',()=>{
+  const initial=deployed(),now=initial.state.lastSeen+3600_000
+  initial.state.rules['core.tri']='mastered'
+  let clock=0;vi.spyOn(performance,'now').mockImplementation(()=>clock+=101)
+  let engine=new SaveSimulationEngine(),reply=engine.compute({id:1,kind:'begin',raw:serialize(initial.state),now,offline:true})
+  reply=engine.compute({id:2,kind:'advance',now})
+  expect(reply.progress!.done).toBeGreaterThan(0)
+  const checkpoint=new Game(deserialize(reply.raw)),pending=checkpoint.state.offlineProgress!,rate=checkpoint.rate('mana')
+  engine=new SaveSimulationEngine();engine.compute({id:3,kind:'begin',raw:reply.raw,now,offline:true})
+  reply=engine.compute({id:4,kind:'skip',now})
+  const after=deserialize(reply.raw),expected=checkpoint.state.res.mana.add(rate.mul(pending.remaining))
+  expect(after.res.mana.eq(expected)).toBe(true)
+  expect(new Decimal(reply.report!.gains.mana).eq(expected.sub(initial.state.res.mana))).toBe(true)
+  expect(reply.report).toMatchObject({seconds:3600,skippedSeconds:pending.remaining})
+  expect(after.offlineProgress).toBeUndefined();expect(after.lastSeen).toBe(now)
+  const handoff=engine.compute({id:5,kind:'handoff',now})
+  expect(deserialize(handoff.raw).res.mana.eq(expected)).toBe(true)
+})
+
+it('discards an in-flight batch completed after the skip click and freezes the displayed checkpoint rates',()=>{
+  const initial=deployed(),now=initial.state.lastSeen+3600_000
+  initial.state.rules['core.tri']='mastered'
+  initial.state.stars=['s.ink','s.ring','s.condense'];initial.state.res.mana=new Decimal(1e8)
+  const engine=new SaveSimulationEngine()
+  const displayed=engine.compute({id:1,kind:'begin',raw:serialize(initial.state),now,offline:true})
+  const frozen=new Game(deserialize(displayed.raw)),remaining=frozen.state.offlineProgress!.remaining,rate=frozen.rate('mana')
+  const late=engine.compute({id:2,kind:'advance',now})
+  expect(deserialize(late.raw).upgrades['u.ink']).toBeGreaterThan(0)
+  const skipped=engine.compute({id:3,kind:'skip',raw:displayed.raw,now}),after=deserialize(skipped.raw)
+  expect(after.upgrades).toEqual(frozen.state.upgrades)
+  expect(after.res.mana.eq(frozen.state.res.mana.add(rate.mul(remaining)))).toBe(true)
+  expect(skipped.events).toEqual([])
+})

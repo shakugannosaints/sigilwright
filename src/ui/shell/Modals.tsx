@@ -256,6 +256,7 @@ function OfflineModal({ onClose }: { onClose: () => void }) {
   return (
     <Shell title={t('offline.title')} onClose={onClose}>
       <p className="off-time"><GlossaryText><span className="mono">{fmtDuration(r.seconds * 1000)}</span>{r.capped && <span className="dim"> · {t('offline.capped')}</span>}</GlossaryText></p>
+      {!!r.skippedSeconds&&<p className="dim">{t('offline.skipped',{time:fmtDuration(r.skippedSeconds*1000)})}</p>}
       <div className="off-gains">
         {Object.entries(r.gains).map(([k, v]) => (
           <div key={k} className="off-row"><ResGlyph id={k} size={18} /><span>{t(`res.${k}`)}</span><span className="spacer" /><span className="mono">+{fmt(v, nf)}</span></div>

@@ -3826,7 +3826,7 @@
  "wiki.offline.intro": "离线沿用实际生产和自动操作规则，按离线时长上限推进存档。",
  "wiki.offline.simulation.title": "时间推进",
  "wiki.offline.simulation.0": "结算时长 = min(实际离线时长, 离线上限小时数 × 3600)\n固定产速区间的资源变化 = 实际每秒产速 × 区间时长",
- "wiki.offline.simulation.1": "时间推进在自动操作、供给切换和制墨订单完成等边界重新结算。离线过程中已启用的使魔可能购买投资或重置，因此最终收益由完整进程决定。速通模式使用在线计时，按该模式规则处理进度。",
+ "wiki.offline.simulation.1": "时间推进在自动操作、供给切换和制墨订单完成等边界重新结算。离线过程中已启用的使魔可能购买投资或重置，因此最终收益由完整进程决定。速通模式使用在线计时，按该模式规则处理进度。 可随时跳过逐步结算：保留已完成部分，剩余时间按跳过时的每秒收益直接结算，仍受离线时长上限限制；剩余时段不执行自动研究、购买、重置或订单完成处理，这些操作进入游戏后按正常流程继续。",
  "wiki.offline.estimate.title": "阅读预计时间",
  "wiki.offline.estimate.0": "预计时间以当前阵图、线路、库存及已启用的自动操作为依据。生产配置改变后重新读取预计值；固定产速的简单缺口可用“缺少资源 ÷ 每秒收入”检查。",
  "wiki.album.title": "图录作品与阶段认可",
@@ -4033,5 +4033,9 @@
  "codex.requirement.album": "完成第 {slot} 项毕业作品的「{stage}」阶段。",
  "codex.requirement.firstThree": "完成前三项毕业作品的全部阶段。",
  "codex.requirement.ending": "完成毕业流程，抵达终章。",
- "codex.requirement.ink": "进入彩墨世界。"
+ "codex.requirement.ink": "进入彩墨世界。",
+ "save.entry.skip": "跳过逐步结算",
+ "save.entry.skipping": "正在快速结算…",
+ "save.entry.skip.help": "保留已结算收益，剩余时间按当前每秒收益直接计算；自动研究、购买与重置等操作在进入游戏后继续。",
+ "offline.skipped": "其中 {time} 按跳过时的收益速率快速结算。"
 }

@@ -11,7 +11,7 @@ export function installSaveLoadWorker() {
   const worker = self as unknown as { onmessage: (e: MessageEvent<{ id: number; raw: string; kind?:'save'|'journal' }|SimulationRequest>) => void; postMessage(value: unknown,transfer?:Transferable[]): void }
   worker.onmessage = ({ data }) => {
     try {
-      if(data.kind==='prepare'||data.kind==='tick'||data.kind==='handoff'||data.kind==='begin'||data.kind==='advance') {
+      if(data.kind==='prepare'||data.kind==='tick'||data.kind==='handoff'||data.kind==='begin'||data.kind==='advance'||data.kind==='skip') {
         const result=engine.compute(data)
         worker.postMessage(result,result.geometry?.flatMap(row=>pointTransfers(row.preview.points))??[]);return
       }

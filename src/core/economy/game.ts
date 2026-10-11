@@ -2657,6 +2657,19 @@ export class Game {
     for(const _remaining of this.tickSteps(dt,onlineSeconds)) { /* Preserve the original synchronous API. */ }
   }
 
+  /** Approximate only the remaining offline interval; defer all automation to live ticks. */
+  settleAtCurrentRates(seconds: number): void {
+    if (this.state.speedrun || !Number.isFinite(seconds) || seconds <= 0) return
+    const rates = this.produce
+    for (const [res, rate] of Object.entries(rates)) {
+      if (rate.gt(0)) this.gain(res, rate.mul(seconds))
+      else if (res.startsWith('ink.') && rate.lt(0)) this.state.res[res] = (this.state.res[res] ?? new Decimal(0)).add(rate.mul(seconds)).max(0)
+    }
+    this.state.run.time += seconds
+    this.state.life.playTime += seconds
+    this.state.automationPhase = (this.state.automationPhase + seconds) % .5
+  }
+
   /** Yield only after a complete original automation step; resume never repeats interval setup. */
   *tickSteps(dt:number,onlineSeconds=dt,resumed=false):Generator<number,void> {
     if (!(dt > 0)) return

@@ -4,7 +4,7 @@ import { deserialize, serialize } from '../core/save/save'
 import { packPreview, type PreviewResult } from './studio/preview'
 
 export interface SimulationRequest {
-  id: number; kind: 'prepare' | 'tick' | 'handoff' | 'begin' | 'advance'; now: number
+  id: number; kind: 'prepare' | 'tick' | 'handoff' | 'begin' | 'advance' | 'skip'; now: number
   raw?: string; offline?: boolean; waiting?:number; dt?: number; onlineSeconds?: number; absent?: number
 }
 type StoredProduction = Omit<ProductionCacheEntry, 'shape'> & { shape: Omit<ProductionCacheEntry['shape'], 'economy'> & {
@@ -14,7 +14,7 @@ export interface SimulationReply {
   id: number; raw: string; at: number; production: StoredProduction[]
   geometry?: (Omit<GeometryCacheEntry, 'analysis'> & { preview: PreviewResult })[]
   curves?:CurveScoreResult[]
-  report?: { seconds: number; capped: boolean; gains: Record<string, string> }
+  report?: { seconds: number; capped: boolean; gains: Record<string, string>; skippedSeconds?: number }
   progress?: {total:number;done:number}
   events: { type: string; payload: unknown }[]
 }
@@ -28,7 +28,7 @@ export class SaveSimulationEngine {
   private cursor?:Generator<number,void>
   private events: SimulationReply['events'] = []
   compute(request: SimulationRequest): SimulationReply {
-    if (request.kind === 'prepare'||request.kind==='begin') {
+    if (request.kind === 'prepare'||request.kind==='begin'||request.kind==='skip'&&request.raw!==undefined) {
       if (request.raw === undefined) throw new Error('Missing simulation save')
       this.game = new Game(deserialize(request.raw))
       this.cursor=undefined
@@ -52,6 +52,13 @@ export class SaveSimulationEngine {
       const cap=g.stats.get('offline.cap')*3600,total=Math.min(queued,cap)
       g.state.offlineProgress={total,remaining:total,until:request.now,capped:queued>cap,started:false,before:Object.fromEntries(Object.entries(g.state.res).map(([id,n])=>[id,n.toString()]))}
       g.state.lastSeen=request.now
+    }
+    if(request.kind==='skip'&&g.state.offlineProgress) {
+      const p=g.state.offlineProgress
+      this.cursor=undefined
+      g.settleAtCurrentRates(p.remaining)
+      report={seconds:p.total,capped:p.capped,skippedSeconds:p.remaining,gains:Object.fromEntries(Object.entries(g.state.res).flatMap(([id,n])=>{const gain=n.sub(p.before[id]??0);return gain.gt(0)?[[id,gain.toString()]]:[]}))}
+      delete g.state.offlineProgress
     }
     if(request.kind==='advance'&&g.state.offlineProgress) {
       const p=g.state.offlineProgress
