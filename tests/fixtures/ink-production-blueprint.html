@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>加工阵与墨水生产蓝图</title></head>
+<body><div id="fixture-controls"></div><div id="root"></div><script>
+const inkBlueprintStorage = new Map();
+Object.defineProperty(window, 'localStorage', { value: {
+  getItem: key => inkBlueprintStorage.get(key) ?? null,
+  setItem: (key, value) => inkBlueprintStorage.set(key, String(value)),
+  removeItem: key => inkBlueprintStorage.delete(key),
+} });
+Object.defineProperty(window, 'indexedDB', { value: undefined });
+</script><script type="module" src="./ink-production-blueprint.tsx"></script></body></html>
