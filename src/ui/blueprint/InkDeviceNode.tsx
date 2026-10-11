@@ -10,6 +10,7 @@ import { SigilThumb } from '../sigil/render'
 import { fmt, fmtMul } from '../../core/math/format'
 import { useStudio } from '../studio/studioStore'
 import { ResGlyph } from '../shell/TopBar'
+import { Help } from '../kit/Tip'
 import '../studio/ink.css'
 import { useLibrarySummaries } from './useLibrarySummaries'
 
@@ -34,7 +35,9 @@ export function InkDeviceNode({ data, selected }: NodeProps) {
     : limiter === 'element' ? t('ink.limit.element', { name: t(`res.${color}`) })
     : limiter === 'processing' ? t('processing.limit') : limiter ? t('ink.limit.material', { name: t(`res.${limiter}`) }) : t('ink.limit.running')
   return <div className={`bp-node ink-device ${selected ? 'sel' : ''}`} data-guide={`node-${node.type}`} data-ink-source={source || undefined}>
-    <div className="bpn-head"><span className="bpn-title serif">{t(`node.${node.type}`)}</span></div>
+    <div className="bpn-head"><span className="bpn-title serif">{t(`node.${node.type}`)}</span>
+      {!source && <span className="nodrag nopan"><Help title={t('ink.productionHelp')} article="ink-production">{t(mixer ? 'ink.mixer.help' : 'ink.dyer.help')}</Help></span>}
+    </div>
     <Handle id="in" type="target" position={Position.Left} className="bp-handle in" />
     {source ? <div className="bpn-body ink-device-controls">
       {game.state.inkWorld && <SigilThumb doc={game.state.inkWorld.sourceDoc} size={96} glow />}
@@ -67,7 +70,6 @@ export function InkDeviceNode({ data, selected }: NodeProps) {
       <button className="btn sm" disabled={!valid || !inkUnlocked(game, color) || node.cfg?.auto === 1} onClick={() => { if (queueInk(game, node.id, n)) saveNow() }}>{t('ink.make')}</button>
       {queued > 0 && <div className="ink-device-stat"><span>{t('ink.queue', { n: fmt(queued, nf) })}</span><button className="btn sm ghost" onClick={() => { game.setNodeCfg(node.id, { queued: 0 }); saveNow() }}>{t('ink.cancel')}</button></div>}
       <label><input type="checkbox" disabled={!available.length} checked={node.cfg?.auto === 1} onChange={e => { game.setNodeCfg(node.id, { auto: e.target.checked ? 1 : 0, queued: 0, color: INK_IDS.indexOf(color) }); saveNow() }} />{t('ink.auto')}</label>
-      <details className="ink-device-help"><summary>{t('ink.productionHelp')}</summary><p className="dim">{t(mixer ? 'ink.mixer.help' : 'ink.dyer.help')}</p></details>
     </div>}
   </div>
 }
