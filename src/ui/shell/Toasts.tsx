@@ -78,7 +78,7 @@ export function useGameToasts(): void {
         }),
         game.bus.on('trial:record', ({ id, score }) => {
           const d = R.trials.get(id)
-          ui().toast({ tone: 'gold', titleKey: 'toast.trial', params: { name: d ? t(d.nameKey) : id, p: fmtQuality(score) } })
+          ui().toast({ tone: 'gold', titleKey: d?.processing ? 'toast.trial.processing' : 'toast.trial', params: { name: d ? t(d.nameKey) : id, p: fmtQuality(score) } })
         }),
         game.bus.on('ward:advance', ({ tier }) => {
           ui().toast({ tone: 'gold', titleKey: 'toast.ward', bodyKey: `toast.ward.body.${tier}`, params: { name: t(`ward.${tier}`) }, ttl: 9000, action: { labelKey: 'toast.view', run: () => ui().setView('stars') } })

@@ -36,11 +36,11 @@ describe('fixed ink research bills', () => {
       }
       totals[study.id] = ink
     }
-    expect(totals).toMatchObject({ 'r.ink.extraction': 1099, 'r.ink.efficiency': 377, 'r.ink.power': 1755,
-      'r.ink.production': 2234, 'r.ink.mixer': 400, 'r.ink.similar': 10000, 'r.ink.opposite': 32000, 'r.ink.processing': 5 })
-    expect(materials).toEqual({ raw: 1909, basic: 6249, secondary: 177600 })
-    expect(cost(g, 'r.ink.extraction', 15)['ink.raw'].eq(256)).toBe(true)
-    expect(cost(g, 'r.ink.power', 15)['ink.wind'].eq(410)).toBe(true)
+    expect(totals).toMatchObject({ 'r.ink.extraction': 2409, 'r.ink.efficiency': 530, 'r.ink.power': 35945,
+      'r.ink.production': 23749, 'r.ink.mixer': 400, 'r.ink.similar': 1000, 'r.ink.opposite': 3000, 'r.ink.processing': 5 })
+    expect(materials).toEqual({ raw: 3372, basic: 2640, secondary: 90114 })
+    expect(cost(g, 'r.ink.extraction', 15)['ink.raw'].eq(844)).toBe(true)
+    expect(cost(g, 'r.ink.power', 15)['ink.dust'].eq(11813)).toBe(true)
     expect(validateRegistry()).toEqual([])
   })
   it('rotates actual payments and displayed balances, and stops bulk purchases at the missing color', () => {
@@ -65,17 +65,32 @@ describe('fixed ink research bills', () => {
   it('preserves paid levels through reload and prices the next level without an income forecast', () => {
     const g = available()
     g.state.research.push('r.ink.extraction'); g.state.researchLv['r.ink.extraction'] = 15
-    g.state.res['ink.raw'] = new Decimal(300)
+    g.state.res['ink.raw'] = new Decimal(1000)
     const restored = new Game(deserialize(serialize(g.state)))
     expect(restored.researchLevel('r.ink.extraction')).toBe(15)
     const bill = restored.researchCost('r.ink.extraction')
     expect(bill.mana.div('3e306').sub(1).abs().lt(1e-10)).toBe(true)
     expect(bill.seal.div('1.25e141').sub(1).abs().lt(1e-10)).toBe(true)
-    expect(bill['ink.raw'].eq(256)).toBe(true)
+    expect(bill['ink.raw'].eq(844)).toBe(true)
     restored.state.upgrades['u.focus'] = 10000; restored.invalidate()
     expect(restored.researchCost('r.ink.extraction')).toEqual(bill)
     expect(restored.research('r.ink.extraction')).toBe(true)
     expect(restored.researchLevel('r.ink.extraction')).toBe(16)
-    expect(restored.state.res['ink.raw'].eq(44)).toBe(true)
+    expect(restored.state.res['ink.raw'].eq(156)).toBe(true)
+  })
+  it('switches repeat investments to secondary ink without accepting basic ink as payment', () => {
+    const g = available()
+    expect(cost(g, 'r.ink.power', 7)['ink.wind'].eq(51)).toBe(true)
+    for (const id of ['steam', 'magma', 'thunder', 'dust']) g.state.res[`ink.${id}`] = new Decimal(0)
+    expect(cost(g, 'r.ink.power', 8)['ink.steam'].eq(900)).toBe(true)
+    expect(g.research('r.ink.power')).toBe(false)
+    g.state.res['ink.steam'] = new Decimal(900)
+    expect(g.researchBulk('r.ink.power').levels).toBe(1)
+    expect(g.research('r.ink.power')).toBe(true)
+    expect(g.state.res['ink.steam'].eq(0)).toBe(true)
+    expect(costBalanceRows(g, g.researchCost('r.ink.power')).filter(r => r.res.startsWith('ink.')).map(r => [r.res, r.need.toNumber()]))
+      .toEqual([['ink.magma', 1350]])
+    expect(cost(g, 'r.ink.production', 3)['ink.wind'].eq(66)).toBe(true)
+    expect(cost(g, 'r.ink.production', 4)['ink.steam'].eq(400)).toBe(true)
   })
 })

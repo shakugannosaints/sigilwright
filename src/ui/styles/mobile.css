@@ -138,6 +138,8 @@
 .is-mobile .trial-bar .tr-col { min-width: 0; max-width: 100%; }
 .is-mobile .trial-bar .tr-go { min-height: 44px; }
 .is-mobile .trial-bar .tr-issues { grid-row: 4; }
+.is-mobile .trial-bar.processing-trial .tr-production { grid-row: 4; }
+.is-mobile .trial-bar.processing-trial .tr-issues { grid-row: 5; }
 .is-mobile .an-lines { padding-bottom: calc(10px + var(--safe-b)); }
 /* Scroll the analysis page as one document: fixed headers must not squeeze
    nested breakdowns into a few pixels on short phone sheets. */

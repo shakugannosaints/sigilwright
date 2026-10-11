@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>墨律研究节奏与加工试炼</title></head>
+<body><div id="fixture-controls"></div><div id="root"></div><script>
+const pacingStorage = new Map();
+Object.defineProperty(window, 'localStorage', { value: {
+  getItem: key => pacingStorage.get(key) ?? null,
+  setItem: (key, value) => pacingStorage.set(key, String(value)),
+  removeItem: key => pacingStorage.delete(key),
+} });
+Object.defineProperty(window, 'indexedDB', { value: undefined });
+</script><script type="module" src="./ink-pacing.tsx"></script></body></html>

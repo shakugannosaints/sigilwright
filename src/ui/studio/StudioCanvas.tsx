@@ -363,7 +363,8 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     if (e.button !== 0) return
     if (tool === 'ink' && st.inkBrush && game.hasResearch('r.ink.foundation')) {
       const brush = st.inkBrush
-      const result = flowInk(doc, w, { [brush.color]: brush.amount }, inkCoverage(game), brush.selectedOnly ? selection : undefined)
+      const coverage = st.trial ? R.trials.get(st.trial)?.processing?.ink.coverage ?? inkCoverage(game) : inkCoverage(game)
+      const result = flowInk(doc, w, { [brush.color]: brush.amount }, coverage, brush.selectedOnly ? selection : undefined)
       if (result.used > 0) st.commit(result.doc, selection)
       else useUI.getState().toast({ tone: 'plain', titleKey: result.limited ? 'ink.flow.limit' : 'ink.flow.empty' })
       return

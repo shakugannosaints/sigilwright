@@ -177,6 +177,7 @@ function unlockChips(r: ResearchDef) {
     ...R.rules.all().filter(x => x.research === r.id && !(r.unlocks.rules ?? []).includes(x.id)).map(x => ({ icon: x.icon, label: t(x.nameKey) })),
     ...(r.unlocks.nodes ?? []).map(n => ({ icon: R.nodes.get(n)?.icon ?? 'sigil', label: t(R.nodes.get(n)?.nameKey ?? n) })),
     ...(r.unlocks.tools ?? []).map(x => ({ icon: x, label: t(`tool.${x}`) })),
+    ...R.trials.all().filter(x => x.processing && x.requires?.includes(r.id)).map(x => ({ icon: 'trial', label: t('codex.unlock.trial', { name: t(x.nameKey) }) })),
     ...(r.branch === 'drafting' && divisionLabel(r.id) ? [{ icon: 'dial', label: t('codex.snapStep', { v: divisionLabel(r.id) }) }] : []),
   ]
 }
@@ -421,7 +422,7 @@ function Trials() {
               <Icon name={d.icon} size={20} />
               <span className="serif">{t(d.nameKey)}</span>
               <span className="spacer" />
-              <span className={`cx-rule-state ${rec > 0 ? 'mastered' : ''}`}>{rec > 0 ? `P ${fmtQuality(rec)}` : t('trial.none')}</span>
+              <span className={`cx-rule-state ${rec > 0 ? 'mastered' : ''}`}>{rec > 0 ? d.processing ? `${fmtQuality(rec)} /min` : `P ${fmtQuality(rec)}` : t('trial.none')}</span>
             </div>
             <p className="cx-tech-body"><GlossaryText>{t(d.descKey)}</GlossaryText></p>
             <div className="cx-unlocks">

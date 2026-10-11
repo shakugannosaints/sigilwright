@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { game } from '../runtime'
+import { R } from '../../core/registry'
 import { useGameChange, useTicker, useUI } from '../store'
 import { useStudio } from './studioStore'
 import { t, useLocale } from '../../i18n'
@@ -20,6 +21,8 @@ export function InkControls() {
   const [from, setFrom] = useState(0), [to, setTo] = useState(100), [selectedOnly, setSelectedOnly] = useState(false)
   const dis = useDismiss(open, () => setOpen(false), null, true), panel = useRef<HTMLElement>(null)
   const nf = useUI(s => s.settings.numberFormat)
+  const trial = st.trial ? R.trials.get(st.trial)?.processing : undefined
+  const coverage = trial?.ink.coverage ?? inkCoverage(game)
   const colors = INK_IDS.filter(id => inkUnlocked(game, id)), colorKey = colors.join('|')
   useEffect(() => {
     if (!inkUnlocked(game, color)) {
@@ -57,21 +60,22 @@ export function InkControls() {
   const base = st.designId ? game.state.designs[st.designId]?.doc : undefined
   const bill = game.inkEditBill(base ?? { shapes: [], nextSeq: 1 }, st.doc)
   const canSave = game.canAfford(bill), totals = pigmentTotals(st.doc)
+  const trialUsed = trial ? st.doc.shapes.reduce((n, s) => n + (s.ink ?? []).reduce((n, b) => n + inkTotal(b.amounts), 0), 0) : 0
   const stroke = (wash: boolean) => {
     if (!shape || !(length > 0) || !(to > from) || !wash && !valid) return
-    const used = Math.min(n, length * (to - from) / 100 / inkCoverage(game))
-    const end = wash ? to / 100 : from / 100 + used * inkCoverage(game) / length
+    const used = Math.min(n, length * (to - from) / 100 / coverage)
+    const end = wash ? to / 100 : from / 100 + used * coverage / length
     const next = paintInterval(shape, from / 100, end, wash ? undefined : { [color]: used })
     st.commit({ ...st.doc, shapes: st.doc.shapes.map(s => s.id === shape.id ? next : s) }, st.selection)
   }
   return <div className="ink-menu" {...dis}>
     <button className={`btn ghost sm ${open ? 'on' : ''}`} data-guide="ink-controls" onClick={() => setOpen(!open)}><Icon name="inscription" size={14} />{t('ink.paint')}</button>
     {open && <section ref={panel} className="ink-controls panel" aria-label={t('ink.paint')}>
-      <div className="ink-head"><span className="ink-help-label"><strong className="serif">{t('ink.paint')}</strong><Help title={t('ink.paint')} article="ink-paint">{t('ink.paint.help', { length: inkCoverage(game).toFixed(3) })}</Help></span><button className="btn ghost sm" onClick={() => setOpen(false)}>×</button></div>
+      <div className="ink-head"><span className="ink-help-label"><strong className="serif">{t('ink.paint')}</strong><Help title={t('ink.paint')} article={trial ? 'ink-processing' : 'ink-paint'}>{t(trial ? 'trial.processing.paint.help' : 'ink.paint.help', { length: coverage.toFixed(3) })}</Help></span><button className="btn ghost sm" onClick={() => setOpen(false)}>×</button></div>
       <label>{t('ink.color')}<span className="ink-choice"><span className="ink-color-mark" aria-hidden="true"><ResGlyph id={inkResource(color)} size={16} /></span><select className="field" value={color} onChange={e => setColor(e.target.value as InkId)}>{colors.map(id => <option key={id} value={id}>{t(`res.ink.${id}`)}</option>)}</select></span></label>
       {!colors.length && <button className="btn sm" onClick={() => useUI.getState().focusCodex('r.ink.fire')}>{t('ink.unlockColor')}</button>}
       <label>{t('ink.amount')}<input className="field mono" aria-label={t('ink.amount')} inputMode="decimal" value={amount} onChange={e => setAmount(e.target.value)} /></label>
-      <div className="mono dim">{t('ink.have', { n: fmt(game.state.res[`ink.${color}`], nf), length: valid ? (n * inkCoverage(game)).toFixed(3) : '0' })}</div>
+      <div className="mono dim">{t(trial ? 'trial.processing.budget' : 'ink.have', { n: trial ? Math.max(0, trial.pigmentBudget - trialUsed).toFixed(2) : fmt(game.state.res[`ink.${color}`], nf), length: valid ? (n * coverage).toFixed(3) : '0' })}</div>
       <label className="ink-check"><input type="checkbox" checked={selectedOnly} onChange={e => setSelectedOnly(e.target.checked)} />{t('ink.selectedOnly')}</label>
       <button className={`btn sm ${st.tool === 'ink' ? 'primary' : ''}`} disabled={!valid || !inkUnlocked(game, color)} onClick={() => {
         if (st.tool === 'ink') st.setTool('select')
@@ -88,9 +92,10 @@ export function InkControls() {
         <label>{t('ink.to')}<input aria-label={t('ink.to')} type="range" min={.1} max={100} step={.1} value={to} onChange={e => setTo(Number(e.target.value))} /><span className="mono">{to}%</span></label>
         <div className="ink-actions"><button className="btn sm" disabled={!valid || !inkUnlocked(game, color) || to <= from} onClick={() => stroke(false)}>{t('ink.apply')}</button><button className="btn sm ghost" disabled={to <= from} onClick={() => stroke(true)}>{t('ink.wash')}</button></div>
       </div>}
-      <div className="ink-bill"><span className="ink-help-label"><strong>{t('ink.preview')}</strong><Help title={t('ink.preview')} article="ink-paint">{t('ink.preview.help')}</Help></span><span className="mono">{t('ink.retained', { n: inkTotal(totals).toFixed(2) })}</span>
-        {Object.entries(bill).map(([id, value]) => <div key={id} className={`ink-cost mono ${game.state.res[id]?.gte(value) ? '' : 'warn'}`}><ResGlyph id={id} size={13} />{t(`res.${id}`)} −{fmt(value, nf)}</div>)}
-        {!canSave && <p className="warn" role="status">{t('ink.insufficient')}</p>}
+      <div className="ink-bill"><span className="ink-help-label"><strong>{t(trial ? 'trial.rule.budget' : 'ink.preview', { n: trial?.pigmentBudget ?? 0 })}</strong><Help title={t('ink.preview')} article={trial ? 'ink-processing' : 'ink-paint'}>{t(trial ? 'trial.processing.paint.help' : 'ink.preview.help', { length: coverage.toFixed(3) })}</Help></span><span className="mono">{t('ink.retained', { n: (trial ? trialUsed : inkTotal(totals)).toFixed(2) })}</span>
+        {!trial && Object.entries(bill).map(([id, value]) => <div key={id} className={`ink-cost mono ${game.state.res[id]?.gte(value) ? '' : 'warn'}`}><ResGlyph id={id} size={13} />{t(`res.${id}`)} −{fmt(value, nf)}</div>)}
+        {!trial && !canSave && <p className="warn" role="status">{t('ink.insufficient')}</p>}
+        {trial && trialUsed > trial.pigmentBudget + 1e-8 && <p className="warn" role="status">{t('trial.issue.budget', { n: trial.pigmentBudget })}</p>}
       </div>
     </section>}
   </div>

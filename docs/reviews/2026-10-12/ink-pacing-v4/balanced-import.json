@@ -1,0 +1,302 @@
+{
+  "kind": "Native SW1 import; no time advancement and no resource grants. Raw snapshot SHA and semantic economic fields verified separately.",
+  "seconds": 18300,
+  "hours": 5.083333333333333,
+  "rawSnapshotHash": "0e95bde99aa168c8a68d21c18322aec44b1ef1e8a01ace571ca562df92cddef2",
+  "researchLevels": 78,
+  "researchInkByResource": {
+    "ink.raw": 3372,
+    "ink.fire": 291,
+    "ink.water": 734,
+    "ink.earth": 380,
+    "ink.wind": 1235,
+    "ink.steam": 18500,
+    "ink.magma": 19150,
+    "ink.thunder": 22125,
+    "ink.dust": 30339
+  },
+  "researchInkGroups": {
+    "raw": 3372,
+    "basic": 2640,
+    "secondary": 90114
+  },
+  "sources": 1,
+  "slotsUsed": 20,
+  "slotsMax": 20,
+  "mana": "5.574995753461456e305",
+  "rawPerMinute": "32.54322110859482",
+  "processing": [
+    {
+      "node": "audit-ink-steam",
+      "design": "d149",
+      "template": "circle-roles",
+      "recipe": "steam",
+      "E": 173.5810048397725,
+      "Y": 19.668906744862444,
+      "load": 31.023,
+      "bill": {
+        "ink.fire": 120.00000000000011,
+        "ink.steam": 159.99999999999974,
+        "ink.water": 120.00000000000006
+      },
+      "phase": {
+        "same": {
+          "enabled": true,
+          "score": 0.47589658606480384,
+          "deltaE": 59.14815711827194
+        },
+        "opposite": {
+          "enabled": true,
+          "score": 0.3083101950803419,
+          "deltaY": 2.5808424008634816
+        }
+      }
+    },
+    {
+      "node": "audit-ink-magma",
+      "design": "d146",
+      "template": "circle-roles",
+      "recipe": "magma",
+      "E": 185.88345377127584,
+      "Y": 19.559969283891625,
+      "load": 31.023,
+      "bill": {
+        "ink.fire": 120.00000000000011,
+        "ink.magma": 159.99999999999974,
+        "ink.earth": 120.00000000000006
+      },
+      "phase": {
+        "same": {
+          "enabled": true,
+          "score": 0.48224540252754056,
+          "deltaE": 67.22734367477099
+        },
+        "opposite": {
+          "enabled": true,
+          "score": 0.3069928730225913,
+          "deltaY": 2.4228648240598147
+        }
+      }
+    },
+    {
+      "node": "audit-ink-thunder",
+      "design": "d147",
+      "template": "circle-roles",
+      "recipe": "thunder",
+      "E": 186.4508094535834,
+      "Y": 19.56402815916521,
+      "load": 31.023,
+      "bill": {
+        "ink.wind": 120.00000000000011,
+        "ink.thunder": 159.99999999999974,
+        "ink.water": 120.00000000000006
+      },
+      "phase": {
+        "same": {
+          "enabled": true,
+          "score": 0.4824655263379344,
+          "deltaE": 67.55338546817677
+        },
+        "opposite": {
+          "enabled": true,
+          "score": 0.3069928730225913,
+          "deltaY": 2.4228738929521434
+        }
+      }
+    },
+    {
+      "node": "audit-ink-dust",
+      "design": "d148",
+      "template": "circle-roles",
+      "recipe": "dust",
+      "E": 185.48640262236108,
+      "Y": 19.565246988943773,
+      "load": 31.023,
+      "bill": {
+        "ink.earth": 120.00000000000011,
+        "ink.dust": 159.99999999999974,
+        "ink.wind": 120.00000000000006
+      },
+      "phase": {
+        "same": {
+          "enabled": true,
+          "score": 0.4816430604293817,
+          "deltaE": 66.73129029407137
+        },
+        "opposite": {
+          "enabled": true,
+          "score": 0.3069928730225913,
+          "deltaY": 2.4228754616519623
+        }
+      }
+    },
+    {
+      "node": "audit-ink-fire",
+      "design": "d150",
+      "template": "circle-roles",
+      "recipe": "fire",
+      "E": 196.33078276285977,
+      "Y": 16.827273026102052,
+      "load": 31.023,
+      "bill": {
+        "ink.fire": 400.00000000000017
+      },
+      "phase": {
+        "same": {
+          "enabled": true,
+          "score": 0.8488748788520823,
+          "deltaE": 92.04649879839344
+        },
+        "opposite": {
+          "enabled": true,
+          "score": 0,
+          "deltaY": 0
+        }
+      }
+    },
+    {
+      "node": "audit-ink-earth",
+      "design": "d151",
+      "template": "circle-roles",
+      "recipe": "earth",
+      "E": 196.33078276285977,
+      "Y": 16.827273026102052,
+      "load": 31.023,
+      "bill": {
+        "ink.earth": 400.00000000000017
+      },
+      "phase": {
+        "same": {
+          "enabled": true,
+          "score": 0.8488748788520823,
+          "deltaE": 92.04649879839344
+        },
+        "opposite": {
+          "enabled": true,
+          "score": 0,
+          "deltaY": 0
+        }
+      }
+    },
+    {
+      "node": "audit-ink-water",
+      "design": "d153",
+      "template": "circle-roles",
+      "recipe": "water",
+      "E": 196.33078276285977,
+      "Y": 16.827273026102052,
+      "load": 31.023,
+      "bill": {
+        "ink.water": 400.00000000000017
+      },
+      "phase": {
+        "same": {
+          "enabled": true,
+          "score": 0.8488748788520823,
+          "deltaE": 92.04649879839344
+        },
+        "opposite": {
+          "enabled": true,
+          "score": 0,
+          "deltaY": 0
+        }
+      }
+    },
+    {
+      "node": "audit-ink-wind",
+      "design": "d152",
+      "template": "circle-roles",
+      "recipe": "wind",
+      "E": 196.33078276285977,
+      "Y": 16.827273026102052,
+      "load": 31.023,
+      "bill": {
+        "ink.wind": 400.00000000000017
+      },
+      "phase": {
+        "same": {
+          "enabled": true,
+          "score": 0.8488748788520823,
+          "deltaE": 92.04649879839344
+        },
+        "opposite": {
+          "enabled": true,
+          "score": 0,
+          "deltaY": 0
+        }
+      }
+    }
+  ],
+  "estimates": [
+    {
+      "recipe": "steam",
+      "rawPerUnit": 0.0030213847821002476
+    },
+    {
+      "recipe": "magma",
+      "rawPerUnit": 0.0030382121084626124
+    },
+    {
+      "recipe": "thunder",
+      "rawPerUnit": 0.00303758178203379
+    },
+    {
+      "recipe": "dust",
+      "rawPerUnit": 0.003037392553902254
+    }
+  ],
+  "resetCounts": {
+    "reforge": 3,
+    "ascend": 2,
+    "unity": 1
+  },
+  "processingColourPaid": 23360,
+  "finalUpgrades": {
+    "u.capacity": 24,
+    "u.slots": 5,
+    "u.junction": 5,
+    "u.capacity2": 10,
+    "f.cap": 12,
+    "a.cap": 10,
+    "a.eff": 12,
+    "a.depth": 2,
+    "rw.harmony": 1,
+    "rw.echo": 1,
+    "rw.k": 3,
+    "rw.cap": 3,
+    "rw.petal": 1,
+    "rw.lock": 1,
+    "rw.keep": 1,
+    "rw.fine": 1,
+    "rw.seal": 2,
+    "rw.stream": 1,
+    "rw.depth": 1,
+    "rw.lines": 3,
+    "rw.lens": 1,
+    "u.law.force": 28,
+    "u.law.crown": 28,
+    "u.law.aether": 28,
+    "rw.ins.slots": 1,
+    "rw.ins.cap": 3,
+    "rw.ins.deep": 1,
+    "a.k": 10,
+    "u.crown.force": 115,
+    "u.crown.dust": 115,
+    "u.crown.yield": 115,
+    "f.fire": 144,
+    "f.k": 10,
+    "u.ink": 300,
+    "u.condense": 253,
+    "u.insight": 275,
+    "u.ampT": 267,
+    "u.aff.fire": 84,
+    "u.aff.earth": 84,
+    "u.aff.water": 84,
+    "u.aff.wind": 84,
+    "u.ink2": 225,
+    "u.steam": 86,
+    "u.magma": 86,
+    "u.dust": 86,
+    "u.thunder": 86
+  }
+}

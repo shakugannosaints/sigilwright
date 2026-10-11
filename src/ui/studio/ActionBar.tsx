@@ -3,7 +3,6 @@ import { copySelection } from './clipboard'
 import { deleteShapes, duplicateShapes } from '../../core/sigil/ops'
 import type { Params, SigilAnalysis, SigilDoc } from '../../core/sigil/types'
 import { fmtLoad, fmtMul, fmtQuality } from '../../core/math/format'
-import { designP } from '../../core/economy/game'
 import { t, useLocale } from '../../i18n'
 import { game } from '../runtime'
 import { useEditorState, useStudio } from './studioStore'
@@ -21,11 +20,15 @@ import { actionKey, availableConstructs, CONSTRUCT_VARIANTS as VARIANTS, constru
 function ConstructDelta({ name, doc, id, before, beforePending }: { name: string; doc: SigilDoc; id?: string; before: ProductionAnalysis; beforePending: boolean }) {
   useLocale()
   const enabled = useStudio(s => s.solveEnabled)
-  const trial = useStudio(s => !!s.trial)
+  const trial = useStudio(s => s.trial), originalDoc = useStudio(s => s.doc)
   const nf = useUI(s => s.settings.numberFormat), a = useDocumentAnalysis(game, doc, id, enabled)
   const economic = useEconomicPreview(game, doc, id, enabled && !!a && !trial)
   if (!a || !trial && (beforePending || economic.pending || economic.error || !economic.economy)) return <><div className="tip-title">{name}</div><div role="status">{t('analysis.updating')}</div></>
-  if (trial) return <><div className="tip-title">{name}</div><div className="mono">P {fmtQuality(designP(before), nf)} → P {fmtQuality(designP(a), nf)}</div><div className="dim mono">{t('studio.load')} {fmtLoad(a.load, a.capacity)}</div></>
+  if (trial) {
+    const next = game.trialCheck(trial, doc), previous = game.trialCheck(trial, originalDoc)
+    const score = (n: number) => next?.processing ? `${fmtQuality(n, nf)} /min` : `P ${fmtQuality(n, nf)}`
+    return <><div className="tip-title">{name}</div><div className="mono">{score(previous?.score ?? 0)} → {score(next?.score ?? 0)}</div><div className="dim mono">{t('studio.load')} {fmtLoad(next?.a.load ?? a.load, next?.a.capacity ?? a.capacity)}</div></>
+  }
   const settled = productionAnalysis(a, economic)
   const rate = designRate(settled, game), baseRate = designRate(before, game)
   return <>

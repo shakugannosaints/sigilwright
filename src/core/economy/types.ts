@@ -10,7 +10,7 @@ import type { Blueprint, BPNode, Flow, NodeSolveResult, PortDef } from '../graph
 import type { SigilAnalysis, SigilDoc, RuleState, ElementId } from '../sigil/types'
 import type { Modifier, StatDef, StatSheet } from '../stats/stats'
 import type { SpeedrunState } from './speedrun'
-import type { InkWorld } from '../ink/types'
+import type { InkWorld, InkContext, InkId } from '../ink/types'
 
 export interface DesignRevision {
   rev: number
@@ -269,7 +269,7 @@ export interface StageProjectDef {
   goals: ProgressGoal[]
 }
 
-/** A drawing trial: constraints on a design, scored by the design's quality P. Only the best score counts. */
+/** Fixed drawing constraints. Only the best score counts; processing trials use a virtual production benchmark. */
 export interface TrialDef {
   id: string
   nameKey: string
@@ -278,6 +278,8 @@ export interface TrialDef {
   order: number
   /** Minimum ward tier. */
   tier: number
+  requires?: string[]
+  requiresFlag?: string
   /** Fixed capacity during the trial. */
   capacity?: number
   /** Allowed primitives (all unlocked ones when omitted). */
@@ -285,10 +287,18 @@ export interface TrialDef {
   maxShapes?: number
   /** Exact number of primitive cores (derived cores are free). */
   cores?: number
-  kind: 'generator' | 'amplifier'
+  kind: 'generator' | 'amplifier' | 'processing'
+  processing?: {
+    recipes: InkId[]
+    pigmentBudget: number
+    /** Capacity before E, and supply of each ingredient, in ink/minute. */
+    capacityPerMinute: number
+    materialPerMinute: number
+    ink: InkContext
+  }
   /** Reference score for the reward curve. */
   ref: number
-  reward: { stat: string; coef: number }
+  reward: { stat: string; coef: number; cap?: number }
 }
 
 export interface WardRequirement {

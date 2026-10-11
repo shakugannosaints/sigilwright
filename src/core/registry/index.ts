@@ -91,6 +91,9 @@ export function validateRegistry(): string[] {
   for (const u of R.upgrades.all()) need(R.resources, u.currency, `upgrade ${u.id}`)
   for (const s of R.stars.all()) for (const q of s.requires) need(R.stars, q, `star ${s.id}`)
   for (const f of R.familiars.all()) if (f.upgrade) need(R.upgrades, f.upgrade, `familiar ${f.id}`)
-  for (const t of R.trials.all()) for (const p of t.prims ?? []) need(R.primitives, p, `trial ${t.id}`)
+  for (const t of R.trials.all()) {
+    for (const p of t.prims ?? []) need(R.primitives, p, `trial ${t.id}`)
+    for (const id of t.requires ?? []) need(R.research, id, `trial ${t.id}`)
+  }
   return errs
 }

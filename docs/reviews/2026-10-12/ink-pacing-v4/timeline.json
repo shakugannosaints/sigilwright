@@ -1,0 +1,300 @@
+{
+  "scope": "Recovered ordinary-economy checkpoint with starter ink; all actual research, queues, painting and ordinary reinvestments paid. Excludes full reset recovery, human editing and optional trial rewards. Finite policies, not global optima.",
+  "oldReference": {
+    "seconds": 17280,
+    "hours": 4.8
+  },
+  "breakdown": [
+    {
+      "id": "simple",
+      "name": "少优化构筑",
+      "seconds": 55020,
+      "hours": 15.283333333333333,
+      "stages": [
+        {
+          "name": "起步、染色与混合器",
+          "study": "mixer",
+          "start": 0,
+          "end": 3120,
+          "seconds": 3120,
+          "minutes": 52,
+          "share": 0.05670665212649945
+        },
+        {
+          "name": "环列、编织与复合炼域",
+          "study": "hierarchy",
+          "start": 3120,
+          "end": 10140,
+          "seconds": 7020,
+          "minutes": 117,
+          "share": 0.12758996728462377
+        },
+        {
+          "name": "同相与边界色相对应",
+          "study": "correspondence",
+          "start": 10140,
+          "end": 13260,
+          "seconds": 3120,
+          "minutes": 52,
+          "share": 0.05670665212649945
+        },
+        {
+          "name": "反相配色及配套构筑",
+          "study": "opposite",
+          "start": 13260,
+          "end": 16200,
+          "seconds": 2940,
+          "minutes": 49,
+          "share": 0.05343511450381679
+        },
+        {
+          "name": "投资与定向列阵",
+          "study": "arrays",
+          "start": 16200,
+          "end": 21000,
+          "seconds": 4800,
+          "minutes": 80,
+          "share": 0.08724100327153762
+        },
+        {
+          "name": "孔域对应、投资与多心复合",
+          "study": "multicentre",
+          "start": 21000,
+          "end": 28320,
+          "seconds": 7320,
+          "minutes": 122,
+          "share": 0.13304252998909488
+        },
+        {
+          "name": "后续重复研究",
+          "study": "complete",
+          "start": 28320,
+          "end": 55020,
+          "seconds": 26700,
+          "minutes": 445,
+          "share": 0.48527808069792805
+        }
+      ],
+      "studyPayments": 78,
+      "processingPaint": 0,
+      "resetCounts": {
+        "reforge": 3,
+        "ascend": 2,
+        "unity": 1
+      },
+      "methods": [
+        {
+          "id": "r.ink.correspondence",
+          "minutes": 221
+        },
+        {
+          "id": "r.ink.opposite",
+          "minutes": 270
+        },
+        {
+          "id": "r.ink.arrays",
+          "minutes": 350
+        },
+        {
+          "id": "r.ink.multicentre",
+          "minutes": 472
+        }
+      ],
+      "trialsIncluded": false
+    },
+    {
+      "id": "balanced",
+      "name": "积极优化构筑",
+      "seconds": 18300,
+      "hours": 5.083333333333333,
+      "stages": [
+        {
+          "name": "起步、染色与混合器",
+          "study": "mixer",
+          "start": 0,
+          "end": 2760,
+          "seconds": 2760,
+          "minutes": 46,
+          "share": 0.15081967213114755
+        },
+        {
+          "name": "环列、编织与复合炼域",
+          "study": "hierarchy",
+          "start": 2760,
+          "end": 7500,
+          "seconds": 4740,
+          "minutes": 79,
+          "share": 0.25901639344262295
+        },
+        {
+          "name": "同相与边界色相对应",
+          "study": "correspondence",
+          "start": 7500,
+          "end": 8160,
+          "seconds": 660,
+          "minutes": 11,
+          "share": 0.036065573770491806
+        },
+        {
+          "name": "反相配色及配套构筑",
+          "study": "opposite",
+          "start": 8160,
+          "end": 8700,
+          "seconds": 540,
+          "minutes": 9,
+          "share": 0.029508196721311476
+        },
+        {
+          "name": "投资与定向列阵",
+          "study": "arrays",
+          "start": 8700,
+          "end": 9900,
+          "seconds": 1200,
+          "minutes": 20,
+          "share": 0.06557377049180328
+        },
+        {
+          "name": "孔域对应、投资与多心复合",
+          "study": "multicentre",
+          "start": 9900,
+          "end": 11520,
+          "seconds": 1620,
+          "minutes": 27,
+          "share": 0.08852459016393442
+        },
+        {
+          "name": "后续重复研究",
+          "study": "complete",
+          "start": 11520,
+          "end": 18300,
+          "seconds": 6780,
+          "minutes": 113,
+          "share": 0.3704918032786885
+        }
+      ],
+      "studyPayments": 78,
+      "processingPaint": 23360,
+      "resetCounts": {
+        "reforge": 3,
+        "ascend": 2,
+        "unity": 1
+      },
+      "methods": [
+        {
+          "id": "r.ink.correspondence",
+          "minutes": 136
+        },
+        {
+          "id": "r.ink.opposite",
+          "minutes": 145
+        },
+        {
+          "id": "r.ink.arrays",
+          "minutes": 165
+        },
+        {
+          "id": "r.ink.multicentre",
+          "minutes": 192
+        }
+      ],
+      "trialsIncluded": false
+    },
+    {
+      "id": "strong",
+      "name": "强构筑候选",
+      "seconds": 16560,
+      "hours": 4.6,
+      "stages": [
+        {
+          "name": "起步、染色与混合器",
+          "study": "mixer",
+          "start": 0,
+          "end": 2100,
+          "seconds": 2100,
+          "minutes": 35,
+          "share": 0.12681159420289856
+        },
+        {
+          "name": "环列、编织与复合炼域",
+          "study": "hierarchy",
+          "start": 2100,
+          "end": 5520,
+          "seconds": 3420,
+          "minutes": 57,
+          "share": 0.20652173913043478
+        },
+        {
+          "name": "同相与边界色相对应",
+          "study": "correspondence",
+          "start": 5520,
+          "end": 6540,
+          "seconds": 1020,
+          "minutes": 17,
+          "share": 0.06159420289855073
+        },
+        {
+          "name": "反相配色及配套构筑",
+          "study": "opposite",
+          "start": 6540,
+          "end": 8700,
+          "seconds": 2160,
+          "minutes": 36,
+          "share": 0.13043478260869565
+        },
+        {
+          "name": "投资与定向列阵",
+          "study": "arrays",
+          "start": 8700,
+          "end": 11940,
+          "seconds": 3240,
+          "minutes": 54,
+          "share": 0.1956521739130435
+        },
+        {
+          "name": "孔域对应、投资与多心复合",
+          "study": "multicentre",
+          "start": 11940,
+          "end": 14340,
+          "seconds": 2400,
+          "minutes": 40,
+          "share": 0.14492753623188406
+        },
+        {
+          "name": "后续重复研究",
+          "study": "complete",
+          "start": 14340,
+          "end": 16560,
+          "seconds": 2220,
+          "minutes": 37,
+          "share": 0.13405797101449277
+        }
+      ],
+      "studyPayments": 78,
+      "processingPaint": 8959.999999999996,
+      "resetCounts": {
+        "reforge": 3,
+        "ascend": 2,
+        "unity": 1
+      },
+      "methods": [
+        {
+          "id": "r.ink.correspondence",
+          "minutes": 109
+        },
+        {
+          "id": "r.ink.opposite",
+          "minutes": 145
+        },
+        {
+          "id": "r.ink.arrays",
+          "minutes": 199
+        },
+        {
+          "id": "r.ink.multicentre",
+          "minutes": 239
+        }
+      ],
+      "trialsIncluded": false
+    }
+  ]
+}

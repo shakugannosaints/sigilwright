@@ -36,6 +36,7 @@ import { enterN0, validN0, inInkWorld, inkContext, inkUnlocked } from '../ink/pr
 import { planInkProduction, finishInkOrders, inkProductionWake, type InkProduction } from '../ink/production'
 import { INK_IDS } from '../ink/types'
 import { cleanInkDoc, inkBill, validInkBands } from '../ink/pigment'
+import { checkProcessingTrial, processingTrialContext, type ProcessingTrialResult } from '../ink/trials'
 
 export interface GameEvents extends Record<string, unknown> {
   'album:enshrine': { id: string }
@@ -236,6 +237,7 @@ export class Game {
     for (const id of s.stars) mods.push(...(R.stars.get(id)?.mods ?? []))
     for (const id of Object.keys(s.named)) mods.push(...(R.named.get(id)?.bonus ?? []))
     for (const t of R.trials.all()) {
+      if (t.requiresFlag && !s.flags[t.requiresFlag]) continue
       const v = this.trialReward(t.id)
       if (v > 1) mods.push({ stat: t.reward.stat, op: 'mul', value: v, source: t.id })
     }
@@ -1895,11 +1897,13 @@ export class Game {
   // ── Trials ──────────────────────────────────────────────────
   trialOpen(id: string): boolean {
     const t = R.trials.get(id)
-    return !!t && this.state.ward >= t.tier
+    return !!t && this.state.ward >= t.tier && (!t.requiresFlag || !!this.state.flags[t.requiresFlag])
+      && (t.requires ?? []).every(id => this.hasResearch(id))
   }
 
   /** Analysis context under a trial's constraints. */
   trialCtx(t: TrialDef): AnalyzeContext {
+    if (t.processing) return processingTrialContext(t)
     // Fixed geometric benchmark, including recursive exports. Economy rewards never feed records.
     const base: AnalyzeContext = { capacity: t.capacity ?? 30, precision: 0.03,
       symCap: 24, junctionCap: 40, wardTier: 6,
@@ -1921,10 +1925,13 @@ export class Game {
   }
 
   /** Checks a design against a trial and scores it. */
-  trialCheck(id: string, doc: SigilDoc, options?: { scoreOnly?: boolean }): { a: SigilAnalysis; score: number; issues: { key: string; params?: Record<string, number> }[] } | undefined {
+  trialCheck(id: string, doc: SigilDoc, options?: { scoreOnly?: boolean }): { a: SigilAnalysis; score: number; issues: { key: string; params?: Record<string, number> }[]; processing?: ProcessingTrialResult } | undefined {
     const t = R.trials.get(id)
     if (!t) return undefined
-    const a = analyze(doc, this.trialCtx(t), options?.scoreOnly ? { namedFilter: () => false } : undefined)
+    const processing = t.processing ? checkProcessingTrial(doc, t) : undefined
+    const previewDoc = processing?.issues.some(i => i.key === 'trial.issue.ink')
+      ? { ...doc, shapes: doc.shapes.map(s => s.ink && !validInkBands(s.ink) ? { ...s, ink: undefined } : s) } : doc
+    const a = analyze(previewDoc, this.trialCtx(t), options?.scoreOnly ? { namedFilter: () => false } : undefined)
     const issues: { key: string; params?: Record<string, number> }[] = []
     if (!this.documentAvailable(doc)) issues.push({ key: 'trial.issue.locked' })
     const shapes = doc.shapes.filter(s => !s.guide)
@@ -1932,9 +1939,10 @@ export class Game {
     if (t.maxShapes !== undefined && shapes.length > t.maxShapes) issues.push({ key: 'trial.issue.shapes', params: { n: t.maxShapes } })
     const primCores = a.cores.filter(c => c.core.kind !== 'derived').length
     if (t.cores !== undefined && primCores !== t.cores) issues.push({ key: 'trial.issue.cores', params: { n: t.cores } })
-    if (a.kind !== t.kind) issues.push({ key: t.kind === 'generator' ? 'trial.issue.generator' : 'trial.issue.amplifier' })
-    const score = issues.length ? 0 : designP(a)
-    return { a, score, issues }
+    if (a.kind !== t.kind) issues.push({ key: `trial.issue.${t.kind}` })
+    if (processing) for (const issue of processing.issues) if (!issues.some(i => i.key === issue.key)) issues.push(issue)
+    const score = issues.length ? 0 : processing?.score ?? designP(a)
+    return { a, score, issues, ...(processing ? { processing } : {}) }
   }
 
   /** Records a trial result; returns true when it beats the previous record. */
@@ -1987,7 +1995,7 @@ export class Game {
   trialReward(id: string, score = this.state.trials[id] ?? 0): number {
     const t = R.trials.get(id)
     if (!t || !(score > 0)) return 1
-    return Math.min(3, 1 + t.reward.coef * Math.log2(1 + score / t.ref))
+    return Math.min(t.reward.cap ?? 3, 1 + t.reward.coef * Math.log2(1 + score / t.ref))
   }
 
   // ── Designs ─────────────────────────────────────────────────

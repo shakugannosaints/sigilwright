@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { R } from '../../core/registry'
 import { analyzeProcessing } from '../../core/ink/processing'
 import { INK_IDS, type InkId } from '../../core/ink/types'
 import { inkUnlocked } from '../../core/ink/progression'
@@ -21,12 +22,14 @@ export function ProcessingControls() {
 }
 export function ProcessingPanel() {
   useLocale(); useGameChange()
-  const doc = useStudio(s => s.doc), recipe = useStudio(s => s.processingRecipe) ?? 'fire'
-  const savedId = useStudio(s => s.designId), nf = useUI(s => s.settings.numberFormat), ctx = game.ctx()
+  const doc = useStudio(s => s.doc), selectedRecipe = useStudio(s => s.processingRecipe), trialId = useStudio(s => s.trial)
+  const trial = trialId ? R.trials.get(trialId) : undefined
+  const inks = trial?.processing?.recipes ?? INK_IDS.filter(id => inkUnlocked(game, id))
+  const recipe = selectedRecipe && inks.includes(selectedRecipe) ? selectedRecipe : inks[0] ?? 'fire'
+  const savedId = useStudio(s => s.designId), nf = useUI(s => s.settings.numberFormat), ctx = trial?.processing ? game.trialCtx(trial) : game.ctx()
   const a = useMemo(() => analyzeProcessing(doc, recipe, ctx), [doc, recipe, ctx])
-  const saved = savedId ? game.state.designs[savedId]?.doc : undefined
+  const saved = !trial?.processing && savedId ? game.state.designs[savedId]?.doc : undefined
   const before = useMemo(() => saved ? analyzeProcessing(saved, recipe, ctx) : undefined, [saved, recipe, ctx])
-  const inks = INK_IDS.filter(id => inkUnlocked(game, id))
   const focus = (edges: number[]) => useStudio.getState().set({ focusShapes: [...new Set(edges.flatMap(i => a.geometry.edges[i].shapeIds))] })
   return <MobileSheet id="studio" peek={<span className="m-peek"><span className="m-peek-title">{t('processing.analysis')}</span><span className="mono gold">{fmtMul(a.factor, nf)}</span></span>}>
     <aside className="studio-analysis panel processing-panel" data-testid="processing-analysis">

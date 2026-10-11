@@ -1,0 +1,129 @@
+{
+  "url": "http://127.0.0.1:3022/tests/fixtures/ink-pacing.html",
+  "checks": [
+    {
+      "case": "fixed trial record through actual App and Worker",
+      "trial": "t.ink.yield",
+      "score": 15.42311717580435,
+      "issues": [],
+      "rows": [
+        {
+          "recipe": "steam",
+          "E": 74.36423352668558,
+          "Y": 15.42311717580435,
+          "capacity": 371.8211676334279,
+          "rate": 15.42311717580435
+        }
+      ],
+      "wallet": {
+        "ink.raw": "0",
+        "ink.fire": "0",
+        "ink.earth": "0",
+        "ink.water": "0",
+        "ink.wind": "0",
+        "ink.steam": "0",
+        "ink.magma": "0",
+        "ink.thunder": "0",
+        "ink.dust": "0"
+      }
+    },
+    {
+      "case": "fixed trial record through actual App and Worker",
+      "trial": "t.ink.speed",
+      "score": 105.55243420238774,
+      "issues": [],
+      "rows": [
+        {
+          "recipe": "steam",
+          "E": 105.55243420238774,
+          "Y": 18.889722794126914,
+          "capacity": 105.55243420238774,
+          "rate": 105.55243420238774
+        }
+      ],
+      "wallet": {
+        "ink.raw": "0",
+        "ink.fire": "0",
+        "ink.earth": "0",
+        "ink.water": "0",
+        "ink.wind": "0",
+        "ink.steam": "0",
+        "ink.magma": "0",
+        "ink.thunder": "0",
+        "ink.dust": "0"
+      }
+    },
+    {
+      "case": "fixed trial record through actual App and Worker",
+      "trial": "t.ink.compound",
+      "score": 15.388056887493292,
+      "issues": [],
+      "rows": [
+        {
+          "recipe": "steam",
+          "E": 138.28312913466414,
+          "Y": 19.33286242151288,
+          "capacity": 27.656625826932828,
+          "rate": 15.388056887493292
+        },
+        {
+          "recipe": "magma",
+          "E": 90.07040415601864,
+          "Y": 17.029230564472346,
+          "capacity": 18.014080831203728,
+          "rate": 15.388056887493292
+        },
+        {
+          "recipe": "thunder",
+          "E": 76.94028443746646,
+          "Y": 16.62343512321976,
+          "capacity": 15.388056887493292,
+          "rate": 15.388056887493292
+        },
+        {
+          "recipe": "dust",
+          "E": 90.2277931849454,
+          "Y": 17.476908294799575,
+          "capacity": 18.04555863698908,
+          "rate": 15.388056887493292
+        }
+      ],
+      "wallet": {
+        "ink.raw": "0",
+        "ink.fire": "0",
+        "ink.earth": "0",
+        "ink.water": "0",
+        "ink.wind": "0",
+        "ink.steam": "0",
+        "ink.magma": "0",
+        "ink.thunder": "0",
+        "ink.dust": "0"
+      }
+    },
+    {
+      "case": "virtual palette shows budget instead of inventory bill"
+    },
+    {
+      "case": "over-budget pigment blocks submission and undo restores score"
+    },
+    {
+      "case": "background Worker preserves pigment scores, matching the native main-thread result"
+    },
+    {
+      "case": "new trials listed in Codex with processing rate records"
+    },
+    {
+      "case": "mobile trial rows remain separate and leave room to draw",
+      "scoreBottom": 403,
+      "rowsTop": 407,
+      "canvasHeight": 405,
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "workers": [
+    "http://127.0.0.1:3022/src/ui/sigil/nested.worker.ts?worker_file&type=module",
+    "http://127.0.0.1:3022/src/ui/compute.worker.ts?worker_file&type=module"
+  ],
+  "scope": "Headless Edge desktop and mobile viewport; actual App/Worker and native records. Does not cover touch hardware or full player pacing."
+}

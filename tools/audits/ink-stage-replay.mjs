@@ -20,8 +20,9 @@ const simple = process.argv.includes('--simple')
 const extremeIndex=process.argv.indexOf('--extreme')
 const extreme=extremeIndex>=0
 const reinvest=process.argv.includes('--reinvest')
+const pacing=process.argv.includes('--pacing')
 const extremeInput=extreme?JSON.parse(readFileSync(process.argv[extremeIndex+1],'utf8')):undefined
-const executedSources=['src/content/economy/ink.ts','src/core/ink/production.ts','src/core/ink/pigment.ts','src/core/ink/processing.ts','src/core/ink/processing-spatial.ts','src/core/ink/progression.ts','src/core/economy/game.ts','src/content/testing/productionPresets.ts','tools/audits/ink-stage-replay.mjs','tools/audits/ink-extreme-policy.mjs','tools/audits/ink-extreme-family.mjs','tests/fixtures/processingSpatial.json']
+const executedSources=['src/content/economy/ink.ts','src/core/ink/production.ts','src/core/ink/pigment.ts','src/core/ink/processing.ts','src/core/ink/processing-spatial.ts','src/core/ink/progression.ts','src/core/ink/trials.ts','src/core/economy/types.ts','src/core/economy/game.ts','src/content/testing/productionPresets.ts','tools/audits/ink-stage-replay.mjs','tools/audits/ink-extreme-policy.mjs','tools/audits/ink-extreme-family.mjs','tests/fixtures/processingSpatial.json']
 const executedHashes=Object.fromEntries(executedSources.map(path=>[path,createHash('sha256').update(readFileSync(path)).digest('hex')]))
 const draws = JSON.parse(readFileSync('tests/fixtures/processingSpatial.json', 'utf8'))
 const methods = JSON.parse(readFileSync('docs/reviews/2026-10-11/processing-methods/results.json', 'utf8')).rows
@@ -86,7 +87,15 @@ try {
   g.bus.on('research:done', ({ id, level }) => {
     if (id.startsWith('r.ink.')) console.log(JSON.stringify({ seconds, id, level }))
   })
-  const targets = extreme ? [['processing',1],['extraction',4],['contour',1],['domains',1],['rooms',1],['efficiency',2],['power',4],['production',4],['mixer',1],['coordination',1],['closed',1],
+  const targets = pacing ? [['processing',1],['extraction',4],['contour',1],['domains',1],['rooms',1],
+    ['efficiency',2],['power',4],['production',4],['mixer',1],['coordination',1],['closed',1],
+    ['extraction',8],['efficiency',4],['envelope',1],['junctions',1],['weaving',1],
+    ['hierarchy',1],['similar',1],['correspondence',1],['opposite',1],
+    ['production',6],['power',8],['efficiency',6],['arrays',1],['holeCorrespondence',1],
+    ['production',8],['power',10],['extraction',12],['efficiency',8],['multicentre',1],
+    ['production',9],['power',12],['efficiency',10],['extraction',14],
+    ['production',10],['power',14],['efficiency',12],['extraction',16],['production',12],['power',16]]
+    : extreme ? [['processing',1],['extraction',4],['contour',1],['domains',1],['rooms',1],['efficiency',2],['power',4],['production',4],['mixer',1],['coordination',1],['closed',1],
     ['extraction',8],['efficiency',4],['power',8],['production',6],['envelope',1],['junctions',1],['weaving',1],['similar',1],
     ['extraction',12],['power',12],['production',9],['hierarchy',1],['correspondence',1],['opposite',1],['arrays',1],['holeCorrespondence',1],['multicentre',1],
     ['efficiency',12],['extraction',16],['production',12],['power',16]] : [['processing', 1], ['extraction', 2], ['contour', 1], ['domains', 1], ['rooms', 1], ['efficiency', 2], ['power', 2], ['production', 2],
@@ -102,7 +111,7 @@ try {
   function paintFamilies(){
     // Reinvest in the retained generator family while intermediate research
     // is still being funded, rather than wait for a late colour unlock.
-    if(familyPainted||g.researchLevel('r.ink.power')<(extreme?4:8))return
+    if(familyPainted||g.researchLevel('r.ink.power')<(extreme||pacing?4:8))return
     const edits=[],bill={}
     for(const [index,ids]of families.entries())for(const id of ids){
       const before=g.state.designs[id].doc,color=[...basics,'dust'][index]
@@ -469,8 +478,8 @@ try {
       : 'One whosyourdaddy before the actual N0 reset. No grants after N0. Existing drawings retained; legal graph rebuilt as tools/slots unlock. Greedy actual ordinary purchases, fixed-order ink research, finite ink queues, three paid leaf edits, manual resets and real time advancement.',
     seconds, complete: inkTarget >= targets.length && painted === 3 && familyPainted && (!paintAmplifier || amplifierPainted), paidInkEquivalent,
     priceVersion:baselinePrices?baselineRevision:'working tree',
-    cohort: extreme?'native refined geometry, material-saving phase and balanced real feeds':simple?'unpainted six-petal processing':'staged matched-color construction candidates', constructions,
-    strategy:{extreme,reinvest,extremeInput:extreme?process.argv[extremeIndex+1]:undefined,inputHash:extreme?createHash('sha256').update(JSON.stringify(extremeInput)).digest('hex'):undefined,targets},
+    cohort: extreme?'native refined geometry, phase alternatives and balanced real feeds':simple?'unpainted six-petal processing':'staged matched-color construction candidates', constructions,
+    strategy:{extreme,reinvest,pacing,trialRewards:false,extremeInput:extreme?process.argv[extremeIndex+1]:undefined,inputHash:extreme?createHash('sha256').update(JSON.stringify(extremeInput)).digest('hex'):undefined,targets},
     familyPaints,receipts, checkpoints, paints, amplifierPaints, resets, credits: amounts(credits),
     missingOrdinary: ordinary.filter(r => !g.researchMaxed(r.id)).map(r => r.id),
     wardRequirements: g.wardRequirements(),

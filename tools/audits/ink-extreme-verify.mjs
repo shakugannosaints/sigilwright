@@ -21,10 +21,12 @@ try {
   const { FUSIONS, emptyDoc } = await server.ssrLoadModule('/src/core/sigil/types.ts')
   assert.equal(report.complete, true)
   assert.equal(sha(unpack('SW1.', code)), report.finalSaveHash)
-  const siblingInput = resolve(dirname(input), basename(report.strategy.extremeInput))
-  const candidatePath = existsSync(siblingInput) ? siblingInput : resolve(report.strategy.extremeInput)
-  const candidateInput = JSON.parse(readFileSync(candidatePath, 'utf8'))
-  assert.equal(sha(JSON.stringify(candidateInput)), report.strategy.inputHash)
+  if (report.strategy.extremeInput) {
+    const siblingInput = resolve(dirname(input), basename(report.strategy.extremeInput))
+    const candidatePath = existsSync(siblingInput) ? siblingInput : resolve(report.strategy.extremeInput)
+    const candidateInput = JSON.parse(readFileSync(candidatePath, 'utf8'))
+    assert.equal(sha(JSON.stringify(candidateInput)), report.strategy.inputHash)
+  }
   for (const [path, expected] of Object.entries(report.sourceHashes))
     assert.equal(sha(readFileSync(path)), expected, `Changed executed source: ${path}`)
 
@@ -51,7 +53,11 @@ try {
   }
   const raw = bill['ink.raw'], basic = ['fire','earth','water','wind'].reduce((n, id) => n + (bill['ink.'+id] ?? 0), 0)
   const secondary = ['steam','magma','thunder','dust'].reduce((n, id) => n + (bill['ink.'+id] ?? 0), 0)
-  assert.deepEqual({raw,basic,secondary}, {raw:1909,basic:6249,secondary:177600})
+  const quoted = {}
+  for (const r of inkStudies) for (let level=0;level<(r.levels??1);level++)
+    for (const [id,n] of Object.entries(g.researchCostAt(r.id,level)))
+      if (id.startsWith('ink.')) quoted[id]=(quoted[id]??0)+n.toNumber()
+  assert.deepEqual(bill, quoted)
 
   const processing = g.state.blueprint.nodes.filter(n => ['ink-dyer','ink-mixer'].includes(n.type)).map(n => {
     assert.ok(n.design && g.designReady(n.design), `Assigned apparatus ${n.id}`)

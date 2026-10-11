@@ -951,6 +951,11 @@ export const WIKI_ENTRIES: WikiEntry[] = [
         { "kind": "text", "key": "wiki.ink-processing.progression.0" },
         { "kind": "text", "key": "wiki.ink-processing.progression.1" }
       ] },
+      { "id": "trials", "title": "wiki.ink-processing.trials.title", "blocks": [
+        { "kind": "text", "key": "wiki.ink-processing.trials.0" },
+        { "kind": "formula", "key": "wiki.ink-processing.trials.1" },
+        { "kind": "text", "key": "wiki.ink-processing.trials.2" }
+      ] },
       { "id": "structure", "title": "processing.structure", "blocks": [
         { "kind": "text", "key": "processing.geometry.help" },
         { "kind": "table", "headers": ["processing.structure", "wiki.ui.context"], "rows": [

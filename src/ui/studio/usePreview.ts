@@ -10,6 +10,7 @@ import { canCachePackedPreview, previewHintsKey, previewKey, previewsFor, rememb
 import { reportBackgroundPerformance } from '../../core/performance'
 import { draftPreviewSignal } from './draftPreviewSignal'
 import { geometryDoc, sameDoc } from '../../core/sigil/ops'
+import { R } from '../../core/registry'
 
 interface Desired { owner: typeof game; doc: SigilDoc; ctx: AnalyzeContext; contextKey: string; namedProgress: string; version: string; selfId?: string; trial?: string; epoch: number }
 interface Settled { desired: Desired; analysis: SigilAnalysis; trial?: ReturnType<typeof game.trialCheck>; hints: ResonanceHint[] }
@@ -20,14 +21,17 @@ export function substantial(doc: SigilDoc): boolean {
 
 /** One background job plus the latest desired document; mouse moves never build a job queue. */
 export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string, enabled = true) {
+  const processingTrial = !!(trial && R.trials.get(trial)?.processing)
   const previousDoc = useRef<SigilDoc>(undefined)
   const doc = useMemo(() => {
     if (!enabled) return emptyDoc()
-    const next = geometryDoc(sourceDoc)
+    // Ordinary quality previews discard pigment. Processing trial scores and
+    // budget checks must instead see the retained bands on every edit.
+    const next = processingTrial ? sourceDoc : geometryDoc(sourceDoc)
     if (previousDoc.current && sameDoc(previousDoc.current, next)) return previousDoc.current
     previousDoc.current = next
     return next
-  }, [sourceDoc.shapes, sourceDoc.nextSeq, enabled])
+  }, [sourceDoc.shapes, sourceDoc.nextSeq, enabled, processingTrial])
   const contextKey = game.geometryContextKey(), version = game.designsKey()
   const namedProgress = game.namedProgressKey()
   // Ordinary income upgrades recreate ctx callbacks but do not change geometric semantics.

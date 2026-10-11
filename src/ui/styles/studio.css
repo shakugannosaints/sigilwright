@@ -246,6 +246,8 @@ html:not(.is-mobile) .studio-stage:has([data-panel='studio.left'][data-collapsed
 .trial-bar .tr-rules { grid-column: 2; margin: 0; }
 .trial-bar .tr-score { grid-column: 3; }
 .trial-bar .tr-issues { grid-column: 1 / -1; }
+.trial-bar.processing-trial .tr-production { grid-column: 1 / -1; grid-row: 3; margin-top: 6px; }
+.trial-bar.processing-trial .tr-issues { grid-row: 4; }
 @media (max-width: 1500px) { .trial-bar { grid-template-columns: minmax(0, 1fr) auto; } .trial-bar .tr-rules { grid-column: 1 / -1; grid-row: 2; margin-top: 6px; } .trial-bar .tr-score { grid-column: 2; grid-row: 1; } }
 .tr-head { display: flex; align-items: center; gap: 8px; color: var(--gold); }
 .tr-name { font-size: .9375rem; letter-spacing: 0.16em; color: var(--text-0); }
