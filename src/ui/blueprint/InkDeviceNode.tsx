@@ -11,6 +11,7 @@ import { fmt, fmtMul } from '../../core/math/format'
 import { useStudio } from '../studio/studioStore'
 import { ResGlyph } from '../shell/TopBar'
 import { Help } from '../kit/Tip'
+import { explanationSummary } from '../codex/wikiReference'
 import '../studio/ink.css'
 import { useLibrarySummaries } from './useLibrarySummaries'
 
@@ -47,22 +48,22 @@ export function InkDeviceNode({ data, selected }: NodeProps) {
       <label className="ink-device-recipe">{t('ink.recipe')}<span className="ink-choice"><span className="ink-color-mark" aria-hidden="true"><ResGlyph id={inkResource(color)} size={16} /></span><select className="field" aria-label={t('ink.recipe')} value={color} onChange={e => { game.setNodeCfg(node.id, { color: INK_IDS.indexOf(e.target.value as InkId) }); saveNow() }}>{available.map(id => <option key={id} value={id}>{t(`res.ink.${id}`)}</option>)}</select></span></label>
       {available.length === 0 && <button className="btn sm" onClick={() => useUI.getState().focusCodex('r.ink.fire')}>{t('ink.unlockColor')}</button>}
       {game.hasResearch('r.ink.processing') && <div className="ink-processing-choice">
-        <label className="ink-device-recipe">{t('processing.design')}<select className="field" aria-label={t('processing.design')} value={node.design ?? ''}
+        <label className="ink-device-recipe"><span className="ink-help-label">{t('processing.design')}<Help title={t('processing.design')} article="ink-processing">{t('processing.preview.help')}</Help></span><select className="field" aria-label={t('processing.design')} value={node.design ?? ''}
           onChange={e => { if (game.setInkProcessingDesign(node.id, e.target.value || undefined)) saveNow() }}>
           <option value="">{t('processing.builtin')}</option>
           {game.state.designOrder.filter(id=>summaries.cache.current(game,id)?.kind==='processing'||id===node.design).map(id => <option key={id} value={id} disabled={!game.designReady(id)||summaries.cache.current(game,id)?.kind!=='processing'}>{game.state.designs[id].name}</option>)}
         </select></label>
         {node.design && game.state.designs[node.design] && <>
           <SigilThumb doc={game.state.designs[node.design].doc} size={78} glow />
-          <div className="ink-device-stat"><span>{t('processing.factor')}</span><span className="mono" data-device-processing-factor>{fmtMul(status?.processingFactor ?? 0, nf)}</span></div>
-          <div className="ink-device-stat"><span>{t('processing.yield')}</span><span className="mono" data-device-processing-yield>{fmtMul(status?.processingYield ?? 1, nf)}</span></div>
+          <div className="ink-device-stat"><span>{t('processing.factor')}<Help title={t('processing.factor')} article="ink-processing">{t('processing.factor.help')}</Help></span><span className="mono" data-device-processing-factor>{fmtMul(status?.processingFactor ?? 0, nf)}</span></div>
+          <div className="ink-device-stat"><span>{t('processing.yield')}<Help title={t('processing.yield')} article="ink-processing">{t('processing.yield.help')}</Help></span><span className="mono" data-device-processing-yield>{fmtMul(status?.processingYield ?? 1, nf)}</span></div>
           <button className="btn sm ghost" onClick={() => { useUI.getState().openStudio(node.design); useStudio.getState().set({ processingRecipe: color }) }}>{t('processing.edit')}</button>
         </>}
       </div>}
       <div className="ink-device-stat"><span><ResGlyph id={color} size={13} /> {t('ink.feed')}</span><span className="mono">{fmt(status?.feed ?? 0, nf, true)}/s</span></div>
       <div className="ink-device-stat"><span>{t('ink.output')}</span><span className="mono">{fmt(status?.rate.mul(60) ?? 0, nf, true)}/min</span></div>
       <div className="mono dim">{t('ink.processing', { n: fmt(status?.capacity.mul(60) ?? 0, nf, true) })}</div>
-      <div className={`ink-device-limit ${limiter && limiter !== 'idle' ? 'warn' : 'dim'}`} role="status">{limitText}</div>
+      <div className={`ink-device-limit ink-help-label ${limiter && limiter !== 'idle' ? 'warn' : 'dim'}`} role="status"><span>{limiter === 'processing' ? explanationSummary(limitText) : limitText}</span>{limiter === 'processing' && <Help title={t('processing.design')} article="ink-processing">{limitText}</Help>}</div>
       <label>{t('ink.batch')}<input className="field mono" aria-label={t('ink.batch')} value={amount} inputMode="decimal" onChange={e => setAmount(e.target.value)} /></label>
       <div className="mono">{t('ink.stock', { n: fmt(game.state.res[inkResource(color)], nf) })}</div>
       {Object.entries(cost).map(([res, value]) => <div key={res} className={`ink-cost mono ${game.state.res[res]?.gte(value) ? '' : 'warn'}`}><ResGlyph id={res} size={13} />{fmt(value, nf)}</div>)}

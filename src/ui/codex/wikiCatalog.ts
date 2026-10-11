@@ -918,7 +918,8 @@ export const WIKI_ENTRIES: WikiEntry[] = [
     "title": "wiki.ink-processing.title",
     "intro": "wiki.ink-processing.intro",
     "sections": [
-      {"id":"methods","title":"wiki.ink-processing.methods.title","blocks":[
+      {"id":"methods","title":"processing.methods","blocks":[
+        {"kind":"text","key":"processing.methods.help"},
         {"kind":"text","key":"wiki.processing.method.incircle"},
         {"kind":"text","key":"wiki.processing.method.circum"},
         {"kind":"text","key":"wiki.processing.method.partition"},
@@ -936,6 +937,17 @@ export const WIKI_ENTRIES: WikiEntry[] = [
         { "kind": "text", "key": "wiki.ink-processing.progression.0" },
         { "kind": "text", "key": "wiki.ink-processing.progression.1" }
       ] },
+      { "id": "structure", "title": "processing.structure", "blocks": [
+        { "kind": "text", "key": "processing.geometry.help" },
+        { "kind": "table", "headers": ["processing.structure", "wiki.ui.context"], "rows": [
+          ["processing.law.interweave", "processing.law.interweave.desc"],
+          ["processing.law.harmony", "processing.law.harmony.desc"],
+          ["processing.law.cycle", "processing.law.cycle.desc"],
+          ["processing.law.enclosure", "processing.law.enclosure.desc"],
+          ["processing.law.hierarchy", "processing.law.hierarchy.desc"],
+          ["processing.law.correspondence", "processing.law.correspondence.desc"]
+        ] }
+      ] },
       {
         "id": "network",
         "title": "wiki.ink-processing.network.title",
@@ -944,6 +956,7 @@ export const WIKI_ENTRIES: WikiEntry[] = [
             "kind": "text",
             "key": "wiki.ink-processing.network.0"
           },
+          { "kind": "text", "key": "processing.references" },
           {
             "kind": "note",
             "key": "wiki.ink-processing.network.1"
@@ -954,6 +967,7 @@ export const WIKI_ENTRIES: WikiEntry[] = [
         "id": "coating",
         "title": "wiki.ink-processing.coating.title",
         "blocks": [
+          { "kind": "text", "key": "processing.color.help" },
           {
             "kind": "formula",
             "key": "wiki.ink-processing.coating.0"
@@ -968,6 +982,8 @@ export const WIKI_ENTRIES: WikiEntry[] = [
         "id": "mixing",
         "title": "wiki.ink-processing.mixing.title",
         "blocks": [
+          { "kind": "text", "key": "processing.basic.help" },
+          { "kind": "text", "key": "processing.mixing.help" },
           {
             "kind": "text",
             "key": "wiki.ink-processing.mixing.0"
@@ -978,6 +994,8 @@ export const WIKI_ENTRIES: WikiEntry[] = [
         "id": "settlement",
         "title": "wiki.ink-processing.settlement.title",
         "blocks": [
+          { "kind": "text", "key": "processing.factor.help" },
+          { "kind": "text", "key": "processing.yield.help" },
           {
             "kind": "formula",
             "key": "wiki.ink-processing.settlement.0"
@@ -991,7 +1009,12 @@ export const WIKI_ENTRIES: WikiEntry[] = [
             "key": "wiki.ink-processing.settlement.2"
           }
         ]
-      }
+      },
+      { "id": "preview", "title": "processing.preview", "blocks": [
+        { "kind": "text", "key": "processing.preview.help" },
+        { "kind": "steps", "items": ["processing.warning.kind", "processing.warning.locked", "processing.warning.empty", "processing.warning.limit"] },
+        { "kind": "note", "key": "processing.limit" }
+      ] }
     ],
       "related": [
         "region-rules",
@@ -1029,6 +1052,8 @@ export const WIKI_ENTRIES: WikiEntry[] = [
         "id": "devices",
         "title": "wiki.ink-production.devices.title",
         "blocks": [
+          { "kind": "text", "key": "ink.dyer.help" },
+          { "kind": "text", "key": "ink.mixer.help" },
           {
             "kind": "text",
             "key": "wiki.ink-production.devices.0"
@@ -1053,6 +1078,8 @@ export const WIKI_ENTRIES: WikiEntry[] = [
         "id": "material",
         "title": "wiki.ink-paint.material.title",
         "blocks": [
+          { "kind": "text", "key": "ink.paint.help" },
+          { "kind": "text", "key": "ink.precision.help" },
           {
             "kind": "text",
             "key": "wiki.ink-paint.material.0"
@@ -1068,7 +1095,9 @@ export const WIKI_ENTRIES: WikiEntry[] = [
             "key": "wiki.ink-paint.color.0"
           }
         ]
-      }
+      },
+      { "id": "billing", "title": "ink.preview", "blocks": [{ "kind": "text", "key": "ink.preview.help" }] },
+      { "id": "sub", "title": "ink.sub.mode", "blocks": [{ "kind": "text", "key": "ink.sub.help" }] }
     ],
     "related": [
       "ink-production",
@@ -1093,13 +1122,15 @@ export const WIKI_ENTRIES: WikiEntry[] = [
           {
             "kind": "text",
             "key": "wiki.ink-bonus.core.1"
-          }
+          },
+          { "kind": "note", "key": "studio.ink.help" }
         ]
       },
       {
         "id": "amplifier",
         "title": "wiki.ink-bonus.amplifier.title",
         "blocks": [
+          { "kind": "text", "key": "studio.ink.amp.help" },
           {
             "kind": "formula",
             "key": "wiki.ink-bonus.amplifier.0"

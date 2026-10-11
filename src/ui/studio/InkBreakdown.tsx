@@ -14,7 +14,7 @@ export function AmplifierInkBreakdown({ bonus, m, pending, nf, focus }: {
   return <details className="an-bonus-section" data-testid="amplifier-ink-breakdown" aria-busy={pending} open={open}
     onToggle={e => { if (e.target === e.currentTarget) { setOpen(e.currentTarget.open); if (!e.currentTarget.open) focus() } }}>
     <summary className="eyebrow an-eyebrow">{t('studio.ink.amp.title')}{' '}
-      <span onClickCapture={e => e.preventDefault()}><Help title={t('studio.ink.amp.title')}>{t('studio.ink.amp.help')}</Help></span>
+      <span onClickCapture={e => e.preventDefault()}><Help title={t('studio.ink.amp.title')} article="ink-bonus">{t('studio.ink.amp.help')}</Help></span>
     </summary>
     {open && <div className="an-bonus-sources">{ELEMENTS.map(element => <button key={element}
       className="an-sub-reference an-ink-row" disabled={pending} data-ink-element={element}
@@ -37,7 +37,7 @@ export function InkBreakdown({ bonuses, pending, nf, focus }: {
   return <details className="an-bonus-section" data-testid="ink-breakdown" aria-busy={pending} open={open}
     onToggle={e => { if (e.target === e.currentTarget) { setOpen(e.currentTarget.open); if (!e.currentTarget.open) focus() } }}>
     <summary className="eyebrow an-eyebrow">{t('studio.ink.title')} <span className="mono">{t('studio.ink.summary', { n: bonuses.length })}</span>{' '}
-      <span onClickCapture={e => e.preventDefault()}><Help title={t('studio.ink.title')}>{t('studio.ink.help')}</Help></span>
+      <span onClickCapture={e => e.preventDefault()}><Help title={t('studio.ink.title')} article="ink-bonus">{t('studio.ink.help')}</Help></span>
     </summary>
     {open && <>
       <div className="an-bonus-sources">

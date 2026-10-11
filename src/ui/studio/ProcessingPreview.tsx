@@ -8,7 +8,7 @@ import { game } from '../runtime'
 import { useGameChange, useUI } from '../store'
 import { Help } from '../kit/Tip'
 import { MobileSheet } from '../kit/MobileSheet'
-import { openWiki } from '../codex/wikiReference'
+import { explanationSummary, openWiki } from '../codex/wikiReference'
 import { useStudio } from './studioStore'
 import './ink.css'
 
@@ -30,34 +30,41 @@ export function ProcessingPanel() {
   const focus = (edges: number[]) => useStudio.getState().set({ focusShapes: [...new Set(edges.flatMap(i => a.geometry.edges[i].shapeIds))] })
   return <MobileSheet id="studio" peek={<span className="m-peek"><span className="m-peek-title">{t('processing.analysis')}</span><span className="mono gold">{fmtMul(a.factor, nf)}</span></span>}>
     <aside className="studio-analysis panel processing-panel" data-testid="processing-analysis">
-      <div className="panel-title">{t('processing.analysis')}<Help title={t('processing.analysis')}>{t('processing.help')}</Help></div>
+      <div className="panel-title">{t('processing.analysis')}<Help title={t('processing.analysis')} article="ink-processing">{t('processing.help')}</Help></div>
       <div className="scroll processing-body">
         <span className="chip gold">{t(`studio.kind.${a.kind}`)}</span>
-        <label className="processing-recipe">{t('ink.recipe')}<select className="field" aria-label={t('processing.recipe')} value={recipe}
+        <label className="processing-recipe"><span className="ink-help-label">{t('ink.recipe')}<Help title={t('ink.recipe')} article="ink-processing">{t(INK_IDS.indexOf(recipe) >= 4 ? 'processing.mixing.help' : 'processing.basic.help')}</Help></span><select className="field" aria-label={t('processing.recipe')} value={recipe}
           onChange={e => useStudio.getState().set({ processingRecipe: e.target.value as InkId, focusShapes: undefined })}>
           {inks.map(id => <option key={id} value={id}>{t(`res.ink.${id}`)}</option>)}
         </select></label>
+        <div className="ink-help-label dim">{t('processing.factor')}<Help title={t('processing.factor')} article="ink-processing">{t('processing.factor.help')}</Help></div>
         <div className="an-big mono" data-processing-factor>{fmtMul(a.factor, nf)}</div>
-        <p className="dim">{t('processing.factor.help')}</p>
-        <div className="processing-stats mono"><div><span>{t('processing.yield')}</span><span data-processing-yield>{fmtMul(a.yield, nf)}</span></div></div>
-        <p className="dim">{t('processing.yield.help')}</p>
-        {a.warning && <p className="warn" role="status">{t(`processing.warning.${a.warning}`)}</p>}
+        <div className="processing-stats mono"><div><span className="ink-help-label">{t('processing.yield')}<Help title={t('processing.yield')} article="ink-processing">{t('processing.yield.help')}</Help></span><span data-processing-yield>{fmtMul(a.yield, nf)}</span></div></div>
+        {a.warning && <div className="ink-help-label warn" role="status"><span>{explanationSummary(t(`processing.warning.${a.warning}`))}</span><Help title={t('processing.analysis')} article="ink-processing">{t(`processing.warning.${a.warning}`)}</Help></div>}
         <div className="processing-stats mono">
           <div><span>{t('processing.area')}</span><span>{a.area.toFixed(3)}</span></div>
           <div><span>{t('processing.regions')}</span><span>{a.geometry.regions.length}</span></div>
           <div><span>{t('studio.load')}</span><span>{fmtLoad(a.load,a.capacity)}</span></div>
           <div><span>{t('studio.sub.localEfficiency')}</span><span>{fmtPct(a.eta)}</span></div>
         </div>
-        <div className="processing-relations" data-processing-relations>{a.laws.map(r => <button key={r.id} className="btn ghost sm"
-          title={t(`processing.law.${r.id}.desc`)} disabled={!r.edges.length||r.score===0} onClick={() => focus(r.edges)}>
-          <span>{t(`processing.law.${r.id}`)}</span><span className="mono">{fmtPct(r.score)}</span>
-        </button>)}</div>
-        <details className="processing-methods" open data-processing-methods><summary>{t('processing.methods')}</summary>
-          <p className="dim">{t('processing.methods.help')}</p>
+        <div className="processing-help-links">
+          <span className="ink-help-label">{t('processing.structure')}<Help title={t('processing.structure')} article="ink-processing">{t('processing.geometry.help')}</Help></span>
+          <span className="ink-help-label">{t('processing.color')}<Help title={t('processing.color')} article="ink-processing">{t('processing.color.help')}</Help></span>
+        </div>
+        <div className="processing-relations" data-processing-relations>{a.laws.map(r => <div key={r.id} className="processing-relation">
+          <button className="btn ghost sm" disabled={!r.edges.length||r.score===0} onClick={() => focus(r.edges)}>
+            <span>{t(`processing.law.${r.id}`)}</span><span className="mono">{fmtPct(r.score)}</span>
+          </button>
+          <Help title={t(`processing.law.${r.id}`)} article="ink-processing">{t(`processing.law.${r.id}.desc`)}</Help>
+        </div>)}</div>
+        <details className="processing-methods" open data-processing-methods><summary>{t('processing.methods')}{' '}<span onClickCapture={e => e.preventDefault()}><Help title={t('processing.methods')} article="ink-processing">{t('processing.methods.help')}</Help></span></summary>
           {a.methods.filter(m=>m.stage<=a.methodStage).map(m=><div className="processing-method" key={m.id} data-processing-method={m.id}>
-            <button className="btn ghost sm" disabled={!m.proofs} onClick={()=>focus(a.proofs.filter(p=>p.method===m.id).flatMap(p=>p.edges))} title={t(`processing.method.${m.id}.desc`)}>
-              <span>{t(`processing.method.${m.id}`)}</span><span className="mono">{fmtPct(m.score)} · +{fmt(m.deltaE,nf,true)}</span>
-            </button>
+            <div className="processing-method-head">
+              <button className="btn ghost sm" disabled={!m.proofs} onClick={()=>focus(a.proofs.filter(p=>p.method===m.id).flatMap(p=>p.edges))}>
+                <span>{t(`processing.method.${m.id}`)}</span><span className="mono">{fmtPct(m.score)} · +{fmt(m.deltaE,nf,true)}</span>
+              </button>
+              <Help title={t(`processing.method.${m.id}`)} article="ink-processing">{t(`processing.method.${m.id}.desc`)}</Help>
+            </div>
             {m.proofs>0&&<p className="dim mono">{t('processing.without',{e:fmtMul(m.withoutE,nf),y:fmtMul(m.withoutY,nf)})}</p>}
           </div>)}
           {a.methodStage===0&&<p className="dim">{t('processing.methods.locked')}</p>}
@@ -68,11 +75,9 @@ export function ProcessingPanel() {
           <button className="btn sm ghost" onClick={() => focus(a.geometry.edges.flatMap((e, i) => e.left === undefined && e.right === undefined ? [i] : []))}>{t('processing.locate.idle')}</button>
           <button className="btn sm ghost" onClick={() => useStudio.getState().set({ focusShapes: undefined })}>{t('processing.locate.clear')}</button>
         </div>
-        {a.ignoredReferences > 0 && <p className="dim">{t('processing.references')}</p>}
-        <p>{t('processing.geometry.help')}</p><p>{t('processing.color.help')}</p>
+        {a.ignoredReferences > 0 && <div className="ink-help-label dim"><span>{t('processing.references.count', { n: a.ignoredReferences })}</span><Help title={t('processing.analysis')} article="ink-processing">{t('processing.references')}</Help></div>}
         <p className="gold">{t(`processing.stage.${a.stage}`)}</p>
-        <p>{t(INK_IDS.indexOf(recipe) >= 4 ? 'processing.mixing.help' : 'processing.basic.help')}</p>
-        <p className="dim">{t('processing.preview.help')}</p>
+        <div className="ink-help-label dim">{t('processing.preview')}<Help title={t('processing.preview')} article="ink-processing">{t('processing.preview.help')}</Help></div>
         <button className="btn sm" onClick={() => openWiki({ id: 'ink-processing' })}>{t('processing.wiki')}</button>
       </div>
     </aside>

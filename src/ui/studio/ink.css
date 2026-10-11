@@ -2,6 +2,8 @@
 .ink-controls { position:fixed; left:12px; top:12px; z-index:45; width:310px; max-height:70vh; overflow:auto; padding:14px; font-size:.78rem; display:flex; flex-direction:column; gap:9px }
 .ink-head,.ink-actions,.ink-cost { display:flex; align-items:center; gap:8px }
 .ink-head { justify-content:space-between }
+.ink-help-label { display:inline-flex; align-items:center; gap:6px; min-width:0 }
+.ink-help-label>.help { flex:none }
 .ink-controls p { margin:0; line-height:1.6 }
 .ink-controls label { display:flex; gap:8px; align-items:center; justify-content:space-between }
 .ink-controls .field { min-width:0; width:160px }
@@ -38,8 +40,13 @@
 .processing-stats { display:flex; flex-direction:column; gap:8px }
 .processing-stats>div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px }
 .processing-actions { display:flex; flex-wrap:wrap; gap:6px }
-.processing-relations { display:grid; grid-template-columns:1fr 1fr; gap:6px }
-.processing-relations>.btn { display:flex; justify-content:space-between; gap:8px; min-width:0; white-space:normal }
+.processing-help-links { display:flex; flex-wrap:wrap; gap:8px 14px }
+.processing-relations { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:6px }
+.processing-relation,.processing-method-head { display:flex; align-items:center; gap:6px; min-width:0 }
+.processing-relation>.help,.processing-method-head>.help { flex:none }
+.processing-relation>.btn,.processing-method-head>.btn { flex:1; display:flex; justify-content:space-between; gap:8px; min-width:0; text-align:left; white-space:normal }
+.processing-relation>.btn>span:first-child,.processing-method-head>.btn>span:first-child { min-width:0 }
+.processing-relation>.btn>span:last-child,.processing-method-head>.btn>span:last-child { flex:none; white-space:nowrap }
 .ink-processing-choice { display:flex; flex-direction:column; gap:6px; padding-top:8px; border-top:1px solid var(--line) }
 /* The drawer already names this page. Scroll it as one document so a short
    phone sheet cannot leave only a recipe selector in the reading area. */
@@ -48,6 +55,4 @@
 .is-mobile .processing-body { flex:none; min-height:auto; overflow:visible }
 
 .processing-methods{border-top:1px solid var(--line);padding-top:10px}
-.processing-method>button{width:100%;display:flex;justify-content:space-between;gap:8px;text-align:left;white-space:normal}
-.processing-method>button>span:first-child{min-width:0}
 .processing-method p{margin:0 0 8px;overflow-wrap:anywhere}

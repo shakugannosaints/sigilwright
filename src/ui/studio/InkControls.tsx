@@ -4,6 +4,7 @@ import { useGameChange, useTicker, useUI } from '../store'
 import { useStudio } from './studioStore'
 import { t, useLocale } from '../../i18n'
 import { Icon } from '../kit/Icon'
+import { Help } from '../kit/Tip'
 import { ResGlyph } from '../shell/TopBar'
 import { INK_IDS, inkResource, inkTotal, type InkId } from '../../core/ink/types'
 import { inkCoverage, inkUnlocked } from '../../core/ink/progression'
@@ -17,7 +18,7 @@ export function InkControls() {
   useLocale(); useGameChange(); useTicker(2)
   const st = useStudio(), [open, setOpen] = useState(false), [color, setColor] = useState<InkId>('fire'), [amount, setAmount] = useState('1')
   const [from, setFrom] = useState(0), [to, setTo] = useState(100), [selectedOnly, setSelectedOnly] = useState(false)
-  const dis = useDismiss(open, () => setOpen(false), null), panel = useRef<HTMLElement>(null)
+  const dis = useDismiss(open, () => setOpen(false), null, true), panel = useRef<HTMLElement>(null)
   const nf = useUI(s => s.settings.numberFormat)
   const colors = INK_IDS.filter(id => inkUnlocked(game, id)), colorKey = colors.join('|')
   useEffect(() => {
@@ -66,8 +67,7 @@ export function InkControls() {
   return <div className="ink-menu" {...dis}>
     <button className={`btn ghost sm ${open ? 'on' : ''}`} data-guide="ink-controls" onClick={() => setOpen(!open)}><Icon name="inscription" size={14} />{t('ink.paint')}</button>
     {open && <section ref={panel} className="ink-controls panel" aria-label={t('ink.paint')}>
-      <div className="ink-head"><strong className="serif">{t('ink.paint')}</strong><button className="btn ghost sm" onClick={() => setOpen(false)}>×</button></div>
-      <p className="dim">{t('ink.paint.help', { length: inkCoverage(game).toFixed(3) })}</p>
+      <div className="ink-head"><span className="ink-help-label"><strong className="serif">{t('ink.paint')}</strong><Help title={t('ink.paint')} article="ink-paint">{t('ink.paint.help', { length: inkCoverage(game).toFixed(3) })}</Help></span><button className="btn ghost sm" onClick={() => setOpen(false)}>×</button></div>
       <label>{t('ink.color')}<span className="ink-choice"><span className="ink-color-mark" aria-hidden="true"><ResGlyph id={inkResource(color)} size={16} /></span><select className="field" value={color} onChange={e => setColor(e.target.value as InkId)}>{colors.map(id => <option key={id} value={id}>{t(`res.ink.${id}`)}</option>)}</select></span></label>
       {!colors.length && <button className="btn sm" onClick={() => useUI.getState().focusCodex('r.ink.fire')}>{t('ink.unlockColor')}</button>}
       <label>{t('ink.amount')}<input className="field mono" aria-label={t('ink.amount')} inputMode="decimal" value={amount} onChange={e => setAmount(e.target.value)} /></label>
@@ -78,20 +78,19 @@ export function InkControls() {
         else { st.set({ inkBrush: { color, amount: n, selectedOnly } }); st.setTool('ink'); setOpen(false) }
       }}>{t(st.tool === 'ink' ? 'ink.stop' : 'ink.drip')}</button>
       {shape?.prim === 'sub' ? <div className="ink-sub">
-        <p>{t('ink.sub.help')}</p>
-        <button className="btn sm" onClick={() => useUI.getState().openStudio(`d${shape.p.did}`)}>{t('ink.sub.edit')}</button>
+        <div className="ink-help-label"><button className="btn sm" onClick={() => useUI.getState().openStudio(`d${shape.p.did}`)}>{t('ink.sub.edit')}</button><Help title={t('ink.sub.edit')} article="ink-paint">{t('ink.sub.help')}</Help></div>
         {game.hasResearch('r.ink.similar') && <label>{t('ink.sub.mode')}<select className="field" value={shape.p.inkPhase ?? 0} onChange={e => st.commit({ ...st.doc, shapes: st.doc.shapes.map(s => s.id === shape.id ? { ...s, p: { ...s.p, inkPhase: Number(e.target.value) } } : s) }, st.selection)}>
           <option value={0}>{t('ink.sub.similar')}</option>{game.hasResearch('r.ink.opposite') && <option value={1}>{t('ink.sub.opposite')}</option>}
         </select></label>}
       </div> : shape && length > 0 && <div className="ink-precision">
-        <p>{t('ink.precision', { length: length.toFixed(3) })}</p>
+        <div className="ink-help-label"><span>{t('ink.precision', { length: length.toFixed(3) })}</span><Help title={t('ink.apply')} article="ink-paint">{t('ink.precision.help')}</Help></div>
         <label>{t('ink.from')}<input aria-label={t('ink.from')} type="range" min={0} max={99.9} step={.1} value={from} onChange={e => setFrom(Number(e.target.value))} /><span className="mono">{from}%</span></label>
         <label>{t('ink.to')}<input aria-label={t('ink.to')} type="range" min={.1} max={100} step={.1} value={to} onChange={e => setTo(Number(e.target.value))} /><span className="mono">{to}%</span></label>
         <div className="ink-actions"><button className="btn sm" disabled={!valid || !inkUnlocked(game, color) || to <= from} onClick={() => stroke(false)}>{t('ink.apply')}</button><button className="btn sm ghost" disabled={to <= from} onClick={() => stroke(true)}>{t('ink.wash')}</button></div>
       </div>}
-      <div className="ink-bill"><strong>{t('ink.preview')}</strong><span className="mono">{t('ink.retained', { n: inkTotal(totals).toFixed(2) })}</span>
+      <div className="ink-bill"><span className="ink-help-label"><strong>{t('ink.preview')}</strong><Help title={t('ink.preview')} article="ink-paint">{t('ink.preview.help')}</Help></span><span className="mono">{t('ink.retained', { n: inkTotal(totals).toFixed(2) })}</span>
         {Object.entries(bill).map(([id, value]) => <div key={id} className={`ink-cost mono ${game.state.res[id]?.gte(value) ? '' : 'warn'}`}><ResGlyph id={id} size={13} />{t(`res.${id}`)} −{fmt(value, nf)}</div>)}
-        <p className={canSave ? 'dim' : 'warn'}>{t(canSave ? 'ink.preview.help' : 'ink.insufficient')}</p>
+        {!canSave && <p className="warn" role="status">{t('ink.insufficient')}</p>}
       </div>
     </section>}
   </div>
