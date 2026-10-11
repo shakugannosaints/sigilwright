@@ -18,6 +18,7 @@ import { AlbumArtworkDialog, AlbumArtworkImage, AlbumSnapshotButton } from './Al
 import { albumArtwork } from './artwork'
 import { ruleDesc } from '../kit/ruleText'
 import './album.css'
+import { useReadingZoom } from '../kit/readingZoom'
 
 const ruleName = (id: string) => t(R.rules.get(id)?.nameKey ?? id)
 
@@ -35,6 +36,7 @@ function Sig({ ids, hot = [] }: { ids: string[]; hot?: string[] }) {
 }
 
 export function Album() {
+  const reading = useReadingZoom('page.album')
   const panelStyle = usePanelLayout('album')
   useLocale()
   useGameChange()
@@ -97,7 +99,7 @@ export function Album() {
     <div className="al-view" data-panel-layout="album" style={panelStyle}>
       {riteEntry && <AlbumRite e={riteEntry} n={(riteEntry.slot ?? album.indexOf(riteEntry)) + 1} onClose={() => setRite(null)} />}
       {artworkEntry && <AlbumArtworkDialog key={artworkEntry.id} entry={artworkEntry} version={drawingVersion} onClose={() => setArtwork(null)} />}
-      <div className="al-grid">
+      <div className="al-grid" {...reading}>
         {Array.from({ length: slots }, (_, i) => {
           const e = albumSlot(album, i)
           if (!e) {

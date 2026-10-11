@@ -34,6 +34,8 @@ import { getEntryProgress, onEntryProgress } from './runtime'
 import { t } from '../i18n'
 import { PageSearch } from './kit/PageSearch'
 import { InkTransition } from './shell/InkTransition'
+import { Calculations } from './codex/Calculations'
+import { useReadingWheel } from './kit/readingZoom'
 
 if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__sw = runtime
 
@@ -108,6 +110,7 @@ export function App() {
   useEffect(() => { useTipStore.getState().clear() }, [locale])
   usePerformanceMonitor()
   useSuppressNativeMenu()
+  useReadingWheel()
   useShellEffects()
   useGameToasts()
   const view = useUI(s => s.view)
@@ -129,6 +132,7 @@ export function App() {
         {view === 'ley' && <LeyMap />}
         {view === 'album' && <Album />}
         {view === 'codex' && <Codex />}
+        {view === 'library' && <div className="library-view"><Calculations /></div>}
         {view === 'stars' && <Stars />}
         </DisplayActivity>}
       </main>

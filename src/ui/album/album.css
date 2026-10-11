@@ -22,4 +22,5 @@
 .al-art-dialog .modal-title { min-width: 0; overflow-wrap: anywhere; }
 .al-art-dialog .modal-head .icon { width: 44px; height: 44px; flex: none; }
 .al-art-large { width: min(720px, calc(100vw - 56px), calc(100vh - 184px)); width: min(720px, calc(100vw - 56px), calc(100dvh - 184px)); aspect-ratio: 1; margin: 12px auto 0; }
+.al-art-zoom { width: 100%; aspect-ratio: 1; }
 .al-art-dialog .al-snapshot-actions { padding: 10px 18px 18px; }

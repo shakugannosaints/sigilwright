@@ -13,6 +13,7 @@ import { useCurveScores } from '../stars/useCurveScores'
 import { usePrestigeDisplay } from '../stars/usePrestigeDisplay'
 import { SearchButton } from '../kit/PageSearch'
 import { LanguagePicker } from './LanguagePicker'
+import { useEffect, useRef } from 'react'
 
 export function ResGlyph({ id, size = 18 }: { id: string; size?: number }) {
   const def = R.resources.get(id)
@@ -29,21 +30,26 @@ const NAV: { view: View; icon: string; key: string; visible: () => boolean }[] =
   { view: 'ley', icon: 'ley', key: 'nav.ley', visible: () => game.leyOpen() },
   { view: 'album', icon: 'album', key: 'nav.album', visible: () => game.state.ward >= 6 },
   { view: 'codex', icon: 'codex', key: 'nav.codex', visible: () => !!game.state.flags.altar || game.state.life.reforges > 0 },
+  { view: 'library', icon: 'codex', key: 'nav.library', visible: () => true },
   { view: 'stars', icon: 'stars', key: 'nav.stars', visible: () => game.state.life.reforges > 0 || game.state.run.manaTotal.gte(1e5) },
 ]
 
 /** View tabs: in the top bar on desktop, in the bottom bar on phones. */
 function NavTabs({ bottom = false }: { bottom?: boolean }) {
-  useLocale()
+  const locale = useLocale()
+  const host = useRef<HTMLElement>(null)
   const view = useUI(s => s.view)
   const setView = useUI(s => s.setView)
   const resumeStudio = useUI(s => s.resumeStudio)
   const codexNew = view !== 'codex' && game.codexNews().length > 0
+  useEffect(() => {
+    if (bottom) host.current?.querySelector('.tb-tab.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  }, [bottom, view, locale])
   return (
-    <nav className={bottom ? 'm-nav' : 'tb-nav'}>
+    <nav ref={host} className={bottom ? 'm-nav' : 'tb-nav'}>
       {NAV.filter(n => n.visible()).map(n => (
         <Tip key={n.view} content={t(n.key)} delay={360}>
-          <button data-guide={`nav-${n.view}`} className={`tb-tab ${view === n.view ? 'on' : ''}`}
+          <button data-guide={`nav-${n.view}`} className={`tb-tab ${view === n.view ? 'on' : ''}`} aria-current={view === n.view ? 'page' : undefined}
             onClick={() => { sfx('tap'); n.view === 'studio' ? resumeStudio() : setView(n.view) }}>
             <Icon name={n.icon} size={bottom ? 19 : 16} />
             <span className="tb-tab-label">{t(bottom ? `${n.key}.short` : n.key)}</span>

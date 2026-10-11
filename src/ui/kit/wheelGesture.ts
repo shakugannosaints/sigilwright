@@ -8,3 +8,19 @@ export function wheelGesture(e: Pick<WheelEvent, 'ctrlKey' | 'metaKey' | 'shiftK
     delta: e.deltaY * unit,
   }
 }
+
+export type ReadingZoom = Record<string, number>
+export const READING_ZOOM_MIN = .75
+export const READING_ZOOM_MAX = 1.75
+
+export function normalizeReadingZoom(value: unknown): ReadingZoom {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return {}
+  return Object.fromEntries(Object.entries(value).filter(([id, scale]) =>
+    /^(page\.(title|library|album)|panel\.[\w.-]+|sheet\.[\w.-]+|dialog|projects)$/.test(id)
+    && typeof scale === 'number' && Number.isFinite(scale)).map(([id, scale]) =>
+    [id, Math.max(READING_ZOOM_MIN, Math.min(READING_ZOOM_MAX, scale as number))]))
+}
+
+export function readingZoomAfterWheel(scale: number, delta: number): number {
+  return Math.round(Math.max(READING_ZOOM_MIN, Math.min(READING_ZOOM_MAX, scale * Math.exp(-delta * .0015))) * 1000) / 1000
+}

@@ -1,6 +1,4 @@
-/* A reading room within the Codex: gold rules, dark paper, numbered shelves. */
-.cx-body.cx-wiki-host { padding: 0; overflow: hidden; }
-.is-mobile .cx-body.cx-wiki-host { padding-bottom: 0; }
+/* The top-level reading room: gold rules, dark paper, numbered shelves. */
 .wiki-library { height: 100%; min-height: 0; display: grid; grid-template-columns: minmax(210px, 260px) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); background: radial-gradient(ellipse at 70% 0%, var(--gold-a1), transparent 65%); }
 .wiki-masthead { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; padding: 20px 28px; border-bottom: 1px solid var(--gold-a2); background: linear-gradient(100deg, var(--glass), transparent); }
 .wiki-seal { display: grid; place-items: center; width: 54px; height: 54px; flex: none; border: 1px solid var(--gold-a3); outline: 1px solid var(--gold-a1); outline-offset: 4px; border-radius: 50%; color: var(--gold); }

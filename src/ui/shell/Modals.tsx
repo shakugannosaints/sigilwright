@@ -13,6 +13,7 @@ import { fmtDuration, t, useLocale } from '../../i18n'
 import { activeSaveSlot, canPlaySave, game, onGameReplaced, replaceGamePersisted, saveNow, saveSlotName, type OfflineReport } from '../runtime'
 import { FONT_SCALES, useUI, useTicker, type Settings, type SettingsTab } from '../store'
 import { Icon } from '../kit/Icon'
+import { useReadingZoom } from '../kit/readingZoom'
 import { Help } from '../kit/Tip'
 import { ResGlyph } from './TopBar'
 import { sfx } from '../audio/sfx'
@@ -27,6 +28,7 @@ import { acknowledgeInkArrival } from './InkTransition'
 
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 export function Shell({ title, children, onClose, wide, className = '', acknowledgeOnly = false }: { title: ReactNode; children: ReactNode; onClose: () => void; wide?: boolean; className?: string; acknowledgeOnly?: boolean }) {
+  const reading = useReadingZoom('dialog')
   useLocale()
   const box = useRef<HTMLDivElement>(null)
   const closeRef = useRef(onClose)
@@ -55,7 +57,7 @@ export function Shell({ title, children, onClose, wide, className = '', acknowle
   }
   return (
     <div className="modal-back" onPointerDown={e => { if (!acknowledgeOnly && e.target === e.currentTarget) onClose() }} onKeyDown={onKey}>
-      <div ref={box} tabIndex={-1} className={`modal panel ${wide ? 'wide' : ''} ${className}`} role="dialog" aria-modal="true" aria-label={typeof title === 'string' ? title : undefined}>
+      <div ref={box} tabIndex={-1} className={`modal panel ${wide ? 'wide' : ''} ${className}`} role="dialog" aria-modal="true" aria-label={typeof title === 'string' ? title : undefined} {...reading}>
         <div className="modal-head">
           <span className="serif modal-title">{title}</span>
           <span className="spacer" />
@@ -172,6 +174,9 @@ function SettingsModal({ onClose, initialTab = 'general' }: { onClose: () => voi
             <select className="field set-font-size" aria-label={t('settings.fontScale')} value={s.fontScale} onChange={e => p({ fontScale: Number(e.target.value) })}>
               {FONT_SCALES.map(v => <option key={v} value={v}>{Math.round(v * 100)}%</option>)}
             </select>
+          </Row>
+          <Row label={<>{t('settings.readingZoom')} <Help>{t('settings.readingZoom.help')}</Help></>}>
+            <button className="btn sm" onClick={() => p({ readingZoom: {} })}>{t('settings.readingZoom.reset')}</button>
           </Row>
           <Row label={t('settings.reduceMotion')}><Toggle on={s.reduceMotion} onChange={v => p({ reduceMotion: v })} /></Row>
           <Row label={<>{t('settings.perf')} <Help>{t('settings.perf.help')}</Help></>}><Seg value={s.perf} options={(['auto', 'full', 'saver'] as const).map(v => ({ v, label: t(`settings.perf.${v}`) }))} onChange={v => p({ perf: v })} /></Row>

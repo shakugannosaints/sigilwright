@@ -9,6 +9,7 @@ import './wiki.css'
 import { useGameChange } from '../store'
 import { calculationText } from '../kit/calculations'
 import { openWiki, useWikiReference } from './wikiReference'
+import { useReadingZoom } from '../kit/readingZoom'
 
 function CodeExample({ value }: { value: string }) {
   const [notice, setNotice] = useState<'copied' | 'copyError'>()
@@ -49,6 +50,8 @@ function Block({ block }: { block: WikiBlock }) {
 
 /** A catalog, full-text index and one readable article; entries are presentation only. */
 export function Calculations() {
+  const reading = useReadingZoom('page.library')
+  const catalogReading = useReadingZoom('panel.library.catalog')
   const locale = useLocale()
   const progress = useGameChange()
   const { target, detail, nonce } = useWikiReference()
@@ -78,7 +81,7 @@ export function Calculations() {
     }) })
     return () => { cancelAnimationFrame(frame); cancelAnimationFrame(inner) }
   }, [target, nonce, navigate])
-  const source = useMemo(() => ({ view: 'codex' as const, scope: 'codex.calculations', title: t('wiki.ui.title'),
+  const source = useMemo(() => ({ view: 'library' as const, scope: 'library', title: t('wiki.ui.title'),
     items: [...WIKI_ENTRIES.map(e => ({ id: `wiki:${e.id}`, label: wikiText(e.title), detail: wikiText(WIKI_GROUPS.find(g => g.id === e.group)!.title),
       text: wikiEntryText(e), select: () => navigate(e.id) })),
       ...wikiGlossary().map(term => ({ id: `wiki:term:${term.id}`, label: term.name, detail: t('wiki.term-index.title'),
@@ -100,7 +103,7 @@ export function Calculations() {
         setCatalogOpen(!catalogVisible)
       }}>
         <Icon name="album" size={15} />{t('wiki.ui.catalog')}<Icon name={catalogVisible ? 'chevronUp' : 'chevronDown'} size={13} /></button>
-      <nav id="wiki-catalog" className="wiki-catalog" aria-label={t('wiki.ui.catalog')}>
+      <nav id="wiki-catalog" className="wiki-catalog" aria-label={t('wiki.ui.catalog')} {...catalogReading}>
         {detail && !query.trim() && <button type="button" className={`wiki-nav-entry ${entry.id === 'context' ? 'on' : ''}`} onClick={() => navigate('context')}>{t('wiki.ui.context')}</button>}
         {query.trim() ? <div className="wiki-search-results"><div className="wiki-nav-caption mono" role="status">{t('wiki.ui.count', { count: matches.length })}</div>
           {matches.length ? matches.map(e => <button type="button" key={e.id} className={`wiki-nav-entry ${entry.id === e.id ? 'on' : ''}`} aria-current={entry.id === e.id ? 'page' : undefined}
@@ -112,7 +115,7 @@ export function Calculations() {
           </section>)}
       </nav>
     </aside>
-    <div className="wiki-reader" ref={reader}>
+    <div className="wiki-reader" ref={reader} {...reading}>
       <article className="wiki-article" id={`calculation-${entry.id}`}>
         <div className="wiki-breadcrumb"><button type="button" onClick={() => navigate('orientation')}>{t('wiki.ui.title')}</button><span>/</span><span>{wikiText(group.title)}</span></div>
         <header className="wiki-article-head"><div className="wiki-entry-mark mono"><Icon name={group.icon} size={14} />{t('wiki.ui.reference')}</div>

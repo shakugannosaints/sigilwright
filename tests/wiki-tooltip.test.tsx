@@ -29,7 +29,7 @@ it('opens a term directly, closes a blocking modal, and leaves game progression 
   useUI.setState({ view: 'studio', modal: { kind: 'settings' } })
   const before = JSON.stringify(game.state)
   openWiki({ id: 'term-index', term: 'throughput' })
-  expect(useUI.getState()).toMatchObject({ view: 'codex', prevView: 'studio', modal: null, codexFocus: 'wiki:term-index' })
+  expect(useUI.getState()).toMatchObject({ view: 'library', prevView: 'studio', modal: null, codexFocus: undefined })
   expect(useWikiReference.getState().target).toEqual({ id: 'term-index', term: 'throughput' })
   const first = useWikiReference.getState().nonce
   openWiki({ id: 'term-index', term: 'throughput' })

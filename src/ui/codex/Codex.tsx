@@ -28,14 +28,14 @@ import { curioRewardSummary, namedBonusText } from '../curio'
 import { visibleNamed } from '../../core/sigil/named-visibility'
 import type { NamedProgress } from '../../core/sigil/defs'
 import { costBalanceRows, togglePin } from '../../core/economy/pin'
-import { Calculations } from './Calculations'
+import { useReadingZoom } from '../kit/readingZoom'
 import { usePageSearchSource, type SearchSource } from '../kit/PageSearch'
 import { codexSearchItems, ruleKnown, ruleStateKey } from './search'
 import { researchLayout } from './researchLayout'
 import { researchExplanationAvailable, ruleHintAvailable, ruleRevealed } from '../kit/contentVisibility'
 import { researchFlagText } from '../kit/researchRequirements'
 
-type Tab = 'research' | 'ink' | 'rules' | 'techniques' | 'named' | 'calculations' | 'trials'
+type Tab = 'research' | 'ink' | 'rules' | 'techniques' | 'named' | 'trials'
 const TABS: ('research' | 'rules' | 'techniques' | 'named')[] = ['research', 'rules', 'techniques', 'named']
 const BRANCHES: ResearchDef['branch'][] = ['form', 'system', 'drafting', 'deepen', 'boundary']
 function Cost({ cost }: { cost: Record<string, number | { toString(): string }> }) {
@@ -553,6 +553,7 @@ function ResearchTools({ onJump, onlyReady, setOnlyReady }: { onJump: (b: Resear
 }
 
 export function Codex() {
+  const projectReading = useReadingZoom('projects')
   const panelStyle = usePanelLayout('codex')
   const locale = useLocale()
   const gv = useGameChange()
@@ -584,14 +585,9 @@ export function Codex() {
   const searchSource = useMemo<SearchSource>(() => ({ view: 'codex', scope: `codex.${tab}`, title: t(`codex.tab.${tab}`),
     items: codexSearchItems(game, tab, id => tab === 'named' ? useUI.getState().focusCodex(id) : showResearch(id), showRule),
   }), [tab, gv, locale])
-  usePageSearchSource(searchSource, tab !== 'calculations')
+  usePageSearchSource(searchSource)
   useEffect(() => {
     if (!focus) return
-    if (focus.startsWith('wiki:')) {
-      setTab('calculations'); setPicked(undefined)
-      useUI.setState({ codexFocus: undefined, codexFocusPassive: false })
-      return
-    }
     const rule = R.rules.get(focus)
     if (rule) {
       const deep = deepeningOf(rule.id)
@@ -628,17 +624,17 @@ export function Codex() {
     <div className={`view codex ${tab === 'research' || tab === 'ink' ? 'cx-research-view' : ''}`} data-panel-layout="codex" style={panelStyle}>
       <div className="cx-main">
         <div className="cx-tabs">
-          {[...TABS, ...(game.state.inkWorld ? ['ink' as Tab] : []), ...(R.trials.all().some(x => game.trialOpen(x.id)) ? ['trials' as Tab] : []), 'calculations' as const].map(k => (
+          {[...TABS, ...(game.state.inkWorld ? ['ink' as Tab] : []), ...(R.trials.all().some(x => game.trialOpen(x.id)) ? ['trials' as Tab] : [])].map(k => (
             <button key={k} className={`tab ${tab === k ? 'on' : ''}`} onClick={() => { setTab(k); setPicked(undefined); if (k === 'research') jumpResearch(); if (k === 'ink') jumpResearch('ink'); sfx('tap') }}>
               {t(`codex.tab.${k}`)}{k !== tab && unvisited.has(k) && <i className="tb-dot" />}
             </button>
           ))}
           <span className="spacer" />
-          <Help title={t('codex.title')} article={tab === 'calculations' ? 'orientation' : undefined}>{t(`codex.help.${tab}`)}</Help>
+          <Help title={t('codex.title')}>{t(`codex.help.${tab}`)}</Help>
         </div>
         {tab === 'research' && <ResearchTools onJump={jumpResearch} onlyReady={onlyReady} setOnlyReady={setOnlyReady} />}
-        {tab === 'calculations' ? <div className="cx-body cx-wiki-host"><Calculations /></div> : tab === 'research' || tab === 'ink' ? <div className="cx-research-workspace">
-          {tab === 'research' && <div className="cx-projects" ref={projectPanel}><Projects onPick={showProjectResearch} /></div>}
+        {tab === 'research' || tab === 'ink' ? <div className="cx-research-workspace">
+          {tab === 'research' && <div className="cx-projects" ref={projectPanel} {...projectReading}><Projects onPick={showProjectResearch} /></div>}
           <PanCanvas className="cx-body cx-research-canvas" resetKey={tab} focus={focusOn} pad={12} minZoom={0.25}>
             <ResearchTree onPick={pickEntry} picked={picked} fresh={fresh} onlyReady={onlyReady} inkOnly={tab === 'ink'} />
           </PanCanvas>

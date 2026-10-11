@@ -3,6 +3,7 @@ import { Children, Fragment, cloneElement, isValidElement, useEffect, useId, use
 import { create } from 'zustand'
 import { t, useLocale } from '../../i18n'
 import { Icon } from './Icon'
+import { useReadingZoom } from './readingZoom'
 import { GLOSSARY, glossaryParts, type GlossaryEntry } from './glossary'
 import { explanationSummary, openWiki, topicForTerm, type WikiDetail, type WikiTarget } from '../codex/wikiReference'
 import { inTipRect, inTipTransit, type TipPoint, type TipRect } from './tipTransit'
@@ -197,6 +198,7 @@ export function GlossaryText({ children, exclude = [] }: { children: ReactNode; 
 }
 
 function TipWindowView({ window: w, pinned, order }: { window: TipWindow; pinned: boolean; order: number }) {
+  const reading = useReadingZoom('dialog')
   useLocale()
   const ref = useRef<HTMLDivElement>(null)
   const [pos, setPos] = useState({ left: w.x + (pinned ? 0 : 14), top: w.y + (pinned ? 0 : 18) })
@@ -214,8 +216,8 @@ function TipWindowView({ window: w, pinned, order }: { window: TipWindow; pinned
     if (!pinned && left + width > globalThis.innerWidth - 8) left = w.x - width - 12
     if (!pinned && top + height > globalThis.innerHeight - 8) top = w.y - height - 12
     setPos({ left: Math.max(8, Math.min(left, globalThis.innerWidth - width - 8)), top: Math.max(8, Math.min(top, globalThis.innerHeight - height - 8)) })
-  }, [w.x, w.y, w.content, pinned, viewport])
-  return <div className={`tip${pinned ? ' tip-pinned' : ''}`} data-tip-owner={w.owner} data-tip-id={w.id} ref={ref} style={{ ...pos, zIndex: 1000 + order }} role={pinned ? 'dialog' : 'tooltip'} aria-label={labelOf(w.content) ?? t('glossary.window')}
+  }, [w.x, w.y, w.content, pinned, viewport, reading.style])
+  return <div className={`tip${pinned ? ' tip-pinned' : ''}`} data-tip-owner={w.owner} data-tip-id={w.id} ref={ref} data-reading-zoom="dialog" style={{ ...reading.style, ...pos, zIndex: 1000 + order }} role={pinned ? 'dialog' : 'tooltip'} aria-label={labelOf(w.content) ?? t('glossary.window')}
     onPointerEnter={holdTip} onPointerLeave={e => { if (!pinned) leaveTip(w.owner, { x: e.clientX, y: e.clientY }, e.currentTarget.getBoundingClientRect()) }}
     onKeyDown={e => { e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); useTipStore.getState().close(w.id) } }}>
     <div className="tip-actions">

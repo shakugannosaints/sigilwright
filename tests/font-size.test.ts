@@ -32,6 +32,13 @@ it('adds the standard text size to existing settings without changing panel zoom
   expect(useUI.getState().settings).toMatchObject({ fontScale: 1, uiScale: 1.25, music: .2, layout: 'mobile', locale: 'en-US' })
 })
 
+it('restores local reading sizes without changing the font, canvas or interface preferences', async () => {
+  const { useUI, storage } = await load({ fontScale: 1.3, uiScale: 1.25, readingZoom: { 'page.library': 1.5, 'panel.codex.right': 999 } })
+  expect(useUI.getState().settings).toMatchObject({ fontScale: 1.3, uiScale: 1.25, readingZoom: { 'page.library': 1.5, 'panel.codex.right': 1.75 } })
+  useUI.getState().setSettings({ readingZoom: { 'page.library': 1.1 } })
+  expect(JSON.parse(storage.get('sigilwright.settings.v1')!).readingZoom).toEqual({ 'page.library': 1.1 })
+})
+
 it.each([1, 1.15, 1.3, 1.5])('restores saved text size %s', async fontScale => {
   const { useUI } = await load({ fontScale })
   expect(useUI.getState().settings.fontScale).toBe(fontScale)

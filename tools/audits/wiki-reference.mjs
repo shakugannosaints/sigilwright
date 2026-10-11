@@ -41,11 +41,11 @@ async function geometry(label) {
 }
 try {
   await page.goto(`${base}/tests/fixtures/font-size.html`)
-  await page.locator('.cx-tabs button').filter({ hasText: '计算方法' }).click()
+  await page.locator('[data-guide="nav-library"]').click()
   await settle()
-  check('calculations remains the final Codex tab', (await page.locator('.cx-tabs button').last().innerText()).includes('计算方法'))
+  check('Great Library is a top-level view', await page.locator('.app-root.view-library').count() === 1 && await page.locator('.cx-tabs').count() === 0)
   const ids = await page.locator('[data-wiki-entry]').evaluateAll(items => items.map(e => e.dataset.wikiEntry))
-  check('38 articles in seven shelves', ids.length === 38 && await page.locator('.wiki-nav-group').count() === 7, ids)
+  check('40 articles in seven shelves', ids.length === 40 && await page.locator('.wiki-nav-group').count() === 7, ids)
   for (const id of ids) {
     await select(id)
     check(`article ${id}`, await page.locator(`#calculation-${id}`).count() === 1 && !/wiki\.[\w.-]+|\{(?:iterations|commands|shapes|free|retain|feedReference)\}/.test(await page.locator('.wiki-article').innerText()))
@@ -156,7 +156,7 @@ try {
   touch.on('pageerror', e => errors.push(e.message))
   try {
     await touch.goto(`${base}/tests/fixtures/font-size.html`)
-    await touch.locator('.cx-tabs button').filter({ hasText: '计算方法' }).tap()
+    await touch.locator('[data-guide="nav-library"]').tap()
     await touch.locator('.wiki-catalog-toggle').tap()
     await touch.locator('[data-wiki-entry="generator"]').tap()
     await touch.locator('.wiki-article .glossary-term[aria-label*="几何品质"]').first().tap()

@@ -6,6 +6,7 @@ import { DisplayActivity } from './DisplayActivity'
 import { Icon } from './Icon'
 import { PANEL_DEFAULTS, panelPreference, type PanelId } from './panelLayout'
 import './sidePanel.css'
+import { useReadingZoom } from './readingZoom'
 
 export function usePanelLayout(view: View): CSSProperties {
   const saved = useUI(s => s.settings.panels)
@@ -28,6 +29,7 @@ export function usePanelLayout(view: View): CSSProperties {
 
 /** Desktop chrome; mobile keeps the existing drawers and their touch gestures. */
 export function SidePanel({ id, title, children }: { id: PanelId; title: string; children: ReactNode }) {
+  const reading = useReadingZoom(`panel.${id}`)
   useLocale()
   const mobile = useDevice(s => s.mobile)
   const saved = useUI(s => s.settings.panels)
@@ -48,7 +50,7 @@ export function SidePanel({ id, title, children }: { id: PanelId; title: string;
   }
   if (mobile) return <>{children}</>
   return <div ref={host} className={`side-panel-shell side-${side}`} data-panel={id} data-collapsed={pref.collapsed}>
-    <div className="side-panel-content" hidden={pref.collapsed}>
+    <div className="side-panel-content" hidden={pref.collapsed} {...reading}>
       <DisplayActivity active={!pref.collapsed}>{children}</DisplayActivity>
     </div>
     <button className="side-panel-toggle" aria-label={t(pref.collapsed ? 'layout.panel.expand' : 'layout.panel.collapse', { name: title })}

@@ -1,6 +1,7 @@
 import { SidePanel, usePanelLayout } from '../kit/SidePanel'
 import { usePrestigeDisplay } from './usePrestigeDisplay'
 import { MobileSheet } from '../kit/MobileSheet'
+import { useReadingZoom } from '../kit/readingZoom'
 import { R } from '../../core/registry'
 import { fmt } from '../../core/math/format'
 import Decimal from 'break_eternity.js'
@@ -240,6 +241,7 @@ function SkyGrid({ sky }: { sky: Sky }) {
 }
 
 export function Stars() {
+  const reading = useReadingZoom('panel.stars.resets')
   const panelStyle = usePanelLayout('stars')
   useLocale()
   useGameChange()
@@ -345,7 +347,7 @@ export function Stars() {
           )}
         </div>
       </div>
-      <div className="st-panels">
+      <div className="st-panels" {...reading}>
         <ReforgePanel pending={curves.pending} />
         {s.ward >= 2 && <AscendPanel pending={curves.pending} />}
         {s.ward >= 4 && <UnityPanel pending={curves.pending} />}

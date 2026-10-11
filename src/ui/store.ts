@@ -11,8 +11,9 @@ import type { PerformanceSample } from '../core/performance'
 import { useDisplayActive } from './kit/DisplayActivity'
 import { setLocale, normalizeLocale, type Locale } from '../i18n'
 import { normalizePanels, type PanelPreferences } from './kit/panelLayout'
+import { normalizeReadingZoom, type ReadingZoom } from './kit/wheelGesture'
 
-export type View = 'title' | 'blueprint' | 'studio' | 'ley' | 'album' | 'codex' | 'stars'
+export type View = 'title' | 'blueprint' | 'studio' | 'ley' | 'album' | 'codex' | 'library' | 'stars'
 export type SettingsTab = 'general' | 'save' | 'stats' | 'about' | 'speedrun'
 export type Modal = null | { kind: 'settings'; tab?: SettingsTab } | { kind: 'speedrun' } | { kind: 'offline' } | { kind: 'confirm'; titleKey: string; bodyKey: string; params?: Record<string, string | number>; confirmKey: string; danger?: boolean; prestige?: ResetLayer; onConfirm: () => void; suppress?: 'promptKindChange' } | { kind: 'share'; designId: string } | { kind: 'share-album'; albumId: string } | { kind: 'share-folder'; folderId: string } | { kind: 'import-design' } | { kind: 'ending' } | { kind: 'ink-entry' } | { kind: 'keys' }
 
@@ -47,6 +48,8 @@ export interface Settings {
   resourceBarCollapsed: boolean
   /** Independent widths and collapsed state for each desktop page. */
   panels: PanelPreferences
+  /** Independent content sizes for reading areas; never a browser-page zoom. */
+  readingZoom: ReadingZoom
 }
 export type BuyQty = 1 | 10 | 100 | 'max' | 'milestone' | 'target'
 export type PerfPref = 'auto' | 'full' | 'saver'
@@ -68,14 +71,14 @@ const normalizeFontScale = (v: unknown): number => typeof v === 'number' && FONT
 export const MAX_TOASTS = 3
 /** Phones keep the stack short so the canvas stays in view. */
 export const MAX_TOASTS_PHONE = 2
-const defaults: Settings = { locale: 'zh-CN', music: 0.55, sfx: 0.7, reduceMotion: false, uiScale: 1, fontScale: 1, numberFormat: 'scientific', geometrySound: true, guide: true, promptKindChange: true, performanceWarnings: true, layout: 'auto', perf: 'auto', buyQty: 1, buyLevel: '10', blueprintSnap: false, resourceOrder: [], resourceBarCollapsed: false, panels: {} }
+const defaults: Settings = { locale: 'zh-CN', music: 0.55, sfx: 0.7, reduceMotion: false, uiScale: 1, fontScale: 1, numberFormat: 'scientific', geometrySound: true, guide: true, promptKindChange: true, performanceWarnings: true, layout: 'auto', perf: 'auto', buyQty: 1, buyLevel: '10', blueprintSnap: false, resourceOrder: [], resourceBarCollapsed: false, panels: {}, readingZoom: {} }
 
 function loadSettings(): Settings {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY)
     if (raw) {
       const parsed = JSON.parse(raw)
-      return { ...defaults, ...parsed, locale: normalizeLocale(parsed.locale), fontScale: normalizeFontScale(parsed.fontScale), resourceBarCollapsed: parsed.resourceBarCollapsed === true, panels: normalizePanels(parsed.panels) }
+      return { ...defaults, ...parsed, locale: normalizeLocale(parsed.locale), fontScale: normalizeFontScale(parsed.fontScale), resourceBarCollapsed: parsed.resourceBarCollapsed === true, panels: normalizePanels(parsed.panels), readingZoom: normalizeReadingZoom(parsed.readingZoom) }
     }
   } catch { /* defaults */ }
   const prefersReduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -139,7 +142,7 @@ export const useUI = create<UIState>((set, get) => ({
   resumeStudio: () => withPreparedGame(()=>set(s => ({ view: 'studio', prevView: s.view === 'studio' ? s.prevView : s.view, studioDesign: game.state.studioDraft?.designId, studioResume: true, studioNonce: s.studioNonce + 1 }))),
   setModal: m => set({ modal: m }),
   setSettings: p => {
-    const settings = { ...get().settings, ...p, locale: normalizeLocale(p.locale ?? get().settings.locale), fontScale: normalizeFontScale(p.fontScale ?? get().settings.fontScale), panels: normalizePanels(p.panels ?? get().settings.panels) }
+    const settings = { ...get().settings, ...p, locale: normalizeLocale(p.locale ?? get().settings.locale), fontScale: normalizeFontScale(p.fontScale ?? get().settings.fontScale), panels: normalizePanels(p.panels ?? get().settings.panels), readingZoom: normalizeReadingZoom(p.readingZoom ?? get().settings.readingZoom) }
     localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings))
     setLocale(settings.locale)
     set({ settings })
@@ -152,7 +155,7 @@ export const useUI = create<UIState>((set, get) => ({
     if (ttl > 0) window.setTimeout(() => get().dismiss(id), ttl)
   },
   dismiss: id => set(s => ({ toasts: s.toasts.filter(x => x.id !== id) })),
-  focusCodex: id => withPreparedGame(()=>set(s => ({ view: 'codex', prevView: s.view, codexFocus: id, codexFocusPassive: false }))),
+  focusCodex: id => withPreparedGame(()=>set(s => ({ view: id?.startsWith('wiki:') ? 'library' : 'codex', prevView: s.view, codexFocus: id?.startsWith('wiki:') ? undefined : id, codexFocusPassive: false }))),
 }))
 
 /** Re-render on every game `change` event (purchases, research, blueprint edits). */

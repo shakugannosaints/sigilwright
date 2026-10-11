@@ -9,6 +9,7 @@ import { useDisplayActive } from '../kit/DisplayActivity'
 import { Icon } from '../kit/Icon'
 import { useUI } from '../store'
 import { albumArtwork, albumSnapshot, renderAlbumArtwork } from './artwork'
+import { PanCanvas } from '../kit/PanCanvas'
 
 const palette = () => {
   const css = getComputedStyle(document.documentElement)
@@ -119,7 +120,9 @@ export function AlbumArtworkDialog({ entry, version, onClose }: { entry: AlbumEn
     } }}>
     <div className="modal-head"><span id={label} className="serif modal-title">{entry.name}</span><span className="spacer" />
       <button className="btn ghost icon" onClick={onClose} aria-label={t('common.close')}><Icon name="close" /></button></div>
-    <div className="al-art-large"><AlbumArtworkImage doc={entry.doc} version={version} name={entry.name} /></div>
+    <PanCanvas className="al-art-large" fill minZoom={.5} pad={0} resetKey={entry.id}>
+      <div className="al-art-zoom"><AlbumArtworkImage doc={entry.doc} version={version} name={entry.name} /></div>
+    </PanCanvas>
     <div className="al-share-actions"><AlbumSnapshotButton entry={entry} version={version} />
       <button className="btn sm" onClick={() => { onClose(); useUI.getState().setModal({ kind: 'share-album', albumId: entry.id }) }}><Icon name="share" size={14} />{t('album.share')}</button>
     </div>

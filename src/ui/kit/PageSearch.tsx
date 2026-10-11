@@ -5,6 +5,7 @@ import { useUI, type View } from '../store'
 import { Icon } from './Icon'
 import { openSheet } from './MobileSheet'
 import './pageSearch.css'
+import { useReadingZoom } from './readingZoom'
 
 export interface SearchItem {
   id: string
@@ -94,6 +95,7 @@ export function SearchButton() {
 }
 
 export function PageSearch() {
+  const reading = useReadingZoom('dialog')
   const locale = useLocale()
   const { open, focus, source } = useSearch()
   const view = useUI(s => s.view), gameNonce = useUI(s => s.gameNonce), modal = useUI(s => s.modal)
@@ -139,7 +141,7 @@ export function PageSearch() {
     // Do not restore the old focus after navigation has chosen a new target.
     useSearch.setState({ open: false }); item.select()
   }
-  return <div ref={host} className="page-search panel" role="dialog" aria-label={t('search.title', { page: current?.title ?? t(`nav.${view}`) })}
+  return <div ref={host} className="page-search panel" role="dialog" aria-label={t('search.title', { page: current?.title ?? t(`nav.${view}`) })} {...reading}
     onKeyDown={e => {
       if (e.nativeEvent.isComposing) return
       if (e.key === 'Escape') { e.preventDefault(); close() }
