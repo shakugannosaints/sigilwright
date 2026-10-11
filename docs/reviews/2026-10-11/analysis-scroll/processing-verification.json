@@ -1,0 +1,56 @@
+{
+  "checks": [
+    {
+      "case": {
+        "name": "desktop-zh",
+        "width": 1280,
+        "height": 900,
+        "locale": "zh-CN",
+        "fontScale": 1
+      },
+      "processing": {
+        "clientHeight": 654,
+        "scrollHeight": 1178,
+        "scrollTop": 524,
+        "bottom": 887,
+        "lastBottom": 873.078125
+      }
+    },
+    {
+      "case": {
+        "name": "very-short-desktop",
+        "width": 1024,
+        "height": 320,
+        "locale": "en-US",
+        "fontScale": 1.5,
+        "uiScale": 1.25
+      },
+      "processing": {
+        "clientHeight": 19,
+        "scrollHeight": 2969,
+        "scrollTop": 2950.39990234375,
+        "bottom": 305,
+        "lastBottom": 286.84375
+      }
+    },
+    {
+      "case": {
+        "name": "small-phone",
+        "width": 320,
+        "height": 568,
+        "locale": "en-US",
+        "fontScale": 1.5,
+        "touch": true
+      },
+      "processing": {
+        "clientHeight": 92,
+        "scrollHeight": 2854,
+        "scrollTop": 2761,
+        "bottom": 487,
+        "lastBottom": 473.375
+      }
+    }
+  ],
+  "errors": [],
+  "scope": "Real App, persisted settings, ordinary geometry and economic Workers. Pointer, wheel, expanded comparisons, nested core details and tab switching; Edge headless."
+}

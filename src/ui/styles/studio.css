@@ -145,13 +145,20 @@ html:not(.is-mobile) .studio-stage:has([data-panel='studio.left'][data-collapsed
 .construction-menu .cmd-sug-row.on { background: var(--ley-a1); }
 
 /* ── Analysis panel ─────────────────────────────────────── */
-.studio-analysis { flex: none; width: 300px; margin: 12px 12px 12px 0; display: flex; flex-direction: column; min-height: 0; }
+.studio-analysis { flex: none; width: 300px; margin: 12px 12px 12px 0; display: flex; flex-direction: column; min-height: 0;
+  container: studio-analysis / size; overflow: auto; overscroll-behavior: contain; }
 .an-tabs { display: flex; flex: none; border-bottom: 1px solid var(--line-soft); }
 .an-tabs button { flex: 1; padding: 11px 8px; background: transparent; border: 0; border-bottom: 2px solid transparent; color: var(--text-2); font: inherit; font-size: .75rem; cursor: pointer; }
 .an-tabs button[aria-selected="true"] { color: var(--gold); border-bottom-color: var(--gold); background: var(--gold-a1); }
 .an-tabs button:focus-visible { outline: 1px solid var(--gold); outline-offset: -3px; }
 /* Summaries and expandable details share one scroll area below the fixed tabs. */
 .an-sigil-page { flex: 1; min-height: 0; }
+/* When fixed tabs would consume the available height, scroll the entire panel.
+   Use its actual size so font scaling, zoom and phone sheets follow the same rule. */
+@container studio-analysis (max-height: 200px) {
+  .studio-analysis > .an-sigil-page.scroll, .studio-analysis > .an-bonuses.scroll,
+  .studio-analysis > .processing-body.scroll { flex: none; min-height: auto; overflow: visible; }
+}
 .an-bonus { margin: 3px 0; padding: 8px; border-bottom: 1px solid var(--line-soft); font-size: .75rem; }
 .an-bonus summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--text-1); cursor: pointer; }
 .an-bonus summary::before { content: '›'; color: var(--text-3); }
