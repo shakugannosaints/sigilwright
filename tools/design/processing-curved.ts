@@ -115,7 +115,7 @@ export function domainGeometry(doc:SigilDoc){
   return {a,g,os,inside,directions}
 }
 
-export function evaluateCurved(doc:SigilDoc,stage=6,recipe:InkId='fire',correspondence:'boundary'|'average'='boundary'){
+export function evaluateCurved(doc:SigilDoc,stage=6,recipe:InkId='fire',correspondence:'boundary'|'average'='boundary',legacyPairOrder=false){
   const {a,g,os,inside}=domainGeometry(doc),area=(fn:(ms:number[])=>boolean)=>g.regions.reduce((s,r)=>s+(fn(inside[r.id])?r.area:0),0)
   const outlineEdges=os.map(o=>g.edges.flatMap((e,k)=>e.outlines.includes(o.id)?[k]:[]))
   const bounds=(ids:number[])=>[...new Set(ids.flatMap(i=>g.regions[i].edges))]
@@ -157,7 +157,14 @@ export function evaluateCurved(doc:SigilDoc,stage=6,recipe:InkId='fire',correspo
   const kind=a.cores.length||a.features.subCores.length?'generator':pairs.length?'processing':'amplifier'
   const active=new Set(pairs.flatMap(p=>[p.i,p.j])),pairFor=(i:number,j:number)=>pairs.find(p=>p.i===Math.min(i,j)&&p.j===Math.max(i,j))
   const faces=g.regions.map(r=>{
-    const ms=inside[r.id].filter(i=>active.has(i)),local=pairs.filter(p=>ms.includes(p.i)||ms.includes(p.j)),best=local.reduce((b,p)=>p.speed>b.speed?p:b,{speed:0,yield:0,mix:0})
+    const ms=inside[r.id].filter(i=>active.has(i)),local=pairs.filter(p=>ms.includes(p.i)||ms.includes(p.j))
+    const maximum=Math.max(0,...local.map(p=>p.speed))
+    // Equivalent geometric evidence must not inherit ordering from absolute
+    // coordinates or roundoff. Resolve ties using actual harmony and yield.
+    // No evidence is added together; the physical face still works once.
+    const candidates=legacyPairOrder?local:local.filter(p=>maximum-p.speed<=1e-8)
+    const best=candidates.reduce((b,p)=>legacyPairOrder?p.speed>b.speed?p:b:
+      p.mix>b.mix+1e-10||Math.abs(p.mix-b.mix)<=1e-10&&p.yield>b.yield?p:b,{speed:0,yield:0,mix:0})
     const form=Math.sqrt(clamp(4*Math.PI*r.area/Math.max(1e-10,r.perimeter**2))),weight=ms.length?r.area*(.3+.7*form)/(1+.35*Math.max(0,ms.length-2)**2):0,affinity=color(r.edges,recipe)
     return {id:r.id,ms,weight,e:weight/.8*(.25+.75*best.speed)*(1+.5*affinity+.7*best.mix)*a.eta,y:1+1.6*best.yield*(1+.5*affinity+1.5*best.mix)*a.eta}
   })

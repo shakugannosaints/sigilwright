@@ -3,7 +3,7 @@ import {createServer} from 'vite'
 import {mkdirSync,readFileSync,writeFileSync} from 'node:fs'
 import {resolve} from 'node:path'
 import assert from 'node:assert/strict'
-const out=resolve('docs/reviews/2026-10-11/processing-curved')
+const out=resolve(process.argv.find(arg=>arg.startsWith('--out='))?.slice(6)??'docs/reviews/2026-10-11/processing-curved')
 const server=await createServer({configFile:false,cacheDir:'F:/temp/codex/sigilwright-processing-curved/vite',server:{middlewareMode:true,hmr:false,ws:false,watch:null},appType:'custom'})
 try{
   await server.ssrLoadModule('/src/content/index.ts')

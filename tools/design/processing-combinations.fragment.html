@@ -1,0 +1,91 @@
+<div id="processing-combinations-experiment">
+  <h3>加工阵组合与逐步优化</h3>
+  <div class="viz-controls">
+    <label class="form-label">构筑方向
+      <select class="form-select" data-route></select>
+    </label>
+    <label class="form-label">有效供料 F/C₀
+      <select class="form-select" data-feed><option value="0.25">0.25</option><option value="0.5" selected>0.5</option><option value="1">1</option><option value="2">2</option><option value="10">10</option></select>
+    </label>
+  </div>
+  <div class="viz-row">
+    <button type="button" class="btn" data-prev>上一稿</button>
+    <span class="tabular-nums" data-index></span>
+    <button type="button" class="btn" data-next>下一稿</button>
+  </div>
+  <figure>
+    <svg data-drawing role="img"></svg>
+    <figcaption data-name></figcaption>
+  </figure>
+  <div class="viz-row tabular-nums" aria-live="polite">
+    <span data-speed></span><span data-yield></span><span data-output></span>
+  </div>
+  <div class="text-small" data-detail></div>
+  <div class="text-small text-muted" data-budget></div>
+</div>
+<style>
+  #processing-combinations-experiment figure { margin: 0.5rem 0; }
+  #processing-combinations-experiment [data-drawing] { display: block; width: 100%; }
+  #processing-combinations-experiment [data-name] { color: var(--foreground); }
+  #processing-combinations-experiment [data-detail] { margin: 0.5rem 0; }
+  #processing-combinations-experiment .ghost { fill: none; stroke: var(--foreground); opacity: 0.17; stroke-width: 1.2; vector-effect: non-scaling-stroke; }
+  #processing-combinations-experiment .paint { fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  #processing-combinations-experiment .ward { fill: none; stroke: var(--border); stroke-width: 1; vector-effect: non-scaling-stroke; }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('processing-combinations-experiment');
+  const data = /*MODEL_DATA*/null;
+  if (!data) return;
+  const select = root.querySelector('[data-route]');
+  const feedSelect = root.querySelector('[data-feed]');
+  const routes = [...new Set(data.map(row => row.route))];
+  const saved = window.openai?.widgetState;
+  let route = routes.includes(saved?.modelContent?.route) ? saved.modelContent.route : '圆叶混编';
+  let index = Number.isInteger(saved?.privateContent?.index) ? saved.privateContent.index : 0;
+  let feed = [0.25,0.5,1,2,10].includes(saved?.modelContent?.feed) ? saved.modelContent.feed : 0.5;
+  select.innerHTML = routes.map(name => '<option>' + name + '</option>').join('');
+  const svg = root.querySelector('[data-drawing]');
+  function render() {
+    const rows = data.filter(row => row.route === route);
+    index = Math.max(0, Math.min(index, rows.length - 1));
+    const row = rows[index];
+    select.value = route;
+    feedSelect.value = String(feed);
+    root.querySelector('[data-prev]').disabled = index === 0;
+    root.querySelector('[data-next]').disabled = index === rows.length - 1;
+    root.querySelector('[data-index]').textContent = (index + 1) + ' / ' + rows.length;
+    root.querySelector('[data-name]').textContent = row.name;
+    root.querySelector('[data-speed]').textContent = '加工速度 E ' + row.E.toFixed(3);
+    root.querySelector('[data-yield]').textContent = '原料利用率 Y ' + row.Y.toFixed(3);
+    root.querySelector('[data-output]').textContent = '比较产量 ' + Math.min(row.E,feed*row.Y).toFixed(3) + ' C₀';
+    root.querySelector('[data-budget]').textContent = '总墨量 ' + row.budget + '；E、Y 为提案模型值，尚未接入游戏。';
+    root.querySelector('[data-detail]').textContent = row.note;
+    const width = root.getBoundingClientRect().width;
+    const height = Math.min(width, 470);
+    const scale = (Math.min(width, height) - 20) / 2.08;
+    svg.setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+    svg.setAttribute('height', height);
+    svg.setAttribute('aria-label', row.name + '，加工速度 ' + row.E.toFixed(3) + '，原料利用率 ' + row.Y.toFixed(3));
+    const paths = row.drawing.paths.map(path => '<path class="' + (path.rgb ? 'paint' : 'ghost') + '" ' + (path.rgb ? 'stroke="color-mix(in srgb, rgb(' + path.rgb.join(',') + ') 82%, var(--foreground))" ' : '') + 'd="' + path.d + '"/>').join('');
+    svg.innerHTML = '<title>' + row.name + '</title><g transform="translate(' + width / 2 + ' ' + height / 2 + ') scale(' + scale + ')"><circle class="ward" r="1"/>' + paths + '</g>';
+  }
+  function persist() {
+    window.openai?.setWidgetState?.({ modelContent: { route, feed, name: data.filter(row => row.route === route)[index].name }, privateContent: { index } }).catch(() => {});
+  }
+  select.addEventListener('change', () => { route = select.value; index = 0; render(); persist(); });
+  feedSelect.addEventListener('change', () => { feed = +feedSelect.value; render(); persist(); });
+  root.querySelector('[data-prev]').addEventListener('click', () => { index--; render(); persist(); });
+  root.querySelector('[data-next]').addEventListener('click', () => { index++; render(); persist(); });
+  window.addEventListener('openai:set_globals', event => {
+    const state = event.detail?.globals?.widgetState;
+    if (!routes.includes(state?.modelContent?.route)) return;
+    route = state.modelContent.route;
+    index = Number.isInteger(state?.privateContent?.index) ? state.privateContent.index : 0;
+    feed = [0.25,0.5,1,2,10].includes(state?.modelContent?.feed) ? state.modelContent.feed : 0.5;
+    render();
+  });
+  new ResizeObserver(render).observe(root);
+  render();
+})();
+</script>

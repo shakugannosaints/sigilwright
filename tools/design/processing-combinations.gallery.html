@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>加工阵 · 组合与逐步优化</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e1220;color:#e7decc;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1200px;margin:auto;padding:25px 22px}h1{font-size:25px;font-weight:500;margin:0}h2{font-size:20px;font-weight:500}p{color:#b5ad9b}nav,.controls{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0;align-items:center}button,select{font:inherit;color:inherit;background:#161b2b;border:1px solid #514b3d;border-radius:5px;padding:7px 12px}button{cursor:pointer}button[aria-pressed=true]{color:#f2ce83;border-color:#a28751;background:#2b2a28}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px}.drawing{display:block;width:100%;aspect-ratio:1}.drawing path{fill:none;stroke-width:.006;stroke-linecap:round;stroke-linejoin:round}.drawing .ghost{stroke:#b7a878;opacity:.22;stroke-width:.004}.drawing .ward{fill:none;stroke:#767b91;opacity:.25;stroke-width:.003}.label{color:#e6c788}.metrics{display:flex;gap:14px;flex-wrap:wrap;font-variant-numeric:tabular-nums}.note,.evidence,.receipt{color:#b5ad9b;font-size:14px}.note{margin-top:5px}.rate{color:#e6c788}.table{width:100%;border-collapse:collapse;font-size:14px}.table td,.table th{text-align:left;padding:7px 5px;border-bottom:1px solid #343747}a{color:#e6c788}footer{margin-top:25px}details{margin-top:16px}article details{margin-top:5px}@media(max-width:650px){main{padding:18px 14px}.grid{grid-template-columns:1fr}.optional{display:none}}
+</style>
+<main>
+  <h1>加工阵 · 组合与逐步优化</h1>
+  <p>相同 400 点总墨量、相同提案研究与承载。图形由原生圆和圆弧组成；保留弱收益与无效改动作为对照。E、Y 尚未接入游戏。</p>
+  <nav id="routes" aria-label="构筑路线"></nav>
+  <div class="controls"><label for="feed">有效供料 F/C₀</label><select id="feed"><option value="0.25">0.25</option><option value="0.5" selected>0.5</option><option value="1">1</option><option value="2">2</option><option value="10">10</option></select></div>
+  <h2 id="route-name"></h2><div class="grid" id="drawings"></div>
+  <details><summary>全部提案数值</summary><table class="table"><thead><tr><th>阵图</th><th>E</th><th>Y</th><th class="optional">物理长度</th></tr></thead><tbody id="table"></tbody></table></details>
+  <footer><a href="designs-geometry.txt">几何分享码</a> · <a href="designs-painted.txt">染色分享码</a> · <a href="results.json">核验与账单</a> · <a href="search.json">有界搜索</a></footer>
+</main>
+<script>
+const rows=/*MODEL_DATA*/null;
+window.__combinationResults=rows;
+const routes=[...new Set(rows.map(r=>r.route))],initial=new URLSearchParams(location.search).get('route');
+let current=routes.includes(initial)?initial:routes[0];
+const names={'ink.raw':'原墨','ink.fire':'炎墨','ink.water':'潮墨','ink.steam':'汽墨'};
+function picture(r){return '<svg class="drawing" role="img" viewBox="-1.04 -1.04 2.08 2.08" aria-label="'+r.name+'"><title>'+r.name+'</title><circle class="ward" r="1"/>'+r.drawing.paths.map(p=>'<path class="'+(p.rgb?'paint':'ghost')+'" '+(p.rgb?'stroke="rgb('+p.rgb.join(',')+')" ':'')+'d="'+p.d+'"/>').join('')+'</svg>'}
+function render(){
+  document.getElementById('route-name').textContent=current;
+  document.getElementById('routes').innerHTML=routes.map(r=>'<button type="button" data-route="'+r+'" aria-pressed="'+(r===current)+'">'+r+'</button>').join('');
+  const feed=+document.getElementById('feed').value;
+  document.getElementById('drawings').innerHTML=rows.filter(r=>r.route===current).map(r=>{
+    const bill=Object.entries(r.bill).map(([k,v])=>(names[k]??k)+' '+v.toFixed(3)).join('，')||'0';
+    return '<article>'+picture(r)+'<div class="label">'+r.name+'</div><div class="metrics"><span>加工速度 E '+r.E.toFixed(3)+'</span><span>原料利用率 Y '+r.Y.toFixed(3)+'</span></div><div class="rate">持续产量 '+Math.min(r.E,feed*r.Y).toFixed(3)+' C₀</div><div class="evidence">'+(r.recipe==='steam'?'汽墨':'炎墨')+'配方；'+r.cycles+' 处环列，'+r.couplings+' 处父子对应；物理长度 '+r.length.toFixed(3)+'</div><div class="note">'+r.note+'</div><details class="receipt"><summary>本次编辑账单</summary>'+bill+'</details></article>'
+  }).join('');
+  document.querySelectorAll('[data-route]').forEach(b=>b.onclick=()=>{current=b.dataset.route;render()});
+}
+document.getElementById('table').innerHTML=rows.map(r=>'<tr><td>'+r.name+'</td><td>'+r.E.toFixed(3)+'</td><td>'+r.Y.toFixed(3)+'</td><td class="optional">'+r.length.toFixed(3)+'</td></tr>').join('');
+document.getElementById('feed').addEventListener('change',render);render();
+</script>
+</html>
