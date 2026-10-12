@@ -15,6 +15,16 @@ const entry = (html: string, id: string) => html.slice(html.indexOf(`data-atlas-
 beforeEach(() => { game.state = new Game().state; game.invalidate() })
 afterEach(() => { game.state = previous; game.invalidate(); setLocale(previousLocale) })
 afterAll(() => vi.unstubAllGlobals())
+it.each(['zh-CN', 'en-US'] as const)('renders translated riddles for undiscovered ley figures in %s', locale => {
+ setLocale(locale); game.state.ward = 5; game.state.research = ['r.ley']; game.invalidate()
+ const html = atlas()
+ for (const n of R.leyNamed.all()) {
+  const key = `${n.flavorKey}.riddle`, text = t(key)
+  expect(text).not.toBe(key)
+  expect(html).toContain(text)
+  expect(html).not.toContain(key)
+ }
+})
 it.each(['zh-CN', 'en-US'] as const)('shows discovered figure and tool requirements without active rewards in %s', locale => {
  setLocale(locale); game.state.namedDiscoveries[id] = 1; game.invalidate()
  const card = entry(atlas(), id)

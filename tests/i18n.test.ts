@@ -23,7 +23,7 @@ function walk(dir: string, out: string[] = []): string[] {
 function requiredKeys(): Set<string> {
   const keys = new Set<string>()
   const add = (k?: string) => { if (k) keys.add(k) }
-  const groups = [R.primitives, R.constructs, R.rules, R.named, R.resources, R.stats, R.upgrades, R.research, R.stars, R.familiars, R.nodes, R.prestige, R.commands, R.techniques, R.trials, R.wardTiers] as const
+  const groups = [R.primitives, R.constructs, R.rules, R.named, R.leyNamed, R.resources, R.stats, R.upgrades, R.research, R.stars, R.familiars, R.nodes, R.prestige, R.commands, R.techniques, R.trials, R.wardTiers] as const
   for (const g of groups) {
     for (const d of (g as unknown as { all(): Record<string, unknown>[] }).all()) {
       for (const f of ['nameKey', 'descKey', 'flavorKey', 'bonusKey', 'hintKey']) add(d[f] as string | undefined)
@@ -31,7 +31,7 @@ function requiredKeys(): Set<string> {
   }
   for (const r of R.resources.all()) { add(`res.${r.id}`); add(`res.${r.id}.desc`) }
   for (const p of R.primitives.all()) for (const s of p.params) add(`param.${s.key}`)
-  for (const n of R.named.all()) add(`${n.flavorKey}.riddle`)
+  for (const n of [...R.named.all(), ...R.leyNamed.all()]) if (n.flavorKey) add(`${n.flavorKey}.riddle`)
   for (const r of R.research.all()) for (const x of r.unlocks.tools ?? []) add(`tool.${x}`)
   const expand: [string, string[]][] = [
     ['studio.phase.', ['core', 'structure', 'global', 'load', 'named']],
