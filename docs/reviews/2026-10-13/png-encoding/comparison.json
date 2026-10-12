@@ -1,0 +1,348 @@
+{
+  "baselineCommit": "17c0bec2f670c2ac14226fc4e1aad00b65ddd050",
+  "allSixRunsRatesIdentical": true,
+  "inputSha256": "61295877c08635f9489f64fbb51374e8c8fc93c2e008239425edb2e9ce23f52a",
+  "summary": {
+    "before": [
+      {
+        "scenario": "startup",
+        "frameP95Ms": 16.80000000000109,
+        "frameMaxMs": 1233.2999999999997,
+        "longTasks": 15,
+        "longTaskTotalMs": 5375,
+        "longTaskMaxMs": 795,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "blueprint-idle",
+        "frameP95Ms": 16.799999999999272,
+        "frameMaxMs": 17.099999999998545,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-edit",
+        "frameP95Ms": 16.80000000000291,
+        "frameMaxMs": 49.89999999999782,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-online",
+        "frameP95Ms": 16.799999999999272,
+        "frameMaxMs": 16.900000000001455,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 4.800000004470348,
+        "tickMaxMs": 15.399999998509884,
+        "calls": {
+          "applyCurioFloors": 90,
+          "runWeightedSupply": 90,
+          "automationWake": 114,
+          "productionShape": 114,
+          "flow": 1476,
+          "productionFor": 246,
+          "observeReforgePeak": 114,
+          "checkUnlocks": 114,
+          "rate": 18,
+          "bestCurveP": 72,
+          "reforgeGain": 72
+        }
+      }
+    ],
+    "after": [
+      {
+        "scenario": "startup",
+        "frameP95Ms": 16.80000000000109,
+        "frameMaxMs": 1283.3,
+        "longTasks": 14,
+        "longTaskTotalMs": 5094,
+        "longTaskMaxMs": 816,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "blueprint-idle",
+        "frameP95Ms": 16.799999999999272,
+        "frameMaxMs": 16.900000000001455,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-edit",
+        "frameP95Ms": 16.900000000001455,
+        "frameMaxMs": 233.20000000000073,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-online",
+        "frameP95Ms": 16.80000000000291,
+        "frameMaxMs": 17.099999999998545,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 5.199999995529652,
+        "tickMaxMs": 17.299999997019768,
+        "calls": {
+          "applyCurioFloors": 90,
+          "runWeightedSupply": 90,
+          "automationWake": 114,
+          "productionShape": 114,
+          "flow": 1476,
+          "productionFor": 246,
+          "observeReforgePeak": 114,
+          "checkUnlocks": 114,
+          "rate": 18,
+          "bestCurveP": 72,
+          "reforgeGain": 72
+        }
+      }
+    ]
+  },
+  "profiles": {
+    "before": {
+      "rawSha256": "3f0ceaaa0a7a881426337b1c1ce85d3668d0181d48a430f8e4d43f150bd42f40",
+      "toBlobSelfSampleMs": 494.6789999999999,
+      "topOwnSamples": [
+        {
+          "function": "(idle)",
+          "url": "",
+          "line": -1,
+          "column": -1,
+          "selfSampleMs": 15001.389000000085
+        },
+        {
+          "function": "(program)",
+          "url": "",
+          "line": -1,
+          "column": -1,
+          "selfSampleMs": 2321.7130000000025
+        },
+        {
+          "function": "toBlob",
+          "url": "",
+          "line": -1,
+          "column": -1,
+          "selfSampleMs": 494.6789999999999
+        },
+        {
+          "function": "querySelectorAll",
+          "url": "",
+          "line": -1,
+          "column": -1,
+          "selfSampleMs": 158.09600000000003
+        },
+        {
+          "function": "hasResearch",
+          "url": "http://127.0.0.1:4194/assets/shell-startup-CKxBt9lU.js",
+          "line": 68,
+          "column": 366310,
+          "selfSampleMs": 109.64499999999995
+        },
+        {
+          "function": "Le",
+          "url": "http://127.0.0.1:4194/assets/vendor-DIj6wGxG.js",
+          "line": 8,
+          "column": 113973,
+          "selfSampleMs": 93.78500000000004
+        },
+        {
+          "function": "zc",
+          "url": "http://127.0.0.1:4194/assets/vendor-DIj6wGxG.js",
+          "line": 71,
+          "column": 112490,
+          "selfSampleMs": 84.042
+        },
+        {
+          "function": "(garbage collector)",
+          "url": "",
+          "line": -1,
+          "column": -1,
+          "selfSampleMs": 80.83100000000003
+        },
+        {
+          "function": "getBoundingClientRect",
+          "url": "",
+          "line": -1,
+          "column": -1,
+          "selfSampleMs": 70.57400000000003
+        },
+        {
+          "function": "getBoundingClientRect",
+          "url": "",
+          "line": -1,
+          "column": -1,
+          "selfSampleMs": 59.518
+        },
+        {
+          "function": "hasResearch",
+          "url": "http://127.0.0.1:4194/assets/shell-startup-CKxBt9lU.js",
+          "line": 68,
+          "column": 366310,
+          "selfSampleMs": 58.03500000000001
+        },
+        {
+          "function": "l",
+          "url": "http://127.0.0.1:4194/assets/vendor-DIj6wGxG.js",
+          "line": 8,
+          "column": 109812,
+          "selfSampleMs": 45.464
+        }
+      ],
+      "scope": "First save replacement through blueprint idle; cumulative own CPU samples, not individual task durations or whole encoding CPU"
+    },
+    "after": {
+      "rawSha256": "3df3bf53dfbde8dac273258ac9be4d0c6e09d7231434f524d5fdbdbed7c47646",
+      "toBlobSelfSampleMs": 0,
+      "topOwnSamples": [
+        {
+          "function": "(idle)",
+          "url": "",
+          "line": -1,
+          "column": -1,
+          "selfSampleMs": 12611.095999999989
+        },
+        {
+          "function": "(program)",
+          "url": "",
+          "line": -1,
+          "column": -1,
+          "selfSampleMs": 1774.109000000001
+        },
+        {
+          "function": "",
+          "url": "http://127.0.0.1:4195/assets/shell-startup-AzTrmh31.js",
+          "line": 68,
+          "column": 620756,
+          "selfSampleMs": 332.82699999999966
+        },
+        {
+          "function": "querySelectorAll",
+          "url": "",
+          "line": -1,
+          "column": -1,
+          "selfSampleMs": 100.90699999999994
+        },
+        {
+          "function": "Le",
+          "url": "http://127.0.0.1:4195/assets/vendor-DIj6wGxG.js",
+          "line": 8,
+          "column": 113973,
+          "selfSampleMs": 89.60800000000002
+        },
+        {
+          "function": "hasResearch",
+          "url": "http://127.0.0.1:4195/assets/shell-startup-AzTrmh31.js",
+          "line": 68,
+          "column": 366310,
+          "selfSampleMs": 75.141
+        },
+        {
+          "function": "(garbage collector)",
+          "url": "",
+          "line": -1,
+          "column": -1,
+          "selfSampleMs": 73.457
+        },
+        {
+          "function": "zc",
+          "url": "http://127.0.0.1:4195/assets/vendor-DIj6wGxG.js",
+          "line": 71,
+          "column": 112490,
+          "selfSampleMs": 69.569
+        },
+        {
+          "function": "getBoundingClientRect",
+          "url": "",
+          "line": -1,
+          "column": -1,
+          "selfSampleMs": 53.70399999999999
+        },
+        {
+          "function": "getBoundingClientRect",
+          "url": "",
+          "line": -1,
+          "column": -1,
+          "selfSampleMs": 46.55500000000001
+        },
+        {
+          "function": "l",
+          "url": "http://127.0.0.1:4195/assets/vendor-DIj6wGxG.js",
+          "line": 8,
+          "column": 109812,
+          "selfSampleMs": 43.666
+        },
+        {
+          "function": "postMessage",
+          "url": "",
+          "line": -1,
+          "column": -1,
+          "selfSampleMs": 41.541999999999994
+        }
+      ],
+      "scope": "First save replacement through blueprint idle; cumulative own CPU samples, not individual task durations or whole encoding CPU"
+    }
+  },
+  "finalSourceHashes": {
+    "src/ui/sigil/bitmap.tsx": "fb205c3ba58154d6d421646a73de14d68727296f30f1ba3ea38abe543f1cf0b5",
+    "src/ui/sigil/pngEncoder.ts": "a1ff72c3eb8e0fd1919ddb3f5d885de2156ac2012276313b165abc08ca22f7b6",
+    "src/ui/sigil/png.worker.ts": "19767f6d71e7f4f2ed231de7f7c3c9e28fd546c94e4b38516df1e974376bb931",
+    "tools/audits/shell-display-bench.mjs": "95ab6d48bace28949e81b942d47c83e6af6313b81ef7a03aad6f7fd3056d9ae9"
+  },
+  "measuredBuildAssets": {
+    "before": {
+      "shell-startup-CKxBt9lU.js": "af9b77bf1ebc0671dbde2c67b3a01d36809c1597ba81337294bf63b9c1ec9eec",
+      "releases-B-KfJzP1.js": "1ddf4cf383e9e91edb013105f21f4483bfd7668011e0eb8b038c9ae9186045c9",
+      "rolldown-runtime-hePW80VL.js": "580ad8c58061a4dde99bde0a56905e382f0568516ee2f5b84dbfb52085709021",
+      "vendor-DIj6wGxG.js": "e60cf2c231cdefd9e7892defbbd34c2e007226a4bd3bcea28240b880a0e2904b",
+      "code.worker-DqVO1Lvf.js": "cbf75e4ee12825eea1883b610bed0e5b5bab63f06df02a848f161956e15285d9",
+      "compute.worker-Cn6w08Ps.js": "db99bbf8286c41552356defec4ab2edd432111454e37db65893ad13c0baf9fd9",
+      "nested.worker-DwRw2-0X.js": "7ef0145eaca6ba7e2f36d36285d544d908c862f695b6566278372b537b6ab1a0",
+      "save.worker-D3NOmua8.js": "64a269318e5508110ae08a5ab7e6aca72bc72d7602e879b7dfe6298321f0b4fd"
+    },
+    "after": {
+      "shell-startup-AzTrmh31.js": "dfd4d5cccbb40b3f14934b8a0a514101a03d25489f8bb062f20651404916d53f",
+      "releases-B-KfJzP1.js": "1ddf4cf383e9e91edb013105f21f4483bfd7668011e0eb8b038c9ae9186045c9",
+      "rolldown-runtime-hePW80VL.js": "580ad8c58061a4dde99bde0a56905e382f0568516ee2f5b84dbfb52085709021",
+      "vendor-DIj6wGxG.js": "e60cf2c231cdefd9e7892defbbd34c2e007226a4bd3bcea28240b880a0e2904b",
+      "code.worker-DqVO1Lvf.js": "cbf75e4ee12825eea1883b610bed0e5b5bab63f06df02a848f161956e15285d9",
+      "compute.worker-Cn6w08Ps.js": "db99bbf8286c41552356defec4ab2edd432111454e37db65893ad13c0baf9fd9",
+      "nested.worker-DwRw2-0X.js": "7ef0145eaca6ba7e2f36d36285d544d908c862f695b6566278372b537b6ab1a0",
+      "png.worker-DRYnMpug.js": "318ca240a27e688e745abbf8e4781a0b5b867477c9c49ae4441fe07ab3f3037c",
+      "save.worker-D3NOmua8.js": "64a269318e5508110ae08a5ab7e6aca72bc72d7602e879b7dfe6298321f0b4fd"
+    }
+  },
+  "finalBuildAssets": {
+    "shell-startup-Dr-SdNl2.js": "8fad2bdd0f16b2762cf534ab9ddaece3806772ee9eb028427f08a8bd2c98c206",
+    "releases-B-KfJzP1.js": "1ddf4cf383e9e91edb013105f21f4483bfd7668011e0eb8b038c9ae9186045c9",
+    "rolldown-runtime-hePW80VL.js": "580ad8c58061a4dde99bde0a56905e382f0568516ee2f5b84dbfb52085709021",
+    "vendor-DIj6wGxG.js": "e60cf2c231cdefd9e7892defbbd34c2e007226a4bd3bcea28240b880a0e2904b",
+    "code.worker-DqVO1Lvf.js": "cbf75e4ee12825eea1883b610bed0e5b5bab63f06df02a848f161956e15285d9",
+    "compute.worker-Cn6w08Ps.js": "db99bbf8286c41552356defec4ab2edd432111454e37db65893ad13c0baf9fd9",
+    "nested.worker-DwRw2-0X.js": "7ef0145eaca6ba7e2f36d36285d544d908c862f695b6566278372b537b6ab1a0",
+    "png.worker-DRYnMpug.js": "318ca240a27e688e745abbf8e4781a0b5b867477c9c49ae4441fe07ab3f3037c",
+    "save.worker-D3NOmua8.js": "64a269318e5508110ae08a5ab7e6aca72bc72d7602e879b7dfe6298321f0b4fd"
+  },
+  "limits": "Timed candidate precedes handler cleanup and handled worker load-error suppression. Final regression/build/pixel/App acceptance recorded separately."
+}

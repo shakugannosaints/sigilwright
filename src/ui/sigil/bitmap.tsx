@@ -7,6 +7,7 @@ import { buildNestedDrawing, type NestedUse } from './nested'
 import { FadedPath, SigilVector, shapeGeom, STUDIO_RAY_FADE, type SigilThumbProps } from './render'
 import type { SigilDoc } from '../../core/sigil/types'
 import type { ThumbnailAnalysis } from './presentation'
+import { encodePng } from './pngEncoder'
 
 const f = (x: number) => String(x)
 export interface Bitmap { href: string; span: number; pixels: number }
@@ -149,8 +150,7 @@ async function drawRaster(markup: string, size: number, colors: Map<string, stri
     ctx.drawImage(image, 0, 0, pixels, pixels)
     // PNG encoding must not block interaction while dozens of nested previews
     // finish together. Keep data URLs so exported SVGs remain self-contained.
-    const blob = await new Promise<Blob>((resolve, reject) => canvas!.toBlob(value =>
-      value ? resolve(value) : reject(new Error('preview encode')), 'image/png'))
+    const blob = await encodePng(canvas, signal)
     check(signal)
     const href = await new Promise<string>((resolve, reject) => {
       const reader = new FileReader()

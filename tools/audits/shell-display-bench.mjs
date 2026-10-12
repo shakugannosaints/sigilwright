@@ -15,18 +15,23 @@ try {
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 } })
     await page.addInitScript(() => {
       window.workerTasks = []
+      window.pngEncoders = 0; window.pngRasterAt = 0
       const NativeWorker = window.Worker
       window.Worker = class extends NativeWorker {
         constructor(url, options) {
           super(url, options); this.role = options?.name
           this.addEventListener('message', ({ data }) => {
+            if(this.role==='png')window.workerTasks.push({role:this.role,seq:data.seq,encoded:true,bytes:data.blob?.size,error:data.error,at:performance.now()})
+            if(this.role==='png' && this.pngPending){this.pngPending--;window.pngEncoders--;window.pngRasterAt=performance.now()}
             if (data.preview) window.workerTasks.push({ role: this.role, seq: data.seq, at: performance.now(), bytes: typeof data.preview === 'string' ? data.preview.length : undefined, displayChars: data.preview.display?.length, geometryRows: data.preview.geometry?.length, pointBytes: data.preview.geometry?.reduce((sum,row)=>sum+Object.values(row.preview.points).filter(v=>ArrayBuffer.isView(v)).reduce((n,v)=>n+v.byteLength,0),0), timings: data.timings, partial: data.partial, cacheOnly: data.cacheOnly })
           })
         }
         postMessage(data, ...args) {
+          if(this.role==='png'){this.pngPending=(this.pngPending??0)+1;window.pngEncoders++;window.pngRasterAt=performance.now()}
           window.workerTasks.push({ role: this.role, request: true, seq: data.seq, at: performance.now(), snapshotBytes: data.snapshot?.length, inventory: !!data.inventory })
           return super.postMessage(data, ...args)
         }
+        terminate(){if(this.pngPending){window.pngEncoders-=this.pngPending;this.pngPending=0;window.pngRasterAt=performance.now()}return super.terminate()}
       }
     })
     page.on('pageerror', e => result.errors.push(e.message))
@@ -85,7 +90,7 @@ try {
           const first = d.doc.shapes[0]; if (first) d.doc = { ...d.doc, shapes: [{ ...first, p: { ...first.p, cx: (first.p.cx ?? 0) + .00001 } }, ...d.doc.shapes.slice(1)] };
           d.rev++; g.invalidate(); g.bus.emit('change', undefined) },
         tickReady() { return !online || online.prepareOnlineCaches(g) },
-        artReady() { return encoders === 0 && performance.now() - rasterAt > 2000 },
+        artReady() { return encoders === 0 && window.pngEncoders === 0 && performance.now() - Math.max(rasterAt,window.pngRasterAt) > 2000 },
         tick() { const start = performance.now(); tickDetails = {}; try { g.tick(.1, .1) } finally {
           stats.tickMs.push(performance.now() - start); stats.tickDetails.push(tickDetails); tickDetails = undefined; stats.tickCount++ } },
         rateCheck() { return Object.fromEntries(Object.entries(g.produce).map(([id, n]) => [id, n.toString()])) },

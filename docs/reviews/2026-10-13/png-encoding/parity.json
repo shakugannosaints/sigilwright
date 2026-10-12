@@ -1,0 +1,115 @@
+{
+  "browser": "Edge",
+  "errors": [],
+  "checks": [
+    {
+      "mode": "worker",
+      "workers": 2,
+      "rows": [
+        {
+          "scenario": "alpha-gradient-overlap",
+          "ms": 99.5,
+          "channels": 262144,
+          "changed": 0,
+          "maxError": 0
+        },
+        {
+          "scenario": "non-scaling-svg",
+          "ms": 0,
+          "channels": 262144,
+          "changed": 0,
+          "maxError": 0
+        },
+        {
+          "scenario": "nested-ray-thumbnail",
+          "ms": 0,
+          "channels": 65536,
+          "changed": 0,
+          "maxError": 0
+        }
+      ]
+    },
+    {
+      "mode": "unavailable",
+      "workers": 0,
+      "rows": [
+        {
+          "scenario": "alpha-gradient-overlap",
+          "ms": 5,
+          "channels": 262144,
+          "changed": 0,
+          "maxError": 0
+        },
+        {
+          "scenario": "non-scaling-svg",
+          "ms": 0,
+          "channels": 262144,
+          "changed": 0,
+          "maxError": 0
+        },
+        {
+          "scenario": "nested-ray-thumbnail",
+          "ms": 0,
+          "channels": 65536,
+          "changed": 0,
+          "maxError": 0
+        }
+      ]
+    },
+    {
+      "mode": "failure",
+      "workers": 2,
+      "rows": [
+        {
+          "scenario": "alpha-gradient-overlap",
+          "ms": 13.699999995529652,
+          "channels": 262144,
+          "changed": 0,
+          "maxError": 0
+        },
+        {
+          "scenario": "non-scaling-svg",
+          "ms": 0,
+          "channels": 262144,
+          "changed": 0,
+          "maxError": 0
+        },
+        {
+          "scenario": "nested-ray-thumbnail",
+          "ms": 0,
+          "channels": 65536,
+          "changed": 0,
+          "maxError": 0
+        }
+      ]
+    },
+    {
+      "mode": "load-failure",
+      "workers": 2,
+      "rows": [
+        {
+          "scenario": "alpha-gradient-overlap",
+          "ms": 17.19999999552965,
+          "channels": 262144,
+          "changed": 0,
+          "maxError": 0
+        },
+        {
+          "scenario": "non-scaling-svg",
+          "ms": 0,
+          "channels": 262144,
+          "changed": 0,
+          "maxError": 0
+        },
+        {
+          "scenario": "nested-ray-thumbnail",
+          "ms": 0,
+          "channels": 65536,
+          "changed": 0,
+          "maxError": 0
+        }
+      ]
+    }
+  ],
+  "limits": "Native Edge pixel parity for RGBA/gradient/overlap, SVG non-scaling strokes and nested ray thumbnails. No Firefox or physical-device validation."
+}

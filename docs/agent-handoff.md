@@ -325,6 +325,8 @@ Shell 几何交接使用 native structured clone 与 `packPreview` 新分配的�
 
 后台快照的序列化片段复用见 [快照基准](reviews/2026-10-12/snapshot-fragments/README.md)。`analysisSnapshot` 为每个 Game／state owner 保存弱引用的图库与图录 JSON 片段；图稿正文沿用 `SavePartsBuilder` 的不可变正文／修订契约，字段签名还比较标量元数据和小型数组当前内容。不能直接原地修改正文后不更新 rev；同版本换正文引用会重编，换 owner 清空全部片段。撤销历史始终清空，草稿与速通记录仍排除；钱包、研究、蓝图、图录列表顺序等每次读取当前值，不能把整份快照按 Game／几何键缓存。工作格式仍是完整旧式 JSON，只改变序列化方式，不改变持久化存档或 Worker 协议。大幅改动一份图稿时仍需编译其新片段；未缓存的根字段与完整文本传递仍有成本。
 
+缩略图 raster 的 PNG 编码见 [编码迁移验收](reviews/2026-10-13/png-encoding/README.md)：`pngEncoder` 只转移新读回的 RGBA 缓冲，保留原画布供回退，不得转移分析缓存。共享暖 Worker 空闲 30 秒释放，取消会终止当前任务；无能力／失败／超时／输入超过 32MiB 回退 `toBlob`。Blob 仍由主线程 FileReader 转为自包含 data URL，像素与 SVG 叠加语义不变。主线程仍生成 SVG、绘制并读回像素，此迁移没有消除首屏约一秒的长帧。测启动时必须同时等待主线程及 PNG Worker 编码安静，不能仅追踪 HTMLCanvasElement.toBlob。输入缓冲预算不等于全部堆内存上限。
+
 ## 界面本地化
 
 `src/i18n` 提供简体中文与英文，默认沿用中文。语言存于独立设置 `sigilwright.settings.v1.locale`，不进入游戏存档、解算上下文或几何缓存键。修改设置后 `setLocale` 通知展示层，更新 HTML lang 与标题；组件用 `useLocale` 订阅，含翻译文字的 memo 必须依赖 locale，不能用语言给整个界面换 key，否则会丢失草稿、选区和未提交输入。语言切换清理旧提示窗口，页面搜索按新语言重建文本索引。
