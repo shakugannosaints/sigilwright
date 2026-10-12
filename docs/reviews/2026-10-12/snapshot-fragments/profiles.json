@@ -1,0 +1,183 @@
+{
+  "before": {
+    "rawSha256": "ebe7ca39502c6d83540fbc17f0586a48b0f85a1a75f0a99df36a85964dab5c51",
+    "categories": {
+      "snapshot": 346.49600000000004,
+      "serialize": 344.17,
+      "postMessage": 46.788
+    },
+    "self": [
+      [
+        "(idle) ",
+        1433.1649999999988
+      ],
+      [
+        "(program) ",
+        1323.3790000000006
+      ],
+      [
+        "serialize http://127.0.0.1:5197/src/core/save/save.ts",
+        343.71000000000004
+      ],
+      [
+        "exports.jsxDEV http://127.0.0.1:5197/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=f71d89ae",
+        269.88300000000015
+      ],
+      [
+        "measure ",
+        217.4509999999999
+      ],
+      [
+        "postMessage ",
+        46.788
+      ],
+      [
+        "ReactElement http://127.0.0.1:5197/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=f71d89ae",
+        36.867000000000004
+      ],
+      [
+        "referencedDesignKey http://127.0.0.1:5197/src/core/economy/game.ts",
+        36.374
+      ],
+      [
+        "isUnlocked http://127.0.0.1:5197/src/core/economy/game.ts",
+        28.34400000000001
+      ],
+      [
+        "run ",
+        24.114000000000004
+      ],
+      [
+        "updateProperties http://127.0.0.1:5197/node_modules/.vite/deps/react-dom_client.js?v=f71d89ae",
+        19.175
+      ],
+      [
+        "validatePropertiesInDevelopment http://127.0.0.1:5197/node_modules/.vite/deps/react-dom_client.js?v=f71d89ae",
+        19.156000000000002
+      ],
+      [
+        "(garbage collector) ",
+        13.873000000000001
+      ],
+      [
+        "createTask ",
+        13.165999999999999
+      ],
+      [
+        "updateElement http://127.0.0.1:5197/node_modules/.vite/deps/react-dom_client.js?v=f71d89ae",
+        12.734
+      ],
+      [
+        "blueprintPreviewKey http://127.0.0.1:5197/src/ui/blueprint/blueprintPreview.ts",
+        11.719
+      ],
+      [
+        "exports.cloneElement http://127.0.0.1:5197/node_modules/.vite/deps/react.js?v=f71d89ae",
+        10.770000000000001
+      ],
+      [
+        "Stars http://127.0.0.1:5197/src/ui/stars/Stars.tsx",
+        10.645
+      ],
+      [
+        "shellPreviewKey http://127.0.0.1:5197/src/ui/shell/shellPreview.ts",
+        9.862
+      ],
+      [
+        "now ",
+        9.765
+      ]
+    ]
+  },
+  "after": {
+    "rawSha256": "a0aa71a9e1b15a727d3202d15fd58a14a732805d83d5ad26b22a56f78bebe3d8",
+    "categories": {
+      "snapshot": 51.738,
+      "serialize": 16.052,
+      "postMessage": 59.215
+    },
+    "self": [
+      [
+        "(idle) ",
+        1705.2480000000003
+      ],
+      [
+        "(program) ",
+        1242.9519999999998
+      ],
+      [
+        "exports.jsxDEV http://127.0.0.1:5197/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=f71d89ae",
+        254.79999999999998
+      ],
+      [
+        "measure ",
+        226.7810000000003
+      ],
+      [
+        "postMessage ",
+        59.215
+      ],
+      [
+        "ReactElement http://127.0.0.1:5197/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=f71d89ae",
+        36.025999999999996
+      ],
+      [
+        "referencedDesignKey http://127.0.0.1:5197/src/core/economy/game.ts",
+        33.779999999999994
+      ],
+      [
+        " http://127.0.0.1:5197/src/ui/sigil/analysisSnapshot.ts",
+        32.521
+      ],
+      [
+        "validatePropertiesInDevelopment http://127.0.0.1:5197/node_modules/.vite/deps/react-dom_client.js?v=f71d89ae",
+        26.734
+      ],
+      [
+        "validateProperty http://127.0.0.1:5197/node_modules/.vite/deps/react-dom_client.js?v=f71d89ae",
+        26.182
+      ],
+      [
+        " http://127.0.0.1:5197/src/core/economy/game.ts",
+        22.680000000000003
+      ],
+      [
+        "runWithFiberInDEV http://127.0.0.1:5197/node_modules/.vite/deps/react-dom_client.js?v=f71d89ae",
+        20.924
+      ],
+      [
+        "run ",
+        19.714999999999996
+      ],
+      [
+        "createTask ",
+        19.209999999999997
+      ],
+      [
+        "(garbage collector) ",
+        17.962
+      ],
+      [
+        "isUnlocked http://127.0.0.1:5197/src/core/economy/game.ts",
+        16.855999999999998
+      ],
+      [
+        "serialize http://127.0.0.1:5197/src/core/save/save.ts",
+        14.32
+      ],
+      [
+        "blueprintPreviewKey http://127.0.0.1:5197/src/ui/blueprint/blueprintPreview.ts",
+        12.606
+      ],
+      [
+        "updateProperties http://127.0.0.1:5197/node_modules/.vite/deps/react-dom_client.js?v=f71d89ae",
+        11.93
+      ],
+      [
+        "pushHostContext http://127.0.0.1:5197/node_modules/.vite/deps/react-dom_client.js?v=f71d89ae",
+        11.081
+      ]
+    ]
+  },
+  "limits": "First edit repetition sampled only. Inclusive categories overlap; CPU samples are not exact stopwatches or FPS estimates."
+}

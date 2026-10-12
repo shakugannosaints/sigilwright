@@ -1,0 +1,122 @@
+{
+  "baselineRef": "9727601",
+  "inputSha256": "61295877c08635f9489f64fbb51374e8c8fc93c2e008239425edb2e9ce23f52a",
+  "allFinalNativeRatesEqual": true,
+  "baselineSnapshotSourceSha256": "f3e66fc2fa5dc9904facf30366954da4b9bd8c6549dd1eda0103be092de0e231",
+  "candidateSourceHashes": {
+    "src/ui/sigil/analysisSnapshot.ts": "a57de6a3e8f078c12dc4a94793ab24847e6ec8d97ff34b1daeb6956493a18e82",
+    "tools/audits/shell-display-bench.mjs": "5caf140e11b8ee60fab8776cd2c68be22fa6d188ca6d34a3b99b50ca12e6ac53"
+  },
+  "before": {
+    "coldMedianMs": 21393.2796,
+    "summary": [
+      {
+        "scenario": "blueprint-idle",
+        "frameP95Ms": 16.80000000000291,
+        "frameMaxMs": 66.70000000000073,
+        "longTasks": 7,
+        "longTaskTotalMs": 406,
+        "longTaskMaxMs": 65,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-edit",
+        "frameP95Ms": 33.299999999995634,
+        "frameMaxMs": 66.69999999999709,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-online",
+        "frameP95Ms": 16.80000000000291,
+        "frameMaxMs": 17,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 5.5,
+        "tickMaxMs": 27.300000000745058,
+        "calls": {
+          "applyCurioFloors": 90,
+          "runWeightedSupply": 90,
+          "automationWake": 114,
+          "productionShape": 114,
+          "flow": 1476,
+          "productionFor": 246,
+          "observeReforgePeak": 114,
+          "checkUnlocks": 114,
+          "rate": 18,
+          "bestCurveP": 72,
+          "reforgeGain": 72
+        }
+      }
+    ]
+  },
+  "after": {
+    "coldMedianMs": 20044.8708,
+    "summary": [
+      {
+        "scenario": "blueprint-idle",
+        "frameP95Ms": 16.799999999999272,
+        "frameMaxMs": 66.59999999999854,
+        "longTasks": 5,
+        "longTaskTotalMs": 325,
+        "longTaskMaxMs": 75,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-edit",
+        "frameP95Ms": 16.89999999999418,
+        "frameMaxMs": 50.20000000000073,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-online",
+        "frameP95Ms": 16.80000000000291,
+        "frameMaxMs": 33.400000000001455,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 5.300000000745058,
+        "tickMaxMs": 25,
+        "calls": {
+          "applyCurioFloors": 90,
+          "runWeightedSupply": 90,
+          "automationWake": 114,
+          "productionShape": 114,
+          "flow": 1476,
+          "productionFor": 246,
+          "observeReforgePeak": 114,
+          "checkUnlocks": 114,
+          "rate": 18,
+          "bestCurveP": 72,
+          "reforgeGain": 72
+        }
+      }
+    ]
+  },
+  "profileCategories": {
+    "before": {
+      "snapshot": 346.49600000000004,
+      "serialize": 344.17,
+      "postMessage": 46.788
+    },
+    "after": {
+      "snapshot": 51.738,
+      "serialize": 16.052,
+      "postMessage": 59.215
+    }
+  }
+}
