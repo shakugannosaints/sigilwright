@@ -16,14 +16,15 @@ export const BAL = {
     ],
   },
   boundaryResearch: {
-    // Fixed quotes calibrated against the developed graduation preset. The
-    // first three must be funded without Recursive Feedback's own income;
-    // only the last two use its much higher cross-layer production scale.
-    scale: { insight: '6e296', aether: '3e93' },
-    precision: { insight: '1.4e297', aether: '7e93' },
-    feedback: { insight: '2e297', aether: '1e94' },
-    recursion: { insight: '3e301', aether: '1.5e104' },
-    anchor: { insight: '4e301', aether: '2e104' },
+    // Fixed quotes from the expert player's ordinary economy, with each
+    // predecessor's real effects: 40 / 50 / 60 / 70 / 80 seconds from zero.
+    // Keep ink-world bonuses and Recursive Feedback's own income out of its
+    // prerequisites. These prices never read a player's live income or wallet.
+    scale: { insight: '1.32e234', aether: '6.30e76' },
+    precision: { insight: '1.65e234', aether: '7.87e76' },
+    feedback: { insight: '5.60e234', aether: '2.91e78' },
+    recursion: { insight: '1.57e245', aether: '9.75e88' },
+    anchor: { insight: '1.79e245', aether: '1.11e89' },
   },
   v11: {
     // Fixed repairs for prices left behind by the v8/v9 economy. These quotes

@@ -1,0 +1,445 @@
+{
+  "revision": "0592bd31b05cd3af1a2b8e87d4ec68fd7d86a616",
+  "sources": {
+    "src/content/economy/balance.ts": "6743a29ddd13177e1266c29e74b302806d24d37cdd152339318eaad5a48c28a4",
+    "src/content/economy/boundary-research.ts": "5bd62deeb276bf7b299078442e11b35b83ca219840d3edbd3670168534c44199",
+    "src/core/economy/game.ts": "c163fb067843a8d3ef1f0b83f38b89dea7fb840ac2241221edeabbcedcd853d7",
+    "src/core/ink/progression.ts": "48fd59cf2740c4451ca5f5a1a7b927995774746d08411285c0c7f354df7f7910"
+  },
+  "input": {
+    "filename": "sigilwright-save-2-1791775687408.txt",
+    "sha256": "61295877c08635f9489f64fbb51374e8c8fc93c2e008239425edb2e9ce23f52a",
+    "schema": 13,
+    "economyVersion": 11,
+    "alreadyInN0": true,
+    "designs": 68,
+    "ordinaryBlueprintNodes": 31,
+    "removedInkDevices": 5,
+    "retainedOrdinaryResearch": 108,
+    "retainedPaidBoundaryHistory": [
+      "r.boundary.scale",
+      "r.boundary.precision",
+      "r.boundary.feedback",
+      "r.boundary.recursion",
+      "r.boundary.anchor"
+    ]
+  },
+  "baseline": {
+    "beforeRates": {
+      "mana": "1.513009756237855e230",
+      "insight": "3.292589044459253e232",
+      "aether": "1.573932185919503e75"
+    },
+    "precision": 0.02,
+    "capacity": 355,
+    "subDepth": 10
+  },
+  "quotes": [
+    {
+      "id": "r.boundary.scale",
+      "targetSeconds": 40,
+      "cost": {
+        "insight": "1.3200000000000127e234",
+        "aether": "6.299999999999903e76"
+      },
+      "beforeRates": {
+        "mana": "1.513009756237855e230",
+        "insight": "3.292589044459253e232",
+        "aether": "1.573932185919503e75"
+      },
+      "currencySecondsFromZero": {
+        "insight": 40.090031952857885,
+        "aether": 40.02713748635489
+      },
+      "secondsFromZero": 40.090031952857885
+    },
+    {
+      "id": "r.boundary.precision",
+      "targetSeconds": 50,
+      "cost": {
+        "insight": "1.6500000000000152e234",
+        "aether": "7.870000000000004e76"
+      },
+      "beforeRates": {
+        "mana": "1.513009756237855e230",
+        "insight": "3.292589044459253e232",
+        "aether": "1.573932185919503e75"
+      },
+      "currencySecondsFromZero": {
+        "insight": 50.112539941072335,
+        "aether": 50.00215428851079
+      },
+      "secondsFromZero": 50.112539941072335
+    },
+    {
+      "id": "r.boundary.feedback",
+      "targetSeconds": 60,
+      "cost": {
+        "insight": "5.599999999999912e234",
+        "aether": "2.9099999999999797e78"
+      },
+      "beforeRates": {
+        "mana": "4.40538710403294e230",
+        "insight": "9.339317996611873e232",
+        "aether": "4.857089952782939e76"
+      },
+      "currencySecondsFromZero": {
+        "insight": 59.961551818146525,
+        "aether": 59.91241727637046
+      },
+      "secondsFromZero": 59.961551818146525
+    },
+    {
+      "id": "r.boundary.recursion",
+      "targetSeconds": 70,
+      "cost": {
+        "insight": "1.5699999999999656e245",
+        "aether": "9.749999999999925e88"
+      },
+      "beforeRates": {
+        "mana": "9.731377523393e240",
+        "insight": "2.2424755186562133e243",
+        "aether": "1.3929997941340746e87"
+      },
+      "currencySecondsFromZero": {
+        "insight": 70.01191259116962,
+        "aether": 69.99283159306411
+      },
+      "secondsFromZero": 70.01191259116962
+    },
+    {
+      "id": "r.boundary.anchor",
+      "targetSeconds": 80,
+      "cost": {
+        "insight": "1.7900000000000555e245",
+        "aether": "1.1100000000000003e89"
+      },
+      "beforeRates": {
+        "mana": "9.731377523393e240",
+        "insight": "2.2424755186562133e243",
+        "aether": "1.3929997941340746e87"
+      },
+      "currencySecondsFromZero": {
+        "insight": 79.82249906891735,
+        "aether": 79.68414673671978
+      },
+      "secondsFromZero": 79.82249906891735
+    }
+  ],
+  "payments": [
+    {
+      "zeroWallet": true,
+      "startWallet": {
+        "insight": "0",
+        "aether": "0"
+      },
+      "seconds": 300.00118282083105,
+      "allPaid": true,
+      "exactDeductions": true,
+      "layoutsAndInvestmentsPreserved": true,
+      "reloadPreservesPayments": true,
+      "steps": [
+        {
+          "id": "r.boundary.scale",
+          "seconds": 40.09103195285788,
+          "cumulativeSeconds": 40.09103195285788,
+          "cost": {
+            "insight": "1.3200000000000127e234",
+            "aether": "6.299999999999903e76"
+          },
+          "beforeRates": {
+            "mana": "1.513009756237855e230",
+            "insight": "3.292589044459253e232",
+            "aether": "1.573932185919503e75"
+          },
+          "walletAtStart": {
+            "insight": "0",
+            "aether": "0"
+          },
+          "walletAfterPayment": {
+            "insight": "3.2925890439140932e229",
+            "aether": "1.0056555733095793e74"
+          },
+          "afterRates": {
+            "mana": "1.513009756237855e230",
+            "insight": "3.292589044459253e232",
+            "aether": "1.573932185919503e75"
+          }
+        },
+        {
+          "id": "r.boundary.precision",
+          "seconds": 50.112539941072164,
+          "cumulativeSeconds": 90.20357189393005,
+          "cost": {
+            "insight": "1.6500000000000152e234",
+            "aether": "7.870000000000004e76"
+          },
+          "beforeRates": {
+            "mana": "1.513009756237855e230",
+            "insight": "3.292589044459253e232",
+            "aether": "1.573932185919503e75"
+          },
+          "walletAtStart": {
+            "insight": "3.2925890439140932e229",
+            "aether": "1.0056555733095793e74"
+          },
+          "walletAfterPayment": {
+            "insight": "3.2925890421042916e229",
+            "aether": "2.7430508876050332e74"
+          },
+          "afterRates": {
+            "mana": "4.40538710403294e230",
+            "insight": "9.339317996611873e232",
+            "aether": "4.857089952782939e76"
+          }
+        },
+        {
+          "id": "r.boundary.feedback",
+          "seconds": 59.96219926681111,
+          "cumulativeSeconds": 150.16577116074114,
+          "cost": {
+            "insight": "5.599999999999912e234",
+            "aether": "2.9099999999999797e78"
+          },
+          "beforeRates": {
+            "mana": "4.40538710403294e230",
+            "insight": "9.339317996611873e232",
+            "aether": "4.857089952782939e76"
+          },
+          "walletAtStart": {
+            "insight": "3.2925890421042916e229",
+            "aether": "2.7430508876050332e74"
+          },
+          "walletAfterPayment": {
+            "insight": "9.339318020788983e229",
+            "aether": "2.692261144707269e75"
+          },
+          "afterRates": {
+            "mana": "9.731377523393e240",
+            "insight": "2.2424755186562133e243",
+            "aether": "1.3929997941340746e87"
+          }
+        },
+        {
+          "id": "r.boundary.recursion",
+          "seconds": 70.01291259116962,
+          "cumulativeSeconds": 220.17868375191077,
+          "cost": {
+            "insight": "1.5699999999999656e245",
+            "aether": "9.749999999999925e88"
+          },
+          "beforeRates": {
+            "mana": "9.731377523393e240",
+            "insight": "2.2424755186562133e243",
+            "aether": "1.3929997941340746e87"
+          },
+          "walletAtStart": {
+            "insight": "9.339318020788983e229",
+            "aether": "2.692261144707269e75"
+          },
+          "walletAfterPayment": {
+            "insight": "2.2424755143028663e240",
+            "aether": "2.797282623067828e85"
+          },
+          "afterRates": {
+            "mana": "9.731377523393e240",
+            "insight": "2.2424755186562133e243",
+            "aether": "1.3929997941340746e87"
+          }
+        },
+        {
+          "id": "r.boundary.anchor",
+          "seconds": 79.8224990689203,
+          "cumulativeSeconds": 300.00118282083105,
+          "cost": {
+            "insight": "1.7900000000000555e245",
+            "aether": "1.1100000000000003e89"
+          },
+          "beforeRates": {
+            "mana": "9.731377523393e240",
+            "insight": "2.2424755186562133e243",
+            "aether": "1.3929997941340746e87"
+          },
+          "walletAtStart": {
+            "insight": "2.2424755143028663e240",
+            "aether": "2.797282623067828e85"
+          },
+          "walletAfterPayment": {
+            "insight": "2.242475526036534e240",
+            "aether": "2.2069759650459315e86"
+          },
+          "afterRates": {
+            "mana": "9.731377523393e240",
+            "insight": "2.2424755186562133e243",
+            "aether": "1.3929997941340746e87"
+          }
+        }
+      ]
+    },
+    {
+      "zeroWallet": false,
+      "startWallet": {
+        "insight": "1.340877686873694e241",
+        "aether": "1.816375563782309e85"
+      },
+      "seconds": 149.8294322109542,
+      "allPaid": true,
+      "exactDeductions": true,
+      "layoutsAndInvestmentsPreserved": true,
+      "reloadPreservesPayments": true,
+      "steps": [
+        {
+          "id": "r.boundary.scale",
+          "seconds": 0,
+          "cumulativeSeconds": 0,
+          "cost": {
+            "insight": "1.3200000000000127e234",
+            "aether": "6.299999999999903e76"
+          },
+          "beforeRates": {
+            "mana": "1.513009756237855e230",
+            "insight": "3.292589044459253e232",
+            "aether": "1.573932185919503e75"
+          },
+          "walletAtStart": {
+            "insight": "1.340877686873694e241",
+            "aether": "1.816375563782309e85"
+          },
+          "walletAfterPayment": {
+            "insight": "1.340877554873706e241",
+            "aether": "1.8163755574823284e85"
+          },
+          "afterRates": {
+            "mana": "1.513009756237855e230",
+            "insight": "3.292589044459253e232",
+            "aether": "1.573932185919503e75"
+          }
+        },
+        {
+          "id": "r.boundary.precision",
+          "seconds": 0,
+          "cumulativeSeconds": 0,
+          "cost": {
+            "insight": "1.6500000000000152e234",
+            "aether": "7.870000000000004e76"
+          },
+          "beforeRates": {
+            "mana": "1.513009756237855e230",
+            "insight": "3.292589044459253e232",
+            "aether": "1.573932185919503e75"
+          },
+          "walletAtStart": {
+            "insight": "1.340877554873706e241",
+            "aether": "1.8163755574823284e85"
+          },
+          "walletAfterPayment": {
+            "insight": "1.3408773898736954e241",
+            "aether": "1.8163755496123155e85"
+          },
+          "afterRates": {
+            "mana": "4.40538710403294e230",
+            "insight": "9.339317996611873e232",
+            "aether": "4.857089952782939e76"
+          }
+        },
+        {
+          "id": "r.boundary.feedback",
+          "seconds": 0,
+          "cumulativeSeconds": 0,
+          "cost": {
+            "insight": "5.599999999999912e234",
+            "aether": "2.9099999999999797e78"
+          },
+          "beforeRates": {
+            "mana": "4.40538710403294e230",
+            "insight": "9.339317996611873e232",
+            "aether": "4.857089952782939e76"
+          },
+          "walletAtStart": {
+            "insight": "1.3408773898736954e241",
+            "aether": "1.8163755496123155e85"
+          },
+          "walletAfterPayment": {
+            "insight": "1.34087682987367e241",
+            "aether": "1.8163752586122934e85"
+          },
+          "afterRates": {
+            "mana": "9.731377523393e240",
+            "insight": "2.2424755186562133e243",
+            "aether": "1.3929997941340746e87"
+          }
+        },
+        {
+          "id": "r.boundary.recursion",
+          "seconds": 70.0069331420339,
+          "cumulativeSeconds": 70.0069331420339,
+          "cost": {
+            "insight": "1.5699999999999656e245",
+            "aether": "9.749999999999925e88"
+          },
+          "beforeRates": {
+            "mana": "9.731377523393e240",
+            "insight": "2.2424755186562133e243",
+            "aether": "1.3929997941340746e87"
+          },
+          "walletAtStart": {
+            "insight": "1.34087682987367e241",
+            "aether": "1.8163752586122934e85"
+          },
+          "walletAfterPayment": {
+            "insight": "2.2424755143028663e240",
+            "aether": "3.780720739713969e85"
+          },
+          "afterRates": {
+            "mana": "9.731377523393e240",
+            "insight": "2.2424755186562133e243",
+            "aether": "1.3929997941340746e87"
+          }
+        },
+        {
+          "id": "r.boundary.anchor",
+          "seconds": 79.8224990689203,
+          "cumulativeSeconds": 149.8294322109542,
+          "cost": {
+            "insight": "1.7900000000000555e245",
+            "aether": "1.1100000000000003e89"
+          },
+          "beforeRates": {
+            "mana": "9.731377523393e240",
+            "insight": "2.2424755186562133e243",
+            "aether": "1.3929997941340746e87"
+          },
+          "walletAtStart": {
+            "insight": "2.2424755143028663e240",
+            "aether": "3.780720739713969e85"
+          },
+          "walletAfterPayment": {
+            "insight": "2.242475526036534e240",
+            "aether": "2.30531977669067e86"
+          },
+          "afterRates": {
+            "mana": "9.731377523393e240",
+            "insight": "2.2424755186562133e243",
+            "aether": "1.3929997941340746e87"
+          }
+        }
+      ]
+    }
+  ],
+  "referencePacingChecked": true,
+  "sensitivity": [
+    {
+      "allStageIncomeFraction": 1,
+      "approximateSecondsFromZero": 300.00118282083105
+    },
+    {
+      "allStageIncomeFraction": 0.1,
+      "approximateSecondsFromZero": 3000.0118282083104
+    },
+    {
+      "allStageIncomeFraction": 0.01,
+      "approximateSecondsFromZero": 30000.118282083105
+    }
+  ],
+  "limitations": "The submitted save is already in N0. Preserve its current ordinary research, investments, stars, drawings and ordinary blueprint; remove ink-world bonuses/devices and boundary effects in memory. Historical pre-N0 investments were reset and cannot be recovered from this file. Freeze automation/investments/layout while measuring native production. Zero-wallet pacing counts newly funded resources; the retained-wallet branch uses existing savings. No source save edits, offline accrual, added income, global optimization claim, or human playtime estimate."
+}

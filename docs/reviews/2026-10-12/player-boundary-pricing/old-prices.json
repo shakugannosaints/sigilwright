@@ -1,0 +1,80 @@
+{
+  "inputSha256": "61295877c08635f9489f64fbb51374e8c8fc93c2e008239425edb2e9ce23f52a",
+  "quotes": [
+    {
+      "id": "r.boundary.scale",
+      "beforeRates": {
+        "insight": "3.292589044459253e232",
+        "aether": "1.573932185919503e75"
+      },
+      "cost": {
+        "insight": "6.000000000000003e296",
+        "aether": "3.0000000000000013e93"
+      },
+      "secondsFromZeroByCurrency": {
+        "insight": 1.822274179675342e+64,
+        "aether": 1906054166016929500
+      }
+    },
+    {
+      "id": "r.boundary.precision",
+      "beforeRates": {
+        "insight": "3.292589044459253e232",
+        "aether": "1.573932185919503e75"
+      },
+      "cost": {
+        "insight": "1.4000000000000692e297",
+        "aether": "6.999999999999887e93"
+      },
+      "secondsFromZeroByCurrency": {
+        "insight": 4.2519730859093393e+64,
+        "aether": 4447459720706095600
+      }
+    },
+    {
+      "id": "r.boundary.feedback",
+      "beforeRates": {
+        "insight": "9.339317996611873e232",
+        "aether": "4.857089952782939e76"
+      },
+      "cost": {
+        "insight": "1.9999999999998694e297",
+        "aether": "1e94"
+      },
+      "secondsFromZeroByCurrency": {
+        "insight": 2.1414839935051266e+64,
+        "aether": 205884595451446340
+      }
+    },
+    {
+      "id": "r.boundary.recursion",
+      "beforeRates": {
+        "insight": "2.2424755186562133e243",
+        "aether": "1.3929997941340746e87"
+      },
+      "cost": {
+        "insight": "2.9999999999998046e301",
+        "aether": "1.5000000000000004e104"
+      },
+      "secondsFromZeroByCurrency": {
+        "insight": 1.3378072469649667e+58,
+        "aether": 107681279373945650
+      }
+    },
+    {
+      "id": "r.boundary.anchor",
+      "beforeRates": {
+        "insight": "2.2424755186562133e243",
+        "aether": "1.3929997941340746e87"
+      },
+      "cost": {
+        "insight": "4.000000000000001e301",
+        "aether": "2.0000000000000004e104"
+      },
+      "secondsFromZeroByCurrency": {
+        "insight": 1.7837429959534055e+58,
+        "aether": 143575039165260830
+      }
+    }
+  ]
+}
