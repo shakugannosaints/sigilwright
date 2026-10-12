@@ -1,0 +1,4983 @@
+{
+  "revision": "539cef68f0dbf14a6dd6fe5a6da1ccbbaa8d327d",
+  "inputSha256": "61295877c08635f9489f64fbb51374e8c8fc93c2e008239425edb2e9ce23f52a",
+  "sourceHashes": {
+    "src/content/testing/cheats.ts": "932e4f59edb89af00c268ce0745f50c1014bcd5dab59f40e0357187cd30060ff",
+    "src/content/testing/productionPresets.ts": "0014e7479f743ebacfde6116d8d3bbc542094968a44b54a10bf388de24520d55",
+    "src/content/economy/balance.ts": "6743a29ddd13177e1266c29e74b302806d24d37cdd152339318eaad5a48c28a4",
+    "src/content/economy/progression.ts": "c383c7005d20e437c926d4efba2336a040e04e29089824429842da4b713c2a73",
+    "src/content/economy/chapter2.ts": "0c4312b36008fbecfe43394d96023a14a286e0c843b8b528bc5adca665a3b0ca",
+    "src/core/economy/game.ts": "d29ca47cf13c8eea7235d1035ea267d093abcf10ea04744ba943f53774dfbb72",
+    "src/core/economy/reset.ts": "027d65a45244bc5f718812de1b7538aca80f36652c40943e83b8f33faef6a933",
+    "tools/simulator/strategy.ts": "1e7eb1749a58437546359a5e9746580969e9d1cf99fa18db839e34752b47b351",
+    "src/core/economy/goals.ts": "3888ed25e63b9251751310d74b9b8e398c712e30024252bcd1ee5de3f8942657",
+    "src/core/economy/prestige-ledger.ts": "9678a2d28c24ea9a88615cf2b26741e9e3b0a8ad10ec2bf5a6a8ff6ec26b222e",
+    "tools/audits/active-boundary-pacing.mjs": "e34a1d0d96adb7fc39764250e3722c371a4e03b35827252af3718f37cd690ae1"
+  },
+  "tickSeconds": 0.5,
+  "baseline": {
+    "scope": "Preserve player ordinary research, drawings, blueprint and ley; remove N0 and five boundary studies. Match investments down to cheat starting levels, reset lower prestige credit and learned upgrade rebuild targets to same starting foundation. Zero wallets, all familiars, same active manual reset/investment policy; no research/star/upgrade grants.",
+    "research": 108,
+    "retiredResearch": 0,
+    "removedInkDevices": 5,
+    "automation": {
+      "clockProtectAscend": true,
+      "scribeOnlyKnown": false,
+      "target": "",
+      "ascendTarget": "",
+      "unityTarget": "",
+      "ascendGain": "1",
+      "unityGain": "1",
+      "queue": [],
+      "supply": false,
+      "supplyCurrency": "",
+      "supplyMode": "goal",
+      "supplyWeights": {}
+    },
+    "originalUpgrades": {
+      "u.capacity": 24,
+      "u.slots": 5,
+      "u.capacity2": 10,
+      "u.junction": 5,
+      "f.cap": 12,
+      "u.law.force": 17,
+      "u.law.crown": 17,
+      "u.law.aether": 17,
+      "rw.harmony": 1,
+      "rw.echo": 1,
+      "rw.k": 3,
+      "rw.cap": 3,
+      "rw.petal": 1,
+      "rw.lock": 1,
+      "rw.keep": 1,
+      "rw.seal": 2,
+      "rw.stream": 1,
+      "rw.ins.slots": 1,
+      "rw.ins.cap": 3,
+      "a.cap": 10,
+      "a.eff": 12,
+      "rw.lines": 3,
+      "rw.lens": 1,
+      "rw.fine": 1,
+      "rw.ins.deep": 1,
+      "f.fire": 111,
+      "f.k": 10,
+      "u.ink": 259,
+      "u.condense": 213,
+      "u.insight": 234,
+      "u.ampT": 227,
+      "u.ink2": 186,
+      "u.aff.fire": 73,
+      "u.aff.earth": 73,
+      "u.aff.water": 72,
+      "u.aff.wind": 72,
+      "u.steam": 74,
+      "u.magma": 74,
+      "u.thunder": 74,
+      "u.dust": 74,
+      "a.k": 10,
+      "u.crown.force": 86,
+      "u.crown.dust": 86,
+      "u.crown.yield": 85
+    },
+    "matchedUpgrades": {
+      "u.capacity": 24,
+      "u.slots": 5,
+      "u.capacity2": 10,
+      "u.junction": 5,
+      "f.cap": 12,
+      "u.law.force": 1,
+      "u.law.crown": 1,
+      "u.law.aether": 1,
+      "rw.harmony": 1,
+      "rw.echo": 1,
+      "rw.k": 3,
+      "rw.cap": 3,
+      "rw.petal": 1,
+      "rw.lock": 1,
+      "rw.keep": 1,
+      "rw.seal": 2,
+      "rw.stream": 1,
+      "rw.ins.slots": 1,
+      "rw.ins.cap": 3,
+      "a.cap": 10,
+      "a.eff": 12,
+      "rw.lines": 3,
+      "rw.lens": 1,
+      "rw.fine": 1,
+      "rw.ins.deep": 1,
+      "f.fire": 2,
+      "f.k": 10,
+      "u.ink": 4,
+      "u.condense": 2,
+      "u.insight": 2,
+      "u.ampT": 2,
+      "u.ink2": 2,
+      "u.aff.fire": 2,
+      "u.aff.earth": 2,
+      "u.aff.water": 2,
+      "u.aff.wind": 2,
+      "u.steam": 1,
+      "u.magma": 1,
+      "u.thunder": 1,
+      "u.dust": 1,
+      "a.k": 10,
+      "u.crown.force": 1,
+      "u.crown.dust": 1,
+      "u.crown.yield": 1
+    },
+    "rates": {
+      "mana": "7.15626543933829e105",
+      "insight": "3.815544311685181e106",
+      "aether": "6.9683589724457295e64"
+    },
+    "wallet": {
+      "insight": "0",
+      "aether": "0",
+      "crown": "0",
+      "seal": "0"
+    },
+    "lawLevels": {
+      "u.law.force": 1,
+      "u.law.crown": 1,
+      "u.law.aether": 1
+    },
+    "crownLevels": {
+      "u.crown.force": 1,
+      "u.crown.dust": 1,
+      "u.crown.yield": 1
+    },
+    "ordinaryLevels": {
+      "u.ink": 4,
+      "u.condense": 2,
+      "u.insight": 2,
+      "f.fire": 2
+    }
+  },
+  "sourceReportFiles": [
+    "original-active.json",
+    "matched-active-final.json",
+    "cheat-no-retired.json"
+  ],
+  "scenarios": [
+    {
+      "mode": "player-original",
+      "completed": true,
+      "seconds": 393,
+      "wallMs": 9706.3791,
+      "setup": "Match starting investments downward, clear old reset credits and rebuild targets; preserve research and drawings. Supply, research queue and periodic reforge clock off, other familiars on. Every .5s pay affordable studies first, choose actual-income bottleneck, unify when lawful payout funds any next law improvement, buy primary and auxiliary affordable law levels. Forge familiar retains necessary rebuilding resets.",
+      "initial": {
+        "rates": {
+          "mana": "1.513009756237855e230",
+          "insight": "3.292589044459253e232",
+          "aether": "1.573932185919503e75"
+        },
+        "wallet": {
+          "insight": "0",
+          "aether": "0",
+          "crown": "0",
+          "seal": "0"
+        },
+        "lawLevels": {
+          "u.law.force": 17,
+          "u.law.crown": 17,
+          "u.law.aether": 17
+        },
+        "crownLevels": {
+          "u.crown.force": 86,
+          "u.crown.dust": 86,
+          "u.crown.yield": 85
+        },
+        "ordinaryLevels": {
+          "u.ink": 259,
+          "u.condense": 213,
+          "u.insight": 234,
+          "f.fire": 111
+        }
+      },
+      "initialDiagnostic": {
+        "canUnify": false,
+        "curveOK": true,
+        "curveP": 22679.10273434953,
+        "curveRequired": 1,
+        "unityGain": "0",
+        "unityTarget": "u.law.force",
+        "unityCost": "3.9810717055349203e86",
+        "recoveryReady": true,
+        "automaticReady": false
+      },
+      "purchases": [
+        {
+          "id": "r.boundary.scale",
+          "seconds": 42.5,
+          "rates": {
+            "mana": "1.513009756237855e230",
+            "insight": "3.292589044459253e232",
+            "aether": "1.573932185919503e75"
+          },
+          "wallet": {
+            "insight": "1.3498563005899942e232",
+            "aether": "1.5312793254880097e75",
+            "crown": "2.021265771160326e52",
+            "seal": "2.0765688369647397e81"
+          },
+          "lawLevels": {
+            "u.law.force": 17,
+            "u.law.crown": 17,
+            "u.law.aether": 17
+          },
+          "crownLevels": {
+            "u.crown.force": 86,
+            "u.crown.dust": 86,
+            "u.crown.yield": 85
+          },
+          "ordinaryLevels": {
+            "u.ink": 259,
+            "u.condense": 213,
+            "u.insight": 234,
+            "f.fire": 111
+          }
+        },
+        {
+          "id": "r.boundary.precision",
+          "seconds": 92.5,
+          "rates": {
+            "mana": "4.40538710403294e230",
+            "insight": "9.339317996611873e232",
+            "aether": "4.857089952782939e76"
+          },
+          "wallet": {
+            "insight": "9.793085235062593e231",
+            "aether": "1.527888621459519e75",
+            "crown": "2.021265771160326e52",
+            "seal": "2.0765688369647397e81"
+          },
+          "lawLevels": {
+            "u.law.force": 17,
+            "u.law.crown": 17,
+            "u.law.aether": 17
+          },
+          "crownLevels": {
+            "u.crown.force": 86,
+            "u.crown.dust": 86,
+            "u.crown.yield": 85
+          },
+          "ordinaryLevels": {
+            "u.ink": 259,
+            "u.condense": 213,
+            "u.insight": 234,
+            "f.fire": 111
+          }
+        },
+        {
+          "id": "r.boundary.feedback",
+          "seconds": 152.5,
+          "rates": {
+            "mana": "9.731377523393e240",
+            "insight": "2.2424755186562133e243",
+            "aether": "1.3929997941340746e87"
+          },
+          "wallet": {
+            "insight": "1.3383883201904723e232",
+            "aether": "5.78186029150376e75",
+            "crown": "2.021265771160326e52",
+            "seal": "2.0765688369647397e81"
+          },
+          "lawLevels": {
+            "u.law.force": 17,
+            "u.law.crown": 17,
+            "u.law.aether": 17
+          },
+          "crownLevels": {
+            "u.crown.force": 86,
+            "u.crown.dust": 86,
+            "u.crown.yield": 85
+          },
+          "ordinaryLevels": {
+            "u.ink": 259,
+            "u.condense": 213,
+            "u.insight": 234,
+            "f.fire": 111
+          }
+        },
+        {
+          "id": "r.boundary.recursion",
+          "seconds": 260,
+          "rates": {
+            "mana": "2.2014105525138463e242",
+            "insight": "4.411198416573056e244",
+            "aether": "1.3929997941340746e87"
+          },
+          "wallet": {
+            "insight": "2.8089857198003605e246",
+            "aether": "9.985589378019744e84",
+            "crown": "1.6816534845580582e122",
+            "seal": "2.0765688369647397e81"
+          },
+          "lawLevels": {
+            "u.law.force": 17,
+            "u.law.crown": 17,
+            "u.law.aether": 17
+          },
+          "crownLevels": {
+            "u.crown.force": 87,
+            "u.crown.dust": 86,
+            "u.crown.yield": 86
+          },
+          "ordinaryLevels": {
+            "u.ink": 262,
+            "u.condense": 216,
+            "u.insight": 237,
+            "f.fire": 111
+          }
+        },
+        {
+          "id": "r.boundary.anchor",
+          "seconds": 393,
+          "rates": {
+            "mana": "2.465579818815792e242",
+            "insight": "4.411198416573056e244",
+            "aether": "1.3929997941340746e87"
+          },
+          "wallet": {
+            "insight": "3.327902741175999e246",
+            "aether": "4.399835307150468e86",
+            "crown": "3.0064757071684736e121",
+            "seal": "2.0765688369647397e81"
+          },
+          "lawLevels": {
+            "u.law.force": 17,
+            "u.law.crown": 17,
+            "u.law.aether": 17
+          },
+          "crownLevels": {
+            "u.crown.force": 87,
+            "u.crown.dust": 87,
+            "u.crown.yield": 86
+          },
+          "ordinaryLevels": {
+            "u.ink": 262,
+            "u.condense": 217,
+            "u.insight": 237,
+            "f.fire": 111
+          }
+        }
+      ],
+      "resets": [
+        {
+          "type": "unity",
+          "seconds": 0.5,
+          "gain": "2.0765688369647397e81",
+          "lawLevels": {
+            "u.law.force": 17,
+            "u.law.crown": 17,
+            "u.law.aether": 17
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 1,
+          "gain": "2.021265771160326e52",
+          "lawLevels": {
+            "u.law.force": 17,
+            "u.law.crown": 17,
+            "u.law.aether": 17
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 1.5,
+          "gain": "3.521038628828628e190",
+          "lawLevels": {
+            "u.law.force": 17,
+            "u.law.crown": 17,
+            "u.law.aether": 17
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 153,
+          "gain": "5.719153975375898e123",
+          "lawLevels": {
+            "u.law.force": 17,
+            "u.law.crown": 17,
+            "u.law.aether": 17
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 190,
+          "gain": "7.131589135010497e124",
+          "lawLevels": {
+            "u.law.force": 17,
+            "u.law.crown": 17,
+            "u.law.aether": 17
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 313,
+          "gain": "1.5058827283496916e125",
+          "lawLevels": {
+            "u.law.force": 17,
+            "u.law.crown": 17,
+            "u.law.aether": 17
+          }
+        }
+      ],
+      "decisions": [
+        {
+          "action": "target",
+          "seconds": 0,
+          "target": "u.law.force",
+          "research": "r.boundary.scale"
+        },
+        {
+          "action": "manual-unity",
+          "seconds": 0.5,
+          "gain": "2.0765688369647397e81",
+          "before": {
+            "canUnify": true,
+            "curveOK": true,
+            "curveP": 22679.10273434953,
+            "curveRequired": 1,
+            "unityGain": "2.0765688369647397e81",
+            "unityTarget": "u.law.force",
+            "unityCost": "3.9810717055349203e86",
+            "recoveryReady": true,
+            "automaticReady": false
+          }
+        },
+        {
+          "action": "target",
+          "seconds": 92.5,
+          "target": "u.law.aether",
+          "research": "r.boundary.feedback"
+        },
+        {
+          "action": "target",
+          "seconds": 152.5,
+          "target": "u.law.force",
+          "research": "r.boundary.recursion"
+        },
+        {
+          "action": "target",
+          "seconds": 153.5,
+          "target": "u.law.aether",
+          "research": "r.boundary.recursion"
+        },
+        {
+          "action": "target",
+          "seconds": 190,
+          "target": "u.law.force",
+          "research": "r.boundary.recursion"
+        },
+        {
+          "action": "target",
+          "seconds": 190.5,
+          "target": "u.law.aether",
+          "research": "r.boundary.recursion"
+        },
+        {
+          "action": "target",
+          "seconds": 313,
+          "target": "u.law.force",
+          "research": "r.boundary.anchor"
+        },
+        {
+          "action": "target",
+          "seconds": 313.5,
+          "target": "u.law.aether",
+          "research": "r.boundary.anchor"
+        }
+      ],
+      "samples": [
+        {
+          "seconds": 30,
+          "completed": 0,
+          "resets": {
+            "reforge": 1,
+            "ascend": 1,
+            "unity": 1
+          },
+          "rates": {
+            "mana": "1.513009756237855e230",
+            "insight": "3.292589044459253e232",
+            "aether": "1.573932185919503e75"
+          },
+          "wallet": {
+            "insight": "9.219249324485762e233",
+            "aether": "4.485712700149242e76",
+            "crown": "2.021265771160326e52",
+            "seal": "2.0765688369647397e81"
+          },
+          "lawLevels": {
+            "u.law.force": 17,
+            "u.law.crown": 17,
+            "u.law.aether": 17
+          },
+          "crownLevels": {
+            "u.crown.force": 86,
+            "u.crown.dust": 86,
+            "u.crown.yield": 85
+          },
+          "ordinaryLevels": {
+            "u.ink": 259,
+            "u.condense": 213,
+            "u.insight": 234,
+            "f.fire": 111
+          }
+        },
+        {
+          "seconds": 60,
+          "completed": 1,
+          "resets": {
+            "reforge": 1,
+            "ascend": 1,
+            "unity": 1
+          },
+          "rates": {
+            "mana": "1.513009756237855e230",
+            "insight": "3.292589044459253e232",
+            "aether": "1.573932185919503e75"
+          },
+          "wallet": {
+            "insight": "5.897016457862106e233",
+            "aether": "2.9075092579080577e76",
+            "crown": "2.021265771160326e52",
+            "seal": "2.0765688369647397e81"
+          },
+          "lawLevels": {
+            "u.law.force": 17,
+            "u.law.crown": 17,
+            "u.law.aether": 17
+          },
+          "crownLevels": {
+            "u.crown.force": 86,
+            "u.crown.dust": 86,
+            "u.crown.yield": 85
+          },
+          "ordinaryLevels": {
+            "u.ink": 259,
+            "u.condense": 213,
+            "u.insight": 234,
+            "f.fire": 111
+          }
+        },
+        {
+          "seconds": 300,
+          "completed": 4,
+          "resets": {
+            "reforge": 1,
+            "ascend": 3,
+            "unity": 1
+          },
+          "rates": {
+            "mana": "2.465579818815792e242",
+            "insight": "4.411198416573056e244",
+            "aether": "1.3929997941340746e87"
+          },
+          "wallet": {
+            "insight": "4.573465086430097e246",
+            "aether": "5.572997735474246e88",
+            "crown": "1.6816534845580582e122",
+            "seal": "2.0765688369647397e81"
+          },
+          "lawLevels": {
+            "u.law.force": 17,
+            "u.law.crown": 17,
+            "u.law.aether": 17
+          },
+          "crownLevels": {
+            "u.crown.force": 87,
+            "u.crown.dust": 86,
+            "u.crown.yield": 86
+          },
+          "ordinaryLevels": {
+            "u.ink": 262,
+            "u.condense": 217,
+            "u.insight": 237,
+            "f.fire": 111
+          }
+        }
+      ],
+      "final": {
+        "rates": {
+          "mana": "2.465579818815792e242",
+          "insight": "4.411198416573056e244",
+          "aether": "1.3929997941340746e87"
+        },
+        "wallet": {
+          "insight": "3.327902741175999e246",
+          "aether": "4.399835307150468e86",
+          "crown": "3.0064757071684736e121",
+          "seal": "2.0765688369647397e81"
+        },
+        "lawLevels": {
+          "u.law.force": 17,
+          "u.law.crown": 17,
+          "u.law.aether": 17
+        },
+        "crownLevels": {
+          "u.crown.force": 87,
+          "u.crown.dust": 87,
+          "u.crown.yield": 86
+        },
+        "ordinaryLevels": {
+          "u.ink": 262,
+          "u.condense": 217,
+          "u.insight": 237,
+          "f.fire": 111
+        }
+      },
+      "finalDiagnostic": {
+        "canUnify": true,
+        "curveOK": true,
+        "curveP": 22679.10273434953,
+        "curveRequired": 1,
+        "unityGain": "1.6614256542116024e85",
+        "unityTarget": "u.law.aether",
+        "unityCost": "7.9621434110698415e86",
+        "recoveryReady": true,
+        "automaticReady": false
+      },
+      "checks": {
+        "originalDrawingsPreserved": true,
+        "exactNativeDeductions": true,
+        "reloadPreservesPurchases": true,
+        "enteredN0": false
+      }
+    },
+    {
+      "mode": "player-active",
+      "completed": false,
+      "seconds": 3600,
+      "wallMs": 18010.5397,
+      "setup": "Match starting investments downward, clear old reset credits and rebuild targets; preserve research and drawings. Supply, research queue and periodic reforge clock off, other familiars on. Every .5s pay affordable studies first, choose actual-income bottleneck, unify when lawful payout funds any next law improvement, buy primary and auxiliary affordable law levels. Forge familiar retains necessary rebuilding resets.",
+      "initial": {
+        "rates": {
+          "mana": "7.15626543933829e105",
+          "insight": "3.815544311685181e106",
+          "aether": "6.9683589724457295e64"
+        },
+        "wallet": {
+          "insight": "0",
+          "aether": "0",
+          "crown": "0",
+          "seal": "0"
+        },
+        "lawLevels": {
+          "u.law.force": 1,
+          "u.law.crown": 1,
+          "u.law.aether": 1
+        },
+        "crownLevels": {
+          "u.crown.force": 1,
+          "u.crown.dust": 1,
+          "u.crown.yield": 1
+        },
+        "ordinaryLevels": {
+          "u.ink": 4,
+          "u.condense": 2,
+          "u.insight": 2,
+          "f.fire": 2
+        }
+      },
+      "initialDiagnostic": {
+        "canUnify": false,
+        "curveOK": true,
+        "curveP": 22679.10273434953,
+        "curveRequired": 1,
+        "unityGain": "0",
+        "unityTarget": "u.law.force",
+        "unityCost": "1e25",
+        "recoveryReady": true,
+        "automaticReady": false
+      },
+      "purchases": [],
+      "resets": [
+        {
+          "type": "ascend",
+          "seconds": 0.5,
+          "gain": "2.786539726909592e46",
+          "lawLevels": {
+            "u.law.force": 1,
+            "u.law.crown": 1,
+            "u.law.aether": 1
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 0.5,
+          "gain": "6.820228564376105e25",
+          "lawLevels": {
+            "u.law.force": 1,
+            "u.law.crown": 1,
+            "u.law.aether": 1
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 1,
+          "gain": "3.4075992902939762e45",
+          "lawLevels": {
+            "u.law.force": 2,
+            "u.law.crown": 2,
+            "u.law.aether": 2
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 1.5,
+          "gain": "6.067451000524473e100",
+          "lawLevels": {
+            "u.law.force": 2,
+            "u.law.crown": 2,
+            "u.law.aether": 2
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 2,
+          "gain": "5.698721329564184e30",
+          "lawLevels": {
+            "u.law.force": 2,
+            "u.law.crown": 2,
+            "u.law.aether": 2
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 2.5,
+          "gain": "1.416593379762421e46",
+          "lawLevels": {
+            "u.law.force": 3,
+            "u.law.crown": 3,
+            "u.law.aether": 3
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 3,
+          "gain": "8.247405021059214e108",
+          "lawLevels": {
+            "u.law.force": 3,
+            "u.law.crown": 3,
+            "u.law.aether": 3
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 3.5,
+          "gain": "5.614460572437497e45",
+          "lawLevels": {
+            "u.law.force": 3,
+            "u.law.crown": 3,
+            "u.law.aether": 3
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 4,
+          "gain": "2.5643079296357865e48",
+          "lawLevels": {
+            "u.law.force": 8,
+            "u.law.crown": 8,
+            "u.law.aether": 8
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 4.5,
+          "gain": "5.467480929190652e138",
+          "lawLevels": {
+            "u.law.force": 8,
+            "u.law.crown": 8,
+            "u.law.aether": 8
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 5,
+          "gain": "4.920651557190027e79",
+          "lawLevels": {
+            "u.law.force": 8,
+            "u.law.crown": 8,
+            "u.law.aether": 8
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 5,
+          "gain": "5.875122948955101e50",
+          "lawLevels": {
+            "u.law.force": 8,
+            "u.law.crown": 8,
+            "u.law.aether": 8
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 5.5,
+          "gain": "4.934730886621882e48",
+          "lawLevels": {
+            "u.law.force": 9,
+            "u.law.crown": 9,
+            "u.law.aether": 9
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 6,
+          "gain": "5.903121401878513e147",
+          "lawLevels": {
+            "u.law.force": 9,
+            "u.law.crown": 9,
+            "u.law.aether": 9
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 6.5,
+          "gain": "2.7784504332747884e80",
+          "lawLevels": {
+            "u.law.force": 9,
+            "u.law.crown": 9,
+            "u.law.aether": 9
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 7,
+          "gain": "7.592719197847602e88",
+          "lawLevels": {
+            "u.law.force": 9,
+            "u.law.crown": 9,
+            "u.law.aether": 9
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 7,
+          "gain": "4.574019430480559e57",
+          "lawLevels": {
+            "u.law.force": 9,
+            "u.law.crown": 9,
+            "u.law.aether": 9
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 7.5,
+          "gain": "3.947784709297507e49",
+          "lawLevels": {
+            "u.law.force": 11,
+            "u.law.crown": 11,
+            "u.law.aether": 11
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 8,
+          "gain": "5.539768810027214e166",
+          "lawLevels": {
+            "u.law.force": 11,
+            "u.law.crown": 11,
+            "u.law.aether": 11
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 8.5,
+          "gain": "8.10148149486501e92",
+          "lawLevels": {
+            "u.law.force": 11,
+            "u.law.crown": 11,
+            "u.law.aether": 11
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 8.5,
+          "gain": "4.802013020001938e60",
+          "lawLevels": {
+            "u.law.force": 11,
+            "u.law.crown": 11,
+            "u.law.aether": 11
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 9,
+          "gain": "5.583010677217661e49",
+          "lawLevels": {
+            "u.law.force": 12,
+            "u.law.crown": 11,
+            "u.law.aether": 11
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 9.5,
+          "gain": "1.1111237727788859e167",
+          "lawLevels": {
+            "u.law.force": 12,
+            "u.law.crown": 11,
+            "u.law.aether": 11
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 10,
+          "gain": "1.3844708271250634e93",
+          "lawLevels": {
+            "u.law.force": 12,
+            "u.law.crown": 11,
+            "u.law.aether": 11
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 10,
+          "gain": "7.177329041140206e60",
+          "lawLevels": {
+            "u.law.force": 12,
+            "u.law.crown": 11,
+            "u.law.aether": 11
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 10.5,
+          "gain": "1.1166021354435325e50",
+          "lawLevels": {
+            "u.law.force": 12,
+            "u.law.crown": 12,
+            "u.law.aether": 11
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 11,
+          "gain": "4.469855177302831e167",
+          "lawLevels": {
+            "u.law.force": 12,
+            "u.law.crown": 12,
+            "u.law.aether": 11
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 11.5,
+          "gain": "2.7768301447809565e93",
+          "lawLevels": {
+            "u.law.force": 12,
+            "u.law.crown": 12,
+            "u.law.aether": 11
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 11.5,
+          "gain": "1.2096562856850017e61",
+          "lawLevels": {
+            "u.law.force": 12,
+            "u.law.crown": 12,
+            "u.law.aether": 11
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 12,
+          "gain": "1.1166021354435325e50",
+          "lawLevels": {
+            "u.law.force": 12,
+            "u.law.crown": 12,
+            "u.law.aether": 12
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 12.5,
+          "gain": "4.469855177302831e167",
+          "lawLevels": {
+            "u.law.force": 12,
+            "u.law.crown": 12,
+            "u.law.aether": 12
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 13,
+          "gain": "2.7768301447809565e93",
+          "lawLevels": {
+            "u.law.force": 12,
+            "u.law.crown": 12,
+            "u.law.aether": 12
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 13.5,
+          "gain": "1.8002177518674771e96",
+          "lawLevels": {
+            "u.law.force": 12,
+            "u.law.crown": 12,
+            "u.law.aether": 12
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 14,
+          "gain": "5.844079849018938e97",
+          "lawLevels": {
+            "u.law.force": 12,
+            "u.law.crown": 12,
+            "u.law.aether": 12
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 14.5,
+          "gain": "7.132512938606719e64",
+          "lawLevels": {
+            "u.law.force": 12,
+            "u.law.crown": 12,
+            "u.law.aether": 12
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 15,
+          "gain": "2.320946593402755e50",
+          "lawLevels": {
+            "u.law.force": 13,
+            "u.law.crown": 12,
+            "u.law.aether": 12
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 15.5,
+          "gain": "1.2070536457493863e176",
+          "lawLevels": {
+            "u.law.force": 13,
+            "u.law.crown": 12,
+            "u.law.aether": 12
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 16,
+          "gain": "1.407810789004368e99",
+          "lawLevels": {
+            "u.law.force": 13,
+            "u.law.crown": 12,
+            "u.law.aether": 12
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 16,
+          "gain": "2.298307937105349e65",
+          "lawLevels": {
+            "u.law.force": 13,
+            "u.law.crown": 12,
+            "u.law.aether": 12
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 16.5,
+          "gain": "3.158227767438007e50",
+          "lawLevels": {
+            "u.law.force": 13,
+            "u.law.crown": 13,
+            "u.law.aether": 13
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 17,
+          "gain": "4.840315728892414e176",
+          "lawLevels": {
+            "u.law.force": 13,
+            "u.law.crown": 13,
+            "u.law.aether": 13
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 17.5,
+          "gain": "2.8323526226963494e99",
+          "lawLevels": {
+            "u.law.force": 13,
+            "u.law.crown": 13,
+            "u.law.aether": 13
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 18.5,
+          "gain": "6.532365418822145e109",
+          "lawLevels": {
+            "u.law.force": 13,
+            "u.law.crown": 13,
+            "u.law.aether": 13
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 18.5,
+          "gain": "2.2977504155193635e73",
+          "lawLevels": {
+            "u.law.force": 13,
+            "u.law.crown": 13,
+            "u.law.aether": 13
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 19,
+          "gain": "1.263291106975203e51",
+          "lawLevels": {
+            "u.law.force": 15,
+            "u.law.crown": 14,
+            "u.law.aether": 14
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 19.5,
+          "gain": "6.265313407093382e178",
+          "lawLevels": {
+            "u.law.force": 15,
+            "u.law.crown": 14,
+            "u.law.aether": 14
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 20,
+          "gain": "4.876483377465389e100",
+          "lawLevels": {
+            "u.law.force": 15,
+            "u.law.crown": 14,
+            "u.law.aether": 14
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 21,
+          "gain": "4.831004176225087e111",
+          "lawLevels": {
+            "u.law.force": 15,
+            "u.law.crown": 14,
+            "u.law.aether": 14
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 21,
+          "gain": "5.794661344249792e74",
+          "lawLevels": {
+            "u.law.force": 15,
+            "u.law.crown": 14,
+            "u.law.aether": 14
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 21.5,
+          "gain": "2.5265822139504066e51",
+          "lawLevels": {
+            "u.law.force": 15,
+            "u.law.crown": 15,
+            "u.law.aether": 15
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 22,
+          "gain": "2.5200672176594554e179",
+          "lawLevels": {
+            "u.law.force": 15,
+            "u.law.crown": 15,
+            "u.law.aether": 15
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 22.5,
+          "gain": "1.665324328350882e101",
+          "lawLevels": {
+            "u.law.force": 15,
+            "u.law.crown": 15,
+            "u.law.aether": 15
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 23.5,
+          "gain": "4.054434432508552e112",
+          "lawLevels": {
+            "u.law.force": 15,
+            "u.law.crown": 15,
+            "u.law.aether": 15
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 24.5,
+          "gain": "9.0149661842889e115",
+          "lawLevels": {
+            "u.law.force": 15,
+            "u.law.crown": 15,
+            "u.law.aether": 15
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 24.5,
+          "gain": "9.254853209606651e77",
+          "lawLevels": {
+            "u.law.force": 15,
+            "u.law.crown": 15,
+            "u.law.aether": 15
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 25,
+          "gain": "3.5731268334193063e51",
+          "lawLevels": {
+            "u.law.force": 16,
+            "u.law.crown": 15,
+            "u.law.aether": 16
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 25.5,
+          "gain": "1.3248957750027626e185",
+          "lawLevels": {
+            "u.law.force": 16,
+            "u.law.crown": 15,
+            "u.law.aether": 16
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 26.5,
+          "gain": "1.2742557123130698e116",
+          "lawLevels": {
+            "u.law.force": 16,
+            "u.law.crown": 15,
+            "u.law.aether": 16
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 26.5,
+          "gain": "1.1993403410256638e78",
+          "lawLevels": {
+            "u.law.force": 16,
+            "u.law.crown": 15,
+            "u.law.aether": 16
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 27,
+          "gain": "7.146253666838613e51",
+          "lawLevels": {
+            "u.law.force": 16,
+            "u.law.crown": 16,
+            "u.law.aether": 16
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 27.5,
+          "gain": "5.328821288735022e185",
+          "lawLevels": {
+            "u.law.force": 16,
+            "u.law.crown": 16,
+            "u.law.aether": 16
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 28.5,
+          "gain": "3.025574902538389e116",
+          "lawLevels": {
+            "u.law.force": 16,
+            "u.law.crown": 16,
+            "u.law.aether": 16
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 29.5,
+          "gain": "3.763468669838083e117",
+          "lawLevels": {
+            "u.law.force": 16,
+            "u.law.crown": 16,
+            "u.law.aether": 16
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 30.5,
+          "gain": "8.030230599140296e117",
+          "lawLevels": {
+            "u.law.force": 16,
+            "u.law.crown": 16,
+            "u.law.aether": 16
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 35.5,
+          "gain": "2.1054964451740816e118",
+          "lawLevels": {
+            "u.law.force": 16,
+            "u.law.crown": 16,
+            "u.law.aether": 16
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 52,
+          "gain": "4.277595134057627e118",
+          "lawLevels": {
+            "u.law.force": 16,
+            "u.law.crown": 16,
+            "u.law.aether": 16
+          }
+        }
+      ],
+      "decisions": [
+        {
+          "action": "target",
+          "seconds": 0,
+          "target": "u.law.force",
+          "research": "r.boundary.scale"
+        },
+        {
+          "action": "manual-unity",
+          "seconds": 0.5,
+          "gain": "6.820228564376105e25",
+          "before": {
+            "canUnify": true,
+            "curveOK": true,
+            "curveP": 22679.10273434953,
+            "curveRequired": 1,
+            "unityGain": "6.820228564376105e25",
+            "unityTarget": "u.law.force",
+            "unityCost": "1e25",
+            "recoveryReady": false,
+            "automaticReady": false
+          }
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.force",
+          "from": 1,
+          "to": 2
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.crown",
+          "from": 1,
+          "to": 2
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.aether",
+          "from": 1,
+          "to": 2
+        },
+        {
+          "action": "law",
+          "seconds": 2,
+          "id": "u.law.force",
+          "from": 2,
+          "to": 3
+        },
+        {
+          "action": "law",
+          "seconds": 2,
+          "id": "u.law.crown",
+          "from": 2,
+          "to": 3
+        },
+        {
+          "action": "law",
+          "seconds": 2,
+          "id": "u.law.aether",
+          "from": 2,
+          "to": 3
+        },
+        {
+          "action": "law",
+          "seconds": 3.5,
+          "id": "u.law.force",
+          "from": 3,
+          "to": 4
+        },
+        {
+          "action": "law",
+          "seconds": 3.5,
+          "id": "u.law.crown",
+          "from": 3,
+          "to": 4
+        },
+        {
+          "action": "law",
+          "seconds": 3.5,
+          "id": "u.law.aether",
+          "from": 3,
+          "to": 4
+        },
+        {
+          "action": "law",
+          "seconds": 3.5,
+          "id": "u.law.force",
+          "from": 4,
+          "to": 5
+        },
+        {
+          "action": "law",
+          "seconds": 3.5,
+          "id": "u.law.crown",
+          "from": 4,
+          "to": 5
+        },
+        {
+          "action": "law",
+          "seconds": 3.5,
+          "id": "u.law.aether",
+          "from": 4,
+          "to": 5
+        },
+        {
+          "action": "law",
+          "seconds": 3.5,
+          "id": "u.law.force",
+          "from": 5,
+          "to": 6
+        },
+        {
+          "action": "law",
+          "seconds": 3.5,
+          "id": "u.law.crown",
+          "from": 5,
+          "to": 6
+        },
+        {
+          "action": "law",
+          "seconds": 3.5,
+          "id": "u.law.aether",
+          "from": 5,
+          "to": 6
+        },
+        {
+          "action": "law",
+          "seconds": 3.5,
+          "id": "u.law.force",
+          "from": 6,
+          "to": 7
+        },
+        {
+          "action": "law",
+          "seconds": 3.5,
+          "id": "u.law.crown",
+          "from": 6,
+          "to": 7
+        },
+        {
+          "action": "law",
+          "seconds": 3.5,
+          "id": "u.law.aether",
+          "from": 6,
+          "to": 7
+        },
+        {
+          "action": "law",
+          "seconds": 3.5,
+          "id": "u.law.force",
+          "from": 7,
+          "to": 8
+        },
+        {
+          "action": "law",
+          "seconds": 3.5,
+          "id": "u.law.crown",
+          "from": 7,
+          "to": 8
+        },
+        {
+          "action": "law",
+          "seconds": 3.5,
+          "id": "u.law.aether",
+          "from": 7,
+          "to": 8
+        },
+        {
+          "action": "manual-unity",
+          "seconds": 5,
+          "gain": "5.875122948955101e50",
+          "before": {
+            "canUnify": true,
+            "curveOK": true,
+            "curveP": 22679.10273434953,
+            "curveRequired": 1,
+            "unityGain": "5.875122948955101e50",
+            "unityTarget": "u.law.force",
+            "unityCost": "6.309573444801892e48",
+            "recoveryReady": false,
+            "automaticReady": false
+          }
+        },
+        {
+          "action": "law",
+          "seconds": 5,
+          "id": "u.law.force",
+          "from": 8,
+          "to": 9
+        },
+        {
+          "action": "law",
+          "seconds": 5,
+          "id": "u.law.crown",
+          "from": 8,
+          "to": 9
+        },
+        {
+          "action": "law",
+          "seconds": 5,
+          "id": "u.law.aether",
+          "from": 8,
+          "to": 9
+        },
+        {
+          "action": "manual-unity",
+          "seconds": 7,
+          "gain": "4.574019430480559e57",
+          "before": {
+            "canUnify": true,
+            "curveOK": true,
+            "curveP": 22679.10273434953,
+            "curveRequired": 1,
+            "unityGain": "4.574019430480559e57",
+            "unityTarget": "u.law.force",
+            "unityCost": "3.9810717055349856e52",
+            "recoveryReady": false,
+            "automaticReady": false
+          }
+        },
+        {
+          "action": "law",
+          "seconds": 7,
+          "id": "u.law.force",
+          "from": 9,
+          "to": 10
+        },
+        {
+          "action": "law",
+          "seconds": 7,
+          "id": "u.law.crown",
+          "from": 9,
+          "to": 10
+        },
+        {
+          "action": "law",
+          "seconds": 7,
+          "id": "u.law.aether",
+          "from": 9,
+          "to": 10
+        },
+        {
+          "action": "law",
+          "seconds": 7,
+          "id": "u.law.force",
+          "from": 10,
+          "to": 11
+        },
+        {
+          "action": "law",
+          "seconds": 7,
+          "id": "u.law.crown",
+          "from": 10,
+          "to": 11
+        },
+        {
+          "action": "law",
+          "seconds": 7,
+          "id": "u.law.aether",
+          "from": 10,
+          "to": 11
+        },
+        {
+          "action": "manual-unity",
+          "seconds": 8.5,
+          "gain": "4.802013020001938e60",
+          "before": {
+            "canUnify": true,
+            "curveOK": true,
+            "curveP": 22679.10273434953,
+            "curveRequired": 1,
+            "unityGain": "4.802013020001938e60",
+            "unityTarget": "u.law.force",
+            "unityCost": "3.1622776601683795e60",
+            "recoveryReady": false,
+            "automaticReady": false
+          }
+        },
+        {
+          "action": "law",
+          "seconds": 8.5,
+          "id": "u.law.force",
+          "from": 11,
+          "to": 12
+        },
+        {
+          "action": "manual-unity",
+          "seconds": 10,
+          "gain": "7.177329041140206e60",
+          "before": {
+            "canUnify": true,
+            "curveOK": true,
+            "curveP": 22679.10273434953,
+            "curveRequired": 1,
+            "unityGain": "7.177329041140206e60",
+            "unityTarget": "u.law.force",
+            "unityCost": "3.9817041610669643e64",
+            "recoveryReady": false,
+            "automaticReady": false
+          }
+        },
+        {
+          "action": "law",
+          "seconds": 10,
+          "id": "u.law.crown",
+          "from": 11,
+          "to": 12
+        },
+        {
+          "action": "manual-unity",
+          "seconds": 11.5,
+          "gain": "1.2096562856850017e61",
+          "before": {
+            "canUnify": true,
+            "curveOK": true,
+            "curveP": 22679.10273434953,
+            "curveRequired": 1,
+            "unityGain": "1.2096562856850017e61",
+            "unityTarget": "u.law.force",
+            "unityCost": "3.9810717055349203e64",
+            "recoveryReady": false,
+            "automaticReady": false
+          }
+        },
+        {
+          "action": "law",
+          "seconds": 11.5,
+          "id": "u.law.aether",
+          "from": 11,
+          "to": 12
+        },
+        {
+          "action": "law",
+          "seconds": 14.5,
+          "id": "u.law.force",
+          "from": 12,
+          "to": 13
+        },
+        {
+          "action": "manual-unity",
+          "seconds": 16,
+          "gain": "2.298307937105349e65",
+          "before": {
+            "canUnify": true,
+            "curveOK": true,
+            "curveP": 22679.10273434953,
+            "curveRequired": 1,
+            "unityGain": "2.298307937105349e65",
+            "unityTarget": "u.law.force",
+            "unityCost": "6.310369659143009e68",
+            "recoveryReady": false,
+            "automaticReady": false
+          }
+        },
+        {
+          "action": "law",
+          "seconds": 16,
+          "id": "u.law.crown",
+          "from": 12,
+          "to": 13
+        },
+        {
+          "action": "law",
+          "seconds": 16,
+          "id": "u.law.aether",
+          "from": 12,
+          "to": 13
+        },
+        {
+          "action": "manual-unity",
+          "seconds": 18.5,
+          "gain": "2.2977504155193635e73",
+          "before": {
+            "canUnify": true,
+            "curveOK": true,
+            "curveP": 22679.10273434953,
+            "curveRequired": 1,
+            "unityGain": "2.2977504155193635e73",
+            "unityTarget": "u.law.force",
+            "unityCost": "6.309573444801892e68",
+            "recoveryReady": false,
+            "automaticReady": false
+          }
+        },
+        {
+          "action": "law",
+          "seconds": 18.5,
+          "id": "u.law.force",
+          "from": 13,
+          "to": 14
+        },
+        {
+          "action": "law",
+          "seconds": 18.5,
+          "id": "u.law.crown",
+          "from": 13,
+          "to": 14
+        },
+        {
+          "action": "law",
+          "seconds": 18.5,
+          "id": "u.law.aether",
+          "from": 13,
+          "to": 14
+        },
+        {
+          "action": "law",
+          "seconds": 18.5,
+          "id": "u.law.force",
+          "from": 14,
+          "to": 15
+        },
+        {
+          "action": "manual-unity",
+          "seconds": 21,
+          "gain": "5.794661344249792e74",
+          "before": {
+            "canUnify": true,
+            "curveOK": true,
+            "curveP": 22679.10273434953,
+            "curveRequired": 1,
+            "unityGain": "5.794661344249792e74",
+            "unityTarget": "u.law.force",
+            "unityCost": "3.162529445250698e77",
+            "recoveryReady": false,
+            "automaticReady": false
+          }
+        },
+        {
+          "action": "law",
+          "seconds": 21,
+          "id": "u.law.crown",
+          "from": 14,
+          "to": 15
+        },
+        {
+          "action": "law",
+          "seconds": 21,
+          "id": "u.law.aether",
+          "from": 14,
+          "to": 15
+        },
+        {
+          "action": "manual-unity",
+          "seconds": 24.5,
+          "gain": "9.254853209606651e77",
+          "before": {
+            "canUnify": true,
+            "curveOK": true,
+            "curveP": 22679.10273434953,
+            "curveRequired": 1,
+            "unityGain": "9.254853209606651e77",
+            "unityTarget": "u.law.force",
+            "unityCost": "3.1622776601683795e77",
+            "recoveryReady": false,
+            "automaticReady": false
+          }
+        },
+        {
+          "action": "law",
+          "seconds": 24.5,
+          "id": "u.law.force",
+          "from": 15,
+          "to": 16
+        },
+        {
+          "action": "law",
+          "seconds": 24.5,
+          "id": "u.law.aether",
+          "from": 15,
+          "to": 16
+        },
+        {
+          "action": "manual-unity",
+          "seconds": 26.5,
+          "gain": "1.1993403410256638e78",
+          "before": {
+            "canUnify": true,
+            "curveOK": true,
+            "curveP": 22679.10273434953,
+            "curveRequired": 1,
+            "unityGain": "1.1993403410256638e78",
+            "unityTarget": "u.law.force",
+            "unityCost": "1.0000632455531875e82",
+            "recoveryReady": false,
+            "automaticReady": false
+          }
+        },
+        {
+          "action": "law",
+          "seconds": 26.5,
+          "id": "u.law.crown",
+          "from": 15,
+          "to": 16
+        }
+      ],
+      "samples": [
+        {
+          "seconds": 30,
+          "completed": 0,
+          "resets": {
+            "reforge": 14,
+            "ascend": 35,
+            "unity": 14
+          },
+          "rates": {
+            "mana": "2.085281343124566e222",
+            "insight": "2.5314814584266374e224",
+            "aether": "7.869660929597514e74"
+          },
+          "wallet": {
+            "insight": "1.2494056562385656e175",
+            "aether": "3.9348304647987566e74",
+            "crown": "3.6329003641555198e117",
+            "seal": "8.604666820173914e77"
+          },
+          "lawLevels": {
+            "u.law.force": 16,
+            "u.law.crown": 16,
+            "u.law.aether": 16
+          },
+          "crownLevels": {
+            "u.crown.force": 83,
+            "u.crown.dust": 83,
+            "u.crown.yield": 83
+          },
+          "ordinaryLevels": {
+            "u.ink": 247,
+            "u.condense": 203,
+            "u.insight": 223,
+            "f.fire": 94
+          }
+        },
+        {
+          "seconds": 60,
+          "completed": 0,
+          "resets": {
+            "reforge": 14,
+            "ascend": 38,
+            "unity": 14
+          },
+          "rates": {
+            "mana": "1.2929266538379467e223",
+            "insight": "1.716381379019343e225",
+            "aether": "7.869660929597514e74"
+          },
+          "wallet": {
+            "insight": "1.2872860342645915e226",
+            "aether": "6.295728743678014e75",
+            "crown": "3.1837453752703557e116",
+            "seal": "8.604666820173914e77"
+          },
+          "lawLevels": {
+            "u.law.force": 16,
+            "u.law.crown": 16,
+            "u.law.aether": 16
+          },
+          "crownLevels": {
+            "u.crown.force": 84,
+            "u.crown.dust": 84,
+            "u.crown.yield": 84
+          },
+          "ordinaryLevels": {
+            "u.ink": 249,
+            "u.condense": 204,
+            "u.insight": 225,
+            "f.fire": 94
+          }
+        },
+        {
+          "seconds": 300,
+          "completed": 0,
+          "resets": {
+            "reforge": 14,
+            "ascend": 38,
+            "unity": 14
+          },
+          "rates": {
+            "mana": "4.020699984464153e223",
+            "insight": "4.799529921798496e225",
+            "aether": "7.869660929597514e74"
+          },
+          "wallet": {
+            "insight": "8.323874927748248e227",
+            "aether": "1.9516759105401462e77",
+            "crown": "3.1837453752703557e116",
+            "seal": "8.604666820173914e77"
+          },
+          "lawLevels": {
+            "u.law.force": 16,
+            "u.law.crown": 16,
+            "u.law.aether": 16
+          },
+          "crownLevels": {
+            "u.crown.force": 84,
+            "u.crown.dust": 84,
+            "u.crown.yield": 84
+          },
+          "ordinaryLevels": {
+            "u.ink": 250,
+            "u.condense": 205,
+            "u.insight": 225,
+            "f.fire": 94
+          }
+        },
+        {
+          "seconds": 1800,
+          "completed": 0,
+          "resets": {
+            "reforge": 14,
+            "ascend": 38,
+            "unity": 14
+          },
+          "rates": {
+            "mana": "6.454804342902277e223",
+            "insight": "7.906548759840406e225",
+            "aether": "7.869660929597514e74"
+          },
+          "wallet": {
+            "insight": "1.1868694930716857e229",
+            "aether": "1.37561673049395e78",
+            "crown": "3.1837453752703557e116",
+            "seal": "8.604666820173914e77"
+          },
+          "lawLevels": {
+            "u.law.force": 16,
+            "u.law.crown": 16,
+            "u.law.aether": 16
+          },
+          "crownLevels": {
+            "u.crown.force": 84,
+            "u.crown.dust": 84,
+            "u.crown.yield": 84
+          },
+          "ordinaryLevels": {
+            "u.ink": 251,
+            "u.condense": 206,
+            "u.insight": 226,
+            "f.fire": 94
+          }
+        },
+        {
+          "seconds": 3600,
+          "completed": 0,
+          "resets": {
+            "reforge": 14,
+            "ascend": 38,
+            "unity": 14
+          },
+          "rates": {
+            "mana": "6.454804342902277e223",
+            "insight": "7.906548759840406e225",
+            "aether": "7.869660929597514e74"
+          },
+          "wallet": {
+            "insight": "2.6100482698436527e229",
+            "aether": "2.792155697820835e78",
+            "crown": "3.1837453752703557e116",
+            "seal": "8.604666820173914e77"
+          },
+          "lawLevels": {
+            "u.law.force": 16,
+            "u.law.crown": 16,
+            "u.law.aether": 16
+          },
+          "crownLevels": {
+            "u.crown.force": 84,
+            "u.crown.dust": 84,
+            "u.crown.yield": 84
+          },
+          "ordinaryLevels": {
+            "u.ink": 251,
+            "u.condense": 206,
+            "u.insight": 226,
+            "f.fire": 94
+          }
+        }
+      ],
+      "final": {
+        "rates": {
+          "mana": "6.454804342902277e223",
+          "insight": "7.906548759840406e225",
+          "aether": "7.869660929597514e74"
+        },
+        "wallet": {
+          "insight": "2.6100482698436527e229",
+          "aether": "2.792155697820835e78",
+          "crown": "3.1837453752703557e116",
+          "seal": "8.604666820173914e77"
+        },
+        "lawLevels": {
+          "u.law.force": 16,
+          "u.law.crown": 16,
+          "u.law.aether": 16
+        },
+        "crownLevels": {
+          "u.crown.force": 84,
+          "u.crown.dust": 84,
+          "u.crown.yield": 84
+        },
+        "ordinaryLevels": {
+          "u.ink": 251,
+          "u.condense": 206,
+          "u.insight": 226,
+          "f.fire": 94
+        }
+      },
+      "finalDiagnostic": {
+        "canUnify": true,
+        "curveOK": true,
+        "curveP": 22679.10273434953,
+        "curveRequired": 1,
+        "unityGain": "6.473420880378206e80",
+        "unityTarget": "u.law.force",
+        "unityCost": "1e82",
+        "recoveryReady": true,
+        "automaticReady": false
+      },
+      "checks": {
+        "originalDrawingsPreserved": true,
+        "exactNativeDeductions": true,
+        "reloadPreservesPurchases": true,
+        "enteredN0": false
+      }
+    },
+    {
+      "mode": "cheat-active",
+      "completed": true,
+      "seconds": 21.5,
+      "wallMs": 3477.6896000000015,
+      "setup": "Match starting investments downward, clear old reset credits and rebuild targets; preserve research and drawings. Supply, research queue and periodic reforge clock off, other familiars on. Every .5s pay affordable studies first, choose actual-income bottleneck, unify when lawful payout funds any next law improvement, buy primary and auxiliary affordable law levels. Forge familiar retains necessary rebuilding resets.",
+      "initial": {
+        "rates": {
+          "mana": "8.84586128331632e121",
+          "insight": "5.286445146663813e122",
+          "aether": "4.8641784086554045e83"
+        },
+        "wallet": {
+          "insight": "0",
+          "aether": "0",
+          "crown": "0",
+          "seal": "0"
+        },
+        "lawLevels": {
+          "u.law.force": 1,
+          "u.law.crown": 1,
+          "u.law.aether": 1
+        },
+        "crownLevels": {
+          "u.crown.force": 1,
+          "u.crown.dust": 1,
+          "u.crown.yield": 1
+        },
+        "ordinaryLevels": {
+          "u.ink": 4,
+          "u.condense": 2,
+          "u.insight": 2,
+          "f.fire": 2
+        }
+      },
+      "initialDiagnostic": {
+        "canUnify": false,
+        "curveOK": true,
+        "curveP": 243.48280319999998,
+        "curveRequired": 1,
+        "unityGain": "0",
+        "unityTarget": "u.law.force",
+        "unityCost": "1e25",
+        "recoveryReady": true,
+        "automaticReady": false
+      },
+      "purchases": [
+        {
+          "id": "r.boundary.scale",
+          "seconds": 15,
+          "rates": {
+            "mana": "1.4698490059008733e270",
+            "insight": "2.9062178507067853e272",
+            "aether": "4.080368591227412e90"
+          },
+          "wallet": {
+            "insight": "8.698978538286008e269",
+            "aether": "4.080368591227412e90",
+            "crown": "2.2001001639208715e170",
+            "seal": "2.677836678519135e117"
+          },
+          "lawLevels": {
+            "u.law.force": 24,
+            "u.law.crown": 24,
+            "u.law.aether": 24
+          },
+          "crownLevels": {
+            "u.crown.force": 105,
+            "u.crown.dust": 105,
+            "u.crown.yield": 105
+          },
+          "ordinaryLevels": {
+            "u.ink": 261,
+            "u.condense": 217,
+            "u.insight": 237,
+            "f.fire": 124
+          }
+        },
+        {
+          "id": "r.boundary.precision",
+          "seconds": 17.5,
+          "rates": {
+            "mana": "3.1166936670514627e278",
+            "insight": "7.0348928165843345e280",
+            "aether": "1.6321474364909654e91"
+          },
+          "wallet": {
+            "insight": "2.3721076211889143e278",
+            "aether": "1.6321474364909654e91",
+            "crown": "9.502627908976434e171",
+            "seal": "7.207347889499994e129"
+          },
+          "lawLevels": {
+            "u.law.force": 26,
+            "u.law.crown": 26,
+            "u.law.aether": 26
+          },
+          "crownLevels": {
+            "u.crown.force": 106,
+            "u.crown.dust": 105,
+            "u.crown.yield": 105
+          },
+          "ordinaryLevels": {
+            "u.ink": 281,
+            "u.condense": 235,
+            "u.insight": 256,
+            "f.fire": 124
+          }
+        },
+        {
+          "id": "r.boundary.feedback",
+          "seconds": 18.5,
+          "rates": {
+            "mana": "1.4490284034192051e289",
+            "insight": "2.6661405976705486e291",
+            "aether": "4.680953132699738e101"
+          },
+          "wallet": {
+            "insight": "2.4183335297237347e286",
+            "aether": "1.632147436490645e91",
+            "crown": "6.272838135031474e187",
+            "seal": "7.207347889499994e129"
+          },
+          "lawLevels": {
+            "u.law.force": 26,
+            "u.law.crown": 26,
+            "u.law.aether": 26
+          },
+          "crownLevels": {
+            "u.crown.force": 111,
+            "u.crown.dust": 111,
+            "u.crown.yield": 111
+          },
+          "ordinaryLevels": {
+            "u.ink": 286,
+            "u.condense": 240,
+            "u.insight": 261,
+            "f.fire": 124
+          }
+        },
+        {
+          "id": "r.boundary.recursion",
+          "seconds": 20.5,
+          "rates": {
+            "mana": "1.5991897953651049e291",
+            "insight": "3.3235295568522045e293",
+            "aether": "9.361906265399478e101"
+          },
+          "wallet": {
+            "insight": "5.208073440392409e292",
+            "aether": "1.0922223976298135e102",
+            "crown": "8.237477314751764e106",
+            "seal": "2.63516825070222e135"
+          },
+          "lawLevels": {
+            "u.law.force": 27,
+            "u.law.crown": 27,
+            "u.law.aether": 27
+          },
+          "crownLevels": {
+            "u.crown.force": 111,
+            "u.crown.dust": 111,
+            "u.crown.yield": 111
+          },
+          "ordinaryLevels": {
+            "u.ink": 290,
+            "u.condense": 243,
+            "u.insight": 265,
+            "f.fire": 127
+          }
+        },
+        {
+          "id": "r.boundary.anchor",
+          "seconds": 21.5,
+          "rates": {
+            "mana": "1.7810507668428035e293",
+            "insight": "3.742104157468116e295",
+            "aether": "9.361906265399478e101"
+          },
+          "wallet": {
+            "insight": "1.6648805673768308e295",
+            "aether": "9.361906265398252e101",
+            "crown": "2.2566636799154325e194",
+            "seal": "2.63516825070222e135"
+          },
+          "lawLevels": {
+            "u.law.force": 27,
+            "u.law.crown": 27,
+            "u.law.aether": 27
+          },
+          "crownLevels": {
+            "u.crown.force": 113,
+            "u.crown.dust": 113,
+            "u.crown.yield": 113
+          },
+          "ordinaryLevels": {
+            "u.ink": 291,
+            "u.condense": 245,
+            "u.insight": 266,
+            "f.fire": 127
+          }
+        }
+      ],
+      "resets": [
+        {
+          "type": "ascend",
+          "seconds": 0.5,
+          "gain": "7.6278935215223465e93",
+          "lawLevels": {
+            "u.law.force": 1,
+            "u.law.crown": 1,
+            "u.law.aether": 1
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 0.5,
+          "gain": "2.5810918918733377e61",
+          "lawLevels": {
+            "u.law.force": 1,
+            "u.law.crown": 1,
+            "u.law.aether": 1
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 1,
+          "gain": "3.059396153496028e97",
+          "lawLevels": {
+            "u.law.force": 12,
+            "u.law.crown": 12,
+            "u.law.aether": 12
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 1.5,
+          "gain": "1.0125227917505049e205",
+          "lawLevels": {
+            "u.law.force": 12,
+            "u.law.crown": 12,
+            "u.law.aether": 12
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 1.5,
+          "gain": "4.267205269017833e65",
+          "lawLevels": {
+            "u.law.force": 12,
+            "u.law.crown": 12,
+            "u.law.aether": 12
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 2,
+          "gain": "8.653279065892608e97",
+          "lawLevels": {
+            "u.law.force": 13,
+            "u.law.crown": 13,
+            "u.law.aether": 13
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 2.5,
+          "gain": "8.136577803679883e205",
+          "lawLevels": {
+            "u.law.force": 13,
+            "u.law.crown": 13,
+            "u.law.aether": 13
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 3.5,
+          "gain": "1.3162480391115186e87",
+          "lawLevels": {
+            "u.law.force": 13,
+            "u.law.crown": 13,
+            "u.law.aether": 13
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 4,
+          "gain": "2.3022759274110594e100",
+          "lawLevels": {
+            "u.law.force": 18,
+            "u.law.crown": 18,
+            "u.law.aether": 17
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 4.5,
+          "gain": "3.147754198724189e228",
+          "lawLevels": {
+            "u.law.force": 18,
+            "u.law.crown": 18,
+            "u.law.aether": 17
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 5,
+          "gain": "1.968378519745464e97",
+          "lawLevels": {
+            "u.law.force": 18,
+            "u.law.crown": 18,
+            "u.law.aether": 17
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 5.5,
+          "gain": "1.8418207419288484e101",
+          "lawLevels": {
+            "u.law.force": 20,
+            "u.law.crown": 20,
+            "u.law.aether": 20
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 6,
+          "gain": "2.7012072290122044e266",
+          "lawLevels": {
+            "u.law.force": 20,
+            "u.law.crown": 20,
+            "u.law.aether": 20
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 6.5,
+          "gain": "2.7685415236482602e149",
+          "lawLevels": {
+            "u.law.force": 20,
+            "u.law.crown": 20,
+            "u.law.aether": 20
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 6.5,
+          "gain": "1.2069472268517385e103",
+          "lawLevels": {
+            "u.law.force": 20,
+            "u.law.crown": 20,
+            "u.law.aether": 20
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 7,
+          "gain": "3.5443831053893864e101",
+          "lawLevels": {
+            "u.law.force": 21,
+            "u.law.crown": 21,
+            "u.law.aether": 21
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 7.5,
+          "gain": "1.905987896308858e280",
+          "lawLevels": {
+            "u.law.force": 21,
+            "u.law.crown": 21,
+            "u.law.aether": 21
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 8,
+          "gain": "3.330397164053381e152",
+          "lawLevels": {
+            "u.law.force": 21,
+            "u.law.crown": 21,
+            "u.law.aether": 21
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 8.5,
+          "gain": "3.357994124067913e111",
+          "lawLevels": {
+            "u.law.force": 21,
+            "u.law.crown": 21,
+            "u.law.aether": 21
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 9,
+          "gain": "2.0837822981566156e102",
+          "lawLevels": {
+            "u.law.force": 23,
+            "u.law.crown": 22,
+            "u.law.aether": 23
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 9.5,
+          "gain": "1.7708979761732822e299",
+          "lawLevels": {
+            "u.law.force": 23,
+            "u.law.crown": 22,
+            "u.law.aether": 23
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 10,
+          "gain": "1.5660695008885575e165",
+          "lawLevels": {
+            "u.law.force": 23,
+            "u.law.crown": 22,
+            "u.law.aether": 23
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 10,
+          "gain": "7.872420323275681e114",
+          "lawLevels": {
+            "u.law.force": 23,
+            "u.law.crown": 22,
+            "u.law.aether": 23
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 10.5,
+          "gain": "2.83550648431151e102",
+          "lawLevels": {
+            "u.law.force": 23,
+            "u.law.crown": 23,
+            "u.law.aether": 23
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 11,
+          "gain": "7.092588757561076e299",
+          "lawLevels": {
+            "u.law.force": 23,
+            "u.law.crown": 23,
+            "u.law.aether": 23
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 11.5,
+          "gain": "3.160356726008718e165",
+          "lawLevels": {
+            "u.law.force": 23,
+            "u.law.crown": 23,
+            "u.law.aether": 23
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 12,
+          "gain": "5.246331708224455e168",
+          "lawLevels": {
+            "u.law.force": 23,
+            "u.law.crown": 23,
+            "u.law.aether": 23
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 12,
+          "gain": "3.4680708619310026e117",
+          "lawLevels": {
+            "u.law.force": 23,
+            "u.law.crown": 23,
+            "u.law.aether": 23
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 12.5,
+          "gain": "8.020023452620123e102",
+          "lawLevels": {
+            "u.law.force": 24,
+            "u.law.crown": 24,
+            "u.law.aether": 24
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 13,
+          "gain": "9.56026976770536e307",
+          "lawLevels": {
+            "u.law.force": 24,
+            "u.law.crown": 24,
+            "u.law.aether": 24
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 13.5,
+          "gain": "2.2737064961350786e170",
+          "lawLevels": {
+            "u.law.force": 24,
+            "u.law.crown": 24,
+            "u.law.aether": 24
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 14,
+          "gain": "3.7307548946335847e170",
+          "lawLevels": {
+            "u.law.force": 24,
+            "u.law.crown": 24,
+            "u.law.aether": 24
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 15,
+          "gain": "1.402508465540096e185",
+          "lawLevels": {
+            "u.law.force": 24,
+            "u.law.crown": 24,
+            "u.law.aether": 24
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 15,
+          "gain": "7.247348048739707e129",
+          "lawLevels": {
+            "u.law.force": 24,
+            "u.law.crown": 24,
+            "u.law.aether": 24
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 15.5,
+          "gain": "6.4160187620961e103",
+          "lawLevels": {
+            "u.law.force": 26,
+            "u.law.crown": 26,
+            "u.law.aether": 26
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 16,
+          "gain": "3.949275680583579e311",
+          "lawLevels": {
+            "u.law.force": 26,
+            "u.law.crown": 26,
+            "u.law.aether": 26
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 16.5,
+          "gain": "3.5582117619597504e172",
+          "lawLevels": {
+            "u.law.force": 26,
+            "u.law.crown": 26,
+            "u.law.aether": 26
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 17.5,
+          "gain": "7.211296638828189e187",
+          "lawLevels": {
+            "u.law.force": 26,
+            "u.law.crown": 26,
+            "u.law.aether": 26
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 18.5,
+          "gain": "3.663030836101058e192",
+          "lawLevels": {
+            "u.law.force": 26,
+            "u.law.crown": 26,
+            "u.law.aether": 26
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 18.5,
+          "gain": "2.6478101539948935e135",
+          "lawLevels": {
+            "u.law.force": 26,
+            "u.law.crown": 26,
+            "u.law.aether": 26
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 19,
+          "gain": "8.237477314751764e106",
+          "lawLevels": {
+            "u.law.force": 27,
+            "u.law.crown": 27,
+            "u.law.aether": 27
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 19.5,
+          "gain": "1.7561948801386777e323",
+          "lawLevels": {
+            "u.law.force": 27,
+            "u.law.crown": 27,
+            "u.law.aether": 27
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 20.5,
+          "gain": "2.296152194480597e194",
+          "lawLevels": {
+            "u.law.force": 27,
+            "u.law.crown": 27,
+            "u.law.aether": 27
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 21.5,
+          "gain": "9.807644966757547e195",
+          "lawLevels": {
+            "u.law.force": 27,
+            "u.law.crown": 27,
+            "u.law.aether": 27
+          }
+        }
+      ],
+      "decisions": [
+        {
+          "action": "target",
+          "seconds": 0,
+          "target": "u.law.force",
+          "research": "r.boundary.scale"
+        },
+        {
+          "action": "manual-unity",
+          "seconds": 0.5,
+          "gain": "2.5810918918733377e61",
+          "before": {
+            "canUnify": true,
+            "curveOK": true,
+            "curveP": 243.48280319999998,
+            "curveRequired": 1,
+            "unityGain": "2.5810918918733377e61",
+            "unityTarget": "u.law.force",
+            "unityCost": "1e25",
+            "recoveryReady": false,
+            "automaticReady": false
+          }
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.force",
+          "from": 1,
+          "to": 2
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.crown",
+          "from": 1,
+          "to": 2
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.aether",
+          "from": 1,
+          "to": 2
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.force",
+          "from": 2,
+          "to": 3
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.crown",
+          "from": 2,
+          "to": 3
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.aether",
+          "from": 2,
+          "to": 3
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.force",
+          "from": 3,
+          "to": 4
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.crown",
+          "from": 3,
+          "to": 4
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.aether",
+          "from": 3,
+          "to": 4
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.force",
+          "from": 4,
+          "to": 5
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.crown",
+          "from": 4,
+          "to": 5
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.aether",
+          "from": 4,
+          "to": 5
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.force",
+          "from": 5,
+          "to": 6
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.crown",
+          "from": 5,
+          "to": 6
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.aether",
+          "from": 5,
+          "to": 6
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.force",
+          "from": 6,
+          "to": 7
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.crown",
+          "from": 6,
+          "to": 7
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.aether",
+          "from": 6,
+          "to": 7
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.force",
+          "from": 7,
+          "to": 8
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.crown",
+          "from": 7,
+          "to": 8
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.aether",
+          "from": 7,
+          "to": 8
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.force",
+          "from": 8,
+          "to": 9
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.crown",
+          "from": 8,
+          "to": 9
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.aether",
+          "from": 8,
+          "to": 9
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.force",
+          "from": 9,
+          "to": 10
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.crown",
+          "from": 9,
+          "to": 10
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.aether",
+          "from": 9,
+          "to": 10
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.force",
+          "from": 10,
+          "to": 11
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.crown",
+          "from": 10,
+          "to": 11
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.aether",
+          "from": 10,
+          "to": 11
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.force",
+          "from": 11,
+          "to": 12
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.crown",
+          "from": 11,
+          "to": 12
+        },
+        {
+          "action": "law",
+          "seconds": 0.5,
+          "id": "u.law.aether",
+          "from": 11,
+          "to": 12
+        },
+        {
+          "action": "manual-unity",
+          "seconds": 1.5,
+          "gain": "4.267205269017833e65",
+          "before": {
+            "canUnify": true,
+            "curveOK": true,
+            "curveP": 243.48280319999998,
+            "curveRequired": 1,
+            "unityGain": "4.267205269017833e65",
+            "unityTarget": "u.law.force",
+            "unityCost": "3.9810717055349203e64",
+            "recoveryReady": false,
+            "automaticReady": false
+          }
+        },
+        {
+          "action": "law",
+          "seconds": 1.5,
+          "id": "u.law.force",
+          "from": 12,
+          "to": 13
+        },
+        {
+          "action": "law",
+          "seconds": 1.5,
+          "id": "u.law.crown",
+          "from": 12,
+          "to": 13
+        },
+        {
+          "action": "law",
+          "seconds": 1.5,
+          "id": "u.law.aether",
+          "from": 12,
+          "to": 13
+        },
+        {
+          "action": "law",
+          "seconds": 3.5,
+          "id": "u.law.force",
+          "from": 13,
+          "to": 14
+        },
+        {
+          "action": "law",
+          "seconds": 3.5,
+          "id": "u.law.crown",
+          "from": 13,
+          "to": 14
+        },
+        {
+          "action": "law",
+          "seconds": 3.5,
+          "id": "u.law.aether",
+          "from": 13,
+          "to": 14
+        },
+        {
+          "action": "law",
+          "seconds": 3.5,
+          "id": "u.law.force",
+          "from": 14,
+          "to": 15
+        },
+        {
+          "action": "law",
+          "seconds": 3.5,
+          "id": "u.law.crown",
+          "from": 14,
+          "to": 15
+        },
+        {
+          "action": "law",
+          "seconds": 3.5,
+          "id": "u.law.aether",
+          "from": 14,
+          "to": 15
+        },
+        {
+          "action": "law",
+          "seconds": 3.5,
+          "id": "u.law.force",
+          "from": 15,
+          "to": 16
+        },
+        {
+          "action": "law",
+          "seconds": 3.5,
+          "id": "u.law.crown",
+          "from": 15,
+          "to": 16
+        },
+        {
+          "action": "law",
+          "seconds": 3.5,
+          "id": "u.law.aether",
+          "from": 15,
+          "to": 16
+        },
+        {
+          "action": "law",
+          "seconds": 3.5,
+          "id": "u.law.force",
+          "from": 16,
+          "to": 17
+        },
+        {
+          "action": "law",
+          "seconds": 3.5,
+          "id": "u.law.crown",
+          "from": 16,
+          "to": 17
+        },
+        {
+          "action": "law",
+          "seconds": 3.5,
+          "id": "u.law.aether",
+          "from": 16,
+          "to": 17
+        },
+        {
+          "action": "law",
+          "seconds": 3.5,
+          "id": "u.law.force",
+          "from": 17,
+          "to": 18
+        },
+        {
+          "action": "law",
+          "seconds": 3.5,
+          "id": "u.law.crown",
+          "from": 17,
+          "to": 18
+        },
+        {
+          "action": "law",
+          "seconds": 5,
+          "id": "u.law.force",
+          "from": 18,
+          "to": 19
+        },
+        {
+          "action": "law",
+          "seconds": 5,
+          "id": "u.law.crown",
+          "from": 18,
+          "to": 19
+        },
+        {
+          "action": "law",
+          "seconds": 5,
+          "id": "u.law.aether",
+          "from": 17,
+          "to": 18
+        },
+        {
+          "action": "law",
+          "seconds": 5,
+          "id": "u.law.force",
+          "from": 19,
+          "to": 20
+        },
+        {
+          "action": "law",
+          "seconds": 5,
+          "id": "u.law.crown",
+          "from": 19,
+          "to": 20
+        },
+        {
+          "action": "law",
+          "seconds": 5,
+          "id": "u.law.aether",
+          "from": 18,
+          "to": 19
+        },
+        {
+          "action": "law",
+          "seconds": 5,
+          "id": "u.law.aether",
+          "from": 19,
+          "to": 20
+        },
+        {
+          "action": "manual-unity",
+          "seconds": 6.5,
+          "gain": "1.2069472268517385e103",
+          "before": {
+            "canUnify": true,
+            "curveOK": true,
+            "curveP": 243.48280319999998,
+            "curveRequired": 1,
+            "unityGain": "1.2069472268517385e103",
+            "unityTarget": "u.law.force",
+            "unityCost": "1e101",
+            "recoveryReady": false,
+            "automaticReady": false
+          }
+        },
+        {
+          "action": "law",
+          "seconds": 6.5,
+          "id": "u.law.force",
+          "from": 20,
+          "to": 21
+        },
+        {
+          "action": "law",
+          "seconds": 6.5,
+          "id": "u.law.crown",
+          "from": 20,
+          "to": 21
+        },
+        {
+          "action": "law",
+          "seconds": 6.5,
+          "id": "u.law.aether",
+          "from": 20,
+          "to": 21
+        },
+        {
+          "action": "law",
+          "seconds": 8.5,
+          "id": "u.law.force",
+          "from": 21,
+          "to": 22
+        },
+        {
+          "action": "law",
+          "seconds": 8.5,
+          "id": "u.law.crown",
+          "from": 21,
+          "to": 22
+        },
+        {
+          "action": "law",
+          "seconds": 8.5,
+          "id": "u.law.aether",
+          "from": 21,
+          "to": 22
+        },
+        {
+          "action": "law",
+          "seconds": 8.5,
+          "id": "u.law.force",
+          "from": 22,
+          "to": 23
+        },
+        {
+          "action": "law",
+          "seconds": 8.5,
+          "id": "u.law.aether",
+          "from": 22,
+          "to": 23
+        },
+        {
+          "action": "manual-unity",
+          "seconds": 10,
+          "gain": "7.872420323275681e114",
+          "before": {
+            "canUnify": true,
+            "curveOK": true,
+            "curveP": 243.48280319999998,
+            "curveRequired": 1,
+            "unityGain": "7.872420323275681e114",
+            "unityTarget": "u.law.force",
+            "unityCost": "1.9952874934770966e116",
+            "recoveryReady": false,
+            "automaticReady": false
+          }
+        },
+        {
+          "action": "law",
+          "seconds": 10,
+          "id": "u.law.crown",
+          "from": 22,
+          "to": 23
+        },
+        {
+          "action": "manual-unity",
+          "seconds": 12,
+          "gain": "3.4680708619310026e117",
+          "before": {
+            "canUnify": true,
+            "curveOK": true,
+            "curveP": 243.48280319999998,
+            "curveRequired": 1,
+            "unityGain": "3.4680708619310026e117",
+            "unityTarget": "u.law.force",
+            "unityCost": "1.9952623149688666e116",
+            "recoveryReady": false,
+            "automaticReady": false
+          }
+        },
+        {
+          "action": "law",
+          "seconds": 12,
+          "id": "u.law.force",
+          "from": 23,
+          "to": 24
+        },
+        {
+          "action": "law",
+          "seconds": 12,
+          "id": "u.law.crown",
+          "from": 23,
+          "to": 24
+        },
+        {
+          "action": "law",
+          "seconds": 12,
+          "id": "u.law.aether",
+          "from": 23,
+          "to": 24
+        },
+        {
+          "action": "manual-unity",
+          "seconds": 15,
+          "gain": "7.247348048739707e129",
+          "before": {
+            "canUnify": true,
+            "curveOK": true,
+            "curveP": 243.48280319999998,
+            "curveRequired": 1,
+            "unityGain": "7.247348048739707e129",
+            "unityTarget": "u.law.force",
+            "unityCost": "3.9810717055349203e121",
+            "recoveryReady": false,
+            "automaticReady": false
+          }
+        },
+        {
+          "action": "law",
+          "seconds": 15,
+          "id": "u.law.force",
+          "from": 24,
+          "to": 25
+        },
+        {
+          "action": "law",
+          "seconds": 15,
+          "id": "u.law.crown",
+          "from": 24,
+          "to": 25
+        },
+        {
+          "action": "law",
+          "seconds": 15,
+          "id": "u.law.aether",
+          "from": 24,
+          "to": 25
+        },
+        {
+          "action": "law",
+          "seconds": 15,
+          "id": "u.law.force",
+          "from": 25,
+          "to": 26
+        },
+        {
+          "action": "law",
+          "seconds": 15,
+          "id": "u.law.crown",
+          "from": 25,
+          "to": 26
+        },
+        {
+          "action": "law",
+          "seconds": 15,
+          "id": "u.law.aether",
+          "from": 25,
+          "to": 26
+        },
+        {
+          "action": "manual-unity",
+          "seconds": 18.5,
+          "gain": "2.6478101539948935e135",
+          "before": {
+            "canUnify": true,
+            "curveOK": true,
+            "curveP": 243.48280319999998,
+            "curveRequired": 1,
+            "unityGain": "2.6478101539948935e135",
+            "unityTarget": "u.law.force",
+            "unityCost": "3.1622776601683795e132",
+            "recoveryReady": false,
+            "automaticReady": false
+          }
+        },
+        {
+          "action": "law",
+          "seconds": 18.5,
+          "id": "u.law.force",
+          "from": 26,
+          "to": 27
+        },
+        {
+          "action": "law",
+          "seconds": 18.5,
+          "id": "u.law.crown",
+          "from": 26,
+          "to": 27
+        },
+        {
+          "action": "law",
+          "seconds": 18.5,
+          "id": "u.law.aether",
+          "from": 26,
+          "to": 27
+        }
+      ],
+      "samples": [],
+      "final": {
+        "rates": {
+          "mana": "3.4950488223241396e229",
+          "insight": "2.338946736920362e230",
+          "aether": "9.361906265399478e101"
+        },
+        "wallet": {
+          "insight": "0",
+          "aether": "0",
+          "crown": "1.0033311334748833e196",
+          "seal": "2.63516825070222e135"
+        },
+        "lawLevels": {
+          "u.law.force": 27,
+          "u.law.crown": 27,
+          "u.law.aether": 27
+        },
+        "crownLevels": {
+          "u.crown.force": 113,
+          "u.crown.dust": 113,
+          "u.crown.yield": 113
+        },
+        "ordinaryLevels": {
+          "u.ink": 12,
+          "u.condense": 1,
+          "u.insight": 2,
+          "f.fire": 127
+        }
+      },
+      "finalDiagnostic": {
+        "canUnify": true,
+        "curveOK": true,
+        "curveP": 243.48280319999998,
+        "curveRequired": 1,
+        "unityGain": "1.0027932144304315e138",
+        "unityTarget": "u.law.force",
+        "unityCost": "1.2589254117941506e138",
+        "recoveryReady": false,
+        "automaticReady": false
+      },
+      "checks": {
+        "originalDrawingsPreserved": true,
+        "exactNativeDeductions": true,
+        "reloadPreservesPurchases": true,
+        "enteredN0": false
+      }
+    },
+    {
+      "mode": "cheat-no-retired",
+      "completed": false,
+      "seconds": 3600,
+      "wallMs": 11727.155299999999,
+      "setup": "Match starting investments downward, clear old reset credits and rebuild targets; preserve research and drawings. Supply, research queue and periodic reforge clock off, other familiars on. Every .5s pay affordable studies first, choose actual-income bottleneck, unify when lawful payout funds any next law improvement, buy primary and auxiliary affordable law levels. Forge familiar retains necessary rebuilding resets.",
+      "initial": {
+        "rates": {
+          "mana": "3.2494562395924196e82",
+          "insight": "1.9419332518234693e83",
+          "aether": "1.2127741160227754e54"
+        },
+        "wallet": {
+          "insight": "0",
+          "aether": "0",
+          "crown": "0",
+          "seal": "0"
+        },
+        "lawLevels": {
+          "u.law.force": 1,
+          "u.law.crown": 1,
+          "u.law.aether": 1
+        },
+        "crownLevels": {
+          "u.crown.force": 1,
+          "u.crown.dust": 1,
+          "u.crown.yield": 1
+        },
+        "ordinaryLevels": {
+          "u.ink": 4,
+          "u.condense": 2,
+          "u.insight": 2,
+          "f.fire": 2
+        }
+      },
+      "initialDiagnostic": {
+        "canUnify": false,
+        "curveOK": true,
+        "curveP": 243.48280319999998,
+        "curveRequired": 1,
+        "unityGain": "0",
+        "unityTarget": "u.law.force",
+        "unityCost": "1e25",
+        "recoveryReady": true,
+        "automaticReady": false
+      },
+      "purchases": [],
+      "resets": [
+        {
+          "type": "ascend",
+          "seconds": 0.5,
+          "gain": "2.959599230922426e39",
+          "lawLevels": {
+            "u.law.force": 1,
+            "u.law.crown": 1,
+            "u.law.aether": 1
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 1.5,
+          "gain": "1.3996348754902626e66",
+          "lawLevels": {
+            "u.law.force": 1,
+            "u.law.crown": 1,
+            "u.law.aether": 1
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 1.5,
+          "gain": "4.069219028023445e40",
+          "lawLevels": {
+            "u.law.force": 1,
+            "u.law.crown": 1,
+            "u.law.aether": 1
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 2,
+          "gain": "2.318430273537949e40",
+          "lawLevels": {
+            "u.law.force": 6,
+            "u.law.crown": 6,
+            "u.law.aether": 6
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 2.5,
+          "gain": "4.1699119237731725e125",
+          "lawLevels": {
+            "u.law.force": 6,
+            "u.law.crown": 6,
+            "u.law.aether": 6
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 3,
+          "gain": "8.949543222607868e67",
+          "lawLevels": {
+            "u.law.force": 6,
+            "u.law.crown": 6,
+            "u.law.aether": 6
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 3,
+          "gain": "9.20133096823613e41",
+          "lawLevels": {
+            "u.law.force": 6,
+            "u.law.crown": 6,
+            "u.law.aether": 6
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 3.5,
+          "gain": "6.557511072507466e40",
+          "lawLevels": {
+            "u.law.force": 7,
+            "u.law.crown": 7,
+            "u.law.aether": 6
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 4,
+          "gain": "6.741314069472829e126",
+          "lawLevels": {
+            "u.law.force": 7,
+            "u.law.crown": 7,
+            "u.law.aether": 6
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 4.5,
+          "gain": "1.6018899474848853e69",
+          "lawLevels": {
+            "u.law.force": 7,
+            "u.law.crown": 7,
+            "u.law.aether": 6
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 4.5,
+          "gain": "8.0070862571275e42",
+          "lawLevels": {
+            "u.law.force": 7,
+            "u.law.crown": 7,
+            "u.law.aether": 6
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 5,
+          "gain": "6.557511072507466e40",
+          "lawLevels": {
+            "u.law.force": 7,
+            "u.law.crown": 7,
+            "u.law.aether": 7
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 5.5,
+          "gain": "2.6965256277891325e127",
+          "lawLevels": {
+            "u.law.force": 7,
+            "u.law.crown": 7,
+            "u.law.aether": 7
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 6,
+          "gain": "2.054861256577017e69",
+          "lawLevels": {
+            "u.law.force": 7,
+            "u.law.crown": 7,
+            "u.law.aether": 7
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 6.5,
+          "gain": "1.4658289599932166e77",
+          "lawLevels": {
+            "u.law.force": 7,
+            "u.law.crown": 7,
+            "u.law.aether": 7
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 6.5,
+          "gain": "7.49139122299295e48",
+          "lawLevels": {
+            "u.law.force": 7,
+            "u.law.crown": 7,
+            "u.law.aether": 7
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 7,
+          "gain": "2.623004429002987e41",
+          "lawLevels": {
+            "u.law.force": 9,
+            "u.law.crown": 8,
+            "u.law.aether": 8
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 7.5,
+          "gain": "7.878974164308931e144",
+          "lawLevels": {
+            "u.law.force": 9,
+            "u.law.crown": 8,
+            "u.law.aether": 8
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 8,
+          "gain": "8.494133519047024e80",
+          "lawLevels": {
+            "u.law.force": 9,
+            "u.law.crown": 8,
+            "u.law.aether": 8
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 8,
+          "gain": "4.975529580265814e51",
+          "lawLevels": {
+            "u.law.force": 9,
+            "u.law.crown": 8,
+            "u.law.aether": 8
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 8.5,
+          "gain": "5.2460088580059745e41",
+          "lawLevels": {
+            "u.law.force": 9,
+            "u.law.crown": 9,
+            "u.law.aether": 9
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 9,
+          "gain": "3.17294330658453e145",
+          "lawLevels": {
+            "u.law.force": 9,
+            "u.law.crown": 9,
+            "u.law.aether": 9
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 9.5,
+          "gain": "1.8137273759958783e81",
+          "lawLevels": {
+            "u.law.force": 9,
+            "u.law.crown": 9,
+            "u.law.aether": 9
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 10,
+          "gain": "7.3358881115154055e83",
+          "lawLevels": {
+            "u.law.force": 9,
+            "u.law.crown": 9,
+            "u.law.aether": 9
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 10,
+          "gain": "7.941340973337156e53",
+          "lawLevels": {
+            "u.law.force": 9,
+            "u.law.crown": 9,
+            "u.law.aether": 9
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 10.5,
+          "gain": "1.4837953750642887e42",
+          "lawLevels": {
+            "u.law.force": 10,
+            "u.law.crown": 10,
+            "u.law.aether": 10
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 11,
+          "gain": "1.3442634294497664e152",
+          "lawLevels": {
+            "u.law.force": 10,
+            "u.law.crown": 10,
+            "u.law.aether": 10
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 11.5,
+          "gain": "4.6267778928828545e85",
+          "lawLevels": {
+            "u.law.force": 10,
+            "u.law.crown": 10,
+            "u.law.aether": 10
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 12,
+          "gain": "4.220673018102382e86",
+          "lawLevels": {
+            "u.law.force": 10,
+            "u.law.crown": 10,
+            "u.law.aether": 10
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 12.5,
+          "gain": "8.489059200326722e86",
+          "lawLevels": {
+            "u.law.force": 10,
+            "u.law.crown": 10,
+            "u.law.aether": 10
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 13,
+          "gain": "1.7020577270987098e87",
+          "lawLevels": {
+            "u.law.force": 10,
+            "u.law.crown": 10,
+            "u.law.aether": 10
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 13,
+          "gain": "4.073142113167542e56",
+          "lawLevels": {
+            "u.law.force": 10,
+            "u.law.crown": 10,
+            "u.law.aether": 10
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 13.5,
+          "gain": "2.0984035432023904e42",
+          "lawLevels": {
+            "u.law.force": 11,
+            "u.law.crown": 10,
+            "u.law.aether": 10
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 14,
+          "gain": "1.3811114112139493e155",
+          "lawLevels": {
+            "u.law.force": 11,
+            "u.law.crown": 10,
+            "u.law.aether": 10
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 14.5,
+          "gain": "4.413437355210584e87",
+          "lawLevels": {
+            "u.law.force": 11,
+            "u.law.crown": 10,
+            "u.law.aether": 10
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 14.5,
+          "gain": "5.414803798619335e56",
+          "lawLevels": {
+            "u.law.force": 11,
+            "u.law.crown": 10,
+            "u.law.aether": 10
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 15,
+          "gain": "4.196807086404782e42",
+          "lawLevels": {
+            "u.law.force": 11,
+            "u.law.crown": 11,
+            "u.law.aether": 10
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 15.5,
+          "gain": "5.5611309205151125e155",
+          "lawLevels": {
+            "u.law.force": 11,
+            "u.law.crown": 11,
+            "u.law.aether": 10
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 16,
+          "gain": "8.856133802811506e87",
+          "lawLevels": {
+            "u.law.force": 11,
+            "u.law.crown": 11,
+            "u.law.aether": 10
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 16,
+          "gain": "9.129208524020102e56",
+          "lawLevels": {
+            "u.law.force": 11,
+            "u.law.crown": 11,
+            "u.law.aether": 10
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 16.5,
+          "gain": "4.196807086404782e42",
+          "lawLevels": {
+            "u.law.force": 11,
+            "u.law.crown": 11,
+            "u.law.aether": 11
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 17,
+          "gain": "5.5611309205151125e155",
+          "lawLevels": {
+            "u.law.force": 11,
+            "u.law.crown": 11,
+            "u.law.aether": 11
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 17.5,
+          "gain": "8.856133802811506e87",
+          "lawLevels": {
+            "u.law.force": 11,
+            "u.law.crown": 11,
+            "u.law.aether": 11
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 18.5,
+          "gain": "5.870753073374006e97",
+          "lawLevels": {
+            "u.law.force": 11,
+            "u.law.crown": 11,
+            "u.law.aether": 11
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 18.5,
+          "gain": "2.12090082309781e64",
+          "lawLevels": {
+            "u.law.force": 11,
+            "u.law.crown": 11,
+            "u.law.aether": 11
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 19,
+          "gain": "1.1870363000514315e43",
+          "lawLevels": {
+            "u.law.force": 12,
+            "u.law.crown": 12,
+            "u.law.aether": 12
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 19.5,
+          "gain": "1.797170826881341e157",
+          "lawLevels": {
+            "u.law.force": 12,
+            "u.law.crown": 12,
+            "u.law.aether": 12
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 20,
+          "gain": "6.165991466865532e88",
+          "lawLevels": {
+            "u.law.force": 12,
+            "u.law.crown": 12,
+            "u.law.aether": 12
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 20.5,
+          "gain": "2.876583831530135e88",
+          "lawLevels": {
+            "u.law.force": 12,
+            "u.law.crown": 12,
+            "u.law.aether": 12
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 21.5,
+          "gain": "1.5542837037874049e100",
+          "lawLevels": {
+            "u.law.force": 12,
+            "u.law.crown": 12,
+            "u.law.aether": 12
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 21.5,
+          "gain": "1.3920271960919284e66",
+          "lawLevels": {
+            "u.law.force": 12,
+            "u.law.crown": 12,
+            "u.law.aether": 12
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 22,
+          "gain": "3.3574456691238264e43",
+          "lawLevels": {
+            "u.law.force": 13,
+            "u.law.crown": 13,
+            "u.law.aether": 13
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 22.5,
+          "gain": "2.903647614716707e158",
+          "lawLevels": {
+            "u.law.force": 13,
+            "u.law.crown": 13,
+            "u.law.aether": 13
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 23,
+          "gain": "3.718439992560421e89",
+          "lawLevels": {
+            "u.law.force": 13,
+            "u.law.crown": 13,
+            "u.law.aether": 13
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 24,
+          "gain": "7.2156792586274765e101",
+          "lawLevels": {
+            "u.law.force": 13,
+            "u.law.crown": 13,
+            "u.law.aether": 13
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 25,
+          "gain": "6.01725408728125e105",
+          "lawLevels": {
+            "u.law.force": 13,
+            "u.law.crown": 13,
+            "u.law.aether": 13
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 25,
+          "gain": "2.1606669051024334e70",
+          "lawLevels": {
+            "u.law.force": 13,
+            "u.law.crown": 13,
+            "u.law.aether": 13
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 25.5,
+          "gain": "9.496290400411455e43",
+          "lawLevels": {
+            "u.law.force": 14,
+            "u.law.crown": 14,
+            "u.law.aether": 14
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 26,
+          "gain": "2.4593904698795903e165",
+          "lawLevels": {
+            "u.law.force": 14,
+            "u.law.crown": 14,
+            "u.law.aether": 14
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 27,
+          "gain": "1.9355483802890572e106",
+          "lawLevels": {
+            "u.law.force": 14,
+            "u.law.crown": 14,
+            "u.law.aether": 14
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 28,
+          "gain": "7.414090985504061e107",
+          "lawLevels": {
+            "u.law.force": 14,
+            "u.law.crown": 14,
+            "u.law.aether": 14
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 57.5,
+          "gain": "1.526834575171051e109",
+          "lawLevels": {
+            "u.law.force": 14,
+            "u.law.crown": 14,
+            "u.law.aether": 14
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 60,
+          "gain": "1.2789120036224717e73",
+          "lawLevels": {
+            "u.law.force": 14,
+            "u.law.crown": 14,
+            "u.law.aether": 14
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 60.5,
+          "gain": "1.9738796976277908e44",
+          "lawLevels": {
+            "u.law.force": 15,
+            "u.law.crown": 14,
+            "u.law.aether": 14
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 61,
+          "gain": "2.535447235580118e168",
+          "lawLevels": {
+            "u.law.force": 15,
+            "u.law.crown": 14,
+            "u.law.aether": 14
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 95.5,
+          "gain": "1.2395761600501627e73",
+          "lawLevels": {
+            "u.law.force": 15,
+            "u.law.crown": 14,
+            "u.law.aether": 14
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 96,
+          "gain": "1.342978267649531e44",
+          "lawLevels": {
+            "u.law.force": 15,
+            "u.law.crown": 14,
+            "u.law.aether": 15
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 96.5,
+          "gain": "2.526483018587703e168",
+          "lawLevels": {
+            "u.law.force": 15,
+            "u.law.crown": 14,
+            "u.law.aether": 15
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 138,
+          "gain": "3.046897472506373e109",
+          "lawLevels": {
+            "u.law.force": 15,
+            "u.law.crown": 14,
+            "u.law.aether": 15
+          }
+        },
+        {
+          "type": "unity",
+          "seconds": 146,
+          "gain": "2.5230918230603496e73",
+          "lawLevels": {
+            "u.law.force": 15,
+            "u.law.crown": 14,
+            "u.law.aether": 15
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 146.5,
+          "gain": "2.6859565352990624e44",
+          "lawLevels": {
+            "u.law.force": 15,
+            "u.law.crown": 15,
+            "u.law.aether": 15
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 147,
+          "gain": "2.0340938987600947e169",
+          "lawLevels": {
+            "u.law.force": 15,
+            "u.law.crown": 15,
+            "u.law.aether": 15
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 158,
+          "gain": "6.150161325406948e109",
+          "lawLevels": {
+            "u.law.force": 15,
+            "u.law.crown": 15,
+            "u.law.aether": 15
+          }
+        }
+      ],
+      "decisions": [
+        {
+          "action": "target",
+          "seconds": 0,
+          "target": "u.law.force",
+          "research": "r.boundary.scale"
+        },
+        {
+          "action": "manual-unity",
+          "seconds": 1.5,
+          "gain": "4.069219028023445e40",
+          "before": {
+            "canUnify": true,
+            "curveOK": true,
+            "curveP": 243.48280319999998,
+            "curveRequired": 1,
+            "unityGain": "4.069219028023445e40",
+            "unityTarget": "u.law.force",
+            "unityCost": "1e25",
+            "recoveryReady": false,
+            "automaticReady": false
+          }
+        },
+        {
+          "action": "law",
+          "seconds": 1.5,
+          "id": "u.law.force",
+          "from": 1,
+          "to": 2
+        },
+        {
+          "action": "law",
+          "seconds": 1.5,
+          "id": "u.law.crown",
+          "from": 1,
+          "to": 2
+        },
+        {
+          "action": "law",
+          "seconds": 1.5,
+          "id": "u.law.aether",
+          "from": 1,
+          "to": 2
+        },
+        {
+          "action": "law",
+          "seconds": 1.5,
+          "id": "u.law.force",
+          "from": 2,
+          "to": 3
+        },
+        {
+          "action": "law",
+          "seconds": 1.5,
+          "id": "u.law.crown",
+          "from": 2,
+          "to": 3
+        },
+        {
+          "action": "law",
+          "seconds": 1.5,
+          "id": "u.law.aether",
+          "from": 2,
+          "to": 3
+        },
+        {
+          "action": "law",
+          "seconds": 1.5,
+          "id": "u.law.force",
+          "from": 3,
+          "to": 4
+        },
+        {
+          "action": "law",
+          "seconds": 1.5,
+          "id": "u.law.crown",
+          "from": 3,
+          "to": 4
+        },
+        {
+          "action": "law",
+          "seconds": 1.5,
+          "id": "u.law.aether",
+          "from": 3,
+          "to": 4
+        },
+        {
+          "action": "law",
+          "seconds": 1.5,
+          "id": "u.law.force",
+          "from": 4,
+          "to": 5
+        },
+        {
+          "action": "law",
+          "seconds": 1.5,
+          "id": "u.law.crown",
+          "from": 4,
+          "to": 5
+        },
+        {
+          "action": "law",
+          "seconds": 1.5,
+          "id": "u.law.aether",
+          "from": 4,
+          "to": 5
+        },
+        {
+          "action": "law",
+          "seconds": 1.5,
+          "id": "u.law.force",
+          "from": 5,
+          "to": 6
+        },
+        {
+          "action": "law",
+          "seconds": 1.5,
+          "id": "u.law.crown",
+          "from": 5,
+          "to": 6
+        },
+        {
+          "action": "law",
+          "seconds": 1.5,
+          "id": "u.law.aether",
+          "from": 5,
+          "to": 6
+        },
+        {
+          "action": "manual-unity",
+          "seconds": 3,
+          "gain": "9.20133096823613e41",
+          "before": {
+            "canUnify": true,
+            "curveOK": true,
+            "curveP": 243.48280319999998,
+            "curveRequired": 1,
+            "unityGain": "9.20133096823613e41",
+            "unityTarget": "u.law.force",
+            "unityCost": "3.1622776601683795e41",
+            "recoveryReady": false,
+            "automaticReady": false
+          }
+        },
+        {
+          "action": "law",
+          "seconds": 3,
+          "id": "u.law.force",
+          "from": 6,
+          "to": 7
+        },
+        {
+          "action": "law",
+          "seconds": 3,
+          "id": "u.law.crown",
+          "from": 6,
+          "to": 7
+        },
+        {
+          "action": "manual-unity",
+          "seconds": 4.5,
+          "gain": "8.0070862571275e42",
+          "before": {
+            "canUnify": true,
+            "curveOK": true,
+            "curveP": 243.48280319999998,
+            "curveRequired": 1,
+            "unityGain": "8.0070862571275e42",
+            "unityTarget": "u.law.force",
+            "unityCost": "1.2589254117941713e45",
+            "recoveryReady": false,
+            "automaticReady": false
+          }
+        },
+        {
+          "action": "law",
+          "seconds": 4.5,
+          "id": "u.law.aether",
+          "from": 6,
+          "to": 7
+        },
+        {
+          "action": "manual-unity",
+          "seconds": 6.5,
+          "gain": "7.49139122299295e48",
+          "before": {
+            "canUnify": true,
+            "curveOK": true,
+            "curveP": 243.48280319999998,
+            "curveRequired": 1,
+            "unityGain": "7.49139122299295e48",
+            "unityTarget": "u.law.force",
+            "unityCost": "1.2589254117941713e45",
+            "recoveryReady": false,
+            "automaticReady": false
+          }
+        },
+        {
+          "action": "law",
+          "seconds": 6.5,
+          "id": "u.law.force",
+          "from": 7,
+          "to": 8
+        },
+        {
+          "action": "law",
+          "seconds": 6.5,
+          "id": "u.law.crown",
+          "from": 7,
+          "to": 8
+        },
+        {
+          "action": "law",
+          "seconds": 6.5,
+          "id": "u.law.aether",
+          "from": 7,
+          "to": 8
+        },
+        {
+          "action": "law",
+          "seconds": 6.5,
+          "id": "u.law.force",
+          "from": 8,
+          "to": 9
+        },
+        {
+          "action": "manual-unity",
+          "seconds": 8,
+          "gain": "4.975529580265814e51",
+          "before": {
+            "canUnify": true,
+            "curveOK": true,
+            "curveP": 243.48280319999998,
+            "curveRequired": 1,
+            "unityGain": "4.975529580265814e51",
+            "unityTarget": "u.law.force",
+            "unityCost": "3.9823336202239545e52",
+            "recoveryReady": false,
+            "automaticReady": false
+          }
+        },
+        {
+          "action": "law",
+          "seconds": 8,
+          "id": "u.law.crown",
+          "from": 8,
+          "to": 9
+        },
+        {
+          "action": "law",
+          "seconds": 8,
+          "id": "u.law.aether",
+          "from": 8,
+          "to": 9
+        },
+        {
+          "action": "manual-unity",
+          "seconds": 10,
+          "gain": "7.941340973337156e53",
+          "before": {
+            "canUnify": true,
+            "curveOK": true,
+            "curveP": 243.48280319999998,
+            "curveRequired": 1,
+            "unityGain": "7.941340973337156e53",
+            "unityTarget": "u.law.force",
+            "unityCost": "3.9810717055349856e52",
+            "recoveryReady": false,
+            "automaticReady": false
+          }
+        },
+        {
+          "action": "law",
+          "seconds": 10,
+          "id": "u.law.force",
+          "from": 9,
+          "to": 10
+        },
+        {
+          "action": "law",
+          "seconds": 10,
+          "id": "u.law.crown",
+          "from": 9,
+          "to": 10
+        },
+        {
+          "action": "law",
+          "seconds": 10,
+          "id": "u.law.aether",
+          "from": 9,
+          "to": 10
+        },
+        {
+          "action": "manual-unity",
+          "seconds": 13,
+          "gain": "4.073142113167542e56",
+          "before": {
+            "canUnify": true,
+            "curveOK": true,
+            "curveP": 243.48280319999998,
+            "curveRequired": 1,
+            "unityGain": "4.073142113167542e56",
+            "unityTarget": "u.law.force",
+            "unityCost": "3.1622776601683795e56",
+            "recoveryReady": false,
+            "automaticReady": false
+          }
+        },
+        {
+          "action": "law",
+          "seconds": 13,
+          "id": "u.law.force",
+          "from": 10,
+          "to": 11
+        },
+        {
+          "action": "manual-unity",
+          "seconds": 14.5,
+          "gain": "5.414803798619335e56",
+          "before": {
+            "canUnify": true,
+            "curveOK": true,
+            "curveP": 243.48280319999998,
+            "curveRequired": 1,
+            "unityGain": "5.414803798619335e56",
+            "unityTarget": "u.law.force",
+            "unityCost": "3.1629101157004333e60",
+            "recoveryReady": false,
+            "automaticReady": false
+          }
+        },
+        {
+          "action": "law",
+          "seconds": 14.5,
+          "id": "u.law.crown",
+          "from": 10,
+          "to": 11
+        },
+        {
+          "action": "manual-unity",
+          "seconds": 16,
+          "gain": "9.129208524020102e56",
+          "before": {
+            "canUnify": true,
+            "curveOK": true,
+            "curveP": 243.48280319999998,
+            "curveRequired": 1,
+            "unityGain": "9.129208524020102e56",
+            "unityTarget": "u.law.force",
+            "unityCost": "3.1622776601683795e60",
+            "recoveryReady": false,
+            "automaticReady": false
+          }
+        },
+        {
+          "action": "law",
+          "seconds": 16,
+          "id": "u.law.aether",
+          "from": 10,
+          "to": 11
+        },
+        {
+          "action": "manual-unity",
+          "seconds": 18.5,
+          "gain": "2.12090082309781e64",
+          "before": {
+            "canUnify": true,
+            "curveOK": true,
+            "curveP": 243.48280319999998,
+            "curveRequired": 1,
+            "unityGain": "2.12090082309781e64",
+            "unityTarget": "u.law.force",
+            "unityCost": "3.1622776601683795e60",
+            "recoveryReady": false,
+            "automaticReady": false
+          }
+        },
+        {
+          "action": "law",
+          "seconds": 18.5,
+          "id": "u.law.force",
+          "from": 11,
+          "to": 12
+        },
+        {
+          "action": "law",
+          "seconds": 18.5,
+          "id": "u.law.crown",
+          "from": 11,
+          "to": 12
+        },
+        {
+          "action": "law",
+          "seconds": 18.5,
+          "id": "u.law.aether",
+          "from": 11,
+          "to": 12
+        },
+        {
+          "action": "manual-unity",
+          "seconds": 21.5,
+          "gain": "1.3920271960919284e66",
+          "before": {
+            "canUnify": true,
+            "curveOK": true,
+            "curveP": 243.48280319999998,
+            "curveRequired": 1,
+            "unityGain": "1.3920271960919284e66",
+            "unityTarget": "u.law.force",
+            "unityCost": "3.9810717055349203e64",
+            "recoveryReady": false,
+            "automaticReady": false
+          }
+        },
+        {
+          "action": "law",
+          "seconds": 21.5,
+          "id": "u.law.force",
+          "from": 12,
+          "to": 13
+        },
+        {
+          "action": "law",
+          "seconds": 21.5,
+          "id": "u.law.crown",
+          "from": 12,
+          "to": 13
+        },
+        {
+          "action": "law",
+          "seconds": 21.5,
+          "id": "u.law.aether",
+          "from": 12,
+          "to": 13
+        },
+        {
+          "action": "manual-unity",
+          "seconds": 25,
+          "gain": "2.1606669051024334e70",
+          "before": {
+            "canUnify": true,
+            "curveOK": true,
+            "curveP": 243.48280319999998,
+            "curveRequired": 1,
+            "unityGain": "2.1606669051024334e70",
+            "unityTarget": "u.law.force",
+            "unityCost": "6.309573444801892e68",
+            "recoveryReady": false,
+            "automaticReady": false
+          }
+        },
+        {
+          "action": "law",
+          "seconds": 25,
+          "id": "u.law.force",
+          "from": 13,
+          "to": 14
+        },
+        {
+          "action": "law",
+          "seconds": 25,
+          "id": "u.law.crown",
+          "from": 13,
+          "to": 14
+        },
+        {
+          "action": "law",
+          "seconds": 25,
+          "id": "u.law.aether",
+          "from": 13,
+          "to": 14
+        },
+        {
+          "action": "law",
+          "seconds": 60,
+          "id": "u.law.force",
+          "from": 14,
+          "to": 15
+        },
+        {
+          "action": "manual-unity",
+          "seconds": 95.5,
+          "gain": "1.2395761600501627e73",
+          "before": {
+            "canUnify": true,
+            "curveOK": true,
+            "curveP": 243.48280319999998,
+            "curveRequired": 1,
+            "unityGain": "1.2395761600501627e73",
+            "unityTarget": "u.law.force",
+            "unityCost": "3.162529445250698e77",
+            "recoveryReady": true,
+            "automaticReady": false
+          }
+        },
+        {
+          "action": "law",
+          "seconds": 95.5,
+          "id": "u.law.aether",
+          "from": 14,
+          "to": 15
+        },
+        {
+          "action": "manual-unity",
+          "seconds": 146,
+          "gain": "2.5230918230603496e73",
+          "before": {
+            "canUnify": true,
+            "curveOK": true,
+            "curveP": 243.48280319999998,
+            "curveRequired": 1,
+            "unityGain": "2.5230918230603496e73",
+            "unityTarget": "u.law.force",
+            "unityCost": "3.162529445250698e77",
+            "recoveryReady": true,
+            "automaticReady": false
+          }
+        },
+        {
+          "action": "law",
+          "seconds": 146,
+          "id": "u.law.crown",
+          "from": 14,
+          "to": 15
+        }
+      ],
+      "samples": [
+        {
+          "seconds": 30,
+          "completed": 0,
+          "resets": {
+            "reforge": 12,
+            "ascend": 37,
+            "unity": 12
+          },
+          "rates": {
+            "mana": "3.5159334753611122e199",
+            "insight": "7.57942548280379e201",
+            "aether": "2.514721297274215e58"
+          },
+          "wallet": {
+            "insight": "8.173007099225334e201",
+            "aether": "5.0294425945484305e58",
+            "crown": "2.1294006767029e106",
+            "seal": "1.9084093653791239e70"
+          },
+          "lawLevels": {
+            "u.law.force": 14,
+            "u.law.crown": 14,
+            "u.law.aether": 14
+          },
+          "crownLevels": {
+            "u.crown.force": 79,
+            "u.crown.dust": 79,
+            "u.crown.yield": 79
+          },
+          "ordinaryLevels": {
+            "u.ink": 232,
+            "u.condense": 188,
+            "u.insight": 208,
+            "f.fire": 88
+          }
+        },
+        {
+          "seconds": 60,
+          "completed": 0,
+          "resets": {
+            "reforge": 12,
+            "ascend": 38,
+            "unity": 13
+          },
+          "rates": {
+            "mana": "8.030166353923576e89",
+            "insight": "1.0749645753772532e90",
+            "aether": "8.382404324247378e57"
+          },
+          "wallet": {
+            "insight": "0",
+            "aether": "0",
+            "crown": "0",
+            "seal": "1.28082041298787e73"
+          },
+          "lawLevels": {
+            "u.law.force": 14,
+            "u.law.crown": 14,
+            "u.law.aether": 14
+          },
+          "crownLevels": {
+            "u.crown.force": 0,
+            "u.crown.dust": 0,
+            "u.crown.yield": 0
+          },
+          "ordinaryLevels": {
+            "u.ink": 12,
+            "u.condense": 1,
+            "u.insight": 2,
+            "f.fire": 2
+          }
+        },
+        {
+          "seconds": 300,
+          "completed": 0,
+          "resets": {
+            "reforge": 15,
+            "ascend": 43,
+            "unity": 15
+          },
+          "rates": {
+            "mana": "6.401636339456282e201",
+            "insight": "1.322859408810817e204",
+            "aether": "5.0294425945484305e58"
+          },
+          "wallet": {
+            "insight": "1.768035803597847e206",
+            "aether": "7.141808484258351e60",
+            "crown": "5.760846045656115e107",
+            "seal": "7.786748921759244e70"
+          },
+          "lawLevels": {
+            "u.law.force": 15,
+            "u.law.crown": 15,
+            "u.law.aether": 15
+          },
+          "crownLevels": {
+            "u.crown.force": 80,
+            "u.crown.dust": 80,
+            "u.crown.yield": 80
+          },
+          "ordinaryLevels": {
+            "u.ink": 235,
+            "u.condense": 191,
+            "u.insight": 211,
+            "f.fire": 89
+          }
+        },
+        {
+          "seconds": 1800,
+          "completed": 0,
+          "resets": {
+            "reforge": 15,
+            "ascend": 43,
+            "unity": 15
+          },
+          "rates": {
+            "mana": "9.497957887515428e201",
+            "insight": "1.9688258686846236e204",
+            "aether": "5.0294425945484305e58"
+          },
+          "wallet": {
+            "insight": "2.8191350285940566e207",
+            "aether": "8.258344740250532e61",
+            "crown": "5.760846045656115e107",
+            "seal": "7.786748921759244e70"
+          },
+          "lawLevels": {
+            "u.law.force": 15,
+            "u.law.crown": 15,
+            "u.law.aether": 15
+          },
+          "crownLevels": {
+            "u.crown.force": 80,
+            "u.crown.dust": 80,
+            "u.crown.yield": 80
+          },
+          "ordinaryLevels": {
+            "u.ink": 236,
+            "u.condense": 192,
+            "u.insight": 212,
+            "f.fire": 89
+          }
+        },
+        {
+          "seconds": 3600,
+          "completed": 0,
+          "resets": {
+            "reforge": 15,
+            "ascend": 43,
+            "unity": 15
+          },
+          "rates": {
+            "mana": "1.0447753676267062e202",
+            "insight": "2.1657084555529633e204",
+            "aether": "5.0294425945484305e58"
+          },
+          "wallet": {
+            "insight": "6.565220008944211e207",
+            "aether": "1.7311341410437648e62",
+            "crown": "5.760846045656115e107",
+            "seal": "7.786748921759244e70"
+          },
+          "lawLevels": {
+            "u.law.force": 15,
+            "u.law.crown": 15,
+            "u.law.aether": 15
+          },
+          "crownLevels": {
+            "u.crown.force": 80,
+            "u.crown.dust": 80,
+            "u.crown.yield": 80
+          },
+          "ordinaryLevels": {
+            "u.ink": 236,
+            "u.condense": 192,
+            "u.insight": 212,
+            "f.fire": 89
+          }
+        }
+      ],
+      "final": {
+        "rates": {
+          "mana": "1.0447753676267062e202",
+          "insight": "2.1657084555529633e204",
+          "aether": "5.0294425945484305e58"
+        },
+        "wallet": {
+          "insight": "6.565220008944211e207",
+          "aether": "1.7311341410437648e62",
+          "crown": "5.760846045656115e107",
+          "seal": "7.786748921759244e70"
+        },
+        "lawLevels": {
+          "u.law.force": 15,
+          "u.law.crown": 15,
+          "u.law.aether": 15
+        },
+        "crownLevels": {
+          "u.crown.force": 80,
+          "u.crown.dust": 80,
+          "u.crown.yield": 80
+        },
+        "ordinaryLevels": {
+          "u.ink": 236,
+          "u.condense": 192,
+          "u.insight": 212,
+          "f.fire": 89
+        }
+      },
+      "finalDiagnostic": {
+        "canUnify": true,
+        "curveOK": true,
+        "curveP": 243.48280319999998,
+        "curveRequired": 1,
+        "unityGain": "1.7646168296546354e74",
+        "unityTarget": "u.law.force",
+        "unityCost": "3.1622776601683795e77",
+        "recoveryReady": true,
+        "automaticReady": false
+      },
+      "checks": {
+        "originalDrawingsPreserved": true,
+        "exactNativeDeductions": true,
+        "reloadPreservesPurchases": true,
+        "enteredN0": false
+      }
+    }
+  ],
+  "limitations": "Starting upgrade levels matched downward; existing research/star/curio and drawing differences retained. Active policy manually invokes lawful resets funding next investment; no bypass of canUnify, added resources or research rights. Not original player save time or globally optimal strategy. Game time excludes host computation/loading/operation."
+}
