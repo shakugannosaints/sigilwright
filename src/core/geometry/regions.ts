@@ -44,9 +44,36 @@ const cache = new WeakMap<Features, RegionGeometry>()
 // Independent quality/economic analyses create different Features objects but
 // often have exactly the same physical arrangement. Retain only those facts;
 // paid pigment and context-dependent rule/core rewards are settled separately.
-const physicalCache = new Map<string, { geometry: RegionGeometry; bytes: number; solveMs: number }>()
+export interface RegionCacheEntry { signature: string; geometry: RegionGeometry; bytes: number; solveMs: number }
+const physicalCache = new Map<string, Omit<RegionCacheEntry, 'signature'>>()
 let physicalBytes = 0
 const PHYSICAL_CACHE_BYTES = 32 * 1024 * 1024
+const physicalStats = { hits: 0, misses: 0, solveMs: 0 }
+export const regionCacheStats = () => ({ ...physicalStats, entries: physicalCache.size, bytes: physicalBytes })
+/** Persistence only consumes already computed physical facts, never paint/rewards. */
+export const regionCacheEntries = (minSolveMs = 50): RegionCacheEntry[] => [...physicalCache]
+  .filter(([, row]) => row.solveMs >= minSolveMs)
+  .map(([signature, row]) => ({ signature, ...row }))
+  .sort((a,b) => b.solveMs / b.bytes - a.solveMs / a.bytes)
+function keepPhysical(signature: string, row: Omit<RegionCacheEntry, 'signature'>) {
+  if (row.bytes > PHYSICAL_CACHE_BYTES) return
+  physicalBytes -= physicalCache.get(signature)?.bytes ?? 0
+  physicalCache.delete(signature); physicalCache.set(signature, row); physicalBytes += row.bytes
+  while (physicalCache.size > 64 || physicalBytes > PHYSICAL_CACHE_BYTES) {
+    let discard = physicalCache.keys().next().value!
+    for (const [key, value] of physicalCache) if (value.solveMs / value.bytes < physicalCache.get(discard)!.solveMs / physicalCache.get(discard)!.bytes) discard = key
+    physicalBytes -= physicalCache.get(discard)!.bytes; physicalCache.delete(discard)
+  }
+}
+/** Call only after persisted envelope/version/integrity validation. Exact input
+ * signatures still select entries; changed drawings cannot hit an old fact. */
+export function restoreRegionCache(entries: RegionCacheEntry[]) {
+  for (const {signature,geometry,solveMs} of entries) {
+    if (physicalCache.has(signature)) continue
+    const bytes = 2 * (signature.length + JSON.stringify(geometry).length)
+    keepPhysical(signature, {geometry,solveMs,bytes})
+  }
+}
 const paintCache = new WeakMap<RegionGeometry, WeakMap<SigilDoc, RegionGeometry>>()
 const quant = (v: number) => Math.round(v / INK_EPS)
 const key = (p: V2) => `${quant(p.x)},${quant(p.y)}`
@@ -91,21 +118,17 @@ export function regionGeometry(f: Features, paintDoc?: SigilDoc): RegionGeometry
       ids.map(id => f.paint?.get(id) ?? f.src.get(id) ?? null), axes])
     const previous = physicalCache.get(signature)
     if (previous) {
+      physicalStats.hits++
       physicalCache.delete(signature); physicalCache.set(signature, previous); geometry = previous.geometry
     } else {
       const start = performance.now()
       geometry = buildRegions(f, axes)
       const solveMs = performance.now() - start
+      physicalStats.misses++; physicalStats.solveMs += solveMs
       const bytes = 2 * (signature.length + JSON.stringify(geometry).length)
       if (bytes <= PHYSICAL_CACHE_BYTES) {
-        physicalCache.set(signature, { geometry, bytes, solveMs }); physicalBytes += bytes
-        while (physicalCache.size > 64 || physicalBytes > PHYSICAL_CACHE_BYTES) {
-          // A large cheap arrangement must not evict a smaller diagram whose
-          // exact contour correspondence took seconds. Ties retain LRU order.
-          let discard = physicalCache.keys().next().value!
-          for (const [key, row] of physicalCache) if (row.solveMs / row.bytes < physicalCache.get(discard)!.solveMs / physicalCache.get(discard)!.bytes) discard = key
-          physicalBytes -= physicalCache.get(discard)!.bytes; physicalCache.delete(discard)
-        }
+        // Prefer expensive facts per byte; equal costs retain LRU order.
+        keepPhysical(signature, { geometry, bytes, solveMs })
       }
     }
     cache.set(f, geometry)

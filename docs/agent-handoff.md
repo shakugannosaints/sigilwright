@@ -333,6 +333,8 @@ Shell 几何交接使用 native structured clone 与 `packPreview` 新分配的�
 
 Shell 首次启动现在通过 `shellCacheSeed` 将入场已准备的缓存交给新显示 Worker（见 [入场缓存复用](reviews/2026-10-13/entry-cache-seed/README.md)）。仅在首次快照／换 owner／重启通道时打包；正常库存帧不带种子。几何限制为部署图及引用闭包，其他条目沿用现有有界缓存。请求上下文匹配后，各 remember API 仍检查正文、引用、经济上下文及配方，不匹配走冷计算。只 transfer `packPreview` 新缓冲；不能 detach 主线程权威缓存。来源实际保留的键同时确认，避免重复交回已存在的几何。无缓存或失配仍可计算，不改变存档、钱包、事件或权威 tick。此改进消除重复后台准备，首次真正冷几何和蓝图挂载长任务仍存在。
 
+入场物理事实的跨启动缓存见 [持久区域缓存](reviews/2026-10-13/persisted-regions/README.md)。只有生产 `saveLoad` Worker 接入 `RegionCacheStorage`，以 hashed compute Worker 的 `import.meta.url` 区分算法／内容版本，开发禁用。存于独立 `sigilwright.geometry-cache.v1` 数据库单条记录，不进入玩家存档；最多 64 条、32MiB UTF-16 文本计量，优先昂贵事实，非实际堆上限。SHA-256 校验内容，实际边界／来源／正文／反射轴签名仍决定复用，经济和品质保持原计算；错误版本、损坏、不可用／阻塞／超时均回退。读一次，在最终 handoff 回复前完成可选写入，否则 runtime 会立即销毁 Worker。异步消息队列须保持原模拟请求顺序；不向浏览器主线程搬入这些大文本。此缓存仅降低重复启动成本，不消除首次冷分析；谨慎扩展到曲线或收益标量，不能仅依赖同 ID／rev 跨存档复用。
+
 ## 界面本地化
 
 `src/i18n` 提供简体中文与英文，默认沿用中文。语言存于独立设置 `sigilwright.settings.v1.locale`，不进入游戏存档、解算上下文或几何缓存键。修改设置后 `setLocale` 通知展示层，更新 HTML lang 与标题；组件用 `useLocale` 订阅，含翻译文字的 memo 必须依赖 locale，不能用语言给整个界面换 key，否则会丢失草稿、选区和未提交输入。语言切换清理旧提示窗口，页面搜索按新语言重建文本索引。

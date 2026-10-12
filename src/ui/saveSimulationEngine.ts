@@ -2,6 +2,7 @@ import Decimal from 'break_eternity.js'
 import { Game, type CurveScoreResult, type GeometryCacheEntry, type ProductionCacheEntry } from '../core/economy/game'
 import { deserialize, serialize } from '../core/save/save'
 import { packPreview, type PreviewResult } from './studio/preview'
+import { regionCacheStats } from '../core/geometry/regions'
 
 export interface SimulationRequest {
   id: number; kind: 'prepare' | 'tick' | 'handoff' | 'begin' | 'advance' | 'skip'; now: number
@@ -13,6 +14,7 @@ type StoredProduction = Omit<ProductionCacheEntry, 'shape'> & { shape: Omit<Prod
   }
 } }
 export interface SimulationReply {
+  timings?: Record<string, number>
   id: number; raw: string; at: number; production: StoredProduction[]
   geometry?: (Omit<GeometryCacheEntry, 'analysis'> & { preview: PreviewResult })[]
   curves?:CurveScoreResult[]
@@ -30,6 +32,9 @@ export class SaveSimulationEngine {
   private cursor?:Generator<number,void>
   private events: SimulationReply['events'] = []
   compute(request: SimulationRequest): SimulationReply {
+    const start = performance.now(), before = regionCacheStats(), timings: Record<string,number> = {}
+    let stage = start
+    const mark = (name:string) => { const now=performance.now();timings[name]=now-stage;stage=now }
     if (request.kind === 'prepare'||request.kind==='begin'||request.kind==='skip'&&request.raw!==undefined) {
       if (request.raw === undefined) throw new Error('Missing simulation save')
       const previous = this.game
@@ -45,6 +50,7 @@ export class SaveSimulationEngine {
     const g = this.game
     if (!g) throw new Error('Missing simulation context')
     this.events = []
+    mark('load')
     let report: SimulationReply['report']
     const arrivalPending = !!g.state.flags['ink.entryPending']
     if (arrivalPending) g.state.lastSeen = request.now
@@ -83,20 +89,29 @@ export class SaveSimulationEngine {
     }
     if (request.kind !== 'handoff' && !arrivalPending && !g.state.speedrun && request.dt) g.tick(request.dt, request.onlineSeconds)
     // Purchases at the end of a tick may invalidate its geometry. Finish that work here as well.
+    mark('simulation')
     void g.produce
+    mark('rates')
     const production = g.productionCacheEntries().map(({ shape, ...row }): StoredProduction => ({ ...row, shape: { ...shape,
       economy: shape.economy ? { ...shape.economy, output: Object.fromEntries(Object.entries(shape.economy.output).map(([k, n]) => [k, n.toString()])),
         geometricFour: shape.economy.geometricFour.toString(), total: shape.economy.total.toString() } : undefined } }))
     const handingOff=request.kind==='handoff'||!!g.state.speedrun
+    mark('productionPack')
     if (handingOff) {
       for (const row of g.geometryCacheEntries()) g.analysisFor(row.id)
       // This fixed, read-only benchmark is needed by the first live automation
       // check too. Deliver its scores instead of recalculating on the UI thread.
       g.bestCurveP()
     }
+    mark('handoffPreparation')
     const geometry = handingOff ? g.geometryCacheEntries().map(({ analysis, ...row }) => ({ ...row, preview: packPreview(0, analysis) })) : undefined
+    mark('geometryPack')
     const p=g.state.offlineProgress
-    return { progress:p?{total:p.total,done:p.total-p.remaining}:undefined,id: request.id, raw: serialize(g.state), at: request.now, production, geometry,
+    const raw=serialize(g.state)
+    mark('serialize')
+    const after=regionCacheStats()
+    Object.assign(timings,{total:performance.now()-start,regionHits:after.hits-before.hits,regionMisses:after.misses-before.misses,regionSolveMs:after.solveMs-before.solveMs})
+    return { timings, progress:p?{total:p.total,done:p.total-p.remaining}:undefined,id: request.id, raw, at: request.now, production, geometry,
       curves:handingOff?g.curveScoreSnapshot():undefined, report, events: this.events }
   }
 }
