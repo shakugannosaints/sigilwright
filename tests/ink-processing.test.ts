@@ -48,6 +48,38 @@ function device(g:Game,mixer=false){
 }
 
 describe('formal topology and geometric methods',()=>{
+ it('reuses processing in investment and supply forecasts while changed contexts still solve natively',()=>{
+  const g=setup(),n=device(g),id=g.createDesign('forecast',drawing('combo-rooms'));g.setInkProcessingDesign(n,id)
+  g.state.inkWorld!.usage.capacity=g.stats.get('capacity');g.invalidate()
+  g.productionFor()
+  const before=serialize(g.state),cached=g.peekProcessingShape(id,'fire')!
+  const original=Game.prototype.processingShape,cold:string[]=[]
+  const solve=vi.spyOn(Game.prototype,'processingShape').mockImplementation(function(this:Game,design,recipe){
+   if(!this.peekProcessingShape(design,recipe))cold.push(design)
+   return original.call(this,design,recipe)
+  })
+  try {
+   const forecast=g.investmentRates('u.ink')
+   expect(cold).toEqual([])
+   expect(g.saveSupplyPlan('fire','same ink',g.state.blueprint,g.state.ley)).toBe(true)
+   g.supplyRates(g.state.supplyPlans.fire)
+   expect(cold).toEqual([])
+   expect(g.peekProcessingShape(id,'fire')).toBe(cached)
+   // A capability change must not accept a result computed at another capacity.
+   const state=g.economicSnapshot();state.upgrades['u.capacity']=(state.upgrades['u.capacity']??0)+1
+   const native=new Game(state).produce
+   cold.length=0
+   const changed=g.investmentRates('u.capacity')
+   expect(cold).toContain(id)
+   for(const [res,rate] of Object.entries(native))expect(changed[res].eq(rate),res).toBe(true)
+   solve.mockRestore()
+   const expected=g.economicSnapshot();expected.upgrades['u.ink']=(expected.upgrades['u.ink']??0)+1
+   for(const [res,rate] of Object.entries(new Game(expected).produce))expect(forecast[res].eq(rate),res).toBe(true)
+   // Ignore the explicitly saved supply plan; forecasts themselves cannot mutate wallets or levels.
+   delete g.state.supplyPlans.fire
+   expect(serialize(g.state)).toBe(before)
+  } finally {solve.mockRestore()}
+ })
  it('reuses scalar processing across equivalent contexts and rejects changed recipe, research and bodies',()=>{
   const g=setup(),id=g.createDesign('cache',drawing('combo-rooms')),first=g.processingShape(id,'fire')!
   g.invalidate();expect(g.processingShape(id,'fire')).toBe(first)

@@ -1192,6 +1192,9 @@ export class Game {
       if (this.geometrySigils?.key === probe.geometryContextKey()) probe.geometryEngine().reuse(this.geometrySigils.engine)
       probe.productionShapes = new Map(this.productionShapes)
       probe.productionShapeBytes = this.productionShapeBytes
+      // Forecasts change economic levels, not necessarily the processing drawing.
+      // Keep its scalar cache; processingKey still rejects changed geometry or ink.
+      probe.processingShapes = new Map(this.processingShapes)
       prediction = { flow, rates: probe.produce }
       this.investmentForecasts.set(id, prediction)
     }
@@ -2966,6 +2969,7 @@ export class Game {
     probe.cache=new Map(this.cache);probe.cacheWeight=this.cacheWeight
     if (this.geometrySigils?.key === probe.geometryContextKey()) probe.geometryEngine().reuse(this.geometrySigils.engine)
     probe.productionShapes=new Map(this.productionShapes);probe.productionShapeBytes=this.productionShapeBytes
+    probe.processingShapes=new Map(this.processingShapes)
     const rates=probe.produce
     const prediction={stats,designs,rates}
     this.supplyForecasts.set(key,prediction);this.supplyPlanForecasts.set(plan,prediction)
