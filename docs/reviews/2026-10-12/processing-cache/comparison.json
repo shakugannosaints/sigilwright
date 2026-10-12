@@ -1,0 +1,139 @@
+{
+  "baselineRef": "b47833d",
+  "inputSha256": "61295877c08635f9489f64fbb51374e8c8fc93c2e008239425edb2e9ce23f52a",
+  "allFinalNativeRatesEqual": true,
+  "simulatedSecondsPerRun": 3,
+  "before": {
+    "firstTicksMs": [
+      182.20000000298023,
+      168.80000000074506,
+      162.80000000074506
+    ],
+    "firstProductionMs": [
+      179.5,
+      165.89999999850988,
+      160.80000000074506
+    ],
+    "firstUnlockChecksMs": [
+      2.100000001490116,
+      2,
+      1.199999999254942
+    ],
+    "coldReadyMedianMs": 34143.084200000005,
+    "warmReadyMedianMs": 38915.609,
+    "summary": [
+      {
+        "scenario": "blueprint-idle",
+        "frameP95Ms": 216.6999999999971,
+        "frameMaxMs": 449.90000000000146,
+        "longTasks": 38,
+        "longTaskTotalMs": 7376,
+        "longTaskMaxMs": 434,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-edit",
+        "frameP95Ms": 16.900000000001455,
+        "frameMaxMs": 183.10000000000582,
+        "longTasks": 15,
+        "longTaskTotalMs": 2460,
+        "longTaskMaxMs": 184,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-online",
+        "frameP95Ms": 16.80000000000291,
+        "frameMaxMs": 166.6999999999971,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 5.300000000745058,
+        "tickMaxMs": 182.20000000298023,
+        "calls": {
+          "applyCurioFloors": 90,
+          "runWeightedSupply": 90,
+          "automationWake": 114,
+          "productionShape": 114,
+          "flow": 1476,
+          "productionFor": 246,
+          "observeReforgePeak": 114,
+          "checkUnlocks": 114,
+          "rate": 18,
+          "bestCurveP": 72,
+          "reforgeGain": 72
+        }
+      }
+    ]
+  },
+  "after": {
+    "firstTicksMs": [
+      23.399999998509884,
+      22,
+      23.600000001490116
+    ],
+    "firstProductionMs": [
+      21.100000001490116,
+      19.300000000745058,
+      20.600000001490116
+    ],
+    "firstUnlockChecksMs": [
+      1.5,
+      1.8999999985098839,
+      1.8999999985098839
+    ],
+    "coldReadyMedianMs": 34444.96920000001,
+    "warmReadyMedianMs": 35133.312000000005,
+    "summary": [
+      {
+        "scenario": "blueprint-idle",
+        "frameP95Ms": 399.8999999999942,
+        "frameMaxMs": 433.40000000000146,
+        "longTasks": 44,
+        "longTaskTotalMs": 9310,
+        "longTaskMaxMs": 433,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-edit",
+        "frameP95Ms": 33.39999999999418,
+        "frameMaxMs": 200,
+        "longTasks": 18,
+        "longTaskTotalMs": 3160,
+        "longTaskMaxMs": 204,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-online",
+        "frameP95Ms": 16.80000000000291,
+        "frameMaxMs": 16.900000000001455,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 5.799999997019768,
+        "tickMaxMs": 23.600000001490116,
+        "calls": {
+          "applyCurioFloors": 90,
+          "runWeightedSupply": 90,
+          "automationWake": 114,
+          "productionShape": 114,
+          "flow": 1476,
+          "productionFor": 246,
+          "observeReforgePeak": 114,
+          "checkUnlocks": 114,
+          "rate": 18,
+          "bestCurveP": 72,
+          "reforgeGain": 72
+        }
+      }
+    ]
+  },
+  "limits": "Same full-App Edge dev scenario, three repetitions per side, separate from tests/build. Raster quiescence does not guarantee completed thumbnail queue. A post-bench safeguard affects only more than 64 active processing recipes; supplied save uses one and follows the measured path."
+}

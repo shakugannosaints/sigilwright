@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
 import Decimal from 'break_eternity.js'
 import '../src/content'
@@ -19,6 +19,10 @@ import { queueInk } from '../src/core/ink/production'
 import { serialize, deserialize } from '../src/core/save/save'
 import { processingExamples } from './fixtures/processingExamples'
 import { transformCurved } from '../tools/design/processing-curved'
+import { processingPreparations } from '../src/core/ink/production'
+import { computeBlueprintPreview } from '../src/ui/blueprint/blueprintPreview'
+import { ShellPreviewEngine } from '../src/ui/shell/shellPreview'
+import { prepareOnlineCaches, releaseOnlineCaches } from '../src/ui/shell/shellPreviewClient'
 interface Reference {id:string;doc:SigilDoc;recipe:InkId;E:number;Y:number;kind:string}
 const references=(JSON.parse(readFileSync(new URL('../docs/reviews/2026-10-11/processing-methods/results.json',import.meta.url),'utf8')).rows as Reference[])
   .map(r=>({...r,doc:r.kind==='processing'?{...r.doc,purpose:'processing' as const}:r.doc}))
@@ -44,6 +48,77 @@ function device(g:Game,mixer=false){
 }
 
 describe('formal topology and geometric methods',()=>{
+ it('reuses scalar processing across equivalent contexts and rejects changed recipe, research and bodies',()=>{
+  const g=setup(),id=g.createDesign('cache',drawing('combo-rooms')),first=g.processingShape(id,'fire')!
+  g.invalidate();expect(g.processingShape(id,'fire')).toBe(first)
+  expect(g.peekProcessingShape(id,'water')).toBeUndefined()
+  const rows=g.processingCacheEntries(),copy=new Game(deserialize(serialize(g.state)))
+  copy.reuseAnalysisCaches(g);expect(copy.peekProcessingShape(id,'fire')).toEqual(first)
+  const changed=new Game(deserialize(serialize(g.state)))
+  changed.state.designs[id].doc=drawing('search-105');changed.invalidate()
+  expect(changed.rememberProcessingCache(rows[0])).toBe(false)
+  g.state.research=g.state.research.filter(id=>id!=='r.ink.multicentre');g.invalidate()
+  expect(g.peekProcessingShape(id,'fire')).toBeUndefined()
+  expect(g.rememberProcessingCache(rows[0])).toBe(false)
+  const next=g.processingShape(id,'fire')!
+  const native=analyzeProcessing(g.state.designs[id].doc,'fire',g.ctx())
+  expect(next.factor).toBe(native.factor);expect(next.yield).toBe(native.yield)
+ })
+ it('skips inactive settlement solves while background inspection preserves actual device multipliers',()=>{
+  const g=setup(),n=device(g),id=g.createDesign('idle',drawing('combo-rooms'));g.setInkProcessingDesign(n,id)
+  g.setNodeCfg(n,{auto:0,queued:0})
+  const solve=vi.spyOn(g,'processingShape')
+  expect(g.productionFor().devices.get(n)!.limitedBy).toBe('idle');expect(solve).not.toHaveBeenCalled()
+  const display=computeBlueprintPreview(g).devices![n],native=analyzeProcessing(g.state.designs[id].doc,'fire',g.ctx())
+  expect(display.processingFactor).toBe(native.factor);expect(display.processingYield).toBe(native.yield)
+  solve.mockClear();g.setNodeCfg(n,{auto:1});g.state.blueprint.links=[];g.invalidate('flow')
+  expect(g.productionFor().devices.get(n)!.limitedBy).toBe('element');expect(solve).not.toHaveBeenCalled()
+  g.state.research=g.state.research.filter(id=>id!=='r.ink.fire');g.invalidate()
+  expect(g.productionFor().devices.get(n)!.limitedBy).toBe('locked');expect(solve).not.toHaveBeenCalled()
+ })
+ it('imports scalars without mutating a save and keeps native online/offline ink outcomes',()=>{
+  const g=setup(),n=device(g),id=g.createDesign('active',drawing('combo-rooms'));g.setInkProcessingDesign(n,id)
+  const state=serialize(g.state),cached=new Game(deserialize(state)),cold=new Game(deserialize(state))
+  const before=serialize(cached.state)
+  g.productionFor();for(const row of g.processingCacheEntries())expect(cached.rememberProcessingCache(row)).toBe(true)
+  expect(serialize(cached.state)).toBe(before)
+  const snapshot=cached.peekProcessingShape(id,'fire')
+  for(let i=0;i<10;i++)cached.tick(.1);cold.tick(1)
+  expect(cached.peekProcessingShape(id,'fire')).toBe(snapshot)
+  for(const res of ['ink.raw','ink.fire','fire'])close(cached.state.res[res],cold.state.res[res])
+  expect(cached.state.run.time).toBeCloseTo(cold.state.run.time,10)
+  const invalid={...g.processingCacheEntries()[0],yield:NaN};expect(cached.rememberProcessingCache(invalid)).toBe(false)
+ })
+ it('bounds preparation and cache without waiting for evicted devices',()=>{
+  const g=setup()
+  for(let i=0;i<70;i++){
+   const id=g.createDesign(`device-${i}`,drawing('lens-base'))
+   g.state.blueprint.nodes.push({id:`cache-${i}`,type:'ink-dyer',design:id,x:0,y:0,cfg:{auto:1,color:0}})
+  }
+  const rows=processingPreparations(g);expect(rows).toHaveLength(64)
+  vi.stubGlobal('Worker',class {constructor(){throw new Error('oversized gate must remain usable')}})
+  try {expect(prepareOnlineCaches(g)).toBe(true)} finally {vi.unstubAllGlobals()}
+  for(const {id,recipe} of rows)g.processingShape(id,recipe)
+  expect(g.processingCacheEntries()).toHaveLength(64)
+  expect(rows.every(({id,recipe})=>!!g.peekProcessingShape(id,recipe))).toBe(true)
+ })
+ it('waits for background processing even without sigil nodes or current element feed',()=>{
+  vi.useFakeTimers()
+  let worker:{onmessage?:(e:{data:unknown})=>void;postMessage:ReturnType<typeof vi.fn>}
+  class FakeWorker { onmessage?:(e:{data:unknown})=>void;postMessage=vi.fn();terminate=vi.fn();constructor(){worker=this} }
+  vi.stubGlobal('Worker',FakeWorker)
+  const g=setup(),n=device(g),id=g.createDesign('warm',drawing('combo-rooms'));g.setInkProcessingDesign(n,id)
+  g.state.blueprint.links=[];g.invalidate()
+  const before=serialize(g.state),live=vi.spyOn(g,'processingShape').mockImplementation(()=>{throw new Error('live processing solve')})
+  try {
+   expect(prepareOnlineCaches(g)).toBe(false);vi.advanceTimersByTime(40)
+   const request=worker!.postMessage.mock.calls[0][0],response=new ShellPreviewEngine(Game).evaluate(request)
+   worker!.onmessage?.({data:response})
+   expect(prepareOnlineCaches(g)).toBe(true)
+   expect(g.peekProcessingShape(id,'fire')).toBeDefined();expect(live).not.toHaveBeenCalled()
+   expect(serialize(g.state)).toBe(before)
+  } finally {releaseOnlineCaches(g);live.mockRestore();vi.useRealTimers();vi.unstubAllGlobals()}
+ })
  it('reproduces every fully researched proposal using actual native primitives and pigment',()=>{
   for(const row of references){const a=analyzeProcessing(row.doc,row.recipe,ctx)
    expect(a.kind,row.id).toBe(row.kind);expect(a.factor,row.id).toBeCloseTo(row.E,7);expect(a.yield,row.id).toBeCloseTo(row.Y,7)

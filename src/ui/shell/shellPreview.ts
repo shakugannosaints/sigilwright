@@ -1,11 +1,12 @@
 import Decimal from 'break_eternity.js'
-import type { Game, ProductionCacheEntry, GeometryCacheEntry, CurveScoreResult } from '../../core/economy/game'
+import type { Game, ProductionCacheEntry, GeometryCacheEntry, CurveScoreResult, ProcessingCacheEntry } from '../../core/economy/game'
 import type { GameState } from '../../core/economy/types'
 import type { ResetLayer } from '../../core/economy/reset'
 import { deserialize } from '../../core/save/save'
 import { pinInfo, type PinInfo } from '../../core/economy/pin'
 import { blueprintPreviewKey } from '../blueprint/blueprintPreview'
 import { packPreview, unpackPreview, type PreviewResult } from '../studio/preview'
+import { processingPreparations } from '../../core/ink/production'
 
 export interface ShellDisplay {
   rates: Record<string, Decimal>
@@ -16,6 +17,7 @@ export interface ShellDisplay {
   requirements: ReturnType<Game['wardRequirements']>
   pin?: PinInfo
   production?: ProductionCacheEntry[]
+  processing?: ProcessingCacheEntry[]
   curves?: CurveScoreResult[]
   geometry?: (Omit<GeometryCacheEntry, 'analysis'> & { preview: PreviewResult })[]
 }
@@ -73,8 +75,12 @@ export class ShellPreviewEngine {
     // Send immutable scalar caches only on semantic changes. Native tick still
     // solves its own flow; it can reuse verified expensive drawing computations.
     if (request.snapshot) {
+      // Prewarm queued/automatic processing even when currently unfed: inventory
+      // changes may start them without changing the drawing/context key.
+      for (const { id, recipe } of processingPreparations(g)) g.processingShape(id, recipe)
       for (const row of g.geometryCacheEntries()) g.analysisFor(row.id)
       preview.production = g.productionCacheEntries(); preview.curves = g.curveScoreSnapshot()
+      preview.processing = g.processingCacheEntries()
       preview.geometry = g.geometryCacheEntries().map(({ analysis, ...row }) => ({ ...row, preview: packPreview(0, analysis) }))
     }
     return { seq: request.seq, key: request.key, preview: packShell(preview) }
@@ -84,7 +90,8 @@ export class ShellPreviewEngine {
 
 export function adoptShellCaches(g: Game, display: ShellDisplay) {
   for (const row of display.production ?? []) g.rememberProductionCache(row)
+  for (const row of display.processing ?? []) g.rememberProcessingCache(row)
   for (const row of display.curves ?? []) g.rememberCurveScore(row)
   for (const { preview, ...row } of display.geometry ?? []) g.rememberGeometryCache({ ...row, analysis: unpackPreview(preview) })
-  delete display.production; delete display.curves; delete display.geometry
+  delete display.production; delete display.processing; delete display.curves; delete display.geometry
 }

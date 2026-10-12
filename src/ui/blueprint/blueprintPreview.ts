@@ -49,7 +49,7 @@ export function computeBlueprintPreview(g: Game): BlueprintPreview {
   const preview = packBlueprintPreview(flow, designs, g.slotsUsed(), g.slotsMax())
   preview.multipliers = Object.fromEntries(g.state.blueprint.nodes.flatMap(n => n.type === 'sigil' && n.design && g.peekProductionShape(n.design)?.kind === 'amplifier'
     ? [[n.id, g.nodeEnv(n).analysis!.m]] : []))
-  preview.devices = Object.fromEntries([...g.productionFor().devices].map(([id, d]) => [id, { feed: d.feed.toString(), capacity: d.capacity.toString(), rate: d.rate.toString(),
+  preview.devices = Object.fromEntries([...g.productionFor(1e-9, true).devices].map(([id, d]) => [id, { feed: d.feed.toString(), capacity: d.capacity.toString(), rate: d.rate.toString(),
     limitedBy: d.limitedBy, processingFactor: d.processingFactor, processingYield: d.processingYield }]))
   return preview
 }

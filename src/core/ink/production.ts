@@ -4,7 +4,7 @@ import type { NodeEnv } from '../economy/types'
 import { compact, plus, type BPNode, type Flow, type NodeSolveResult } from '../graph/types'
 import { ELEMENTS, FUSIONS } from '../sigil/types'
 import { INK_IDS, inkResource, type InkId } from './types'
-import { analyzeProcessing, type ProcessingAnalysis } from './processing'
+import { PROCESSING_CACHE_LIMIT, type ProcessingSummary } from './processing'
 
 /** Trial balance: 100 minutes per unfed raw ink. Feeding has no hard rate cap. */
 export const INK_IDLE_RATE = .01 / 60
@@ -54,6 +54,20 @@ export function dyeCost(id: InkId, amount: number, materialYield = 1): Record<st
     : { 'ink.raw': used }
 }
 const unlocked = (g: Game, id: InkId) => g.hasResearch(`r.ink.${id in FUSIONS ? 'mixer' : id}`)
+/** Same warm set for background preparation and foreground readiness.
+ * Excess devices retain native settlement; they must never deadlock the gate. */
+export function processingPreparations(g: Game, bounded = true): { id: string; recipe: InkId }[] {
+  if (!g.state.inkWorld || !g.hasResearch('r.ink.processing')) return []
+  const rows = new Map<string, { id: string; recipe: InkId }>()
+  for (const n of g.state.blueprint.nodes) {
+    if (!['ink-dyer', 'ink-mixer'].includes(n.type) || !n.design || !g.designReady(n.design)
+      || n.cfg?.auto !== 1 && !(n.cfg?.queued! > 0)) continue
+    const recipe = inkRecipe(n)
+    if (recipe && unlocked(g, recipe)) rows.set(`${n.design}:${recipe}`, { id: n.design, recipe })
+  }
+  const result = [...rows.values()]
+  return bounded ? result.slice(-PROCESSING_CACHE_LIMIT) : result
+}
 export function queueInk(g: Game, nodeId: string, amount: number): boolean {
   const node = g.state.blueprint.nodes.find(n => n.id === nodeId)
   if (!g.state.inkWorld || !node || !['ink-dyer', 'ink-mixer'].includes(node.type)
@@ -70,7 +84,7 @@ export interface InkDeviceProduction {
   rate: Decimal
   /** Resource id, or a non-material state. */
   limitedBy?: 'idle' | 'locked' | 'element' | string
-  processing?: ProcessingAnalysis
+  processing?: ProcessingSummary
   processingFactor?: number
   processingYield?: number
 }
@@ -111,7 +125,7 @@ function allocate(nodes: Request[], available: Record<string, Decimal>): Map<str
 /** Pure interval transaction shared by online ticks, offline events and orders.
  * Compression aggregates the recipe's element supply before evaluating drawings.
  * Materials are billed per device, with finite orders capped before allocation. */
-export function planInkProduction(g: Game, base: Record<string, Decimal>, seconds: number): InkProduction {
+export function planInkProduction(g: Game, base: Record<string, Decimal>, seconds: number, inspectIdle = false): InkProduction {
   const result: InkProduction = { rates: base, devices: new Map(), orders: new Map() }
   if (!g.state.inkWorld || !(seconds > 0)) return result
   const groups = new Map<InkId, Group>(), units = g.flowUnit(), efficiency = g.stats.get('ink.processing.mul')
@@ -124,19 +138,23 @@ export function planInkProduction(g: Game, base: Record<string, Decimal>, second
     if (!['ink-dyer', 'ink-mixer'].includes(node.type)) continue
     const id = inkRecipe(node), feed = id ? realChannel(g.flow.nodes.get(node.id)?.input.in, id, units).max(0) : new Decimal(0)
     const status: InkDeviceProduction = { feed, capacity: new Decimal(0), rate: new Decimal(0) }
+    const inactive = !id || !unlocked(g, id) ? 'locked'
+      : node.cfg?.auto !== 1 && !(node.cfg?.queued! > 0) ? 'idle' : !feed.gt(0) ? 'element' : undefined
+    result.devices.set(node.id, status)
+    // Authoritative settlement needs no fresh drawing solve for inactive devices.
+    // Background blueprint inspection still reports their actual E/Y.
+    if (inactive && !inspectIdle) { status.limitedBy = inactive; continue }
     let factor = 1, materialYield = 1
     if (id && node.design && g.hasResearch('r.ink.processing')) {
       const design = g.state.designs[node.design]
       if (design && g.designReady(design.id)) {
-        status.processing = analyzeProcessing(design.doc, id, g.ctx())
-        factor = status.processing.factor; materialYield = status.processing.yield
+        const processing = g.processingShape(design.id, id)!
+        status.processing = processing
+        factor = processing.factor; materialYield = processing.yield
       } else { factor = 0; status.limitedBy = 'processing' }
     }
     status.processingFactor = factor; status.processingYield = materialYield
-    result.devices.set(node.id, status)
-    if (!id || !unlocked(g, id)) { status.limitedBy = 'locked'; continue }
-    if (node.cfg?.auto !== 1 && !(node.cfg?.queued! > 0)) { status.limitedBy = 'idle'; continue }
-    if (!feed.gt(0)) { status.limitedBy = 'element'; continue }
+    if (inactive || !id) { status.limitedBy = inactive; continue }
     let group = groups.get(id)
     if (!group) { group = { id, feed: new Decimal(0), capacity: new Decimal(0), factor: new Decimal(1), nodes: [] }; groups.set(id, group) }
     group.feed = group.feed.add(feed); group.nodes.push({ node, id, feed, request: new Decimal(0), factor, yield: materialYield })

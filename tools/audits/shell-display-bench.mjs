@@ -31,7 +31,8 @@ try {
       runtime.replaceGame(g)
       useUI.setState(s => ({ view: 'blueprint', modal: null, settings: { ...s.settings, guide: false,
         music: 0, sfx: 0, performanceWarnings: false, reduceMotion: true, resourceBarCollapsed: false } }))
-      const stats = { calls: {}, ms: {}, longTasks: [], frames: [], tickMs: [], tickCount: 0 }
+      const stats = { calls: {}, ms: {}, longTasks: [], frames: [], tickMs: [], tickDetails: [], tickCount: 0 }
+      let tickDetails
       let rasterAt = performance.now(), encoders = 0
       const canvasData = HTMLCanvasElement.prototype.toDataURL, canvasBlob = HTMLCanvasElement.prototype.toBlob
       HTMLCanvasElement.prototype.toDataURL = function(...args) { rasterAt = performance.now(); return canvasData.apply(this, args) }
@@ -40,11 +41,14 @@ try {
         return canvasBlob.call(this, value => { encoders--; rasterAt = performance.now(); callback(value) }, ...args)
       }
       let measuring = false, previous
-      const traced = ['rate', 'analysisFor', 'productionShape', 'prestigePreview', 'reforgeGain', 'ascendGain', 'unityGain', 'wardProgress']
+      const traced = ['rate', 'analysisFor', 'productionShape', 'prestigePreview', 'reforgeGain', 'ascendGain', 'unityGain', 'wardProgress',
+        'productionFor', 'checkUnlocks', 'observeReforgePeak', 'automationWake', 'runFamiliars', 'applyCurioFloors', 'runWeightedSupply', 'bestCurveP', 'bestQuality', 'bestNestedP']
       for (const id of traced) if (typeof g[id] === 'function') {
         const original = g[id].bind(g)
         g[id] = (...args) => { const start = performance.now(); try { return original(...args) } finally {
-          if (measuring) { stats.calls[id] = (stats.calls[id] ?? 0) + 1; stats.ms[id] = (stats.ms[id] ?? 0) + performance.now() - start }
+          const elapsed = performance.now() - start
+          if (tickDetails) tickDetails[id] = (tickDetails[id] ?? 0) + elapsed
+          if (measuring) { stats.calls[id] = (stats.calls[id] ?? 0) + 1; stats.ms[id] = (stats.ms[id] ?? 0) + elapsed }
         } }
       }
       const flow = Object.getOwnPropertyDescriptor(Game.prototype, 'flow').get
@@ -55,7 +59,7 @@ try {
       const frame = time => { if (measuring && previous !== undefined) stats.frames.push(time - previous); previous = time; requestAnimationFrame(frame) }
       requestAnimationFrame(frame)
       window.shellBench = {
-        start() { for (const k of ['calls', 'ms']) stats[k] = {}; for (const k of ['longTasks', 'frames', 'tickMs']) stats[k] = []; stats.tickCount = 0; measuring = true; previous = undefined },
+        start() { for (const k of ['calls', 'ms']) stats[k] = {}; for (const k of ['longTasks', 'frames', 'tickMs', 'tickDetails']) stats[k] = []; stats.tickCount = 0; measuring = true; previous = undefined },
         stop() { measuring = false; return structuredClone(stats) },
         stars() { useUI.setState({ view: 'stars' }) },
         edit(i) { const d = g.state.designs[g.state.designOrder[i % g.state.designOrder.length]];
@@ -63,7 +67,8 @@ try {
           d.rev++; g.invalidate(); g.bus.emit('change', undefined) },
         tickReady() { return !online || online.prepareOnlineCaches(g) },
         artReady() { return encoders === 0 && performance.now() - rasterAt > 2000 },
-        tick() { const start = performance.now(); g.tick(.1, .1); stats.tickMs.push(performance.now() - start); stats.tickCount++ },
+        tick() { const start = performance.now(); tickDetails = {}; try { g.tick(.1, .1) } finally {
+          stats.tickMs.push(performance.now() - start); stats.tickDetails.push(tickDetails); tickDetails = undefined; stats.tickCount++ } },
         rateCheck() { return Object.fromEntries(Object.entries(g.produce).map(([id, n]) => [id, n.toString()])) },
       }
     }, { code, candidate })

@@ -26,6 +26,9 @@ export interface ProcessingAnalysis {
   warning?:'limit'|'empty'|'kind'|'locked'
   ignoredReferences:number
 }
+/** Settlement and device status retain only these values, not the geometry ledger. */
+export type ProcessingSummary = Pick<ProcessingAnalysis, 'factor' | 'yield' | 'warning'>
+export const PROCESSING_CACHE_LIMIT = 64
 const fallback=defaultContext({capacity:128,precision:.001,ink:{coverage:.1,power:1,similar:true,opposite:true,geometry:true,processingStage:6,processingMethods:4}})
 const cache=new WeakMap<SigilDoc,WeakMap<AnalyzeContext,Map<InkId,ProcessingAnalysis>>>()
 export function analyzeProcessing(doc:SigilDoc,recipe:InkId,ctx:AnalyzeContext=fallback):ProcessingAnalysis {

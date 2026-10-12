@@ -34,7 +34,8 @@ import type { GameState, NodeEnv, SnapSetDef, TrialDef, WardRequirement, StarSky
 import { blueprintMeaning, SpeedrunRecorder, type SpeedrunActionType, type SpeedrunSource } from './speedrun'
 import { enterN0, validN0, inInkWorld, inkContext, inkUnlocked } from '../ink/progression'
 import { planInkProduction, finishInkOrders, inkProductionWake, type InkProduction } from '../ink/production'
-import { INK_IDS } from '../ink/types'
+import { INK_IDS, type InkId } from '../ink/types'
+import { analyzeProcessing, PROCESSING_CACHE_LIMIT, type ProcessingSummary } from '../ink/processing'
 import { cleanInkDoc, inkBill, validInkBands } from '../ink/pigment'
 import { checkProcessingTrial, processingTrialContext, type ProcessingTrialResult } from '../ink/trials'
 
@@ -77,6 +78,9 @@ export interface ProductionCacheEntry {
 export interface GeometryCacheEntry {
   id: string; key: string; doc: SigilDoc; references: Record<string, SigilDoc | undefined>; analysis: SigilAnalysis; recognized: boolean
 }
+export interface ProcessingCacheEntry extends ProcessingSummary {
+  id: string; key: string; recipe: InkId; doc: SigilDoc; references: Record<string, SigilDoc | undefined>
+}
 
 const clone = <T>(x: T): T => JSON.parse(JSON.stringify(x))
 
@@ -92,6 +96,7 @@ export class Game {
   private _prod?: { of: FlowSolution; d: Record<string, Decimal> }
   private cache = new Map<string, { key: string; a: SigilAnalysis; weight: number; recognized: boolean }>()
   private cacheWeight = 0
+  private processingShapes = new Map<string, { key: string; value: ProcessingSummary }>()
   private draftPreview?: { doc: string; id?: string; context: string; version: string; analysis: SigilAnalysis }
   private automating = false
   private recoveryForecasts = new Map<ResetLayer, { stats: StatSheet; flow: FlowSolution; key: string; seconds: number; missing?: string[] }>()
@@ -390,6 +395,7 @@ export class Game {
       }
     }
     for (const row of previous.curveScoreSnapshot()) if (unchanged(row.id)) this.rememberCurveScore(row)
+    for (const row of previous.processingCacheEntries()) if (unchanged(row.id)) this.rememberProcessingCache(row)
     for (const [key, info] of previous.trialSubMemo) if (unchanged(JSON.parse(key)[3])) this.keepSubInfo(this.trialSubMemo, key, info)
     if (previous.economicSigils?.key === this.economicContextKey() && previous.economicSigils.key === previous.economicContextKey()) {
       this.economicSigils = { ...previous.economicSigils, state: this.state, designs: this.state.designs }
@@ -486,6 +492,43 @@ export class Game {
     if (!d || row.key !== this.savedAnalysisKey(row.id) || !this.cacheBodyMatches(row)) return false
     row.analysis.features.ctx = this.analysisContext(d.doc, row.id)
     this.keepAnalysis(row.id, row.key, row.analysis, row.recognized)
+    return true
+  }
+  private processingKey(id: string, recipe: InkId): string {
+    return `${this.savedAnalysisKey(id)}|${this.economicContextKey()}|${recipe}`
+  }
+  private keepProcessingShape(id: string, recipe: InkId, key: string, value: ProcessingSummary): void {
+    const slot = `${id}:${recipe}`
+    this.processingShapes.delete(slot); this.processingShapes.set(slot, { key, value })
+    // Production retains scalars only; full ledgers belong to the studio preview.
+    while (this.processingShapes.size > PROCESSING_CACHE_LIMIT) this.processingShapes.delete(this.processingShapes.keys().next().value!)
+  }
+  peekProcessingShape(id: string, recipe: InkId): ProcessingSummary | undefined {
+    if (!this.designReady(id)) return undefined
+    const row = this.processingShapes.get(`${id}:${recipe}`)
+    return row?.key === this.processingKey(id, recipe) ? row.value : undefined
+  }
+  processingShape(id: string, recipe: InkId): ProcessingSummary | undefined {
+    const saved = this.peekProcessingShape(id, recipe)
+    if (saved) { this.keepProcessingShape(id, recipe, this.processingKey(id, recipe), saved); return saved }
+    if (!this.designReady(id)) return undefined
+    const analysis = analyzeProcessing(this.state.designs[id].doc, recipe, this.ctx())
+    const value = { factor: analysis.factor, yield: analysis.yield, warning: analysis.warning }
+    this.keepProcessingShape(id, recipe, this.processingKey(id, recipe), value)
+    return value
+  }
+  processingCacheEntries(): ProcessingCacheEntry[] {
+    return [...this.processingShapes.keys()].flatMap(slot => {
+      const split = slot.lastIndexOf(':'), id = slot.slice(0, split), recipe = slot.slice(split + 1) as InkId
+      const value = this.peekProcessingShape(id, recipe)
+      return value ? [{ id, recipe, key: this.processingKey(id, recipe), doc: this.state.designs[id].doc,
+        references: this.cacheReferences(this.state.designs[id].doc), ...value }] : []
+    })
+  }
+  rememberProcessingCache(row: ProcessingCacheEntry): boolean {
+    if (!INK_IDS.includes(row.recipe) || row.key !== this.processingKey(row.id, row.recipe) || !this.cacheBodyMatches(row)
+      || !Number.isFinite(row.factor) || row.factor < 0 || !Number.isFinite(row.yield) || row.yield < 1) return false
+    this.keepProcessingShape(row.id, row.recipe, row.key, { factor: row.factor, yield: row.yield, warning: row.warning })
     return true
   }
   private economicEngine(): EconomicSigils {
@@ -719,7 +762,7 @@ export class Game {
     return this.flowUnit().unit.mul(x)
   }
   /** Production per second of every resource (exact). */
-  productionFor(seconds = 1e-9): InkProduction {
+  productionFor(seconds = 1e-9, inspectIdle = false): InkProduction {
     const flow = this.flow
     if (this._prod?.of !== flow) {
       const d: Record<string, Decimal> = {}
@@ -729,7 +772,7 @@ export class Game {
       }
       this._prod = { of: flow, d }
     }
-    return planInkProduction(this, this._prod.d, seconds)
+    return planInkProduction(this, this._prod.d, seconds, inspectIdle)
   }
 
   get produce(): Record<string, Decimal> { return this.productionFor().rates }
