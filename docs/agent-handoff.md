@@ -335,6 +335,8 @@ Shell 首次启动现在通过 `shellCacheSeed` 将入场已准备的缓存交�
 
 入场物理事实的跨启动缓存见 [持久区域缓存](reviews/2026-10-13/persisted-regions/README.md)。只有生产 `saveLoad` Worker 接入 `RegionCacheStorage`，以 hashed compute Worker 的 `import.meta.url` 区分算法／内容版本，开发禁用。存于独立 `sigilwright.geometry-cache.v1` 数据库单条记录，不进入玩家存档；最多 64 条、32MiB UTF-16 文本计量，优先昂贵事实，非实际堆上限。SHA-256 校验内容，实际边界／来源／正文／反射轴签名仍决定复用，经济和品质保持原计算；错误版本、损坏、不可用／阻塞／超时均回退。读一次，在最终 handoff 回复前完成可选写入，否则 runtime 会立即销毁 Worker。异步消息队列须保持原模拟请求顺序；不向浏览器主线程搬入这些大文本。此缓存仅降低重复启动成本，不消除首次冷分析；谨慎扩展到曲线或收益标量，不能仅依赖同 ID／rev 跨存档复用。
 
+区域规则消费的后续优化见 [区域结果消费与交接准备](reviews/2026-10-13/region-consumers/README.md)。`inRegion` 对只读 Region 的外轮廓用 WeakMap 缓存 bounds，仅剪去确定在外的点；边界、凹多边形和孔洞保留原 inside 判据。Region 外轮廓不能原地修改后继续使用旧实例。区域关系高亮按原首次出现顺序逐项收集，避免扁平化大量重复边／来源，不改变计数或奖励。交接计时现在独立记录 recognition 与 curveScores；当前玩家图命名识别约 0.11 秒，曲线固定基准约 1.65 秒，不能把后者当作全部命名识别或区域构建成本。
+
 ## 界面本地化
 
 `src/i18n` 提供简体中文与英文，默认沿用中文。语言存于独立设置 `sigilwright.settings.v1.locale`，不进入游戏存档、解算上下文或几何缓存键。修改设置后 `setLocale` 通知展示层，更新 HTML lang 与标题；组件用 `useLocale` 订阅，含翻译文字的 memo 必须依赖 locale，不能用语言给整个界面换 key，否则会丢失草稿、选区和未提交输入。语言切换清理旧提示窗口，页面搜索按新语言重建文本索引。

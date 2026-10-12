@@ -2,7 +2,7 @@ import {expect,it} from 'vitest'
 import '../src/content'
 import {analyze,defaultContext} from '../src/core/sigil/analyze'
 import {buildFeatures} from '../src/core/sigil/features'
-import {regionGeometry} from '../src/core/geometry/regions'
+import {regionGeometry,inRegion,type Region} from '../src/core/geometry/regions'
 import {emptyDoc,type SigilDoc} from '../src/core/sigil/types'
 import {addShape} from '../src/core/sigil/ops'
 import {paintInterval} from '../src/core/ink/pigment'
@@ -10,6 +10,23 @@ import {symmetryGeometry} from '../src/core/sigil/symmetry-geometry'
 const ctx=defaultContext({precision:0,wardTier:6,capacity:100})
 const drawing=()=>addShape(addShape(emptyDoc(),'circle',{cx:0,cy:0,r:.79}).doc,'tri',{cx:0,cy:0,R:.27,rot:.1}).doc
 const inspect=(doc:SigilDoc)=>regionGeometry(buildFeatures(doc,ctx))
+
+it('keeps exact containment at boundaries, holes and concave shapes after bounds pruning',()=>{
+  const polygon=(p:{x:number;y:number},vs:{x:number;y:number}[])=>{
+    let yes=false
+    for(let i=0,j=vs.length-1;i<vs.length;j=i++) {
+      const a=vs[i],b=vs[j]
+      if((a.y>p.y)!==(b.y>p.y)&&p.x<(b.x-a.x)*(p.y-a.y)/(b.y-a.y)+a.x)yes=!yes
+    }
+    return yes
+  }
+  const region={outer:[{x:-1,y:-1},{x:1,y:-1},{x:1,y:0},{x:0,y:0},{x:0,y:1},{x:-1,y:1}],
+    holes:[[{x:-.8,y:-.8},{x:-.2,y:-.8},{x:-.2,y:-.2},{x:-.8,y:-.2}]]} as Region
+  for(let x=-12;x<=12;x++)for(let y=-12;y<=12;y++)for(const delta of [0,1e-12,-1e-12]) {
+    const p={x:x/10+delta,y:y/10+delta}
+    expect(inRegion(p,region)).toBe(polygon(p,region.outer)&&!region.holes.some(h=>polygon(p,h)))
+  }
+})
 
 it('shares only physical regions across different quality and economic contexts',()=>{
   const doc=drawing(),a=analyze(doc,ctx),b=analyze(structuredClone(doc),{...ctx,capacity:.01,localSubLoad:true,ins:{slots:5,cap:2,a:.1,p:.7,capRatio:.25}})

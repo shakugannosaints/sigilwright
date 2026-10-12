@@ -1,0 +1,16 @@
+{
+  "before": {
+    "ratesMs": 23508.0532,
+    "payoutMs": 2445.7119999999995,
+    "analyses": 93,
+    "featuresMs": 3072.612000000003,
+    "profileSha256": "aa5791388e3b04953a83becd198ea1c09257cf2a78ec4c85bf309f822ac7fb05"
+  },
+  "after": {
+    "ratesMs": 20946.6584,
+    "payoutMs": 2375.9033000000018,
+    "analyses": 93,
+    "featuresMs": 3071.8044999999847,
+    "profileSha256": "c9136af20e8480b3cf6351395e1df1ab6961c596251b8c246ee1c125cc1a7f27"
+  }
+}

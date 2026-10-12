@@ -98,10 +98,14 @@ export class SaveSimulationEngine {
     const handingOff=request.kind==='handoff'||!!g.state.speedrun
     mark('productionPack')
     if (handingOff) {
+      const recognizeAt=performance.now()
       for (const row of g.geometryCacheEntries()) g.analysisFor(row.id)
+      timings.recognition=performance.now()-recognizeAt
       // This fixed, read-only benchmark is needed by the first live automation
       // check too. Deliver its scores instead of recalculating on the UI thread.
+      const curvesAt=performance.now()
       g.bestCurveP()
+      timings.curveScores=performance.now()-curvesAt
     }
     mark('handoffPreparation')
     const geometry = handingOff ? g.geometryCacheEntries().map(({ analysis, ...row }) => ({ ...row, preview: packPreview(0, analysis) })) : undefined

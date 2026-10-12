@@ -89,7 +89,22 @@ function inside(p: V2, points: V2[]): boolean {
   }
   return yes
 }
-export const inRegion = (p: V2, r: Region) => inside(p, r.outer) && !r.holes.some(h => inside(p, h))
+const regionBounds = new WeakMap<Region, [number,number,number,number]>()
+export function inRegion(p: V2, r: Region): boolean {
+  let bounds=regionBounds.get(r)
+  if(!bounds) {
+    bounds=[Infinity,Infinity,-Infinity,-Infinity]
+    for(const q of r.outer) {
+      bounds[0]=Math.min(bounds[0],q.x);bounds[1]=Math.min(bounds[1],q.y)
+      bounds[2]=Math.max(bounds[2],q.x);bounds[3]=Math.max(bounds[3],q.y)
+    }
+    regionBounds.set(r,bounds)
+  }
+  // Only exclude provably outside points. Boundary and hole decisions retain
+  // the original exact polygon test; no tolerance or quantization is added.
+  if(p.x<bounds[0]||p.y<bounds[1]||p.x>bounds[2]||p.y>bounds[3])return false
+  return inside(p,r.outer)&&!r.holes.some(h=>inside(p,h))
+}
 export function outlineContains(e: BoundaryEntity, p: V2): boolean {
   const g = e.geom
   return g.family === 'circle' ? dist(g.center!, p) < g.radius! - INK_EPS
