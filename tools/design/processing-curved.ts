@@ -295,7 +295,9 @@ export function crescentRing(n:number,r:number,width:number,sweep:number,offset:
     return ribbon(r,width,sweep,a).map(s=>({...s,p:{...s.p,x1:s.p.x1+dx,y1:s.p.y1+dy,x2:s.p.x2+dx,y2:s.p.y2+dy}}))
   }).flat()
 }
-export function rawCurved(s:Pick<CurvedCase,'shapes'>){return s.shapes.reduce((d,x)=>addShape(d,x.prim,x.p).doc,emptyDoc())}
+// Authored processing candidates choose their purpose explicitly; geometry alone
+// no longer converts an existing amplifier into a processing sigil.
+export function rawCurved(s:Pick<CurvedCase,'shapes'>):SigilDoc{return {...s.shapes.reduce((d,x)=>addShape(d,x.prim,x.p).doc,emptyDoc()),purpose:'processing'}}
 export function paintCurved(doc:SigilDoc,budget:number,recipe:InkId='fire',mode:CurvedCase['paint']='flat'){
   if(!budget)return doc
   const {g,os}=domainGeometry(doc),length=doc.shapes.reduce((s,x)=>s+(shapePaths(x)[0]?.total??0),0),coverage=clamp(budget*.1/length),pair=ingredients[recipe]

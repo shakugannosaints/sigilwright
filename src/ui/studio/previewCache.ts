@@ -19,7 +19,7 @@ export function canCachePackedPreview(key: string, reply: PreviewResult, current
 
 /** Geometry-only previews; context, referenced revisions and self identity are exact. */
 export function previewKey(doc: SigilDoc, context: string, version: string, id?: string): string {
-  return JSON.stringify([id, context, version, geometryDoc(doc).shapes, doc.nextSeq])
+  return JSON.stringify([id, context, version, geometryDoc(doc).shapes, doc.nextSeq, doc.purpose ?? 'amplifier'])
 }
 export function previewHintsKey(doc: SigilDoc, context: string, dependencies: string, id: string | undefined, found: string[], progress = ''): string {
   return `${previewKey(doc, context, dependencies, id)}|${JSON.stringify([...found].sort())}|${progress}`

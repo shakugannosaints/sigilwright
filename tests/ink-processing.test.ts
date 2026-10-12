@@ -20,7 +20,8 @@ import { serialize, deserialize } from '../src/core/save/save'
 import { processingExamples } from './fixtures/processingExamples'
 import { transformCurved } from '../tools/design/processing-curved'
 interface Reference {id:string;doc:SigilDoc;recipe:InkId;E:number;Y:number;kind:string}
-const references=JSON.parse(readFileSync(new URL('../docs/reviews/2026-10-11/processing-methods/results.json',import.meta.url),'utf8')).rows as Reference[]
+const references=(JSON.parse(readFileSync(new URL('../docs/reviews/2026-10-11/processing-methods/results.json',import.meta.url),'utf8')).rows as Reference[])
+  .map(r=>({...r,doc:r.kind==='processing'?{...r.doc,purpose:'processing' as const}:r.doc}))
 const drawing=(id:string)=>references.find(r=>r.id===id)!.doc
 const ctx=defaultContext({capacity:355,precision:0,symCap:20,junctionCap:20,ink:{coverage:.1,power:1,similar:true,opposite:true,geometry:true,processingStage:6,processingMethods:4}})
 const inspect=(doc:SigilDoc)=>regionGeometry(analyze(doc,ctx,{namedFilter:()=>false}).features)
@@ -57,7 +58,7 @@ describe('formal topology and geometric methods',()=>{
   expect(a.methods.filter(m=>m.deltaE>0).length).toBeGreaterThan(2)
   for(const m of a.methods.filter(m=>m.deltaE>0)){expect(m.withoutE).toBeCloseTo(a.factor-m.deltaE,9);expect(Number.isFinite(m.withoutY)).toBe(true)}
  })
- it('classifies before research, gives cores priority and rejects containment or decorative cuts as qualifications',()=>{
+ it('retains selected purpose before effects unlock, gives cores priority and requires working regions',()=>{
   const noResearch={...ctx,ink:undefined};expect(analyze(drawing('lens-base'),noResearch).kind).toBe('processing')
   expect(analyzeProcessing(drawing('lens-base'),'fire',noResearch).warning).toBe('locked')
   for(const d of [processingExamples().unpainted,processingExamples().winding,processingExamples().mixer]){

@@ -12,6 +12,7 @@ import { curveRequirementText } from '../kit/calculations'
 import { clauseSeparator, t, useLocale } from '../../i18n'
 import { game } from '../runtime'
 import { useStudio } from './studioStore'
+import { SigilPurpose } from './SigilPurpose'
 import { designRates, productionAnalysis, type ProductionAnalysis } from './metrics'
 import { useUI } from '../store'
 import { Help, Tip, TipBody } from '../kit/Tip'
@@ -338,7 +339,7 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
       </div>
       <div className="an-head">
         <div className="an-kind">
-          {empty ? <span className="chip">{t('studio.state.new')}</span> : <span className={`chip ${a.kind === 'generator' ? 'gold' : 'ley'}`}>{t(`studio.kind.${a.kind}`)}</span>}
+          {empty ? <span className="chip">{t('studio.state.new')}</span> : <SigilPurpose kind={a.kind} pending={pending} />}
           {a.kind === 'generator' && ELEMENTS.filter(e => a.output[e] > 0).map(e => <ResGlyph key={e} id={e} size={16} />)}
         </div>
         {a.kind==='processing'?<div className="ink-help-label dim"><span>{explanationSummary(t('processing.discovery'))}</span><Help title={t('studio.kind.processing')} article="ink-processing">{t('processing.help')}</Help></div>:a.kind === 'generator' || empty ? (

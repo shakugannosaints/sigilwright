@@ -28,7 +28,7 @@ export interface Settings {
   numberFormat: NumberFormat
   geometrySound: boolean
   guide: boolean
-  /** Ask before saving an edit that changes a design between generator and amplifier. */
+  /** Ask before saving an edit that changes a design's type or purpose. */
   promptKindChange: boolean
   /** Warn when measured rendering or solving approaches the device's limits. */
   performanceWarnings: boolean

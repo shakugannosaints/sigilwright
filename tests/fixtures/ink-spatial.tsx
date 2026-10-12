@@ -28,7 +28,7 @@ for(const id of ['rooms','weaving','holeCorrespondence','multicentre']){
   if(!g.research('r.ink.'+id))throw Error('Spatial study failed: '+id)
   purchases.push({id,bill})
 }
-const ids=Object.fromEntries(examples.map(r=>[r.id,g.createDesign(r.route+'·'+r.name,r.doc)]))
+const ids=Object.fromEntries(examples.map(r=>[r.id,g.createDesign(r.route+'·'+r.name,{...r.doc,purpose:'processing'})]))
 const find=(name:string)=>g.state.designOrder.find(id=>g.state.designs[id].name===name)!
 const generator=find('毕业·玄生成阵'),amplifier=g.state.blueprint.nodes.find(n=>n.id.startsWith('gp-amp-'))!.design!
 if(!generator||!amplifier)throw Error('Missing real element supply')

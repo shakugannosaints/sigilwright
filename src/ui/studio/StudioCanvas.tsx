@@ -136,7 +136,11 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     const down = (e: KeyboardEvent) => {
       if (editingText(e.target) || e.isComposing || useUI.getState().modal) return
       if (e.key === 'Shift') setShiftGuide(true)
-      if (e.code === 'Space') { e.preventDefault(); space.current = true }
+      if (e.code === 'Space') {
+        // Focused buttons use Space for activation, including the purpose label.
+        if (e.target instanceof Element && e.target.closest('button, [role="button"]')) return
+        e.preventDefault(); space.current = true
+      }
       const current = g.current
       if (!current || e.key === 'Shift' || e.code === 'Space') return
       e.preventDefault(); e.stopImmediatePropagation()

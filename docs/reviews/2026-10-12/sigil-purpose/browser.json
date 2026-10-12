@@ -1,0 +1,259 @@
+{
+  "url": "http://127.0.0.1:3022/tests/fixtures/sigil-purpose.html",
+  "checks": [
+    {
+      "case": "interwoven old amplifier stays an amplifier; no control before research",
+      "draftPurpose": null,
+      "draftKind": "amplifier",
+      "savedPurpose": null,
+      "savedKind": "amplifier",
+      "links": [
+        {
+          "id": "l6",
+          "from": "n4",
+          "fromPort": "fire",
+          "to": "n5",
+          "toPort": "in"
+        }
+      ],
+      "rate": "2.0777783362742412e33",
+      "ready": true,
+      "m": 1.8856,
+      "T": 2,
+      "colorGain": 1.068973957697764,
+      "inkContext": {
+        "coverage": 0.125,
+        "power": 1.15,
+        "similar": true,
+        "opposite": true,
+        "geometry": false,
+        "processingStage": 6,
+        "processingMethods": 4,
+        "processingSpatial": 4
+      },
+      "sourceRate": "0.2046336",
+      "inks": {
+        "ink.raw": "100",
+        "ink.fire": "90",
+        "ink.earth": "100",
+        "ink.water": "90",
+        "ink.wind": "100",
+        "ink.steam": "100",
+        "ink.magma": "100",
+        "ink.thunder": "100",
+        "ink.dust": "100"
+      }
+    },
+    {
+      "case": "click, undo, redo and keyboard switching retain pigment; unsaved use leaves blueprint untouched"
+    },
+    {
+      "case": "normal save and save roundtrip preserve processing use and dormant amplifier links",
+      "draftPurpose": "processing",
+      "draftKind": "processing",
+      "savedPurpose": "processing",
+      "savedKind": "processing",
+      "links": [
+        {
+          "id": "l6",
+          "from": "n4",
+          "fromPort": "fire",
+          "to": "n5",
+          "toPort": "in"
+        }
+      ],
+      "rate": "0",
+      "ready": true,
+      "m": 1,
+      "T": 0,
+      "inkContext": {
+        "coverage": 0.125,
+        "power": 1.15,
+        "similar": true,
+        "opposite": true,
+        "geometry": true,
+        "processingStage": 6,
+        "processingMethods": 4,
+        "processingSpatial": 4
+      },
+      "sourceRate": "0.2046336",
+      "inks": {
+        "ink.raw": "100",
+        "ink.fire": "90",
+        "ink.earth": "100",
+        "ink.water": "90",
+        "ink.wind": "100",
+        "ink.steam": "100",
+        "ink.magma": "100",
+        "ink.thunder": "100",
+        "ink.dust": "100"
+      }
+    },
+    {
+      "case": "switching back and saving restores the original amplifier output and ports",
+      "before": {
+        "draftPurpose": null,
+        "draftKind": "amplifier",
+        "savedPurpose": null,
+        "savedKind": "amplifier",
+        "links": [
+          {
+            "id": "l6",
+            "from": "n4",
+            "fromPort": "fire",
+            "to": "n5",
+            "toPort": "in"
+          }
+        ],
+        "rate": "3.8929607595623046e33",
+        "ready": true,
+        "m": 2.8022259068343307,
+        "T": 2,
+        "colorGain": 1.4689273600643027,
+        "inkContext": {
+          "coverage": 0.125,
+          "power": 1.15,
+          "similar": true,
+          "opposite": true,
+          "geometry": true,
+          "processingStage": 6,
+          "processingMethods": 4,
+          "processingSpatial": 4
+        },
+        "sourceRate": "0.2046336",
+        "inks": {
+          "ink.raw": "100",
+          "ink.fire": "90",
+          "ink.earth": "100",
+          "ink.water": "90",
+          "ink.wind": "100",
+          "ink.steam": "100",
+          "ink.magma": "100",
+          "ink.thunder": "100",
+          "ink.dust": "100"
+        }
+      },
+      "after": {
+        "draftPurpose": "amplifier",
+        "draftKind": "amplifier",
+        "savedPurpose": "amplifier",
+        "savedKind": "amplifier",
+        "links": [
+          {
+            "id": "l6",
+            "from": "n4",
+            "fromPort": "fire",
+            "to": "n5",
+            "toPort": "in"
+          }
+        ],
+        "rate": "3.8929607595623046e33",
+        "ready": true,
+        "m": 2.8022259068343307,
+        "T": 2,
+        "colorGain": 1.4689273600643027,
+        "inkContext": {
+          "coverage": 0.125,
+          "power": 1.15,
+          "similar": true,
+          "opposite": true,
+          "geometry": true,
+          "processingStage": 6,
+          "processingMethods": 4,
+          "processingSpatial": 4
+        },
+        "sourceRate": "0.2046336",
+        "inks": {
+          "ink.raw": "100",
+          "ink.fire": "90",
+          "ink.earth": "100",
+          "ink.water": "90",
+          "ink.wind": "100",
+          "ink.steam": "100",
+          "ink.magma": "100",
+          "ink.thunder": "100",
+          "ink.dust": "100"
+        }
+      }
+    },
+    {
+      "case": "background Worker does not reuse analysis from the other purpose"
+    },
+    {
+      "case": "WIKI explains purpose switching and saved blueprint effects"
+    },
+    {
+      "case": "navigation retains the draft; mobile type label switches both ways without horizontal overflow"
+    },
+    {
+      "case": "existing mature processing example still binds to a real ink device",
+      "id": "search-105",
+      "kind": "processing",
+      "E": 42.154080725636454,
+      "Y": 8.69579846575614,
+      "stage": 6,
+      "methods": 4,
+      "capacity": 771.2538290834443,
+      "rate": 771.2538290834443,
+      "feed": "3.0288943112270985e236"
+    },
+    {
+      "case": "archived processing bindings and unused formal alternatives remain usable",
+      "raw": {
+        "E": 1,
+        "Y": 1,
+        "feed": "2.357416924965142e256",
+        "capacity": 27.60559059150761,
+        "rate": 27.60559059150761,
+        "limitedBy": null
+      },
+      "fire": {
+        "E": 42.154080725636454,
+        "Y": 8.69579846575614,
+        "feed": "3.627490101738114e255",
+        "capacity": 876.7752680624606,
+        "rate": 876.7752680624606,
+        "limitedBy": null
+      },
+      "water": {
+        "E": 16.376870901703562,
+        "Y": 10.940641774894544,
+        "feed": "1.9946679147912179e256",
+        "capacity": 342.26612867045134,
+        "rate": 342.26612867045134,
+        "limitedBy": null
+      },
+      "steam": {
+        "E": 20.83919473883021,
+        "Y": 8.012565946919352,
+        "feed": "3.264741091564305e256",
+        "capacity": 436.1294435355037,
+        "rate": 436.1294435355037,
+        "limitedBy": null
+      },
+      "net": {
+        "ink.raw": -104.50578590911516,
+        "ink.fire": 849.5599261592101,
+        "ink.water": 315.05078676720086,
+        "ink.steam": 436.1294435355037
+      }
+    }
+  ],
+  "errors": [],
+  "workers": [
+    "http://127.0.0.1:3022/src/ui/compute.worker.ts?worker_file&type=module",
+    "http://127.0.0.1:3022/src/ui/compute.worker.ts?worker_file&type=module",
+    "http://127.0.0.1:3022/src/ui/compute.worker.ts?worker_file&type=module",
+    "http://127.0.0.1:3022/src/ui/compute.worker.ts?worker_file&type=module",
+    "http://127.0.0.1:3022/src/ui/compute.worker.ts?worker_file&type=module",
+    "http://127.0.0.1:3022/src/ui/compute.worker.ts?worker_file&type=module",
+    "http://127.0.0.1:3022/src/ui/compute.worker.ts?worker_file&type=module",
+    "http://127.0.0.1:3022/src/ui/compute.worker.ts?worker_file&type=module",
+    "http://127.0.0.1:3022/src/ui/compute.worker.ts?worker_file&type=module",
+    "http://127.0.0.1:3022/src/ui/compute.worker.ts?worker_file&type=module",
+    "http://127.0.0.1:3022/src/ui/sigil/nested.worker.ts?worker_file&type=module",
+    "http://127.0.0.1:3022/src/ui/compute.worker.ts?worker_file&type=module",
+    "http://127.0.0.1:3022/src/ui/compute.worker.ts?worker_file&type=module"
+  ],
+  "scope": "Headless Edge, actual App, native saves and background Worker, desktop and mobile viewport. Does not cover physical touch devices or full ink pacing."
+}

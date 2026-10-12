@@ -3,7 +3,7 @@ import { INK_EPS, contour, sameContour } from './contour'
 import { distToCurve, intersect } from './intersect'
 import { cross, dist, TAU, type V2 } from '../math/vec'
 import { pathParameter, pathPoint, shapePaths, type InkPath } from '../ink/paths'
-import type { Curve, Features } from '../sigil/types'
+import type { Curve, Features, SigilDoc } from '../sigil/types'
 import { geometryReflectionAxes } from '../sigil/symmetry-geometry'
 
 /** Physical ink is split at real intersections. Half-edge faces, rather than
@@ -41,6 +41,7 @@ export interface RegionGeometry {
   outlines: BoundaryEntity[]; area: number; warning?: 'limit'
 }
 const cache = new WeakMap<Features, RegionGeometry>()
+const paintCache = new WeakMap<RegionGeometry, WeakMap<SigilDoc, RegionGeometry>>()
 const quant = (v: number) => Math.round(v / INK_EPS)
 const key = (p: V2) => `${quant(p.x)},${quant(p.y)}`
 const circleKey = (c: Extract<Curve, { t: 'circle' }>) => `${key(c.c)}:${quant(c.r)}`
@@ -73,9 +74,19 @@ function integral(e: RegionEdge): number {
   const a = e.from * TAU, b = e.to * TAU
   return (c.r * c.c.x * (Math.sin(b) - Math.sin(a)) + c.r * c.c.y * (Math.cos(a) - Math.cos(b)) + c.r ** 2 * (b - a)) / 2
 }
-export function regionGeometry(f: Features): RegionGeometry {
-  const hit = cache.get(f); if (hit) return hit
-  const result = buildRegions(f); cache.set(f, result); return result
+export function regionGeometry(f: Features, paintDoc?: SigilDoc): RegionGeometry {
+  let geometry = cache.get(f)
+  if (!geometry) { geometry = buildRegions(f); cache.set(f, geometry) }
+  if (!paintDoc) return geometry
+  // Quality previews intentionally strip pigment. Reattach the real document's
+  // paid bands to the same physical paths, without rebuilding or mutating faces.
+  let rows = paintCache.get(geometry)
+  if (!rows) { rows = new WeakMap(); paintCache.set(geometry, rows) }
+  const hit = rows.get(paintDoc); if (hit) return hit
+  const shapes = new Map(paintDoc.shapes.map(s => [s.id, s]))
+  const painted = { ...geometry, edges: geometry.edges.map(e => ({ ...e,
+    sources: e.sources.map(p => ({ ...p, shape: shapes.get(p.shape.id) ?? p.shape })) })) }
+  rows.set(paintDoc, painted); return painted
 }
 /** Processing coordinates the actual bounded faces. This is the same exact
  * contour correspondence as whole outlines, applied to a different object.

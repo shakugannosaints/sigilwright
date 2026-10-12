@@ -32,7 +32,8 @@ g.state.flags.started=1;g.state.flags.ending=1;g.state.flags['ink.0']=1;g.state.
 g.state.inkWorld={version:1,enteredAt:0,sourceId:source,sourceDoc:g.state.designs[source].doc,
   usage:{capacity:355,precision:.00001,symCap:20,junctionCap:20,ward:6,subDepth:10}}
 g.state.familiars=Object.fromEntries(R.familiars.all().map(f=>[f.id,false]))
-for(const id of Object.keys(g.state.res))g.state.res[id]=new Decimal(id.startsWith('ink.')?10000:'1e500')
+// Diagnostic grants cover today's research bill; this is not a pacing replay.
+for(const id of Object.keys(g.state.res))g.state.res[id]=new Decimal(id.startsWith('ink.')?'1e8':'1e500')
 g.invalidate()
 const route=['foundation','fire','earth','water','wind','extraction','efficiency','power','production','mixer','similar','opposite',
   'processing','domains','coordination','contour','closed','junctions','envelope','hierarchy','arrays','correspondence']
@@ -45,7 +46,7 @@ for(const id of route){
     purchases.push({id:study.id,bill})
   }
 }
-const ids=Object.fromEntries(examples.map(row=>[row.id,g.createDesign(row.name,row.doc as SigilDoc)]))
+const ids=Object.fromEntries(examples.map(row=>[row.id,g.createDesign(row.name,{...row.doc,purpose:'processing'})]))
 const last=g.state.blueprint.nodes.filter(n=>n.id.startsWith('gp-amp-')).at(-1)!
 g.removeNodes(g.state.blueprint.nodes.filter(n=>n.id.startsWith('gp-')&&n.type!=='sigil'&&n.id!=='gp-merge').map(n=>n.id))
 const split=g.addNode('splitter',1900,50)!,fusion=g.addNode('fusion',2250,600)!,dyer=g.addNode('ink-dyer',2320,0)!,mixer=g.addNode('ink-mixer',2670,600)!,raw=g.addNode('ink-source',2320,1150)!

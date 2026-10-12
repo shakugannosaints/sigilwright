@@ -332,6 +332,8 @@ export function deserialize(text: string): GameState {
   normalizeMergerInputs(s.blueprint)
   s.designs = s.designs ?? {}
   s.designOrder = (s.designOrder ?? []).filter(id => s.designs[id])
+  const legacyProcessors = new Set(s.blueprint.nodes.filter(n => n.type === 'ink-dyer' || n.type === 'ink-mixer').map(n => n.design))
+  const legacySigils = new Set(s.blueprint.nodes.filter(n => n.type === 'sigil').map(n => n.design))
   const folderIds = new Set<string>()
   s.designFolders = (Array.isArray(s.designFolders) ? s.designFolders : []).filter(f => {
     if (!f || typeof f.id !== 'string' || !/^f\d+$/.test(f.id) || folderIds.has(f.id) || typeof f.name !== 'string' || !f.name.trim()) return false
@@ -340,6 +342,10 @@ export function deserialize(text: string): GameState {
   for (const d of Object.values(s.designs)) {
     if (!folderIds.has(d.folderId ?? '')) delete d.folderId
     cleanShapeNames(d.doc)
+    // The old classifier had no stored purpose. Preserve active processing
+    // bindings while giving existing sigil instances their amplification back.
+    cleanPurpose(d.doc, legacyProcessors.has(d.id) ? legacySigils.has(d.id) ? 'amplifier' : 'processing' : undefined)
+    for (const revision of d.history ?? []) cleanPurpose(revision.doc, d.doc.purpose)
   }
   s.studioDraft = cleanStudioDraft(s.studioDraft, s.designs)
   s.seen = Array.isArray(s.seen) ? s.seen : []
@@ -471,6 +477,7 @@ function cleanStudioDraft(raw: unknown, designs: GameState['designs']): StudioDr
   try { for (const s of doc.shapes) { if (!R.primitives.has(s.prim)) return undefined; validateShapeParameters(s.prim, s.p, 'draft') } }
   catch { return undefined }
   cleanShapeNames(doc)
+  cleanPurpose(doc, designs[draft.designId ?? '']?.doc.purpose)
   return {
     name: draft.name, doc: { ...doc, ins: cleanInscription(doc.ins) },
     designId: typeof draft.designId === 'string' && Object.prototype.hasOwnProperty.call(designs, draft.designId) && designs[draft.designId] ? draft.designId : undefined,
@@ -484,6 +491,13 @@ function cleanShapeNames(doc: SigilDoc | undefined): void {
   for (const shape of doc.shapes) {
     const name = cleanShapeName(shape.name)
     if (name) shape.name = name; else delete shape.name
+  }
+}
+
+function cleanPurpose(doc: SigilDoc | undefined, fallback?: SigilDoc['purpose']): void {
+  if (doc && doc.purpose !== 'amplifier' && doc.purpose !== 'processing') {
+    if (fallback) doc.purpose = fallback
+    else delete doc.purpose
   }
 }
 
@@ -514,17 +528,17 @@ export const importSave = (code: string): GameState => deserialize(unpack('SW1.'
 const round = (x: number) => Math.round(x * 1e6) / 1e6
 
 export function exportDesign(name: string, doc: SigilDoc): string {
-  const slim = { n: name, s: doc.shapes.map(s => ({ i: s.seq, p: s.prim, v: Object.fromEntries(Object.entries(s.p).map(([k, x]) => [k, round(x)])), ...(s.name ? { n: s.name } : {}), ...(s.guide ? { g: 1 } : {}), ...(s.bind ? { b: s.bind } : {}), ...(s.ink ? { k: s.ink } : {}) })), ...(doc.ins?.text ? { w: doc.ins } : {}) }
+  const slim = { n: name, ...(doc.purpose ? { u: doc.purpose } : {}), s: doc.shapes.map(s => ({ i: s.seq, p: s.prim, v: Object.fromEntries(Object.entries(s.p).map(([k, x]) => [k, round(x)])), ...(s.name ? { n: s.name } : {}), ...(s.guide ? { g: 1 } : {}), ...(s.bind ? { b: s.bind } : {}), ...(s.ink ? { k: s.ink } : {}) })), ...(doc.ins?.text ? { w: doc.ins } : {}) }
   return pack('SWD1.', JSON.stringify(slim))
 }
 
 export function importDesign(code: string): { name: string; doc: SigilDoc } {
-  const j = JSON.parse(unpack('SWD1.', code)) as { n: string; s: { i: number; p: string; v: Record<string, number>; n?: unknown; g?: number; b?: SigilDoc['shapes'][number]['bind']; k?: unknown }[]; w?: unknown }
+  const j = JSON.parse(unpack('SWD1.', code)) as { n: string; u?: unknown; s: { i: number; p: string; v: Record<string, number>; n?: unknown; g?: number; b?: SigilDoc['shapes'][number]['bind']; k?: unknown }[]; w?: unknown }
   if (j.s.some(x => x.k != null && !validInkBands(x.k))) throw new Error('Invalid pigment data')
   const shapes = j.s.filter(x => R.primitives.has(finitePrimitive(x.p))).map(x => ({ id: `s${x.i}`, seq: x.i, prim: x.p, p: x.v, ...(cleanShapeName(x.n) ? { name: cleanShapeName(x.n) } : {}), ...(x.g ? { guide: true } : {}), ...(x.b ? { bind: x.b } : {}), ...(x.k ? { ink: x.k as NonNullable<SigilDoc['shapes'][number]['ink']> } : {}) }))
   const nextSeq = shapes.reduce((a, s) => Math.max(a, s.seq), 0) + 1
   const ins = cleanInscription(j.w)
-  const doc = { shapes, nextSeq, ...(ins ? { ins } : {}) }
+  const doc: SigilDoc = { shapes, nextSeq, ...(j.u === 'amplifier' || j.u === 'processing' ? { purpose: j.u } : {}), ...(ins ? { ins } : {}) }
   retireInfinityDoc(doc)
   return { name: String(j.n ?? '').slice(0, 24), doc }
 }

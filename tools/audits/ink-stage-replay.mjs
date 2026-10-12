@@ -150,7 +150,7 @@ try {
         const candidateKey=r.id+':'+color+':'+amount+':'+ctx.ink.coverage
         let doc=candidates.get(candidateKey)
         if(!doc){
-          const clean={...r.doc,shapes:r.doc.shapes.map(s=>({...s,ink:undefined}))}
+          const clean={...r.doc,purpose:'processing',shapes:r.doc.shapes.map(s=>({...s,ink:undefined}))}
           const L=clean.shapes.reduce((n,s)=>n+(shapePaths(s)[0]?.total??0),0), fraction=Math.min(1,amount*ctx.ink.coverage/L)
           doc=amount?{...clean,shapes:clean.shapes.map(s=>{
             const l=shapePaths(s)[0]?.total??0
@@ -160,7 +160,7 @@ try {
           // too. The retained bill is 120+120+160; native paint saves pay it.
           if(amount===400&&mixed.includes(color)){
             const [one,two]=FUSIONS[color],map={fire:one,water:two,steam:color}
-            doc={...r.doc,shapes:r.doc.shapes.map(s=>({...s,ink:s.ink?.map(b=>({...b,amounts:Object.fromEntries(Object.entries(b.amounts).map(([id,n])=>[map[id]??id,n]))}))}))}
+            doc={...r.doc,purpose:'processing',shapes:r.doc.shapes.map(s=>({...s,ink:s.ink?.map(b=>({...b,amounts:Object.fromEntries(Object.entries(b.amounts).map(([id,n])=>[map[id]??id,n]))}))}))}
           }
           candidates.set(candidateKey,doc)
         }
@@ -202,7 +202,7 @@ try {
           const pkey=candidate.id+':'+dose+':'+mode+':'+ctx.ink.coverage
           let doc=candidates.get(pkey)
           if(!doc){
-            const clean=candidate.doc,lengths=clean.shapes.map(s=>shapePaths(s)[0]?.total??0),L=lengths.reduce((a,b)=>a+b,0),fraction=Math.min(1,dose*ctx.ink.coverage/L)
+            const clean={...candidate.doc,purpose:'processing'},lengths=clean.shapes.map(s=>shapePaths(s)[0]?.total??0),L=lengths.reduce((a,b)=>a+b,0),fraction=Math.min(1,dose*ctx.ink.coverage/L)
             const outlineColors=new Map()
             if(mode==='geometric-opposed'){
               const foundation=analyzeProcessing(clean,'fire',ctx).foundation,contours=foundation.outlineData,cycles=[...foundation.evidence.cycles].sort((a,b)=>b.extent-a.extent),parent=cycles[0]

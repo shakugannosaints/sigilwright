@@ -5,6 +5,7 @@ import { analyzeProcessing } from './processing'
 import { dyeCost } from './production'
 import { validInkBands } from './pigment'
 import { inkTotal, type InkId } from './types'
+import { withPurpose } from '../sigil/ops'
 
 const contexts = new WeakMap<TrialDef, AnalyzeContext>()
 /** Stable, fixed contexts keep the native geometry cache independent of live investments and rewards. */
@@ -29,6 +30,7 @@ export interface ProcessingTrialResult {
 }
 
 export function checkProcessingTrial(doc: SigilDoc, t: TrialDef): ProcessingTrialResult {
+  doc = withPurpose(doc, 'processing')
   const spec = t.processing!, ctx = processingTrialContext(t), issues: ProcessingTrialResult['issues'] = []
   let used = 0
   for (const shape of doc.shapes) if (shape.ink) {

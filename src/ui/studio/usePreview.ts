@@ -31,7 +31,7 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string,
     if (previousDoc.current && sameDoc(previousDoc.current, next)) return previousDoc.current
     previousDoc.current = next
     return next
-  }, [sourceDoc.shapes, sourceDoc.nextSeq, enabled, processingTrial])
+  }, [sourceDoc.shapes, sourceDoc.nextSeq, sourceDoc.purpose, enabled, processingTrial])
   const contextKey = game.geometryContextKey(), version = game.designsKey()
   const namedProgress = game.namedProgressKey()
   // Ordinary income upgrades recreate ctx callbacks but do not change geometric semantics.

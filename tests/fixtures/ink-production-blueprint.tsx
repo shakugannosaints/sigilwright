@@ -21,6 +21,9 @@ const g=new Game(importSave(seed))
 const find=(name:string)=>g.state.designOrder.find(id=>g.state.designs[id].name===name)!
 const drawings={spiral:find('优化复合旋叶'),flower:find('原双层八瓣'),mixed:find('边界调和花印')}
 if(Object.values(drawings).some(id=>!id))throw Error('Missing demonstration drawings')
+// These archived alternatives are purpose-selected processing examples, even
+// when an unused drawing had no apparatus binding in the original save.
+for(const id of Object.values(drawings))g.state.designs[id].doc={...g.state.designs[id].doc,purpose:'processing'}
 const generator=find('毕业·玄生成阵')
 const amplifier=g.state.blueprint.nodes.find(n=>n.id.startsWith('gp-amp-'))!.design!
 if(!generator)throw Error('Missing demonstration element supply')

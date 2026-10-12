@@ -920,6 +920,7 @@ export const WIKI_ENTRIES: WikiEntry[] = [
     "sections": [
       { "id": "use", "title": "wiki.ink-processing.use.title", "blocks": [
         { "kind": "text", "key": "wiki.ink-processing.intro" },
+        { "kind": "text", "key": "wiki.ink-processing.purpose" },
         { "kind": "text", "key": "processing.analysis.help" }
       ] },
       {"id":"methods","title":"processing.methods","blocks":[

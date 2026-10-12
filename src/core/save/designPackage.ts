@@ -95,6 +95,7 @@ export function validateDesignPackage(raw: unknown): DesignPackage {
     if (d.doc.nextSeq < 1 || [...seqs].some(seq => seq >= d.doc.nextSeq) ||
       d.doc.shapes.some(s => s.bind && !shapeIds.has(s.bind.source))) return fail()
     const doc = structuredClone(d.doc), ins = cleanInscription(doc.ins)
+    if (doc.purpose !== undefined && doc.purpose !== 'amplifier' && doc.purpose !== 'processing') return fail()
     retireInfinityDoc(doc)
     for (const shape of doc.shapes) {
       const name = cleanShapeName(shape.name)

@@ -69,8 +69,9 @@ defineNodeType({
     if (env.unresolved) return [{ id: 'in', dir: 'in' }, { id: 'out', dir: 'out' }, ...ELEMENTS.map(element => ({ id: element, dir: 'out' as const, element }))]
     const a = env.analysis
     if (!a) return []
-    if (a.kind === 'processing') return []
-    if (a.kind === 'amplifier') return [{ id: 'in', dir: 'in' }, ...(node.cfg?.separate === 1
+    // Keep existing amplification connections dormant when the saved purpose
+    // changes; switching back can resume them without rebuilding the blueprint.
+    if (a.kind === 'amplifier' || a.kind === 'processing') return [{ id: 'in', dir: 'in' }, ...(node.cfg?.separate === 1
       ? ELEMENTS.map(e => ({ id: e, dir: 'out' as const, element: e }))
       : [{ id: 'out', dir: 'out' as const }])]
     if (node.cfg?.combined === 1) return [{ id: 'out', dir: 'out' }]

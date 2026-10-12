@@ -47,7 +47,7 @@ const schemes = routeMode ? processingRoutes(220) : processingShowcase(220)
 const names: Record<string, string> = showcase ? Object.fromEntries(Object.entries(schemes).map(([id, s]) => [id, s.name])) : { direct: '单环', winding: '双环环域', parallel: '六瓣轮转', concentrated: '六瓣·偏置染色', shortcut: '双环·横切', mixer: '两仪调和', separate: '两仪·统一混色', unpainted: '无色单环', closed: '三圆闭切', generator: '生成阵·三重围合', amplifier: '增幅阵·六瓣轮转' }
 const examples = showcase ? Object.fromEntries(Object.entries(schemes).map(([id, s]) => [id, s.doc])) : processingExamples(220)
 if (!showcase) examples.amplifier = examples.parallel
-const ids = Object.fromEntries(Object.entries(examples).map(([name, doc]) => [name, g.createDesign(names[name], doc)]))
+const ids = Object.fromEntries(Object.entries(examples).map(([name, doc]) => [name, g.createDesign(names[name], name === 'amplifier' || name === 'generator' ? doc : { ...doc, purpose: 'processing' })]))
 const dyer = g.addNode('ink-dyer', 2320, 0)!, mixer = g.addNode('ink-mixer', 2700, 0)!
 const split = g.addNode('splitter', 1950, 100)!, fusion = g.addNode('fusion', 1950, 520)!
 const last = g.state.blueprint.nodes.filter(n => n.id.startsWith('gp-amp-')).at(-1)!

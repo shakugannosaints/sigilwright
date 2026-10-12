@@ -4,7 +4,7 @@ import { TAU, angleNear, type V2 } from '../math/vec'
 import { xfTranslate } from './xf'
 import type { Params, ShapeDef, SigilDoc, Xf } from './types'
 
-const clone = (d: SigilDoc): SigilDoc => ({ nextSeq: d.nextSeq, ...(d.ins ? { ins: { ...d.ins } } : {}), shapes: d.shapes.map(s => ({ ...s, p: { ...s.p }, bind: s.bind ? { ...s.bind, args: { ...s.bind.args } } : undefined })) })
+const clone = (d: SigilDoc): SigilDoc => ({ nextSeq: d.nextSeq, ...(d.purpose ? { purpose: d.purpose } : {}), ...(d.ins ? { ins: { ...d.ins } } : {}), shapes: d.shapes.map(s => ({ ...s, p: { ...s.p }, bind: s.bind ? { ...s.bind, args: { ...s.bind.args } } : undefined })) })
 
 const sameParams = (a: Params, b: Params): boolean => a === b ||
   (Object.keys(a).length === Object.keys(b).length && Object.keys(a).every(k => Object.prototype.hasOwnProperty.call(b, k) && Object.is(a[k], b[k])))
@@ -21,7 +21,7 @@ const sameIns = (a: SigilDoc, b: SigilDoc) => a.ins === b.ins ||
 
 /** Compare immutable editor snapshots without serialising the whole document. */
 export function sameDoc(a: SigilDoc, b: SigilDoc): boolean {
-  return a === b || (a.nextSeq === b.nextSeq && sameIns(a, b) && a.shapes.length === b.shapes.length &&
+  return a === b || (a.nextSeq === b.nextSeq && a.purpose === b.purpose && sameIns(a, b) && a.shapes.length === b.shapes.length &&
     a.shapes.every((s, i) => sameShape(s, b.shapes[i])))
 }
 
@@ -52,7 +52,16 @@ export function withoutShapeNames(doc: SigilDoc): SigilDoc {
 
 /** The geometric preview also settles the outer inscription separately. */
 export function geometryDoc(doc: SigilDoc): SigilDoc {
-  return { nextSeq: doc.nextSeq, shapes: withoutShapeNames(doc).shapes.map(s => { if (!s.ink) return s; const { ink: _ink, ...shape } = s; return shape }) }
+  return { nextSeq: doc.nextSeq, ...(doc.purpose ? { purpose: doc.purpose } : {}), shapes: withoutShapeNames(doc).shapes.map(s => { if (!s.ink) return s; const { ink: _ink, ...shape } = s; return shape }) }
+}
+
+const purposeDocs = new WeakMap<SigilDoc, Partial<Record<NonNullable<SigilDoc['purpose']>, SigilDoc>>>()
+/** Fixed-purpose trials reuse immutable projections without changing the player's draft. */
+export function withPurpose(doc: SigilDoc, purpose: NonNullable<SigilDoc['purpose']>): SigilDoc {
+  if (doc.purpose === purpose) return doc
+  let rows = purposeDocs.get(doc)
+  if (!rows) { rows = {}; purposeDocs.set(doc, rows) }
+  return rows[purpose] ??= { ...doc, purpose }
 }
 
 /**

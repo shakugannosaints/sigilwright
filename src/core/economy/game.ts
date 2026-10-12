@@ -8,7 +8,7 @@ import { analyze, recognizeNamed } from '../sigil/analyze'
 import { namedProgressReady } from '../sigil/named-visibility'
 import type { CurioReward, CurioGrantResult } from '../sigil/defs'
 import { BAL } from '../../content/economy/balance'
-import { sameDoc } from '../sigil/ops'
+import { sameDoc, withPurpose } from '../sigil/ops'
 import { designIdentities, subInfoFromAnalysis } from '../sigil/sub-contract'
 import { EconomicSigils, settleEconomy, type ProductionShape } from '../sigil/economy'
 import { inspectSubarray } from '../sigil/sub-inspection'
@@ -285,8 +285,8 @@ export class Game {
       if (slots > 0) {
         this._ctx.ins = { slots, cap: st.get('ins.cap'), a: st.get('ins.a'), p: st.get('ins.p'), capRatio: st.get('ins.capRatio') }
       }
-      // Three geometric kinds require recomputing older two-kind previews.
-      this._ctxKey = JSON.stringify([8, this._ctx.ink?.geometry, this._ctx.ins, this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, this._ctx.wardTier, this.economicSubDepth(), st.get('sub.cycles'), rules, paidResearch, [...tunes].sort(), [...tuneAdds].sort()])
+      // Purpose selection invalidates previews made by the automatic processing classifier.
+      this._ctxKey = JSON.stringify([9, this._ctx.ink?.geometry, this._ctx.ins, this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, this._ctx.wardTier, this.economicSubDepth(), st.get('sub.cycles'), rules, paidResearch, [...tunes].sort(), [...tuneAdds].sort()])
     }
     return this._ctx
   }
@@ -447,7 +447,7 @@ export class Game {
     return { reference: this.stats.get('sub.reference'), power: this.stats.get('sub.full') >= 1 ? 1 : this.stats.get('sub.power'),
       coupling: modes[Math.min(4, Math.max(0, Math.floor(this.stats.get('sub.coupling'))))] }
   }
-  economicContextKey(): string { const t = this.subTransfer(); return `ink:5|processing:4|${JSON.stringify(inkContext(this))}|regions:1|core-overlap:3|sub-area-load:1|${this.geometryContextKey()}|${this.economicSubDepth()}|${this.stats.get('sub.cycles')}|${t.reference}|${t.power}|${t.coupling}` }
+  economicContextKey(): string { const t = this.subTransfer(); return `ink:5|processing:4|${JSON.stringify(inkContext(this))}|regions:2|core-overlap:3|sub-area-load:1|${this.geometryContextKey()}|${this.economicSubDepth()}|${this.stats.get('sub.cycles')}|${t.reference}|${t.power}|${t.coupling}` }
   private productionKey(id: string): string { return `${this.savedAnalysisKey(id)}|${this.hasResearch('r.sub')}|${this.economicContextKey()}` }
   private cacheReferences(doc:SigilDoc):Record<string,SigilDoc|undefined> {
     return Object.fromEntries(this.referencedDesignKey(doc).split(',').filter(Boolean).map(ref=>{
@@ -1940,6 +1940,7 @@ export class Game {
   trialCheck(id: string, doc: SigilDoc, options?: { scoreOnly?: boolean }): { a: SigilAnalysis; score: number; issues: { key: string; params?: Record<string, number> }[]; processing?: ProcessingTrialResult } | undefined {
     const t = R.trials.get(id)
     if (!t) return undefined
+    if (t.kind !== 'generator') doc = withPurpose(doc, t.kind)
     const processing = t.processing ? checkProcessingTrial(doc, t) : undefined
     const previewDoc = processing?.issues.some(i => i.key === 'trial.issue.ink')
       ? { ...doc, shapes: doc.shapes.map(s => s.ink && !validInkBands(s.ink) ? { ...s, ink: undefined } : s) } : doc

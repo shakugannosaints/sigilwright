@@ -14,7 +14,7 @@ export interface Preview {
 }
 
 interface StudioState {
-  /** Transient apparatus preview; never changes a drawing's geometric kind. */
+  /** Recipe shown in the processing-purpose preview; not persisted with the drawing. */
   processingRecipe?: import('../../core/ink/types').InkId
   inkBrush?: { color: import('../../core/ink/types').InkId; amount: number; selectedOnly: boolean }
   solveEnabled: boolean

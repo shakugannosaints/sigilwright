@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>增幅与加工用途切换</title></head>
+<body><div id="fixture-controls"></div><div id="root"></div><script>
+const purposeStorage = new Map();
+Object.defineProperty(window, 'localStorage', { value: {
+  getItem: key => purposeStorage.get(key) ?? null,
+  setItem: (key, value) => purposeStorage.set(key, String(value)),
+  removeItem: key => purposeStorage.delete(key),
+} });
+Object.defineProperty(window, 'indexedDB', { value: undefined });
+</script><script type="module" src="./sigil-purpose.tsx"></script></body></html>

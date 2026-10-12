@@ -30,6 +30,8 @@ export interface ShapeDef {
 export interface SigilDoc {
   shapes: ShapeDef[]
   nextSeq: number
+  /** Intended use for coreless designs; older documents default to amplification. */
+  purpose?: 'amplifier' | 'processing'
   /** Ring inscription (铭环), written around the ward. */
   ins?: InscriptionSpec
 }

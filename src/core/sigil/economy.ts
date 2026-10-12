@@ -52,7 +52,7 @@ export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
   const localIds = context.ink ? new Set(a.features.active.flatMap(s => a.features.aliases?.get(s.id) ?? [s.id])) : undefined
   const doc: SigilDoc = { shapes: localIds ? (paintDoc?.shapes ?? [...(a.features.paint ?? a.features.src).values()]).filter(s => localIds.has(s.id)) : [], nextSeq: 1 }
   const samples = context.ink && a.kind === 'generator' ? pigmentSamples(doc) : []
-  const geometry = context.ink?.geometry && doc.shapes.some(s => s.ink?.length) ? regionGeometry(a.features) : undefined
+  const geometry = context.ink?.geometry && doc.shapes.some(s => s.ink?.length) ? regionGeometry(a.features, paintDoc) : undefined
   const overlap = coreOverlap(a.cores.map(c => c.core))
   const taxes = new Map(overlap.cores.flatMap(c => {
     const tax = Decimal.pow(OVERLAP_RETAIN, Math.max(0, c.count - OVERLAP_FREE))

@@ -2,7 +2,6 @@ import { R } from '../registry'
 import { discoveryResearchForRule } from '../economy/research-discovery'
 import { measurePerformance } from '../performance'
 import { buildFeatures } from './features'
-import { interweaves } from '../geometry/work-domains'
 import { canonicalSubDoc } from './sub-contract'
 import { symmetryGeometry } from './symmetry-geometry'
 import { boundaryHighlights, boundaryIndex, coreBoundary, withBoundaries } from '../geometry/entities'
@@ -193,7 +192,7 @@ function analyzeFeatures(doc: SigilDoc, f: Features, ctx: AnalyzeContext, opts: 
     return sum + 1 + (info?.expandedLoad ?? info?.load ?? 0)
   }, 0)
   const kind: SigilAnalysis['kind'] = f.cores.length + f.subCores.length > 0 ? 'generator'
-    : interweaves(f).length ? 'processing' : 'amplifier'
+    : doc.purpose === 'processing' ? 'processing' : 'amplifier'
   const weight = f.active.reduce((a, s) => a + physical(s, 'weight'), 0)
   const S = globalMuls.reduce((a, g) => a * g.amp, 1)
   const gMul = globalMuls.reduce((a, g) => a * g.mul, 1)

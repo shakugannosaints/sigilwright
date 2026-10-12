@@ -43,7 +43,7 @@ export function evaluateFoundation(doc:SigilDoc,a:SigilAnalysis,stage:number,rec
     }
     return {...pair,mix}
   })
-  const kind=a.cores.length||a.features.subCores.length?'generator':pairs.length?'processing':'amplifier'
+  const kind=a.kind
   const active=new Set(pairs.flatMap(p=>[p.i,p.j])),pairFor=(i:number,j:number)=>pairs.find(p=>p.i===Math.min(i,j)&&p.j===Math.max(i,j))
   const faces=g.regions.map(r=>{
     const ms=inside[r.id].filter(i=>active.has(i)),local=pairs.filter(p=>ms.includes(p.i)||ms.includes(p.j))

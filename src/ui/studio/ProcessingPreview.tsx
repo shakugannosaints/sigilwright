@@ -11,16 +11,11 @@ import { Help } from '../kit/Tip'
 import { MobileSheet } from '../kit/MobileSheet'
 import { explanationSummary, openWiki } from '../codex/wikiReference'
 import { useStudio } from './studioStore'
+import { withPurpose } from '../../core/sigil/ops'
+import { SigilPurpose } from './SigilPurpose'
 import type { SigilAnalysis } from '../../core/sigil/types'
 import './ink.css'
 
-export function ProcessingControls() {
-  useLocale(); useGameChange()
-  const recipe = useStudio(s => s.processingRecipe), trial = useStudio(s => s.trial)
-  if (trial || !game.hasResearch('r.ink.processing')) return null
-  return <button className={`btn ghost sm ${recipe ? 'on' : ''}`} data-processing-toggle aria-pressed={!!recipe}
-    onClick={() => useStudio.getState().set({ processingRecipe: recipe ? undefined : 'fire', focusShapes: undefined })}>{t('processing.preview')}</button>
-}
 export function ProcessingPanel() {
   useLocale(); useGameChange()
   const doc = useStudio(s => s.doc), selectedRecipe = useStudio(s => s.processingRecipe), trialId = useStudio(s => s.trial)
@@ -28,7 +23,8 @@ export function ProcessingPanel() {
   const inks = trial?.processing?.recipes ?? INK_IDS.filter(id => inkUnlocked(game, id))
   const recipe = selectedRecipe && inks.includes(selectedRecipe) ? selectedRecipe : inks[0] ?? 'fire'
   const savedId = useStudio(s => s.designId), nf = useUI(s => s.settings.numberFormat), ctx = trial?.processing ? game.trialCtx(trial) : game.ctx()
-  const a = useMemo(() => analyzeProcessing(doc, recipe, ctx), [doc, recipe, ctx])
+  const working = trial?.processing ? withPurpose(doc, 'processing') : doc
+  const a = useMemo(() => analyzeProcessing(working, recipe, ctx), [working, recipe, ctx])
   const saved = !trial?.processing && savedId ? game.state.designs[savedId]?.doc : undefined
   const before = useMemo(() => saved ? analyzeProcessing(saved, recipe, ctx) : undefined, [saved, recipe, ctx])
   const focus = (edges: number[]) => useStudio.getState().set({ focusShapes: [...new Set(edges.flatMap(i => a.geometry.edges[i].shapeIds))] })
@@ -36,7 +32,7 @@ export function ProcessingPanel() {
     <aside className="studio-analysis panel processing-panel" data-testid="processing-analysis">
       <div className="panel-title">{t('processing.analysis')}<Help title={t('processing.analysis')} article="ink-processing">{t('processing.analysis.help')}</Help></div>
       <div className="scroll processing-body">
-        <span className="chip gold">{t(`studio.kind.${a.kind}`)}</span>
+        <SigilPurpose kind={a.kind} />
         <label className="processing-recipe"><span className="ink-help-label">{t('ink.recipe')}<Help title={t('ink.recipe')} article="ink-processing">{t(INK_IDS.indexOf(recipe) >= 4 ? 'processing.mixing.help' : 'processing.basic.help')}</Help></span><select className="field" aria-label={t('processing.recipe')} value={recipe}
           onChange={e => useStudio.getState().set({ processingRecipe: e.target.value as InkId, focusShapes: undefined })}>
           {inks.map(id => <option key={id} value={id}>{t(`res.ink.${id}`)}</option>)}
@@ -110,10 +106,12 @@ export function ProcessingPanel() {
 /** A quiet area overlay preserves the drawing's own lines and colors. */
 export function ProcessingOverlay({ kind }: { kind: SigilAnalysis['kind'] }) {
   useLocale(); useGameChange()
-  const doc = useStudio(s => s.doc), selectedRecipe = useStudio(s => s.processingRecipe), solveEnabled = useStudio(s => s.solveEnabled)
-  const recipe = selectedRecipe ?? 'fire', ctx = game.ctx()
-  const active = solveEnabled && game.hasResearch('r.ink.processing') && (!!selectedRecipe || kind === 'processing')
-  const a = useMemo(() => active ? analyzeProcessing(doc, recipe, ctx) : undefined, [doc, recipe, ctx, active])
+  const doc = useStudio(s => s.doc), selectedRecipe = useStudio(s => s.processingRecipe), solveEnabled = useStudio(s => s.solveEnabled), trialId = useStudio(s => s.trial)
+  const trial = trialId ? R.trials.get(trialId) : undefined
+  const recipe = selectedRecipe ?? 'fire', ctx = trial?.processing ? game.trialCtx(trial) : game.ctx()
+  const working = trial?.processing ? withPurpose(doc, 'processing') : doc
+  const active = solveEnabled && (game.hasResearch('r.ink.processing') || !!trial?.processing) && kind === 'processing'
+  const a = useMemo(() => active ? analyzeProcessing(working, recipe, ctx) : undefined, [working, recipe, ctx, active])
   if (!a || a.kind!=='processing') return null
   const path = (ps: { x: number; y: number }[]) => `M ${ps.map(p => `${p.x} ${p.y}`).join(' L ')} Z`
   return <g className="processing-overlay" pointerEvents="none" data-processing-overlay>

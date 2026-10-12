@@ -97,7 +97,7 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
   const outputHandle = (p: typeof outs[number]) => <Handle key={p.id} id={p.id} type="source" position={Position.Right} className="bp-handle out"
     style={{ borderColor: p.element ? EL_VAR[p.element] : undefined, ['--h-color' as string]: p.element ? EL_VAR[p.element] : 'var(--ley)' }} />
   return (
-    <Frame kind={amp ? 'sigil amp' : 'sigil'} guide="node-sigil" selected={selected} inactive={!active} onDoubleClick={() => openStudio(node.design)}>
+    <Frame kind={amp ? 'sigil amp' : 'sigil'} guide="node-sigil" selected={selected} inactive={!active || a.kind === 'processing'} onDoubleClick={() => openStudio(node.design)}>
       <div className="bpn-head">
         <span className="bpn-title serif">{d.name}</span>
         <span className={`bpn-kind ${amp ? 'ley' : ''}`}>{t(`studio.kind.${a.kind}`)}</span>
@@ -113,9 +113,9 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
           }}><Icon name="power" size={16} /></button>}
       </div>
       <div className="bpn-body">
-        <SigilThumb doc={d.doc} analysis={a} size={78} glow={active} />
+        <SigilThumb doc={d.doc} analysis={a} size={78} glow={active && a.kind !== 'processing'} />
         <div className="bpn-ports">
-          {amp ? (
+          {a.kind === 'processing' ? outs.map(p => <div key={p.id} className="bpn-out"><span className="dim">—</span>{outputHandle(p)}</div>) : amp ? (
             <>
               <div className="bpn-stat"><span className="dim">m</span><span className="mono">{multiplier === undefined ? '…' : fmtMul(multiplier)}</span></div>
               {ELEMENTS.filter(e => new Decimal(flow?.info[`in.${e}`] ?? 0).gt(0) && Number(flow?.info[`m.${e}`] ?? 1) > Number(flow?.info.m ?? 1) * (1 + 1e-10)).map(e =>
@@ -154,7 +154,7 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
           if (game.setAmplifierSeparate(nodeId, !separate)) { saveNow(); sfx('tap') }
         }}>{t(separate ? 'bp.amp.merge' : 'bp.amp.separate')}</button>
       </Tip>}
-      {!active && <div className="bpn-inactive">{t(enabled ? 'bp.slotHint' : 'bp.generator.off')}</div>}
+      {a.kind === 'processing' ? <div className="bpn-inactive">{t('processing.apparatus')}</div> : !active && <div className="bpn-inactive">{t(enabled ? 'bp.slotHint' : 'bp.generator.off')}</div>}
       {ins.map(p => <Handle key={p.id} id={p.id} type="target" position={Position.Left} className="bp-handle in" />)}
       {amp && !separate && outs.map(outputHandle)}
     </Frame>

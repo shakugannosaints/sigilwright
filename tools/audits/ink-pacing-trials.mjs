@@ -15,7 +15,7 @@ try {
   const {shapePaths}=await server.ssrLoadModule('/src/core/ink/paths.ts')
   const rows=[]
   for(const def of R.trials.all().filter(t=>t.processing))for(const candidate of pool) {
-    const ctx=processingTrialContext(def),clean={...candidate.doc,shapes:candidate.doc.shapes.map(s=>({...s,ink:undefined}))}
+    const ctx=processingTrialContext(def),clean={...candidate.doc,purpose:'processing',shapes:candidate.doc.shapes.map(s=>({...s,ink:undefined}))}
     const lengths=clean.shapes.map(s=>shapePaths(s)[0]?.total??0),L=lengths.reduce((n,x)=>n+x,0)
     const amount=def.processing.pigmentBudget,fraction=Math.min(1,amount*ctx.ink.coverage/L)
     const contours=analyzeProcessing(clean,'steam',ctx).foundation.outlineData

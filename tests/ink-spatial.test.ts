@@ -12,7 +12,7 @@ import { serialize, deserialize } from '../src/core/save/save'
 import { transformCurved } from '../tools/design/processing-curved'
 import exampleData from './fixtures/processingSpatial.json'
 
-const examples=exampleData as unknown as {id:string;doc:SigilDoc;E:number;Y:number}[]
+const examples=(exampleData as unknown as {id:string;doc:SigilDoc;E:number;Y:number}[]).map(r=>({...r,doc:{...r.doc,purpose:'processing' as const}}))
 const drawing=(id:string)=>examples.find(r=>r.id===id)!.doc
 const ctx=defaultContext({capacity:355,precision:.001,symCap:24,junctionCap:32,wardTier:6,
   ink:{coverage:.4,power:3.4,similar:true,opposite:true,geometry:true,processingStage:6,processingMethods:4,processingSpatial:4}})

@@ -16,13 +16,13 @@ const previous = game.state, studio = useStudio.getInitialState(), previousStudi
 afterEach(() => { game.state = previous; game.invalidate(); Object.assign(studio, previousStudio); vi.restoreAllMocks() })
 afterAll(() => vi.unstubAllGlobals())
 
-it('does not analyze a hidden processing preview or a paused drawing, and still evaluates an explicitly requested overlay', () => {
+it('only analyzes a drawing currently used for processing with solving enabled', () => {
   game.state = new Game().state
   game.state.ward = 6; game.state.research = R.research.all().filter(r => !r.disabled).map(r => r.id)
   game.state.inkWorld = { version: 1, enteredAt: 0, sourceId: 'd0', sourceDoc: emptyDoc(),
     usage: { capacity: 355, precision: .00001, symCap: 20, junctionCap: 20, ward: 6, subDepth: 10 } }
   game.invalidate()
-  Object.assign(studio, { doc: processingExamples().closed, solveEnabled: true, processingRecipe: undefined })
+  Object.assign(studio, { doc: { ...processingExamples().closed, purpose: 'processing' }, solveEnabled: true, processingRecipe: undefined })
   const analyze = vi.spyOn(processing, 'analyzeProcessing')
   expect(renderToStaticMarkup(<ProcessingOverlay kind="generator" />)).toBe('')
   Object.assign(studio, { solveEnabled: false, processingRecipe: 'fire' })
@@ -30,8 +30,8 @@ it('does not analyze a hidden processing preview or a paused drawing, and still 
   expect(analyze).not.toHaveBeenCalled()
   Object.assign(studio, { solveEnabled: true })
   renderToStaticMarkup(<ProcessingOverlay kind="generator" />)
-  expect(analyze).toHaveBeenCalledTimes(1)
+  expect(analyze).not.toHaveBeenCalled()
   Object.assign(studio, { processingRecipe: undefined })
   renderToStaticMarkup(<ProcessingOverlay kind="processing" />)
-  expect(analyze).toHaveBeenCalledTimes(2)
+  expect(analyze).toHaveBeenCalledTimes(1)
 })
