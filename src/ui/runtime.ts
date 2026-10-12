@@ -250,7 +250,7 @@ function installGame(next: Game, prepared=false, deferred=false): void {
   if(!prepared){stopTitleSimulation();awaitingEntry=deferred;waitingSince=Date.now();setEntryProgress(null)}
   curveScoresFor(game).dispose()
   game = next
-  if (!awaitingEntry&&!titleActive && typeof Worker !== 'undefined') curveScoresFor(game).watch()
+  if (!awaitingEntry&&!titleActive && typeof Worker !== 'undefined') curveScoresFor(game).watch(true)
   loadBlocked = false
   pendingGames.delete(slots.active)
   if(!statuses.has(slots.active))setSaveStatus(slots.active,{phase:'saved',lastSaved:next.state.lastSeen})
@@ -624,7 +624,7 @@ export async function enterPreparedGame():Promise<boolean> {
     if(!saveNow()) {awaitingEntry=true;throw new Error('save checkpoint failed')}
     stopTitleSimulation();last=performance.now();hiddenAt=0;clockHidden=document.hidden
     setSaveStatus(slots.active,{phase:'saved',lastSaved:current.state.lastSeen})
-    setEntryProgress(null);if(finalReport)deliverPreparedReport({...reply,report:finalReport},false);if(!titleActive&&typeof Worker!=='undefined')curveScoresFor(game).watch();return true
+    setEntryProgress(null);if(finalReport)deliverPreparedReport({...reply,report:finalReport},false);if(!titleActive&&typeof Worker!=='undefined')curveScoresFor(game).watch(true);return true
   } catch(error) {
     stopTitleSimulation()
     if(entryCancelled||loadingCancelled) {setEntryProgress(null);setSaveStatus(slots.active,{phase:'saved',lastSaved:current.state.lastSeen})}
@@ -637,7 +637,7 @@ export function setTitleActive(active:boolean):void {
   if(active===titleActive)return
   titleActive=active;last=performance.now();simulationPaused=false
   if(active)curveScoresFor(game).dispose()
-  else {if(!awaitingEntry&&typeof Worker!=='undefined')curveScoresFor(game).watch()}
+  else {if(!awaitingEntry&&typeof Worker!=='undefined')curveScoresFor(game).watch(true)}
 }
 
 /** Title and management views pause speedrun time, production and automation together. */

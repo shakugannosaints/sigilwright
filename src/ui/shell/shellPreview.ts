@@ -10,11 +10,11 @@ import { processingPreparations } from '../../core/ink/production'
 
 export interface ShellDisplay {
   rates: Record<string, Decimal>
-  reforge: { gain: Decimal; can: boolean; pastPeak: boolean; peak: Decimal }
-  ascend: { gain: Decimal; can: boolean; total: Decimal }
-  unity: { gain: Decimal; can: boolean; crowns: Decimal; p: number }
-  forecasts: Record<ResetLayer, ReturnType<Game['prestigePreview']>>
-  requirements: ReturnType<Game['wardRequirements']>
+  reforge?: { gain: Decimal; can: boolean; pastPeak: boolean; peak: Decimal }
+  ascend?: { gain: Decimal; can: boolean; total: Decimal }
+  unity?: { gain: Decimal; can: boolean; crowns: Decimal; p: number }
+  forecasts: Partial<Record<ResetLayer, ReturnType<Game['prestigePreview']>>>
+  requirements?: ReturnType<Game['wardRequirements']>
   pin?: PinInfo
   production?: ProductionCacheEntry[]
   processing?: ProcessingCacheEntry[]
@@ -22,9 +22,10 @@ export interface ShellDisplay {
   geometry?: (Omit<GeometryCacheEntry, 'analysis'> & { preview: PreviewResult })[]
 }
 export type ShellFrame = Pick<GameState, 'res' | 'run' | 'life' | 'prestige' | 'automationPhase' | 'inkWorld'> & { queued: Record<string, number> }
-export function shellPreviewKey(g: Game) {
+export type ShellDemand = 'base' | 'full' | ResetLayer
+export function shellPreviewKey(g: Game, demand: ShellDemand = 'full') {
   return JSON.stringify([blueprintPreviewKey(g), g.state.ward, g.state.research, g.state.researchLv,
-    g.state.upgrades, g.state.stars, g.state.flags, g.state.pin, g.state.automation, g.state.familiars])
+    g.state.upgrades, g.state.stars, g.state.flags, g.state.pin, g.state.automation, g.state.familiars, demand])
 }
 /** Only settled display values cross this wire; never adopt them as Game state. */
 export function packShell(value: unknown): string {
@@ -61,11 +62,31 @@ export function knownShellCaches(g: Game): ShellCacheKeys {
     geometry: Object.fromEntries(g.geometryCacheEntries().map(r => [r.id, { key: r.key, recognized: r.recognized }])),
   }
 }
-export interface ShellRequest { seq: number; key: string; snapshot?: string; inventory?: string; knownCaches?: ShellCacheKeys }
+export interface ShellRequest { seq: number; key: string; snapshot?: string; inventory?: string; knownCaches?: ShellCacheKeys; demand?: ShellDemand }
 export class ShellPreviewEngine {
   private game?: Game
   evaluate(request: ShellRequest) {
-    const g = request.snapshot ? new (this.Game)(deserialize(request.snapshot)) : this.game
+    let reply: ReturnType<ShellPreviewEngine['reply']> | undefined
+    let display: ShellDisplay | undefined
+    const caches: Pick<ShellDisplay,'production'|'processing'|'curves'|'geometry'> = {}
+    const merge = <T extends {id:string;recipe?:string}>(a:T[]|undefined,b:T[]|undefined) =>
+      [...new Map([...(a??[]),...(b??[])].map(row=>[`${row.id}:${row.recipe??''}`,row])).values()]
+    for (const next of this.evaluateSteps(request)) {
+      reply = next; display = unpackShell<ShellDisplay>(next.preview)
+      caches.production = merge(caches.production,display.production); caches.processing = merge(caches.processing,display.processing)
+      caches.curves = merge(caches.curves,display.curves); caches.geometry = merge(caches.geometry,display.geometry)
+    }
+    return {...reply!,preview:packShell({...display!,...caches})}
+  }
+  private reply(request: ShellRequest, display: ShellDisplay, timings: Record<string, number>, partial: boolean) {
+    const start = performance.now(), wire = packShell(display)
+    return { seq: request.seq, key: request.key, preview: wire, partial, timings: { ...timings, pack: performance.now() - start } }
+  }
+  *evaluateSteps(request: ShellRequest) {
+    const cold = !this.game
+    const timings: Record<string, number> = {}
+    const timed = <T>(stage: string, work: () => T): T => { const start = performance.now(); try { return work() } finally { timings[stage] = performance.now() - start } }
+    const g = timed('load', () => request.snapshot ? new (this.Game)(deserialize(request.snapshot)) : this.game)
     if (!g) throw new Error('Shell display requires an initial snapshot')
     if (request.inventory) {
       const { queued, ...frame } = unpackShell<ShellFrame>(request.inventory)
@@ -74,35 +95,68 @@ export class ShellPreviewEngine {
       // Material availability affects ink rate. Ordinary warm flow is unchanged.
       if (g.state.inkWorld) g.invalidate('flow')
     }
-    if (shellPreviewKey(g) !== request.key) throw new Error('Shell display context mismatch')
-    if (this.game && g !== this.game) g.reuseAnalysisCaches(this.game)
+    const demand = request.demand ?? 'full'
+    if (shellPreviewKey(g, demand) !== request.key) throw new Error('Shell display context mismatch')
+    if (this.game && g !== this.game) timed('reuse', () => g.reuseAnalysisCaches(this.game!))
     this.game = g
-    const gain = g.reforgeGain(), rate = g.reforgeRate(), peak = g.reforgePeak()
     const preview: ShellDisplay = {
-      rates: g.produce,
-      reforge: { gain, can: g.canReforge(), pastPeak: peak.gt(0) && rate.lt(peak.mul(.95)), peak },
-      ascend: { gain: g.ascendGain(), can: g.canAscend(), total: g.prestigeInput('ascend') },
-      unity: { gain: g.unityGain(), can: g.canUnify(), crowns: g.prestigeInput('unity'), p: g.bestCurveP() },
-      forecasts: Object.fromEntries(['reforge', 'ascend', 'unity'].map(layer => [layer, g.prestigePreview(layer as ResetLayer, { recovery: false })])) as ShellDisplay['forecasts'],
-      requirements: g.wardRequirements(), pin: pinInfo(g),
+      rates: timed('rates', () => g.produce), forecasts: {},
     }
+    // Production still needs cold drawing geometry. Once it is ready, publish
+    // it before scanning additional library drawings for crystallization.
+    // Warm inventory updates remain atomic so forecasts do not disappear and
+    // restart their recovery workers on every resource tick.
+    if (cold && request.snapshot) yield this.reply(request, preview, timings, true)
+    let acknowledged = request.knownCaches
+    const collect = () => {
     // Send immutable scalar caches only on semantic changes. Native tick still
     // solves its own flow; it can reuse verified expensive drawing computations.
     if (request.snapshot) {
+      const start = performance.now()
       // Prewarm queued/automatic processing even when currently unfed: inventory
       // changes may start them without changing the drawing/context key.
       for (const { id, recipe } of processingPreparations(g)) g.processingShape(id, recipe)
       for (const row of g.geometryCacheEntries()) g.analysisFor(row.id)
-      const known = request.knownCaches
+      const known = acknowledged
       preview.production = g.productionCacheEntries().filter(row => known?.production?.[row.id] !== row.key)
       preview.curves = g.curveScoreSnapshot().filter(row => known?.curves?.[row.id] !== row.key)
       preview.processing = g.processingCacheEntries().filter(row => known?.processing?.[`${row.id}:${row.recipe}`] !== row.key)
+      // UI handoffs retain deployed geometry and its reference closure. Cold
+      // unrelated library graphs must not block the early-resource reply.
+      const needed = new Set(g.state.blueprint.nodes.flatMap(n => n.design ? [n.design] : []))
+      for (const id of [...needed]) {
+        const doc = g.state.designs[id]?.doc
+        if (doc) for (const ref of g.referencedDesignKey(doc).split(',').filter(Boolean)) needed.add(ref.slice(0, ref.indexOf(':')))
+      }
       preview.geometry = g.geometryCacheEntries().filter(row => {
+        if (request.demand !== undefined && !needed.has(row.id)) return false
         const have = known?.geometry?.[row.id]
         return have?.key !== row.key || have.recognized !== row.recognized
       }).map(({ analysis, ...row }) => ({ ...row, preview: packPreview(0, analysis) }))
+      timings.caches = performance.now() - start
     }
-    return { seq: request.seq, key: request.key, preview: packShell(preview) }
+    }
+    // Warm authority caches can be adopted while the slower payout is pending.
+    if (cold && request.snapshot) {
+    collect()
+    yield this.reply(request, preview, timings, true)
+    acknowledged = {
+      production: { ...acknowledged?.production, ...Object.fromEntries((preview.production ?? []).map(r => [r.id,r.key])) },
+      processing: { ...acknowledged?.processing, ...Object.fromEntries((preview.processing ?? []).map(r => [`${r.id}:${r.recipe}`,r.key])) },
+      curves: { ...acknowledged?.curves, ...Object.fromEntries((preview.curves ?? []).map(r => [r.id,r.key])) },
+      geometry: { ...acknowledged?.geometry, ...Object.fromEntries((preview.geometry ?? []).map(r => [r.id,{key:r.key,recognized:r.recognized}])) },
+    }
+    delete preview.production; delete preview.processing; delete preview.geometry; delete preview.curves
+    }
+    preview.reforge = timed('reforge', () => { const gain = g.reforgeGain(), rate = g.reforgeRate(), peak = g.reforgePeak(); return { gain, can: g.canReforge(), pastPeak: peak.gt(0) && rate.lt(peak.mul(.95)), peak } })
+    if (demand === 'full' || demand === 'ascend' || demand === 'unity') preview.ascend = timed('ascend', () => ({ gain: g.ascendGain(), can: g.canAscend(), total: g.prestigeInput('ascend') }))
+    if (demand === 'full' || demand === 'unity') preview.unity = timed('unity', () => ({ gain: g.unityGain(), can: g.canUnify(), crowns: g.prestigeInput('unity'), p: g.bestCurveP() }))
+    const layers: ResetLayer[] = demand === 'full' ? ['reforge','ascend','unity'] : demand === 'base' ? [] : [demand]
+    preview.forecasts = timed('forecasts', () => Object.fromEntries(layers.map(layer => [layer, g.prestigePreview(layer, { recovery: false })])))
+    if (demand === 'full') preview.requirements = timed('requirements', () => g.wardRequirements())
+    preview.pin = timed('pin', () => pinInfo(g))
+    collect()
+    yield this.reply(request, preview, timings, false)
   }
   constructor(private Game: typeof import('../../core/economy/game').Game) {}
 }

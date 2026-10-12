@@ -1,0 +1,421 @@
+{
+  "baselineRef": "31e0733",
+  "inputSha256": "61295877c08635f9489f64fbb51374e8c8fc93c2e008239425edb2e9ce23f52a",
+  "allFinalNativeRatesEqual": true,
+  "candidateSourceHashes": {
+    "src/ui/shell/shellPreview.ts": "464050af89dde295269f6c18cf63dac58ffda5fd89f5cf030fd147b80696cb33",
+    "src/ui/shell/shellPreviewClient.ts": "962b4c3bc2621cb05811f779f3f3f49be30c60090fe0b8af8d59b20436b5b0c9",
+    "src/ui/snapshotPreviewClient.ts": "d618cf7ed711a96193c497587851cf51c4bdf8d6a4a9a078d3bb9f00aa39493a",
+    "src/ui/shell/ShellDisplay.tsx": "b15ac3ec610881ca1ef8ede2215055752463988a89c3ca241733e479a808c36b",
+    "src/ui/stars/curveScores.ts": "f04e98cb24730fc5ff77d8fac450dcf8131a4cdb2f0d89c35c99a7326990e9f7",
+    "src/ui/runtime.ts": "a583f7f4149320e4b2de92c94d669d7c4ce438418c3e4b1107a458c04e65b8de",
+    "tools/audits/shell-display-bench.mjs": "5caf140e11b8ee60fab8776cd2c68be22fa6d188ca6d34a3b99b50ca12e6ac53"
+  },
+  "before": {
+    "coldReadyMedianMs": 28146.009400000003,
+    "summary": [
+      {
+        "scenario": "blueprint-idle",
+        "frameP95Ms": 16.80000000000291,
+        "frameMaxMs": 17,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-edit",
+        "frameP95Ms": 16.89999999999418,
+        "frameMaxMs": 50,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-online",
+        "frameP95Ms": 16.80000000000291,
+        "frameMaxMs": 16.900000000001455,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 5.900000002235174,
+        "tickMaxMs": 23.300000000745058,
+        "calls": {
+          "applyCurioFloors": 90,
+          "runWeightedSupply": 90,
+          "automationWake": 114,
+          "productionShape": 114,
+          "flow": 1476,
+          "productionFor": 246,
+          "observeReforgePeak": 114,
+          "checkUnlocks": 114,
+          "rate": 18,
+          "bestCurveP": 72,
+          "reforgeGain": 72
+        }
+      }
+    ],
+    "coldShell": [
+      [
+        {
+          "role": "shell",
+          "seq": 1,
+          "at": 31270.89999999851,
+          "bytes": 6047354,
+          "timings": {
+            "load": 38.5,
+            "reforge": 23584.39999999851,
+            "rates": 122.89999999850988,
+            "ascend": 0.20000000298023224,
+            "unity": 0.19999999925494194,
+            "forecasts": 1.699999999254942,
+            "requirements": 0,
+            "pin": 0.10000000149011612,
+            "caches": 127,
+            "pack": 134.89999999850988
+          }
+        },
+        {
+          "role": "shell",
+          "seq": 2,
+          "at": 40396.699999999255,
+          "bytes": 2276,
+          "timings": {
+            "load": 25.199999999254942,
+            "reuse": 73.60000000149012,
+            "reforge": 17.699999999254942,
+            "rates": 11.399999998509884,
+            "ascend": 0,
+            "unity": 0.19999999925494194,
+            "forecasts": 0.8000000007450581,
+            "requirements": 0,
+            "pin": 0,
+            "caches": 2.699999999254942,
+            "pack": 0.10000000149011612
+          }
+        },
+        {
+          "role": "shell",
+          "seq": 3,
+          "at": 40855.199999999255,
+          "bytes": 2276,
+          "timings": {
+            "load": 22.599999997764826,
+            "reuse": 9.300000000745058,
+            "reforge": 23.099999997764826,
+            "rates": 10.100000001490116,
+            "ascend": 0.10000000149011612,
+            "unity": 0,
+            "forecasts": 0.7999999970197678,
+            "requirements": 0,
+            "pin": 0,
+            "caches": 1.4000000022351742,
+            "pack": 0.09999999776482582
+          }
+        }
+      ],
+      [
+        {
+          "role": "shell",
+          "seq": 1,
+          "at": 29938.29999999702,
+          "bytes": 6047354,
+          "timings": {
+            "load": 58.69999999925494,
+            "reforge": 23521.300000000745,
+            "rates": 115.5,
+            "ascend": 0.30000000074505806,
+            "unity": 0.19999999925494194,
+            "forecasts": 1.699999999254942,
+            "requirements": 0.10000000149011612,
+            "pin": 0,
+            "caches": 135.39999999850988,
+            "pack": 129.30000000074506
+          }
+        },
+        {
+          "role": "shell",
+          "seq": 2,
+          "at": 39028.699999999255,
+          "bytes": 2276,
+          "timings": {
+            "load": 28.300000000745058,
+            "reuse": 16.199999999254942,
+            "reforge": 17.900000002235174,
+            "rates": 90.69999999925494,
+            "ascend": 0,
+            "unity": 0.20000000298023224,
+            "forecasts": 0.8999999985098839,
+            "requirements": 0,
+            "pin": 0,
+            "caches": 2.399999998509884,
+            "pack": 0.10000000149011612
+          }
+        },
+        {
+          "role": "shell",
+          "seq": 3,
+          "at": 39465.29999999702,
+          "bytes": 2276,
+          "timings": {
+            "load": 26.300000000745058,
+            "reuse": 9.699999999254942,
+            "reforge": 19.199999999254942,
+            "rates": 11.399999998509884,
+            "ascend": 0.10000000149011612,
+            "unity": 0.10000000149011612,
+            "forecasts": 0.7999999970197678,
+            "requirements": 0,
+            "pin": 0,
+            "caches": 4.300000000745058,
+            "pack": 0.30000000074505806
+          }
+        }
+      ],
+      [
+        {
+          "role": "shell",
+          "seq": 1,
+          "at": 29826.199999999255,
+          "bytes": 6047354,
+          "timings": {
+            "load": 52.399999998509884,
+            "reforge": 23391.199999999255,
+            "rates": 120.09999999776483,
+            "ascend": 0.30000000074505806,
+            "unity": 0.30000000074505806,
+            "forecasts": 1.6000000014901161,
+            "requirements": 0,
+            "pin": 0.09999999776482582,
+            "caches": 139.5,
+            "pack": 124.40000000223517
+          }
+        },
+        {
+          "role": "shell",
+          "seq": 2,
+          "at": 38890.699999999255,
+          "bytes": 2276,
+          "timings": {
+            "load": 34.5,
+            "reuse": 99.80000000074506,
+            "reforge": 21.599999997764826,
+            "rates": 12,
+            "ascend": 0.10000000149011612,
+            "unity": 0.10000000149011612,
+            "forecasts": 0.6999999992549419,
+            "requirements": 0,
+            "pin": 0,
+            "caches": 1.5999999977648258,
+            "pack": 0
+          }
+        },
+        {
+          "role": "shell",
+          "seq": 3,
+          "at": 39292.900000002235,
+          "bytes": 2276,
+          "timings": {
+            "load": 20.599999997764826,
+            "reuse": 8.5,
+            "reforge": 19.599999997764826,
+            "rates": 16,
+            "ascend": 0.19999999925494194,
+            "unity": 0.10000000149011612,
+            "forecasts": 0.6000000014901161,
+            "requirements": 0,
+            "pin": 0,
+            "caches": 1.6000000014901161,
+            "pack": 0.19999999925494194
+          }
+        }
+      ]
+    ]
+  },
+  "after": {
+    "coldReadyMedianMs": 28379.938000000002,
+    "summary": [
+      {
+        "scenario": "blueprint-idle",
+        "frameP95Ms": 16.80000000000291,
+        "frameMaxMs": 17,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-edit",
+        "frameP95Ms": 16.900000000001455,
+        "frameMaxMs": 50,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-online",
+        "frameP95Ms": 16.80000000000291,
+        "frameMaxMs": 17.200000000004366,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 6.300000000745058,
+        "tickMaxMs": 23.700000002980232,
+        "calls": {
+          "applyCurioFloors": 90,
+          "runWeightedSupply": 90,
+          "automationWake": 114,
+          "productionShape": 114,
+          "flow": 1476,
+          "productionFor": 246,
+          "observeReforgePeak": 114,
+          "checkUnlocks": 114,
+          "rate": 18,
+          "bestCurveP": 72,
+          "reforgeGain": 72
+        }
+      }
+    ],
+    "coldShell": [
+      [
+        {
+          "role": "shell",
+          "seq": 1,
+          "at": 28764.5,
+          "bytes": 755,
+          "timings": {
+            "load": 49.80000000074506,
+            "rates": 21956.699999999255,
+            "pack": 0.09999999776482582
+          },
+          "partial": true
+        },
+        {
+          "role": "shell",
+          "seq": 1,
+          "at": 31104.300000000745,
+          "bytes": 6043741,
+          "timings": {
+            "load": 49.80000000074506,
+            "rates": 21956.699999999255,
+            "caches": 153.89999999850988,
+            "pack": 122.40000000223517
+          },
+          "partial": true
+        },
+        {
+          "role": "shell",
+          "seq": 1,
+          "at": 31367.300000000745,
+          "bytes": 3119,
+          "timings": {
+            "load": 49.80000000074506,
+            "rates": 21956.699999999255,
+            "caches": 2.100000001490116,
+            "reforge": 2075,
+            "forecasts": 0,
+            "pin": 0.09999999776482582,
+            "pack": 0.19999999925494194
+          },
+          "partial": false
+        }
+      ],
+      [
+        {
+          "role": "shell",
+          "seq": 1,
+          "at": 30241.89999999851,
+          "bytes": 755,
+          "timings": {
+            "load": 50.100000001490116,
+            "rates": 22061.699999999255,
+            "pack": 0.19999999925494194
+          },
+          "partial": true
+        },
+        {
+          "role": "shell",
+          "seq": 1,
+          "at": 30258.89999999851,
+          "bytes": 6043741,
+          "timings": {
+            "load": 50.100000001490116,
+            "rates": 22061.699999999255,
+            "caches": 133.79999999701977,
+            "pack": 121
+          },
+          "partial": true
+        },
+        {
+          "role": "shell",
+          "seq": 1,
+          "at": 30476.60000000149,
+          "bytes": 3119,
+          "timings": {
+            "load": 50.100000001490116,
+            "rates": 22061.699999999255,
+            "caches": 1.4000000022351742,
+            "reforge": 1892.699999999255,
+            "forecasts": 0,
+            "pin": 0.09999999776482582,
+            "pack": 0.09999999776482582
+          },
+          "partial": false
+        }
+      ],
+      [
+        {
+          "role": "shell",
+          "seq": 1,
+          "at": 30508.20000000298,
+          "bytes": 755,
+          "timings": {
+            "load": 52.099999997764826,
+            "rates": 23133.5,
+            "pack": 0.10000000149011612
+          },
+          "partial": true
+        },
+        {
+          "role": "shell",
+          "seq": 1,
+          "at": 30523.800000000745,
+          "bytes": 6043741,
+          "timings": {
+            "load": 52.099999997764826,
+            "rates": 23133.5,
+            "caches": 145.80000000074506,
+            "pack": 122.80000000074506
+          },
+          "partial": true
+        },
+        {
+          "role": "shell",
+          "seq": 1,
+          "at": 31264.800000000745,
+          "bytes": 3119,
+          "timings": {
+            "load": 52.099999997764826,
+            "rates": 23133.5,
+            "caches": 1.5999999977648258,
+            "reforge": 2041.6000000014901,
+            "forecasts": 0,
+            "pin": 0.10000000149011612,
+            "pack": 0.10000000149011612
+          },
+          "partial": false
+        }
+      ]
+    ]
+  }
+}

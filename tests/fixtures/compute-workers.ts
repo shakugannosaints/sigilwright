@@ -38,6 +38,6 @@ export function computeWorkerCases() {
       { id: 3, kind: 'tick', dt: .1, now: now + 100 }, { id: 4, kind: 'handoff', now: now + 100 }], terminal: { id: true } },
     { role: 'library', requests: [{ seq: 1, snapshot, requests }, { seq: 2, snapshot, requests: [] }], terminal: { done: true } },
     { role: 'blueprint', requests: [{ seq: 1, key: blueprintPreviewKey(g), snapshot }], terminal: { seq: true } },
-    { role: 'shell', requests: [{ seq: 1, key: shellPreviewKey(g), snapshot }], terminal: { seq: true } },
+    { role: 'shell', requests: [{ seq: 1, key: shellPreviewKey(g), snapshot }], terminal: { seq: true, partial: false } },
   ]
 }

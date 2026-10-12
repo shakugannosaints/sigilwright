@@ -11,6 +11,7 @@ export class CurveScores {
   private revision = 0
   private generation = 0
   private off?: () => void
+  private productionFirst = false
   error = false
   constructor(private g: Game) {}
   subscribe = (listener: () => void) => { this.listeners.add(listener); return () => { this.listeners.delete(listener) } }
@@ -19,6 +20,13 @@ export class CurveScores {
   pending() { return this.g.state.ward >= 4 && this.g.pendingCurveScores().length > 0 }
   start = () => {
     if (this.busy || this.error || !this.pending()) return
+    // Cold production and curve certification otherwise solve the same large
+    // deployed drawings concurrently. Let the shell hand off production first;
+    // its later curve results can also make this independent job unnecessary.
+    if (this.productionFirst && typeof Worker !== 'undefined' && this.g.state.blueprint.nodes.some(n =>
+      n.type === 'sigil' && !!n.design && this.g.designReady(n.design) && !this.g.peekProductionShape(n.design))) {
+      clearTimeout(this.timer); this.timer = setTimeout(this.start, 250); return
+    }
     const requests = this.g.pendingCurveScores()
     const generation = ++this.generation
     this.busy = true
@@ -64,7 +72,8 @@ export class CurveScores {
     }
   }
   retry = () => { this.error = false; this.changed(); this.start() }
-  watch() {
+  watch(productionFirst = false) {
+    this.productionFirst = productionFirst
     this.off ??= this.g.bus.on('change', () => {
       // Notifications can fire during an API mutation; take the snapshot after it finishes.
       if (!this.busy) { clearTimeout(this.timer); this.timer = setTimeout(this.start, 0) }

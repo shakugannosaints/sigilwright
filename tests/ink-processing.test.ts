@@ -96,6 +96,7 @@ describe('formal topology and geometric methods',()=>{
    g.state.blueprint.nodes.push({id:`cache-${i}`,type:'ink-dyer',design:id,x:0,y:0,cfg:{auto:1,color:0}})
   }
   const rows=processingPreparations(g);expect(rows).toHaveLength(64)
+  g.bestCurveP() // This boundary case isolates the processing-cache limit.
   vi.stubGlobal('Worker',class {constructor(){throw new Error('oversized gate must remain usable')}})
   try {expect(prepareOnlineCaches(g)).toBe(true)} finally {vi.unstubAllGlobals()}
   for(const {id,recipe} of rows)g.processingShape(id,recipe)

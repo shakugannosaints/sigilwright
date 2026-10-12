@@ -31,7 +31,7 @@ function ReforgeTiming({ gain }: { gain: Decimal }) {
   useLocale()
   const nf = useUI(s => s.settings.numberFormat)
   const rate = game.state.run.time > 0 ? gain.div(game.state.run.time / 60) : new Decimal(0)
-  const peak = Decimal.max(rate, useShellDisplay().display?.reforge.peak ?? 0)
+  const peak = Decimal.max(rate, useShellDisplay().display?.reforge?.peak ?? 0)
   const past = peak.gt(0) && rate.lt(peak.mul(0.95))
   return (
     <span className={`rf-timing mono ${past ? 'ready' : ''}`}>
@@ -174,7 +174,7 @@ function WardPanel() {
   const w = game.nextWardTier()
   const shell = useShellDisplay()
   if (!w) return null
-  if (!shell.display) return <div className="ward-panel panel" role="status">{t('analysis.updating')}</div>
+  if (!shell.display?.requirements) return <div className="ward-panel panel" role="status">{t('analysis.updating')}</div>
   const reqs = shell.display.requirements
   const can = reqs.every(r => r.ok) && game.canAfford(w.cost)
   const param = (v: string | number) => (typeof v === 'number' && v >= 1e4 ? fmt(new Decimal(v), nf) : typeof v === 'string' ? t(v) : String(v))

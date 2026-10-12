@@ -1,8 +1,8 @@
 import type { Game } from '../core/economy/game'
 import { ANALYSIS_IDLE_TIMEOUT, reportBackgroundPerformance } from '../core/performance'
 import { analysisSnapshot } from './sigil/analysisSnapshot'
-export interface PreviewAdapter<Wire, Display, Inventory> { role: string; key(g: Game): string; unpack(wire: Wire): Display; inventory(g: Game): Inventory; knownCaches?(g: Game): unknown; adopt?(g: Game, display: Display): void; settle?(display: Display, previous: Display): Display }
-interface PreviewReply<Wire> { seq: number; key: string; preview?: Wire; error?: string; performanceMs?: number }
+export interface PreviewAdapter<Wire, Display, Inventory> { role: string; key(g: Game): string; unpack(wire: Wire): Display; inventory(g: Game): Inventory; options?(g: Game): Record<string, unknown>; knownCaches?(g: Game): unknown; adopt?(g: Game, display: Display): void; settle?(display: Display, previous: Display): Display }
+interface PreviewReply<Wire> { seq: number; key: string; preview?: Wire; error?: string; performanceMs?: number; partial?: boolean }
 
 interface Desired { key: string; owner: Game['state']; revision: number | string }
 /** Shared read-only display channel: one warm Worker, one job, latest request wins. */
@@ -10,7 +10,7 @@ export class SnapshotPreviewClient<Wire, Display, Inventory> {
   private listeners = new Set<() => void>()
   private revision = 0
   private desired?: Desired
-  private result?: Desired & { display?: Display; error?: boolean }
+  private result?: Desired & { display?: Display; error?: boolean; complete?: boolean }
   private worker?: Worker
   private sent?: Desired
   private job?: { seq: number; desired: Desired }
@@ -52,7 +52,7 @@ export class SnapshotPreviewClient<Wire, Display, Inventory> {
   private schedule() {
     const current = this.desired && this.current(this.desired.key)
     if (this.timer || this.job || !this.listeners.size || !this.desired
-      || current?.error || current?.revision === this.desired.revision) return
+      || current?.error || current?.complete !== false && current?.revision === this.desired.revision) return
     this.timer = setTimeout(() => { this.timer = undefined; this.start() }, 40)
   }
   private start() {
@@ -64,7 +64,7 @@ export class SnapshotPreviewClient<Wire, Display, Inventory> {
       clearTimeout(this.watchdog); this.watchdog = undefined; this.job = undefined
       this.worker?.terminate(); this.worker = undefined; this.sent = undefined
       if (this.desired?.key === desired.key && this.valid(desired)) {
-        this.result = { ...desired, error: true }; this.changed()
+        this.result = { ...desired, display: this.current(desired.key)?.display, error: true, complete: false }; this.changed()
       }
       this.schedule()
     }
@@ -80,19 +80,21 @@ export class SnapshotPreviewClient<Wire, Display, Inventory> {
           clearTimeout(this.watchdog); this.watchdog = setTimeout(fail, ANALYSIS_IDLE_TIMEOUT); return
         }
         if (data.error || !data.preview) { fail(); return }
-        clearTimeout(this.watchdog); this.watchdog = undefined; this.job = undefined
-        if (this.desired?.key === desired.key && this.valid(desired)) {
+        clearTimeout(this.watchdog); this.watchdog = undefined
+        try { if (this.desired?.key === desired.key && this.valid(desired)) {
           let display = this.adapter.unpack(data.preview)
           if (this.result?.display && this.result.key === desired.key && this.valid(this.result))
             display = this.adapter.settle?.(display, this.result.display) ?? display
           this.adapter.adopt?.(this.game, display)
-          this.result = { ...desired, display }; this.changed()
-        }
-        this.schedule()
+          this.result = { ...desired, display, complete: !data.partial }; this.changed()
+        } } catch { fail(); return }
+        if (this.job?.seq !== seq) return
+        if (data.partial) this.watchdog = setTimeout(fail, ANALYSIS_IDLE_TIMEOUT)
+        else { this.job = undefined; this.schedule() }
       }
       worker.onerror = fail
       this.watchdog = setTimeout(fail, ANALYSIS_IDLE_TIMEOUT)
-      const request: { seq: number; key: string; snapshot?: string; inventory?: Inventory; knownCaches?: unknown } = { seq, key: desired.key }
+      const request: { seq: number; key: string; snapshot?: string; inventory?: Inventory; knownCaches?: unknown } = { ...this.adapter.options?.(this.game), seq, key: desired.key }
       if (this.sent?.key !== desired.key || this.sent.owner !== desired.owner) {
         request.snapshot = analysisSnapshot(this.game)
         // A new worker/save owner receives a complete cache handoff. On edits,

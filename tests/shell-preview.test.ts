@@ -8,8 +8,9 @@ import { addShape } from '../src/core/sigil/ops'
 import { ShellPreviewEngine, packShell, unpackShell, shellFrame, shellPreviewKey, adoptShellCaches, knownShellCaches, type ShellDisplay } from '../src/ui/shell/shellPreview'
 import { SnapshotPreviewClient } from '../src/ui/snapshotPreviewClient'
 import { prepareOnlineCaches, releaseOnlineCaches } from '../src/ui/shell/shellPreviewClient'
+import { curveScoresFor } from '../src/ui/stars/curveScores'
 
-afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals() })
+afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks() })
 function setup() {
   const g = new Game(), id = g.createDesign('source', addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: .6, rot: 0 }).doc)
   g.state.blueprint.nodes.push({ id: 'source', type: 'sigil', design: id, x: 0, y: 0 })
@@ -23,13 +24,13 @@ it('matches native settled rates, payouts and previews without mutating the live
   const d = unpackShell<ShellDisplay>(wire)
   expect(serialize(g.state)).toBe(before)
   for (const [id,n] of Object.entries(g.produce)) expect(d.rates[id].eq(n)).toBe(true)
-  expect(d.reforge.gain.eq(g.reforgeGain())).toBe(true)
-  expect(d.reforge.can).toBe(g.canReforge())
-  expect(d.unity.p).toBe(g.bestCurveP())
+  expect(d.reforge!.gain.eq(g.reforgeGain())).toBe(true)
+  expect(d.reforge!.can).toBe(g.canReforge())
+  expect(d.unity!.p).toBe(g.bestCurveP())
   for (const layer of ['reforge', 'ascend', 'unity'] as const) {
     const p = g.prestigePreview(layer, { recovery: false })
-    expect(d.forecasts[layer].targetCost.eq(p.targetCost)).toBe(true)
-    expect(d.forecasts[layer].affordable).toEqual(p.affordable)
+    expect(d.forecasts[layer]!.targetCost.eq(p.targetCost)).toBe(true)
+    expect(d.forecasts[layer]!.affordable).toEqual(p.affordable)
   }
 })
 it('updates warm balance and run frames while retaining drawings and refreshing payouts', () => {
@@ -38,8 +39,8 @@ it('updates warm balance and run frames while retaining drawings and refreshing 
   g.state.run.manaTotal = new Decimal('1e1000'); g.state.run.time = 10; g.state.life.playTime = 10
   const snapshot = serialize(g.state)
   const d = unpackShell<ShellDisplay>(engine.evaluate({ seq: 2, key, inventory: shellFrame(g) }).preview)
-  expect(d.reforge.gain.gt(first.reforge.gain)).toBe(true)
-  expect(d.reforge.gain.eq(g.reforgeGain())).toBe(true)
+  expect(d.reforge!.gain.gt(first.reforge!.gain)).toBe(true)
+  expect(d.reforge!.gain.eq(g.reforgeGain())).toBe(true)
   expect(d.rates.mana.eq(first.rates.mana)).toBe(true)
   expect(serialize(g.state)).toBe(snapshot)
   expect(shellFrame(g)).not.toContain('source')
@@ -104,7 +105,7 @@ it('defers cold foreground work until body-checked caches arrive without settlin
   expect(prepareOnlineCaches(g)).toBe(true)
   expect(serialize(g.state)).toBe(before)
   expect(worker!.terminate).toHaveBeenCalled()
-  releaseOnlineCaches(g)
+  releaseOnlineCaches(g);curveScoresFor(g).dispose()
 })
 it('sends only missing cache entries, retains geometry on unrelated edits and replenishes an evicted entry', () => {
   const g = setup(), source = g.state.designOrder[0], spare = g.createDesign('spare', emptyDoc()), engine = new ShellPreviewEngine(Game)
@@ -173,4 +174,80 @@ it('acknowledges same-owner edits but resets acknowledgements on owner replaceme
   client.retry();vi.advanceTimersByTime(40)
   expect(workers.at(-1)!.postMessage.mock.calls.at(-1)![0].knownCaches).toBeUndefined()
   off()
+})
+it('publishes native rates and authority caches before entering the expensive payout pass', () => {
+  const g=setup(),key=shellPreviewKey(g,'base'),before=serialize(g.state),engine=new ShellPreviewEngine(Game)
+  const payout=vi.spyOn(Game.prototype,'reforgeGain').mockImplementation(()=>{throw new Error('payout pass')})
+  const steps=engine.evaluateSteps({seq:1,key,snapshot:before,demand:'base'})
+  const rates=unpackShell<ShellDisplay>(steps.next().value!.preview)
+  expect(Object.keys(rates.rates).length).toBeGreaterThan(0);expect(rates.reforge).toBeUndefined()
+  expect(payout).not.toHaveBeenCalled()
+  const caches=unpackShell<ShellDisplay>(steps.next().value!.preview)
+  expect(caches.production!.length).toBeGreaterThan(0);expect(payout).not.toHaveBeenCalled()
+  expect(()=>steps.next()).toThrow('payout pass')
+  const prior=JSON.parse(before),after=JSON.parse(serialize(g.state))
+  expect(Object.fromEntries(Object.keys(after).filter(k=>JSON.stringify(prior[k])!==JSON.stringify(after[k])).map(k=>[k,{before:prior[k],after:after[k]}]))).toEqual({})
+})
+it('requests only visible forecasts and keeps payouts identical to native calculations', () => {
+  const g=setup(),engine=new ShellPreviewEngine(Game),preview=vi.spyOn(Game.prototype,'prestigePreview')
+  for(const demand of ['base','ascend','full'] as const){
+    preview.mockClear()
+    const display=unpackShell<ShellDisplay>(engine.evaluate({seq:1,key:shellPreviewKey(g,demand),snapshot:serialize(g.state),demand}).preview)
+    expect(Object.keys(display.forecasts)).toEqual(demand==='base'?[]:demand==='ascend'?['ascend']:['reforge','ascend','unity'])
+    expect(preview.mock.calls.map(c=>c[0])).toEqual(Object.keys(display.forecasts))
+    expect(display.reforge!.gain.eq(g.reforgeGain())).toBe(true)
+    if(demand==='base'){expect(display.unity).toBeUndefined();expect(display.requirements).toBeUndefined()}
+    if(demand==='full')expect(display.unity!.p).toBe(g.bestCurveP())
+  }
+})
+it('keeps warm inventory updates atomic, including their requested forecasts', () => {
+  const g=setup(),engine=new ShellPreviewEngine(Game),key=shellPreviewKey(g)
+  engine.evaluate({seq:1,key,snapshot:serialize(g.state)})
+  const replies=[...engine.evaluateSteps({seq:2,key,inventory:shellFrame(g)})]
+  expect(replies).toHaveLength(1);expect(replies[0].partial).toBe(false)
+  expect(Object.keys(unpackShell<ShellDisplay>(replies[0].preview).forecasts)).toEqual(['reforge','ascend','unity'])
+  g.saveDesign(g.state.designOrder[0],addShape(emptyDoc(),'tri',{cx:0,cy:0,R:.7,rot:0}).doc)
+  const edit=[...engine.evaluateSteps({seq:3,key:shellPreviewKey(g),snapshot:serialize(g.state)})]
+  expect(edit).toHaveLength(1);expect(edit[0].partial).toBe(false)
+  expect(unpackShell<ShellDisplay>(edit[0].preview).production!.length).toBeGreaterThan(0)
+})
+it('does not release native ticks with production alone while cold curve scores are missing', () => {
+  class FakeWorker {onmessage?:unknown;onerror?:unknown;postMessage=vi.fn();terminate=vi.fn()}
+  vi.stubGlobal('Worker',FakeWorker)
+  const g=setup();g.state.ward=4;g.invalidate();g.productionShape(g.state.designOrder[0])
+  expect(g.pendingCurveScores().length).toBeGreaterThan(0)
+  expect(prepareOnlineCaches(g)).toBe(false)
+  g.bestCurveP();expect(prepareOnlineCaches(g)).toBe(true)
+  releaseOnlineCaches(g);curveScoresFor(g).dispose()
+})
+it('retains partial rates until completion, queues latest inventory and rejects an old-owner stage', () => {
+  vi.useFakeTimers()
+  let worker:{onmessage?:(e:{data:unknown})=>void;postMessage:ReturnType<typeof vi.fn>;terminate:ReturnType<typeof vi.fn>}
+  class FakeWorker {onmessage?:(e:{data:unknown})=>void;postMessage=vi.fn();terminate=vi.fn();constructor(){worker=this}}
+  vi.stubGlobal('Worker',FakeWorker)
+  const g=setup(),key=shellPreviewKey(g),engine=new ShellPreviewEngine(Game)
+  const client=new SnapshotPreviewClient(g,{role:'shell',key:shellPreviewKey,unpack:unpackShell<ShellDisplay>,inventory:shellFrame,adopt:adoptShellCaches})
+  const off=client.subscribe(()=>{});client.request(key,1);vi.advanceTimersByTime(40)
+  const steps=engine.evaluateSteps(worker!.postMessage.mock.calls[0][0])
+  worker!.onmessage?.({data:steps.next().value})
+  expect(client.current(key)!.complete).toBe(false);expect(client.current(key)!.display!.rates.mana).toBeDefined()
+  client.request(key,2);vi.advanceTimersByTime(40);expect(worker!.postMessage).toHaveBeenCalledOnce()
+  g.state=deserialize(serialize(g.state));g.invalidate();client.request(key,3)
+  worker!.onmessage?.({data:steps.next().value});expect(g.peekProductionShape(g.state.designOrder[0])).toBeUndefined()
+  worker!.onmessage?.({data:steps.next().value});vi.advanceTimersByTime(40)
+  expect(worker!.postMessage).toHaveBeenCalledTimes(2);expect(client.current(key)).toBeUndefined()
+  off()
+})
+it('keeps the valid early resource display when a later stage fails', () => {
+  vi.useFakeTimers()
+  let worker:{onmessage?:(e:{data:unknown})=>void;postMessage:ReturnType<typeof vi.fn>;terminate:ReturnType<typeof vi.fn>}
+  class FakeWorker {onmessage?:(e:{data:unknown})=>void;postMessage=vi.fn();terminate=vi.fn();constructor(){worker=this}}
+  vi.stubGlobal('Worker',FakeWorker)
+  const g=setup(),key=shellPreviewKey(g),client=new SnapshotPreviewClient(g,{role:'shell',key:shellPreviewKey,unpack:unpackShell<ShellDisplay>,inventory:shellFrame})
+  const off=client.subscribe(()=>{});client.request(key);vi.advanceTimersByTime(40)
+  const reply=new ShellPreviewEngine(Game).evaluateSteps(worker!.postMessage.mock.calls[0][0]).next().value!
+  worker!.onmessage?.({data:reply});const display=client.current(key)!.display
+  worker!.onmessage?.({data:{seq:reply.seq,key,error:'late failure'}})
+  expect(client.current(key)!.display).toBe(display);expect(client.current(key)!.error).toBe(true)
+  client.request(key);vi.advanceTimersByTime(40);expect(worker!.postMessage).toHaveBeenCalledOnce();off()
 })

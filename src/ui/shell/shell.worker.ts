@@ -6,7 +6,7 @@ export function installShellWorker() {
   const engine = new ShellPreviewEngine(Game)
   self.onmessage = ({ data }: MessageEvent<ShellRequest>) => {
     const off = observePerformance(sample => self.postMessage({ seq: data.seq, key: data.key, performanceMs: sample.ms }))
-    try { self.postMessage(engine.evaluate(data)) }
+    try { for (const reply of engine.evaluateSteps(data)) self.postMessage(reply) }
     catch (error) { self.postMessage({ seq: data.seq, key: data.key, error: String(error) }) }
     finally { off() }
   }

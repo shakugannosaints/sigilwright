@@ -388,7 +388,7 @@ function ConfirmModal({ m, onClose }: { m: Extract<NonNullable<ReturnType<typeof
   const curves = useShellDisplay()
   const preview = m.prestige ? curves.display?.forecasts[m.prestige] : undefined
   const params = preview ? { ...m.params, n: fmt(preview.gain, nf) } : m.params
-  const can = !m.prestige || !curves.pending && (m.prestige === 'reforge' ? curves.display?.reforge.can : m.prestige === 'ascend' ? curves.display?.ascend.can : curves.display?.unity.can)
+  const can = !m.prestige || !!preview && (m.prestige === 'reforge' ? curves.display?.reforge?.can : m.prestige === 'ascend' ? curves.display?.ascend?.can : curves.display?.unity?.can)
   return (
     <Shell title={t(m.titleKey, m.params)} onClose={onClose}>
       <p className="confirm-body"><GlossaryText>{t(m.bodyKey, params)}</GlossaryText></p>

@@ -2,11 +2,16 @@ import type { Game } from '../../core/economy/game'
 import { processingPreparations } from '../../core/ink/production'
 import { PROCESSING_CACHE_LIMIT } from '../../core/ink/processing'
 import { SnapshotPreviewClient } from '../snapshotPreviewClient'
-import { shellPreviewKey, shellFrame, unpackShell, adoptShellCaches, knownShellCaches, type ShellDisplay } from './shellPreview'
+import { shellPreviewKey, shellFrame, unpackShell, adoptShellCaches, knownShellCaches, type ShellDisplay, type ShellDemand } from './shellPreview'
+import { curveScoresFor } from '../stars/curveScores'
+const demands = new WeakMap<Game, ShellDemand>()
+export const setShellDemand = (g: Game, demand: ShellDemand) => demands.set(g,demand)
+export const activeShellDemand = (g: Game): ShellDemand => demands.get(g) ?? 'full'
+export const activeShellKey = (g: Game) => shellPreviewKey(g, activeShellDemand(g))
 const clients = new WeakMap<Game, SnapshotPreviewClient<string, ShellDisplay, string>>()
 export function shellPreviewsFor(g: Game) {
   let client = clients.get(g)
-  if (!client) { client = new SnapshotPreviewClient(g, { role: 'shell', key: shellPreviewKey,
+  if (!client) { client = new SnapshotPreviewClient(g, { role: 'shell', key: activeShellKey, options: () => ({ demand: activeShellDemand(g) }),
     unpack: unpackShell<ShellDisplay>, inventory: shellFrame, knownCaches: knownShellCaches, adopt: adoptShellCaches }); clients.set(g, client) }
   return client
 }
@@ -20,10 +25,12 @@ export function prepareOnlineCaches(g: Game): boolean {
     // More active recipes than cache slots can evict each other as native tick
     // visits duplicate devices. Bounded preparation must not freeze that save.
     && (processing.length > PROCESSING_CACHE_LIMIT || processing.every(({ id, recipe }) => !!g.peekProcessingShape(id, recipe)))
+    && (g.state.ward < 4 || g.pendingCurveScores().length === 0)
+  if (g.state.ward >= 4 && g.pendingCurveScores().length) curveScoresFor(g).start()
   if (ready) { leases.get(g)?.(); leases.delete(g); return true }
   const client = shellPreviewsFor(g)
   if (!leases.has(g)) leases.set(g, client.subscribe(() => {}))
-  const key = shellPreviewKey(g)
+  const key = activeShellKey(g)
   client.request(key)
   if (client.current(key)?.display) client.refreshCaches(key)
   return false

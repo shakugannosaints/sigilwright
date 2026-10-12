@@ -13,6 +13,22 @@ const result = { browser: 'Edge', inputSha256: sha(code), viewport: [1280, 800],
 try {
   for (let run = 0; run < repetitions; run++) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 } })
+    await page.addInitScript(() => {
+      window.workerTasks = []
+      const NativeWorker = window.Worker
+      window.Worker = class extends NativeWorker {
+        constructor(url, options) {
+          super(url, options); this.role = options?.name
+          this.addEventListener('message', ({ data }) => {
+            if (data.preview) window.workerTasks.push({ role: this.role, seq: data.seq, at: performance.now(), bytes: typeof data.preview === 'string' ? data.preview.length : undefined, timings: data.timings, partial: data.partial })
+          })
+        }
+        postMessage(data, ...args) {
+          window.workerTasks.push({ role: this.role, request: true, seq: data.seq, at: performance.now(), snapshotBytes: data.snapshot?.length, inventory: !!data.inventory })
+          return super.postMessage(data, ...args)
+        }
+      }
+    })
     page.on('pageerror', e => result.errors.push(e.message))
     await page.goto(origin)
     await page.waitForTimeout(1500)
@@ -104,7 +120,7 @@ try {
       phases.push({ scenario, ...metrics })
       console.log(JSON.stringify({ run, scenario, calls: metrics.calls, longTasks: metrics.longTasks.length }))
     }
-    result.runs.push({ run, coldReadyMs, warmReadyMs, phases, rates: await page.evaluate(() => window.shellBench.rateCheck()) })
+    result.runs.push({ run, coldReadyMs, warmReadyMs, phases, rates: await page.evaluate(() => window.shellBench.rateCheck()), tasks: await page.evaluate(() => window.workerTasks) })
     await page.close()
   }
   const percentile = (values, q) => { const sorted = [...values].sort((a,b) => a-b); return sorted[Math.min(sorted.length - 1, Math.floor(sorted.length*q))] ?? 0 }
