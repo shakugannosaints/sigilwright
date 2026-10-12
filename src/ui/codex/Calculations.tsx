@@ -89,11 +89,6 @@ export function Calculations() {
   }), [locale, navigate, progress])
   usePageSearchSource(source)
   return <div className="wiki-library">
-    <header className="wiki-masthead">
-      <span className="wiki-seal" aria-hidden="true"><Icon name="codex" size={30} /></span>
-      <div><div className="eyebrow">{t('wiki.ui.mark')}</div><h1 className="serif">{t('wiki.ui.title')}</h1><p>{t('wiki.ui.subtitle')}</p></div>
-      <span className="wiki-volume mono">{t('wiki.ui.count', { count: WIKI_ENTRIES.length })}</span>
-    </header>
     <aside className="wiki-sidebar" data-open={catalogVisible}>
       <div className="wiki-search"><Icon name="search" size={15} /><input type="search" value={query} maxLength={160}
         aria-label={t('wiki.ui.search')} placeholder={t('wiki.ui.search')} onChange={e => setQuery(e.target.value)} />
