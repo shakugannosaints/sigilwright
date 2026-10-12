@@ -16,15 +16,15 @@ export const BAL = {
     ],
   },
   boundaryResearch: {
-    // Fixed quotes from the expert player's ordinary economy, with each
-    // predecessor's real effects: 40 / 50 / 60 / 70 / 80 seconds from zero.
-    // Keep ink-world bonuses and Recursive Feedback's own income out of its
-    // prerequisites. These prices never read a player's live income or wallet.
-    scale: { insight: '1.32e234', aether: '6.30e76' },
-    precision: { insight: '1.65e234', aether: '7.87e76' },
-    feedback: { insight: '5.60e234', aether: '2.91e78' },
-    recursion: { insight: '1.57e245', aether: '9.75e88' },
-    anchor: { insight: '1.79e245', aether: '1.11e89' },
+    // Fixed offline quotes from corrected whosyourdaddy (no retired grants).
+    // Zero wallets, lawful resets and continuous paid investment: five stages
+    // of about 120s, 600s total. Include only predecessors' effects, no ink-world
+    // bonuses. Runtime pricing never reads a player's live income or wallet.
+    scale: { insight: '1.82e205', aether: '9.63e59' },
+    precision: { insight: '9.24e205', aether: '3.79e60' },
+    feedback: { insight: '1.57e206', aether: '6.04e60' },
+    recursion: { insight: '1.92e210', aether: '1.11e71' },
+    anchor: { insight: '2.37e210', aether: '1.08e71' },
   },
   v11: {
     // Fixed repairs for prices left behind by the v8/v9 economy. These quotes

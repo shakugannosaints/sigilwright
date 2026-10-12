@@ -100,7 +100,9 @@ try {
   }
   const payments = [verifyPayment(true), verifyPayment(false)]
   const referenceSave = sha256(code.trim()) === '61295877c08635f9489f64fbb51374e8c8fc93c2e008239425edb2e9ce23f52a'
-  if (referenceSave) {
+  const historical = JSON.parse(readFileSync('docs/reviews/2026-10-12/player-boundary-pricing/results.json', 'utf8'))
+  const historicalPrices = quotes.every((row, i) => currencies.every(currency => new Decimal(row.cost[currency]).eq(historical.quotes[i].cost[currency])))
+  if (referenceSave && historicalPrices) {
     assert.ok(Math.abs(payments[0].seconds - 300) < 1, 'Expert baseline missed the five-minute budget')
     for (const [i, step] of payments[0].steps.entries())
       assert.ok(Math.abs(step.seconds / seconds[i] - 1) < .01, `Stage missed its funding budget: ${step.id}`)
@@ -115,7 +117,7 @@ try {
       retainedPaidBoundaryHistory: source.researchHistory.filter(id => BOUNDARY_STUDIES.includes(id)) },
     baseline: { beforeRates: quotes[0].beforeRates, precision: new Game(cloneSaveState(frozen)).precision(),
       capacity: baseline.ctx().capacity, subDepth: baseline.economicSubDepth() },
-    quotes, payments, referencePacingChecked: referenceSave,
+    quotes, payments, referencePacingChecked: referenceSave && historicalPrices,
     sensitivity: [1, .1, .01].map(fraction => ({ allStageIncomeFraction: fraction, approximateSecondsFromZero: payments[0].seconds / fraction })),
     limitations: 'The submitted save is already in N0. Preserve its current ordinary research, investments, stars, drawings and ordinary blueprint; remove ink-world bonuses/devices and boundary effects in memory. Historical pre-N0 investments were reset and cannot be recovered from this file. Freeze automation/investments/layout while measuring native production. Zero-wallet pacing counts newly funded resources; the retained-wallet branch uses existing savings. No source save edits, offline accrual, added income, global optimization claim, or human playtime estimate.' }
   mkdirSync(dirname(output), { recursive: true })

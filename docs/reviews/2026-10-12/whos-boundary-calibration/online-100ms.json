@@ -1,0 +1,962 @@
+{
+  "mode": "verify",
+  "tickSeconds": 0.1,
+  "targetSeconds": 600,
+  "researchGranted": 108,
+  "retiredResearchGranted": 0,
+  "policy": "Fresh corrected whosyourdaddy preset, remove only the five studies, zero every wallet. Preserve other grants, drawings, blueprint and ley. Supply, research queue, scribe and periodic reforge clock off; other familiars enabled. Pay affordable research first, otherwise grow every .5s: lawful unity funding a next law upgrade, buy affordable force/crown/aether upgrades in that order. No forced payouts, income or research grants during progression.",
+  "replay": {
+    "seconds": 603.3000000000686,
+    "initial": {
+      "rates": {
+        "mana": "3.217478957641208e82",
+        "aether": "1.2079586523607837e54",
+        "insight": "1.9228230553643284e83",
+        "fire": "4.907339102256783e81",
+        "earth": "7.317249149788223e78",
+        "water": "8.224360115452491e78",
+        "wind": "9.584482256742042e77",
+        "steam": "2.611075268486905e79",
+        "magma": "2.3389419787876062e79",
+        "thunder": "4.313017015533921e78",
+        "dust": "4.313017015533921e78"
+      },
+      "wallet": {
+        "mana": "0",
+        "fire": "0",
+        "earth": "0",
+        "water": "0",
+        "wind": "0",
+        "insight": "0",
+        "stardust": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "crown": "0",
+        "aether": "0",
+        "seal": "0",
+        "ink.raw": "0",
+        "ink.fire": "0",
+        "ink.earth": "0",
+        "ink.water": "0",
+        "ink.wind": "0",
+        "ink.steam": "0",
+        "ink.magma": "0",
+        "ink.thunder": "0",
+        "ink.dust": "0"
+      },
+      "upgrades": {
+        "u.ink": 4,
+        "u.capacity": 24,
+        "u.slots": 5,
+        "u.condense": 2,
+        "u.insight": 2,
+        "u.ampT": 2,
+        "u.aff.fire": 2,
+        "u.aff.earth": 2,
+        "u.aff.water": 2,
+        "u.aff.wind": 2,
+        "u.junction": 5,
+        "u.ink2": 2,
+        "u.capacity2": 10,
+        "u.steam": 1,
+        "u.magma": 1,
+        "u.thunder": 1,
+        "u.dust": 1,
+        "f.fire": 2,
+        "f.cap": 12,
+        "f.k": 10,
+        "a.k": 10,
+        "a.cap": 10,
+        "a.eff": 12,
+        "rw.harmony": 1,
+        "rw.echo": 1,
+        "rw.k": 3,
+        "rw.cap": 3,
+        "rw.petal": 1,
+        "rw.lock": 1,
+        "rw.keep": 1,
+        "rw.fine": 1,
+        "rw.seal": 2,
+        "rw.stream": 1,
+        "rw.lines": 3,
+        "rw.lens": 1,
+        "u.crown.force": 1,
+        "u.crown.dust": 1,
+        "u.crown.yield": 1,
+        "u.law.force": 1,
+        "u.law.crown": 1,
+        "u.law.aether": 1,
+        "rw.ins.slots": 1,
+        "rw.ins.cap": 3,
+        "rw.ins.deep": 1
+      }
+    },
+    "rows": [
+      {
+        "id": "r.boundary.scale",
+        "targetSeconds": 120,
+        "seconds": 102.19999999999847,
+        "cumulativeSeconds": 102.19999999999847,
+        "cost": {
+          "insight": "1.8200000000000163e205",
+          "aether": "9.630000000000049e59"
+        },
+        "beforeRates": {
+          "mana": "5.236900215991576e201",
+          "aether": "2.514721297274215e58",
+          "insight": "9.884220157266993e203",
+          "fire": "5.283391999390426e181",
+          "earth": "1.3199476549362217e180",
+          "water": "1.3691328464845556e180",
+          "wind": "7.5317402466701555e179",
+          "steam": "5.2371595764542445e180",
+          "magma": "5.089604001809217e180",
+          "thunder": "3.389283111001572e180",
+          "dust": "3.389283111001572e180"
+        },
+        "beforeWallet": {
+          "mana": "7.631778741380934e202",
+          "fire": "1.962028485867393e183",
+          "earth": "4.832936563748342e181",
+          "water": "5.013344326313185e181",
+          "wind": "2.7554058785864117e181",
+          "insight": "3.5939823508063324e205",
+          "stardust": "5.924242170405664e167",
+          "steam": "1.9173141796815947e182",
+          "magma": "1.8631918509127599e182",
+          "thunder": "1.2399326453638049e182",
+          "dust": "1.2399326453638049e182",
+          "crown": "1.1636072448394095e44",
+          "aether": "9.648147377209568e59",
+          "seal": "9.34737985548984e69",
+          "ink.raw": "0",
+          "ink.fire": "0",
+          "ink.earth": "0",
+          "ink.water": "0",
+          "ink.wind": "0",
+          "ink.steam": "0",
+          "ink.magma": "0",
+          "ink.thunder": "0",
+          "ink.dust": "0"
+        },
+        "afterWallet": {
+          "mana": "7.631778741380934e202",
+          "fire": "1.962028485867393e183",
+          "earth": "4.832936563748342e181",
+          "water": "5.013344326313185e181",
+          "wind": "2.7554058785864117e181",
+          "insight": "1.7739823508063146e205",
+          "stardust": "5.924242170405664e167",
+          "steam": "1.9173141796815947e182",
+          "magma": "1.8631918509127599e182",
+          "thunder": "1.2399326453638049e182",
+          "dust": "1.2399326453638049e182",
+          "crown": "1.1636072448394095e44",
+          "aether": "1.8147377209519995e57",
+          "seal": "9.34737985548984e69",
+          "ink.raw": "0",
+          "ink.fire": "0",
+          "ink.earth": "0",
+          "ink.water": "0",
+          "ink.wind": "0",
+          "ink.steam": "0",
+          "ink.magma": "0",
+          "ink.thunder": "0",
+          "ink.dust": "0"
+        }
+      },
+      {
+        "id": "r.boundary.precision",
+        "targetSeconds": 120,
+        "seconds": 141.299999999992,
+        "cumulativeSeconds": 243.49999999999045,
+        "cost": {
+          "insight": "9.23999999999994e205",
+          "aether": "3.790000000000014e60"
+        },
+        "beforeRates": {
+          "mana": "6.3386390515772515e201",
+          "aether": "5.0294425945484305e58",
+          "insight": "1.3098414005108614e204",
+          "fire": "6.027445410207066e181",
+          "earth": "1.9576971146425735e180",
+          "water": "2.0282273853400246e180",
+          "wind": "1.1361515482194464e180",
+          "steam": "7.788909478349751e180",
+          "magma": "7.577318666257192e180",
+          "thunder": "5.1126819669878465e180",
+          "dust": "5.1126819669878465e180"
+        },
+        "beforeWallet": {
+          "mana": "1.6738964779490788e203",
+          "fire": "4.252088762109506e183",
+          "earth": "1.3810663281477846e182",
+          "water": "1.430822228203345e182",
+          "wind": "8.015032740166411e181",
+          "insight": "9.240335698148295e205",
+          "stardust": "5020",
+          "steam": "5.494721595635198e182",
+          "magma": "5.3454538954681e182",
+          "thunder": "3.6067647330746513e182",
+          "dust": "3.6067647330746513e182",
+          "crown": "3.1359814085535698e107",
+          "aether": "3.7972291588839036e60",
+          "seal": "1.0203725109937034e70",
+          "ink.raw": "0",
+          "ink.fire": "0",
+          "ink.earth": "0",
+          "ink.water": "0",
+          "ink.wind": "0",
+          "ink.steam": "0",
+          "ink.magma": "0",
+          "ink.thunder": "0",
+          "ink.dust": "0"
+        },
+        "afterWallet": {
+          "mana": "1.6738964779490788e203",
+          "fire": "4.252088762109506e183",
+          "earth": "1.3810663281477846e182",
+          "water": "1.430822228203345e182",
+          "wind": "8.015032740166411e181",
+          "insight": "3.3569814835606047e201",
+          "stardust": "5020",
+          "steam": "5.494721595635198e182",
+          "magma": "5.3454538954681e182",
+          "thunder": "3.6067647330746513e182",
+          "dust": "3.6067647330746513e182",
+          "crown": "3.1359814085535698e107",
+          "aether": "7.2291588838898795e57",
+          "seal": "1.0203725109937034e70",
+          "ink.raw": "0",
+          "ink.fire": "0",
+          "ink.earth": "0",
+          "ink.water": "0",
+          "ink.wind": "0",
+          "ink.steam": "0",
+          "ink.magma": "0",
+          "ink.thunder": "0",
+          "ink.dust": "0"
+        }
+      },
+      {
+        "id": "r.boundary.feedback",
+        "targetSeconds": 120,
+        "seconds": 120.0000000000237,
+        "cumulativeSeconds": 363.50000000001415,
+        "cost": {
+          "insight": "1.5699999999999656e206",
+          "aether": "6.040000000000043e60"
+        },
+        "beforeRates": {
+          "mana": "6.3386390515772515e201",
+          "aether": "5.0294425945484305e58",
+          "insight": "1.3098414005108614e204",
+          "fire": "6.027445410207066e181",
+          "earth": "1.9576971146425735e180",
+          "water": "2.0282273853400246e180",
+          "wind": "1.1361515482194464e180",
+          "steam": "7.788909478349751e180",
+          "magma": "7.577318666257192e180",
+          "thunder": "5.1126819669878465e180",
+          "dust": "5.1126819669878465e180"
+        },
+        "beforeWallet": {
+          "mana": "9.280263339843586e203",
+          "fire": "1.1485023254349949e184",
+          "earth": "3.730302865716263e182",
+          "water": "3.864695090609017e182",
+          "wind": "2.1648851318785516e182",
+          "insight": "1.5718432504282216e206",
+          "stardust": "5020",
+          "steam": "1.4841412969645846e183",
+          "magma": "1.4438236294967923e183",
+          "thunder": "9.741983093454126e182",
+          "dust": "9.741983093454126e182",
+          "crown": "3.1359814085535698e107",
+          "aether": "6.042560272342562e60",
+          "seal": "1.0203725109937034e70",
+          "ink.raw": "0",
+          "ink.fire": "0",
+          "ink.earth": "0",
+          "ink.water": "0",
+          "ink.wind": "0",
+          "ink.steam": "0",
+          "ink.magma": "0",
+          "ink.thunder": "0",
+          "ink.dust": "0"
+        },
+        "afterWallet": {
+          "mana": "9.280263339843586e203",
+          "fire": "1.1485023254349949e184",
+          "earth": "3.730302865716263e182",
+          "water": "3.864695090609017e182",
+          "wind": "2.1648851318785516e182",
+          "insight": "1.8432504282556426e203",
+          "stardust": "5020",
+          "steam": "1.4841412969645846e183",
+          "magma": "1.4438236294967923e183",
+          "thunder": "9.741983093454126e182",
+          "dust": "9.741983093454126e182",
+          "crown": "3.1359814085535698e107",
+          "aether": "2.560272342519057e57",
+          "seal": "1.0203725109937034e70",
+          "ink.raw": "0",
+          "ink.fire": "0",
+          "ink.earth": "0",
+          "ink.water": "0",
+          "ink.wind": "0",
+          "ink.steam": "0",
+          "ink.magma": "0",
+          "ink.thunder": "0",
+          "ink.dust": "0"
+        }
+      },
+      {
+        "id": "r.boundary.recursion",
+        "targetSeconds": 120,
+        "seconds": 120.00000000002728,
+        "cumulativeSeconds": 483.50000000004144,
+        "cost": {
+          "insight": "1.9200000000000024e210",
+          "aether": "1.1100000000000003e71"
+        },
+        "beforeRates": {
+          "mana": "1.866555665612511e206",
+          "aether": "1.442430049046278e69",
+          "insight": "3.1693808596109574e208",
+          "fire": "5.2500061869250825e185",
+          "earth": "1.1979408804002902e185",
+          "water": "1.3150398874255755e185",
+          "wind": "3.292801717688222e184",
+          "steam": "4.439039919929797e185",
+          "magma": "4.087742898854198e185",
+          "thunder": "1.4817607729597009e185",
+          "dust": "1.4817607729597009e185"
+        },
+        "beforeWallet": {
+          "mana": "2.4500901659459196e207",
+          "fire": "3.011254806464515e187",
+          "earth": "8.744902456722844e186",
+          "water": "9.640270678160919e186",
+          "wind": "2.1029066350262533e186",
+          "insight": "1.9285911867838121e210",
+          "stardust": "5020",
+          "steam": "3.207517198701211e187",
+          "magma": "2.9389067322703983e187",
+          "thunder": "9.463079857618766e186",
+          "dust": "9.463079857618766e186",
+          "crown": "1.8483030749055371e108",
+          "aether": "1.1106711377657352e71",
+          "seal": "1.0203725109937034e70",
+          "ink.raw": "0",
+          "ink.fire": "0",
+          "ink.earth": "0",
+          "ink.water": "0",
+          "ink.wind": "0",
+          "ink.steam": "0",
+          "ink.magma": "0",
+          "ink.thunder": "0",
+          "ink.dust": "0"
+        },
+        "afterWallet": {
+          "mana": "2.4500901659459196e207",
+          "fire": "3.011254806464515e187",
+          "earth": "8.744902456722844e186",
+          "water": "9.640270678160919e186",
+          "wind": "2.1029066350262533e186",
+          "insight": "8.59118678380979e207",
+          "stardust": "5020",
+          "steam": "3.207517198701211e187",
+          "magma": "2.9389067322703983e187",
+          "thunder": "9.463079857618766e186",
+          "dust": "9.463079857618766e186",
+          "crown": "1.8483030749055371e108",
+          "aether": "6.7113776573468815e67",
+          "seal": "1.0203725109937034e70",
+          "ink.raw": "0",
+          "ink.fire": "0",
+          "ink.earth": "0",
+          "ink.water": "0",
+          "ink.wind": "0",
+          "ink.steam": "0",
+          "ink.magma": "0",
+          "ink.thunder": "0",
+          "ink.dust": "0"
+        }
+      },
+      {
+        "id": "r.boundary.anchor",
+        "targetSeconds": 120,
+        "seconds": 119.80000000002718,
+        "cumulativeSeconds": 603.3000000000686,
+        "cost": {
+          "insight": "2.3700000000000223e210",
+          "aether": "1.0800000000000016e71"
+        },
+        "beforeRates": {
+          "mana": "1.866555665612511e206",
+          "aether": "1.442430049046278e69",
+          "insight": "3.1693808596109574e208",
+          "fire": "5.2500061869250825e185",
+          "earth": "1.1979408804002902e185",
+          "water": "1.3150398874255755e185",
+          "wind": "3.292801717688222e184",
+          "steam": "4.439039919929797e185",
+          "magma": "4.087742898854198e185",
+          "thunder": "1.4817607729597009e185",
+          "dust": "1.4817607729597009e185"
+        },
+        "beforeWallet": {
+          "mana": "1.396183637877515e208",
+          "fire": "3.927004627817895e187",
+          "earth": "8.960597785389455e186",
+          "water": "9.836498357938773e186",
+          "wind": "2.463015684829655e186",
+          "insight": "2.370696882987904e210",
+          "stardust": "5020",
+          "steam": "3.3204018601057412e187",
+          "magma": "3.057631688341531e187",
+          "thunder": "1.1083570581732731e187",
+          "dust": "1.1083570581732731e187",
+          "crown": "1.0309405918148205e108",
+          "aether": "1.0861498269319152e71",
+          "seal": "1.0203725109937034e70",
+          "ink.raw": "0",
+          "ink.fire": "0",
+          "ink.earth": "0",
+          "ink.water": "0",
+          "ink.wind": "0",
+          "ink.steam": "0",
+          "ink.magma": "0",
+          "ink.thunder": "0",
+          "ink.dust": "0"
+        },
+        "afterWallet": {
+          "mana": "1.396183637877515e208",
+          "fire": "3.927004627817895e187",
+          "earth": "8.960597785389455e186",
+          "water": "9.836498357938773e186",
+          "wind": "2.463015684829655e186",
+          "insight": "6.968829878812724e206",
+          "stardust": "5020",
+          "steam": "3.3204018601057412e187",
+          "magma": "3.057631688341531e187",
+          "thunder": "1.1083570581732731e187",
+          "dust": "1.1083570581732731e187",
+          "crown": "1.0309405918148205e108",
+          "aether": "6.149826931913798e68",
+          "seal": "1.0203725109937034e70",
+          "ink.raw": "0",
+          "ink.fire": "0",
+          "ink.earth": "0",
+          "ink.water": "0",
+          "ink.wind": "0",
+          "ink.steam": "0",
+          "ink.magma": "0",
+          "ink.thunder": "0",
+          "ink.dust": "0"
+        }
+      }
+    ],
+    "resets": [
+      {
+        "type": "ascend",
+        "seconds": 0.5,
+        "gain": "2.9136174191332493e39"
+      },
+      {
+        "type": "unity",
+        "seconds": 1.0999999999999999,
+        "gain": "5.822513074743133e30"
+      },
+      {
+        "type": "ascend",
+        "seconds": 1.5,
+        "gain": "9.53962217526581e38"
+      },
+      {
+        "type": "reforge",
+        "seconds": 2.0000000000000004,
+        "gain": "9.875889595583757e96"
+      },
+      {
+        "type": "ascend",
+        "seconds": 2.500000000000001,
+        "gain": "1.5344319736832845e66"
+      },
+      {
+        "type": "unity",
+        "seconds": 2.500000000000001,
+        "gain": "4.359741399776827e40"
+      },
+      {
+        "type": "ascend",
+        "seconds": 3.0000000000000013,
+        "gain": "2.282409982895184e40"
+      },
+      {
+        "type": "reforge",
+        "seconds": 3.5000000000000018,
+        "gain": "2.0203566003413607e125"
+      },
+      {
+        "type": "unity",
+        "seconds": 3.600000000000002,
+        "gain": "7.177898161730798e41"
+      },
+      {
+        "type": "ascend",
+        "seconds": 4.000000000000002,
+        "gain": "3.0526790960850616e40"
+      },
+      {
+        "type": "reforge",
+        "seconds": 4.5,
+        "gain": "4.0524795580223305e125"
+      },
+      {
+        "type": "unity",
+        "seconds": 4.6,
+        "gain": "9.318737819617287e41"
+      },
+      {
+        "type": "ascend",
+        "seconds": 4.999999999999998,
+        "gain": "6.105358192170124e40"
+      },
+      {
+        "type": "reforge",
+        "seconds": 5.4999999999999964,
+        "gain": "1.6322107535100314e126"
+      },
+      {
+        "type": "ascend",
+        "seconds": 5.999999999999995,
+        "gain": "1.0926296568999692e69"
+      },
+      {
+        "type": "ascend",
+        "seconds": 6.499999999999993,
+        "gain": "1.3761394206663453e77"
+      },
+      {
+        "type": "unity",
+        "seconds": 6.499999999999993,
+        "gain": "7.144911098685605e48"
+      },
+      {
+        "type": "ascend",
+        "seconds": 6.999999999999991,
+        "gain": "2.5822521221648915e41"
+      },
+      {
+        "type": "reforge",
+        "seconds": 7.499999999999989,
+        "gain": "7.634883872863686e144"
+      },
+      {
+        "type": "unity",
+        "seconds": 7.599999999999989,
+        "gain": "3.636279197926973e51"
+      },
+      {
+        "type": "ascend",
+        "seconds": 7.999999999999988,
+        "gain": "4.884286553736101e41"
+      },
+      {
+        "type": "reforge",
+        "seconds": 8.499999999999986,
+        "gain": "3.0729832252489064e145"
+      },
+      {
+        "type": "ascend",
+        "seconds": 8.999999999999984,
+        "gain": "1.7557377681190558e81"
+      },
+      {
+        "type": "ascend",
+        "seconds": 9.499999999999982,
+        "gain": "7.22130934417575e83"
+      },
+      {
+        "type": "unity",
+        "seconds": 9.499999999999982,
+        "gain": "7.8478905132914445e53"
+      },
+      {
+        "type": "ascend",
+        "seconds": 9.99999999999998,
+        "gain": "1.460742389052919e42"
+      },
+      {
+        "type": "reforge",
+        "seconds": 10.499999999999979,
+        "gain": "1.302621525914545e152"
+      },
+      {
+        "type": "ascend",
+        "seconds": 10.999999999999977,
+        "gain": "4.5545511649114285e85"
+      },
+      {
+        "type": "ascend",
+        "seconds": 11.499999999999975,
+        "gain": "4.154938441503655e86"
+      },
+      {
+        "type": "ascend",
+        "seconds": 11.999999999999973,
+        "gain": "8.35685122114694e86"
+      },
+      {
+        "type": "unity",
+        "seconds": 12.199999999999973,
+        "gain": "3.2548735538802043e56"
+      },
+      {
+        "type": "ascend",
+        "seconds": 12.499999999999972,
+        "gain": "1.8181363200615759e42"
+      },
+      {
+        "type": "reforge",
+        "seconds": 12.99999999999997,
+        "gain": "6.683455396948345e154"
+      },
+      {
+        "type": "unity",
+        "seconds": 13.199999999999969,
+        "gain": "3.356696821552325e56"
+      },
+      {
+        "type": "ascend",
+        "seconds": 13.499999999999968,
+        "gain": "1.8181363200615759e42"
+      },
+      {
+        "type": "reforge",
+        "seconds": 13.999999999999966,
+        "gain": "6.683455396948345e154"
+      },
+      {
+        "type": "ascend",
+        "seconds": 14.499999999999964,
+        "gain": "2.9333766138850645e87"
+      },
+      {
+        "type": "unity",
+        "seconds": 14.999999999999963,
+        "gain": "8.205401274582924e56"
+      },
+      {
+        "type": "ascend",
+        "seconds": 15.499999999999961,
+        "gain": "4.131603395463829e42"
+      },
+      {
+        "type": "reforge",
+        "seconds": 15.99999999999996,
+        "gain": "2.155547633653462e156"
+      },
+      {
+        "type": "unity",
+        "seconds": 16.599999999999966,
+        "gain": "1.1967538122698413e64"
+      },
+      {
+        "type": "ascend",
+        "seconds": 16.99999999999997,
+        "gain": "1.105187885889623e43"
+      },
+      {
+        "type": "reforge",
+        "seconds": 17.49999999999998,
+        "gain": "1.740588455488998e157"
+      },
+      {
+        "type": "ascend",
+        "seconds": 17.999999999999986,
+        "gain": "4.954623510537197e88"
+      },
+      {
+        "type": "unity",
+        "seconds": 18.599999999999994,
+        "gain": "4.496759843545013e64"
+      },
+      {
+        "type": "ascend",
+        "seconds": 19,
+        "gain": "1.5629716971955534e43"
+      },
+      {
+        "type": "reforge",
+        "seconds": 19.500000000000007,
+        "gain": "3.4925542579620714e157"
+      },
+      {
+        "type": "ascend",
+        "seconds": 20.000000000000014,
+        "gain": "9.976722650061665e88"
+      },
+      {
+        "type": "ascend",
+        "seconds": 20.50000000000002,
+        "gain": "8.01891158952184e88"
+      },
+      {
+        "type": "unity",
+        "seconds": 21.10000000000003,
+        "gain": "1.3985609652346196e65"
+      },
+      {
+        "type": "ascend",
+        "seconds": 21.500000000000036,
+        "gain": "3.1259433943911072e43"
+      },
+      {
+        "type": "reforge",
+        "seconds": 22.000000000000043,
+        "gain": "1.1248988646176135e159"
+      },
+      {
+        "type": "ascend",
+        "seconds": 23.000000000000057,
+        "gain": "1.6847320953292375e99"
+      },
+      {
+        "type": "unity",
+        "seconds": 23.700000000000067,
+        "gain": "6.541232810517117e68"
+      },
+      {
+        "type": "ascend",
+        "seconds": 24.00000000000007,
+        "gain": "4.113972867318708e43"
+      },
+      {
+        "type": "reforge",
+        "seconds": 24.500000000000078,
+        "gain": "1.8477614555955857e163"
+      },
+      {
+        "type": "unity",
+        "seconds": 25.200000000000088,
+        "gain": "6.538986518231367e68"
+      },
+      {
+        "type": "ascend",
+        "seconds": 25.500000000000092,
+        "gain": "4.113972867318708e43"
+      },
+      {
+        "type": "reforge",
+        "seconds": 26.0000000000001,
+        "gain": "1.8477614555955857e163"
+      },
+      {
+        "type": "ascend",
+        "seconds": 27.000000000000114,
+        "gain": "7.136724382141905e103"
+      },
+      {
+        "type": "unity",
+        "seconds": 27.600000000000122,
+        "gain": "6.613649003386186e70"
+      },
+      {
+        "type": "ascend",
+        "seconds": 28.000000000000128,
+        "gain": "8.841503087116987e43"
+      },
+      {
+        "type": "reforge",
+        "seconds": 28.500000000000135,
+        "gain": "1.9055916229389365e166"
+      },
+      {
+        "type": "ascend",
+        "seconds": 29.50000000000015,
+        "gain": "5.534728547584404e106"
+      },
+      {
+        "type": "ascend",
+        "seconds": 30.500000000000163,
+        "gain": "7.141904127187267e107"
+      },
+      {
+        "type": "ascend",
+        "seconds": 61.0000000000006,
+        "gain": "1.5225451265706698e109"
+      },
+      {
+        "type": "unity",
+        "seconds": 63.20000000000063,
+        "gain": "1.2533680777672387e73"
+      },
+      {
+        "type": "ascend",
+        "seconds": 63.50000000000063,
+        "gain": "1.1636072448394095e44"
+      },
+      {
+        "type": "reforge",
+        "seconds": 64.00000000000064,
+        "gain": "2.4453532550197794e168"
+      },
+      {
+        "type": "unity",
+        "seconds": 103.79999999999838,
+        "gain": "1.2582587445431739e73"
+      },
+      {
+        "type": "ascend",
+        "seconds": 103.99999999999837,
+        "gain": "1.0514378378518217e44"
+      },
+      {
+        "type": "reforge",
+        "seconds": 104.49999999999834,
+        "gain": "2.443066504018769e168"
+      },
+      {
+        "type": "ascend",
+        "seconds": 148.99999999999582,
+        "gain": "3.053012577982597e109"
+      },
+      {
+        "type": "unity",
+        "seconds": 156.5999999999954,
+        "gain": "2.518603125364708e73"
+      },
+      {
+        "type": "ascend",
+        "seconds": 156.99999999999537,
+        "gain": "2.500754715512887e44"
+      },
+      {
+        "type": "reforge",
+        "seconds": 157.49999999999534,
+        "gain": "1.9700901098427501e169"
+      },
+      {
+        "type": "ascend",
+        "seconds": 167.99999999999474,
+        "gain": "6.123912679035923e109"
+      },
+      {
+        "type": "ascend",
+        "seconds": 406.50000000002393,
+        "gain": "2.317858700710542e111"
+      },
+      {
+        "type": "ascend",
+        "seconds": 528.0000000000515,
+        "gain": "4.631830629069993e111"
+      }
+    ],
+    "final": {
+      "rates": {
+        "mana": "1.866555665612511e206",
+        "aether": "1.442430049046278e69",
+        "insight": "3.1693808596109574e208",
+        "fire": "5.2500061869250825e185",
+        "earth": "1.1979408804002902e185",
+        "water": "1.3150398874255755e185",
+        "wind": "3.292801717688222e184",
+        "steam": "4.439039919929797e185",
+        "magma": "4.087742898854198e185",
+        "thunder": "1.4817607729597009e185",
+        "dust": "1.4817607729597009e185"
+      },
+      "wallet": {
+        "mana": "1.396183637877515e208",
+        "fire": "3.927004627817895e187",
+        "earth": "8.960597785389455e186",
+        "water": "9.836498357938773e186",
+        "wind": "2.463015684829655e186",
+        "insight": "6.968829878812724e206",
+        "stardust": "5020",
+        "steam": "3.3204018601057412e187",
+        "magma": "3.057631688341531e187",
+        "thunder": "1.1083570581732731e187",
+        "dust": "1.1083570581732731e187",
+        "crown": "1.0309405918148205e108",
+        "aether": "6.149826931913798e68",
+        "seal": "1.0203725109937034e70",
+        "ink.raw": "0",
+        "ink.fire": "0",
+        "ink.earth": "0",
+        "ink.water": "0",
+        "ink.wind": "0",
+        "ink.steam": "0",
+        "ink.magma": "0",
+        "ink.thunder": "0",
+        "ink.dust": "0"
+      },
+      "upgrades": {
+        "u.capacity": 24,
+        "u.slots": 5,
+        "u.junction": 5,
+        "u.capacity2": 10,
+        "f.cap": 12,
+        "a.cap": 10,
+        "a.eff": 12,
+        "rw.harmony": 1,
+        "rw.echo": 1,
+        "rw.k": 3,
+        "rw.cap": 3,
+        "rw.petal": 1,
+        "rw.lock": 1,
+        "rw.keep": 1,
+        "rw.fine": 1,
+        "rw.seal": 2,
+        "rw.stream": 1,
+        "rw.lines": 3,
+        "rw.lens": 1,
+        "u.law.force": 15,
+        "u.law.crown": 15,
+        "u.law.aether": 15,
+        "rw.ins.slots": 1,
+        "rw.ins.cap": 3,
+        "rw.ins.deep": 1,
+        "f.fire": 89,
+        "f.k": 10,
+        "u.crown.force": 81,
+        "u.crown.dust": 81,
+        "u.crown.yield": 80,
+        "u.ink": 238,
+        "u.aff.fire": 67,
+        "u.aff.earth": 67,
+        "u.aff.water": 67,
+        "u.aff.wind": 67,
+        "u.insight": 214,
+        "u.condense": 194,
+        "u.ink2": 167,
+        "u.ampT": 207,
+        "a.k": 10,
+        "u.steam": 69,
+        "u.magma": 69,
+        "u.thunder": 69,
+        "u.dust": 69
+      }
+    },
+    "exactPayments": true,
+    "reloadPreserved": true,
+    "layoutPreserved": true
+  },
+  "sourceHashes": {
+    "src/content/testing/cheats.ts": "47a0625b3eb4ff66b704a59a169f98857f4efb1dd039a07e6d368f4acf7a1ae0",
+    "src/content/testing/productionPresets.ts": "0014e7479f743ebacfde6116d8d3bbc542094968a44b54a10bf388de24520d55",
+    "src/content/economy/balance.ts": "44e4306445446b907ac385fb21bc34d063ce729822872f8f0e7e1e62a871bc97",
+    "src/content/economy/boundary-research.ts": "5bd62deeb276bf7b299078442e11b35b83ca219840d3edbd3670168534c44199",
+    "src/content/economy/chapter2.ts": "0c4312b36008fbecfe43394d96023a14a286e0c843b8b528bc5adca665a3b0ca",
+    "src/content/economy/progression.ts": "c383c7005d20e437c926d4efba2336a040e04e29089824429842da4b713c2a73",
+    "src/core/economy/game.ts": "67ebfb5fcdd334cf2c59446f17c990f1ab7d22daba7774febb150fc0b1aa6415",
+    "src/core/economy/reset.ts": "027d65a45244bc5f718812de1b7538aca80f36652c40943e83b8f33faef6a933",
+    "tools/audits/whos-boundary-calibration.mjs": "7b2134dfba998bd8b15e210a8f7ae22643acbe6b44e395ae907826c1c155266a"
+  },
+  "limits": "Game time excludes CPU and human operation time. Fixed preset and lawful growth policy, not a global optimum or a prediction for all players. Cheat normally grants the five studies immediately; they are withheld solely for pricing validation."
+}

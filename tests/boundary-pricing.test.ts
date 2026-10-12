@@ -7,27 +7,25 @@ import { Game } from '../src/core/economy/game'
 import { R } from '../src/core/registry'
 import { deserialize, serialize } from '../src/core/save/save'
 
-const reference = JSON.parse(readFileSync(new URL('../docs/reviews/2026-10-12/player-boundary-pricing/results.json', import.meta.url), 'utf8')) as {
-  quotes: { id: string; targetSeconds: number; beforeRates: Record<string, string> }[]
+const reference = JSON.parse(readFileSync(new URL('../docs/reviews/2026-10-12/whos-boundary-calibration/results.json', import.meta.url), 'utf8')) as {
+  retiredResearchGranted: number
+  replay: { seconds: number; rows: { id: string; targetSeconds: number; seconds: number; cost: Record<string, string> }[] }
 }
 afterEach(() => vi.restoreAllMocks())
 
-describe('expert-save boundary research pacing', () => {
-  it('funds the five fixed bills in about five minutes using each pre-purchase income', () => {
+describe('corrected preset boundary research pacing', () => {
+  it('matches the ten-minute native payment replay with lawful ongoing investment', () => {
     const g = new Game()
-    expect(reference.quotes.map(row => row.id)).toEqual(BOUNDARY_STUDIES)
-    let total = 0
-    for (const row of reference.quotes) {
+    expect(reference.retiredResearchGranted).toBe(0)
+    expect(reference.replay.rows.map(row => row.id)).toEqual(BOUNDARY_STUDIES)
+    for (const row of reference.replay.rows) {
       const cost = g.researchCost(row.id)
       expect(Object.keys(cost).sort()).toEqual(['aether', 'insight'])
-      const times = Object.entries(cost).map(([currency, amount]) => amount.div(row.beforeRates[currency]).toNumber())
-      // Both currencies follow the pacing budget; a scarce secondary currency
-      // must not silently make a nominally short study unaffordable for hours.
-      for (const seconds of times) expect(Math.abs(seconds / row.targetSeconds - 1)).toBeLessThan(.005)
-      total += Math.max(...times)
+      for (const [currency, amount] of Object.entries(cost)) expect(amount.eq(row.cost[currency])).toBe(true)
+      expect(Math.abs(row.seconds - row.targetSeconds)).toBeLessThan(2)
     }
-    expect(total).toBeGreaterThan(298)
-    expect(total).toBeLessThan(302)
+    expect(reference.replay.seconds).toBeGreaterThan(595)
+    expect(reference.replay.seconds).toBeLessThan(605)
   })
 
   it('keeps the bill independent of current savings and production', () => {
