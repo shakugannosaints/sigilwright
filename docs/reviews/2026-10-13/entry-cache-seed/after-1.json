@@ -1,0 +1,218 @@
+{
+  "browser": "Edge",
+  "errors": [],
+  "titleLoadedMs": 1608.8352999999997,
+  "entry": {
+    "preparedMs": 14092,
+    "cachedProductionRows": 4,
+    "at": 15706.79999999702
+  },
+  "displayAfterEntryMs": 1855.8000000044703,
+  "workers": [
+    {
+      "at": 797.1000000014901,
+      "request": true
+    },
+    {
+      "at": 1108.3999999985099,
+      "request": false,
+      "progress": false
+    },
+    {
+      "role": "saveLoad",
+      "at": 1110,
+      "request": true,
+      "kind": "save",
+      "bytes": 5061250
+    },
+    {
+      "role": "saveLoad",
+      "at": 1310.7999999970198,
+      "request": false,
+      "progress": false
+    },
+    {
+      "at": 1416.2999999970198,
+      "request": true
+    },
+    {
+      "at": 1522,
+      "request": false,
+      "progress": false
+    },
+    {
+      "role": "saveLoad",
+      "at": 1645.3999999985099,
+      "request": true,
+      "kind": "begin",
+      "bytes": 5061250
+    },
+    {
+      "role": "saveLoad",
+      "at": 13616.79999999702,
+      "request": false,
+      "progress": true
+    },
+    {
+      "at": 13699.5,
+      "request": true
+    },
+    {
+      "role": "saveLoad",
+      "at": 13700.79999999702,
+      "request": true,
+      "kind": "advance"
+    },
+    {
+      "at": 13704.79999999702,
+      "request": false,
+      "progress": false
+    },
+    {
+      "role": "saveLoad",
+      "at": 13762,
+      "request": false,
+      "progress": false
+    },
+    {
+      "at": 13831.29999999702,
+      "request": true
+    },
+    {
+      "role": "saveLoad",
+      "at": 13832.79999999702,
+      "request": true,
+      "kind": "handoff"
+    },
+    {
+      "at": 13836.10000000149,
+      "request": false,
+      "progress": false
+    },
+    {
+      "role": "saveLoad",
+      "at": 15608.29999999702,
+      "request": false,
+      "progress": false
+    },
+    {
+      "at": 15686,
+      "request": true
+    },
+    {
+      "at": 16584,
+      "request": false,
+      "progress": false
+    },
+    {
+      "at": 16584.60000000149,
+      "request": true
+    },
+    {
+      "role": "shell",
+      "at": 16645.79999999702,
+      "request": true,
+      "bytes": 1827621
+    },
+    {
+      "at": 16692.10000000149,
+      "request": false,
+      "progress": false
+    },
+    {
+      "role": "shell",
+      "at": 17017.29999999702,
+      "request": false,
+      "timings": {
+        "load": 29.799999997019768,
+        "seed": 32.70000000298023,
+        "rates": 115.5,
+        "blueprint": 4.600000001490116,
+        "pack": 5.399999998509884
+      },
+      "progress": false
+    },
+    {
+      "role": "shell",
+      "at": 17087.69999999553,
+      "request": false,
+      "timings": {
+        "load": 29.799999997019768,
+        "seed": 32.70000000298023,
+        "rates": 115.5,
+        "blueprint": 4.600000001490116,
+        "caches": 0.9000000059604645,
+        "pack": 4.5
+      },
+      "progress": false
+    },
+    {
+      "role": "shell",
+      "at": 17539.10000000149,
+      "request": false,
+      "timings": {
+        "load": 29.799999997019768,
+        "seed": 32.70000000298023,
+        "rates": 115.5,
+        "blueprint": 4.600000001490116,
+        "caches": 0.29999999701976776,
+        "reforge": 3.8000000044703484,
+        "forecasts": 0,
+        "pin": 0,
+        "pack": 6.299999997019768
+      },
+      "progress": false
+    }
+  ],
+  "longTasks": [
+    {
+      "at": 720.8999999985099,
+      "ms": 78
+    },
+    {
+      "at": 813,
+      "ms": 95
+    },
+    {
+      "at": 921.6000000014901,
+      "ms": 167
+    },
+    {
+      "at": 1308.8999999985099,
+      "ms": 113
+    },
+    {
+      "at": 1522,
+      "ms": 78
+    },
+    {
+      "at": 13610.19999999553,
+      "ms": 92
+    },
+    {
+      "at": 13752.69999999553,
+      "ms": 82
+    },
+    {
+      "at": 15580.69999999553,
+      "ms": 494
+    },
+    {
+      "at": 16078.79999999702,
+      "ms": 504
+    },
+    {
+      "at": 16615.60000000149,
+      "ms": 62
+    },
+    {
+      "at": 17017.10000000149,
+      "ms": 68
+    },
+    {
+      "at": 17094.19999999553,
+      "ms": 444
+    }
+  ],
+  "limits": "One isolated browser startup through legacy localStorage migration, real entry API and display preparation. Save copy has refreshed lastSeen, disabled familiars and automation; not an eight-hour offline or network-throttled scenario."
+}

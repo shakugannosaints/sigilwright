@@ -5,7 +5,7 @@ import { Game } from '../src/core/economy/game'
 import { serialize, deserialize } from '../src/core/save/save'
 import { emptyDoc } from '../src/core/sigil/types'
 import { addShape } from '../src/core/sigil/ops'
-import { ShellPreviewEngine, packShell, unpackShell, shellFrame, shellPreviewKey, adoptShellCaches, knownShellCaches, shellTransfers, type ShellDisplay } from '../src/ui/shell/shellPreview'
+import { ShellPreviewEngine, packShell, unpackShell, shellFrame, shellPreviewKey, adoptShellCaches, knownShellCaches, shellTransfers, shellCacheSeed, type ShellRequest, type ShellDisplay } from '../src/ui/shell/shellPreview'
 import { SnapshotPreviewClient } from '../src/ui/snapshotPreviewClient'
 import { prepareOnlineCaches, releaseOnlineCaches } from '../src/ui/shell/shellPreviewClient'
 import { computeBlueprintPreview, unpackBlueprintPreview, blueprintPreviewKey } from '../src/ui/blueprint/blueprintPreview'
@@ -19,6 +19,67 @@ function setup() {
   g.state.run.manaTotal = new Decimal('1e20'); g.invalidate()
   return g
 }
+it('seeds a new display worker without solving live or detaching authority geometry, with identical displays', () => {
+  const g = setup(), key = shellPreviewKey(g), snapshot = serialize(g.state)
+  const cold = new ShellPreviewEngine(Game).evaluate({seq:1,key,snapshot})
+  adoptShellCaches(g,unpackShell<ShellDisplay>(cold.preview))
+  const geometry = g.peekAnalysis(g.state.designOrder[0])
+  Object.defineProperty(g,'flow',{get(){throw new Error('seed must not solve live')}})
+  const {fields,transfers} = shellCacheSeed(g)
+  const request = structuredClone({seq:2,key,snapshot,...fields},{transfer:transfers}) as ShellRequest
+  expect(g.peekAnalysis(g.state.designOrder[0])).toBe(geometry)
+  expect(serialize(g.state)).toBe(snapshot)
+  const remember = vi.spyOn(Game.prototype,'rememberProductionCache')
+  const seeded = unpackShell<ShellDisplay>(new ShellPreviewEngine(Game).evaluate(request).preview)
+  expect(remember).toHaveBeenCalled()
+  const expected = unpackShell<ShellDisplay>(cold.preview)
+  for(const field of ['rates','blueprint','reforge','ascend','unity','forecasts'] as const)
+    expect(packShell(seeded[field])).toBe(packShell(expected[field]))
+  expect(seeded.geometry).toEqual([])
+})
+it('rejects mismatched seed envelopes and changed same-revision drawing bodies', () => {
+  const g = setup(), snapshot = serialize(g.state), key = shellPreviewKey(g)
+  adoptShellCaches(g,unpackShell<ShellDisplay>(new ShellPreviewEngine(Game).evaluate({seq:1,key,snapshot}).preview))
+  const {fields} = shellCacheSeed(g)
+  const request = {seq:2,key,snapshot,...fields} as ShellRequest
+  const stale = new Game(deserialize(snapshot)), id = stale.state.designOrder[0]
+  stale.state.designs[id].doc = addShape(emptyDoc(),'circle',{cx:0,cy:0,r:.4}).doc
+  stale.invalidate()
+  request.key = shellPreviewKey(stale); request.snapshot = serialize(stale.state)
+  // Force matching envelope to exercise the independent body verification.
+  request.seed!.key = request.key; delete request.knownCaches
+  const actual = unpackShell<ShellDisplay>(new ShellPreviewEngine(Game).evaluate(request).preview)
+  const expected = unpackShell<ShellDisplay>(new ShellPreviewEngine(Game).evaluate({seq:3,key:request.key,snapshot:request.snapshot}).preview)
+  expect(packShell(actual.rates)).toBe(packShell(expected.rates))
+  const remember = vi.spyOn(Game.prototype,'rememberProductionCache')
+  request.seed!.key = 'wrong context'
+  new ShellPreviewEngine(Game).evaluate(request)
+  expect(remember).not.toHaveBeenCalled()
+})
+it('only packs seeds for new owners or restarted workers, retaining inventory-only warm requests', () => {
+  vi.useFakeTimers()
+  const workers: {postMessage:ReturnType<typeof vi.fn>;onmessage?: (e:{data:unknown})=>void}[] = []
+  class FakeWorker { postMessage=vi.fn();terminate=vi.fn();onmessage?: (e:{data:unknown})=>void;constructor(){workers.push(this)} }
+  vi.stubGlobal('Worker',FakeWorker)
+  const g=setup(), key=shellPreviewKey(g), seed=vi.fn(()=>shellCacheSeed(g))
+  const client=new SnapshotPreviewClient(g,{role:'shell',key:shellPreviewKey,unpack:unpackShell<ShellDisplay>,inventory:shellFrame,seed})
+  const off=client.subscribe(vi.fn())
+  client.request(key);vi.advanceTimersByTime(40)
+  const request=workers[0].postMessage.mock.calls[0][0]
+  workers[0].onmessage?.({data:{seq:request.seq,key,preview:packShell({rates:{},forecasts:{}})}})
+  client.request(key,1);vi.advanceTimersByTime(40)
+  const warm=workers[0].postMessage.mock.calls[1][0]
+  expect(warm.inventory).toBeDefined();expect(warm.seed).toBeUndefined();expect(seed).toHaveBeenCalledTimes(1)
+  workers[0].onmessage?.({data:{seq:warm.seq,key,preview:packShell({rates:{},forecasts:{}})}})
+  client.retry();vi.advanceTimersByTime(40)
+  expect(seed).toHaveBeenCalledTimes(2)
+  g.state=deserialize(serialize(g.state));client.request(key,2)
+  const retried=workers[1].postMessage.mock.calls[0][0]
+  workers[1].onmessage?.({data:{seq:retried.seq,key,preview:packShell({rates:{wrong:new Decimal(1)},forecasts:{}})}})
+  expect(client.current(key)).toBeUndefined()
+  vi.advanceTimersByTime(40);expect(seed).toHaveBeenCalledTimes(3)
+  off()
+})
 it('matches native settled rates, payouts and previews without mutating the live save', () => {
   const g = setup(), key = shellPreviewKey(g), before = serialize(g.state)
   const wire = new ShellPreviewEngine(Game).evaluate({ seq: 1, key, snapshot: before }).preview

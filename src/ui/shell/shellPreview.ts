@@ -73,7 +73,26 @@ export function knownShellCaches(g: Game): ShellCacheKeys {
     geometry: Object.fromEntries(g.geometryCacheEntries().map(r => [r.id, { key: r.key, recognized: r.recognized }])),
   }
 }
-export interface ShellRequest { seq: number; key: string; snapshot?: string; inventory?: string; knownCaches?: ShellCacheKeys; demand?: ShellDemand }
+function deployedGeometryIds(g: Game) {
+  const needed = new Set(g.state.blueprint.nodes.flatMap(n => n.design ? [n.design] : []))
+  for (const id of [...needed]) {
+    const doc = g.state.designs[id]?.doc
+    if (doc) for (const ref of g.referencedDesignKey(doc).split(',').filter(Boolean)) needed.add(ref.slice(0, ref.indexOf(':')))
+  }
+  return needed
+}
+/** Read only existing entries: preparing a seed must never start a live solve.
+ * packPreview owns fresh point buffers, so transfer leaves authority caches intact. */
+export function shellCacheSeed(g: Game, demand: ShellDemand = 'full') {
+  const needed = deployedGeometryIds(g)
+  const geometry = g.geometryCacheEntries().filter(row => needed.has(row.id))
+    .map(({analysis,...row}) => ({...row,preview:packPreview(0,analysis)}))
+  const display = packShell({ production:g.productionCacheEntries().filter(row => needed.has(row.id)),
+    processing:g.processingCacheEntries(), curves:g.curveScoreSnapshot() })
+  const wire: ShellPayload = {display,geometry}
+  return { fields:{ seed:{key:shellPreviewKey(g,demand),wire}, knownCaches:knownShellCaches(g) }, transfers:shellTransfers(wire) }
+}
+export interface ShellRequest { seq: number; key: string; snapshot?: string; inventory?: string; knownCaches?: ShellCacheKeys; demand?: ShellDemand; seed?: {key:string;wire:ShellPayload} }
 export class ShellPreviewEngine {
   private game?: Game
   evaluate(request: ShellRequest) {
@@ -117,6 +136,10 @@ export class ShellPreviewEngine {
     const demand = request.demand ?? 'full'
     if (shellPreviewKey(g, demand) !== request.key) throw new Error('Shell display context mismatch')
     if (this.game && g !== this.game) timed('reuse', () => g.reuseAnalysisCaches(this.game!))
+    // The envelope checks display context; each remember API separately checks
+    // actual drawing/reference bodies, economic context and recipe. Misses solve normally.
+    if (request.snapshot && request.seed?.key === request.key)
+      timed('seed', () => adoptShellCaches(g, unpackShell<ShellDisplay>(request.seed!.wire)))
     this.game = g
     const preview: ShellDisplay = {
       rates: timed('rates', () => g.produce), forecasts: {},
@@ -145,11 +168,7 @@ export class ShellPreviewEngine {
       preview.processing = g.processingCacheEntries().filter(row => known?.processing?.[`${row.id}:${row.recipe}`] !== row.key)
       // UI handoffs retain deployed geometry and its reference closure. Cold
       // unrelated library graphs must not block the early-resource reply.
-      const needed = new Set(g.state.blueprint.nodes.flatMap(n => n.design ? [n.design] : []))
-      for (const id of [...needed]) {
-        const doc = g.state.designs[id]?.doc
-        if (doc) for (const ref of g.referencedDesignKey(doc).split(',').filter(Boolean)) needed.add(ref.slice(0, ref.indexOf(':')))
-      }
+      const needed = deployedGeometryIds(g)
       preview.geometry = g.geometryCacheEntries().filter(row => {
         if (request.demand !== undefined && !needed.has(row.id)) return false
         const have = known?.geometry?.[row.id]

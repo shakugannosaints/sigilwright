@@ -1,7 +1,7 @@
 import type { Game } from '../core/economy/game'
 import { ANALYSIS_IDLE_TIMEOUT, reportBackgroundPerformance } from '../core/performance'
 import { analysisSnapshot } from './sigil/analysisSnapshot'
-export interface PreviewAdapter<Wire, Display, Inventory> { role: string; key(g: Game): string; unpack(wire: Wire): Display; inventory(g: Game): Inventory; options?(g: Game): Record<string, unknown>; knownCaches?(g: Game): unknown; adopt?(g: Game, display: Display): void; settle?(display: Display, previous: Display): Display }
+export interface PreviewAdapter<Wire, Display, Inventory> { role: string; key(g: Game): string; unpack(wire: Wire): Display; inventory(g: Game): Inventory; options?(g: Game): Record<string, unknown>; seed?(g: Game): { fields: Record<string, unknown>; transfers: Transferable[] }; knownCaches?(g: Game): unknown; adopt?(g: Game, display: Display): void; settle?(display: Display, previous: Display): Display }
 interface PreviewReply<Wire> { seq: number; key: string; preview?: Wire; error?: string; performanceMs?: number; partial?: boolean; cacheOnly?: boolean }
 
 interface Desired { key: string; owner: Game['state']; revision: number | string }
@@ -95,14 +95,20 @@ export class SnapshotPreviewClient<Wire, Display, Inventory> {
       worker.onerror = fail
       this.watchdog = setTimeout(fail, ANALYSIS_IDLE_TIMEOUT)
       const request: { seq: number; key: string; snapshot?: string; inventory?: Inventory; knownCaches?: unknown } = { ...this.adapter.options?.(this.game), seq, key: desired.key }
+      let transfers: Transferable[] = []
       if (this.sent?.key !== desired.key || this.sent.owner !== desired.owner) {
         request.snapshot = analysisSnapshot(this.game)
-        // A new worker/save owner receives a complete cache handoff. On edits,
-        // acknowledge only caches the live owner still actually retains.
+        if (this.sent?.owner !== desired.owner) {
+          const seed = this.adapter.seed?.(this.game)
+          if (seed) { Object.assign(request, seed.fields); transfers = seed.transfers }
+        }
+        // Seed-capable adapters acknowledge the source caches above. Otherwise
+        // a new worker/owner returns a complete handoff. Edits acknowledge only
+        // caches the live owner still actually retains.
         if (this.sent?.owner === desired.owner) request.knownCaches = this.adapter.knownCaches?.(this.game)
       }
       else request.inventory = this.adapter.inventory(this.game)
-      worker.postMessage(request); this.sent = desired
+      worker.postMessage(request, transfers); this.sent = desired
     } catch { fail() }
   }
 }

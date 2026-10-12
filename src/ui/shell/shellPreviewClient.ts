@@ -2,7 +2,7 @@ import type { Game } from '../../core/economy/game'
 import { processingPreparations } from '../../core/ink/production'
 import { PROCESSING_CACHE_LIMIT } from '../../core/ink/processing'
 import { SnapshotPreviewClient } from '../snapshotPreviewClient'
-import { shellPreviewKey, shellFrame, unpackShell, adoptShellCaches, knownShellCaches, type ShellDisplay, type ShellDemand, type ShellPayload } from './shellPreview'
+import { shellPreviewKey, shellFrame, unpackShell, adoptShellCaches, knownShellCaches, shellCacheSeed, type ShellDisplay, type ShellDemand, type ShellPayload } from './shellPreview'
 import { curveScoresFor } from '../stars/curveScores'
 const demands = new WeakMap<Game, ShellDemand>()
 export const setShellDemand = (g: Game, demand: ShellDemand) => demands.set(g,demand)
@@ -12,7 +12,7 @@ const clients = new WeakMap<Game, SnapshotPreviewClient<ShellPayload, ShellDispl
 export function shellPreviewsFor(g: Game) {
   let client = clients.get(g)
   if (!client) { client = new SnapshotPreviewClient(g, { role: 'shell', key: activeShellKey, options: () => ({ demand: activeShellDemand(g) }),
-    unpack: unpackShell<ShellDisplay>, inventory: shellFrame, knownCaches: knownShellCaches, adopt: adoptShellCaches,
+    unpack: unpackShell<ShellDisplay>, inventory: shellFrame, seed: game => shellCacheSeed(game, activeShellDemand(game)), knownCaches: knownShellCaches, adopt: adoptShellCaches,
     settle: (display, previous) => {
       if (display.blueprint && previous.blueprint?.key === display.blueprint.key)
         display.blueprint.display.designs = previous.blueprint.display.designs
