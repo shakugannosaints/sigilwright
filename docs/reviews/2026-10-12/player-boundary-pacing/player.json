@@ -1,0 +1,699 @@
+{
+  "revision": "9b4230a1c0a08da998b3dee79c178f86d9c26990",
+  "sourceHashes": {
+    "src/content/testing/cheats.ts": "932e4f59edb89af00c268ce0745f50c1014bcd5dab59f40e0357187cd30060ff",
+    "src/content/testing/productionPresets.ts": "0014e7479f743ebacfde6116d8d3bbc542094968a44b54a10bf388de24520d55",
+    "src/content/economy/balance.ts": "6743a29ddd13177e1266c29e74b302806d24d37cdd152339318eaad5a48c28a4",
+    "src/content/economy/progression.ts": "c383c7005d20e437c926d4efba2336a040e04e29089824429842da4b713c2a73",
+    "src/content/economy/chapter2.ts": "0c4312b36008fbecfe43394d96023a14a286e0c843b8b528bc5adca665a3b0ca",
+    "src/core/economy/game.ts": "d29ca47cf13c8eea7235d1035ea267d093abcf10ea04744ba943f53774dfbb72",
+    "src/core/economy/reset.ts": "027d65a45244bc5f718812de1b7538aca80f36652c40943e83b8f33faef6a933",
+    "tools/simulator/strategy.ts": "1e7eb1749a58437546359a5e9746580969e9d1cf99fa18db839e34752b47b351"
+  },
+  "inputSha256": "61295877c08635f9489f64fbb51374e8c8fc93c2e008239425edb2e9ce23f52a",
+  "baseline": {
+    "scope": "Supplied player current ordinary progression, preserved investments, drawings, ordinary blueprint and ley. Remove N0 effects/devices and five boundary studies/history. All wallets zero. Enable all familiars; copy cheat default automation preferences and shared clock phase; no research/star/upgrade grants.",
+    "research": 108,
+    "retiredResearch": 0,
+    "removedInkDevices": 5,
+    "automation": {
+      "clockProtectAscend": true,
+      "scribeOnlyKnown": false,
+      "target": "",
+      "ascendTarget": "",
+      "unityTarget": "",
+      "ascendGain": "1",
+      "unityGain": "1",
+      "queue": [],
+      "supply": false,
+      "supplyCurrency": "",
+      "supplyMode": "goal",
+      "supplyWeights": {}
+    },
+    "rates": {
+      "mana": "1.513009756237855e230",
+      "insight": "3.292589044459253e232",
+      "aether": "1.573932185919503e75"
+    },
+    "wallet": {
+      "insight": "0",
+      "aether": "0",
+      "crown": "0",
+      "seal": "0"
+    },
+    "lawLevels": {
+      "u.law.force": 17,
+      "u.law.crown": 17,
+      "u.law.aether": 17
+    },
+    "crownLevels": {
+      "u.crown.force": 86,
+      "u.crown.dust": 86,
+      "u.crown.yield": 85
+    },
+    "ordinaryLevels": {
+      "u.ink": 259,
+      "u.condense": 213,
+      "u.insight": 234,
+      "f.fire": 111
+    }
+  },
+  "maxSeconds": 600,
+  "tickSeconds": 0.1,
+  "scenarios": [
+    {
+      "mode": "defaults",
+      "completed": true,
+      "seconds": 307.00000001786975,
+      "wallMs": 17058.1041,
+      "setup": "Five queued research goals; all granted familiars and default law investment target retained; automatic supply disabled.",
+      "initial": {
+        "rates": {
+          "mana": "1.513009756237855e230",
+          "insight": "3.292589044459253e232",
+          "aether": "1.573932185919503e75"
+        },
+        "wallet": {
+          "insight": "0",
+          "aether": "0",
+          "crown": "0",
+          "seal": "0"
+        },
+        "lawLevels": {
+          "u.law.force": 17,
+          "u.law.crown": 17,
+          "u.law.aether": 17
+        },
+        "crownLevels": {
+          "u.crown.force": 86,
+          "u.crown.dust": 86,
+          "u.crown.yield": 85
+        },
+        "ordinaryLevels": {
+          "u.ink": 259,
+          "u.condense": 213,
+          "u.insight": 234,
+          "f.fire": 111
+        }
+      },
+      "purchases": [
+        {
+          "id": "r.boundary.scale",
+          "seconds": 41.50000000241562,
+          "rates": {
+            "mana": "1.513009756237855e230",
+            "insight": "3.292589044459253e232",
+            "aether": "1.573932185919503e75"
+          },
+          "wallet": {
+            "insight": "1.3498563005899942e232",
+            "aether": "1.5312196226997874e75",
+            "crown": "1.1312189562369923e123",
+            "seal": "0"
+          },
+          "lawLevels": {
+            "u.law.force": 17,
+            "u.law.crown": 17,
+            "u.law.aether": 17
+          },
+          "crownLevels": {
+            "u.crown.force": 86,
+            "u.crown.dust": 86,
+            "u.crown.yield": 86
+          },
+          "ordinaryLevels": {
+            "u.ink": 259,
+            "u.condense": 213,
+            "u.insight": 234,
+            "f.fire": 111
+          }
+        },
+        {
+          "id": "r.boundary.precision",
+          "seconds": 97.00000000564614,
+          "rates": {
+            "mana": "4.40538710403294e230",
+            "insight": "9.339317996611873e232",
+            "aether": "4.857089952782939e76"
+          },
+          "wallet": {
+            "insight": "1.2757467451535238e232",
+            "aether": "1.0184455941232242e76",
+            "crown": "1.1312189562369923e123",
+            "seal": "0"
+          },
+          "lawLevels": {
+            "u.law.force": 17,
+            "u.law.crown": 17,
+            "u.law.aether": 17
+          },
+          "crownLevels": {
+            "u.crown.force": 86,
+            "u.crown.dust": 86,
+            "u.crown.yield": 86
+          },
+          "ordinaryLevels": {
+            "u.ink": 259,
+            "u.condense": 213,
+            "u.insight": 234,
+            "f.fire": 111
+          }
+        },
+        {
+          "id": "r.boundary.feedback",
+          "seconds": 157.0000000091386,
+          "rates": {
+            "mana": "9.731377523393e240",
+            "insight": "2.2424755186562133e243",
+            "aether": "1.3929997941340746e87"
+          },
+          "wallet": {
+            "insight": "1.6348265419870285e232",
+            "aether": "1.4438427611199713e76",
+            "crown": "1.1312189562369923e123",
+            "seal": "0"
+          },
+          "lawLevels": {
+            "u.law.force": 17,
+            "u.law.crown": 17,
+            "u.law.aether": 17
+          },
+          "crownLevels": {
+            "u.crown.force": 86,
+            "u.crown.dust": 86,
+            "u.crown.yield": 86
+          },
+          "ordinaryLevels": {
+            "u.ink": 259,
+            "u.condense": 213,
+            "u.insight": 234,
+            "f.fire": 111
+          }
+        },
+        {
+          "id": "r.boundary.recursion",
+          "seconds": 227.00000001321314,
+          "rates": {
+            "mana": "4.984254262926679e241",
+            "insight": "9.987475753146148e243",
+            "aether": "1.3929997941340746e87"
+          },
+          "wallet": {
+            "insight": "4.329190351258059e245",
+            "aether": "9.98558939715788e84",
+            "crown": "1.1312189562369923e123",
+            "seal": "0"
+          },
+          "lawLevels": {
+            "u.law.force": 17,
+            "u.law.crown": 17,
+            "u.law.aether": 17
+          },
+          "crownLevels": {
+            "u.crown.force": 86,
+            "u.crown.dust": 86,
+            "u.crown.yield": 86
+          },
+          "ordinaryLevels": {
+            "u.ink": 261,
+            "u.condense": 216,
+            "u.insight": 237,
+            "f.fire": 111
+          }
+        },
+        {
+          "id": "r.boundary.anchor",
+          "seconds": 307.00000001786975,
+          "rates": {
+            "mana": "5.482679690446151e241",
+            "insight": "1.0986223329154672e244",
+            "aether": "1.3929997941340746e87"
+          },
+          "wallet": {
+            "insight": "1.1243275470235392e246",
+            "aether": "4.499691201336346e86",
+            "crown": "1.1312189562369923e123",
+            "seal": "0"
+          },
+          "lawLevels": {
+            "u.law.force": 17,
+            "u.law.crown": 17,
+            "u.law.aether": 17
+          },
+          "crownLevels": {
+            "u.crown.force": 86,
+            "u.crown.dust": 86,
+            "u.crown.yield": 86
+          },
+          "ordinaryLevels": {
+            "u.ink": 261,
+            "u.condense": 216,
+            "u.insight": 237,
+            "f.fire": 111
+          }
+        }
+      ],
+      "resets": [
+        {
+          "type": "ascend",
+          "seconds": 0.5000000000291038,
+          "gain": "2.6349122200846904e123",
+          "lawLevels": {
+            "u.law.force": 17,
+            "u.law.crown": 17,
+            "u.law.aether": 17
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 46.00000000267755,
+          "gain": "1.1186189180750472e250",
+          "lawLevels": {
+            "u.law.force": 17,
+            "u.law.crown": 17,
+            "u.law.aether": 17
+          }
+        },
+        {
+          "type": "reforge",
+          "seconds": 157.0000000091386,
+          "gain": "2.5024209362294862e250",
+          "lawLevels": {
+            "u.law.force": 17,
+            "u.law.crown": 17,
+            "u.law.aether": 17
+          }
+        },
+        {
+          "type": "ascend",
+          "seconds": 307.00000001786975,
+          "gain": "1.0788235119414766e125",
+          "lawLevels": {
+            "u.law.force": 17,
+            "u.law.crown": 17,
+            "u.law.aether": 17
+          }
+        }
+      ],
+      "decisions": [],
+      "samples": [
+        {
+          "seconds": 30.00000000174623,
+          "completed": 0,
+          "resets": {
+            "reforge": 0,
+            "ascend": 1,
+            "unity": 0
+          },
+          "rates": {
+            "mana": "1.513009756237855e230",
+            "insight": "3.292589044459253e232",
+            "aether": "1.573932185919503e75"
+          },
+          "wallet": {
+            "insight": "9.548508228931317e233",
+            "aether": "4.643099948462576e76",
+            "crown": "1.1312189562369923e123",
+            "seal": "0"
+          },
+          "lawLevels": {
+            "u.law.force": 17,
+            "u.law.crown": 17,
+            "u.law.aether": 17
+          },
+          "crownLevels": {
+            "u.crown.force": 86,
+            "u.crown.dust": 86,
+            "u.crown.yield": 86
+          },
+          "ordinaryLevels": {
+            "u.ink": 259,
+            "u.condense": 213,
+            "u.insight": 234,
+            "f.fire": 111
+          }
+        },
+        {
+          "seconds": 60.00000000349246,
+          "completed": 1,
+          "resets": {
+            "reforge": 1,
+            "ascend": 1,
+            "unity": 0
+          },
+          "rates": {
+            "mana": "1.513009756237855e230",
+            "insight": "3.292589044459253e232",
+            "aether": "1.573932185919503e75"
+          },
+          "wallet": {
+            "insight": "4.4449952100199965e233",
+            "aether": "3.0648965062215323e76",
+            "crown": "1.1312189562369923e123",
+            "seal": "0"
+          },
+          "lawLevels": {
+            "u.law.force": 17,
+            "u.law.crown": 17,
+            "u.law.aether": 17
+          },
+          "crownLevels": {
+            "u.crown.force": 86,
+            "u.crown.dust": 86,
+            "u.crown.yield": 86
+          },
+          "ordinaryLevels": {
+            "u.ink": 259,
+            "u.condense": 213,
+            "u.insight": 234,
+            "f.fire": 111
+          }
+        },
+        {
+          "seconds": 90.00000000523869,
+          "completed": 1,
+          "resets": {
+            "reforge": 1,
+            "ascend": 1,
+            "unity": 0
+          },
+          "rates": {
+            "mana": "1.513009756237855e230",
+            "insight": "3.292589044459253e232",
+            "aether": "1.573932185919503e75"
+          },
+          "wallet": {
+            "insight": "1.4322762343395103e234",
+            "aether": "7.786693063979011e76",
+            "crown": "1.1312189562369923e123",
+            "seal": "0"
+          },
+          "lawLevels": {
+            "u.law.force": 17,
+            "u.law.crown": 17,
+            "u.law.aether": 17
+          },
+          "crownLevels": {
+            "u.crown.force": 86,
+            "u.crown.dust": 86,
+            "u.crown.yield": 86
+          },
+          "ordinaryLevels": {
+            "u.ink": 259,
+            "u.condense": 213,
+            "u.insight": 234,
+            "f.fire": 111
+          }
+        },
+        {
+          "seconds": 120.00000000698492,
+          "completed": 2,
+          "resets": {
+            "reforge": 1,
+            "ascend": 1,
+            "unity": 0
+          },
+          "rates": {
+            "mana": "4.40538710403294e230",
+            "insight": "9.339317996611873e232",
+            "aether": "4.857089952782939e76"
+          },
+          "wallet": {
+            "insight": "2.16080060667239e234",
+            "aether": "1.1273151450814518e78",
+            "crown": "1.1312189562369923e123",
+            "seal": "0"
+          },
+          "lawLevels": {
+            "u.law.force": 17,
+            "u.law.crown": 17,
+            "u.law.aether": 17
+          },
+          "crownLevels": {
+            "u.crown.force": 86,
+            "u.crown.dust": 86,
+            "u.crown.yield": 86
+          },
+          "ordinaryLevels": {
+            "u.ink": 259,
+            "u.condense": 213,
+            "u.insight": 234,
+            "f.fire": 111
+          }
+        },
+        {
+          "seconds": 150.00000000873115,
+          "completed": 2,
+          "resets": {
+            "reforge": 1,
+            "ascend": 1,
+            "unity": 0
+          },
+          "rates": {
+            "mana": "4.40538710403294e230",
+            "insight": "9.339317996611873e232",
+            "aether": "4.857089952782939e76"
+          },
+          "wallet": {
+            "insight": "4.962596005656628e234",
+            "aether": "2.5844421309163987e78",
+            "crown": "1.1312189562369923e123",
+            "seal": "0"
+          },
+          "lawLevels": {
+            "u.law.force": 17,
+            "u.law.crown": 17,
+            "u.law.aether": 17
+          },
+          "crownLevels": {
+            "u.crown.force": 86,
+            "u.crown.dust": 86,
+            "u.crown.yield": 86
+          },
+          "ordinaryLevels": {
+            "u.ink": 259,
+            "u.condense": 213,
+            "u.insight": 234,
+            "f.fire": 111
+          }
+        },
+        {
+          "seconds": 180.00000001047738,
+          "completed": 3,
+          "resets": {
+            "reforge": 2,
+            "ascend": 1,
+            "unity": 0
+          },
+          "rates": {
+            "mana": "3.834335012763648e241",
+            "insight": "6.859657703793614e243",
+            "aether": "1.3929997941340746e87"
+          },
+          "wallet": {
+            "insight": "1.4878252994156926e245",
+            "aether": "3.2038995265094212e88",
+            "crown": "1.1312189562369923e123",
+            "seal": "0"
+          },
+          "lawLevels": {
+            "u.law.force": 17,
+            "u.law.crown": 17,
+            "u.law.aether": 17
+          },
+          "crownLevels": {
+            "u.crown.force": 86,
+            "u.crown.dust": 86,
+            "u.crown.yield": 86
+          },
+          "ordinaryLevels": {
+            "u.ink": 261,
+            "u.condense": 216,
+            "u.insight": 236,
+            "f.fire": 111
+          }
+        },
+        {
+          "seconds": 210.0000000122236,
+          "completed": 3,
+          "resets": {
+            "reforge": 2,
+            "ascend": 1,
+            "unity": 0
+          },
+          "rates": {
+            "mana": "4.984254262926679e241",
+            "insight": "9.987475753146148e243",
+            "aether": "1.3929997941340746e87"
+          },
+          "wallet": {
+            "insight": "4.201319473223792e245",
+            "aether": "7.382898908911549e88",
+            "crown": "1.1312189562369923e123",
+            "seal": "0"
+          },
+          "lawLevels": {
+            "u.law.force": 17,
+            "u.law.crown": 17,
+            "u.law.aether": 17
+          },
+          "crownLevels": {
+            "u.crown.force": 86,
+            "u.crown.dust": 86,
+            "u.crown.yield": 86
+          },
+          "ordinaryLevels": {
+            "u.ink": 261,
+            "u.condense": 216,
+            "u.insight": 237,
+            "f.fire": 111
+          }
+        },
+        {
+          "seconds": 240.00000001396984,
+          "completed": 4,
+          "resets": {
+            "reforge": 2,
+            "ascend": 1,
+            "unity": 0
+          },
+          "rates": {
+            "mana": "5.482679689219754e241",
+            "insight": "1.09862233284623e244",
+            "aether": "1.3929997941340746e87"
+          },
+          "wallet": {
+            "insight": "5.672505840056932e245",
+            "aether": "1.8118982913139647e88",
+            "crown": "1.1312189562369923e123",
+            "seal": "0"
+          },
+          "lawLevels": {
+            "u.law.force": 17,
+            "u.law.crown": 17,
+            "u.law.aether": 17
+          },
+          "crownLevels": {
+            "u.crown.force": 86,
+            "u.crown.dust": 86,
+            "u.crown.yield": 86
+          },
+          "ordinaryLevels": {
+            "u.ink": 261,
+            "u.condense": 216,
+            "u.insight": 237,
+            "f.fire": 111
+          }
+        },
+        {
+          "seconds": 270.00000001571607,
+          "completed": 4,
+          "resets": {
+            "reforge": 2,
+            "ascend": 1,
+            "unity": 0
+          },
+          "rates": {
+            "mana": "5.482679689219754e241",
+            "insight": "1.09862233284623e244",
+            "aether": "1.3929997941340746e87"
+          },
+          "wallet": {
+            "insight": "8.968372838595393e245",
+            "aether": "5.990897673716691e88",
+            "crown": "1.1312189562369923e123",
+            "seal": "0"
+          },
+          "lawLevels": {
+            "u.law.force": 17,
+            "u.law.crown": 17,
+            "u.law.aether": 17
+          },
+          "crownLevels": {
+            "u.crown.force": 86,
+            "u.crown.dust": 86,
+            "u.crown.yield": 86
+          },
+          "ordinaryLevels": {
+            "u.ink": 261,
+            "u.condense": 216,
+            "u.insight": 237,
+            "f.fire": 111
+          }
+        },
+        {
+          "seconds": 300.0000000174623,
+          "completed": 4,
+          "resets": {
+            "reforge": 2,
+            "ascend": 1,
+            "unity": 0
+          },
+          "rates": {
+            "mana": "5.482679690446151e241",
+            "insight": "1.0986223329154672e244",
+            "aether": "1.3929997941340746e87"
+          },
+          "wallet": {
+            "insight": "1.226423983719506e246",
+            "aether": "1.016989705612011e89",
+            "crown": "1.1312189562369923e123",
+            "seal": "0"
+          },
+          "lawLevels": {
+            "u.law.force": 17,
+            "u.law.crown": 17,
+            "u.law.aether": 17
+          },
+          "crownLevels": {
+            "u.crown.force": 86,
+            "u.crown.dust": 86,
+            "u.crown.yield": 86
+          },
+          "ordinaryLevels": {
+            "u.ink": 261,
+            "u.condense": 216,
+            "u.insight": 237,
+            "f.fire": 111
+          }
+        }
+      ],
+      "final": {
+        "rates": {
+          "mana": "8.361521691167331e190",
+          "insight": "4.993362885283387e191",
+          "aether": "1.3929997941340746e87"
+        },
+        "wallet": {
+          "insight": "0",
+          "aether": "0",
+          "crown": "1.0901357015038478e125",
+          "seal": "0"
+        },
+        "lawLevels": {
+          "u.law.force": 17,
+          "u.law.crown": 17,
+          "u.law.aether": 17
+        },
+        "crownLevels": {
+          "u.crown.force": 86,
+          "u.crown.dust": 86,
+          "u.crown.yield": 86
+        },
+        "ordinaryLevels": {
+          "u.ink": 12,
+          "u.condense": 1,
+          "u.insight": 2,
+          "f.fire": 111
+        }
+      },
+      "checks": {
+        "originalDrawingsPreserved": true,
+        "exactNativeDeductions": true,
+        "reloadPreservesPurchases": true,
+        "enteredN0": false
+      }
+    }
+  ],
+  "limitations": "Same zero-wallet and online automation policy as the cheat audit, but retain each starting progression and layout; not equal research/investment grants. Existing lifetime/reset history retained, not a historical pre-N0 restore. No offline accrual, extra funds or forced resets. Game time excludes native computation/loading and human operation time."
+}
