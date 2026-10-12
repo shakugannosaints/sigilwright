@@ -1,5 +1,5 @@
 import Decimal from 'break_eternity.js'
-import { Game, type CurveScoreResult, type GeometryCacheEntry, type ProductionCacheEntry } from '../core/economy/game'
+import { Game, type CurveProofCacheEntry, type CurveScoreResult, type GeometryCacheEntry, type ProductionCacheEntry } from '../core/economy/game'
 import { deserialize, serialize } from '../core/save/save'
 import { packPreview, type PreviewResult } from './studio/preview'
 import { regionCacheStats } from '../core/geometry/regions'
@@ -31,6 +31,9 @@ export class SaveSimulationEngine {
   private game?: Game
   private cursor?:Generator<number,void>
   private events: SimulationReply['events'] = []
+  private curveSeeds:CurveProofCacheEntry[]=[]
+  seedCurveProofs(rows:CurveProofCacheEntry[]) {this.curveSeeds=rows}
+  curveProofCacheEntries() {return this.game?.curveProofCacheEntries()??[]}
   compute(request: SimulationRequest): SimulationReply {
     const start = performance.now(), before = regionCacheStats(), timings: Record<string,number> = {}
     let stage = start
@@ -50,6 +53,12 @@ export class SaveSimulationEngine {
     const g = this.game
     if (!g) throw new Error('Missing simulation context')
     this.events = []
+    if(this.curveSeeds.length) {
+      const seedAt=performance.now()
+      timings.curveSeedRows=this.curveSeeds.reduce((n,row)=>n+Number(g.rememberCurveProof(row)),0)
+      timings.curveSeedMs=performance.now()-seedAt
+      this.curveSeeds=[]
+    }
     mark('load')
     let report: SimulationReply['report']
     const arrivalPending = !!g.state.flags['ink.entryPending']

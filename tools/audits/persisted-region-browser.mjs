@@ -31,10 +31,10 @@ try {
   await page.evaluate(async({raw,mode})=>{
    await new Promise((resolve,reject)=>{const q=indexedDB.deleteDatabase('sigilwright.saves.v1');q.onsuccess=resolve;q.onerror=()=>reject(q.error);q.onblocked=()=>reject(new Error('Test save DB blocked'))})
    localStorage.clear();localStorage.setItem('sigilwright.save.v1',raw)
-   if(mode==='wrong-version'||mode==='corrupt')await new Promise((resolve,reject)=>{
+   if(['wrong-version','corrupt','curve-wrong-version','curve-corrupt'].includes(mode))await new Promise((resolve,reject)=>{
     const q=indexedDB.open('sigilwright.geometry-cache.v1',1)
-    q.onsuccess=()=>{const db=q.result,tx=db.transaction('facts','readwrite'),r=tx.objectStore('facts').get('physical')
-     r.onsuccess=()=>{if(!r.result){reject(new Error('Missing persisted cache'));return}const row=r.result;if(mode==='wrong-version')row.version='old solver';else row.text=row.text.slice(0,-8)+'damaged';tx.objectStore('facts').put(row,'physical')}
+    q.onsuccess=()=>{const db=q.result,tx=db.transaction('facts','readwrite'),key=mode.startsWith('curve-')?'curves':'physical',r=tx.objectStore('facts').get(key)
+     r.onsuccess=()=>{if(!r.result){reject(new Error('Missing persisted cache'));return}const row=r.result;if(mode.endsWith('wrong-version'))row.version='old solver';else row.text=row.text.slice(0,-8)+'damaged';tx.objectStore('facts').put(row,key)}
      tx.oncomplete=()=>{db.close();resolve()};tx.onabort=()=>{db.close();reject(tx.error)}};q.onerror=()=>reject(q.error)
    })
   },{raw,mode})

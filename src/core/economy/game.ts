@@ -67,6 +67,10 @@ export interface GameEvents extends Record<string, unknown> {
 export type Cost = Record<string, Decimal>
 export interface CurveScoreRequest { id: string; key: string }
 export interface CurveScoreResult extends CurveScoreRequest { q: number; quality?: NonNullable<SigilAnalysis['curveQuality']> }
+export interface CurveProofCacheEntry extends CurveScoreResult {
+  context: string; doc: SigilDoc; references: ProductionCacheEntry['references']
+  quality: NonNullable<SigilAnalysis['curveQuality']>
+}
 export interface PreparedDesignImport {
   context: string; economy: string; research: string; version: string; nextId: number
   analyses: { source: number; analysis: SigilAnalysis }[]
@@ -1725,6 +1729,20 @@ export class Game {
   private curveP = 0
   private curveScores = new Map<string, { key: string; q: number }>()
   private curveBenchmarks = new Map<string, ReturnType<Game['curveQuality']>>()
+  private curveProofContexts = new WeakMap<ReturnType<Game['curveQuality']>, {context:string;bodies:string}>()
+  private curveProofBodies = new WeakMap<SigilDoc,number>()
+  private nextCurveProofBody=0
+  /** Immutable body identities protect export freshness without retaining old
+   * documents or state owners. Persisted adoption still checks actual contents. */
+  private curveProofBodyKey(doc:SigilDoc):string {
+    const identity=(body:SigilDoc|undefined)=>{
+      if(!body)return 0
+      let id=this.curveProofBodies.get(body)
+      if(id===undefined){id=++this.nextCurveProofBody;this.curveProofBodies.set(body,id)}
+      return id
+    }
+    return JSON.stringify([identity(doc),Object.entries(this.cacheReferences(doc)).map(([id,body])=>[id,identity(body)])])
+  }
   private curveBenchmarkWeight = 0
   curveScoreKey(id: string): string {
     const d = this.state.designs[id]
@@ -1751,6 +1769,28 @@ export class Game {
       const row = this.curveScores.get(id)
       return row && this.state.designs[id] && row.key === this.curveScoreKey(id) ? [{ id, ...row }] : []
     })
+  }
+  /** Persist only completed fixed benchmarks with their actual source bodies.
+   * Revision-only scalar keys are not sufficient across save owners. */
+  curveProofCacheEntries(): CurveProofCacheEntry[] {
+    const context=this.economicContextKey()
+    return this.curveScoreSnapshot().flatMap(row=>{
+      const doc=this.state.designs[row.id].doc
+      if(!doc.shapes.some(s=>['arc','curve'].includes(R.primitives.get(s.prim)?.family??'')))return []
+      const quality=this.curveBenchmarks.get(this.curveQualityKey(doc))
+      const source=quality&&this.curveProofContexts.get(quality)
+      return quality && [row.q,quality.contribution,quality.share,quality.total].every(n=>Number.isFinite(n)&&n>=0)
+        && row.q===(quality.eligible?quality.contribution:0)
+        && source?.context===context && source.bodies===this.curveProofBodyKey(doc)
+        && this.designReady(row.id) && this.documentAvailable(doc)
+        ? [{...row,context,doc,references:this.cacheReferences(doc),quality:{...quality}}] : []
+    })
+  }
+  rememberCurveProof(row:CurveProofCacheEntry):boolean {
+    if(!row.quality || row.context!==this.economicContextKey() || !this.designReady(row.id)
+      || !this.state.designs[row.id] || !this.documentAvailable(this.state.designs[row.id].doc)
+      || !this.cacheBodyMatches(row))return false
+    return this.rememberCurveScore(row)
   }
   private referenceKeysVersion = ''
   private referenceKeysOwner?: GameState
@@ -1820,7 +1860,9 @@ export class Game {
     const key = this.curveQualityKey(doc)
     if (key.length * 2 > 4_000_000) return
     if (!this.curveBenchmarks.has(key)) this.curveBenchmarkWeight += key.length * 2
-    this.curveBenchmarks.delete(key); this.curveBenchmarks.set(key, { ...quality })
+    const proof={...quality}
+    this.curveProofContexts.set(proof,{context:this.economicContextKey(),bodies:this.curveProofBodyKey(doc)})
+    this.curveBenchmarks.delete(key); this.curveBenchmarks.set(key, proof)
     while (this.curveBenchmarks.size > 256 || this.curveBenchmarkWeight > 4_000_000) {
       const first = this.curveBenchmarks.keys().next().value!
       this.curveBenchmarkWeight -= first.length * 2; this.curveBenchmarks.delete(first)

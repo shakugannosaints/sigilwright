@@ -1,0 +1,715 @@
+{
+  "baselineCommit": "56613e4",
+  "crossBuildAndFallbackAuthorityEqual": true,
+  "builds": {
+    "before": "F:/temp/codex/region-consumers-final-build",
+    "prototype": "F:/temp/codex/curve-proofs-final-build",
+    "after": "F:/temp/codex/curve-proofs-verified-build"
+  },
+  "runs": {
+    "before": [
+      {
+        "mode": "cold",
+        "entryMs": 13916.70000000298,
+        "displayAfterEntryMs": 2063.3000000044703,
+        "maxLongTaskMs": 555,
+        "errors": [],
+        "curveScoreRows": 52,
+        "authorityHashes": {
+          "rates": "f72526b19f886ada7a362f68136df9e9607538b5dd3f5b9e986646e5741d3b1b",
+          "wallet": "c7558f5b724ada4f2f4f11b714d12ea47ae8f6c3e996e115592fe4d861148a63",
+          "curves": "e4a5e054532de4074c8831302dd96eaf20fdf43624ac66a23d1e771dc329cc91",
+          "reforge": "d625dc94ded277c09b496327db910588b594475bda4268be024261e05b41abd4"
+        },
+        "simulation": [
+          {
+            "load": 46.30000000447035,
+            "simulation": 0,
+            "rates": 11413.29999999702,
+            "productionPack": 0.3999999985098839,
+            "handoffPreparation": 0,
+            "geometryPack": 0,
+            "serialize": 35.100000001490116,
+            "total": 11495.20000000298,
+            "regionHits": 22,
+            "regionMisses": 26,
+            "regionSolveMs": 6863.4000000059605,
+            "regionRestoreMs": 1.7000000029802322,
+            "regionRestoredRows": 0
+          },
+          {
+            "load": 0,
+            "simulation": 0.09999999403953552,
+            "rates": 0.4000000059604645,
+            "productionPack": 0.19999999552965164,
+            "recognition": 114.80000000447035,
+            "curveScores": 1645.5999999940395,
+            "handoffPreparation": 1760.3999999985099,
+            "geometryPack": 2.5,
+            "serialize": 37.30000000447035,
+            "total": 1800.8999999985099,
+            "regionHits": 0,
+            "regionMisses": 0,
+            "regionSolveMs": 0,
+            "regionRestoreMs": 0,
+            "regionRestoredRows": 0,
+            "regionPersistMs": 274.1000000014901,
+            "regionPersistedRows": 4
+          }
+        ]
+      },
+      {
+        "mode": "warm",
+        "entryMs": 10391.60000000149,
+        "displayAfterEntryMs": 1914.3000000044703,
+        "maxLongTaskMs": 493,
+        "errors": [],
+        "curveScoreRows": 52,
+        "authorityHashes": {
+          "rates": "f72526b19f886ada7a362f68136df9e9607538b5dd3f5b9e986646e5741d3b1b",
+          "wallet": "c7558f5b724ada4f2f4f11b714d12ea47ae8f6c3e996e115592fe4d861148a63",
+          "curves": "e4a5e054532de4074c8831302dd96eaf20fdf43624ac66a23d1e771dc329cc91",
+          "reforge": "d625dc94ded277c09b496327db910588b594475bda4268be024261e05b41abd4"
+        },
+        "simulation": [
+          {
+            "load": 52.70000000298023,
+            "simulation": 0,
+            "rates": 6916.79999999702,
+            "productionPack": 0.5,
+            "handoffPreparation": 0,
+            "geometryPack": 0,
+            "serialize": 39.70000000298023,
+            "total": 7009.70000000298,
+            "regionHits": 24,
+            "regionMisses": 24,
+            "regionSolveMs": 2553.1000000312924,
+            "regionRestoreMs": 854.2999999970198,
+            "regionRestoredRows": 4
+          },
+          {
+            "load": 0,
+            "simulation": 0,
+            "rates": 0.4000000059604645,
+            "productionPack": 0.19999999552965164,
+            "recognition": 137.5,
+            "curveScores": 1679,
+            "handoffPreparation": 1816.5,
+            "geometryPack": 2.399999998509884,
+            "serialize": 30.600000001490116,
+            "total": 1850.2000000029802,
+            "regionHits": 0,
+            "regionMisses": 0,
+            "regionSolveMs": 0,
+            "regionRestoreMs": 0,
+            "regionRestoredRows": 0,
+            "regionPersistMs": 318.8999999985099,
+            "regionPersistedRows": 4
+          }
+        ]
+      },
+      {
+        "mode": "warm",
+        "entryMs": 10451.40000000596,
+        "displayAfterEntryMs": 1894,
+        "maxLongTaskMs": 499,
+        "errors": [],
+        "curveScoreRows": 52,
+        "authorityHashes": {
+          "rates": "f72526b19f886ada7a362f68136df9e9607538b5dd3f5b9e986646e5741d3b1b",
+          "wallet": "c7558f5b724ada4f2f4f11b714d12ea47ae8f6c3e996e115592fe4d861148a63",
+          "curves": "e4a5e054532de4074c8831302dd96eaf20fdf43624ac66a23d1e771dc329cc91",
+          "reforge": "d625dc94ded277c09b496327db910588b594475bda4268be024261e05b41abd4"
+        },
+        "simulation": [
+          {
+            "load": 68.5,
+            "simulation": 0,
+            "rates": 6945.79999999702,
+            "productionPack": 0.3999999985098839,
+            "handoffPreparation": 0,
+            "geometryPack": 0,
+            "serialize": 29.80000000447035,
+            "total": 7044.5,
+            "regionHits": 25,
+            "regionMisses": 23,
+            "regionSolveMs": 2486.7999999970198,
+            "regionRestoreMs": 849.1000000014901,
+            "regionRestoredRows": 4
+          },
+          {
+            "load": 0,
+            "simulation": 0.10000000149011612,
+            "rates": 0.5,
+            "productionPack": 0.10000000149011612,
+            "recognition": 112.19999999552965,
+            "curveScores": 1700.5,
+            "handoffPreparation": 1812.6999999955297,
+            "geometryPack": 1.9000000059604645,
+            "serialize": 33.69999999552965,
+            "total": 1849,
+            "regionHits": 0,
+            "regionMisses": 0,
+            "regionSolveMs": 0,
+            "regionRestoreMs": 0,
+            "regionRestoredRows": 0,
+            "regionPersistMs": 310.20000000298023,
+            "regionPersistedRows": 4
+          }
+        ]
+      }
+    ],
+    "prototype": [
+      {
+        "mode": "cold",
+        "entryMs": 13995.40000000596,
+        "displayAfterEntryMs": 1912.6000000014901,
+        "maxLongTaskMs": 499,
+        "errors": [],
+        "curveScoreRows": 52,
+        "authorityHashes": {
+          "rates": "f72526b19f886ada7a362f68136df9e9607538b5dd3f5b9e986646e5741d3b1b",
+          "wallet": "c7558f5b724ada4f2f4f11b714d12ea47ae8f6c3e996e115592fe4d861148a63",
+          "curves": "e4a5e054532de4074c8831302dd96eaf20fdf43624ac66a23d1e771dc329cc91",
+          "reforge": "d625dc94ded277c09b496327db910588b594475bda4268be024261e05b41abd4"
+        },
+        "simulation": [
+          {
+            "load": 43.79999999701977,
+            "simulation": 0,
+            "rates": 11413.80000000447,
+            "productionPack": 0.29999999701976776,
+            "handoffPreparation": 0,
+            "geometryPack": 0,
+            "serialize": 43.30000000447035,
+            "total": 11501.29999999702,
+            "regionHits": 21,
+            "regionMisses": 27,
+            "regionSolveMs": 7085.69999999553,
+            "regionRestoreMs": 1.7999999970197678,
+            "regionRestoredRows": 0,
+            "curveRestoreMs": 1.5999999940395355
+          },
+          {
+            "load": 0,
+            "simulation": 0,
+            "rates": 0.5,
+            "productionPack": 0.20000000298023224,
+            "recognition": 111.20000000298023,
+            "curveScores": 1632.8999999985099,
+            "handoffPreparation": 1744.1000000014901,
+            "geometryPack": 2.100000001490116,
+            "serialize": 43.899999998509884,
+            "total": 1790.8000000044703,
+            "regionHits": 0,
+            "regionMisses": 0,
+            "regionSolveMs": 0,
+            "regionRestoreMs": 0,
+            "regionRestoredRows": 0,
+            "curveRestoreMs": 0,
+            "regionPersistMs": 350.70000000298023,
+            "regionPersistedRows": 4,
+            "curvePersistMs": 71.70000000298023,
+            "curvePersistedRows": 22
+          }
+        ]
+      },
+      {
+        "mode": "warm",
+        "entryMs": 8612.20000000298,
+        "displayAfterEntryMs": 1956.2000000029802,
+        "maxLongTaskMs": 532,
+        "errors": [],
+        "curveScoreRows": 52,
+        "authorityHashes": {
+          "rates": "f72526b19f886ada7a362f68136df9e9607538b5dd3f5b9e986646e5741d3b1b",
+          "wallet": "c7558f5b724ada4f2f4f11b714d12ea47ae8f6c3e996e115592fe4d861148a63",
+          "curves": "e4a5e054532de4074c8831302dd96eaf20fdf43624ac66a23d1e771dc329cc91",
+          "reforge": "d625dc94ded277c09b496327db910588b594475bda4268be024261e05b41abd4"
+        },
+        "simulation": [
+          {
+            "curveSeedRows": 22,
+            "curveSeedMs": 11.399999998509884,
+            "load": 63.600000001490116,
+            "simulation": 0,
+            "rates": 6743,
+            "productionPack": 0.30000000447034836,
+            "handoffPreparation": 0,
+            "geometryPack": 0,
+            "serialize": 42.099999994039536,
+            "total": 6849.10000000149,
+            "regionHits": 26,
+            "regionMisses": 22,
+            "regionSolveMs": 2400.89999999851,
+            "regionRestoreMs": 871.0999999940395,
+            "regionRestoredRows": 4,
+            "curveRestoreMs": 886
+          },
+          {
+            "load": 0,
+            "simulation": 0.10000000149011612,
+            "rates": 0.3999999985098839,
+            "productionPack": 0.10000000149011612,
+            "recognition": 121.10000000149012,
+            "curveScores": 4.5,
+            "handoffPreparation": 125.60000000149012,
+            "geometryPack": 2.6999999955296516,
+            "serialize": 37.399999998509884,
+            "total": 166.39999999850988,
+            "regionHits": 0,
+            "regionMisses": 0,
+            "regionSolveMs": 0,
+            "regionRestoreMs": 0,
+            "regionRestoredRows": 0,
+            "curveRestoreMs": 0,
+            "regionPersistMs": 311.3999999985099,
+            "regionPersistedRows": 4,
+            "curvePersistMs": 38.5,
+            "curvePersistedRows": 22
+          }
+        ]
+      },
+      {
+        "mode": "warm",
+        "entryMs": 9008.60000000149,
+        "displayAfterEntryMs": 1870.7999999970198,
+        "maxLongTaskMs": 500,
+        "errors": [],
+        "curveScoreRows": 52,
+        "authorityHashes": {
+          "rates": "f72526b19f886ada7a362f68136df9e9607538b5dd3f5b9e986646e5741d3b1b",
+          "wallet": "c7558f5b724ada4f2f4f11b714d12ea47ae8f6c3e996e115592fe4d861148a63",
+          "curves": "e4a5e054532de4074c8831302dd96eaf20fdf43624ac66a23d1e771dc329cc91",
+          "reforge": "d625dc94ded277c09b496327db910588b594475bda4268be024261e05b41abd4"
+        },
+        "simulation": [
+          {
+            "curveSeedRows": 22,
+            "curveSeedMs": 10.100000001490116,
+            "load": 55.69999999552965,
+            "simulation": 0,
+            "rates": 7230.20000000298,
+            "productionPack": 0.29999999701976776,
+            "handoffPreparation": 0,
+            "geometryPack": 0,
+            "serialize": 31.5,
+            "total": 7317.69999999553,
+            "regionHits": 23,
+            "regionMisses": 25,
+            "regionSolveMs": 2765.099999986589,
+            "regionRestoreMs": 843.2000000029802,
+            "regionRestoredRows": 4,
+            "curveRestoreMs": 854.7999999970198
+          },
+          {
+            "load": 0,
+            "simulation": 0,
+            "rates": 0.3999999985098839,
+            "productionPack": 0.10000000149011612,
+            "recognition": 119.59999999403954,
+            "curveScores": 5.800000004470348,
+            "handoffPreparation": 125.39999999850988,
+            "geometryPack": 2.2999999970197678,
+            "serialize": 38.100000001490116,
+            "total": 166.29999999701977,
+            "regionHits": 0,
+            "regionMisses": 0,
+            "regionSolveMs": 0,
+            "regionRestoreMs": 0,
+            "regionRestoredRows": 0,
+            "curveRestoreMs": 0,
+            "regionPersistMs": 320.70000000298023,
+            "regionPersistedRows": 4,
+            "curvePersistMs": 38.70000000298023,
+            "curvePersistedRows": 22
+          }
+        ]
+      },
+      {
+        "mode": "curve-wrong-version",
+        "entryMs": 10142,
+        "displayAfterEntryMs": 1961.3999999985099,
+        "maxLongTaskMs": 505,
+        "errors": [],
+        "curveScoreRows": 52,
+        "authorityHashes": {
+          "rates": "f72526b19f886ada7a362f68136df9e9607538b5dd3f5b9e986646e5741d3b1b",
+          "wallet": "c7558f5b724ada4f2f4f11b714d12ea47ae8f6c3e996e115592fe4d861148a63",
+          "curves": "e4a5e054532de4074c8831302dd96eaf20fdf43624ac66a23d1e771dc329cc91",
+          "reforge": "d625dc94ded277c09b496327db910588b594475bda4268be024261e05b41abd4"
+        },
+        "simulation": [
+          {
+            "load": 56,
+            "simulation": 0,
+            "rates": 6718,
+            "productionPack": 0.3999999985098839,
+            "handoffPreparation": 0,
+            "geometryPack": 0,
+            "serialize": 34.69999999552965,
+            "total": 6809.19999999553,
+            "regionHits": 25,
+            "regionMisses": 23,
+            "regionSolveMs": 2416.4000000059605,
+            "regionRestoreMs": 854.8000000044703,
+            "regionRestoredRows": 4,
+            "curveRestoreMs": 857.1000000014901
+          },
+          {
+            "load": 0,
+            "simulation": 0,
+            "rates": 0.3999999985098839,
+            "productionPack": 0.20000000298023224,
+            "recognition": 119.40000000596046,
+            "curveScores": 1650.0999999940395,
+            "handoffPreparation": 1769.5999999940395,
+            "geometryPack": 2.7000000029802322,
+            "serialize": 42.29999999701977,
+            "total": 1815.1999999955297,
+            "regionHits": 0,
+            "regionMisses": 0,
+            "regionSolveMs": 0,
+            "regionRestoreMs": 0,
+            "regionRestoredRows": 0,
+            "curveRestoreMs": 0,
+            "regionPersistMs": 282.79999999701977,
+            "regionPersistedRows": 4,
+            "curvePersistMs": 37.20000000298023,
+            "curvePersistedRows": 22
+          }
+        ]
+      },
+      {
+        "mode": "curve-corrupt",
+        "entryMs": 10641.90000000596,
+        "displayAfterEntryMs": 1879.7000000029802,
+        "maxLongTaskMs": 495,
+        "errors": [],
+        "curveScoreRows": 52,
+        "authorityHashes": {
+          "rates": "f72526b19f886ada7a362f68136df9e9607538b5dd3f5b9e986646e5741d3b1b",
+          "wallet": "c7558f5b724ada4f2f4f11b714d12ea47ae8f6c3e996e115592fe4d861148a63",
+          "curves": "e4a5e054532de4074c8831302dd96eaf20fdf43624ac66a23d1e771dc329cc91",
+          "reforge": "d625dc94ded277c09b496327db910588b594475bda4268be024261e05b41abd4"
+        },
+        "simulation": [
+          {
+            "load": 64.70000000298023,
+            "simulation": 0,
+            "rates": 7208.10000000149,
+            "productionPack": 0.5,
+            "handoffPreparation": 0,
+            "geometryPack": 0,
+            "serialize": 32.899999998509884,
+            "total": 7306.20000000298,
+            "regionHits": 25,
+            "regionMisses": 23,
+            "regionSolveMs": 2551,
+            "regionRestoreMs": 836,
+            "regionRestoredRows": 4,
+            "curveRestoreMs": 841
+          },
+          {
+            "load": 0,
+            "simulation": 0,
+            "rates": 0.3999999985098839,
+            "productionPack": 0.30000000447034836,
+            "recognition": 122.19999999552965,
+            "curveScores": 1582.7000000029802,
+            "handoffPreparation": 1704.8999999985099,
+            "geometryPack": 2.6999999955296516,
+            "serialize": 43.5,
+            "total": 1751.7999999970198,
+            "regionHits": 0,
+            "regionMisses": 0,
+            "regionSolveMs": 0,
+            "regionRestoreMs": 0,
+            "regionRestoredRows": 0,
+            "curveRestoreMs": 0,
+            "regionPersistMs": 375.1000000014901,
+            "regionPersistedRows": 4,
+            "curvePersistMs": 41.600000001490116,
+            "curvePersistedRows": 22
+          }
+        ]
+      }
+    ],
+    "after": [
+      {
+        "mode": "cold",
+        "entryMs": 13988.39999999851,
+        "displayAfterEntryMs": 1870.7999999970198,
+        "maxLongTaskMs": 502,
+        "errors": [],
+        "curveScoreRows": 52,
+        "authorityHashes": {
+          "rates": "f72526b19f886ada7a362f68136df9e9607538b5dd3f5b9e986646e5741d3b1b",
+          "wallet": "c7558f5b724ada4f2f4f11b714d12ea47ae8f6c3e996e115592fe4d861148a63",
+          "curves": "e4a5e054532de4074c8831302dd96eaf20fdf43624ac66a23d1e771dc329cc91",
+          "reforge": "d625dc94ded277c09b496327db910588b594475bda4268be024261e05b41abd4"
+        },
+        "simulation": [
+          {
+            "load": 44.79999999701977,
+            "simulation": 0,
+            "rates": 11432.79999999702,
+            "productionPack": 0.30000000447034836,
+            "handoffPreparation": 0,
+            "geometryPack": 0,
+            "serialize": 41.600000001490116,
+            "total": 11519.5,
+            "regionHits": 22,
+            "regionMisses": 26,
+            "regionSolveMs": 6935.299999982119,
+            "regionRestoreMs": 2.2999999970197678,
+            "regionRestoredRows": 0,
+            "curveRestoreMs": 2.100000001490116
+          },
+          {
+            "load": 0,
+            "simulation": 0,
+            "rates": 0.5,
+            "productionPack": 0.10000000149011612,
+            "recognition": 112.10000000149012,
+            "curveScores": 1613.1000000014901,
+            "handoffPreparation": 1725.2000000029802,
+            "geometryPack": 2.1999999955296516,
+            "serialize": 35.5,
+            "total": 1763.6000000014901,
+            "regionHits": 0,
+            "regionMisses": 0,
+            "regionSolveMs": 0,
+            "regionRestoreMs": 0,
+            "regionRestoredRows": 0,
+            "curveRestoreMs": 0,
+            "regionPersistMs": 328.30000000447035,
+            "regionPersistedRows": 4,
+            "curvePersistMs": 42.80000000447035,
+            "curvePersistedRows": 22
+          }
+        ]
+      },
+      {
+        "mode": "warm",
+        "entryMs": 8765.69999999553,
+        "displayAfterEntryMs": 1844.8999999985099,
+        "maxLongTaskMs": 492,
+        "errors": [],
+        "curveScoreRows": 52,
+        "authorityHashes": {
+          "rates": "f72526b19f886ada7a362f68136df9e9607538b5dd3f5b9e986646e5741d3b1b",
+          "wallet": "c7558f5b724ada4f2f4f11b714d12ea47ae8f6c3e996e115592fe4d861148a63",
+          "curves": "e4a5e054532de4074c8831302dd96eaf20fdf43624ac66a23d1e771dc329cc91",
+          "reforge": "d625dc94ded277c09b496327db910588b594475bda4268be024261e05b41abd4"
+        },
+        "simulation": [
+          {
+            "curveSeedRows": 22,
+            "curveSeedMs": 11,
+            "load": 62.69999999552965,
+            "simulation": 0,
+            "rates": 6894.89999999851,
+            "productionPack": 0.30000000447034836,
+            "handoffPreparation": 0,
+            "geometryPack": 0,
+            "serialize": 34.29999999701977,
+            "total": 6992.29999999702,
+            "regionHits": 25,
+            "regionMisses": 23,
+            "regionSolveMs": 2522.6000000163913,
+            "regionRestoreMs": 881.6000000014901,
+            "regionRestoredRows": 4,
+            "curveRestoreMs": 895.5
+          },
+          {
+            "load": 0,
+            "simulation": 0,
+            "rates": 0.5,
+            "productionPack": 0.10000000149011612,
+            "recognition": 117.30000000447035,
+            "curveScores": 3.600000001490116,
+            "handoffPreparation": 121,
+            "geometryPack": 2.1999999955296516,
+            "serialize": 38,
+            "total": 161.79999999701977,
+            "regionHits": 0,
+            "regionMisses": 0,
+            "regionSolveMs": 0,
+            "regionRestoreMs": 0,
+            "regionRestoredRows": 0,
+            "curveRestoreMs": 0,
+            "regionPersistMs": 330.70000000298023,
+            "regionPersistedRows": 4,
+            "curvePersistMs": 41.20000000298023,
+            "curvePersistedRows": 22
+          }
+        ]
+      },
+      {
+        "mode": "warm",
+        "entryMs": 8968.79999999702,
+        "displayAfterEntryMs": 1860.1000000014901,
+        "maxLongTaskMs": 489,
+        "errors": [],
+        "curveScoreRows": 52,
+        "authorityHashes": {
+          "rates": "f72526b19f886ada7a362f68136df9e9607538b5dd3f5b9e986646e5741d3b1b",
+          "wallet": "c7558f5b724ada4f2f4f11b714d12ea47ae8f6c3e996e115592fe4d861148a63",
+          "curves": "e4a5e054532de4074c8831302dd96eaf20fdf43624ac66a23d1e771dc329cc91",
+          "reforge": "d625dc94ded277c09b496327db910588b594475bda4268be024261e05b41abd4"
+        },
+        "simulation": [
+          {
+            "curveSeedRows": 22,
+            "curveSeedMs": 6.600000001490116,
+            "load": 62.600000001490116,
+            "simulation": 0,
+            "rates": 7124.10000000149,
+            "productionPack": 0.29999999701976776,
+            "handoffPreparation": 0,
+            "geometryPack": 0,
+            "serialize": 36.899999998509884,
+            "total": 7223.89999999851,
+            "regionHits": 24,
+            "regionMisses": 24,
+            "regionSolveMs": 2617.4999999776483,
+            "regionRestoreMs": 895.5,
+            "regionRestoredRows": 4,
+            "curveRestoreMs": 910.6000000014901
+          },
+          {
+            "load": 0,
+            "simulation": 0,
+            "rates": 0.5,
+            "productionPack": 0.10000000149011612,
+            "recognition": 116.39999999850988,
+            "curveScores": 4.100000001490116,
+            "handoffPreparation": 120.5,
+            "geometryPack": 2.1999999955296516,
+            "serialize": 37.900000005960464,
+            "total": 161.29999999701977,
+            "regionHits": 0,
+            "regionMisses": 0,
+            "regionSolveMs": 0,
+            "regionRestoreMs": 0,
+            "regionRestoredRows": 0,
+            "curveRestoreMs": 0,
+            "regionPersistMs": 315.8999999985099,
+            "regionPersistedRows": 4,
+            "curvePersistMs": 42.20000000298023,
+            "curvePersistedRows": 22
+          }
+        ]
+      },
+      {
+        "mode": "curve-wrong-version",
+        "entryMs": 10480,
+        "displayAfterEntryMs": 1835.9000000059605,
+        "maxLongTaskMs": 485,
+        "errors": [],
+        "curveScoreRows": 52,
+        "authorityHashes": {
+          "rates": "f72526b19f886ada7a362f68136df9e9607538b5dd3f5b9e986646e5741d3b1b",
+          "wallet": "c7558f5b724ada4f2f4f11b714d12ea47ae8f6c3e996e115592fe4d861148a63",
+          "curves": "e4a5e054532de4074c8831302dd96eaf20fdf43624ac66a23d1e771dc329cc91",
+          "reforge": "d625dc94ded277c09b496327db910588b594475bda4268be024261e05b41abd4"
+        },
+        "simulation": [
+          {
+            "load": 56,
+            "simulation": 0.09999999403953552,
+            "rates": 6860,
+            "productionPack": 0.5,
+            "handoffPreparation": 0,
+            "geometryPack": 0,
+            "serialize": 40.80000000447035,
+            "total": 6957.39999999851,
+            "regionHits": 25,
+            "regionMisses": 23,
+            "regionSolveMs": 2470.200000010431,
+            "regionRestoreMs": 887.3999999985099,
+            "regionRestoredRows": 4,
+            "curveRestoreMs": 888.5
+          },
+          {
+            "load": 0,
+            "simulation": 0.10000000149011612,
+            "rates": 0.3999999985098839,
+            "productionPack": 0.19999999552965164,
+            "recognition": 122.10000000149012,
+            "curveScores": 1736.3999999985099,
+            "handoffPreparation": 1858.6000000014901,
+            "geometryPack": 2.5,
+            "serialize": 51.600000001490116,
+            "total": 1913.3999999985099,
+            "regionHits": 0,
+            "regionMisses": 0,
+            "regionSolveMs": 0,
+            "regionRestoreMs": 0,
+            "regionRestoredRows": 0,
+            "curveRestoreMs": 0,
+            "regionPersistMs": 326.59999999403954,
+            "regionPersistedRows": 4,
+            "curvePersistMs": 39.20000000298023,
+            "curvePersistedRows": 22
+          }
+        ]
+      },
+      {
+        "mode": "curve-corrupt",
+        "entryMs": 10481.5,
+        "displayAfterEntryMs": 1921,
+        "maxLongTaskMs": 517,
+        "errors": [],
+        "curveScoreRows": 52,
+        "authorityHashes": {
+          "rates": "f72526b19f886ada7a362f68136df9e9607538b5dd3f5b9e986646e5741d3b1b",
+          "wallet": "c7558f5b724ada4f2f4f11b714d12ea47ae8f6c3e996e115592fe4d861148a63",
+          "curves": "e4a5e054532de4074c8831302dd96eaf20fdf43624ac66a23d1e771dc329cc91",
+          "reforge": "d625dc94ded277c09b496327db910588b594475bda4268be024261e05b41abd4"
+        },
+        "simulation": [
+          {
+            "load": 59,
+            "simulation": 0,
+            "rates": 7008.29999999702,
+            "productionPack": 0.20000000298023224,
+            "handoffPreparation": 0,
+            "geometryPack": 0,
+            "serialize": 39.19999999552965,
+            "total": 7106.69999999553,
+            "regionHits": 25,
+            "regionMisses": 23,
+            "regionSolveMs": 2504.700000010431,
+            "regionRestoreMs": 871.9000000059605,
+            "regionRestoredRows": 4,
+            "curveRestoreMs": 876
+          },
+          {
+            "load": 0,
+            "simulation": 0,
+            "rates": 0.5,
+            "productionPack": 0,
+            "recognition": 110.19999999552965,
+            "curveScores": 1676.5,
+            "handoffPreparation": 1786.6999999955297,
+            "geometryPack": 2.899999998509884,
+            "serialize": 39.400000005960464,
+            "total": 1829.5,
+            "regionHits": 0,
+            "regionMisses": 0,
+            "regionSolveMs": 0,
+            "regionRestoreMs": 0,
+            "regionRestoredRows": 0,
+            "curveRestoreMs": 0,
+            "regionPersistMs": 310.80000000447035,
+            "regionPersistedRows": 4,
+            "curvePersistMs": 47.79999999701977,
+            "curvePersistedRows": 22
+          }
+        ]
+      }
+    ]
+  }
+}

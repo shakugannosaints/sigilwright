@@ -337,6 +337,8 @@ Shell 首次启动现在通过 `shellCacheSeed` 将入场已准备的缓存交�
 
 区域规则消费的后续优化见 [区域结果消费与交接准备](reviews/2026-10-13/region-consumers/README.md)。`inRegion` 对只读 Region 的外轮廓用 WeakMap 缓存 bounds，仅剪去确定在外的点；边界、凹多边形和孔洞保留原 inside 判据。Region 外轮廓不能原地修改后继续使用旧实例。区域关系高亮按原首次出现顺序逐项收集，避免扁平化大量重复边／来源，不改变计数或奖励。交接计时现在独立记录 recognition 与 curveScores；当前玩家图命名识别约 0.11 秒，曲线固定基准约 1.65 秒，不能把后者当作全部命名识别或区域构建成本。
 
+固定曲线证明的跨启动复用见 [曲线证明缓存](reviews/2026-10-13/curve-proofs/README.md)。`CurveProofStorage` 与物理事实同数据库，但用独立 `curves` 记录、256 条／2MiB 文本预算和 SHA／Worker URL 版本校验；二者并行读写、独立失效。证明包含实际正文、全部引用正文、经济／几何上下文、分数及完整 quality，不能按原 revision-only `curveScoreKey` 持久接纳。Game 的导出还检查计算时上下文与不可变正文身份签名（弱身份池，不持有旧 state／正文）；同 rev 替换来源引用正文不能把旧证明重新标成新正文。保存正文的原地修改仍须推进 rev／invalidate。`SaveSimulationEngine` 在模拟前通过 `rememberCurveProof` 接纳、消费种子，然后沿用原 tick／bestCurveP；失败仍完整计算。最终 handoff 前保存，只减少重开成本，不改变固定容量 80／精度 0.03 的评分或资源／事件。不要把并行 restoreMs 相加，曲线读写 wall time 会包含物理包的同步编解码调度。
+
 ## 界面本地化
 
 `src/i18n` 提供简体中文与英文，默认沿用中文。语言存于独立设置 `sigilwright.settings.v1.locale`，不进入游戏存档、解算上下文或几何缓存键。修改设置后 `setLocale` 通知展示层，更新 HTML lang 与标题；组件用 `useLocale` 订阅，含翻译文字的 memo 必须依赖 locale，不能用语言给整个界面换 key，否则会丢失草稿、选区和未提交输入。语言切换清理旧提示窗口，页面搜索按新语言重建文本索引。

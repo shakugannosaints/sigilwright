@@ -5,24 +5,26 @@ import { saveHeader } from '../core/save/slots'
 import { checkSaveText } from '../core/save/limits'
 import { SaveSimulationEngine, type SimulationRequest } from './saveSimulationEngine'
 import { pointTransfers } from './studio/preview'
-import { RegionCacheStorage } from './regionCacheStorage'
+import { RegionCacheStorage, CurveProofStorage } from './regionCacheStorage'
 
 export function installSaveLoadWorker() {
   const engine=new SaveSimulationEngine()
   const regions=new RegionCacheStorage(import.meta.env.PROD ? import.meta.url : undefined)
+  const curves=new CurveProofStorage(import.meta.env.PROD ? import.meta.url : undefined)
   let queue=Promise.resolve()
   const worker = self as unknown as { onmessage: (e: MessageEvent<{ id: number; raw: string; kind?:'save'|'journal' }|SimulationRequest>) => void; postMessage(value: unknown,transfer?:Transferable[]): void }
   worker.onmessage = ({ data }) => { queue=queue.then(async()=>{
     try {
       if(data.kind==='prepare'||data.kind==='tick'||data.kind==='handoff'||data.kind==='begin'||data.kind==='advance'||data.kind==='skip') {
-        const restored=await regions.restore()
+        const [restored,curveProofs]=await Promise.all([regions.restore(),curves.restore()])
+        engine.seedCurveProofs(curveProofs.rows)
         const result=engine.compute(data)
-        if(result.timings)Object.assign(result.timings,{regionRestoreMs:restored.ms,regionRestoredRows:restored.rows})
+        if(result.timings)Object.assign(result.timings,{regionRestoreMs:restored.ms,regionRestoredRows:restored.rows,curveRestoreMs:curveProofs.ms})
         // Finish the optional write before replying: entry disposes this worker
         // immediately after handoff. Errors only lose this optimization.
         if(data.kind==='handoff') {
-          const saved=await regions.persist()
-          if(result.timings)Object.assign(result.timings,{regionPersistMs:saved.ms,regionPersistedRows:saved.rows})
+          const [saved,curveSaved]=await Promise.all([regions.persist(),curves.persist(engine.curveProofCacheEntries())])
+          if(result.timings)Object.assign(result.timings,{regionPersistMs:saved.ms,regionPersistedRows:saved.rows,curvePersistMs:curveSaved.ms,curvePersistedRows:curveSaved.rows})
         }
         worker.postMessage(result,result.geometry?.flatMap(row=>pointTransfers(row.preview.points))??[]);return
       }
