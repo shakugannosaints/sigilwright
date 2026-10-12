@@ -1,0 +1,23 @@
+{
+  "cold": {
+    "firstRateMs": 25966.155899999998,
+    "totalMs": 28937.417199999996
+  },
+  "snapshotOnlySameRealm": {
+    "firstRateMs": 12998.3263,
+    "totalMs": 13783.7926
+  },
+  "seeded": {
+    "firstRateMs": 96.25890000000072,
+    "totalMs": 218.82090000000608,
+    "adoptionMs": 24.26090000000113
+  },
+  "rows": {
+    "production": 4,
+    "processing": 1,
+    "curves": 52,
+    "geometry": 4
+  },
+  "rateBlueprintAndReforgeIdentical": true,
+  "limits": "SSR same realm with warmed global region facts in later runs; includes seed adoption but not inter-worker transport or DOM rendering. Uses actual validated cache adoption, not a shipped seed protocol. Shows feasibility, not end-to-end speedup."
+}

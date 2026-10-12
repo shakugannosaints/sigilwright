@@ -1,0 +1,3562 @@
+{
+  "head": "89b809bd3f7d23ab9e2cdfcca12337ba38d3d07e",
+  "sourceHashes": {
+    "src/ui/runtime.ts": "a583f7f4149320e4b2de92c94d669d7c4ce438418c3e4b1107a458c04e65b8de",
+    "src/ui/saveSimulation.ts": "ef57f3eb6e1b6f49b7f8aa1cf43ebaa5735160654310429efe89efb4452e5bc8",
+    "src/ui/saveSimulationEngine.ts": "ca13a8e50dfb6fbe1697ac4dd7a9842f7e193298026f8932c0686712f5c61508",
+    "src/ui/snapshotPreviewClient.ts": "389591cca62294196180b34f3774c02c69857036bf08d53bf153bc558cd0f74c",
+    "src/ui/shell/shellPreview.ts": "cdca9719412a3825a2283924b7f581ddcc1fc0b4738d1005b182767a85d5958e",
+    "src/ui/shell/ShellDisplay.tsx": "b2708183b394a8a5425290216033521fb0123a8f75b7b21882f27318b773db51",
+    "src/ui/blueprint/nodes.tsx": "30315049717c4df9ec2056050b4d31d94eb355e90b19d7cd7169b941199049c8",
+    "src/ui/blueprint/InkDeviceNode.tsx": "1d19b694105998651433bbaf64e9184cd37ce3e44cd3d634190b2b92d8f86b99",
+    "src/ui/blueprint/Blueprint.tsx": "94b379b251e071b88faa132dcc25be8a31665412cb262bed2ea855751e24a0c8",
+    "tools/audits/startup-chain-browser.mjs": "a029093a991ef549decbf1215f6212b96fc08ea9ff328e9bf7d09dc9348c71bd",
+    "tools/audits/startup-cache-reuse.mjs": "a86857a4eaf432c7c85fa5c062afda210586c1f3ac7549f5f98afe681325429d",
+    "tools/audits/startup-entry-browser.mjs": "0600acd317c220d734fe1afc99a30be3f8d243a34a12bbed384a5b426dc3076a"
+  },
+  "buildHashes": {
+    "baseline": {
+      "shell-startup-CfVxUuS6.js": "0127fbb987ba76bf6259ba9192e7bb5b3883a14c5a542b4afb6655d9194dae60",
+      "releases-B-KfJzP1.js": "1ddf4cf383e9e91edb013105f21f4483bfd7668011e0eb8b038c9ae9186045c9",
+      "rolldown-runtime-hePW80VL.js": "580ad8c58061a4dde99bde0a56905e382f0568516ee2f5b84dbfb52085709021",
+      "vendor-DIj6wGxG.js": "e60cf2c231cdefd9e7892defbbd34c2e007226a4bd3bcea28240b880a0e2904b",
+      "code.worker-DqVO1Lvf.js": "cbf75e4ee12825eea1883b610bed0e5b5bab63f06df02a848f161956e15285d9",
+      "compute.worker-Cn6w08Ps.js": "db99bbf8286c41552356defec4ab2edd432111454e37db65893ad13c0baf9fd9",
+      "nested.worker-DwRw2-0X.js": "7ef0145eaca6ba7e2f36d36285d544d908c862f695b6566278372b537b6ab1a0",
+      "png.worker-CriDyY7G.js": "98e438164b66725c137d30d9cba6056f20d1901c3388162b2ac9d9c016b3c32a",
+      "save.worker-D3NOmua8.js": "64a269318e5508110ae08a5ab7e6aca72bc72d7602e879b7dfe6298321f0b4fd"
+    },
+    "discardedNodeBatchPrototype": {
+      "shell-startup-CWkep9GC.js": "be07a434508d729ae2bb995110f27fff1f25f09acfd9e61fd9c9718bf8f0c352",
+      "releases-B-KfJzP1.js": "1ddf4cf383e9e91edb013105f21f4483bfd7668011e0eb8b038c9ae9186045c9",
+      "rolldown-runtime-hePW80VL.js": "580ad8c58061a4dde99bde0a56905e382f0568516ee2f5b84dbfb52085709021",
+      "vendor-CXE01CXJ.js": "7bdf8fe55a7385761b2a87c94aec8e4d50440ed79f483bc7d525d3b5a507025a",
+      "code.worker-DqVO1Lvf.js": "cbf75e4ee12825eea1883b610bed0e5b5bab63f06df02a848f161956e15285d9",
+      "compute.worker-Cn6w08Ps.js": "db99bbf8286c41552356defec4ab2edd432111454e37db65893ad13c0baf9fd9",
+      "nested.worker-DwRw2-0X.js": "7ef0145eaca6ba7e2f36d36285d544d908c862f695b6566278372b537b6ab1a0",
+      "png.worker-CriDyY7G.js": "98e438164b66725c137d30d9cba6056f20d1901c3388162b2ac9d9c016b3c32a",
+      "save.worker-D3NOmua8.js": "64a269318e5508110ae08a5ab7e6aca72bc72d7602e879b7dfe6298321f0b4fd"
+    }
+  },
+  "allFiveDiagnosticRatesIdentical": true,
+  "timeline": [
+    {
+      "scenario": "full",
+      "traceSha256": "a33f1e0a2672f373ae420849b4d89779edc67ebdb094b8ef0c8c8c1f251271d8",
+      "profileSha256": "cdf5fc3a30e1b6471f4bd306cfd25022cc8eb99517319e38a586ee1127726829",
+      "roots": [
+        {
+          "at": 42449658322,
+          "ms": 680.905,
+          "nested": [
+            {
+              "name": "v8.callFunction",
+              "ms": 235.294,
+              "args": {}
+            },
+            {
+              "name": "FunctionCall",
+              "ms": 235.282,
+              "args": {
+                "data": {
+                  "columnNumber": 136614,
+                  "frame": "58794813B15E8421B805EFBAF26D8B5A",
+                  "functionName": "",
+                  "isolate": "6524547006262286053",
+                  "lineNumber": 8,
+                  "sampleTraceId": 8574347145143138,
+                  "scriptId": "7",
+                  "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js"
+                }
+              }
+            },
+            {
+              "name": "Layout",
+              "ms": 35.016,
+              "args": {
+                "beginData": {
+                  "dirtyObjects": 2096,
+                  "frame": "58794813B15E8421B805EFBAF26D8B5A",
+                  "partialLayout": false,
+                  "totalObjects": 2104
+                },
+                "endData": {
+                  "layoutRoots": [
+                    {
+                      "depth": 1,
+                      "nodeId": 1,
+                      "nodeName": "#document",
+                      "quads": [
+                        [
+                          0,
+                          0,
+                          1280,
+                          0,
+                          1280,
+                          800,
+                          0,
+                          800
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "UpdateLayoutTree",
+              "ms": 33.93,
+              "args": {
+                "beginData": {
+                  "frame": "58794813B15E8421B805EFBAF26D8B5A"
+                },
+                "elementCount": 3073
+              }
+            },
+            {
+              "name": "Layout",
+              "ms": 13.737,
+              "args": {
+                "beginData": {
+                  "dirtyObjects": 1463,
+                  "frame": "58794813B15E8421B805EFBAF26D8B5A",
+                  "partialLayout": false,
+                  "totalObjects": 3907
+                },
+                "endData": {
+                  "layoutRoots": [
+                    {
+                      "depth": 1,
+                      "nodeId": 1,
+                      "nodeName": "#document",
+                      "quads": [
+                        [
+                          0,
+                          0,
+                          1280,
+                          0,
+                          1280,
+                          800,
+                          0,
+                          800
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "UpdateLayoutTree",
+              "ms": 12.278,
+              "args": {
+                "beginData": {
+                  "frame": "58794813B15E8421B805EFBAF26D8B5A"
+                },
+                "elementCount": 3068
+              }
+            },
+            {
+              "name": "UpdateLayoutTree",
+              "ms": 10.241,
+              "args": {
+                "beginData": {
+                  "frame": "58794813B15E8421B805EFBAF26D8B5A"
+                },
+                "elementCount": 2805
+              }
+            },
+            {
+              "name": "UpdateLayoutTree",
+              "ms": 5.636,
+              "args": {
+                "beginData": {
+                  "frame": "58794813B15E8421B805EFBAF26D8B5A"
+                },
+                "elementCount": 955
+              }
+            },
+            {
+              "name": "MajorGC",
+              "ms": 2.654,
+              "args": {
+                "type": "external memory pressure",
+                "usedHeapSizeAfter": 10115164,
+                "usedHeapSizeBefore": 13112512
+              }
+            },
+            {
+              "name": "V8.GCFinalizeMC",
+              "ms": 2.591,
+              "args": {}
+            },
+            {
+              "name": "V8.GC_MARK_COMPACTOR",
+              "ms": 2.511,
+              "args": {
+                "epoch": 7
+              }
+            },
+            {
+              "name": "MinorGC",
+              "ms": 2.206,
+              "args": {
+                "type": "allocation failure",
+                "usedHeapSizeAfter": 34240348,
+                "usedHeapSizeBefore": 46737524
+              }
+            }
+          ],
+          "topOwnSamples": [
+            {
+              "ms": 97.63199999999999,
+              "frame": {
+                "functionName": "(program)",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 90.68100000000001,
+              "frame": {
+                "functionName": "Le",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 8,
+                "columnNumber": 113973
+              }
+            },
+            {
+              "ms": 52.61899999999999,
+              "frame": {
+                "functionName": "getBoundingClientRect",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 45.717000000000006,
+              "frame": {
+                "functionName": "getBoundingClientRect",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 39.335,
+              "frame": {
+                "functionName": "l",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 8,
+                "columnNumber": 109812
+              }
+            },
+            {
+              "ms": 20.984,
+              "frame": {
+                "functionName": "encode",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 17.264000000000003,
+              "frame": {
+                "functionName": "Ce",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 8,
+                "columnNumber": 109169
+              }
+            },
+            {
+              "ms": 17.144000000000002,
+              "frame": {
+                "functionName": "writeJournal",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4200/assets/shell-startup-CfVxUuS6.js",
+                "lineNumber": 68,
+                "columnNumber": 661950
+              }
+            },
+            {
+              "ms": 16.180000000000003,
+              "frame": {
+                "functionName": "hf",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4200/assets/shell-startup-CfVxUuS6.js",
+                "lineNumber": 68,
+                "columnNumber": 289972
+              }
+            },
+            {
+              "ms": 15.619000000000003,
+              "frame": {
+                "functionName": "(garbage collector)",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            }
+          ]
+        },
+        {
+          "at": 42450340674,
+          "ms": 369.577,
+          "nested": [
+            {
+              "name": "FireAnimationFrame",
+              "ms": 24.522,
+              "args": {
+                "data": {
+                  "frame": "58794813B15E8421B805EFBAF26D8B5A",
+                  "id": 161
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 24.502,
+              "args": {}
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 23.388,
+              "args": {}
+            },
+            {
+              "name": "FunctionCall",
+              "ms": 23.377,
+              "args": {
+                "data": {
+                  "columnNumber": 136614,
+                  "frame": "58794813B15E8421B805EFBAF26D8B5A",
+                  "functionName": "",
+                  "isolate": "6524547006262286053",
+                  "lineNumber": 8,
+                  "sampleTraceId": 8574347145147494,
+                  "scriptId": "7",
+                  "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js"
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 17.234,
+              "args": {}
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 16.034,
+              "args": {}
+            },
+            {
+              "name": "FunctionCall",
+              "ms": 16.022,
+              "args": {
+                "data": {
+                  "columnNumber": 136614,
+                  "frame": "58794813B15E8421B805EFBAF26D8B5A",
+                  "functionName": "",
+                  "isolate": "6524547006262286053",
+                  "lineNumber": 8,
+                  "sampleTraceId": 8574347145147634,
+                  "scriptId": "7",
+                  "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js"
+                }
+              }
+            },
+            {
+              "name": "FireAnimationFrame",
+              "ms": 16.009,
+              "args": {
+                "data": {
+                  "frame": "58794813B15E8421B805EFBAF26D8B5A",
+                  "id": 156
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 16.002,
+              "args": {}
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 13.681,
+              "args": {}
+            },
+            {
+              "name": "FunctionCall",
+              "ms": 13.666,
+              "args": {
+                "data": {
+                  "columnNumber": 136614,
+                  "frame": "58794813B15E8421B805EFBAF26D8B5A",
+                  "functionName": "",
+                  "isolate": "6524547006262286053",
+                  "lineNumber": 8,
+                  "sampleTraceId": 8574347145147481,
+                  "scriptId": "7",
+                  "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js"
+                }
+              }
+            },
+            {
+              "name": "FireAnimationFrame",
+              "ms": 13.005,
+              "args": {
+                "data": {
+                  "frame": "58794813B15E8421B805EFBAF26D8B5A",
+                  "id": 158
+                }
+              }
+            }
+          ],
+          "topOwnSamples": [
+            {
+              "ms": 66.71499999999997,
+              "frame": {
+                "functionName": "(program)",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 17.029999999999998,
+              "frame": {
+                "functionName": "(garbage collector)",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 16.698,
+              "frame": {
+                "functionName": "hasResearch",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4200/assets/shell-startup-CfVxUuS6.js",
+                "lineNumber": 68,
+                "columnNumber": 366310
+              }
+            },
+            {
+              "ms": 8.02,
+              "frame": {
+                "functionName": "np",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 8,
+                "columnNumber": 71
+              }
+            },
+            {
+              "ms": 6.906,
+              "frame": {
+                "functionName": "zc",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 71,
+                "columnNumber": 112490
+              }
+            },
+            {
+              "ms": 6.78,
+              "frame": {
+                "functionName": "qd",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 7,
+                "columnNumber": 127469
+              }
+            },
+            {
+              "ms": 6.372,
+              "frame": {
+                "functionName": "Z",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4200/assets/shell-startup-CfVxUuS6.js",
+                "lineNumber": 68,
+                "columnNumber": 724981
+              }
+            },
+            {
+              "ms": 6.263,
+              "frame": {
+                "functionName": "hasResearch",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4200/assets/shell-startup-CfVxUuS6.js",
+                "lineNumber": 68,
+                "columnNumber": 366310
+              }
+            },
+            {
+              "ms": 4.835,
+              "frame": {
+                "functionName": "Wl",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 71,
+                "columnNumber": 138677
+              }
+            },
+            {
+              "ms": 4.787,
+              "frame": {
+                "functionName": "r",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 71,
+                "columnNumber": 138063
+              }
+            }
+          ]
+        },
+        {
+          "at": 42463322916,
+          "ms": 459.443,
+          "nested": [
+            {
+              "name": "FireAnimationFrame",
+              "ms": 53.971,
+              "args": {
+                "data": {
+                  "frame": "58794813B15E8421B805EFBAF26D8B5A",
+                  "id": 3053
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 53.961,
+              "args": {}
+            },
+            {
+              "name": "FunctionCall",
+              "ms": 28.604,
+              "args": {
+                "data": {
+                  "columnNumber": 64900,
+                  "frame": "58794813B15E8421B805EFBAF26D8B5A",
+                  "functionName": "",
+                  "isolate": "6524547006262286053",
+                  "lineNumber": 77,
+                  "sampleTraceId": 8574347145123665,
+                  "scriptId": "7",
+                  "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js"
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 25.305,
+              "args": {}
+            },
+            {
+              "name": "FunctionCall",
+              "ms": 25.284,
+              "args": {
+                "data": {
+                  "columnNumber": 136614,
+                  "frame": "58794813B15E8421B805EFBAF26D8B5A",
+                  "functionName": "",
+                  "isolate": "6524547006262286053",
+                  "lineNumber": 8,
+                  "sampleTraceId": 8574347145123666,
+                  "scriptId": "7",
+                  "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js"
+                }
+              }
+            },
+            {
+              "name": "FireAnimationFrame",
+              "ms": 21.502,
+              "args": {
+                "data": {
+                  "frame": "58794813B15E8421B805EFBAF26D8B5A",
+                  "id": 3061
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 21.493,
+              "args": {}
+            },
+            {
+              "name": "FireAnimationFrame",
+              "ms": 20.357,
+              "args": {
+                "data": {
+                  "frame": "58794813B15E8421B805EFBAF26D8B5A",
+                  "id": 3070
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 20.348,
+              "args": {}
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 20.157,
+              "args": {}
+            },
+            {
+              "name": "FireAnimationFrame",
+              "ms": 19.914,
+              "args": {
+                "data": {
+                  "frame": "58794813B15E8421B805EFBAF26D8B5A",
+                  "id": 3060
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 19.904,
+              "args": {}
+            }
+          ],
+          "topOwnSamples": [
+            {
+              "ms": 68.12799999999999,
+              "frame": {
+                "functionName": "(program)",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 42.15100000000001,
+              "frame": {
+                "functionName": "zc",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 71,
+                "columnNumber": 112490
+              }
+            },
+            {
+              "ms": 21.027,
+              "frame": {
+                "functionName": "hasResearch",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4200/assets/shell-startup-CfVxUuS6.js",
+                "lineNumber": 68,
+                "columnNumber": 366310
+              }
+            },
+            {
+              "ms": 11.001999999999999,
+              "frame": {
+                "functionName": "op",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 8,
+                "columnNumber": 8047
+              }
+            },
+            {
+              "ms": 8.098,
+              "frame": {
+                "functionName": "Xd",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 7,
+                "columnNumber": 128431
+              }
+            },
+            {
+              "ms": 8.082999999999998,
+              "frame": {
+                "functionName": "Z",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4200/assets/shell-startup-CfVxUuS6.js",
+                "lineNumber": 68,
+                "columnNumber": 724981
+              }
+            },
+            {
+              "ms": 7.800999999999999,
+              "frame": {
+                "functionName": "economicContextKey",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4200/assets/shell-startup-CfVxUuS6.js",
+                "lineNumber": 68,
+                "columnNumber": 360286
+              }
+            },
+            {
+              "ms": 6.478,
+              "frame": {
+                "functionName": "Wl",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 71,
+                "columnNumber": 138677
+              }
+            },
+            {
+              "ms": 6.455,
+              "frame": {
+                "functionName": "op",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 8,
+                "columnNumber": 8047
+              }
+            },
+            {
+              "ms": 6.4399999999999995,
+              "frame": {
+                "functionName": "hasResearch",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4200/assets/shell-startup-CfVxUuS6.js",
+                "lineNumber": 68,
+                "columnNumber": 366310
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "blank-svg",
+      "traceSha256": "a06a30da0718ad176ca7956de7a4a59ecf91fe1d643e5548de739527714091e2",
+      "profileSha256": "488de471d82e6e6ce3dec392414e55f843bf00f55294dfd6e7a4ff6d3458e9f0",
+      "roots": [
+        {
+          "at": 42476168309,
+          "ms": 641.696,
+          "nested": [
+            {
+              "name": "v8.callFunction",
+              "ms": 229.703,
+              "args": {}
+            },
+            {
+              "name": "FunctionCall",
+              "ms": 229.691,
+              "args": {
+                "data": {
+                  "columnNumber": 136614,
+                  "frame": "9617B487ED517D6475DCB5D9FD851DAA",
+                  "functionName": "",
+                  "isolate": "14800820318437447474",
+                  "lineNumber": 8,
+                  "sampleTraceId": 1942248329390209,
+                  "scriptId": "7",
+                  "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js"
+                }
+              }
+            },
+            {
+              "name": "Layout",
+              "ms": 34.542,
+              "args": {
+                "beginData": {
+                  "dirtyObjects": 2096,
+                  "frame": "9617B487ED517D6475DCB5D9FD851DAA",
+                  "partialLayout": false,
+                  "totalObjects": 2104
+                },
+                "endData": {
+                  "layoutRoots": [
+                    {
+                      "depth": 1,
+                      "nodeId": 2,
+                      "nodeName": "#document",
+                      "quads": [
+                        [
+                          0,
+                          0,
+                          1280,
+                          0,
+                          1280,
+                          800,
+                          0,
+                          800
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "UpdateLayoutTree",
+              "ms": 33.447,
+              "args": {
+                "beginData": {
+                  "frame": "9617B487ED517D6475DCB5D9FD851DAA"
+                },
+                "elementCount": 3073
+              }
+            },
+            {
+              "name": "Layout",
+              "ms": 13.246,
+              "args": {
+                "beginData": {
+                  "dirtyObjects": 1463,
+                  "frame": "9617B487ED517D6475DCB5D9FD851DAA",
+                  "partialLayout": false,
+                  "totalObjects": 3907
+                },
+                "endData": {
+                  "layoutRoots": [
+                    {
+                      "depth": 1,
+                      "nodeId": 2,
+                      "nodeName": "#document",
+                      "quads": [
+                        [
+                          0,
+                          0,
+                          1280,
+                          0,
+                          1280,
+                          800,
+                          0,
+                          800
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "UpdateLayoutTree",
+              "ms": 11.991,
+              "args": {
+                "beginData": {
+                  "frame": "9617B487ED517D6475DCB5D9FD851DAA"
+                },
+                "elementCount": 3068
+              }
+            },
+            {
+              "name": "UpdateLayoutTree",
+              "ms": 11.039,
+              "args": {
+                "beginData": {
+                  "frame": "9617B487ED517D6475DCB5D9FD851DAA"
+                },
+                "elementCount": 2805
+              }
+            },
+            {
+              "name": "UpdateLayoutTree",
+              "ms": 5.521,
+              "args": {
+                "beginData": {
+                  "frame": "9617B487ED517D6475DCB5D9FD851DAA"
+                },
+                "elementCount": 955
+              }
+            },
+            {
+              "name": "MinorGC",
+              "ms": 2.147,
+              "args": {
+                "type": "allocation failure",
+                "usedHeapSizeAfter": 34327608,
+                "usedHeapSizeBefore": 46744420
+              }
+            },
+            {
+              "name": "V8.GCScavenger",
+              "ms": 2.115,
+              "args": {}
+            },
+            {
+              "name": "MajorGC",
+              "ms": 2.019,
+              "args": {
+                "type": "external memory pressure",
+                "usedHeapSizeAfter": 10107520,
+                "usedHeapSizeBefore": 13100912
+              }
+            },
+            {
+              "name": "V8.GCFinalizeMC",
+              "ms": 1.97,
+              "args": {}
+            }
+          ],
+          "topOwnSamples": [
+            {
+              "ms": 89.072,
+              "frame": {
+                "functionName": "(program)",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 85.77100000000003,
+              "frame": {
+                "functionName": "Le",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 8,
+                "columnNumber": 113973
+              }
+            },
+            {
+              "ms": 52.09900000000001,
+              "frame": {
+                "functionName": "getBoundingClientRect",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 45.553,
+              "frame": {
+                "functionName": "getBoundingClientRect",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 35.272999999999996,
+              "frame": {
+                "functionName": "l",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 8,
+                "columnNumber": 109812
+              }
+            },
+            {
+              "ms": 18.939999999999998,
+              "frame": {
+                "functionName": "hf",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4200/assets/shell-startup-CfVxUuS6.js",
+                "lineNumber": 68,
+                "columnNumber": 289972
+              }
+            },
+            {
+              "ms": 18.137,
+              "frame": {
+                "functionName": "Ee",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 8,
+                "columnNumber": 109677
+              }
+            },
+            {
+              "ms": 15.737000000000002,
+              "frame": {
+                "functionName": "encode",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 15.545999999999998,
+              "frame": {
+                "functionName": "writeJournal",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4200/assets/shell-startup-CfVxUuS6.js",
+                "lineNumber": 68,
+                "columnNumber": 661950
+              }
+            },
+            {
+              "ms": 12.555,
+              "frame": {
+                "functionName": "checkVisibility",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            }
+          ]
+        },
+        {
+          "at": 42476811496,
+          "ms": 346.401,
+          "nested": [
+            {
+              "name": "FireAnimationFrame",
+              "ms": 25.657,
+              "args": {
+                "data": {
+                  "frame": "9617B487ED517D6475DCB5D9FD851DAA",
+                  "id": 175
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 25.63,
+              "args": {}
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 24.661,
+              "args": {}
+            },
+            {
+              "name": "FunctionCall",
+              "ms": 24.645,
+              "args": {
+                "data": {
+                  "columnNumber": 136614,
+                  "frame": "9617B487ED517D6475DCB5D9FD851DAA",
+                  "functionName": "",
+                  "isolate": "14800820318437447474",
+                  "lineNumber": 8,
+                  "sampleTraceId": 1942248329396102,
+                  "scriptId": "7",
+                  "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js"
+                }
+              }
+            },
+            {
+              "name": "FireAnimationFrame",
+              "ms": 13.323,
+              "args": {
+                "data": {
+                  "frame": "9617B487ED517D6475DCB5D9FD851DAA",
+                  "id": 170
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 13.315,
+              "args": {}
+            },
+            {
+              "name": "FireAnimationFrame",
+              "ms": 12.72,
+              "args": {
+                "data": {
+                  "frame": "9617B487ED517D6475DCB5D9FD851DAA",
+                  "id": 183
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 12.713,
+              "args": {}
+            },
+            {
+              "name": "FireAnimationFrame",
+              "ms": 12.594,
+              "args": {
+                "data": {
+                  "frame": "9617B487ED517D6475DCB5D9FD851DAA",
+                  "id": 196
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 12.586,
+              "args": {}
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 12.514,
+              "args": {}
+            },
+            {
+              "name": "FireAnimationFrame",
+              "ms": 12.214,
+              "args": {
+                "data": {
+                  "frame": "9617B487ED517D6475DCB5D9FD851DAA",
+                  "id": 172
+                }
+              }
+            }
+          ],
+          "topOwnSamples": [
+            {
+              "ms": 64.379,
+              "frame": {
+                "functionName": "(program)",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 15.698000000000002,
+              "frame": {
+                "functionName": "(garbage collector)",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 11.269,
+              "frame": {
+                "functionName": "hasResearch",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4200/assets/shell-startup-CfVxUuS6.js",
+                "lineNumber": 68,
+                "columnNumber": 366310
+              }
+            },
+            {
+              "ms": 9.883,
+              "frame": {
+                "functionName": "Z",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4200/assets/shell-startup-CfVxUuS6.js",
+                "lineNumber": 68,
+                "columnNumber": 724981
+              }
+            },
+            {
+              "ms": 8.665999999999999,
+              "frame": {
+                "functionName": "Xd",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 7,
+                "columnNumber": 128431
+              }
+            },
+            {
+              "ms": 6.257,
+              "frame": {
+                "functionName": "op",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 8,
+                "columnNumber": 8047
+              }
+            },
+            {
+              "ms": 6.173,
+              "frame": {
+                "functionName": "Jt",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 7,
+                "columnNumber": 8564
+              }
+            },
+            {
+              "ms": 6.163,
+              "frame": {
+                "functionName": "Wo",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 7,
+                "columnNumber": 49101
+              }
+            },
+            {
+              "ms": 4.7780000000000005,
+              "frame": {
+                "functionName": "El",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 7,
+                "columnNumber": 97216
+              }
+            },
+            {
+              "ms": 4.702,
+              "frame": {
+                "functionName": "Wo",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 7,
+                "columnNumber": 49101
+              }
+            }
+          ]
+        },
+        {
+          "at": 42489761451,
+          "ms": 432.33,
+          "nested": [
+            {
+              "name": "FireAnimationFrame",
+              "ms": 50.057,
+              "args": {
+                "data": {
+                  "frame": "9617B487ED517D6475DCB5D9FD851DAA",
+                  "id": 3175
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 50.048,
+              "args": {}
+            },
+            {
+              "name": "FunctionCall",
+              "ms": 26.948,
+              "args": {
+                "data": {
+                  "columnNumber": 64900,
+                  "frame": "9617B487ED517D6475DCB5D9FD851DAA",
+                  "functionName": "",
+                  "isolate": "14800820318437447474",
+                  "lineNumber": 77,
+                  "sampleTraceId": 1942248329404217,
+                  "scriptId": "7",
+                  "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js"
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 23.043,
+              "args": {}
+            },
+            {
+              "name": "FunctionCall",
+              "ms": 23.024,
+              "args": {
+                "data": {
+                  "columnNumber": 136614,
+                  "frame": "9617B487ED517D6475DCB5D9FD851DAA",
+                  "functionName": "",
+                  "isolate": "14800820318437447474",
+                  "lineNumber": 8,
+                  "sampleTraceId": 1942248329404218,
+                  "scriptId": "7",
+                  "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js"
+                }
+              }
+            },
+            {
+              "name": "FireAnimationFrame",
+              "ms": 21.265,
+              "args": {
+                "data": {
+                  "frame": "9617B487ED517D6475DCB5D9FD851DAA",
+                  "id": 3178
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 21.253,
+              "args": {}
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 20.152,
+              "args": {}
+            },
+            {
+              "name": "FunctionCall",
+              "ms": 20.13,
+              "args": {
+                "data": {
+                  "columnNumber": 136614,
+                  "frame": "9617B487ED517D6475DCB5D9FD851DAA",
+                  "functionName": "",
+                  "isolate": "14800820318437447474",
+                  "lineNumber": 8,
+                  "sampleTraceId": 1942248329404202,
+                  "scriptId": "7",
+                  "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js"
+                }
+              }
+            },
+            {
+              "name": "FireAnimationFrame",
+              "ms": 19.216,
+              "args": {
+                "data": {
+                  "frame": "9617B487ED517D6475DCB5D9FD851DAA",
+                  "id": 3183
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 19.202,
+              "args": {}
+            },
+            {
+              "name": "FireAnimationFrame",
+              "ms": 19.143,
+              "args": {
+                "data": {
+                  "frame": "9617B487ED517D6475DCB5D9FD851DAA",
+                  "id": 3186
+                }
+              }
+            }
+          ],
+          "topOwnSamples": [
+            {
+              "ms": 71.682,
+              "frame": {
+                "functionName": "(program)",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 40.388,
+              "frame": {
+                "functionName": "zc",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 71,
+                "columnNumber": 112490
+              }
+            },
+            {
+              "ms": 23.602999999999998,
+              "frame": {
+                "functionName": "hasResearch",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4200/assets/shell-startup-CfVxUuS6.js",
+                "lineNumber": 68,
+                "columnNumber": 366310
+              }
+            },
+            {
+              "ms": 12.384,
+              "frame": {
+                "functionName": "Df",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 76,
+                "columnNumber": 40961
+              }
+            },
+            {
+              "ms": 10.885,
+              "frame": {
+                "functionName": "Z",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4200/assets/shell-startup-CfVxUuS6.js",
+                "lineNumber": 68,
+                "columnNumber": 724981
+              }
+            },
+            {
+              "ms": 10.301,
+              "frame": {
+                "functionName": "Xd",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 7,
+                "columnNumber": 128431
+              }
+            },
+            {
+              "ms": 10.052,
+              "frame": {
+                "functionName": "(garbage collector)",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 9.373,
+              "frame": {
+                "functionName": "op",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 8,
+                "columnNumber": 8047
+              }
+            },
+            {
+              "ms": 7.5600000000000005,
+              "frame": {
+                "functionName": "H",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 8,
+                "columnNumber": 107013
+              }
+            },
+            {
+              "ms": 6.441,
+              "frame": {
+                "functionName": "op",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 8,
+                "columnNumber": 8047
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "no-geometry",
+      "traceSha256": "512bbf82f372329870f2a3fdb391a512383db6cf87c18e58beb2424edb896d83",
+      "profileSha256": "7fce8dd15a90f819848591017226a38ed6ebb7ca823e7be0142b4078f0d82613",
+      "roots": [
+        {
+          "at": 42502517779,
+          "ms": 660.27,
+          "nested": [
+            {
+              "name": "v8.callFunction",
+              "ms": 247.341,
+              "args": {}
+            },
+            {
+              "name": "FunctionCall",
+              "ms": 247.33,
+              "args": {
+                "data": {
+                  "columnNumber": 136614,
+                  "frame": "CA1614DFB90AA551CC697336FF6376EA",
+                  "functionName": "",
+                  "isolate": "14749460510858057726",
+                  "lineNumber": 8,
+                  "sampleTraceId": 365773904730404,
+                  "scriptId": "7",
+                  "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js"
+                }
+              }
+            },
+            {
+              "name": "Layout",
+              "ms": 37.997,
+              "args": {
+                "beginData": {
+                  "dirtyObjects": 2096,
+                  "frame": "CA1614DFB90AA551CC697336FF6376EA",
+                  "partialLayout": false,
+                  "totalObjects": 2104
+                },
+                "endData": {
+                  "layoutRoots": [
+                    {
+                      "depth": 1,
+                      "nodeId": 2,
+                      "nodeName": "#document",
+                      "quads": [
+                        [
+                          0,
+                          0,
+                          1280,
+                          0,
+                          1280,
+                          800,
+                          0,
+                          800
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "UpdateLayoutTree",
+              "ms": 33.809,
+              "args": {
+                "beginData": {
+                  "frame": "CA1614DFB90AA551CC697336FF6376EA"
+                },
+                "elementCount": 3073
+              }
+            },
+            {
+              "name": "UpdateLayoutTree",
+              "ms": 15.967,
+              "args": {
+                "beginData": {
+                  "frame": "CA1614DFB90AA551CC697336FF6376EA"
+                },
+                "elementCount": 2805
+              }
+            },
+            {
+              "name": "Layout",
+              "ms": 13.732,
+              "args": {
+                "beginData": {
+                  "dirtyObjects": 1463,
+                  "frame": "CA1614DFB90AA551CC697336FF6376EA",
+                  "partialLayout": false,
+                  "totalObjects": 3907
+                },
+                "endData": {
+                  "layoutRoots": [
+                    {
+                      "depth": 1,
+                      "nodeId": 2,
+                      "nodeName": "#document",
+                      "quads": [
+                        [
+                          0,
+                          0,
+                          1280,
+                          0,
+                          1280,
+                          800,
+                          0,
+                          800
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "UpdateLayoutTree",
+              "ms": 11.525,
+              "args": {
+                "beginData": {
+                  "frame": "CA1614DFB90AA551CC697336FF6376EA"
+                },
+                "elementCount": 3068
+              }
+            },
+            {
+              "name": "UpdateLayoutTree",
+              "ms": 6.193,
+              "args": {
+                "beginData": {
+                  "frame": "CA1614DFB90AA551CC697336FF6376EA"
+                },
+                "elementCount": 955
+              }
+            },
+            {
+              "name": "V8.GCIncrementalMarkingStart",
+              "ms": 3.036,
+              "args": {
+                "value": {
+                  "gc_reason": "global allocation limit",
+                  "global_allocation_limit": 130067879,
+                  "global_consumed_bytes": 130262214,
+                  "global_space_available": 0,
+                  "old_gen_allocation_limit": 44632368,
+                  "old_gen_consumed_bytes": 10153292,
+                  "old_gen_space_available": 34479076,
+                  "reason": "global allocation limit reached"
+                }
+              }
+            },
+            {
+              "name": "V8.GC_HEAP_ENSURE_SWEEPING_COMPLETED",
+              "ms": 2.806,
+              "args": {
+                "epoch": 8,
+                "value": {
+                  "epoch": 8,
+                  "mode": "unified heap",
+                  "sweeping_reason": "start major marking"
+                }
+              }
+            },
+            {
+              "name": "MajorGC",
+              "ms": 2.401,
+              "args": {
+                "type": "finalize incremental marking via stack guard",
+                "usedHeapSizeAfter": 15915248,
+                "usedHeapSizeBefore": 16912060
+              }
+            },
+            {
+              "name": "V8.GCFinalizeMC",
+              "ms": 2.363,
+              "args": {}
+            }
+          ],
+          "topOwnSamples": [
+            {
+              "ms": 92.287,
+              "frame": {
+                "functionName": "(program)",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 79.00900000000001,
+              "frame": {
+                "functionName": "Le",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 8,
+                "columnNumber": 113973
+              }
+            },
+            {
+              "ms": 53.379000000000005,
+              "frame": {
+                "functionName": "getBoundingClientRect",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 52.18900000000001,
+              "frame": {
+                "functionName": "getBoundingClientRect",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 45.458,
+              "frame": {
+                "functionName": "l",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 8,
+                "columnNumber": 109812
+              }
+            },
+            {
+              "ms": 18.064000000000004,
+              "frame": {
+                "functionName": "hf",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4200/assets/shell-startup-CfVxUuS6.js",
+                "lineNumber": 68,
+                "columnNumber": 289972
+              }
+            },
+            {
+              "ms": 16.552,
+              "frame": {
+                "functionName": "encode",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 15.812999999999999,
+              "frame": {
+                "functionName": "writeJournal",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4200/assets/shell-startup-CfVxUuS6.js",
+                "lineNumber": 68,
+                "columnNumber": 661950
+              }
+            },
+            {
+              "ms": 12.526,
+              "frame": {
+                "functionName": "y",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 8,
+                "columnNumber": 114233
+              }
+            },
+            {
+              "ms": 12.477000000000002,
+              "frame": {
+                "functionName": "Ce",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 8,
+                "columnNumber": 109169
+              }
+            }
+          ]
+        },
+        {
+          "at": 42503180073,
+          "ms": 356.395,
+          "nested": [
+            {
+              "name": "v8.callFunction",
+              "ms": 16.821,
+              "args": {}
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 15.625,
+              "args": {}
+            },
+            {
+              "name": "FunctionCall",
+              "ms": 15.616,
+              "args": {
+                "data": {
+                  "columnNumber": 136614,
+                  "frame": "CA1614DFB90AA551CC697336FF6376EA",
+                  "functionName": "",
+                  "isolate": "14749460510858057726",
+                  "lineNumber": 8,
+                  "sampleTraceId": 365773904727725,
+                  "scriptId": "7",
+                  "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js"
+                }
+              }
+            },
+            {
+              "name": "FireAnimationFrame",
+              "ms": 14.927,
+              "args": {
+                "data": {
+                  "frame": "CA1614DFB90AA551CC697336FF6376EA",
+                  "id": 176
+                }
+              }
+            },
+            {
+              "name": "FireAnimationFrame",
+              "ms": 14.922,
+              "args": {
+                "data": {
+                  "frame": "CA1614DFB90AA551CC697336FF6376EA",
+                  "id": 174
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 14.918,
+              "args": {}
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 14.912,
+              "args": {}
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 14.191,
+              "args": {}
+            },
+            {
+              "name": "FunctionCall",
+              "ms": 14.178,
+              "args": {
+                "data": {
+                  "columnNumber": 136614,
+                  "frame": "CA1614DFB90AA551CC697336FF6376EA",
+                  "functionName": "",
+                  "isolate": "14749460510858057726",
+                  "lineNumber": 8,
+                  "sampleTraceId": 365773904727601,
+                  "scriptId": "7",
+                  "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js"
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 12.696,
+              "args": {}
+            },
+            {
+              "name": "FunctionCall",
+              "ms": 12.682,
+              "args": {
+                "data": {
+                  "columnNumber": 136614,
+                  "frame": "CA1614DFB90AA551CC697336FF6376EA",
+                  "functionName": "",
+                  "isolate": "14749460510858057726",
+                  "lineNumber": 8,
+                  "sampleTraceId": 365773904727563,
+                  "scriptId": "7",
+                  "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js"
+                }
+              }
+            },
+            {
+              "name": "FireAnimationFrame",
+              "ms": 12.592,
+              "args": {
+                "data": {
+                  "frame": "CA1614DFB90AA551CC697336FF6376EA",
+                  "id": 185
+                }
+              }
+            }
+          ],
+          "topOwnSamples": [
+            {
+              "ms": 65.55500000000002,
+              "frame": {
+                "functionName": "(program)",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 21.978,
+              "frame": {
+                "functionName": "hasResearch",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4200/assets/shell-startup-CfVxUuS6.js",
+                "lineNumber": 68,
+                "columnNumber": 366310
+              }
+            },
+            {
+              "ms": 8.016,
+              "frame": {
+                "functionName": "(garbage collector)",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 7.734,
+              "frame": {
+                "functionName": "op",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 8,
+                "columnNumber": 8047
+              }
+            },
+            {
+              "ms": 4.7010000000000005,
+              "frame": {
+                "functionName": "El",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 7,
+                "columnNumber": 97216
+              }
+            },
+            {
+              "ms": 4.693,
+              "frame": {
+                "functionName": "economicContextKey",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4200/assets/shell-startup-CfVxUuS6.js",
+                "lineNumber": 68,
+                "columnNumber": 360286
+              }
+            },
+            {
+              "ms": 4.681,
+              "frame": {
+                "functionName": "e.cloneElement",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 0,
+                "columnNumber": 5413
+              }
+            },
+            {
+              "ms": 4.643,
+              "frame": {
+                "functionName": "op",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 8,
+                "columnNumber": 8047
+              }
+            },
+            {
+              "ms": 4.436,
+              "frame": {
+                "functionName": "zc",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 71,
+                "columnNumber": 112490
+              }
+            },
+            {
+              "ms": 4.165,
+              "frame": {
+                "functionName": "Z",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4200/assets/shell-startup-CfVxUuS6.js",
+                "lineNumber": 68,
+                "columnNumber": 724981
+              }
+            }
+          ]
+        },
+        {
+          "at": 42516052883,
+          "ms": 457.246,
+          "nested": [
+            {
+              "name": "FireAnimationFrame",
+              "ms": 53.396,
+              "args": {
+                "data": {
+                  "frame": "CA1614DFB90AA551CC697336FF6376EA",
+                  "id": 3143
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 53.387,
+              "args": {}
+            },
+            {
+              "name": "FunctionCall",
+              "ms": 28.789,
+              "args": {
+                "data": {
+                  "columnNumber": 64900,
+                  "frame": "CA1614DFB90AA551CC697336FF6376EA",
+                  "functionName": "",
+                  "isolate": "14749460510858057726",
+                  "lineNumber": 77,
+                  "sampleTraceId": 365773904718913,
+                  "scriptId": "7",
+                  "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js"
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 24.552,
+              "args": {}
+            },
+            {
+              "name": "FunctionCall",
+              "ms": 24.534,
+              "args": {
+                "data": {
+                  "columnNumber": 136614,
+                  "frame": "CA1614DFB90AA551CC697336FF6376EA",
+                  "functionName": "",
+                  "isolate": "14749460510858057726",
+                  "lineNumber": 8,
+                  "sampleTraceId": 365773904718916,
+                  "scriptId": "7",
+                  "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js"
+                }
+              }
+            },
+            {
+              "name": "FireAnimationFrame",
+              "ms": 21.734,
+              "args": {
+                "data": {
+                  "frame": "CA1614DFB90AA551CC697336FF6376EA",
+                  "id": 3161
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 21.723,
+              "args": {}
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 19.814,
+              "args": {}
+            },
+            {
+              "name": "FunctionCall",
+              "ms": 19.803,
+              "args": {
+                "data": {
+                  "columnNumber": 136614,
+                  "frame": "CA1614DFB90AA551CC697336FF6376EA",
+                  "functionName": "",
+                  "isolate": "14749460510858057726",
+                  "lineNumber": 8,
+                  "sampleTraceId": 365773904718899,
+                  "scriptId": "7",
+                  "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js"
+                }
+              }
+            },
+            {
+              "name": "FireAnimationFrame",
+              "ms": 19.366,
+              "args": {
+                "data": {
+                  "frame": "CA1614DFB90AA551CC697336FF6376EA",
+                  "id": 3164
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 19.355,
+              "args": {}
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 19.328,
+              "args": {}
+            }
+          ],
+          "topOwnSamples": [
+            {
+              "ms": 72.04200000000003,
+              "frame": {
+                "functionName": "(program)",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 39.914,
+              "frame": {
+                "functionName": "zc",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 71,
+                "columnNumber": 112490
+              }
+            },
+            {
+              "ms": 18.413,
+              "frame": {
+                "functionName": "hasResearch",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4200/assets/shell-startup-CfVxUuS6.js",
+                "lineNumber": 68,
+                "columnNumber": 366310
+              }
+            },
+            {
+              "ms": 14.404,
+              "frame": {
+                "functionName": "Z",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4200/assets/shell-startup-CfVxUuS6.js",
+                "lineNumber": 68,
+                "columnNumber": 724981
+              }
+            },
+            {
+              "ms": 12.731,
+              "frame": {
+                "functionName": "Xd",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 7,
+                "columnNumber": 128431
+              }
+            },
+            {
+              "ms": 9.525,
+              "frame": {
+                "functionName": "economicContextKey",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4200/assets/shell-startup-CfVxUuS6.js",
+                "lineNumber": 68,
+                "columnNumber": 360286
+              }
+            },
+            {
+              "ms": 8.631,
+              "frame": {
+                "functionName": "Df",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 76,
+                "columnNumber": 40961
+              }
+            },
+            {
+              "ms": 7.866,
+              "frame": {
+                "functionName": "op",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 8,
+                "columnNumber": 8047
+              }
+            },
+            {
+              "ms": 7.095,
+              "frame": {
+                "functionName": "tk",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4200/assets/shell-startup-CfVxUuS6.js",
+                "lineNumber": 72,
+                "columnNumber": 48926
+              }
+            },
+            {
+              "ms": 6.4270000000000005,
+              "frame": {
+                "functionName": "op",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 8,
+                "columnNumber": 8047
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "no-filters",
+      "traceSha256": "fb36d15bdb16d0bc0d1ffbe0f8bf2661a134a44c510e91d26b042bf0808ed74f",
+      "profileSha256": "95eeceea10916950ad6c26f0b83aea9b086afcff46f753ac79d5f642d29e77a6",
+      "roots": [
+        {
+          "at": 42528869714,
+          "ms": 660.422,
+          "nested": [
+            {
+              "name": "v8.callFunction",
+              "ms": 239.732,
+              "args": {}
+            },
+            {
+              "name": "FunctionCall",
+              "ms": 239.719,
+              "args": {
+                "data": {
+                  "columnNumber": 136614,
+                  "frame": "765F46AC5FF705E09582338BA4DC02CF",
+                  "functionName": "",
+                  "isolate": "3448182803399472312",
+                  "lineNumber": 8,
+                  "sampleTraceId": 5934046365766747,
+                  "scriptId": "7",
+                  "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js"
+                }
+              }
+            },
+            {
+              "name": "UpdateLayoutTree",
+              "ms": 33.263,
+              "args": {
+                "beginData": {
+                  "frame": "765F46AC5FF705E09582338BA4DC02CF"
+                },
+                "elementCount": 3073
+              }
+            },
+            {
+              "name": "Layout",
+              "ms": 33.197,
+              "args": {
+                "beginData": {
+                  "dirtyObjects": 2096,
+                  "frame": "765F46AC5FF705E09582338BA4DC02CF",
+                  "partialLayout": false,
+                  "totalObjects": 2104
+                },
+                "endData": {
+                  "layoutRoots": [
+                    {
+                      "depth": 1,
+                      "nodeId": 2,
+                      "nodeName": "#document",
+                      "quads": [
+                        [
+                          0,
+                          0,
+                          1280,
+                          0,
+                          1280,
+                          800,
+                          0,
+                          800
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Layout",
+              "ms": 16.495,
+              "args": {
+                "beginData": {
+                  "dirtyObjects": 1463,
+                  "frame": "765F46AC5FF705E09582338BA4DC02CF",
+                  "partialLayout": false,
+                  "totalObjects": 3907
+                },
+                "endData": {
+                  "layoutRoots": [
+                    {
+                      "depth": 1,
+                      "nodeId": 2,
+                      "nodeName": "#document",
+                      "quads": [
+                        [
+                          0,
+                          0,
+                          1280,
+                          0,
+                          1280,
+                          800,
+                          0,
+                          800
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "UpdateLayoutTree",
+              "ms": 11.323,
+              "args": {
+                "beginData": {
+                  "frame": "765F46AC5FF705E09582338BA4DC02CF"
+                },
+                "elementCount": 3068
+              }
+            },
+            {
+              "name": "UpdateLayoutTree",
+              "ms": 10.309,
+              "args": {
+                "beginData": {
+                  "frame": "765F46AC5FF705E09582338BA4DC02CF"
+                },
+                "elementCount": 2805
+              }
+            },
+            {
+              "name": "UpdateLayoutTree",
+              "ms": 5.67,
+              "args": {
+                "beginData": {
+                  "frame": "765F46AC5FF705E09582338BA4DC02CF"
+                },
+                "elementCount": 955
+              }
+            },
+            {
+              "name": "V8.GCIncrementalMarkingStart",
+              "ms": 4.254,
+              "args": {
+                "value": {
+                  "gc_reason": "global allocation limit",
+                  "global_allocation_limit": 129930521,
+                  "global_consumed_bytes": 129949604,
+                  "global_space_available": 0,
+                  "old_gen_allocation_limit": 44693232,
+                  "old_gen_consumed_bytes": 10166492,
+                  "old_gen_space_available": 34526740,
+                  "reason": "global allocation limit reached"
+                }
+              }
+            },
+            {
+              "name": "MajorGC",
+              "ms": 4.211,
+              "args": {
+                "type": "finalize incremental marking via stack guard",
+                "usedHeapSizeAfter": 31919308,
+                "usedHeapSizeBefore": 46887048
+              }
+            },
+            {
+              "name": "V8.GCFinalizeMC",
+              "ms": 4.162,
+              "args": {}
+            },
+            {
+              "name": "V8.GC_MARK_COMPACTOR",
+              "ms": 4.138,
+              "args": {
+                "epoch": 21
+              }
+            }
+          ],
+          "topOwnSamples": [
+            {
+              "ms": 92.33800000000004,
+              "frame": {
+                "functionName": "(program)",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 89.38700000000001,
+              "frame": {
+                "functionName": "Le",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 8,
+                "columnNumber": 113973
+              }
+            },
+            {
+              "ms": 57.883,
+              "frame": {
+                "functionName": "getBoundingClientRect",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 51.86299999999999,
+              "frame": {
+                "functionName": "l",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 8,
+                "columnNumber": 109812
+              }
+            },
+            {
+              "ms": 43.955000000000005,
+              "frame": {
+                "functionName": "getBoundingClientRect",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 19.108000000000004,
+              "frame": {
+                "functionName": "hf",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4200/assets/shell-startup-CfVxUuS6.js",
+                "lineNumber": 68,
+                "columnNumber": 289972
+              }
+            },
+            {
+              "ms": 17.46,
+              "frame": {
+                "functionName": "writeJournal",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4200/assets/shell-startup-CfVxUuS6.js",
+                "lineNumber": 68,
+                "columnNumber": 661950
+              }
+            },
+            {
+              "ms": 17.14,
+              "frame": {
+                "functionName": "encode",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 16.109,
+              "frame": {
+                "functionName": "(garbage collector)",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 12.956,
+              "frame": {
+                "functionName": "Ee",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 8,
+                "columnNumber": 109677
+              }
+            }
+          ]
+        },
+        {
+          "at": 42529531962,
+          "ms": 340.413,
+          "nested": [
+            {
+              "name": "FireAnimationFrame",
+              "ms": 14.33,
+              "args": {
+                "data": {
+                  "frame": "765F46AC5FF705E09582338BA4DC02CF",
+                  "id": 174
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 14.321,
+              "args": {}
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 13.209,
+              "args": {}
+            },
+            {
+              "name": "FireAnimationFrame",
+              "ms": 12.938,
+              "args": {
+                "data": {
+                  "frame": "765F46AC5FF705E09582338BA4DC02CF",
+                  "id": 176
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 12.93,
+              "args": {}
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 12.284,
+              "args": {}
+            },
+            {
+              "name": "FunctionCall",
+              "ms": 12.273,
+              "args": {
+                "data": {
+                  "columnNumber": 136614,
+                  "frame": "765F46AC5FF705E09582338BA4DC02CF",
+                  "functionName": "",
+                  "isolate": "3448182803399472312",
+                  "lineNumber": 8,
+                  "sampleTraceId": 5934046365762411,
+                  "scriptId": "7",
+                  "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js"
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 12.112,
+              "args": {}
+            },
+            {
+              "name": "FunctionCall",
+              "ms": 12.101,
+              "args": {
+                "data": {
+                  "columnNumber": 136614,
+                  "frame": "765F46AC5FF705E09582338BA4DC02CF",
+                  "functionName": "",
+                  "isolate": "3448182803399472312",
+                  "lineNumber": 8,
+                  "sampleTraceId": 5934046365762511,
+                  "scriptId": "7",
+                  "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js"
+                }
+              }
+            },
+            {
+              "name": "FireAnimationFrame",
+              "ms": 12.06,
+              "args": {
+                "data": {
+                  "frame": "765F46AC5FF705E09582338BA4DC02CF",
+                  "id": 198
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 12.053,
+              "args": {}
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 11.859,
+              "args": {}
+            }
+          ],
+          "topOwnSamples": [
+            {
+              "ms": 66.91899999999998,
+              "frame": {
+                "functionName": "(program)",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 17.204,
+              "frame": {
+                "functionName": "Z",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4200/assets/shell-startup-CfVxUuS6.js",
+                "lineNumber": 68,
+                "columnNumber": 724981
+              }
+            },
+            {
+              "ms": 10.507000000000001,
+              "frame": {
+                "functionName": "hasResearch",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4200/assets/shell-startup-CfVxUuS6.js",
+                "lineNumber": 68,
+                "columnNumber": 366310
+              }
+            },
+            {
+              "ms": 7.64,
+              "frame": {
+                "functionName": "op",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 8,
+                "columnNumber": 8047
+              }
+            },
+            {
+              "ms": 7.566000000000001,
+              "frame": {
+                "functionName": "zc",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 71,
+                "columnNumber": 112490
+              }
+            },
+            {
+              "ms": 4.875,
+              "frame": {
+                "functionName": "op",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 8,
+                "columnNumber": 8047
+              }
+            },
+            {
+              "ms": 4.760999999999999,
+              "frame": {
+                "functionName": "gi",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 7,
+                "columnNumber": 27903
+              }
+            },
+            {
+              "ms": 4.739,
+              "frame": {
+                "functionName": "Xd",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 7,
+                "columnNumber": 128431
+              }
+            },
+            {
+              "ms": 4.735,
+              "frame": {
+                "functionName": "El",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 7,
+                "columnNumber": 97216
+              }
+            },
+            {
+              "ms": 4.645,
+              "frame": {
+                "functionName": "np",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 8,
+                "columnNumber": 71
+              }
+            }
+          ]
+        },
+        {
+          "at": 42542355262,
+          "ms": 484.419,
+          "nested": [
+            {
+              "name": "FireAnimationFrame",
+              "ms": 50.985,
+              "args": {
+                "data": {
+                  "frame": "765F46AC5FF705E09582338BA4DC02CF",
+                  "id": 3151
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 50.976,
+              "args": {}
+            },
+            {
+              "name": "FunctionCall",
+              "ms": 29.367,
+              "args": {
+                "data": {
+                  "columnNumber": 64900,
+                  "frame": "765F46AC5FF705E09582338BA4DC02CF",
+                  "functionName": "",
+                  "isolate": "3448182803399472312",
+                  "lineNumber": 77,
+                  "sampleTraceId": 5934046365753638,
+                  "scriptId": "7",
+                  "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js"
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 21.826,
+              "args": {}
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 21.558,
+              "args": {}
+            },
+            {
+              "name": "FunctionCall",
+              "ms": 21.541,
+              "args": {
+                "data": {
+                  "columnNumber": 136614,
+                  "frame": "765F46AC5FF705E09582338BA4DC02CF",
+                  "functionName": "",
+                  "isolate": "3448182803399472312",
+                  "lineNumber": 8,
+                  "sampleTraceId": 5934046365753635,
+                  "scriptId": "7",
+                  "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js"
+                }
+              }
+            },
+            {
+              "name": "FireAnimationFrame",
+              "ms": 21.304,
+              "args": {
+                "data": {
+                  "frame": "765F46AC5FF705E09582338BA4DC02CF",
+                  "id": 3154
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 21.294,
+              "args": {}
+            },
+            {
+              "name": "FireAnimationFrame",
+              "ms": 21.133,
+              "args": {
+                "data": {
+                  "frame": "765F46AC5FF705E09582338BA4DC02CF",
+                  "id": 3152
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 21.122,
+              "args": {}
+            },
+            {
+              "name": "FireAnimationFrame",
+              "ms": 21.109,
+              "args": {
+                "data": {
+                  "frame": "765F46AC5FF705E09582338BA4DC02CF",
+                  "id": 3160
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 21.065,
+              "args": {}
+            }
+          ],
+          "topOwnSamples": [
+            {
+              "ms": 76.57300000000002,
+              "frame": {
+                "functionName": "(program)",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 41.873,
+              "frame": {
+                "functionName": "zc",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 71,
+                "columnNumber": 112490
+              }
+            },
+            {
+              "ms": 20.688,
+              "frame": {
+                "functionName": "hasResearch",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4200/assets/shell-startup-CfVxUuS6.js",
+                "lineNumber": 68,
+                "columnNumber": 366310
+              }
+            },
+            {
+              "ms": 10.357000000000001,
+              "frame": {
+                "functionName": "Xd",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 7,
+                "columnNumber": 128431
+              }
+            },
+            {
+              "ms": 9.786999999999999,
+              "frame": {
+                "functionName": "Z",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4200/assets/shell-startup-CfVxUuS6.js",
+                "lineNumber": 68,
+                "columnNumber": 724981
+              }
+            },
+            {
+              "ms": 7.979,
+              "frame": {
+                "functionName": "op",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 8,
+                "columnNumber": 8047
+              }
+            },
+            {
+              "ms": 6.765000000000001,
+              "frame": {
+                "functionName": "Df",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 76,
+                "columnNumber": 40961
+              }
+            },
+            {
+              "ms": 6.362,
+              "frame": {
+                "functionName": "Wo",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 7,
+                "columnNumber": 49101
+              }
+            },
+            {
+              "ms": 6.319000000000001,
+              "frame": {
+                "functionName": "op",
+                "scriptId": "7",
+                "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js",
+                "lineNumber": 8,
+                "columnNumber": 8047
+              }
+            },
+            {
+              "ms": 6.264,
+              "frame": {
+                "functionName": "hasResearch",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4200/assets/shell-startup-CfVxUuS6.js",
+                "lineNumber": 68,
+                "columnNumber": 366310
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scenario": "prototype",
+      "traceSha256": "16f11ce8fe126d559a0f20bab2ecbeacf5fa448a2869f8adedfe5bdfb70c619e",
+      "profileSha256": "2145a6c173effc69508e6f5423e7cea71be3f163b6ee7821184122986a68c8d5",
+      "roots": [
+        {
+          "at": 42584761866,
+          "ms": 690.928,
+          "nested": [
+            {
+              "name": "v8.callFunction",
+              "ms": 235.017,
+              "args": {}
+            },
+            {
+              "name": "FunctionCall",
+              "ms": 235.006,
+              "args": {
+                "data": {
+                  "columnNumber": 136614,
+                  "frame": "A892FF6AE41AA128D6AF906C31EE92A3",
+                  "functionName": "",
+                  "isolate": "13127808548379342756",
+                  "lineNumber": 8,
+                  "sampleTraceId": 4461170968415689,
+                  "scriptId": "8",
+                  "url": "http://127.0.0.1:4201/assets/vendor-CXE01CXJ.js"
+                }
+              }
+            },
+            {
+              "name": "Layout",
+              "ms": 38.462,
+              "args": {
+                "beginData": {
+                  "dirtyObjects": 2096,
+                  "frame": "A892FF6AE41AA128D6AF906C31EE92A3",
+                  "partialLayout": false,
+                  "totalObjects": 2104
+                },
+                "endData": {
+                  "layoutRoots": [
+                    {
+                      "depth": 1,
+                      "nodeId": 1,
+                      "nodeName": "#document",
+                      "quads": [
+                        [
+                          0,
+                          0,
+                          1280,
+                          0,
+                          1280,
+                          800,
+                          0,
+                          800
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "UpdateLayoutTree",
+              "ms": 32.512,
+              "args": {
+                "beginData": {
+                  "frame": "A892FF6AE41AA128D6AF906C31EE92A3"
+                },
+                "elementCount": 3073
+              }
+            },
+            {
+              "name": "Layout",
+              "ms": 12.888,
+              "args": {
+                "beginData": {
+                  "dirtyObjects": 1463,
+                  "frame": "A892FF6AE41AA128D6AF906C31EE92A3",
+                  "partialLayout": false,
+                  "totalObjects": 3907
+                },
+                "endData": {
+                  "layoutRoots": [
+                    {
+                      "depth": 1,
+                      "nodeId": 1,
+                      "nodeName": "#document",
+                      "quads": [
+                        [
+                          0,
+                          0,
+                          1280,
+                          0,
+                          1280,
+                          800,
+                          0,
+                          800
+                        ]
+                      ]
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "UpdateLayoutTree",
+              "ms": 11.512,
+              "args": {
+                "beginData": {
+                  "frame": "A892FF6AE41AA128D6AF906C31EE92A3"
+                },
+                "elementCount": 3068
+              }
+            },
+            {
+              "name": "UpdateLayoutTree",
+              "ms": 10.276,
+              "args": {
+                "beginData": {
+                  "frame": "A892FF6AE41AA128D6AF906C31EE92A3"
+                },
+                "elementCount": 2805
+              }
+            },
+            {
+              "name": "V8.GCIncrementalMarkingStart",
+              "ms": 5.934,
+              "args": {
+                "value": {
+                  "gc_reason": "global allocation limit",
+                  "global_allocation_limit": 130060736,
+                  "global_consumed_bytes": 130071136,
+                  "global_space_available": 0,
+                  "old_gen_allocation_limit": 44602896,
+                  "old_gen_consumed_bytes": 10170744,
+                  "old_gen_space_available": 34432152,
+                  "reason": "global allocation limit reached"
+                }
+              }
+            },
+            {
+              "name": "UpdateLayoutTree",
+              "ms": 5.734,
+              "args": {
+                "beginData": {
+                  "frame": "A892FF6AE41AA128D6AF906C31EE92A3"
+                },
+                "elementCount": 955
+              }
+            },
+            {
+              "name": "V8.GC_HEAP_ENSURE_SWEEPING_COMPLETED",
+              "ms": 5.583,
+              "args": {
+                "epoch": 9,
+                "value": {
+                  "epoch": 9,
+                  "mode": "unified heap",
+                  "sweeping_reason": "start major marking"
+                }
+              }
+            },
+            {
+              "name": "MajorGC",
+              "ms": 2.598,
+              "args": {
+                "type": "finalize incremental marking via stack guard",
+                "usedHeapSizeAfter": 15731500,
+                "usedHeapSizeBefore": 16520012
+              }
+            },
+            {
+              "name": "V8.GCFinalizeMC",
+              "ms": 2.561,
+              "args": {}
+            }
+          ],
+          "topOwnSamples": [
+            {
+              "ms": 103.38700000000001,
+              "frame": {
+                "functionName": "(program)",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 92.67799999999997,
+              "frame": {
+                "functionName": "Le",
+                "scriptId": "8",
+                "url": "http://127.0.0.1:4201/assets/vendor-CXE01CXJ.js",
+                "lineNumber": 8,
+                "columnNumber": 113973
+              }
+            },
+            {
+              "ms": 51.49700000000001,
+              "frame": {
+                "functionName": "getBoundingClientRect",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 48.82299999999999,
+              "frame": {
+                "functionName": "getBoundingClientRect",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 37.00800000000001,
+              "frame": {
+                "functionName": "l",
+                "scriptId": "8",
+                "url": "http://127.0.0.1:4201/assets/vendor-CXE01CXJ.js",
+                "lineNumber": 8,
+                "columnNumber": 109812
+              }
+            },
+            {
+              "ms": 19.583,
+              "frame": {
+                "functionName": "gf",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4201/assets/shell-startup-CWkep9GC.js",
+                "lineNumber": 68,
+                "columnNumber": 289972
+              }
+            },
+            {
+              "ms": 17.369,
+              "frame": {
+                "functionName": "encode",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 17.036,
+              "frame": {
+                "functionName": "Ce",
+                "scriptId": "8",
+                "url": "http://127.0.0.1:4201/assets/vendor-CXE01CXJ.js",
+                "lineNumber": 8,
+                "columnNumber": 109169
+              }
+            },
+            {
+              "ms": 16.445,
+              "frame": {
+                "functionName": "Ee",
+                "scriptId": "8",
+                "url": "http://127.0.0.1:4201/assets/vendor-CXE01CXJ.js",
+                "lineNumber": 8,
+                "columnNumber": 109677
+              }
+            },
+            {
+              "ms": 16.225,
+              "frame": {
+                "functionName": "writeJournal",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4201/assets/shell-startup-CWkep9GC.js",
+                "lineNumber": 68,
+                "columnNumber": 661949
+              }
+            }
+          ]
+        },
+        {
+          "at": 42585454916,
+          "ms": 385.012,
+          "nested": [
+            {
+              "name": "FireAnimationFrame",
+              "ms": 25.156,
+              "args": {
+                "data": {
+                  "frame": "A892FF6AE41AA128D6AF906C31EE92A3",
+                  "id": 185
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 25.144,
+              "args": {}
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 22.333,
+              "args": {}
+            },
+            {
+              "name": "FunctionCall",
+              "ms": 22.316,
+              "args": {
+                "data": {
+                  "columnNumber": 136614,
+                  "frame": "A892FF6AE41AA128D6AF906C31EE92A3",
+                  "functionName": "",
+                  "isolate": "13127808548379342756",
+                  "lineNumber": 8,
+                  "sampleTraceId": 4461170968418938,
+                  "scriptId": "8",
+                  "url": "http://127.0.0.1:4201/assets/vendor-CXE01CXJ.js"
+                }
+              }
+            },
+            {
+              "name": "FireAnimationFrame",
+              "ms": 18.187,
+              "args": {
+                "data": {
+                  "frame": "A892FF6AE41AA128D6AF906C31EE92A3",
+                  "id": 171
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 18.17,
+              "args": {}
+            },
+            {
+              "name": "FireAnimationFrame",
+              "ms": 16.606,
+              "args": {
+                "data": {
+                  "frame": "A892FF6AE41AA128D6AF906C31EE92A3",
+                  "id": 160
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 16.597,
+              "args": {}
+            },
+            {
+              "name": "FireAnimationFrame",
+              "ms": 16.322,
+              "args": {
+                "data": {
+                  "frame": "A892FF6AE41AA128D6AF906C31EE92A3",
+                  "id": 174
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 16.313,
+              "args": {}
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 16.064,
+              "args": {}
+            },
+            {
+              "name": "FunctionCall",
+              "ms": 16.055,
+              "args": {
+                "data": {
+                  "columnNumber": 136614,
+                  "frame": "A892FF6AE41AA128D6AF906C31EE92A3",
+                  "functionName": "",
+                  "isolate": "13127808548379342756",
+                  "lineNumber": 8,
+                  "sampleTraceId": 4461170968418948,
+                  "scriptId": "8",
+                  "url": "http://127.0.0.1:4201/assets/vendor-CXE01CXJ.js"
+                }
+              }
+            }
+          ],
+          "topOwnSamples": [
+            {
+              "ms": 60.312,
+              "frame": {
+                "functionName": "(program)",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 16.998,
+              "frame": {
+                "functionName": "hasResearch",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4201/assets/shell-startup-CWkep9GC.js",
+                "lineNumber": 68,
+                "columnNumber": 366310
+              }
+            },
+            {
+              "ms": 11.292,
+              "frame": {
+                "functionName": "(garbage collector)",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 10.374,
+              "frame": {
+                "functionName": "zc",
+                "scriptId": "8",
+                "url": "http://127.0.0.1:4201/assets/vendor-CXE01CXJ.js",
+                "lineNumber": 71,
+                "columnNumber": 112490
+              }
+            },
+            {
+              "ms": 8.01,
+              "frame": {
+                "functionName": "Xd",
+                "scriptId": "8",
+                "url": "http://127.0.0.1:4201/assets/vendor-CXE01CXJ.js",
+                "lineNumber": 7,
+                "columnNumber": 128431
+              }
+            },
+            {
+              "ms": 7.106,
+              "frame": {
+                "functionName": "op",
+                "scriptId": "8",
+                "url": "http://127.0.0.1:4201/assets/vendor-CXE01CXJ.js",
+                "lineNumber": 8,
+                "columnNumber": 8047
+              }
+            },
+            {
+              "ms": 6.848,
+              "frame": {
+                "functionName": "hasResearch",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4201/assets/shell-startup-CWkep9GC.js",
+                "lineNumber": 68,
+                "columnNumber": 366310
+              }
+            },
+            {
+              "ms": 5.460999999999999,
+              "frame": {
+                "functionName": "P",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4201/assets/shell-startup-CWkep9GC.js",
+                "lineNumber": 68,
+                "columnNumber": 10272
+              }
+            },
+            {
+              "ms": 4.806,
+              "frame": {
+                "functionName": "Jt",
+                "scriptId": "8",
+                "url": "http://127.0.0.1:4201/assets/vendor-CXE01CXJ.js",
+                "lineNumber": 7,
+                "columnNumber": 8564
+              }
+            },
+            {
+              "ms": 4.801,
+              "frame": {
+                "functionName": "Z",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4201/assets/shell-startup-CWkep9GC.js",
+                "lineNumber": 68,
+                "columnNumber": 724980
+              }
+            }
+          ]
+        },
+        {
+          "at": 42598603921,
+          "ms": 461.278,
+          "nested": [
+            {
+              "name": "FireAnimationFrame",
+              "ms": 50.74,
+              "args": {
+                "data": {
+                  "frame": "A892FF6AE41AA128D6AF906C31EE92A3",
+                  "id": 3105
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 50.732,
+              "args": {}
+            },
+            {
+              "name": "FunctionCall",
+              "ms": 27.88,
+              "args": {
+                "data": {
+                  "columnNumber": 64900,
+                  "frame": "A892FF6AE41AA128D6AF906C31EE92A3",
+                  "functionName": "",
+                  "isolate": "13127808548379342756",
+                  "lineNumber": 77,
+                  "sampleTraceId": 4461170968410380,
+                  "scriptId": "8",
+                  "url": "http://127.0.0.1:4201/assets/vendor-CXE01CXJ.js"
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 22.812,
+              "args": {}
+            },
+            {
+              "name": "FunctionCall",
+              "ms": 22.795,
+              "args": {
+                "data": {
+                  "columnNumber": 136614,
+                  "frame": "A892FF6AE41AA128D6AF906C31EE92A3",
+                  "functionName": "",
+                  "isolate": "13127808548379342756",
+                  "lineNumber": 8,
+                  "sampleTraceId": 4461170968410382,
+                  "scriptId": "8",
+                  "url": "http://127.0.0.1:4201/assets/vendor-CXE01CXJ.js"
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 22.647,
+              "args": {}
+            },
+            {
+              "name": "FireAnimationFrame",
+              "ms": 21.911,
+              "args": {
+                "data": {
+                  "frame": "A892FF6AE41AA128D6AF906C31EE92A3",
+                  "id": 3112
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 21.902,
+              "args": {}
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 21.569,
+              "args": {}
+            },
+            {
+              "name": "FunctionCall",
+              "ms": 21.552,
+              "args": {
+                "data": {
+                  "columnNumber": 136614,
+                  "frame": "A892FF6AE41AA128D6AF906C31EE92A3",
+                  "functionName": "",
+                  "isolate": "13127808548379342756",
+                  "lineNumber": 8,
+                  "sampleTraceId": 4461170968410342,
+                  "scriptId": "8",
+                  "url": "http://127.0.0.1:4201/assets/vendor-CXE01CXJ.js"
+                }
+              }
+            },
+            {
+              "name": "FireAnimationFrame",
+              "ms": 21.067,
+              "args": {
+                "data": {
+                  "frame": "A892FF6AE41AA128D6AF906C31EE92A3",
+                  "id": 3113
+                }
+              }
+            },
+            {
+              "name": "v8.callFunction",
+              "ms": 21.056,
+              "args": {}
+            }
+          ],
+          "topOwnSamples": [
+            {
+              "ms": 74.98700000000002,
+              "frame": {
+                "functionName": "(program)",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 39.645999999999994,
+              "frame": {
+                "functionName": "zc",
+                "scriptId": "8",
+                "url": "http://127.0.0.1:4201/assets/vendor-CXE01CXJ.js",
+                "lineNumber": 71,
+                "columnNumber": 112490
+              }
+            },
+            {
+              "ms": 21.284000000000002,
+              "frame": {
+                "functionName": "hasResearch",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4201/assets/shell-startup-CWkep9GC.js",
+                "lineNumber": 68,
+                "columnNumber": 366310
+              }
+            },
+            {
+              "ms": 9.806,
+              "frame": {
+                "functionName": "Z",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4201/assets/shell-startup-CWkep9GC.js",
+                "lineNumber": 68,
+                "columnNumber": 724980
+              }
+            },
+            {
+              "ms": 9.522,
+              "frame": {
+                "functionName": "Df",
+                "scriptId": "8",
+                "url": "http://127.0.0.1:4201/assets/vendor-CXE01CXJ.js",
+                "lineNumber": 76,
+                "columnNumber": 40961
+              }
+            },
+            {
+              "ms": 8.884,
+              "frame": {
+                "functionName": "ak",
+                "scriptId": "5",
+                "url": "http://127.0.0.1:4201/assets/shell-startup-CWkep9GC.js",
+                "lineNumber": 72,
+                "columnNumber": 49189
+              }
+            },
+            {
+              "ms": 8.018,
+              "frame": {
+                "functionName": "Xd",
+                "scriptId": "8",
+                "url": "http://127.0.0.1:4201/assets/vendor-CXE01CXJ.js",
+                "lineNumber": 7,
+                "columnNumber": 128431
+              }
+            },
+            {
+              "ms": 6.475,
+              "frame": {
+                "functionName": "(garbage collector)",
+                "scriptId": "0",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            },
+            {
+              "ms": 6.433,
+              "frame": {
+                "functionName": "op",
+                "scriptId": "8",
+                "url": "http://127.0.0.1:4201/assets/vendor-CXE01CXJ.js",
+                "lineNumber": 8,
+                "columnNumber": 8047
+              }
+            },
+            {
+              "ms": 4.970000000000001,
+              "frame": {
+                "functionName": "r",
+                "scriptId": "8",
+                "url": "http://127.0.0.1:4201/assets/vendor-CXE01CXJ.js",
+                "lineNumber": 71,
+                "columnNumber": 138063
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "limits": "Verified instrumentation queues early worker messages before dynamic import. Earlier recordings without this queue are discarded. Single diagnostic runs with tracing overhead; counterfactuals are not product changes, prototype source rolled back.",
+  "realEntry": {
+    "rawSha256": "3722bf87762fd2b042bf800df82e073440ae9a27c44bdd5d901df19cfbd4cc49",
+    "limits": "Controlled legacy migration/recent entry; refreshed lastSeen, disabled familiars and automation; resources appearing is not whole UI ready."
+  }
+}

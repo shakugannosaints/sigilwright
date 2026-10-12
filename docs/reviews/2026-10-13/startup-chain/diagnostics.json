@@ -1,0 +1,5916 @@
+{
+  "browser": "Edge",
+  "inputSha256": "61295877c08635f9489f64fbb51374e8c8fc93c2e008239425edb2e9ce23f52a",
+  "errors": [],
+  "runs": [
+    {
+      "mode": "full",
+      "firstRateMs": 14124.39999999851,
+      "events": [
+        {
+          "name": "import",
+          "at": 1885,
+          "ms": 147.39999999850988
+        },
+        {
+          "name": "send:undefined",
+          "at": 2223.3000000044703,
+          "ms": 10.199999995529652,
+          "bitmap": false
+        },
+        {
+          "name": "replace",
+          "at": 2032.7000000029802,
+          "ms": 201.60000000149012
+        },
+        {
+          "name": "receive:undefined",
+          "at": 2936.60000000149
+        },
+        {
+          "name": "callback:undefined",
+          "at": 2936.8000000044703,
+          "ms": 0
+        },
+        {
+          "name": "send:shell",
+          "at": 2979.10000000149,
+          "ms": 3,
+          "snapshotChars": 1827600,
+          "bitmap": false
+        },
+        {
+          "name": "bitmap-copy-call",
+          "at": 3097.39999999851,
+          "ms": 0.30000000447034836
+        },
+        {
+          "name": "bitmap-copy-ready",
+          "at": 3097.39999999851,
+          "ms": 0.4000000059604645
+        },
+        {
+          "name": "send:png",
+          "at": 3097.89999999851,
+          "ms": 0.10000000149011612,
+          "bitmap": true
+        },
+        {
+          "name": "receive:png",
+          "at": 3300.3000000044703,
+          "seq": 1,
+          "pngBytes": 20674
+        },
+        {
+          "name": "callback:png",
+          "at": 3300.3000000044703,
+          "ms": 0.19999999552965164,
+          "seq": 1
+        },
+        {
+          "name": "bitmap-copy-call",
+          "at": 3350.7000000029802,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "bitmap-copy-ready",
+          "at": 3350.7000000029802,
+          "ms": 0.19999999552965164
+        },
+        {
+          "name": "send:png",
+          "at": 3350.89999999851,
+          "ms": 0,
+          "bitmap": true
+        },
+        {
+          "name": "receive:png",
+          "at": 3468.8000000044703,
+          "seq": 2,
+          "pngBytes": 20703
+        },
+        {
+          "name": "callback:png",
+          "at": 3468.89999999851,
+          "ms": 0.10000000149011612,
+          "seq": 2
+        },
+        {
+          "name": "bitmap-copy-call",
+          "at": 3477.89999999851,
+          "ms": 0.20000000298023224
+        },
+        {
+          "name": "bitmap-copy-ready",
+          "at": 3477.89999999851,
+          "ms": 0.20000000298023224
+        },
+        {
+          "name": "send:png",
+          "at": 3478.2000000029802,
+          "ms": 0,
+          "bitmap": true
+        },
+        {
+          "name": "receive:png",
+          "at": 3511.2000000029802,
+          "seq": 3,
+          "pngBytes": 19404
+        },
+        {
+          "name": "callback:png",
+          "at": 3511.2000000029802,
+          "ms": 0.10000000149011612,
+          "seq": 3
+        },
+        {
+          "name": "bitmap-copy-call",
+          "at": 3525.5,
+          "ms": 0.5
+        },
+        {
+          "name": "bitmap-copy-ready",
+          "at": 3525.5,
+          "ms": 0.6000000014901161
+        },
+        {
+          "name": "send:png",
+          "at": 3526.10000000149,
+          "ms": 0.10000000149011612,
+          "bitmap": true
+        },
+        {
+          "name": "receive:png",
+          "at": 3532.7000000029802,
+          "seq": 4,
+          "pngBytes": 25875
+        },
+        {
+          "name": "callback:png",
+          "at": 3532.7000000029802,
+          "ms": 0.10000000149011612,
+          "seq": 4
+        },
+        {
+          "name": "bitmap-copy-call",
+          "at": 3550.5,
+          "ms": 1
+        },
+        {
+          "name": "bitmap-copy-ready",
+          "at": 3550.5,
+          "ms": 1.2000000029802322
+        },
+        {
+          "name": "send:png",
+          "at": 3551.7000000029802,
+          "ms": 0.10000000149011612,
+          "bitmap": true
+        },
+        {
+          "name": "receive:png",
+          "at": 3800.89999999851,
+          "seq": 5,
+          "pngBytes": 30874
+        },
+        {
+          "name": "callback:png",
+          "at": 3801,
+          "ms": 0,
+          "seq": 5
+        },
+        {
+          "name": "receive:shell",
+          "at": 4696.89999999851,
+          "seq": 1
+        },
+        {
+          "name": "callback:shell",
+          "at": 4696.89999999851,
+          "ms": 0.30000000447034836,
+          "seq": 1
+        },
+        {
+          "name": "receive:shell",
+          "at": 5555.5,
+          "seq": 1
+        },
+        {
+          "name": "callback:shell",
+          "at": 5555.5,
+          "ms": 0,
+          "seq": 1
+        },
+        {
+          "name": "receive:shell",
+          "at": 7236.60000000149,
+          "seq": 1
+        },
+        {
+          "name": "callback:shell",
+          "at": 7236.60000000149,
+          "ms": 0,
+          "seq": 1
+        },
+        {
+          "name": "receive:shell",
+          "at": 12808,
+          "seq": 1
+        },
+        {
+          "name": "callback:shell",
+          "at": 12808.10000000149,
+          "ms": 0,
+          "seq": 1
+        },
+        {
+          "name": "receive:shell",
+          "at": 15032.20000000298,
+          "seq": 1
+        },
+        {
+          "name": "callback:shell",
+          "at": 15032.20000000298,
+          "ms": 0.10000000149011612,
+          "seq": 1
+        },
+        {
+          "name": "receive:shell",
+          "at": 15356.70000000298,
+          "seq": 1
+        },
+        {
+          "name": "callback:shell",
+          "at": 15356.70000000298,
+          "ms": 0,
+          "seq": 1
+        },
+        {
+          "name": "receive:shell",
+          "at": 15473.89999999851,
+          "seq": 1,
+          "partial": true,
+          "cacheOnly": false,
+          "timings": {
+            "load": 32.600000001490116,
+            "rates": 12315.10000000149,
+            "blueprint": 4.399999998509884,
+            "pack": 4.199999995529652
+          },
+          "displayChars": 223206
+        },
+        {
+          "name": "callback:shell",
+          "at": 15473.89999999851,
+          "ms": 9.600000001490116,
+          "seq": 1,
+          "cacheOnly": false
+        },
+        {
+          "name": "receive:shell",
+          "at": 16010.20000000298,
+          "seq": 1,
+          "partial": true,
+          "cacheOnly": true,
+          "timings": {
+            "load": 32.600000001490116,
+            "rates": 12315.10000000149,
+            "blueprint": 4.399999998509884,
+            "caches": 114.30000000447035,
+            "pack": 19.799999997019768
+          },
+          "displayChars": 965453
+        },
+        {
+          "name": "callback:shell",
+          "at": 16010.20000000298,
+          "ms": 25.399999998509884,
+          "seq": 1,
+          "cacheOnly": true
+        },
+        {
+          "name": "receive:shell",
+          "at": 16040.70000000298,
+          "seq": 1,
+          "partial": true,
+          "cacheOnly": true,
+          "timings": {
+            "load": 32.600000001490116,
+            "rates": 12315.10000000149,
+            "blueprint": 4.399999998509884,
+            "caches": 114.30000000447035,
+            "pack": 0
+          },
+          "displayChars": 755
+        },
+        {
+          "name": "callback:shell",
+          "at": 16040.70000000298,
+          "ms": 2.1999999955296516,
+          "seq": 1,
+          "cacheOnly": true
+        },
+        {
+          "name": "receive:shell",
+          "at": 16060.89999999851,
+          "seq": 1,
+          "partial": true,
+          "cacheOnly": true,
+          "timings": {
+            "load": 32.600000001490116,
+            "rates": 12315.10000000149,
+            "blueprint": 4.399999998509884,
+            "caches": 114.30000000447035,
+            "pack": 0
+          },
+          "displayChars": 755
+        },
+        {
+          "name": "callback:shell",
+          "at": 16060.89999999851,
+          "ms": 4.9000000059604645,
+          "seq": 1,
+          "cacheOnly": true
+        },
+        {
+          "name": "receive:shell",
+          "at": 16072.60000000149,
+          "seq": 1,
+          "partial": true,
+          "cacheOnly": true,
+          "timings": {
+            "load": 32.600000001490116,
+            "rates": 12315.10000000149,
+            "blueprint": 4.399999998509884,
+            "caches": 114.30000000447035,
+            "pack": 0.09999999403953552
+          },
+          "displayChars": 755
+        },
+        {
+          "name": "callback:shell",
+          "at": 16072.60000000149,
+          "ms": 1.5,
+          "seq": 1,
+          "cacheOnly": true
+        },
+        {
+          "name": "receive:shell",
+          "at": 16077.39999999851,
+          "seq": 1,
+          "partial": true,
+          "cacheOnly": true,
+          "timings": {
+            "load": 32.600000001490116,
+            "rates": 12315.10000000149,
+            "blueprint": 4.399999998509884,
+            "caches": 114.30000000447035,
+            "pack": 0.10000000149011612
+          },
+          "displayChars": 755
+        },
+        {
+          "name": "callback:shell",
+          "at": 16077.5,
+          "ms": 1.5,
+          "seq": 1,
+          "cacheOnly": true
+        },
+        {
+          "name": "send:library",
+          "at": 16110.89999999851,
+          "ms": 2.3000000044703484,
+          "snapshotChars": 1827600,
+          "bitmap": false
+        },
+        {
+          "name": "send:curve",
+          "at": 16119.39999999851,
+          "ms": 1.4000000059604645,
+          "snapshotChars": 1827600,
+          "bitmap": false
+        },
+        {
+          "name": "receive:curve",
+          "at": 16257.70000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 16257.70000000298,
+          "ms": 0.3999999985098839
+        },
+        {
+          "name": "receive:curve",
+          "at": 16258.20000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 16258.20000000298,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 16258.30000000447
+        },
+        {
+          "name": "callback:curve",
+          "at": 16258.39999999851,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 16258.5
+        },
+        {
+          "name": "callback:curve",
+          "at": 16258.5,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 16258.70000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 16258.70000000298,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 16258.80000000447
+        },
+        {
+          "name": "callback:curve",
+          "at": 16258.80000000447,
+          "ms": 0.19999999552965164
+        },
+        {
+          "name": "receive:curve",
+          "at": 16259
+        },
+        {
+          "name": "callback:curve",
+          "at": 16259.10000000149,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 16259.20000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 16259.20000000298,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 16259.30000000447
+        },
+        {
+          "name": "callback:curve",
+          "at": 16259.30000000447,
+          "ms": 0.09999999403953552
+        },
+        {
+          "name": "receive:curve",
+          "at": 16259.39999999851
+        },
+        {
+          "name": "callback:curve",
+          "at": 16259.5,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 16259.60000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 16259.70000000298,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 16259.70000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 16259.70000000298,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 16259.70000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 16259.70000000298,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 16259.89999999851
+        },
+        {
+          "name": "callback:curve",
+          "at": 16259.89999999851,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:library",
+          "at": 16316,
+          "seq": 1,
+          "results": 1
+        },
+        {
+          "name": "callback:library",
+          "at": 16316,
+          "ms": 0.3999999985098839,
+          "seq": 1
+        },
+        {
+          "name": "receive:library",
+          "at": 16381.89999999851,
+          "seq": 1,
+          "results": 1
+        },
+        {
+          "name": "callback:library",
+          "at": 16381.89999999851,
+          "ms": 0.10000000149011612,
+          "seq": 1
+        },
+        {
+          "name": "receive:curve",
+          "at": 16408.70000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 16408.70000000298,
+          "ms": 0.19999999552965164
+        },
+        {
+          "name": "receive:curve",
+          "at": 16409.30000000447
+        },
+        {
+          "name": "callback:curve",
+          "at": 16409.30000000447,
+          "ms": 0
+        },
+        {
+          "name": "bitmap-copy-call",
+          "at": 16440.39999999851,
+          "ms": 0.30000000447034836
+        },
+        {
+          "name": "bitmap-copy-ready",
+          "at": 16440.39999999851,
+          "ms": 0.4000000059604645
+        },
+        {
+          "name": "send:png",
+          "at": 16440.80000000447,
+          "ms": 0.09999999403953552,
+          "bitmap": true
+        },
+        {
+          "name": "receive:png",
+          "at": 16458.30000000447,
+          "seq": 6,
+          "pngBytes": 22705
+        },
+        {
+          "name": "callback:png",
+          "at": 16458.39999999851,
+          "ms": 0,
+          "seq": 6
+        },
+        {
+          "name": "receive:library",
+          "at": 16577,
+          "seq": 1,
+          "results": 1
+        },
+        {
+          "name": "callback:library",
+          "at": 16577,
+          "ms": 0.10000000149011612,
+          "seq": 1
+        },
+        {
+          "name": "receive:curve",
+          "at": 16586.70000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 16586.70000000298,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 16634.10000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 16634.20000000298,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 16634.5
+        },
+        {
+          "name": "callback:curve",
+          "at": 16634.5,
+          "ms": 0.20000000298023224
+        },
+        {
+          "name": "receive:curve",
+          "at": 16658.70000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 16658.70000000298,
+          "ms": 0.19999999552965164
+        },
+        {
+          "name": "bitmap-copy-call",
+          "at": 16714.39999999851,
+          "ms": 0.30000000447034836
+        },
+        {
+          "name": "bitmap-copy-ready",
+          "at": 16714.39999999851,
+          "ms": 0.4000000059604645
+        },
+        {
+          "name": "send:png",
+          "at": 16714.80000000447,
+          "ms": 0.09999999403953552,
+          "bitmap": true
+        },
+        {
+          "name": "receive:png",
+          "at": 16717.89999999851,
+          "seq": 7,
+          "pngBytes": 21765
+        },
+        {
+          "name": "callback:png",
+          "at": 16717.89999999851,
+          "ms": 0,
+          "seq": 7
+        },
+        {
+          "name": "receive:curve",
+          "at": 16719.80000000447
+        },
+        {
+          "name": "callback:curve",
+          "at": 16719.80000000447,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 16741.80000000447
+        },
+        {
+          "name": "callback:curve",
+          "at": 16741.80000000447,
+          "ms": 0.09999999403953552
+        },
+        {
+          "name": "receive:curve",
+          "at": 16742.10000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 16742.10000000149,
+          "ms": 1
+        },
+        {
+          "name": "receive:curve",
+          "at": 16881.80000000447
+        },
+        {
+          "name": "callback:curve",
+          "at": 16881.80000000447,
+          "ms": 0.19999999552965164
+        },
+        {
+          "name": "receive:library",
+          "at": 16891.60000000149,
+          "seq": 1
+        },
+        {
+          "name": "callback:library",
+          "at": 16891.70000000298,
+          "ms": 0.10000000149011612,
+          "seq": 1
+        },
+        {
+          "name": "receive:library",
+          "at": 17007.60000000149,
+          "seq": 1,
+          "results": 1
+        },
+        {
+          "name": "callback:library",
+          "at": 17007.60000000149,
+          "ms": 0.29999999701976776,
+          "seq": 1
+        },
+        {
+          "name": "receive:curve",
+          "at": 17036.39999999851
+        },
+        {
+          "name": "callback:curve",
+          "at": 17036.39999999851,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17037.20000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 17037.20000000298,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "bitmap-copy-call",
+          "at": 17043.39999999851,
+          "ms": 0.20000000298023224
+        },
+        {
+          "name": "bitmap-copy-ready",
+          "at": 17043.39999999851,
+          "ms": 0.20000000298023224
+        },
+        {
+          "name": "send:png",
+          "at": 17043.60000000149,
+          "ms": 0.10000000149011612,
+          "bitmap": true
+        },
+        {
+          "name": "send:library",
+          "at": 17048.30000000447,
+          "ms": 0.09999999403953552,
+          "bitmap": false
+        },
+        {
+          "name": "receive:png",
+          "at": 17050.60000000149,
+          "seq": 8,
+          "pngBytes": 21702
+        },
+        {
+          "name": "callback:png",
+          "at": 17050.60000000149,
+          "ms": 0,
+          "seq": 8
+        },
+        {
+          "name": "receive:curve",
+          "at": 17154.80000000447
+        },
+        {
+          "name": "callback:curve",
+          "at": 17154.89999999851,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:shell",
+          "at": 17388.80000000447,
+          "seq": 1,
+          "partial": false,
+          "cacheOnly": false,
+          "timings": {
+            "load": 32.600000001490116,
+            "rates": 12315.10000000149,
+            "blueprint": 4.399999998509884,
+            "caches": 0.5999999940395355,
+            "reforge": 1757.1000000014901,
+            "forecasts": 0,
+            "pin": 0,
+            "pack": 5.5
+          },
+          "displayChars": 225570
+        },
+        {
+          "name": "callback:shell",
+          "at": 17388.80000000447,
+          "ms": 5.899999998509884,
+          "seq": 1,
+          "cacheOnly": false
+        },
+        {
+          "name": "receive:curve",
+          "at": 17438.10000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 17438.10000000149,
+          "ms": 0.5
+        },
+        {
+          "name": "receive:library",
+          "at": 17444.20000000298,
+          "seq": 2
+        },
+        {
+          "name": "callback:library",
+          "at": 17444.30000000447,
+          "ms": 0.09999999403953552,
+          "seq": 2
+        },
+        {
+          "name": "receive:library",
+          "at": 17481.89999999851,
+          "seq": 2,
+          "results": 1
+        },
+        {
+          "name": "callback:library",
+          "at": 17482,
+          "ms": 0.10000000149011612,
+          "seq": 2
+        },
+        {
+          "name": "receive:curve",
+          "at": 17487.80000000447
+        },
+        {
+          "name": "callback:curve",
+          "at": 17487.80000000447,
+          "ms": 0.09999999403953552
+        },
+        {
+          "name": "receive:library",
+          "at": 17575.5,
+          "seq": 2,
+          "results": 1
+        },
+        {
+          "name": "callback:library",
+          "at": 17575.60000000149,
+          "ms": 0.20000000298023224,
+          "seq": 2
+        },
+        {
+          "name": "receive:curve",
+          "at": 17664.60000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 17664.60000000149,
+          "ms": 0.3999999985098839
+        },
+        {
+          "name": "receive:curve",
+          "at": 17684.60000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 17684.60000000149,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17700.20000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 17700.20000000298,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 17723.20000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 17723.20000000298,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17727.70000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 17727.70000000298,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17728
+        },
+        {
+          "name": "callback:curve",
+          "at": 17728,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 17738.20000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 17738.20000000298,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17753.89999999851
+        },
+        {
+          "name": "callback:curve",
+          "at": 17753.89999999851,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17802.5
+        },
+        {
+          "name": "callback:curve",
+          "at": 17802.60000000149,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 17889.39999999851
+        },
+        {
+          "name": "callback:curve",
+          "at": 17889.39999999851,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17889.60000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 17889.60000000149,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 17933.5
+        },
+        {
+          "name": "callback:curve",
+          "at": 17933.5,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17933.70000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 17933.70000000298,
+          "ms": 0.19999999552965164
+        },
+        {
+          "name": "receive:curve",
+          "at": 17933.89999999851
+        },
+        {
+          "name": "callback:curve",
+          "at": 17933.89999999851,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17934.10000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 17934.10000000149,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 17934.20000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 17934.20000000298,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17934.30000000447
+        },
+        {
+          "name": "callback:curve",
+          "at": 17934.30000000447,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 17934.5
+        },
+        {
+          "name": "callback:curve",
+          "at": 17934.5,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 17934.60000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 17934.60000000149,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 17934.70000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 17934.70000000298,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 17934.80000000447
+        },
+        {
+          "name": "callback:curve",
+          "at": 17934.80000000447,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 17934.89999999851
+        },
+        {
+          "name": "callback:curve",
+          "at": 17934.89999999851,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 18152.80000000447
+        },
+        {
+          "name": "callback:curve",
+          "at": 18152.80000000447,
+          "ms": 0.5
+        },
+        {
+          "name": "receive:curve",
+          "at": 18153.30000000447
+        },
+        {
+          "name": "callback:curve",
+          "at": 18153.30000000447,
+          "ms": 0.09999999403953552
+        }
+      ],
+      "tasks": [
+        {
+          "at": 1878.5,
+          "ms": 680
+        },
+        {
+          "at": 2560.7000000029802,
+          "ms": 369
+        },
+        {
+          "at": 15473.70000000298,
+          "ms": 67
+        },
+        {
+          "at": 15543.10000000149,
+          "ms": 459
+        }
+      ],
+      "gaps": [
+        {
+          "at": 1883.4,
+          "ms": 1034.1999999999998
+        },
+        {
+          "at": 2917.6,
+          "ms": 133.4000000000001
+        },
+        {
+          "at": 3084.5,
+          "ms": 166.80000000000018
+        },
+        {
+          "at": 3351.3,
+          "ms": 100.19999999999982
+        },
+        {
+          "at": 3568.1,
+          "ms": 217
+        },
+        {
+          "at": 15478.5,
+          "ms": 517.1000000000004
+        },
+        {
+          "at": 15995.6,
+          "ms": 100.10000000000036
+        },
+        {
+          "at": 16095.7,
+          "ms": 50.099999999998545
+        }
+      ],
+      "images": [
+        {
+          "at": 3067.8000000044703,
+          "chars": 4722,
+          "decodeMs": 30.19999999552965
+        },
+        {
+          "at": 3347.89999999851,
+          "chars": 12634,
+          "decodeMs": 3.100000001490116
+        },
+        {
+          "at": 3470.3000000044703,
+          "chars": 18545,
+          "decodeMs": 8
+        },
+        {
+          "at": 3513.60000000149,
+          "chars": 66929,
+          "decodeMs": 12.600000001490116
+        },
+        {
+          "at": 3539.8000000044703,
+          "chars": 122423,
+          "decodeMs": 12
+        },
+        {
+          "at": 16429.60000000149,
+          "chars": 5923,
+          "decodeMs": 11.299999997019768
+        },
+        {
+          "at": 16708.10000000149,
+          "chars": 16247,
+          "decodeMs": 6.799999997019768
+        },
+        {
+          "at": 17039.60000000149,
+          "chars": 20787,
+          "decodeMs": 4.100000001490116
+        }
+      ],
+      "workers": [
+        null,
+        "shell",
+        "png",
+        "library",
+        "curve"
+      ],
+      "t0": 1885,
+      "rates": {
+        "fire": "1.8573676524739513e214",
+        "earth": "2.440878270208876e189",
+        "water": "9.24318860703009e211",
+        "wind": "6.744765080416768e194",
+        "steam": "5.942049818805158e211",
+        "magma": "1.689838802452258e189",
+        "thunder": "4.335921615866926e194",
+        "dust": "1.689838802452258e189",
+        "aether": "2.091302280933757e83",
+        "insight": "9.378120899135721e238",
+        "mana": "4.365429509903472e236",
+        "ink.raw": "2.0816681711721703e-17",
+        "ink.fire": "0.08329515068417355",
+        "ink.wind": "0.07136575862395135",
+        "ink.water": "0.08185615463914701",
+        "ink.earth": "0.07384741473247933"
+      },
+      "readyRows": [
+        "d2",
+        "d6",
+        "d7",
+        "d15",
+        "d25",
+        "d338"
+      ],
+      "pendingRows": [
+        "d26",
+        "d29",
+        "d34",
+        "d44",
+        "d51",
+        "d54",
+        "d56",
+        "d74",
+        "d118",
+        "d198",
+        "d308",
+        "d355",
+        "d356",
+        "d358",
+        "d364",
+        "d365",
+        "d366",
+        "d367",
+        "d376",
+        "d387",
+        "d391",
+        "d526",
+        "d538",
+        "d539",
+        "d540",
+        "d549",
+        "d676",
+        "d684",
+        "d747",
+        "d748",
+        "d749",
+        "d753",
+        "d757",
+        "d758",
+        "d760",
+        "d762",
+        "d781",
+        "d884",
+        "d885",
+        "d895",
+        "d896",
+        "d897",
+        "d898",
+        "d899",
+        "d900",
+        "d901",
+        "d902",
+        "d903",
+        "d904",
+        "d906",
+        "d916"
+      ],
+      "traceSha256": "a33f1e0a2672f373ae420849b4d89779edc67ebdb094b8ef0c8c8c1f251271d8",
+      "profileSha256": "cdf5fc3a30e1b6471f4bd306cfd25022cc8eb99517319e38a586ee1127726829",
+      "traceTop": [
+        {
+          "name": "RunTask",
+          "at": 42449658322,
+          "ms": 680.905,
+          "args": {}
+        },
+        {
+          "name": "RunTask",
+          "at": 42463322916,
+          "ms": 459.443,
+          "args": {}
+        },
+        {
+          "name": "RunTask",
+          "at": 42450340674,
+          "ms": 369.577,
+          "args": {}
+        },
+        {
+          "name": "v8.callFunction",
+          "at": 42450014531,
+          "ms": 235.294,
+          "args": {}
+        },
+        {
+          "name": "FunctionCall",
+          "at": 42450014533,
+          "ms": 235.282,
+          "args": {
+            "data": {
+              "columnNumber": 136614,
+              "frame": "58794813B15E8421B805EFBAF26D8B5A",
+              "functionName": "",
+              "isolate": "6524547006262286053",
+              "lineNumber": 8,
+              "sampleTraceId": 8574347145143138,
+              "scriptId": "7",
+              "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js"
+            }
+          }
+        },
+        {
+          "name": "RunTask",
+          "at": 42463253662,
+          "ms": 68.75,
+          "args": {}
+        },
+        {
+          "name": "HandlePostMessage",
+          "at": 42463253667,
+          "ms": 67.091,
+          "args": {
+            "data": {
+              "traceId": "10961328640910166712"
+            }
+          }
+        },
+        {
+          "name": "v8.callFunction",
+          "at": 42463253767,
+          "ms": 66.986,
+          "args": {}
+        },
+        {
+          "name": "FireAnimationFrame",
+          "at": 42463323396,
+          "ms": 53.971,
+          "args": {
+            "data": {
+              "frame": "58794813B15E8421B805EFBAF26D8B5A",
+              "id": 3053
+            }
+          }
+        },
+        {
+          "name": "v8.callFunction",
+          "at": 42463323401,
+          "ms": 53.961,
+          "args": {}
+        }
+      ],
+      "traceTotals": {
+        "RunTask": 5156.795000000087,
+        "TimerFire": 389.9079999999954,
+        "v8.callFunction": 4311.784000000105,
+        "FunctionCall": 3240.0160000002043,
+        "FireAnimationFrame": 1049.7659999999964,
+        "UpdateLayoutTree": 171.897,
+        "Layout": 106.91300000000003,
+        "PrePaint": 48.018000000000036,
+        "Paint": 102.41800000000022,
+        "Layerize": 30.110000000000017,
+        "Commit": 229.22099999999975,
+        "UpdateLayer": 3.944999999999734,
+        "EvaluateScript": 6.1770000000000005,
+        "V8.DeoptimizeCode": 2.134999999999998,
+        "V8.GCIncrementalMarkingStart": 0.7969999999999999,
+        "V8.GC_HEAP_ENSURE_SWEEPING_COMPLETED": 0.076,
+        "V8.GC_TIME_TO_SAFEPOINT": 0.18800000000000003,
+        "V8.GC_MC_INCREMENTAL_START": 0.737,
+        "V8.GC_MC_INCREMENTAL_EXTERNAL_PROLOGUE": 0.058,
+        "V8.GC_MC_MARK_EMBEDDER_PROLOGUE": 0.321,
+        "V8.GC_MC_MARK_ROOTS": 0.19999999999999998,
+        "Major concurrent marking started": 0.004,
+        "V8.GC_MC_INCREMENTAL_EXTERNAL_EPILOGUE": 0.028999999999999998,
+        "V8.GCIncrementalMarking": 3.1730000000000005,
+        "V8.GC_MC_INCREMENTAL": 3.1389999999999993,
+        "V8.GC_MC_INCREMENTAL_EMBEDDER_TRACING": 2.801999999999999,
+        "Major concurrent marking rescheduled": 0.021000000000000005,
+        "V8.GC_HEAP_EXTERNAL_PROLOGUE": 0.14900000000000005,
+        "MajorGC": 8.378,
+        "V8.GC_HEAP_PROLOGUE": 0.03800000000000001,
+        "V8.GCFinalizeMC": 8.283999999999999,
+        "V8.GC_MARK_COMPACTOR": 8.161000000000001,
+        "V8.GC_HEAP_PROLOGUE_SAFEPOINT": 0.040000000000000015,
+        "V8.GC_MC_PROLOGUE": 0.022,
+        "V8.GC_MC_MARK": 0.584,
+        "V8.GC_MC_MARK_FINISH_INCREMENTAL": 0.006,
+        "V8.GC_MC_MARK_CLIENT_HEAPS": 0.002,
+        "V8.GC_MC_MARK_RETAIN_MAPS": 0.011,
+        "V8.GC_MC_MARK_FULL_CLOSURE_PARALLEL": 0.139,
+        "V8.GC_MC_MARK_WEAK_CLOSURE_EPHEMERON_MARKING": 0.12100000000000005,
+        "V8.GC_MC_MARK_EMBEDDER_TRACING": 0.08700000000000002,
+        "V8.GC_CONSERVATIVE_STACK_SCANNING": 0.001,
+        "V8.GC_MC_MARK_FULL_CLOSURE_SERIAL": 0.043,
+        "V8.GC_MC_MARK_WEAK_CLOSURE_EPHEMERON_LINEAR": 0.004,
+        "V8.GC_MC_CLEAR": 1.0510000000000002,
+        "ClearStringTableJob started": 0.008,
+        "V8.GC_MC_CLEAR_JOIN_JOB": 0.8400000000000001,
+        "V8.GC_MC_CLEAR_WEAK_COLLECTIONS": 0.015,
+        "V8.GC_MC_CLEAR_SWEEP_WASM_CODE_POINTER_TABLE": 0.002,
+        "V8.GC_MC_CLEAR_MAPS": 0.113,
+        "V8.GC_MC_CLEAR_JS_WEAK_REFERENCES": 0.004,
+        "V8.GC_MC_CLEAR_SWEEP_JS_DISPATCH_TABLE": 0.063,
+        "V8.GC_MC_CLEAR_WEAK_GLOBAL_HANDLES": 0.044,
+        "V8.GC_MC_CLEAR_FLUSHABLE_BYTECODE": 0.002,
+        "V8.GC_MC_CLEAR_SWEEP_TRUSTED_POINTER_TABLE": 0.051000000000000004,
+        "V8.GC_MC_CLEAR_STRING_TABLE": 0.198,
+        "V8.GC_MC_SWEEP": 0.253,
+        "V8.GC_MC_EVACUATE": 3.16,
+        "V8.GC_MC_EVACUATE_PROLOGUE": 0.019,
+        "V8.GC_MC_EVACUATE_COPY": 1.4289999999999998,
+        "PageEvacuationJob started": 0.003,
+        "V8.GC_MC_EVACUATE_COPY_PARALLEL": 1.241,
+        "V8.GC_MC_EVACUATE_UPDATE_POINTERS": 1.661,
+        "V8.GC_MC_EVACUATE_UPDATE_POINTERS_TO_NEW_ROOTS": 1.085,
+        "V8.GC_MC_EVACUATE_UPDATE_POINTERS_CLIENT_HEAPS": 0.002,
+        "V8.GC_MC_EVACUATE_UPDATE_POINTERS_SLOTS_MAIN": 0.264,
+        "PointersUpdatingJob started": 0.002,
+        "V8.GC_MC_EVACUATE_UPDATE_POINTERS_PARALLEL": 0.165,
+        "V8.GC_MC_EVACUATE_UPDATE_POINTERS_WEAK": 0.006,
+        "V8.GC_MC_EVACUATE_UPDATE_POINTERS_POINTER_TABLES": 0.281,
+        "V8.GC_MC_EVACUATE_CLEAN_UP": 0.002,
+        "V8.GC_MC_EVACUATE_EPILOGUE": 0.038,
+        "V8.GC_MC_SWEEP_NEW_LO": 0.002,
+        "V8.GC_MC_EVACUATE_REBALANCE": 0.002,
+        "V8.GC_MC_FINISH": 0.293,
+        "V8.GC_MC_FINISH_SWEEP_ARRAY_BUFFERS": 0.193,
+        "V8.GC_MC_SWEEP_START_JOBS": 0.013,
+        "V8.GC_MC_EPILOGUE": 0.005,
+        "V8.GC_HEAP_EXTERNAL_WEAK_GLOBAL_HANDLES": 0.013000000000000001,
+        "V8.GC_HEAP_EMBEDDER_TRACING_EPILOGUE": 1.7750000000000001,
+        "V8.GC_HEAP_EPILOGUE_SAFEPOINT": 0.07600000000000004,
+        "V8.GC_HEAP_EPILOGUE": 0.10300000000000006,
+        "V8.GC_HEAP_EXTERNAL_EPILOGUE": 0.2600000000000001,
+        "V8.GCPhantomHandleProcessingCallback": 0.773,
+        "V8.GC_HEAP_EXTERNAL_SECOND_PASS_CALLBACKS": 0.761,
+        "MinorGC": 56.489000000000004,
+        "V8.GCScavenger": 55.419,
+        "V8.GC_MC_COMPLETE_SWEEPING": 0.013999999999999999,
+        "V8.GC_SCAVENGER": 54.30999999999999,
+        "V8.GC_SCAVENGER_SCAVENGE": 53.88199999999999,
+        "V8.GC_SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_IDENTIFY": 1.9749999999999999,
+        "ComputeWeaknessProcessor start": 0.06300000000000001,
+        "V8.GC_SCAVENGER_SCAVENGE_COLLECT_OLD_TO_NEW_PAGES": 0.8130000000000003,
+        "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE": 41.82699999999999,
+        "Parallel scavenge started": 0.05000000000000002,
+        "V8.GC_SCAVENGER_SCAVENGE_ROOTS": 3.6579999999999995,
+        "V8.GC_SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_PROCESS": 1.328,
+        "ClearWeaknessProcessor start": 0.04200000000000002,
+        "V8.GC_SCAVENGER_SCAVENGE_FINALIZE": 3.285,
+        "V8.GC_SCAVENGER_SCAVENGE_RESTORE_AND_QUARANTINE_PINNED": 0.6020000000000002,
+        "V8.GC_SCAVENGER_FREE_REMEMBERED_SET": 1.2940000000000003,
+        "V8.GC_SCAVENGER_SWEEP_ARRAY_BUFFERS": 0.055,
+        "V8.GC_SCAVENGER_RESIZE_NEW_SPACE": 0.031000000000000014,
+        "V8.GC_SCAVENGER_SCAVENGE_PARALLEL": 11.135,
+        "V8.GC_MC_COMPLETE_SWEEP_ARRAY_BUFFERS": 0.051,
+        "v8.newInstance": 0.14400000000000007,
+        "UserTiming::Measure": 3.482999999999998,
+        "V8.GC_SCAVENGER_TRACED_HANDLES_COMPUTE_WEAKNESS_PARALLEL": 1.3019999999999998,
+        "V8.GC_SCAVENGER_TRACED_HANDLES_RESET_PARALLEL": 0.8690000000000001,
+        "EventDispatch": 108.1000000000017,
+        "ParseHTML": 1.5589999999999993,
+        "V8.GC_SCAVENGER_COMPLETE_SWEEP_ARRAY_BUFFERS": 0.066,
+        "ClearTrivialWeakRefJob started": 0.005,
+        "ClearTrustedWeakRefJob started": 0.001,
+        "ClearNonTrivialWeakRefs started": 0.003,
+        "V8.GC_MC_CLEAR_WEAK_REFERENCES_NON_TRIVIAL": 0.021,
+        "V8.GC_MC_CLEAR_SWEEP_EXTERNAL_POINTER_TABLE": 0.06,
+        "IntersectionObserverController::computeIntersections": 114.99400000000061,
+        "PaintImage": 0.19,
+        "HitTest": 31.359,
+        "HandlePostMessage": 176.6930000000001,
+        "Decode LazyPixelRef": 0.36,
+        "Decode Image": 0.327
+      }
+    },
+    {
+      "mode": "blank-svg",
+      "firstRateMs": 14032.40000000596,
+      "events": [
+        {
+          "name": "import",
+          "at": 1741.7999999970198,
+          "ms": 144.60000000149012
+        },
+        {
+          "name": "send:undefined",
+          "at": 2057.10000000149,
+          "ms": 7.199999995529652,
+          "bitmap": false
+        },
+        {
+          "name": "replace",
+          "at": 1886.6000000014901,
+          "ms": 178.29999999701977
+        },
+        {
+          "name": "receive:undefined",
+          "at": 2728.7999999970198
+        },
+        {
+          "name": "callback:undefined",
+          "at": 2728.7999999970198,
+          "ms": 0
+        },
+        {
+          "name": "send:shell",
+          "at": 2761.2000000029802,
+          "ms": 1.3999999985098839,
+          "snapshotChars": 1827600,
+          "bitmap": false
+        },
+        {
+          "name": "bitmap-copy-call",
+          "at": 2933.10000000149,
+          "ms": 0.19999999552965164
+        },
+        {
+          "name": "bitmap-copy-ready",
+          "at": 2933.10000000149,
+          "ms": 0.19999999552965164
+        },
+        {
+          "name": "send:png",
+          "at": 2933.5,
+          "ms": 0,
+          "bitmap": true
+        },
+        {
+          "name": "receive:png",
+          "at": 3010.5,
+          "seq": 1,
+          "pngBytes": 861
+        },
+        {
+          "name": "callback:png",
+          "at": 3010.5,
+          "ms": 0.3999999985098839,
+          "seq": 1
+        },
+        {
+          "name": "bitmap-copy-call",
+          "at": 3015.5,
+          "ms": 0.29999999701976776
+        },
+        {
+          "name": "bitmap-copy-ready",
+          "at": 3015.5,
+          "ms": 0.3999999985098839
+        },
+        {
+          "name": "send:png",
+          "at": 3015.89999999851,
+          "ms": 0.10000000149011612,
+          "bitmap": true
+        },
+        {
+          "name": "receive:png",
+          "at": 3019.5,
+          "seq": 2,
+          "pngBytes": 861
+        },
+        {
+          "name": "callback:png",
+          "at": 3019.5,
+          "ms": 0,
+          "seq": 2
+        },
+        {
+          "name": "bitmap-copy-call",
+          "at": 3022.10000000149,
+          "ms": 0
+        },
+        {
+          "name": "bitmap-copy-ready",
+          "at": 3022.10000000149,
+          "ms": 0
+        },
+        {
+          "name": "send:png",
+          "at": 3022.2000000029802,
+          "ms": 0.09999999403953552,
+          "bitmap": true
+        },
+        {
+          "name": "receive:png",
+          "at": 3026.2000000029802,
+          "seq": 3,
+          "pngBytes": 861
+        },
+        {
+          "name": "callback:png",
+          "at": 3026.2000000029802,
+          "ms": 0,
+          "seq": 3
+        },
+        {
+          "name": "bitmap-copy-call",
+          "at": 3031.39999999851,
+          "ms": 0
+        },
+        {
+          "name": "bitmap-copy-ready",
+          "at": 3031.39999999851,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "send:png",
+          "at": 3031.60000000149,
+          "ms": 0,
+          "bitmap": true
+        },
+        {
+          "name": "receive:png",
+          "at": 3034.89999999851,
+          "seq": 4,
+          "pngBytes": 1156
+        },
+        {
+          "name": "callback:png",
+          "at": 3034.89999999851,
+          "ms": 0,
+          "seq": 4
+        },
+        {
+          "name": "bitmap-copy-call",
+          "at": 3044,
+          "ms": 0
+        },
+        {
+          "name": "bitmap-copy-ready",
+          "at": 3044,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "send:png",
+          "at": 3044.2000000029802,
+          "ms": 0,
+          "bitmap": true
+        },
+        {
+          "name": "receive:png",
+          "at": 3046.60000000149,
+          "seq": 5,
+          "pngBytes": 861
+        },
+        {
+          "name": "callback:png",
+          "at": 3046.60000000149,
+          "ms": 0,
+          "seq": 5
+        },
+        {
+          "name": "receive:shell",
+          "at": 4518.79999999702,
+          "seq": 1
+        },
+        {
+          "name": "callback:shell",
+          "at": 4518.79999999702,
+          "ms": 0.4000000059604645,
+          "seq": 1
+        },
+        {
+          "name": "receive:shell",
+          "at": 5390.20000000298,
+          "seq": 1
+        },
+        {
+          "name": "callback:shell",
+          "at": 5390.29999999702,
+          "ms": 0,
+          "seq": 1
+        },
+        {
+          "name": "receive:shell",
+          "at": 7112.5,
+          "seq": 1
+        },
+        {
+          "name": "callback:shell",
+          "at": 7112.5,
+          "ms": 0.10000000149011612,
+          "seq": 1
+        },
+        {
+          "name": "receive:shell",
+          "at": 12604.29999999702,
+          "seq": 1
+        },
+        {
+          "name": "callback:shell",
+          "at": 12604.29999999702,
+          "ms": 0.10000000149011612,
+          "seq": 1
+        },
+        {
+          "name": "receive:shell",
+          "at": 14804.89999999851,
+          "seq": 1
+        },
+        {
+          "name": "callback:shell",
+          "at": 14804.89999999851,
+          "ms": 0.10000000149011612,
+          "seq": 1
+        },
+        {
+          "name": "receive:shell",
+          "at": 15146,
+          "seq": 1
+        },
+        {
+          "name": "callback:shell",
+          "at": 15146.10000000149,
+          "ms": 0,
+          "seq": 1
+        },
+        {
+          "name": "receive:shell",
+          "at": 15257.89999999851,
+          "seq": 1,
+          "partial": true,
+          "cacheOnly": false,
+          "timings": {
+            "load": 22.299999997019768,
+            "rates": 12344.39999999851,
+            "blueprint": 4.799999997019768,
+            "pack": 6.200000002980232
+          },
+          "displayChars": 223206
+        },
+        {
+          "name": "callback:shell",
+          "at": 15258,
+          "ms": 9.200000002980232,
+          "seq": 1,
+          "cacheOnly": false
+        },
+        {
+          "name": "receive:shell",
+          "at": 15774.60000000149,
+          "seq": 1,
+          "partial": true,
+          "cacheOnly": true,
+          "timings": {
+            "load": 22.299999997019768,
+            "rates": 12344.39999999851,
+            "blueprint": 4.799999997019768,
+            "caches": 115.90000000596046,
+            "pack": 19.599999994039536
+          },
+          "displayChars": 965453
+        },
+        {
+          "name": "callback:shell",
+          "at": 15774.70000000298,
+          "ms": 23.69999999552965,
+          "seq": 1,
+          "cacheOnly": true
+        },
+        {
+          "name": "receive:shell",
+          "at": 15804.29999999702,
+          "seq": 1,
+          "partial": true,
+          "cacheOnly": true,
+          "timings": {
+            "load": 22.299999997019768,
+            "rates": 12344.39999999851,
+            "blueprint": 4.799999997019768,
+            "caches": 115.90000000596046,
+            "pack": 0.10000000149011612
+          },
+          "displayChars": 755
+        },
+        {
+          "name": "callback:shell",
+          "at": 15804.29999999702,
+          "ms": 2.3000000044703484,
+          "seq": 1,
+          "cacheOnly": true
+        },
+        {
+          "name": "receive:shell",
+          "at": 15817.39999999851,
+          "seq": 1,
+          "partial": true,
+          "cacheOnly": true,
+          "timings": {
+            "load": 22.299999997019768,
+            "rates": 12344.39999999851,
+            "blueprint": 4.799999997019768,
+            "caches": 115.90000000596046,
+            "pack": 0
+          },
+          "displayChars": 755
+        },
+        {
+          "name": "callback:shell",
+          "at": 15817.5,
+          "ms": 5.5,
+          "seq": 1,
+          "cacheOnly": true
+        },
+        {
+          "name": "receive:shell",
+          "at": 15829.79999999702,
+          "seq": 1,
+          "partial": true,
+          "cacheOnly": true,
+          "timings": {
+            "load": 22.299999997019768,
+            "rates": 12344.39999999851,
+            "blueprint": 4.799999997019768,
+            "caches": 115.90000000596046,
+            "pack": 0.10000000149011612
+          },
+          "displayChars": 755
+        },
+        {
+          "name": "callback:shell",
+          "at": 15829.79999999702,
+          "ms": 1.5,
+          "seq": 1,
+          "cacheOnly": true
+        },
+        {
+          "name": "receive:shell",
+          "at": 15835.39999999851,
+          "seq": 1,
+          "partial": true,
+          "cacheOnly": true,
+          "timings": {
+            "load": 22.299999997019768,
+            "rates": 12344.39999999851,
+            "blueprint": 4.799999997019768,
+            "caches": 115.90000000596046,
+            "pack": 0
+          },
+          "displayChars": 755
+        },
+        {
+          "name": "callback:shell",
+          "at": 15835.5,
+          "ms": 1.6000000014901161,
+          "seq": 1,
+          "cacheOnly": true
+        },
+        {
+          "name": "send:library",
+          "at": 15875.5,
+          "ms": 2.7000000029802322,
+          "snapshotChars": 1827600,
+          "bitmap": false
+        },
+        {
+          "name": "send:curve",
+          "at": 15883.89999999851,
+          "ms": 1.7000000029802322,
+          "snapshotChars": 1827600,
+          "bitmap": false
+        },
+        {
+          "name": "receive:curve",
+          "at": 16029.20000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 16029.20000000298,
+          "ms": 0.3999999985098839
+        },
+        {
+          "name": "receive:curve",
+          "at": 16029.70000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 16029.70000000298,
+          "ms": 0.09999999403953552
+        },
+        {
+          "name": "receive:curve",
+          "at": 16030
+        },
+        {
+          "name": "callback:curve",
+          "at": 16030,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 16030.29999999702
+        },
+        {
+          "name": "callback:curve",
+          "at": 16030.29999999702,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 16030.70000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 16030.79999999702,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 16031.29999999702
+        },
+        {
+          "name": "callback:curve",
+          "at": 16031.29999999702,
+          "ms": 0.20000000298023224
+        },
+        {
+          "name": "receive:curve",
+          "at": 16031.60000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 16031.60000000149,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 16031.79999999702
+        },
+        {
+          "name": "callback:curve",
+          "at": 16031.89999999851,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 16031.89999999851
+        },
+        {
+          "name": "callback:curve",
+          "at": 16031.89999999851,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 16032.10000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 16032.10000000149,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 16032.29999999702
+        },
+        {
+          "name": "callback:curve",
+          "at": 16032.29999999702,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 16032.5
+        },
+        {
+          "name": "callback:curve",
+          "at": 16032.5,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 16032.5
+        },
+        {
+          "name": "callback:curve",
+          "at": 16032.60000000149,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 16032.79999999702
+        },
+        {
+          "name": "callback:curve",
+          "at": 16032.79999999702,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:library",
+          "at": 16094.5,
+          "seq": 1,
+          "results": 1
+        },
+        {
+          "name": "callback:library",
+          "at": 16094.5,
+          "ms": 0.29999999701976776,
+          "seq": 1
+        },
+        {
+          "name": "receive:library",
+          "at": 16157.29999999702,
+          "seq": 1,
+          "results": 1
+        },
+        {
+          "name": "callback:library",
+          "at": 16157.29999999702,
+          "ms": 0.20000000298023224,
+          "seq": 1
+        },
+        {
+          "name": "receive:curve",
+          "at": 16173
+        },
+        {
+          "name": "callback:curve",
+          "at": 16173,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 16173.29999999702
+        },
+        {
+          "name": "callback:curve",
+          "at": 16173.39999999851,
+          "ms": 0
+        },
+        {
+          "name": "bitmap-copy-call",
+          "at": 16222.70000000298,
+          "ms": 0.09999999403953552
+        },
+        {
+          "name": "bitmap-copy-ready",
+          "at": 16222.70000000298,
+          "ms": 0.19999999552965164
+        },
+        {
+          "name": "send:png",
+          "at": 16223,
+          "ms": 0,
+          "bitmap": true
+        },
+        {
+          "name": "receive:png",
+          "at": 16226.29999999702,
+          "seq": 6,
+          "pngBytes": 861
+        },
+        {
+          "name": "callback:png",
+          "at": 16226.29999999702,
+          "ms": 0.10000000149011612,
+          "seq": 6
+        },
+        {
+          "name": "receive:curve",
+          "at": 16339.79999999702
+        },
+        {
+          "name": "callback:curve",
+          "at": 16339.89999999851,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:library",
+          "at": 16349.70000000298,
+          "seq": 1,
+          "results": 1
+        },
+        {
+          "name": "callback:library",
+          "at": 16349.70000000298,
+          "ms": 0.19999999552965164,
+          "seq": 1
+        },
+        {
+          "name": "receive:curve",
+          "at": 16386.5
+        },
+        {
+          "name": "callback:curve",
+          "at": 16386.5,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 16386.70000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 16386.70000000298,
+          "ms": 0.09999999403953552
+        },
+        {
+          "name": "receive:curve",
+          "at": 16408.39999999851
+        },
+        {
+          "name": "callback:curve",
+          "at": 16408.39999999851,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "bitmap-copy-call",
+          "at": 16464.89999999851,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "bitmap-copy-ready",
+          "at": 16464.89999999851,
+          "ms": 0.20000000298023224
+        },
+        {
+          "name": "send:png",
+          "at": 16465.10000000149,
+          "ms": 0,
+          "bitmap": true
+        },
+        {
+          "name": "receive:curve",
+          "at": 16465.5
+        },
+        {
+          "name": "callback:curve",
+          "at": 16465.5,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:png",
+          "at": 16469.89999999851,
+          "seq": 7,
+          "pngBytes": 861
+        },
+        {
+          "name": "callback:png",
+          "at": 16469.89999999851,
+          "ms": 0,
+          "seq": 7
+        },
+        {
+          "name": "receive:curve",
+          "at": 16485.89999999851
+        },
+        {
+          "name": "callback:curve",
+          "at": 16485.89999999851,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 16486.10000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 16486.10000000149,
+          "ms": 0.8999999985098839
+        },
+        {
+          "name": "receive:curve",
+          "at": 16627.39999999851
+        },
+        {
+          "name": "callback:curve",
+          "at": 16627.39999999851,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:library",
+          "at": 16658.60000000149,
+          "seq": 1
+        },
+        {
+          "name": "callback:library",
+          "at": 16658.60000000149,
+          "ms": 0.10000000149011612,
+          "seq": 1
+        },
+        {
+          "name": "receive:curve",
+          "at": 16775.60000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 16775.70000000298,
+          "ms": 0.09999999403953552
+        },
+        {
+          "name": "receive:curve",
+          "at": 16775.89999999851
+        },
+        {
+          "name": "callback:curve",
+          "at": 16775.89999999851,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:library",
+          "at": 16777.89999999851,
+          "seq": 1,
+          "results": 1
+        },
+        {
+          "name": "callback:library",
+          "at": 16777.89999999851,
+          "ms": 0.3999999985098839,
+          "seq": 1
+        },
+        {
+          "name": "send:library",
+          "at": 16819.60000000149,
+          "ms": 0,
+          "bitmap": false
+        },
+        {
+          "name": "receive:curve",
+          "at": 16894.20000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 16894.20000000298,
+          "ms": 0.29999999701976776
+        },
+        {
+          "name": "bitmap-copy-call",
+          "at": 16897.89999999851,
+          "ms": 0
+        },
+        {
+          "name": "bitmap-copy-ready",
+          "at": 16897.89999999851,
+          "ms": 0.20000000298023224
+        },
+        {
+          "name": "send:png",
+          "at": 16898.10000000149,
+          "ms": 0,
+          "bitmap": true
+        },
+        {
+          "name": "receive:png",
+          "at": 16905.89999999851,
+          "seq": 8,
+          "pngBytes": 861
+        },
+        {
+          "name": "callback:png",
+          "at": 16905.89999999851,
+          "ms": 0,
+          "seq": 8
+        },
+        {
+          "name": "receive:shell",
+          "at": 17145.79999999702,
+          "seq": 1,
+          "partial": false,
+          "cacheOnly": false,
+          "timings": {
+            "load": 22.299999997019768,
+            "rates": 12344.39999999851,
+            "blueprint": 4.799999997019768,
+            "caches": 0.29999999701976776,
+            "reforge": 1730.3000000044703,
+            "forecasts": 0,
+            "pin": 0,
+            "pack": 3.600000001490116
+          },
+          "displayChars": 225570
+        },
+        {
+          "name": "callback:shell",
+          "at": 17145.79999999702,
+          "ms": 8.5,
+          "seq": 1,
+          "cacheOnly": false
+        },
+        {
+          "name": "receive:curve",
+          "at": 17179
+        },
+        {
+          "name": "callback:curve",
+          "at": 17179,
+          "ms": 0.6000000014901161
+        },
+        {
+          "name": "receive:library",
+          "at": 17206.20000000298,
+          "seq": 2
+        },
+        {
+          "name": "callback:library",
+          "at": 17206.20000000298,
+          "ms": 0,
+          "seq": 2
+        },
+        {
+          "name": "receive:curve",
+          "at": 17235.5
+        },
+        {
+          "name": "callback:curve",
+          "at": 17235.5,
+          "ms": 0.20000000298023224
+        },
+        {
+          "name": "receive:library",
+          "at": 17246.79999999702,
+          "seq": 2,
+          "results": 1
+        },
+        {
+          "name": "callback:library",
+          "at": 17246.79999999702,
+          "ms": 0.10000000149011612,
+          "seq": 2
+        },
+        {
+          "name": "receive:library",
+          "at": 17338.10000000149,
+          "seq": 2,
+          "results": 1
+        },
+        {
+          "name": "callback:library",
+          "at": 17338.10000000149,
+          "ms": 0.10000000149011612,
+          "seq": 2
+        },
+        {
+          "name": "receive:curve",
+          "at": 17414.29999999702
+        },
+        {
+          "name": "callback:curve",
+          "at": 17414.29999999702,
+          "ms": 0.20000000298023224
+        },
+        {
+          "name": "receive:curve",
+          "at": 17429.79999999702
+        },
+        {
+          "name": "callback:curve",
+          "at": 17429.79999999702,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17448
+        },
+        {
+          "name": "callback:curve",
+          "at": 17448.10000000149,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 17479.20000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 17479.20000000298,
+          "ms": 0.09999999403953552
+        },
+        {
+          "name": "receive:curve",
+          "at": 17483.5
+        },
+        {
+          "name": "callback:curve",
+          "at": 17483.5,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17483.70000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 17483.70000000298,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 17492.20000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 17492.20000000298,
+          "ms": 0.09999999403953552
+        },
+        {
+          "name": "receive:curve",
+          "at": 17509.10000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 17509.10000000149,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 17554.70000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 17554.70000000298,
+          "ms": 0.19999999552965164
+        },
+        {
+          "name": "receive:curve",
+          "at": 17642.10000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 17642.10000000149,
+          "ms": 0.19999999552965164
+        },
+        {
+          "name": "receive:curve",
+          "at": 17642.5
+        },
+        {
+          "name": "callback:curve",
+          "at": 17642.5,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 17690.89999999851
+        },
+        {
+          "name": "callback:curve",
+          "at": 17690.89999999851,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17691.20000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 17691.20000000298,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 17691.20000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 17691.20000000298,
+          "ms": 0.19999999552965164
+        },
+        {
+          "name": "receive:curve",
+          "at": 17691.39999999851
+        },
+        {
+          "name": "callback:curve",
+          "at": 17691.39999999851,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 17691.5
+        },
+        {
+          "name": "callback:curve",
+          "at": 17691.5,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17691.60000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 17691.60000000149,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17691.79999999702
+        },
+        {
+          "name": "callback:curve",
+          "at": 17691.79999999702,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 17691.79999999702
+        },
+        {
+          "name": "callback:curve",
+          "at": 17691.79999999702,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17692
+        },
+        {
+          "name": "callback:curve",
+          "at": 17692,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 17692.10000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 17692.10000000149,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 17692.10000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 17692.10000000149,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17924
+        },
+        {
+          "name": "callback:curve",
+          "at": 17924,
+          "ms": 0.3999999985098839
+        },
+        {
+          "name": "receive:curve",
+          "at": 17924.60000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 17924.60000000149,
+          "ms": 0.10000000149011612
+        }
+      ],
+      "tasks": [
+        {
+          "at": 1735.2999999970198,
+          "ms": 641
+        },
+        {
+          "at": 2378.39999999851,
+          "ms": 346
+        },
+        {
+          "at": 15257.89999999851,
+          "ms": 67
+        },
+        {
+          "at": 15328.39999999851,
+          "ms": 432
+        }
+      ],
+      "gaps": [
+        {
+          "at": 1736.6,
+          "ms": 984.2000000000003
+        },
+        {
+          "at": 2720.8,
+          "ms": 50.19999999999982
+        },
+        {
+          "at": 2771,
+          "ms": 49.80000000000018
+        },
+        {
+          "at": 2937.7,
+          "ms": 50.100000000000364
+        },
+        {
+          "at": 15265.1,
+          "ms": 483.60000000000036
+        },
+        {
+          "at": 15748.7,
+          "ms": 116.89999999999964
+        },
+        {
+          "at": 15865.6,
+          "ms": 66.60000000000036
+        }
+      ],
+      "images": [
+        {
+          "at": 2899,
+          "chars": 4722,
+          "decodeMs": 34.600000001490116
+        },
+        {
+          "at": 3014.7999999970198,
+          "chars": 12634,
+          "decodeMs": 1.2000000029802322
+        },
+        {
+          "at": 3020.89999999851,
+          "chars": 18545,
+          "decodeMs": 1.3999999985098839
+        },
+        {
+          "at": 3030.60000000149,
+          "chars": 66929,
+          "decodeMs": 1.1000000014901161
+        },
+        {
+          "at": 3040.7000000029802,
+          "chars": 87453,
+          "decodeMs": 3.5999999940395355
+        },
+        {
+          "at": 16218,
+          "chars": 5923,
+          "decodeMs": 5.100000001490116
+        },
+        {
+          "at": 16462.29999999702,
+          "chars": 16247,
+          "decodeMs": 2.9000000059604645
+        },
+        {
+          "at": 16897.60000000149,
+          "chars": 20787,
+          "decodeMs": 0.7999999970197678
+        }
+      ],
+      "workers": [
+        null,
+        "shell",
+        "png",
+        "library",
+        "curve"
+      ],
+      "t0": 1741.7999999970198,
+      "rates": {
+        "fire": "1.8573676524739513e214",
+        "earth": "2.440878270208876e189",
+        "water": "9.24318860703009e211",
+        "wind": "6.744765080416768e194",
+        "steam": "5.942049818805158e211",
+        "magma": "1.689838802452258e189",
+        "thunder": "4.335921615866926e194",
+        "dust": "1.689838802452258e189",
+        "aether": "2.091302280933757e83",
+        "insight": "9.378120899135721e238",
+        "mana": "4.365429509903472e236",
+        "ink.raw": "2.0816681711721703e-17",
+        "ink.fire": "0.08329515068417355",
+        "ink.wind": "0.07136575862395135",
+        "ink.water": "0.08185615463914701",
+        "ink.earth": "0.07384741473247933"
+      },
+      "readyRows": [
+        "d2",
+        "d6",
+        "d7",
+        "d15",
+        "d25",
+        "d338"
+      ],
+      "pendingRows": [
+        "d26",
+        "d29",
+        "d34",
+        "d44",
+        "d51",
+        "d54",
+        "d56",
+        "d74",
+        "d118",
+        "d198",
+        "d308",
+        "d355",
+        "d356",
+        "d358",
+        "d364",
+        "d365",
+        "d366",
+        "d367",
+        "d376",
+        "d387",
+        "d391",
+        "d526",
+        "d538",
+        "d539",
+        "d540",
+        "d549",
+        "d676",
+        "d684",
+        "d747",
+        "d748",
+        "d749",
+        "d753",
+        "d757",
+        "d758",
+        "d760",
+        "d762",
+        "d781",
+        "d884",
+        "d885",
+        "d895",
+        "d896",
+        "d897",
+        "d898",
+        "d899",
+        "d900",
+        "d901",
+        "d902",
+        "d903",
+        "d904",
+        "d906",
+        "d916"
+      ],
+      "traceSha256": "a06a30da0718ad176ca7956de7a4a59ecf91fe1d643e5548de739527714091e2",
+      "profileSha256": "488de471d82e6e6ce3dec392414e55f843bf00f55294dfd6e7a4ff6d3458e9f0",
+      "traceTop": [
+        {
+          "name": "RunTask",
+          "at": 42476168309,
+          "ms": 641.696,
+          "args": {}
+        },
+        {
+          "name": "RunTask",
+          "at": 42489761451,
+          "ms": 432.33,
+          "args": {}
+        },
+        {
+          "name": "RunTask",
+          "at": 42476811496,
+          "ms": 346.401,
+          "args": {}
+        },
+        {
+          "name": "v8.callFunction",
+          "at": 42476498162,
+          "ms": 229.703,
+          "args": {}
+        },
+        {
+          "name": "FunctionCall",
+          "at": 42476498164,
+          "ms": 229.691,
+          "args": {
+            "data": {
+              "columnNumber": 136614,
+              "frame": "9617B487ED517D6475DCB5D9FD851DAA",
+              "functionName": "",
+              "isolate": "14800820318437447474",
+              "lineNumber": 8,
+              "sampleTraceId": 1942248329390209,
+              "scriptId": "7",
+              "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js"
+            }
+          }
+        },
+        {
+          "name": "RunTask",
+          "at": 42489690914,
+          "ms": 68.804,
+          "args": {}
+        },
+        {
+          "name": "HandlePostMessage",
+          "at": 42489690919,
+          "ms": 67.089,
+          "args": {
+            "data": {
+              "traceId": "11396049305576751482"
+            }
+          }
+        },
+        {
+          "name": "v8.callFunction",
+          "at": 42489690992,
+          "ms": 67.01,
+          "args": {}
+        },
+        {
+          "name": "FireAnimationFrame",
+          "at": 42489761872,
+          "ms": 50.057,
+          "args": {
+            "data": {
+              "frame": "9617B487ED517D6475DCB5D9FD851DAA",
+              "id": 3175
+            }
+          }
+        },
+        {
+          "name": "v8.callFunction",
+          "at": 42489761875,
+          "ms": 50.048,
+          "args": {}
+        }
+      ],
+      "traceTotals": {
+        "RunTask": 4989.697000000123,
+        "EvaluateScript": 5.6930000000000005,
+        "V8.DeoptimizeCode": 2.147999999999997,
+        "V8.GCIncrementalMarkingStart": 0.536,
+        "V8.GC_HEAP_ENSURE_SWEEPING_COMPLETED": 0.068,
+        "V8.GC_TIME_TO_SAFEPOINT": 0.539,
+        "V8.GC_MC_INCREMENTAL_START": 0.47100000000000003,
+        "V8.GC_MC_INCREMENTAL_EXTERNAL_PROLOGUE": 0.045,
+        "V8.GC_MC_MARK_EMBEDDER_PROLOGUE": 0.161,
+        "V8.GC_MC_MARK_ROOTS": 0.187,
+        "Major concurrent marking started": 0.005,
+        "V8.GC_MC_INCREMENTAL_EXTERNAL_EPILOGUE": 0.027,
+        "V8.GCIncrementalMarking": 2.589,
+        "V8.GC_MC_INCREMENTAL": 2.549,
+        "V8.GC_MC_INCREMENTAL_EMBEDDER_TRACING": 2.2699999999999996,
+        "Major concurrent marking rescheduled": 0.013000000000000005,
+        "V8.GC_HEAP_EXTERNAL_PROLOGUE": 0.14800000000000005,
+        "MajorGC": 8.072,
+        "V8.GC_HEAP_PROLOGUE": 0.04500000000000001,
+        "V8.GCFinalizeMC": 7.9879999999999995,
+        "V8.GC_MARK_COMPACTOR": 7.865,
+        "V8.GC_HEAP_PROLOGUE_SAFEPOINT": 0.025000000000000015,
+        "V8.GC_MC_PROLOGUE": 0.018000000000000002,
+        "V8.GC_MC_MARK": 0.569,
+        "V8.GC_MC_MARK_FINISH_INCREMENTAL": 0.006,
+        "V8.GC_MC_MARK_RETAIN_MAPS": 0.012,
+        "V8.GC_MC_MARK_FULL_CLOSURE_PARALLEL": 0.16699999999999998,
+        "V8.GC_MC_MARK_WEAK_CLOSURE_EPHEMERON_MARKING": 0.15300000000000005,
+        "V8.GC_MC_MARK_EMBEDDER_TRACING": 0.06700000000000002,
+        "V8.GC_CONSERVATIVE_STACK_SCANNING": 0.002,
+        "V8.GC_MC_MARK_FULL_CLOSURE_SERIAL": 0.054,
+        "V8.GC_MC_MARK_WEAK_CLOSURE_EPHEMERON_LINEAR": 0.005,
+        "V8.GC_MC_CLEAR": 0.97,
+        "ClearStringTableJob started": 0.007,
+        "ClearTrivialWeakRefJob started": 0.002,
+        "ClearTrustedWeakRefJob started": 0.002,
+        "ClearNonTrivialWeakRefs started": 0.001,
+        "V8.GC_MC_CLEAR_JOIN_JOB": 0.775,
+        "V8.GC_MC_CLEAR_WEAK_COLLECTIONS": 0.014,
+        "V8.GC_MC_CLEAR_SWEEP_WASM_CODE_POINTER_TABLE": 0.001,
+        "V8.GC_MC_CLEAR_MAPS": 0.118,
+        "V8.GC_MC_CLEAR_EXTERNAL_STRING_TABLE": 0.029,
+        "V8.GC_MC_CLEAR_STRING_TABLE": 0.037,
+        "V8.GC_MC_CLEAR_SWEEP_EXTERNAL_POINTER_TABLE": 0.115,
+        "V8.GC_MC_CLEAR_WEAK_REFERENCES_TRIVIAL": 0.101,
+        "V8.GC_MC_SWEEP": 0.148,
+        "V8.GC_MC_EVACUATE": 3.1159999999999997,
+        "V8.GC_MC_EVACUATE_PROLOGUE": 0.020999999999999998,
+        "V8.GC_MC_EVACUATE_COPY": 1.516,
+        "PageEvacuationJob started": 0.002,
+        "V8.GC_MC_EVACUATE_COPY_PARALLEL": 1.137,
+        "V8.GC_MC_EVACUATE_UPDATE_POINTERS": 1.56,
+        "V8.GC_MC_EVACUATE_UPDATE_POINTERS_TO_NEW_ROOTS": 1.0470000000000002,
+        "V8.GC_MC_EVACUATE_UPDATE_POINTERS_CLIENT_HEAPS": 0.002,
+        "V8.GC_MC_EVACUATE_UPDATE_POINTERS_SLOTS_MAIN": 0.226,
+        "PointersUpdatingJob started": 0.002,
+        "V8.GC_MC_EVACUATE_UPDATE_POINTERS_PARALLEL": 0.14100000000000001,
+        "V8.GC_MC_EVACUATE_UPDATE_POINTERS_WEAK": 0.005,
+        "V8.GC_MC_EVACUATE_UPDATE_POINTERS_POINTER_TABLES": 0.259,
+        "V8.GC_MC_EVACUATE_CLEAN_UP": 0.007,
+        "V8.GC_MC_SWEEP_NEW_LO": 0.002,
+        "V8.GC_MC_EVACUATE_REBALANCE": 0.001,
+        "V8.GC_MC_FINISH": 0.126,
+        "V8.GC_MC_FINISH_SWEEP_ARRAY_BUFFERS": 0.01,
+        "V8.GC_MC_SWEEP_START_JOBS": 0.009000000000000001,
+        "V8.GC_MC_EPILOGUE": 0.003,
+        "V8.GC_HEAP_EXTERNAL_WEAK_GLOBAL_HANDLES": 0.012,
+        "V8.GC_HEAP_EMBEDDER_TRACING_EPILOGUE": 1.916,
+        "V8.GC_HEAP_EPILOGUE_SAFEPOINT": 0.08000000000000004,
+        "V8.GC_HEAP_EPILOGUE": 0.10400000000000005,
+        "V8.GC_HEAP_EXTERNAL_EPILOGUE": 0.2490000000000001,
+        "V8.GCPhantomHandleProcessingCallback": 1.0290000000000001,
+        "V8.GC_HEAP_EXTERNAL_SECOND_PASS_CALLBACKS": 1.0150000000000001,
+        "MinorGC": 60.715,
+        "V8.GCScavenger": 59.565,
+        "V8.GC_MC_COMPLETE_SWEEPING": 0.015,
+        "V8.GC_SCAVENGER": 58.206,
+        "V8.GC_SCAVENGER_SCAVENGE": 57.76599999999999,
+        "V8.GC_SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_IDENTIFY": 2.216,
+        "ComputeWeaknessProcessor start": 0.026000000000000013,
+        "V8.GC_SCAVENGER_SCAVENGE_COLLECT_OLD_TO_NEW_PAGES": 0.8260000000000001,
+        "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE": 44.14600000000001,
+        "Parallel scavenge started": 0.029000000000000012,
+        "V8.GC_SCAVENGER_SCAVENGE_ROOTS": 3.692,
+        "V8.GC_SCAVENGER_SCAVENGE_PARALLEL": 13.084999999999997,
+        "V8.GC_SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_PROCESS": 1.4050000000000002,
+        "ClearWeaknessProcessor start": 0.03100000000000002,
+        "V8.GC_SCAVENGER_SCAVENGE_FINALIZE": 4.4670000000000005,
+        "V8.GC_SCAVENGER_SCAVENGE_RESTORE_AND_QUARANTINE_PINNED": 0.3590000000000001,
+        "V8.GC_SCAVENGER_FREE_REMEMBERED_SET": 1.769,
+        "V8.GC_SCAVENGER_SWEEP_ARRAY_BUFFERS": 0.042,
+        "V8.GC_SCAVENGER_RESIZE_NEW_SPACE": 0.03900000000000002,
+        "V8.GC_MC_COMPLETE_SWEEP_ARRAY_BUFFERS": 0.034999999999999996,
+        "v8.newInstance": 0.12300000000000003,
+        "UserTiming::Measure": 3.657000000000001,
+        "v8.callFunction": 4180.00500000001,
+        "FunctionCall": 3183.010000000176,
+        "V8.GC_SCAVENGER_TRACED_HANDLES_COMPUTE_WEAKNESS_PARALLEL": 1.5329999999999997,
+        "V8.GC_SCAVENGER_TRACED_HANDLES_RESET_PARALLEL": 0.9640000000000003,
+        "EventDispatch": 94.20500000000095,
+        "UpdateLayoutTree": 151.38600000000002,
+        "Layout": 101.15699999999994,
+        "ParseHTML": 1.394,
+        "FireAnimationFrame": 1026.0429999999963,
+        "V8.GC_SCAVENGER_COMPLETE_SWEEP_ARRAY_BUFFERS": 0.020999999999999998,
+        "V8.GC_MC_MARK_CLIENT_HEAPS": 0.001,
+        "V8.GC_MC_CLEAR_JS_WEAK_REFERENCES": 0.001,
+        "V8.GC_MC_CLEAR_SWEEP_JS_DISPATCH_TABLE": 0.03,
+        "V8.GC_MC_CLEAR_WEAK_GLOBAL_HANDLES": 0.061,
+        "V8.GC_MC_CLEAR_FLUSHABLE_BYTECODE": 0.002,
+        "V8.GC_MC_CLEAR_SWEEP_TRUSTED_POINTER_TABLE": 0.017,
+        "V8.GC_MC_CLEAR_WEAK_REFERENCES_NON_TRIVIAL": 0.022,
+        "PrePaint": 43.45900000000002,
+        "IntersectionObserverController::computeIntersections": 117.30800000000075,
+        "Paint": 90.30100000000006,
+        "PaintImage": 0.133,
+        "Layerize": 30.540999999999972,
+        "Commit": 227.74400000000037,
+        "UpdateLayer": 4.036999999999727,
+        "HitTest": 28.976000000000006,
+        "TimerFire": 367.8259999999956,
+        "HandlePostMessage": 178.62600000000012
+      }
+    },
+    {
+      "mode": "no-geometry",
+      "firstRateMs": 13991.5,
+      "events": [
+        {
+          "name": "import",
+          "at": 1747.2999999970198,
+          "ms": 144.30000000447035
+        },
+        {
+          "name": "send:undefined",
+          "at": 2060.2999999970198,
+          "ms": 6.399999998509884,
+          "bitmap": false
+        },
+        {
+          "name": "replace",
+          "at": 1891.7999999970198,
+          "ms": 175.80000000447035
+        },
+        {
+          "name": "receive:undefined",
+          "at": 2763.89999999851
+        },
+        {
+          "name": "callback:undefined",
+          "at": 2763.89999999851,
+          "ms": 0
+        },
+        {
+          "name": "send:shell",
+          "at": 2796.1999999955297,
+          "ms": 1.3000000044703484,
+          "snapshotChars": 1827600,
+          "bitmap": false
+        },
+        {
+          "name": "bitmap-copy-call",
+          "at": 3043.2999999970198,
+          "ms": 0.20000000298023224
+        },
+        {
+          "name": "bitmap-copy-ready",
+          "at": 3043.2999999970198,
+          "ms": 0.5
+        },
+        {
+          "name": "send:png",
+          "at": 3043.89999999851,
+          "ms": 0,
+          "bitmap": true
+        },
+        {
+          "name": "receive:png",
+          "at": 3097.7999999970198,
+          "seq": 1,
+          "pngBytes": 20674
+        },
+        {
+          "name": "callback:png",
+          "at": 3097.7999999970198,
+          "ms": 0.10000000149011612,
+          "seq": 1
+        },
+        {
+          "name": "bitmap-copy-call",
+          "at": 3105.7999999970198,
+          "ms": 0
+        },
+        {
+          "name": "bitmap-copy-ready",
+          "at": 3105.7999999970198,
+          "ms": 0.20000000298023224
+        },
+        {
+          "name": "send:png",
+          "at": 3106,
+          "ms": 0,
+          "bitmap": true
+        },
+        {
+          "name": "receive:png",
+          "at": 3110.10000000149,
+          "seq": 2,
+          "pngBytes": 20703
+        },
+        {
+          "name": "callback:png",
+          "at": 3110.10000000149,
+          "ms": 0.09999999403953552,
+          "seq": 2
+        },
+        {
+          "name": "bitmap-copy-call",
+          "at": 3117.1999999955297,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "bitmap-copy-ready",
+          "at": 3117.1999999955297,
+          "ms": 0.20000000298023224
+        },
+        {
+          "name": "send:png",
+          "at": 3117.39999999851,
+          "ms": 0.10000000149011612,
+          "bitmap": true
+        },
+        {
+          "name": "receive:png",
+          "at": 3124.39999999851,
+          "seq": 3,
+          "pngBytes": 19404
+        },
+        {
+          "name": "callback:png",
+          "at": 3124.39999999851,
+          "ms": 0.10000000149011612,
+          "seq": 3
+        },
+        {
+          "name": "bitmap-copy-call",
+          "at": 3137.6999999955297,
+          "ms": 0.5
+        },
+        {
+          "name": "bitmap-copy-ready",
+          "at": 3137.6999999955297,
+          "ms": 0.5
+        },
+        {
+          "name": "send:png",
+          "at": 3138.2999999970198,
+          "ms": 0,
+          "bitmap": true
+        },
+        {
+          "name": "receive:png",
+          "at": 3146.2999999970198,
+          "seq": 4,
+          "pngBytes": 25875
+        },
+        {
+          "name": "callback:png",
+          "at": 3146.2999999970198,
+          "ms": 0,
+          "seq": 4
+        },
+        {
+          "name": "bitmap-copy-call",
+          "at": 3163.60000000149,
+          "ms": 1.2999999970197678
+        },
+        {
+          "name": "bitmap-copy-ready",
+          "at": 3163.60000000149,
+          "ms": 1.3999999985098839
+        },
+        {
+          "name": "send:png",
+          "at": 3165,
+          "ms": 0,
+          "bitmap": true
+        },
+        {
+          "name": "receive:png",
+          "at": 3191.6999999955297,
+          "seq": 5,
+          "pngBytes": 30874
+        },
+        {
+          "name": "callback:png",
+          "at": 3191.6999999955297,
+          "ms": 0,
+          "seq": 5
+        },
+        {
+          "name": "receive:shell",
+          "at": 4439.5,
+          "seq": 1
+        },
+        {
+          "name": "callback:shell",
+          "at": 4439.60000000149,
+          "ms": 0.09999999403953552,
+          "seq": 1
+        },
+        {
+          "name": "receive:shell",
+          "at": 5280.10000000149,
+          "seq": 1
+        },
+        {
+          "name": "callback:shell",
+          "at": 5280.10000000149,
+          "ms": 0,
+          "seq": 1
+        },
+        {
+          "name": "receive:shell",
+          "at": 7011.89999999851,
+          "seq": 1
+        },
+        {
+          "name": "callback:shell",
+          "at": 7012,
+          "ms": 0,
+          "seq": 1
+        },
+        {
+          "name": "receive:shell",
+          "at": 12667.19999999553,
+          "seq": 1
+        },
+        {
+          "name": "callback:shell",
+          "at": 12667.19999999553,
+          "ms": 0.10000000149011612,
+          "seq": 1
+        },
+        {
+          "name": "receive:shell",
+          "at": 14735,
+          "seq": 1
+        },
+        {
+          "name": "callback:shell",
+          "at": 14735,
+          "ms": 0.10000000149011612,
+          "seq": 1
+        },
+        {
+          "name": "receive:shell",
+          "at": 15083.10000000149,
+          "seq": 1
+        },
+        {
+          "name": "callback:shell",
+          "at": 15083.10000000149,
+          "ms": 0,
+          "seq": 1
+        },
+        {
+          "name": "receive:shell",
+          "at": 15204,
+          "seq": 1,
+          "partial": true,
+          "cacheOnly": false,
+          "timings": {
+            "load": 32.100000001490116,
+            "rates": 12222.10000000149,
+            "blueprint": 6.299999997019768,
+            "pack": 6
+          },
+          "displayChars": 223206
+        },
+        {
+          "name": "callback:shell",
+          "at": 15204,
+          "ms": 11.5,
+          "seq": 1,
+          "cacheOnly": false
+        },
+        {
+          "name": "receive:shell",
+          "at": 15741.29999999702,
+          "seq": 1,
+          "partial": true,
+          "cacheOnly": true,
+          "timings": {
+            "load": 32.100000001490116,
+            "rates": 12222.10000000149,
+            "blueprint": 6.299999997019768,
+            "caches": 120.39999999850988,
+            "pack": 19.69999999552965
+          },
+          "displayChars": 965453
+        },
+        {
+          "name": "callback:shell",
+          "at": 15741.29999999702,
+          "ms": 22.700000002980232,
+          "seq": 1,
+          "cacheOnly": true
+        },
+        {
+          "name": "receive:shell",
+          "at": 15764.5,
+          "seq": 1,
+          "partial": true,
+          "cacheOnly": true,
+          "timings": {
+            "load": 32.100000001490116,
+            "rates": 12222.10000000149,
+            "blueprint": 6.299999997019768,
+            "caches": 120.39999999850988,
+            "pack": 0.10000000149011612
+          },
+          "dropped": [
+            {
+              "id": "d885"
+            }
+          ],
+          "displayChars": 755
+        },
+        {
+          "name": "callback:shell",
+          "at": 15764.5,
+          "ms": 0.5,
+          "seq": 1,
+          "cacheOnly": true
+        },
+        {
+          "name": "receive:shell",
+          "at": 15765.29999999702,
+          "seq": 1,
+          "partial": true,
+          "cacheOnly": true,
+          "timings": {
+            "load": 32.100000001490116,
+            "rates": 12222.10000000149,
+            "blueprint": 6.299999997019768,
+            "caches": 120.39999999850988,
+            "pack": 0
+          },
+          "dropped": [
+            {
+              "id": "d376"
+            }
+          ],
+          "displayChars": 755
+        },
+        {
+          "name": "callback:shell",
+          "at": 15765.29999999702,
+          "ms": 0.3999999985098839,
+          "seq": 1,
+          "cacheOnly": true
+        },
+        {
+          "name": "receive:shell",
+          "at": 15765.89999999851,
+          "seq": 1,
+          "partial": true,
+          "cacheOnly": true,
+          "timings": {
+            "load": 32.100000001490116,
+            "rates": 12222.10000000149,
+            "blueprint": 6.299999997019768,
+            "caches": 120.39999999850988,
+            "pack": 0
+          },
+          "dropped": [
+            {
+              "id": "d906"
+            }
+          ],
+          "displayChars": 755
+        },
+        {
+          "name": "callback:shell",
+          "at": 15765.89999999851,
+          "ms": 0.20000000298023224,
+          "seq": 1,
+          "cacheOnly": true
+        },
+        {
+          "name": "receive:shell",
+          "at": 15766.19999999553,
+          "seq": 1,
+          "partial": true,
+          "cacheOnly": true,
+          "timings": {
+            "load": 32.100000001490116,
+            "rates": 12222.10000000149,
+            "blueprint": 6.299999997019768,
+            "caches": 120.39999999850988,
+            "pack": 0.10000000149011612
+          },
+          "dropped": [
+            {
+              "id": "d916"
+            }
+          ],
+          "displayChars": 755
+        },
+        {
+          "name": "callback:shell",
+          "at": 15766.19999999553,
+          "ms": 0.30000000447034836,
+          "seq": 1,
+          "cacheOnly": true
+        },
+        {
+          "name": "send:library",
+          "at": 15806.5,
+          "ms": 3,
+          "snapshotChars": 1827600,
+          "bitmap": false
+        },
+        {
+          "name": "send:curve",
+          "at": 15999.5,
+          "ms": 1.6999999955296516,
+          "snapshotChars": 1827600,
+          "bitmap": false
+        },
+        {
+          "name": "receive:library",
+          "at": 16016.89999999851,
+          "seq": 1,
+          "results": 1
+        },
+        {
+          "name": "callback:library",
+          "at": 16017,
+          "ms": 0.29999999701976776,
+          "seq": 1
+        },
+        {
+          "name": "receive:library",
+          "at": 16077,
+          "seq": 1,
+          "results": 1
+        },
+        {
+          "name": "callback:library",
+          "at": 16077,
+          "ms": 0.10000000149011612,
+          "seq": 1
+        },
+        {
+          "name": "receive:curve",
+          "at": 16086.5
+        },
+        {
+          "name": "callback:curve",
+          "at": 16086.5,
+          "ms": 0.29999999701976776
+        },
+        {
+          "name": "receive:curve",
+          "at": 16087
+        },
+        {
+          "name": "callback:curve",
+          "at": 16087,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 16087.19999999553
+        },
+        {
+          "name": "callback:curve",
+          "at": 16087.19999999553,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 16087.29999999702
+        },
+        {
+          "name": "callback:curve",
+          "at": 16087.29999999702,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 16087.5
+        },
+        {
+          "name": "callback:curve",
+          "at": 16087.5,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 16087.69999999553
+        },
+        {
+          "name": "callback:curve",
+          "at": 16087.69999999553,
+          "ms": 0.30000000447034836
+        },
+        {
+          "name": "receive:curve",
+          "at": 16088
+        },
+        {
+          "name": "callback:curve",
+          "at": 16088,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 16088.19999999553
+        },
+        {
+          "name": "callback:curve",
+          "at": 16088.19999999553,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 16088.39999999851
+        },
+        {
+          "name": "callback:curve",
+          "at": 16088.39999999851,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 16088.60000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 16088.60000000149,
+          "ms": 0.09999999403953552
+        },
+        {
+          "name": "receive:curve",
+          "at": 16088.79999999702
+        },
+        {
+          "name": "callback:curve",
+          "at": 16088.89999999851,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 16089.10000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 16089.10000000149,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 16089.29999999702
+        },
+        {
+          "name": "callback:curve",
+          "at": 16089.29999999702,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 16089.39999999851
+        },
+        {
+          "name": "callback:curve",
+          "at": 16089.39999999851,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "bitmap-copy-call",
+          "at": 16141.69999999553,
+          "ms": 0.20000000298023224
+        },
+        {
+          "name": "bitmap-copy-ready",
+          "at": 16141.69999999553,
+          "ms": 0.30000000447034836
+        },
+        {
+          "name": "send:png",
+          "at": 16142,
+          "ms": 0,
+          "bitmap": true
+        },
+        {
+          "name": "receive:png",
+          "at": 16147.29999999702,
+          "seq": 6,
+          "pngBytes": 22705
+        },
+        {
+          "name": "callback:png",
+          "at": 16147.29999999702,
+          "ms": 0.10000000149011612,
+          "seq": 6
+        },
+        {
+          "name": "receive:curve",
+          "at": 16240.19999999553
+        },
+        {
+          "name": "callback:curve",
+          "at": 16240.29999999702,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 16240.5
+        },
+        {
+          "name": "callback:curve",
+          "at": 16240.5,
+          "ms": 0
+        },
+        {
+          "name": "receive:shell",
+          "at": 16267.60000000149,
+          "seq": 1
+        },
+        {
+          "name": "callback:shell",
+          "at": 16267.60000000149,
+          "ms": 0.09999999403953552,
+          "seq": 1
+        },
+        {
+          "name": "receive:library",
+          "at": 16279.5,
+          "seq": 1,
+          "results": 1
+        },
+        {
+          "name": "callback:library",
+          "at": 16279.5,
+          "ms": 0.10000000149011612,
+          "seq": 1
+        },
+        {
+          "name": "bitmap-copy-call",
+          "at": 16400.89999999851,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "bitmap-copy-ready",
+          "at": 16400.89999999851,
+          "ms": 0.20000000298023224
+        },
+        {
+          "name": "send:png",
+          "at": 16401.10000000149,
+          "ms": 0.09999999403953552,
+          "bitmap": true
+        },
+        {
+          "name": "receive:png",
+          "at": 16404.39999999851,
+          "seq": 7,
+          "pngBytes": 21765
+        },
+        {
+          "name": "callback:png",
+          "at": 16404.39999999851,
+          "ms": 0,
+          "seq": 7
+        },
+        {
+          "name": "receive:curve",
+          "at": 16409.39999999851
+        },
+        {
+          "name": "callback:curve",
+          "at": 16409.39999999851,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 16456.60000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 16456.60000000149,
+          "ms": 0.09999999403953552
+        },
+        {
+          "name": "receive:curve",
+          "at": 16457
+        },
+        {
+          "name": "callback:curve",
+          "at": 16457,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 16480
+        },
+        {
+          "name": "callback:curve",
+          "at": 16480,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 16530.60000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 16530.60000000149,
+          "ms": 0.09999999403953552
+        },
+        {
+          "name": "receive:curve",
+          "at": 16553.10000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 16553.19999999553,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 16553.39999999851
+        },
+        {
+          "name": "callback:curve",
+          "at": 16553.39999999851,
+          "ms": 0.7999999970197678
+        },
+        {
+          "name": "receive:library",
+          "at": 16605,
+          "seq": 1
+        },
+        {
+          "name": "callback:library",
+          "at": 16605,
+          "ms": 0,
+          "seq": 1
+        },
+        {
+          "name": "receive:curve",
+          "at": 16694
+        },
+        {
+          "name": "callback:curve",
+          "at": 16694,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:library",
+          "at": 16726,
+          "seq": 1,
+          "results": 1
+        },
+        {
+          "name": "callback:library",
+          "at": 16726,
+          "ms": 0.3999999985098839,
+          "seq": 1
+        },
+        {
+          "name": "send:library",
+          "at": 16767.60000000149,
+          "ms": 0,
+          "bitmap": false
+        },
+        {
+          "name": "receive:curve",
+          "at": 16850.60000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 16850.60000000149,
+          "ms": 0.09999999403953552
+        },
+        {
+          "name": "receive:curve",
+          "at": 16850.79999999702
+        },
+        {
+          "name": "callback:curve",
+          "at": 16850.79999999702,
+          "ms": 0
+        },
+        {
+          "name": "bitmap-copy-call",
+          "at": 16853.29999999702,
+          "ms": 0.20000000298023224
+        },
+        {
+          "name": "bitmap-copy-ready",
+          "at": 16853.29999999702,
+          "ms": 0.30000000447034836
+        },
+        {
+          "name": "send:png",
+          "at": 16853.60000000149,
+          "ms": 0.09999999403953552,
+          "bitmap": true
+        },
+        {
+          "name": "receive:png",
+          "at": 16859.69999999553,
+          "seq": 8,
+          "pngBytes": 21702
+        },
+        {
+          "name": "callback:png",
+          "at": 16859.69999999553,
+          "ms": 0.10000000149011612,
+          "seq": 8
+        },
+        {
+          "name": "receive:curve",
+          "at": 16979.60000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 16979.60000000149,
+          "ms": 0.19999999552965164
+        },
+        {
+          "name": "receive:library",
+          "at": 17173.10000000149,
+          "seq": 2
+        },
+        {
+          "name": "callback:library",
+          "at": 17173.10000000149,
+          "ms": 0,
+          "seq": 2
+        },
+        {
+          "name": "receive:library",
+          "at": 17208.39999999851,
+          "seq": 2,
+          "results": 1
+        },
+        {
+          "name": "callback:library",
+          "at": 17208.39999999851,
+          "ms": 0.20000000298023224,
+          "seq": 2
+        },
+        {
+          "name": "receive:shell",
+          "at": 17224.5,
+          "seq": 1,
+          "partial": false,
+          "cacheOnly": false,
+          "timings": {
+            "load": 32.100000001490116,
+            "rates": 12222.10000000149,
+            "blueprint": 6.299999997019768,
+            "caches": 0.5,
+            "reforge": 1871.8000000044703,
+            "forecasts": 0.10000000149011612,
+            "pin": 0,
+            "pack": 6.5999999940395355
+          },
+          "displayChars": 225570
+        },
+        {
+          "name": "callback:shell",
+          "at": 17224.60000000149,
+          "ms": 9.699999995529652,
+          "seq": 1,
+          "cacheOnly": false
+        },
+        {
+          "name": "receive:curve",
+          "at": 17290.39999999851
+        },
+        {
+          "name": "callback:curve",
+          "at": 17290.39999999851,
+          "ms": 0.5
+        },
+        {
+          "name": "receive:library",
+          "at": 17298.79999999702,
+          "seq": 2,
+          "results": 1
+        },
+        {
+          "name": "callback:library",
+          "at": 17298.79999999702,
+          "ms": 0.20000000298023224,
+          "seq": 2
+        },
+        {
+          "name": "receive:curve",
+          "at": 17356.89999999851
+        },
+        {
+          "name": "callback:curve",
+          "at": 17356.89999999851,
+          "ms": 0.20000000298023224
+        },
+        {
+          "name": "receive:curve",
+          "at": 17531.10000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 17531.10000000149,
+          "ms": 0.19999999552965164
+        },
+        {
+          "name": "receive:curve",
+          "at": 17550.79999999702
+        },
+        {
+          "name": "callback:curve",
+          "at": 17550.79999999702,
+          "ms": 0.20000000298023224
+        },
+        {
+          "name": "receive:curve",
+          "at": 17568
+        },
+        {
+          "name": "callback:curve",
+          "at": 17568,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 17598.69999999553
+        },
+        {
+          "name": "callback:curve",
+          "at": 17598.79999999702,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17603.79999999702
+        },
+        {
+          "name": "callback:curve",
+          "at": 17603.79999999702,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17604.10000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 17604.10000000149,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 17611.60000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 17611.60000000149,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 17626.39999999851
+        },
+        {
+          "name": "callback:curve",
+          "at": 17626.5,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 17675.29999999702
+        },
+        {
+          "name": "callback:curve",
+          "at": 17675.39999999851,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 17768
+        },
+        {
+          "name": "callback:curve",
+          "at": 17768,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17768.29999999702
+        },
+        {
+          "name": "callback:curve",
+          "at": 17768.39999999851,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 17815.69999999553
+        },
+        {
+          "name": "callback:curve",
+          "at": 17815.79999999702,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17815.89999999851
+        },
+        {
+          "name": "callback:curve",
+          "at": 17816,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17816.10000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 17816.10000000149,
+          "ms": 0.19999999552965164
+        },
+        {
+          "name": "receive:curve",
+          "at": 17816.29999999702
+        },
+        {
+          "name": "callback:curve",
+          "at": 17816.29999999702,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 17816.39999999851
+        },
+        {
+          "name": "callback:curve",
+          "at": 17816.39999999851,
+          "ms": 0.20000000298023224
+        },
+        {
+          "name": "receive:curve",
+          "at": 17816.69999999553
+        },
+        {
+          "name": "callback:curve",
+          "at": 17816.69999999553,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 17816.69999999553
+        },
+        {
+          "name": "callback:curve",
+          "at": 17816.69999999553,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17816.89999999851
+        },
+        {
+          "name": "callback:curve",
+          "at": 17816.89999999851,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17817
+        },
+        {
+          "name": "callback:curve",
+          "at": 17817,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17817.10000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 17817.10000000149,
+          "ms": 0.09999999403953552
+        },
+        {
+          "name": "receive:curve",
+          "at": 17817.29999999702
+        },
+        {
+          "name": "callback:curve",
+          "at": 17817.29999999702,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 18058.29999999702
+        },
+        {
+          "name": "callback:curve",
+          "at": 18058.29999999702,
+          "ms": 0.30000000447034836
+        },
+        {
+          "name": "receive:curve",
+          "at": 18058.79999999702
+        },
+        {
+          "name": "callback:curve",
+          "at": 18058.89999999851,
+          "ms": 0.10000000149011612
+        }
+      ],
+      "tasks": [
+        {
+          "at": 1741.1999999955297,
+          "ms": 659
+        },
+        {
+          "at": 2403.39999999851,
+          "ms": 356
+        },
+        {
+          "at": 15203.79999999702,
+          "ms": 70
+        },
+        {
+          "at": 15276.19999999553,
+          "ms": 457
+        }
+      ],
+      "gaps": [
+        {
+          "at": 1749.1,
+          "ms": 1000.9000000000001
+        },
+        {
+          "at": 2750,
+          "ms": 50
+        },
+        {
+          "at": 2800,
+          "ms": 66.69999999999982
+        },
+        {
+          "at": 2900.1,
+          "ms": 50.09999999999991
+        },
+        {
+          "at": 2983.5,
+          "ms": 83.40000000000009
+        },
+        {
+          "at": 15210.8,
+          "ms": 517.1000000000004
+        },
+        {
+          "at": 15727.9,
+          "ms": 66.70000000000073
+        },
+        {
+          "at": 15794.6,
+          "ms": 50
+        }
+      ],
+      "images": [
+        {
+          "at": 2953.39999999851,
+          "chars": 4722,
+          "decodeMs": 90.70000000298023
+        },
+        {
+          "at": 3100,
+          "chars": 12634,
+          "decodeMs": 6.100000001490116
+        },
+        {
+          "at": 3112.7999999970198,
+          "chars": 18545,
+          "decodeMs": 4.700000002980232
+        },
+        {
+          "at": 3127.89999999851,
+          "chars": 66929,
+          "decodeMs": 10.600000001490116
+        },
+        {
+          "at": 3151.1999999955297,
+          "chars": 122423,
+          "decodeMs": 13.800000004470348
+        },
+        {
+          "at": 16137.29999999702,
+          "chars": 5923,
+          "decodeMs": 4.800000004470348
+        },
+        {
+          "at": 16395.89999999851,
+          "chars": 16247,
+          "decodeMs": 5.299999997019768
+        },
+        {
+          "at": 16846.19999999553,
+          "chars": 20787,
+          "decodeMs": 7.600000001490116
+        }
+      ],
+      "workers": [
+        null,
+        "shell",
+        "png",
+        "library",
+        "curve"
+      ],
+      "t0": 1747.2999999970198,
+      "rates": {
+        "fire": "1.8573676524739513e214",
+        "earth": "2.440878270208876e189",
+        "water": "9.24318860703009e211",
+        "wind": "6.744765080416768e194",
+        "steam": "5.942049818805158e211",
+        "magma": "1.689838802452258e189",
+        "thunder": "4.335921615866926e194",
+        "dust": "1.689838802452258e189",
+        "aether": "2.091302280933757e83",
+        "insight": "9.378120899135721e238",
+        "mana": "4.365429509903472e236",
+        "ink.raw": "2.0816681711721703e-17",
+        "ink.fire": "0.08329515068417355",
+        "ink.wind": "0.07136575862395135",
+        "ink.water": "0.08185615463914701",
+        "ink.earth": "0.07384741473247933"
+      },
+      "readyRows": [
+        "d2",
+        "d6",
+        "d7",
+        "d15",
+        "d25",
+        "d338"
+      ],
+      "pendingRows": [
+        "d26",
+        "d29",
+        "d34",
+        "d44",
+        "d51",
+        "d54",
+        "d56",
+        "d74",
+        "d118",
+        "d198",
+        "d308",
+        "d355",
+        "d356",
+        "d358",
+        "d364",
+        "d365",
+        "d366",
+        "d367",
+        "d376",
+        "d387",
+        "d391",
+        "d526",
+        "d538",
+        "d539",
+        "d540",
+        "d549",
+        "d676",
+        "d684",
+        "d747",
+        "d748",
+        "d749",
+        "d753",
+        "d757",
+        "d758",
+        "d760",
+        "d762",
+        "d781",
+        "d884",
+        "d885",
+        "d895",
+        "d896",
+        "d897",
+        "d898",
+        "d899",
+        "d900",
+        "d901",
+        "d902",
+        "d903",
+        "d904",
+        "d906",
+        "d916"
+      ],
+      "traceSha256": "512bbf82f372329870f2a3fdb391a512383db6cf87c18e58beb2424edb896d83",
+      "profileSha256": "7fce8dd15a90f819848591017226a38ed6ebb7ca823e7be0142b4078f0d82613",
+      "traceTop": [
+        {
+          "name": "RunTask",
+          "at": 42502517779,
+          "ms": 660.27,
+          "args": {}
+        },
+        {
+          "name": "RunTask",
+          "at": 42516052883,
+          "ms": 457.246,
+          "args": {}
+        },
+        {
+          "name": "RunTask",
+          "at": 42503180073,
+          "ms": 356.395,
+          "args": {}
+        },
+        {
+          "name": "v8.callFunction",
+          "at": 42502844505,
+          "ms": 247.341,
+          "args": {}
+        },
+        {
+          "name": "FunctionCall",
+          "at": 42502844506,
+          "ms": 247.33,
+          "args": {
+            "data": {
+              "columnNumber": 136614,
+              "frame": "CA1614DFB90AA551CC697336FF6376EA",
+              "functionName": "",
+              "isolate": "14749460510858057726",
+              "lineNumber": 8,
+              "sampleTraceId": 365773904730404,
+              "scriptId": "7",
+              "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js"
+            }
+          }
+        },
+        {
+          "name": "RunTask",
+          "at": 42515980437,
+          "ms": 71.804,
+          "args": {}
+        },
+        {
+          "name": "HandlePostMessage",
+          "at": 42515980445,
+          "ms": 70.34,
+          "args": {
+            "data": {
+              "traceId": "16285382026476433336"
+            }
+          }
+        },
+        {
+          "name": "v8.callFunction",
+          "at": 42515980653,
+          "ms": 70.127,
+          "args": {}
+        },
+        {
+          "name": "FireAnimationFrame",
+          "at": 42516053309,
+          "ms": 53.396,
+          "args": {
+            "data": {
+              "frame": "CA1614DFB90AA551CC697336FF6376EA",
+              "id": 3143
+            }
+          }
+        },
+        {
+          "name": "v8.callFunction",
+          "at": 42516053313,
+          "ms": 53.387,
+          "args": {}
+        },
+        {
+          "name": "RunTask",
+          "at": 42503774899,
+          "ms": 45.834,
+          "args": {}
+        },
+        {
+          "name": "EventDispatch",
+          "at": 42503774905,
+          "ms": 45.71,
+          "args": {
+            "data": {
+              "type": "load"
+            }
+          }
+        },
+        {
+          "name": "v8.callFunction",
+          "at": 42503774919,
+          "ms": 45.637,
+          "args": {}
+        }
+      ],
+      "traceTotals": {
+        "RunTask": 5160.226000000144,
+        "EvaluateScript": 5.178,
+        "FireAnimationFrame": 1050.7489999999932,
+        "v8.callFunction": 4368.890999999969,
+        "FunctionCall": 3255.0300000001403,
+        "UpdateLayoutTree": 169.70900000000015,
+        "Layout": 109.37399999999997,
+        "PrePaint": 45.34700000000018,
+        "Paint": 92.99599999999997,
+        "Layerize": 30.836000000000055,
+        "Commit": 224.73699999999977,
+        "UpdateLayer": 4.045999999999724,
+        "V8.DeoptimizeCode": 2.280999999999997,
+        "V8.GCIncrementalMarkingStart": 3.866,
+        "V8.GC_HEAP_ENSURE_SWEEPING_COMPLETED": 3.1589999999999994,
+        "V8.GC_TIME_TO_SAFEPOINT": 0.162,
+        "V8.GC_MC_INCREMENTAL_START": 0.9710000000000001,
+        "V8.GC_MC_INCREMENTAL_EXTERNAL_PROLOGUE": 0.053000000000000005,
+        "V8.GC_MC_MARK_EMBEDDER_PROLOGUE": 0.343,
+        "V8.GC_MC_MARK_ROOTS": 0.28400000000000003,
+        "Major concurrent marking started": 0.004,
+        "V8.GC_MC_INCREMENTAL_EXTERNAL_EPILOGUE": 0.03,
+        "V8.GCIncrementalMarking": 3.718999999999997,
+        "V8.GC_MC_INCREMENTAL": 3.505999999999999,
+        "V8.GC_MC_INCREMENTAL_EMBEDDER_TRACING": 2.484999999999999,
+        "Major concurrent marking rescheduled": 0.026000000000000016,
+        "V8.GC_HEAP_EXTERNAL_PROLOGUE": 0.18300000000000005,
+        "MajorGC": 11.514,
+        "V8.GC_HEAP_PROLOGUE": 0.033000000000000015,
+        "V8.GCFinalizeMC": 11.386,
+        "V8.GC_MARK_COMPACTOR": 11.299,
+        "V8.GC_HEAP_PROLOGUE_SAFEPOINT": 0.025000000000000015,
+        "V8.GC_MC_PROLOGUE": 0.027999999999999997,
+        "V8.GC_MC_MARK": 0.681,
+        "V8.GC_MC_MARK_FINISH_INCREMENTAL": 0.009000000000000001,
+        "V8.GC_MC_MARK_CLIENT_HEAPS": 0.003,
+        "V8.GC_MC_MARK_RETAIN_MAPS": 0.012,
+        "V8.GC_MC_MARK_FULL_CLOSURE_PARALLEL": 0.19,
+        "V8.GC_MC_MARK_WEAK_CLOSURE_EPHEMERON_MARKING": 0.15200000000000002,
+        "V8.GC_MC_MARK_EMBEDDER_TRACING": 0.061000000000000026,
+        "V8.GC_CONSERVATIVE_STACK_SCANNING": 0.006,
+        "V8.GC_MC_MARK_FULL_CLOSURE_SERIAL": 0.047,
+        "V8.GC_MC_MARK_WEAK_CLOSURE_EPHEMERON_LINEAR": 0.006,
+        "V8.GC_MC_CLEAR": 1.388,
+        "ClearStringTableJob started": 0.017000000000000005,
+        "ClearTrivialWeakRefJob started": 0.003,
+        "ClearTrustedWeakRefJob started": 0.003,
+        "ClearNonTrivialWeakRefs started": 0.003,
+        "V8.GC_MC_CLEAR_JOIN_JOB": 1.1219999999999999,
+        "V8.GC_MC_CLEAR_WEAK_COLLECTIONS": 0.022,
+        "V8.GC_MC_CLEAR_SWEEP_WASM_CODE_POINTER_TABLE": 0.003,
+        "V8.GC_MC_CLEAR_MAPS": 0.14300000000000002,
+        "V8.GC_MC_CLEAR_JS_WEAK_REFERENCES": 0.002,
+        "V8.GC_MC_CLEAR_SWEEP_JS_DISPATCH_TABLE": 0.033,
+        "V8.GC_MC_CLEAR_WEAK_GLOBAL_HANDLES": 0.023,
+        "V8.GC_MC_CLEAR_FLUSHABLE_BYTECODE": 0.002,
+        "V8.GC_MC_CLEAR_SWEEP_TRUSTED_POINTER_TABLE": 0.051000000000000004,
+        "V8.GC_MC_CLEAR_STRING_TABLE": 0.194,
+        "V8.GC_MC_SWEEP": 0.10400000000000001,
+        "V8.GC_MC_EVACUATE": 4.768,
+        "V8.GC_MC_EVACUATE_PROLOGUE": 0.031,
+        "V8.GC_MC_EVACUATE_COPY": 2.016,
+        "PageEvacuationJob started": 0.004,
+        "V8.GC_MC_EVACUATE_COPY_PARALLEL": 1.268,
+        "V8.GC_MC_EVACUATE_UPDATE_POINTERS": 2.682,
+        "V8.GC_MC_EVACUATE_UPDATE_POINTERS_TO_NEW_ROOTS": 1.729,
+        "V8.GC_MC_EVACUATE_UPDATE_POINTERS_CLIENT_HEAPS": 0.004,
+        "V8.GC_MC_EVACUATE_UPDATE_POINTERS_SLOTS_MAIN": 0.513,
+        "PointersUpdatingJob started": 0.003,
+        "V8.GC_MC_EVACUATE_UPDATE_POINTERS_PARALLEL": 0.395,
+        "V8.GC_MC_EVACUATE_UPDATE_POINTERS_WEAK": 0.01,
+        "V8.GC_MC_EVACUATE_UPDATE_POINTERS_POINTER_TABLES": 0.394,
+        "V8.GC_MC_EVACUATE_CLEAN_UP": 0.005,
+        "V8.GC_MC_EVACUATE_EPILOGUE": 0.017,
+        "V8.GC_MC_SWEEP_NEW_LO": 0.005,
+        "V8.GC_MC_EVACUATE_REBALANCE": 0.003,
+        "V8.GC_MC_FINISH": 0.974,
+        "V8.GC_MC_FINISH_SWEEP_ARRAY_BUFFERS": 0.016,
+        "V8.GC_MC_SWEEP_START_JOBS": 0.012,
+        "V8.GC_HEAP_EXTERNAL_WEAK_GLOBAL_HANDLES": 0.047,
+        "V8.GC_HEAP_EMBEDDER_TRACING_EPILOGUE": 1.913,
+        "V8.GC_HEAP_EPILOGUE_SAFEPOINT": 0.07700000000000004,
+        "V8.GC_HEAP_EPILOGUE": 0.09500000000000004,
+        "V8.GC_HEAP_EXTERNAL_EPILOGUE": 0.2580000000000001,
+        "V8.GCPhantomHandleProcessingCallback": 1.097,
+        "V8.GC_HEAP_EXTERNAL_SECOND_PASS_CALLBACKS": 1.0839999999999999,
+        "MinorGC": 45.736,
+        "V8.GCScavenger": 44.706,
+        "V8.GC_MC_COMPLETE_SWEEPING": 0.019,
+        "V8.GC_SCAVENGER": 43.807,
+        "V8.GC_SCAVENGER_SCAVENGE": 43.443000000000005,
+        "V8.GC_SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_IDENTIFY": 1.8809999999999996,
+        "ComputeWeaknessProcessor start": 0.027000000000000017,
+        "V8.GC_SCAVENGER_SCAVENGE_COLLECT_OLD_TO_NEW_PAGES": 0.7440000000000003,
+        "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE": 32.864000000000004,
+        "Parallel scavenge started": 0.02200000000000001,
+        "V8.GC_SCAVENGER_SCAVENGE_ROOTS": 3.8449999999999998,
+        "V8.GC_SCAVENGER_SCAVENGE_PARALLEL": 4.67,
+        "V8.GC_SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_PROCESS": 1.266,
+        "ClearWeaknessProcessor start": 0.02600000000000001,
+        "V8.GC_SCAVENGER_SCAVENGE_FINALIZE": 2.981,
+        "V8.GC_SCAVENGER_SCAVENGE_RESTORE_AND_QUARANTINE_PINNED": 0.329,
+        "V8.GC_SCAVENGER_FREE_REMEMBERED_SET": 1.068,
+        "V8.GC_SCAVENGER_SWEEP_ARRAY_BUFFERS": 0.015000000000000001,
+        "V8.GC_SCAVENGER_RESIZE_NEW_SPACE": 0.04000000000000002,
+        "V8.GC_MC_COMPLETE_SWEEP_ARRAY_BUFFERS": 0.781,
+        "V8.GC_MC_CLEAR_SWEEP_EXTERNAL_POINTER_TABLE": 0.178,
+        "V8.GC_MC_CLEAR_WEAK_REFERENCES_NON_TRIVIAL": 0.014,
+        "V8.GC_MC_CLEAR_WEAK_REFERENCES_TRIVIAL": 0.047,
+        "V8.GC_MC_EPILOGUE": 0.004,
+        "v8.newInstance": 0.10600000000000002,
+        "UserTiming::Measure": 3.702999999999998,
+        "V8.GC_SCAVENGER_TRACED_HANDLES_COMPUTE_WEAKNESS_PARALLEL": 1.225,
+        "V8.GC_SCAVENGER_TRACED_HANDLES_RESET_PARALLEL": 0.765,
+        "EventDispatch": 147.10000000000161,
+        "ParseHTML": 1.6779999999999993,
+        "V8.GC_SCAVENGER_COMPLETE_SWEEP_ARRAY_BUFFERS": 0.017,
+        "IntersectionObserverController::computeIntersections": 114.8500000000009,
+        "PaintImage": 0.167,
+        "HitTest": 28.462,
+        "TimerFire": 411.4039999999956,
+        "HandlePostMessage": 147.89899999999994,
+        "V8.GC_MC_CLEAR_EXTERNAL_STRING_TABLE": 0.063,
+        "Decode LazyPixelRef": 0.35,
+        "Decode Image": 0.312
+      }
+    },
+    {
+      "mode": "no-filters",
+      "firstRateMs": 13970.10000000149,
+      "events": [
+        {
+          "name": "import",
+          "at": 1752,
+          "ms": 147.5
+        },
+        {
+          "name": "send:undefined",
+          "at": 2071.8000000044703,
+          "ms": 7.5,
+          "bitmap": false
+        },
+        {
+          "name": "replace",
+          "at": 1899.8000000044703,
+          "ms": 180.10000000149012
+        },
+        {
+          "name": "receive:undefined",
+          "at": 2751.60000000149
+        },
+        {
+          "name": "callback:undefined",
+          "at": 2751.60000000149,
+          "ms": 0
+        },
+        {
+          "name": "send:shell",
+          "at": 2783.4000000059605,
+          "ms": 1.2999999970197678,
+          "snapshotChars": 1827600,
+          "bitmap": false
+        },
+        {
+          "name": "bitmap-copy-call",
+          "at": 2959.2000000029802,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "bitmap-copy-ready",
+          "at": 2959.2000000029802,
+          "ms": 0.29999999701976776
+        },
+        {
+          "name": "send:png",
+          "at": 2959.5,
+          "ms": 0.10000000149011612,
+          "bitmap": true
+        },
+        {
+          "name": "receive:png",
+          "at": 3014.10000000149,
+          "seq": 1,
+          "pngBytes": 20674
+        },
+        {
+          "name": "callback:png",
+          "at": 3014.10000000149,
+          "ms": 0.20000000298023224,
+          "seq": 1
+        },
+        {
+          "name": "bitmap-copy-call",
+          "at": 3020,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "bitmap-copy-ready",
+          "at": 3020,
+          "ms": 0.20000000298023224
+        },
+        {
+          "name": "send:png",
+          "at": 3020.2000000029802,
+          "ms": 0,
+          "bitmap": true
+        },
+        {
+          "name": "receive:png",
+          "at": 3025.60000000149,
+          "seq": 2,
+          "pngBytes": 20703
+        },
+        {
+          "name": "callback:png",
+          "at": 3025.60000000149,
+          "ms": 0.10000000149011612,
+          "seq": 2
+        },
+        {
+          "name": "bitmap-copy-call",
+          "at": 3032.7000000029802,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "bitmap-copy-ready",
+          "at": 3032.7000000029802,
+          "ms": 0.20000000298023224
+        },
+        {
+          "name": "send:png",
+          "at": 3032.9000000059605,
+          "ms": 0.09999999403953552,
+          "bitmap": true
+        },
+        {
+          "name": "receive:png",
+          "at": 3038.5,
+          "seq": 3,
+          "pngBytes": 19404
+        },
+        {
+          "name": "callback:png",
+          "at": 3038.5,
+          "ms": 0,
+          "seq": 3
+        },
+        {
+          "name": "bitmap-copy-call",
+          "at": 3054.10000000149,
+          "ms": 0.5
+        },
+        {
+          "name": "bitmap-copy-ready",
+          "at": 3054.10000000149,
+          "ms": 0.5
+        },
+        {
+          "name": "send:png",
+          "at": 3054.7000000029802,
+          "ms": 0.10000000149011612,
+          "bitmap": true
+        },
+        {
+          "name": "receive:png",
+          "at": 3079.3000000044703,
+          "seq": 4,
+          "pngBytes": 25875
+        },
+        {
+          "name": "callback:png",
+          "at": 3079.3000000044703,
+          "ms": 0.10000000149011612,
+          "seq": 4
+        },
+        {
+          "name": "bitmap-copy-call",
+          "at": 3097.5,
+          "ms": 1
+        },
+        {
+          "name": "bitmap-copy-ready",
+          "at": 3097.5,
+          "ms": 1.1000000014901161
+        },
+        {
+          "name": "send:png",
+          "at": 3098.7000000029802,
+          "ms": 0.10000000149011612,
+          "bitmap": true
+        },
+        {
+          "name": "receive:png",
+          "at": 3125.7000000029802,
+          "seq": 5,
+          "pngBytes": 30874
+        },
+        {
+          "name": "callback:png",
+          "at": 3125.7000000029802,
+          "ms": 0,
+          "seq": 5
+        },
+        {
+          "name": "receive:shell",
+          "at": 4426.5,
+          "seq": 1
+        },
+        {
+          "name": "callback:shell",
+          "at": 4426.5,
+          "ms": 0.10000000149011612,
+          "seq": 1
+        },
+        {
+          "name": "receive:shell",
+          "at": 5305.80000000447,
+          "seq": 1
+        },
+        {
+          "name": "callback:shell",
+          "at": 5305.80000000447,
+          "ms": 0.10000000149011612,
+          "seq": 1
+        },
+        {
+          "name": "receive:shell",
+          "at": 7067.80000000447,
+          "seq": 1
+        },
+        {
+          "name": "callback:shell",
+          "at": 7067.80000000447,
+          "ms": 0,
+          "seq": 1
+        },
+        {
+          "name": "receive:shell",
+          "at": 12643.10000000149,
+          "seq": 1
+        },
+        {
+          "name": "callback:shell",
+          "at": 12643.20000000298,
+          "ms": 0,
+          "seq": 1
+        },
+        {
+          "name": "receive:shell",
+          "at": 14684,
+          "seq": 1
+        },
+        {
+          "name": "callback:shell",
+          "at": 14684,
+          "ms": 0,
+          "seq": 1
+        },
+        {
+          "name": "receive:shell",
+          "at": 15026.40000000596,
+          "seq": 1
+        },
+        {
+          "name": "callback:shell",
+          "at": 15026.5,
+          "ms": 0,
+          "seq": 1
+        },
+        {
+          "name": "receive:shell",
+          "at": 15156.60000000149,
+          "seq": 1,
+          "partial": true,
+          "cacheOnly": false,
+          "timings": {
+            "load": 22.100000001490116,
+            "rates": 12219.60000000149,
+            "blueprint": 4.200000002980232,
+            "pack": 4.700000002980232
+          },
+          "displayChars": 223206
+        },
+        {
+          "name": "callback:shell",
+          "at": 15156.60000000149,
+          "ms": 10.300000004470348,
+          "seq": 1,
+          "cacheOnly": false
+        },
+        {
+          "name": "receive:shell",
+          "at": 15722.70000000298,
+          "seq": 1,
+          "partial": true,
+          "cacheOnly": true,
+          "timings": {
+            "load": 22.100000001490116,
+            "rates": 12219.60000000149,
+            "blueprint": 4.200000002980232,
+            "caches": 124,
+            "pack": 19.100000001490116
+          },
+          "displayChars": 965453
+        },
+        {
+          "name": "callback:shell",
+          "at": 15722.80000000447,
+          "ms": 25.100000001490116,
+          "seq": 1,
+          "cacheOnly": true
+        },
+        {
+          "name": "receive:shell",
+          "at": 15756.60000000149,
+          "seq": 1,
+          "partial": true,
+          "cacheOnly": true,
+          "timings": {
+            "load": 22.100000001490116,
+            "rates": 12219.60000000149,
+            "blueprint": 4.200000002980232,
+            "caches": 124,
+            "pack": 0.10000000149011612
+          },
+          "displayChars": 755
+        },
+        {
+          "name": "callback:shell",
+          "at": 15756.70000000298,
+          "ms": 2.7000000029802322,
+          "seq": 1,
+          "cacheOnly": true
+        },
+        {
+          "name": "receive:shell",
+          "at": 15771.90000000596,
+          "seq": 1,
+          "partial": true,
+          "cacheOnly": true,
+          "timings": {
+            "load": 22.100000001490116,
+            "rates": 12219.60000000149,
+            "blueprint": 4.200000002980232,
+            "caches": 124,
+            "pack": 0
+          },
+          "displayChars": 755
+        },
+        {
+          "name": "callback:shell",
+          "at": 15771.90000000596,
+          "ms": 5.799999997019768,
+          "seq": 1,
+          "cacheOnly": true
+        },
+        {
+          "name": "receive:shell",
+          "at": 15784.80000000447,
+          "seq": 1,
+          "partial": true,
+          "cacheOnly": true,
+          "timings": {
+            "load": 22.100000001490116,
+            "rates": 12219.60000000149,
+            "blueprint": 4.200000002980232,
+            "caches": 124,
+            "pack": 0
+          },
+          "displayChars": 755
+        },
+        {
+          "name": "callback:shell",
+          "at": 15784.80000000447,
+          "ms": 1.7999999970197678,
+          "seq": 1,
+          "cacheOnly": true
+        },
+        {
+          "name": "receive:shell",
+          "at": 15790.20000000298,
+          "seq": 1,
+          "partial": true,
+          "cacheOnly": true,
+          "timings": {
+            "load": 22.100000001490116,
+            "rates": 12219.60000000149,
+            "blueprint": 4.200000002980232,
+            "caches": 124,
+            "pack": 0
+          },
+          "displayChars": 755
+        },
+        {
+          "name": "callback:shell",
+          "at": 15790.20000000298,
+          "ms": 1.5,
+          "seq": 1,
+          "cacheOnly": true
+        },
+        {
+          "name": "send:library",
+          "at": 15830.60000000149,
+          "ms": 2.399999998509884,
+          "snapshotChars": 1827600,
+          "bitmap": false
+        },
+        {
+          "name": "send:curve",
+          "at": 15842.80000000447,
+          "ms": 1.7999999970197678,
+          "snapshotChars": 1827600,
+          "bitmap": false
+        },
+        {
+          "name": "receive:curve",
+          "at": 15992.80000000447
+        },
+        {
+          "name": "callback:curve",
+          "at": 15992.80000000447,
+          "ms": 0.29999999701976776
+        },
+        {
+          "name": "receive:curve",
+          "at": 15993.30000000447
+        },
+        {
+          "name": "callback:curve",
+          "at": 15993.30000000447,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 15993.40000000596
+        },
+        {
+          "name": "callback:curve",
+          "at": 15993.40000000596,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 15993.5
+        },
+        {
+          "name": "callback:curve",
+          "at": 15993.60000000149,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 15993.70000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 15993.70000000298,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 15993.90000000596
+        },
+        {
+          "name": "callback:curve",
+          "at": 15993.90000000596,
+          "ms": 0.19999999552965164
+        },
+        {
+          "name": "receive:curve",
+          "at": 15994.20000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 15994.20000000298,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 15994.30000000447
+        },
+        {
+          "name": "callback:curve",
+          "at": 15994.30000000447,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 15994.40000000596
+        },
+        {
+          "name": "callback:curve",
+          "at": 15994.40000000596,
+          "ms": 0.19999999552965164
+        },
+        {
+          "name": "receive:curve",
+          "at": 15994.60000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 15994.60000000149,
+          "ms": 0.20000000298023224
+        },
+        {
+          "name": "receive:curve",
+          "at": 15994.90000000596
+        },
+        {
+          "name": "callback:curve",
+          "at": 15994.90000000596,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 15995
+        },
+        {
+          "name": "callback:curve",
+          "at": 15995,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 15995.10000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 15995.10000000149,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 15995.30000000447
+        },
+        {
+          "name": "callback:curve",
+          "at": 15995.40000000596,
+          "ms": 0
+        },
+        {
+          "name": "receive:library",
+          "at": 16071.30000000447,
+          "seq": 1,
+          "results": 1
+        },
+        {
+          "name": "callback:library",
+          "at": 16071.30000000447,
+          "ms": 0.29999999701976776,
+          "seq": 1
+        },
+        {
+          "name": "receive:library",
+          "at": 16135.70000000298,
+          "seq": 1,
+          "results": 1
+        },
+        {
+          "name": "callback:library",
+          "at": 16135.70000000298,
+          "ms": 0.10000000149011612,
+          "seq": 1
+        },
+        {
+          "name": "receive:curve",
+          "at": 16146
+        },
+        {
+          "name": "callback:curve",
+          "at": 16146,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 16146.20000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 16146.20000000298,
+          "ms": 0
+        },
+        {
+          "name": "bitmap-copy-call",
+          "at": 16206.30000000447,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "bitmap-copy-ready",
+          "at": 16206.30000000447,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "send:png",
+          "at": 16206.40000000596,
+          "ms": 0.09999999403953552,
+          "bitmap": true
+        },
+        {
+          "name": "receive:png",
+          "at": 16216.5,
+          "seq": 6,
+          "pngBytes": 22705
+        },
+        {
+          "name": "callback:png",
+          "at": 16216.5,
+          "ms": 0.10000000149011612,
+          "seq": 6
+        },
+        {
+          "name": "receive:curve",
+          "at": 16325.80000000447
+        },
+        {
+          "name": "callback:curve",
+          "at": 16325.80000000447,
+          "ms": 0.19999999552965164
+        },
+        {
+          "name": "receive:library",
+          "at": 16328.40000000596,
+          "seq": 1,
+          "results": 1
+        },
+        {
+          "name": "callback:library",
+          "at": 16328.40000000596,
+          "ms": 0.19999999552965164,
+          "seq": 1
+        },
+        {
+          "name": "receive:curve",
+          "at": 16377.20000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 16377.20000000298,
+          "ms": 0.20000000298023224
+        },
+        {
+          "name": "receive:curve",
+          "at": 16377.60000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 16377.60000000149,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 16411.5
+        },
+        {
+          "name": "callback:curve",
+          "at": 16411.5,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "bitmap-copy-call",
+          "at": 16451.80000000447,
+          "ms": 0.19999999552965164
+        },
+        {
+          "name": "bitmap-copy-ready",
+          "at": 16451.80000000447,
+          "ms": 0.19999999552965164
+        },
+        {
+          "name": "send:png",
+          "at": 16452.10000000149,
+          "ms": 0,
+          "bitmap": true
+        },
+        {
+          "name": "receive:png",
+          "at": 16456.20000000298,
+          "seq": 7,
+          "pngBytes": 21765
+        },
+        {
+          "name": "callback:png",
+          "at": 16456.20000000298,
+          "ms": 0,
+          "seq": 7
+        },
+        {
+          "name": "receive:curve",
+          "at": 16476.40000000596
+        },
+        {
+          "name": "callback:curve",
+          "at": 16476.5,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 16500.70000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 16500.80000000447,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 16501
+        },
+        {
+          "name": "callback:curve",
+          "at": 16501,
+          "ms": 1.3000000044703484
+        },
+        {
+          "name": "receive:curve",
+          "at": 16655.10000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 16655.20000000298,
+          "ms": 0
+        },
+        {
+          "name": "receive:library",
+          "at": 16676.60000000149,
+          "seq": 1
+        },
+        {
+          "name": "callback:library",
+          "at": 16676.60000000149,
+          "ms": 0.10000000149011612,
+          "seq": 1
+        },
+        {
+          "name": "receive:library",
+          "at": 16794.60000000149,
+          "seq": 1,
+          "results": 1
+        },
+        {
+          "name": "callback:library",
+          "at": 16794.60000000149,
+          "ms": 0.30000000447034836,
+          "seq": 1
+        },
+        {
+          "name": "receive:curve",
+          "at": 16820.90000000596
+        },
+        {
+          "name": "callback:curve",
+          "at": 16820.90000000596,
+          "ms": 0.19999999552965164
+        },
+        {
+          "name": "receive:curve",
+          "at": 16821.20000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 16821.20000000298,
+          "ms": 0
+        },
+        {
+          "name": "send:library",
+          "at": 16838.5,
+          "ms": 0,
+          "bitmap": false
+        },
+        {
+          "name": "bitmap-copy-call",
+          "at": 16921.40000000596,
+          "ms": 0.29999999701976776
+        },
+        {
+          "name": "bitmap-copy-ready",
+          "at": 16921.40000000596,
+          "ms": 0.29999999701976776
+        },
+        {
+          "name": "send:png",
+          "at": 16921.80000000447,
+          "ms": 0.10000000149011612,
+          "bitmap": true
+        },
+        {
+          "name": "receive:png",
+          "at": 16935.80000000447,
+          "seq": 8,
+          "pngBytes": 21702
+        },
+        {
+          "name": "callback:png",
+          "at": 16935.80000000447,
+          "ms": 0,
+          "seq": 8
+        },
+        {
+          "name": "receive:curve",
+          "at": 16946.90000000596
+        },
+        {
+          "name": "callback:curve",
+          "at": 16946.90000000596,
+          "ms": 0.19999999552965164
+        },
+        {
+          "name": "receive:shell",
+          "at": 17114.5,
+          "seq": 1,
+          "partial": false,
+          "cacheOnly": false,
+          "timings": {
+            "load": 22.100000001490116,
+            "rates": 12219.60000000149,
+            "blueprint": 4.200000002980232,
+            "caches": 0.30000000447034836,
+            "reforge": 1791.5,
+            "forecasts": 0,
+            "pin": 0.10000000149011612,
+            "pack": 5.9000000059604645
+          },
+          "displayChars": 225570
+        },
+        {
+          "name": "callback:shell",
+          "at": 17114.60000000149,
+          "ms": 8.300000004470348,
+          "seq": 1,
+          "cacheOnly": false
+        },
+        {
+          "name": "receive:curve",
+          "at": 17228
+        },
+        {
+          "name": "callback:curve",
+          "at": 17228,
+          "ms": 0.5
+        },
+        {
+          "name": "receive:library",
+          "at": 17236.60000000149,
+          "seq": 2
+        },
+        {
+          "name": "callback:library",
+          "at": 17236.60000000149,
+          "ms": 0.10000000149011612,
+          "seq": 2
+        },
+        {
+          "name": "receive:library",
+          "at": 17279.20000000298,
+          "seq": 2,
+          "results": 1
+        },
+        {
+          "name": "callback:library",
+          "at": 17279.20000000298,
+          "ms": 0.10000000149011612,
+          "seq": 2
+        },
+        {
+          "name": "receive:curve",
+          "at": 17301.60000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 17301.70000000298,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:library",
+          "at": 17372.90000000596,
+          "seq": 2,
+          "results": 1
+        },
+        {
+          "name": "callback:library",
+          "at": 17372.90000000596,
+          "ms": 0.3999999985098839,
+          "seq": 2
+        },
+        {
+          "name": "receive:curve",
+          "at": 17485.10000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 17485.10000000149,
+          "ms": 0.30000000447034836
+        },
+        {
+          "name": "receive:curve",
+          "at": 17504.20000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 17504.20000000298,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 17521
+        },
+        {
+          "name": "callback:curve",
+          "at": 17521,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17553
+        },
+        {
+          "name": "callback:curve",
+          "at": 17553,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 17559.30000000447
+        },
+        {
+          "name": "callback:curve",
+          "at": 17559.30000000447,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17559.5
+        },
+        {
+          "name": "callback:curve",
+          "at": 17559.5,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17566.60000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 17566.70000000298,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 17589.80000000447
+        },
+        {
+          "name": "callback:curve",
+          "at": 17589.80000000447,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17633.90000000596
+        },
+        {
+          "name": "callback:curve",
+          "at": 17633.90000000596,
+          "ms": 0.09999999403953552
+        },
+        {
+          "name": "receive:curve",
+          "at": 17715.90000000596
+        },
+        {
+          "name": "callback:curve",
+          "at": 17715.90000000596,
+          "ms": 0.19999999552965164
+        },
+        {
+          "name": "receive:curve",
+          "at": 17716.30000000447
+        },
+        {
+          "name": "callback:curve",
+          "at": 17716.30000000447,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 17760.80000000447
+        },
+        {
+          "name": "callback:curve",
+          "at": 17760.80000000447,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17761.10000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 17761.10000000149,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17761.20000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 17761.20000000298,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17761.40000000596
+        },
+        {
+          "name": "callback:curve",
+          "at": 17761.5,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 17761.60000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 17761.60000000149,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17761.70000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 17761.70000000298,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17762
+        },
+        {
+          "name": "callback:curve",
+          "at": 17762,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 17762.10000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 17762.20000000298,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17762.30000000447
+        },
+        {
+          "name": "callback:curve",
+          "at": 17762.30000000447,
+          "ms": 0.10000000149011612
+        },
+        {
+          "name": "receive:curve",
+          "at": 17762.5
+        },
+        {
+          "name": "callback:curve",
+          "at": 17762.5,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 17762.70000000298
+        },
+        {
+          "name": "callback:curve",
+          "at": 17762.70000000298,
+          "ms": 0
+        },
+        {
+          "name": "receive:curve",
+          "at": 17994
+        },
+        {
+          "name": "callback:curve",
+          "at": 17994,
+          "ms": 0.30000000447034836
+        },
+        {
+          "name": "receive:curve",
+          "at": 17994.60000000149
+        },
+        {
+          "name": "callback:curve",
+          "at": 17994.60000000149,
+          "ms": 0.10000000149011612
+        }
+      ],
+      "tasks": [
+        {
+          "at": 1744.9000000059605,
+          "ms": 660
+        },
+        {
+          "at": 2407.10000000149,
+          "ms": 340
+        },
+        {
+          "at": 15156.5,
+          "ms": 71
+        },
+        {
+          "at": 15230.5,
+          "ms": 484
+        }
+      ],
+      "gaps": [
+        {
+          "at": 1755,
+          "ms": 984.0999999999999
+        },
+        {
+          "at": 2739.1,
+          "ms": 50.09999999999991
+        },
+        {
+          "at": 2789.2,
+          "ms": 50
+        },
+        {
+          "at": 15166.5,
+          "ms": 533.7999999999993
+        },
+        {
+          "at": 15700.3,
+          "ms": 116.80000000000109
+        },
+        {
+          "at": 15817.1,
+          "ms": 66.60000000000036
+        }
+      ],
+      "images": [
+        {
+          "at": 2922.2000000029802,
+          "chars": 4722,
+          "decodeMs": 37.5
+        },
+        {
+          "at": 3016.10000000149,
+          "chars": 12634,
+          "decodeMs": 4.100000001490116
+        },
+        {
+          "at": 3028.2000000029802,
+          "chars": 18545,
+          "decodeMs": 4.799999997019768
+        },
+        {
+          "at": 3042.10000000149,
+          "chars": 66929,
+          "decodeMs": 12.700000002980232
+        },
+        {
+          "at": 3085.2000000029802,
+          "chars": 122423,
+          "decodeMs": 13.600000001490116
+        },
+        {
+          "at": 16199.30000000447,
+          "chars": 5923,
+          "decodeMs": 7.199999995529652
+        },
+        {
+          "at": 16447.20000000298,
+          "chars": 16247,
+          "decodeMs": 5
+        },
+        {
+          "at": 16912.40000000596,
+          "chars": 20787,
+          "decodeMs": 9.5
+        }
+      ],
+      "workers": [
+        null,
+        "shell",
+        "png",
+        "library",
+        "curve"
+      ],
+      "t0": 1752,
+      "rates": {
+        "fire": "1.8573676524739513e214",
+        "earth": "2.440878270208876e189",
+        "water": "9.24318860703009e211",
+        "wind": "6.744765080416768e194",
+        "steam": "5.942049818805158e211",
+        "magma": "1.689838802452258e189",
+        "thunder": "4.335921615866926e194",
+        "dust": "1.689838802452258e189",
+        "aether": "2.091302280933757e83",
+        "insight": "9.378120899135721e238",
+        "mana": "4.365429509903472e236",
+        "ink.raw": "2.0816681711721703e-17",
+        "ink.fire": "0.08329515068417355",
+        "ink.wind": "0.07136575862395135",
+        "ink.water": "0.08185615463914701",
+        "ink.earth": "0.07384741473247933"
+      },
+      "readyRows": [
+        "d2",
+        "d6",
+        "d7",
+        "d15",
+        "d25",
+        "d338"
+      ],
+      "pendingRows": [
+        "d26",
+        "d29",
+        "d34",
+        "d44",
+        "d51",
+        "d54",
+        "d56",
+        "d74",
+        "d118",
+        "d198",
+        "d308",
+        "d355",
+        "d356",
+        "d358",
+        "d364",
+        "d365",
+        "d366",
+        "d367",
+        "d376",
+        "d387",
+        "d391",
+        "d526",
+        "d538",
+        "d539",
+        "d540",
+        "d549",
+        "d676",
+        "d684",
+        "d747",
+        "d748",
+        "d749",
+        "d753",
+        "d757",
+        "d758",
+        "d760",
+        "d762",
+        "d781",
+        "d884",
+        "d885",
+        "d895",
+        "d896",
+        "d897",
+        "d898",
+        "d899",
+        "d900",
+        "d901",
+        "d902",
+        "d903",
+        "d904",
+        "d906",
+        "d916"
+      ],
+      "traceSha256": "fb36d15bdb16d0bc0d1ffbe0f8bf2661a134a44c510e91d26b042bf0808ed74f",
+      "profileSha256": "95eeceea10916950ad6c26f0b83aea9b086afcff46f753ac79d5f642d29e77a6",
+      "traceTop": [
+        {
+          "name": "RunTask",
+          "at": 42528869714,
+          "ms": 660.422,
+          "args": {}
+        },
+        {
+          "name": "RunTask",
+          "at": 42542355262,
+          "ms": 484.419,
+          "args": {}
+        },
+        {
+          "name": "RunTask",
+          "at": 42529531962,
+          "ms": 340.413,
+          "args": {}
+        },
+        {
+          "name": "v8.callFunction",
+          "at": 42529204949,
+          "ms": 239.732,
+          "args": {}
+        },
+        {
+          "name": "FunctionCall",
+          "at": 42529204951,
+          "ms": 239.719,
+          "args": {
+            "data": {
+              "columnNumber": 136614,
+              "frame": "765F46AC5FF705E09582338BA4DC02CF",
+              "functionName": "",
+              "isolate": "3448182803399472312",
+              "lineNumber": 8,
+              "sampleTraceId": 5934046365766747,
+              "scriptId": "7",
+              "url": "http://127.0.0.1:4200/assets/vendor-DIj6wGxG.js"
+            }
+          }
+        },
+        {
+          "name": "RunTask",
+          "at": 42542281269,
+          "ms": 73.529,
+          "args": {}
+        },
+        {
+          "name": "HandlePostMessage",
+          "at": 42542281274,
+          "ms": 71.635,
+          "args": {
+            "data": {
+              "traceId": "7914254992028345037"
+            }
+          }
+        },
+        {
+          "name": "v8.callFunction",
+          "at": 42542281372,
+          "ms": 71.529,
+          "args": {}
+        },
+        {
+          "name": "FireAnimationFrame",
+          "at": 42542355702,
+          "ms": 50.985,
+          "args": {
+            "data": {
+              "frame": "765F46AC5FF705E09582338BA4DC02CF",
+              "id": 3151
+            }
+          }
+        },
+        {
+          "name": "v8.callFunction",
+          "at": 42542355707,
+          "ms": 50.976,
+          "args": {}
+        }
+      ],
+      "traceTotals": {
+        "RunTask": 5190.758000000079,
+        "EvaluateScript": 6.011,
+        "FireAnimationFrame": 1072.1029999999926,
+        "v8.callFunction": 4350.207999999935,
+        "FunctionCall": 3268.271000000157,
+        "UpdateLayoutTree": 164.29699999999983,
+        "Layout": 109.96200000000005,
+        "PrePaint": 45.277000000000136,
+        "Paint": 98.87399999999997,
+        "Layerize": 33.63000000000032,
+        "Commit": 227.34000000000006,
+        "UpdateLayer": 3.5499999999997716,
+        "v8.newInstance": 0.11300000000000004,
+        "V8.DeoptimizeCode": 2.243999999999997,
+        "V8.GCIncrementalMarkingStart": 5.0969999999999995,
+        "V8.GC_HEAP_ENSURE_SWEEPING_COMPLETED": 4.414000000000001,
+        "V8.GC_MC_INCREMENTAL_START": 0.754,
+        "V8.GC_MC_INCREMENTAL_EXTERNAL_PROLOGUE": 0.055,
+        "V8.GC_MC_MARK_EMBEDDER_PROLOGUE": 0.21800000000000003,
+        "V8.GC_MC_MARK_ROOTS": 0.326,
+        "Major concurrent marking started": 0.005,
+        "V8.GC_MC_INCREMENTAL_EXTERNAL_EPILOGUE": 0.036000000000000004,
+        "V8.GCIncrementalMarking": 1.9329999999999998,
+        "V8.GC_MC_INCREMENTAL": 1.8820000000000001,
+        "V8.GC_MC_INCREMENTAL_EMBEDDER_TRACING": 1.3559999999999999,
+        "Major concurrent marking rescheduled": 0.014000000000000005,
+        "V8.GC_HEAP_EXTERNAL_PROLOGUE": 0.15100000000000005,
+        "MajorGC": 8.151,
+        "V8.GCFinalizeMC": 8.003,
+        "V8.GC_TIME_TO_SAFEPOINT": 0.32400000000000007,
+        "V8.GC_MARK_COMPACTOR": 7.877,
+        "V8.GC_HEAP_PROLOGUE_SAFEPOINT": 0.02700000000000001,
+        "V8.GC_MC_PROLOGUE": 0.027,
+        "V8.GC_MC_MARK": 0.677,
+        "V8.GC_MC_MARK_FINISH_INCREMENTAL": 0.014,
+        "V8.GC_MC_MARK_CLIENT_HEAPS": 0.003,
+        "V8.GC_MC_MARK_RETAIN_MAPS": 0.012,
+        "V8.GC_MC_MARK_FULL_CLOSURE_PARALLEL": 0.23199999999999998,
+        "V8.GC_MC_MARK_WEAK_CLOSURE_EPHEMERON_MARKING": 0.15200000000000005,
+        "V8.GC_MC_MARK_EMBEDDER_TRACING": 0.06200000000000002,
+        "V8.GC_CONSERVATIVE_STACK_SCANNING": 0.003,
+        "V8.GC_MC_MARK_FULL_CLOSURE_SERIAL": 0.061,
+        "V8.GC_MC_MARK_WEAK_CLOSURE_EPHEMERON_LINEAR": 0.004,
+        "V8.GC_MC_CLEAR": 1.437,
+        "ClearStringTableJob started": 0.009000000000000001,
+        "ClearTrustedWeakRefJob started": 0.003,
+        "ClearNonTrivialWeakRefs started": 0.002,
+        "V8.GC_MC_CLEAR_JOIN_JOB": 1.1119999999999999,
+        "V8.GC_MC_CLEAR_WEAK_COLLECTIONS": 0.022,
+        "V8.GC_MC_CLEAR_SWEEP_WASM_CODE_POINTER_TABLE": 0.005,
+        "V8.GC_MC_CLEAR_MAPS": 0.128,
+        "V8.GC_MC_CLEAR_JS_WEAK_REFERENCES": 0.003,
+        "V8.GC_MC_CLEAR_SWEEP_JS_DISPATCH_TABLE": 0.094,
+        "V8.GC_MC_CLEAR_WEAK_GLOBAL_HANDLES": 0.062,
+        "V8.GC_MC_CLEAR_FLUSHABLE_BYTECODE": 0.001,
+        "V8.GC_MC_CLEAR_SWEEP_TRUSTED_POINTER_TABLE": 0.032,
+        "V8.GC_MC_CLEAR_STRING_TABLE": 0.148,
+        "V8.GC_MC_SWEEP": 0.487,
+        "V8.GC_MC_EVACUATE": 4.555000000000001,
+        "V8.GC_MC_EVACUATE_PROLOGUE": 0.02,
+        "V8.GC_MC_EVACUATE_COPY": 2.146,
+        "PageEvacuationJob started": 0.003,
+        "V8.GC_MC_EVACUATE_COPY_PARALLEL": 1.7360000000000002,
+        "V8.GC_MC_EVACUATE_UPDATE_POINTERS": 2.362,
+        "V8.GC_MC_EVACUATE_UPDATE_POINTERS_TO_NEW_ROOTS": 1.4940000000000002,
+        "V8.GC_MC_EVACUATE_UPDATE_POINTERS_CLIENT_HEAPS": 0.002,
+        "V8.GC_MC_EVACUATE_UPDATE_POINTERS_SLOTS_MAIN": 0.484,
+        "PointersUpdatingJob started": 0.003,
+        "V8.GC_MC_EVACUATE_UPDATE_POINTERS_PARALLEL": 0.358,
+        "V8.GC_MC_EVACUATE_UPDATE_POINTERS_WEAK": 0.01,
+        "V8.GC_MC_EVACUATE_UPDATE_POINTERS_POINTER_TABLES": 0.347,
+        "V8.GC_MC_EVACUATE_CLEAN_UP": 0.004,
+        "V8.GC_MC_EVACUATE_EPILOGUE": 0.012,
+        "V8.GC_MC_SWEEP_NEW_LO": 0.002,
+        "V8.GC_MC_EVACUATE_REBALANCE": 0.003,
+        "V8.GC_MC_FINISH": 0.16999999999999998,
+        "V8.GC_MC_FINISH_SWEEP_ARRAY_BUFFERS": 0.014,
+        "V8.GC_MC_SWEEP_START_JOBS": 0.012,
+        "V8.GC_MC_EPILOGUE": 0.003,
+        "V8.GC_HEAP_EXTERNAL_WEAK_GLOBAL_HANDLES": 0.014,
+        "V8.GC_HEAP_EMBEDDER_TRACING_EPILOGUE": 0.279,
+        "V8.GC_HEAP_EPILOGUE_SAFEPOINT": 0.08300000000000005,
+        "V8.GC_HEAP_EPILOGUE": 0.11100000000000006,
+        "V8.GC_HEAP_EXTERNAL_EPILOGUE": 0.2640000000000001,
+        "V8.GCPhantomHandleProcessingCallback": 0.933,
+        "V8.GC_HEAP_EXTERNAL_SECOND_PASS_CALLBACKS": 0.913,
+        "MinorGC": 51.053000000000004,
+        "V8.GCScavenger": 49.919000000000004,
+        "V8.GC_MC_COMPLETE_SWEEPING": 0.02,
+        "V8.GC_SCAVENGER": 49.16699999999999,
+        "V8.GC_SCAVENGER_SCAVENGE": 48.751,
+        "V8.GC_SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_IDENTIFY": 2.1900000000000004,
+        "ComputeWeaknessProcessor start": 0.03200000000000002,
+        "V8.GC_SCAVENGER_SCAVENGE_COLLECT_OLD_TO_NEW_PAGES": 0.7550000000000002,
+        "V8.GC_SCAVENGER_SCAVENGE_PARALLEL_PHASE": 36.379999999999995,
+        "Parallel scavenge started": 0.030000000000000013,
+        "V8.GC_SCAVENGER_SCAVENGE_ROOTS": 3.7569999999999992,
+        "V8.GC_SCAVENGER_SCAVENGE_WEAK_GLOBAL_HANDLES_PROCESS": 1.5370000000000001,
+        "ClearWeaknessProcessor start": 0.048000000000000015,
+        "V8.GC_SCAVENGER_SCAVENGE_FINALIZE": 3.742,
+        "V8.GC_SCAVENGER_SCAVENGE_RESTORE_AND_QUARANTINE_PINNED": 0.3960000000000001,
+        "V8.GC_SCAVENGER_FREE_REMEMBERED_SET": 0.9650000000000002,
+        "V8.GC_SCAVENGER_SWEEP_ARRAY_BUFFERS": 0.051000000000000004,
+        "V8.GC_SCAVENGER_RESIZE_NEW_SPACE": 0.04700000000000003,
+        "V8.GC_MC_COMPLETE_SWEEP_ARRAY_BUFFERS": 2.0359999999999996,
+        "V8.GC_MINOR_MS_SWEEP": 0.003,
+        "V8.GC_YOUNG_ARRAY_BUFFER_SWEEP": 1.07,
+        "ArrayBufferSweeper Finished": 0.002,
+        "V8.GC_HEAP_PROLOGUE": 0.040000000000000015,
+        "ClearTrivialWeakRefJob started": 0.002,
+        "V8.GC_MC_CLEAR_WEAK_REFERENCES_NON_TRIVIAL": 0.022,
+        "V8.GC_MC_CLEAR_SWEEP_EXTERNAL_POINTER_TABLE": 0.209,
+        "V8.GC_MC_CLEAR_WEAK_REFERENCES_TRUSTED": 0.001,
+        "V8.GC_MC_CLEAR_WEAK_REFERENCES_TRIVIAL": 0.047,
+        "V8.GC_SCAVENGER_SCAVENGE_PARALLEL": 12.974000000000004,
+        "UserTiming::Measure": 3.739999999999998,
+        "V8.GC_SCAVENGER_TRACED_HANDLES_COMPUTE_WEAKNESS_PARALLEL": 1.3130000000000004,
+        "V8.GC_SCAVENGER_TRACED_HANDLES_RESET_PARALLEL": 0.8410000000000001,
+        "EventDispatch": 100.48200000000122,
+        "V8.GC_MC_CLEAR_EXTERNAL_STRING_TABLE": 0.052,
+        "ParseHTML": 1.6289999999999991,
+        "IntersectionObserverController::computeIntersections": 118.06300000000104,
+        "PaintImage": 0.16000000000000003,
+        "HitTest": 32.708999999999996,
+        "TimerFire": 411.75599999999685,
+        "HandlePostMessage": 189.82900000000004,
+        "Decode LazyPixelRef": 0.368,
+        "Decode Image": 0.33,
+        "V8.GC_SCAVENGER_COMPLETE_SWEEP_ARRAY_BUFFERS": 0.018000000000000002
+      }
+    }
+  ],
+  "limits": "Diagnostic single runs with Profiler and Tracing overhead, frozen supplied save. Counterfactual pictures/cache delivery are intentionally altered; no authoritative tick or correctness claim for ablations. Not a production before/after benchmark."
+}
