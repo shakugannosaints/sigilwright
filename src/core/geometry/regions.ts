@@ -41,6 +41,12 @@ export interface RegionGeometry {
   outlines: BoundaryEntity[]; area: number; warning?: 'limit'
 }
 const cache = new WeakMap<Features, RegionGeometry>()
+// Independent quality/economic analyses create different Features objects but
+// often have exactly the same physical arrangement. Retain only those facts;
+// paid pigment and context-dependent rule/core rewards are settled separately.
+const physicalCache = new Map<string, { geometry: RegionGeometry; bytes: number; solveMs: number }>()
+let physicalBytes = 0
+const PHYSICAL_CACHE_BYTES = 32 * 1024 * 1024
 const paintCache = new WeakMap<RegionGeometry, WeakMap<SigilDoc, RegionGeometry>>()
 const quant = (v: number) => Math.round(v / INK_EPS)
 const key = (p: V2) => `${quant(p.x)},${quant(p.y)}`
@@ -76,7 +82,34 @@ function integral(e: RegionEdge): number {
 }
 export function regionGeometry(f: Features, paintDoc?: SigilDoc): RegionGeometry {
   let geometry = cache.get(f)
-  if (!geometry) { geometry = buildRegions(f); cache.set(f, geometry) }
+  if (!geometry) {
+    const axes = f.geometry ? geometryReflectionAxes(f.geometry) : []
+    // Exact coordinates and provenance, including aliases, remain in the key.
+    // A source ID/version or quantized outline alone cannot establish equality.
+    const ids = unique(f.active.flatMap(s => f.aliases?.get(s.id) ?? [s.id]))
+    const signature = JSON.stringify([boundaryIndex(f).outlines,
+      ids.map(id => f.paint?.get(id) ?? f.src.get(id) ?? null), axes])
+    const previous = physicalCache.get(signature)
+    if (previous) {
+      physicalCache.delete(signature); physicalCache.set(signature, previous); geometry = previous.geometry
+    } else {
+      const start = performance.now()
+      geometry = buildRegions(f, axes)
+      const solveMs = performance.now() - start
+      const bytes = 2 * (signature.length + JSON.stringify(geometry).length)
+      if (bytes <= PHYSICAL_CACHE_BYTES) {
+        physicalCache.set(signature, { geometry, bytes, solveMs }); physicalBytes += bytes
+        while (physicalCache.size > 64 || physicalBytes > PHYSICAL_CACHE_BYTES) {
+          // A large cheap arrangement must not evict a smaller diagram whose
+          // exact contour correspondence took seconds. Ties retain LRU order.
+          let discard = physicalCache.keys().next().value!
+          for (const [key, row] of physicalCache) if (row.solveMs / row.bytes < physicalCache.get(discard)!.solveMs / physicalCache.get(discard)!.bytes) discard = key
+          physicalBytes -= physicalCache.get(discard)!.bytes; physicalCache.delete(discard)
+        }
+      }
+    }
+    cache.set(f, geometry)
+  }
   if (!paintDoc) return geometry
   // Quality previews intentionally strip pigment. Reattach the real document's
   // paid bands to the same physical paths, without rebuilding or mutating faces.
@@ -193,7 +226,7 @@ export function regionRotations(g: RegionGeometry): { relations: GeometryRelatio
     && other.regions.length>r.regions.length&&r.regions.every(id=>other.regions.includes(id))))
   rotationCache.set(g,empty); return empty
 }
-function buildRegions(f: Features): RegionGeometry {
+function buildRegions(f: Features, axes: number[]): RegionGeometry {
   const outlineKey = (o: BoundaryEntity) => `${o.geom.family}:${key(o.geom.center ?? { x: 0, y: 0 })}:${quant(o.geom.size)}:` +
     o.contactCurves.map(c => c.t === 'circle' ? `c:${circleKey(c)}` : c.t === 'seg' ? [key(c.a), key(c.b)].sort().join(':') : '').sort().join('|')
   const base: RegionGeometry = { edges: [], regions: [], relations: [], outlines: [...boundaryIndex(f).outlines].sort((a,b) => outlineKey(a).localeCompare(outlineKey(b))), area: 0 }
@@ -307,10 +340,10 @@ function buildRegions(f: Features): RegionGeometry {
     const mid = pathPoint({ ...e.sources[0], curve: e.curve }, (e.from + e.to) / 2)
     e.outlines = base.outlines.filter(o => o.sourceIds.some(id => e.shapeIds.includes(id)) && o.contactCurves.some(c => distToCurve(mid, c) <= INK_EPS)).map(o => o.id)
   }
-  buildRelations(base, f)
+  buildRelations(base, axes)
   return base
 }
-function buildRelations(g: RegionGeometry, f: Features): void {
+function buildRelations(g: RegionGeometry, axes: number[]): void {
   const outlineEdges = new Map(g.outlines.map(o => [o.id, g.edges.flatMap((e, i) => e.outlines.includes(o.id) ? [i] : [])]))
   const outlineArea = (o: BoundaryEntity) => o.geom.family === 'circle' ? Math.PI * o.geom.radius! ** 2
     : Math.abs(o.geom.vertices.reduce((n, p, i, vs) => n + cross(p, vs[(i + 1) % vs.length]), 0)) / 2
@@ -377,7 +410,6 @@ function buildRelations(g: RegionGeometry, f: Features): void {
       sides: [r.edges.filter((_, i) => i % 2 === 0), r.edges.filter((_, i) => i % 2 === 1)] })
   }
   const centers = [...new Map([{ x: 0, y: 0 }, ...outlines.map(o => o.geom.center!).filter(Boolean)].map(p => [key(p), p])).values()]
-  const axes = f.geometry ? geometryReflectionAxes(f.geometry) : []
   const transformPoint = (p: V2, center: V2, angle: number, mirror = false) => {
     const x = p.x - center.x, y = p.y - center.y, a = mirror ? angle * 2 : angle
     return { x: center.x + x * Math.cos(a) + y * Math.sin(a) * (mirror ? 1 : -1),

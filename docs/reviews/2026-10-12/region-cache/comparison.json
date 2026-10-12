@@ -1,0 +1,158 @@
+{
+  "baselineRef": "5dfb162",
+  "baselineRegionSha256": "9afcdd1d9238649d92ad3a52d6d30a7b87af785b2ddd70cb8c4613529dcca78e",
+  "candidateSourceHashes": {
+    "src/core/geometry/regions.ts": "5b9d6c2bfe2a7cfb94e173c28315732504bb01e4c741eadf7f01293fad4b13d3",
+    "tools/audits/shell-display-bench.mjs": "5caf140e11b8ee60fab8776cd2c68be22fa6d188ca6d34a3b99b50ca12e6ac53"
+  },
+  "inputSha256": "61295877c08635f9489f64fbb51374e8c8fc93c2e008239425edb2e9ce23f52a",
+  "allFinalNativeRatesEqual": true,
+  "diagnosticRatesAndPayoutEqual": true,
+  "before": {
+    "coldMedianMs": 28655.89119999999,
+    "summary": [
+      {
+        "scenario": "blueprint-idle",
+        "frameP95Ms": 16.80000000000291,
+        "frameMaxMs": 17.19999999999709,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-edit",
+        "frameP95Ms": 16.900000000001455,
+        "frameMaxMs": 50.099999999998545,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-online",
+        "frameP95Ms": 16.80000000000291,
+        "frameMaxMs": 17,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 6.399999998509884,
+        "tickMaxMs": 23,
+        "calls": {
+          "applyCurioFloors": 90,
+          "runWeightedSupply": 90,
+          "automationWake": 114,
+          "productionShape": 114,
+          "flow": 1476,
+          "productionFor": 246,
+          "observeReforgePeak": 114,
+          "checkUnlocks": 114,
+          "rate": 18,
+          "bestCurveP": 72,
+          "reforgeGain": 72
+        }
+      }
+    ]
+  },
+  "after": {
+    "coldMedianMs": 21748.5662,
+    "summary": [
+      {
+        "scenario": "blueprint-idle",
+        "frameP95Ms": 16.80000000000291,
+        "frameMaxMs": 66.89999999999782,
+        "longTasks": 5,
+        "longTaskTotalMs": 311,
+        "longTaskMaxMs": 77,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-edit",
+        "frameP95Ms": 33.200000000004366,
+        "frameMaxMs": 66.80000000000291,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-online",
+        "frameP95Ms": 16.80000000000291,
+        "frameMaxMs": 17,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 5.5,
+        "tickMaxMs": 25.299999997019768,
+        "calls": {
+          "applyCurioFloors": 90,
+          "runWeightedSupply": 90,
+          "automationWake": 114,
+          "productionShape": 114,
+          "flow": 1476,
+          "productionFor": 246,
+          "observeReforgePeak": 114,
+          "checkUnlocks": 114,
+          "rate": 18,
+          "bestCurveP": 72,
+          "reforgeGain": 72
+        }
+      }
+    ]
+  },
+  "additionalSingleProfileRun": [
+    {
+      "scenario": "blueprint-idle",
+      "frameP95Ms": 16.799999999999272,
+      "frameMaxMs": 50,
+      "longTasks": 3,
+      "longTaskTotalMs": 196,
+      "longTaskMaxMs": 72,
+      "tickP95Ms": 0,
+      "tickMaxMs": 0,
+      "calls": {}
+    },
+    {
+      "scenario": "stars-edit",
+      "frameP95Ms": 17,
+      "frameMaxMs": 50,
+      "longTasks": 0,
+      "longTaskTotalMs": 0,
+      "longTaskMaxMs": 0,
+      "tickP95Ms": 0,
+      "tickMaxMs": 0,
+      "calls": {}
+    },
+    {
+      "scenario": "stars-online",
+      "frameP95Ms": 16.80000000000291,
+      "frameMaxMs": 17,
+      "longTasks": 0,
+      "longTaskTotalMs": 0,
+      "longTaskMaxMs": 0,
+      "tickP95Ms": 5.799999997019768,
+      "tickMaxMs": 20.099999997764826,
+      "calls": {
+        "applyCurioFloors": 30,
+        "runWeightedSupply": 30,
+        "automationWake": 38,
+        "productionShape": 38,
+        "flow": 492,
+        "productionFor": 82,
+        "observeReforgePeak": 38,
+        "checkUnlocks": 38,
+        "rate": 6,
+        "bestCurveP": 24,
+        "reforgeGain": 24
+      }
+    }
+  ]
+}

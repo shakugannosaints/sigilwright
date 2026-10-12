@@ -1,0 +1,567 @@
+{
+  "before": {
+    "rawSha256": "51c06c17e6195c33c1a18fc903d18f756491411be7bdbca5488db48e7ba97ec7",
+    "sampledMs": 37323.818,
+    "self": [
+      [
+        "offset file:///D:/games/sigilwright/src/core/geometry/contour.ts",
+        13287.00299999993
+      ],
+      [
+        "covered file:///D:/games/sigilwright/src/core/geometry/contour.ts",
+        5598.630000000002
+      ],
+      [
+        " file:///D:/games/sigilwright/src/content/sigil-regions.ts",
+        2766.7359999999994
+      ],
+      [
+        " ",
+        1083.9320000000002
+      ],
+      [
+        "buildRelations file:///D:/games/sigilwright/src/core/geometry/regions.ts",
+        1078.6980000000012
+      ],
+      [
+        " file:///D:/games/sigilwright/src/core/math/vec.ts",
+        962.6900000000002
+      ],
+      [
+        "(garbage collector) ",
+        933.4330000000003
+      ],
+      [
+        " file:///D:/games/sigilwright/src/core/geometry/regions.ts",
+        922.6320000000005
+      ],
+      [
+        " file:///D:/games/sigilwright/src/core/geometry/contour.ts",
+        696.1859999999998
+      ],
+      [
+        "normalized file:///D:/games/sigilwright/src/core/geometry/regions.ts",
+        622.8060000000004
+      ],
+      [
+        "offset ",
+        536.6609999999998
+      ],
+      [
+        "findCorresponding ",
+        434.81600000000014
+      ],
+      [
+        "buildRegions file:///D:/games/sigilwright/src/core/geometry/regions.ts",
+        401.1220000000001
+      ],
+      [
+        " file:///D:/games/sigilwright/src/core/sigil/features.ts",
+        339.4790000000003
+      ],
+      [
+        "along file:///D:/games/sigilwright/src/core/geometry/contour.ts",
+        313.9180000000001
+      ],
+      [
+        "local file:///D:/games/sigilwright/src/core/geometry/regions.ts",
+        307.171
+      ],
+      [
+        "dist ",
+        303.2780000000001
+      ],
+      [
+        "transformPoint ",
+        298.445
+      ],
+      [
+        "boundaryIndex file:///D:/games/sigilwright/src/core/geometry/entities.ts",
+        256.34600000000006
+      ],
+      [
+        "transformPoint file:///D:/games/sigilwright/src/core/geometry/regions.ts",
+        248.66800000000003
+      ]
+    ],
+    "inclusive": [
+      [
+        "(root) ",
+        37323.818000001425
+      ],
+      [
+        " file:///D:/games/sigilwright/tools/audits/cold-geometry-bench.mjs",
+        36302.97600000153
+      ],
+      [
+        "globalThis.__sigilAnalyze file:///D:/games/sigilwright/tools/audits/cold-geometry-bench.mjs",
+        36052.59200000161
+      ],
+      [
+        "analyze file:///D:/games/sigilwright/src/core/sigil/analyze.ts",
+        36052.59200000161
+      ],
+      [
+        " file:///D:/games/sigilwright/src/core/sigil/analyze.ts",
+        36041.682000001616
+      ],
+      [
+        "analyzeMeasured file:///D:/games/sigilwright/src/core/sigil/analyze.ts",
+        36041.682000001616
+      ],
+      [
+        "measurePerformance file:///D:/games/sigilwright/src/core/performance.ts",
+        36041.682000001616
+      ],
+      [
+        "productionFor file:///D:/games/sigilwright/src/core/economy/game.ts",
+        33992.63300000018
+      ],
+      [
+        "get produce file:///D:/games/sigilwright/src/core/economy/game.ts",
+        33992.63300000018
+      ],
+      [
+        "get flow file:///D:/games/sigilwright/src/core/economy/game.ts",
+        33879.869000000195
+      ],
+      [
+        "solveBlueprint file:///D:/games/sigilwright/src/core/graph/solve.ts",
+        33875.2750000002
+      ],
+      [
+        "nodeEnv file:///D:/games/sigilwright/src/core/economy/game.ts",
+        33868.9340000002
+      ],
+      [
+        "env file:///D:/games/sigilwright/src/core/economy/game.ts",
+        33868.9340000002
+      ],
+      [
+        "productionShape file:///D:/games/sigilwright/src/core/economy/game.ts",
+        33862.21500000019
+      ],
+      [
+        "withBoundaries file:///D:/games/sigilwright/src/core/geometry/entities.ts",
+        33350.77300000013
+      ],
+      [
+        "analyzeFeatures file:///D:/games/sigilwright/src/core/sigil/analyze.ts",
+        33271.58000000016
+      ],
+      [
+        "rule.<computed> file:///D:/games/sigilwright/tools/audits/cold-geometry-bench.mjs",
+        32346.4480000002
+      ],
+      [
+        "globalThis.__sigilFeatures file:///D:/games/sigilwright/tools/audits/cold-geometry-bench.mjs",
+        32246.83899999787
+      ],
+      [
+        "body file:///D:/games/sigilwright/src/core/sigil/reference-program.ts",
+        31122.1020000001
+      ],
+      [
+        "evaluate file:///D:/games/sigilwright/src/core/sigil/reference-program.ts",
+        31122.1020000001
+      ],
+      [
+        "evaluate file:///D:/games/sigilwright/src/content/sigil-regions.ts",
+        31020.430000000168
+      ],
+      [
+        " file:///D:/games/sigilwright/src/core/sigil/sub-contract.ts",
+        30156.679000000102
+      ],
+      [
+        "canonicalSubDoc file:///D:/games/sigilwright/src/core/sigil/sub-contract.ts",
+        30153.459000000097
+      ],
+      [
+        "child file:///D:/games/sigilwright/src/core/sigil/reference-program.ts",
+        30114.48200000009
+      ],
+      [
+        "regionGeometry file:///D:/games/sigilwright/src/core/geometry/regions.ts",
+        27934.20600000003
+      ]
+    ]
+  },
+  "after": {
+    "rawSha256": "93d44d935079b0be5c543ac308fa3187ae941c611c283eddaccf3ef10fbcaf84",
+    "sampledMs": 24340.169,
+    "self": [
+      [
+        "offset file:///D:/games/sigilwright/src/core/geometry/contour.ts",
+        6822.6389999999865
+      ],
+      [
+        "covered file:///D:/games/sigilwright/src/core/geometry/contour.ts",
+        2992.173
+      ],
+      [
+        " file:///D:/games/sigilwright/src/content/sigil-regions.ts",
+        2567.577000000004
+      ],
+      [
+        " ",
+        776.5960000000002
+      ],
+      [
+        " file:///D:/games/sigilwright/src/core/geometry/regions.ts",
+        758.8910000000002
+      ],
+      [
+        "buildRelations file:///D:/games/sigilwright/src/core/geometry/regions.ts",
+        685.9460000000003
+      ],
+      [
+        "(garbage collector) ",
+        584.8280000000004
+      ],
+      [
+        "normalized file:///D:/games/sigilwright/src/core/geometry/regions.ts",
+        561.7730000000003
+      ],
+      [
+        " file:///D:/games/sigilwright/src/core/math/vec.ts",
+        511.43500000000006
+      ],
+      [
+        "regionGeometry file:///D:/games/sigilwright/src/core/geometry/regions.ts",
+        413.6179999999998
+      ],
+      [
+        " file:///D:/games/sigilwright/src/core/sigil/features.ts",
+        361.0540000000002
+      ],
+      [
+        " file:///D:/games/sigilwright/src/core/geometry/contour.ts",
+        284.3290000000001
+      ],
+      [
+        "dist ",
+        266.5
+      ],
+      [
+        "boundaryIndex file:///D:/games/sigilwright/src/core/geometry/entities.ts",
+        264.5510000000002
+      ],
+      [
+        "transformPoint file:///D:/games/sigilwright/src/core/geometry/regions.ts",
+        237.449
+      ],
+      [
+        "candidatesFor file:///D:/games/sigilwright/src/core/sigil/symmetry-geometry.ts",
+        234.64100000000005
+      ],
+      [
+        "findCorresponding ",
+        234.2479999999999
+      ],
+      [
+        "along file:///D:/games/sigilwright/src/core/geometry/contour.ts",
+        199.3
+      ],
+      [
+        "buildRegions file:///D:/games/sigilwright/src/core/geometry/regions.ts",
+        184.36600000000004
+      ],
+      [
+        "polygonFacts file:///D:/games/sigilwright/src/core/geometry/facts.ts",
+        175.803
+      ]
+    ],
+    "inclusive": [
+      [
+        "(root) ",
+        24340.169000000074
+      ],
+      [
+        " file:///D:/games/sigilwright/tools/audits/cold-geometry-bench.mjs",
+        23701.575000000037
+      ],
+      [
+        "globalThis.__sigilAnalyze file:///D:/games/sigilwright/tools/audits/cold-geometry-bench.mjs",
+        23404.276000000038
+      ],
+      [
+        "analyze file:///D:/games/sigilwright/src/core/sigil/analyze.ts",
+        23404.276000000038
+      ],
+      [
+        " file:///D:/games/sigilwright/src/core/sigil/analyze.ts",
+        23388.200000000044
+      ],
+      [
+        "measurePerformance file:///D:/games/sigilwright/src/core/performance.ts",
+        23388.200000000044
+      ],
+      [
+        "analyzeMeasured file:///D:/games/sigilwright/src/core/sigil/analyze.ts",
+        23386.588000000043
+      ],
+      [
+        "productionFor file:///D:/games/sigilwright/src/core/economy/game.ts",
+        21324.251
+      ],
+      [
+        "get produce file:///D:/games/sigilwright/src/core/economy/game.ts",
+        21324.251
+      ],
+      [
+        "get flow file:///D:/games/sigilwright/src/core/economy/game.ts",
+        21217.071
+      ],
+      [
+        "solveBlueprint file:///D:/games/sigilwright/src/core/graph/solve.ts",
+        21210.762
+      ],
+      [
+        "nodeEnv file:///D:/games/sigilwright/src/core/economy/game.ts",
+        21206.089
+      ],
+      [
+        "env file:///D:/games/sigilwright/src/core/economy/game.ts",
+        21206.089
+      ],
+      [
+        "productionShape file:///D:/games/sigilwright/src/core/economy/game.ts",
+        21196.554
+      ],
+      [
+        "withBoundaries file:///D:/games/sigilwright/src/core/geometry/entities.ts",
+        20654.617000000006
+      ],
+      [
+        "analyzeFeatures file:///D:/games/sigilwright/src/core/sigil/analyze.ts",
+        20590.221
+      ],
+      [
+        "globalThis.__sigilFeatures file:///D:/games/sigilwright/tools/audits/cold-geometry-bench.mjs",
+        19750.514000000017
+      ],
+      [
+        "rule.<computed> file:///D:/games/sigilwright/tools/audits/cold-geometry-bench.mjs",
+        19588.497999999992
+      ],
+      [
+        "body file:///D:/games/sigilwright/src/core/sigil/reference-program.ts",
+        18308.60499999999
+      ],
+      [
+        "evaluate file:///D:/games/sigilwright/src/core/sigil/reference-program.ts",
+        18308.60499999999
+      ],
+      [
+        " file:///D:/games/sigilwright/src/core/economy/game.ts",
+        18273.11599999997
+      ],
+      [
+        "ley file:///D:/games/sigilwright/src/core/economy/game.ts",
+        18260.09899999997
+      ],
+      [
+        "leyPoints file:///D:/games/sigilwright/src/core/economy/game.ts",
+        18258.48799999997
+      ],
+      [
+        "evaluate file:///D:/games/sigilwright/src/content/sigil-regions.ts",
+        18246.75399999997
+      ],
+      [
+        " file:///D:/games/sigilwright/src/core/sigil/sub-contract.ts",
+        17611.435999999947
+      ]
+    ]
+  },
+  "edit": {
+    "rawSha256": "b5d9a49f20f19e9616c6169e23866223e81166e2dabb2eabd1bac77135f772ac",
+    "sampledMs": 4169.731,
+    "self": [
+      [
+        "(idle) ",
+        1570.7809999999993
+      ],
+      [
+        "(program) ",
+        1238.2159999999988
+      ],
+      [
+        "serialize http://127.0.0.1:5197/src/core/save/save.ts",
+        319.04499999999996
+      ],
+      [
+        "exports.jsxDEV http://127.0.0.1:5197/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=81bbea0d",
+        259.9849999999999
+      ],
+      [
+        "measure ",
+        202.8839999999995
+      ],
+      [
+        "referencedDesignKey http://127.0.0.1:5197/src/core/economy/game.ts",
+        41.736999999999995
+      ],
+      [
+        "postMessage ",
+        39.767999999999994
+      ],
+      [
+        "ReactElement http://127.0.0.1:5197/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=81bbea0d",
+        33.431000000000004
+      ],
+      [
+        "validateProperty http://127.0.0.1:5197/node_modules/.vite/deps/react-dom_client.js?v=076952e4",
+        23.627000000000002
+      ],
+      [
+        "createTask ",
+        22.081999999999997
+      ],
+      [
+        "updateProperties http://127.0.0.1:5197/node_modules/.vite/deps/react-dom_client.js?v=076952e4",
+        17.859
+      ],
+      [
+        "isUnlocked http://127.0.0.1:5197/src/core/economy/game.ts",
+        17.192999999999998
+      ],
+      [
+        "validatePropertiesInDevelopment http://127.0.0.1:5197/node_modules/.vite/deps/react-dom_client.js?v=076952e4",
+        16.259999999999998
+      ],
+      [
+        " http://127.0.0.1:5197/src/core/economy/game.ts",
+        15.476999999999999
+      ],
+      [
+        "blueprintPreviewKey http://127.0.0.1:5197/src/ui/blueprint/blueprintPreview.ts",
+        15.431
+      ],
+      [
+        "run ",
+        13.036000000000001
+      ],
+      [
+        "(garbage collector) ",
+        12.862
+      ],
+      [
+        "getTaskName http://127.0.0.1:5197/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=81bbea0d",
+        11.667
+      ],
+      [
+        "updateElement http://127.0.0.1:5197/node_modules/.vite/deps/react-dom_client.js?v=076952e4",
+        11.255
+      ],
+      [
+        "t http://127.0.0.1:5197/src/i18n/index.ts",
+        10.672
+      ]
+    ],
+    "inclusive": [
+      [
+        "(root) ",
+        4169.730999999993
+      ],
+      [
+        "(idle) ",
+        1570.7809999999993
+      ],
+      [
+        "(program) ",
+        1238.2159999999988
+      ],
+      [
+        "run ",
+        820.8419999999992
+      ],
+      [
+        "performWorkUntilDeadline http://127.0.0.1:5197/node_modules/.vite/deps/react-dom_client.js?v=076952e4",
+        735.0579999999989
+      ],
+      [
+        "performWorkOnRoot http://127.0.0.1:5197/node_modules/.vite/deps/react-dom_client.js?v=076952e4",
+        729.7860000000009
+      ],
+      [
+        "runWithFiberInDEV http://127.0.0.1:5197/node_modules/.vite/deps/react-dom_client.js?v=076952e4",
+        627.6910000000005
+      ],
+      [
+        "renderRootSync http://127.0.0.1:5197/node_modules/.vite/deps/react-dom_client.js?v=076952e4",
+        604.9940000000006
+      ],
+      [
+        "performUnitOfWork http://127.0.0.1:5197/node_modules/.vite/deps/react-dom_client.js?v=076952e4",
+        562.159000000001
+      ],
+      [
+        "performWorkOnRootViaSchedulerTask http://127.0.0.1:5197/node_modules/.vite/deps/react-dom_client.js?v=076952e4",
+        545.4840000000005
+      ],
+      [
+        "beginWork http://127.0.0.1:5197/node_modules/.vite/deps/react-dom_client.js?v=076952e4",
+        517.9180000000008
+      ],
+      [
+        "updateFunctionComponent http://127.0.0.1:5197/node_modules/.vite/deps/react-dom_client.js?v=076952e4",
+        477.50200000000063
+      ],
+      [
+        "renderWithHooks http://127.0.0.1:5197/node_modules/.vite/deps/react-dom_client.js?v=076952e4",
+        463.72600000000057
+      ],
+      [
+        "exports.jsxDEV http://127.0.0.1:5197/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=81bbea0d",
+        340.42
+      ],
+      [
+        "analysisSnapshot http://127.0.0.1:5197/src/ui/sigil/analysisSnapshot.ts",
+        320.7099999999999
+      ],
+      [
+        " http://127.0.0.1:5197/node_modules/.vite/deps/react-dom_client.js?v=076952e4",
+        320.294
+      ],
+      [
+        "serialize http://127.0.0.1:5197/src/core/save/save.ts",
+        319.04499999999996
+      ],
+      [
+        " http://127.0.0.1:5197/src/ui/sigil/analysisSnapshot.ts",
+        319.04499999999996
+      ],
+      [
+        "measureMainThread http://127.0.0.1:5197/src/core/performance.ts",
+        319.04499999999996
+      ],
+      [
+        "start http://127.0.0.1:5197/src/ui/shell/recoveryEstimates.ts",
+        212.93800000000013
+      ],
+      [
+        " http://127.0.0.1:5197/src/ui/shell/recoveryEstimates.ts",
+        212.93800000000013
+      ],
+      [
+        "flushPassiveEffects http://127.0.0.1:5197/node_modules/.vite/deps/react-dom_client.js?v=076952e4",
+        211.91999999999936
+      ],
+      [
+        "measure ",
+        202.8839999999995
+      ],
+      [
+        "performSyncWorkOnRoot http://127.0.0.1:5197/node_modules/.vite/deps/react-dom_client.js?v=076952e4",
+        184.30199999999988
+      ],
+      [
+        "flushSyncWorkAcrossRoots_impl http://127.0.0.1:5197/node_modules/.vite/deps/react-dom_client.js?v=076952e4",
+        184.30199999999988
+      ]
+    ]
+  },
+  "limits": "Inclusive categories overlap. Instrumented SSR timings are diagnostic, not browser FPS. Raw recordings are task temporary files."
+}
