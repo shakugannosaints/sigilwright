@@ -309,7 +309,9 @@
 - 显示侧使用 `DisplayActivity` 暂停隐藏抽屉／遮挡页面的 `useTicker`、`useGameChange`，恢复时补一次版本刷新，组件状态仍保留；Studio 根协调器必须 `useGameChange(true)`，因为预览接受后还会执行 `notice` 发现与奖励。不要把这条订阅当作纯渲染移除。Guide 从已完成预览取早期几何事实，跨页有需求时才启独立 Worker，付款、模拟 tick 与发现入口均保持权威流程。
 - 图录的小型几何摘要与内容身份池不能缓存钱包／认可决定；必须区分 Game、state、图库修订和冻结作品快照。经济预览复用 Game/Worker 上下文但草稿仍走 self overlay，saved engine 同时检查 state/designs 身份。渲染 Worker 只复用不可变 PaintPlan 与 Path2D，不合并有透明度的重复绘制；地脉索引按已提交线数组失效并保持原同距顺序。验收和已存在的五项全量测试失败见 [性能修复](reviews/2026-10-06/render-solve-performance/implementation.md)。惰性对称候选 generator 在配对测试变慢，已撤回，不能仅凭减少数组分配重新引入。
 
-Shell 显示的准备与需求边界见 [分段与需求基准](reviews/2026-10-12/shell-demand/README.md)：`ShellDisplayProvider` 在普通页面请求 `base`，星空页面请求 `full`，重置确认只请求对应层级。需求进入显示键，切换时只能沿用同 owner／经济上下文的资源产速，不能借用旧确认预估启用按钮。`ShellPreviewEngine.evaluateSteps` 仅在 Worker 首次冷快照分批返回收益、不可变缓存及其余详情；后续编辑／库存更新完整返回，避免预估短暂消失、恢复 Worker 重启和额外渲染。客户端接受有效 partial，但保持任务占用、续期看门狗并等待最终回复；后段失败保留有效产速并要求重试，旧 owner／key／seq 仍拒收。同步 `evaluate` 只用于兼容完整结果的调用者。
+Shell 显示的准备与需求边界见 [分段与需求基准](reviews/2026-10-12/shell-demand/README.md)：`ShellDisplayProvider` 在普通页面请求 `base`，星空页面请求 `full`，重置确认只请求对应层级。需求进入显示键，切换时只能沿用同 owner／经济上下文的资源产速，不能借用旧确认预估启用按钮。`ShellPreviewEngine.evaluateSteps` 在 Worker 首次冷快照先返回收益；新几何缓存按图稿独立交接，暖编辑的缓存也分批交接，但后续库存与预估显示完整返回，避免预估短暂消失、恢复 Worker 重启和额外渲染。客户端接受有效 partial，但保持任务占用、续期看门狗并等待最终回复；后段失败保留有效产速并要求重试，旧 owner／key／seq 仍拒收。同步 `evaluate` 只用于兼容完整结果的调用者。
+
+Shell 几何交接使用 native structured clone 与 `packPreview` 新分配的点缓冲，不能对 Worker 内部分析缓存的缓冲做 transfer。Decimal 显示及标量缓存仍用 JSON；几何必须保留 Features 的 Map／Set 和非有限数，不能经 Object.entries 转成空对象。`cacheOnly` 消息只通过原 owner／key／seq 检查接纳缓存，不替换显示或通知订阅者，也不提前释放任务；每份图稿独立一个接收事件，最终预估完整发布。兼容 JSON codec 显式编码 Map／Set。解码采样下降不代表整体启动更快，见 [原生交接基准](reviews/2026-10-12/native-handoff/README.md)；图库交接、开发渲染与缩略图仍有长任务。
 
 冷启动分段不能消除生产所依赖的几何成本。收益查询与重置晶化都可能首先触发同一昂贵准备，只调整顺序会把耗时从一个阶段移到另一个阶段，不能按后执行的暖缓存耗时推断前者独立成本。运行时 `CurveScores.watch(true)` 先等待已部署生产缓存，避免立即和 shell 同时做曲线认证；独立 start/watch 默认行为与无 Worker 回退保留。在线 tick 必须等待第四阶段起缺失的曲线标量补齐，即使已有产速也不能让权威 `observeReforgePeak` 回到同步冷几何扫描。曲线错误沿用显式重试；资源显示就绪不等于完整原生生产准备就绪。
 

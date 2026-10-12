@@ -10,7 +10,8 @@ const input = process.argv[3]
 const output = process.argv[4] ?? 'F:/temp/codex/sigilwright-blueprint-display-20261012/results.json'
 const sha = value => createHash('sha256').update(value).digest('hex')
 const sources = ['src/core/economy/game.ts', 'src/ui/compute.worker.ts', 'src/ui/blueprint/blueprintPreview.ts',
-  'src/ui/blueprint/blueprintPreviewClient.ts', 'src/ui/blueprint/blueprintPreviewEngine.ts', 'src/ui/blueprint/BlueprintDisplay.tsx']
+  'src/ui/blueprint/blueprintPreviewClient.ts', 'src/ui/blueprint/blueprintPreviewEngine.ts', 'src/ui/blueprint/BlueprintDisplay.tsx',
+  'src/ui/shell/shellPreview.ts', 'src/ui/shell/shell.worker.ts', 'src/ui/shell/shellPreviewClient.ts', 'src/ui/snapshotPreviewClient.ts']
 const sourceHashes = Object.fromEntries(sources.map(path => [path, sha(readFileSync(path))]))
 const browser = await chromium.launch({ channel: 'msedge', headless: true })
 const result = { origin, browser: 'installed Edge', sourceHashes, errors: [], warnings: [], windowErrors: [], checks: [] }
@@ -66,10 +67,11 @@ try {
   await page.goto(origin + '/tests/fixtures/compute-workers.html')
   result.workers = await page.evaluate(async () => {
     const { computeWorkerCases } = await import('/tests/fixtures/compute-workers.ts')
+    const { unpackShell } = await import('/src/ui/shell/shellPreview.ts')
     const replies = []
     for (const job of computeWorkerCases()) {
       const worker = new Worker('/src/ui/compute.worker.ts', { type: 'module', name: job.role })
-      let count = 0
+      let count = 0, geometryRows = 0
       for (const request of job.requests) await new Promise((resolve, reject) => {
         const timeout = setTimeout(() => reject(new Error(job.role + ' timeout')), 30000)
         worker.onerror = event => { clearTimeout(timeout); reject(new Error(event.message)) }
@@ -77,13 +79,21 @@ try {
           if (data.error) { clearTimeout(timeout); reject(new Error(job.role + ': ' + data.error)); return }
           if (typeof data.performanceMs === 'number') return
           count++
+          if(job.role==='shell' && typeof data.preview!=='string'){
+            const display=unpackShell(data.preview)
+            if(!data.cacheOnly || display.geometry.length!==1){clearTimeout(timeout);reject(new Error('shell geometry must be one silent cache packet'));return}
+            const features=display.geometry[0].preview.analysis.features
+            if(!(features.src instanceof Map) || !(features.applied instanceof Set)){clearTimeout(timeout);reject(new Error('shell geometry lost native collections'));return}
+            geometryRows+=display.geometry.length
+          }
           if (Object.entries(job.terminal).every(([key, value]) => value === true ? Boolean(data[key]) : data[key] === value)) {
             clearTimeout(timeout); resolve()
           }
         }
         worker.postMessage(request)
       })
-      worker.terminate(); replies.push({ role: job.role, replies: count })
+      worker.terminate(); if(job.role==='shell' && !geometryRows)throw new Error('shell geometry handoff missing')
+      replies.push({ role: job.role, replies: count, ...(job.role==='shell'?{geometryRows}:{}) })
     }
     return replies
   })

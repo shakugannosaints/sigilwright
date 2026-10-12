@@ -5,7 +5,7 @@ import type { ResetLayer } from '../../core/economy/reset'
 import { deserialize } from '../../core/save/save'
 import { pinInfo, type PinInfo } from '../../core/economy/pin'
 import { blueprintPreviewKey } from '../blueprint/blueprintPreview'
-import { packPreview, unpackPreview, type PreviewResult } from '../studio/preview'
+import { packPreview, unpackPreview, pointTransfers, type PreviewResult } from '../studio/preview'
 import { processingPreparations } from '../../core/ink/production'
 
 export interface ShellDisplay {
@@ -23,6 +23,11 @@ export interface ShellDisplay {
 }
 export type ShellFrame = Pick<GameState, 'res' | 'run' | 'life' | 'prestige' | 'automationPhase' | 'inkWorld'> & { queued: Record<string, number> }
 export type ShellDemand = 'base' | 'full' | ResetLayer
+/** Keep the numeric geometry graph and point buffers out of the Decimal JSON codec. */
+export type ShellPayload = string | { display: string; geometry: NonNullable<ShellDisplay['geometry']> }
+export function shellTransfers(wire: ShellPayload): Transferable[] {
+  return typeof wire === 'string' ? [] : [...new Set(wire.geometry.flatMap(row => pointTransfers(row.preview.points)))]
+}
 export function shellPreviewKey(g: Game, demand: ShellDemand = 'full') {
   return JSON.stringify([blueprintPreviewKey(g), g.state.ward, g.state.research, g.state.researchLv,
     g.state.upgrades, g.state.stars, g.state.flags, g.state.pin, g.state.automation, g.state.familiars, demand])
@@ -30,16 +35,21 @@ export function shellPreviewKey(g: Game, demand: ShellDemand = 'full') {
 /** Only settled display values cross this wire; never adopt them as Game state. */
 export function packShell(value: unknown): string {
   const convert = (v: unknown): unknown => v instanceof Decimal ? { $decimal: v.toString() }
-    : v instanceof Float64Array || v instanceof Float32Array || v instanceof Uint32Array ? { $typed: v.constructor.name, values: Array.from(v) }
+    : v instanceof Map ? { $map: Array.from(v, ([k,x]) => [convert(k),convert(x)]) }
+    : v instanceof Set ? { $set: Array.from(v,convert) }
+    : v instanceof Float64Array || v instanceof Float32Array || v instanceof Uint32Array ? { $typed: v.constructor.name, values: Array.from(v,convert) }
     : typeof v === 'number' && !Number.isFinite(v) ? { $number: String(v) }
       : Array.isArray(v) ? v.map(convert)
         : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k,x]) => [k,convert(x)])) : v
   return JSON.stringify(convert(value))
 }
-export function unpackShell<T>(wire: string): T {
+export function unpackShell<T>(wire: ShellPayload): T {
+  if (typeof wire !== 'string') return { ...unpackShell<object>(wire.display), geometry: wire.geometry } as T
   return JSON.parse(wire, (_key, v) => v && typeof v === 'object' && v.$typed === 'Float64Array' ? new Float64Array(v.values)
     : v && typeof v === 'object' && v.$typed === 'Float32Array' ? new Float32Array(v.values)
     : v && typeof v === 'object' && v.$typed === 'Uint32Array' ? new Uint32Array(v.values)
+    : v && typeof v === 'object' && Array.isArray(v.$map) ? new Map(v.$map)
+    : v && typeof v === 'object' && Array.isArray(v.$set) ? new Set(v.$set)
     : v && typeof v === 'object' && '$decimal' in v ? new Decimal(v.$decimal)
     : v && typeof v === 'object' && '$number' in v ? Number(v.$number) : v)
 }
@@ -78,9 +88,17 @@ export class ShellPreviewEngine {
     }
     return {...reply!,preview:packShell({...display!,...caches})}
   }
-  private reply(request: ShellRequest, display: ShellDisplay, timings: Record<string, number>, partial: boolean) {
-    const start = performance.now(), wire = packShell(display)
-    return { seq: request.seq, key: request.key, preview: wire, partial, timings: { ...timings, pack: performance.now() - start } }
+  private reply(request: ShellRequest, display: ShellDisplay, timings: Record<string, number>, partial: boolean, cacheOnly = false) {
+    const start = performance.now(), {geometry,...small} = display
+    const wire: ShellPayload = geometry?.length ? {display:packShell(small),geometry} : packShell(display)
+    return { seq: request.seq, key: request.key, preview: wire, partial, cacheOnly, timings: { ...timings, pack: performance.now() - start } }
+  }
+  private *cacheReplies(request: ShellRequest, display: ShellDisplay, timings: Record<string,number>) {
+    const {geometry,...small} = display
+    // Scalars are adopted first. Each drawing then gets its own event-loop task;
+    // transferring fresh packed point buffers never detaches engine caches.
+    yield this.reply(request,small,timings,true,true)
+    for(const row of geometry??[])yield this.reply(request,{rates:display.rates,forecasts:{},geometry:[row]},timings,true,true)
   }
   *evaluateSteps(request: ShellRequest) {
     const cold = !this.game
@@ -139,7 +157,7 @@ export class ShellPreviewEngine {
     // Warm authority caches can be adopted while the slower payout is pending.
     if (cold && request.snapshot) {
     collect()
-    yield this.reply(request, preview, timings, true)
+    yield* this.cacheReplies(request,preview,timings)
     acknowledged = {
       production: { ...acknowledged?.production, ...Object.fromEntries((preview.production ?? []).map(r => [r.id,r.key])) },
       processing: { ...acknowledged?.processing, ...Object.fromEntries((preview.processing ?? []).map(r => [`${r.id}:${r.recipe}`,r.key])) },
@@ -156,6 +174,10 @@ export class ShellPreviewEngine {
     if (demand === 'full') preview.requirements = timed('requirements', () => g.wardRequirements())
     preview.pin = timed('pin', () => pinInfo(g))
     collect()
+    if(preview.geometry?.length){
+      yield* this.cacheReplies(request,preview,timings)
+      delete preview.production;delete preview.processing;delete preview.geometry;delete preview.curves
+    }
     yield this.reply(request, preview, timings, false)
   }
   constructor(private Game: typeof import('../../core/economy/game').Game) {}

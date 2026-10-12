@@ -1,0 +1,127 @@
+{
+  "scope": "First repetition: saved-state replacement through blueprint-idle completion. Inclusive stack samples overlap; structured clone outside JS stacks is not separately measured.",
+  "profiles": {
+    "before": {
+      "rawSha256": "fd4026236e3e9c83d9b2656d94411a004acef0782db49c6a71581c2a24706d61",
+      "durationMs": 26885.979,
+      "inclusiveMs": [
+        {
+          "function": "measure",
+          "url": "",
+          "ms": 3697.202
+        },
+        {
+          "function": "jsxDEVImpl",
+          "url": "http://127.0.0.1:5197/node_modules/.vite/deps/react_jsx-dev-runtime.js",
+          "ms": 580.1
+        },
+        {
+          "function": "toBlob",
+          "url": "",
+          "ms": 421.805
+        },
+        {
+          "function": "worker.onmessage",
+          "url": "http://127.0.0.1:5197/src/ui/snapshotPreviewClient.ts",
+          "ms": 167.632
+        },
+        {
+          "function": "unpackShell",
+          "url": "http://127.0.0.1:5197/src/ui/shell/shellPreview.ts",
+          "ms": 151.747
+        },
+        {
+          "function": "worker.onmessage",
+          "url": "http://127.0.0.1:5197/src/ui/blueprint/useLibrarySummaries.ts",
+          "ms": 79.233
+        },
+        {
+          "function": "jsxDEVImpl",
+          "url": "http://127.0.0.1:5197/node_modules/.vite/deps/react_jsx-runtime.js",
+          "ms": 56.945
+        },
+        {
+          "function": "unpackPreview",
+          "url": "http://127.0.0.1:5197/src/ui/studio/preview.ts",
+          "ms": 47.51
+        },
+        {
+          "function": "adoptShellCaches",
+          "url": "http://127.0.0.1:5197/src/ui/shell/shellPreview.ts",
+          "ms": 11.591
+        },
+        {
+          "function": "worker.onmessage",
+          "url": "http://127.0.0.1:5197/src/ui/stars/curveScores.ts",
+          "ms": 8.315
+        },
+        {
+          "function": "rememberGeometryCache",
+          "url": "http://127.0.0.1:5197/src/core/economy/game.ts",
+          "ms": 3.128
+        }
+      ]
+    },
+    "after": {
+      "rawSha256": "85ad003a4a7fc83117abf09659540fec9a298220f74e4b82404ec430cfaea724",
+      "durationMs": 28608.248,
+      "inclusiveMs": [
+        {
+          "function": "measure",
+          "url": "",
+          "ms": 3701.137
+        },
+        {
+          "function": "jsxDEVImpl",
+          "url": "http://127.0.0.1:5197/node_modules/.vite/deps/react_jsx-dev-runtime.js",
+          "ms": 554.944
+        },
+        {
+          "function": "toBlob",
+          "url": "",
+          "ms": 385.221
+        },
+        {
+          "function": "worker.onmessage",
+          "url": "http://127.0.0.1:5197/src/ui/blueprint/useLibrarySummaries.ts",
+          "ms": 75.964
+        },
+        {
+          "function": "jsxDEVImpl",
+          "url": "http://127.0.0.1:5197/node_modules/.vite/deps/react_jsx-runtime.js",
+          "ms": 73.261
+        },
+        {
+          "function": "unpackPreview",
+          "url": "http://127.0.0.1:5197/src/ui/studio/preview.ts",
+          "ms": 54.399
+        },
+        {
+          "function": "worker.onmessage",
+          "url": "http://127.0.0.1:5197/src/ui/snapshotPreviewClient.ts",
+          "ms": 48.613
+        },
+        {
+          "function": "unpackShell",
+          "url": "http://127.0.0.1:5197/src/ui/shell/shellPreview.ts",
+          "ms": 21.332
+        },
+        {
+          "function": "adoptShellCaches",
+          "url": "http://127.0.0.1:5197/src/ui/shell/shellPreview.ts",
+          "ms": 19.506
+        },
+        {
+          "function": "rememberGeometryCache",
+          "url": "http://127.0.0.1:5197/src/core/economy/game.ts",
+          "ms": 5.763
+        },
+        {
+          "function": "worker.onmessage",
+          "url": "http://127.0.0.1:5197/src/ui/stars/curveScores.ts",
+          "ms": 4.838
+        }
+      ]
+    }
+  }
+}

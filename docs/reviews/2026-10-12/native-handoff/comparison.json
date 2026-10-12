@@ -1,0 +1,132 @@
+{
+  "baselineCommit": "19dd56f",
+  "inputSha256": "61295877c08635f9489f64fbb51374e8c8fc93c2e008239425edb2e9ce23f52a",
+  "allSixRunsRatesIdentical": true,
+  "sourceHashes": {
+    "src/ui/shell/shellPreview.ts": {
+      "before": "464050af89dde295269f6c18cf63dac58ffda5fd89f5cf030fd147b80696cb33",
+      "after": "1eb5f39757cdbfe1e5f289ecefdbf2204b040dd633b3077ca5a6d11e334932f1"
+    },
+    "src/ui/shell/shell.worker.ts": {
+      "before": "038fbf62c2d17b52e34a8b60ed8febd1530898543c8e3feff53e75047f256d2c",
+      "after": "829b42b666ea54ed4cbc34d0f1c8c7e1a87e121bb9faa6310e4dbcd34b14ee32"
+    },
+    "src/ui/shell/shellPreviewClient.ts": {
+      "before": "962b4c3bc2621cb05811f779f3f3f49be30c60090fe0b8af8d59b20436b5b0c9",
+      "after": "ec4a273801b83f52dabd311b0437888dc543dd470d912d191533b1acf0cbcc36"
+    },
+    "src/ui/snapshotPreviewClient.ts": {
+      "before": "ba35f49d5a41f3b104e97c1b2e1e4003b54969452df95c9829d20a674534c91c",
+      "after": "389591cca62294196180b34f3774c02c69857036bf08d53bf153bc558cd0f74c"
+    },
+    "tools/audits/shell-display-bench.mjs": {
+      "before": "5caf140e11b8ee60fab8776cd2c68be22fa6d188ca6d34a3b99b50ca12e6ac53",
+      "after": "1bde46dbf559c5490693ea70f87469487c3b621ea4cffc2ae772a7ee85a0d1da"
+    }
+  },
+  "coldReadyMedianMs": {
+    "before": 19502.522299999997,
+    "after": 21092.9312
+  },
+  "summary": {
+    "before": [
+      {
+        "scenario": "blueprint-idle",
+        "frameP95Ms": 16.799999999999272,
+        "frameMaxMs": 83.40000000000146,
+        "longTasks": 5,
+        "longTaskTotalMs": 340,
+        "longTaskMaxMs": 88,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-edit",
+        "frameP95Ms": 16.900000000001455,
+        "frameMaxMs": 49.900000000001455,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-online",
+        "frameP95Ms": 16.80000000000291,
+        "frameMaxMs": 17.10000000000582,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 5.399999998509884,
+        "tickMaxMs": 22.399999998509884,
+        "calls": {
+          "applyCurioFloors": 90,
+          "runWeightedSupply": 90,
+          "automationWake": 114,
+          "productionShape": 114,
+          "flow": 1476,
+          "productionFor": 246,
+          "observeReforgePeak": 114,
+          "checkUnlocks": 114,
+          "rate": 18,
+          "bestCurveP": 72,
+          "reforgeGain": 72
+        }
+      }
+    ],
+    "after": [
+      {
+        "scenario": "blueprint-idle",
+        "frameP95Ms": 16.80000000000291,
+        "frameMaxMs": 66.69999999999709,
+        "longTasks": 6,
+        "longTaskTotalMs": 400,
+        "longTaskMaxMs": 88,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-edit",
+        "frameP95Ms": 16.80000000000291,
+        "frameMaxMs": 33.5,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-online",
+        "frameP95Ms": 16.80000000000291,
+        "frameMaxMs": 17.5,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 5.899999998509884,
+        "tickMaxMs": 24.30000000447035,
+        "calls": {
+          "applyCurioFloors": 90,
+          "runWeightedSupply": 90,
+          "automationWake": 114,
+          "productionShape": 114,
+          "flow": 1476,
+          "productionFor": 246,
+          "observeReforgePeak": 114,
+          "checkUnlocks": 114,
+          "rate": 18,
+          "bestCurveP": 72,
+          "reforgeGain": 72
+        }
+      }
+    ]
+  },
+  "largestShellJsonChars": {
+    "before": 6043741,
+    "after": 743002
+  },
+  "sourceHashMethod": "before: git blob at 19dd56f; after: disk bytes measured by candidate. profile-cold instrumentation was added before the baseline run; candidate adds packet metadata. These additive audit changes do not modify gameplay."
+}

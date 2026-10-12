@@ -2,7 +2,7 @@ import type { Game } from '../core/economy/game'
 import { ANALYSIS_IDLE_TIMEOUT, reportBackgroundPerformance } from '../core/performance'
 import { analysisSnapshot } from './sigil/analysisSnapshot'
 export interface PreviewAdapter<Wire, Display, Inventory> { role: string; key(g: Game): string; unpack(wire: Wire): Display; inventory(g: Game): Inventory; options?(g: Game): Record<string, unknown>; knownCaches?(g: Game): unknown; adopt?(g: Game, display: Display): void; settle?(display: Display, previous: Display): Display }
-interface PreviewReply<Wire> { seq: number; key: string; preview?: Wire; error?: string; performanceMs?: number; partial?: boolean }
+interface PreviewReply<Wire> { seq: number; key: string; preview?: Wire; error?: string; performanceMs?: number; partial?: boolean; cacheOnly?: boolean }
 
 interface Desired { key: string; owner: Game['state']; revision: number | string }
 /** Shared read-only display channel: one warm Worker, one job, latest request wins. */
@@ -83,10 +83,10 @@ export class SnapshotPreviewClient<Wire, Display, Inventory> {
         clearTimeout(this.watchdog); this.watchdog = undefined
         try { if (this.desired?.key === desired.key && this.valid(desired)) {
           let display = this.adapter.unpack(data.preview)
-          if (this.result?.display && this.result.key === desired.key && this.valid(this.result))
+          if (!data.cacheOnly && this.result?.display && this.result.key === desired.key && this.valid(this.result))
             display = this.adapter.settle?.(display, this.result.display) ?? display
           this.adapter.adopt?.(this.game, display)
-          this.result = { ...desired, display, complete: !data.partial }; this.changed()
+          if (!data.cacheOnly) { this.result = { ...desired, display, complete: !data.partial }; this.changed() }
         } } catch { fail(); return }
         if (this.job?.seq !== seq) return
         if (data.partial) this.watchdog = setTimeout(fail, ANALYSIS_IDLE_TIMEOUT)

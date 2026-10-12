@@ -3,7 +3,7 @@ import { Game } from '../../src/core/economy/game'
 import { R } from '../../src/core/registry'
 import { addShape } from '../../src/core/sigil/ops'
 import { emptyDoc } from '../../src/core/sigil/types'
-import { serialize } from '../../src/core/save/save'
+import { serialize, deserialize } from '../../src/core/save/save'
 import { PreviewEngine } from '../../src/ui/studio/preview'
 import { summariesFor } from '../../src/ui/blueprint/librarySummaries'
 import { blueprintPreviewKey } from '../../src/ui/blueprint/blueprintPreview'
@@ -24,6 +24,9 @@ export function computeWorkerCases() {
   const doc = g.state.designs[parent].doc, snapshot = serialize(g.state)
   const geometry = { id: 1, snapshot, doc, selfId: parent, namedFound: [] }
   const base = new PreviewEngine().compute(geometry)
+  const shellGame=new Game(deserialize(snapshot))
+  shellGame.state.blueprint.nodes.push({id:"shell-source",type:"sigil",design:parent,x:0,y:0})
+  shellGame.invalidate()
   const now = g.state.lastSeen
   const requests = g.state.designOrder.map(id => ({ id, key: summariesFor(g).key(g, id) }))
   return [
@@ -38,6 +41,6 @@ export function computeWorkerCases() {
       { id: 3, kind: 'tick', dt: .1, now: now + 100 }, { id: 4, kind: 'handoff', now: now + 100 }], terminal: { id: true } },
     { role: 'library', requests: [{ seq: 1, snapshot, requests }, { seq: 2, snapshot, requests: [] }], terminal: { done: true } },
     { role: 'blueprint', requests: [{ seq: 1, key: blueprintPreviewKey(g), snapshot }], terminal: { seq: true } },
-    { role: 'shell', requests: [{ seq: 1, key: shellPreviewKey(g), snapshot }], terminal: { seq: true, partial: false } },
+    { role: 'shell', requests: [{ seq: 1, key: shellPreviewKey(shellGame), snapshot:serialize(shellGame.state) }], terminal: { seq: true, partial: false } },
   ]
 }

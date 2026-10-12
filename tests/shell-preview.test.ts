@@ -5,7 +5,7 @@ import { Game } from '../src/core/economy/game'
 import { serialize, deserialize } from '../src/core/save/save'
 import { emptyDoc } from '../src/core/sigil/types'
 import { addShape } from '../src/core/sigil/ops'
-import { ShellPreviewEngine, packShell, unpackShell, shellFrame, shellPreviewKey, adoptShellCaches, knownShellCaches, type ShellDisplay } from '../src/ui/shell/shellPreview'
+import { ShellPreviewEngine, packShell, unpackShell, shellFrame, shellPreviewKey, adoptShellCaches, knownShellCaches, shellTransfers, type ShellDisplay } from '../src/ui/shell/shellPreview'
 import { SnapshotPreviewClient } from '../src/ui/snapshotPreviewClient'
 import { prepareOnlineCaches, releaseOnlineCaches } from '../src/ui/shell/shellPreviewClient'
 import { curveScoresFor } from '../src/ui/stars/curveScores'
@@ -184,7 +184,14 @@ it('publishes native rates and authority caches before entering the expensive pa
   expect(payout).not.toHaveBeenCalled()
   const caches=unpackShell<ShellDisplay>(steps.next().value!.preview)
   expect(caches.production!.length).toBeGreaterThan(0);expect(payout).not.toHaveBeenCalled()
-  expect(()=>steps.next()).toThrow('payout pass')
+  let geometry = 0
+  expect(() => {
+    for (const step of steps) {
+      expect(step.cacheOnly).toBe(true); expect(payout).not.toHaveBeenCalled()
+      geometry += unpackShell<ShellDisplay>(step.preview).geometry?.length ?? 0
+    }
+  }).toThrow('payout pass')
+  expect(geometry).toBeGreaterThan(0)
   const prior=JSON.parse(before),after=JSON.parse(serialize(g.state))
   expect(Object.fromEntries(Object.keys(after).filter(k=>JSON.stringify(prior[k])!==JSON.stringify(after[k])).map(k=>[k,{before:prior[k],after:after[k]}]))).toEqual({})
 })
@@ -208,8 +215,11 @@ it('keeps warm inventory updates atomic, including their requested forecasts', (
   expect(Object.keys(unpackShell<ShellDisplay>(replies[0].preview).forecasts)).toEqual(['reforge','ascend','unity'])
   g.saveDesign(g.state.designOrder[0],addShape(emptyDoc(),'tri',{cx:0,cy:0,R:.7,rot:0}).doc)
   const edit=[...engine.evaluateSteps({seq:3,key:shellPreviewKey(g),snapshot:serialize(g.state)})]
-  expect(edit).toHaveLength(1);expect(edit[0].partial).toBe(false)
-  expect(unpackShell<ShellDisplay>(edit[0].preview).production!.length).toBeGreaterThan(0)
+  const visible=edit.filter(r=>!r.cacheOnly)
+  expect(visible).toHaveLength(1);expect(visible[0].partial).toBe(false)
+  expect(Object.keys(unpackShell<ShellDisplay>(visible[0].preview).forecasts)).toEqual(['reforge','ascend','unity'])
+  expect(edit.some(r=>unpackShell<ShellDisplay>(r.preview).production?.length)).toBe(true)
+  expect(edit.filter(r=>typeof r.preview!=='string').every(r=>r.cacheOnly && unpackShell<ShellDisplay>(r.preview).geometry!.length===1)).toBe(true)
 })
 it('does not release native ticks with production alone while cold curve scores are missing', () => {
   class FakeWorker {onmessage?:unknown;onerror?:unknown;postMessage=vi.fn();terminate=vi.fn()}
@@ -234,7 +244,8 @@ it('retains partial rates until completion, queues latest inventory and rejects 
   client.request(key,2);vi.advanceTimersByTime(40);expect(worker!.postMessage).toHaveBeenCalledOnce()
   g.state=deserialize(serialize(g.state));g.invalidate();client.request(key,3)
   worker!.onmessage?.({data:steps.next().value});expect(g.peekProductionShape(g.state.designOrder[0])).toBeUndefined()
-  worker!.onmessage?.({data:steps.next().value});vi.advanceTimersByTime(40)
+  for(const step of steps)worker!.onmessage?.({data:step})
+  vi.advanceTimersByTime(40)
   expect(worker!.postMessage).toHaveBeenCalledTimes(2);expect(client.current(key)).toBeUndefined()
   off()
 })
@@ -250,4 +261,52 @@ it('keeps the valid early resource display when a later stage fails', () => {
   worker!.onmessage?.({data:{seq:reply.seq,key,error:'late failure'}})
   expect(client.current(key)!.display).toBe(display);expect(client.current(key)!.error).toBe(true)
   client.request(key);vi.advanceTimersByTime(40);expect(worker!.postMessage).toHaveBeenCalledOnce();off()
+})
+
+it('transfers fresh geometry buffers, preserves feature Maps and keeps warm engine caches usable', () => {
+  const g=setup(),engine=new ShellPreviewEngine(Game),key=shellPreviewKey(g)
+  let geometry=0
+  for(const reply of engine.evaluateSteps({seq:1,key,snapshot:serialize(g.state)})){
+    const buffers=shellTransfers(reply.preview)
+    const received=structuredClone(reply,{transfer:buffers})
+    for(const buffer of buffers)expect((buffer as ArrayBuffer).byteLength).toBe(0)
+    const display=unpackShell<ShellDisplay>(received.preview)
+    for(const row of display.geometry??[]){
+      geometry++
+      expect(row.preview.analysis.features.src).toBeInstanceOf(Map)
+      expect(row.preview.analysis.features.applied).toBeInstanceOf(Set)
+    }
+    adoptShellCaches(g,display)
+  }
+  expect(geometry).toBeGreaterThan(0)
+  const native=setup(),id=g.state.designOrder[0]
+  expect(g.analysisFor(id)!.features.src).toEqual(native.analysisFor(id)!.features.src)
+  const warm=unpackShell<ShellDisplay>(engine.evaluate({seq:2,key,inventory:shellFrame(g)}).preview)
+  for(const [resource,rate] of Object.entries(native.produce))expect(warm.rates[resource].eq(rate)).toBe(true)
+  expect(warm.reforge!.gain.eq(native.reforgeGain())).toBe(true)
+})
+it('round trips legacy JSON Maps and Sets with nested numeric values', () => {
+  const value={map:new Map([[3,{amount:new Decimal('1e500'),points:new Float64Array([Infinity,.25])}]]),set:new Set(['a',7])}
+  const restored=unpackShell<typeof value>(packShell(value))
+  expect(restored.map).toBeInstanceOf(Map);expect(restored.set).toEqual(value.set)
+  expect(restored.map.get(3)!.amount.eq('1e500')).toBe(true)
+  expect(restored.map.get(3)!.points).toEqual(value.map.get(3)!.points)
+})
+it('adopts cache-only packets without notifying subscribers or replacing the visible display', () => {
+  vi.useFakeTimers()
+  let worker:{onmessage?:(e:{data:unknown})=>void;postMessage:ReturnType<typeof vi.fn>}
+  class FakeWorker {onmessage?:(e:{data:unknown})=>void;postMessage=vi.fn();terminate=vi.fn();constructor(){worker=this}}
+  vi.stubGlobal('Worker',FakeWorker)
+  const g=setup(),key=shellPreviewKey(g),changed=vi.fn(),adopt=vi.fn(adoptShellCaches)
+  const client=new SnapshotPreviewClient(g,{role:'shell',key:shellPreviewKey,unpack:unpackShell<ShellDisplay>,inventory:shellFrame,adopt})
+  const off=client.subscribe(changed);client.request(key);vi.advanceTimersByTime(40)
+  const steps=new ShellPreviewEngine(Game).evaluateSteps(worker!.postMessage.mock.calls[0][0])
+  worker!.onmessage?.({data:steps.next().value})
+  const visible=client.current(key)!.display;changed.mockClear();adopt.mockClear()
+  for(const reply of steps){
+    worker!.onmessage?.({data:reply})
+    if(reply.cacheOnly){expect(client.current(key)!.display).toBe(visible);expect(changed).not.toHaveBeenCalled()}
+  }
+  expect(adopt.mock.calls.length).toBeGreaterThan(1);expect(changed).toHaveBeenCalledOnce()
+  expect(client.current(key)!.complete).toBe(true);off()
 })

@@ -20,7 +20,7 @@ try {
         constructor(url, options) {
           super(url, options); this.role = options?.name
           this.addEventListener('message', ({ data }) => {
-            if (data.preview) window.workerTasks.push({ role: this.role, seq: data.seq, at: performance.now(), bytes: typeof data.preview === 'string' ? data.preview.length : undefined, timings: data.timings, partial: data.partial })
+            if (data.preview) window.workerTasks.push({ role: this.role, seq: data.seq, at: performance.now(), bytes: typeof data.preview === 'string' ? data.preview.length : undefined, displayChars: data.preview.display?.length, geometryRows: data.preview.geometry?.length, pointBytes: data.preview.geometry?.reduce((sum,row)=>sum+Object.values(row.preview.points).filter(v=>ArrayBuffer.isView(v)).reduce((n,v)=>n+v.byteLength,0),0), timings: data.timings, partial: data.partial, cacheOnly: data.cacheOnly })
           })
         }
         postMessage(data, ...args) {
@@ -32,6 +32,8 @@ try {
     page.on('pageerror', e => result.errors.push(e.message))
     await page.goto(origin)
     await page.waitForTimeout(1500)
+    let coldCdp
+    if(profile==='profile-cold'&&run===0){coldCdp=await page.context().newCDPSession(page);await coldCdp.send('Profiler.enable');await coldCdp.send('Profiler.start')}
     const coldStart = performance.now()
     await page.evaluate(async ({ code, candidate }) => {
       const runtime = await import('/src/ui/runtime.ts'), { useUI } = await import('/src/ui/store.ts')
@@ -103,7 +105,7 @@ try {
     for (const scenario of ['blueprint-idle', 'stars-edit', 'stars-online']) {
       if (scenario !== 'blueprint-idle') await page.evaluate(() => window.shellBench.stars())
       await page.waitForTimeout(1200)
-      const cdp = profile && run === 0 && scenario === (profile === 'profile-edit' ? 'stars-edit' : 'blueprint-idle') ? await page.context().newCDPSession(page) : undefined
+      const cdp = profile && profile!=='profile-cold' && run === 0 && scenario === (profile === 'profile-edit' ? 'stars-edit' : 'blueprint-idle') ? await page.context().newCDPSession(page) : undefined
       if (cdp) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.start') }
       await page.evaluate(() => window.shellBench.start())
       if (scenario === 'stars-edit') {
@@ -117,6 +119,7 @@ try {
       await page.waitForTimeout(500)
       const metrics = await page.evaluate(() => window.shellBench.stop())
       if (cdp) { const data = await cdp.send('Profiler.stop'); writeFileSync(output + '.profile.json', JSON.stringify(data.profile)); await cdp.detach() }
+      if(coldCdp){const data=await coldCdp.send('Profiler.stop');writeFileSync(output+'.profile.json',JSON.stringify(data.profile));await coldCdp.detach();coldCdp=undefined}
       phases.push({ scenario, ...metrics })
       console.log(JSON.stringify({ run, scenario, calls: metrics.calls, longTasks: metrics.longTasks.length }))
     }
