@@ -22,6 +22,7 @@ import { ResGlyph } from '../shell/TopBar'
 import { designRates } from '../studio/metrics'
 import { sfx } from '../audio/sfx'
 import { fmtMul, tidyNums } from '../../core/math/format'
+import { useBlueprintDisplay } from './BlueprintDisplay'
 
 export const DND_TYPE = 'application/x-sigil-design'
 
@@ -43,10 +44,11 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
     else setFolder(game.createDesignFolder(folderEdit.name))
     setFolderEdit(null)
   }
-  const used = game.slotsUsed(), max = game.slotsMax()
+  const display = useBlueprintDisplay(), used = display?.slotsUsed, max = display?.slotsMax ?? game.slotsMax()
   // These checks scan the deployed graph; their result is shared by every row.
-  const canAddSigil = game.canAddNode('sigil')
-  const canAddProcessing = game.hasResearch('r.ink.processing') && game.canAddNode('ink-dyer')
+  const room = used !== undefined && used < max
+  const canAddSigil = game.isUnlocked('node', 'sigil') && room
+  const canAddProcessing = game.hasResearch('r.ink.processing') && game.isUnlocked('node', 'ink-dyer') && room
   const mobile = useDevice(d => d.mobile)
   const query = useUI(s => s.libraryQuery)
   const setQuery = useUI(s => s.setLibraryQuery)
@@ -68,7 +70,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
         {summaries.error ? <button className="btn sm" onClick={summaries.retry}>{t('ui.text.9439b96d51')}</button> : summaries.pending && <span className="dim" style={{fontSize:'.6875rem'}}>{t('ui.text.711389be2e')}</span>}
         <span className="spacer" />
         <Tip content={<TipBody title={t('bp.slots')} body={t('bp.slots.help')} />}>
-          <span className={`chip ${used >= max ? 'gold' : ''}`}><Icon name="slots" size={12} /> <span className="mono">{used}/{max}</span></span>
+          <span className={`chip ${used !== undefined && used >= max ? 'gold' : ''}`}><Icon name="slots" size={12} /> <span className="mono">{used ?? '…'}/{max}</span></span>
         </Tip>
       </div>
       <div className="lib-filters">

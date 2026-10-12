@@ -14,9 +14,11 @@ import { Help } from '../kit/Tip'
 import { explanationSummary } from '../codex/wikiReference'
 import '../studio/ink.css'
 import { useLibrarySummaries } from './useLibrarySummaries'
+import { useBlueprintDisplay } from './BlueprintDisplay'
 
 export function InkDeviceNode({ data, selected }: NodeProps) {
   useLocale(); useTicker(3)
+  const display = useBlueprintDisplay()
   const node = game.state.blueprint.nodes.find(n => n.id === data.nodeId)
   const summaries = useLibrarySummaries(game, !!node && node.type !== 'ink-source' && game.hasResearch('r.ink.processing'))
   const nf = useUI(s => s.settings.numberFormat), [amount, setAmount] = useState('1')
@@ -29,10 +31,10 @@ export function InkDeviceNode({ data, selected }: NodeProps) {
   const configured = INK_IDS[node.cfg?.color ?? (mixer ? 4 : 0)]
   const color: InkId = available.includes(configured) ? configured : available[0] ?? 'fire'
   const n = Number(amount), valid = Number.isFinite(n) && n > 0 && n <= 1e9
-  const status = game.productionFor().devices.get(node.id), queued = node.cfg?.queued ?? 0
-  const cost = dyeCost(color, valid ? n : 1, status?.processingYield)
+  const status = display?.devices?.[node.id], queued = node.cfg?.queued ?? 0
+  const cost = status ? dyeCost(color, valid ? n : 1, status.processingYield) : {}
   const limiter = status?.limitedBy
-  const limitText = limiter === 'idle' ? t('ink.limit.idle') : limiter === 'locked' ? t('ink.limit.locked')
+  const limitText = !status ? t('analysis.updating') : limiter === 'idle' ? t('ink.limit.idle') : limiter === 'locked' ? t('ink.limit.locked')
     : limiter === 'element' ? t('ink.limit.element', { name: t(`res.${color}`) })
     : limiter === 'processing' ? t('processing.limit') : limiter ? t('ink.limit.material', { name: t(`res.${limiter}`) }) : t('ink.limit.running')
   return <div className={`bp-node ink-device ${selected ? 'sel' : ''}`} data-guide={`node-${node.type}`} data-ink-source={source || undefined}>
@@ -67,7 +69,7 @@ export function InkDeviceNode({ data, selected }: NodeProps) {
       <label>{t('ink.batch')}<input className="field mono" aria-label={t('ink.batch')} value={amount} inputMode="decimal" onChange={e => setAmount(e.target.value)} /></label>
       <div className="mono">{t('ink.stock', { n: fmt(game.state.res[inkResource(color)], nf) })}</div>
       {Object.entries(cost).map(([res, value]) => <div key={res} className={`ink-cost mono ${game.state.res[res]?.gte(value) ? '' : 'warn'}`}><ResGlyph id={res} size={13} />{fmt(value, nf)}</div>)}
-      <button className="btn sm" disabled={!valid || !inkUnlocked(game, color) || node.cfg?.auto === 1} onClick={() => { if (queueInk(game, node.id, n)) saveNow() }}>{t('ink.make')}</button>
+      <button className="btn sm" disabled={!status || !valid || !inkUnlocked(game, color) || node.cfg?.auto === 1} onClick={() => { if (queueInk(game, node.id, n)) saveNow() }}>{t('ink.make')}</button>
       {queued > 0 && <div className="ink-device-stat"><span>{t('ink.queue', { n: fmt(queued, nf) })}</span><button className="btn sm ghost" onClick={() => { game.setNodeCfg(node.id, { queued: 0 }); saveNow() }}>{t('ink.cancel')}</button></div>}
       <label><input type="checkbox" disabled={!available.length} checked={node.cfg?.auto === 1} onChange={e => { game.setNodeCfg(node.id, { auto: e.target.checked ? 1 : 0, queued: 0, color: INK_IDS.indexOf(color) }); saveNow() }} />{t('ink.auto')}</label>
     </div>}

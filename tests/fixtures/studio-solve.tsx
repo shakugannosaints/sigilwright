@@ -10,6 +10,7 @@ import { useGameChange, useUI } from '../../src/ui/store'
 import { installDeviceWatch } from '../../src/ui/kit/device'
 import { TipLayer } from '../../src/ui/kit/Tip'
 import { SigilNode } from '../../src/ui/blueprint/nodes'
+import { BlueprintDisplayProvider } from '../../src/ui/blueprint/BlueprintDisplay'
 import { saveCurrent } from '../../src/ui/studio/Studio'
 import type { SigilDoc } from '../../src/core/sigil/types'
 import '../../src/ui/styles/base.css'
@@ -58,9 +59,9 @@ function Fixture() {
   const view = useUI(s => s.view)
   return <main style={{ height: '100vh', display: 'flex', flexDirection: 'column' }}>
     <div><button onClick={() => useUI.getState().setView(view === 'studio' ? 'blueprint' : 'studio')}>切换页面</button></div>
-    <div style={{ flex: 1, minHeight: 0, position: 'relative' }}>{view === 'studio' ? <Studio /> : <ReactFlowProvider>
+    <div style={{ flex: 1, minHeight: 0, position: 'relative' }}>{view === 'studio' ? <Studio /> : <ReactFlowProvider><BlueprintDisplayProvider g={game}>
       {game.state.blueprint.nodes.filter(n => n.type === 'sigil').map(n => <SigilNode key={n.id} id={n.id} data={{ nodeId: n.id }} type="sigil" dragging={false} draggable selectable deletable isConnectable selected={false} positionAbsoluteX={0} positionAbsoluteY={0} zIndex={1} />)}
-    </ReactFlowProvider>}</div><TipLayer />
+    </BlueprintDisplayProvider></ReactFlowProvider>}</div><TipLayer />
   </main>
 }
 createRoot(document.getElementById('root')!).render(<Fixture />)

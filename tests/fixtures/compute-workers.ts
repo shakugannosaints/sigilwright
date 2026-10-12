@@ -6,6 +6,7 @@ import { emptyDoc } from '../../src/core/sigil/types'
 import { serialize } from '../../src/core/save/save'
 import { PreviewEngine } from '../../src/ui/studio/preview'
 import { summariesFor } from '../../src/ui/blueprint/librarySummaries'
+import { blueprintPreviewKey } from '../../src/ui/blueprint/blueprintPreview'
 
 // Native Worker verification uses the same inputs against the old entrypoints
 // and the shared production asset. No runtime, storage or background game loop.
@@ -35,5 +36,6 @@ export function computeWorkerCases() {
     { role: 'saveLoad', requests: [{ id: 1, raw: snapshot }, { id: 2, kind: 'prepare', raw: snapshot, now },
       { id: 3, kind: 'tick', dt: .1, now: now + 100 }, { id: 4, kind: 'handoff', now: now + 100 }], terminal: { id: true } },
     { role: 'library', requests: [{ seq: 1, snapshot, requests }, { seq: 2, snapshot, requests: [] }], terminal: { done: true } },
+    { role: 'blueprint', requests: [{ seq: 1, key: blueprintPreviewKey(g), snapshot }], terminal: { seq: true } },
   ]
 }

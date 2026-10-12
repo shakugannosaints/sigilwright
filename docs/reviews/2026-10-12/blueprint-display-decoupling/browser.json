@@ -1,0 +1,130 @@
+{
+  "origin": "http://127.0.0.1:5197",
+  "browser": "installed Edge",
+  "sourceHashes": {
+    "src/core/economy/game.ts": "67ebfb5fcdd334cf2c59446f17c990f1ab7d22daba7774febb150fc0b1aa6415",
+    "src/ui/compute.worker.ts": "a6449b5704a9b4f3a684305fe03dd0a75146e8b386ce7d688d4f74da7fe99f03",
+    "src/ui/blueprint/blueprintPreview.ts": "d5e5d36c685aac4d4b30c0b87b021f20f613cf65a7bab935a9e96fc9e7e4d453",
+    "src/ui/blueprint/blueprintPreviewClient.ts": "5f0ce76c82cbcea748ce0477ac2256795b4d94b3c00b8bee36b77fe669e0053d",
+    "src/ui/blueprint/blueprintPreviewEngine.ts": "7e3cd0ae032b911545caf60d98a3fcef101e958f3a829a4e1c0ede0f14aa5892",
+    "src/ui/blueprint/BlueprintDisplay.tsx": "2c3445d88aeb9ee0b31bc64b0bd65d43f96ed8668e68274fcfd977db8ebe7960"
+  },
+  "errors": [],
+  "warnings": [],
+  "windowErrors": [],
+  "checks": [
+    {
+      "scenario": "cold",
+      "graphReads": 0,
+      "analysisReads": 0,
+      "productionReads": 0,
+      "cachedGraph": false,
+      "ready": true,
+      "error": false,
+      "output": "0.168",
+      "shapes": 1,
+      "previewShapes": 1,
+      "nodeCount": 2
+    },
+    {
+      "scenario": "latest-edit",
+      "graphReads": 0,
+      "analysisReads": 0,
+      "productionReads": 0,
+      "cachedGraph": false,
+      "ready": true,
+      "error": false,
+      "output": "0.2",
+      "shapes": 2,
+      "previewShapes": 2,
+      "nodeCount": 2
+    },
+    {
+      "scenario": "same-key-owner",
+      "graphReads": 0,
+      "analysisReads": 0,
+      "productionReads": 0,
+      "cachedGraph": false,
+      "ready": true,
+      "error": false,
+      "output": "0.2",
+      "shapes": 2,
+      "previewShapes": 2,
+      "nodeCount": 2
+    },
+    {
+      "scenario": "supplied-save-owner",
+      "graphReads": 0,
+      "analysisReads": 0,
+      "productionReads": 0,
+      "cachedGraph": false,
+      "ready": true,
+      "error": false,
+      "shapes": 15,
+      "nodeCount": 36
+    },
+    {
+      "scenario": "worker-unavailable",
+      "graphReads": 0,
+      "analysisReads": 0,
+      "productionReads": 0,
+      "cachedGraph": false,
+      "ready": false,
+      "error": true,
+      "shapes": 1
+    },
+    {
+      "scenario": "retry",
+      "graphReads": 0,
+      "analysisReads": 0,
+      "productionReads": 0,
+      "cachedGraph": false,
+      "ready": true,
+      "error": false,
+      "output": "0.168",
+      "shapes": 1,
+      "previewShapes": 1,
+      "nodeCount": 2
+    }
+  ],
+  "inputSha256": "61295877c08635f9489f64fbb51374e8c8fc93c2e008239425edb2e9ce23f52a",
+  "workers": [
+    {
+      "role": "analysis",
+      "replies": 4
+    },
+    {
+      "role": "economy",
+      "replies": 2
+    },
+    {
+      "role": "hints",
+      "replies": 3
+    },
+    {
+      "role": "import",
+      "replies": 7
+    },
+    {
+      "role": "curve",
+      "replies": 4
+    },
+    {
+      "role": "recovery",
+      "replies": 1
+    },
+    {
+      "role": "saveLoad",
+      "replies": 4
+    },
+    {
+      "role": "library",
+      "replies": 4
+    },
+    {
+      "role": "blueprint",
+      "replies": 1
+    }
+  ],
+  "limits": "Isolated rendering fixture; confirms no live solve reads, native Worker contracts and recovery. No claim of whole-App FPS, Firefox validation, or off-main-thread authoritative ticks/purchases/resets."
+}

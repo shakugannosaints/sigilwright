@@ -23,6 +23,7 @@ import { SigilThumb } from '../sigil/render'
 import { sfx } from '../audio/sfx'
 import { guideFact, clearGuideFact } from '../guide/facts'
 import { summariesFor } from './librarySummaries'
+import { BlueprintDisplayProvider, useBlueprintDisplay } from './BlueprintDisplay'
 
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x))
 const GRID: [number, number] = [28, 28]
@@ -67,7 +68,11 @@ function Palette({ state, onClose }: { state: PaletteState; onClose: () => void 
   const locale = useLocale()
   const summaries = summariesFor(game)
   const summaryRevision = useSyncExternalStore(summaries.subscribe, summaries.snapshot)
-  const canAddSigil = game.canAddNode('sigil')
+  const display = useBlueprintDisplay()
+  const room = !!display && display.slotsUsed < display.slotsMax
+  const canAddSigil = game.isUnlocked('node', 'sigil') && room
+  const canAddType = (type: string) => game.isUnlocked('node', type) && (!R.nodes.get(type)?.usesSlot || room)
+    && (type !== 'ink-source' || !game.state.blueprint.nodes.some(n => n.type === type))
   const snap = useUI(s => s.settings.blueprintSnap)
   const [q, setQ] = useState('')
   const [idx, setIdx] = useState(0)
@@ -89,15 +94,15 @@ function Palette({ state, onClose }: { state: PaletteState; onClose: () => void 
       const a = summaries.current(game, id)
       if (state.from && a?.kind !== 'amplifier') continue
       const type=a?.kind==='processing'?'ink-dyer':'sigil'
-      out.push({ key: `d:${id}`, label: d.name, design: id, type, enabled:type==='sigil'?(a?.kind === 'generator' || canAddSigil):game.hasResearch('r.ink.processing')&&game.canAddNode(type) })
+      out.push({ key: `d:${id}`, label: d.name, design: id, type, enabled:type==='sigil'?(a?.kind === 'generator' || canAddSigil):game.hasResearch('r.ink.processing')&&canAddType(type) })
     }
     for (const nt of R.nodes.all()) {
       if (nt.id === 'sigil' || !game.isUnlocked('node', nt.id)) continue
-      out.push({ key: `n:${nt.id}`, label: t(nt.nameKey), icon: nt.icon, type: nt.id, enabled: game.canAddNode(nt.id) })
+      out.push({ key: `n:${nt.id}`, label: t(nt.nameKey), icon: nt.icon, type: nt.id, enabled: canAddType(nt.id) })
     }
     const qq = q.trim().toLowerCase()
     return qq ? out.filter(i => i.label.toLowerCase().includes(qq)) : out
-  }, [q, state.from, summaryRevision, canAddSigil, locale])
+  }, [q, state.from, summaryRevision, canAddSigil, room, locale, display])
   const hasAltar = items.some(i => i.type === 'altar')
   useEffect(() => {
     if (hasAltar) guideFact('altar-palette')
@@ -457,7 +462,7 @@ export function Blueprint() {
   return (
     <div className="view blueprint" data-panel-layout="blueprint" style={panelStyle}>
       <ReactFlowProvider>
-        <Canvas />
+        <BlueprintDisplayProvider g={game}><Canvas /></BlueprintDisplayProvider>
       </ReactFlowProvider>
       {!mobile && <SidePanel id="blueprint.right" title={t('bp.sheet.upgrades')}><Upgrades /></SidePanel>}
     </div>

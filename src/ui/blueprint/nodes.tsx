@@ -3,7 +3,7 @@ import { create } from 'zustand'
 import { BaseEdge, EdgeLabelRenderer, Handle, Position, getBezierPath, useUpdateNodeInternals, type EdgeProps, type NodeProps } from '@xyflow/react'
 import { R } from '../../core/registry'
 import { ELEMENTS, FUSED_ELEMENTS, FUSIONS, type ElementId } from '../../core/sigil/types'
-import { type Flow } from '../../core/graph/types'
+import { type Flow, type PortDef } from '../../core/graph/types'
 import Decimal from 'break_eternity.js'
 import { fmt, fmtMul, fmtPct } from '../../core/math/format'
 import { t, useLocale } from '../../i18n'
@@ -16,6 +16,7 @@ import { ResGlyph } from '../shell/TopBar'
 import { sfx } from '../audio/sfx'
 import { routingCount, routingLimit } from '../../content/economy/nodes'
 import { InkDeviceNode } from './InkDeviceNode'
+import { useBlueprintDisplay } from './BlueprintDisplay'
 
 export interface BPData extends Record<string, unknown> { nodeId: string }
 /** Canvas owns the edit history; node controls record before changing the graph. */
@@ -35,7 +36,8 @@ export function dominant(f?: Flow): ElementId | undefined {
 
 function useNode(id: string) {
   useTicker(3)
-  return { node: game.state.blueprint.nodes.find(n => n.id === id), flow: game.flow.nodes.get(id) }
+  const display = useBlueprintDisplay()
+  return { node: game.state.blueprint.nodes.find(n => n.id === id), flow: display?.nodes.get(id), display }
 }
 
 function Frame({ selected, inactive, kind, guide, children, onDoubleClick }: { selected?: boolean; inactive?: boolean; kind: string; guide?: string; children: React.ReactNode; onDoubleClick?: () => void }) {
@@ -45,15 +47,22 @@ function Frame({ selected, inactive, kind, guide, children, onDoubleClick }: { s
 export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) {
   useLocale()
   const { nodeId } = data as BPData
-  const { node, flow } = useNode(nodeId)
+  const { node, flow, display } = useNode(nodeId)
   const nf = useUI(s => s.settings.numberFormat)
   const openStudio = useUI(s => s.openStudio)
   const updateNodeInternals = useUpdateNodeInternals()
-  const portKey = flow?.ports.map(p => p.id).join(',') ?? ''
+  // Keep saved wires attached while their numeric preview is pending.
+  const connectedPorts: PortDef[] = []
+  for (const l of game.state.blueprint.links) {
+    if (l.from === nodeId && !connectedPorts.some(p => p.dir === 'out' && p.id === l.fromPort)) connectedPorts.push({ id: l.fromPort, dir: 'out' })
+    if (l.to === nodeId && !connectedPorts.some(p => p.dir === 'in' && p.id === l.toPort)) connectedPorts.push({ id: l.toPort, dir: 'in' })
+  }
+  const visiblePorts = flow?.ports ?? connectedPorts
+  const portKey = `${flow ? 'ready' : 'pending'}|${visiblePorts.map(p => `${p.dir}:${p.id}`).join(',')}`
   useEffect(() => { updateNodeInternals(nodeId) }, [nodeId, portKey, updateNodeInternals])
   if (!node?.design) return null
   const d = game.state.designs[node.design]
-  const a = game.analysisFor(node.design)
+  const a = display?.designs[node.design] ?? game.peekAnalysis(node.design)
   if (!d) return null
   if (!game.designReady(d.id)) return (
     <Frame kind="sigil" selected={selected} inactive onDoubleClick={() => openStudio(d.id)}>
@@ -64,18 +73,24 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
         <button className="btn sm ghost nodrag nopan" onClick={() => openStudio(d.id)}>{t('studio.solve.open')}</button>
       </div>
       <div className="bpn-inactive">{t('studio.solve.unresolved')}</div>
-      {flow?.ports.map(p => <Handle key={`${p.dir}:${p.id}`} id={p.id} type={p.dir === 'in' ? 'target' : 'source'} position={p.dir === 'in' ? Position.Left : Position.Right}
-        className={`bp-handle ${p.dir}`} style={{ top: p.dir === 'in' ? '50%' : `${20 + flow.ports.filter(q => q.dir === 'out').indexOf(p) * 10}%` }} />)}
+      {visiblePorts.map(p => <Handle key={`${p.dir}:${p.id}`} id={p.id} type={p.dir === 'in' ? 'target' : 'source'} position={p.dir === 'in' ? Position.Left : Position.Right}
+        className={`bp-handle ${p.dir}`} style={{ top: p.dir === 'in' ? '50%' : `${20 + visiblePorts.filter(q => q.dir === 'out').indexOf(p) * 10}%` }} />)}
     </Frame>
   )
-  if (!a) return null
+  if (!a || !flow) return <Frame kind="sigil" selected={selected} onDoubleClick={() => openStudio(d.id)}>
+    <div className="bpn-head"><span className="bpn-title serif">{d.name}</span><span className="bpn-toggle dim" aria-hidden="true">…</span></div>
+    <div className="bpn-body"><SigilThumb doc={d.doc} size={78} glow={false} /><span className="bpn-pending" role="status">{t('analysis.updating')}</span></div>
+    {visiblePorts.map((p, i) => <Handle key={`${p.dir}:${p.id}`} id={p.id} type={p.dir === 'in' ? 'target' : 'source'} position={p.dir === 'in' ? Position.Left : Position.Right}
+      className={`bp-handle ${p.dir}`} style={{ top: `${30 + i * 12}%` }} />)}
+  </Frame>
   const active = flow?.active !== false
   const ports = flow?.ports ?? []
   const outs = ports.filter(p => p.dir === 'out')
   const ins = ports.filter(p => p.dir === 'in')
   const amp = a.kind === 'amplifier'
-  const enabled = game.generatorEnabled(node)
-  const full = !enabled && game.slotsUsed() >= game.slotsMax()
+  const multiplier = flow?.info.m ?? display?.multipliers?.[nodeId]
+  const enabled = node.cfg?.solveHeld !== 1 && (node.cfg?.disabled !== 1 || a.kind !== 'generator')
+  const full = !enabled && (!display || display.slotsUsed >= display.slotsMax)
   const separate = node.cfg?.separate === 1
   const wires = game.state.blueprint.links.filter(l => l.from === nodeId)
   const canMerge = !wires.length || (wires.length === ELEMENTS.length && new Set(wires.map(l => `${l.to}:${l.toPort}`)).size === 1)
@@ -102,7 +117,7 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
         <div className="bpn-ports">
           {amp ? (
             <>
-              <div className="bpn-stat"><span className="dim">m</span><span className="mono">{fmtMul(flow?.info.m ?? game.nodeEnv(node).analysis?.m ?? a.m)}</span></div>
+              <div className="bpn-stat"><span className="dim">m</span><span className="mono">{multiplier === undefined ? '…' : fmtMul(multiplier)}</span></div>
               {ELEMENTS.filter(e => new Decimal(flow?.info[`in.${e}`] ?? 0).gt(0) && Number(flow?.info[`m.${e}`] ?? 1) > Number(flow?.info.m ?? 1) * (1 + 1e-10)).map(e =>
                 <div key={e} className="bpn-stat" title={t('studio.ink.amp.help')} data-amplifier-element={e}>
                   <span className="dim">{t('studio.ink.amp.element', { element: t(`res.${e}`) })}</span><span className="mono">{fmtMul(flow!.info[`m.${e}`], nf)}</span>
@@ -331,7 +346,7 @@ export function FlowEdge({ id, sourceX, sourceY, targetX, targetY, sourcePositio
   const reduce = useUI(s => s.settings.reduceMotion)
   const hover = useEdgeUI(s => s.hover === id)
   const show = hover || !!selected
-  const f = game.flow.links.get(id)
+  const f = useBlueprintDisplay()?.links.get(id)
   const total = game.flowTotalD(f)
   const lg = total.gt(0) ? total.add(1).log10().toNumber() : 0
   const el = dominant(f)

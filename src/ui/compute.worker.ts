@@ -6,6 +6,7 @@ import { installCurveWorker } from './stars/curve.worker'
 import { installRecoveryWorker } from './shell/recovery.worker'
 import { installSaveLoadWorker } from './saveLoad.worker'
 import { installLibraryWorker } from './blueprint/library.worker'
+import { installBlueprintWorker } from './blueprint/blueprint.worker'
 
 // One bundled runtime, separate Worker instances. Select the original handler
 // synchronously so the first queued request needs no extra handshake or replay.
@@ -18,6 +19,7 @@ const installers = {
   recovery: installRecoveryWorker,
   saveLoad: installSaveLoadWorker,
   library: installLibraryWorker,
+  blueprint: installBlueprintWorker,
 }
 const role = self.name
 if (!Object.prototype.hasOwnProperty.call(installers, role)) throw new Error(`Unknown compute Worker: ${role}`)

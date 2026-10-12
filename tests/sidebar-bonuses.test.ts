@@ -160,6 +160,7 @@ describe('editor contribution coverage', () => {
     expect(capacity.div(g.stats.getD('ampT.mul').mul(env.analysis!.T)).toNumber()).toBeCloseTo(g.stats.getD('output.mul').toNumber())
     expect(instances()).toContain(`${fmt(capacity)}/s`)
     expect(local(g.analysisFor(did)!)).toContain(`T ${fmt(capacity, ui.useUI.getState().settings.numberFormat, true)}/s`)
+    void g.flow // Prepare a completed calculation before the cache-only render.
     const blueprint = () => renderToStaticMarkup(createElement(ReactFlowProvider, null,
       createElement(SigilNode, { id: node, type: 'sigil', data: { nodeId: node }, selected: false,
         dragging: false, draggable: true, selectable: true, deletable: true, isConnectable: true,
@@ -168,6 +169,8 @@ describe('editor contribution coverage', () => {
     expect(blueprint()).not.toContain(fmtMul(g.analysisFor(did)!.m))
     g.state.upgrades['rw.lens'] = 0
     g.invalidate()
+    expect(blueprint()).toContain(t('analysis.updating'))
+    void g.flow
     expect(blueprint()).toContain(fmtMul(g.analysisFor(did)!.m))
     expect(blueprint()).not.toContain(fmtMul(env.analysis!.m))
   })

@@ -1,6 +1,7 @@
 /* ── Blueprint layout ───────────────────────────────────── */
 .view.blueprint { display: flex; }
 .bp-canvas { position: relative; flex: 1; min-width: 0; }
+.bp-preview-status { position: absolute; z-index: 5; left: 50%; top: 12px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; background: var(--bg-1); color: var(--text-1); }
 .bp-canvas .react-flow { background: transparent; position: absolute !important; left: 280px; top: 0; right: 0; bottom: 0; width: auto !important; height: auto !important; }
 .react-flow__pane { cursor: default; }
 .react-flow__node { touch-action: none; }
@@ -37,6 +38,7 @@
 .is-mobile .bpn-toggle::after { content: ''; position: absolute; inset: -12px; }
 .bpn-body { display: flex; align-items: center; gap: 12px; padding: 10px 14px 12px 12px; }
 .bpn-ports { flex: 1 0 90px; display: flex; flex-direction: column; gap: 6px; min-width: max-content; }
+.bpn-pending { flex: 1 0 90px; min-width: 0; max-width: 90px; font-size: var(--fs-func); }
 .bpn-out { position: relative; display: flex; align-items: center; gap: 6px; font-size: .78125rem; justify-content: flex-end; }
 .bpn-out .bp-handle.out { right: -20px !important; }
 .bpn-out .dim { font-size: var(--fs-func); margin-left: -3px; }

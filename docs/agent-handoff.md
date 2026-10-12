@@ -36,7 +36,9 @@
 
 - 桌面侧栏使用 `kit/SidePanel`，`settings.panels` 按页面／侧别保存偏好宽度与收起状态，旧设置保持原默认；手机仍使用 `MobileSheet`。宽度以未缩放 CSS 像素保存，拖动考虑实际 zoom 并只在松手时写入偏好；窄窗口限制实际宽度、保留画布空间，不覆盖已保存宽度。收起时保留 DOM 和编辑状态，用 `DisplayActivity` 暂停显示订阅，不能暂停游戏或影响解算。教程目标隐藏时先指向展开按钮，展开后恢复原目标；搜索命中隐藏侧栏时先展开再定位。工具栏观察实际 `.studio-stage`，浮出菜单按有效缩放计算，不能重新假设工具栏直属父节点就是画布。交互回归为 `tools/audits/panel-layout.mjs`，字体／窗口回归为 `tools/audits/font-layout.mjs`；两者只读取内存测试存档。
 
-- 八类解算任务统一由 `ui/compute.worker.ts` 打包，创建时用 `WorkerOptions.name` 同步选择原处理器。每个客户端仍创建独立 Worker，缓存、取消、看门狗及消息格式不变；不能改为单线程任务池。处理器模块只导出安装函数，禁止在导入时创建引擎、监听性能或设置 `self.onmessage`。新任务若依赖完整 Game／几何注册表，应接入这个入口，避免再次把同一运行时打包多份；图录绘图、保存压缩、分享码仍有独立的小型入口。预算继续统计全部 JS 资产的 gzip 大小，构建显示余量和主要文件；原有上限保持不变。原生线程输入夹具在 `tests/fixtures/compute-workers.ts`，包体检查回归见 `tests/bundle-size.test.mjs`。
+- 蓝图显示只读解耦见 [验收与边界](reviews/2026-10-12/blueprint-display-decoupling/README.md)。BlueprintDisplayProvider 共用一个 BlueprintPreviewClient 与 compute.worker 的 blueprint 角色；渲染不得调用 flow / analysisFor / productionShape / productionFor 来补缓存。普通蓝图已有权威流缓存时用 peekFlow / peekLey 复用视图，冷缓存由后台计算；主线程不采用显示DTO为权威流图（不含 FLOW_DEPTHS）。键与实际 state 归属拒绝旧回包，Worker 也验证快照键；库存3Hz只发余额与队列小包，暖线程复用完整文档。隐藏取消、超时和失败重试无同步重算回退。在线 tick / 自动化 / 购买 / 重置仍在主线程，不得把只读显示解耦当作权威计算迁移完成。
+
+- 九类解算任务统一由 `ui/compute.worker.ts` 打包，创建时用 `WorkerOptions.name` 同步选择原处理器。每个客户端仍创建独立 Worker，缓存、取消、看门狗及消息格式不变；不能改为单线程任务池。处理器模块只导出安装函数，禁止在导入时创建引擎、监听性能或设置 `self.onmessage`。新任务若依赖完整 Game／几何注册表，应接入这个入口，避免再次把同一运行时打包多份；图录绘图、保存压缩、分享码仍有独立的小型入口。预算继续统计全部 JS 资产的 gzip 大小，构建显示余量和主要文件；原有上限保持不变。原生线程输入夹具在 `tests/fixtures/compute-workers.ts`，包体检查回归见 `tests/bundle-size.test.mjs`。
 
 - 新公告的英文译文在 `ui/title/releases.en.json`，由 `releaseText.ts` 和公告页面加载；历史译文继续回退到通用字典。公告数据保持独立 chunk，避免进入解算 Worker 的通用字典；新增公告检查 JavaScript 包体报告。中英文完整公告回归见 `tests/release-notes.test.tsx`。
 

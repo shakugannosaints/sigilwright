@@ -759,6 +759,9 @@ export class Game {
     return new Set(ids.slice(0, max))
   }
 
+  /** Display reads must never trigger graph or geometry solving. */
+  peekFlow(): FlowSolution | undefined { return this._flow }
+
   get flow(): FlowSolution {
     if (!this._flow) {
       const active = this.activeSigilNodes()
@@ -1636,6 +1639,8 @@ export class Game {
     return { tol: this.stats.get('ley.tol'), maxLines: Math.floor(this.stats.get('ley.lines')), tune: ctx.tune,
       namedActive: id => this.namedCollected(id, true) }
   }
+  peekLey(): LeyAnalysis | undefined { return this._ley }
+
   ley(): LeyAnalysis {
     if (this._ley) return this._ley
     const a = analyzeLey(this.leyPoints(), this.state.ley.lines, this.leyCtx(), R.leyRules.all(), R.leyNamed.all())
