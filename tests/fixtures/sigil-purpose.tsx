@@ -54,9 +54,20 @@ function addGuides() {
     ...Array.from({ length: 100 }, (_, i) => ({ id: 'purpose-guide-' + i, seq: d.nextSeq + i,
       prim: 'circle', p: { cx: 2 + i * .02, cy: 0, r: .001 }, guide: true }))] })
 }
+function previewCase(name: string, purpose: 'amplifier' | 'processing') {
+  let doc = addShape(emptyDoc(), 'circle', { cx: 0, cy: 0, r: .5 }).doc
+  if (name === 'concentric') doc = addShape(doc, 'circle', { cx: 0, cy: 0, r: .25 }).doc
+  else if (name === 'tangent') doc = addShape(doc, 'circle', { cx: 1, cy: 0, r: .5 }).doc
+  else if (name === 'disjoint') doc = addShape(doc, 'circle', { cx: 1.1, cy: 0, r: .5 }).doc
+  else if (name === 'open') doc = addShape(emptyDoc(), 'segment', { x1: -.5, y1: 0, x2: .5, y2: 0 }).doc
+  else if (name === 'core') doc = addShape(doc, 'tri', { cx: 0, cy: 0, R: .25, rot: 0 }).doc
+  else if (name === 'dual') doc = drawing
+  useStudio.getState().commit({ ...doc, purpose })
+}
 function report() {
   const s = useStudio.getState()
   return { draftPurpose: s.doc.purpose ?? null, draftKind: game.draftAnalysis(s.doc, s.designId)?.kind,
+    switchable: game.draftAnalysis(s.doc, s.designId)?.purposeSwitchable,
     savedPurpose: game.state.designs[amplifier].doc.purpose ?? null, savedKind: game.analysisFor(amplifier)?.kind,
     links: game.state.blueprint.links, rate: game.rate('fire').toString(), ready: s.solveReady,
     m: game.productionShape(amplifier)?.m, T: game.productionShape(amplifier)?.T,
@@ -70,7 +81,7 @@ function Controls() { return <div className="purpose-controls">
   <button className="btn sm" onClick={load}>编辑双圆</button>
   <button className="btn sm" data-purpose-blueprint onClick={() => useUI.getState().setView('blueprint')}>查看蓝图</button>
 </div> }
-Object.assign(window, { sigilPurposeFixture: { load, unlock, report, reloadSave, addGuides, studio: useStudio, ui: useUI, get game() { return game } } })
+Object.assign(window, { sigilPurposeFixture: { load, unlock, report, reloadSave, addGuides, previewCase, studio: useStudio, ui: useUI, get game() { return game } } })
 if (new URLSearchParams(location.search).has('unlocked')) unlock()
 load()
 const controls = createRoot(document.getElementById('fixture-controls')!), app = createRoot(document.getElementById('root')!)

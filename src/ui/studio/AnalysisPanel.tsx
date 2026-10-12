@@ -339,7 +339,7 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
       </div>
       <div className="an-head">
         <div className="an-kind">
-          {empty ? <span className="chip">{t('studio.state.new')}</span> : <SigilPurpose kind={a.kind} pending={pending} />}
+          {empty ? <span className="chip">{t('studio.state.new')}</span> : <SigilPurpose kind={a.kind} switchable={a.purposeSwitchable} pending={pending} />}
           {a.kind === 'generator' && ELEMENTS.filter(e => a.output[e] > 0).map(e => <ResGlyph key={e} id={e} size={16} />)}
         </div>
         {a.kind==='processing'?<div className="ink-help-label dim"><span>{explanationSummary(t('processing.discovery'))}</span><Help title={t('studio.kind.processing')} article="ink-processing">{t('processing.help')}</Help></div>:a.kind === 'generator' || empty ? (

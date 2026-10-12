@@ -6,11 +6,11 @@ import { useGameChange } from '../store'
 import { useStudio } from './studioStore'
 
 /** The type label is the control; instructions live in the processing Wiki. */
-export function SigilPurpose({ kind, pending = false }: { kind: SigilAnalysis['kind']; pending?: boolean }) {
+export function SigilPurpose({ kind, switchable = false, pending = false }: { kind: SigilAnalysis['kind']; switchable?: boolean; pending?: boolean }) {
   useLocale(); useGameChange()
   const doc = useStudio(s => s.doc), trial = useStudio(s => s.trial)
   const className = `chip ${kind === 'amplifier' ? 'ley' : 'gold'}`
-  if (kind === 'generator' || trial || !game.hasResearch('r.ink.processing') || !doc.shapes.length)
+  if (pending || !switchable || kind === 'generator' || trial || !game.hasResearch('r.ink.processing') || !doc.shapes.length)
     return <span className={className}>{t(`studio.kind.${kind}`)}</span>
   const next = kind === 'processing' ? 'amplifier' : 'processing'
   return <button type="button" className={`${className} sigil-purpose`} disabled={pending} data-sigil-purpose={kind}

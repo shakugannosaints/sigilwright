@@ -30,6 +30,7 @@ describe('persisted amplifier and processing purpose', () => {
   it('keeps intersecting old amplifiers, switches by intent and gives cores priority', () => {
     const doc = circles(), amp = analyze(doc, ctx), processing = withPurpose(doc, 'processing')
     expect(amp.kind).toBe('amplifier'); expect(amp.m).toBeGreaterThan(1); expect(amp.T).toBeGreaterThan(0)
+    expect(amp.purposeSwitchable).toBe(true)
     expect(analyze(processing, ctx).kind).toBe('processing'); expect(analyzeProcessing(processing, 'fire', ctx).factor).toBeGreaterThan(0)
     expect(analyzeProcessing(doc, 'fire', ctx).factor).toBe(0)
     expect(processing.shapes).toBe(doc.shapes)
@@ -37,6 +38,28 @@ describe('persisted amplifier and processing purpose', () => {
     expect(back.m).toBe(amp.m); expect(back.T).toBe(amp.T)
     const generator = addShape(processing, 'tri', { cx: 0, cy: 0, R: .25, rot: 0 }).doc
     expect(analyze(generator, ctx).kind).toBe('generator'); expect(analyzeProcessing(generator, 'fire', ctx).factor).toBe(0)
+  })
+  it('only allows dual-purpose structures, including when a processing preference is retained', () => {
+    const first = addShape(emptyDoc(), 'circle', { cx: 0, cy: 0, r: .5 }).doc
+    const cases = [emptyDoc(), first, addShape(emptyDoc(), 'segment', { x1: -.5, y1: 0, x2: .5, y2: 0 }).doc,
+      addShape(first, 'circle', { cx: 0, cy: 0, r: .25 }).doc,
+      addShape(first, 'circle', { cx: 1, cy: 0, r: .5 }).doc,
+      addShape(first, 'circle', { cx: 1.1, cy: 0, r: .5 }).doc,
+      addShape(first, 'circle', { cx: 0, cy: 0, r: .5 }).doc]
+    for (const doc of cases) for (const purpose of ['amplifier', 'processing'] as const) {
+      const a = analyze(withPurpose(doc, purpose), ctx)
+      expect(a.kind).toBe('amplifier'); expect(a.purposeSwitchable).toBe(false)
+    }
+    const processing = withPurpose(circles(), 'processing')
+    const invalid = updateShape(processing, processing.shapes[1].id, { cx: 1.1, cy: 0, r: .5 })
+    expect(invalid.purpose).toBe('processing')
+    expect(analyze(invalid, ctx).kind).toBe('amplifier')
+    expect(analyzeProcessing(invalid, 'fire', ctx).factor).toBe(0)
+    const repaired = updateShape(invalid, invalid.shapes[1].id, { cx: .2, cy: 0, r: .5 })
+    expect(analyze(repaired, ctx).kind).toBe('processing')
+    expect(analyze(repaired, ctx).purposeSwitchable).toBe(true)
+    const core = addShape(processing, 'tri', { cx: 0, cy: 0, R: .25, rot: 0 }).doc
+    expect(analyze(core, ctx).purposeSwitchable).toBe(false)
   })
   it('retains purpose through editing and separates previews with identical strokes', () => {
     const amp = circles(), doc = withPurpose(amp, 'processing')

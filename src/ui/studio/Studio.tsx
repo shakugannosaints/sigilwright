@@ -434,7 +434,7 @@ export function Studio() {
             <CommandBar onAction={onAction} />
           </div>
         </div>
-        <SidePanel id="studio.right" title={t('studio.analysis')}>{solving && !pending && (trialRes?.processing || !st.trial && analysis.kind==='processing' && game.hasResearch('r.ink.processing')) ? <ProcessingPanel /> : solving ? <AnalysisPanel analysis={analysis} pending={pending} economic={economic} compare={compare} /> : (
+        <SidePanel id="studio.right" title={t('studio.analysis')}>{solving && !pending && (trialRes?.processing || !st.trial && analysis.kind==='processing' && game.hasResearch('r.ink.processing')) ? <ProcessingPanel switchable={analysis.purposeSwitchable} /> : solving ? <AnalysisPanel analysis={analysis} pending={pending} economic={economic} compare={compare} /> : (
           <MobileSheet id="studio" peek={<span className="m-peek"><span className="m-peek-title">{t('studio.analysis')}</span><span className="mono dim">{t(solveEnabled ? 'studio.solve.unresolved' : 'studio.solve.off')}</span></span>}>
           <aside className="studio-analysis panel solve-paused" role="status">
             <div className="panel-title">{t('studio.solve')}</div>

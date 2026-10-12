@@ -309,6 +309,8 @@ export interface SigilAnalysis {
   /** Editor-only fixed curve benchmark; populated by preview, including its worker. */
   curveQuality?: { contribution: number; share: number; total: number; eligible: boolean }
   kind: 'generator' | 'amplifier' | 'processing'
+  /** Both amplifier and processing structural predicates hold; research gates the UI separately. */
+  purposeSwitchable?: boolean
   output: Record<ElementId, number>
   total: number
   m: number

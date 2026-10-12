@@ -20,7 +20,9 @@ try {
     await page.waitForTimeout(150)
     await page.waitForFunction(() => {
       const f = window.sigilPurposeFixture, s = f?.studio.getState()
-      return s?.solveReady && f.report().draftKind === (s.doc.purpose === 'processing' ? 'processing' : 'amplifier')
+      const r = f?.report()
+      return s?.solveReady && r?.draftKind && (r.draftKind === 'generator' ||
+        r.draftKind === (r.switchable && s.doc.purpose === 'processing' ? 'processing' : 'amplifier'))
     })
   }
   const report = () => page.evaluate(() => window.sigilPurposeFixture.report())
@@ -91,7 +93,7 @@ try {
   await page.keyboard.press('Control+z'); await ready()
   await page.locator('[data-sigil-purpose]').click(); await ready()
   await page.getByRole('button', { name: '查看加工阵 WIKI', exact: true }).click()
-  await page.getByText('完成「加工阵研习」后，在阵图工坊点击分析面板中的类型名称', { exact: false }).waitFor()
+  await page.getByText('完成「加工阵研习」后，同时符合增幅阵与加工阵结构判定', { exact: false }).waitFor()
   await page.screenshot({ path: out + '/wiki.png' })
   checks.push({ case: 'WIKI explains purpose switching and saved blueprint effects' })
   await page.evaluate(() => window.sigilPurposeFixture.load()); await ready()
@@ -120,6 +122,20 @@ try {
   for (const color of ['fire', 'water', 'steam']) assert.ok(production[color].E > 0 && production[color].Y > 1)
   checks.push({ case: 'archived processing bindings and unused formal alternatives remain usable', ...production })
   await demo.close()
+  await page.setViewportSize({ width: 1600, height: 1000 })
+  const structuralCases = []
+  for (const name of ['single', 'concentric', 'tangent', 'disjoint', 'open', 'core', 'dual']) {
+    for (const purpose of ['amplifier', 'processing']) {
+      await page.evaluate(([name, purpose]) => window.sigilPurposeFixture.previewCase(name, purpose), [name, purpose])
+      await ready()
+      const r = await report()
+      assert.equal(r.switchable, name === 'dual')
+      assert.equal(await page.locator('[data-sigil-purpose]').count(), name === 'dual' ? 1 : 0)
+      assert.equal(r.draftKind, name === 'core' ? 'generator' : name === 'dual' ? purpose : 'amplifier')
+      structuralCases.push({ name, preference: purpose, kind: r.draftKind, switchable: r.switchable })
+    }
+  }
+  checks.push({ case: 'switch appears only for dual structural matches; seven shapes checked under both stored purposes', rows: structuralCases })
   assert.deepEqual(errors, [])
   writeFileSync(out + '/browser.json', JSON.stringify({ url, checks, errors, workers,
     scope: 'Headless Edge, actual App, native saves and background Worker, desktop and mobile viewport. Does not cover physical touch devices or full ink pacing.' }, null, 2) + '\n')

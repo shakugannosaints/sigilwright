@@ -2,6 +2,7 @@ import { R } from '../registry'
 import { discoveryResearchForRule } from '../economy/research-discovery'
 import { measurePerformance } from '../performance'
 import { buildFeatures } from './features'
+import { interweaves } from '../geometry/work-domains'
 import { canonicalSubDoc } from './sub-contract'
 import { symmetryGeometry } from './symmetry-geometry'
 import { boundaryHighlights, boundaryIndex, coreBoundary, withBoundaries } from '../geometry/entities'
@@ -191,8 +192,10 @@ function analyzeFeatures(doc: SigilDoc, f: Features, ctx: AnalyzeContext, opts: 
     const info = ctx.sub?.(f.src.get(s.id)!.p.did)
     return sum + 1 + (info?.expandedLoad ?? info?.load ?? 0)
   }, 0)
-  const kind: SigilAnalysis['kind'] = f.cores.length + f.subCores.length > 0 ? 'generator'
-    : doc.purpose === 'processing' ? 'processing' : 'amplifier'
+  const hasCores = f.cores.length + f.subCores.length > 0
+  const purposeSwitchable = !hasCores && interweaves(f).length > 0
+  const kind: SigilAnalysis['kind'] = hasCores ? 'generator'
+    : purposeSwitchable && doc.purpose === 'processing' ? 'processing' : 'amplifier'
   const weight = f.active.reduce((a, s) => a + physical(s, 'weight'), 0)
   const S = globalMuls.reduce((a, g) => a * g.amp, 1)
   const gMul = globalMuls.reduce((a, g) => a * g.mul, 1)
@@ -289,7 +292,7 @@ function analyzeFeatures(doc: SigilDoc, f: Features, ctx: AnalyzeContext, opts: 
   }
 
   return {
-    kind, output, total, geometricFour, m, T, load, expandedLoad, capacity, eta, symmetry, leads, junctions, weight,
+    kind, purposeSwitchable, output, total, geometricFour, m, T, load, expandedLoad, capacity, eta, symmetry, leads, junctions, weight,
     factors: { global: gMul, amp: S, ampK: ctx.tune('amp.k', 0.3), ampBaseT: ctx.tune('amp.T', 2), throughput: tMul },
     cores, lines, unknown, pending, named, ins, observations,
     shapesActive: f.active.length, shapesTotal: f.shapes.filter(s => s.reason !== 'guide').length, features: f,

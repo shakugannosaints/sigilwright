@@ -16,7 +16,7 @@ import { SigilPurpose } from './SigilPurpose'
 import type { SigilAnalysis } from '../../core/sigil/types'
 import './ink.css'
 
-export function ProcessingPanel() {
+export function ProcessingPanel({ switchable = false }: { switchable?: boolean }) {
   useLocale(); useGameChange()
   const doc = useStudio(s => s.doc), selectedRecipe = useStudio(s => s.processingRecipe), trialId = useStudio(s => s.trial)
   const trial = trialId ? R.trials.get(trialId) : undefined
@@ -32,7 +32,7 @@ export function ProcessingPanel() {
     <aside className="studio-analysis panel processing-panel" data-testid="processing-analysis">
       <div className="panel-title">{t('processing.analysis')}<Help title={t('processing.analysis')} article="ink-processing">{t('processing.analysis.help')}</Help></div>
       <div className="scroll processing-body">
-        <SigilPurpose kind={a.kind} />
+        <SigilPurpose kind={a.kind} switchable={switchable} />
         <label className="processing-recipe"><span className="ink-help-label">{t('ink.recipe')}<Help title={t('ink.recipe')} article="ink-processing">{t(INK_IDS.indexOf(recipe) >= 4 ? 'processing.mixing.help' : 'processing.basic.help')}</Help></span><select className="field" aria-label={t('processing.recipe')} value={recipe}
           onChange={e => useStudio.getState().set({ processingRecipe: e.target.value as InkId, focusShapes: undefined })}>
           {inks.map(id => <option key={id} value={id}>{t(`res.ink.${id}`)}</option>)}
