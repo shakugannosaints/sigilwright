@@ -23,7 +23,7 @@ function discoverAll(g: Game): void {
 }
 
 function researchAll(g: Game): void {
-  const research = R.research.all().filter(r => !r.disabled && r.branch !== 'ink')
+  const research = R.research.all().filter(r => !r.disabled && !r.retired && r.branch !== 'ink')
   g.state.research = [...new Set([...g.state.research, ...research.map(r => r.id)])]
   g.state.researchHistory = [...new Set([...g.state.researchHistory, ...g.state.research])]
   for (const r of research) {
@@ -46,7 +46,13 @@ function unlockAll(g: Game): void {
   g.state.guide.done = [...new Set([...g.state.guide.done, ...R.guide.all().map(step => step.id)])]
   g.state.stars = [...new Set([...g.state.stars, ...R.stars.all().map(s => s.id)])]
   for (const f of R.familiars.all()) g.state.familiars[f.id] = true
-  for (const u of R.upgrades.all()) g.state.upgrades[u.id] = Math.max(g.state.upgrades[u.id] ?? 0, u.max ?? 1)
+  for (const u of R.upgrades.all()) {
+    // Compatibility-only upgrades cap at their already purchased level.
+    // Never grant new legacy depth rights or lower existing paid investments.
+    const current = g.state.upgrades[u.id] ?? 0
+    const granted = Math.min(u.max ?? 1, u.levelCap?.(g.state) ?? Infinity)
+    if (granted > current) g.state.upgrades[u.id] = granted
+  }
   researchAll(g)
   discoverAll(g)
   for (const r of R.rules.all()) g.state.rules[r.id] = 'mastered'

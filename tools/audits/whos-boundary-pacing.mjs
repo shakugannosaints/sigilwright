@@ -30,7 +30,7 @@ try {
   const gift = new Game()
   assert.equal(executeTestCode(gift, 'whosyourdaddy'), true)
   assert.ok(BOUNDARY_STUDIES.every(id => gift.researchMaxed(id)), 'The cheat no longer grants all boundary studies')
-  const ordinary = R.research.all().filter(r => !r.disabled && r.branch !== 'ink')
+  const ordinary = R.research.all().filter(r => !r.disabled && r.branch !== 'ink' && gift.hasResearch(r.id))
   const directCheat = { allBoundaryStudiesGranted: true, seconds: 0, ordinaryResearchGranted: ordinary.length,
     retiredResearchGranted: ordinary.filter(r => r.retired).length, rates: amounts(gift.produce),
     wallet: amounts(gift.state.res), lawLevels: Object.fromEntries(['u.law.force', 'u.law.crown', 'u.law.aether'].map(id => [id, gift.state.upgrades[id]])) }

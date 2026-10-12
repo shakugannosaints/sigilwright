@@ -58,10 +58,10 @@ describe('hidden console test inputs', () => {
   it('finishes pre-ink research including deepening and boundary studies without charging or advancing chapters', () => {
     const g = new Game(), blueprint = JSON.stringify(g.state.blueprint)
     run(g, 'blacksheepwall')
-    expect(R.research.all().filter(r => !r.disabled && r.branch !== 'ink').every(r => g.researchMaxed(r.id))).toBe(true)
-    expect(R.research.all().filter(r => r.disabled || r.branch === 'ink').every(r => !g.hasResearch(r.id))).toBe(true)
+    expect(R.research.all().filter(r => !r.disabled && !r.retired && r.branch !== 'ink').every(r => g.researchMaxed(r.id))).toBe(true)
+    expect(R.research.all().filter(r => r.disabled || r.retired || r.branch === 'ink').every(r => !g.hasResearch(r.id))).toBe(true)
     expect(g.state.inkWorld).toBeUndefined()
-    expect(R.rules.all().filter(r => r.discovery === 'research' && R.research.get(r.research ?? '')?.branch !== 'ink').every(r => g.state.rules[r.id] === 'mastered')).toBe(true)
+    expect(R.rules.all().filter(r => r.discovery === 'research' && !R.research.get(r.research ?? '')?.retired && R.research.get(r.research ?? '')?.branch !== 'ink').every(r => g.state.rules[r.id] === 'mastered')).toBe(true)
     expect(R.rules.all().filter(r => R.research.get(r.research ?? '')?.branch === 'ink').every(r => g.state.rules[r.id] !== 'mastered')).toBe(true)
     expect(g.state.ward).toBe(1)
     expect(g.state.named).toEqual({})
@@ -101,19 +101,25 @@ describe('hidden console test inputs', () => {
     expect(endingReached(g.state.album)).toBe(true)
     expect(JSON.stringify(g.state.blueprint)).toBe(blueprint)
     expect(JSON.stringify(g.state.designs[did].doc)).toBe(oldDoc)
-    expect(R.research.all().filter(r => !r.disabled && r.branch !== 'ink').every(r => g.researchMaxed(r.id))).toBe(true)
-    expect(R.research.all().filter(r => r.disabled || r.branch === 'ink').every(r => !g.hasResearch(r.id))).toBe(true)
+    expect(R.research.all().filter(r => !r.disabled && !r.retired && r.branch !== 'ink').every(r => g.researchMaxed(r.id))).toBe(true)
+    expect(R.research.all().filter(r => r.disabled || r.retired || r.branch === 'ink').every(r => !g.hasResearch(r.id))).toBe(true)
+    expect(g.state.upgrades['a.depth'] ?? 0).toBe(0)
+    expect(g.state.upgrades['rw.depth'] ?? 0).toBe(0)
+    expect(R.research.all().filter(r => r.retired).every(r => !g.state.researchHistory.includes(r.id) && g.state.researchLv[r.id] === undefined)).toBe(true)
     expect(g.state.inkWorld).toBeUndefined()
     expect(R.stars.all().every(s => g.state.stars.includes(s.id))).toBe(true)
     expect(R.primitives.all().every(p => g.isUnlocked('prim', p.id))).toBe(true)
     expect(R.constructs.all().every(c => g.isUnlocked('construct', c.id))).toBe(true)
     expect(R.nodes.all().filter(n => !n.id.startsWith('ink-')).every(n => g.isUnlocked('node', n.id))).toBe(true)
     expect(R.nodes.all().filter(n => n.id.startsWith('ink-')).every(n => !g.isUnlocked('node', n.id))).toBe(true)
-    expect(R.trials.all().every(t => g.trialOpen(t.id))).toBe(true)
+    expect(R.trials.all().filter(t => t.requiresFlag !== 'ink.0').every(t => g.trialOpen(t.id))).toBe(true)
+    expect(R.trials.all().filter(t => t.requiresFlag === 'ink.0').every(t => !g.trialOpen(t.id))).toBe(true)
     for (const [i, entry] of g.state.album.entries()) {
       const a = g.analyzeDoc(entry.doc, entry.did)
       expect(albumSignature(a)).toEqual(entry.sig)
-      expect(designP(a)).toBeCloseTo(entry.P)
+      // Album scores are receipts at collection time. Completing later works
+      // unlocks more capacity, so the same drawing may now score higher.
+      expect(designP(a)).toBeGreaterThanOrEqual(entry.P)
       expect(entry.named).toEqual(a.named.filter(n => !R.named.get(n.id)?.minor).map(n => n.id))
       expect(entry.slot).toBe(i)
       expect(entry.P).toBeGreaterThanOrEqual(albumThreshold(i))
@@ -127,5 +133,24 @@ describe('hidden console test inputs', () => {
     run(g, 'whosyourdaddy')
     expect(g.state.designOrder).toHaveLength(count)
     expect(endings).toBe(1)
+  })
+  it.each(['blacksheepwall', 'whosyourdaddy'])('%s retains historical paid research and depth without granting more legacy levels', code => {
+    const g = new Game()
+    g.state.research.push('r.course.2.1', 'r.album.0.1', 'r.sub.depth6')
+    g.state.researchHistory.push(...g.state.research)
+    g.state.researchLv['r.course.2.1'] = 3
+    g.state.researchLv['r.album.0.1'] = 2
+    g.state.upgrades['a.depth'] = 2
+    g.state.upgrades['rw.depth'] = 1
+    g.invalidate()
+    expect(executeTestCode(g, code)).toBe(true)
+    const restored = new Game(deserialize(serialize(g.state)))
+    for (const state of [g.state, restored.state]) {
+      expect(state.research.filter(id => R.research.get(id)?.retired).sort()).toEqual(['r.album.0.1', 'r.course.2.1', 'r.sub.depth6'])
+      expect(state.researchLv['r.course.2.1']).toBe(3)
+      expect(state.researchLv['r.album.0.1']).toBe(2)
+      expect(state.upgrades['a.depth']).toBe(2)
+      expect(state.upgrades['rw.depth']).toBe(1)
+    }
   })
 })
