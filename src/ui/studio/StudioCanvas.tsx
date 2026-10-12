@@ -743,7 +743,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
           )}
           <InkOverlay doc={preview?.doc ?? doc} shapeOpacity={s => preview?.ids.includes(s.id) ? 1 : workerPaint && !directPaint.has(s.id) ? 0 :
             selectedIds.has(s.id) || highlight.set.has(s.id) ? 1 : !unscored && !fsById.get(s.id)?.active ? A.inactiveOpacity : highlight.set.size ? .28 : 1} />
-          {!st.trial && <ProcessingOverlay />}
+          {!st.trial && <ProcessingOverlay kind={analysis.kind} />}
         </g>
 
         {/* screen-space overlays */}

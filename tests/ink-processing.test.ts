@@ -199,6 +199,21 @@ describe('shared native geometry and pigment for generators and amplifiers',()=>
     expect(inspect(mirrored).relations.find(r => r.kind === 'opposition')?.mapping?.mirror).toBe(true)
   })
 
+  it('matches correspondence across spatial cells while keeping physical center tolerance', () => {
+    for (const center of [{ x: 4.1e-6, y: -4.1e-6 }, { x: -4.1e-6, y: 4.1e-6 }]) {
+      const drawing = (offset: number) => {
+        let d = addShape(emptyDoc(), 'circle', { cx: center.x, cy: center.y, r: .7 }).doc
+        d = addShape(d, 'circle', { cx: center.x - .35, cy: center.y, r: .08 }).doc
+        return addShape(d, 'circle', { cx: center.x + .35 + offset, cy: center.y, r: .08 }).doc
+      }
+      const pairAtCenter = (offset: number) => inspect(drawing(offset)).relations.some(r =>
+        r.kind === 'opposition' && !r.mapping?.mirror &&
+        Math.abs(r.mapping!.center.x - center.x) < 1e-10 && Math.abs(r.mapping!.center.y - center.y) < 1e-10)
+      expect(pairAtCenter(1.5e-6)).toBe(true)
+      expect(pairAtCenter(2.5e-6)).toBe(false)
+    }
+  })
+
   it('preserves colored rotation profiles under drawing order and limits lower-order coloring', () => {
     const doc = processingExamples().parallel
     const stripes = { ...doc, shapes: doc.shapes.map((s, i) => i < 2 ? s : paintInterval({ ...s, ink: undefined }, 0, 1, { [i % 2 ? 'water' : 'fire']: 30 })) }

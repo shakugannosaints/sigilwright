@@ -8,7 +8,9 @@ export interface SimulationRequest {
   raw?: string; offline?: boolean; waiting?:number; dt?: number; onlineSeconds?: number; absent?: number
 }
 type StoredProduction = Omit<ProductionCacheEntry, 'shape'> & { shape: Omit<ProductionCacheEntry['shape'], 'economy'> & {
-  economy?: { output: Record<string, string>; geometricFour: string; total: string }
+  economy?: Omit<NonNullable<ProductionCacheEntry['shape']['economy']>, 'output' | 'geometricFour' | 'total'> & {
+    output: Record<string, string>; geometricFour: string; total: string
+  }
 } }
 export interface SimulationReply {
   id: number; raw: string; at: number; production: StoredProduction[]
@@ -30,7 +32,12 @@ export class SaveSimulationEngine {
   compute(request: SimulationRequest): SimulationReply {
     if (request.kind === 'prepare'||request.kind==='begin'||request.kind==='skip'&&request.raw!==undefined) {
       if (request.raw === undefined) throw new Error('Missing simulation save')
+      const previous = this.game
       this.game = new Game(deserialize(request.raw))
+      if (previous) {
+        this.game.reuseAnalysisCaches(previous)
+        for (const row of previous.productionCacheEntries()) this.game.rememberProductionCache(row)
+      }
       this.cursor=undefined
       for (const type of eventTypes) this.game.bus.on(type, payload => this.events.push({ type,
         payload: ['reforge', 'ascend', 'unity'].includes(type) ? { ...(payload as object), gain: (payload as { gain: Decimal }).gain.toString() } : payload }))
@@ -78,10 +85,15 @@ export class SaveSimulationEngine {
     // Purchases at the end of a tick may invalidate its geometry. Finish that work here as well.
     void g.produce
     const production = g.productionCacheEntries().map(({ shape, ...row }): StoredProduction => ({ ...row, shape: { ...shape,
-      economy: shape.economy ? { output: Object.fromEntries(Object.entries(shape.economy.output).map(([k, n]) => [k, n.toString()])),
+      economy: shape.economy ? { ...shape.economy, output: Object.fromEntries(Object.entries(shape.economy.output).map(([k, n]) => [k, n.toString()])),
         geometricFour: shape.economy.geometricFour.toString(), total: shape.economy.total.toString() } : undefined } }))
     const handingOff=request.kind==='handoff'||!!g.state.speedrun
-    if(handingOff)for(const row of g.geometryCacheEntries())g.analysisFor(row.id)
+    if (handingOff) {
+      for (const row of g.geometryCacheEntries()) g.analysisFor(row.id)
+      // This fixed, read-only benchmark is needed by the first live automation
+      // check too. Deliver its scores instead of recalculating on the UI thread.
+      g.bestCurveP()
+    }
     const geometry = handingOff ? g.geometryCacheEntries().map(({ analysis, ...row }) => ({ ...row, preview: packPreview(0, analysis) })) : undefined
     const p=g.state.offlineProgress
     return { progress:p?{total:p.total,done:p.total-p.remaining}:undefined,id: request.id, raw: serialize(g.state), at: request.now, production, geometry,

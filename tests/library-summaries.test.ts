@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import '../src/content'
 import Decimal from 'break_eternity.js'
-import { Game } from '../src/core/economy/game'
+import { Game, designP } from '../src/core/economy/game'
 import { R } from '../src/core/registry'
 import { computeSummary, LibrarySummaries, summariesFor } from '../src/ui/blueprint/librarySummaries'
 import { libraryAnalysis } from '../src/ui/sigil/presentation'
@@ -77,7 +77,7 @@ describe('independent blueprint library summaries', () => {
     expect(queryLibrary(rows,{kind:'all',elements:['fire'],sort:'desc'})[0]).toBe(rows[1])
   })
 
-  it('clones Decimal nesting previews safely and refreshes economic depth independently of P', () => {
+  it('clones Decimal nesting previews safely and refreshes finite reference geometry and economy at the new depth', () => {
     const g = new Game(), cache = new LibrarySummaries()
     g.state.ward = 4; g.state.research.push('r.sub', 'r.sub.cycle')
     for (const r of R.rules.all()) g.state.rules[r.id] = 'mastered'
@@ -87,7 +87,7 @@ describe('independent blueprint library summaries', () => {
       { id: 's2', seq: 2, prim: 'sub', p: { did: g.state.nextId, cx: 0, cy: 0, r: .9, rot: .2 } },
     ] })
     fill(cache, g)
-    const before = structuredClone(cache.get(id)!), frozenP = before.P
+    const before = structuredClone(cache.get(id)!)
     expect(typeof before.economy?.output.fire).toBe('string')
     const flow = generatorRates({ stats: g.stats, k: g.stats.get('k'), ...g.flowUnit(), analysis: before })
     g.setBlueprint({ nodes: [{ id: 'source', type: 'sigil', design: id, x: 0, y: 0 }], links: [] })
@@ -96,7 +96,8 @@ describe('independent blueprint library summaries', () => {
     g.state.research.push('r.sub.depth5'); g.invalidate()
     expect(cache.accept(g, stale)).toBe(false); expect(cache.current(g, id, g.geometryContextKey())).toBeUndefined()
     fill(cache, g)
-    expect(cache.current(g, id, g.geometryContextKey())?.P).toBe(frozenP)
+    expect(cache.current(g, id, g.geometryContextKey())?.P).toBe(designP(g.analyzeDoc(g.state.designs[id].doc, id)))
+    expect(cache.current(g, id, g.geometryContextKey())!.P).toBeGreaterThan(before.P)
     expect(new Decimal(cache.get(id)!.economy!.total).gt(before.economy!.total)).toBe(true)
     const state = JSON.stringify(g.state)
     const draft = structuredClone(g.state.designs[id].doc); draft.shapes[0].p.R = .7

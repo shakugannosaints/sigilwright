@@ -1,16 +1,16 @@
 import '../../src/content'
 import { Game } from '../../src/core/economy/game'
 import { R } from '../../src/core/registry'
-import { serialize, importDesign, unpack } from '../../src/core/save/save'
-import { SAVE_DATABASE } from '../../src/core/save/indexed'
+import { serialize, importDesign, importSave, unpack } from '../../src/core/save/save'
+import { SAVE_DATABASE, openSaveDatabase, writeSavePatch } from '../../src/core/save/indexed'
 import { SAVE_SLOT_IDS, saveSlotKey } from '../../src/core/save/slots'
-import { journalKey, BACKEND_KEY } from '../../src/core/save/parts'
+import { journalKey, BACKEND_KEY, SavePartsBuilder } from '../../src/core/save/parts'
 import code from './complex-player-code.txt?raw'
 import historicalURL from '../../docs/reviews/2026-10-05/subarray-extreme-v4/data/ordinary-final/ending-before-extra-design-search.txt.gz?url'
 
 // Dedicated local origin only. This fixture deliberately resets its own test saves.
-if (location.hostname !== '127.0.0.1' || location.port !== '3214') throw new Error('Use the dedicated 127.0.0.1:3214 audit origin')
 const scenario = new URLSearchParams(location.search).get('case') ?? 'small'
+if (location.hostname !== '127.0.0.1' || !(location.port === '3214' || location.port === '3216' && scenario === 'player')) throw new Error('Use a dedicated localhost audit origin')
 const resume=new URLSearchParams(location.search).has('resume')
 if(!resume) {
 await new Promise<void>((resolve, reject) => {
@@ -53,12 +53,33 @@ if (scenario === 'historical') {
   state.lastSeen = Date.now() - 8 * 3600_000
   raw = JSON.stringify(state)
 }
-if(!resume)localStorage.setItem(saveSlotKey(1), raw)
+if (scenario === 'player') {
+  // A browser audit intercepts this route with an explicitly supplied file.
+  // Player data stays outside the repository and the normal browser profile.
+  const response = await fetch('/__offline-player-save.txt')
+  if (!response.ok) throw new Error('Missing isolated player-save audit route')
+  const code = (await response.text()).trim()
+  const state = new Game(importSave(code)).state
+  const offlineSeconds = new URLSearchParams(location.search).get('offlineSeconds')
+  if (offlineSeconds !== null) {
+    const seconds = Number(offlineSeconds)
+    if (!Number.isFinite(seconds) || seconds < 0) throw new Error('Invalid player audit interval')
+    state.lastSeen = Date.now() - seconds * 1000
+  }
+  raw = serialize(state)
+  if (!resume) {
+    const db = await openSaveDatabase()
+    await writeSavePatch(db, { ...new SavePartsBuilder().capture(state), slot: 1, seq: 1 })
+    db.close()
+    localStorage.setItem(BACKEND_KEY, 'indexed-v1')
+  }
+}
+if(!resume && scenario !== 'player')localStorage.setItem(saveSlotKey(1), raw)
 
 const started = performance.now()
 const metrics = { scenario, rawBytes: new TextEncoder().encode(raw).length, heartbeats: 0, maxHeartbeatGapMs: 0,
   clicks: [] as number[], longtasks: [] as { start: number; ms: number }[],
-  calls: [] as { method: string; at: number; ms: number; stack?: string }[],
+  calls: [] as { method: string; at: number; ms: number; id?: unknown; stack?: string }[],
   workers: [] as { url: string; sent: number[]; received: number[]; terminated?: number }[], errors: [] as string[] }
 const at = () => +(performance.now() - started).toFixed(2)
 const probe = document.createElement('aside')
@@ -80,7 +101,9 @@ for (const method of ['simulate', 'tick', 'productionShape', 'geometryAnalysis',
     try { return original.apply(this, args) }
     finally {
       const ms = performance.now() - begin
-      if ((ms > 25 || method === 'simulate') && metrics.calls.length < 80) metrics.calls.push({ method, at: start, ms: +ms.toFixed(2), stack })
+      if ((ms > 25 || method === 'simulate') && metrics.calls.length < 160) metrics.calls.push({ method, at: start, ms: +ms.toFixed(2),
+        id: method === 'geometryAnalysis' ? args[1] : method === 'analysisFor' || method === 'productionShape' ? args[0] : undefined,
+        stack: stack ?? (ms > 500 ? new Error().stack : undefined) })
     }
   }
 }

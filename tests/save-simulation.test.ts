@@ -96,6 +96,19 @@ describe('startup settlement keeps game semantics', () => {
     g.invalidate()
     expect(g.productionShape('d2')!.quality).not.toBe(before); expect(geometry).toHaveBeenCalled()
   })
+  it('retains verified geometry and delivery when skipping from the displayed checkpoint', () => {
+    const g = deployed(), engine = new SaveSimulationEngine(), now = 1_000_000 + 3600_000
+    const displayed = engine.compute({ id: 1, kind: 'begin', raw: serialize(g.state), now, offline: true })
+    const expected = new Game(deserialize(displayed.raw))
+    expected.settleAtCurrentRates(3600)
+    const geometry = vi.spyOn(Game.prototype as unknown as { geometryAnalysis: (...args: unknown[]) => unknown }, 'geometryAnalysis')
+    const skipped = engine.compute({ id: 2, kind: 'skip', raw: displayed.raw, now })
+    expect(geometry).not.toHaveBeenCalled()
+    expect(deserialize(skipped.raw).res.mana.toString()).toBe(expected.state.res.mana.toString())
+    const handoff = engine.compute({ id: 3, kind: 'handoff', now })
+    expect(handoff.geometry?.some(row => row.id === 'd2')).toBe(true)
+    expect(geometry).not.toHaveBeenCalled()
+  })
   it('rejects cache entries for different documents or changed geometric contexts', () => {
     const source = deployed(); void source.produce
     const row = source.productionCacheEntries()[0], next = new Game(deserialize(serialize(source.state)))
@@ -105,6 +118,16 @@ describe('startup settlement keeps game semantics', () => {
     next.state.designs.d2.doc.shapes[0].p.R = .6
     next.state.rules['st.echo'] = 'mastered'; next.invalidate()
     expect(next.rememberProductionCache(row)).toBe(false)
+  })
+  it('does not reuse curve scores when another snapshot has the same revision and a different body', () => {
+    const g = deployed(), engine = new SaveSimulationEngine(), now = g.state.lastSeen
+    engine.compute({ id: 1, kind: 'begin', raw: serialize(g.state), now })
+    engine.compute({ id: 2, kind: 'handoff', now })
+    g.state.designs.d2.doc.shapes[0].p.R = .8
+    const quality = vi.spyOn(Game.prototype, 'curveQuality')
+    engine.compute({ id: 3, kind: 'begin', raw: serialize(g.state), now })
+    engine.compute({ id: 4, kind: 'handoff', now })
+    expect(quality).toHaveBeenCalledWith(g.state.designs.d2.doc)
   })
   it('rejects production handoffs created before area-scaled sub-sigil load', () => {
     const g = deployed(); g.productionShape('d2')

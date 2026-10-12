@@ -2,6 +2,10 @@
 
 - 进入游戏时的离线结算可在准备／结算阶段请求跳过；`runtime.skipOfflineSettlement` 固定点击时已展示的持久快照，当前 Worker 批次返回后发送 `skip`，舍弃点击后才完成的未提交批次。`SaveSimulationEngine` 直接按快照净产速乘剩余时间，清除游标并报告 `skippedSeconds`；该路径不能调用 `tick`、使魔、购买、重置或订单完成处理。累计魔力／灵感和经过时间仍更新，自动操作在恢复普通 tick 后继续；旧游标与新增离线区间分别处理，共用本次跳过请求，快照仅用于其所属区间，防止刷新重领。
 
+- 跳过时重新加载展示快照必须复用已验证的几何、生产和曲线缓存；`Game.reuseAnalysisCaches` 核对原稿及全部引用正文，不能仅信任相同 ID／版本号。`handoff` 在 Worker 内完成具名识别和只读曲线品质，并将完整经济元数据（包括 `amplifierInk`）交接。`adoptSimulation` 用有效的几何／生产缓存填充紧凑阵图库摘要；`peekProductionShape` 只能读取，列表渲染不能触发新解算。区域对映用中心位置索引缩小候选，再执行原精确轮廓／局部笔墨判据，保持原数组中第一个匹配者及接触容差。存档复现与完整收益对照见 [玩家离线结算验收](reviews/2026-10-12/player-offline/README.md)。
+
+- `unresolved` 和 `studioDraft.solveEnabled=false` 不会被离线跳过清除。未完成法阵可作为停用卡片放入已满的蓝图，清单放置权限须与核心的无阵位占用逻辑一致；启用仍须真实解算完成。画布 `ProcessingOverlay` 仅在解算开启且用户选择加工预览或完成结果为加工阵时计算，不能因为已解锁加工研究就后台同步解算每一张阵图。
+
 - 所有可缩放画布统一为 Ctrl／⌘ + 滚轮围绕指针缩放，普通滚轮上下平移，Shift + 滚轮左右平移；原生滚动列表保留浏览器滚动。`ui/kit/wheelGesture.ts` 统一像素／行／页增量与 Shift 横向增量，工坊、星图、地脉蓝图和 `PanCanvas` 共用；阵位图由 React Flow 的 `panOnScroll` 与 `zoomActivationKeyCode` 实现，保留触控板捏合和原有拖动方式。`App` 的 `useReadingWheel` 在 document 冒泡阶段以非 passive 监听兜底，跳过已被画布消费的事件，拦截其余 Ctrl 滚轮，避免浏览器整页缩放。`useReadingZoom` 给首页、文章／目录、图录卡片、项目区、侧栏／抽屉、星图重置卡片和弹窗指定独立内容区域；`settings.readingZoom` 持久化 75%～175% 偏好，与 `fontScale`／`uiScale` 和游戏存档独立，在设置中统一重置。文章目录分别缩放，画布外的导航／资源栏／绘图工具栏保持稳定；`studio.left` 工具栏不能叠加阅读倍率，列布局与弹层定位仍按其原来的界面缩放计算。未消费的 Shift 滚轮寻找最近可横向滚动的表格／代码／页签。内容 CSS zoom 的百分比尺寸已经补偿布局，不可再对侧栏或抽屉的百分比宽高除以倍率，否则视口会缩小。回归入口为 `node tools/audits/wheel-navigation.mjs <Vite地址> <输出目录>`。地脉蓝图相机仅属于视图，工具栏复位不会修改地脉布局。
 
 - 悬停说明使用 `TipBody` 的首句摘要，完整定义／公式在知识库中阅读；`facts` 默认保留当前费用、速率或暂停原因，可传 `null` 将推导明细移到正文。名词点击或 Enter／空格通过 `openWiki` 定位 `term-index` 下的稳定 `wiki-term-{id}` 锚点；所有问号使用 `Help`，`article` 可指定已有主题，否则完整说明在临时的 `context` 文章展示。上下文保留源位置的原文及点击时数值快照，按名词关联到机制文章；只存 UI 内存，换存档清理，打开时关闭阻挡弹窗。术语索引从 `GLOSSARY` 读取定义及 `calculationText`，Ctrl+F 还索引每个独立释义。避免重新在悬停加入公式／长韵笔，或用不可点击的裸问号；回归为 `tests/wiki-tooltip.test.tsx` 及扩展的 `wiki-reference.mjs` 浏览器核验，含触屏定位。

@@ -389,6 +389,7 @@ export class Game {
         this.keepAnalysis(id, row.key, a, row.recognized)
       }
     }
+    for (const row of previous.curveScoreSnapshot()) if (unchanged(row.id)) this.rememberCurveScore(row)
     for (const [key, info] of previous.trialSubMemo) if (unchanged(JSON.parse(key)[3])) this.keepSubInfo(this.trialSubMemo, key, info)
     if (previous.economicSigils?.key === this.economicContextKey() && previous.economicSigils.key === previous.economicContextKey()) {
       this.economicSigils = { ...previous.economicSigils, state: this.state, designs: this.state.designs }
@@ -464,6 +465,12 @@ export class Game {
   productionCacheEntries(): ProductionCacheEntry[] {
     return [...this.productionShapes].flatMap(([id, row]) => row.key === this.productionKey(id) && this.state.designs[id]
       ? [{ id, key: row.key, doc: this.state.designs[id].doc, references:this.cacheReferences(this.state.designs[id].doc), shape: row.shape }] : [])
+  }
+  /** Read completed delivery only; presentation must never trigger a new solve. */
+  peekProductionShape(id: string): ProductionShape | undefined {
+    if (!this.designReady(id)) return undefined
+    const cached = this.productionShapes.get(id)
+    return cached?.key === this.productionKey(id) ? cached.shape : undefined
   }
   geometryCacheEntries(): GeometryCacheEntry[] {
     return [...this.cache].flatMap(([id, row]) => row.key === this.savedAnalysisKey(id) && this.state.designs[id]

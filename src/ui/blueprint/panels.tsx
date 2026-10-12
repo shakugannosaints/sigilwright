@@ -124,9 +124,8 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
           const n = game.instancesOf(id)
           // Library rendering reads compact worker summaries. Exact kind and
           // placement checks run on the one drawing the player actually picks.
-          const canPlace = a?.kind==='processing'
-            ?canAddProcessing
-            :a?.kind==='generator'||canAddSigil
+          const canPlace = !game.designReady(id) ? game.isUnlocked('node', 'sigil')
+            : a?.kind==='processing' ? canAddProcessing : a?.kind==='generator'||canAddSigil
           return (
             <div key={id} data-search-title={d.name} data-search-kind={t('bp.library')} data-guide={i === 0 ? 'lib-first' : undefined} className="lib-item" draggable={!mobile} onDragStart={e => { e.dataTransfer.setData(DND_TYPE, id); e.dataTransfer.effectAllowed = 'copy' }}
               onClick={e => {

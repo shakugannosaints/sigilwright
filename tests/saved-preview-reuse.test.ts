@@ -9,7 +9,11 @@ import { settleInscription } from '../src/core/sigil/inscription-settle'
 import { PreviewEngine, packPreview, unpackPreview } from '../src/ui/studio/preview'
 import { PreviewCache, previewsFor, previewKey, rememberSavedPreview, savedPreview } from '../src/ui/studio/previewCache'
 import { analysisSnapshot } from '../src/ui/sigil/analysisSnapshot'
-import { computeSummary, summariesFor } from '../src/ui/blueprint/librarySummaries'
+import { computeSummary, rememberProductionSummary, summariesFor } from '../src/ui/blueprint/librarySummaries'
+import { savedEconomicPreview } from '../src/ui/sigil/economicPreview'
+import { serialize } from '../src/core/save/save'
+import { adoptSimulation, SaveSimulationEngine } from '../src/ui/saveSimulation'
+import { paintInterval } from '../src/core/ink/pigment'
 
 afterEach(() => vi.restoreAllMocks())
 const setup = () => {
@@ -62,6 +66,47 @@ it('finishes named recognition and curve metadata from a production result witho
   const compute = vi.spyOn(Game.prototype, 'analyzeDoc')
   const result = unpackPreview(new PreviewEngine().compute({ id: 1, snapshot: analysisSnapshot(g), doc, selfId: id, namedFound: [], base }))
   expect(compute).not.toHaveBeenCalled(); expect(relevant(result)).toEqual(relevant(expected))
+})
+
+it('hands off nested library rows and previews without repeating startup economic settlement', () => {
+  const g = setup(), leaf = g.createDesign('子阵', body())
+  const doc = addShape(body(), 'sub', { did: +leaf.slice(1), cx: 0, cy: 0, r: .3, rot: 0 }).doc
+  const id = g.createDesign('母阵', doc)
+  g.state.blueprint.nodes.push({ id: 'n2', type: 'sigil', design: id, x: 0, y: 0 })
+  const expected = computeSummary(g, { id, key: summariesFor(g).key(g, id) }).analysis
+  const engine = new SaveSimulationEngine()
+  engine.compute({ id: 1, kind: 'begin', raw: serialize(g.state), now: g.state.lastSeen })
+  const reply = engine.compute({ id: 2, kind: 'handoff', now: g.state.lastSeen })
+  const geometry = vi.spyOn(Game.prototype, 'analyzeDoc'), economic = vi.spyOn(Game.prototype, 'economicForDoc')
+  adoptSimulation(g, reply)
+  expect(summariesFor(g).current(g, id)).toEqual(expected)
+  expect(summariesFor(g).pending(g).some(row => row.id === id)).toBe(false)
+  expect(savedEconomicPreview(g, id)).toEqual(expected.economy)
+  expect(geometry).not.toHaveBeenCalled(); expect(economic).not.toHaveBeenCalled()
+  g.saveDesign(leaf, emptyDoc())
+  expect(g.peekProductionShape(id)).toBeUndefined()
+  expect(rememberProductionSummary(g, id)).toBe(false)
+  expect(summariesFor(g).pending(g).some(row => row.id === id)).toBe(true)
+})
+
+it('keeps a painted amplifier bonus in worker delivery and the completed library row', () => {
+  const g = setup()
+  g.state.inkWorld = { version: 1, enteredAt: 0, sourceId: 'd0', sourceDoc: emptyDoc(),
+    usage: { capacity: 355, precision: .00001, symCap: 20, junctionCap: 20, ward: 6, subDepth: 10 } }
+  g.state.res['ink.fire'] = g.state.res.mana.add(10_000)
+  g.invalidate()
+  let doc = addShape(emptyDoc(), 'circle', { cx: 0, cy: 0, r: .7 }).doc
+  doc = { ...doc, shapes: doc.shapes.map(s => paintInterval(s, 0, 1, { fire: 30 })) }
+  const id = g.createDesign('绘墨环', doc)
+  g.state.blueprint.nodes.push({ id: 'n2', type: 'sigil', design: id, x: 0, y: 0 })
+  const expected = computeSummary(g, { id, key: summariesFor(g).key(g, id) }).analysis
+  expect(expected.economy?.amplifierInk).toBeDefined()
+  const engine = new SaveSimulationEngine()
+  engine.compute({ id: 1, kind: 'begin', raw: serialize(g.state), now: g.state.lastSeen })
+  const reply = engine.compute({ id: 2, kind: 'handoff', now: g.state.lastSeen })
+  adoptSimulation(g, reply)
+  expect(g.peekProductionShape(id)?.economy?.amplifierInk).toEqual(expected.economy!.amplifierInk)
+  expect(summariesFor(g).current(g, id)).toEqual(expected)
 })
 
 it('invalidates a reused parent when its referenced child changes, but not for a sibling edit', () => {

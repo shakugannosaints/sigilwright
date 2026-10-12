@@ -5,6 +5,7 @@ import { validateSynchronousSimulation } from '../core/save/validate'
 import { unpackPreview } from './studio/preview'
 import { SaveSimulationEngine, type SimulationReply, type SimulationRequest } from './saveSimulationEngine'
 import { t } from '../i18n'
+import { rememberProductionSummary } from './blueprint/librarySummaries'
 export { SaveSimulationEngine, type SimulationReply, type SimulationRequest } from './saveSimulationEngine'
 
 export const SAVE_SIMULATION_TIMEOUT_MS = 60_000
@@ -25,7 +26,7 @@ export function adoptSimulation(g: Game, reply: SimulationReply): void {
   g.invalidate('stats')
   for (const row of reply.production) {
     const e = row.shape.economy
-    const shape: ProductionCacheEntry['shape'] = { ...row.shape, economy: e ? {
+    const shape: ProductionCacheEntry['shape'] = { ...row.shape, economy: e ? { ...e,
       output: Object.fromEntries(Object.entries(e.output).map(([k, n]) => [k, new Decimal(n)])) as NonNullable<ProductionCacheEntry['shape']['economy']>['output'],
       geometricFour: new Decimal(e.geometricFour), total: new Decimal(e.total),
     } : undefined }
@@ -33,6 +34,7 @@ export function adoptSimulation(g: Game, reply: SimulationReply): void {
   }
   for (const row of reply.geometry ?? []) g.rememberGeometryCache({ ...row, analysis: unpackPreview(row.preview) })
   for(const row of reply.curves??[])g.rememberCurveScore(row)
+  for (const row of reply.geometry ?? []) rememberProductionSummary(g, row.id)
   // Speedruns never tick in this session. Normal-mode core event observers only record speedruns.
   emitSimulationEvents(g, reply)
   g.bus.emit('tick', 0)

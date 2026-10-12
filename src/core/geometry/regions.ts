@@ -417,11 +417,39 @@ function buildRelations(g: RegionGeometry, f: Features): void {
       return a.length === b.length && a.every((r, i) => Math.abs(r[0] - b[i][0]) <= tol && Math.abs(r[1] - b[i][1]) <= tol)
     })
   }
+  // A correspondence must first land on the other outline's center. Index this
+  // necessary condition; exact contours and local ink still decide the match.
+  const cellSize = INK_EPS * 4, centerIndex = new Map<number, Map<number, number[]>>()
+  outlines.forEach((outline, i) => {
+    const p = outline.geom.center
+    if (!p) return
+    const x = Math.floor(p.x / cellSize), y = Math.floor(p.y / cellSize)
+    let column = centerIndex.get(x)
+    if (!column) { column = new Map(); centerIndex.set(x, column) }
+    const bucket = column.get(y)
+    if (bucket) bucket.push(i)
+    else column.set(y, [i])
+  })
+  const findCorresponding = (a: BoundaryEntity, center: V2, angle: number, mirror = false) => {
+    const target = transformPoint(a.geom.center!, center, angle, mirror)
+    const x = Math.floor(target.x / cellSize), y = Math.floor(target.y / cellSize)
+    // Preserve the original first-match policy, including tolerant ties.
+    let first = outlines.length, match: BoundaryEntity | undefined
+    for (let dx = -1; dx <= 1; dx++) {
+      const column = centerIndex.get(x + dx)
+      if (!column) continue
+      for (let dy = -1; dy <= 1; dy++) for (const i of column.get(y + dy) ?? []) {
+        if (i >= first) break
+        const b = outlines[i]
+        if (b !== a && corresponding(a, b, center, angle, mirror)) { first = i; match = b; break }
+      }
+    }
+    return match
+  }
   const used = new Set<string>()
   for (const center of centers) for (const a of outlines) {
     if (!a.geom.center || dist(a.geom.center, center) <= INK_EPS) continue
-    const matches = (b: BoundaryEntity, angle: number) => corresponding(a, b, center, angle)
-    const opposite = outlines.find(b => b !== a && matches(b, Math.PI))
+    const opposite = findCorresponding(a, center, Math.PI)
     if (opposite) {
       const ids = [a.id, opposite.id].sort(), k = `o:${ids.join(':')}`
       if (!used.has(k)) { used.add(k); const ea = outlineEdges.get(a.id) ?? [], eb = outlineEdges.get(opposite.id) ?? []
@@ -430,7 +458,7 @@ function buildRelations(g: RegionGeometry, f: Features): void {
     }
     for (let n = Math.min(12, outlines.length); n >= 3; n--) {
       const orbit = [a]
-      for (let i = 1; i < n; i++) { const b = outlines.find(b => b !== a && matches(b, TAU * i / n)); if (!b) break; orbit.push(b) }
+      for (let i = 1; i < n; i++) { const b = findCorresponding(a, center, TAU * i / n); if (!b) break; orbit.push(b) }
       if (orbit.length !== n) continue
       const ids = orbit.map(o => o.id).sort(), k = `r:${ids.join(':')}`
       if (!used.has(k)) { used.add(k); const es = unique(ids.flatMap(id => outlineEdges.get(id) ?? []))
@@ -444,7 +472,7 @@ function buildRelations(g: RegionGeometry, f: Features): void {
   // arbitrary reflection chosen to make any pair match. Prefer a half-turn
   // when the same pair admits both, so the physical relation is counted once.
   for (const axis of axes) for (const a of outlines) {
-    const center = { x: 0, y: 0 }, b = outlines.find(b => b !== a && corresponding(a, b, center, axis, true))
+    const center = { x: 0, y: 0 }, b = findCorresponding(a, center, axis, true)
     if (!b) continue
     const ids = [a.id, b.id].sort(), id = `o:${ids.join(':')}`
     if (used.has(id)) continue

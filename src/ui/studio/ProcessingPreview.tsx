@@ -11,6 +11,7 @@ import { Help } from '../kit/Tip'
 import { MobileSheet } from '../kit/MobileSheet'
 import { explanationSummary, openWiki } from '../codex/wikiReference'
 import { useStudio } from './studioStore'
+import type { SigilAnalysis } from '../../core/sigil/types'
 import './ink.css'
 
 export function ProcessingControls() {
@@ -107,10 +108,12 @@ export function ProcessingPanel() {
   </MobileSheet>
 }
 /** A quiet area overlay preserves the drawing's own lines and colors. */
-export function ProcessingOverlay() {
+export function ProcessingOverlay({ kind }: { kind: SigilAnalysis['kind'] }) {
   useLocale(); useGameChange()
-  const doc = useStudio(s => s.doc), recipe = useStudio(s => s.processingRecipe)??'fire', ctx = game.ctx(), unlocked=game.hasResearch('r.ink.processing')
-  const a = useMemo(() => unlocked ? analyzeProcessing(doc, recipe, ctx) : undefined, [doc, recipe, ctx,unlocked])
+  const doc = useStudio(s => s.doc), selectedRecipe = useStudio(s => s.processingRecipe), solveEnabled = useStudio(s => s.solveEnabled)
+  const recipe = selectedRecipe ?? 'fire', ctx = game.ctx()
+  const active = solveEnabled && game.hasResearch('r.ink.processing') && (!!selectedRecipe || kind === 'processing')
+  const a = useMemo(() => active ? analyzeProcessing(doc, recipe, ctx) : undefined, [doc, recipe, ctx, active])
   if (!a || a.kind!=='processing') return null
   const path = (ps: { x: number; y: number }[]) => `M ${ps.map(p => `${p.x} ${p.y}`).join(' L ')} Z`
   return <g className="processing-overlay" pointerEvents="none" data-processing-overlay>

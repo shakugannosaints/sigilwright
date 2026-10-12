@@ -63,3 +63,13 @@ export function summariesFor(g: Game): LibrarySummaries {
   if (!cache) { cache = new LibrarySummaries(); caches.set(g, cache) }
   return cache
 }
+
+/** Startup already solved deployed designs. Populate their compact rows before
+ * the library queues work, without filling either full-analysis cache. */
+export function rememberProductionSummary(g: Game, id: string): boolean {
+  const full = g.peekAnalysis(id), production = g.peekProductionShape(id)
+  if (!full || !production) return false
+  const cache = summariesFor(g), analysis = libraryAnalysis(full), economy = savedEconomicPreview(g, id)
+  if (economy) { analysis.economy = economy; if (economy.total !== '0') analysis.kind = 'generator' }
+  return cache.accept(g, { id, key: cache.key(g, id), analysis })
+}

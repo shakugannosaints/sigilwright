@@ -26,6 +26,8 @@ export function economicVersion(g: Game, doc?: SigilDoc, baselineId?: string) {
 export function savedEconomicPreview(g: Game, id: string): EconomicPreview | undefined {
   const doc = g.state.designs[id]?.doc
   if (!doc) return
+  const cached = g.peekProductionShape(id)
+  if (cached) return packEconomy(cached.economy)
   return packEconomy(g.economicForDoc(doc, id))
 }
 
