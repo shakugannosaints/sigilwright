@@ -1,0 +1,200 @@
+{
+  "origin": "http://127.0.0.1:5200",
+  "browser": "installed Edge",
+  "sourceHashes": {
+    "src/core/economy/game.ts": "db9adf61158ea25120d690c3f52bf62bdc37dfebd6fa847e8cd88b3d06e521c4",
+    "src/ui/compute.worker.ts": "fc3526f3020c9a9630f4fd483c4a97024e58ee04f0c2ce5f5f496503cf329fb5",
+    "src/ui/blueprint/blueprintPreview.ts": "238b105facbcef3d67308dee60f86f2b9f82f85c71f8fcb27641ab07617bc1ca",
+    "src/ui/blueprint/blueprintPreviewClient.ts": "7ff6803d104a61ca4d870b154826f37b2be7e2cb15517501417d0e4abfdbe9ec",
+    "src/ui/blueprint/blueprintPreviewEngine.ts": "7e3cd0ae032b911545caf60d98a3fcef101e958f3a829a4e1c0ede0f14aa5892",
+    "src/ui/blueprint/BlueprintDisplay.tsx": "1fa36a88db6005c42c83e1bbad8ec8fde7b3d7470c4003cb2ff362901d7290b6",
+    "src/ui/shell/shellPreview.ts": "cdca9719412a3825a2283924b7f581ddcc1fc0b4738d1005b182767a85d5958e",
+    "src/ui/shell/shell.worker.ts": "829b42b666ea54ed4cbc34d0f1c8c7e1a87e121bb9faa6310e4dbcd34b14ee32",
+    "src/ui/shell/shellPreviewClient.ts": "0a490062a8bb0528e503acdd2b20b5f08b0a342c70851540e6e75d27fc8e52c9",
+    "src/ui/snapshotPreviewClient.ts": "389591cca62294196180b34f3774c02c69857036bf08d53bf153bc558cd0f74c",
+    "src/ui/blueprint/librarySummaryClient.ts": "3a54c0cd5b11e460cd7f25d3415c87f6fe62ce10d9c42f2d3818730b192ef96e",
+    "src/ui/blueprint/useLibrarySummaries.ts": "66ec3dc1e7d34823cd961967c3f7b031a3dd3d86a8bd0ab51b2009e76f149ee8",
+    "src/ui/blueprint/library.worker.ts": "5f7cae04e44286b000812edf6e57a56a50e099178e232ae86431f04c65ebf4cb"
+  },
+  "errors": [],
+  "warnings": [],
+  "windowErrors": [],
+  "checks": [
+    {
+      "scenario": "cold",
+      "graphReads": 0,
+      "analysisReads": 0,
+      "productionReads": 0,
+      "cachedGraph": false,
+      "ready": true,
+      "error": false,
+      "output": "0.168",
+      "shapes": 1,
+      "previewShapes": 1,
+      "nodeCount": 2
+    },
+    {
+      "scenario": "latest-edit",
+      "graphReads": 0,
+      "analysisReads": 0,
+      "productionReads": 0,
+      "cachedGraph": false,
+      "ready": true,
+      "error": false,
+      "output": "0.2",
+      "shapes": 2,
+      "previewShapes": 2,
+      "nodeCount": 2
+    },
+    {
+      "scenario": "same-key-owner",
+      "graphReads": 0,
+      "analysisReads": 0,
+      "productionReads": 0,
+      "cachedGraph": false,
+      "ready": true,
+      "error": false,
+      "output": "0.2",
+      "shapes": 2,
+      "previewShapes": 2,
+      "nodeCount": 2
+    },
+    {
+      "scenario": "supplied-save-owner",
+      "graphReads": 0,
+      "analysisReads": 0,
+      "productionReads": 0,
+      "cachedGraph": false,
+      "ready": true,
+      "error": false,
+      "shapes": 15,
+      "nodeCount": 36
+    },
+    {
+      "scenario": "worker-unavailable",
+      "graphReads": 0,
+      "analysisReads": 0,
+      "productionReads": 0,
+      "cachedGraph": false,
+      "ready": false,
+      "error": true,
+      "shapes": 1
+    },
+    {
+      "scenario": "retry",
+      "graphReads": 0,
+      "analysisReads": 0,
+      "productionReads": 0,
+      "cachedGraph": false,
+      "ready": true,
+      "error": false,
+      "output": "0.168",
+      "shapes": 1,
+      "previewShapes": 1,
+      "nodeCount": 2
+    }
+  ],
+  "inputSha256": "61295877c08635f9489f64fbb51374e8c8fc93c2e008239425edb2e9ce23f52a",
+  "workers": [
+    {
+      "role": "analysis",
+      "replies": 4
+    },
+    {
+      "role": "economy",
+      "replies": 2
+    },
+    {
+      "role": "hints",
+      "replies": 3
+    },
+    {
+      "role": "import",
+      "replies": 7
+    },
+    {
+      "role": "curve",
+      "replies": 4
+    },
+    {
+      "role": "recovery",
+      "replies": 1
+    },
+    {
+      "role": "saveLoad",
+      "replies": 4
+    },
+    {
+      "role": "library",
+      "replies": 5
+    },
+    {
+      "role": "blueprint",
+      "replies": 1
+    },
+    {
+      "role": "shell",
+      "replies": 4,
+      "geometryRows": 1
+    }
+  ],
+  "sharedStartup": {
+    "roles": [
+      "unnamed",
+      "shell",
+      "library",
+      "curve"
+    ],
+    "matchedRows": 12,
+    "requestedRows": 12,
+    "missingRows": [
+      "d44",
+      "d51",
+      "d54",
+      "d56",
+      "d74",
+      "d118",
+      "d198",
+      "d308",
+      "d338",
+      "d355",
+      "d356",
+      "d358",
+      "d364",
+      "d365",
+      "d366",
+      "d367",
+      "d387",
+      "d391",
+      "d526",
+      "d538",
+      "d539",
+      "d540",
+      "d549",
+      "d676",
+      "d684",
+      "d747",
+      "d748",
+      "d749",
+      "d753",
+      "d757",
+      "d758",
+      "d760",
+      "d762",
+      "d781",
+      "d884",
+      "d895",
+      "d896",
+      "d897",
+      "d898",
+      "d899",
+      "d900",
+      "d901",
+      "d902",
+      "d903",
+      "d904"
+    ],
+    "scope": "Completed startup rows only; incomplete dense historical drawings are reported separately"
+  },
+  "limits": "Isolated rendering fixture; confirms no live solve reads, native Worker contracts and recovery. No claim of whole-App FPS, Firefox validation, or off-main-thread authoritative ticks/purchases/resets."
+}

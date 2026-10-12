@@ -39,7 +39,7 @@ export function computeWorkerCases() {
     { role: 'recovery', requests: [{ id: 1, snapshot, layer: 'reforge', scores: [] }], terminal: { id: true } },
     { role: 'saveLoad', requests: [{ id: 1, raw: snapshot }, { id: 2, kind: 'prepare', raw: snapshot, now },
       { id: 3, kind: 'tick', dt: .1, now: now + 100 }, { id: 4, kind: 'handoff', now: now + 100 }], terminal: { id: true } },
-    { role: 'library', requests: [{ seq: 1, snapshot, requests }, { seq: 2, snapshot, requests: [] }], terminal: { done: true } },
+    { role: 'library', requests: [{ seq: 1, snapshot, requests }, { seq: 2, requests:requests.slice(0,1) }, { seq: 3, snapshot, requests: [] }], terminal: { done: true } },
     { role: 'blueprint', requests: [{ seq: 1, key: blueprintPreviewKey(g), snapshot }], terminal: { seq: true } },
     { role: 'shell', requests: [{ seq: 1, key: shellPreviewKey(shellGame), snapshot:serialize(shellGame.state) }], terminal: { seq: true, partial: false } },
   ]

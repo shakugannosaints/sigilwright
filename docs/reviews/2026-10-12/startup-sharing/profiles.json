@@ -1,0 +1,31 @@
+{
+  "scope": "First repetition, saved-state replacement through blueprint-idle completion; inclusive categories overlap, browser program samples are not attributed to an individual renderer operation.",
+  "profiles": {
+    "before": {
+      "rawSha256": "b65f8507bdf86a8d2845d873dd7bdcc3a14b26691d5cbdf02d0667d7d239c0b3",
+      "durationMs": 25739.595,
+      "inclusiveMs": {
+        "referencedDesignKey": 831.944,
+        "toBlob": 561.115,
+        "getBoundingClientRect": 123.379,
+        "postMessage": 98.238,
+        "(program)": 2872.01,
+        "(garbage collector)": 156.761,
+        "(idle)": 16710.076
+      }
+    },
+    "after": {
+      "rawSha256": "b8fdb85255a2b2d25696441ca2701b34553622317256deb42f508cc04fc92d77",
+      "durationMs": 21342.648,
+      "inclusiveMs": {
+        "referencedDesignKey": 47.301,
+        "toBlob": 496.674,
+        "getBoundingClientRect": 101.801,
+        "postMessage": 58.569,
+        "(program)": 1783.552,
+        "(garbage collector)": 74.393,
+        "(idle)": 15358.593
+      }
+    }
+  }
+}

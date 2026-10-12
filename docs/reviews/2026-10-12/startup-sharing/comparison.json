@@ -1,0 +1,194 @@
+{
+  "baselineCommit": "07a2d76",
+  "inputSha256": "61295877c08635f9489f64fbb51374e8c8fc93c2e008239425edb2e9ce23f52a",
+  "allSixRunsRatesIdentical": true,
+  "firstRateMedianMs": {
+    "before": 18042.0032,
+    "after": 13455.8613
+  },
+  "summary": {
+    "before": [
+      {
+        "scenario": "startup",
+        "frameP95Ms": 16.80000000000109,
+        "frameMaxMs": 1366.6999999999998,
+        "longTasks": 14,
+        "longTaskTotalMs": 6811,
+        "longTaskMaxMs": 860,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "blueprint-idle",
+        "frameP95Ms": 16.799999999999272,
+        "frameMaxMs": 17,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-edit",
+        "frameP95Ms": 16.900000000001455,
+        "frameMaxMs": 66.40000000000146,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-online",
+        "frameP95Ms": 16.80000000000291,
+        "frameMaxMs": 17.19999999999709,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 4.799999997019768,
+        "tickMaxMs": 22.5,
+        "calls": {
+          "applyCurioFloors": 90,
+          "runWeightedSupply": 90,
+          "automationWake": 114,
+          "productionShape": 114,
+          "flow": 1476,
+          "productionFor": 246,
+          "observeReforgePeak": 114,
+          "checkUnlocks": 114,
+          "rate": 18,
+          "bestCurveP": 72,
+          "reforgeGain": 72
+        }
+      }
+    ],
+    "after": [
+      {
+        "scenario": "startup",
+        "frameP95Ms": 16.800000000000182,
+        "frameMaxMs": 1083.4,
+        "longTasks": 15,
+        "longTaskTotalMs": 5356,
+        "longTaskMaxMs": 673,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "blueprint-idle",
+        "frameP95Ms": 16.799999999999272,
+        "frameMaxMs": 16.900000000001455,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-edit",
+        "frameP95Ms": 16.899999999997817,
+        "frameMaxMs": 83.29999999999927,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-online",
+        "frameP95Ms": 16.80000000000291,
+        "frameMaxMs": 17.100000000002183,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 3.7999999970197678,
+        "tickMaxMs": 15.700000002980232,
+        "calls": {
+          "applyCurioFloors": 90,
+          "runWeightedSupply": 90,
+          "automationWake": 114,
+          "productionShape": 114,
+          "flow": 1476,
+          "productionFor": 246,
+          "observeReforgePeak": 114,
+          "checkUnlocks": 114,
+          "rate": 18,
+          "bestCurveP": 72,
+          "reforgeGain": 72
+        }
+      }
+    ]
+  },
+  "sourceHashes": {
+    "src/core/economy/game.ts": {
+      "baselineGitBlob": "20fe3e72139dfaefb0f71e7a35ebd62db5276208b46381a6aa65ecc17a982421",
+      "finalDisk": "5e770eb5e657a90b37137743e89cc0b0125acf0601707dba43a2e8525077ec56"
+    },
+    "src/ui/shell/shellPreview.ts": {
+      "baselineGitBlob": "217f3fb79417a5b6c1db7c4eba84b6271996fc35be07ac59e47a7dedf662a977",
+      "finalDisk": "cdca9719412a3825a2283924b7f581ddcc1fc0b4738d1005b182767a85d5958e"
+    },
+    "src/ui/shell/shellPreviewClient.ts": {
+      "baselineGitBlob": "ec4a273801b83f52dabd311b0437888dc543dd470d912d191533b1acf0cbcc36",
+      "finalDisk": "0a490062a8bb0528e503acdd2b20b5f08b0a342c70851540e6e75d27fc8e52c9"
+    },
+    "src/ui/shell/ShellDisplay.tsx": {
+      "baselineGitBlob": "b15ac3ec610881ca1ef8ede2215055752463988a89c3ca241733e479a808c36b",
+      "finalDisk": "b2708183b394a8a5425290216033521fb0123a8f75b7b21882f27318b773db51"
+    },
+    "src/ui/blueprint/BlueprintDisplay.tsx": {
+      "baselineGitBlob": "34b41f31233e7e8e8dd6fad17da8c62d0db37576a718e5e7be55ddfd5dada1be",
+      "finalDisk": "1fa36a88db6005c42c83e1bbad8ec8fde7b3d7470c4003cb2ff362901d7290b6"
+    },
+    "src/ui/blueprint/librarySummaries.ts": {
+      "baselineGitBlob": "a0c9efa48277b260dcc7db89d8330e133594c426f94c9911deda3aa33d260817",
+      "finalDisk": "1f1c0216cdeb33c31b31a2aba8762b25d74a1155b145b1ec910ae9e33e162a7c"
+    },
+    "src/ui/blueprint/library.worker.ts": {
+      "baselineGitBlob": "589c87100b7e888925275d7aac6c45056ee5a5a52608722d371159a77e5f7acf",
+      "finalDisk": "5f7cae04e44286b000812edf6e57a56a50e099178e232ae86431f04c65ebf4cb"
+    },
+    "src/ui/blueprint/librarySummaryClient.ts": {
+      "baselineGitBlob": null,
+      "finalDisk": "3a54c0cd5b11e460cd7f25d3415c87f6fe62ce10d9c42f2d3818730b192ef96e"
+    },
+    "src/ui/blueprint/useLibrarySummaries.ts": {
+      "baselineGitBlob": "cbe00e1c7dc476cd9ac5a338f6bd548e796c036ec8c89e3fbd92fbe48a618903",
+      "finalDisk": "66ec3dc1e7d34823cd961967c3f7b031a3dd3d86a8bd0ab51b2009e76f149ee8"
+    }
+  },
+  "measuredBuildHashes": {
+    "before": {
+      "assets/code.worker-DqVO1Lvf.js": "cbf75e4ee12825eea1883b610bed0e5b5bab63f06df02a848f161956e15285d9",
+      "assets/compute.worker-B07ndHl9.js": "66b20a8bc7ac4db0b0d0813e859f2569e5ed7cfec83a7caf25396a21f119e907",
+      "assets/nested.worker-DwRw2-0X.js": "7ef0145eaca6ba7e2f36d36285d544d908c862f695b6566278372b537b6ab1a0",
+      "assets/releases-B-KfJzP1.js": "1ddf4cf383e9e91edb013105f21f4483bfd7668011e0eb8b038c9ae9186045c9",
+      "assets/rolldown-runtime-hePW80VL.js": "580ad8c58061a4dde99bde0a56905e382f0568516ee2f5b84dbfb52085709021",
+      "assets/save.worker-D3NOmua8.js": "64a269318e5508110ae08a5ab7e6aca72bc72d7602e879b7dfe6298321f0b4fd",
+      "assets/shell-startup-CtzygTXm.css": "e387312f89a76fbe725ebc71f8cb261d98c0b1285198fd29e1d45b9a1c7c7d92",
+      "assets/shell-startup-Dt1ezGQE.js": "dcd4f64ecfe307e039ea8e0711f84ae1e3c4477e91746e878d37e84f700d8a04",
+      "assets/vendor-BYFogzPE.css": "f61bb4e6e60a14bf53ed0e0d7842d211cc79e0282624783b0ce20aee96c51f7d",
+      "assets/vendor-DIj6wGxG.js": "e60cf2c231cdefd9e7892defbbd34c2e007226a4bd3bcea28240b880a0e2904b",
+      "tests/fixtures/shell-startup.html": "4998b65ceace908b255f889ea9d1d276db1504f3c668857eab54136d2857fe5a"
+    },
+    "after": {
+      "assets/code.worker-DqVO1Lvf.js": "cbf75e4ee12825eea1883b610bed0e5b5bab63f06df02a848f161956e15285d9",
+      "assets/compute.worker-BfxX4Pae.js": "516752fed277147b055ad37e6249aa9667727ed88ddfb5457661701350ad705f",
+      "assets/nested.worker-DwRw2-0X.js": "7ef0145eaca6ba7e2f36d36285d544d908c862f695b6566278372b537b6ab1a0",
+      "assets/releases-B-KfJzP1.js": "1ddf4cf383e9e91edb013105f21f4483bfd7668011e0eb8b038c9ae9186045c9",
+      "assets/rolldown-runtime-hePW80VL.js": "580ad8c58061a4dde99bde0a56905e382f0568516ee2f5b84dbfb52085709021",
+      "assets/save.worker-D3NOmua8.js": "64a269318e5508110ae08a5ab7e6aca72bc72d7602e879b7dfe6298321f0b4fd",
+      "assets/shell-startup-BJ4ul-uC.js": "fe14a4505388250c9f557d559c02ec370d609b6ef45a6eaeb650d456b61af7cd",
+      "assets/shell-startup-CtzygTXm.css": "e387312f89a76fbe725ebc71f8cb261d98c0b1285198fd29e1d45b9a1c7c7d92",
+      "assets/vendor-BYFogzPE.css": "f61bb4e6e60a14bf53ed0e0d7842d211cc79e0282624783b0ce20aee96c51f7d",
+      "assets/vendor-DIj6wGxG.js": "e60cf2c231cdefd9e7892defbbd34c2e007226a4bd3bcea28240b880a0e2904b",
+      "tests/fixtures/shell-startup.html": "3cd78a02a1ec98567ab8e9c41c9107ec97ad6c3bd8d33037124dc9e3200ff232"
+    }
+  },
+  "validationNote": "The final saved-reference cache lifecycle cleanup resets the WeakMap at version/owner/library changes instead of keeping owner/library in each value; guards and resulting keys remain equivalent. Bench and native browser artifacts precede that memory-only cleanup, which has separate regression/type/build validation. No heap measurement or performance delta is claimed for the cleanup."
+}

@@ -12,7 +12,12 @@ const clients = new WeakMap<Game, SnapshotPreviewClient<ShellPayload, ShellDispl
 export function shellPreviewsFor(g: Game) {
   let client = clients.get(g)
   if (!client) { client = new SnapshotPreviewClient(g, { role: 'shell', key: activeShellKey, options: () => ({ demand: activeShellDemand(g) }),
-    unpack: unpackShell<ShellDisplay>, inventory: shellFrame, knownCaches: knownShellCaches, adopt: adoptShellCaches }); clients.set(g, client) }
+    unpack: unpackShell<ShellDisplay>, inventory: shellFrame, knownCaches: knownShellCaches, adopt: adoptShellCaches,
+    settle: (display, previous) => {
+      if (display.blueprint && previous.blueprint?.key === display.blueprint.key)
+        display.blueprint.display.designs = previous.blueprint.display.designs
+      return display
+    } }); clients.set(g, client) }
   return client
 }
 const leases = new WeakMap<Game, () => void>()

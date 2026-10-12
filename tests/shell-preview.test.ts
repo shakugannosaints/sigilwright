@@ -8,6 +8,7 @@ import { addShape } from '../src/core/sigil/ops'
 import { ShellPreviewEngine, packShell, unpackShell, shellFrame, shellPreviewKey, adoptShellCaches, knownShellCaches, shellTransfers, type ShellDisplay } from '../src/ui/shell/shellPreview'
 import { SnapshotPreviewClient } from '../src/ui/snapshotPreviewClient'
 import { prepareOnlineCaches, releaseOnlineCaches } from '../src/ui/shell/shellPreviewClient'
+import { computeBlueprintPreview, unpackBlueprintPreview, blueprintPreviewKey } from '../src/ui/blueprint/blueprintPreview'
 import { curveScoresFor } from '../src/ui/stars/curveScores'
 
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks() })
@@ -309,4 +310,17 @@ it('adopts cache-only packets without notifying subscribers or replacing the vis
   }
   expect(adopt.mock.calls.length).toBeGreaterThan(1);expect(changed).toHaveBeenCalledOnce()
   expect(client.current(key)!.complete).toBe(true);off()
+})
+
+it('shares the native blueprint flow with the early rates and refreshes exact inventory displays', () => {
+  const g=setup(),engine=new ShellPreviewEngine(Game),key=shellPreviewKey(g,'base')
+  const first=engine.evaluateSteps({seq:1,key,snapshot:serialize(g.state),demand:'base'}).next().value!
+  const display=unpackShell<ShellDisplay>(first.preview)
+  expect(display.blueprint!.key).toBe(blueprintPreviewKey(g))
+  expect(display.blueprint!.display).toEqual(unpackBlueprintPreview(computeBlueprintPreview(new Game(deserialize(serialize(g.state))))))
+  expect(display.blueprint!.display.nodes).toBeInstanceOf(Map)
+  expect(g.peekFlow()).toBeUndefined()
+  g.state.res.mana=new Decimal('1e30')
+  const warm=unpackShell<ShellDisplay>(engine.evaluate({seq:2,key,inventory:shellFrame(g),demand:'base'}).preview)
+  expect(warm.blueprint!.display).toEqual(unpackBlueprintPreview(computeBlueprintPreview(new Game(deserialize(serialize(g.state))))))
 })

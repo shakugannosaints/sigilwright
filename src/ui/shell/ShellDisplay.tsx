@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react'
 import { t } from '../../i18n'
 import { game } from '../runtime'
+import type { Game } from '../../core/economy/game'
 import { useGameChange, useTicker, useUI } from '../store'
 import { useDisplayActive } from '../kit/DisplayActivity'
 import { shellFrame, shellPreviewKey, type ShellDisplay, type ShellDemand } from './shellPreview'
@@ -8,7 +9,7 @@ import { shellPreviewsFor, setShellDemand } from './shellPreviewClient'
 import { curveScoresFor } from '../stars/curveScores'
 export { shellPreviewsFor } from './shellPreviewClient'
 
-interface Value { display?: ShellDisplay; pending: boolean; error: boolean; key: string; retry(): void }
+interface Value { owner?: Game['state']; display?: ShellDisplay; pending: boolean; error: boolean; key: string; retry(): void }
 const Context = createContext<Value | undefined>(undefined)
 export function useShellDisplay(): Value {
   return useContext(Context) ?? { pending: true, error: false, key: '', retry() {} }
@@ -29,7 +30,7 @@ export function ShellDisplayProvider({ children, enabled = true }: { children: R
   const previous = useRef<{owner:typeof owner;economy:string;rates:ShellDisplay['rates']}|undefined>(undefined)
   if(current?.display)previous.current={owner,economy,rates:current.display.rates}
   const display=current?.display ?? (previous.current?.owner===owner && previous.current.economy===economy ? {rates:previous.current.rates,forecasts:{}}:undefined)
-  const value = { display, pending: !display, error: !!current?.error || curveError, key, retry: () => { client.retry(); curves.retry() } }
+  const value = { owner, display, pending: !display, error: !!current?.error || curveError, key, retry: () => { client.retry(); curves.retry() } }
   return <Context.Provider value={value}>{children}
     {active && value.error && <div className="bp-preview-status" role="status">{t('analysis.failed')} <button className="btn sm ghost" onClick={value.retry}>{t('analysis.retry')}</button></div>}
   </Context.Provider>

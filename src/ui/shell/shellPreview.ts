@@ -4,12 +4,13 @@ import type { GameState } from '../../core/economy/types'
 import type { ResetLayer } from '../../core/economy/reset'
 import { deserialize } from '../../core/save/save'
 import { pinInfo, type PinInfo } from '../../core/economy/pin'
-import { blueprintPreviewKey } from '../blueprint/blueprintPreview'
+import { blueprintPreviewKey, computeBlueprintPreview, unpackBlueprintPreview, type BlueprintDisplay } from '../blueprint/blueprintPreview'
 import { packPreview, unpackPreview, pointTransfers, type PreviewResult } from '../studio/preview'
 import { processingPreparations } from '../../core/ink/production'
 
 export interface ShellDisplay {
   rates: Record<string, Decimal>
+  blueprint?: { key: string; display: BlueprintDisplay }
   reforge?: { gain: Decimal; can: boolean; pastPeak: boolean; peak: Decimal }
   ascend?: { gain: Decimal; can: boolean; total: Decimal }
   unity?: { gain: Decimal; can: boolean; crowns: Decimal; p: number }
@@ -119,6 +120,9 @@ export class ShellPreviewEngine {
     this.game = g
     const preview: ShellDisplay = {
       rates: timed('rates', () => g.produce), forecasts: {},
+      // Rates already solved this exact flow. Share its compact display instead
+      // of starting another cold deployment solve in the blueprint Worker.
+      blueprint: timed('blueprint', () => ({ key: blueprintPreviewKey(g), display: unpackBlueprintPreview(computeBlueprintPreview(g)) })),
     }
     // Production still needs cold drawing geometry. Once it is ready, publish
     // it before scanning additional library drawings for crystallization.

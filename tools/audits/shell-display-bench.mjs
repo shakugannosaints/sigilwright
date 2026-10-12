@@ -9,7 +9,7 @@ const repetitions = Number(process.argv[6] ?? 3), profile = process.argv[7]
 assert.ok(origin && input && output, 'Usage: <origin> <save> <output>')
 const code = readFileSync(input, 'utf8'), sha = data => createHash('sha256').update(data).digest('hex')
 const browser = await chromium.launch({ channel: 'msedge', headless: true })
-const result = { browser: 'Edge', inputSha256: sha(code), viewport: [1280, 800], runs: [], errors: [] }
+const result = { browser: 'Edge', build: process.argv[8] ? 'bundled production fixture' : 'Vite development', inputSha256: sha(code), viewport: [1280, 800], runs: [], errors: [] }
 try {
   for (let run = 0; run < repetitions; run++) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 } })
@@ -30,23 +30,24 @@ try {
       }
     })
     page.on('pageerror', e => result.errors.push(e.message))
-    await page.goto(origin)
+    await page.goto(process.argv[8] ? origin + process.argv[8] : origin)
     await page.waitForTimeout(1500)
     let coldCdp
     if(profile==='profile-cold'&&run===0){coldCdp=await page.context().newCDPSession(page);await coldCdp.send('Profiler.enable');await coldCdp.send('Profiler.start')}
     const coldStart = performance.now()
     await page.evaluate(async ({ code, candidate }) => {
-      const runtime = await import('/src/ui/runtime.ts'), { useUI } = await import('/src/ui/store.ts')
-      const { Game } = await import('/src/core/economy/game.ts'), { importSave } = await import('/src/core/save/save.ts')
-      const { R } = await import('/src/core/registry/index.ts')
-      const online = candidate ? await import('/src/ui/shell/shellPreviewClient.ts') : undefined
+      const modules = window.shellBenchModules
+      const runtime = modules?.runtime ?? await import('/src/ui/runtime.ts'), { useUI } = modules ?? await import('/src/ui/store.ts')
+      const { Game } = modules ?? await import('/src/core/economy/game.ts'), { importSave } = modules ?? await import('/src/core/save/save.ts')
+      const { R } = modules ?? await import('/src/core/registry/index.ts')
+      const online = candidate ? modules?.online ?? await import('/src/ui/shell/shellPreviewClient.ts') : undefined
       runtime.stopLoop()
       const g = new Game(importSave(code))
       // Frozen layouts, no automatic purchases/resets: measure the display path
       // separately, then allow native tick income without automation noise.
       for (const f of R.familiars.all()) g.setFamiliarEnabled(f.id, false)
       g.setAutomation({ supply: false, queue: [], target: '' })
-      runtime.replaceGame(g)
+      if(!runtime.replaceGame(g))throw new Error('Benchmark save replacement refused')
       useUI.setState(s => ({ view: 'blueprint', modal: null, settings: { ...s.settings, guide: false,
         music: 0, sfx: 0, performanceWarnings: false, reduceMotion: true, resourceBarCollapsed: false } }))
       const stats = { calls: {}, ms: {}, longTasks: [], frames: [], tickMs: [], tickDetails: [], tickCount: 0 }
@@ -89,6 +90,7 @@ try {
           stats.tickMs.push(performance.now() - start); stats.tickDetails.push(tickDetails); tickDetails = undefined; stats.tickCount++ } },
         rateCheck() { return Object.fromEntries(Object.entries(g.produce).map(([id, n]) => [id, n.toString()])) },
       }
+      window.shellBench.start()
     }, { code, candidate })
     await page.waitForFunction(() => {
       const values = [...document.querySelectorAll('.res-rate')]
@@ -101,7 +103,7 @@ try {
     }, {}, { timeout: 120000, polling: 100 })
     const warmReadyMs = performance.now() - coldStart
     await page.waitForTimeout(2500)
-    const phases = []
+    const phases = [{scenario:"startup",...await page.evaluate(()=>window.shellBench.stop())}]
     for (const scenario of ['blueprint-idle', 'stars-edit', 'stars-online']) {
       if (scenario !== 'blueprint-idle') await page.evaluate(() => window.shellBench.stars())
       await page.waitForTimeout(1200)
@@ -127,7 +129,7 @@ try {
     await page.close()
   }
   const percentile = (values, q) => { const sorted = [...values].sort((a,b) => a-b); return sorted[Math.min(sorted.length - 1, Math.floor(sorted.length*q))] ?? 0 }
-  result.summary = ['blueprint-idle', 'stars-edit', 'stars-online'].map(scenario => {
+  result.summary = ['startup', 'blueprint-idle', 'stars-edit', 'stars-online'].map(scenario => {
     const phases = result.runs.flatMap(r => r.phases).filter(p => p.scenario === scenario)
     const frames = phases.flatMap(p => p.frames), tasks = phases.flatMap(p => p.longTasks)
     return { scenario, frameP95Ms: percentile(frames,.95), frameMaxMs: Math.max(0,...frames), longTasks: tasks.length,
@@ -135,7 +137,7 @@ try {
       tickP95Ms: percentile(phases.flatMap(p=>p.tickMs),.95), tickMaxMs: Math.max(0,...phases.flatMap(p=>p.tickMs)),
       calls: Object.fromEntries([...new Set(phases.flatMap(p=>Object.keys(p.calls)))].map(id=>[id,phases.reduce((n,p)=>n+(p.calls[id]??0),0)])) }
   })
-  result.limits = 'Three full-App dev-browser repetitions, same frozen save/layout and manual deterministic native ticks; not a production-build FPS estimate or Firefox result. Traced method times are nested, do not sum them as independent CPU time.'
+  result.limits = 'Three full-App browser repetitions (build mode recorded), same frozen save/layout and manual deterministic native ticks; not a Firefox or physical-device result. Traced method times are nested, do not sum them as independent CPU time.'
   mkdirSync(dirname(output), { recursive: true }); writeFileSync(output, JSON.stringify(result,null,2)+'\n')
   console.log(JSON.stringify(result.summary))
 } finally { await browser.close() }

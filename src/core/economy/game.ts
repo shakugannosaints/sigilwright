@@ -1753,11 +1753,29 @@ export class Game {
     })
   }
   private referenceKeysVersion = ''
+  private referenceKeysOwner?: GameState
+  private referenceKeysLibrary?: GameState['designs']
   private referenceKeys = new Map<string, string>()
+  private savedReferenceKeys = new WeakMap<SigilDoc, { id: string; rev: number; version: string; key: string }>()
   /** Scalar quality caches depend on referenced children, rather than unrelated library edits. */
   referencedDesignKey(doc: SigilDoc): string {
     const version = this.designsKey()
-    if (version !== this.referenceKeysVersion) { this.referenceKeys.clear(); this.referenceKeysVersion = version }
+    if (version !== this.referenceKeysVersion || this.referenceKeysOwner !== this.state || this.referenceKeysLibrary !== this.state.designs) {
+      this.referenceKeys.clear(); this.referenceKeysVersion = version
+      this.savedReferenceKeys = new WeakMap()
+      this.referenceKeysOwner = this.state; this.referenceKeysLibrary = this.state.designs
+    }
+    // Saved bodies follow the immutable-document/revision contract. Repeated
+    // UI readiness and cache checks must not rescan thousands of saved shapes.
+    // Drafts still read their current roots, even when edited in place.
+    const cached = this.savedReferenceKeys.get(doc)
+    const id = cached?.id ?? Object.keys(this.state.designs).find(id => this.state.designs[id].doc === doc)
+    const saved = id && this.state.designs[id]?.doc === doc ? this.state.designs[id] : undefined
+    if (saved && cached?.rev === saved.rev && cached.version === version) return cached.key
+    const remember = (key: string) => {
+      if (saved) this.savedReferenceKeys.set(doc, { id: saved.id, rev: saved.rev, version, key })
+      return key
+    }
     // Read the draft's current references: callers may edit it without saving.
     // Once those roots and the library revisions agree, their transitive closure
     // is identical for every placement, analysis and preview in this revision.
@@ -1767,7 +1785,7 @@ export class Game {
     }))].sort()
     const rootKey = roots.join(',')
     const hit = this.referenceKeys.get(rootKey)
-    if (hit !== undefined) return hit
+    if (hit !== undefined) return remember(hit)
     const seen = new Set<string>()
     const revisions: string[] = []
     const visit = (d: SigilDoc) => {
@@ -1786,7 +1804,7 @@ export class Game {
     const key = revisions.sort().join(',')
     this.referenceKeys.set(rootKey, key)
     if (this.referenceKeys.size > 1024) this.referenceKeys.delete(this.referenceKeys.keys().next().value!)
-    return key
+    return remember(key)
   }
   /** Fixed benchmark used by unity; independent of workshop upgrades and inscription. */
   private curveQualityKey(doc: SigilDoc): string {

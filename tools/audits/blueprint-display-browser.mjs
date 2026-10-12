@@ -11,7 +11,7 @@ const output = process.argv[4] ?? 'F:/temp/codex/sigilwright-blueprint-display-2
 const sha = value => createHash('sha256').update(value).digest('hex')
 const sources = ['src/core/economy/game.ts', 'src/ui/compute.worker.ts', 'src/ui/blueprint/blueprintPreview.ts',
   'src/ui/blueprint/blueprintPreviewClient.ts', 'src/ui/blueprint/blueprintPreviewEngine.ts', 'src/ui/blueprint/BlueprintDisplay.tsx',
-  'src/ui/shell/shellPreview.ts', 'src/ui/shell/shell.worker.ts', 'src/ui/shell/shellPreviewClient.ts', 'src/ui/snapshotPreviewClient.ts']
+  'src/ui/shell/shellPreview.ts', 'src/ui/shell/shell.worker.ts', 'src/ui/shell/shellPreviewClient.ts', 'src/ui/snapshotPreviewClient.ts', 'src/ui/blueprint/librarySummaryClient.ts', 'src/ui/blueprint/useLibrarySummaries.ts', 'src/ui/blueprint/library.worker.ts']
 const sourceHashes = Object.fromEntries(sources.map(path => [path, sha(readFileSync(path))]))
 const browser = await chromium.launch({ channel: 'msedge', headless: true })
 const result = { origin, browser: 'installed Edge', sourceHashes, errors: [], warnings: [], windowErrors: [], checks: [] }
@@ -97,6 +97,71 @@ try {
     }
     return replies
   })
+  if(input && process.argv[5]) {
+    const app=await browser.newPage({viewport:{width:1280,height:800}})
+    app.on('pageerror',error=>result.errors.push(error.message))
+    await app.addInitScript(() => {
+      window.fixtureErrors=[]; window.addEventListener('error',event=>window.fixtureErrors.push(event.message))
+      window.startupWorkers=[]
+      const NativeWorker=window.Worker
+      window.Worker=class extends NativeWorker { constructor(url,options){super(url,options);window.startupWorkers.push(options?.name??'unnamed')} }
+    })
+    await app.goto(process.argv[5] ?? origin)
+    await app.waitForTimeout(1500)
+    await app.evaluate(async code => {
+      const modules=window.shellBenchModules
+      const runtime=modules?.runtime ?? await import('/src/ui/runtime.ts'),{useUI}=modules ?? await import('/src/ui/store.ts')
+      const {Game}=modules ?? await import('/src/core/economy/game.ts'),{importSave}=modules ?? await import('/src/core/save/save.ts')
+      const {R}=modules ?? await import('/src/core/registry/index.ts')
+      runtime.stopLoop()
+      const g=new Game(importSave(code))
+      for(const f of R.familiars.all())g.setFamiliarEnabled(f.id,false)
+      g.setAutomation({supply:false,queue:[],target:''})
+      if(!runtime.replaceGame(g))throw new Error('Startup fixture save replacement refused')
+      useUI.setState(s=>({view:'blueprint',modal:null,settings:{...s.settings,guide:false,music:0,sfx:0,reduceMotion:true,resourceBarCollapsed:false}}))
+    },readFileSync(input,'utf8'))
+    await app.waitForFunction(()=>{
+      const modules=window.shellBenchModules
+      if(!modules)return false
+      const g=modules.runtime.game,cache=modules.summariesFor(g)
+      return [...document.querySelectorAll('.res-rate')].length>0 && [...document.querySelectorAll('.res-rate')].every(e=>e.textContent!=='…') &&
+        g.state.designOrder.slice(0,8).filter(id=>g.designReady(id)).every(id=>cache.current(g,id))
+    },{}, {timeout:120000})
+    // Unrelated dense historical drawings can take minutes. Freeze the verified
+    // ready subset rather than claiming a complete-library acceptance.
+    await app.evaluate(()=>window.shellBenchModules.useUI.setState({modal:{kind:'settings'}}))
+    await app.waitForTimeout(250)
+    result.sharedStartup=await app.evaluate(async()=>{
+      const modules=window.shellBenchModules
+      const {game:g}=modules?.runtime ?? await import('/src/ui/runtime.ts'),{summariesFor}=modules ?? await import('/src/ui/blueprint/librarySummaries.ts')
+      const {analysisSnapshot}=modules ?? await import('/src/ui/sigil/analysisSnapshot.ts')
+      const cache=summariesFor(g),missing=cache.pending(g).map(r=>r.id),requests=g.state.designOrder.filter(id=>cache.current(g,id)).map(id=>({id,key:cache.key(g,id)}))
+      const roles=[...window.startupWorkers],snapshot=analysisSnapshot(g)
+      const worker=modules?.libraryWorker() ?? new Worker('/src/ui/compute.worker.ts',{type:'module',name:'library'})
+      let count=0
+      await new Promise((resolve,reject)=>{
+        const timer=setTimeout(()=>reject(new Error('library oracle timeout')),120000)
+        worker.onerror=e=>{clearTimeout(timer);reject(new Error(e.message))}
+        worker.onmessage=({data})=>{
+          if(data.error){clearTimeout(timer);reject(new Error(data.error));return}
+          if(data.performanceMs!==undefined)return
+          for(const row of data.results){
+            if(row.preview || JSON.stringify(row.analysis)!==JSON.stringify(cache.current(g,row.id))){clearTimeout(timer);reject(new Error('library summary mismatch '+row.id));return}
+            count++
+          }
+          if(data.done){clearTimeout(timer);resolve()}
+        }
+        worker.postMessage({seq:1,snapshot,requests})
+      })
+      worker.terminate()
+      return {roles,matchedRows:count,requestedRows:requests.length,missingRows:missing,scope:"Completed startup rows only; incomplete dense historical drawings are reported separately"}
+    })
+    assert.equal(result.sharedStartup.roles.filter(r=>r==='library').length,1)
+    assert.equal(result.sharedStartup.roles.filter(r=>r==='blueprint').length,0)
+    assert.equal(result.sharedStartup.matchedRows,result.sharedStartup.requestedRows)
+    assert.ok(result.sharedStartup.matchedRows>=8)
+    result.windowErrors.push(...await app.evaluate(()=>window.fixtureErrors))
+  }
   assert.equal(result.workers.length, 10)
   assert.deepEqual(result.errors, [])
   assert.deepEqual(result.warnings, [])

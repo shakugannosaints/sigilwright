@@ -13,6 +13,10 @@ export class LibrarySummaries {
   private entries = new Map<string, SummaryResult>()
   private listeners = new Set<() => void>()
   private revision = 0
+  private owner?: Game['state']
+  private syncOwner(g: Game) {
+    if (this.owner !== g.state) { this.owner = g.state; this.entries.clear() }
+  }
   subscribe = (listener: () => void) => { this.listeners.add(listener); return () => { this.listeners.delete(listener) } }
   snapshot = () => this.revision
   key(g: Game, id: string, context = g.geometryContextKey()): string {
@@ -20,6 +24,7 @@ export class LibrarySummaries {
     return `${context}|${g.economicContextKey()}|${d.rev}|${g.referencedDesignKey(d.doc)}`
   }
   pending(g: Game): SummaryRequest[] {
+    this.syncOwner(g)
     const context = g.geometryContextKey(), live = new Set(g.state.designOrder)
     for (const id of this.entries.keys()) if (!live.has(id)) this.entries.delete(id)
     return g.state.designOrder.filter(id => g.designReady(id)).flatMap(id => {
@@ -29,10 +34,12 @@ export class LibrarySummaries {
   }
   get(id: string): LibraryAnalysis | undefined { return this.entries.get(id)?.analysis }
   current(g: Game, id: string, context = g.geometryContextKey()): LibraryAnalysis | undefined {
+    this.syncOwner(g)
     const entry = this.entries.get(id)
     return g.designReady(id) && entry?.key === this.key(g, id, context) ? entry.analysis : undefined
   }
   accept(g: Game, result: SummaryResult): boolean {
+    this.syncOwner(g)
     if (!g.designReady(result.id) || this.key(g, result.id) !== result.key) return false
     g.rememberDesignQuality(result.id, g.savedAnalysisKey(result.id)!, result.analysis.kind, result.analysis.P)
     if (result.preview) {
@@ -50,12 +57,14 @@ export class LibrarySummaries {
   }
 }
 
-export function computeSummary(g: Game, request: SummaryRequest): SummaryResult {
+export function computeSummary(g: Game, request: SummaryRequest, includePreview = true): SummaryResult {
   if (!g.designReady(request.id)) throw new Error('Unsolved design')
   const doc = g.state.designs[request.id].doc, full = g.analyzeDoc(doc, request.id), analysis = libraryAnalysis(full)
   const economy = savedEconomicPreview(g, request.id)
   if (economy) { analysis.economy = economy; if (economy.total !== '0') analysis.kind = 'generator' }
-  return { ...request, analysis, preview: packPreview(0, full) }
+  // A list needs its summary, not an editor's complete intersection graph.
+  // Full previews are still prepared by the focused editor channel on demand.
+  return { ...request, analysis, ...(includePreview ? { preview: packPreview(0, full) } : {}) }
 }
 const caches = new WeakMap<Game, LibrarySummaries>()
 export function summariesFor(g: Game): LibrarySummaries {

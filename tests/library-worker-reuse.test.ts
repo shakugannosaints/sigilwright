@@ -22,6 +22,7 @@ it('tags batches and retains valid sub-bodies across actual library Worker snaps
     run(1)
     const first = worker.postMessage.mock.calls.find(([value]) => value.results)?.[0]
     expect(first.seq).toBe(1); expect(first.done).toBe(true)
+    expect(first.results[0].preview).toBeUndefined()
     rule.mockClear(); worker.postMessage.mockClear()
     g.createDesign('unrelated', emptyDoc()); run(2)
     expect(rule.mock.calls.filter(([f]) => f.shapes.some(s => s.prim === 'tri'))).toHaveLength(0)
