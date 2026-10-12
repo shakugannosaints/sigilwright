@@ -1,0 +1,108 @@
+{
+  "baselineRef": "44c20f2",
+  "inputSha256": "61295877c08635f9489f64fbb51374e8c8fc93c2e008239425edb2e9ce23f52a",
+  "allFinalNativeRatesEqual": true,
+  "before": {
+    "coldReadyMedianMs": 29228.190199999997,
+    "rasterQuietMedianMs": 29239.189899999998,
+    "summary": [
+      {
+        "scenario": "blueprint-idle",
+        "frameP95Ms": 16.80000000000291,
+        "frameMaxMs": 17.099999999998545,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-edit",
+        "frameP95Ms": 33.400000000001455,
+        "frameMaxMs": 200,
+        "longTasks": 18,
+        "longTaskTotalMs": 3077,
+        "longTaskMaxMs": 206,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-online",
+        "frameP95Ms": 16.80000000000291,
+        "frameMaxMs": 16.900000000001455,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 5.100000001490116,
+        "tickMaxMs": 24.099999997764826,
+        "calls": {
+          "applyCurioFloors": 90,
+          "runWeightedSupply": 90,
+          "automationWake": 114,
+          "productionShape": 114,
+          "flow": 1476,
+          "productionFor": 246,
+          "observeReforgePeak": 114,
+          "checkUnlocks": 114,
+          "rate": 18,
+          "bestCurveP": 72,
+          "reforgeGain": 72
+        }
+      }
+    ]
+  },
+  "after": {
+    "coldReadyMedianMs": 27712.935399999988,
+    "rasterQuietMedianMs": 27740.8477,
+    "summary": [
+      {
+        "scenario": "blueprint-idle",
+        "frameP95Ms": 16.80000000000291,
+        "frameMaxMs": 17,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-edit",
+        "frameP95Ms": 16.80000000000291,
+        "frameMaxMs": 49.900000000001455,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-online",
+        "frameP95Ms": 16.80000000000291,
+        "frameMaxMs": 17,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 4.5,
+        "tickMaxMs": 22.199999999254942,
+        "calls": {
+          "applyCurioFloors": 90,
+          "runWeightedSupply": 90,
+          "automationWake": 114,
+          "productionShape": 114,
+          "flow": 1476,
+          "productionFor": 246,
+          "observeReforgePeak": 114,
+          "checkUnlocks": 114,
+          "rate": 18,
+          "bestCurveP": 72,
+          "reforgeGain": 72
+        }
+      }
+    ]
+  },
+  "limits": "Three full-App Edge dev repetitions per side; same driver with profile-edit capturing only the first edit run. No simultaneous build/tests/browser checks. Not a production FPS or Firefox result."
+}

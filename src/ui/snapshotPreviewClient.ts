@@ -1,7 +1,7 @@
 import type { Game } from '../core/economy/game'
 import { ANALYSIS_IDLE_TIMEOUT, reportBackgroundPerformance } from '../core/performance'
 import { analysisSnapshot } from './sigil/analysisSnapshot'
-export interface PreviewAdapter<Wire, Display, Inventory> { role: string; key(g: Game): string; unpack(wire: Wire): Display; inventory(g: Game): Inventory; adopt?(g: Game, display: Display): void; settle?(display: Display, previous: Display): Display }
+export interface PreviewAdapter<Wire, Display, Inventory> { role: string; key(g: Game): string; unpack(wire: Wire): Display; inventory(g: Game): Inventory; knownCaches?(g: Game): unknown; adopt?(g: Game, display: Display): void; settle?(display: Display, previous: Display): Display }
 interface PreviewReply<Wire> { seq: number; key: string; preview?: Wire; error?: string; performanceMs?: number }
 
 interface Desired { key: string; owner: Game['state']; revision: number | string }
@@ -32,6 +32,15 @@ export class SnapshotPreviewClient<Wire, Display, Inventory> {
     if (!key) { this.cancel(); return }
     if (this.desired?.key === key && this.desired.owner === this.game.state && this.desired.revision === revision) { this.schedule(); return }
     this.desired = { key, owner: this.game.state, revision }; this.schedule()
+  }
+  /** Retain the displayed result and warm worker, but refill authority caches
+   * if an entry was evicted after the acknowledged snapshot was submitted. */
+  refreshCaches(key: string) {
+    if (this.job || this.timer) return
+    const current = this.current(key)
+    if (!current?.display) return
+    this.sent = undefined
+    this.request(key, current.revision === 0 ? 1 : 0)
   }
   retry() { this.result = undefined; this.cancel(false); this.changed(); this.schedule() }
   private cancel(clear = true) {
@@ -83,8 +92,13 @@ export class SnapshotPreviewClient<Wire, Display, Inventory> {
       }
       worker.onerror = fail
       this.watchdog = setTimeout(fail, ANALYSIS_IDLE_TIMEOUT)
-      const request: { seq: number; key: string; snapshot?: string; inventory?: Inventory } = { seq, key: desired.key }
-      if (this.sent?.key !== desired.key || this.sent.owner !== desired.owner) request.snapshot = analysisSnapshot(this.game)
+      const request: { seq: number; key: string; snapshot?: string; inventory?: Inventory; knownCaches?: unknown } = { seq, key: desired.key }
+      if (this.sent?.key !== desired.key || this.sent.owner !== desired.owner) {
+        request.snapshot = analysisSnapshot(this.game)
+        // A new worker/save owner receives a complete cache handoff. On edits,
+        // acknowledge only caches the live owner still actually retains.
+        if (this.sent?.owner === desired.owner) request.knownCaches = this.adapter.knownCaches?.(this.game)
+      }
       else request.inventory = this.adapter.inventory(this.game)
       worker.postMessage(request); this.sent = desired
     } catch { fail() }

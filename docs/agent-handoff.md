@@ -42,6 +42,8 @@
 
 - 缩略图按共享 IntersectionObserver 判断可见／邻近区域（64px），并遵守 DisplayActivity；离开视野取消该预览的新位图任务，已有 PNG 保留，滚入后按需补绘。无观察器时沿用立即准备的兼容路径。`BitmapJobs` 复用相同视觉键的在途根图与嵌套层；消费者各自取消，最后一位离开才中止生产者，过期完成不得覆盖缓存或删除同键新任务。递归子任务必须传生产者自己的 signal，不能捕获首位消费者的 signal，否则另一个仍可见预览也会失败。PNG 的字节预算、分辨率量化、非缩放线宽、有限嵌套深度和自包含导出保持原协议；显式绘图与导出不经过可见性门槛。核验入口 `thumbnail-scheduling-browser.mjs`，结果见 [对照记录](reviews/2026-10-12/thumbnail-scheduling/README.md)。本阶段没有合并经济 Worker，持续编辑仍有结果接纳／计算成本待定位。
 
+- 连续编辑的 shell 缓存交接改为接收端确认，见 [采样与对照](reviews/2026-10-12/cache-handoff/README.md)。`knownShellCaches` 只列出 live Game 当前有效的生产／加工／曲线键，以及几何键和具名识别状态；同一 owner 的完整快照请求携带这份清单，Worker 只打包缺失或键／识别状态变化的条目。不能用「以前发送过」替代真实缓存存在性，也不能只比较 ID／rev。初次、换 state owner、Worker 重建／重试仍完整交接。正文及引用正文校验保留。若确认后又逐出权威缓存，`prepareOnlineCaches` 调用 `refreshCaches`：保留当前显示和暖 Worker，单次强制完整快照补齐，避免同键库存帧一直无法恢复。方法不会在任务／定时器已待办时叠加补齐。完整快照序列化、多通道准备和大型真实图稿的新结果仍有成本；本阶段不迁移权威状态，也不把采样中未出现的函数认作零耗时。
+
 - 蓝图显示只读解耦见 [验收与边界](reviews/2026-10-12/blueprint-display-decoupling/README.md)。BlueprintDisplayProvider 共用一个 BlueprintPreviewClient 与 compute.worker 的 blueprint 角色；渲染不得调用 flow / analysisFor / productionShape / productionFor 来补缓存。普通蓝图已有权威流缓存时用 peekFlow / peekLey 复用视图，冷缓存由后台计算；主线程不采用显示DTO为权威流图（不含 FLOW_DEPTHS）。键与实际 state 归属拒绝旧回包，Worker 也验证快照键；库存3Hz只发余额与队列小包，暖线程复用完整文档。隐藏取消、超时和失败重试无同步重算回退。在线 tick / 自动化 / 购买 / 重置仍在主线程，不得把只读显示解耦当作权威计算迁移完成。
 
 - 十类解算任务统一由 `ui/compute.worker.ts` 打包，创建时用 `WorkerOptions.name` 同步选择原处理器。每个客户端仍创建独立 Worker，缓存、取消、看门狗及消息格式不变；不能改为单线程任务池。处理器模块只导出安装函数，禁止在导入时创建引擎、监听性能或设置 `self.onmessage`。新任务若依赖完整 Game／几何注册表，应接入这个入口，避免再次把同一运行时打包多份；图录绘图、保存压缩、分享码仍有独立的小型入口。预算继续统计全部 JS 资产的 gzip 大小，构建显示余量和主要文件；原有上限保持不变。原生线程输入夹具在 `tests/fixtures/compute-workers.ts`，包体检查回归见 `tests/bundle-size.test.mjs`。

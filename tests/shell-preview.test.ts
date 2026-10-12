@@ -5,7 +5,7 @@ import { Game } from '../src/core/economy/game'
 import { serialize, deserialize } from '../src/core/save/save'
 import { emptyDoc } from '../src/core/sigil/types'
 import { addShape } from '../src/core/sigil/ops'
-import { ShellPreviewEngine, packShell, unpackShell, shellFrame, shellPreviewKey, adoptShellCaches, type ShellDisplay } from '../src/ui/shell/shellPreview'
+import { ShellPreviewEngine, packShell, unpackShell, shellFrame, shellPreviewKey, adoptShellCaches, knownShellCaches, type ShellDisplay } from '../src/ui/shell/shellPreview'
 import { SnapshotPreviewClient } from '../src/ui/snapshotPreviewClient'
 import { prepareOnlineCaches, releaseOnlineCaches } from '../src/ui/shell/shellPreviewClient'
 
@@ -105,4 +105,72 @@ it('defers cold foreground work until body-checked caches arrive without settlin
   expect(serialize(g.state)).toBe(before)
   expect(worker!.terminate).toHaveBeenCalled()
   releaseOnlineCaches(g)
+})
+it('sends only missing cache entries, retains geometry on unrelated edits and replenishes an evicted entry', () => {
+  const g = setup(), source = g.state.designOrder[0], spare = g.createDesign('spare', emptyDoc()), engine = new ShellPreviewEngine(Game)
+  const initial = unpackShell<ShellDisplay>(engine.evaluate({ seq: 1, key: shellPreviewKey(g), snapshot: serialize(g.state) }).preview)
+  expect(initial.geometry!.some(r => r.id === source)).toBe(true); adoptShellCaches(g, initial)
+  const before = serialize(g.state), geometry = g.peekAnalysis(source), production = g.peekProductionShape(source)
+  g.state.designs[spare].doc = addShape(emptyDoc(), 'circle', { cx: 0, cy: 0, r: .4 }).doc
+  g.state.designs[spare].rev++; g.invalidate()
+  const known = knownShellCaches(g), key = shellPreviewKey(g), snapshot = serialize(g.state)
+  const delta = unpackShell<ShellDisplay>(engine.evaluate({ seq: 2, key, snapshot, knownCaches: known }).preview)
+  expect(delta.production!.some(r => r.id === source)).toBe(false)
+  expect(delta.geometry!.some(r => r.id === source)).toBe(false)
+  const full = unpackShell<ShellDisplay>(engine.evaluate({ seq: 3, key, snapshot }).preview)
+  expect(full.geometry!.some(r => r.id === source)).toBe(true)
+  expect(packShell(delta).length).toBeLessThan(packShell(full).length)
+  adoptShellCaches(g, delta)
+  expect(g.peekAnalysis(source)).toBe(geometry); expect(g.peekProductionShape(source)).toBe(production)
+  expect(serialize(g.state)).toBe(snapshot); expect(snapshot).not.toBe(before)
+  delete known.geometry[source]
+  const replacement = unpackShell<ShellDisplay>(engine.evaluate({ seq: 4, key, snapshot, knownCaches: known }).preview)
+  expect(replacement.geometry!.some(r => r.id === source)).toBe(true)
+  known.geometry[source] = { key: g.savedAnalysisKey(source)!, recognized: false }
+  const recognized = unpackShell<ShellDisplay>(engine.evaluate({ seq: 5, key, snapshot, knownCaches: known }).preview)
+  expect(recognized.geometry!.some(r => r.id === source && r.recognized)).toBe(true)
+})
+it('does not acknowledge changed drawing or referenced-child keys', () => {
+  const g = setup(), child = g.state.designOrder[0]
+  g.state.research.push('r.sub');g.invalidate()
+  const parent = g.createDesign('parent', addShape(emptyDoc(),'sub',{did:Number(child.slice(1)),cx:0,cy:0,r:.7,rot:0}).doc)
+  g.state.blueprint.nodes.push({id:'nested',type:'sigil',design:parent,x:0,y:0})
+  const engine = new ShellPreviewEngine(Game)
+  adoptShellCaches(g, unpackShell<ShellDisplay>(engine.evaluate({seq:1,key:shellPreviewKey(g),snapshot:serialize(g.state)}).preview))
+  g.state.designs[child].doc = addShape(g.state.designs[child].doc,'circle',{cx:.2,cy:0,r:.3}).doc
+  g.state.designs[child].rev++;g.invalidate()
+  const known = knownShellCaches(g)
+  expect(known.geometry[child]).toBeUndefined();expect(known.geometry[parent]).toBeUndefined()
+  const delta = unpackShell<ShellDisplay>(engine.evaluate({seq:2,key:shellPreviewKey(g),snapshot:serialize(g.state),knownCaches:known}).preview)
+  expect(delta.geometry!.map(r=>r.id)).toEqual(expect.arrayContaining([child,parent]))
+  adoptShellCaches(g,delta)
+  for(const [id,n] of Object.entries(g.produce))expect(n.eq(delta.rates[id])).toBe(true)
+})
+it('acknowledges same-owner edits but resets acknowledgements on owner replacement and worker retry', () => {
+  vi.useFakeTimers()
+  const workers: {onmessage?:(e:{data:unknown})=>void;postMessage:ReturnType<typeof vi.fn>;terminate:ReturnType<typeof vi.fn>}[]=[]
+  class FakeWorker {onmessage?:(e:{data:unknown})=>void;postMessage=vi.fn();terminate=vi.fn();constructor(){workers.push(this)}}
+  vi.stubGlobal('Worker',FakeWorker)
+  const g=setup(),known=vi.fn(knownShellCaches),client=new SnapshotPreviewClient(g,{role:'shell',key:shellPreviewKey,
+    unpack:unpackShell<ShellDisplay>,inventory:shellFrame,knownCaches:known,adopt:adoptShellCaches})
+  const off=client.subscribe(()=>{}),engine=new ShellPreviewEngine(Game)
+  const run=()=>{client.request(shellPreviewKey(g));vi.advanceTimersByTime(40);const worker=workers.at(-1)!,request=worker.postMessage.mock.calls.at(-1)![0];worker.onmessage?.({data:engine.evaluate(request)});return request}
+  expect(run().knownCaches).toBeUndefined();expect(known).not.toHaveBeenCalled()
+  const display=client.current(shellPreviewKey(g))!.display,worker=workers.at(-1)
+  client.refreshCaches(shellPreviewKey(g));client.refreshCaches(shellPreviewKey(g))
+  expect(client.current(shellPreviewKey(g))!.display).toBe(display)
+  vi.advanceTimersByTime(40)
+  const refill=worker!.postMessage.mock.calls.at(-1)![0]
+  expect(refill.snapshot).toBeDefined();expect(refill.knownCaches).toBeUndefined();expect(workers.at(-1)).toBe(worker)
+  worker!.onmessage?.({data:engine.evaluate(refill)})
+  g.state.designs[g.state.designOrder[0]].rev++;g.invalidate()
+  expect(run().knownCaches).toBeDefined();expect(known).toHaveBeenCalledOnce()
+  g.state=deserialize(serialize(g.state));g.invalidate()
+  g.state.designs[g.state.designOrder[0]].doc=addShape(emptyDoc(),'square',{cx:0,cy:0,R:.4,rot:0}).doc
+  expect(run().knownCaches).toBeUndefined();expect(known).toHaveBeenCalledOnce()
+  const native=new Game(deserialize(serialize(g.state)))
+  for(const [id,n] of Object.entries(native.produce))expect(client.current(shellPreviewKey(g))!.display!.rates[id].eq(n)).toBe(true)
+  client.retry();vi.advanceTimersByTime(40)
+  expect(workers.at(-1)!.postMessage.mock.calls.at(-1)![0].knownCaches).toBeUndefined()
+  off()
 })

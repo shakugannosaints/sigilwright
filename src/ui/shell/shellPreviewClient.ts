@@ -2,12 +2,12 @@ import type { Game } from '../../core/economy/game'
 import { processingPreparations } from '../../core/ink/production'
 import { PROCESSING_CACHE_LIMIT } from '../../core/ink/processing'
 import { SnapshotPreviewClient } from '../snapshotPreviewClient'
-import { shellPreviewKey, shellFrame, unpackShell, adoptShellCaches, type ShellDisplay } from './shellPreview'
+import { shellPreviewKey, shellFrame, unpackShell, adoptShellCaches, knownShellCaches, type ShellDisplay } from './shellPreview'
 const clients = new WeakMap<Game, SnapshotPreviewClient<string, ShellDisplay, string>>()
 export function shellPreviewsFor(g: Game) {
   let client = clients.get(g)
   if (!client) { client = new SnapshotPreviewClient(g, { role: 'shell', key: shellPreviewKey,
-    unpack: unpackShell<ShellDisplay>, inventory: shellFrame, adopt: adoptShellCaches }); clients.set(g, client) }
+    unpack: unpackShell<ShellDisplay>, inventory: shellFrame, knownCaches: knownShellCaches, adopt: adoptShellCaches }); clients.set(g, client) }
   return client
 }
 const leases = new WeakMap<Game, () => void>()
@@ -23,7 +23,9 @@ export function prepareOnlineCaches(g: Game): boolean {
   if (ready) { leases.get(g)?.(); leases.delete(g); return true }
   const client = shellPreviewsFor(g)
   if (!leases.has(g)) leases.set(g, client.subscribe(() => {}))
-  client.request(shellPreviewKey(g))
+  const key = shellPreviewKey(g)
+  client.request(key)
+  if (client.current(key)?.display) client.refreshCaches(key)
   return false
 }
 export function releaseOnlineCaches(g: Game) { leases.get(g)?.(); leases.delete(g) }

@@ -47,7 +47,21 @@ export function shellFrame(g: Game): string {
   const queued = Object.fromEntries(g.state.blueprint.nodes.filter(n => n.cfg?.queued !== undefined).map(n => [n.id, n.cfg!.queued]))
   return packShell({ res, run, life, prestige, automationPhase, inkWorld, queued })
 }
-export interface ShellRequest { seq: number; key: string; snapshot?: string; inventory?: string }
+export interface ShellCacheKeys {
+  production: Record<string, string>; processing: Record<string, string>; curves: Record<string, string>
+  geometry: Record<string, { key: string; recognized: boolean }>
+}
+/** Cache presence is acknowledged by the receiving owner, never inferred from
+ * what a worker sent earlier: eviction or failed adoption must be recoverable. */
+export function knownShellCaches(g: Game): ShellCacheKeys {
+  return {
+    production: Object.fromEntries(g.productionCacheEntries().map(r => [r.id, r.key])),
+    processing: Object.fromEntries(g.processingCacheEntries().map(r => [`${r.id}:${r.recipe}`, r.key])),
+    curves: Object.fromEntries(g.curveScoreSnapshot().map(r => [r.id, r.key])),
+    geometry: Object.fromEntries(g.geometryCacheEntries().map(r => [r.id, { key: r.key, recognized: r.recognized }])),
+  }
+}
+export interface ShellRequest { seq: number; key: string; snapshot?: string; inventory?: string; knownCaches?: ShellCacheKeys }
 export class ShellPreviewEngine {
   private game?: Game
   evaluate(request: ShellRequest) {
@@ -79,9 +93,14 @@ export class ShellPreviewEngine {
       // changes may start them without changing the drawing/context key.
       for (const { id, recipe } of processingPreparations(g)) g.processingShape(id, recipe)
       for (const row of g.geometryCacheEntries()) g.analysisFor(row.id)
-      preview.production = g.productionCacheEntries(); preview.curves = g.curveScoreSnapshot()
-      preview.processing = g.processingCacheEntries()
-      preview.geometry = g.geometryCacheEntries().map(({ analysis, ...row }) => ({ ...row, preview: packPreview(0, analysis) }))
+      const known = request.knownCaches
+      preview.production = g.productionCacheEntries().filter(row => known?.production?.[row.id] !== row.key)
+      preview.curves = g.curveScoreSnapshot().filter(row => known?.curves?.[row.id] !== row.key)
+      preview.processing = g.processingCacheEntries().filter(row => known?.processing?.[`${row.id}:${row.recipe}`] !== row.key)
+      preview.geometry = g.geometryCacheEntries().filter(row => {
+        const have = known?.geometry?.[row.id]
+        return have?.key !== row.key || have.recognized !== row.recognized
+      }).map(({ analysis, ...row }) => ({ ...row, preview: packPreview(0, analysis) }))
     }
     return { seq: request.seq, key: request.key, preview: packShell(preview) }
   }

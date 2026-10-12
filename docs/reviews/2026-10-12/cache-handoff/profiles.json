@@ -1,0 +1,149 @@
+{
+  "limits": "First continuous-edit run only. Sampling estimates, not stopwatch timings. Inclusive categories overlap; do not sum them.",
+  "before": {
+    "rawSha256": "62febc44ce4981950790f3012d6b6f56e8ae8cac1f4824d774b531d8cdcd4a68",
+    "samples": 4035,
+    "durationMs": 4292.845,
+    "inclusiveSamplesMs": {
+      "unpackShellMs": 819.114,
+      "serializeMs": 189.63699999999994,
+      "adoptShellCachesMs": 39.271,
+      "analysisSnapshotMs": 189.63699999999994
+    },
+    "topSelfSamplesMs": [
+      [
+        "(idle) @ :0",
+        1420.8330000000008
+      ],
+      [
+        "(program) @ :0",
+        966.4140000000011
+      ],
+      [
+        "unpackShell @ http://127.0.0.1:5197/src/ui/shell/shellPreview.ts:29",
+        726.5130000000004
+      ],
+      [
+        "exports.jsxDEV @ http://127.0.0.1:5197/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=f71d89ae:192",
+        257.4330000000001
+      ],
+      [
+        "serialize @ http://127.0.0.1:5197/src/core/save/save.ts:69",
+        188.20499999999996
+      ],
+      [
+        "measure @ :0",
+        158.37800000000001
+      ],
+      [
+        " @ http://127.0.0.1:5197/src/ui/shell/shellPreview.ts:30",
+        91.00500000000004
+      ],
+      [
+        "(garbage collector) @ :0",
+        29.741999999999997
+      ],
+      [
+        "run @ :0",
+        26.252
+      ],
+      [
+        "validatePropertiesInDevelopment @ http://127.0.0.1:5197/node_modules/.vite/deps/react-dom_client.js?v=f71d89ae:10241",
+        25.830000000000002
+      ],
+      [
+        "ReactElement @ http://127.0.0.1:5197/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=f71d89ae:105",
+        21.174
+      ],
+      [
+        "referencedDesignKey @ http://127.0.0.1:5197/src/core/economy/game.ts:1967",
+        20.552000000000003
+      ],
+      [
+        "validateProperty @ http://127.0.0.1:5197/node_modules/.vite/deps/react-dom_client.js?v=f71d89ae:1974",
+        18.044
+      ],
+      [
+        "measureMainThread @ http://127.0.0.1:5197/src/core/performance.ts:26",
+        17.064999999999998
+      ],
+      [
+        "isUnlocked @ http://127.0.0.1:5197/src/core/economy/game.ts:764",
+        16.066
+      ]
+    ]
+  },
+  "after": {
+    "rawSha256": "f17c28117c0215de9c40ab56878d12a23d2105256eb30f7f888035cb206435ba",
+    "samples": 4158,
+    "durationMs": 4223.578,
+    "inclusiveSamplesMs": {
+      "unpackShellMs": 3.1159999999999997,
+      "serializeMs": 327.586,
+      "adoptShellCachesMs": 0,
+      "analysisSnapshotMs": 327.586
+    },
+    "topSelfSamplesMs": [
+      [
+        "(idle) @ :0",
+        1712.6139999999973
+      ],
+      [
+        "(program) @ :0",
+        1250.6620000000005
+      ],
+      [
+        "serialize @ http://127.0.0.1:5197/src/core/save/save.ts:69",
+        325.959
+      ],
+      [
+        "exports.jsxDEV @ http://127.0.0.1:5197/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=f71d89ae:192",
+        251.966
+      ],
+      [
+        "measure @ :0",
+        192.76399999999967
+      ],
+      [
+        "validatePropertiesInDevelopment @ http://127.0.0.1:5197/node_modules/.vite/deps/react-dom_client.js?v=f71d89ae:10241",
+        28.517
+      ],
+      [
+        "ReactElement @ http://127.0.0.1:5197/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=f71d89ae:105",
+        23.516999999999996
+      ],
+      [
+        "createTask @ :0",
+        21.524
+      ],
+      [
+        "start @ http://127.0.0.1:5197/src/ui/shell/recoveryEstimates.ts:71",
+        20.134
+      ],
+      [
+        "updateProperties @ http://127.0.0.1:5197/node_modules/.vite/deps/react-dom_client.js?v=f71d89ae:10695",
+        17.348
+      ],
+      [
+        "start @ http://127.0.0.1:5197/src/ui/snapshotPreviewClient.ts:89",
+        17.139999999999997
+      ],
+      [
+        "referencedDesignKey @ http://127.0.0.1:5197/src/core/economy/game.ts:1967",
+        17.076
+      ],
+      [
+        "run @ :0",
+        16.161000000000005
+      ],
+      [
+        "isUnlocked @ http://127.0.0.1:5197/src/core/economy/game.ts:764",
+        15.875999999999998
+      ],
+      [
+        "renderWithHooks @ http://127.0.0.1:5197/node_modules/.vite/deps/react-dom_client.js?v=f71d89ae:4388",
+        13.971
+      ]
+    ]
+  }
+}

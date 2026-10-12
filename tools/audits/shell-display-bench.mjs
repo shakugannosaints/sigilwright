@@ -5,7 +5,7 @@ import { dirname } from 'node:path'
 import { createHash } from 'node:crypto'
 const [origin, input, output] = process.argv.slice(2)
 const candidate = process.argv[5] === 'after'
-const repetitions = Number(process.argv[6] ?? 3), profile = process.argv[7] === 'profile'
+const repetitions = Number(process.argv[6] ?? 3), profile = process.argv[7]
 assert.ok(origin && input && output, 'Usage: <origin> <save> <output>')
 const code = readFileSync(input, 'utf8'), sha = data => createHash('sha256').update(data).digest('hex')
 const browser = await chromium.launch({ channel: 'msedge', headless: true })
@@ -87,7 +87,7 @@ try {
     for (const scenario of ['blueprint-idle', 'stars-edit', 'stars-online']) {
       if (scenario !== 'blueprint-idle') await page.evaluate(() => window.shellBench.stars())
       await page.waitForTimeout(1200)
-      const cdp = profile && scenario === 'blueprint-idle' ? await page.context().newCDPSession(page) : undefined
+      const cdp = profile && run === 0 && scenario === (profile === 'profile-edit' ? 'stars-edit' : 'blueprint-idle') ? await page.context().newCDPSession(page) : undefined
       if (cdp) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.start') }
       await page.evaluate(() => window.shellBench.start())
       if (scenario === 'stars-edit') {
