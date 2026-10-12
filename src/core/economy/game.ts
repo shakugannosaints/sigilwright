@@ -20,7 +20,7 @@ import Dec from 'break_eternity.js'
 import type { DecimalSource } from '../math/format'
 import { curveCost, sumCosts, affordableCount } from './cost'
 import { discoverableResearch, discoveryResearchForRule, researchDiscoveryRuleIds } from './research-discovery'
-import { actGoal, goalComplete, goalStatus, type ProgressGoal } from './goals'
+import { actGoal, goalComplete, goalProgress, goalStatus, type ProgressGoal } from './goals'
 import { solveBlueprint, wouldCycle, type FlowSolution } from '../graph/solve'
 import { plus, type FlowAmount, type BPNode, type Blueprint, type Flow } from '../graph/types'
 import { ELEMENTS } from '../sigil/types'
@@ -1085,10 +1085,10 @@ export class Game {
   /** Automatic spending protects a selected purchase in each of its currencies. */
   private automaticCost(cost: Record<string, DecimalSource>, id?: string): Cost {
     const out = Object.fromEntries(Object.entries(cost).map(([key, amount]) => [key, new Decimal(amount)]))
-    const queued = this.activeGoal()
-    if (queued && goalStatus(this, queued).ready) {
+    const queued = this.activeGoal(), progress = queued && goalProgress(this, queued)
+    if (queued && progress?.ready) {
       if (queued.id === id) return out
-      const reserve = goalStatus(this, queued).cost
+      const reserve = progress.cost
       if (id && this.investmentHelpsGoal(id, out, reserve)) return out
       for (const [key, amount] of Object.entries(reserve)) if (key in out) out[key] = out[key].add(amount)
       return out
@@ -1203,7 +1203,7 @@ export class Game {
   automationProtected(layer: ResetLayer): boolean {
     if (this.canAdvanceWard() || Game.readyGoalChecks.some(check => check(this))) return true
     const queued = this.activeGoal()
-    const queuedStatus = queued && goalStatus(this, queued)
+    const queuedStatus = queued && goalProgress(this, queued)
     if (queuedStatus?.ready) {
       const currency = layer === 'reforge' ? 'stardust' : layer === 'ascend' ? 'crown' : 'seal'
       // First fund the required prestige currency; accumulating a material that
@@ -1215,7 +1215,7 @@ export class Game {
     // payable goal wins immediately; accumulated funds are protected by the
     // actual post-investment comparison instead of an unconditional ETA window.
     if (queuedStatus?.ready && (this.canAfford(queuedStatus.cost)
-      || this.resetDelaysFundedGoal(layer, queuedStatus.cost, queuedStatus.eta))) return true
+      || this.resetDelaysFundedGoal(layer, queuedStatus.cost, this.goalFunding(queuedStatus.cost).eta))) return true
     const selected = this.state.automation.target || this.state.pin
     if (selected && selected !== queued?.id) {
       const r = R.research.get(selected), u = R.upgrades.get(selected)
@@ -1269,7 +1269,7 @@ export class Game {
       if (!this.recoveryInvestmentsReady()) return false
     }
     const currency = layer === 'ascend' ? 'crown' : 'seal'
-    const goal = this.activeGoal(), status = goal && goalStatus(this, goal)
+    const goal = this.activeGoal(), status = goal && goalProgress(this, goal)
     const required = status?.ready ? status.cost[currency]?.sub(this.state.res[currency] ?? 0) : undefined
     if (required?.gt(0)) return gain.gte(required)
     const target = this.prestigeTarget(layer)
@@ -1367,7 +1367,7 @@ export class Game {
 
   nextPrestigeTime(layer: 'ascend' | 'unity'): number {
     const target = this.prestigeTarget(layer), currency = layer === 'ascend' ? 'crown' : 'seal'
-    const goal = this.activeGoal(), status = goal && goalStatus(this, goal)
+    const goal = this.activeGoal(), status = goal && goalProgress(this, goal)
     const required = status?.ready ? status.cost[currency]?.sub(this.state.res[currency] ?? 0) : undefined
     if (!required?.gt(0) && target && this.canAfford({ [currency]: this.prestigeTargetCost(layer) })) return 0
     if (layer === 'ascend' && !this.state.stars.includes('s2.gate')) return Infinity
@@ -1389,7 +1389,7 @@ export class Game {
     const goal = this.activeGoal()
     if (goal && this.hasGrant('automation.queue') && this.familiarEnabled('fam.queue')) next = Math.min(next, goalStatus(this, goal).seconds)
     if (goal && this.state.automation.supply && this.familiarEnabled('fam.queue')) {
-      const status = goalStatus(this,goal)
+      const status = goalProgress(this,goal)
       if (status.ready) {
         const cost=this.supplyGoalCost(this.settlementFundingCost(status.cost) ?? status.cost),choice=scheduleSupply(this,cost),plan=choice?.currency?this.state.supplyPlans[choice.currency]:undefined
         if(choice && choice.eta.lte(this.affordability(cost).eta))
@@ -2889,7 +2889,7 @@ export class Game {
     if (this.runWeightedSupply()) return
     if (!this.state.automation.supply || !this.familiarEnabled('fam.queue')) return
     const goal=this.activeGoal();if (!goal) return
-    const status=goalStatus(this,goal);if (!status.ready || status.complete) return
+    const status=goalProgress(this,goal);if (!status.ready || status.complete) return
     const cost=this.supplyGoalCost(this.settlementFundingCost(status.cost) ?? status.cost),choice=scheduleSupply(this,cost), plan=choice?.currency ? this.state.supplyPlans[choice.currency] : undefined
     if (!plan || choice!.eta.gt(this.affordability(cost).eta)) return
     this.state.automation.supplyCurrency=choice!.currency

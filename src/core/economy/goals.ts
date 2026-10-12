@@ -59,13 +59,13 @@ export function goalProgress(g: Game, goal: ProgressGoal): Omit<GoalStatus, 'sec
 
 export function goalStatus(g: Game, goal: ProgressGoal): GoalStatus {
   const { complete, ready, cost } = goalProgress(g, goal)
-  const { eta, missing } = g.goalFunding(cost)
+  const { eta, missing } = g.canAfford(cost) ? { eta: new Decimal(0), missing: [] } : g.goalFunding(cost)
   return { complete, ready, cost, missing, eta: complete ? new Decimal(0) : eta,
     seconds: complete ? 0 : ready ? eta.toNumber() : Infinity }
 }
 
 export function actGoal(g: Game, goal: ProgressGoal): boolean {
-  const s = goalStatus(g, goal)
+  const s = goalProgress(g, goal)
   if (s.complete || !s.ready || !g.canAfford(s.cost)) return false
   return goal.kind === 'research' ? g.research(goal.id) : goal.kind === 'upgrade' ? g.buyUpgrade(goal.id)
     : goal.kind === 'star' ? g.lightStar(goal.id) : GOAL_HANDLERS.get(goal.kind)?.act(g, goal) ?? false

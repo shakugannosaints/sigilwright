@@ -1,14 +1,26 @@
 import Decimal from 'break_eternity.js'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import '../src/content'
 import { Game } from '../src/core/economy/game'
 import { R } from '../src/core/registry'
-import { goalStatus } from '../src/core/economy/goals'
+import { actGoal, goalStatus } from '../src/core/economy/goals'
 import { serialize, deserialize } from '../src/core/save/save'
 import { graduationHex } from '../src/content/testing/graduationPresets'
 import { SCHEMA, ECONOMY_VERSION } from '../src/core/economy/state'
 
 describe('projects, queues and legacy rights', () => {
+  it('executes funded goals and rejects blocked goals without forecasting production', () => {
+    const g = new Game(), forecast = vi.spyOn(g, 'goalFunding').mockImplementation(() => { throw new Error('Unneeded forecast') })
+    const goal = { kind: 'upgrade' as const, id: 'u.ink', level: 1 }
+    expect(actGoal(g, goal)).toBe(false)
+    expect(actGoal(g, { kind: 'research', id: 'r.sub' })).toBe(false)
+    g.state.res.mana = new Decimal(1e6)
+    expect(goalStatus(g, goal).eta.eq(0)).toBe(true)
+    expect(actGoal(g, goal)).toBe(true)
+    expect(g.state.upgrades['u.ink']).toBe(1)
+    expect(actGoal(g, goal)).toBe(false)
+    expect(forecast).not.toHaveBeenCalled()
+  })
   it('organizes all chapters into the specified real research and work milestones', () => {
     expect([1,2,3,4,5,6].map(ch => R.projects.all().filter(p => p.chapter === ch).length)).toEqual([5,7,8,11,10,10])
     expect(R.projects.all().flatMap(p => p.goals).every(g => g.kind === 'album' || g.kind === 'milestone' || !!R.research.get(g.id) || !!R.upgrades.get(g.id))).toBe(true)

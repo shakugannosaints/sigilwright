@@ -1,7 +1,7 @@
-// Private input stays outside the repo: <save file> <output directory> <skip|full|solve> [offline seconds] [baseline regions.ts]
+// Private input stays outside the repo: <save file> <output directory> <skip|full|solve> [offline seconds] [baseline regions.ts or source directory]
 import { createServer } from 'vite'
-import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
-import { resolve, dirname } from 'node:path'
+import { readFileSync, mkdirSync, writeFileSync, statSync, existsSync } from 'node:fs'
+import { resolve, dirname, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createHash } from 'node:crypto'
 import { strict as assert } from 'node:assert'
@@ -10,8 +10,16 @@ if (!source || !destination || !['skip', 'full', 'solve'].includes(mode)) throw 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..'), output = resolve(destination)
 mkdirSync(output, { recursive: true })
 let usedBaseline = false
+const baselineDirectory = baseline && statSync(baseline).isDirectory()
 const plugins = baseline ? [{ name: 'baseline-regions', enforce: 'pre', load(id) {
-  if (id.replaceAll('\\', '/').endsWith('/src/core/geometry/regions.ts')) { usedBaseline = true; return readFileSync(baseline, 'utf8') }
+  if (baselineDirectory && !id.startsWith('\0')) {
+    const path = relative(root, id)
+    if (!path.startsWith('..')) {
+      const source = resolve(baseline, path)
+      if (existsSync(source)) { usedBaseline = true; return readFileSync(source, 'utf8') }
+    }
+  }
+  else if (id.replaceAll('\\', '/').endsWith('/src/core/geometry/regions.ts')) { usedBaseline = true; return readFileSync(baseline, 'utf8') }
 } }] : []
 const server = await createServer({ root, configFile: false, plugins, cacheDir: resolve(output, 'vite'),
   optimizeDeps: { noDiscovery: true }, appType: 'custom', server: { middlewareMode: true, ws: false, hmr: false, watch: null } })
