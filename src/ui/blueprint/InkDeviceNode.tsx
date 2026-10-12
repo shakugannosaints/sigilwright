@@ -20,7 +20,8 @@ export function InkDeviceNode({ data, selected }: NodeProps) {
   useLocale(); useTicker(3)
   const display = useBlueprintDisplay()
   const node = game.state.blueprint.nodes.find(n => n.id === data.nodeId)
-  const summaries = useLibrarySummaries(game, !!node && node.type !== 'ink-source' && game.hasResearch('r.ink.processing'))
+  const [choosingProcessing, setChoosingProcessing] = useState(false)
+  const summaries = useLibrarySummaries(game, !!node && node.type !== 'ink-source' && game.hasResearch('r.ink.processing'), choosingProcessing ? undefined : node?.design ? [node.design] : [])
   const nf = useUI(s => s.settings.numberFormat), [amount, setAmount] = useState('1')
   const updateInternals = useUpdateNodeInternals()
   const portKey = `${node?.type}:${node?.cfg?.color}`
@@ -49,12 +50,17 @@ export function InkDeviceNode({ data, selected }: NodeProps) {
     </div> : <div className="ink-device-controls nodrag nopan">
       <label className="ink-device-recipe">{t('ink.recipe')}<span className="ink-choice"><span className="ink-color-mark" aria-hidden="true"><ResGlyph id={inkResource(color)} size={16} /></span><select className="field" aria-label={t('ink.recipe')} value={color} onChange={e => { game.setNodeCfg(node.id, { color: INK_IDS.indexOf(e.target.value as InkId) }); saveNow() }}>{available.map(id => <option key={id} value={id}>{t(`res.ink.${id}`)}</option>)}</select></span></label>
       {available.length === 0 && <button className="btn sm" onClick={() => useUI.getState().focusCodex('r.ink.fire')}>{t('ink.unlockColor')}</button>}
-      {game.hasResearch('r.ink.processing') && <div className="ink-processing-choice">
+      {game.hasResearch('r.ink.processing') && <div className="ink-processing-choice" onBlur={e => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setChoosingProcessing(false)
+      }}>
         <label className="ink-device-recipe"><span className="ink-help-label">{t('processing.design')}<Help title={t('processing.design')} article="ink-processing">{t('processing.help')}</Help></span><select className="field" aria-label={t('processing.design')} value={node.design ?? ''}
+          onFocus={() => setChoosingProcessing(true)}
           onChange={e => { if (game.setInkProcessingDesign(node.id, e.target.value || undefined)) saveNow() }}>
           <option value="">{t('processing.builtin')}</option>
           {game.state.designOrder.filter(id=>summaries.cache.current(game,id)?.kind==='processing'||id===node.design).map(id => <option key={id} value={id} disabled={!game.designReady(id)||summaries.cache.current(game,id)?.kind!=='processing'}>{game.state.designs[id].name}</option>)}
         </select></label>
+        {choosingProcessing && summaries.pending && <span className="dim" role="status">{t('analysis.updating')}</span>}
+        {choosingProcessing && summaries.error && <button className="btn sm" onClick={summaries.retry}>{t('ui.text.9439b96d51')}</button>}
         {node.design && game.state.designs[node.design] && <>
           <SigilThumb doc={game.state.designs[node.design].doc} size={78} glow />
           <div className="ink-device-stat"><span>{t('processing.factor')}<Help title={t('processing.factor')} article="ink-processing">{t('processing.factor.help')}</Help></span><span className="mono" data-device-processing-factor>{fmtMul(status?.processingFactor ?? 0, nf)}</span></div>

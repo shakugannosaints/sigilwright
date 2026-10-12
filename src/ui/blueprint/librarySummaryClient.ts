@@ -8,7 +8,8 @@ export class LibrarySummaryClient {
   private cache
   private listeners = new Set<() => void>()
   private revision = 0
-  private users = 0
+  private users = new Map<object, readonly string[] | undefined>()
+  private active = new Set<string>()
   private seq = 0
   private worker?: Worker
   private busy = false
@@ -25,46 +26,66 @@ export class LibrarySummaryClient {
   private publish() {
     this.refreshTimer ??= setTimeout(() => { this.refreshTimer = undefined; this.changed() }, 100)
   }
-  watch() {
-    clearTimeout(this.idle); this.users++
+  /** Undefined requests the catalog; scoped consumers take priority over it. */
+  watch(ids?: readonly string[]) {
+    const lease = {}
+    clearTimeout(this.idle); this.users.set(lease, ids)
     this.request()
     let released = false
     return () => {
       if (released) return
       released = true
-      if (--this.users === 0) this.idle = setTimeout(() => this.stop(), 100)
+      this.users.delete(lease)
+      if (!this.users.size) this.idle = setTimeout(() => this.stop(), 100)
+      else this.request()
     }
+  }
+  private wanted() {
+    const ids = new Set<string>()
+    for (const scope of this.users.values()) if (scope) for (const id of scope) ids.add(id)
+    if ([...this.users.values()].some(scope => scope === undefined)) for (const id of this.g.state.designOrder) ids.add(id)
+    return [...ids]
   }
   request = () => {
     if (this.owner !== this.g.state) { this.stop(); this.owner = this.g.state; this.error = false }
-    if (!this.users || this.busy || this.timer || this.error) return
-    if (!this.cache.pending(this.g).length) return
+    const ids = this.wanted()
+    // Scrolling or closing a selector must not leave an unrelated expensive
+    // drawing occupying the only queue. Keep the Worker warm otherwise.
+    const urgent = new Set<string>()
+    for (const scope of this.users.values()) if (scope) for (const id of scope) urgent.add(id)
+    const missingUrgent = this.cache.pending(this.g, [...urgent])
+    if (this.busy && (!ids.some(id => this.active.has(id)) ||
+      missingUrgent.length > 0 && !missingUrgent.some(row => this.active.has(row.id)))) this.stop()
+    if (!this.users.size || this.busy || this.timer || this.error) return
+    if (!this.cache.pending(this.g, ids).length) return
     this.timer = setTimeout(() => { this.timer = undefined; this.start() }, 40)
   }
   retry = () => { this.error = false; this.changed(); this.request() }
   private stop() {
     this.seq++; clearTimeout(this.timer); clearTimeout(this.refreshTimer); clearTimeout(this.idle)
     this.timer = this.refreshTimer = this.idle = undefined
-    this.worker?.terminate(); this.worker = undefined; this.sent = undefined; this.busy = false
+    this.worker?.terminate(); this.worker = undefined; this.sent = undefined; this.busy = false; this.active.clear()
   }
   private start() {
-    if (!this.users || this.error) return
-    for (const id of this.g.state.designOrder) if (!this.cache.current(this.g, id)) rememberProductionSummary(this.g, id)
+    if (!this.users.size || this.error) return
+    const ids = this.wanted()
+    for (const id of ids) if (!this.cache.current(this.g, id)) rememberProductionSummary(this.g, id)
     // Finish small batches so a later edit takes priority before the remaining
     // library, rather than waiting behind a whole cold 68-design scan.
-    const requests = this.cache.pending(this.g).slice(0, 4)
+    const requests = this.cache.pending(this.g, ids).slice(0, 4)
     if (!requests.length) { this.publish(); return }
     const owner = this.g.state, seq = ++this.seq
     this.busy = true
+    this.active = new Set(requests.map(row => row.id))
     const valid = () => this.seq === seq && this.busy
-    const finish = () => { clearTimeout(this.timer); this.timer = undefined; this.busy = false; this.publish(); this.request() }
+    const finish = () => { clearTimeout(this.timer); this.timer = undefined; this.busy = false; this.active.clear(); this.publish(); this.request() }
     const fail = () => {
       if (!valid()) return
       this.worker?.terminate(); this.worker = undefined; this.sent = undefined; this.error = true; finish()
     }
     const accept = (results: SummaryResult[]) => {
-      if (this.g.state !== owner || !this.users) return
-      for (const row of results) this.cache.accept(this.g, row)
+      if (this.g.state !== owner || !this.users.size) return
+      for (const row of results) { this.active.delete(row.id); this.cache.accept(this.g, row) }
       this.publish()
     }
     if (typeof Worker !== 'undefined') {
@@ -92,7 +113,7 @@ export class LibrarySummaryClient {
       let index = 0
       const next = () => {
         if (!valid()) return
-        if (this.g.state !== owner || !this.users) { finish(); return }
+        if (this.g.state !== owner || !this.users.size) { finish(); return }
         try { accept([computeSummary(this.g, requests[index++], false)]) } catch { fail(); return }
         if (index < requests.length) this.timer = setTimeout(next, 0)
         else finish()

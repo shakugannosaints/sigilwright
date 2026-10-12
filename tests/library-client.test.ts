@@ -104,3 +104,39 @@ it('bounds batches and reuses the warm snapshot until an edit changes its contex
   respond(worker);expect(cache.pending(g)).toEqual([])
   release();vi.advanceTimersByTime(100)
 })
+
+it('unions scoped leases without analyzing other saved drawings', () => {
+  const {client,g,cache,id}=setup(), second=g.createDesign('two',emptyDoc()), hidden=g.createDesign('hidden',emptyDoc())
+  const releaseOne=client.watch([id]),releaseTwo=client.watch([second,id]),releaseEmpty=client.watch([])
+  vi.advanceTimersByTime(40)
+  const worker=FakeWorker.all[0]
+  expect(worker.postMessage.mock.calls[0][0].requests.map((row:{id:string})=>row.id)).toEqual([id,second])
+  respond(worker);vi.advanceTimersByTime(200)
+  expect(cache.pending(g).map(row=>row.id)).toEqual([hidden])
+  expect(worker.postMessage).toHaveBeenCalledOnce()
+  releaseOne();releaseTwo();releaseEmpty();vi.advanceTimersByTime(100)
+})
+
+it('prioritizes a visible drawing and interrupts an unrelated catalog batch', () => {
+  const {client,g,cache}=setup()
+  for(let i=0;i<6;i++)g.createDesign(`extra-${i}`,emptyDoc())
+  const releaseCatalog=client.watch();vi.advanceTimersByTime(40)
+  const stale=FakeWorker.all[0],target=g.state.designOrder.at(-1)!
+  const releaseVisible=client.watch([target]);vi.advanceTimersByTime(40)
+  expect(stale.terminate).toHaveBeenCalledOnce()
+  respond(stale);expect(cache.current(g,target)).toBeUndefined()
+  const worker=FakeWorker.all[1]
+  expect(worker.postMessage.mock.calls[0][0].requests[0].id).toBe(target)
+  respond(worker);expect(cache.current(g,target)).toBeDefined()
+  releaseVisible();releaseCatalog();vi.advanceTimersByTime(100)
+})
+
+it('cancels work after its last scoped request is released while another lease stays mounted', () => {
+  const {client,id,cache,g}=setup()
+  const releaseEmpty=client.watch([]),release=client.watch([id])
+  vi.advanceTimersByTime(40);const worker=FakeWorker.all[0]
+  release();expect(worker.terminate).toHaveBeenCalledOnce()
+  respond(worker);expect(cache.current(g,id)).toBeUndefined()
+  vi.advanceTimersByTime(200);expect(FakeWorker.all).toHaveLength(1)
+  releaseEmpty();vi.advanceTimersByTime(100)
+})

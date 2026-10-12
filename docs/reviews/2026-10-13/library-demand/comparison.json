@@ -1,0 +1,204 @@
+{
+  "baselineCommit": "58a7004869f390746ccd46dfd907fc99c348ff45",
+  "inputSha256": "61295877c08635f9489f64fbb51374e8c8fc93c2e008239425edb2e9ce23f52a",
+  "allSixRunsRatesIdentical": true,
+  "firstRateMedianMs": {
+    "before": 13169.522400000002,
+    "after": 13100.087599999999
+  },
+  "libraryRequestsPerRun": {
+    "before": [
+      4,
+      4,
+      4
+    ],
+    "after": [
+      2,
+      2,
+      2
+    ]
+  },
+  "summary": {
+    "before": [
+      {
+        "scenario": "startup",
+        "frameP95Ms": 16.800000000000182,
+        "frameMaxMs": 1100,
+        "longTasks": 15,
+        "longTaskTotalMs": 5277,
+        "longTaskMaxMs": 679,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "blueprint-idle",
+        "frameP95Ms": 16.799999999999272,
+        "frameMaxMs": 17,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-edit",
+        "frameP95Ms": 16.899999999997817,
+        "frameMaxMs": 33.5,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-online",
+        "frameP95Ms": 16.80000000000291,
+        "frameMaxMs": 17,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 4.899999998509884,
+        "tickMaxMs": 14.100000001490116,
+        "calls": {
+          "applyCurioFloors": 90,
+          "runWeightedSupply": 90,
+          "automationWake": 114,
+          "productionShape": 114,
+          "flow": 1476,
+          "productionFor": 246,
+          "observeReforgePeak": 114,
+          "checkUnlocks": 114,
+          "rate": 18,
+          "bestCurveP": 72,
+          "reforgeGain": 72
+        }
+      }
+    ],
+    "after": [
+      {
+        "scenario": "startup",
+        "frameP95Ms": 16.80000000000109,
+        "frameMaxMs": 1250,
+        "longTasks": 14,
+        "longTaskTotalMs": 5231,
+        "longTaskMaxMs": 781,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "blueprint-idle",
+        "frameP95Ms": 16.799999999999272,
+        "frameMaxMs": 16.900000000001455,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-edit",
+        "frameP95Ms": 16.899999999997817,
+        "frameMaxMs": 83.39999999999782,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-online",
+        "frameP95Ms": 16.799999999999272,
+        "frameMaxMs": 17,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 4.700000002980232,
+        "tickMaxMs": 15.600000001490116,
+        "calls": {
+          "applyCurioFloors": 90,
+          "runWeightedSupply": 90,
+          "automationWake": 114,
+          "productionShape": 114,
+          "flow": 1476,
+          "productionFor": 246,
+          "observeReforgePeak": 114,
+          "checkUnlocks": 114,
+          "rate": 18,
+          "bestCurveP": 72,
+          "reforgeGain": 72
+        }
+      }
+    ]
+  },
+  "measuredQueueSourceHashes": {
+    "src/core/economy/game.ts": "5e770eb5e657a90b37137743e89cc0b0125acf0601707dba43a2e8525077ec56",
+    "src/ui/compute.worker.ts": "fc3526f3020c9a9630f4fd483c4a97024e58ee04f0c2ce5f5f496503cf329fb5",
+    "src/ui/blueprint/blueprintPreview.ts": "238b105facbcef3d67308dee60f86f2b9f82f85c71f8fcb27641ab07617bc1ca",
+    "src/ui/blueprint/blueprintPreviewClient.ts": "7ff6803d104a61ca4d870b154826f37b2be7e2cb15517501417d0e4abfdbe9ec",
+    "src/ui/blueprint/blueprintPreviewEngine.ts": "7e3cd0ae032b911545caf60d98a3fcef101e958f3a829a4e1c0ede0f14aa5892",
+    "src/ui/blueprint/BlueprintDisplay.tsx": "1fa36a88db6005c42c83e1bbad8ec8fde7b3d7470c4003cb2ff362901d7290b6",
+    "src/ui/shell/shellPreview.ts": "cdca9719412a3825a2283924b7f581ddcc1fc0b4738d1005b182767a85d5958e",
+    "src/ui/shell/shell.worker.ts": "829b42b666ea54ed4cbc34d0f1c8c7e1a87e121bb9faa6310e4dbcd34b14ee32",
+    "src/ui/shell/shellPreviewClient.ts": "0a490062a8bb0528e503acdd2b20b5f08b0a342c70851540e6e75d27fc8e52c9",
+    "src/ui/snapshotPreviewClient.ts": "389591cca62294196180b34f3774c02c69857036bf08d53bf153bc558cd0f74c",
+    "src/ui/blueprint/librarySummaryClient.ts": "c7175c7f571df1f33b0acb3f31a97bc6ac6179b3f7a884cebc5c1ce520afa470",
+    "src/ui/blueprint/useLibrarySummaries.ts": "1cdea48c863dddbf2193f259fc5afdc9b99eebdcb541d17e01d8f4f3c6456c01",
+    "src/ui/blueprint/library.worker.ts": "5f7cae04e44286b000812edf6e57a56a50e099178e232ae86431f04c65ebf4cb"
+  },
+  "finalSourceHashes": {
+    "src/ui/blueprint/librarySummaryClient.ts": "c7175c7f571df1f33b0acb3f31a97bc6ac6179b3f7a884cebc5c1ce520afa470",
+    "src/ui/blueprint/librarySummaries.ts": "fbaa222bbeb0796d4b8c56dde4db0f7190841c0640557be9e19395a3ad7fa294",
+    "src/ui/blueprint/useLibrarySummaries.ts": "1cdea48c863dddbf2193f259fc5afdc9b99eebdcb541d17e01d8f4f3c6456c01",
+    "src/ui/blueprint/panels.tsx": "cb87cf286fb249c056528cee45006d5413bc95cbc322ca08a3a472524d08d8ed",
+    "src/ui/blueprint/InkDeviceNode.tsx": "1d19b694105998651433bbaf64e9184cd37ce3e44cd3d634190b2b92d8f86b99"
+  },
+  "measuredBuildAssets": {
+    "before": {
+      "shell-startup-DZKU-jZ8.js": "365333725f48d4f2c6472b3a12ba693bc6ec9777e6ef1248e83baac81574b161",
+      "releases-B-KfJzP1.js": "1ddf4cf383e9e91edb013105f21f4483bfd7668011e0eb8b038c9ae9186045c9",
+      "rolldown-runtime-hePW80VL.js": "580ad8c58061a4dde99bde0a56905e382f0568516ee2f5b84dbfb52085709021",
+      "vendor-DIj6wGxG.js": "e60cf2c231cdefd9e7892defbbd34c2e007226a4bd3bcea28240b880a0e2904b",
+      "code.worker-DqVO1Lvf.js": "cbf75e4ee12825eea1883b610bed0e5b5bab63f06df02a848f161956e15285d9",
+      "compute.worker-D-LI_ydM.js": "48236356dd4832c3dfc4f675d85e4a7e362420b2987b8dfb68946583bd002907",
+      "nested.worker-DwRw2-0X.js": "7ef0145eaca6ba7e2f36d36285d544d908c862f695b6566278372b537b6ab1a0",
+      "save.worker-D3NOmua8.js": "64a269318e5508110ae08a5ab7e6aca72bc72d7602e879b7dfe6298321f0b4fd"
+    },
+    "after": {
+      "shell-startup-fJTq2VGO.js": "e8359b058ba541b28f109b8d5f8dba60c827c9550e712cba5209427b2b0401aa",
+      "releases-B-KfJzP1.js": "1ddf4cf383e9e91edb013105f21f4483bfd7668011e0eb8b038c9ae9186045c9",
+      "rolldown-runtime-hePW80VL.js": "580ad8c58061a4dde99bde0a56905e382f0568516ee2f5b84dbfb52085709021",
+      "vendor-DIj6wGxG.js": "e60cf2c231cdefd9e7892defbbd34c2e007226a4bd3bcea28240b880a0e2904b",
+      "code.worker-DqVO1Lvf.js": "cbf75e4ee12825eea1883b610bed0e5b5bab63f06df02a848f161956e15285d9",
+      "compute.worker-Cn6w08Ps.js": "db99bbf8286c41552356defec4ab2edd432111454e37db65893ad13c0baf9fd9",
+      "nested.worker-DwRw2-0X.js": "7ef0145eaca6ba7e2f36d36285d544d908c862f695b6566278372b537b6ab1a0",
+      "save.worker-D3NOmua8.js": "64a269318e5508110ae08a5ab7e6aca72bc72d7602e879b7dfe6298321f0b4fd"
+    }
+  },
+  "finalBuildAssets": {
+    "shell-startup-CKxBt9lU.js": "af9b77bf1ebc0671dbde2c67b3a01d36809c1597ba81337294bf63b9c1ec9eec",
+    "releases-B-KfJzP1.js": "1ddf4cf383e9e91edb013105f21f4483bfd7668011e0eb8b038c9ae9186045c9",
+    "rolldown-runtime-hePW80VL.js": "580ad8c58061a4dde99bde0a56905e382f0568516ee2f5b84dbfb52085709021",
+    "vendor-DIj6wGxG.js": "e60cf2c231cdefd9e7892defbbd34c2e007226a4bd3bcea28240b880a0e2904b",
+    "code.worker-DqVO1Lvf.js": "cbf75e4ee12825eea1883b610bed0e5b5bab63f06df02a848f161956e15285d9",
+    "compute.worker-Cn6w08Ps.js": "db99bbf8286c41552356defec4ab2edd432111454e37db65893ad13c0baf9fd9",
+    "nested.worker-DwRw2-0X.js": "7ef0145eaca6ba7e2f36d36285d544d908c862f695b6566278372b537b6ab1a0",
+    "save.worker-D3NOmua8.js": "64a269318e5508110ae08a5ab7e6aca72bc72d7602e879b7dfe6298321f0b4fd"
+  },
+  "profiles": {
+    "before": {
+      "sha256": "160e8786914d4680a271dc2a3115a4fa459d75b5d9f58974294a336a04078f77",
+      "scope": "First replacement through blueprint idle; no new CPU attribution claimed"
+    },
+    "after": {
+      "sha256": "2e340f472641868d3c3ee9166df3e15e7f7891cafeea7e110bf3a0ed723f290f",
+      "scope": "First replacement through blueprint idle; no new CPU attribution claimed"
+    }
+  },
+  "limits": "Measured candidate precedes selector focus retention and pending-filter copy changes; final production acceptance recorded separately. No Firefox or whole-library completion claim."
+}

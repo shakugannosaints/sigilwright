@@ -2,7 +2,7 @@ import { useDevice } from '../kit/device'
 import { openSheet } from '../kit/MobileSheet'
 import { noteMenuOpened } from '../kit/touch'
 import { openContextMenu } from '../kit/ContextMenu'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Decimal from 'break_eternity.js'
 import { R } from '../../core/registry'
 import type { GameState } from '../../core/economy/types'
@@ -52,17 +52,42 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
   const mobile = useDevice(d => d.mobile)
   const query = useUI(s => s.libraryQuery)
   const setQuery = useUI(s => s.setLibraryQuery)
-  const summaries = useLibrarySummaries(game)
+  const filtered = query.kind !== 'all' || query.elements.length > 0 || query.sort !== 'saved'
+  const list = useRef<HTMLDivElement>(null)
+  const [visibleIds, setVisibleIds] = useState<string[]>([])
+  const scopedIds = scopeLibrary(game.state.designOrder.flatMap(id => {
+    const design = game.state.designs[id]
+    return design ? [{ id, design }] : []
+  }), scope).map(row => row.id)
+  const summaries = useLibrarySummaries(game, true, filtered ? scopedIds : visibleIds)
   const entries = scopeLibrary(game.state.designOrder.flatMap(id => {
     const design = game.state.designs[id]
     if (!design) return []
-    const analysis = game.designReady(id) ? summaries.cache.get(id) : undefined
+    const analysis = summaries.cache.current(game, id)
     const rates = analysis?.kind === 'generator' ? designRates(analysis, game) : undefined
     const rate = ELEMENTS.reduce((sum, e) => sum.add(rates?.[e] ?? 0), new Decimal(0))
     return [{ id, design, analysis, rate, rates }]
   }), scope)
   const rows = queryLibrary(entries, query)
-  const filtered = query.kind !== 'all' || query.elements.length > 0 || query.sort !== 'saved'
+  const rowsKey = JSON.stringify(rows.map(row => row.id))
+  useEffect(() => {
+    const root = list.current
+    if (!root) return
+    const ids: string[] = JSON.parse(rowsKey)
+    if (typeof IntersectionObserver === 'undefined') { setVisibleIds(ids); return }
+    const visible = new Set<string>()
+    const observer = new IntersectionObserver(changes => {
+      for (const entry of changes) {
+        const id = (entry.target as HTMLElement).dataset.designId!
+        if (entry.isIntersecting) visible.add(id)
+        else visible.delete(id)
+      }
+      const next = ids.filter(id => visible.has(id))
+      setVisibleIds(previous => JSON.stringify(previous) === JSON.stringify(next) ? previous : next)
+    }, { root, rootMargin: '100px 0px' })
+    for (const row of root.querySelectorAll('[data-design-id]')) observer.observe(row)
+    return () => observer.disconnect()
+  }, [rowsKey])
   return (
     <aside className="bp-library panel" aria-busy={summaries.pending} data-library-state={summaries.error ? 'error' : summaries.pending ? 'updating' : 'ready'}>
       <div className="panel-title">
@@ -116,12 +141,12 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
             onClick={() => setQuery({ elements: query.elements.includes(e) ? query.elements.filter(x => x !== e) : [...query.elements, e] })}>{t(`res.${e}`)}</button>)}
         </div>
         <div className="lib-filter-info">
-          <span aria-live="polite">{t('bp.filter.count', { count: rows.length, total: entries.length })}</span>
+          <span aria-live="polite">{filtered && summaries.pending ? t('analysis.updating') : t('bp.filter.count', { count: rows.length, total: entries.length })}</span>
           <span className="spacer" />
           {filtered && <button className="lib-element-all" onClick={() => setQuery(defaultLibraryQuery())}>{t('bp.filter.reset')}</button>}
         </div>
       </div>
-      <div className="lib-list scroll">
+      <div ref={list} className="lib-list scroll">
         {rows.map(({ id, design: d, analysis: a, rate }, i) => {
           const n = game.instancesOf(id)
           // Library rendering reads compact worker summaries. Exact kind and
@@ -129,7 +154,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
           const canPlace = !game.designReady(id) ? game.isUnlocked('node', 'sigil')
             : a?.kind==='processing' ? canAddProcessing : a?.kind==='generator'||canAddSigil
           return (
-            <div key={id} data-search-title={d.name} data-search-kind={t('bp.library')} data-guide={i === 0 ? 'lib-first' : undefined} className="lib-item" draggable={!mobile} onDragStart={e => { e.dataTransfer.setData(DND_TYPE, id); e.dataTransfer.effectAllowed = 'copy' }}
+            <div key={id} data-design-id={id} data-search-title={d.name} data-search-kind={t('bp.library')} data-guide={i === 0 ? 'lib-first' : undefined} className="lib-item" draggable={!mobile} onDragStart={e => { e.dataTransfer.setData(DND_TYPE, id); e.dataTransfer.effectAllowed = 'copy' }}
               onClick={e => {
                 // Phone: a tap places the design and lowers the drawer so the new node is in view.
                 if (!mobile || (e.target as Element).closest('button, input, select') || !canPlace) return
@@ -182,7 +207,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
           )
         })}
         {game.state.designOrder.length === 0 && <div className="lib-empty serif">{t('flavor.library.empty')}</div>}
-        {entries.length > 0 && rows.length === 0 && <div className="lib-empty">{t('bp.filter.empty')}</div>}
+        {entries.length > 0 && rows.length === 0 && <div className="lib-empty">{t(summaries.pending ? 'analysis.updating' : 'bp.filter.empty')}</div>}
         {game.state.designOrder.length > 0 && entries.length === 0 && <div className="lib-empty">{t('bp.folder.empty')}</div>}
       </div>
       <div className="lib-foot">

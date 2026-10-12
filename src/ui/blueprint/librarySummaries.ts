@@ -23,11 +23,11 @@ export class LibrarySummaries {
     const d = g.state.designs[id]
     return `${context}|${g.economicContextKey()}|${d.rev}|${g.referencedDesignKey(d.doc)}`
   }
-  pending(g: Game): SummaryRequest[] {
+  pending(g: Game, ids: readonly string[] = g.state.designOrder): SummaryRequest[] {
     this.syncOwner(g)
     const context = g.geometryContextKey(), live = new Set(g.state.designOrder)
     for (const id of this.entries.keys()) if (!live.has(id)) this.entries.delete(id)
-    return g.state.designOrder.filter(id => g.designReady(id)).flatMap(id => {
+    return ids.filter(id => g.designReady(id)).flatMap(id => {
       const key = this.key(g, id, context)
       return this.entries.get(id)?.key === key ? [] : [{ id, key }]
     })
