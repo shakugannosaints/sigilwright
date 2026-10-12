@@ -327,6 +327,8 @@ Shell 几何交接使用 native structured clone 与 `packPreview` 新分配的�
 
 缩略图 raster 的 PNG 编码见 [编码迁移验收](reviews/2026-10-13/png-encoding/README.md)：`pngEncoder` 只转移新读回的 RGBA 缓冲，保留原画布供回退，不得转移分析缓存。共享暖 Worker 空闲 30 秒释放，取消会终止当前任务；无能力／失败／超时／输入超过 32MiB 回退 `toBlob`。Blob 仍由主线程 FileReader 转为自包含 data URL，像素与 SVG 叠加语义不变。主线程仍生成 SVG、绘制并读回像素，此迁移没有消除首屏约一秒的长帧。测启动时必须同时等待主线程及 PNG Worker 编码安静，不能仅追踪 HTMLCanvasElement.toBlob。输入缓冲预算不等于全部堆内存上限。
 
+后续 [位图传递验收](reviews/2026-10-13/bitmap-transfer/README.md) 将默认输入改为原画布的独立 ImageBitmap，避免主线程显式 RGBA 读取；复制 API 缺失／拒绝仍走 RGBA，Worker 失败仍可用原画布。只转移新副本，成功由 Worker 关闭；取消／超时后晚到的副本由客户端关闭，不能向新任务发送或终止新 Worker。复制也必须纳入启动完成条件，不能只等已经发出的 PNG 消息。浏览器内部可能仍在位图复制时完成 SVG 绘制，约一秒的长帧尚未消除。
+
 ## 界面本地化
 
 `src/i18n` 提供简体中文与英文，默认沿用中文。语言存于独立设置 `sigilwright.settings.v1.locale`，不进入游戏存档、解算上下文或几何缓存键。修改设置后 `setLocale` 通知展示层，更新 HTML lang 与标题；组件用 `useLocale` 订阅，含翻译文字的 memo 必须依赖 locale，不能用语言给整个界面换 key，否则会丢失草稿、选区和未提交输入。语言切换清理旧提示窗口，页面搜索按新语言重建文本索引。

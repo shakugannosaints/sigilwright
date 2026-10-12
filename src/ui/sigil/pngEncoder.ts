@@ -2,8 +2,8 @@ const MAX_BYTES = 32 * 1024 * 1024
 const abortError = () => new DOMException('Preview cancelled', 'AbortError')
 const check = (signal?: AbortSignal) => { if (signal?.aborted) throw abortError() }
 
-/** One warm encoder for the serial SVG raster queue. Only fresh readback pixels
- * are transferred; the source canvas remains usable for a failed-worker fallback. */
+/** One warm encoder for the serial SVG raster queue. Transfer a fresh bitmap
+ * when supported, keeping the source canvas intact for a failed-worker fallback. */
 export class PngEncoder {
   private worker?: Worker
   private idle?: ReturnType<typeof setTimeout>
@@ -60,11 +60,25 @@ export class PngEncoder {
         worker.onerror = event => { event?.preventDefault(); finish(new Error('preview encode worker')) }
         signal?.addEventListener('abort', abort, { once: true })
         check(signal)
-        // This readback has its own buffer. Transferring it cannot detach a
-        // geometry cache or the canvas pixels used by the compatibility path.
-        const pixels = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height).data
         timer = setTimeout(() => finish(new Error('preview encode timeout')), 10000)
-        worker.postMessage({ seq, width: canvas.width, height: canvas.height, pixels: pixels.buffer }, [pixels.buffer])
+        const width = canvas.width, height = canvas.height
+        const post = (bitmap?: ImageBitmap) => {
+          // A copy may finish after cancellation/timeout and a new job may now
+          // own the encoder. Release that copy without disturbing the new job.
+          if (settled) { bitmap?.close(); return }
+          try {
+            check(signal)
+            if (bitmap) worker.postMessage({ seq, width, height, bitmap }, [bitmap])
+            else {
+              const pixels = canvas.getContext('2d')!.getImageData(0, 0, width, height).data
+              worker.postMessage({ seq, width, height, pixels: pixels.buffer }, [pixels.buffer])
+            }
+          } catch (error) { bitmap?.close(); finish(error instanceof Error ? error : new Error(String(error))) }
+        }
+        if (typeof createImageBitmap === 'function') {
+          try { void createImageBitmap(canvas).then(post, () => post()) }
+          catch { post() }
+        } else post()
       } catch (error) { finish(error instanceof Error ? error : new Error(String(error))) }
     })
   }

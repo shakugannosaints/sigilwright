@@ -15,7 +15,7 @@ async function open(noObserver = false) {
   await page.addInitScript(noObserver => {
     if (noObserver) window.IntersectionObserver = undefined
     window.libraryRequests = []
-    window.pngRequests = 0; window.pngReplies = []
+    window.pngRequests = 0; window.pngReplies = []; window.pngTransports = { bitmap: 0, pixels: 0 }
     const NativeWorker = window.Worker
     window.Worker = class extends NativeWorker {
       constructor(url, options) {
@@ -24,7 +24,7 @@ async function open(noObserver = false) {
       }
       postMessage(data, ...args) {
         if (this.role === 'library') window.libraryRequests.push(data.requests.map(row => row.id))
-        if (this.role === 'png') window.pngRequests++
+        if (this.role === 'png') { window.pngRequests++; window.pngTransports[data.bitmap ? 'bitmap' : 'pixels']++ }
         return super.postMessage(data, ...args)
       }
     }
@@ -68,7 +68,7 @@ async function load(page, synthetic = false) {
       return { visible, pendingVisible: visible.filter(id => g.designReady(id) && !cache.current(g, id)),
         ready: g.state.designOrder.filter(id => cache.current(g, id)), missing: cache.pending(g).map(row => row.id),
         selected: g.state.blueprint.nodes.flatMap(n => n.type.startsWith('ink-') && n.design ? [n.design] : []),
-        requests: window.libraryRequests, png: { requests: window.pngRequests, replies: window.pngReplies },
+        requests: window.libraryRequests, png: { requests: window.pngRequests, replies: window.pngReplies, transports: window.pngTransports },
         rates: Object.fromEntries(Object.entries(g.produce).map(([id, n]) => [id, n.toString()])) }
     }
   }, { code, synthetic })

@@ -1,0 +1,169 @@
+{
+  "browser": "Edge",
+  "errors": [],
+  "checks": [
+    {
+      "mode": "worker",
+      "workers": 2,
+      "rows": [
+        {
+          "scenario": "alpha-gradient-overlap",
+          "ms": 77.09999999403954,
+          "channels": 262144,
+          "changed": 0,
+          "maxError": 0
+        },
+        {
+          "scenario": "non-scaling-svg",
+          "ms": 0,
+          "channels": 262144,
+          "changed": 0,
+          "maxError": 0
+        },
+        {
+          "scenario": "nested-ray-thumbnail",
+          "ms": 0,
+          "channels": 65536,
+          "changed": 0,
+          "maxError": 0
+        }
+      ]
+    },
+    {
+      "mode": "bitmap-unavailable",
+      "workers": 2,
+      "rows": [
+        {
+          "scenario": "alpha-gradient-overlap",
+          "ms": 18.5,
+          "channels": 262144,
+          "changed": 0,
+          "maxError": 0
+        },
+        {
+          "scenario": "non-scaling-svg",
+          "ms": 0,
+          "channels": 262144,
+          "changed": 0,
+          "maxError": 0
+        },
+        {
+          "scenario": "nested-ray-thumbnail",
+          "ms": 0,
+          "channels": 65536,
+          "changed": 0,
+          "maxError": 0
+        }
+      ]
+    },
+    {
+      "mode": "bitmap-failure",
+      "workers": 2,
+      "rows": [
+        {
+          "scenario": "alpha-gradient-overlap",
+          "ms": 13.199999995529652,
+          "channels": 262144,
+          "changed": 0,
+          "maxError": 0
+        },
+        {
+          "scenario": "non-scaling-svg",
+          "ms": 0,
+          "channels": 262144,
+          "changed": 0,
+          "maxError": 0
+        },
+        {
+          "scenario": "nested-ray-thumbnail",
+          "ms": 0,
+          "channels": 65536,
+          "changed": 0,
+          "maxError": 0
+        }
+      ]
+    },
+    {
+      "mode": "unavailable",
+      "workers": 0,
+      "rows": [
+        {
+          "scenario": "alpha-gradient-overlap",
+          "ms": 5.399999998509884,
+          "channels": 262144,
+          "changed": 0,
+          "maxError": 0
+        },
+        {
+          "scenario": "non-scaling-svg",
+          "ms": 0,
+          "channels": 262144,
+          "changed": 0,
+          "maxError": 0
+        },
+        {
+          "scenario": "nested-ray-thumbnail",
+          "ms": 0,
+          "channels": 65536,
+          "changed": 0,
+          "maxError": 0
+        }
+      ]
+    },
+    {
+      "mode": "failure",
+      "workers": 2,
+      "rows": [
+        {
+          "scenario": "alpha-gradient-overlap",
+          "ms": 14.299999997019768,
+          "channels": 262144,
+          "changed": 0,
+          "maxError": 0
+        },
+        {
+          "scenario": "non-scaling-svg",
+          "ms": 0,
+          "channels": 262144,
+          "changed": 0,
+          "maxError": 0
+        },
+        {
+          "scenario": "nested-ray-thumbnail",
+          "ms": 0,
+          "channels": 65536,
+          "changed": 0,
+          "maxError": 0
+        }
+      ]
+    },
+    {
+      "mode": "load-failure",
+      "workers": 2,
+      "rows": [
+        {
+          "scenario": "alpha-gradient-overlap",
+          "ms": 17.799999997019768,
+          "channels": 262144,
+          "changed": 0,
+          "maxError": 0
+        },
+        {
+          "scenario": "non-scaling-svg",
+          "ms": 0,
+          "channels": 262144,
+          "changed": 0,
+          "maxError": 0
+        },
+        {
+          "scenario": "nested-ray-thumbnail",
+          "ms": 0,
+          "channels": 65536,
+          "changed": 0,
+          "maxError": 0
+        }
+      ]
+    }
+  ],
+  "limits": "Native Edge pixel parity for RGBA/gradient/overlap, SVG non-scaling strokes and nested ray thumbnails. No Firefox or physical-device validation."
+}

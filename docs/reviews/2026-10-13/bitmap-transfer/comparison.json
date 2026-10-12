@@ -1,0 +1,491 @@
+{
+  "baselineCommit": "6f4f52c90ec09edaa369d70de8bafbca6221079e",
+  "baselineMatchesPriorFinalBuild": true,
+  "allSevenRunsRatesIdentical": true,
+  "inputSha256": "61295877c08635f9489f64fbb51374e8c8fc93c2e008239425edb2e9ce23f52a",
+  "summary": {
+    "before": [
+      {
+        "scenario": "startup",
+        "frameP95Ms": 16.800000000000182,
+        "frameMaxMs": 1066.6999999999998,
+        "longTasks": 14,
+        "longTaskTotalMs": 4806,
+        "longTaskMaxMs": 626,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "blueprint-idle",
+        "frameP95Ms": 16.799999999999272,
+        "frameMaxMs": 16.80000000000291,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-edit",
+        "frameP95Ms": 16.899999999997817,
+        "frameMaxMs": 33.39999999999782,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-online",
+        "frameP95Ms": 16.799999999999272,
+        "frameMaxMs": 17,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 3.8000000044703484,
+        "tickMaxMs": 14,
+        "calls": {
+          "applyCurioFloors": 90,
+          "runWeightedSupply": 90,
+          "automationWake": 114,
+          "productionShape": 114,
+          "flow": 1476,
+          "productionFor": 246,
+          "observeReforgePeak": 114,
+          "checkUnlocks": 114,
+          "rate": 18,
+          "bestCurveP": 72,
+          "reforgeGain": 72
+        }
+      }
+    ],
+    "after": [
+      {
+        "scenario": "startup",
+        "frameP95Ms": 16.800000000000182,
+        "frameMaxMs": 1000,
+        "longTasks": 12,
+        "longTaskTotalMs": 4440,
+        "longTaskMaxMs": 614,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "blueprint-idle",
+        "frameP95Ms": 16.799999999999272,
+        "frameMaxMs": 17,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-edit",
+        "frameP95Ms": 16.900000000001455,
+        "frameMaxMs": 50,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-online",
+        "frameP95Ms": 16.80000000000291,
+        "frameMaxMs": 17,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 4.199999995529652,
+        "tickMaxMs": 15.299999997019768,
+        "calls": {
+          "applyCurioFloors": 90,
+          "runWeightedSupply": 90,
+          "automationWake": 114,
+          "productionShape": 114,
+          "flow": 1476,
+          "productionFor": 246,
+          "observeReforgePeak": 114,
+          "checkUnlocks": 114,
+          "rate": 18,
+          "bestCurveP": 72,
+          "reforgeGain": 72
+        }
+      }
+    ],
+    "wait-check": [
+      {
+        "scenario": "startup",
+        "frameP95Ms": 16.800000000000182,
+        "frameMaxMs": 949.8999999999999,
+        "longTasks": 4,
+        "longTaskTotalMs": 1486,
+        "longTaskMaxMs": 635,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "blueprint-idle",
+        "frameP95Ms": 16.799999999999272,
+        "frameMaxMs": 16.80000000000291,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-edit",
+        "frameP95Ms": 16.900000000001455,
+        "frameMaxMs": 33.20000000000073,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-online",
+        "frameP95Ms": 16.799999999999272,
+        "frameMaxMs": 16.900000000001455,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 4.199999995529652,
+        "tickMaxMs": 16.100000001490116,
+        "calls": {
+          "applyCurioFloors": 30,
+          "runWeightedSupply": 30,
+          "automationWake": 38,
+          "productionShape": 38,
+          "flow": 492,
+          "productionFor": 82,
+          "observeReforgePeak": 38,
+          "checkUnlocks": 38,
+          "rate": 6,
+          "bestCurveP": 24,
+          "reforgeGain": 24
+        }
+      }
+    ]
+  },
+  "profiles": {
+    "before": {
+      "rawSha256": "4d351841211be4509f7cc35b7f633b7c5fb495c80399d5c07a98d2415f67ea4b",
+      "taskPreparationSelfSampleMs": 409.26899999999995,
+      "programSelfSampleMs": 1926.0849999999978,
+      "topOwnSamples": [
+        {
+          "function": "(idle)",
+          "url": "",
+          "line": -1,
+          "column": -1,
+          "selfSampleMs": 15861.302999999974
+        },
+        {
+          "function": "(program)",
+          "url": "",
+          "line": -1,
+          "column": -1,
+          "selfSampleMs": 1926.0849999999978
+        },
+        {
+          "function": "",
+          "url": "http://127.0.0.1:4197/assets/shell-startup-Dr-SdNl2.js",
+          "line": 68,
+          "column": 620756,
+          "selfSampleMs": 409.26899999999995
+        },
+        {
+          "function": "querySelectorAll",
+          "url": "",
+          "line": -1,
+          "column": -1,
+          "selfSampleMs": 110.14299999999994
+        },
+        {
+          "function": "hasResearch",
+          "url": "http://127.0.0.1:4197/assets/shell-startup-Dr-SdNl2.js",
+          "line": 68,
+          "column": 366310,
+          "selfSampleMs": 102.698
+        },
+        {
+          "function": "Le",
+          "url": "http://127.0.0.1:4197/assets/vendor-DIj6wGxG.js",
+          "line": 8,
+          "column": 113973,
+          "selfSampleMs": 83.35900000000001
+        },
+        {
+          "function": "(garbage collector)",
+          "url": "",
+          "line": -1,
+          "column": -1,
+          "selfSampleMs": 70.40400000000001
+        },
+        {
+          "function": "zc",
+          "url": "http://127.0.0.1:4197/assets/vendor-DIj6wGxG.js",
+          "line": 71,
+          "column": 112490,
+          "selfSampleMs": 69.05
+        },
+        {
+          "function": "Z",
+          "url": "http://127.0.0.1:4197/assets/shell-startup-Dr-SdNl2.js",
+          "line": 68,
+          "column": 724699,
+          "selfSampleMs": 54.053000000000004
+        },
+        {
+          "function": "hasResearch",
+          "url": "http://127.0.0.1:4197/assets/shell-startup-Dr-SdNl2.js",
+          "line": 68,
+          "column": 366310,
+          "selfSampleMs": 50.36000000000001
+        },
+        {
+          "function": "getBoundingClientRect",
+          "url": "",
+          "line": -1,
+          "column": -1,
+          "selfSampleMs": 49.769999999999996
+        },
+        {
+          "function": "getBoundingClientRect",
+          "url": "",
+          "line": -1,
+          "column": -1,
+          "selfSampleMs": 45.468
+        }
+      ],
+      "limits": "Cumulative own samples, not a longest-task attribution or total CPU savings; native program samples remain significant"
+    },
+    "after": {
+      "rawSha256": "2229c290c2811d651580f8d00e2e3abf8b9340ecb01efb0bb1cccef3592462d2",
+      "taskPreparationSelfSampleMs": 0,
+      "programSelfSampleMs": 2153.764,
+      "topOwnSamples": [
+        {
+          "function": "(idle)",
+          "url": "",
+          "line": -1,
+          "column": -1,
+          "selfSampleMs": 15766.26300000001
+        },
+        {
+          "function": "(program)",
+          "url": "",
+          "line": -1,
+          "column": -1,
+          "selfSampleMs": 2153.764
+        },
+        {
+          "function": "querySelectorAll",
+          "url": "",
+          "line": -1,
+          "column": -1,
+          "selfSampleMs": 146.77399999999997
+        },
+        {
+          "function": "hasResearch",
+          "url": "http://127.0.0.1:4198/assets/shell-startup-CfVxUuS6.js",
+          "line": 68,
+          "column": 366310,
+          "selfSampleMs": 97.571
+        },
+        {
+          "function": "Le",
+          "url": "http://127.0.0.1:4198/assets/vendor-DIj6wGxG.js",
+          "line": 8,
+          "column": 113973,
+          "selfSampleMs": 80.42099999999999
+        },
+        {
+          "function": "zc",
+          "url": "http://127.0.0.1:4198/assets/vendor-DIj6wGxG.js",
+          "line": 71,
+          "column": 112490,
+          "selfSampleMs": 71.35099999999998
+        },
+        {
+          "function": "(garbage collector)",
+          "url": "",
+          "line": -1,
+          "column": -1,
+          "selfSampleMs": 65.6
+        },
+        {
+          "function": "getBoundingClientRect",
+          "url": "",
+          "line": -1,
+          "column": -1,
+          "selfSampleMs": 49.851000000000006
+        },
+        {
+          "function": "l",
+          "url": "http://127.0.0.1:4198/assets/vendor-DIj6wGxG.js",
+          "line": 8,
+          "column": 109812,
+          "selfSampleMs": 43.446000000000005
+        },
+        {
+          "function": "getBoundingClientRect",
+          "url": "",
+          "line": -1,
+          "column": -1,
+          "selfSampleMs": 42.43400000000001
+        },
+        {
+          "function": "Z",
+          "url": "http://127.0.0.1:4198/assets/shell-startup-CfVxUuS6.js",
+          "line": 68,
+          "column": 724981,
+          "selfSampleMs": 39.27
+        },
+        {
+          "function": "ot",
+          "url": "http://127.0.0.1:4198/assets/vendor-DIj6wGxG.js",
+          "line": 7,
+          "column": 3835,
+          "selfSampleMs": 36.282
+        }
+      ],
+      "limits": "Cumulative own samples, not a longest-task attribution or total CPU savings; native program samples remain significant"
+    },
+    "wait-check": {
+      "rawSha256": "c878550b3ea09fe2b10d06246154b5feb77be2266720dcad4f5e1ade6f4e79d3",
+      "taskPreparationSelfSampleMs": 0,
+      "programSelfSampleMs": 1997.0639999999985,
+      "topOwnSamples": [
+        {
+          "function": "(idle)",
+          "url": "",
+          "line": -1,
+          "column": -1,
+          "selfSampleMs": 16078.242000000042
+        },
+        {
+          "function": "(program)",
+          "url": "",
+          "line": -1,
+          "column": -1,
+          "selfSampleMs": 1997.0639999999985
+        },
+        {
+          "function": "querySelectorAll",
+          "url": "",
+          "line": -1,
+          "column": -1,
+          "selfSampleMs": 142.96699999999996
+        },
+        {
+          "function": "Le",
+          "url": "http://127.0.0.1:4198/assets/vendor-DIj6wGxG.js",
+          "line": 8,
+          "column": 113973,
+          "selfSampleMs": 93.55299999999998
+        },
+        {
+          "function": "hasResearch",
+          "url": "http://127.0.0.1:4198/assets/shell-startup-CfVxUuS6.js",
+          "line": 68,
+          "column": 366310,
+          "selfSampleMs": 81.82099999999994
+        },
+        {
+          "function": "(garbage collector)",
+          "url": "",
+          "line": -1,
+          "column": -1,
+          "selfSampleMs": 76.06099999999998
+        },
+        {
+          "function": "zc",
+          "url": "http://127.0.0.1:4198/assets/vendor-DIj6wGxG.js",
+          "line": 71,
+          "column": 112490,
+          "selfSampleMs": 66.115
+        },
+        {
+          "function": "getBoundingClientRect",
+          "url": "",
+          "line": -1,
+          "column": -1,
+          "selfSampleMs": 54.09699999999997
+        },
+        {
+          "function": "hasResearch",
+          "url": "http://127.0.0.1:4198/assets/shell-startup-CfVxUuS6.js",
+          "line": 68,
+          "column": 366310,
+          "selfSampleMs": 47.139
+        },
+        {
+          "function": "getBoundingClientRect",
+          "url": "",
+          "line": -1,
+          "column": -1,
+          "selfSampleMs": 45.391000000000005
+        },
+        {
+          "function": "l",
+          "url": "http://127.0.0.1:4198/assets/vendor-DIj6wGxG.js",
+          "line": 8,
+          "column": 109812,
+          "selfSampleMs": 38.019000000000005
+        },
+        {
+          "function": "hy",
+          "url": "http://127.0.0.1:4198/assets/shell-startup-CfVxUuS6.js",
+          "line": 68,
+          "column": 652116,
+          "selfSampleMs": 32.192
+        }
+      ],
+      "limits": "Cumulative own samples, not a longest-task attribution or total CPU savings; native program samples remain significant"
+    }
+  },
+  "sourceHashes": {
+    "src/ui/sigil/pngEncoder.ts": "6786a4fe51d8ced38dae20d0b16163e954cd2c627e1d406903d8a43bb67f6dac",
+    "src/ui/sigil/png.worker.ts": "50c136de1f4349dde956c45ee6b38c99bdd7e732570ad76cb8765721bff157ca",
+    "tools/audits/shell-display-bench.mjs": "f04a3316c2b779fd081ce882535c6af79ebcd84f328e53cd089f3f4dd603b61e",
+    "tools/audits/library-demand-browser.mjs": "2738cde605b880f34fedee890eb242cee4fa499a39b540adf866349a4dc9fa2e"
+  },
+  "buildAssets": {
+    "before": {
+      "shell-startup-Dr-SdNl2.js": "8fad2bdd0f16b2762cf534ab9ddaece3806772ee9eb028427f08a8bd2c98c206",
+      "releases-B-KfJzP1.js": "1ddf4cf383e9e91edb013105f21f4483bfd7668011e0eb8b038c9ae9186045c9",
+      "rolldown-runtime-hePW80VL.js": "580ad8c58061a4dde99bde0a56905e382f0568516ee2f5b84dbfb52085709021",
+      "vendor-DIj6wGxG.js": "e60cf2c231cdefd9e7892defbbd34c2e007226a4bd3bcea28240b880a0e2904b",
+      "code.worker-DqVO1Lvf.js": "cbf75e4ee12825eea1883b610bed0e5b5bab63f06df02a848f161956e15285d9",
+      "compute.worker-Cn6w08Ps.js": "db99bbf8286c41552356defec4ab2edd432111454e37db65893ad13c0baf9fd9",
+      "nested.worker-DwRw2-0X.js": "7ef0145eaca6ba7e2f36d36285d544d908c862f695b6566278372b537b6ab1a0",
+      "png.worker-DRYnMpug.js": "318ca240a27e688e745abbf8e4781a0b5b867477c9c49ae4441fe07ab3f3037c",
+      "save.worker-D3NOmua8.js": "64a269318e5508110ae08a5ab7e6aca72bc72d7602e879b7dfe6298321f0b4fd"
+    },
+    "after": {
+      "shell-startup-CfVxUuS6.js": "0127fbb987ba76bf6259ba9192e7bb5b3883a14c5a542b4afb6655d9194dae60",
+      "releases-B-KfJzP1.js": "1ddf4cf383e9e91edb013105f21f4483bfd7668011e0eb8b038c9ae9186045c9",
+      "rolldown-runtime-hePW80VL.js": "580ad8c58061a4dde99bde0a56905e382f0568516ee2f5b84dbfb52085709021",
+      "vendor-DIj6wGxG.js": "e60cf2c231cdefd9e7892defbbd34c2e007226a4bd3bcea28240b880a0e2904b",
+      "code.worker-DqVO1Lvf.js": "cbf75e4ee12825eea1883b610bed0e5b5bab63f06df02a848f161956e15285d9",
+      "compute.worker-Cn6w08Ps.js": "db99bbf8286c41552356defec4ab2edd432111454e37db65893ad13c0baf9fd9",
+      "nested.worker-DwRw2-0X.js": "7ef0145eaca6ba7e2f36d36285d544d908c862f695b6566278372b537b6ab1a0",
+      "png.worker-CriDyY7G.js": "98e438164b66725c137d30d9cba6056f20d1901c3388162b2ac9d9c016b3c32a",
+      "save.worker-D3NOmua8.js": "64a269318e5508110ae08a5ab7e6aca72bc72d7602e879b7dfe6298321f0b4fd"
+    }
+  },
+  "limits": "Three repetitions per side; separately recorded one-run completion check adds bitmap-copy waiting to the harness. No Firefox, input-latency or heap-peak claim."
+}

@@ -16,6 +16,14 @@ try {
     await page.addInitScript(() => {
       window.workerTasks = []
       window.pngEncoders = 0; window.pngRasterAt = 0
+      window.bitmapCopies = 0
+      const bitmapFactory = window.createImageBitmap
+      if (bitmapFactory) window.createImageBitmap = function(...args) {
+        window.bitmapCopies++; window.pngRasterAt=performance.now()
+        const finish=()=>{window.bitmapCopies--;window.pngRasterAt=performance.now()}
+        try { return bitmapFactory.apply(this,args).finally(finish) }
+        catch(error){finish();throw error}
+      }
       const NativeWorker = window.Worker
       window.Worker = class extends NativeWorker {
         constructor(url, options) {
@@ -90,7 +98,7 @@ try {
           const first = d.doc.shapes[0]; if (first) d.doc = { ...d.doc, shapes: [{ ...first, p: { ...first.p, cx: (first.p.cx ?? 0) + .00001 } }, ...d.doc.shapes.slice(1)] };
           d.rev++; g.invalidate(); g.bus.emit('change', undefined) },
         tickReady() { return !online || online.prepareOnlineCaches(g) },
-        artReady() { return encoders === 0 && window.pngEncoders === 0 && performance.now() - Math.max(rasterAt,window.pngRasterAt) > 2000 },
+        artReady() { return encoders === 0 && window.pngEncoders === 0 && window.bitmapCopies === 0 && performance.now() - Math.max(rasterAt,window.pngRasterAt) > 2000 },
         tick() { const start = performance.now(); tickDetails = {}; try { g.tick(.1, .1) } finally {
           stats.tickMs.push(performance.now() - start); stats.tickDetails.push(tickDetails); tickDetails = undefined; stats.tickCount++ } },
         rateCheck() { return Object.fromEntries(Object.entries(g.produce).map(([id, n]) => [id, n.toString()])) },

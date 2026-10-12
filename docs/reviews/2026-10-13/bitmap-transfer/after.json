@@ -1,0 +1,822 @@
+{
+  "browser": "Edge",
+  "build": "bundled production fixture",
+  "inputSha256": "61295877c08635f9489f64fbb51374e8c8fc93c2e008239425edb2e9ce23f52a",
+  "viewport": [
+    1280,
+    800
+  ],
+  "runs": [
+    {
+      "run": 0,
+      "coldReadyMs": 13266.624699999998,
+      "warmReadyMs": 13789.1317,
+      "phases": [
+        {
+          "scenario": "startup",
+          "calls": {},
+          "ms": {},
+          "longTasks": [
+            614,
+            402,
+            63,
+            405
+          ],
+          "tickMs": [],
+          "tickCount": 0,
+          "frameCount": 855
+        },
+        {
+          "scenario": "blueprint-idle",
+          "calls": {},
+          "ms": {},
+          "longTasks": [],
+          "tickMs": [],
+          "tickCount": 0,
+          "frameCount": 209
+        },
+        {
+          "scenario": "stars-edit",
+          "calls": {},
+          "ms": {},
+          "longTasks": [],
+          "tickMs": [],
+          "tickCount": 0,
+          "frameCount": 212
+        },
+        {
+          "scenario": "stars-online",
+          "calls": {
+            "applyCurioFloors": 30,
+            "runWeightedSupply": 30,
+            "automationWake": 38,
+            "productionShape": 38,
+            "flow": 492,
+            "productionFor": 82,
+            "observeReforgePeak": 38,
+            "checkUnlocks": 38,
+            "rate": 6,
+            "bestCurveP": 24,
+            "reforgeGain": 24
+          },
+          "ms": {
+            "applyCurioFloors": 0,
+            "runWeightedSupply": 0.20000000298023224,
+            "automationWake": 0.3999999985098839,
+            "productionShape": 1.7999999821186066,
+            "flow": 10.5,
+            "productionFor": 30.30000003427267,
+            "observeReforgePeak": 5.199999995529652,
+            "checkUnlocks": 4.000000007450581,
+            "rate": 1.6000000014901161,
+            "bestCurveP": 2.5999999940395355,
+            "reforgeGain": 3.2999999970197678
+          },
+          "longTasks": [],
+          "tickMs": [
+            15,
+            5.199999995529652,
+            0.8000000044703484,
+            1.0999999940395355,
+            0.7000000029802322,
+            1.8000000044703484,
+            1.3000000044703484,
+            0.7000000029802322,
+            0.7000000029802322,
+            1.3000000044703484,
+            0.5999999940395355,
+            1.1000000014901161,
+            0.3999999985098839,
+            1,
+            0.3999999985098839,
+            0.3999999985098839,
+            0.9000000059604645,
+            0.6000000014901161,
+            0.29999999701976776,
+            0.5,
+            0.6000000014901161,
+            1.2000000029802322,
+            0.6000000014901161,
+            0.5,
+            0.6000000014901161,
+            0.8999999985098839,
+            0.5,
+            0.5,
+            0.5,
+            0.6999999955296516
+          ],
+          "tickCount": 30,
+          "frameCount": 228
+        }
+      ],
+      "rates": {
+        "fire": "1.8573676524739513e214",
+        "earth": "2.440878270208876e189",
+        "water": "9.24318860703009e211",
+        "wind": "6.744765080416768e194",
+        "steam": "5.942049818805158e211",
+        "magma": "1.689838802452258e189",
+        "thunder": "4.335921615866926e194",
+        "dust": "1.689838802452258e189",
+        "aether": "2.091302280933757e83",
+        "insight": "9.378120899135721e238",
+        "mana": "4.365429509903472e236",
+        "ink.raw": "-2.0816681607638277e-9",
+        "ink.fire": "0.08329515135116167",
+        "ink.wind": "0.07136575919541456",
+        "ink.water": "0.08185615529461235",
+        "ink.earth": "0.07384741532381446"
+      },
+      "tasks": [
+        {
+          "role": "png",
+          "request": true,
+          "seq": 1,
+          "at": 3503,
+          "inventory": false
+        },
+        {
+          "role": "png",
+          "seq": 1,
+          "encoded": true,
+          "bytes": 20674,
+          "at": 3621.60000000149
+        },
+        {
+          "role": "png",
+          "request": true,
+          "seq": 2,
+          "at": 3635.2000000029802,
+          "inventory": false
+        },
+        {
+          "role": "png",
+          "seq": 2,
+          "encoded": true,
+          "bytes": 20703,
+          "at": 3750.2000000029802
+        },
+        {
+          "role": "png",
+          "request": true,
+          "seq": 3,
+          "at": 3758.7000000029802,
+          "inventory": false
+        },
+        {
+          "role": "png",
+          "seq": 3,
+          "encoded": true,
+          "bytes": 19404,
+          "at": 3795.4000000059605
+        },
+        {
+          "role": "png",
+          "request": true,
+          "seq": 4,
+          "at": 3815.9000000059605,
+          "inventory": false
+        },
+        {
+          "role": "png",
+          "seq": 4,
+          "encoded": true,
+          "bytes": 25875,
+          "at": 3825.60000000149
+        },
+        {
+          "role": "png",
+          "request": true,
+          "seq": 5,
+          "at": 3841.9000000059605,
+          "inventory": false
+        },
+        {
+          "role": "png",
+          "seq": 5,
+          "encoded": true,
+          "bytes": 30874,
+          "at": 4087.4000000059605
+        },
+        {
+          "role": "library",
+          "request": true,
+          "seq": 1,
+          "at": 16023.60000000149,
+          "snapshotBytes": 1827600,
+          "inventory": false
+        },
+        {
+          "role": "png",
+          "request": true,
+          "seq": 6,
+          "at": 16366.70000000298,
+          "inventory": false
+        },
+        {
+          "role": "png",
+          "seq": 6,
+          "encoded": true,
+          "bytes": 22705,
+          "at": 16380.70000000298
+        },
+        {
+          "role": "png",
+          "request": true,
+          "seq": 7,
+          "at": 16609.30000000447,
+          "inventory": false
+        },
+        {
+          "role": "png",
+          "seq": 7,
+          "encoded": true,
+          "bytes": 21765,
+          "at": 16614.5
+        },
+        {
+          "role": "library",
+          "request": true,
+          "seq": 2,
+          "at": 16970.90000000596,
+          "inventory": false
+        },
+        {
+          "role": "png",
+          "request": true,
+          "seq": 8,
+          "at": 17054.5,
+          "inventory": false
+        },
+        {
+          "role": "png",
+          "seq": 8,
+          "encoded": true,
+          "bytes": 21702,
+          "at": 17063.40000000596
+        }
+      ]
+    },
+    {
+      "run": 1,
+      "coldReadyMs": 13176.8229,
+      "warmReadyMs": 13806.735,
+      "phases": [
+        {
+          "scenario": "startup",
+          "calls": {},
+          "ms": {},
+          "longTasks": [
+            584,
+            312,
+            69,
+            516
+          ],
+          "tickMs": [],
+          "tickCount": 0,
+          "frameCount": 879
+        },
+        {
+          "scenario": "blueprint-idle",
+          "calls": {},
+          "ms": {},
+          "longTasks": [],
+          "tickMs": [],
+          "tickCount": 0,
+          "frameCount": 210
+        },
+        {
+          "scenario": "stars-edit",
+          "calls": {},
+          "ms": {},
+          "longTasks": [],
+          "tickMs": [],
+          "tickCount": 0,
+          "frameCount": 212
+        },
+        {
+          "scenario": "stars-online",
+          "calls": {
+            "applyCurioFloors": 30,
+            "runWeightedSupply": 30,
+            "automationWake": 38,
+            "productionShape": 38,
+            "flow": 492,
+            "productionFor": 82,
+            "observeReforgePeak": 38,
+            "checkUnlocks": 38,
+            "rate": 6,
+            "bestCurveP": 24,
+            "reforgeGain": 24
+          },
+          "ms": {
+            "applyCurioFloors": 0.10000000149011612,
+            "runWeightedSupply": 0.20000000298023224,
+            "automationWake": 0.5000000074505806,
+            "productionShape": 1.7999999821186066,
+            "flow": 11.100000001490116,
+            "productionFor": 32.5,
+            "observeReforgePeak": 4.499999992549419,
+            "checkUnlocks": 3.3000000044703484,
+            "rate": 0.8999999985098839,
+            "bestCurveP": 1.699999988079071,
+            "reforgeGain": 2.6999999955296516
+          },
+          "longTasks": [],
+          "tickMs": [
+            15.299999997019768,
+            4.199999995529652,
+            1.1000000014901161,
+            0.6000000014901161,
+            0.6999999955296516,
+            1.3999999985098839,
+            1.6999999955296516,
+            0.8000000044703484,
+            0.6000000014901161,
+            1.1000000014901161,
+            0.6000000014901161,
+            0.8999999985098839,
+            0.6000000014901161,
+            1.9000000059604645,
+            0.5999999940395355,
+            0.5,
+            1,
+            1,
+            0.5999999940395355,
+            0.6000000014901161,
+            0.6000000014901161,
+            1.2000000029802322,
+            0.6000000014901161,
+            0.3999999985098839,
+            0.5,
+            1,
+            1,
+            0.5999999940395355,
+            0.5,
+            1
+          ],
+          "tickCount": 30,
+          "frameCount": 232
+        }
+      ],
+      "rates": {
+        "fire": "1.8573676524739513e214",
+        "earth": "2.440878270208876e189",
+        "water": "9.24318860703009e211",
+        "wind": "6.744765080416768e194",
+        "steam": "5.942049818805158e211",
+        "magma": "1.689838802452258e189",
+        "thunder": "4.335921615866926e194",
+        "dust": "1.689838802452258e189",
+        "aether": "2.091302280933757e83",
+        "insight": "9.378120899135721e238",
+        "mana": "4.365429509903472e236",
+        "ink.raw": "-2.0816681607638277e-9",
+        "ink.fire": "0.08329515135116167",
+        "ink.wind": "0.07136575919541456",
+        "ink.water": "0.08185615529461235",
+        "ink.earth": "0.07384741532381446"
+      },
+      "tasks": [
+        {
+          "role": "png",
+          "request": true,
+          "seq": 1,
+          "at": 2738.4000000059605,
+          "inventory": false
+        },
+        {
+          "role": "png",
+          "seq": 1,
+          "encoded": true,
+          "bytes": 20674,
+          "at": 2795.9000000059605
+        },
+        {
+          "role": "png",
+          "request": true,
+          "seq": 2,
+          "at": 2801.10000000149,
+          "inventory": false
+        },
+        {
+          "role": "png",
+          "seq": 2,
+          "encoded": true,
+          "bytes": 20703,
+          "at": 2805.10000000149
+        },
+        {
+          "role": "png",
+          "request": true,
+          "seq": 3,
+          "at": 2809.9000000059605,
+          "inventory": false
+        },
+        {
+          "role": "png",
+          "seq": 3,
+          "encoded": true,
+          "bytes": 19404,
+          "at": 2819
+        },
+        {
+          "role": "png",
+          "request": true,
+          "seq": 4,
+          "at": 2827.8000000044703,
+          "inventory": false
+        },
+        {
+          "role": "png",
+          "seq": 4,
+          "encoded": true,
+          "bytes": 25875,
+          "at": 2840.8000000044703
+        },
+        {
+          "role": "png",
+          "request": true,
+          "seq": 5,
+          "at": 2858,
+          "inventory": false
+        },
+        {
+          "role": "png",
+          "seq": 5,
+          "encoded": true,
+          "bytes": 30874,
+          "at": 2882.60000000149
+        },
+        {
+          "role": "library",
+          "request": true,
+          "seq": 1,
+          "at": 15439.5,
+          "snapshotBytes": 1827600,
+          "inventory": false
+        },
+        {
+          "role": "png",
+          "request": true,
+          "seq": 6,
+          "at": 15781,
+          "inventory": false
+        },
+        {
+          "role": "png",
+          "seq": 6,
+          "encoded": true,
+          "bytes": 22705,
+          "at": 15792.60000000149
+        },
+        {
+          "role": "png",
+          "request": true,
+          "seq": 7,
+          "at": 16048.90000000596,
+          "inventory": false
+        },
+        {
+          "role": "png",
+          "seq": 7,
+          "encoded": true,
+          "bytes": 21765,
+          "at": 16057.5
+        },
+        {
+          "role": "library",
+          "request": true,
+          "seq": 2,
+          "at": 16399.40000000596,
+          "inventory": false
+        },
+        {
+          "role": "png",
+          "request": true,
+          "seq": 8,
+          "at": 16482.20000000298,
+          "inventory": false
+        },
+        {
+          "role": "png",
+          "seq": 8,
+          "encoded": true,
+          "bytes": 21702,
+          "at": 16493
+        }
+      ]
+    },
+    {
+      "run": 2,
+      "coldReadyMs": 13249.377599999993,
+      "warmReadyMs": 13866.236699999994,
+      "phases": [
+        {
+          "scenario": "startup",
+          "calls": {},
+          "ms": {},
+          "longTasks": [
+            609,
+            311,
+            66,
+            489
+          ],
+          "tickMs": [],
+          "tickCount": 0,
+          "frameCount": 883
+        },
+        {
+          "scenario": "blueprint-idle",
+          "calls": {},
+          "ms": {},
+          "longTasks": [],
+          "tickMs": [],
+          "tickCount": 0,
+          "frameCount": 209
+        },
+        {
+          "scenario": "stars-edit",
+          "calls": {},
+          "ms": {},
+          "longTasks": [],
+          "tickMs": [],
+          "tickCount": 0,
+          "frameCount": 211
+        },
+        {
+          "scenario": "stars-online",
+          "calls": {
+            "applyCurioFloors": 30,
+            "runWeightedSupply": 30,
+            "automationWake": 38,
+            "productionShape": 38,
+            "flow": 492,
+            "productionFor": 82,
+            "observeReforgePeak": 38,
+            "checkUnlocks": 38,
+            "rate": 6,
+            "bestCurveP": 24,
+            "reforgeGain": 24
+          },
+          "ms": {
+            "applyCurioFloors": 0,
+            "runWeightedSupply": 0.10000000149011612,
+            "automationWake": 0.6000000089406967,
+            "productionShape": 1.8999999910593033,
+            "flow": 10.00000000745058,
+            "productionFor": 27.399999983608723,
+            "observeReforgePeak": 4,
+            "checkUnlocks": 3.1000000089406967,
+            "rate": 0.7999999970197678,
+            "bestCurveP": 2,
+            "reforgeGain": 2.899999998509884
+          },
+          "longTasks": [],
+          "tickMs": [
+            14.199999995529652,
+            3.899999998509884,
+            0.7000000029802322,
+            0.9000000059604645,
+            0.7000000029802322,
+            1,
+            1,
+            0.7000000029802322,
+            0.6000000014901161,
+            1.2000000029802322,
+            0.30000000447034836,
+            0.8999999985098839,
+            0.3999999985098839,
+            0.8999999985098839,
+            0.6000000014901161,
+            0.6000000014901161,
+            0.7999999970197678,
+            0.7000000029802322,
+            0.5,
+            0.3999999985098839,
+            0.5,
+            1,
+            0.6000000014901161,
+            0.7000000029802322,
+            0.29999999701976776,
+            1.1000000014901161,
+            0.6000000014901161,
+            0.3999999985098839,
+            0.6000000014901161,
+            1.0999999940395355
+          ],
+          "tickCount": 30,
+          "frameCount": 229
+        }
+      ],
+      "rates": {
+        "fire": "1.8573676524739513e214",
+        "earth": "2.440878270208876e189",
+        "water": "9.24318860703009e211",
+        "wind": "6.744765080416768e194",
+        "steam": "5.942049818805158e211",
+        "magma": "1.689838802452258e189",
+        "thunder": "4.335921615866926e194",
+        "dust": "1.689838802452258e189",
+        "aether": "2.091302280933757e83",
+        "insight": "9.378120899135721e238",
+        "mana": "4.365429509903472e236",
+        "ink.raw": "-2.0816681607638277e-9",
+        "ink.fire": "0.08329515135116167",
+        "ink.wind": "0.07136575919541456",
+        "ink.water": "0.08185615529461235",
+        "ink.earth": "0.07384741532381446"
+      },
+      "tasks": [
+        {
+          "role": "png",
+          "request": true,
+          "seq": 1,
+          "at": 2757.8000000044703,
+          "inventory": false
+        },
+        {
+          "role": "png",
+          "seq": 1,
+          "encoded": true,
+          "bytes": 20674,
+          "at": 2809.60000000149
+        },
+        {
+          "role": "png",
+          "request": true,
+          "seq": 2,
+          "at": 2814,
+          "inventory": false
+        },
+        {
+          "role": "png",
+          "seq": 2,
+          "encoded": true,
+          "bytes": 20703,
+          "at": 2823.3000000044703
+        },
+        {
+          "role": "png",
+          "request": true,
+          "seq": 3,
+          "at": 2827.8000000044703,
+          "inventory": false
+        },
+        {
+          "role": "png",
+          "seq": 3,
+          "encoded": true,
+          "bytes": 19404,
+          "at": 2838.8000000044703
+        },
+        {
+          "role": "png",
+          "request": true,
+          "seq": 4,
+          "at": 2849.60000000149,
+          "inventory": false
+        },
+        {
+          "role": "png",
+          "seq": 4,
+          "encoded": true,
+          "bytes": 25875,
+          "at": 2885.10000000149
+        },
+        {
+          "role": "png",
+          "request": true,
+          "seq": 5,
+          "at": 2899.2000000029802,
+          "inventory": false
+        },
+        {
+          "role": "png",
+          "seq": 5,
+          "encoded": true,
+          "bytes": 30874,
+          "at": 2942.8000000044703
+        },
+        {
+          "role": "library",
+          "request": true,
+          "seq": 1,
+          "at": 15498.89999999851,
+          "snapshotBytes": 1827600,
+          "inventory": false
+        },
+        {
+          "role": "png",
+          "request": true,
+          "seq": 6,
+          "at": 15858.20000000298,
+          "inventory": false
+        },
+        {
+          "role": "png",
+          "seq": 6,
+          "encoded": true,
+          "bytes": 22705,
+          "at": 15863.30000000447
+        },
+        {
+          "role": "png",
+          "request": true,
+          "seq": 7,
+          "at": 16108.89999999851,
+          "inventory": false
+        },
+        {
+          "role": "png",
+          "seq": 7,
+          "encoded": true,
+          "bytes": 21765,
+          "at": 16113.80000000447
+        },
+        {
+          "role": "library",
+          "request": true,
+          "seq": 2,
+          "at": 16474.10000000149,
+          "inventory": false
+        },
+        {
+          "role": "png",
+          "request": true,
+          "seq": 8,
+          "at": 16555.70000000298,
+          "inventory": false
+        },
+        {
+          "role": "png",
+          "seq": 8,
+          "encoded": true,
+          "bytes": 21702,
+          "at": 16562.89999999851
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "summary": [
+    {
+      "scenario": "startup",
+      "frameP95Ms": 16.800000000000182,
+      "frameMaxMs": 1000,
+      "longTasks": 12,
+      "longTaskTotalMs": 4440,
+      "longTaskMaxMs": 614,
+      "tickP95Ms": 0,
+      "tickMaxMs": 0,
+      "calls": {}
+    },
+    {
+      "scenario": "blueprint-idle",
+      "frameP95Ms": 16.799999999999272,
+      "frameMaxMs": 17,
+      "longTasks": 0,
+      "longTaskTotalMs": 0,
+      "longTaskMaxMs": 0,
+      "tickP95Ms": 0,
+      "tickMaxMs": 0,
+      "calls": {}
+    },
+    {
+      "scenario": "stars-edit",
+      "frameP95Ms": 16.900000000001455,
+      "frameMaxMs": 50,
+      "longTasks": 0,
+      "longTaskTotalMs": 0,
+      "longTaskMaxMs": 0,
+      "tickP95Ms": 0,
+      "tickMaxMs": 0,
+      "calls": {}
+    },
+    {
+      "scenario": "stars-online",
+      "frameP95Ms": 16.80000000000291,
+      "frameMaxMs": 17,
+      "longTasks": 0,
+      "longTaskTotalMs": 0,
+      "longTaskMaxMs": 0,
+      "tickP95Ms": 4.199999995529652,
+      "tickMaxMs": 15.299999997019768,
+      "calls": {
+        "applyCurioFloors": 90,
+        "runWeightedSupply": 90,
+        "automationWake": 114,
+        "productionShape": 114,
+        "flow": 1476,
+        "productionFor": 246,
+        "observeReforgePeak": 114,
+        "checkUnlocks": 114,
+        "rate": 18,
+        "bestCurveP": 72,
+        "reforgeGain": 72
+      }
+    }
+  ],
+  "limits": "Three full-App browser repetitions (build mode recorded), same frozen save/layout and manual deterministic native ticks; not a Firefox or physical-device result. Traced method times are nested, do not sum them as independent CPU time.",
+  "rawSha256": "0e4f216d1f7bf61c90786c619fa1272e432b754bfe54b0fe79b3d52a17e19eff"
+}

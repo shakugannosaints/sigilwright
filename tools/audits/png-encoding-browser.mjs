@@ -6,12 +6,14 @@ const [origin, output] = process.argv.slice(2)
 const browser = await chromium.launch({ channel: 'msedge', headless: true })
 const result = { browser: 'Edge', errors: [], checks: [] }
 try {
-  for (const mode of ['worker', 'unavailable', 'failure', 'load-failure']) {
+  for (const mode of ['worker', 'bitmap-unavailable', 'bitmap-failure', 'unavailable', 'failure', 'load-failure']) {
     const page = await browser.newPage()
     page.on('pageerror', e => result.errors.push(e.message))
     await page.addInitScript(mode => {
       window.pngWorkerCount = 0
       if (mode === 'unavailable') window.OffscreenCanvas = undefined
+      if (mode === 'bitmap-unavailable') window.createImageBitmap = undefined
+      if (mode === 'bitmap-failure') window.createImageBitmap = async () => { throw new Error('Bitmap copy unavailable') }
       const NativeWorker = window.Worker
       window.Worker = class extends NativeWorker {
         constructor(url, options) { super(options?.name === 'png' && mode === 'load-failure' ? '/tests/fixtures/missing-png-worker.js' : url, options); this.png = options?.name === 'png'; if (this.png) window.pngWorkerCount++ }
