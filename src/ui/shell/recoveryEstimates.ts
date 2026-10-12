@@ -2,9 +2,11 @@ import type { Game } from '../../core/economy/game'
 import type { ResetLayer } from '../../core/economy/reset'
 import { analysisSnapshot } from '../sigil/analysisSnapshot'
 
-export interface RecoveryContext { stats: Game['stats']; flow: Game['flow']; key: string }
+export interface RecoveryContext { stats?: Game['stats']; flow?: Game['flow']; key: string; owner?: Game['state']; semantic?: string }
 interface Estimate extends RecoveryContext { seconds: number; missing: string[] }
-const sameContext = (a?: RecoveryContext, b?: RecoveryContext) => a?.stats === b?.stats && a?.flow === b?.flow
+const sameContext = (a?: RecoveryContext, b?: RecoveryContext) => a?.owner || b?.owner
+  ? a?.owner === b?.owner && a?.semantic === b?.semantic
+  : a?.stats === b?.stats && a?.flow === b?.flow
 const sameRequest = (a?: RecoveryContext, b?: RecoveryContext) => sameContext(a, b) && a?.key === b?.key
 
 /** One display forecast per Game/layer, shared by the panel and its confirmation. */
@@ -79,11 +81,7 @@ export class RecoveryEstimates {
         this.timer = setTimeout(fail, 30000)
         this.worker.postMessage({ id, layer: this.layer, snapshot: analysisSnapshot(this.g), scores: this.g.curveScoreSnapshot() })
       } catch { fail() }
-    } else {
-      this.timer = setTimeout(() => {
-        try { complete(this.g.prestigePreview(this.layer).recoverySeconds, this.g.recoveryMissingIncome(this.layer)) } catch { fail() }
-      }, 0)
-    }
+    } else fail()
   }
 }
 

@@ -8,6 +8,7 @@ import { exportSave, serialize } from '../core/save/save'
 import { SaveSlots, guideSlotKey, isSaveSlotId, saveHeader, saveSlotKey, type SaveSlotId, type SaveSlotInfo } from '../core/save/slots'
 import { setDesignLookup } from './sigil/render'
 import { curveScoresFor } from './stars/curveScores'
+import { prepareOnlineCaches, releaseOnlineCaches } from './shell/shellPreviewClient'
 import { BackgroundSaves, type SaveUpdate } from '../core/save/background'
 import { openSaveDatabase, readRawSaveSlot } from '../core/save/indexed'
 import { BACKEND_KEY, journalKey } from '../core/save/parts'
@@ -100,7 +101,8 @@ export function saveNow(): boolean {
   try {
     // A worker snapshot only contains progress through its completed interval.
     // Never timestamp a pending calculation as already settled (including beforeunload).
-    const now = titleActive && simulation ? Math.min(Date.now(), simulationAt || game.state.lastSeen) : Date.now()
+    const now = titleActive && simulation ? Math.min(Date.now(), simulationAt || game.state.lastSeen)
+      : onlinePreparing ? Date.now() - Math.max(0, performance.now() - last) : Date.now()
     const state={...game.state,lastSeen:now}
     if(backgroundSaves) {
       pendingGames.set(slots.active,game)
@@ -243,6 +245,8 @@ const replaceListeners = new Set<Listener>()
 export const onGameReplaced = (fn: Listener) => { replaceListeners.add(fn); return () => replaceListeners.delete(fn) }
 
 function installGame(next: Game, prepared=false, deferred=false): void {
+  releaseOnlineCaches(game)
+  onlinePreparing = false
   if(!prepared){stopTitleSimulation();awaitingEntry=deferred;waitingSince=Date.now();setEntryProgress(null)}
   curveScoresFor(game).dispose()
   game = next
@@ -461,6 +465,7 @@ const reportListeners = new Set<ReportListener>()
 export const onOfflineReport = (fn: ReportListener) => { reportListeners.add(fn); return () => { reportListeners.delete(fn) } }
 
 let last = performance.now()
+let onlinePreparing = false
 let hiddenAt = 0
 let clockHidden = false
 let speedrunPaused = true
@@ -662,6 +667,10 @@ export function startLoop(): void {
       const elapsed=Math.max(0,(now-last)/1000)
       last=now;runTitleTick(Math.min(5,elapsed),elapsed);return
     }
+    // Preserve last until background drawing caches are ready. Game.tick still
+    // owns all income and actions, with the existing elapsed/catch-up policy.
+    if (!prepareOnlineCaches(game)) { onlinePreparing = true; return }
+    onlinePreparing = false
     const elapsed = Math.max(0, (now - last) / 1000)
     const dt = Math.min(5, elapsed)
     last = now
@@ -701,6 +710,8 @@ function onVisibilityChange(): void {
 }
 
 export function stopLoop(): void {
+  releaseOnlineCaches(game)
+  onlinePreparing = false
   stopTitleSimulation()
   if (loopId !== undefined) window.clearInterval(loopId)
   if (saveId !== undefined) window.clearInterval(saveId)

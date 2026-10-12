@@ -1,7 +1,8 @@
 import Decimal from 'break_eternity.js'
 import { R } from '../../core/registry'
 import { fmt } from '../../core/math/format'
-import { pinInfo, togglePin } from '../../core/economy/pin'
+import { togglePin } from '../../core/economy/pin'
+import { useShellDisplay } from '../shell/ShellDisplay'
 import { fmtDuration, t, useLocale } from '../../i18n'
 import { game } from '../runtime'
 import { useGameChange, useTicker, useUI } from '../store'
@@ -21,9 +22,10 @@ export function PinPill() {
   const nf = useUI(s => s.settings.numberFormat)
   const focusCodex = useUI(s => s.focusCodex)
   const setView = useUI(s => s.setView)
+  const { display } = useShellDisplay()
   // The codex shows the pinned entry in its own detail panel.
   if (view === 'title' || view === 'codex') return null
-  const info = pinInfo(game)
+  const info = display?.pin
   if (!info) return null
   const def = R.research.must(info.id)
   // Show the resource that takes longest (a resource with zero income comes first).

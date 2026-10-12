@@ -87,7 +87,7 @@ try {
     }
     return replies
   })
-  assert.equal(result.workers.length, 9)
+  assert.equal(result.workers.length, 10)
   assert.deepEqual(result.errors, [])
   assert.deepEqual(result.warnings, [])
   assert.deepEqual(result.windowErrors, [])

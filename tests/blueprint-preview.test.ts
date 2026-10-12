@@ -142,13 +142,17 @@ it('rejects a matching key from another state owner even before the next render'
 })
 it('refreshes inventory frames without restarting a warm Worker or exposing an older semantic context', () => {
   const { client, worker, request, key } = setupClient()
-  worker.emit(new BlueprintPreviewEngine().evaluate(request))
+  const engine = new BlueprintPreviewEngine()
+  worker.emit(engine.evaluate(request))
+  const designs = client.current(key)!.display!.designs
   client.request(key, 1); vi.advanceTimersByTime(40)
   expect(client.current(key)?.display).toBeDefined()
   expect(worker.postMessage).toHaveBeenCalledTimes(2)
   expect(FakeWorker.instances).toHaveLength(1)
   expect(worker.postMessage.mock.calls[1][0].snapshot).toBeUndefined()
   expect(worker.postMessage.mock.calls[1][0].inventory).toBeDefined()
+  worker.emit(engine.evaluate(worker.postMessage.mock.calls[1][0]))
+  expect(client.current(key)!.display!.designs).toBe(designs)
 })
 it('cancels on hide/unsubscribe and never falls back to a synchronous solve on failure or timeout', () => {
   const { g, client, worker, request, key, off } = setupClient()

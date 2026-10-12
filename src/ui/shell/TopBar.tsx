@@ -9,8 +9,7 @@ import { sfx } from '../audio/sfx'
 import { useDevice } from '../kit/device'
 import { SpeedrunBadge } from './Speedrun'
 import { requestReforge } from './reforge'
-import { useCurveScores } from '../stars/useCurveScores'
-import { usePrestigeDisplay } from '../stars/usePrestigeDisplay'
+import { useShellDisplay } from './ShellDisplay'
 import { SearchButton } from '../kit/PageSearch'
 import { LanguagePicker } from './LanguagePicker'
 import { useEffect, useRef } from 'react'
@@ -76,11 +75,8 @@ export function TopBar() {
   const setModal = useUI(s => s.setModal)
   const mobile = useDevice(d => d.mobile)
   const nf = useUI(s => s.settings.numberFormat)
-  const curves = useCurveScores(game)
-  const reforge = usePrestigeDisplay(game, curves.pending, () => ({
-    can: game.canReforge(), gain: game.reforgeGain(),
-    pastPeak: game.reforgePeak().gt(0) && game.reforgeRate().lt(game.reforgePeak().mul(0.95)),
-  }))
+  const curves = useShellDisplay()
+  const reforge = curves.display?.reforge
   const canReforge = reforge?.can ?? false, reforgePastPeak = reforge?.pastPeak ?? false
   return (
     <header className="topbar">

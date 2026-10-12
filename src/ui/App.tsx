@@ -10,6 +10,7 @@ import { useUI } from './store'
 import { initializeSaves, onGameReplaced, onOfflineReport, onSaveFailure, startLoop, type OfflineReport } from './runtime'
 import { BottomNav, TopBar } from './shell/TopBar'
 import { ResourceBar } from './shell/ResourceBar'
+import { ShellDisplayProvider } from './shell/ShellDisplay'
 import { useShellBounds } from './shell/useShellBounds'
 import { Modals, setOfflineReport } from './shell/Modals'
 import { Toasts, useGameToasts } from './shell/Toasts'
@@ -121,7 +122,7 @@ export function App() {
   const progress=useSyncExternalStore(onEntryProgress,getEntryProgress)
   useShellBounds(`${view}:${!!progress}:${mobile}`)
   return (
-    <><div className={`app-root view-${view}`} inert={inkTransition} aria-hidden={inkTransition || undefined}>
+    <ShellDisplayProvider enabled={view !== 'title' && !progress && !inkTransition}><div className={`app-root view-${view}`} inert={inkTransition} aria-hidden={inkTransition || undefined}>
       {view !== 'title'&&!progress && <><TopBar /><ResourceBar /></>}
       <SaveStatusBar />
       <main className="app-main" key={`view-${gameNonce}`}>
@@ -145,6 +146,6 @@ export function App() {
       {progress?<EntryProgress progress={progress}/>:<Modals />}
       {!progress&&<PageSearch />}
       <TipLayer />
-    </div><InkTransition /></>
+    </div><InkTransition /></ShellDisplayProvider>
   )
 }

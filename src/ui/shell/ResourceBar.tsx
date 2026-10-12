@@ -9,11 +9,13 @@ import { Tip, TipBody, useTipStore } from '../kit/Tip'
 import { ResGlyph } from './TopBar'
 import { defaultResourceOrder, moveResource, resourceOrder, saveResourceOrder } from './resourceOrder'
 import './resourceBar.css'
+import { useShellDisplay } from './ShellDisplay'
 
 function ResourceValue({ id }: { id: string }) {
   useLocale()
   const nf = useUI(s => s.settings.numberFormat)
-  const amount = game.state.res[id] ?? new Decimal(0), rate = game.rate(id)
+  const { display } = useShellDisplay()
+  const amount = game.state.res[id] ?? new Decimal(0), rate = display ? display.rates[id] ?? new Decimal(0) : undefined
   const [bump, setBump] = useState(0)
   useEffect(() => {
     let timer = 0
@@ -27,12 +29,12 @@ function ResourceValue({ id }: { id: string }) {
     return () => { window.removeEventListener('sw:bump', on); window.clearTimeout(timer) }
   }, [id])
   return <Tip content={() => <TipBody title={t(`res.${id}`)} body={t(`res.${id}.desc`)} target={{ id: 'term-index', term: id }} extra={<>
-    {!rate.eq(0) && <div className="mono">{fmtRate(rate, nf)}</div>}
+    {rate && !rate.eq(0) && <div className="mono">{fmtRate(rate, nf)}</div>}
   </>} />}>
     <div className="resource-value">
       <div className="resource-label"><ResGlyph id={id} size={16} /><span>{t(`res.${id}`)}</span></div>
       <div className="res-nums"><span key={Math.abs(bump)} className={`res-amt mono ${bump > 0 ? 'bump' : ''}`}>{fmt(amount, nf)}</span>
-        <span className="res-rate mono">{rate.gte(0) ? '+' : ''}{fmt(rate, nf, true)}/s</span></div>
+        <span className="res-rate mono">{rate ? `${rate.gte(0) ? '+' : ''}${fmt(rate, nf, true)}/s` : '…'}</span></div>
     </div>
   </Tip>
 }
@@ -42,10 +44,11 @@ export function ResourceBar() {
   useLocale()
   useTicker(6)
   useGameChange()
+  const { display } = useShellDisplay()
   const saved = useUI(s => s.settings.resourceOrder)
   const collapsed = useUI(s => s.settings.resourceBarCollapsed)
   const listId = useId()
-  const available = resourceOrder(defaultResourceOrder(game), saved)
+  const available = resourceOrder(defaultResourceOrder(game, display?.rates ?? {}), saved)
   const bar = useRef<HTMLElement>(null)
   const drag = useRef<{ id: string; pointer: number; order: string[]; x: number; y: number; moved: boolean } | null>(null)
   const [preview, setPreview] = useState<string[] | null>(null)

@@ -20,7 +20,7 @@ import { sfx } from '../audio/sfx'
 import { SaveSlotsPanel } from './SaveSlots'
 import { SpeedrunPanel } from './Speedrun'
 import { PrestigeForecast } from './PrestigeForecast'
-import { useCurveScores } from '../stars/useCurveScores'
+import { useShellDisplay } from './ShellDisplay'
 import { downloadText } from '../kit/download'
 import { importDesignInBackground, type ImportProgress } from '../studio/designImport'
 import { DesignShare } from '../share/DesignShare'
@@ -385,10 +385,10 @@ function ConfirmModal({ m, onClose }: { m: Extract<NonNullable<ReturnType<typeof
   const [quiet, setQuiet] = useState(false)
   const setSettings = useUI(x => x.setSettings)
   const nf = useUI(x => x.settings.numberFormat)
-  const curves = useCurveScores(game, !!m.prestige)
-  const preview = m.prestige && !curves.pending ? game.prestigePreview(m.prestige, { recovery: false }) : undefined
+  const curves = useShellDisplay()
+  const preview = m.prestige ? curves.display?.forecasts[m.prestige] : undefined
   const params = preview ? { ...m.params, n: fmt(preview.gain, nf) } : m.params
-  const can = !m.prestige || !curves.pending && (m.prestige === 'reforge' ? game.canReforge() : m.prestige === 'ascend' ? game.canAscend() : game.canUnify())
+  const can = !m.prestige || !curves.pending && (m.prestige === 'reforge' ? curves.display?.reforge.can : m.prestige === 'ascend' ? curves.display?.ascend.can : curves.display?.unity.can)
   return (
     <Shell title={t(m.titleKey, m.params)} onClose={onClose}>
       <p className="confirm-body"><GlossaryText>{t(m.bodyKey, params)}</GlossaryText></p>

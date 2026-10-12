@@ -1,5 +1,5 @@
 import { SidePanel, usePanelLayout } from '../kit/SidePanel'
-import { usePrestigeDisplay } from './usePrestigeDisplay'
+import { useShellDisplay } from '../shell/ShellDisplay'
 import { MobileSheet } from '../kit/MobileSheet'
 import { useReadingZoom } from '../kit/readingZoom'
 import { R } from '../../core/registry'
@@ -17,7 +17,6 @@ import type { StarSky } from '../../core/economy/types'
 import { requestReforge } from '../shell/reforge'
 import { curveRequirementText } from '../kit/calculations'
 import { PrestigeForecast } from '../shell/PrestigeForecast'
-import { useCurveScores } from './useCurveScores'
 import { logProgress } from './progress'
 import { starDegree, STAR_NOTES } from './melody'
 import { StarDust, useStarMusic } from './StarMusic'
@@ -32,7 +31,7 @@ function ReforgeTiming({ gain }: { gain: Decimal }) {
   useLocale()
   const nf = useUI(s => s.settings.numberFormat)
   const rate = game.state.run.time > 0 ? gain.div(game.state.run.time / 60) : new Decimal(0)
-  const peak = Decimal.max(rate, game.reforgePeak())
+  const peak = Decimal.max(rate, useShellDisplay().display?.reforge.peak ?? 0)
   const past = peak.gt(0) && rate.lt(peak.mul(0.95))
   return (
     <span className={`rf-timing mono ${past ? 'ready' : ''}`}>
@@ -48,7 +47,7 @@ function ReforgePanel({ pending }: { pending: boolean }) {
   useTicker(4)
   const nf = useUI(s => s.settings.numberFormat)
   const s = game.state
-  const display = usePrestigeDisplay(game, pending, () => ({ gain: game.reforgeGain(), can: game.canReforge() }))
+  const display = useShellDisplay().display?.reforge
   const gain = display?.gain ?? new Decimal(0), can = display?.can ?? false
   const total = s.run.manaTotal
   const prestige = R.prestige.must('reforge')
@@ -90,7 +89,7 @@ function AscendPanel({ pending }: { pending: boolean }) {
   const nf = useUI(s => s.settings.numberFormat)
   const setModal = useUI(s => s.setModal)
   const s = game.state
-  const display = usePrestigeDisplay(game, pending, () => ({ gain: game.ascendGain(), can: game.canAscend(), total: game.prestigeInput('ascend') }))
+  const display = useShellDisplay().display?.ascend
   const gain = display?.gain ?? new Decimal(0), can = display?.can ?? false
   const gate = s.stars.includes('s2.gate')
   const total = display?.total ?? s.prestige.dustCycle
@@ -133,7 +132,7 @@ function UnityPanel({ pending }: { pending: boolean }) {
   const s = game.state
   const curveNeed = game.stats.get('unity.designP')
   const requirements = curveRequirementText(curveNeed, nf)
-  const display = usePrestigeDisplay(game, pending, () => ({ crowns: game.prestigeInput('unity'), p: game.bestCurveP(), gain: game.unityGain(), can: game.canUnify() }))
+  const display = useShellDisplay().display?.unity
   const crowns = display?.crowns ?? s.prestige.crownCycle
   const need = s.prestige.sealClaimed.add(1).pow(4 / 3).mul(BAL.v5.prestige.sealDiv)
   const p = display?.p ?? 0, gain = display?.gain ?? new Decimal(0), can = display?.can ?? false
@@ -173,8 +172,10 @@ function WardPanel() {
   const nf = useUI(s => s.settings.numberFormat)
   const setModal = useUI(s => s.setModal)
   const w = game.nextWardTier()
+  const shell = useShellDisplay()
   if (!w) return null
-  const reqs = game.wardRequirements()
+  if (!shell.display) return <div className="ward-panel panel" role="status">{t('analysis.updating')}</div>
+  const reqs = shell.display.requirements
   const can = reqs.every(r => r.ok) && game.canAfford(w.cost)
   const param = (v: string | number) => (typeof v === 'number' && v >= 1e4 ? fmt(new Decimal(v), nf) : typeof v === 'string' ? t(v) : String(v))
   return (
@@ -248,7 +249,7 @@ export function Stars() {
   useTicker(2)
   const nf = useUI(s => s.settings.numberFormat)
   const s = game.state
-  const curves = useCurveScores(game)
+  const curves = useShellDisplay()
   const skies = (['I', 'II', 'III', 'IV', 'V', 'crown'] as Sky[]).filter(k => game.skyOpen(k))
   const pick = useUI(s => s.starSky)
   const work = skies.filter(k => k !== 'crown')

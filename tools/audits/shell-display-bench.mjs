@@ -1,0 +1,117 @@
+import assert from 'node:assert/strict'
+import { chromium } from 'playwright'
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
+import { dirname } from 'node:path'
+import { createHash } from 'node:crypto'
+const [origin, input, output] = process.argv.slice(2)
+const candidate = process.argv[5] === 'after'
+const repetitions = Number(process.argv[6] ?? 3), profile = process.argv[7] === 'profile'
+assert.ok(origin && input && output, 'Usage: <origin> <save> <output>')
+const code = readFileSync(input, 'utf8'), sha = data => createHash('sha256').update(data).digest('hex')
+const browser = await chromium.launch({ channel: 'msedge', headless: true })
+const result = { browser: 'Edge', inputSha256: sha(code), viewport: [1280, 800], runs: [], errors: [] }
+try {
+  for (let run = 0; run < repetitions; run++) {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } })
+    page.on('pageerror', e => result.errors.push(e.message))
+    await page.goto(origin)
+    await page.waitForTimeout(1500)
+    const coldStart = performance.now()
+    await page.evaluate(async ({ code, candidate }) => {
+      const runtime = await import('/src/ui/runtime.ts'), { useUI } = await import('/src/ui/store.ts')
+      const { Game } = await import('/src/core/economy/game.ts'), { importSave } = await import('/src/core/save/save.ts')
+      const { R } = await import('/src/core/registry/index.ts')
+      const online = candidate ? await import('/src/ui/shell/shellPreviewClient.ts') : undefined
+      runtime.stopLoop()
+      const g = new Game(importSave(code))
+      // Frozen layouts, no automatic purchases/resets: measure the display path
+      // separately, then allow native tick income without automation noise.
+      for (const f of R.familiars.all()) g.setFamiliarEnabled(f.id, false)
+      g.setAutomation({ supply: false, queue: [], target: '' })
+      runtime.replaceGame(g)
+      useUI.setState(s => ({ view: 'blueprint', modal: null, settings: { ...s.settings, guide: false,
+        music: 0, sfx: 0, performanceWarnings: false, reduceMotion: true, resourceBarCollapsed: false } }))
+      const stats = { calls: {}, ms: {}, longTasks: [], frames: [], tickMs: [], tickCount: 0 }
+      let rasterAt = performance.now(), encoders = 0
+      const canvasData = HTMLCanvasElement.prototype.toDataURL, canvasBlob = HTMLCanvasElement.prototype.toBlob
+      HTMLCanvasElement.prototype.toDataURL = function(...args) { rasterAt = performance.now(); return canvasData.apply(this, args) }
+      HTMLCanvasElement.prototype.toBlob = function(callback, ...args) {
+        rasterAt = performance.now(); encoders++
+        return canvasBlob.call(this, value => { encoders--; rasterAt = performance.now(); callback(value) }, ...args)
+      }
+      let measuring = false, previous
+      const traced = ['rate', 'analysisFor', 'productionShape', 'prestigePreview', 'reforgeGain', 'ascendGain', 'unityGain', 'wardProgress']
+      for (const id of traced) if (typeof g[id] === 'function') {
+        const original = g[id].bind(g)
+        g[id] = (...args) => { const start = performance.now(); try { return original(...args) } finally {
+          if (measuring) { stats.calls[id] = (stats.calls[id] ?? 0) + 1; stats.ms[id] = (stats.ms[id] ?? 0) + performance.now() - start }
+        } }
+      }
+      const flow = Object.getOwnPropertyDescriptor(Game.prototype, 'flow').get
+      Object.defineProperty(g, 'flow', { get() { const start = performance.now(); try { return flow.call(g) } finally {
+        if (measuring) { stats.calls.flow = (stats.calls.flow ?? 0) + 1; stats.ms.flow = (stats.ms.flow ?? 0) + performance.now() - start }
+      } } })
+      new PerformanceObserver(list => { if (measuring) for (const e of list.getEntries()) stats.longTasks.push(e.duration) }).observe({ type: 'longtask', buffered: false })
+      const frame = time => { if (measuring && previous !== undefined) stats.frames.push(time - previous); previous = time; requestAnimationFrame(frame) }
+      requestAnimationFrame(frame)
+      window.shellBench = {
+        start() { for (const k of ['calls', 'ms']) stats[k] = {}; for (const k of ['longTasks', 'frames', 'tickMs']) stats[k] = []; stats.tickCount = 0; measuring = true; previous = undefined },
+        stop() { measuring = false; return structuredClone(stats) },
+        stars() { useUI.setState({ view: 'stars' }) },
+        edit(i) { const d = g.state.designs[g.state.designOrder[i % g.state.designOrder.length]];
+          const first = d.doc.shapes[0]; if (first) d.doc = { ...d.doc, shapes: [{ ...first, p: { ...first.p, cx: (first.p.cx ?? 0) + .00001 } }, ...d.doc.shapes.slice(1)] };
+          d.rev++; g.invalidate(); g.bus.emit('change', undefined) },
+        tickReady() { return !online || online.prepareOnlineCaches(g) },
+        artReady() { return encoders === 0 && performance.now() - rasterAt > 2000 },
+        tick() { const start = performance.now(); g.tick(.1, .1); stats.tickMs.push(performance.now() - start); stats.tickCount++ },
+        rateCheck() { return Object.fromEntries(Object.entries(g.produce).map(([id, n]) => [id, n.toString()])) },
+      }
+    }, { code, candidate })
+    await page.waitForFunction(() => {
+      const values = [...document.querySelectorAll('.res-rate')]
+      return values.length > 0 && values.every(el => el.textContent !== '…')
+    }, {}, { timeout: 120000 })
+    const coldReadyMs = performance.now() - coldStart
+    await page.waitForFunction(() => {
+      const library = document.querySelector('.app-root.view-blueprint .bp-library')
+      return !!library && window.shellBench.artReady()
+    }, {}, { timeout: 120000, polling: 100 })
+    const warmReadyMs = performance.now() - coldStart
+    await page.waitForTimeout(2500)
+    const phases = []
+    for (const scenario of ['blueprint-idle', 'stars-edit', 'stars-online']) {
+      if (scenario !== 'blueprint-idle') await page.evaluate(() => window.shellBench.stars())
+      await page.waitForTimeout(1200)
+      const cdp = profile && scenario === 'blueprint-idle' ? await page.context().newCDPSession(page) : undefined
+      if (cdp) { await cdp.send('Profiler.enable'); await cdp.send('Profiler.start') }
+      await page.evaluate(() => window.shellBench.start())
+      if (scenario === 'stars-edit') {
+        for (let i = 0; i < 6; i++) { await page.evaluate(i => window.shellBench.edit(i), i); await page.waitForTimeout(500) }
+      } else if (scenario === 'stars-online') {
+        for (let i = 0; i < 30; i++) {
+          await page.waitForFunction(() => window.shellBench.tickReady(), {}, { timeout: 120000, polling: 100 })
+          await page.evaluate(() => window.shellBench.tick()); await page.waitForTimeout(100)
+        }
+      } else await page.waitForTimeout(3000)
+      await page.waitForTimeout(500)
+      const metrics = await page.evaluate(() => window.shellBench.stop())
+      if (cdp) { const data = await cdp.send('Profiler.stop'); writeFileSync(output + '.profile.json', JSON.stringify(data.profile)); await cdp.detach() }
+      phases.push({ scenario, ...metrics })
+      console.log(JSON.stringify({ run, scenario, calls: metrics.calls, longTasks: metrics.longTasks.length }))
+    }
+    result.runs.push({ run, coldReadyMs, warmReadyMs, phases, rates: await page.evaluate(() => window.shellBench.rateCheck()) })
+    await page.close()
+  }
+  const percentile = (values, q) => { const sorted = [...values].sort((a,b) => a-b); return sorted[Math.min(sorted.length - 1, Math.floor(sorted.length*q))] ?? 0 }
+  result.summary = ['blueprint-idle', 'stars-edit', 'stars-online'].map(scenario => {
+    const phases = result.runs.flatMap(r => r.phases).filter(p => p.scenario === scenario)
+    const frames = phases.flatMap(p => p.frames), tasks = phases.flatMap(p => p.longTasks)
+    return { scenario, frameP95Ms: percentile(frames,.95), frameMaxMs: Math.max(0,...frames), longTasks: tasks.length,
+      longTaskTotalMs: tasks.reduce((a,b)=>a+b,0), longTaskMaxMs: Math.max(0,...tasks),
+      tickP95Ms: percentile(phases.flatMap(p=>p.tickMs),.95), tickMaxMs: Math.max(0,...phases.flatMap(p=>p.tickMs)),
+      calls: Object.fromEntries([...new Set(phases.flatMap(p=>Object.keys(p.calls)))].map(id=>[id,phases.reduce((n,p)=>n+(p.calls[id]??0),0)])) }
+  })
+  result.limits = 'Three full-App dev-browser repetitions, same frozen save/layout and manual deterministic native ticks; not a production-build FPS estimate or Firefox result. Traced method times are nested, do not sum them as independent CPU time.'
+  mkdirSync(dirname(output), { recursive: true }); writeFileSync(output, JSON.stringify(result,null,2)+'\n')
+  console.log(JSON.stringify(result.summary))
+} finally { await browser.close() }

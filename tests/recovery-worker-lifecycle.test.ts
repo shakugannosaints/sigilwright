@@ -126,3 +126,17 @@ it.each(['error', 'timeout'])('continues the latest payout bucket after an obsol
   expect(service.pending(latest)).toBe(false)
   expect(service.estimate(latest)?.seconds).toBe(4)
 })
+
+it('uses owner and semantic tokens without asking the UI to read a live graph', () => {
+  const { g, service, worker, request } = setup()
+  const want = { owner: g.state, semantic: 'context-a', key: 'target:true:1' }
+  service.request(want); vi.advanceTimersByTime(80)
+  const next = FakeWorker.instances.at(-1)!, job = next.postMessage.mock.calls[0][0]
+  worker.emit({ id: request.id, seconds: 999 })
+  expect(service.estimate(want)).toBeUndefined()
+  next.emit({ id: job.id, seconds: 7 })
+  expect(service.estimate(want)?.seconds).toBe(7)
+  const replaced = { owner: { ...g.state }, semantic: 'context-a', key: want.key }
+  service.request(replaced)
+  expect(service.estimate(replaced)).toBeUndefined()
+})

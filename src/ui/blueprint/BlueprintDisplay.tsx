@@ -10,13 +10,14 @@ import { blueprintPreviewsFor } from './blueprintPreviewClient'
 const Context = createContext<BlueprintDisplay | undefined>(undefined)
 export function useBlueprintDisplay() { return useContext(Context) ?? cachedBlueprintDisplay(game) }
 export function BlueprintDisplayProvider({ g, children }: { g: Game; children: ReactNode }) {
-  useLocale(); useGameChange(); const tick = useTicker(3)
+  useLocale(); useGameChange(); useTicker(3)
   const active = useDisplayActive(), client = blueprintPreviewsFor(g)
   const key = blueprintPreviewKey(g), owner = g.state
   useSyncExternalStore(client.subscribe, client.snapshot, client.snapshot)
   const cached = cachedBlueprintDisplay(g)
   const needsWorker = !!g.state.inkWorld || !cached
-  const revision = g.state.inkWorld ? tick : 0
+  const revision = g.state.inkWorld ? JSON.stringify([Object.entries(g.state.res).map(([id, n]) => [id, n.toString()]),
+    g.state.blueprint.nodes.map(n => [n.id, n.cfg?.queued])]) : 0
   useEffect(() => { client.request(active && needsWorker ? key : undefined, revision) }, [client, active, needsWorker, key, owner, revision])
   const current = client.current(key), display = current?.display ?? cached
   const error = needsWorker && current?.error

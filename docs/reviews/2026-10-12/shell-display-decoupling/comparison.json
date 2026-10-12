@@ -1,0 +1,174 @@
+{
+  "baselineRef": "568051a",
+  "inputSha256": "61295877c08635f9489f64fbb51374e8c8fc93c2e008239425edb2e9ce23f52a",
+  "ratesEqual": true,
+  "gameTimeEqual": true,
+  "runs": 3,
+  "before": [
+    {
+      "scenario": "blueprint-idle",
+      "frameP95Ms": 50,
+      "frameMaxMs": 200.09999999999854,
+      "longTasks": 32,
+      "longTaskTotalMs": 2778,
+      "longTaskMaxMs": 220,
+      "tickP95Ms": 0,
+      "tickMaxMs": 0,
+      "calls": {
+        "reforgeGain": 186,
+        "flow": 21120,
+        "rate": 3520
+      }
+    },
+    {
+      "scenario": "stars-edit",
+      "frameP95Ms": 50,
+      "frameMaxMs": 200.20000000000437,
+      "longTasks": 20,
+      "longTaskTotalMs": 3238,
+      "longTaskMaxMs": 219,
+      "tickP95Ms": 0,
+      "tickMaxMs": 0,
+      "calls": {
+        "productionShape": 684,
+        "flow": 32576,
+        "rate": 5390,
+        "reforgeGain": 473,
+        "prestigePreview": 236,
+        "ascendGain": 253,
+        "unityGain": 192
+      }
+    },
+    {
+      "scenario": "stars-online",
+      "frameP95Ms": 16.80000000000291,
+      "frameMaxMs": 16.80000000000291,
+      "longTasks": 0,
+      "longTaskTotalMs": 0,
+      "longTaskMaxMs": 0,
+      "tickP95Ms": 1.199999999254942,
+      "tickMaxMs": 3.5,
+      "calls": {
+        "flow": 24405,
+        "reforgeGain": 521,
+        "rate": 3813,
+        "prestigePreview": 159,
+        "ascendGain": 187,
+        "unityGain": 138
+      }
+    }
+  ],
+  "after": [
+    {
+      "scenario": "blueprint-idle",
+      "frameP95Ms": 33.400000000001455,
+      "frameMaxMs": 416.6999999999971,
+      "longTasks": 19,
+      "longTaskTotalMs": 3910,
+      "longTaskMaxMs": 413,
+      "tickP95Ms": 0,
+      "tickMaxMs": 0,
+      "calls": {}
+    },
+    {
+      "scenario": "stars-edit",
+      "frameP95Ms": 33.30000000000291,
+      "frameMaxMs": 200,
+      "longTasks": 16,
+      "longTaskTotalMs": 2729,
+      "longTaskMaxMs": 204,
+      "tickP95Ms": 0,
+      "tickMaxMs": 0,
+      "calls": {}
+    },
+    {
+      "scenario": "stars-online",
+      "frameP95Ms": 16.80000000000291,
+      "frameMaxMs": 166.59999999999854,
+      "longTasks": 1,
+      "longTaskTotalMs": 108,
+      "longTaskMaxMs": 108,
+      "tickP95Ms": 5.399999998509884,
+      "tickMaxMs": 186.5,
+      "calls": {
+        "productionShape": 114,
+        "flow": 1476,
+        "rate": 18,
+        "reforgeGain": 72
+      }
+    }
+  ],
+  "coldReadyMs": {
+    "before": [
+      23998.1289,
+      24866.104099999997,
+      24632.713699999993
+    ],
+    "after": [
+      34204.6244,
+      34667.4719,
+      31832.540500000003
+    ]
+  },
+  "warmReadyMs": {
+    "before": [
+      48321.1546,
+      49065.0435,
+      47800.9878
+    ],
+    "after": [
+      34841.4983,
+      49879.2612,
+      45484.515000000014
+    ]
+  },
+  "sources": [
+    {
+      "path": "src/core/economy/game.ts",
+      "before": "9a2b6db888cea68f7491ef4d1dc46a94a2120284bcd2c3e43c5779a1b30fac9c",
+      "after": "87e8083ed0bb8b5cdcdc68a34c08171d3d4a4560d82b9579a82a83b9743d3990"
+    },
+    {
+      "path": "src/ui/App.tsx",
+      "before": "b30fff92b544aa832ac0e77dd2a75664ddf2ea7c1d33c2deac35f161ed5972a9",
+      "after": "a1629f13390d40b75d157e24b7ab8fe071d340490b53fc0a8e2289ef64e6bf9b"
+    },
+    {
+      "path": "src/ui/runtime.ts",
+      "before": "94aa3a98a776d90d8a37e12bdce889cd6d51b7534bca0a8cbc01e13dd13b8bd0",
+      "after": "d888113b6a1b4b9d51b858db67c746a34240be696664ec619b0e17e18a3ef4b0"
+    },
+    {
+      "path": "src/ui/shell/ResourceBar.tsx",
+      "before": "7257fd5904212a67b1ab199fc954286a619ff2ae1e0ac23005c5e002ceb0a5de",
+      "after": "dc716ad689be4fb7a129229a74aa0a8b7839a30936cbe26a5ad9d5e4d1e12528"
+    },
+    {
+      "path": "src/ui/shell/TopBar.tsx",
+      "before": "1ad37bc73c0739591b2ef4ee823bd47f6da132d8bebab68d4f6ba201b28da575",
+      "after": "7a60be61f10ddc8614432fb2c05e6ba41c6f6c845b8031c77b1bcb31ee92fad2"
+    },
+    {
+      "path": "src/ui/shell/useRecoveryEstimate.ts",
+      "before": "73b317563fbdb47b4d4e86a555df1cd711900eafc0ac8b09fce6d46d66338d44",
+      "after": "30b60bccd536eca8eb81198d32d42cf3b3d9fbc13f496fe017ad90f745d215ed"
+    },
+    {
+      "path": "src/ui/stars/Stars.tsx",
+      "before": "66ff57e71019a54ecde6f7fe30174eef11d686daef4a511aea7ae3ff02197893",
+      "after": "092c6d17ffefeec70cad5d8421ffe017b8a7aad3f133d00b5fba805c6f5b159d"
+    },
+    {
+      "path": "src/ui/sigil/bitmap.tsx",
+      "before": "c7f78d960d25b349fb8118d1cb882ab8fbd14ff1a8327141bc968a2b9bb3667a",
+      "after": "86231d98ecc15499945aae991b83e6d2a5c0991fca14a1f958573404caa93230"
+    },
+    {
+      "path": "src/ui/blueprint/BlueprintDisplay.tsx",
+      "before": "2c3445d88aeb9ee0b31bc64b0bd65d43f96ed8668e68274fcfd977db8ebe7960",
+      "after": "34b41f31233e7e8e8dd6fad17da8c62d0db37576a718e5e7be55ddfd5dada1be"
+    }
+  ],
+  "harnessSha256": "4a07b6875210276f06500e61bfc5b7a7aa5139be1f16bbd316542a0f35dd1bee",
+  "limits": "Full App, same save and controls, three repetitions in dev Edge. Before native tick caches were implicitly warmed by synchronous display reads; after explicit immutable-cache preparation is observed. Long-task observer does not necessarily include CDP evaluation tasks: independent native tick times reveal the first-tick peak. Raster encoding quiet for two seconds before idle measurement does not guarantee all library/bitmap work has finished. No production FPS, Firefox, physical mobile or global-optimum claim."
+}

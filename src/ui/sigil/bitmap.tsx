@@ -108,7 +108,27 @@ async function drawRaster(markup: string, size: number, colors: Map<string, stri
     const ctx = canvas.getContext('2d')
     if (!ctx) throw new Error('preview canvas')
     ctx.drawImage(image, 0, 0, pixels, pixels)
-    return { href: canvas.toDataURL('image/png'), span: 1, pixels }
+    // PNG encoding must not block interaction while dozens of nested previews
+    // finish together. Keep data URLs so exported SVGs remain self-contained.
+    const blob = await new Promise<Blob>((resolve, reject) => canvas!.toBlob(value =>
+      value ? resolve(value) : reject(new Error('preview encode')), 'image/png'))
+    check(signal)
+    const href = await new Promise<string>((resolve, reject) => {
+      const reader = new FileReader()
+      const finish = (error?: Error) => {
+        signal?.removeEventListener('abort', abort)
+        reader.onload = reader.onerror = reader.onabort = null
+        error ? reject(error) : resolve(String(reader.result))
+      }
+      const abort = () => { reader.abort(); finish(new DOMException('Preview cancelled', 'AbortError')) }
+      reader.onload = () => finish()
+      reader.onerror = () => finish(reader.error ?? new Error('preview encode read'))
+      reader.onabort = () => finish(new DOMException('Preview cancelled', 'AbortError'))
+      signal?.addEventListener('abort', abort, { once: true })
+      reader.readAsDataURL(blob)
+    })
+    check(signal)
+    return { href, span: 1, pixels }
   } finally {
     image.onload = image.onerror = null; image.src = ''
     if (canvas) canvas.width = canvas.height = 0

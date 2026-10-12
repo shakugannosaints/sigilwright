@@ -1,0 +1,13 @@
+import '../../content'
+import { Game } from '../../core/economy/game'
+import { observePerformance } from '../../core/performance'
+import { ShellPreviewEngine, type ShellRequest } from './shellPreview'
+export function installShellWorker() {
+  const engine = new ShellPreviewEngine(Game)
+  self.onmessage = ({ data }: MessageEvent<ShellRequest>) => {
+    const off = observePerformance(sample => self.postMessage({ seq: data.seq, key: data.key, performanceMs: sample.ms }))
+    try { self.postMessage(engine.evaluate(data)) }
+    catch (error) { self.postMessage({ seq: data.seq, key: data.key, error: String(error) }) }
+    finally { off() }
+  }
+}
