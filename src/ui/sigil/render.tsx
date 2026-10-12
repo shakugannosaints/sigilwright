@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useId, useMemo, useState, type ReactNode, type SVGProps } from 'react'
+import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode, type SVGProps } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { SIGIL_APPEARANCE as A, SIGIL_COLOR_TOKENS } from './appearance'
 import { coloredPaths, InkOverlay } from './inkDrawing'
@@ -10,7 +10,8 @@ import { ELEMENTS, type Curve, type ShapeDef, type SigilDoc } from '../../core/s
 import type { ThumbnailAnalysis } from './presentation'
 import { RAY_DRAW_LENGTH } from '../../content/primitives/lines'
 import { buildNestedDrawing, type NestedUse } from './nested'
-import { bitmapIdentity, cachedBitmap, keepBitmap, nestedBitmaps, svgImage, thumbAnalysisKey, thumbBitmap, type Bitmap } from './bitmap'
+import { bitmapIdentity, cachedBitmap, sharedBitmap, nestedBitmaps, svgImage, thumbAnalysisKey, thumbBitmap, type Bitmap } from './bitmap'
+import { useDisplayActive } from '../kit/DisplayActivity'
 
 export const ELEMENT_COLOR: Record<string, string> = Object.fromEntries(ELEMENTS.map(e => [e, `var(--${e})`]))
 
@@ -301,6 +302,16 @@ export const SigilVector = memo(function SigilVector({ doc, analysis, size = 64,
 })
 
 const THUMB_COLORS = SIGIL_COLOR_TOKENS
+const thumbVisibility = new Map<Element, (visible: boolean) => void>()
+let thumbObserver: IntersectionObserver | undefined
+function observeThumb(element: Element, change: (visible: boolean) => void) {
+  if (typeof IntersectionObserver === 'undefined') { change(true); return () => {} }
+  thumbObserver ??= new IntersectionObserver(entries => {
+    for (const entry of entries) thumbVisibility.get(entry.target)?.(entry.isIntersecting)
+  }, { rootMargin: '64px' })
+  thumbVisibility.set(element, change); thumbObserver.observe(element)
+  return () => { thumbObserver?.unobserve(element); thumbVisibility.delete(element) }
+}
 
 /**
  * A static preview is one image, rather than a live DOM tree of every nested
@@ -313,6 +324,12 @@ export const SigilThumb = memo(function SigilThumb(props: SigilThumbProps) {
 })
 
 function CachedThumb(props: SigilThumbProps) {
+  const element = useRef<SVGSVGElement>(null), active = useDisplayActive()
+  const [visible, setVisible] = useState(false)
+  useEffect(() => {
+    if (!active) { setVisible(false); return }
+    if (element.current) return observeThumb(element.current, setVisible)
+  }, [active])
   const { doc, analysis, size = 64, ward = true, glow = false, stroke = 1, inscription = true, className } = props
   const version = doc.shapes.some(s => R.primitives.get(s.prim)?.nested) ? props.drawingVersion ?? designVersion() : ''
   const css = getComputedStyle(document.documentElement)
@@ -323,26 +340,27 @@ function CachedThumb(props: SigilThumbProps) {
   // A failed / cancelled raster keeps this finite immediate drawing. It never
   // falls back to an exponentially expanded live nested SVG.
   const placeholder = useMemo(() => hit?.href ?? loaded?.href ?? svgImage(renderToStaticMarkup(<SigilVector {...props}
-    {...(doc.shapes.length >= 96 ? { doc: { ...doc, shapes: [] }, analysis: undefined } : {})} className={undefined} nestedContent={null} />), colors), [key])
+    {...(!visible || doc.shapes.length >= 96 ? { doc: { ...doc, shapes: [] }, analysis: undefined } : {})} className={undefined} nestedContent={null} />), colors), [key, visible])
   useEffect(() => {
     const ready = cachedBitmap(key)
     if (ready) { setLoaded({ key, href: ready.href }); return }
+    if (!active || !visible) return
     const abort = new AbortController()
     const captured = new Map<string, SigilDoc>()
     for (const d of buildNestedDrawing(doc.shapes, designLookup).definitions) captured.set(d.key.split('/').at(-1)!, d.doc)
     const timer = window.setTimeout(() => {
       const ready = cachedBitmap(key)
       if (ready) { setLoaded({ key, href: ready.href }); return }
-      void thumbBitmap(props, id => captured.get(id), colors, abort.signal, version).then(bitmap => {
-        if (!abort.signal.aborted) { keepBitmap(key, bitmap); setLoaded({ key, href: bitmap.href }) }
+      void sharedBitmap(key, signal => thumbBitmap(props, id => captured.get(id), colors, signal, version), abort.signal).then(bitmap => {
+        if (!abort.signal.aborted) setLoaded({ key, href: bitmap.href })
       }).catch(error => { if (!abort.signal.aborted) console.warn('[preview] thumbnail', error) })
     }, 0)
     return () => { window.clearTimeout(timer); abort.abort() }
-  }, [key])
+  }, [key, active, visible])
   // Keep the last complete image during a genuine visual update. In particular,
   // a nested preview must not briefly lose its children while raster work waits.
   const href = loaded?.key === key ? loaded.href : hit?.href ?? loaded?.href ?? placeholder
-  return <svg className={className} width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden>
+  return <svg ref={element} className={className} width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden data-thumb-ready={href.startsWith('data:image/png')}>
     <image href={href} width={size} height={size} />
   </svg>
 }

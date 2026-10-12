@@ -1,0 +1,108 @@
+{
+  "baselineRef": "b3b00da",
+  "inputSha256": "61295877c08635f9489f64fbb51374e8c8fc93c2e008239425edb2e9ce23f52a",
+  "allFinalNativeRatesEqual": true,
+  "before": {
+    "coldReadyMedianMs": 34450.70689999999,
+    "rasterQuietMedianMs": 35118.78020000001,
+    "summary": [
+      {
+        "scenario": "blueprint-idle",
+        "frameP95Ms": 166.70000000000437,
+        "frameMaxMs": 416.6000000000058,
+        "longTasks": 29,
+        "longTaskTotalMs": 6273,
+        "longTaskMaxMs": 401,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-edit",
+        "frameP95Ms": 33.400000000001455,
+        "frameMaxMs": 200,
+        "longTasks": 18,
+        "longTaskTotalMs": 3167,
+        "longTaskMaxMs": 204,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-online",
+        "frameP95Ms": 16.80000000000291,
+        "frameMaxMs": 17,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 5.300000000745058,
+        "tickMaxMs": 26,
+        "calls": {
+          "applyCurioFloors": 90,
+          "runWeightedSupply": 90,
+          "automationWake": 114,
+          "productionShape": 114,
+          "flow": 1476,
+          "productionFor": 246,
+          "observeReforgePeak": 114,
+          "checkUnlocks": 114,
+          "rate": 18,
+          "bestCurveP": 72,
+          "reforgeGain": 72
+        }
+      }
+    ]
+  },
+  "after": {
+    "coldReadyMedianMs": 29288.3373,
+    "rasterQuietMedianMs": 29409.1981,
+    "summary": [
+      {
+        "scenario": "blueprint-idle",
+        "frameP95Ms": 16.80000000000291,
+        "frameMaxMs": 16.900000000001455,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-edit",
+        "frameP95Ms": 33.400000000001455,
+        "frameMaxMs": 216.70000000000437,
+        "longTasks": 18,
+        "longTaskTotalMs": 3179,
+        "longTaskMaxMs": 223,
+        "tickP95Ms": 0,
+        "tickMaxMs": 0,
+        "calls": {}
+      },
+      {
+        "scenario": "stars-online",
+        "frameP95Ms": 16.80000000000291,
+        "frameMaxMs": 16.900000000001455,
+        "longTasks": 0,
+        "longTaskTotalMs": 0,
+        "longTaskMaxMs": 0,
+        "tickP95Ms": 5.400000002235174,
+        "tickMaxMs": 21.400000002235174,
+        "calls": {
+          "applyCurioFloors": 90,
+          "runWeightedSupply": 90,
+          "automationWake": 114,
+          "productionShape": 114,
+          "flow": 1476,
+          "productionFor": 246,
+          "observeReforgePeak": 114,
+          "checkUnlocks": 114,
+          "rate": 18,
+          "bestCurveP": 72,
+          "reforgeGain": 72
+        }
+      }
+    ]
+  },
+  "limits": "Three full-App Edge dev repetitions per side, identical benchmark driver, no parallel tests or builds. Only viewport-near thumbnails are eagerly rasterized after this change. Raster quiescence never guarantees complete offscreen library rendering. No Firefox, phone or production FPS claim."
+}

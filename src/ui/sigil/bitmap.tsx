@@ -37,7 +37,46 @@ export class BitmapPool {
   get retainedBytes() { return this.bytes }
 }
 
+/** One producer per visual key. Cancelling a tile releases only that tile;
+ * the producer is aborted once its final consumer leaves. */
+export class BitmapJobs {
+  private pending = new Map<string, { controller: AbortController; promise: Promise<Bitmap>; users: number }>()
+  constructor(private pool: BitmapPool) {}
+  get(key: string, render: (signal: AbortSignal) => Promise<Bitmap>, signal?: AbortSignal): Promise<Bitmap> {
+    if (signal?.aborted) return Promise.reject(new DOMException('Preview cancelled', 'AbortError'))
+    const ready = this.pool.get(key)
+    if (ready) return Promise.resolve(ready)
+    let job = this.pending.get(key)
+    if (!job) {
+      const controller = new AbortController()
+      const created = { controller, users: 0, promise: undefined as unknown as Promise<Bitmap> }
+      created.promise = Promise.resolve().then(() => { check(controller.signal); return render(controller.signal) })
+        .then(bitmap => { check(controller.signal); if (this.pending.get(key) === created) this.pool.set(key, bitmap); return bitmap })
+        .finally(() => { if (this.pending.get(key) === created) this.pending.delete(key) })
+      job = created; this.pending.set(key, job)
+    }
+    const current = job
+    current.users++
+    return new Promise((resolve, reject) => {
+      let settled = false
+      const release = () => {
+        if (settled) return false
+        settled = true; signal?.removeEventListener('abort', abort)
+        if (--current.users === 0 && this.pending.get(key) === current) {
+          this.pending.delete(key); current.controller.abort()
+        }
+        return true
+      }
+      const abort = () => { if (release()) reject(new DOMException('Preview cancelled', 'AbortError')) }
+      signal?.addEventListener('abort', abort, { once: true })
+      current.promise.then(value => { if (release()) resolve(value) }, error => { if (release()) reject(error) })
+    })
+  }
+}
+
 const pool = new BitmapPool()
+const jobs = new BitmapJobs(pool)
+export const sharedBitmap = (key: string, render: (signal: AbortSignal) => Promise<Bitmap>, signal?: AbortSignal) => jobs.get(key, render, signal)
 const identities = new WeakMap<object, number>()
 let nextIdentity = 0
 export function bitmapIdentity(value?: object): number {
@@ -174,9 +213,8 @@ export async function nestedBitmaps(plan: ReturnType<typeof buildNestedDrawing>,
 }): Promise<{ n: NestedUse; bitmap: Bitmap }[]> {
   const { stroke = 1, opacity = 0.5, version = '', signal, scalingStroke = false } = options
   const byKey = new Map(plan.definitions.map(d => [d.key, d]))
-  const memo = new Map<string, Promise<Bitmap>>()
-  const nested = (key: string, ppu: number): Promise<Bitmap> => {
-    check(signal)
+  const nested = (key: string, ppu: number, consumerSignal = signal): Promise<Bitmap> => {
+    check(consumerSignal)
     const actualPpu = ppu
     // Eight resolution steps per octave avoid an exponential set of products
     // of instance scales. Strokes differ by at most one eighth of an octave.
@@ -185,12 +223,10 @@ export async function nestedBitmaps(plan: ReturnType<typeof buildNestedDrawing>,
     const cacheKey = JSON.stringify(['nested', A.version, bitmapIdentity(d.doc), key, ppu, stroke, opacity, scalingStroke ? options.ppu : 0, version, [...colors]])
     const ready = pool.get(cacheKey)
     if (ready) return Promise.resolve(ready)
-    const hit = memo.get(cacheKey)
-    if (hit) return hit
-    const pending = (async () => {
+    const pending = sharedBitmap(cacheKey, async signal => {
       const children: { n: NestedUse; b: Bitmap }[] = []
       // Sequential traversal also bounds queued decode work across branching.
-      for (const n of d.children) children.push({ n, b: await nested(n.ref, actualPpu * n.r) })
+      for (const n of d.children) children.push({ n, b: await nested(n.ref, actualPpu * n.r, signal) })
       check(signal)
       const paths = d.doc.shapes.filter(s => !s.guide).flatMap(s => {
         const g = shapeGeom(s.prim, s.p)
@@ -216,10 +252,8 @@ export async function nestedBitmaps(plan: ReturnType<typeof buildNestedDrawing>,
       )
       const bitmap = { ...await raster(markup, displaySize, colors, 512, 4, signal), span }
       check(signal)
-      pool.set(cacheKey, bitmap)
       return bitmap
-    })()
-    memo.set(cacheKey, pending)
+    }, consumerSignal)
     return pending
   }
   const roots: { n: NestedUse; bitmap: Bitmap }[] = []

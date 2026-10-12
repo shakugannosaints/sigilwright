@@ -1,0 +1,34 @@
+{
+  "checks": [
+    {
+      "scenario": "shared-job-survives-hidden-consumer",
+      "rasters": 2,
+      "offscreenDeferred": true
+    },
+    {
+      "scenario": "shared-descendant-cancellation",
+      "cancelled": "AbortError",
+      "survivor": true
+    },
+    {
+      "scenario": "reference-edit",
+      "lastImageRetained": true,
+      "newImage": true
+    },
+    {
+      "scenario": "scroll-into-view",
+      "ready": true
+    },
+    {
+      "scenario": "observer-unavailable",
+      "ready": true
+    },
+    {
+      "scenario": "png-pixel-contract",
+      "png": true,
+      "exact": true
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

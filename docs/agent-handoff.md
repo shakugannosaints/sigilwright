@@ -40,6 +40,8 @@
 
 - 首次 tick 的加工缓存衔接见 [对照基准](reviews/2026-10-12/processing-cache/README.md)。`Game.processingShape` 保存 E／Y／警告摘要，按保存版本、引用闭包、完整经济上下文（含墨力和加工研究）与配方失效，最多保留 64 项；`reuseAnalysisCaches` 和 shell 交接使用既有原稿／全部引用正文校验。不要把完整加工几何账本装进生产快照。`productionFor(seconds, inspectIdle=false)` 对闲置、锁定和未供元素设备跳过加工计算；后台蓝图显式传 `true`，继续展示真实倍率。shell 初次／语义变更准备自动或有订单的设备（即使暂时无元素），最多预热末尾 64 种阵图／配方。前台 gate 等待正常规模的同一集合；超过 64 种时不以加工缓存齐备阻塞前台，避免重复设备访问改变逐出顺序后无限等待，该极端规模仍可能出现原生分析成本。加工试炼和工坊的完整分析仍使用 `analyzeProcessing`。结算事件、原料分摊、有限订单与离线分段规则保持原生实现。
 
+- 缩略图按共享 IntersectionObserver 判断可见／邻近区域（64px），并遵守 DisplayActivity；离开视野取消该预览的新位图任务，已有 PNG 保留，滚入后按需补绘。无观察器时沿用立即准备的兼容路径。`BitmapJobs` 复用相同视觉键的在途根图与嵌套层；消费者各自取消，最后一位离开才中止生产者，过期完成不得覆盖缓存或删除同键新任务。递归子任务必须传生产者自己的 signal，不能捕获首位消费者的 signal，否则另一个仍可见预览也会失败。PNG 的字节预算、分辨率量化、非缩放线宽、有限嵌套深度和自包含导出保持原协议；显式绘图与导出不经过可见性门槛。核验入口 `thumbnail-scheduling-browser.mjs`，结果见 [对照记录](reviews/2026-10-12/thumbnail-scheduling/README.md)。本阶段没有合并经济 Worker，持续编辑仍有结果接纳／计算成本待定位。
+
 - 蓝图显示只读解耦见 [验收与边界](reviews/2026-10-12/blueprint-display-decoupling/README.md)。BlueprintDisplayProvider 共用一个 BlueprintPreviewClient 与 compute.worker 的 blueprint 角色；渲染不得调用 flow / analysisFor / productionShape / productionFor 来补缓存。普通蓝图已有权威流缓存时用 peekFlow / peekLey 复用视图，冷缓存由后台计算；主线程不采用显示DTO为权威流图（不含 FLOW_DEPTHS）。键与实际 state 归属拒绝旧回包，Worker 也验证快照键；库存3Hz只发余额与队列小包，暖线程复用完整文档。隐藏取消、超时和失败重试无同步重算回退。在线 tick / 自动化 / 购买 / 重置仍在主线程，不得把只读显示解耦当作权威计算迁移完成。
 
 - 十类解算任务统一由 `ui/compute.worker.ts` 打包，创建时用 `WorkerOptions.name` 同步选择原处理器。每个客户端仍创建独立 Worker，缓存、取消、看门狗及消息格式不变；不能改为单线程任务池。处理器模块只导出安装函数，禁止在导入时创建引擎、监听性能或设置 `self.onmessage`。新任务若依赖完整 Game／几何注册表，应接入这个入口，避免再次把同一运行时打包多份；图录绘图、保存压缩、分享码仍有独立的小型入口。预算继续统计全部 JS 资产的 gzip 大小，构建显示余量和主要文件；原有上限保持不变。原生线程输入夹具在 `tests/fixtures/compute-workers.ts`，包体检查回归见 `tests/bundle-size.test.mjs`。
