@@ -10,6 +10,7 @@ import { Icon } from '../kit/Icon'
 import { useUI } from '../store'
 import { albumArtwork, albumSnapshot, renderAlbumArtwork } from './artwork'
 import { PanCanvas } from '../kit/PanCanvas'
+import { PreviewPlaceholder, useSigilPreviews } from '../kit/PreviewPolicy'
 
 const palette = () => {
   const css = getComputedStyle(document.documentElement)
@@ -18,6 +19,10 @@ const palette = () => {
 
 /** Resolution follows the actual square fitted inside the card, including DPR. */
 export const AlbumArtworkImage = memo(function AlbumArtworkImage({ doc, version, name }: { doc: SigilDoc; version: string; name: string }) {
+  const enabled = useSigilPreviews()
+  return enabled ? <VisibleArtwork doc={doc} version={version} name={name}/> : <PreviewPlaceholder size={128} className="al-art"/>
+})
+function VisibleArtwork({doc,version,name}:{doc:SigilDoc;version:string;name:string}) {
   useLocale()
   const host = useRef<HTMLDivElement>(null), active = useDisplayActive()
   const [pixels, setPixels] = useState(256)
@@ -58,7 +63,7 @@ export const AlbumArtworkImage = memo(function AlbumArtworkImage({ doc, version,
     {shown ? <img src={shown.href} alt={name} /> : <svg viewBox="-1.2 -1.2 2.4 2.4" aria-hidden><circle r="1" fill="none" stroke="var(--gold)" strokeWidth=".008" opacity=".3" /></svg>}
     {error === key && <span className="al-art-error" role="status">{t('album.snapshot.failed')}</span>}
   </div>
-})
+}
 
 export function AlbumSnapshotButton({ entry, version }: { entry: AlbumEntry; version: string }) {
   useLocale()

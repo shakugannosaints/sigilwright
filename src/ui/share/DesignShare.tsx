@@ -10,6 +10,7 @@ import { useUI } from '../store'
 import { exportShareCode, exportSharePng, exportShareSvg, shareColors, shareFilename } from './export'
 import { SHARE_PALETTES, shareSize, shareStyle, SigilCard, type ShareStyle } from './presentation'
 import { captureShare, type ShareSource, type ShareTarget } from './source'
+import { PreviewPlaceholder, useSigilPreviews } from '../kit/PreviewPolicy'
 import './share.css'
 
 type Format = 'png' | 'svg' | 'code'
@@ -33,23 +34,25 @@ function ShareContents({ source }: { source: ShareSource }) {
   const job = useRef<AbortController | undefined>(undefined)
   const size = shareSize(style), c = SHARE_PALETTES[style.palette]
   const colors = useMemo(() => shareColors(style), [style.palette])
-  const artKey = JSON.stringify(['share', source.art.identity, size.art, [...colors]])
+  const previews = useSigilPreviews()
+  const art = useMemo(() => previews && format !== 'code' ? source.art : undefined, [previews, format === 'code', source])
+  const artKey = art ? JSON.stringify(['share', art.identity, size.art, [...colors]]) : 'preview-disabled'
   const bitmap = cachedBitmap(artKey) ?? (rendered?.key === artKey ? rendered.bitmap : undefined)
   const patch = (value: Partial<ShareStyle>) => { setStyle(s => ({ ...s, ...value })); setCopied(false); setError('') }
   useEffect(() => () => job.current?.abort(), [])
   useEffect(() => {
-    if (format === 'code') return
+    if (!art) return
     setArtError(undefined)
     const ready = cachedBitmap(artKey)
     if (ready) { setRendered({ key: artKey, bitmap: ready }); return }
     const abort = new AbortController()
     const timer = setTimeout(() => {
-      void renderAlbumArtwork(source.art, size.art, colors, abort.signal).then(bitmap => {
+      void renderAlbumArtwork(art!, size.art, colors, abort.signal).then(bitmap => {
         if (!abort.signal.aborted) { keepBitmap(artKey, bitmap); setRendered({ key: artKey, bitmap }) }
       }).catch(error => { if (!abort.signal.aborted) { console.warn('[share] artwork', error); setArtError(artKey) } })
     }, 60)
     return () => { clearTimeout(timer); abort.abort() }
-  }, [artKey, format === 'code', retry])
+  }, [art, artKey, retry])
   useEffect(() => {
     if (format !== 'code' || code) return
     const abort = new AbortController(); setCodeError('')
@@ -58,11 +61,14 @@ function ShareContents({ source }: { source: ShareSource }) {
     return () => abort.abort()
   }, [format === 'code', source, code, retry])
   const save = async (copyImage = false) => {
-    if (job.current || format === 'code' || format === 'png' && !bitmap) return
+    if (job.current || format === 'code') return
     const abort = new AbortController(); job.current = abort
     setBusy(true); setCopied(false); setError('')
     try {
-      const pending = format === 'svg' ? exportShareSvg(source, style, abort.signal) : exportSharePng(source, style, bitmap!, abort.signal)
+      const pending = format === 'svg' ? exportShareSvg(source, style, abort.signal) : (async () => {
+        const image = bitmap ?? await renderAlbumArtwork(source.art, size.art, colors, abort.signal)
+        return exportSharePng(source, style, image, abort.signal)
+      })()
       if (copyImage) {
         // Keep the clipboard call in the original click's user activation.
         void pending.catch(() => undefined)
@@ -85,7 +91,7 @@ function ShareContents({ source }: { source: ShareSource }) {
     catch { setError(t('share.copy.failed')) }
   }
   const canCopyImage = typeof ClipboardItem !== 'undefined' && typeof navigator !== 'undefined' && !!navigator.clipboard?.write
-  const drawing = !bitmap && artError !== artKey
+  const drawing = previews && !bitmap && artError !== artKey
   return <div className="sigil-share">
     <div className="share-formats" role="group" aria-label={t('share.format')}>
       {(['png', 'svg', 'code'] as const).map(f => <button key={f} className={`btn ${format === f ? 'gold' : 'ghost'}`} aria-pressed={format === f}
@@ -105,7 +111,7 @@ function ShareContents({ source }: { source: ShareSource }) {
       </div>
     </div> : <div className="share-media-layout">
       <div className="share-preview" style={{ background: style.layout === 'art' && style.transparent ? undefined : c.background }} aria-busy={drawing}>
-        {bitmap ? style.layout === 'card'
+        {!previews ? <PreviewPlaceholder size={256}/> : bitmap ? style.layout === 'card'
           ? <SigilCard source={source} style={style} artwork={<image x="48" y="180" width="654" height="654" href={bitmap.href} />} />
           : <img src={bitmap.href} alt={source.name} />
           : <div className="share-paint-status" role="status"><Icon name="album" size={32} /><span>{t(artError === artKey ? 'share.media.failed' : 'share.media.preparing')}</span>
@@ -131,8 +137,8 @@ function ShareContents({ source }: { source: ShareSource }) {
         <span className="share-output-size mono">{format.toUpperCase()} · {size.width} × {size.height}</span>
         {format === 'svg' && <span className="dim">{t('share.svg.help')}</span>}
         <div className="share-save-actions">
-          <button className="btn primary" disabled={busy || format === 'png' && !bitmap} onClick={() => void save()}><Icon name="export" size={14} />{t(busy ? 'share.media.saving' : 'share.media.save', { format: format.toUpperCase() })}</button>
-          {format === 'png' && canCopyImage && <button className="btn" disabled={busy || !bitmap} onClick={() => void save(true)}><Icon name={copied ? 'check' : 'copy'} size={14} />{t(copied ? 'share.copied' : 'share.image.copy')}</button>}
+          <button className="btn primary" disabled={busy || previews && format === 'png' && !bitmap} onClick={() => void save()}><Icon name="export" size={14} />{t(busy ? 'share.media.saving' : 'share.media.save', { format: format.toUpperCase() })}</button>
+          {format === 'png' && canCopyImage && <button className="btn" disabled={busy || previews && !bitmap} onClick={() => void save(true)}><Icon name={copied ? 'check' : 'copy'} size={14} />{t(copied ? 'share.copied' : 'share.image.copy')}</button>}
         </div>
       </div>
     </div>}

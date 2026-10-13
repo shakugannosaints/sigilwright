@@ -1,3 +1,4 @@
+import { emptySpatialDoc } from '../../core/spatial/types'
 import { create } from 'zustand'
 import { useShallow } from 'zustand/react/shallow'
 import type { ResonanceHint } from '../../core/sigil/resonance'
@@ -77,7 +78,7 @@ interface StudioState {
   /** Active trial: the design is analysed and scored under its constraints. */
   trial?: string
   /** Explicitly open a design / new canvas; resume restores the persisted working draft. */
-  load(designId?: string, opts?: { resume?: boolean }): void
+  load(designId?: string, opts?: { resume?: boolean; dimension?: 2|3 }): void
   commit(doc: SigilDoc, select?: string[]): void
   /** Replace without undo; persist coalesces writes after 300 ms quiet, at most 2 s apart. Call snapshot() first. */
   live(doc: SigilDoc, persist?: boolean): void
@@ -105,6 +106,8 @@ const history = (docs: SigilDoc[], latest: SigilDoc): SigilDoc[] => {
 }
 let dragBase: SigilDoc | undefined
 let studioLoaded = false
+let draftOwner = game.state
+const dimensionBuffers = new Map<number, Partial<StudioState>>()
 
 // Live text edits already update the in-memory draft. Coalesce whole-save writes
 // off the input event; commits and runtime exit saves still persist immediately.
@@ -160,11 +163,18 @@ export const useStudio = create<StudioState>((set, get) => ({
   load(designId, opts = {}) {
     cancelLiveSave()
     dragBase = undefined
-    const stored = game.state.studioDraft
-    const draft = stored && (opts.resume || (designId !== undefined && stored.designId === designId)) ? stored : undefined
+    if (draftOwner !== game.state) { dimensionBuffers.clear(); studioLoaded=false; draftOwner=game.state }
+    const current = get(), dimension = opts.dimension ?? (designId ? game.state.designs[designId]?.doc.dimension ?? 2 : opts.resume ? game.state.studioDraft?.doc.dimension ?? 2 : current.doc.dimension ?? 2)
+    if (studioLoaded) dimensionBuffers.set(current.doc.dimension??2, {...current})
+    const dim = dimension === 3 && game.hasResearch('r.dimension.entry') ? 3 : dimension
+    const stored = opts.dimension !== undefined ? game.state.studioDrafts?.[String(dim) as '2'|'3']
+      : designId ? Object.values(game.state.studioDrafts??{}).find(d=>d?.designId===designId) ?? game.state.studioDraft : game.state.studioDraft
+    const draft = stored && (opts.resume || opts.dimension!==undefined || (designId !== undefined && stored.designId === designId)) ? stored : undefined
+    const buffer=opts.dimension!==undefined?dimensionBuffers.get(dim):undefined
+    if(buffer){studioLoaded=true;set({...buffer,solveReady:false});saveDraftNow();return}
     const id = draft ? draft.designId : designId
     const d = id ? game.state.designs[id] : undefined
-    const savedDoc = d ? cloneDoc(d.doc) : emptyDoc()
+    const savedDoc = d ? cloneDoc(d.doc) : dim===3 ? emptySpatialDoc() : emptyDoc()
     const doc = draft ? cloneDoc(draft.doc) : savedDoc
     studioLoaded = true
     set({
@@ -280,6 +290,7 @@ const offDraft = useStudio.subscribe((s, prev) => {
   }
   if (!studioLoaded || !draftChanged(s, prev)) return
   game.state.studioDraft = { designId: s.designId, name: s.name, doc: s.doc, trial: s.trial, solveEnabled: s.solveEnabled }
+  game.state.studioDrafts={...game.state.studioDrafts,[String(s.doc.dimension??2)]:game.state.studioDraft}
 })
 if (game.state.studioDraft) useStudio.getState().load(undefined, { resume: true })
 const offReplace = onGameReplaced(() => useStudio.getState().load(undefined, { resume: true }))

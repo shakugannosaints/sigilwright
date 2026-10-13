@@ -32,7 +32,8 @@ describe('incremental save records',()=>{
   it('round trips designs, histories, drafts, albums, Decimal resources and raw operation steps',()=>{
     const g=new Game(newState(Date.now(),'speedrun')),id=g.createDesign('测试',triangle())
     g.state.res.mana=new Decimal('1e200')
-    g.state.studioDraft={name:'未发布',designId:id,doc:{...triangle(),ins:{text:'ABC'}}}
+    g.state.studioDraft={name:'未发布',designId:id,doc:{...triangle(),ins:{text:'ABC'}},solveEnabled:true}
+    g.state.studioDrafts={'2':g.state.studioDraft}
     g.state.album.push({id:'a1',did:id,name:'作品',doc:triangle(),P:1,sig:[],named:[],at:10})
     g.recordAction('design-save',{id})
     const builder=new SavePartsBuilder(),image={...builder.capture(g.state),seq:1}
@@ -343,4 +344,18 @@ it('allows retry after an inactive migration is cancelled without marking its by
   expect(storage.values.get(saveSlotKey(2))).toBe(raw)
   expect(saves.infos(()=>'' )[1]).toMatchObject({deferred:true,damaged:false})
   expect(await saves.load(2)).not.toBeNull()
+})
+
+it('round trips both dimension drafts and records a solve-only change without resaving drawings',()=>{
+  const s=newState(),b=new SavePartsBuilder()
+  const two={name:'二维草稿',doc:triangle(),solveEnabled:true},three={name:'三维草稿',doc:{dimension:3 as const,shapes:[],nextSeq:1,spatial:{objects:[],nextSeq:1,workPlane:{x:0,y:0,z:0}}},solveEnabled:true}
+  s.studioDrafts={'2':two,'3':three};s.studioDraft=three
+  const base={...b.capture(s),seq:1}
+  s.studioDrafts['2']={...two,solveEnabled:false}
+  const patch={...b.capture(s),seq:2}
+  expect(Object.keys(patch.records)).toEqual(['draft:2'])
+  const restored=deserialize(joinSave(mergeSave(base,patch))!)
+  expect(restored.studioDrafts?.['2']?.solveEnabled).toBe(false)
+  expect(restored.studioDrafts?.['3']?.name).toBe('三维草稿')
+  expect(restored.studioDraft?.doc.dimension).toBe(3)
 })

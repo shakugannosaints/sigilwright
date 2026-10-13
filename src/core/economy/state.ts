@@ -45,6 +45,7 @@ export function newState(now = Date.now(), mode: SaveMode = 'normal'): GameState
     designs: {},
     designOrder: [],
     designFolders: [],
+    studioDrafts: {},
     blueprint: { nodes: [{ id: 'n1', type: 'condenser', x: 520, y: 220 }], links: [] },
     ley: { pos: {}, lines: [] },
     leyPresets: [], supplyPlans: {},

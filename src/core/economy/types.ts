@@ -106,6 +106,8 @@ export interface GameState {
   designFolders: { id: string; name: string }[]
   /** Restored when resuming the studio; retained through prestige resets. */
   studioDraft?: StudioDraft
+  /** One retained canvas per dimension; studioDraft remains the active canvas. */
+  studioDrafts?: Partial<Record<'2'|'3', StudioDraft>>
   blueprint: Blueprint
   supplyPlans: Record<string, SupplyPlan>
   /** Ley map (chapter V): node positions and ley lines; kept through every reset. */

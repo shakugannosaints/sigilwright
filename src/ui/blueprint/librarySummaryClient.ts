@@ -61,6 +61,7 @@ export class LibrarySummaryClient {
     this.timer = setTimeout(() => { this.timer = undefined; this.start() }, 40)
   }
   retry = () => { this.error = false; this.changed(); this.request() }
+  pausePreviews = () => { this.stop() }
   private stop() {
     this.seq++; clearTimeout(this.timer); clearTimeout(this.refreshTimer); clearTimeout(this.idle)
     this.timer = this.refreshTimer = this.idle = undefined

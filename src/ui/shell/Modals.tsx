@@ -180,6 +180,7 @@ function SettingsModal({ onClose, initialTab = 'general' }: { onClose: () => voi
           <Row label={t('settings.reduceMotion')}><Toggle on={s.reduceMotion} onChange={v => p({ reduceMotion: v })} /></Row>
           <Row label={<>{t('settings.perf')} <Help>{t('settings.perf.help')}</Help></>}><Seg value={s.perf} options={(['auto', 'full', 'saver'] as const).map(v => ({ v, label: t(`settings.perf.${v}`) }))} onChange={v => p({ perf: v })} /></Row>
           <Row label={t('settings.performanceWarnings')}><Toggle on={s.performanceWarnings} onChange={v => p({ performanceWarnings: v })} /></Row>
+          <Row label={<>{t('settings.sigilPreviews')} <Help>{t('settings.sigilPreviews.help')}</Help></>}><Toggle on={s.sigilPreviews !== false} onChange={v => p({ sigilPreviews: v })} /></Row>
           <Row label={t('settings.layout')}><Seg value={s.layout} options={(['auto', 'desktop', 'mobile'] as const).map(v => ({ v, label: t(`settings.layout.${v}`) }))} onChange={v => p({ layout: v })} /></Row>
           <Row label={t('settings.uiScale')}><Seg value={s.uiScale} options={[0.9, 1, 1.1, 1.25].map(v => ({ v, label: `${Math.round(v * 100)}%` }))} onChange={v => p({ uiScale: v })} /></Row>
           <Row label={t('settings.numberFormat')}>

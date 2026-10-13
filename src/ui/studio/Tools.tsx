@@ -280,7 +280,7 @@ function subAnalysis(id: string, context = game.geometryContextKey()) {
 export function embeddable(selfId?: string): { id: string; did: number; name: string }[] {
   const context = game.geometryContextKey()
   return game.state.designOrder
-    .filter(id => game.state.designs[id]?.doc.dimension!==3 && (id !== selfId || game.stats.get('sub.cycles') >= 1) && subAnalysis(id, context)?.kind === 'generator')
+    .filter(id => game.state.designs[id]?.doc.dimension!==3 && (id !== selfId || game.stats.get('sub.cycles') >= 1) && (subAnalysis(id, context)?.kind === 'generator' || useUI.getState().settings.sigilPreviews === false && !subAnalysis(id, context)))
     .map(id => ({ id, did: Number(id.slice(1)), name: game.state.designs[id].name }))
 }
 
@@ -343,7 +343,7 @@ function SubPicker({ inline, onPick }: { inline?: boolean; onPick: () => void })
   }, [inline, list.length, mobile, scale])
   return (
     <div ref={ref} className={inline ? 'tool-pop-row sub-pick' : 'tool-pop panel sub-pick'}>
-      {list.length === 0 && <span className="sub-pick-empty dim">{t(summariesFor(game).pending(game).length ? 'analysis.updating' : 'studio.sub.empty')}</span>}
+      {list.length === 0 && <span className="sub-pick-empty dim">{t(useUI.getState().settings.sigilPreviews !== false && summariesFor(game).pending(game).length ? 'analysis.updating' : 'studio.sub.empty')}</span>}
       {list.map(d => {
         const a = subAnalysis(d.id)
         const rate = subarrayRate(d.id)
@@ -352,7 +352,7 @@ function SubPicker({ inline, onPick }: { inline?: boolean; onPick: () => void })
             onClick={() => { st.set({ subDid: d.did, tool: 'sub' }); onPick(); sfx('tap') }}>
             <SigilThumb doc={game.state.designs[d.id].doc} analysis={a} size={30} />
             <span className="sub-pick-name">{d.name}</span>
-            <span className="mono dim">{rate ? fmtRate(rate, numberFormat()) : '…'}</span>
+            <span className="mono dim">{rate ? fmtRate(rate, numberFormat()) : t('studio.solve.unresolved')}</span>
           </button>
         )
       })}

@@ -1,3 +1,4 @@
+import { setSigilPreviews } from './kit/PreviewPolicy'
 import { isMobile, type LayoutPref } from './kit/device'
 import { create } from 'zustand'
 import { useEffect, useReducer, useRef } from 'react'
@@ -32,6 +33,8 @@ export interface Settings {
   promptKindChange: boolean
   /** Warn when measured rendering or solving approaches the device's limits. */
   performanceWarnings: boolean
+  /** Passive drawing previews only; editor and authoritative production remain active. */
+  sigilPreviews: boolean
   /** Interface layout: follow the device, or force desktop / phone. */
   layout: LayoutPref
   /** Rendering: follow the device, full effects, or power saving. */
@@ -71,7 +74,7 @@ const normalizeFontScale = (v: unknown): number => typeof v === 'number' && FONT
 export const MAX_TOASTS = 3
 /** Phones keep the stack short so the canvas stays in view. */
 export const MAX_TOASTS_PHONE = 2
-const defaults: Settings = { locale: 'zh-CN', music: 0.55, sfx: 0.7, reduceMotion: false, uiScale: 1, fontScale: 1, numberFormat: 'scientific', geometrySound: true, guide: true, promptKindChange: true, performanceWarnings: true, layout: 'auto', perf: 'auto', buyQty: 1, buyLevel: '10', blueprintSnap: false, resourceOrder: [], resourceBarCollapsed: false, panels: {}, readingZoom: {} }
+const defaults: Settings = { locale: 'zh-CN', music: 0.55, sfx: 0.7, reduceMotion: false, uiScale: 1, fontScale: 1, numberFormat: 'scientific', geometrySound: true, guide: true, promptKindChange: true, performanceWarnings: true, sigilPreviews: true, layout: 'auto', perf: 'auto', buyQty: 1, buyLevel: '10', blueprintSnap: false, resourceOrder: [], resourceBarCollapsed: false, panels: {}, readingZoom: {} }
 
 function loadSettings(): Settings {
   try {
@@ -214,3 +217,6 @@ onGameReplaced(() => {
     gameNonce: s.gameNonce + 1, codexFocus: undefined, codexFocusPassive: false, libraryQuery: defaultLibraryQuery(),
   }))
 })
+
+setSigilPreviews(useUI.getState().settings.sigilPreviews !== false)
+useUI.subscribe(s => setSigilPreviews(s.settings.sigilPreviews !== false))

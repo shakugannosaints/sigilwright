@@ -7,7 +7,7 @@ import { usePreview } from '../studio/usePreview'
 import { useEconomicPreview } from '../studio/useEconomicPreview'
 import { completeDesignSolve } from '../../core/economy/game'
 import { solvedProduction, designRates } from '../studio/metrics'
-import { saveCurrent, newSpatialDrawing } from '../studio/Studio'
+import { saveCurrent, switchStudioDimension } from '../studio/Studio'
 import { addSpatial, deleteSpatial, deriveSpatial, resolveSpatial, updateSpatial } from '../../core/spatial/ops'
 import { center3, dist3, rotate3, v3 } from '../../core/spatial/math'
 import { SOLID_ELEMENTS } from '../../core/spatial/solids'
@@ -120,13 +120,13 @@ export function SpatialStudio() {
   const dirty=isDirty(st),canEdit=level>0
   return <div className="view spatial-studio">
     <header className="spatial-header">
-      <span className="serif">{t('spatial.title')}</span>
+      <span className="serif">{t('spatial.title')}</span><span className="chip">{t('spatial.dimension3')}</span>
       <select aria-label={t('studio.library')} value={st.designId??''} onChange={e=>useUI.getState().openStudio(e.target.value||undefined)}>
         <option value="">{t('spatial.current')}</option>{game.state.designOrder.map(id=><option key={id} value={id}>{game.state.designs[id].name}</option>)}
       </select>
       <input aria-label={t('spatial.name')} value={st.name} maxLength={64} onChange={e=>st.set({name:e.target.value})}/>
-      <button className="btn ghost sm" onClick={newSpatialDrawing} disabled={!canEdit}>{t('spatial.new')}</button>
-      <button className="btn ghost sm" onClick={()=>useUI.getState().openStudio(undefined)}>{t('spatial.planar')}</button>
+      <button className="btn ghost sm" onClick={()=>useUI.getState().openStudio(undefined)} disabled={!canEdit}>{t('studio.new')}</button>
+      <button className="btn ghost sm" onClick={()=>switchStudioDimension(2)}>{t('spatial.switch2')}</button>
       <button className="btn ghost sm" disabled={!st.undo.length} onClick={st.undoAct}>{t('studio.undo')}</button>
       <button className="btn ghost sm" disabled={!st.redo.length} onClick={st.redoAct}>{t('studio.redo')}</button>
       <button className="btn ghost sm" onClick={()=>st.set({solveEnabled:!st.solveEnabled})}>{t(st.solveEnabled?'studio.solve.on':'studio.solve.off')}</button>

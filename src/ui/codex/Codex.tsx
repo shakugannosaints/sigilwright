@@ -1,3 +1,4 @@
+import { PreviewPlaceholder, useSigilPreviews } from '../kit/PreviewPolicy'
 import { SidePanel, usePanelLayout } from '../kit/SidePanel'
 import { GlossaryText } from '../kit/Tip'
 import { MobileSheet } from '../kit/MobileSheet'
@@ -467,6 +468,7 @@ function NamedCollection({ id, ley = false }: { id: string; ley?: boolean }) {
 }
 
 export function NamedAtlas({ fresh }: { fresh: Set<string> }) {
+  const previews=useSigilPreviews()
   useLocale()
   const [flipped, setFlipped] = useState<Set<string>>(() => new Set())
   const flip = (id: string) => setFlipped(old => { const next = new Set(old); next.has(id) ? next.delete(id) : next.add(id); return next })
@@ -487,10 +489,10 @@ export function NamedAtlas({ fresh }: { fresh: Set<string> }) {
         const discovered = found || game.namedDiscovered(n.id)
         const dusty = !found && !game.namedReady(n.id), back = discovered && flipped.has(n.id)
         const lock = dusty ? lockText(n.progress) : undefined
-        const doc = discovered ? n.sample?.() : undefined
+        const doc = discovered && previews ? n.sample?.() : undefined
         return (
           <Tip key={n.id} content={lock}><div data-atlas-entry={`named:${n.id}`} data-search-title={discovered ? t(n.nameKey) : undefined} className={`cx-named-card panel ${found ? 'found' : ''} ${dusty && !discovered ? 'dusty' : ''} ${discovered && !found ? 'discovered' : ''}`}>
-            <div className="cx-named-fig">{discovered && !back && doc ? <SigilThumb doc={doc} size={150} glow /> : <div className="cx-named-veil serif">？</div>}</div>
+            <div className="cx-named-fig">{discovered && !back && !previews ? <PreviewPlaceholder size={150}/> : discovered && !back && doc ? <SigilThumb doc={doc} size={150} glow /> : <div className="cx-named-veil serif">？</div>}</div>
             <div className="cx-named-name serif">{discovered ? t(n.nameKey) : dusty ? t('codex.named.dust', { name: t('codex.named.unknown') }) : found ? t(n.nameKey) : t('codex.named.unknown')}{fresh.has(`named:${n.id}`) && <i className="new-dot" />}</div>
             {discovered && !back ? <div className={found ? 'cx-named-bonus mono' : 'cx-collection-preview'}>
               {!found && <span>{t('named.collection.reward')} </span>}<GlossaryText>{namedBonusText(n.id)}</GlossaryText>
@@ -511,7 +513,7 @@ export function NamedAtlas({ fresh }: { fresh: Set<string> }) {
           const dusty = !c.found && !(ley ? game.leyNamedReady(c.id) : game.namedReady(c.id)), back = discovered && flipped.has(c.key)
           const lock = dusty ? ley ? t('codex.named.dust.help', { progress: t('rs.ley') }) : lockText(R.named.must(c.id).progress) : undefined
           return <Tip key={c.key} content={lock}><div data-atlas-entry={c.key} data-search-title={discovered ? t(c.name) : undefined} className={`cx-curio panel ${c.found ? 'found' : ''} ${dusty && !discovered ? 'dusty' : ''} ${discovered && !c.found ? 'discovered' : ''}`}>
-            <div className="cx-curio-fig">{discovered && !back && c.doc ? <SigilThumb doc={c.doc()} size={72} /> : <span className="cx-curio-veil serif">{discovered && !back ? <Icon name={ley ? R.leyNamed.must(c.id).icon : 'stars'} size={36} /> : '？'}</span>}</div>
+            <div className="cx-curio-fig">{discovered && !back && !previews ? <PreviewPlaceholder size={72}/> : discovered && !back && c.doc ? <SigilThumb doc={c.doc()} size={72} /> : <span className="cx-curio-veil serif">{discovered && !back ? <Icon name={ley ? R.leyNamed.must(c.id).icon : 'stars'} size={36} /> : '？'}</span>}</div>
             <div className="cx-curio-text">
               <div className="cx-curio-name serif">{discovered ? t(c.name) : dusty ? t('codex.named.dust', { name: t('codex.named.curio.unknown') }) : c.found ? t(c.name) : t('codex.named.curio.unknown')}<span className="mono dim cx-curio-tier">{ROMAN[c.tier - 1]}</span>{fresh.has(c.key) && <i className="new-dot" />}</div>
               {discovered && !back && <div className={c.found ? 'cx-curio-reward' : 'cx-collection-preview'}>{!c.found && <span>{t('named.collection.reward')} </span>}<GlossaryText>{c.reward ? curioRewardSummary(c.reward) : t('toast.ley.named.body', { m: fmtMul(R.leyNamed.must(c.id).bonus) })}</GlossaryText></div>}

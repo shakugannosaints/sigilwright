@@ -1,6 +1,7 @@
 import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode, type SVGProps } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { SpatialThumb } from '../spatial/SpatialThumb'
+import { PreviewPlaceholder, useSigilPreviews } from '../kit/PreviewPolicy'
 import { SIGIL_APPEARANCE as A, SIGIL_COLOR_TOKENS } from './appearance'
 import { coloredPaths, InkOverlay } from './inkDrawing'
 import { INS_VIEW_R, InscriptionRing } from './InscriptionRing'
@@ -322,6 +323,8 @@ function observeThumb(element: Element, change: (visible: boolean) => void) {
  * Images have a shared byte budget; stale work is cancelled on revision / unmount.
  */
 export const SigilThumb = memo(function SigilThumb(props: SigilThumbProps) {
+  const enabled = useSigilPreviews()
+  if (!enabled) return <PreviewPlaceholder size={props.size} className={props.className}/>
   if(props.doc.dimension===3)return <SpatialThumb doc={props.doc} size={props.size} className={props.className} lookup={props.drawingLookup??designLookup} version={props.drawingVersion??designVersion()}/>
   if (props.draw || typeof document === 'undefined') return <SigilVector {...props} />
   return <CachedThumb {...props} />

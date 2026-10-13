@@ -68,7 +68,8 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
     const rate = ELEMENTS.reduce((sum, e) => sum.add(rates?.[e] ?? 0), new Decimal(0))
     return [{ id, design, analysis, rate, rates }]
   }), scope)
-  const rows = queryLibrary(entries, query)
+  const previews = useUI(s => s.settings.sigilPreviews !== false)
+  const rows = queryLibrary(entries, query, !previews)
   const rowsKey = JSON.stringify(rows.map(row => row.id))
   useEffect(() => {
     const root = list.current
@@ -184,7 +185,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
                     onKeyDown={e => { e.stopPropagation(); if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); if (e.key === 'Escape') setRenaming(null) }} />
                 ) : <span className="lib-name serif" onDoubleClick={e => { e.stopPropagation(); setRenaming(id) }}>{d.name}</span>}
                 <span className="lib-sub mono">
-                  {!game.designReady(id) ? t('studio.solve.unresolved') : !a ? '…' : a.kind==='processing'?t('studio.kind.processing'):a.kind === 'amplifier' ? <span className="ley">{fmtMul(a.m)}</span> : <>{fmt(rate, nf, true)}/s</>}
+                  {!game.designReady(id) ? t('studio.solve.unresolved') : !a ? t(previews ? 'analysis.updating' : 'studio.solve.unresolved') : a.kind==='processing'?t('studio.kind.processing'):a.kind === 'amplifier' ? <span className="ley">{fmtMul(a.m)}</span> : <>{fmt(rate, nf, true)}/s</>}
                   {n > 0 && <span className="dim"> · ×{n}</span>}
                 </span>
                 <select className="lib-folder-move field" aria-label={t('bp.folder.move', { name: d.name })} value={d.folderId ?? ''} onDoubleClick={e => e.stopPropagation()} onChange={e => game.moveDesign(id, e.target.value || undefined)}>

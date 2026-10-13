@@ -18,6 +18,7 @@ export function adoptSimulation(g: Game, reply: SimulationReply): void {
   for (const [id, d] of Object.entries(next.designs)) if (previous.designs[id] && same(previous.designs[id], d)) next.designs[id] = previous.designs[id]
   if (same(next.designOrder, previous.designOrder)) next.designOrder = previous.designOrder
   if (same(next.studioDraft, previous.studioDraft)) next.studioDraft = previous.studioDraft
+  if (same(next.studioDrafts, previous.studioDrafts)) next.studioDrafts = previous.studioDrafts
   next.album = next.album.map((entry, i) => same(entry, previous.album[i]) ? previous.album[i] : entry)
   g.state = next
   // Onboarding preferences can be edited in Settings while settlement runs.

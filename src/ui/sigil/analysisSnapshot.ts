@@ -33,7 +33,7 @@ export function analysisSnapshot(g: Game): string {
     const album = g.state.album.map(entry => fragment(capture, entry, signature(entry), () => entry)).join(',')
     // Only the small root is walked each time. Concatenate actual JSON records,
     // not regex replacements that could collide with names or nested fields.
-    const root = serialize({ ...g.state, designs: undefined, album: undefined, speedrun: undefined, studioDraft: undefined } as unknown as GameState)
+    const root = serialize({ ...g.state, designs: undefined, album: undefined, speedrun: undefined, studioDraft: undefined, studioDrafts: undefined } as unknown as GameState)
     return `${root.slice(0,-1)},"designs":{${designs}},"album":[${album}]}`
   })
 }

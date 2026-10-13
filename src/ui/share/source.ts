@@ -14,8 +14,8 @@ export function captureShare(state: Pick<GameState, 'designs' | 'album'>, target
   const bundle = buildDesignPackage({ designs: { ...state.designs, [id]: work } }, [id], work.name, 'design')
   const library = new Map(bundle.designs.map(d => [`d${d.id}`, d.doc]))
   const doc = library.get(`d${bundle.roots[0]}`)!
-  const art = albumArtwork(doc, key => library.get(key))
+  let art: ReturnType<typeof albumArtwork> | undefined
   const recognition: Pick<AlbumEntry, 'P' | 'stage'> | undefined = entry ? { P: entry.P, stage: entry.stage } : undefined
-  return { name: work.name, bundle, art, recognition }
+  return { name: work.name, bundle, get art() { return art ??= albumArtwork(doc, key => library.get(key)) }, recognition }
 }
 export type ShareSource = ReturnType<typeof captureShare>

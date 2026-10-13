@@ -30,7 +30,6 @@ import { SigilThumb } from '../sigil/render'
 import { resonate, sfx } from '../audio/sfx'
 import { useDiscoveryReveal } from './reveal'
 import { SpatialStudio } from '../spatial/SpatialStudio'
-import { emptySpatialDoc } from '../../core/spatial/types'
 import { InscriptionMenu } from './InscriptionMenu'
 import { useLibrarySummaries } from '../blueprint/useLibrarySummaries'
 import { summariesFor } from '../blueprint/librarySummaries'
@@ -364,10 +363,11 @@ function PlanarStudio() {
   return (
     <div className="view studio" data-panel-layout="studio" style={panelStyle}>
       <div className="studio-top">
+        <span className="chip">{t('spatial.dimension2')}</span>
         <DesignMenu onPick={id => useUI.getState().openStudio(id)} />
         <InsertMenu />
         <InscriptionMenu analysis={analysis} />
-        {game.hasResearch('r.dimension.entry')&&<button className="btn ghost sm" onClick={newSpatialDrawing}>{t('spatial.new')}</button>}
+        {game.hasResearch('r.dimension.entry')&&<button className="btn ghost sm" onClick={newSpatialDrawing}>{t('spatial.switch3')}</button>}
         <span className="st-sep" />
         <input className="st-name serif" value={st.name} spellCheck={false} maxLength={24}
           onChange={e => st.set({ name: e.target.value })} onKeyDown={e => { e.stopPropagation(); if (e.key === 'Enter') (e.target as HTMLInputElement).blur() }} />
@@ -448,16 +448,9 @@ export function Studio() {
   },[nonce,want,resume])
   return doc.dimension===3?<SpatialStudio/>:<PlanarStudio/>
 }
-export function newSpatialDrawing():void {
-  if(!game.hasResearch('r.dimension.entry'))return
-  const begin=()=>{
-    const s=useStudio.getState();s.load(undefined)
-    const doc=emptySpatialDoc()
-    useStudio.setState({doc,savedDoc:doc,savedJson:JSON.stringify(doc),name:nextDesignName(),savedName:'',designId:undefined,trial:undefined,selection:[],undo:[],redo:[],solveEnabled:true,solveReady:false})
-    useUI.getState().setView('studio')
-    saveNow()
-  }
-  const s=useStudio.getState()
-  if(isDirty(s)&&(s.doc.shapes.length||s.doc.spatial?.objects.length))useUI.getState().setModal({kind:'confirm',titleKey:'studio.switch.title',bodyKey:'studio.switch.body',confirmKey:'studio.switch.go',onConfirm:begin})
-  else begin()
+export function switchStudioDimension(dimension:2|3):void {
+  if(dimension===3&&!game.hasResearch('r.dimension.entry'))return
+  useStudio.getState().load(undefined,{dimension})
+  useUI.getState().setView('studio')
 }
+export function newSpatialDrawing():void { switchStudioDimension(3) }

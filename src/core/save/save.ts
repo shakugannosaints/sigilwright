@@ -351,6 +351,11 @@ export function deserialize(text: string): GameState {
     for (const revision of d.history ?? []) cleanPurpose(revision.doc, d.doc.purpose)
   }
   s.studioDraft = cleanStudioDraft(s.studioDraft, s.designs)
+  s.studioDrafts = Object.fromEntries(['2','3'].flatMap(dim=> {
+    const draft=cleanStudioDraft(s.studioDrafts?.[dim as '2'|'3'],s.designs)
+    return draft && String(draft.doc.dimension??2)===dim ? [[dim,draft]] : []
+  }))
+  if (s.studioDraft) s.studioDrafts[String(s.studioDraft.doc.dimension??2) as '2'|'3']=s.studioDraft
   s.seen = Array.isArray(s.seen) ? s.seen : []
   s.techniques = Array.isArray(s.techniques) ? s.techniques : []
   s.researchLv = s.researchLv && typeof s.researchLv === 'object' ? s.researchLv : {}
