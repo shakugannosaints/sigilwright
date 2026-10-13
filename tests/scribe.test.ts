@@ -135,14 +135,20 @@ describe('research history save compatibility', () => {
     expect(g.researchLevel('r.d.incircle')).toBe(3)
   })
 
-  it('merges current research into saved history, preserving unknown IDs and removing invalid entries', () => {
+  it('merges current research into valid saved history, preserving unknown IDs and removing duplicates', () => {
     const save = JSON.parse(serialize(newState()))
     save.research = ['r.square']
-    save.researchHistory = ['r.future', 'r.d.incircle', 'r.d.incircle', 42, null]
+    save.researchHistory = ['r.future', 'r.d.incircle', 'r.d.incircle']
     const s = deserialize(JSON.stringify(save))
     expect(s.researchHistory).toEqual(['r.future', 'r.d.incircle', 'r.square'])
     expect(new Game(s).hasResearched('r.d.incircle')).toBe(true)
     expect(new Game(s).hasResearch('r.d.incircle')).toBe(false)
+  })
+
+  it.each([42, null])('rejects a malformed research-history member %s before adopting a save', invalid => {
+    const save = JSON.parse(serialize(newState()))
+    save.researchHistory = ['r.square', invalid]
+    expect(() => deserialize(JSON.stringify(save))).toThrow('incompatible save: researchHistory')
   })
 
   it('keeps the restriction and history through a share-code round trip', () => {

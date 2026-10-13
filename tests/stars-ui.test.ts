@@ -5,6 +5,7 @@ import Decimal from 'break_eternity.js'
 import '../src/content'
 import { Game } from '../src/core/economy/game'
 import { R } from '../src/core/registry'
+import { t } from '../src/i18n'
 import { deserialize, serialize } from '../src/core/save/save'
 
 // Static rendering uses Zustand's initial snapshot; read the seeded UI state for these UI checks.
@@ -47,19 +48,21 @@ describe('persistent star bulk action', () => {
     const g = runtime.game
     g.state.ward = 2
     g.state.life.ascensions = 1
-    g.state.res.crown = new Decimal('1e6')
     const outer = R.stars.all().filter(st => st.sky === 'crown' && (st.tier ?? 1) <= 2)
+    g.state.res.crown = outer.reduce((sum, st) => sum.add(g.starCost(st.id)), new Decimal(0))
     expect(g.lightAll('crown')).toBe(outer.length)
-    g.state.res.crown = new Decimal(3310)
+    const inner = R.stars.all().filter(st => st.sky === 'crown' && (st.tier ?? 1) === 3)
+    const bill = inner.reduce((sum, st) => sum.add(g.starCost(st.id)), new Decimal(0))
+    g.state.res.crown = bill
     ui.useUI.setState({ starSky: 'crown' })
     expect(g.starCost('c2.keep').lte(g.state.res.crown)).toBe(true)
     expect(g.starReady('c2.keep')).toBe(false)
     expect(g.lightStar('c2.keep')).toBe(false)
     expect(g.lightAll('crown')).toBe(0)
-    expect(g.state.res.crown.eq(3310)).toBe(true)
+    expect(g.state.res.crown.eq(bill)).toBe(true)
     expect(button()).toContain('disabled')
-    expect(html()).toContain('剩余星位需晋升至 3 阶界环')
-    expect(html()).toContain('次恒 · 需晋升至 3 阶界环')
+    expect(html()).toContain(t('stars.remainingTier', { tier: 3 }))
+    expect(html()).toContain(`${t('star.c2.keep')} · ${t('stars.needTier', { tier: 3 })}`)
     // Saving after bulk purchases does not introduce a persistent lock.
     const back = new Game(deserialize(serialize(g.state)))
     runtime.replaceGame(back)
@@ -68,9 +71,10 @@ describe('persistent star bulk action', () => {
     ui.useUI.setState({ starSky: 'crown' })
     expect(back.starReady('c2.keep')).toBe(true)
     expect(button()).not.toContain('disabled')
-    expect(html()).not.toContain('剩余星位需晋升')
+    expect(html()).not.toContain(t('stars.remainingTier', { tier: 3 }))
+    const firstPrice = back.starCost('c2.keep')
     expect(back.lightStar('c2.keep')).toBe(true)
-    expect(back.state.res.crown.eq(new Decimal(3310).sub(back.starCost('c2.keep')))).toBe(true)
+    expect(back.state.res.crown.eq(bill.sub(firstPrice))).toBe(true)
     expect(back.lightAll('crown')).toBeGreaterThan(0)
   })
 

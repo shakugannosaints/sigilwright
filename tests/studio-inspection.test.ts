@@ -10,7 +10,7 @@ import { deserialize, exportDesign, importDesign, serialize } from '../src/core/
 import { buildDesignPackage, exportDesignPackage, importDesignPackage } from '../src/core/save/designPackage'
 import { previewKey, samePreviewGeometry } from '../src/ui/studio/previewCache'
 import { coreLabels, relatedCoreIndices, studioSearchItems } from '../src/ui/studio/search'
-import { codexSearchItems, ruleKnown } from '../src/ui/codex/search'
+import { codexSearchItems } from '../src/ui/codex/search'
 import { searchItems } from '../src/ui/kit/PageSearch'
 
 const triangle = () => addShape(emptyDoc(), 'tri', { cx: .2, cy: -.3, R: .4, rot: .2 }).doc
@@ -112,7 +112,11 @@ describe('core correspondence and scoped search', () => {
     expect(ids.has('research:r.d.width')).toBe(false)
     research.find(i => i.id === 'research:r.square')!.select(); expect(showResearch).toHaveBeenCalledWith('r.square')
     const rules = codexSearchItems(g, 'rules', showResearch, showRule)
-    for (const r of R.rules.all()) expect(rules.some(i => i.id === `rule:${r.id}`)).toBe(r.id !== 'ld.settle' && ruleKnown(g, r.id))
+    for (const r of R.rules.all()) expect(rules.some(i => i.id === `rule:${r.id}`), r.id).toBe(r.id !== 'ld.settle' && (r.discovery === 'start' || (g.state.rules[r.id] ?? 'unknown') !== 'unknown'))
+    expect(rules.some(i => i.id === 'rule:core.square')).toBe(false)
+    g.state.rules['core.square'] = 'aware'
+    expect(codexSearchItems(g, 'rules', showResearch, showRule).some(i => i.id === 'rule:core.square')).toBe(true)
+    g.state.rules['core.square'] = 'unknown'
     rules[0].select(); expect(showRule).toHaveBeenCalled()
     expect(purchase).not.toHaveBeenCalled(); expect(analyze).not.toHaveBeenCalled(); expect(serialize(g.state)).toBe(before)
   })

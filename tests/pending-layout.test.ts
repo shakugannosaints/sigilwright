@@ -46,9 +46,10 @@ afterAll(() => vi.unstubAllGlobals())
 describe('stable layout while recalculating', () => {
   it('renders the trial constraints and disabled action before its first result', () => {
     const html = renderToStaticMarkup(createElement(trialBar.TrialBar, { id: 't.bloom', pending: true }))
-    expect(html).toContain('class="trial-bar panel" aria-busy="true"')
+    expect(html).toMatch(/class="trial-bar panel\s*" aria-busy="true"/)
     expect(html).toContain('class="tr-rules"')
-    expect(html).toContain('P —')
+    expect(html).toContain(t('trial.score'))
+    expect(html).toMatch(/class="mono tr-num\s*">—<\/span>/)
     expect(html.match(/<button[^>]*class="btn primary tr-go"[^>]*>/)?.[0]).toContain('disabled')
   })
 

@@ -110,15 +110,17 @@ describe('chapter III game', () => {
     g.saveDesign(selfId, subAt(emptyDoc(), Number(selfId.slice(1)), 0, 0, 0.5))
     expect(g.analysisFor(selfId)!.total).toBe(0)
   })
-  it('nesting depth follows sub.depth', () => {
+  it('nesting depth follows learned sub-sigil capabilities', () => {
     const g = chapter3Game()
     const leaf = g.createDesign('leaf', circle(poly(emptyDoc(), 'tri', 0, 0, 0.5), 0, 0, 0.5))
     const mid = g.createDesign('mid', subAt(emptyDoc(), Number(leaf.slice(1)), 0, 0, 0.8))
     const top = g.createDesign('top', subAt(emptyDoc(), Number(mid.slice(1)), 0, 0, 0.8))
     expect(g.analysisFor(mid)!.output.fire).toBeGreaterThan(0)
     expect(g.analysisFor(top)!.output.fire).toBe(0)
-    g.state.upgrades['a.depth'] = 1
+    expect(g.economicSubDepth()).toBe(1)
+    g.state.research.push('r.sub.depth2')
     g.invalidate('stats')
+    expect(g.economicSubDepth()).toBe(2)
     expect(g.analysisFor(top)!.output.fire).toBeGreaterThan(0)
   })
   it('ward tier III opens the third sky; aether survives reforge and aether upgrades persist', () => {

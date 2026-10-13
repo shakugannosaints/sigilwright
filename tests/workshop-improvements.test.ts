@@ -100,11 +100,12 @@ describe('routing and catalogue progress', () => {
     n.cfg!.n = NaN
     expect(R.nodes.must('splitter').ports(n, g.nodeEnv(n))).toHaveLength(3)
   })
-  it('shares chapter and research gates between riddles and discoveries', () => {
+  it('uses native-tool collection gates independently of catalogue chapter grouping', () => {
     const g = new Game()
     expect(g.namedReady('named.golden')).toBe(false)
     expect(g.namedReady('named.seed')).toBe(true)
-    expect(g.namedReady('named.flower')).toBe(false)
+    expect(g.namedReady('named.flower')).toBe(true)
+    expect(R.named.must('named.flower').progress?.primitives).toEqual(['circle'])
     g.state.ward = 3; g.state.research.push('r.pent', 'r.star'); g.invalidate()
     expect(g.namedReady('named.golden')).toBe(true)
     expect(g.namedReady('named.flower')).toBe(true)

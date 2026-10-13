@@ -76,8 +76,8 @@ it('rejects old geometric and production caches while accepting current saved re
   const geometry = g.geometryCacheEntries().find(row => row.id === id)!
   const production = g.productionCacheEntries().find(row => row.id === id)!
   const context = g.geometryContextKey(), parts = JSON.parse(context)
-  expect(parts[0]).toBe(8)
-  const oldContexts = [JSON.stringify([7, ...parts.slice(1)]), JSON.stringify(parts.slice(1)), JSON.stringify([2, ...parts.slice(1)]),
+  expect(Number.isInteger(parts[0])).toBe(true); expect(parts[0]).toBeGreaterThan(8)
+  const oldContexts = [...Array.from({ length: parts[0] }, (_, version) => JSON.stringify([version, ...parts.slice(1)])), JSON.stringify(parts.slice(1)),
     JSON.stringify([3, 1, { input: true, transfer: true, limit: true, solutions: true }, ...parts.slice(1)])]
   for (const old of oldContexts) {
     expect(g.rememberGeometryCache({ ...geometry, key: geometry.key.replace(context, old) })).toBe(false)
