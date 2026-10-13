@@ -1,0 +1,182 @@
+{
+  "results": [
+    {
+      "label": "first load is explicitly unresolved",
+      "ok": true
+    },
+    {
+      "label": "first result publishes actual rates",
+      "ok": true,
+      "detail": {
+        "mana": "+504/s"
+      }
+    },
+    {
+      "label": "reset 0: rates stay visible while reply is delayed",
+      "ok": true,
+      "detail": {
+        "mana": "+504/s",
+        "stardust": "+0/s"
+      }
+    },
+    {
+      "label": "reset 0: stale confirmations are not exposed",
+      "ok": true,
+      "detail": {
+        "current": false,
+        "forecasts": [],
+        "pending": true,
+        "error": false
+      }
+    },
+    {
+      "label": "reset 0: current result replaces the retained rates",
+      "ok": true,
+      "detail": {
+        "mana": "+168/s",
+        "stardust": "+0/s"
+      }
+    },
+    {
+      "label": "reset 1: rates stay visible while reply is delayed",
+      "ok": true,
+      "detail": {
+        "mana": "+504/s",
+        "stardust": "+0/s"
+      }
+    },
+    {
+      "label": "reset 1: stale confirmations are not exposed",
+      "ok": true,
+      "detail": {
+        "current": false,
+        "forecasts": [],
+        "pending": true,
+        "error": false
+      }
+    },
+    {
+      "label": "reset 1: current result replaces the retained rates",
+      "ok": true,
+      "detail": {
+        "mana": "+168/s",
+        "stardust": "+0/s"
+      }
+    },
+    {
+      "label": "reset 2: rates stay visible while reply is delayed",
+      "ok": true,
+      "detail": {
+        "mana": "+504/s",
+        "stardust": "+0/s"
+      }
+    },
+    {
+      "label": "reset 2: stale confirmations are not exposed",
+      "ok": true,
+      "detail": {
+        "current": false,
+        "forecasts": [],
+        "pending": true,
+        "error": false
+      }
+    },
+    {
+      "label": "reset 2: current result replaces the retained rates",
+      "ok": true,
+      "detail": {
+        "mana": "+168/s",
+        "stardust": "+0/s"
+      }
+    },
+    {
+      "label": "reset 3: rates stay visible while reply is delayed",
+      "ok": true,
+      "detail": {
+        "mana": "+504/s",
+        "stardust": "+0/s"
+      }
+    },
+    {
+      "label": "reset 3: stale confirmations are not exposed",
+      "ok": true,
+      "detail": {
+        "current": false,
+        "forecasts": [],
+        "pending": true,
+        "error": false
+      }
+    },
+    {
+      "label": "reset 3: current result replaces the retained rates",
+      "ok": true,
+      "detail": {
+        "mana": "+168/s",
+        "stardust": "+0/s"
+      }
+    },
+    {
+      "label": "reset 4: rates stay visible while reply is delayed",
+      "ok": true,
+      "detail": {
+        "mana": "+504/s",
+        "stardust": "+0/s"
+      }
+    },
+    {
+      "label": "reset 4: stale confirmations are not exposed",
+      "ok": true,
+      "detail": {
+        "current": false,
+        "forecasts": [],
+        "pending": true,
+        "error": false
+      }
+    },
+    {
+      "label": "reset 4: current result replaces the retained rates",
+      "ok": true,
+      "detail": {
+        "mana": "+168/s",
+        "stardust": "+0/s"
+      }
+    },
+    {
+      "label": "failed refresh retains rates and exposes retry",
+      "ok": true,
+      "detail": {
+        "current": false,
+        "forecasts": [],
+        "pending": true,
+        "error": true
+      }
+    },
+    {
+      "label": "switching saves immediately clears old rates",
+      "ok": true,
+      "detail": {
+        "mana": "…"
+      }
+    },
+    {
+      "label": "late old-save reply cannot restore its rates",
+      "ok": true,
+      "detail": {
+        "mana": "…"
+      }
+    },
+    {
+      "label": "new save publishes its own rates",
+      "ok": true,
+      "detail": {
+        "mana": "+756/s"
+      }
+    },
+    {
+      "label": "no browser runtime errors",
+      "ok": true,
+      "detail": []
+    }
+  ],
+  "errors": []
+}

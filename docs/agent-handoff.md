@@ -42,7 +42,7 @@
 
 - 字体大小是 `sigilwright.settings.v1` 中的独立显示偏好 `fontScale`，100%／115%／130%／150% 即时生效，旧偏好或无效值回退 100%。`App` 将倍率写入根节点 `--font-scale`，UI 字号使用 `rem`；手机布局不再依赖桌面 `zoom` 放大文字。研究卡片与连线按字号调整显示尺寸，阵位图倍率标签按放大后的文字框避让，均不改阵图坐标、地脉位置或游戏数值；分享卡片导出 SVG 的字号保持固定。新增 UI 文案使用相对字号，避免再次出现独立的固定 `px` 小字。目标条完整显示任务说明，手机上参与正常布局，不能恢复固定高度或固定 margin 避让；`useShellBounds` 观察导航、资源与存档状态栏的实际物理尺寸，`Guide` 另行提供目标条稳定的底边，供追踪条、搜索与通知避让；不能把入场动画的瞬时位移算入该边界。手机浮层按物理边界定位，不应用桌面面板缩放。图录卡片按字号、可用宽度与侧栏缩放调整列数并允许纵向滚动；研究费用表使用共享自适应列并允许横向滚动。浏览器布局回归可运行 `node tools/audits/font-layout.mjs <本地Vite地址> <输出目录>`，覆盖四档字号、中英文、窄屏与面板缩放。回归见 `tests/font-size.test.ts`、`tests/r6_4.test.ts`，真实界面夹具 `tests/fixtures/font-size.html` 隔离玩家存档，仅用专用 sessionStorage 保存测试偏好以核验刷新恢复；`?case=compact` 重现成长目标和射线研究追踪条。
 
-- 资源显示由独立的 `shell/ResourceBar` 承担，位于导航下方，保留原有出现条件、数量／速率及说明；不再使用 +N 弹层或隐藏测量副本。桌面通常换行，窄窗口或大字号采用两行横向滚动，手机单行滑动，避免挤占画布。手柄支持鼠标、触屏及方向键排序，松手后才写入既有 `settings.resourceOrder`，拖动取消不保存，尚未出现的资源偏好保留；设置页不再编辑资源顺序。
+- 资源显示由独立的 `shell/ResourceBar` 承担，位于导航下方，保留原有出现条件、数量／速率及说明；不再使用 +N 弹层或隐藏测量副本。桌面通常换行，窄窗口或大字号采用两行横向滚动，手机单行滑动，避免挤占画布。手柄支持鼠标、触屏及方向键排序，松手后才写入既有 `settings.resourceOrder`，拖动取消不保存，尚未出现的资源偏好保留；设置页不再编辑资源顺序。 `useShellDisplay().resourceRates` 仅供资源栏，在同一个 Game 的自动重铸、编辑或重试等待期间保留最后一份有效产速，钱包仍读取当前权威状态；首次未解算仍显示省略号，换 Game／存档立即清空。通用 `display`、确认预估和按钮资格仍遵守 owner／经济上下文校验，不得使用这份保留值。回归入口为 `node tools/audits/resource-refresh.mjs <Vite地址> <输出目录>`。
 
 - 桌面侧栏使用 `kit/SidePanel`，`settings.panels` 按页面／侧别保存偏好宽度与收起状态，旧设置保持原默认；手机仍使用 `MobileSheet`。宽度以未缩放 CSS 像素保存，拖动考虑实际 zoom 并只在松手时写入偏好；窄窗口限制实际宽度、保留画布空间，不覆盖已保存宽度。收起时保留 DOM 和编辑状态，用 `DisplayActivity` 暂停显示订阅，不能暂停游戏或影响解算。教程目标隐藏时先指向展开按钮，展开后恢复原目标；搜索命中隐藏侧栏时先展开再定位。工具栏观察实际 `.studio-stage`，浮出菜单按有效缩放计算，不能重新假设工具栏直属父节点就是画布。交互回归为 `tools/audits/panel-layout.mjs`，字体／窗口回归为 `tools/audits/font-layout.mjs`；两者只读取内存测试存档。
 
@@ -301,7 +301,7 @@
 - 显示侧使用 `DisplayActivity` 暂停隐藏抽屉／遮挡页面的 `useTicker`、`useGameChange`，恢复时补一次版本刷新，组件状态仍保留；Studio 根协调器必须 `useGameChange(true)`，因为预览接受后还会执行 `notice` 发现与奖励。不要把这条订阅当作纯渲染移除。Guide 从已完成预览取早期几何事实，跨页有需求时才启独立 Worker，付款、模拟 tick 与发现入口均保持权威流程。
 - 图录的小型几何摘要与内容身份池不能缓存钱包／认可决定；必须区分 Game、state、图库修订和冻结作品快照。经济预览复用 Game/Worker 上下文但草稿仍走 self overlay，saved engine 同时检查 state/designs 身份。渲染 Worker 只复用不可变 PaintPlan 与 Path2D，不合并有透明度的重复绘制；地脉索引按已提交线数组失效并保持原同距顺序。验收和已存在的五项全量测试失败见 [性能修复](reviews/2026-10-06/render-solve-performance/implementation.md)。惰性对称候选 generator 在配对测试变慢，已撤回，不能仅凭减少数组分配重新引入。
 
-Shell 显示的准备与需求边界见 [分段与需求基准](reviews/2026-10-12/shell-demand/README.md)：`ShellDisplayProvider` 在普通页面请求 `base`，星空页面请求 `full`，重置确认只请求对应层级。需求进入显示键，切换时只能沿用同 owner／经济上下文的资源产速，不能借用旧确认预估启用按钮。`ShellPreviewEngine.evaluateSteps` 在 Worker 首次冷快照先返回收益；新几何缓存按图稿独立交接，暖编辑的缓存也分批交接，但后续库存与预估显示完整返回，避免预估短暂消失、恢复 Worker 重启和额外渲染。客户端接受有效 partial，但保持任务占用、续期看门狗并等待最终回复；后段失败保留有效产速并要求重试，旧 owner／key／seq 仍拒收。同步 `evaluate` 只用于兼容完整结果的调用者。
+Shell 显示的准备与需求边界见 [分段与需求基准](reviews/2026-10-12/shell-demand/README.md)：`ShellDisplayProvider` 在普通页面请求 `base`，星空页面请求 `full`，重置确认只请求对应层级。需求进入显示键，通用 `display` 在切换时只能沿用同 owner／经济上下文的资源产速，不能借用旧确认预估启用按钮；资源栏的展示保留策略独立于该确认通道。`ShellPreviewEngine.evaluateSteps` 在 Worker 首次冷快照先返回收益；新几何缓存按图稿独立交接，暖编辑的缓存也分批交接，但后续库存与预估显示完整返回，避免预估短暂消失、恢复 Worker 重启和额外渲染。客户端接受有效 partial，但保持任务占用、续期看门狗并等待最终回复；后段失败保留有效产速并要求重试，旧 owner／key／seq 仍拒收。同步 `evaluate` 只用于兼容完整结果的调用者。
 
 Shell 几何交接使用 native structured clone 与 `packPreview` 新分配的点缓冲，不能对 Worker 内部分析缓存的缓冲做 transfer。Decimal 显示及标量缓存仍用 JSON；几何必须保留 Features 的 Map／Set 和非有限数，不能经 Object.entries 转成空对象。`cacheOnly` 消息只通过原 owner／key／seq 检查接纳缓存，不替换显示或通知订阅者，也不提前释放任务；每份图稿独立一个接收事件，最终预估完整发布。兼容 JSON codec 显式编码 Map／Set。解码采样下降不代表整体启动更快，见 [原生交接基准](reviews/2026-10-12/native-handoff/README.md)；图库交接、开发渲染与缩略图仍有长任务。
 

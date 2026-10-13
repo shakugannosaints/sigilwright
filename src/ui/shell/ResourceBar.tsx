@@ -14,8 +14,8 @@ import { useShellDisplay } from './ShellDisplay'
 function ResourceValue({ id }: { id: string }) {
   useLocale()
   const nf = useUI(s => s.settings.numberFormat)
-  const { display } = useShellDisplay()
-  const amount = game.state.res[id] ?? new Decimal(0), rate = display ? display.rates[id] ?? new Decimal(0) : undefined
+  const { resourceRates } = useShellDisplay()
+  const amount = game.state.res[id] ?? new Decimal(0), rate = resourceRates ? resourceRates[id] ?? new Decimal(0) : undefined
   const [bump, setBump] = useState(0)
   useEffect(() => {
     let timer = 0
@@ -44,11 +44,11 @@ export function ResourceBar() {
   useLocale()
   useTicker(6)
   useGameChange()
-  const { display } = useShellDisplay()
+  const { resourceRates } = useShellDisplay()
   const saved = useUI(s => s.settings.resourceOrder)
   const collapsed = useUI(s => s.settings.resourceBarCollapsed)
   const listId = useId()
-  const available = resourceOrder(defaultResourceOrder(game, display?.rates ?? {}), saved)
+  const available = resourceOrder(defaultResourceOrder(game, resourceRates ?? {}), saved)
   const bar = useRef<HTMLElement>(null)
   const drag = useRef<{ id: string; pointer: number; order: string[]; x: number; y: number; moved: boolean } | null>(null)
   const [preview, setPreview] = useState<string[] | null>(null)

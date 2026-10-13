@@ -1,0 +1,24 @@
+{
+  "results": [
+    {
+      "label": "first load is explicitly unresolved",
+      "ok": true
+    },
+    {
+      "label": "first result publishes actual rates",
+      "ok": true,
+      "detail": [
+        "+504/s"
+      ]
+    },
+    {
+      "label": "reset 0: rates stay visible while reply is delayed",
+      "ok": false,
+      "detail": [
+        "…",
+        "…"
+      ]
+    }
+  ],
+  "errors": []
+}
