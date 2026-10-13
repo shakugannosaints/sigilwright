@@ -9,7 +9,7 @@ import { addShape } from '../../src/core/sigil/ops'
 import { BAL } from '../../src/content/economy/balance'
 import type { Blueprint, BPNode } from '../../src/core/graph/types'
 import type { LeyState } from '../../src/core/ley/ley'
-import type { ProductionShape } from '../../src/core/sigil/economy'
+import type { ProductionShape, SigilEconomy } from '../../src/core/sigil/economy'
 
 const HISTORY = Symbol('independent amplifier history')
 export type DFlow = Record<string, Decimal> & { [HISTORY]?: Map<number, DFlow> }
@@ -197,6 +197,15 @@ export function manualAmps(g: Game) {
     }
   }
   return out
+}
+
+/** Candidates use the same settled source as installed designs. Geometry and
+ * settlement come from Game; routing, amplification and delivery remain the
+ * independent formulas below and never call the native flow solver. */
+export function productionAnalysis(g: Game, doc: SigilDoc, selfId?: string): SigilAnalysis & { economy: SigilEconomy } {
+  const analysis = g.analyzeDoc(doc, selfId), economy = g.economicForDoc(doc, selfId)
+  if (!economy) throw new Error('Cannot settle audit candidate')
+  return { ...analysis, economy }
 }
 
 /** Actual resource amounts, deliberately independent of normalized engine flow units. */

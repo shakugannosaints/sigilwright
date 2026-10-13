@@ -19,7 +19,7 @@ try {
     const g = new Game(deserialize(gunzipSync(readFileSync(`docs/reviews/2026-10-03/manual-economy-audit/data/checkpoints/${previous.name}.txt.gz`)).toString()))
     const before = g.produce, beforeUpgrades = JSON.stringify(g.state.upgrades)
     const legal = GROWTH_BUILDERS.filter(b => b.needs.every(id => g.hasResearch(id)) && (b.tier ?? 1) <= g.state.ward)
-      .map(b => ({ id: b.id, doc: b.build(), a: g.analyzeDoc(b.build()) }))
+      .map(b => ({ id: b.id, doc: b.build(), a: H.productionAnalysis(g, b.build()) }))
     const score = c => Object.entries(H.physicalGenerator(g, c.a)).reduce((s, [id,x]) => id === 'aether' ? s : s.add(x.mul(1)), new Decimal(0))
     const main = legal.sort((a,b)=>score(b).cmp(score(a)))[0]
     const existing = Object.values(g.state.designs).find(d=>d.name==='sim')

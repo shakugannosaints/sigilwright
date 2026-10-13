@@ -47,7 +47,7 @@ try {
     // Only sources and amplifiers used by the existing skilled production/supply plans.
     const blueprints = [g.state.blueprint, ...['mana', 'insight', 'aether'].flatMap(c => g.state.supplyPlans[c] ? [g.state.supplyPlans[c].blueprint] : [])]
     const ids = [...new Set(blueprints.flatMap(bp => bp.nodes.filter(n => n.type === 'sigil' && n.design).map(n => n.design)))]
-    const analyses = ids.map(id => ({ id, name: g.state.designs[id].name, analysis: g.analysisFor(id) })).filter(d => d.analysis)
+    const analyses = ids.map(id => ({ id, name: g.state.designs[id].name, analysis: H.productionAnalysis(g, g.state.designs[id].doc, id) })).filter(d => d.analysis)
     const generators = analyses.filter(d => d.analysis.kind === 'generator'), amps = g.hasResearch('r.amplifier') ? analyses.filter(d => d.analysis.kind === 'amplifier') : []
     // Existing concentrated ley configuration. Every replacement generator receives the same real node multiplier.
     const ley = g.leyOpen() ? Math.max(1, ...g.state.blueprint.nodes.filter(n => n.type === 'sigil').map(n => g.ley().mul[n.id] ?? 1)) : 1
@@ -99,7 +99,7 @@ try {
       const withoutDeliveryError = H.relativeError(without.rate, bare.produce[currency] ?? new Decimal(0))
       if (withoutDeliveryError > 1e-8) throw Error(`No-amplifier replacement differs: ${input.state}/${currency}`)
       const ratio = best.rate.div(without.rate)
-      let doubledInput = H.physicalGenerator(g, g.analysisFor(best.source), ley)
+      let doubledInput = H.physicalGenerator(g, H.productionAnalysis(g, g.state.designs[best.source].doc, best.source), ley)
       for (const e of Object.keys(doubledInput)) doubledInput[e] = (currency === 'aether') === (e === 'aether') ? doubledInput[e].mul(2 * best.generators) : new Decimal(0)
       for (let n = 0; n < best.amplifiers; n++) doubledInput = H.amplify(g, doubledInput, g.analysisFor(best.amplifier), ampLey).flow
       currencies[currency] = { with: { ...best, rate: best.rate.toString() }, without: { ...without, rate: without.rate.toString() },

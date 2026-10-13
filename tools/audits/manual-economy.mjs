@@ -91,7 +91,7 @@ try {
     const { g, sha256 } = load(name), base = g.produce, manualBase = H.independentProduction(g)
     const errors = Object.fromEntries(['mana', 'insight', 'aether'].map(id => [id, H.relativeError(new Decimal(base[id] ?? 0), manualBase[id] ?? new Decimal(0))]))
     if (Math.max(...Object.values(errors)) > 1e-8) throw new Error(`Baseline disagrees: ${name} ${JSON.stringify(errors)}`)
-    const candidates = H.manualFamilies(g).map(c => ({ ...c, a: g.analyzeDoc(c.doc) }))
+    const candidates = H.manualFamilies(g).map(c => ({ ...c, a: H.productionAnalysis(g, c.doc) }))
     const score = (c, e) => H.physicalGenerator(g, c.a)[e]
     const aether = candidates.filter(c => c.a.output.aether > 0).sort((a, b) => score(b, 'aether').cmp(score(a, 'aether')))[0]
     const ordinary = candidates.filter(c => c.a.geometricFour > 0).sort((a, b) => {

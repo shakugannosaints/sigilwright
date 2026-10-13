@@ -90,7 +90,7 @@ try {
           .flatMap(bp => bp.nodes.filter(n => n.design).map(n => n.design))])
       for (const id of saved)
         if (id && g.state.designs[id]) families.push({ name: `已保存 ${id}`, doc: g.state.designs[id].doc })
-      const evaluated = families.map(f => ({ ...f, a: g.analyzeDoc(f.doc) })).filter(f => f.a.kind === 'generator')
+      const evaluated = families.map(f => ({ ...f, a: H.productionAnalysis(g, f.doc, [...saved].find(id => g.state.designs[id]?.doc === f.doc)) })).filter(f => f.a.kind === 'generator')
       const ordinary = [...evaluated].sort((a,b) => {
         const x = H.physicalGenerator(g, a.a), y = H.physicalGenerator(g, b.a)
         return Object.entries(y).filter(([id])=>id!=='aether').reduce((s,[,v])=>s.add(v),new Decimal(0))

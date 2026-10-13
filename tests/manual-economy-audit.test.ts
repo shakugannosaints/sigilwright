@@ -1,13 +1,14 @@
 import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import { createHash } from 'node:crypto'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import '../src/content'
 import { Game } from '../src/core/economy/game'
-import { deserialize } from '../src/core/save/save'
+import { R } from '../src/core/registry'
+import { deserialize, serialize } from '../src/core/save/save'
 import { ELEMENTS, type SigilAnalysis } from '../src/core/sigil/types'
 import { BAL } from '../src/content/economy/balance'
-import { Decimal, amplify, independentProduction, physicalGenerator, fastestPlan, fastestSchedule, fireStack, circleAmp, manualWorks, installManualLey, installPlan } from '../tools/audits/manual-economy-model'
+import { Decimal, amplify, independentProduction, physicalGenerator, productionAnalysis, fastestPlan, fastestSchedule, fireStack, circleAmp, manualWorks, installManualLey, installPlan } from '../tools/audits/manual-economy-model'
 import { albumMethodShare, GRADUATION_TASKS } from '../src/content/economy/chapter6'
 import { concurrences, yantraOf } from '../src/content/rules/chapter6'
 import { productionBenchmark, productionConfiguration } from '../tools/simulator/benchmark'
@@ -39,6 +40,15 @@ describe('independent hand-designed economy audit', () => {
       const a = expected[id] ?? new Decimal(0), b = actual[id] ?? new Decimal(0)
       expect(a.sub(b).abs().div(a.abs().max(1)).toNumber(), id).toBeLessThan(1e-8)
     }
+  })
+  it('uses settled overlap delivery without changing quality or invoking the native flow solver', () => {
+    const g = load('before-ward6'), doc = fireStack(5), before = serialize(g.state)
+    const flow = vi.spyOn(g, 'flow', 'get'), geometric = g.analyzeDoc(doc), settled = productionAnalysis(g, doc)
+    expect(settled.total).toBe(geometric.total)
+    expect(settled.economy.total.lt(geometric.total)).toBe(true)
+    expect(physicalGenerator(g, settled).fire.lt(physicalGenerator(g, geometric).fire)).toBe(true)
+    expect(flow).not.toHaveBeenCalled(); expect(serialize(g.state)).toBe(before)
+    flow.mockRestore()
   })
   it('charges a single amplifier budget for the sum of ordinary and aether input', () => {
     const g = new Game(), a = { T: 100, m: 4 } as SigilAnalysis
@@ -89,7 +99,7 @@ describe('independent hand-designed economy audit', () => {
     expect(changed.output.fire).toBeGreaterThan(output)
   })
   it('balances two prices by independent income times rather than comparing currencies', () => {
-    const g = load('before-reforge'), main = g.analyzeDoc(fireStack(3)), f = physicalGenerator(g, main)
+    const g = load('before-reforge'), main = productionAnalysis(g, fireStack(3)), f = physicalGenerator(g, main)
     const plan = fastestPlan(g, main, undefined, [], { mana: new Decimal(1000), insight: new Decimal(500) }, false, 1)
     const full = Object.values(f).reduce((s, x) => s.add(x), new Decimal(0)).mul(g.slotsMax())
     const M = full.mul(g.stats.getD('condense.mul'))
@@ -106,7 +116,7 @@ describe('independent hand-designed economy audit', () => {
     expect(at.load).toBe(C); expect(over.eta).toBeLessThan(1)
   })
   it('includes time-sharing the complete amplifier budget when two resources compete',()=>{
-    const g=load('ward6-entry'), main=g.analyzeDoc(fireStack(5)), ether=g.analysisFor('el-aether')!
+    const g=load('ward6-entry'), main=productionAnalysis(g,fireStack(5)), ether=productionAnalysis(g,g.state.designs['el-aether'].doc,'el-aether')
     // This scheduling fixture assumes every occupied stage was learned with
     // full gain. New facility rewards may expand slots beyond that old budget.
     g.state.flags['legacy.ampChain']=g.slotsMax()-1
@@ -122,10 +132,10 @@ describe('independent hand-designed economy audit', () => {
     expect(sharing.phases.every(p=>p.plan.main+p.plan.aether+p.plan.mainAmps+p.plan.aetherAmps===g.slotsMax())).toBe(true)
   })
   it('can devote every slot to aether once the insight stock covers the target', () => {
-    const g = load('ward6-entry'), main = g.analyzeDoc(fireStack(5))
+    const g = load('ward6-entry'), main = productionAnalysis(g, fireStack(5))
     g.state.flags['legacy.ampChain']=g.slotsMax()-1
     g.state.flags['legacy.ampFullDepth']=g.slotsMax()-1;g.invalidate()
-    const ether = g.analysisFor('el-aether')!, amp = g.analyzeDoc(circleAmp(32, 24))
+    const ether = productionAnalysis(g, g.state.designs['el-aether'].doc, 'el-aether'), amp = g.analyzeDoc(circleAmp(32, 24))
     const p = fastestPlan(g, main, ether, [{ name: '32 circles', a: amp }], {
       insight: new Decimal('1e200'), aether: new Decimal('1e82'),
     }, true)
@@ -136,7 +146,16 @@ describe('independent hand-designed economy audit', () => {
     const g = load('ward6-entry'); expect(g.research('r.itri')).toBe(true)
     const works = manualWorks(g)
     for (let pass = 0; pass < 3; pass++) for (const w of works) g.notice(g.analyzeDoc(w.doc))
-    for (const id of ['r.d.concur', 'r.d.coaxis']) expect(g.research(id)).toBe(false)
+    for (const id of ['r.d.concur', 'r.d.coaxis']) {
+      const level = g.researchLevel(id), price = g.researchCost(id), wallets = { ...g.state.res }
+      expect(g.research(id)).toBe(true)
+      expect(g.researchLevel(id)).toBe(level + 1)
+      for (const [currency, cost] of Object.entries(price)) expect(g.state.res[currency].eq(wallets[currency].sub(cost))).toBe(true)
+    }
+    // Geometry acceptance uses a fully refined fixture. The archived entry
+    // no longer earns every refinement automatically by repeating notice().
+    for (const id of ['r.d.concur', 'r.d.coaxis']) g.state.researchLv[id] = R.research.must(id).levels!
+    g.invalidate('stats')
     for (const [slot, w] of works.entries()) {
       const a = g.analyzeDoc(w.doc), P = a.ins?.raw.total ?? a.total
       expect(P, w.name).toBeGreaterThanOrEqual(BAL.ch6.album.graduationP[slot])
@@ -164,7 +183,7 @@ describe('independent hand-designed economy audit', () => {
     const ley = installManualLey(g)!.mul.maingen0
     expect(ley).toBe(1) // one actual source has no three-point incidence
     const levels = { ...g.state.upgrades }, currencies = Object.fromEntries(Object.entries(g.state.res).map(([id, value]) => [id, value.toString()]))
-    const p = fastestPlan(g, g.analyzeDoc(g.state.designs[main].doc), undefined,
+    const p = fastestPlan(g, productionAnalysis(g, g.state.designs[main].doc, main), undefined,
       [{ name: 'actual amp', a: g.analyzeDoc(g.state.designs[amp].doc) }], { mana: new Decimal('1e300') }, false, 1, ley)
     installPlan(g, main, undefined, p.p.amp === '无放大器' ? undefined : amp, p.p)
     // Preserve the evaluated source-only layout; newly added amplifiers must
@@ -174,7 +193,7 @@ describe('independent hand-designed economy audit', () => {
     const actual = g.rate('mana')
     expect(actual.gt(0)).toBe(true)
     expect(p.rates.mana.sub(actual).abs().div(actual).toNumber()).toBeLessThan(1e-8)
-    const schedule = fastestSchedule(g, g.analyzeDoc(g.state.designs[main].doc), undefined,
+    const schedule = fastestSchedule(g, productionAnalysis(g, g.state.designs[main].doc, main), undefined,
       [{ name: 'actual amp', a: g.analyzeDoc(g.state.designs[amp].doc) }], { mana: g.state.res.mana.add('1e300') }, ley)!
     expect(schedule.phases[0].plan).toEqual(p.p)
     expect(schedule.phases[0].rates.mana.eq(p.rates.mana)).toBe(true)

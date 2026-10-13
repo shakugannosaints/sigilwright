@@ -48,21 +48,30 @@ for (const upgrade of [0, 5]) it(`accounts for rose removal at junction upgrade 
   expect(saved.inspection.nodes[0].load).toBeLessThan(before.inspection.nodes[0].load)
   for (const detail of [before, saved]) {
     expect(detail.inspection.nodes).toHaveLength(11)
-    expect(detail.inspection.nodes.every(n => n.eta === 1 && n.references.merged === 0 && n.references.inactive === 0)).toBe(true)
+    expect(detail.inspection.nodes.every(n => n.references.merged === 0 && n.references.inactive === 0)).toBe(true)
+    for (const n of detail.inspection.nodes) expect(n.eta).toBeCloseTo(Math.min(1, (n.capacity / n.load) ** 2), 12)
     expect(detail.inspection.nodes.slice(0, -1).every(n => n.references.effective === 2 && n.edges.every(e => e.load > 1))).toBe(true)
   }
-  expect(beforeJunction.value).toBe(93)
-  expect(afterJunction.value).toBe(45)
+  // Independently rechecked analytic contacts: 97 before, 49 after; no
+  // missing/extra members (see the legacy-test-audit contact reports).
+  expect(beforeJunction.value).toBe(97)
+  expect(afterJunction.value).toBe(49)
+  expect(before.inspection.nodes[0].eta).toBeLessThan(1)
+  expect(before.inspection.nodes.slice(1).every(n => n.eta === 1)).toBe(true)
+  expect(saved.inspection.nodes.every(n => n.eta === 1)).toBe(true)
+  const loadGain = saved.inspection.nodes[0].eta / before.inspection.nodes[0].eta
+  expect(saved.economy.total.div(before.economy.total).toNumber()).toBeCloseTo(loadGain, 12)
   if (upgrade === 0) {
-    // Both drawings saturate the limit; reduced load cannot improve a fully efficient generator.
+    // Both drawings saturate the junction cap. Removing the rose relieves
+    // the root's inherited load; its child layers were already efficient.
     expect(beforeJunction.count).toBe(39)
     expect(afterJunction.count).toBe(39)
-    expect(saved.economy.total.eq(before.economy.total)).toBe(true)
+    expect(saved.economy.total.gt(before.economy.total)).toBe(true)
   } else {
     expect(beforeJunction.count).toBe(49)
-    expect(afterJunction.count).toBe(45)
+    expect(afterJunction.count).toBe(49)
     expect(beforeJunction.mul).toBeCloseTo(3.205)
-    expect(afterJunction.mul).toBeCloseTo(3.025)
-    expect(saved.economy.total.div(before.economy.total).toNumber()).toBeCloseTo(.890829697, 6)
+    expect(afterJunction.mul).toBeCloseTo(beforeJunction.mul!)
+    expect(saved.economy.total.gt(before.economy.total)).toBe(true)
   }
 }, 30000)

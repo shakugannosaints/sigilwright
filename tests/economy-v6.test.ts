@@ -9,6 +9,7 @@ import { EconomicSigils } from '../src/core/sigil/economy'
 import { R } from '../src/core/registry'
 import { addShape } from '../src/core/sigil/ops'
 import { emptyDoc } from '../src/core/sigil/types'
+import { independentProduction } from '../tools/audits/manual-economy-model'
 
 const archive = (label: string) => gunzipSync(readFileSync(`docs/reviews/2026-10-05/subarray-strategy-calibration/data/ordinary-adaptive/${label}.txt.gz`)).toString()
 
@@ -21,14 +22,18 @@ describe('staged economic coupling', () => {
     expect(g.state.life.unities).toBe(0)
     expect(g.state.familiars['fam.ascend']).not.toBe(true)
   })
-  it('keeps the public first-layer aether construction within the entry growth budget at fixed paid investment', () => {
+  it('charges first-layer child area-load before the earned structure coupling improves delivery', () => {
     // A controlled geometry fixture, not a migrated save or campaign-time claim.
     const raw = JSON.parse(archive('just-sub')); raw.schema = 9; raw.economyVersion = 6
     const g = new Game(deserialize(JSON.stringify(raw)))
     const leaf = g.productionShape('d60')!.economy!.output.aether
     const root = g.productionShape('d61')!.economy!.output.aether
-    expect(root.div(leaf).toNumber()).toBeGreaterThan(3)
-    expect(root.div(leaf).toNumber()).toBeLessThan(10)
+    const detail = g.inspectEconomicDoc(g.state.designs.d61.doc, 'd61')!.inspection.nodes
+    expect(leaf.gt(0)).toBe(true); expect(root.gt(0)).toBe(true)
+    expect(detail[0].references.effective).toBe(12)
+    expect(detail[0].load).toBeGreaterThan(detail[0].capacity)
+    expect(detail[0].eta).toBeCloseTo((detail[0].capacity / detail[0].load) ** 2, 12)
+    expect(detail.slice(1).every(n => n.eta === 1)).toBe(true)
     const quality = g.analysisFor('d61')!.geometricFour
     g.state.research.push('r.sub.structure'); g.invalidate()
     expect(g.productionShape('d61')!.economy!.output.aether.gt(root)).toBe(true)
@@ -66,16 +71,17 @@ describe('staged economic coupling', () => {
 
 describe('v5 earned-right preservation', () => {
   it.each([
-    ['just-sub', '2.4761510832291256e26'],
-    ['ward5', '7.169517277624569e53'],
-    // Canonical closed-boundary membership now includes the same physical
-    // crossings as assembled drawings (121 rather than 41 for d228). Geometry
-    // is recalculated; the legacy economic transfer and earned rights persist.
-    ['work6', '4.957975972987055e102'],
-  ])('keeps legacy coupling and earned wallets at %s and migrates idempotently', (label, expected) => {
+    ['just-sub', { reference: 100, power: 0 }],
+    ['ward5', { reference: 1e5, power: .75 }],
+    ['work6', { reference: 1e8, power: .75 }],
+  ])('keeps legacy coupling and earned wallets at %s and migrates idempotently', (label, earned) => {
     const raw = JSON.parse(archive(label)), g = new Game(deserialize(JSON.stringify(raw)))
     expect(g.subTransfer().coupling).toBe('legacy')
-    expect(g.rate('aether').div(expected).sub(1).abs().lt(1e-10)).toBe(true)
+    expect(g.subTransfer().reference).toBeGreaterThanOrEqual(earned.reference)
+    expect(g.subTransfer().power).toBeGreaterThanOrEqual(earned.power)
+    const rate = g.rate('aether'), independent = independentProduction(g).aether
+    expect(rate.gt(0)).toBe(true)
+    expect(rate.sub(independent).abs().div(rate.abs().max(1)).toNumber()).toBeLessThan(1e-9)
     for (const [id, value] of Object.entries(raw.res)) expect(g.state.res[id].eq(new Decimal(value as string))).toBe(true)
     expect(g.state.upgrades).toEqual(raw.upgrades)
     const saved = serialize(g.state); expect(serialize(deserialize(saved))).toBe(saved)
