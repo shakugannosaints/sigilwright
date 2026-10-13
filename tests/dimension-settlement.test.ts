@@ -35,16 +35,24 @@ const stats=(mods:ConstructorParameters<typeof StatSheet>[1]=[])=>new StatSheet(
 describe('complete dimension production chain',()=>{
   it('calibrates all four products to twice both full furnace routes at equal source, slot and load budgets',()=>{
     for(const [product,bases]of Object.entries(TERNARY_FUSIONS)) {
-      const ctx=context(),a=analyzeSpatial(balanced(bases),ctx,resolver),economy=settleEconomy(a,ctx).economy
+      const ctx=context(),doc=balanced(bases),a=analyzeSpatial(doc,ctx,resolver),economy=settleEconomy(a,ctx).economy
+      // Keep all source cores, objects, sphere radii and load. Place the three
+      // unused domains away from the cores for an independent furnace baseline.
+      const emptyCenters=[{x:.4,y:-.4,z:0},{x:-.4,y:.4,z:0},{x:0,y:-.4,z:.4}]
+      let domain=0
+      const furnaceDoc={...doc,spatial:{...doc.spatial,objects:doc.spatial.objects.map(o=>o.kind==='sphere'?{...o,p:{...o.p,...emptyCenters[domain++]}}:o)}}
+      const furnaceAnalysis=analyzeSpatial(furnaceDoc,ctx,resolver),furnaceEconomy=settleEconomy(furnaceAnalysis,ctx).economy
+      expect(furnaceAnalysis.spatial!.complete).toBe(true);expect(furnaceAnalysis.output[product as keyof typeof furnaceAnalysis.output]).toBe(0)
+      expect(furnaceDoc.spatial.objects.length).toBe(doc.spatial.objects.length);expect(furnaceAnalysis.load).toBeCloseTo(a.load,12)
+      for(const e of bases)expect(furnaceAnalysis.output[e]).toBeCloseTo(a.output[e],12)
       const env={stats:stats([{stat:'dimension.stage',op:'set',value:6,source:'test'}]),unit:new Decimal(1),inv:1,k:1}
-      const supplied=generatorRates({...env,analysis:{...a,economy}})
+      const supplied=generatorRates({...env,analysis:{...furnaceAnalysis,economy:furnaceEconomy}})
+      const direct=generatorRates({...env,analysis:{...a,economy}})
       for(const recipe of TERNARY_RECIPES.filter(r=>r.product===product)) {
         let input=supplied
         if(recipe.ingredients.length===2){const fused=recipe.ingredients[0].element,index=SECONDARY_ELEMENTS.indexOf(fused as typeof SECONDARY_ELEMENTS[number]);input=R.nodes.must('fusion').solve({id:'f',type:'fusion',x:0,y:0,cfg:{recipe:index}},{in:input},env).out.out}
         const result=R.nodes.must('fusion3').solve({id:'t',type:'fusion3',x:0,y:0,cfg:{recipe:TERNARY_RECIPES.indexOf(recipe)}},{in:input},env).out.out
-        // Existing direct output passes through: isolate only the furnace's newly produced stream.
-        const made=new Decimal(result[recipe.product]).sub(supplied[recipe.product])
-        expect(new Decimal(supplied[recipe.product]).div(made).toNumber()).toBeCloseTo(2,9)
+        expect(new Decimal(direct[recipe.product]).div(result[recipe.product]).toNumber()).toBeCloseTo(2,9)
       }
       expect(a.load).toBeLessThan(ctx.dimension!.capacity)
     }

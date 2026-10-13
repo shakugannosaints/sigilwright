@@ -5,7 +5,7 @@ import { useUI } from '../store'
 export interface WikiTarget { id: string; term?: string }
 export interface WikiDetail { title: ReactNode; content: ReactNode; related?: string[] }
 const topics: Record<string, string> = {
-  dimension:'dimension',fusion3:'dimension',fireWind:'dimension',earthWater:'dimension',fireEarthWater:'dimension',fireEarthWind:'dimension',fireWaterWind:'dimension',earthWaterWind:'dimension',
+  studio:'dimension',boundarySphere:'dimension',sphereDomain:'dimension',workPlane:'dimension',spatialCircle:'dimension',geometricConfluence:'dimension',dimension:'dimension',fusion3:'dimension',fireWind:'dimension',earthWater:'dimension',fireEarthWater:'dimension',fireEarthWind:'dimension',fireWaterWind:'dimension',earthWaterWind:'dimension',
   reforge: 'stardust', ascend: 'crown', unity: 'seal', stardust: 'stardust', crown: 'crown', seal: 'seal',
   generator: 'generator', resonance: 'generator', k: 'generator', quality: 'generator', basefour: 'generator',
   amplifier: 'amplifier', multiplier: 'amplifier', throughput: 'amplifier',

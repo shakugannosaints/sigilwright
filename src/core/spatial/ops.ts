@@ -4,6 +4,7 @@ import { solidGeometry } from './solids'
 import { isSpatial, type SpatialObject, type SpatialSigilDoc, type SpatialConstruct } from './types'
 
 export const spatialDependencies=(doc:SigilDoc):number[]=>isSpatial(doc)?[...new Set(doc.spatial.objects.filter(o=>o.kind==='planar'||o.kind==='reference').map(o=>o.p.did))]:[]
+const derivedCache=new WeakMap<SpatialObject,{sources:SpatialObject[];object:SpatialObject}>()
 const resolvedCache=new WeakMap<SpatialObject[],{objects:SpatialObject[];invalid:string[]}>()
 export function resolveSpatial(doc:SpatialSigilDoc):{objects:SpatialObject[];invalid:string[]} {
   const cached=resolvedCache.get(doc.spatial.objects);if(cached)return cached
@@ -13,16 +14,22 @@ export function resolveSpatial(doc:SpatialSigilDoc):{objects:SpatialObject[];inv
     if(old.frame) {
       const plane=byId.get(old.frame.plane)
       if(!plane||plane.kind!=='plane'){invalid.push(old.id);continue}
+      const previous=derivedCache.get(old)
+      if(previous?.sources[0]===plane){objects.push(previous.object);byId.set(old.id,previous.object);continue}
       const local=old.frame.local,pose={...plane.p,scale:1},p=transform3(center3(local),pose)
       object={...old,p:{...old.p,...local,x:p.x,y:p.y,z:p.z,...composeRotation(plane.p,local)}}
       if(old.kind==='segment')for(const prefix of ['a','b']) {
         const q=transform3(v3(local[`${prefix}x`],local[`${prefix}y`],local[`${prefix}z`]),pose)
         Object.assign(object.p,{[`${prefix}x`]:q.x,[`${prefix}y`]:q.y,[`${prefix}z`]:q.z})
       }
+          derivedCache.set(old,{sources:[plane],object})
     }else if(old.bind) {
-      const sources=old.bind.sources.map(id=>byId.get(id)),derive=sources.every(Boolean)?deriveSpatial(old.bind.construct,sources as SpatialObject[],old.bind.branch):null
+      const sources=old.bind.sources.map(id=>byId.get(id)),previous=derivedCache.get(old)
+      if(previous&&sources.every((s,i)=>s===previous.sources[i])){objects.push(previous.object);byId.set(old.id,previous.object);continue}
+      const derive=sources.every(Boolean)?deriveSpatial(old.bind.construct,sources as SpatialObject[],old.bind.branch):null
       if(!derive){invalid.push(old.id);continue}
       object={...old,...derive,p:{...old.p,...derive.p}}
+      derivedCache.set(old,{sources:sources as SpatialObject[],object})
     }
     objects.push(object);byId.set(object.id,object)
   }
@@ -75,7 +82,8 @@ export function updateSpatial(doc:SpatialSigilDoc,id:string,p:Params,local=false
       if(!plane||!world)return o
       const params=local?{...o.frame.local,...p}:localPose({...world.p,...p},plane.p)
       if(o.kind==='segment'&&!local)for(const prefix of ['a','b']){const proposed={...world.p,...p},q=inverseRotate3(sub3(v3(proposed[`${prefix}x`],proposed[`${prefix}y`],proposed[`${prefix}z`]),center3(plane.p)),plane.p);Object.assign(params,{[`${prefix}x`]:q.x,[`${prefix}y`]:q.y,[`${prefix}z`]:q.z})}
-      return {...o,frame:{...o.frame,local:params}}
+      const semantic={...o.p};for(const key of ['r','scale','did'])if(params[key]!==undefined)semantic[key]=params[key]
+      return {...o,p:semantic,frame:{...o.frame,local:params}}
     }
     return {...o,p:{...o.p,...p},bind:undefined}
   })}}

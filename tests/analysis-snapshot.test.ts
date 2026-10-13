@@ -16,14 +16,14 @@ function setup(){
 }
 function legacy(g:Game){
   const designs=Object.fromEntries(g.state.designOrder.filter(id=>g.state.designs[id]).map(id=>[id,{...g.state.designs[id],history:[]}]))
-  return JSON.parse(serialize({...g.state,designs,speedrun:undefined,studioDraft:undefined}))
+  return JSON.parse(serialize({...g.state,designs,speedrun:undefined,studioDraft:undefined,studioDrafts:undefined}))
 }
 it('preserves the original projection, Decimal wire values and escaped text without mutating state',()=>{
   const {g}=setup();g.state.extra={nested:{designs:{},album:[]}};g.state.studioDraft={name:'draft',doc:emptyDoc()};g.state.speedrun=newSpeedrun()
   const before=serialize(g.state),wire=analysisSnapshot(g)
   expect(JSON.parse(wire)).toEqual(legacy(g));expect(serialize(g.state)).toBe(before)
   const parsed=deserialize(wire);expect(parsed.res.mana.eq(g.state.res.mana)).toBe(true)
-  expect(parsed.album[0].stage).toBe(1);expect(JSON.parse(wire).studioDraft).toBeUndefined();expect(JSON.parse(wire).speedrun).toBeUndefined()
+  expect(parsed.album[0].stage).toBe(1);expect(JSON.parse(wire).studioDraft).toBeUndefined();expect(JSON.parse(wire).studioDrafts).toBeUndefined();expect(JSON.parse(wire).speedrun).toBeUndefined()
 })
 it('reuses unchanged records across channels while reading every dynamic root update',()=>{
   const {g,id}=setup(),spy=vi.spyOn(JSON,'stringify')

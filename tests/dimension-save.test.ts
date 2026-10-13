@@ -2,9 +2,10 @@ import { describe,expect,it,vi } from 'vitest'
 import '../src/content'
 import { Game,completeDesignSolve } from '../src/core/economy/game'
 import { R } from '../src/core/registry'
+import template from '../src/content/migrations/graduation-v1.json'
 import { addShape } from '../src/core/sigil/ops'
 import { emptyDoc } from '../src/core/sigil/types'
-import { addSpatial } from '../src/core/spatial/ops'
+import { addSpatial,resolveSpatial,updateSpatial } from '../src/core/spatial/ops'
 import { emptySpatialDoc } from '../src/core/spatial/types'
 import { spatialDrawing } from '../src/core/spatial/drawing'
 import { deserialize,serialize } from '../src/core/save/save'
@@ -23,6 +24,18 @@ describe('spatial save and retired-stage migration',()=>{
     expect(imported.designs).toHaveLength(2)
     expect(imported.designs[0].doc.spatial!.objects[0].p.did).toBe(2)
   })
+  it('keeps framed planar references coherent through global package ID remapping and local edits',()=>{
+    const g=new Game(),child=g.createDesign('framed source',triangle());let doc=addSpatial(emptySpatialDoc(),'plane',{x:0,y:0,z:0,rx:0,ry:0,rz:0})
+    doc={...doc,spatial:{...doc.spatial,workPlaneId:'v1'}}
+    doc=addSpatial(doc,'planar',{x:0,y:0,z:0,scale:.2,did:Number(child.slice(1))})
+    const root=g.createDesign('framed root',doc,undefined,true),bundle=buildDesignPackage(g.state,[root],'framed','design'),copy=importDesignPackage(exportDesignPackage(bundle))
+    const space=copy.designs[0].doc as typeof doc,reference=space.spatial.objects[1]
+    expect(reference.p.did).toBe(2);expect(reference.frame?.local.did).toBe(2);expect(resolveSpatial(space).objects[1].p.did).toBe(2)
+    const changed=updateSpatial(space,reference.id,{scale:.3},true)
+    expect(changed.spatial.objects[1].p.scale).toBe(.3);expect(resolveSpatial(changed).objects[1].p.scale).toBe(.3)
+    const invalid=structuredClone(bundle);invalid.designs[0].doc.spatial!.objects[1].frame!.local.did=999
+    expect(()=>validateDesignPackage(invalid)).toThrow()
+  })
   it('keeps SWDP1 for purely planar exports',()=>{
     const g=new Game(),id=g.createDesign('old',triangle())
     expect(exportDesignPackage(buildDesignPackage(g.state,[id],'old','design')).startsWith('SWDP1.')).toBe(true)
@@ -39,16 +52,18 @@ describe('spatial save and retired-stage migration',()=>{
     raw.designs[child].doc=addSpatial(emptySpatialDoc(),'reference',{x:0,y:0,z:0,scale:1,did:Number(child.slice(1))})
     expect(()=>deserialize(JSON.stringify(raw))).toThrow('dimensionReferences')
   })
-  it('resets retired-stage saves to drawings only and recovers independent originals and drafts once',()=>{
+  it('migrates retired-stage saves to a fixed graduation template and recovers originals and drafts once',()=>{
     const g=new Game(),id=g.createDesign('保留',triangle()),raw=JSON.parse(serialize(g.state))
     raw.schema=13;raw.flags['ink.0']=1;raw.flags.ending=1;raw.research=['r.square','r.boundary.precision','r.ink.foundation'];raw.res.mana='1e300';raw.res['ink.raw']='200';raw.upgrades['u.ink']=8
     raw.album=[{id:'old',did:id,name:'原稿',doc:triangle(),P:100,sig:[],named:[],at:1}];raw.studioDraft={name:'未保存',doc:triangle()}
     const state=deserialize(JSON.stringify(raw))
-    expect(state.schema).toBe(14);expect(state.research).toEqual([]);expect(state.upgrades).toEqual({});expect(state.res.mana.eq(0)).toBe(true)
-    expect(state.ward).toBe(1);expect(state.album).toEqual([]);expect(state.designOrder).toHaveLength(3)
+    expect(state.schema).toBe(15);expect(state.research).toEqual(template.state.research);expect(state.upgrades).toEqual(template.state.upgrades);expect(state.res.mana.eq(0)).toBe(true)
+    expect(state.ward).toBe(6);expect(state.album).toHaveLength(7);expect(state.designOrder).toHaveLength(3+template.state.designOrder.length)
+    expect(state.life.sealTotal.toString()).toBe('1000');expect(state.designFolders.some(f=>f.name==='毕业示例')).toBe(true)
     expect(state.designs[id].doc).toEqual(g.state.designs[id].doc);expect(state.designs[id].unresolved).toBe(true)
-    expect(state.inkWorld).toBeUndefined();expect(state.res['ink.raw']).toBeUndefined();expect(state.flags.ending).toBeUndefined()
-    const reloaded=deserialize(serialize(state));expect(reloaded.designOrder).toEqual(state.designOrder);expect(reloaded.research).toEqual([])
+    expect(state.inkWorld).toBeUndefined();expect(state.res['ink.raw']).toBeUndefined();expect(state.flags.ending).toBe(1)
+    expect(state.research.some(id=>id.startsWith('r.dimension.'))).toBe(false)
+    const reloaded=deserialize(serialize(state));expect(reloaded.designOrder).toEqual(state.designOrder);expect(reloaded.research).toEqual(state.research);expect(reloaded.designs).toEqual(state.designs)
   })
   it('preserves ordinary campaign progress while withdrawing all bridge effects and receipts',()=>{
     const g=new Game(),raw=JSON.parse(serialize(g.state));raw.schema=13;raw.flags.ending=1;raw.ward=6;raw.research=['r.square','r.boundary.scale','r.boundary.precision'];raw.researchHistory=[...raw.research];raw.life.precisionBest=0;raw.res.mana='1234'
@@ -56,20 +71,20 @@ describe('spatial save and retired-stage migration',()=>{
     expect(state.research).toEqual(['r.square']);expect(state.researchHistory).toEqual(['r.square']);expect(state.flags.ending).toBe(1);expect(state.res.mana.eq(1234)).toBe(true)
     expect(state.life.precisionBest).toBeGreaterThan(0)
   })
-  it('keeps archived drawings viewable while withholding production until their tools are relearned',()=>{
+  it('keeps archived drawings viewable and requires a fresh complete solve before enabling their production',()=>{
     const original=new Game(),square=addShape(emptyDoc(),'square',{cx:0,cy:0,R:.2,rot:0}).doc
     const child=original.createDesign('square',square),root=original.createDesign('nested',addShape(emptyDoc(),'sub',{cx:0,cy:0,r:.5,rot:0,did:Number(child.slice(1))}).doc)
     const raw=JSON.parse(serialize(original.state));raw.schema=13;raw.flags['ink.0']=1
     const g=new Game(deserialize(JSON.stringify(raw)))
     expect(g.state.designs[root].doc.shapes).toHaveLength(1)
-    expect(g.designToolsAvailable(g.state.designs[child].doc)).toBe(false)
+    expect(g.designToolsAvailable(g.state.designs[child].doc)).toBe(true)
     expect(g.productionShape(child)).toBeUndefined();expect(g.productionShape(root)).toBeUndefined()
-    expect(completeDesignSolve(g,child,square,g.analyzeDoc(square,child),g.geometryContextKey(),g.designsKey())).toBe(false)
+    expect(g.state.designs[child].unresolved).toBe(true)
     g.state.research.push('r.square');g.state.rules['core.square']='mastered';g.invalidate()
     expect(g.designToolsAvailable(g.state.designs[child].doc)).toBe(true)
     expect(completeDesignSolve(g,child,square,g.analyzeDoc(square,child),g.geometryContextKey(),g.designsKey())).toBe(true)
     expect(g.productionShape(child)?.economy?.output.earth.gt(0)).toBe(true)
-    expect(g.designToolsAvailable(g.state.designs[root].doc)).toBe(false)
+    expect(g.designToolsAvailable(g.state.designs[root].doc)).toBe(true)
     g.state.research.push('r.sub');g.invalidate()
     expect(g.designToolsAvailable(g.state.designs[root].doc)).toBe(true)
   })

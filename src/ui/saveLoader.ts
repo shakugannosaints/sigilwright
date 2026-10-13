@@ -7,7 +7,7 @@ import { checkSaveText, SYNCHRONOUS_SAVE_LIMIT } from '../core/save/limits'
 import type { SavePatch } from '../core/save/parts'
 import { t } from '../i18n'
 import { backupRetiredStage } from '../core/save/retiredBackup'
-import { wasInRetiredStage } from '../core/save/retiredStage'
+import { needsGraduationMigration } from '../core/save/retiredStage'
 
 export const SAVE_LOAD_TIMEOUT_MS = 10_000
 
@@ -15,7 +15,7 @@ export const SAVE_LOAD_TIMEOUT_MS = 10_000
 export function readSaveSynchronously(raw: string, backupPrepared=false): GameState {
   checkSaveText(raw,SYNCHRONOUS_SAVE_LIMIT)
   if (raw.trim().startsWith('SW1.')) raw = unpack('SW1.', raw,SYNCHRONOUS_SAVE_LIMIT)
-  if(!backupPrepared&&typeof window!=='undefined'&&wasInRetiredStage(JSON.parse(raw)))throw new Error('legacy stage requires durable backup before migration')
+  if(!backupPrepared&&typeof window!=='undefined'&&needsGraduationMigration(JSON.parse(raw)))throw new Error('legacy stage requires durable backup before migration')
   validateSynchronousMigration(JSON.parse(raw))
   saveHeader(raw)
   return new Game(deserialize(raw)).state
@@ -32,7 +32,7 @@ export function createSaveLoader() {
   }
   const preparedCompatibilityRead=async(raw:string,kind:Kind)=>{
     const epoch=cancelEpoch
-    if(kind==='save'){checkSaveText(raw,SYNCHRONOUS_SAVE_LIMIT);const text=raw.trim().startsWith('SW1.')?unpack('SW1.',raw,SYNCHRONOUS_SAVE_LIMIT):raw;await backupRetiredStage(raw,wasInRetiredStage(JSON.parse(text)))}
+    if(kind==='save'){checkSaveText(raw,SYNCHRONOUS_SAVE_LIMIT);const text=raw.trim().startsWith('SW1.')?unpack('SW1.',raw,SYNCHRONOUS_SAVE_LIMIT):raw;await backupRetiredStage(raw,needsGraduationMigration(JSON.parse(text)))}
     if(stopped||epoch!==cancelEpoch)throw new Error(t('save.load.cancelled'))
     return compatibilityRead(raw,kind)
   }

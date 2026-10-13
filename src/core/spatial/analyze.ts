@@ -232,6 +232,10 @@ export function analyzeSpatial(doc:SpatialSigilDoc,ctx:AnalyzeContext,resolver:S
   }
   spherePlanes:for(const s of spheres)for(const p of planes){if(++candidateCount>MAX_CANDIDATES){complete=false;break spherePlanes}const c=spherePlane(s.c,s.r,p.o,p.n);if(c)contact([s.id,p.id],c.c,'circle',c.r)}
   sphereCircles:for(const s of spheres)for(const c of circles) {
+    // A coincident sphere/plane section is centered at the projection of the
+    // sphere center and cannot be larger than that sphere. Reject distant
+    // circles before spending the exact-relation budget.
+    if(c.r>s.r+CONTACT_EPS||dist3(s.c,c.c)>s.r+CONTACT_EPS)continue
     if(++candidateCount>MAX_CANDIDATES){complete=false;break sphereCircles}
     const d=Math.abs(dot3(sub3(s.c,c.c),c.n))
     const radius=Math.sqrt(Math.max(0,s.r*s.r-d*d))
@@ -263,10 +267,10 @@ export function analyzeSpatial(doc:SpatialSigilDoc,ctx:AnalyzeContext,resolver:S
   let groupWeight=0
   const addGroups=(ss:SpatialResult['spheres'],sourceSets:SpatialCore[][],points:V3[],angle:number,proof:SpatialConfluenceProof={route:'geometric'})=>{
     const buckets=sourceSets.map(xs=>ELEMENTS.flatMap(e=>{const members=xs.filter(c=>c.element===e).map(c=>c.id);return members.length?[{element:e,members}]:[]}))
-    const sets:string[][]=[],elements:ElementId[]=[]
+    const sets:string[][]=[],elements:ElementId[]=[];let matched=false
     const visit=(i:number)=>{
       if(!complete)return
-      if(i===buckets.length){const product=i===2?secondaryOf(elements[0],elements[1]):ternaryOf(elements);if(!product)return
+      if(i===buckets.length){const product=i===2?secondaryOf(elements[0],elements[1]):ternaryOf(elements);if(!product)return;matched=true
         const extended=product==='fireWind'||product==='earthWater',rule=i===3?'st.space.ternary':extended?'st.space.binaryComplete':'st.space.binary'
         if(proof.route==='linked')observations.push({rule:'st.space.link',highlight:[...ss.map(s=>s.id),...proof.rings??[]]})
         observations.push({rule,highlight:ss.map(s=>s.id)})
@@ -276,6 +280,7 @@ export function analyzeSpatial(doc:SpatialSigilDoc,ctx:AnalyzeContext,resolver:S
       for(const bucket of buckets[i])if(!elements.includes(bucket.element)){sets.push(bucket.members);elements.push(bucket.element);visit(i+1);sets.pop();elements.pop()}
     }
     visit(0)
+    if(!matched)issue(sourceSets.some(xs=>!xs.length)?'sources':'elements',ss.map(s=>s.id))
   }
   const sourcesFor=(indices:number[])=>indices.map(i=>eligible[i].filter(c=>indices.every(j=>i===j||dist3(c.center,spheres[j].c)>spheres[j].r+CONTACT_EPS)))
   sphereConfluences:for(let i=0;i<spheres.length;i++)for(const j of neighbors[i])if(j>i) {
@@ -338,7 +343,7 @@ export function analyzeSpatial(doc:SpatialSigilDoc,ctx:AnalyzeContext,resolver:S
   fusions.push(...allocation.fusions)
   const reportLaw=(rule:string,ids:string[])=>{structure(rule,ids,1);const line=lines.find(l=>l.rule===rule)!;line.phase='derive';delete line.mul}
   for(const f of fusions){reportLaw(f.sources.length===3?'st.space.ternary':'st.space.binary',f.spheres);if(f.route==='linked')reportLaw('st.space.link',[...f.spheres,...f.rings??[]])}for(const f of fusions)for(const p of f.points)contact(f.spheres,p)
-  if(candidateCount>MAX_CANDIDATES||pairs.length>MAX_CANDIDATES||!allocation.complete||groupWeight>100000||groups.length>=4096){complete=false;issue('budget',[])}
+  if(candidateCount>MAX_CANDIDATES||pairs.length>MAX_CANDIDATES||!allocation.complete||groupWeight>100000||groups.length>4096){complete=false;issue('budget',[])}
   const symmetryResult=spaceSymmetry(cores,spheres,live,circles),foundSymmetry=symmetryResult.n
   if(!symmetryResult.complete){complete=false;issue('budget',[])}
   const symmetry=level>=6?foundSymmetry:1,symMul=1+.1*Math.log2(Math.max(1,symmetry)),imports=[...extraSources.values()]

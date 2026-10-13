@@ -124,7 +124,8 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     setSize({ w: el.clientWidth, h: el.clientHeight })
     return () => ro.disconnect()
   }, [])
-  useEffect(() => setView({ zoom: 1, px: 0, py: 0 }), [fitTick])
+  const previousFit = useRef(fitTick)
+  useEffect(() => {if(previousFit.current!==fitTick){previousFit.current=fitTick;setView({ zoom: 1, px: 0, py: 0 })}}, [fitTick])
   useEffect(() => {
     if (!st.fitSelection) return
     const current = useStudio.getState(), f = shapesFrame(current.doc, current.selection, 1e-6)

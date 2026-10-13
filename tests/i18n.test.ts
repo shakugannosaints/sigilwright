@@ -83,7 +83,7 @@ describe('i18n', () => {
     for(const key of Object.keys(dict))if(key.startsWith('spatial.issue.'))operational.add(key)
     for(const key of ['spatial.command.invalid','spatial.webglError','spatial.incomplete','studio.save.invalid'])operational.add(key)
     // These definitions explain material conservation, geometry scope and local colour matching.
-    const technicalLimits = new Set(['processing.relation.opposition', 'wiki.ink-processing.network.0', 'wiki.ink-processing.coating.1', 'wiki.ink-processing.settlement.2'])
+    const technicalLimits = new Set(['wiki.dimension.geometry.0','wiki.dimension.fusion.0','wiki.dimension.planes.0','wiki.dimension.links.0','wiki.dimension.previews.0','spatial.construct.sphereSphere.help','spatial.construct.segmentPoints.help','spatial.permission','processing.relation.opposition', 'wiki.ink-processing.network.0', 'wiki.ink-processing.coating.1', 'wiki.ink-processing.settlement.2'])
     const bad = Object.entries(dict).filter(([k, v]) => !narrative.has(k) && !operational.has(k) && !rewardDefinitions.has(k) && !technicalLimits.has(k) && k !== 'save.prepare.failed' && !k.startsWith('ui.text.') && !k.startsWith('named.curio.receipt.') && !k.startsWith('flavor.') && !k.endsWith('.riddle') && NEGATIVE.test(v)).map(([k, v]) => `${k}: ${v}`)
     expect(bad).toEqual([])
   })

@@ -58,6 +58,16 @@ describe('analytic spatial geometry',()=>{
     expect(points).toHaveLength(2)
     expect(points.every(p=>Math.abs(dist3(p.point,v3())-.43)<1e-10)).toBe(true)
   })
+  it('keeps exact sphere sections after distant-circle rejection, including a rigidly rotated section',()=>{
+    let doc=addSpatial(emptySpatialDoc(),'sphere',{x:0,y:0,z:0,r:.5})
+    doc=addSpatial(doc,'circle',{x:0,y:0,z:.3,r:.4})
+    doc=addSpatial(doc,'circle',{x:.8,y:0,z:0,r:.05})
+    const a=check(doc),section=a.spatial!.contacts.filter(c=>c.kind==='circle')
+    expect(section).toHaveLength(1);expect(section[0].ids).toEqual(['v1','v2']);expect(section[0].radius).toBeCloseTo(.4,12)
+    const rotation={rx:.37,ry:.81,rz:.27}
+    const turned={...doc,spatial:{...doc.spatial,objects:doc.spatial.objects.map(o=>({...o,p:{...o.p,...rotate3(v3(o.p.x,o.p.y,o.p.z),rotation),...(o.kind==='circle'?rotation:{})}}))}}
+    expect(check(turned).spatial!.contacts.filter(c=>c.kind==='circle')).toHaveLength(1)
+  })
   it('keeps a small gap between parallel circles',()=>{
     expect(circleContacts({c:v3(),r:.4,n:v3(0,0,1)},{c:v3(0,0,.00001),r:.4,n:v3(0,0,1)})).toEqual([])
   })

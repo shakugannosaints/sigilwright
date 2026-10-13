@@ -2,6 +2,13 @@ import { pack } from './save'
 
 const DB='sigilwright.retired-stage-backups.v1',LOCAL='sigilwright.retired-stage-backup.v1'
 interface Backup { id:string;raw:string;created:number }
+function localRecords():Backup[] {
+  const raw=localStorage.getItem(LOCAL);if(!raw)return []
+  if(raw.trim().startsWith('SW1.'))return [{id:'local',raw,created:0}]
+  const value=JSON.parse(raw)
+  if(value?.version!==2||!Array.isArray(value.records)||value.records.some((b:any)=>typeof b?.raw!=='string'||typeof b.id!=='string'||!Number.isFinite(b.created)))throw new Error('invalid legacy backup index')
+  return value.records
+}
 function database():Promise<IDBDatabase> {
   return new Promise((resolve,reject)=>{
     let failed=false
@@ -17,10 +24,12 @@ export async function backupRetiredStage(raw:string,required=false):Promise<void
   if(!required)return
   const text=raw
   if(typeof indexedDB==='undefined') {
-    const old=localStorage.getItem(LOCAL),encoded=text.trim().startsWith('SW1.')?text.trim():pack('SW1.',text)
-    if(old&&old!==encoded)throw new Error('an existing legacy backup must be exported before another migration')
-    localStorage.setItem(LOCAL,encoded)
-    if(localStorage.getItem(LOCAL)!==encoded)throw new Error('legacy backup was not persisted')
+    const records=localRecords(),encoded=text.trim().startsWith('SW1.')?text:pack('SW1.',text)
+    if(records.some(b=>b.raw===encoded))return
+    // Preserve earlier full backups when the previous migration is upgraded.
+    const value=records.length?JSON.stringify({version:2,records:[...records,{id:`local-${Date.now()}-${records.length}`,raw:encoded,created:Date.now()}]}):encoded
+    localStorage.setItem(LOCAL,value)
+    if(localStorage.getItem(LOCAL)!==value)throw new Error('legacy backup was not persisted')
     return
   }
   const bytes=new TextEncoder().encode(text),hash=await crypto.subtle.digest('SHA-256',bytes)
@@ -32,13 +41,14 @@ export async function backupRetiredStage(raw:string,required=false):Promise<void
   })}finally{db.close()}
 }
 export async function readRetiredBackups():Promise<Backup[]> {
-  if(typeof indexedDB==='undefined'){const raw=localStorage.getItem(LOCAL);return raw?[{id:'local',raw,created:0}]:[]}
+  const local=localRecords()
+  if(typeof indexedDB==='undefined')return local
   const db=await database()
-  try{return await new Promise((resolve,reject)=>{const tx=db.transaction('backups','readonly'),r=tx.objectStore('backups').getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+  try{return await new Promise((resolve,reject)=>{const tx=db.transaction('backups','readonly'),r=tx.objectStore('backups').getAll();r.onsuccess=()=>resolve([...local,...r.result]);r.onerror=()=>reject(r.error)})}
   finally{db.close()}
 }
 export async function downloadRetiredBackup():Promise<boolean> {
   const records=await readRetiredBackups(),last=records.sort((a,b)=>b.created-a.created)[0];if(!last)return false
-  const url=URL.createObjectURL(new Blob([last.raw.trim().startsWith('SW1.')?last.raw.trim():pack('SW1.',last.raw)],{type:'text/plain;charset=utf-8'}))
+  const url=URL.createObjectURL(new Blob([last.raw.trim().startsWith('SW1.')?last.raw:pack('SW1.',last.raw)],{type:'text/plain;charset=utf-8'}))
   const a=document.createElement('a');a.href=url;a.download=`sigilwright-before-dimension-${last.created}.txt`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return true
 }

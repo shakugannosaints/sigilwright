@@ -1,6 +1,6 @@
 import { spatialCapabilities, spatialEditPermission, spatialPermissionIssues } from '../../core/spatial/permissions'
 import { R } from '../../core/registry'
-import { Help } from '../kit/Tip'
+import { Help, Tip, TipBody } from '../kit/Tip'
 import { useEffect, useLayoutEffect, useMemo, useState,useRef } from 'react'
 import { t, useLocale } from '../../i18n'
 import { game, saveNow } from '../runtime'
@@ -12,17 +12,19 @@ import { completeDesignSolve } from '../../core/economy/game'
 import { solvedProduction, designRates } from '../studio/metrics'
 import { saveCurrent, switchStudioDimension } from '../studio/Studio'
 import { addSpatial, currentWorkPlane, deleteSpatial, deriveSpatial, resolveSpatial, updateSpatial } from '../../core/spatial/ops'
-import { center3, dist3, rotate3, v3 } from '../../core/spatial/math'
+import { center3, dist3, localPose, rotate3, v3 } from '../../core/spatial/math'
 import { SOLID_ELEMENTS } from '../../core/spatial/solids'
 import type { SpatialConstruct, SpatialKind, SpatialObject, SpatialSigilDoc, V3 } from '../../core/spatial/types'
 import type { Params, SigilDoc } from '../../core/sigil/types'
 import { ELEMENTS } from '../../core/sigil/types'
-import { fmt } from '../../core/math/format'
+import { fmt, fmtLoad, fmtPct } from '../../core/math/format'
+import { spatialTransformChanges } from './spatialTransforms'
 import { SpatialCanvas, type SpatialView } from './SpatialCanvas'
 import { downloadRetiredBackup } from '../../core/save/retiredBackup'
-import { validDimensionReferences } from '../../core/spatial/validate'
+import { validDimensionReferences, validSpatialBody } from '../../core/spatial/validate'
 import './spatial.css'
 
+const toolResearch=(stage:number)=>`r.dimension.${stage===6?'compound':stage===4?'solids':stage===2?'spheres':'entry'}`
 const toolStage=(kind:string)=>kind==='sphere'||kind==='circle'?2:kind==='solid'?4:kind==='reference'?6:1
 const angles=new Set(['rx','ry','rz'])
 const degrees=(x:number)=>x*180/Math.PI
@@ -90,15 +92,16 @@ export function SpatialStudio() {
     const next=addSpatial(doc,spatial?'reference':'planar',{x:0,y:0,z:0,rx:0,ry:0,rz:0,scale:.25,did});apply(next,[next.spatial.objects.at(-1)!.id])
   }
   const duplicate=(array=false)=>{
-    const selected=doc.spatial.objects.filter(o=>st.selection.includes(o.id));if(!selected.length||selected.some(o=>level<toolStage(o.kind)))return
-    let next=doc;const ids:string[]=[]
+    const resolved=resolveSpatial(doc).objects,selected=resolved.filter(o=>st.selection.includes(o.id));if(!selected.length||selected.some(o=>level<toolStage(o.kind)))return
+    let next=doc;const ids:string[]=[],normal=rotate3(v3(0,0,1),plane),delta=rotate3(v3(.05,0,0),plane)
     for(let turn=1;turn<=(array?3:1);turn++) {
-      const remap=new Map<string,string>()
+      const changes=spatialTransformChanges(selected,array?'rotate':'translate',array?turn*Math.PI/2:.05,array?normal:rotate3(v3(1,0,0),plane),center3(plane),array?undefined:delta),remap=new Map<string,string>()
       for(const o of selected) {
-        const angle=array?turn*Math.PI/2:0,center=rotate3(center3(o.p),{rz:angle}),p={...o.p,x:center.x+(array?0:.05),y:center.y,z:center.z,rz:(o.p.rz??0)+angle}
-        if(o.kind==='segment'){const a=rotate3(v3(o.p.ax,o.p.ay,o.p.az),{rz:angle}),b=rotate3(v3(o.p.bx,o.p.by,o.p.bz),{rz:angle});Object.assign(p,{ax:a.x+(array?0:.05),ay:a.y,az:a.z,bx:b.x+(array?0:.05),by:b.y,bz:b.z})}
-        const bind=o.bind&&o.bind.sources.every(id=>remap.has(id))?{...o.bind,sources:o.bind.sources.map(id=>remap.get(id)!)}:undefined
-        next=addSpatial(next,o.kind,p,{name:o.name,guide:o.guide,solid:o.solid,bind});const id=next.spatial.objects.at(-1)!.id;remap.set(o.id,id);ids.push(id)
+        const raw=doc.spatial.objects.find(s=>s.id===o.id)!,p={...o.p,...changes.find(c=>c.id===o.id)!.p}
+        const bind=raw.bind?{...raw.bind,sources:raw.bind.sources.map(id=>remap.get(id)??id)}:undefined
+        const source=raw.frame&&(remap.has(raw.frame.plane)?resolveSpatial(next).objects.find(p=>p.id===remap.get(raw.frame!.plane)):resolved.find(p=>p.id===raw.frame!.plane)),frame=raw.frame&&source?{plane:remap.get(raw.frame.plane)??raw.frame.plane,local:localPose(p,source.p)}:undefined
+        if(frame&&o.kind==='segment')for(const prefix of ['a','b']){const point=localPose({x:p[prefix+'x'],y:p[prefix+'y'],z:p[prefix+'z']},source!.p);for(const axis of ['x','y','z'])frame.local[prefix+axis]=point[axis]}
+        next=addSpatial(next,o.kind,p,{name:o.name,guide:o.guide,solid:o.solid,bind,frame});const id=next.spatial.objects.at(-1)!.id;remap.set(o.id,id);ids.push(id)
       }
     }
     apply(next,ids)
@@ -136,6 +139,7 @@ export function SpatialStudio() {
   const transformMany=(changes:{id:string;p:Params}[])=>{
     const s=useStudio.getState(),session=transformSession.current;if(!session||s.doc!==session.latest||s.designId!==session.id)return false
     let next=s.doc as SpatialSigilDoc;for(const c of changes)next=updateSpatial(next,c.id,c.p)
+    if(!validSpatialBody(next.spatial)){setError(t('spatial.number.invalid'));return false}
     const missing=spatialEditPermission(session.base,next,cap);if(missing){setError(t('spatial.permission',{research:t(R.research.get(missing)?.nameKey??missing)}));return false}
     s.live(next);session.latest=useStudio.getState().doc;setError('');return true
   }
@@ -147,6 +151,7 @@ export function SpatialStudio() {
   const navigate=(v:SpatialView)=>{setFitMode('view');setView(v);setViewTick(n=>n+1)}
   const fit=(mode:'all'|'selected')=>{setFitMode(mode);setViewTick(n=>n+1)}
   const dirty=isDirty(st),canEdit=level>0
+  const explanation=(title:string,body:string,research?:string)=><TipBody title={t(title)} body={t(body)} target={{id:'dimension'}} facts={research&&!game.hasResearch(research)?<p>{t('spatial.permission',{research:t(R.research.get(research)?.nameKey??research)})}</p>:null}/>
   return <div className="view spatial-studio">
     <header className="spatial-header">
       <span className="serif">{t('spatial.title')}</span><span className="chip">{t('spatial.dimension3')}</span>
@@ -177,7 +182,7 @@ export function SpatialStudio() {
     <div className={`spatial-workspace mobile-${panel}`}>
       <aside className="spatial-tools panel">
         <h3>{t('spatial.tools')}</h3>
-        <div className="spatial-tool-grid">{['select','point','segment','plane','circle','sphere','solid'].map(k=><button key={k} disabled={!canEdit||level<toolStage(k)} className={`btn sm ${tool===k?'active':'ghost'}`} onClick={()=>{setTool(k);setMode('draw')}}>{t(`spatial.kind.${k}`)}</button>)}</div>
+        <div className="spatial-tool-grid">{['select','point','segment','plane','circle','sphere','solid'].map(k=><Tip key={k} content={explanation(`spatial.kind.${k}`,`spatial.kind.${k}.help`,toolResearch(toolStage(k)))}><button disabled={!canEdit||level<toolStage(k)} className={`btn sm ${tool===k?'active':'ghost'}`} onClick={()=>{setTool(k);setMode('draw')}}>{t(`spatial.kind.${k}`)}</button></Tip>)}</div>
         {tool==='solid'&&<select aria-label={t('spatial.kind.solid')} value={solid} onChange={e=>setSolid(e.target.value as typeof solid)}>{Object.keys(SOLID_ELEMENTS).map(k=><option key={k} value={k}>{t(`spatial.solid.${k}`)} · {t(`res.${SOLID_ELEMENTS[k as typeof solid]}`)}</option>)}</select>}
         <div className="spatial-tool-grid">{['translate','rotate','scale'].map(k=><button key={k} className={`btn sm ${gizmo===k?'active':'ghost'}`} onClick={()=>{setGizmo(k as typeof gizmo);setTool('select');setMode('draw')}}>{t(`spatial.${k}`)}</button>)}</div>
         <h3>{t('spatial.workPlane')} <Help>{t('spatial.workPlane.help')}</Help></h3>
@@ -188,7 +193,7 @@ export function SpatialStudio() {
         <select aria-label={t('spatial.reference')} value="" disabled={!canEdit} onChange={e=>addReference(Number(e.target.value),game.state.designs[`d${e.target.value}`]?.doc.dimension===3)}><option value="">{t('spatial.reference.pick')}</option>
           {game.state.designOrder.filter(id=>id!==st.designId&&(level>=6||game.state.designs[id].doc.dimension!==3)).map(id=><option key={id} value={id.slice(1)}>{game.state.designs[id].name}</option>)}</select>
         <h3>{t('spatial.construct')}</h3>
-        <div className="spatial-tool-grid">{(['spherePlane','sphereSphere','triplePoint','circumsphere','insphere','planePoints','planeCircle','planeCenter','segmentPoints'] as SpatialConstruct[]).map(k=><button key={k} className="btn ghost sm" disabled={level<(k==='insphere'||k==='circumsphere'?4:2)||!st.selection.length||['planePoints','planeCircle'].includes(k)&&cap.planeLevel<2||k==='planeCenter'&&cap.planeLevel<1} onClick={()=>construct(k)}>{t(`spatial.construct.${k}`)}</button>)}
+        <div className="spatial-tool-grid">{(['spherePlane','sphereSphere','triplePoint','circumsphere','insphere','planePoints','planeCircle','planeCenter','segmentPoints'] as SpatialConstruct[]).map(k=><Tip key={k} content={explanation(`spatial.construct.${k}`,`spatial.construct.${k}.help`,k==='planePoints'||k==='planeCircle'?'r.dimension.planeConstruct':k==='planeCenter'?'r.dimension.planeOffset':toolResearch(k==='insphere'||k==='circumsphere'?4:2))}><button className="btn ghost sm" disabled={level<(k==='insphere'||k==='circumsphere'?4:2)||!st.selection.length||['planePoints','planeCircle'].includes(k)&&cap.planeLevel<2||k==='planeCenter'&&cap.planeLevel<1} onClick={()=>construct(k,k==='planeCenter'?(Math.abs(rotate3(v3(0,0,1),plane).y)>.9?1:Math.abs(rotate3(v3(0,0,1),plane).x)>.9?2:0):0)}>{t(`spatial.construct.${k}`)}</button></Tip>)}
           <button className="btn ghost sm" disabled={level<2||st.selection.length!==3} onClick={()=>construct('triplePoint',1)}>{t('spatial.construct.otherPoint')}</button>
         </div>
         {selected&&<><h3>{t('spatial.properties')} · #{selected.seq}</h3>
@@ -196,7 +201,7 @@ export function SpatialStudio() {
           <input aria-label={t('spatial.objectName')} value={selected.name??''} placeholder={t(`spatial.kind.${selected.kind}`)} onChange={e=>apply({...doc,spatial:{...doc.spatial,objects:doc.spatial.objects.map(o=>o.id===selected.id?{...o,name:e.target.value.slice(0,64)}:o)}})}/>
           {selected.kind==='plane'&&<button className="btn sm" disabled={!selectedEditable} onClick={()=>usePlane(selected.id)}>{t('spatial.workPlane.use')}</button>}
           {selected.frame&&<span className="dim">{t('spatial.frame.local')}</span>}
-          <div className="spatial-properties">{properties.map(k=><label key={`${selected.id}:${k}`}>{k}{angles.has(k)?'°':''}<SpatialNumber step={angles.has(k)?15:.01} disabled={!selectedEditable||!!selected.bind} label={`#${selected.seq} ${k}`} value={angles.has(k)?degrees(propertyValues?.[k]??0):propertyValues?.[k]??0} onValue={v=>{if(k!=='r'&&k!=='scale'||v>0)apply(updateSpatial(doc,selected.id,{[k]:angles.has(k)?radians(v):v},!!selected.frame))}}/></label>)}</div>
+          <div className="spatial-properties">{properties.map(k=><label key={`${selected.id}:${k}`}>{k}{angles.has(k)?'°':''}<SpatialNumber step={angles.has(k)?cap.planeLevel===3?15:90:.01} disabled={!selectedEditable||!!selected.bind} label={`#${selected.seq} ${k}`} value={angles.has(k)?degrees(propertyValues?.[k]??0):propertyValues?.[k]??0} onValue={v=>{if(k!=='r'&&k!=='scale'||v>0)apply(updateSpatial(doc,selected.id,{[k]:angles.has(k)?radians(v):v},!!selected.frame))}}/></label>)}</div>
           {selected.bind&&<p>{t('spatial.bound',{sources:selected.bind.sources.join(', ')})} <button className="btn ghost sm" onClick={()=>apply(updateSpatial(doc,selected.id,selected.p))}>{t('spatial.unbind')}</button></p>}
           <button className="btn ghost sm" onClick={()=>duplicate()} disabled={!selectedEditable}>{t('spatial.duplicate')}</button>
           <button className="btn ghost sm" onClick={()=>duplicate(true)} disabled={level<6}>{t('spatial.array')}</button>
@@ -220,7 +225,7 @@ export function SpatialStudio() {
         </div>)}</div>
         <h3>{t('studio.analysis')}</h3>
         {!st.solveEnabled?<p>{t('studio.solve.off')}</p>:result.pending||economic.pending?<p role="status">{t('spatial.pending')}</p>:<>
-          <p className="mono">{t('spatial.load')}: {fmt(analysis.load,nf)} / {fmt(analysis.capacity,nf)} · η {fmt(analysis.eta,nf)}</p>
+          <p className="mono">{t('spatial.load')}: {fmtLoad(analysis.load,analysis.capacity)} · η {fmtPct(analysis.eta)}</p>
           <p>{t('spatial.cores',{n:analysis.spatial?.cores.length??0})} · {t('spatial.symmetry',{n:analysis.spatial?.symmetry??1})}</p>
           <div className="spatial-rates">{ELEMENTS.filter(e=>rates?.[e].gt(0)||(analysis.output[e]??0)>0).map(e=><div key={e}><span style={{color:`var(--${e})`}}>{t(`res.${e}`)}</span><span className="mono">{fmt(rates?.[e]??analysis.output[e],nf,true)}/s</span></div>)}</div>
           {displayedFusions.map((f,i)=><button key={i} className="spatial-fusion" onClick={()=>setHighlight([...f.spheres,...f.rings??[],...f.sources.flatMap(id=>analysis.spatial?.cores.find(c=>c.id===id)?.objectIds??[])])}>

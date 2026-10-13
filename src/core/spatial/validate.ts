@@ -20,6 +20,7 @@ export function validSpatialBody(raw:unknown):raw is SpatialBody {
     if((o.kind==='planar'||o.kind==='reference')&&(!Number.isSafeInteger(o.p.did)||o.p.did<1||!(o.p.scale>0)))return false
     if(o.bind&&(!record(o.bind)||!constructs.has(o.bind.construct)||!Array.isArray(o.bind.sources)||!o.bind.sources.length||o.bind.sources.some(id=>!ids.has(id))||o.bind.branch!==undefined&&!(o.bind.construct==='planeCenter'?[0,1,2]:[0,1]).includes(o.bind.branch)))return false
     if(o.frame&&(!record(o.frame)||o.bind||typeof o.frame.plane!=='string'||!ids.has(o.frame.plane)||raw.objects.find((s:SpatialObject)=>s.id===o.frame!.plane)?.kind!=='plane'||!params(o.frame.local)))return false
+    if(o.frame&&(o.frame.local.r!==undefined&&!(o.frame.local.r>0)||o.frame.local.scale!==undefined&&!(o.frame.local.scale>0)||(o.kind==='planar'||o.kind==='reference')&&o.frame.local.did!==undefined&&o.frame.local.did!==o.p.did))return false
     ids.add(o.id);seqs.add(o.seq)
   }
   if(raw.workPlaneId!==undefined&&(typeof raw.workPlaneId!=='string'||!raw.objects.some((o:SpatialObject)=>o.id===raw.workPlaneId&&o.kind==='plane')))return false

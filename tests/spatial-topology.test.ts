@@ -15,6 +15,7 @@ import { StatSheet } from '../src/core/stats/stats'
 import Decimal from 'break_eternity.js'
 import type { ElementId } from '../src/core/sigil/types'
 import type { Flow } from '../src/core/graph/types'
+import { linkedSpatialBench } from './fixtures/spatialBench'
 
 const ctx=(mastered=true)=>defaultContext({ruleState:id=>!mastered&&id==='st.space.link'?'unknown':'mastered',dimension:{level:6,capacity:4096,depth:2,planeLevel:3}})
 const analyze=(doc:SpatialSigilDoc,context=ctx())=>analyzeSpatial(doc,context,{key:JSON.stringify([context.dimension,context.ruleState('st.space.link')]),document:()=>undefined,planar:()=>undefined})
@@ -112,17 +113,36 @@ describe('linked-ring production',()=>{
     const misplaced={...original,spatial:{...original.spatial,objects:original.spatial.objects.map(o=>o.id==='v3'?{...o,p:{...o.p,x:-.1}}:o)}}
     expect(analyze(misplaced).output.fireEarthWater).toBe(0)
   })
+  it('completes fixed 128/8 and 512/32 productive ring drafts without truncating candidates or source groups',()=>{
+    for(const [count,refs]of [[128,8],[512,32]] as const){
+      const sample=linkedSpatialBench(count,refs),game=new Game()
+      game.state.ward=6;game.state.flags.ending=1;game.state.research=R.research.all().map(r=>r.id)
+      for(const r of R.rules.all())game.state.rules[r.id]='mastered'
+      game.invalidate()
+      const child=game.createDesign('benchmark planar',sample.library[1])
+      const doc={...sample.doc,spatial:{...sample.doc.spatial,objects:sample.doc.spatial.objects.map(o=>o.kind==='planar'?{...o,p:{...o.p,did:Number(child.slice(1))}}:o)}}
+      const result=game.analyzeDoc(doc)
+      expect(doc.spatial.objects).toHaveLength(count);expect(result.spatial!.complete).toBe(true)
+      expect(result.spatial!.candidateCount).toBeLessThan(100000)
+      expect(result.spatial!.fusions.filter(f=>f.route==='linked'&&f.sources.length===3)).toHaveLength(sample.groups)
+    }
+  })
   it('calibrates every tier-three product to 1.5 times its complete furnace chain, without double income boosts',()=>{
     const env={stats:new StatSheet(new Map(R.stats.all().map(s=>[s.id,s])),[{stat:'dimension.stage',op:'set',value:6,source:'test'}]),unit:new Decimal(1),inv:1,k:1}
     for(const [product,elements]of Object.entries(TERNARY_FUSIONS)){
-      const analysis=analyze(chain(elements)),economy=settleEconomy(analysis,ctx()).economy
-      const supplied=Object.fromEntries(Object.entries(economy.output).map(([e,v])=>[e,v.toNumber()])) as Flow
+      const doc=chain(elements),analysis=analyze(doc),economy=settleEconomy(analysis,ctx()).economy
+      const emptyCenters=[{x:.4,y:-.4,z:0},{x:-.4,y:.4,z:0},{x:0,y:-.4,z:.4}]
+      const furnaceDoc={...doc,spatial:{...doc.spatial,objects:doc.spatial.objects.map((o,i)=>o.kind==='sphere'||o.kind==='circle'?{...o,p:{...o.p,...emptyCenters[Math.floor(i/3)]}}:o)}}
+      const furnaceAnalysis=analyze(furnaceDoc),furnaceEconomy=settleEconomy(furnaceAnalysis,ctx()).economy
+      expect(furnaceAnalysis.spatial!.complete).toBe(true);expect(furnaceAnalysis.output[product as ElementId]).toBe(0)
+      expect(furnaceAnalysis.load).toBeCloseTo(analysis.load,12)
+      for(const e of elements)expect(furnaceAnalysis.output[e]).toBeCloseTo(analysis.output[e],12)
+      const supplied=Object.fromEntries(Object.entries(furnaceEconomy.output).map(([e,v])=>[e,v.toNumber()])) as Flow
       for(const recipe of TERNARY_RECIPES.filter(r=>r.product===product)){
         let input=supplied
         if(recipe.ingredients.length===2){const index=R.nodes.must('fusion');const fused=recipe.ingredients[0].element;const ids=['steam','magma','thunder','dust','fireWind','earthWater'];input=index.solve({id:'f',type:'fusion',x:0,y:0,cfg:{recipe:ids.indexOf(fused)}},{in:input},env).out.out}
         const out=R.nodes.must('fusion3').solve({id:'t',type:'fusion3',x:0,y:0,cfg:{recipe:TERNARY_RECIPES.indexOf(recipe)}},{in:input},env).out.out
-        const made=new Decimal(out[recipe.product]).sub(supplied[recipe.product])
-        expect(new Decimal(supplied[recipe.product]).div(made).toNumber()).toBeCloseTo(1.5,9)
+        expect(economy.output[recipe.product].div(out[recipe.product]).toNumber()).toBeCloseTo(1.5,9)
       }
       const boosted=settleEconomy(analysis,{...ctx(),elementIncome:{fire:'1e500',earth:'1e500',water:'1e500',wind:'1e500'}}).economy.output[product as keyof typeof economy.output]
       expect(boosted.div(economy.output[product as keyof typeof economy.output]).log10().toNumber()).toBeCloseTo(500,9)

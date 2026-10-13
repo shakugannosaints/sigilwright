@@ -69,6 +69,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
     return [{ id, design, analysis, rate, rates }]
   }), scope)
   const previews = useUI(s => s.settings.sigilPreviews !== false)
+  const folderName=(f:{id?:string;name:string})=>f.name==='毕业示例'&&Number(f.id?.slice(1))===game.state.flags['dimension.exampleFolder']?t('spatial.examples'):f.name
   const rows = queryLibrary(entries, query, !previews)
   const rowsKey = JSON.stringify(rows.map(row => row.id))
   useEffect(() => {
@@ -104,7 +105,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
           <select aria-label={t('bp.folder.scope')} className="field" value={scope} onChange={e => { setFolder(e.target.value); setFolderEdit(null) }}>
             <option value="all">{t('bp.folder.all')}</option>
             <option value="unfiled">{t('bp.folder.unfiled')}</option>
-            {folders.map(f => <option key={f.id} value={f.id}>{f.name} ({game.state.designOrder.filter(id => game.state.designs[id]?.folderId === f.id).length})</option>)}
+            {folders.map(f => <option key={f.id} value={f.id}>{folderName(f)} ({game.state.designOrder.filter(id => game.state.designs[id]?.folderId === f.id).length})</option>)}
           </select>
           <Tip content={t('bp.folder.new')}><button className="btn sm icon ghost" aria-label={t('bp.folder.new')} onClick={() => setFolderEdit({ name: '' })}><Icon name="plus" size={14} /></button></Tip>
           {currentFolder && <>
@@ -169,7 +170,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
                   { label: t('ctx.edit'), icon: 'studio', hint: t('ctx.dbl'), onSelect: () => openStudio(id) },
                   { label: t('ctx.rename'), icon: 'edit', hint: t('ctx.dbl.name'), onSelect: () => setRenaming(id) },
                   { label: t('share.title'), icon: 'share', onSelect: () => setModal({ kind: 'share', designId: id }) },
-                  ...[{ id: undefined, name: t('bp.folder.unfiled') }, ...folders].filter(f => f.id !== d.folderId).map(f => ({ label: t('bp.folder.moveTo', { name: f.name }), icon: 'import' as const, onSelect: () => game.moveDesign(id, f.id) })),
+                  ...[{ id: undefined, name: t('bp.folder.unfiled') }, ...folders].filter(f => f.id !== d.folderId).map(f => ({ label: t('bp.folder.moveTo', { name: folderName(f) }), icon: 'import' as const, onSelect: () => game.moveDesign(id, f.id) })),
                   'sep',
                   { label: t('bp.delete.title'), icon: 'trash', danger: true, onSelect: () => setModal({
                     kind: 'confirm', titleKey: 'bp.delete.title', bodyKey: 'bp.delete.body', params: { name: d.name }, confirmKey: 'bp.delete', danger: true,
@@ -190,7 +191,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
                 </span>
                 <select className="lib-folder-move field" aria-label={t('bp.folder.move', { name: d.name })} value={d.folderId ?? ''} onDoubleClick={e => e.stopPropagation()} onChange={e => game.moveDesign(id, e.target.value || undefined)}>
                   <option value="">{t('bp.folder.unfiled')}</option>
-                  {folders.map(f => <option key={f.id} value={f.id}>{f.name}</option>)}
+                  {folders.map(f => <option key={f.id} value={f.id}>{folderName(f)}</option>)}
                 </select>
               </div>
               <div className="lib-acts">

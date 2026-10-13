@@ -8,6 +8,7 @@ import { game } from '../runtime'
 import { useEditorState, useStudio } from './studioStore'
 import { Icon } from '../kit/Icon'
 import { Tip } from '../kit/Tip'
+import { useSigilPreviews } from '../kit/PreviewPolicy'
 import { sfx } from '../audio/sfx'
 import { designRate, productionAnalysis, type ProductionAnalysis } from './metrics'
 import { useEconomicPreview } from './useEconomicPreview'
@@ -41,7 +42,7 @@ function ConstructDelta({ name, doc, id, before, beforePending }: { name: string
 
 export function ActionBar({ analysis, economic }: { analysis: SigilAnalysis; economic: ReturnType<typeof useEconomicPreview> }) {
   useLocale()
-  const st = useEditorState()
+  const st = useEditorState(), previews = useSigilPreviews()
   const [open, setOpen] = useState<string | null>(null)
   const dismiss = useDismiss(open !== null, () => { setOpen(null); st.set({ preview: undefined }) }, null)
   const { doc, selection } = st
@@ -53,11 +54,12 @@ export function ActionBar({ analysis, economic }: { analysis: SigilAnalysis; eco
   const allGuide = shapes.every(s => s.guide)
 
   const deltaTip = (name: string, construct: string, opts: Params): ReactNode => {
-    if (!st.solveEnabled) return name
+    if (!st.solveEnabled || !previews) return `${name} · ${t('preview.unsolved')}`
     const r = applyAll(doc, selection, construct, opts)
     return <ConstructDelta name={name} doc={r.doc} id={st.designId} before={productionAnalysis(analysis, economic)} beforePending={economic.pending || !!economic.error || !economic.economy} />
   }
   const preview = (construct: string, opts: Params) => {
+    if (!previews) return
     const r = applyAll(doc, selection, construct, opts)
     st.set({ preview: { doc: r.doc, ids: r.ids } })
   }

@@ -32,8 +32,9 @@ import { plus, type FlowAmount, type BPNode, type Blueprint, type Flow } from '.
 import { ELEMENTS,EXTENDED_FUSED_ELEMENTS,TERNARY_ELEMENTS } from '../sigil/types'
 import { normalizeMergerInputs } from '../graph/routing'
 import { newState } from './state'
+import { deserialize } from '../save/save'
 import { isRetiredInfinityResearch, retireInfinityState } from '../save/retiredInfinity'
-import { retirePostInfinity,wasInRetiredStage } from '../save/retiredStage'
+import { retirePostInfinity,needsGraduationMigration } from '../save/retiredStage'
 import { CAPABILITIES, chartPermanent, resetRateLog, type ResetLayer } from './reset'
 import { creditPrestige } from './prestige-ledger'
 import { scheduleSupply, weightedSupply, weightedFunding, type SupplyPlan } from './supply'
@@ -181,7 +182,7 @@ export class Game {
 
   constructor(state?: GameState) {
     this.state = state ?? newState()
-    if(wasInRetiredStage(this.state))this.state=retirePostInfinity(this.state) as unknown as GameState
+    if(needsGraduationMigration(this.state))this.state=deserialize(JSON.stringify(retirePostInfinity(this.state)))
     retireInfinityState(this.state)
     let source = false
     this.state.blueprint.nodes = this.state.blueprint.nodes.filter(n => n.type !== 'ink-source' || inInkWorld(this) && !source && (source = true))

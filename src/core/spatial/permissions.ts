@@ -46,7 +46,7 @@ function unboundPermission(o:SpatialObject,cap:SpatialCapabilities):string|undef
     if(!['x','y','z'].some(k=>Math.abs(o.p[`a${k}`])<=CONTACT_EPS&&Math.abs(o.p[`b${k}`])<=CONTACT_EPS))return PLANE_RESEARCH[1]
   }else if(['plane','circle','planar','reference'].includes(o.kind)) {
     if(Math.abs(dot3(center3(o.p),rotate3(v3(0,0,1),o.p)))>CONTACT_EPS)return PLANE_RESEARCH[1]
-  }else if(![o.p.x,o.p.y,o.p.z].some(x=>Math.abs(x)<=CONTACT_EPS))return PLANE_RESEARCH[1]
+  }else if(!Object.values(center3(o.p)).some(x=>Math.abs(x)<=CONTACT_EPS))return PLANE_RESEARCH[1]
 }
 const geometry=(o:SpatialObject)=>JSON.stringify([o.kind,o.p,o.bind,o.frame,o.solid,o.guide])
 export function spatialEditPermission(before:SpatialSigilDoc,after:SpatialSigilDoc,cap:SpatialCapabilities):string|undefined {

@@ -16,11 +16,11 @@ defineStat({id:'dimension.plane',base:0})
 defineStat({id:'dimension.fusion.mul',base:1})
 const stages:{id:string;icon:string;cost:Record<string,string>}[]=[
   {id:'entry',icon:'sub',cost:{}},
-  {id:'spheres',icon:'circle',cost:{insight:'1e205',aether:'1e56'}},
-  {id:'binary',icon:'fusion',cost:{insight:'3e205',aether:'3e56'}},
-  {id:'solids',icon:'tri',cost:{fireWind:'3e170',earthWater:'3e170'}},
-  {id:'ternary',icon:'fusion',cost:{fireWind:'8e170',earthWater:'8e170',insight:'1e206'}},
-  {id:'compound',icon:'sub',cost:{fireEarthWater:'1e171',fireEarthWind:'1e171',fireWaterWind:'1e171',earthWaterWind:'1e171'}},
+  {id:'spheres',icon:'circle',cost:{insight:'1e84',aether:'3e55'}},
+  {id:'binary',icon:'fusion',cost:{insight:'3e84',aether:'9e55'}},
+  {id:'solids',icon:'tri',cost:{fireWind:'8e60',earthWater:'8e60'}},
+  {id:'ternary',icon:'fusion',cost:{fireWind:'2e61',earthWater:'2e61',insight:'9e84'}},
+  {id:'compound',icon:'sub',cost:{fireEarthWater:'5e61',fireEarthWind:'5e61',fireWaterWind:'5e61',earthWaterWind:'5e61'}},
 ]
 for(const [i,s] of stages.entries())defineResearch({id:`r.dimension.${s.id}`,branch:'boundary',tier:6,visibleAfter:'ending',requiresFlag:'ending',
   nameKey:`rs.dimension.${s.id}`,descKey:`rs.dimension.${s.id}.desc`,icon:s.icon,cost:s.cost,
@@ -33,19 +33,19 @@ for(const p of [
   {id:'planeFree',requires:['solids','planeConstruct'],main:4,col:4},
 ])defineResearch({id:`r.dimension.${p.id}`,branch:'boundary',tier:6,visibleAfter:'ending',requiresFlag:'ending',
   requires:p.requires.map(id=>`r.dimension.${id}`),col:p.col,row:2,icon:'sub',nameKey:`rs.dimension.${p.id}`,descKey:`rs.dimension.${p.id}.desc`,
-  cost:Object.fromEntries(Object.entries(stages[p.main].cost).map(([k,v])=>[k,new Decimal(v).mul(.25).toString()])),unlocks:{},
+  cost:Object.fromEntries(Object.entries(stages[p.main].cost).map(([k,v])=>[k,new Decimal(v).mul(.25).toExponential(2)])),unlocks:{},
   mods:[{stat:'dimension.plane',op:'add',value:1,source:`r.dimension.${p.id}`}],
 })
 for(const p of [
   {id:'link',main:3,requires:'binary',col:3},
   {id:'duality',main:4,requires:'solids',col:4},
 ])defineResearch({id:`r.dimension.${p.id}`,branch:'boundary',tier:6,visibleAfter:'ending',requiresFlag:'ending',requires:[`r.dimension.${p.requires}`],col:p.col,row:3,icon:p.id==='link'?'circle':'tri',
-  nameKey:`rs.dimension.${p.id}`,descKey:`rs.dimension.${p.id}.desc`,cost:Object.fromEntries(Object.entries(stages[p.main].cost).map(([k,v])=>[k,new Decimal(v).mul(.25).toString()])),unlocks:{rules:[`st.space.${p.id}`]},mods:[]})
+  nameKey:`rs.dimension.${p.id}`,descKey:`rs.dimension.${p.id}.desc`,cost:Object.fromEntries(Object.entries(stages[p.main].cost).map(([k,v])=>[k,new Decimal(v).mul(.25).toExponential(2)])),unlocks:{rules:[`st.space.${p.id}`]},mods:[]})
 defineResearch({id:'r.dimension.capacity',branch:'boundary',tier:6,visibleAfter:'ending',requiresFlag:'ending',requires:['r.dimension.solids'],col:4,row:1,
-  nameKey:'rs.dimension.capacity',descKey:'rs.dimension.capacity.desc',icon:'capacity',cost:{fireWind:'3e170',earthWater:'3e170'},growth:4,levels:12,
+  nameKey:'rs.dimension.capacity',descKey:'rs.dimension.capacity.desc',icon:'capacity',cost:{fireWind:'8e60',earthWater:'8e60'},growth:4,levels:12,
   unlocks:{},modsAt:n=>[{stat:'dimension.capacity',op:'add',value:n*32,source:'r.dimension.capacity'}]})
 defineResearch({id:'r.dimension.depth',branch:'boundary',tier:6,visibleAfter:'ending',requiresFlag:'ending',requires:['r.dimension.compound'],col:6,row:0,
-  nameKey:'rs.dimension.depth',descKey:'rs.dimension.depth.desc',icon:'sub',cost:{fireEarthWater:'3e171',earthWaterWind:'3e171'},unlocks:{},
+  nameKey:'rs.dimension.depth',descKey:'rs.dimension.depth.desc',icon:'sub',cost:{fireEarthWater:'1.5e62',earthWaterWind:'1.5e62'},unlocks:{},
   mods:[{stat:'dimension.depth',op:'add',value:1,source:'r.dimension.depth'}]})
 export const TERNARY_RECIPES=FUSION_RECIPES.filter(r=>r.research==='r.dimension.ternary')
 defineNodeType({id:'fusion3',nameKey:'node.fusion3',descKey:'node.fusion3.desc',icon:'fusion',usesSlot:false,unlock:'r.dimension.ternary',

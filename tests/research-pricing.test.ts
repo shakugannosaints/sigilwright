@@ -10,6 +10,8 @@ import { ECONOMY_VERSION, newState, SCHEMA } from '../src/core/economy/state'
 describe('current research and chart price consistency', () => {
   it('checks actual same-currency bills, including research-only rule gates and required grades', () => {
     const g = new Game(), active = R.research.all().filter(r => !r.retired)
+    const branches:Record<string,string>={'r.dimension.planeOffset':'r.dimension.spheres','r.dimension.planeConstruct':'r.dimension.solids','r.dimension.planeFree':'r.dimension.ternary','r.dimension.duality':'r.dimension.ternary','r.dimension.link':'r.dimension.solids'}
+    for(const [branch,main]of Object.entries(branches))for(const [e,n]of Object.entries(g.researchCost(main)))expect(g.researchCost(branch)[e].div(n).toNumber()).toBeCloseTo(.25,12)
     for (const r of active) {
       const requirements = new Set([...r.requires, ...Object.keys(r.requiresLevels ?? {})])
       if (r.gateRule) for (const parent of active)
@@ -21,7 +23,7 @@ describe('current research and chart price consistency', () => {
         if (level) { g.state.research = [id]; g.state.researchLv[id] = level }
         const predecessor = g.researchCost(id)
         g.state.research = []; g.state.researchLv = {}
-        for (const [currency, cost] of Object.entries(g.researchCost(r.id))) if (predecessor[currency]?.gt(0))
+        for (const [currency, cost] of Object.entries(g.researchCost(r.id))) if (!branches[r.id] && predecessor[currency]?.gt(0))
           expect(cost.gte(predecessor[currency].mul(1 - 1e-12)), `${r.id} ${currency} < ${id}`).toBe(true)
       }
     }

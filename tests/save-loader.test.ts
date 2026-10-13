@@ -109,7 +109,7 @@ describe('bounded save loading worker', () => {
     const backup=vi.spyOn(backups,'backupRetiredStage').mockResolvedValue(),loader=createSaveLoader(),old=newState()
     old.flags['ink.0']=1
     const code=`  ${exportSave(old)}\n`
-    try{expect((await loader.read(code)).research).toEqual([]);expect(backup).toHaveBeenCalledWith(code,true)}
+    try{const state=await loader.read(code);expect(state.flags.ending).toBe(1);expect(state.research.some(id=>id.startsWith('r.dimension.'))).toBe(false);expect(backup).toHaveBeenCalledWith(code,true)}
     finally{loader.dispose();backup.mockRestore()}
   })
   it('decodes recovery journals in the same cancellable worker, independently of save-state cache entries', async () => {

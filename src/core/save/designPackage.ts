@@ -64,7 +64,7 @@ export function remapDocument(doc: SigilDoc, map: (did: number) => number): Sigi
   const result = structuredClone(doc)
   retireInfinityDoc(result)
   for (const s of result.shapes) if (s.prim === 'sub') s.p.did = map(s.p.did)
-  if(isSpatial(result))for(const o of result.spatial.objects)if(o.kind==='planar'||o.kind==='reference')o.p.did=map(o.p.did)
+  if(isSpatial(result))for(const o of result.spatial.objects)if(o.kind==='planar'||o.kind==='reference'){o.p.did=map(o.p.did);if(o.frame)o.frame.local.did=o.p.did}
   return result
 }
 

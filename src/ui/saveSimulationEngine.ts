@@ -4,7 +4,7 @@ import { deserialize, serialize } from '../core/save/save'
 import { packPreview, type PreviewResult } from './studio/preview'
 import { regionCacheStats } from '../core/geometry/regions'
 import { saveHeader } from '../core/save/slots'
-import { wasInRetiredStage } from '../core/save/retiredStage'
+import { needsGraduationMigration } from '../core/save/retiredStage'
 
 export interface SimulationRequest {
   id: number; kind: 'prepare' | 'tick' | 'handoff' | 'begin' | 'advance' | 'skip'; now: number
@@ -31,6 +31,7 @@ const eventTypes = ['album:enshrine', 'ending', 'ley:named', 'rule:mastered', 't
 /** The real settlement algorithm and its caches stay together throughout the title screen. */
 export class SaveSimulationEngine {
   private game?: Game
+  private migrationArrival=false
   private cursor?:Generator<number,void>
   private events: SimulationReply['events'] = []
   private curveSeeds:CurveProofCacheEntry[]=[]
@@ -39,13 +40,15 @@ export class SaveSimulationEngine {
   compute(request: SimulationRequest): SimulationReply {
     const start = performance.now(), before = regionCacheStats(), timings: Record<string,number> = {}
     const header=request.raw===undefined?undefined:saveHeader(request.raw)
-    const migrated=!!header&&wasInRetiredStage(header)
+    const migrated=!!header&&needsGraduationMigration(header)
     let stage = start
     const mark = (name:string) => { const now=performance.now();timings[name]=now-stage;stage=now }
     if (request.kind === 'prepare'||request.kind==='begin'||request.kind==='skip'&&request.raw!==undefined) {
       if (request.raw === undefined) throw new Error('Missing simulation save')
       const previous = this.game
       this.game = new Game(deserialize(request.raw))
+      this.migrationArrival=migrated||request.kind==='begin'&&this.migrationArrival&&previous?.state.created===this.game.state.created
+      if(migrated){this.game.state.created=this.game.state.lastSeen=this.game.state.run.start=request.now}
       if (previous) {
         this.game.reuseAnalysisCaches(previous)
         for (const row of previous.productionCacheEntries()) this.game.rememberProductionCache(row)
@@ -67,7 +70,9 @@ export class SaveSimulationEngine {
     let report: SimulationReply['report']
     const arrivalPending = !!g.state.flags['ink.entryPending']
     if (arrivalPending) g.state.lastSeen = request.now
-    const absent = arrivalPending||migrated ? 0 : request.absent ?? (request.offline ? (request.now - g.state.lastSeen) / 1000 : 0)
+    const requestedAbsent=request.absent??(request.offline?(request.now-g.state.lastSeen)/1000:0)
+    const absent=arrivalPending||migrated?0:this.migrationArrival?Math.min(requestedAbsent,Math.max(0,(request.now-g.state.lastSeen)/1000-(request.onlineSeconds??request.dt??0))):requestedAbsent
+    if(request.kind==='tick'||request.kind==='handoff')this.migrationArrival=false
     if (request.kind!=='begin'&&request.kind!=='advance'&&!g.state.speedrun && absent > (request.absent !== undefined ? 0 : 60) && g.state.designOrder.length) {
       const cap = g.stats.get('offline.cap') * 3600, seconds = Math.min(absent, cap)
       const gains = g.simulate(seconds)
