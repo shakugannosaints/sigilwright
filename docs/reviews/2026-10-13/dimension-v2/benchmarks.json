@@ -1,0 +1,62 @@
+{
+  "benchmarks": [
+    {
+      "variant": "mixed",
+      "objects": 128,
+      "planarReferences": 8,
+      "coldMs": 101.41319999999996,
+      "medianMs": 44.1224000000002,
+      "maxWarmMs": 50.331899999999905,
+      "drawingMs": 2.156500000000051,
+      "paths": 398,
+      "pathPoints": 3697,
+      "candidates": 4920,
+      "complete": true,
+      "targetMs": 300
+    },
+    {
+      "variant": "mixed",
+      "objects": 512,
+      "planarReferences": 32,
+      "coldMs": 206.65999999999985,
+      "medianMs": 177.89550000000008,
+      "maxWarmMs": 188.91969999999992,
+      "drawingMs": 3.7665000000001783,
+      "paths": 1592,
+      "pathPoints": 14788,
+      "candidates": 21030,
+      "complete": true,
+      "targetMs": 2000
+    },
+    {
+      "variant": "linked",
+      "objects": 128,
+      "planarReferences": 8,
+      "coldMs": 163.67010000000028,
+      "medianMs": 148.3761000000004,
+      "maxWarmMs": 162.80510000000004,
+      "drawingMs": 3.2812999999996464,
+      "paths": 560,
+      "pathPoints": 5590,
+      "candidates": 13142,
+      "complete": true,
+      "targetMs": 300,
+      "productiveTriples": 13
+    },
+    {
+      "variant": "linked",
+      "objects": 512,
+      "planarReferences": 32,
+      "coldMs": 655.9258,
+      "medianMs": 590.5661000000009,
+      "maxWarmMs": 670.9474,
+      "drawingMs": 7.599899999999252,
+      "paths": 2264,
+      "pathPoints": 22606,
+      "candidates": 55050,
+      "complete": true,
+      "targetMs": 2000,
+      "productiveTriples": 53
+    }
+  ]
+}

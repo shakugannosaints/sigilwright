@@ -52,7 +52,7 @@ seed()
 function Fixture() {
   const [page,setPage]=useState('studio')
   return <div style={{height:'100dvh',display:'flex',flexDirection:'column'}}>
-    <div style={{display:'flex',gap:8,padding:6}}><button onClick={()=>{seed();setPage('studio')}}>重置夹具</button><button onClick={()=>setPage('studio')}>工坊</button><button onClick={()=>setPage('blueprint')}>蓝图</button><button onClick={()=>setPage('codex')}>研究</button><button onClick={()=>setLocale('zh-CN')}>中文</button><button onClick={()=>setLocale('en-US')}>English</button></div>
+    <div style={{display:'flex',gap:8,padding:6}}><button onClick={()=>{seed();setPage('studio')}}>重置夹具</button><button onClick={()=>setPage('studio')}>阵图工坊</button><button onClick={()=>setPage('blueprint')}>蓝图</button><button onClick={()=>setPage('codex')}>研究</button><button onClick={()=>setLocale('zh-CN')}>中文</button><button onClick={()=>setLocale('en-US')}>English</button></div>
     <div style={{flex:1,minHeight:0,position:'relative',overflow:'hidden',display:'flex',flexDirection:'column'}}>{page==='studio'?<Studio/>:page==='blueprint'?<Blueprint/>:<Codex/>}</div><Modals/><TipLayer/>
   </div>
 }

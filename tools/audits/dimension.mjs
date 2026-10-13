@@ -10,7 +10,7 @@ const server=await createServer({configFile:false,cacheDir:'F:/temp/codex/dimens
 try {
   await server.ssrLoadModule('/src/content/index.ts')
   const {Game}=await server.ssrLoadModule('/src/core/economy/game.ts'),{R}=await server.ssrLoadModule('/src/core/registry/index.ts')
-  const {spatialBench}=await server.ssrLoadModule('/tests/fixtures/spatialBench.ts')
+  const {spatialBench,linkedSpatialBench}=await server.ssrLoadModule('/tests/fixtures/spatialBench.ts')
   const {emptySpatialDoc}=await server.ssrLoadModule('/src/core/spatial/types.ts'),{addSpatial,updateSpatial}=await server.ssrLoadModule('/src/core/spatial/ops.ts')
   const {spatialDrawing}=await server.ssrLoadModule('/src/core/spatial/drawing.ts')
   const {generatorRates}=await server.ssrLoadModule('/src/content/economy/nodes.ts')
@@ -21,14 +21,15 @@ try {
   const fixtureGame=()=>{const g=new Game();g.state.ward=6;g.state.flags.ending=1;g.state.research=R.research.all().map(r=>r.id);for(const r of R.rules.all())g.state.rules[r.id]='mastered';g.invalidate();return g}
   const benchmarks=[]
   console.log('Starting bounded spatial benchmarks.')
-  for(const [count,refs]of [[128,8],[512,32]]) {
-    const g=fixtureGame(),sample=spatialBench(count,refs),child=g.createDesign('benchmark planar',sample.library[1])
+  for(const [variant,count,refs]of [['mixed',128,8],['mixed',512,32],['linked',128,8],['linked',512,32]]) {
+    const g=fixtureGame(),sample=variant==='linked'?linkedSpatialBench(count,refs):spatialBench(count,refs),child=g.createDesign('benchmark planar',sample.library[1])
     let doc={...sample.doc,spatial:{...sample.doc.spatial,objects:sample.doc.spatial.objects.map(o=>o.kind==='planar'?{...o,p:{...o.p,did:Number(child.slice(1))}}:o)}}
     const timings=[];let analysis
     for(let i=0;i<7;i++){doc=updateSpatial(doc,doc.spatial.objects.at(-1).id,{x:doc.spatial.objects.at(-1).p.x+.00001});const at=performance.now();analysis=g.analyzeDoc(doc);timings.push(performance.now()-at)}
     assert.equal(analysis.spatial.complete,true,JSON.stringify(analysis.spatial.issues))
     const at=performance.now(),drawing=spatialDrawing(doc,id=>g.state.designs[id]?.doc),drawMs=performance.now()-at,ordered=[...timings.slice(1)].sort((a,b)=>a-b)
-    benchmarks.push({objects:count,planarReferences:refs,coldMs:timings[0],medianMs:ordered[Math.floor(ordered.length/2)],maxWarmMs:ordered.at(-1),drawingMs:drawMs,paths:drawing.paths.length,pathPoints:drawing.paths.reduce((n,p)=>n+p.points.length,0),candidates:analysis.spatial.candidateCount,complete:analysis.spatial.complete,targetMs:count===128?300:2000})
+    if(variant==='linked')assert.equal(analysis.spatial.fusions.filter(f=>f.route==='linked'&&f.sources.length===3).length,sample.groups)
+    benchmarks.push({variant,objects:count,planarReferences:refs,...(variant==='linked'?{productiveTriples:sample.groups}:{}),coldMs:timings[0],medianMs:ordered[Math.floor(ordered.length/2)],maxWarmMs:ordered.at(-1),drawingMs:drawMs,paths:drawing.paths.length,pathPoints:drawing.paths.reduce((n,p)=>n+p.points.length,0),candidates:analysis.spatial.candidateCount,complete:analysis.spatial.complete,targetMs:count===128?300:2000})
     console.log(JSON.stringify(benchmarks.at(-1)))
   }
   writeFileSync(output,JSON.stringify({benchmarks},null,2)+'\n')

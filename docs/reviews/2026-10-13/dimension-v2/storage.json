@@ -1,0 +1,9 @@
+{
+  "backupCount": 1,
+  "exactBytes": true,
+  "blockedOnBackupFailure": true,
+  "migrationIdempotent": true,
+  "framedDraftReferences": true,
+  "designs": 69,
+  "codeLength": 545
+}

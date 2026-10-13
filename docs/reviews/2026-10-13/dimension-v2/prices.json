@@ -1,0 +1,170 @@
+{
+  "scope": "Frozen ordinary graduation initial investments, no retired rights, no wallet. Projected new elements replace one of ten generators in the same fixed 20-slot blueprint and shared amplifier chain; other ordinary supply remains. Each projection is a separate equal-budget run. This is a static price calibration, not a natural campaign playthrough or simultaneous six-product capacity claim.",
+  "templateVersion": 1,
+  "baseline": {
+    "mana": "9.917841886729757e80",
+    "insight": "5.927079956178727e81",
+    "aether": "1.7676514080845662e53",
+    "fire": "1.5126816349540366e80",
+    "earth": "2.255533635769624e77",
+    "water": "2.5351495477808252e77",
+    "wind": "2.954405633727055e76"
+  },
+  "projected": {
+    "fireWind": "1.3586242214815043e58",
+    "earthWater": "1.3586242214815043e58",
+    "fireEarthWater": "2.6128742789497723e58",
+    "fireEarthWind": "2.6128742789497723e58",
+    "fireWaterWind": "2.6128742789497723e58",
+    "earthWaterWind": "2.6128742789497723e58"
+  },
+  "prices": [
+    {
+      "id": "r.dimension.entry",
+      "cost": {},
+      "secondsAtFixedReference": {}
+    },
+    {
+      "id": "r.dimension.spheres",
+      "cost": {
+        "insight": "1e84",
+        "aether": "3e55"
+      },
+      "secondsAtFixedReference": {
+        "insight": "168.71714358392327",
+        "aether": "169.71672051848802"
+      }
+    },
+    {
+      "id": "r.dimension.binary",
+      "cost": {
+        "insight": "3e84",
+        "aether": "9e55"
+      },
+      "secondsAtFixedReference": {
+        "insight": "506.15143075177",
+        "aether": "509.1501615554642"
+      }
+    },
+    {
+      "id": "r.dimension.solids",
+      "cost": {
+        "fireWind": "8e60",
+        "earthWater": "8e60"
+      },
+      "secondsAtFixedReference": {
+        "fireWind": "588.8309566037655",
+        "earthWater": "588.8309566037655"
+      }
+    },
+    {
+      "id": "r.dimension.ternary",
+      "cost": {
+        "fireWind": "2e61",
+        "earthWater": "2e61",
+        "insight": "9e84"
+      },
+      "secondsAtFixedReference": {
+        "fireWind": "1472.0773915094132",
+        "earthWater": "1472.0773915094132",
+        "insight": "1518.4542922553107"
+      }
+    },
+    {
+      "id": "r.dimension.compound",
+      "cost": {
+        "fireEarthWater": "5e61",
+        "fireEarthWind": "5e61",
+        "fireWaterWind": "5e61",
+        "earthWaterWind": "5e61"
+      },
+      "secondsAtFixedReference": {
+        "fireEarthWater": "1913.601446606806",
+        "fireEarthWind": "1913.601446606806",
+        "fireWaterWind": "1913.601446606806",
+        "earthWaterWind": "1913.601446606806"
+      }
+    },
+    {
+      "id": "r.dimension.planeOffset",
+      "cost": {
+        "insight": "2.5e83",
+        "aether": "7.5e54"
+      },
+      "secondsAtFixedReference": {
+        "insight": "42.17928589598081",
+        "aether": "42.42918012962199"
+      }
+    },
+    {
+      "id": "r.dimension.planeConstruct",
+      "cost": {
+        "fireWind": "2e60",
+        "earthWater": "2e60"
+      },
+      "secondsAtFixedReference": {
+        "fireWind": "147.20773915094134",
+        "earthWater": "147.20773915094134"
+      }
+    },
+    {
+      "id": "r.dimension.planeFree",
+      "cost": {
+        "fireWind": "5e60",
+        "earthWater": "5e60",
+        "insight": "2.25e84"
+      },
+      "secondsAtFixedReference": {
+        "fireWind": "368.0193478773532",
+        "earthWater": "368.0193478773532",
+        "insight": "379.6135730638276"
+      }
+    },
+    {
+      "id": "r.dimension.link",
+      "cost": {
+        "fireWind": "2e60",
+        "earthWater": "2e60"
+      },
+      "secondsAtFixedReference": {
+        "fireWind": "147.20773915094134",
+        "earthWater": "147.20773915094134"
+      }
+    },
+    {
+      "id": "r.dimension.duality",
+      "cost": {
+        "fireWind": "5e60",
+        "earthWater": "5e60",
+        "insight": "2.25e84"
+      },
+      "secondsAtFixedReference": {
+        "fireWind": "368.0193478773532",
+        "earthWater": "368.0193478773532",
+        "insight": "379.6135730638276"
+      }
+    },
+    {
+      "id": "r.dimension.capacity",
+      "cost": {
+        "fireWind": "8e60",
+        "earthWater": "8e60"
+      },
+      "secondsAtFixedReference": {
+        "fireWind": "588.8309566037655",
+        "earthWater": "588.8309566037655"
+      }
+    },
+    {
+      "id": "r.dimension.depth",
+      "cost": {
+        "fireEarthWater": "1.5e62",
+        "earthWaterWind": "1.5e62"
+      },
+      "secondsAtFixedReference": {
+        "fireEarthWater": "5740.80433982042",
+        "earthWaterWind": "5740.80433982042"
+      }
+    }
+  ]
+}
