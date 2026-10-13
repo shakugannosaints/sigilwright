@@ -20,6 +20,7 @@ import { validateSaveData, validateShapeParameters } from './validate'
 import { finitePrimitive, isRetiredInfinityResearch, retireInfinityDoc, retireInfinityState } from './retiredInfinity'
 import { retirePostInfinity } from './retiredStage'
 import { validSpatialBody } from '../spatial/validate'
+import { cleanDimensionProgress, migrateDimensionResearch } from '../spatial/chapter'
 
 type Json = Record<string, unknown>
 
@@ -359,6 +360,8 @@ export function deserialize(text: string): GameState {
   s.seen = Array.isArray(s.seen) ? s.seen : []
   s.techniques = Array.isArray(s.techniques) ? s.techniques : []
   s.researchLv = s.researchLv && typeof s.researchLv === 'object' ? s.researchLv : {}
+  s.dimensionProgress = cleanDimensionProgress(j.dimensionProgress)
+  migrateDimensionResearch(s)
   s.researchDiscoveries = [...new Set((Array.isArray(s.researchDiscoveries) ? s.researchDiscoveries : [])
     .filter(id => typeof id === 'string' && discoverableResearch(id)))]
   const validDiscoveryTime = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value) && value > 0

@@ -1,5 +1,7 @@
 import { geometryDoc } from '../sigil/ops'
 import { spatialCapabilities, spatialPermissionIssues } from '../spatial/permissions'
+import { capabilitiesFromResearch } from '../spatial/capabilities'
+import { dimensionChapter } from '../spatial/chapter'
 import { analyzeLey, type LeyAnalysis, type LeyCtx, type LeyPoint, type LeyState } from '../ley/ley'
 import { captureLey, LEY_PRESET_LIMIT } from '../ley/presets'
 import Decimal from 'break_eternity.js'
@@ -287,7 +289,7 @@ export class Game {
         ink: inkContext(this),
         elementIncome:Object.fromEntries(ELEMENTS.map(e=>[e,st.getD(`${e}.mul`).toString()])),
         planarEconomy:did=>{const d=this.state.designs[`d${did}`];return d&&!isSpatial(d.doc)?this.economicForDesign(d.id)?.output:undefined},
-        dimension: {level:st.get('dimension.stage'),capacity:st.get('dimension.capacity'),depth:st.get('dimension.depth'),planeLevel:st.get('dimension.plane')},
+        dimension: {...capabilitiesFromResearch(this.state.research),capacity:st.get('dimension.capacity'),depth:st.get('dimension.depth')},
         ruleState: id => rules[id] ?? 'unknown',
         researchPending: id => !paid.has(id),
         sub: this.subResolver(1, []),
@@ -688,6 +690,7 @@ export class Game {
     if (kind === 'prim') { const u = R.primitives.get(id)?.unlock; return u === null || (!!u && this.hasResearch(u)) }
     if (kind === 'construct') { const u = R.constructs.get(id)?.unlock; return u === null || (!!u && (this.hasResearch(u) || this.hasTechnique(u))) }
     if (kind === 'node') {
+      if (id === 'fusion3') return this.hasResearch('r.dimension.ternaryDirect') || this.hasResearch('r.dimension.ternaryMixed')
       const u = R.nodes.get(id)?.unlock
       if (u === null) return true
       if (!u) return false
@@ -797,7 +800,7 @@ export class Game {
 
   nodeEnv(node: BPNode): NodeEnv {
     const u = this.flowUnit()
-    const env: NodeEnv = { stats: this.stats, k: this.stats.get('k'), unit: u.unit, aetherUnit: u.aetherUnit, inv: u.inv }
+    const env: NodeEnv = { dimension: spatialCapabilities(this.ctx()), stats: this.stats, k: this.stats.get('k'), unit: u.unit, aetherUnit: u.aetherUnit, inv: u.inv }
     if (node.type === 'merger') env.routingElements = ELEMENTS.filter(e =>
       ['fire', 'earth', 'water', 'wind'].includes(e)
       || (EXTENDED_FUSED_ELEMENTS.includes(e as typeof EXTENDED_FUSED_ELEMENTS[number])?this.hasResearch('r.dimension.binary'):TERNARY_ELEMENTS.includes(e as typeof TERNARY_ELEMENTS[number])?this.hasResearch('r.dimension.ternary'):e === 'aether' ? this.state.ward >= 3 || this.hasResearch('r.pent') : this.state.ward >= 2 || this.hasResearch('r.fusion'))
@@ -949,6 +952,7 @@ export class Game {
   researchVisible(id: string): boolean {
     const r = R.research.get(id)
     if (!r || r.retired || r.disabled) return false
+    if (r.campaign === 'dimension' && (!this.state.flags.ending || (r.chapter ?? 1) > Math.max(1, dimensionChapter(this.state)) + 1)) return false
     if ((r.tier ?? 1) > this.state.ward) return false
     if (r.visibleAfter && !this.state.flags[r.visibleAfter]) return false
     if (r.gateRule) return this.state.rules[r.gateRule] !== 'unknown'
@@ -960,6 +964,7 @@ export class Game {
     return !!r && this.researchVisible(id) && !this.researchMaxed(id) && r.requires.every(q => this.hasResearch(q))
       && Object.entries(r.requiresLevels ?? {}).every(([q, level]) => this.researchLevel(q) >= level)
       && (!r.requiresFlag || !!this.state.flags[r.requiresFlag])
+      && (!r.requiresPractice || this.state.dimensionProgress.practices[r.requiresPractice] !== undefined)
   }
 
   research(id: string): boolean {
@@ -2120,9 +2125,9 @@ export class Game {
   }
   /** Archived works retain geometry, never their former tool permissions. */
   designToolsAvailable(doc:SigilDoc):boolean {
-    const seen=new Set<number>(),level=['entry','spheres','binary','solids','ternary','compound'].filter(id=>this.hasResearch(`r.dimension.${id}`)).length
+    const seen=new Set<number>(),cap=spatialCapabilities(this.ctx()),level=cap.level
     const visit=(body:SigilDoc):boolean=>{
-      if(isSpatial(body)){if(!level||spatialPermissionIssues(body,spatialCapabilities(this.ctx())).size)return false;return body.spatial.objects.filter(o=>!o.guide).every(o=>{const stage=o.kind==='reference'?6:o.kind==='solid'?4:o.kind==='sphere'||o.kind==='circle'?2:1;if(level<stage)return false;if(o.kind!=='reference'&&o.kind!=='planar')return true;return child(o.p.did)})}
+      if(isSpatial(body)){if(!level||spatialPermissionIssues(body,spatialCapabilities(this.ctx())).size)return false;return body.spatial.objects.filter(o=>!o.guide).every(o=>{if(o.kind!=='reference'&&o.kind!=='planar')return true;return child(o.p.did)})}
       return body.shapes.filter(s=>!s.guide).every(s=>this.isUnlocked('prim',s.prim)&&(s.prim!=='sub'||child(s.p.did)))
     }
     const child=(did:number):boolean=>{if(seen.has(did))return true;seen.add(did);const d=this.state.designs[`d${did}`];return !!d&&visit(d.doc)}

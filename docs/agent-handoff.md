@@ -1,6 +1,6 @@
 # 技术交接
 
-当前发行号 0.3.1.0，存档 schema 15、普通经济 v11。毕业后的当前路线为维度提升；旧五项承接研究、无穷／墨水经济、加工阵与突破演出已经撤下。完整接口、规则、预算与迁移合同见 [维度提升二版](design/dimension-v2.md)，当前验证见 [空间验收](reviews/2026-10-13/dimension-v2/README.md)。旧阶段说明在 [历史归档](design/retired-source/README.md)，不要重新接入退役注册模块或用旧演示夹具宣称当前验收。
+当前发行号 0.3.1.0，存档 schema 16、普通经济 v11。毕业后的当前路线为维度提升；旧五项承接研究、无穷／墨水经济、加工阵与突破演出已经撤下。完整接口、规则、预算与迁移合同见 [维度提升二版](design/dimension-v2.md)，当前验证见 [空间验收](reviews/2026-10-13/dimension-v2/README.md)。旧阶段说明在 [历史归档](design/retired-source/README.md)，不要重新接入退役注册模块或用旧演示夹具宣称当前验收。
 
 - `SigilDoc.dimension` 缺省按二维，3 为解析空间稿；`core/spatial/analyze.ts` 为独立入口，结果经共同 `ProductionShape` 接入蓝图。Three.js 仅负责显示；二维不能反向引用三维，三维子阵有限且无环。平面实例实际曲线与阵核参与空间关系，不能以投影交叉冒充接触。
 - 配方注册在 `core/elements.ts`，六条二元和十六条三元。三级炉同时接受 2＋1 与 1＋1＋1，实际耗流并继承增幅历史；直接三球汇流按核完整入球、中心在另两球外、法向行列式和几何平均结算，同核不重复分配。几何候选缓存与实际 Decimal 收益的分配分离。`core/spatial/topology.ts` 用闭合曲线提供者认证互链，首版圆环与来源球同心等径；最稳定连通树仅结算一次，稳定系数乘 0.75。几何和环链进入同一个分配队列，不能重复使用来源；二球实际交圆也在其中结算。`duality.ts` 的空间／半径索引匹配内层顶点与外层面心，核限一组、双方各 ×1.25；平面布局和单轴旋转不领取多轴空间对称。
@@ -331,6 +331,8 @@ Shell 首次启动现在通过 `shellCacheSeed` 将入场已准备的缓存交�
 区域规则消费的后续优化见 [区域结果消费与交接准备](reviews/2026-10-13/region-consumers/README.md)。`inRegion` 对只读 Region 的外轮廓用 WeakMap 缓存 bounds，仅剪去确定在外的点；边界、凹多边形和孔洞保留原 inside 判据。Region 外轮廓不能原地修改后继续使用旧实例。区域关系高亮按原首次出现顺序逐项收集，避免扁平化大量重复边／来源，不改变计数或奖励。交接计时现在独立记录 recognition 与 curveScores；当前玩家图命名识别约 0.11 秒，曲线固定基准约 1.65 秒，不能把后者当作全部命名识别或区域构建成本。
 
 固定曲线证明的跨启动复用见 [曲线证明缓存](reviews/2026-10-13/curve-proofs/README.md)。`CurveProofStorage` 与物理事实同数据库，但用独立 `curves` 记录、256 条／2MiB 文本预算和 SHA／Worker URL 版本校验；二者并行读写、独立失效。证明包含实际正文、全部引用正文、经济／几何上下文、分数及完整 quality，不能按原 revision-only `curveScoreKey` 持久接纳。Game 的导出还检查计算时上下文与不可变正文身份签名（弱身份池，不持有旧 state／正文）；同 rev 替换来源引用正文不能把旧证明重新标成新正文。保存正文的原地修改仍须推进 rev／invalidate。`SaveSimulationEngine` 在模拟前通过 `rememberCurveProof` 接纳、消费种子，然后沿用原 tick／bestCurveP；失败仍完整计算。最终 handoff 前保存，只减少重开成本，不改变固定容量 80／精度 0.03 的评分或资源／事件。不要把并行 restoreMs 相加，曲线读写 wall time 会包含物理包的同步编解码调度。
+
+三维篇章状态独立保存在 `dimensionProgress`，研究使用 `campaign/chapter/requiresPractice`；`spatial/capabilities.ts` 从具体已购研究生成能力集合，不能用主研究数量推断权限。schema 16 的旧权益拆分由 `migrateDimensionResearch` 幂等执行，不授予实践或终局；加载器先通过现有完整字节备份流程保护旧档。新增六元素库存跨普通三层重置保留。
 
 ## 界面本地化
 

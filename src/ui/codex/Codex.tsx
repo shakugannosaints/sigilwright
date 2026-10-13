@@ -256,6 +256,7 @@ export function ResearchDetail({ id, onRule, onResearch }: { id?: string; onRule
               return <span key={q.id} className={`cx-requirement-ref ${done ? 'done' : 'pending'}`}><Icon name={done ? 'check' : 'goal'} size={13} /><button className="cx-research-ref" data-research-ref={q.id} onClick={() => onResearch(q.id)}>{level ? t('ui.text.4b6aec69f0', { p0: name, p1: level }) : name}</button></span>
             }) : <span>{t('codex.relation.none')}</span>}
           </div>)}
+          {r.requiresPractice && <div className={'cx-requirement '+(game.state.dimensionProgress.practices[r.requiresPractice]!==undefined?'done':'pending')} data-research-practice={r.requiresPractice}>{t('dimension.practice.required',{name:t('dimension.practice.'+r.requiresPractice)})}</div>}
           {r.gateRule && (game.state.rules[r.gateRule] ?? 'unknown') === 'unknown' && <div className="cx-requirement pending">{t('codex.veiled.rule.help')}</div>}
           {r.requiresFlag && <div className={`cx-requirement ${game.state.flags[r.requiresFlag] ? 'done' : 'pending'}`} data-research-application={r.requiresFlag}>
             <div className="cx-requirement-head"><strong>{t('codex.requirements.application')}</strong><span>{t(game.state.flags[r.requiresFlag] ? 'codex.requirements.met' : 'codex.requirements.pending')}</span></div>

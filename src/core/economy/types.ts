@@ -103,6 +103,8 @@ export interface GameState {
   }
   upgrades: Record<string, number>
   research: string[]
+  /** Independent second campaign; ordinary ward/reset multipliers never read this progress. */
+  dimensionProgress: import('../spatial/chapter').DimensionProgress
   /** Entries researched at least once, retained through every reset. */
   researchHistory: string[]
   /** One-off research unlocks discovered through geometric evidence, retained through resets. */
@@ -199,6 +201,9 @@ export interface UpgradeDef {
 }
 
 export interface ResearchDef {
+  campaign?: 'dimension'
+  chapter?: number
+  requiresPractice?: import('../spatial/chapter').DimensionPractice
   /** Dormant content: hidden, unavailable to all grants, and without active effects. */
   disabled?: boolean
   /** Kept only to interpret paid historical effects; unavailable for new purchases. */
@@ -335,6 +340,7 @@ export interface WardTierDef {
 }
 
 export interface NodeEnv {
+  dimension?: import('../spatial/capabilities').SpatialCapabilities
   /** Unsolved cards expose staging ports but cannot participate in production. */
   unresolved?: boolean
   stats: StatSheet

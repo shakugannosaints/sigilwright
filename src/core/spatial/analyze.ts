@@ -1,4 +1,4 @@
-import { spatialCapabilities, spatialPermissionIssues } from './permissions'
+import { spatialCapabilities, spatialPermissionIssues, hasSpatialAbility } from './permissions'
 import { analyze } from '../sigil/analyze'
 import { emptyDoc, ELEMENTS, type AnalyzeContext, type ElementId, type SigilAnalysis, type SigilDoc } from '../sigil/types'
 import { secondaryOf, ternaryOf } from '../elements'
@@ -82,7 +82,7 @@ function pathPairs(paths:SpatialPath[]):[number,number][] {
 }
 export function analyzeSpatial(doc:SpatialSigilDoc,ctx:AnalyzeContext,resolver:SpatialResolver):SigilAnalysis {
   const key=resolver.key,old=cache.get(doc);if(old?.key===key&&old.owner===resolver.owner)return old.result
-  const start=performance.now(),level=ctx.dimension?.level??0,capacity=ctx.dimension?.capacity??64
+  const start=performance.now(),cap=spatialCapabilities(ctx),level=cap.level,capacity=ctx.dimension?.capacity??64
   const nativeValue=(kind:keyof typeof SOLID_ELEMENTS,r:number)=>3*solidBase[kind]*ctx.tune(solidTune[kind],1)*r**3
   const observations:NonNullable<SigilAnalysis['observations']>=[],lines:SigilAnalysis['lines']=[],unknown:string[]=[],pending:string[]=[]
   const paths:SpatialPath[]=[],spheres:SpatialResult['spheres']=[],cores:SpatialCore[]=[],contacts:SpatialResult['contacts']=[],issues:SpatialIssue[]=[],fusions:SpatialFusion[]=[]
@@ -196,7 +196,7 @@ export function analyzeSpatial(doc:SpatialSigilDoc,ctx:AnalyzeContext,resolver:S
     const result=edgeSolids(vertices,edges,Math.max(0,MAX_CANDIDATES-candidateCount));candidateCount+=result.work
     if(!result.complete){complete=false;issue('budget',[])}
     for(const solid of result.solids){const vs=solid.vertices.map(i=>vertices[i]),c=scale3(vs.reduce(add3,v3()),1/vs.length),r=dist3(vs[0],c),ids=[...new Set(solid.edges.flatMap(([a,b])=>owners.get(a<b?a+','+b:b+','+a)??[]))],kind=solid.kind
-      if(level>=4)core({id:'manual:'+geometryKey(vs),objectIds:ids,element:SOLID_ELEMENTS[kind],center:c,vertices:vs,radius:r,value:nativeValue(kind,r),solid:kind})
+      if(hasSpatialAbility(cap,'solid.'+kind))core({id:'manual:'+geometryKey(vs),objectIds:ids,element:SOLID_ELEMENTS[kind],center:c,vertices:vs,radius:r,value:nativeValue(kind,r),solid:kind})
       else observations.push({rule:'core.space.'+kind,highlight:ids})
     }
   }
@@ -342,12 +342,12 @@ export function analyzeSpatial(doc:SpatialSigilDoc,ctx:AnalyzeContext,resolver:S
   if(level>=5&&spheres.length>=3&&!groups.length)issue('confluence',spheres.slice(0,6).map(s=>s.id))
   fusions.push(...allocation.fusions)
   const reportLaw=(rule:string,ids:string[])=>{structure(rule,ids,1);const line=lines.find(l=>l.rule===rule)!;line.phase='derive';delete line.mul}
-  for(const f of fusions){reportLaw(f.sources.length===3?'st.space.ternary':'st.space.binary',f.spheres);if(f.route==='linked')reportLaw('st.space.link',[...f.spheres,...f.rings??[]])}for(const f of fusions)for(const p of f.points)contact(f.spheres,p)
+  for(const f of fusions){reportLaw(f.sources.length===3?'st.space.ternary':f.product==='fireWind'||f.product==='earthWater'?'st.space.binaryComplete':'st.space.binary',f.spheres);if(f.route==='linked')reportLaw('st.space.link',[...f.spheres,...f.rings??[]])}for(const f of fusions)for(const p of f.points)contact(f.spheres,p)
   if(candidateCount>MAX_CANDIDATES||pairs.length>MAX_CANDIDATES||!allocation.complete||groupWeight>100000||groups.length>4096){complete=false;issue('budget',[])}
   const symmetryResult=spaceSymmetry(cores,spheres,live,circles),foundSymmetry=symmetryResult.n
   if(!symmetryResult.complete){complete=false;issue('budget',[])}
-  const symmetry=level>=6?foundSymmetry:1,symMul=1+.1*Math.log2(Math.max(1,symmetry)),imports=[...extraSources.values()]
-  if(level<6&&foundSymmetry>1)observations.push({rule:'st.space.symmetry',highlight:[...spheres.map(s=>s.id),...paths.flatMap(p=>p.ids)]})
+  const symmetry=hasSpatialAbility(cap,'symmetry')?foundSymmetry:1,symMul=1+.1*Math.log2(Math.max(1,symmetry)),imports=[...extraSources.values()]
+  if(!hasSpatialAbility(cap,'symmetry')&&foundSymmetry>1)observations.push({rule:'st.space.symmetry',highlight:[...spheres.map(s=>s.id),...paths.flatMap(p=>p.ids)]})
   const eta=load<=capacity?1:(capacity/load)**2,output=Object.fromEntries(ELEMENTS.map(e=>[e,0])) as Record<ElementId,number>
   if(complete){for(const extra of imports)output[extra.elements[0]]+=extra.value*eta*symMul;for(const c of cores)output[c.element]+=c.value*eta*symMul;for(const f of fusions)output[f.product]+=f.value*eta*symMul}
   for(const c of cores)if(c.solid)lines.push({rule:`core.space.${c.solid}`,phase:'core',state:'mastered',active:true,count:1,value:c.value,highlight:c.objectIds,points:[]})

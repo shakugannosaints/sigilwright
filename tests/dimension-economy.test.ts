@@ -46,10 +46,23 @@ describe('dimension recipes and production',()=>{
     expect(g.analyzeDoc(emptySpatialDoc()).spatial?.complete).toBe(true)
     expect(R.research.all().some(r=>r.id.startsWith('r.boundary.')||r.id.startsWith('r.ink.'))).toBe(false)
   })
-  it('offers every stage without requiring a prescribed discovery drawing',()=>{
+  it('requires open practice evidence rather than buying through the chapter gates',()=>{
     const g=new Game();g.state.flags.ending=1;g.state.ward=6
     for(const r of R.resources.all())g.state.res[r.id]=new Decimal('1e300');g.invalidate()
-    for(const id of ['entry','spheres','binary','solids','ternary','compound'])expect(g.research(`r.dimension.${id}`),id).toBe(true)
+    expect(g.research('r.dimension.entry')).toBe(true)
+    expect(g.research('r.dimension.spheres')).toBe(false)
+    g.state.dimensionProgress.practices.orientation=0
+    expect(g.research('r.dimension.spheres')).toBe(true)
+    expect(g.research('r.dimension.binaryGeometry')).toBe(true)
+    expect(g.research('r.dimension.binary')).toBe(false)
+    g.state.dimensionProgress.practices.binary=0
+    expect(g.research('r.dimension.binary')).toBe(true)
+    g.state.dimensionProgress.practices.supply=0
+    expect(g.research('r.dimension.solids')).toBe(true)
+    g.state.dimensionProgress.practices.solid=0
+    expect(g.research('r.dimension.ternary')).toBe(true)
+    g.state.dimensionProgress.practices.ternary=0
+    expect(g.research('r.dimension.compound')).toBe(true)
     expect(g.ctx().dimension?.level).toBe(6)
   })
 })

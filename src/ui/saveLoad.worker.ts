@@ -6,7 +6,7 @@ import { checkSaveText } from '../core/save/limits'
 import { SaveSimulationEngine, type SimulationRequest } from './saveSimulationEngine'
 import { pointTransfers } from './studio/preview'
 import { RegionCacheStorage, CurveProofStorage } from './regionCacheStorage'
-import { needsGraduationMigration } from '../core/save/retiredStage'
+import { needsChapterMigrationBackup } from '../core/save/chapterMigration'
 
 export function installSaveLoadWorker() {
   const engine=new SaveSimulationEngine()
@@ -39,7 +39,7 @@ export function installSaveLoadWorker() {
       const raw = data.raw.trim().startsWith('SW1.') ? unpack('SW1.', data.raw) : data.raw
       const header=saveHeader(raw)
       const state = new Game(deserialize(raw)).state
-      worker.postMessage({ id: data.id, raw: serialize(state),retiredStage:needsGraduationMigration(header) })
+      worker.postMessage({ id: data.id, raw: serialize(state),retiredStage:needsChapterMigrationBackup(header) })
     } catch (error) { worker.postMessage({ id: data.id, error: String(error) }) }
   }) }
 }

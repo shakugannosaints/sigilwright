@@ -3,8 +3,9 @@ import { R } from '../registry'
 import type { GameState } from './types'
 import { newSpeedrun, type SaveMode } from './speedrun'
 import { newPrestigeLedger } from './prestige-ledger'
+import { newDimensionProgress } from '../spatial/chapter'
 
-export const SCHEMA = 15
+export const SCHEMA = 16
 export const ECONOMY_VERSION = 11
 
 /** All prestige layers start a fresh run, including automation's per-run observations. */
@@ -37,6 +38,7 @@ export function newState(now = Date.now(), mode: SaveMode = 'normal'): GameState
     life: { manaTotal: new Decimal(0), playTime: 0, reforges: 0, stardustTotal: new Decimal(0), shapesPlaced: 0, designsSaved: 0, fastestReforge: 0, ascensions: 0, crownTotal: new Decimal(0), unities: 0, sealTotal: new Decimal(0), precisionBest: 1 },
     upgrades: {},
     research: [],
+    dimensionProgress: newDimensionProgress(),
     researchHistory: [],
     researchDiscoveries: [],
     researchLv: {},
@@ -57,7 +59,7 @@ export function newState(now = Date.now(), mode: SaveMode = 'normal'): GameState
     familiars: {},
     automation: { clockProtectAscend: true, scribeOnlyKnown: false, target: '', ascendTarget: '', unityTarget: '', ascendGain: '1', unityGain: '1', queue: [], supply: false, supplyCurrency: '', supplyMode: 'goal', supplyWeights: {} },
     // Stage counts accompany paid fractions when balance divides an existing course.
-    flags: { 'fix.dimensionGraduation':1, 'fix.dimensionMigration':1, 'fix.crownRebuild': 1, 'fix.investmentRebuild': 1, 'fix.courseStages': 1, 'fix.courseGranularity': 1,
+    flags: { 'fix.dimensionChapters':1, 'fix.dimensionGraduation':1, 'fix.dimensionMigration':1, 'fix.crownRebuild': 1, 'fix.investmentRebuild': 1, 'fix.courseStages': 1, 'fix.courseGranularity': 1,
       'fix.courseSteps.2': R.research.get('r.course.2.1')?.levels ?? 16,
       'fix.courseSteps.3': R.research.get('r.course.3.1')?.levels ?? 24,
       'fix.courseSteps.4': R.research.get('r.course.4.1')?.levels ?? 24,

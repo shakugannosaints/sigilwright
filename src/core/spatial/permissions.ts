@@ -2,9 +2,11 @@ import type { AnalyzeContext, Params } from '../sigil/types'
 import { center3, CONTACT_EPS, dot3, rotate3, v3 } from './math'
 import { currentWorkPlane, resolveSpatial } from './ops'
 import type { SpatialObject, SpatialSigilDoc } from './types'
+import { hasSpatialAbility, spatialAbilityResearch, type SpatialCapabilities } from './capabilities'
+export { hasSpatialAbility, spatialAbilityResearch, availableSolidKinds } from './capabilities'
+export type { SpatialCapabilities } from './capabilities'
 
-export interface SpatialCapabilities { level:number; planeLevel:number }
-export const spatialCapabilities=(ctx:AnalyzeContext):SpatialCapabilities=>({level:ctx.dimension?.level??0,planeLevel:ctx.dimension?.planeLevel??3})
+export const spatialCapabilities=(ctx:AnalyzeContext):SpatialCapabilities=>({level:ctx.dimension?.level??0,planeLevel:ctx.dimension?.planeLevel??3,abilities:ctx.dimension?.abilities})
 export const spatialToolStage=(kind:string)=>kind==='reference'?6:kind==='solid'?4:kind==='circle'||kind==='sphere'?2:1
 export const PLANE_RESEARCH=['r.dimension.entry','r.dimension.planeOffset','r.dimension.planeConstruct','r.dimension.planeFree']
 const quarter=(pose:Params)=>[v3(1,0,0),v3(0,1,0),v3(0,0,1)].every(a=>{
@@ -19,14 +21,15 @@ export function workPlanePermission(p:Params,cap:SpatialCapabilities):string|und
 export function spatialPermissionIssues(doc:SpatialSigilDoc,cap:SpatialCapabilities):Map<string,string> {
   const issues=new Map<string,string>(),resolved=resolveSpatial(doc),raw=new Map(doc.spatial.objects.map(o=>[o.id,o])),valid=new Set<string>()
   for(const o of resolved.objects) {
-    const source=raw.get(o.id)!,stage=spatialToolStage(o.kind)
-    let missing:string|undefined=cap.level<stage?`r.dimension.${stage===6?'compound':stage===4?'solids':stage===2?'spheres':'entry'}`:undefined
+    const source=raw.get(o.id)!,ability=o.kind==='solid'?`solid.${o.solid??'tetrahedron'}`:o.kind
+    let missing:string|undefined=!hasSpatialAbility(cap,ability)?spatialAbilityResearch(ability):undefined
     if(!missing&&source.bind) {
       if(source.bind.sources.some(id=>!valid.has(id)))missing=issues.get(source.bind.sources.find(id=>!valid.has(id))!)??PLANE_RESEARCH[2]
       const kind=source.bind.construct
+      if(!missing&&!hasSpatialAbility(cap,`construct.${kind}`))missing=spatialAbilityResearch(`construct.${kind}`)
       if(!missing&&(kind==='planePoints'||kind==='planeCircle')&&cap.planeLevel<2)missing=PLANE_RESEARCH[2]
       if(!missing&&kind==='planeCenter'&&cap.planeLevel<1)missing=PLANE_RESEARCH[1]
-      if(!missing&&['spherePlane','sphereSphere','triplePoint','segmentPoints'].includes(kind)&&cap.level<2)missing='r.dimension.spheres'
+      if(!missing&&['spherePlane','sphereSphere','triplePoint'].includes(kind)&&cap.level<2)missing='r.dimension.spheres'
       if(!missing&&['insphere','circumsphere'].includes(kind)&&cap.level<4)missing='r.dimension.solids'
     }else if(!missing&&source.frame) {
       if(!valid.has(source.frame.plane))missing=issues.get(source.frame.plane)??PLANE_RESEARCH[2]
