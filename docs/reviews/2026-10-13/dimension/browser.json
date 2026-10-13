@@ -1,0 +1,92 @@
+[
+  {
+    "mobile": false,
+    "before": {
+      "objects": 6,
+      "fusions": [
+        {
+          "product": "fireEarthWater",
+          "angle": 1
+        }
+      ],
+      "ready": true
+    },
+    "layout": {
+      "width": 1440,
+      "scroll": 1440,
+      "canvas": {
+        "x": 221,
+        "y": 137.5,
+        "width": 958,
+        "height": 812.5,
+        "top": 137.5,
+        "right": 1179,
+        "bottom": 950,
+        "left": 221
+      },
+      "text": true
+    },
+    "archive": {
+      "locked": true,
+      "liveLocked": true,
+      "initialToolAllowed": true,
+      "productionHeld": true,
+      "diagnostic": {
+        "id": "d3",
+        "prim": "square",
+        "unlocked": false,
+        "migrated": 1,
+        "research": [],
+        "liveOwner": true,
+        "beforeR": 0.18,
+        "afterR": 0.18
+      }
+    },
+    "errors": []
+  },
+  {
+    "mobile": true,
+    "before": {
+      "objects": 6,
+      "fusions": [
+        {
+          "product": "fireEarthWater",
+          "angle": 1
+        }
+      ],
+      "ready": true
+    },
+    "layout": {
+      "width": 390,
+      "scroll": 390,
+      "canvas": {
+        "x": 5,
+        "y": 204.5,
+        "width": 380,
+        "height": 349.34375,
+        "top": 204.5,
+        "right": 385,
+        "bottom": 553.84375,
+        "left": 5
+      },
+      "text": true
+    },
+    "archive": {
+      "locked": true,
+      "liveLocked": true,
+      "initialToolAllowed": true,
+      "productionHeld": true,
+      "diagnostic": {
+        "id": "d3",
+        "prim": "square",
+        "unlocked": false,
+        "migrated": 1,
+        "research": [],
+        "liveOwner": true,
+        "beforeR": 0.18,
+        "afterR": 0.18
+      }
+    },
+    "errors": []
+  }
+]
