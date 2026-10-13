@@ -492,7 +492,34 @@ function cleanStudioDraft(raw: unknown, designs: GameState['designs']): StudioDr
     designId: typeof draft.designId === 'string' && Object.prototype.hasOwnProperty.call(designs, draft.designId) && designs[draft.designId] ? draft.designId : undefined,
     solveEnabled: draft.solveEnabled !== false,
     trial: typeof draft.trial === 'string' && R.trials.has(draft.trial) ? draft.trial : undefined,
+    ...(draft.editor?{editor:cleanDraftEditor(draft.editor,doc)}:{}),
   }
+}
+
+
+function cleanDraftEditor(raw:NonNullable<StudioDraft['editor']>,doc:SigilDoc):NonNullable<StudioDraft['editor']> {
+  const out:NonNullable<StudioDraft['editor']>={},ids=new Set([...doc.shapes,...doc.spatial?.objects??[]].map(o=>o.id))
+  if(!raw||typeof raw!=='object'||Array.isArray(raw))return out
+  if(typeof raw.tool==='string'&&raw.tool.length<=64)out.tool=raw.tool
+  if(Array.isArray(raw.selection))out.selection=[...new Set(raw.selection.filter(id=>typeof id==='string'&&ids.has(id)))].slice(0,2048)
+  if(typeof raw.snap==='boolean')out.snap=raw.snap
+  if(typeof raw.guideMode==='boolean')out.guideMode=raw.guideMode
+  const v=raw.planarView
+  if(v&&[v.zoom,v.px,v.py].every(Number.isFinite)&&v.zoom>=.35&&v.zoom<=12&&Math.abs(v.px)<1e6&&Math.abs(v.py)<1e6)out.planarView={zoom:v.zoom,px:v.px,py:v.py}
+  const s=raw.spatial
+  if(s&&typeof s==='object'){
+    const p:NonNullable<NonNullable<StudioDraft['editor']>['spatial']>={}
+    const enums={mode:['draw','observe'],gizmo:['translate','rotate','scale'],view:['free','front','back','left','right','top','bottom','plane'],panel:['tools','objects','analysis'],solid:['tetrahedron','cube','octahedron','icosahedron','dodecahedron']}
+    for(const [key,values]of Object.entries(enums)){const value=s[key as keyof typeof enums];if(typeof value==='string'&&values.includes(value))Object.assign(p,{[key]:value})}
+    if(typeof s.tool==='string'&&s.tool.length<=64)p.tool=s.tool
+    if(Array.isArray(s.hidden))p.hidden=[...new Set(s.hidden.filter(id=>typeof id==='string'&&ids.has(id)))].slice(0,2048)
+    if(typeof s.solo==='string'&&ids.has(s.solo))p.solo=s.solo
+    if(typeof s.clip==='number'&&Number.isFinite(s.clip)&&Math.abs(s.clip)<=1)p.clip=s.clip
+    const c=s.camera,vec=(v:unknown):v is number[]=>Array.isArray(v)&&v.length===3&&v.every(n=>typeof n==='number'&&Number.isFinite(n)&&Math.abs(n)<1e4)
+    if(c&&vec(c.position)&&vec(c.target)&&vec(c.up)&&Math.hypot(...c.up)>1e-8&&Math.hypot(...c.position.map((x,i)=>x-c.target[i]))>1e-8&&Number.isFinite(c.zoom)&&c.zoom>=.25&&c.zoom<=30)p.camera={position:[...c.position],target:[...c.target],up:[...c.up],zoom:c.zoom}
+    out.spatial=p
+  }
+  return out
 }
 
 function cleanShapeNames(doc: SigilDoc | undefined): void {

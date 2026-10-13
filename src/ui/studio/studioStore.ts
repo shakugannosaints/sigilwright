@@ -1,4 +1,7 @@
-import { emptySpatialDoc } from '../../core/spatial/types'
+import { R } from '../../core/registry'
+import { useUI } from '../store'
+import { emptySpatialDoc, isSpatial } from '../../core/spatial/types'
+import { spatialCapabilities, spatialEditPermission } from '../../core/spatial/permissions'
 import { create } from 'zustand'
 import { useShallow } from 'zustand/react/shallow'
 import type { ResonanceHint } from '../../core/sigil/resonance'
@@ -8,6 +11,7 @@ import type { V2 } from '../../core/math/vec'
 import { game, onGameReplaced, saveNow } from '../runtime'
 
 function archivedEditAllowed(before:SigilDoc,after:SigilDoc):boolean {
+  if(isSpatial(before)&&isSpatial(after)){const missing=spatialEditPermission(before,after,spatialCapabilities(game.ctx()));if(missing){useUI.getState().toast({tone:'plain',titleKey:'spatial.permission',params:{research:t(R.research.get(missing)?.nameKey??missing)}});return false}}
   if(!game.state.flags['dimension.migrated'])return true
   return after.shapes.every(s=>{if(game.isUnlocked('prim',s.prim))return true;const old=before.shapes.find(o=>o.id===s.id);return !!old&&old.prim===s.prim&&JSON.stringify([old.p,old.bind,old.guide])===JSON.stringify([s.p,s.bind,s.guide])})
 }
@@ -20,9 +24,12 @@ export interface Preview {
 }
 
 interface StudioState {
+  canvasEpoch:number
   /** Recipe shown in the processing-purpose preview; not persisted with the drawing. */
   processingRecipe?: import('../../core/ink/types').InkId
   inkBrush?: { color: import('../../core/ink/types').InkId; amount: number; selectedOnly: boolean }
+  spatialEditor?:import('../../core/economy/types').SpatialEditorState
+  planarView?:{zoom:number;px:number;py:number}
   solveEnabled: boolean
   /** True only when both geometric and economic previews match this document. */
   solveReady: boolean
@@ -113,18 +120,22 @@ const dimensionBuffers = new Map<number, Partial<StudioState>>()
 // off the input event; commits and runtime exit saves still persist immediately.
 let liveSaveTimer: ReturnType<typeof setTimeout> | undefined
 let liveSaveStarted: number | undefined
+let liveSaveContent = false
 const cancelLiveSave = () => {
-  clearTimeout(liveSaveTimer); liveSaveTimer = undefined; liveSaveStarted = undefined
+  clearTimeout(liveSaveTimer); liveSaveTimer = undefined; liveSaveStarted = undefined; liveSaveContent = false
 }
 const saveDraftNow = () => { cancelLiveSave(); saveNow() }
-const scheduleLiveSave = () => {
+const scheduleLiveSave = (content = false) => {
+  liveSaveContent ||= content
   liveSaveStarted ??= Date.now()
   clearTimeout(liveSaveTimer)
   liveSaveTimer = setTimeout(saveDraftNow, Math.max(0, Math.min(300, 2000 - (Date.now() - liveSaveStarted))))
 }
 
-const draftChanged = (a: StudioState, b: StudioState) =>
+const contentChanged = (a: StudioState, b: StudioState) =>
   a.solveEnabled !== b.solveEnabled || a.doc !== b.doc || a.name !== b.name || a.designId !== b.designId || a.trial !== b.trial
+
+const draftChanged=(a:StudioState,b:StudioState)=>contentChanged(a,b)||a.tool!==b.tool||a.snap!==b.snap||a.guideMode!==b.guideMode||a.spatialEditor!==b.spatialEditor||a.planarView!==b.planarView
 
 function visibleSelection(doc: SigilDoc, ids: string[], showGuides: boolean): string[] {
   if (showGuides) return ids
@@ -135,7 +146,7 @@ function visibleSelection(doc: SigilDoc, ids: string[], showGuides: boolean): st
 export const nextDesignName = () => t('studio.defaultName', { n: game.state.designOrder.length + 1 })
 
 export const useStudio = create<StudioState>((set, get) => ({
-  solveEnabled: true, solveReady: false,
+  canvasEpoch:0,solveEnabled: true, solveReady: false,
   name: '',
   doc: emptyDoc(),
   savedJson: JSON.stringify(emptyDoc()),
@@ -165,24 +176,25 @@ export const useStudio = create<StudioState>((set, get) => ({
     dragBase = undefined
     if (draftOwner !== game.state) { dimensionBuffers.clear(); studioLoaded=false; draftOwner=game.state }
     const current = get(), dimension = opts.dimension ?? (designId ? game.state.designs[designId]?.doc.dimension ?? 2 : opts.resume ? game.state.studioDraft?.doc.dimension ?? 2 : current.doc.dimension ?? 2)
-    if (studioLoaded) dimensionBuffers.set(current.doc.dimension??2, {...current})
+    if (studioLoaded) {dimensionBuffers.set(current.doc.dimension??2,{...current});game.state.studioDrafts={...game.state.studioDrafts,[String(current.doc.dimension??2)]:{designId:current.designId,name:current.name,doc:current.doc,trial:current.trial,solveEnabled:current.solveEnabled,editor:{tool:current.tool,selection:current.selection,snap:current.snap,guideMode:current.guideMode,spatial:current.spatialEditor,planarView:current.planarView}}}}
     const dim = dimension === 3 && game.hasResearch('r.dimension.entry') ? 3 : dimension
     const stored = opts.dimension !== undefined ? game.state.studioDrafts?.[String(dim) as '2'|'3']
       : designId ? Object.values(game.state.studioDrafts??{}).find(d=>d?.designId===designId) ?? game.state.studioDraft : game.state.studioDraft
     const draft = stored && (opts.resume || opts.dimension!==undefined || (designId !== undefined && stored.designId === designId)) ? stored : undefined
     const buffer=opts.dimension!==undefined?dimensionBuffers.get(dim):undefined
-    if(buffer){studioLoaded=true;set({...buffer,solveReady:false});saveDraftNow();return}
+    if(buffer){studioLoaded=true;set({...buffer,solveReady:false,canvasEpoch:(current.canvasEpoch??0)+1});saveDraftNow();return}
     const id = draft ? draft.designId : designId
     const d = id ? game.state.designs[id] : undefined
     const savedDoc = d ? cloneDoc(d.doc) : dim===3 ? emptySpatialDoc() : emptyDoc()
     const doc = draft ? cloneDoc(draft.doc) : savedDoc
     studioLoaded = true
     set({
+      canvasEpoch:(current.canvasEpoch??0)+1,
       solveEnabled: draft?.solveEnabled ?? !d?.unresolved, solveReady: false,
       designId: d?.id, name: draft?.name ?? d?.name ?? nextDesignName(), doc, savedDoc, savedJson: JSON.stringify(savedDoc), savedName: d?.name ?? '',
       trial: draft ? draft.trial : opts.resume ? undefined : get().trial,
-      undo: [], redo: [], selection: [], commandMenu: undefined, preview: undefined, focusRule: undefined, focusShapes: undefined, changeFocus: undefined, coreHover: undefined, coreTarget: undefined, hints: [], hoverShape: undefined,
-      tool: d ? 'select' : 'tri', rotationPhase: 'select', rotationCenter: undefined, rotationCandidate: undefined,
+      undo: [], redo: [], commandMenu: undefined, preview: undefined, focusRule: undefined, focusShapes: undefined, changeFocus: undefined, coreHover: undefined, coreTarget: undefined, hints: [], hoverShape: undefined,
+      tool:draft?.editor?.tool??(d?'select':'tri'),snap:draft?.editor?.snap??true,guideMode:draft?.editor?.guideMode??false,selection:draft?.editor?.selection??[],spatialEditor:draft?.editor?.spatial,planarView:draft?.editor?.planarView, rotationPhase: 'select', rotationCenter: undefined, rotationCandidate: undefined,
     })
     if (!opts.resume) saveDraftNow()
   },
@@ -195,7 +207,7 @@ export const useStudio = create<StudioState>((set, get) => ({
     const selected = select ? visibleSelection(shared, select, get().showGuides) : undefined
     if (shared === base) {
       set({ doc: base, ...(selected ? { selection: selected } : {}) })
-      if (liveSaveTimer !== undefined) saveDraftNow()
+      if (liveSaveTimer !== undefined && liveSaveContent) saveDraftNow()
       return
     }
     set(s => ({ doc: shared, undo: history(s.undo, base), redo: [], preview: undefined, ...(selected ? { selection: selected } : {}) }))
@@ -206,7 +218,7 @@ export const useStudio = create<StudioState>((set, get) => ({
     const before = get()
     if(!archivedEditAllowed(before.doc,doc))return
     set(s => ({ doc: shareDoc(s.doc, doc) }))
-    if (persist && get().doc !== before.doc) scheduleLiveSave()
+    if (persist && get().doc !== before.doc) scheduleLiveSave(true)
   },
   snapshot() { dragBase = get().doc },
   undoAct() {
@@ -257,7 +269,7 @@ export const useStudio = create<StudioState>((set, get) => ({
     if (!studioLoaded && ('name' in p || 'doc' in p || 'trial' in p || 'solveEnabled' in p)) get().load(undefined, { resume: true })
     const before = get()
     set(p)
-    if (draftChanged(before, get())) saveDraftNow()
+    if (draftChanged(before, get())) {if(contentChanged(before,get()))saveDraftNow();else scheduleLiveSave()}
   },
   markSaved(designId, name) {
     set(s => {
@@ -278,7 +290,7 @@ export function useEditorState() {
   }))
 }
 
-// Mirror only persisted content, not selection, previews, tool state, or undo history.
+// Persist both content and lightweight editing preferences; never transient previews or undo history.
 // Live gestures update this snapshot in memory; commits flush once at the end of the operation.
 const offDraft = useStudio.subscribe((s, prev) => {
   if (s.doc !== prev.doc || s.solveEnabled !== prev.solveEnabled) {
@@ -289,8 +301,9 @@ const offDraft = useStudio.subscribe((s, prev) => {
     useStudio.setState({ rotationCenter: undefined, rotationCandidate: undefined, rotationPhase: 'select' })
   }
   if (!studioLoaded || !draftChanged(s, prev)) return
-  game.state.studioDraft = { designId: s.designId, name: s.name, doc: s.doc, trial: s.trial, solveEnabled: s.solveEnabled }
+  game.state.studioDraft = { designId: s.designId, name: s.name, doc: s.doc, trial: s.trial, solveEnabled: s.solveEnabled,editor:{tool:s.tool,selection:s.selection,snap:s.snap,guideMode:s.guideMode,spatial:s.spatialEditor,planarView:s.planarView} }
   game.state.studioDrafts={...game.state.studioDrafts,[String(s.doc.dimension??2)]:game.state.studioDraft}
+  if(!contentChanged(s,prev))scheduleLiveSave()
 })
 if (game.state.studioDraft) useStudio.getState().load(undefined, { resume: true })
 const offReplace = onGameReplaced(() => useStudio.getState().load(undefined, { resume: true }))

@@ -3,22 +3,25 @@ import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { TransformControls } from 'three/addons/controls/TransformControls.js'
 import { spatialDrawing } from '../../core/spatial/drawing'
-import { center3, rotate3, v3 } from '../../core/spatial/math'
+import { center3, inverseRotate3, rotate3, transform3, v3 } from '../../core/spatial/math'
 import type { SolidKind, SpatialObject, SpatialResult, SpatialSigilDoc, V3 } from '../../core/spatial/types'
 import { solidGeometry } from '../../core/spatial/solids'
 import type { Params, SigilDoc } from '../../core/sigil/types'
 import { t } from '../../i18n'
 import { wheelGesture } from '../kit/wheelGesture'
-import { resolveSpatial } from '../../core/spatial/ops'
+import { currentWorkPlane, resolveSpatial } from '../../core/spatial/ops'
+import { objectCenter, spatialTransformChanges, type SpatialTransform } from './spatialTransforms'
 
 export type SpatialView='free'|'front'|'back'|'left'|'right'|'top'|'bottom'|'plane'
 export interface SpatialCanvasProps {
   doc:SpatialSigilDoc;version:string;lookup:(id:string)=>SigilDoc|undefined;analysis?:SpatialResult
   selected:string[];highlight:string[];hidden:Set<string>;solo?:string;mode:'draw'|'observe';tool:string
   solid:SolidKind
-  gizmo:'translate'|'rotate'|'scale';snap:boolean;editable:boolean;clip?:number;view:SpatialView;viewTick:number
+  gizmo:'translate'|'rotate'|'scale';snap:boolean;editable:boolean;clip?:number;view:SpatialView;viewTick:number;planeLevel?:number;fitMode?:'view'|'all'|'selected'
   select(id?:string,extend?:boolean):void;draw(a:V3,b:V3):void
-  beginTransform():void;transform(id:string,p:Params):void;endTransform():void
+  beginTransform():void;transform(id:string,p:Params):void;transformMany?(changes:{id:string;p:Params}[]):boolean;endTransform(cancel?:boolean):void
+  camera?:import('../../core/economy/types').SpatialEditorState['camera'];cameraChanged?(camera:NonNullable<import('../../core/economy/types').SpatialEditorState['camera']>,rotated:boolean):void
+  navigate?(view:SpatialView):void;fit?(mode:'all'|'selected'):void
 }
 type Controller={update(p:SpatialCanvasProps):void;dispose():void}
 const to3=(p:V3)=>new THREE.Vector3(p.x,p.y,p.z)
@@ -32,7 +35,7 @@ export function SpatialCanvas(props:SpatialCanvasProps) {
     try{controller.current=createCanvas(host.current,()=>latest.current);controller.current.update(latest.current)}catch(error){console.error('[spatial canvas]',error);setError(true)}
     return ()=>{controller.current?.dispose();controller.current=undefined}
   },[])
-  useEffect(()=>controller.current?.update(props),[props.doc,props.version,props.analysis,props.selected,props.highlight,props.hidden,props.solo,props.mode,props.tool,props.gizmo,props.snap,props.clip,props.viewTick,props.editable])
+  useEffect(()=>controller.current?.update(props),[props.doc,props.version,props.analysis,props.selected,props.highlight,props.hidden,props.solo,props.mode,props.tool,props.gizmo,props.snap,props.clip,props.viewTick,props.editable,props.planeLevel,props.fitMode])
   return <div className="spatial-canvas" ref={host} data-spatial-canvas>
     {error&&<p className="spatial-canvas-error" role="alert">{t('spatial.webglError')}</p>}
     <span className="spatial-canvas-hint">{t(props.mode==='draw'?'spatial.drawHint':'spatial.observeHint')}</span>
@@ -43,8 +46,13 @@ function createCanvas(host:HTMLDivElement,get:()=>SpatialCanvasProps):Controller
   renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.localClippingEnabled=true
   const canvas=renderer.domElement;canvas.tabIndex=0;canvas.setAttribute('aria-label',t('spatial.canvas'));host.prepend(canvas)
   const scene=new THREE.Scene(),camera=new THREE.OrthographicCamera(-1.5,1.5,1.5,-1.5,.01,100)
-  camera.position.set(2.5,1.8,2.5);camera.lookAt(0,0,0)
+  camera.up.set(0,0,1);camera.position.set(2.5,-2.5,1.8);camera.lookAt(0,0,0)
   const orbit=new OrbitControls(camera,canvas);orbit.enableDamping=false;orbit.minZoom=.25;orbit.maxZoom=30
+  orbit.mouseButtons.LEFT=undefined;orbit.mouseButtons.RIGHT=undefined;orbit.mouseButtons.MIDDLE=THREE.MOUSE.ROTATE
+  const savedCamera=get().camera
+  if(savedCamera){camera.position.fromArray(savedCamera.position);camera.up.fromArray(savedCamera.up);orbit.target.fromArray(savedCamera.target);camera.zoom=savedCamera.zoom;camera.updateProjectionMatrix();camera.lookAt(orbit.target);orbit.update()}
+  let navigationDirection=camera.getWorldDirection(new THREE.Vector3())
+  const rememberCamera=()=>{const direction=camera.getWorldDirection(new THREE.Vector3()),rotated=direction.dot(navigationDirection)<1-1e-8;navigationDirection=direction;get().cameraChanged?.({position:camera.position.toArray(),up:camera.up.toArray(),target:orbit.target.toArray(),zoom:camera.zoom},rotated)}
   const gizmo=new TransformControls(camera,canvas),target=new THREE.Object3D(),helper=gizmo.getHelper()
   scene.add(target,helper);gizmo.attach(target);gizmo.enabled=false;helper.visible=false
   const root=new THREE.Group(),markers=new THREE.Group(),transient=new THREE.Group(),grid=new THREE.GridHelper(2,20,0x71686c,0x38333c)
@@ -54,10 +62,14 @@ function createCanvas(host:HTMLDivElement,get:()=>SpatialCanvasProps):Controller
     boundary.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(ps),new THREE.LineBasicMaterial({color:0x998875,transparent:true,opacity:.22}))) }
   scene.add(boundary)
   const raycaster=new THREE.Raycaster();raycaster.params.Line={threshold:.015}
-  const objects=new Map<string,THREE.Group>(),bodies=new Map<string,string>();let currentDoc:SigilDoc|undefined,currentVersion='',frame=0,disposed=false,lastView=-1,lastPlane='',transforming=false
+  const objects=new Map<string,THREE.Group>(),bodies=new Map<string,string>();let currentDoc:SigilDoc|undefined,currentVersion='',frame=0,disposed=false,lastView=savedCamera?get().viewTick:-1,lastPlane=savedCamera?JSON.stringify(currentWorkPlane(get().doc)):'',transforming=false
   let transformBase:SpatialObject|undefined
+  let hovered=false,lastPointer={clientX:0,clientY:0}
+  type ModalTransform={mode:SpatialTransform;axis?:'X'|'Y'|'Z';number:string;objects:SpatialObject[];pivot:V3;plane:Params;start:typeof lastPointer;point?:V3;valid:boolean}
+  let modal:ModalTransform|undefined
+  const operation=document.createElement('span');operation.className='spatial-canvas-operation';operation.setAttribute('role','status');host.append(operation)
   let start:{point:V3;x:number;y:number;id:number}|undefined;const touches=new Set<number>()
-  const request=()=>{if(!disposed&&!frame)frame=requestAnimationFrame(()=>{frame=0;renderer.render(scene,camera)})}
+  const request=()=>{if(!disposed&&!frame)frame=requestAnimationFrame(()=>{frame=0;renderer.render(scene,camera);canvas.dataset.camera=JSON.stringify([camera.position.toArray(),orbit.target.toArray(),camera.zoom])})}
   const disposeObject=(o:THREE.Object3D)=>o.traverse(o=>{const mesh=o as THREE.Mesh;if(mesh.geometry)mesh.geometry.dispose();if(mesh.material){const ms=Array.isArray(mesh.material)?mesh.material:[mesh.material];ms.forEach(m=>m.dispose())}})
   const resize=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.left=-1.4*w/h;camera.right=1.4*w/h;camera.top=1.4;camera.bottom=-1.4;camera.updateProjectionMatrix();request()}
   const observer=new ResizeObserver(resize);observer.observe(host)
@@ -68,7 +80,26 @@ function createCanvas(host:HTMLDivElement,get:()=>SpatialCanvasProps):Controller
     g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(ps.map(to3)),mat))
   }
   const clearDraft=()=>{if(transient.children.length){disposeObject(transient);transient.clear();request()}}
+  const onViewPlane=(event:Pick<PointerEvent,'clientX'|'clientY'>)=>{
+    raycaster.setFromCamera(screen(event),camera)
+    return raycaster.ray.intersectPlane(new THREE.Plane().setFromNormalAndCoplanarPoint(camera.getWorldDirection(new THREE.Vector3()),orbit.target),new THREE.Vector3())
+  }
+  const fitObjects=(selected=false)=>{
+    const box=new THREE.Box3()
+    for(const [id,o]of objects)if(o.visible&&(!selected||get().selected.includes(id)))box.expandByObject(o)
+    if(box.isEmpty())box.set(new THREE.Vector3(-1,-1,-1),new THREE.Vector3(1,1,1))
+    const center=box.getCenter(new THREE.Vector3()),direction=camera.position.clone().sub(orbit.target).normalize()
+    orbit.target.copy(center);camera.position.copy(center).addScaledVector(direction,3);camera.lookAt(center);camera.updateMatrixWorld()
+    const right=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,0),up=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,1)
+    let w=.03,h=.03
+    for(const x of [box.min.x,box.max.x])for(const y of [box.min.y,box.max.y])for(const z of [box.min.z,box.max.z]){
+      const p=new THREE.Vector3(x,y,z).sub(center);w=Math.max(w,Math.abs(p.dot(right)));h=Math.max(h,Math.abs(p.dot(up)))
+    }
+    camera.zoom=Math.max(.25,Math.min(30,Math.min((camera.right-camera.left)/(2*w*1.15),(camera.top-camera.bottom)/(2*h*1.15))))
+    camera.updateProjectionMatrix();orbit.update();rememberCamera();request()
+  }
   const update=(props:SpatialCanvasProps)=>{
+    if(modal&&modal.objects.map(o=>o.id).join('|')!==props.selected.join('|'))finishModal(true)
     if(currentDoc!==props.doc||currentVersion!==props.version) {
       const resolved=resolveSpatial(props.doc).objects,alive=new Set(resolved.map(o=>o.id))
       for(const [id,g]of objects)if(!alive.has(id)){disposeObject(g);root.remove(g);objects.delete(id);bodies.delete(id)}
@@ -76,7 +107,7 @@ function createCanvas(host:HTMLDivElement,get:()=>SpatialCanvasProps):Controller
         const signature=JSON.stringify([object.kind,object.p,object.solid,object.guide,object.kind==='planar'||object.kind==='reference'?props.version:''])
         if(bodies.get(object.id)===signature)continue
         const old=objects.get(object.id);if(old){disposeObject(old);root.remove(old);objects.delete(object.id)}
-        const single={...props.doc,spatial:{...props.doc.spatial,objects:[{...object,bind:undefined}]}}
+        const single={...props.doc,spatial:{...props.doc.spatial,objects:[{...object,bind:undefined,frame:undefined}]}}
         const drawing=spatialDrawing(single,props.lookup)
         for(const p of drawing.paths){const g=group(p.ids[0]);if(p.points.length===1){const dot=new THREE.Mesh(new THREE.SphereGeometry(.008,8,6),new THREE.MeshBasicMaterial({color:0xddbca1}));dot.position.copy(to3(p.points[0]));g.add(dot)}else line(g,p.points,p.guide,p.color)}
         for(const s of drawing.spheres) {
@@ -101,48 +132,55 @@ function createCanvas(host:HTMLDivElement,get:()=>SpatialCanvasProps):Controller
       if(f.spheres.some(id=>props.hidden.has(id))||props.solo&&!f.spheres.includes(props.solo))continue
       const marker=new THREE.Mesh(new THREE.SphereGeometry(.012,8,6),new THREE.MeshBasicMaterial({color:0x8cdfcf}));marker.position.copy(to3(p));markers.add(marker)
     }
-    const plane=props.doc.spatial.workPlane;grid.position.copy(to3(center3(plane)));grid.quaternion.setFromEuler(new THREE.Euler(plane.rx??0,plane.ry??0,plane.rz??0,'ZYX')).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),Math.PI/2))
-    orbit.enableRotate=props.mode==='observe';orbit.enablePan=true;orbit.enabled=!transforming
-    gizmo.setMode(props.gizmo);gizmo.setTranslationSnap(props.snap?.01:null);gizmo.setRotationSnap(props.snap?Math.PI/12:null)
-    const chosen=props.doc.spatial.objects.find(o=>o.id===props.selected[0])
-    const enabled=props.editable&&props.mode==='draw'&&props.tool==='select'&&!!chosen&&!chosen.bind&&chosen.kind!=='segment'&&props.selected.length===1
+    const plane=currentWorkPlane(props.doc);grid.position.copy(to3(center3(plane)));grid.quaternion.setFromEuler(new THREE.Euler(plane.rx??0,plane.ry??0,plane.rz??0,'ZYX')).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),Math.PI/2))
+    orbit.mouseButtons.LEFT=props.mode==='observe'?THREE.MOUSE.ROTATE:undefined
+    orbit.enableRotate=true;orbit.enablePan=true;orbit.enabled=!transforming&&!modal
+    orbit.touches.ONE=props.mode==='observe'?THREE.TOUCH.ROTATE:undefined
+    gizmo.setMode(props.gizmo);gizmo.setSpace((props.planeLevel??3)<3?'local':'world');gizmo.setTranslationSnap(props.snap?.01:null);gizmo.setRotationSnap((props.planeLevel??3)<3?Math.PI/2:props.snap?Math.PI/12:null)
+    const chosen=resolveSpatial(props.doc).objects.find(o=>o.id===props.selected[0])
+    const enabled=!modal&&props.editable&&props.mode==='draw'&&props.tool==='select'&&!!chosen&&!chosen.bind&&chosen.kind!=='segment'&&props.selected.length===1
     gizmo.enabled=enabled;helper.visible=enabled
-    if(chosen&&!transforming){target.position.copy(to3(center3(chosen.p)));target.rotation.set(chosen.p.rx??0,chosen.p.ry??0,chosen.p.rz??0,'ZYX');target.scale.setScalar(1)}
+    if(chosen&&!transforming){target.position.copy(to3(props.gizmo==='rotate'&&(props.planeLevel??3)===0?v3():center3(chosen.p)));target.rotation.set(chosen.p.rx??0,chosen.p.ry??0,chosen.p.rz??0,'ZYX');target.scale.setScalar(1)}
     const planeKey=JSON.stringify(plane)
     if(lastView!==props.viewTick||props.view==='plane'&&lastPlane!==planeKey) {
-      lastView=props.viewTick;lastPlane=planeKey;const views:Record<string,THREE.Vector3>={free:new THREE.Vector3(2.5,1.8,2.5),front:new THREE.Vector3(0,0,3),back:new THREE.Vector3(0,0,-3),left:new THREE.Vector3(-3,0,0),right:new THREE.Vector3(3,0,0),top:new THREE.Vector3(0,3,0),bottom:new THREE.Vector3(0,-3,0)}
+      lastView=props.viewTick;lastPlane=planeKey;const views:Record<string,THREE.Vector3>={free:new THREE.Vector3(2.5,-2.5,1.8),front:new THREE.Vector3(0,-3,0),back:new THREE.Vector3(0,3,0),left:new THREE.Vector3(-3,0,0),right:new THREE.Vector3(3,0,0),top:new THREE.Vector3(0,0,3),bottom:new THREE.Vector3(0,0,-3)}
       let pos=views[props.view]??to3(rotate3(v3(0,0,3),plane));const origin=props.view==='plane'?to3(center3(plane)):new THREE.Vector3()
-      camera.position.copy(pos.add(origin));camera.up.set(0,1,0);if(props.view==='top'||props.view==='bottom')camera.up.set(0,0,-1);else if(props.view==='plane')camera.up.copy(to3(rotate3(v3(0,1,0),plane)))
+      camera.position.copy(pos.add(origin));camera.up.set(0,0,1);if(props.view==='top'||props.view==='bottom')camera.up.set(0,props.view==='top'?1:-1,0);else if(props.view==='plane')camera.up.copy(to3(rotate3(v3(0,1,0),plane)))
       orbit.target.copy(origin);camera.lookAt(origin);camera.zoom=1;camera.updateProjectionMatrix();orbit.update()
+      if(props.fitMode&&props.fitMode!=='view')fitObjects(props.fitMode==='selected')
+      navigationDirection=camera.getWorldDirection(new THREE.Vector3());rememberCamera()
     }
     request()
   }
-  const screen=(event:PointerEvent)=>{const r=canvas.getBoundingClientRect();return new THREE.Vector2((event.clientX-r.left)/r.width*2-1,-(event.clientY-r.top)/r.height*2+1)}
-  const point=(event:PointerEvent):V3|undefined=>{
-    raycaster.setFromCamera(screen(event),camera);const props=get(),p=props.doc.spatial.workPlane,n=to3(rotate3(v3(0,0,1),p)),plane=new THREE.Plane().setFromNormalAndCoplanarPoint(n,to3(center3(p))),result=raycaster.ray.intersectPlane(plane,new THREE.Vector3())
+  const screen=(event:Pick<PointerEvent,'clientX'|'clientY'>)=>{const r=canvas.getBoundingClientRect();return new THREE.Vector2((event.clientX-r.left)/r.width*2-1,-(event.clientY-r.top)/r.height*2+1)}
+  const point=(event:Pick<PointerEvent,'clientX'|'clientY'>,working?:Params):V3|undefined=>{
+    raycaster.setFromCamera(screen(event),camera);const props=get(),p=working??currentWorkPlane(props.doc),n=to3(rotate3(v3(0,0,1),p)),plane=new THREE.Plane().setFromNormalAndCoplanarPoint(n,to3(center3(p))),result=raycaster.ray.intersectPlane(plane,new THREE.Vector3())
     if(!result)return
     if(props.snap) {
       const rect=canvas.getBoundingClientRect(),candidates=[...props.analysis?.contacts.map(c=>c.point)??[],...props.doc.spatial.objects.flatMap(o=>o.kind==='segment'?[v3(o.p.ax,o.p.ay,o.p.az),v3(o.p.bx,o.p.by,o.p.bz)]:[center3(o.p)])]
       let best:V3|undefined,distance=18
       for(const c of candidates){if(Math.abs(plane.distanceToPoint(to3(c)))>1e-8)continue;const q=to3(c).project(camera),d=Math.hypot((q.x-screen(event).x)*rect.width/2,(q.y-screen(event).y)*rect.height/2);if(d<distance){best=c;distance=d}}
       if(best)return best
-      result.set(Math.round(result.x*100)/100,Math.round(result.y*100)/100,Math.round(result.z*100)/100)
-      // Grid rounding is projected back onto the chosen plane, so oblique work planes stay exact.
-      plane.projectPoint(result,result)
+      const local=inverseRotate3(v3(result.x-p.x,result.y-p.y,result.z-p.z),p),snapped=transform3(v3(Math.round(local.x*100)/100,Math.round(local.y*100)/100,0),{...p,scale:1})
+      result.set(snapped.x,snapped.y,snapped.z)
     }
     return plain(result)
   }
   const down=(e:PointerEvent)=>{
+    canvas.focus({preventScroll:true});lastPointer={clientX:e.clientX,clientY:e.clientY}
+    if(modal&&e.button===0){finishModal(false);e.preventDefault();return}
     touches.add(e.pointerId);if(touches.size>1){start=undefined;clearDraft();return}
-    const p=get();if(p.mode==='observe'||e.button!==0||gizmo.axis)return
+    const p=get();if(p.mode==='observe'||e.button!==0||gizmo.enabled&&gizmo.axis)return
     if(p.tool!=='select'&&(e.ctrlKey||e.metaKey||e.shiftKey))return
-    const q=point(e);if(!q)return
+    const q=point(e)??(p.tool==='select'?center3(currentWorkPlane(p.doc)):undefined);if(!q){operation.textContent=t('spatial.edgeOn');return}
     start={point:q,x:e.clientX,y:e.clientY,id:e.pointerId}
   }
   const move=(e:PointerEvent)=>{
+    if(e.target===canvas||hovered)lastPointer={clientX:e.clientX,clientY:e.clientY}
+    if(modal){applyModal(e);return}
     const s=start,p=get();if(!s||s.id!==e.pointerId||p.mode!=='draw'||p.tool==='select'||transforming)return
     const q=point(e);if(!q)return;clearDraft()
-    const origin=to3(s.point),r=Math.max(.01,origin.distanceTo(to3(q))),plane=p.doc.spatial.workPlane
+    const origin=to3(s.point),r=Math.max(.01,origin.distanceTo(to3(q))),plane=currentWorkPlane(p.doc)
     if(p.tool==='segment')line(transient,[s.point,q])
     else if(p.tool==='solid'){
       const g=solidGeometry(p.solid),vs=g.vertices.map(v=>plain(to3(rotate3(v,plane)).multiplyScalar(r).add(origin)))
@@ -162,26 +200,85 @@ function createCanvas(host:HTMLDivElement,get:()=>SpatialCanvasProps):Controller
     }
     const q=point(e);if(q)p.draw(s.point,q)
   }
-  const cancel=(e:PointerEvent)=>{touches.delete(e.pointerId);start=undefined;clearDraft()}
+  const cancel=(e:PointerEvent)=>{touches.delete(e.pointerId);start=undefined;clearDraft();if(modal)finishModal(true);else if(transforming){gizmo.reset();gizmo.dragging=false}}
   const wheel=(e:WheelEvent)=>{
     const gesture=wheelGesture(e,host.clientHeight);e.preventDefault();e.stopImmediatePropagation()
-    if(gesture.zoom) {camera.zoom=Math.max(.25,Math.min(30,camera.zoom*Math.exp(-gesture.delta*.001)));camera.updateProjectionMatrix()}
-    else {const right=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,0),up=new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld,1)
-      const shift=right.multiplyScalar(-(gesture.dx??0)*.003/camera.zoom).add(up.multiplyScalar((gesture.dy??0)*.003/camera.zoom));camera.position.add(shift);orbit.target.add(shift)}
-    orbit.update();request()
+    const before=onViewPlane(e)
+    camera.zoom=Math.max(.25,Math.min(30,camera.zoom*Math.exp(-gesture.delta*.001)));camera.updateProjectionMatrix()
+    const after=onViewPlane(e);if(before&&after){const shift=before.sub(after);camera.position.add(shift);orbit.target.add(shift)}
+
+    orbit.update();rememberCamera();request()
   }
+  const finishModal=(cancel:boolean)=>{
+    if(!modal||!cancel&&!modal.valid)return
+    modal=undefined;operation.textContent='';orbit.enabled=true;get().endTransform(cancel);request()
+  }
+  const applyModal=(event?:PointerEvent)=>{
+    const m=modal;if(!m)return
+    const dx=(lastPointer.clientX-m.start.clientX),dy=(lastPointer.clientY-m.start.clientY),precise=event?.shiftKey ? .1 : 1
+    const axis=m.axis?m.axis==='X'?v3(1,0,0):m.axis==='Y'?v3(0,1,0):v3(0,0,1):rotate3(v3(m.mode==='translate'?1:0,0,m.mode==='rotate'?1:0),m.plane)
+    let value=0,delta:V3|undefined
+    if(m.number){value=Number(m.number);if(!Number.isFinite(value)||m.number==='-'||m.number==='+')return;if(m.mode==='rotate')value=value*Math.PI/180}
+    else if(m.mode==='translate'){
+      const q=point(lastPointer,m.plane);if(q&&m.point){delta=v3((q.x-m.point.x)*precise,(q.y-m.point.y)*precise,(q.z-m.point.z)*precise);value=delta.x*axis.x+delta.y*axis.y+delta.z*axis.z;if(m.axis)delta=undefined}
+    }else if(m.mode==='rotate'){
+      value=(dx-dy)*.012*precise;const step=(get().planeLevel??3)<3?Math.PI/2:get().snap?Math.PI/12:0;if(step)value=Math.round(value/step)*step
+    }else value=Math.exp((dx-dy)*.005*precise)
+    if(m.mode==='scale'&&!(value>0))return
+    const changes=spatialTransformChanges(m.objects,m.mode,value,axis,m.pivot,delta),p=get()
+    if(p.transformMany)m.valid=p.transformMany(changes);else {for(const change of changes)p.transform(change.id,change.p);m.valid=true}
+    operation.textContent=t('spatial.'+m.mode)+' '+(m.axis??'')+' '+(m.number||((m.mode==='rotate'?value*180/Math.PI:value).toFixed(3)))+' · '+t('spatial.transform.confirm')
+    request()
+  }
+  const beginModal=(mode:SpatialTransform)=>{
+    const p=get();if(!p.editable||modal||transforming)return
+    const selected=resolveSpatial(p.doc).objects.filter(o=>p.selected.includes(o.id)&&!o.bind)
+    if(!selected.length||selected.length!==p.selected.length)return
+    const plane=currentWorkPlane(p.doc),pivot=(p.planeLevel??3)===0?center3(plane):v3(...['x','y','z'].map(k=>selected.reduce((n,o)=>n+objectCenter(o)[k as keyof V3],0)/selected.length) as [number,number,number])
+    modal={mode,valid:true,number:'',objects:selected,pivot,plane,start:{...lastPointer},point:point(lastPointer,plane)}
+    start=undefined;gizmo.enabled=false;helper.visible=false;orbit.enabled=false;p.beginTransform();applyModal()
+  }
+  const key=(e:KeyboardEvent)=>{
+    if((e.target as HTMLElement)?.matches('input,textarea,select,[contenteditable]')||(!modal&&!transforming&&!hovered&&document.activeElement!==canvas))return
+    const k=e.key.toLowerCase()
+    if(transforming&&!modal&&k==='escape'){e.preventDefault();e.stopImmediatePropagation();gizmo.reset();gizmo.dragging=false;return}
+    if(modal){
+      if(k==='escape'){finishModal(true)}
+      else if(k==='enter'){if(modal.number&&(!Number.isFinite(Number(modal.number))||modal.mode==='scale'&&Number(modal.number)<=0))return;finishModal(false)}
+      else if(['x','y','z'].includes(k)){modal.axis=k.toUpperCase() as 'X'|'Y'|'Z';applyModal()}
+      else if(k==='backspace'){modal.number=modal.number.slice(0,-1);applyModal()}
+      else if(/^[0-9.+-]$/.test(k)){modal.number+=k;applyModal()}
+      else if(['g','r','s'].includes(k)){modal.mode=k==='g'?'translate':k==='r'?'rotate':'scale';modal.number='';applyModal()}
+      e.preventDefault();e.stopImmediatePropagation();return
+    }
+    const views:Record<string,SpatialView>={Numpad1:e.ctrlKey?'back':'front',Numpad3:e.ctrlKey?'left':'right',Numpad7:e.ctrlKey?'bottom':'top'}
+    if(views[e.code]){e.preventDefault();e.stopImmediatePropagation();get().navigate?.(views[e.code]);return}
+    if(e.ctrlKey||e.metaKey||e.altKey)return
+    if(['g','r','s'].includes(k)){e.preventDefault();e.stopImmediatePropagation();beginModal(k==='g'?'translate':k==='r'?'rotate':'scale');return}
+    if(k==='home'||e.code==='NumpadDecimal'||k==='f'){e.preventDefault();e.stopImmediatePropagation();fitObjects(k!=='home');return}
+
+  }
+  const navStart=(e:PointerEvent)=>{
+    if(e.button===2&&(modal||transforming)){e.preventDefault();e.stopImmediatePropagation();if(modal)finishModal(true);else{gizmo.reset();gizmo.dragging=false}return}
+    if(e.button===1){start=undefined;clearDraft();orbit.mouseButtons.MIDDLE=e.ctrlKey||e.metaKey?THREE.MOUSE.DOLLY:e.shiftKey?THREE.MOUSE.PAN:THREE.MOUSE.ROTATE}
+  }
+  const enter=()=>{hovered=true},leave=()=>{hovered=false},context=(e:Event)=>e.preventDefault()
   const objectChange=()=>{const p=get(),o=transformBase;if(!o||!transforming)return
-    const next:Params={x:target.position.x,y:target.position.y,z:target.position.z,rx:target.rotation.x,ry:target.rotation.y,rz:target.rotation.z}
+    if(p.gizmo==='translate'&&(p.planeLevel??3)===0){const plane=currentWorkPlane(p.doc);new THREE.Plane().setFromNormalAndCoplanarPoint(to3(rotate3(v3(0,0,1),plane)),to3(center3(plane))).projectPoint(target.position,target.position)}
+    let center=target.position.clone()
+    if(p.gizmo==='rotate'&&(p.planeLevel??3)===0){const old=new THREE.Quaternion().setFromEuler(new THREE.Euler(o.p.rx??0,o.p.ry??0,o.p.rz??0,'ZYX'));center=to3(center3(o.p)).applyQuaternion(target.quaternion.clone().multiply(old.invert()))}
+    const next:Params={x:center.x,y:center.y,z:center.z,rx:target.rotation.x,ry:target.rotation.y,rz:target.rotation.z}
     if(p.gizmo==='scale'){const factor=gizmo.axis==='Y'?target.scale.y:gizmo.axis==='Z'?target.scale.z:target.scale.x;if(o.p.r!==undefined)next.r=o.p.r*factor;if(o.p.scale!==undefined)next.scale=o.p.scale*factor}
-    p.transform(o.id,next)
+    if(p.transformMany)p.transformMany([{id:o.id,p:next}]);else p.transform(o.id,next)
   }
-  const dragging=(event:{value:unknown})=>{transforming=!!event.value;orbit.enabled=!transforming;start=undefined;if(transforming){transformBase=get().doc.spatial.objects.find(o=>o.id===get().selected[0]);get().beginTransform()}else{transformBase=undefined;target.scale.setScalar(1);get().endTransform()}request()}
+  const dragging=(event:{value:unknown})=>{transforming=!!event.value;orbit.enabled=!transforming;start=undefined;if(transforming){transformBase=resolveSpatial(get().doc).objects.find(o=>o.id===get().selected[0]);get().beginTransform()}else{transformBase=undefined;target.scale.setScalar(1);get().endTransform()}request()}
   const lost=(e:Event)=>{e.preventDefault();start=undefined},restored=()=>{resize();request()}
-  orbit.addEventListener('change',request);gizmo.addEventListener('change',request);gizmo.addEventListener('objectChange',objectChange);gizmo.addEventListener('dragging-changed',dragging)
+  orbit.addEventListener('change',request);orbit.addEventListener('end',rememberCamera);gizmo.addEventListener('change',request);gizmo.addEventListener('objectChange',objectChange);gizmo.addEventListener('dragging-changed',dragging)
+  window.addEventListener('keydown',key,true);canvas.addEventListener('pointerdown',navStart,true);canvas.addEventListener('pointerenter',enter);canvas.addEventListener('pointerleave',leave);canvas.addEventListener('contextmenu',context)
   canvas.addEventListener('pointerdown',down);document.addEventListener('pointermove',move,true);document.addEventListener('pointerup',up,true);document.addEventListener('pointercancel',cancel,true)
   canvas.addEventListener('wheel',wheel,{passive:false,capture:true});canvas.addEventListener('webglcontextlost',lost);canvas.addEventListener('webglcontextrestored',restored)
   resize()
-  return {update,dispose(){disposed=true;cancelAnimationFrame(frame);observer.disconnect();orbit.dispose();gizmo.dispose()
+  return {update,dispose(){if(modal)finishModal(true);operation.remove();window.removeEventListener('keydown',key,true);canvas.removeEventListener('pointerdown',navStart,true);canvas.removeEventListener('pointerenter',enter);canvas.removeEventListener('pointerleave',leave);canvas.removeEventListener('contextmenu',context);disposed=true;cancelAnimationFrame(frame);observer.disconnect();orbit.dispose();gizmo.dispose()
     document.removeEventListener('pointermove',move,true);document.removeEventListener('pointerup',up,true);document.removeEventListener('pointercancel',cancel,true);canvas.removeEventListener('pointerdown',down);canvas.removeEventListener('wheel',wheel,true)
     canvas.removeEventListener('webglcontextlost',lost);canvas.removeEventListener('webglcontextrestored',restored);disposeObject(scene);renderer.dispose();canvas.remove()}}
 }

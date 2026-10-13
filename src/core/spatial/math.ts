@@ -18,6 +18,22 @@ export function rotate3(a:V3,p:Params):V3 {
   return v3(c.x*Math.cos(z)-c.y*Math.sin(z),c.x*Math.sin(z)+c.y*Math.cos(z),c.z)
 }
 export const transform3=(a:V3,p:Params):V3=>add3(center3(p),rotate3(scale3(a,p.scale??1),p))
+export function inverseRotate3(a:V3,p:Params):V3 {
+  return v3(dot3(a,rotate3(v3(1,0,0),p)),dot3(a,rotate3(v3(0,1,0),p)),dot3(a,rotate3(v3(0,0,1),p)))
+}
+/** Rotation matrix columns -> saved Rz Ry Rx angles. */
+export function rotationParams(u:V3,w:V3,n:V3):Params {
+  const ry=Math.asin(Math.max(-1,Math.min(1,-u.z)))
+  return Math.abs(Math.cos(ry))>1e-10 ? {rx:Math.atan2(w.z,n.z),ry,rz:Math.atan2(u.y,u.x)} : {rx:0,ry,rz:Math.atan2(-w.x,w.y)}
+}
+export function composeRotation(a:Params,b:Params):Params {
+  const axis=(p:V3)=>rotate3(rotate3(p,b),a)
+  return rotationParams(axis(v3(1,0,0)),axis(v3(0,1,0)),axis(v3(0,0,1)))
+}
+export function localPose(world:Params,plane:Params):Params {
+  const p=inverseRotate3(sub3(center3(world),center3(plane)),plane),axis=(p:V3)=>inverseRotate3(rotate3(p,world),plane)
+  return {...world,x:p.x,y:p.y,z:p.z,...rotationParams(axis(v3(1,0,0)),axis(v3(0,1,0)),axis(v3(0,0,1)))}
+}
 export const pointKey=(a:V3)=>[a.x,a.y,a.z].map(x=>Math.round(x/CONTACT_EPS)).join(',')
 export function basis3(n:V3):[V3,V3] {
   const u=unit3(cross3(n,Math.abs(n.z)<.9?v3(0,0,1):v3(0,1,0)))

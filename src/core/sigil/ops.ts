@@ -41,7 +41,14 @@ export function renameShape(doc: SigilDoc, id: string, value: string): SigilDoc 
 }
 
 /** Presentation labels never participate in geometric or economic cache identity. */
+const spatialGeometryBodies=new WeakMap<object,NonNullable<SigilDoc['spatial']>>()
 export function withoutShapeNames(doc: SigilDoc): SigilDoc {
+  if(doc.dimension===3&&doc.spatial){
+    const objects=doc.spatial.objects
+    let spatial=spatialGeometryBodies.get(objects)
+    if(!spatial){spatial={objects:objects.map(o=>{if(o.name===undefined)return o;const {name:_name,...body}=o;return body}),nextSeq:doc.spatial.nextSeq,workPlane:{x:0,y:0,z:0,rx:0,ry:0,rz:0}};spatialGeometryBodies.set(objects,spatial)}
+    return {...doc,spatial}
+  }
   if (!doc.shapes.some(s => s.name !== undefined)) return doc
   return { ...doc, shapes: doc.shapes.map(s => {
     if (s.name === undefined) return s
@@ -52,7 +59,7 @@ export function withoutShapeNames(doc: SigilDoc): SigilDoc {
 
 /** The geometric preview also settles the outer inscription separately. */
 export function geometryDoc(doc: SigilDoc): SigilDoc {
-  if (doc.dimension === 3) return doc
+  if (doc.dimension === 3) return withoutShapeNames(doc)
   return { nextSeq: doc.nextSeq, ...(doc.purpose ? { purpose: doc.purpose } : {}), shapes: withoutShapeNames(doc).shapes.map(s => { if (!s.ink) return s; const { ink: _ink, ...shape } = s; return shape }) }
 }
 

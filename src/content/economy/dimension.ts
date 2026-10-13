@@ -12,6 +12,7 @@ for(const [i,e] of [...EXTENDED_FUSED_ELEMENTS,...TERNARY_ELEMENTS].entries()) {
 defineStat({id:'dimension.stage',base:0})
 defineStat({id:'dimension.capacity',base:64,nameKey:'stat.dimension.capacity'})
 defineStat({id:'dimension.depth',base:2})
+defineStat({id:'dimension.plane',base:0})
 defineStat({id:'dimension.fusion.mul',base:1})
 const stages:{id:string;icon:string;cost:Record<string,string>}[]=[
   {id:'entry',icon:'sub',cost:{}},
@@ -25,6 +26,15 @@ for(const [i,s] of stages.entries())defineResearch({id:`r.dimension.${s.id}`,bra
   nameKey:`rs.dimension.${s.id}`,descKey:`rs.dimension.${s.id}.desc`,icon:s.icon,cost:s.cost,
   requires:i?[`r.dimension.${stages[i-1].id}`]:[],col:i,row:0,
   unlocks:s.id==='ternary'?{nodes:['fusion3'],rules:['st.space.ternary']}:s.id==='compound'?{rules:['st.space.symmetry']}:s.id==='solids'?{rules:['tetrahedron','cube','octahedron','icosahedron','dodecahedron'].map(k=>`core.space.${k}`)}:{},mods:[{stat:'dimension.stage',op:'add',value:1,source:`r.dimension.${s.id}`}],
+})
+for(const p of [
+  {id:'planeOffset',requires:['spheres'],main:1,col:1},
+  {id:'planeConstruct',requires:['binary','planeOffset'],main:3,col:3},
+  {id:'planeFree',requires:['solids','planeConstruct'],main:4,col:4},
+])defineResearch({id:`r.dimension.${p.id}`,branch:'boundary',tier:6,visibleAfter:'ending',requiresFlag:'ending',
+  requires:p.requires.map(id=>`r.dimension.${id}`),col:p.col,row:2,icon:'sub',nameKey:`rs.dimension.${p.id}`,descKey:`rs.dimension.${p.id}.desc`,
+  cost:Object.fromEntries(Object.entries(stages[p.main].cost).map(([k,v])=>[k,new Decimal(v).mul(.25).toString()])),unlocks:{},
+  mods:[{stat:'dimension.plane',op:'add',value:1,source:`r.dimension.${p.id}`}],
 })
 defineResearch({id:'r.dimension.capacity',branch:'boundary',tier:6,visibleAfter:'ending',requiresFlag:'ending',requires:['r.dimension.solids'],col:4,row:1,
   nameKey:'rs.dimension.capacity',descKey:'rs.dimension.capacity.desc',icon:'capacity',cost:{fireWind:'3e170',earthWater:'3e170'},growth:4,levels:12,

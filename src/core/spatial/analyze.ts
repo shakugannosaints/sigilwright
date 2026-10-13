@@ -1,3 +1,4 @@
+import { spatialCapabilities, spatialPermissionIssues } from './permissions'
 import { analyze } from '../sigil/analyze'
 import { emptyDoc, ELEMENTS, type AnalyzeContext, type ElementId, type SigilAnalysis, type SigilDoc } from '../sigil/types'
 import { secondaryOf, ternaryOf } from '../elements'
@@ -133,11 +134,12 @@ export function analyzeSpatial(doc:SpatialSigilDoc,ctx:AnalyzeContext,resolver:S
   const visit=(body:SpatialSigilDoc,poses:SpatialObject['p'][],prefix:string,depth:number)=>{
     const world=(p:V3)=>poses.reduceRight((p,pose)=>transform3(p,pose),p)
     const worldScale=poses.reduce((n,p)=>n*(p.scale??1),1)
-    const resolved=resolveSpatial(body)
+    const resolved=resolveSpatial(body),permissions=spatialPermissionIssues(body,spatialCapabilities(ctx))
     for(const id of resolved.invalid)issue('binding',[`${prefix}${id}`])
     for(const o of resolved.objects) {
       if(++objectCount>MAX_OBJECTS){complete=false;return}
       const id=`${prefix}${o.id}`,p=o.p,c=world(center3(p)),r=(p.r??0)*worldScale
+      if(permissions.has(o.id)){complete=false;issue('permission',[id],permissions.get(o.id));continue}
       if(stageOf(o)>level){complete=false;issue('locked',[id]);continue}
       if(o.guide&&(o.kind==='planar'||o.kind==='reference'))continue
       if(o.kind==='point'){path({id,ids:[id],points:[c],guide:o.guide});continue}

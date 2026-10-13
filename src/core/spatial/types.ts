@@ -3,12 +3,14 @@ import type { ConfluenceGroup } from './confluence'
 export interface V3 { x:number; y:number; z:number }
 export type SolidKind = 'tetrahedron' | 'cube' | 'octahedron' | 'icosahedron' | 'dodecahedron'
 export type SpatialKind = 'point' | 'plane' | 'segment' | 'circle' | 'sphere' | 'solid' | 'planar' | 'reference'
-export type SpatialConstruct = 'spherePlane' | 'sphereSphere' | 'triplePoint' | 'circumsphere' | 'insphere'
+export type SpatialConstruct = 'spherePlane' | 'sphereSphere' | 'triplePoint' | 'circumsphere' | 'insphere' | 'planePoints' | 'planeCircle' | 'planeCenter' | 'segmentPoints'
 export interface SpatialObject {
   id:string; seq:number; kind:SpatialKind; p:Params; name?:string; guide?:boolean; solid?:SolidKind
   bind?: { construct:SpatialConstruct; sources:string[]; branch?:number }
+  /** A real earlier plane object and an editable local pose; never an unlock receipt. */
+  frame?: { plane:string; local:Params }
 }
-export interface SpatialBody { objects:SpatialObject[]; nextSeq:number; workPlane:Params }
+export interface SpatialBody { objects:SpatialObject[]; nextSeq:number; workPlane:Params; workPlaneId?:string }
 export interface SpatialSigilDoc extends SigilDoc { dimension:3; spatial:SpatialBody }
 export const isSpatial = (doc:SigilDoc|undefined):doc is SpatialSigilDoc => doc?.dimension === 3 && !!doc.spatial
 export const emptySpatialDoc = ():SpatialSigilDoc => ({ dimension:3, shapes:[], nextSeq:1, spatial:{ objects:[], nextSeq:1, workPlane:{ x:0,y:0,z:0,rx:0,ry:0,rz:0 } } })

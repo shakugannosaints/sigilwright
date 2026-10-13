@@ -310,7 +310,9 @@ describe('quiet per-operation draft saves', () => {
     } finally { vi.useRealTimers() }
   })
 
-  it('ignores selection, tool settings, transient previews and no-op edits', () => {
+  it('coalesces editing preferences without saving transient previews or no-op geometry', () => {
+    vi.useFakeTimers()
+    try {
     canvas().commit(triangle())
     write.mockClear()
     canvas().select(['s1'])
@@ -319,7 +321,17 @@ describe('quiet per-operation draft saves', () => {
     canvas().set({ name: canvas().name })
     canvas().commit(cloneDoc(canvas().doc))
     expect(write).not.toHaveBeenCalled()
-    expect(Object.keys(JSON.parse(storage.get(SAVE_KEY)!).studioDraft).sort()).toEqual(['doc', 'name', 'solveEnabled'])
+    vi.advanceTimersByTime(300)
+    expect(write).toHaveBeenCalledTimes(1)
+    const draft = saved().studioDraft!
+    expect(draft.doc).toEqual(triangle())
+    expect(draft.editor?.tool).toBe('circle')
+    expect(draft.editor?.snap).toBe(false)
+    expect(Object.keys(JSON.parse(storage.get(SAVE_KEY)!).studioDraft).sort()).toEqual(['doc', 'editor', 'name', 'solveEnabled'])
+    runtime.replaceGame(new Game(saved()))
+    expect(canvas().tool).toBe('circle'); expect(canvas().snap).toBe(false)
+    expect(canvas().preview).toBeUndefined()
+    } finally { vi.useRealTimers() }
   })
 })
 

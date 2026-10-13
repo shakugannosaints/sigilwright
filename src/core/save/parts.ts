@@ -36,12 +36,12 @@ export class SavePartsBuilder {
       record(`design:${id}`, d, [d.doc,d.rev,d.name,d.folderId,d.created,d.updated,d.history,d.history.length])
     }
     const draft = state.studioDraft
-    record('draft', draft, [draft?.doc,draft?.designId,draft?.name,draft?.trial,draft?.solveEnabled])
+    record('draft', draft, [draft?.doc,draft?.designId,draft?.name,draft?.trial,draft?.solveEnabled,draft?.editor])
     const drafts: number[] = []
     for (const dim of ['2','3'] as const) {
       const d = state.studioDrafts?.[dim]
       if (d) drafts.push(Number(dim))
-      record(`draft:${dim}`, d, [d?.doc,d?.designId,d?.name,d?.trial,d?.solveEnabled])
+      record(`draft:${dim}`, d, [d?.doc,d?.designId,d?.name,d?.trial,d?.solveEnabled,d?.editor])
     }
     state.album.forEach((a,i) => record(`album:${i}`, a, Object.values(a)))
     const run = state.speedrun

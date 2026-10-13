@@ -38,6 +38,17 @@ export interface StudioDraft {
   name: string
   doc: SigilDoc
   trial?: string
+  editor?: StudioEditorState
+}
+export interface SpatialEditorState {
+  mode?:'draw'|'observe';tool?:string;solid?:import('../spatial/types').SolidKind;gizmo?:'translate'|'rotate'|'scale'
+  view?:'free'|'front'|'back'|'left'|'right'|'top'|'bottom'|'plane';panel?:'tools'|'objects'|'analysis'
+  hidden?:string[];solo?:string;clip?:number
+  camera?:{position:number[];up:number[];target:number[];zoom:number}
+}
+export interface StudioEditorState {
+  tool?:string;selection?:string[];snap?:boolean;guideMode?:boolean
+  planarView?:{zoom:number;px:number;py:number};spatial?:SpatialEditorState
 }
 
 /** One enshrined work. Missing `slot` identifies a preserved pre-0.1.0.3 snapshot. */

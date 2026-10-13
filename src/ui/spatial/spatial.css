@@ -23,3 +23,5 @@
 .spatial-workspace{display:flex;flex-direction:column;padding:5px;gap:5px;overflow:hidden}.spatial-stage{order:0;flex:1;min-height:180px}.spatial-tools,.spatial-inspector{order:1;flex:0 1 34%;max-height:34%;min-height:80px;display:none}
 .mobile-tools .spatial-tools{display:block}.mobile-objects .spatial-inspector,.mobile-analysis .spatial-inspector{display:block}.mobile-analysis .spatial-object-list,.mobile-analysis .spatial-inspector>h3:first-child{display:none}.mobile-objects .spatial-inspector>h3:not(:first-child),.mobile-objects .spatial-rates,.mobile-objects .spatial-fusion,.mobile-objects .spatial-issue{display:none}
 .spatial-mobile-tabs{display:flex;justify-content:center;gap:12px;padding:5px}.spatial-canvas-hint{font-size:10px;bottom:6px}.spatial-tool-grid{display:inline-flex;margin-right:8px}.spatial-properties{grid-template-columns:repeat(3,minmax(0,1fr))}.spatial-object-list{max-height:none}}
+
+.spatial-canvas-operation { position:absolute; left:12px; bottom:36px; color:var(--gold); pointer-events:none; font-size:12px; }

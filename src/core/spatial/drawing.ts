@@ -53,4 +53,4 @@ export function spatialDrawing(doc:SigilDoc,lookup:(id:string)=>SigilDoc|undefin
   }
   visit(doc,p=>p,1,'',0);return {paths,spheres}
 }
-export const spatialProjection=(p:V3)=>({x:(p.x-p.z)/Math.sqrt(2),y:p.y*Math.sqrt(2/3)-(p.x+p.z)/Math.sqrt(6)})
+export const spatialProjection=(p:V3)=>({x:(p.x-p.y)/Math.sqrt(2),y:p.z*Math.sqrt(2/3)-(p.x+p.y)/Math.sqrt(6)})

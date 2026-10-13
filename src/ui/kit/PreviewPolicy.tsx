@@ -15,8 +15,7 @@ const snapshot=()=>enabled
 /** Subscribe before mounting any renderer: disabled previews must do no geometry work. */
 export const useSigilPreviews = () => useSyncExternalStore(subscribe,snapshot,snapshot)
 export function PreviewPlaceholder({size=64,className}: {size?:number;className?:string}) {
-  return <span className={className} data-sigil-preview="disabled" role="img" aria-label={t('preview.disabled')}
-    style={{display:'inline-grid',placeItems:'center',width:size,height:size,flexShrink:0,color:'var(--text-dim)',fontSize:size<64?16:12}}>
-    {size<64?'◇':t('preview.disabled')}
-  </span>
+  return <svg className={className} data-sigil-preview="disabled" role="img" aria-label={t('preview.disabled')} width={size} height={size} viewBox={`0 0 ${size} ${size}`} style={{flexShrink:0}}>
+    <text x={size/2} y={size/2} textAnchor="middle" dominantBaseline="central" fill="var(--text-dim)" fontSize={size<64?16:12}>{size<64?'◇':t('preview.disabled')}</text>
+  </svg>
 }

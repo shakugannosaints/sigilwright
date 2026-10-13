@@ -243,7 +243,7 @@ export interface AnalyzeContext {
   /** Economic inputs stay out of the geometry context/cache identity. */
   elementIncome?: Partial<Record<ElementId,string>>
   planarEconomy?(did:number):Record<ElementId,import('break_eternity.js').default>|undefined
-  dimension?: { level: number; capacity: number; depth: number }
+  dimension?: { level: number; capacity: number; depth: number; planeLevel?:number }
   ink?: InkContext
   capacity: number
   /** Minimum shape size (fraction of ward radius). */

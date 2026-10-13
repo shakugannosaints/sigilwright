@@ -5,7 +5,7 @@ const record=(x:unknown):x is Record<string,any>=>!!x&&typeof x==='object'&&!Arr
 const params=(x:unknown)=>record(x)&&Object.values(x).every(v=>typeof v==='number'&&Number.isFinite(v))
 const kinds=new Set(['point','plane','segment','circle','sphere','solid','planar','reference'])
 const solids=new Set(['tetrahedron','cube','octahedron','icosahedron','dodecahedron'])
-const constructs=new Set(['spherePlane','sphereSphere','triplePoint','circumsphere','insphere'])
+const constructs=new Set(['spherePlane','sphereSphere','triplePoint','circumsphere','insphere','planePoints','planeCircle','planeCenter','segmentPoints'])
 /** Bounds allocation and dependency traversal without changing saved coordinates. */
 export function validSpatialBody(raw:unknown):raw is SpatialBody {
   if(!record(raw)||!Array.isArray(raw.objects)||raw.objects.length>2048||!Number.isSafeInteger(raw.nextSeq)||raw.nextSeq<1||!params(raw.workPlane))return false
@@ -18,9 +18,11 @@ export function validSpatialBody(raw:unknown):raw is SpatialBody {
     if(['sphere','circle','solid'].includes(o.kind)&&(!(o.p.r>0)))return false
     if(o.kind==='solid'&&!solids.has(o.solid!))return false
     if((o.kind==='planar'||o.kind==='reference')&&(!Number.isSafeInteger(o.p.did)||o.p.did<1||!(o.p.scale>0)))return false
-    if(o.bind&&(!record(o.bind)||!constructs.has(o.bind.construct)||!Array.isArray(o.bind.sources)||!o.bind.sources.length||o.bind.sources.some(id=>!ids.has(id))||o.bind.branch!==undefined&&![0,1].includes(o.bind.branch)))return false
+    if(o.bind&&(!record(o.bind)||!constructs.has(o.bind.construct)||!Array.isArray(o.bind.sources)||!o.bind.sources.length||o.bind.sources.some(id=>!ids.has(id))||o.bind.branch!==undefined&&!(o.bind.construct==='planeCenter'?[0,1,2]:[0,1]).includes(o.bind.branch)))return false
+    if(o.frame&&(!record(o.frame)||o.bind||typeof o.frame.plane!=='string'||!ids.has(o.frame.plane)||raw.objects.find((s:SpatialObject)=>s.id===o.frame!.plane)?.kind!=='plane'||!params(o.frame.local)))return false
     ids.add(o.id);seqs.add(o.seq)
   }
+  if(raw.workPlaneId!==undefined&&(typeof raw.workPlaneId!=='string'||!raw.objects.some((o:SpatialObject)=>o.id===raw.workPlaneId&&o.kind==='plane')))return false
   return true
 }
 

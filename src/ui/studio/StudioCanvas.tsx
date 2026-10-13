@@ -76,7 +76,8 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   const showLabels = st.showLabels || st.labelsPinned
   const wrap = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState({ w: 800, h: 600 })
-  const [view, setView] = useState({ zoom: 1, px: 0, py: 0 })
+  const [view, setView] = useState(st.planarView??{ zoom: 1, px: 0, py: 0 })
+  useEffect(()=>{const current=useStudio.getState();if(current.doc.dimension!==3&&current.planarView!==view)current.set({planarView:view})},[view])
   const [coreViewport, setCoreViewport] = useState<number>()
   const locatedCore = useRef('')
   useLayoutEffect(() => {
@@ -586,7 +587,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   const onWheel = (e: WheelEvent) => {
     e.preventDefault()
     const r = wrap.current!.getBoundingClientRect()
-    const gesture = wheelGesture(e, r.height)
+    const gesture = { ...wheelGesture(e, r.height), zoom: true }
     if (!gesture.zoom) {
       setView(v => ({ ...v, px: v.px - gesture.dx, py: v.py - gesture.dy }))
       return

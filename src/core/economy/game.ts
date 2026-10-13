@@ -1,3 +1,5 @@
+import { geometryDoc } from '../sigil/ops'
+import { spatialCapabilities, spatialPermissionIssues } from '../spatial/permissions'
 import { analyzeLey, type LeyAnalysis, type LeyCtx, type LeyPoint, type LeyState } from '../ley/ley'
 import { captureLey, LEY_PRESET_LIMIT } from '../ley/presets'
 import Decimal from 'break_eternity.js'
@@ -155,7 +157,7 @@ export class Game {
   /** Adopt an ordinary background preview only when it is the exact saved context / document. */
   rememberAnalysis(id: string, doc: SigilDoc, a: SigilAnalysis, context: AnalyzeContext, version: string, contextKey?: string): boolean {
     const d = this.state.designs[id]
-    if (!d || (contextKey ? this.geometryContextKey() !== contextKey : this.ctx() !== context) || this.designsKey() !== version || !sameDoc(d.doc, doc)) return false
+    if (!d || (contextKey ? this.geometryContextKey() !== contextKey : this.ctx() !== context) || this.designsKey() !== version || !sameDoc(isSpatial(d.doc)?geometryDoc(d.doc):d.doc,isSpatial(doc)?geometryDoc(doc):doc)) return false
     const key = `${d.rev}|${this._ctxKey}|${this.referencedDesignKey(d.doc)}`
     a.features.ctx = this.analysisContext(doc, id)
     this.keepAnalysis(id, key, a)
@@ -168,13 +170,13 @@ export class Game {
   rememberDraftAnalysis(doc: SigilDoc, id: string | undefined, analysis: SigilAnalysis, context: string, version: string): boolean {
     if (this.geometryContextKey() !== context || this.designsKey() !== version) return false
     analysis.features.ctx = this.analysisContext(doc, id)
-    this.draftPreview = { doc: JSON.stringify(doc), id, analysis, context, version }
+    this.draftPreview = { doc: JSON.stringify(isSpatial(doc)?geometryDoc(doc):doc), id, analysis, context, version }
     return true
   }
   draftAnalysis(doc: SigilDoc, id?: string): SigilAnalysis | undefined {
     const p = this.draftPreview
     return p && p.id === id && p.context === this.geometryContextKey() && p.version === this.designsKey()
-      && p.doc === JSON.stringify(doc) ? p.analysis : undefined
+      && p.doc === JSON.stringify(isSpatial(doc)?geometryDoc(doc):doc) ? p.analysis : undefined
   }
 
   constructor(state?: GameState) {
@@ -284,7 +286,7 @@ export class Game {
         ink: inkContext(this),
         elementIncome:Object.fromEntries(ELEMENTS.map(e=>[e,st.getD(`${e}.mul`).toString()])),
         planarEconomy:did=>{const d=this.state.designs[`d${did}`];return d&&!isSpatial(d.doc)?this.economicForDesign(d.id)?.output:undefined},
-        dimension: {level:st.get('dimension.stage'),capacity:st.get('dimension.capacity'),depth:st.get('dimension.depth')},
+        dimension: {level:st.get('dimension.stage'),capacity:st.get('dimension.capacity'),depth:st.get('dimension.depth'),planeLevel:st.get('dimension.plane')},
         ruleState: id => rules[id] ?? 'unknown',
         researchPending: id => !paid.has(id),
         sub: this.subResolver(1, []),
@@ -2103,7 +2105,7 @@ export class Game {
   designToolsAvailable(doc:SigilDoc):boolean {
     const seen=new Set<number>(),level=['entry','spheres','binary','solids','ternary','compound'].filter(id=>this.hasResearch(`r.dimension.${id}`)).length
     const visit=(body:SigilDoc):boolean=>{
-      if(isSpatial(body)){if(!level)return false;return body.spatial.objects.filter(o=>!o.guide).every(o=>{const stage=o.kind==='reference'?6:o.kind==='solid'?4:o.kind==='sphere'||o.kind==='circle'?2:1;if(level<stage)return false;if(o.kind!=='reference'&&o.kind!=='planar')return true;return child(o.p.did)})}
+      if(isSpatial(body)){if(!level||spatialPermissionIssues(body,spatialCapabilities(this.ctx())).size)return false;return body.spatial.objects.filter(o=>!o.guide).every(o=>{const stage=o.kind==='reference'?6:o.kind==='solid'?4:o.kind==='sphere'||o.kind==='circle'?2:1;if(level<stage)return false;if(o.kind!=='reference'&&o.kind!=='planar')return true;return child(o.p.did)})}
       return body.shapes.filter(s=>!s.guide).every(s=>this.isUnlocked('prim',s.prim)&&(s.prim!=='sub'||child(s.p.did)))
     }
     const child=(did:number):boolean=>{if(seen.has(did))return true;seen.add(did);const d=this.state.designs[`d${did}`];return !!d&&visit(d.doc)}
