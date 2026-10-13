@@ -1469,8 +1469,24 @@ export class Game {
       const time = f.nextIn ? f.nextIn(this) : f.upgrade ? this.timeToAfford(this.automaticCost({ [R.upgrades.must(f.upgrade).currency]: this.upgradeCost(f.upgrade) }, f.upgrade)) : 0
       next = Math.min(next, time)
     }
-    // The only passive monetary unlock is the altar. Preserve its automation-boundary timestamp.
-    if (!this.state.flags.altar && this.rate('mana').gt(0)) next = Math.min(next, new Decimal(40).sub(this.state.life.manaTotal).max(0).div(this.rate('mana')).toNumber())
+    // Passive monetary unlocks use the same half-second clock as familiars.
+    if (!this.state.flags.altar) {
+      const remaining = new Decimal(BAL.altarUnlockMana).sub(this.state.life.manaTotal)
+      if (remaining.lte(0)) next = Math.min(next, 0)
+      else if (this.rate('mana').gt(0)) next = Math.min(next, remaining.div(this.rate('mana')).toNumber())
+    }
+    const floors = this.curioFloors()
+    for (const [id, level] of Object.entries(floors)) {
+      const upgrade = R.upgrades.get(id)
+      if (upgrade?.visible(this.state) && Math.min(upgrade.max ?? Infinity, level) > (this.state.upgrades[id] ?? 0)) { next = Math.min(next, 0); break }
+    }
+    // The condenser's first visibility threshold can activate an earned
+    // curio floor without a familiar. It must still wake the event clock.
+    if ((floors['u.condense'] ?? 0) > (this.state.upgrades['u.condense'] ?? 0) && !R.upgrades.must('u.condense').visible(this.state)) {
+      const remaining = new Decimal(BAL.condenseUnlockMana).sub(this.state.run.manaTotal)
+      if (remaining.lte(0)) next = Math.min(next, 0)
+      else if (this.rate('mana').gt(0)) next = Math.min(next, remaining.div(this.rate('mana')).toNumber())
+    }
     if (!Number.isFinite(next)) return Infinity
     return Math.max(1, Math.ceil((next + this.state.automationPhase - 1e-9) / 0.5)) * 0.5 - this.state.automationPhase
   }
@@ -2829,7 +2845,7 @@ export class Game {
   /** Yield only after a complete original automation step; resume never repeats interval setup. */
   *tickSteps(dt:number,onlineSeconds=dt,resumed=false):Generator<number,void> {
     if (!(dt > 0)) return
-    if(!resumed)this.applyCurioFloors()
+    if(!resumed&&this.state.automationPhase<=1e-9)this.applyCurioFloors()
     // Select the interval's source before accruing any time, including the first
     // frame after enabling a schedule or importing a save.
     if(!resumed)this.runWeightedSupply()
@@ -2858,9 +2874,11 @@ export class Game {
           if (r.gt(0) && r.gt(this.reforgePeak())) { this.state.run.peakLg = resetRateLog(r); delete this.state.run.peak }
         }
         this.runFamiliars()
-        this.applyCurioFloors()
       }
       this.checkUnlocks()
+      // Apply passive rewards before the next production segment, without
+      // granting sub-frame callers an earlier event-clock opportunity.
+      if(this.state.automationPhase<=1e-9)this.applyCurioFloors()
       yield left
     }
     this.bus.emit('tick', dt)

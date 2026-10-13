@@ -458,6 +458,7 @@ export const BAL = {
   } as Record<string, { levels: number; growth: number; cost: Record<string, number> }>,
   altar: { ratio: 0.15, perKind: 0.5 },
   altarUnlockMana: 40,
+  condenseUnlockMana: 100,
   reforge: { threshold: 1e9, firstThreshold: 8e9, div: 1e7 },
   /** Chapter II (ward tier II). */
   ch2: {

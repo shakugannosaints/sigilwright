@@ -36,7 +36,7 @@ defineUpgrade({
 })
 defineUpgrade({
   id: 'u.condense', nameKey: 'up.condense', descKey: 'up.condense.desc', icon: 'condenser', group: 'workshop', currency: 'mana',
-  baseCost: U.condense.base, growth: U.condense.growth, order: next(), visible: s => s.run.manaTotal.gte(100) || s.life.reforges > 0,
+  baseCost: U.condense.base, growth: U.condense.growth, order: next(), visible: s => s.run.manaTotal.gte(BAL.condenseUnlockMana) || s.life.reforges > 0,
   mods: L => mulPow('condense.mul', U.condense.eff, L, 'u.condense'),
   show: L => ({ cur: economic(U.condense.eff, L), next: economic(U.condense.eff, L + 1) }),
 })

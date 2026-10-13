@@ -56,6 +56,46 @@ describe('offline clock event scheduling', () => {
     expect(g.state.flags.altar).toBe(1)
   })
 
+  it('applies newly visible curio floors at the same altar boundary for offline, large and sub-frame ticks', () => {
+    const g = clockGame()
+    g.state.familiars['fam.clock'] = false
+    g.state.named = { 'named.c.trio': 1, 'named.c.eye': 1 }
+    g.state.upgrades['u.ink'] = 20; g.invalidate()
+    const initial = serialize(g.state), states = []
+    for (const dt of [60, 5, .125]) {
+      const run = new Game(deserialize(initial)), opened: number[] = []
+      run.bus.on('unlock', ({ what }) => { if (what === 'altar') opened.push(run.state.life.playTime) })
+      for (let t = 0; t < 60; t += dt) run.tick(Math.min(dt, 60 - t), dt === 60 ? 0 : dt)
+      expect(run.state.flags.altar).toBe(1)
+      expect(run.state.upgrades['u.aff.fire']).toBe(2)
+      expect(run.state.upgrades['u.condense']).toBe(1)
+      states.push({ run, opened })
+    }
+    for (const { run, opened } of states.slice(1)) {
+      expect(opened).toEqual(states[0].opened)
+      expect(run.state.upgrades).toEqual(states[0].run.state.upgrades)
+      for (const id of Object.keys(run.state.res)) expect(run.state.res[id].sub(states[0].run.state.res[id]).abs().div(states[0].run.state.res[id].abs().max(1)).toNumber()).toBeLessThan(1e-9)
+    }
+  })
+
+  it('opens an already-funded altar on its next clock boundary even after production stops', () => {
+    const g = new Game(newState(1_000_000))
+    g.state.life.manaTotal = new Decimal(40); g.state.automationPhase = .25
+    g.tick(.125)
+    expect(g.state.flags.altar).toBeUndefined()
+    g.tick(.125)
+    expect(g.state.flags.altar).toBe(1)
+  })
+
+  it('restores an already-visible earned floor from a partial clock phase even without production', () => {
+    const g = new Game(newState(1_000_000))
+    g.state.flags.altar = 1; g.state.run.manaTotal = new Decimal(100)
+    g.state.named = { 'named.c.eye': 1 }; g.state.automationPhase = .25
+    g.tick(2, 0)
+    expect(g.state.upgrades['u.condense']).toBe(1)
+    expect(g.state.automationPhase).toBe(.25)
+  })
+
   it('waits forever when an ineligible clock has no production', () => {
     const g = new Game(newState(1_000_000))
     expect(R.familiars.must('fam.clock').nextIn!(g)).toBe(Infinity)

@@ -45,7 +45,7 @@ definePrestigeLayer({
 // Unlock the altar at the mana threshold; players place it from the blueprint palette.
 Game.unlockChecks.push(g => {
   const s = g.state
-  if (s.flags.altar || s.life.manaTotal.lt(BAL.altarUnlockMana)) return
+  if (s.flags.altar || s.automationPhase > 1e-9 || s.life.manaTotal.lt(BAL.altarUnlockMana)) return
   s.flags.altar = 1
   g.invalidate('stats')
   g.bus.emit('unlock', { what: 'altar' })
