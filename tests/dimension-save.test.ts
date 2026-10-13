@@ -13,6 +13,22 @@ import { buildDesignPackage,exportDesignPackage,importDesignPackage,validateDesi
 
 const triangle=()=>addShape(emptyDoc(),'tri',{cx:0,cy:0,R:.2,rot:0}).doc
 describe('spatial save and retired-stage migration',()=>{
+  it('persists editor isolation, edit locks and display options without changing geometry',()=>{
+    const g=new Game(),doc=addSpatial(addSpatial(emptySpatialDoc(),'sphere',{x:0,y:0,z:0,r:.3}),'point',{x:.1,y:0,z:0})
+    g.state.studioDraft={name:'编辑偏好',doc,editor:{selection:['v2'],spatial:{panel:'properties',hidden:['v1'],isolated:['v2'],locked:['v1'],showGrid:false,showBoundary:false}}}
+    const restored=deserialize(serialize(g.state)).studioDraft!
+    expect(restored.doc).toEqual(doc)
+    expect(restored.editor).toEqual(g.state.studioDraft.editor)
+    expect(restored.doc.spatial!.objects.every(o=>!o.guide)).toBe(true)
+  })
+  it('filters stale editor IDs, keeps empty isolation and reads legacy single-object isolation',()=>{
+    const g=new Game(),doc=addSpatial(emptySpatialDoc(),'point',{x:0,y:0,z:0})
+    g.state.studioDraft={name:'旧草稿',doc,editor:{spatial:{panel:'objects',solo:'v1',hidden:['v1','v1','missing'],isolated:[],locked:['missing','v1','v1']}}}
+    const restored=deserialize(serialize(g.state)).studioDraft!.editor!.spatial!
+    expect(restored).toMatchObject({panel:'objects',solo:'v1',hidden:['v1'],isolated:[],locked:['v1']})
+    g.state.studioDraft.editor!.spatial={panel:'canvas',locked:['v1'],showGrid:true}
+    expect(deserialize(serialize(g.state)).studioDraft!.editor!.spatial).toEqual({panel:'canvas',locked:['v1'],showGrid:true})
+  })
   it('round-trips spatial poses, bindings and planar dependencies without flattening',()=>{
     const g=new Game(),id=g.createDesign('平面',triangle());let doc=addSpatial(emptySpatialDoc(),'planar',{x:.1,y:.2,z:.3,rx:.4,ry:.5,rz:.6,scale:.2,did:Number(id.slice(1))})
     doc=addSpatial(doc,'sphere',{x:0,y:0,z:0,r:.4})

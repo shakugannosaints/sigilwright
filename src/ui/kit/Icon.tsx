@@ -41,6 +41,12 @@ const reuleaux = (r: number) => {
   return `M${v[0][0].toFixed(2)},${v[0][1].toFixed(2)}A${w.toFixed(2)},${w.toFixed(2)} 0 0,1 ${v[1][0].toFixed(2)},${v[1][1].toFixed(2)}A${w.toFixed(2)},${w.toFixed(2)} 0 0,1 ${v[2][0].toFixed(2)},${v[2][1].toFixed(2)}A${w.toFixed(2)},${w.toFixed(2)} 0 0,1 ${v[0][0].toFixed(2)},${v[0][1].toFixed(2)}Z`
 }
 const P: Record<string, string> = {
+  move: 'M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3',
+  scale: 'M4 14v6h6M14 4h6v6M4 20l6-6M20 4l-6 6M4 4h5v5H4Z',
+  cube: 'M12 3l9 5v9l-9 5-9-5V8ZM3 8l9 5 9-5M12 13v9M12 3v10',
+  plane: 'M3 15l7-9 11 3-7 9ZM12 3v18',
+  lock: 'M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5ZM12 14v3',
+  unlock: 'M7 10V7a5 5 0 0 1 9-3M5 10h14v11H5ZM12 14v3',
   globe: circ(9) + 'M3 12h18M12 3C6 8 6 16 12 21C18 16 18 8 12 3Z',
   grip: 'M8 5h.01M16 5h.01M8 12h.01M16 12h.01M8 19h.01M16 19h.01',
   computer: 'M3 4.5h18v12H3ZM12 16.5v4M7.5 20.5h9',

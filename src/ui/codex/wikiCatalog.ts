@@ -1395,6 +1395,7 @@ WIKI_ENTRIES.push({id:'dimension',group:'dimension',title:'wiki.dimension.title'
  {id:'geometry',title:'wiki.dimension.geometry.title',blocks:[{kind:'text',key:'wiki.dimension.geometry.0'}]},
  {id:'planes',title:'wiki.dimension.planes.title',blocks:[{kind:'text',key:'wiki.dimension.planes.0'}]},
  {id:'navigation',title:'wiki.dimension.navigation.title',blocks:[{kind:'text',key:'wiki.dimension.navigation.0'}]},
+ {id:'workbench',title:'wiki.dimension.workbench.title',blocks:[{kind:'text',key:'wiki.dimension.workbench.0'},{kind:'text',key:'wiki.dimension.workbench.1'}]},
  {id:'fusion',title:'wiki.dimension.fusion.title',blocks:[{kind:'text',key:'wiki.dimension.fusion.0'},{kind:'formula',key:'wiki.dimension.fusion.1'}]},
  {id:'links',title:'wiki.dimension.links.title',blocks:[{kind:'text',key:'wiki.dimension.links.0'},{kind:'formula',key:'wiki.dimension.links.1'}]},
  {id:'duality',title:'wiki.dimension.duality.title',blocks:[{kind:'text',key:'wiki.dimension.duality.0'}]},

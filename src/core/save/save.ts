@@ -509,11 +509,13 @@ function cleanDraftEditor(raw:NonNullable<StudioDraft['editor']>,doc:SigilDoc):N
   const s=raw.spatial
   if(s&&typeof s==='object'){
     const p:NonNullable<NonNullable<StudioDraft['editor']>['spatial']>={}
-    const enums={mode:['draw','observe'],gizmo:['translate','rotate','scale'],view:['free','front','back','left','right','top','bottom','plane'],panel:['tools','objects','analysis'],solid:['tetrahedron','cube','octahedron','icosahedron','dodecahedron']}
+    const enums={mode:['draw','observe'],gizmo:['translate','rotate','scale'],view:['free','front','back','left','right','top','bottom','plane'],panel:['tools','objects','properties','analysis','canvas'],solid:['tetrahedron','cube','octahedron','icosahedron','dodecahedron']}
     for(const [key,values]of Object.entries(enums)){const value=s[key as keyof typeof enums];if(typeof value==='string'&&values.includes(value))Object.assign(p,{[key]:value})}
     if(typeof s.tool==='string'&&s.tool.length<=64)p.tool=s.tool
     if(Array.isArray(s.hidden))p.hidden=[...new Set(s.hidden.filter(id=>typeof id==='string'&&ids.has(id)))].slice(0,2048)
     if(typeof s.solo==='string'&&ids.has(s.solo))p.solo=s.solo
+    for(const key of ['isolated','locked'] as const)if(Array.isArray(s[key]))p[key]=[...new Set(s[key]!.filter(id=>typeof id==='string'&&ids.has(id)))].slice(0,2048)
+    for(const key of ['showGrid','showBoundary'] as const)if(typeof s[key]==='boolean')p[key]=s[key]
     if(typeof s.clip==='number'&&Number.isFinite(s.clip)&&Math.abs(s.clip)<=1)p.clip=s.clip
     const c=s.camera,vec=(v:unknown):v is number[]=>Array.isArray(v)&&v.length===3&&v.every(n=>typeof n==='number'&&Number.isFinite(n)&&Math.abs(n)<1e4)
     if(c&&vec(c.position)&&vec(c.target)&&vec(c.up)&&Math.hypot(...c.up)>1e-8&&Math.hypot(...c.position.map((x,i)=>x-c.target[i]))>1e-8&&Number.isFinite(c.zoom)&&c.zoom>=.25&&c.zoom<=30)p.camera={position:[...c.position],target:[...c.target],up:[...c.up],zoom:c.zoom}

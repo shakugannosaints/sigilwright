@@ -1,0 +1,170 @@
+import assert from 'node:assert/strict'
+import { createRequire } from 'node:module'
+import { mkdir, writeFile } from 'node:fs/promises'
+import { existsSync } from 'node:fs'
+import { resolve } from 'node:path'
+const { chromium } = createRequire(import.meta.url)('playwright')
+const base = process.argv[2] ?? 'http://127.0.0.1:5187'
+const out = resolve(process.argv[3] ?? 'F:/temp/codex/spatial-workbench-audit')
+await mkdir(out, { recursive: true })
+const edge = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
+const browser = await chromium.launch({ headless: true, ...(existsSync(edge) ? { executablePath: edge } : {}) })
+const checks = [], errors = [], layouts = []
+const check = (name, actual, expected = true) => { assert.deepEqual(actual, expected, name); checks.push(name) }
+const state = page => page.evaluate(() => {
+  const s = window.dimensionFixture.studio.getState()
+  return { doc: s.doc, selected: s.selection, undo: s.undo.length, editor: s.spatialEditor }
+})
+async function open(options) {
+  const page = await browser.newPage(options)
+  page.setDefaultTimeout(8000)
+  page.on('pageerror', e => errors.push(e.message))
+  await page.addInitScript(() => {
+    window.analysisRequests = 0
+    const NativeWorker = window.Worker
+    window.Worker = class extends NativeWorker {
+      constructor(url, options) { super(url, options); this.role = options?.name }
+      postMessage(...args) { if (['analysis', 'economy'].includes(this.role)) window.analysisRequests++; return super.postMessage(...args) }
+    }
+  })
+  await page.goto(base + '/tests/fixtures/dimension.html',{waitUntil:'domcontentloaded',timeout:30000})
+  await page.waitForFunction(() => window.dimensionFixture?.studio.getState().solveReady,{},{timeout:20000})
+  return page
+}
+async function settle(page) { await page.waitForFunction(() => window.dimensionFixture.studio.getState().solveReady) }
+async function layout(page, name) {
+  const value = await page.evaluate(() => {
+    const rect = selector => { const r = document.querySelector(selector).getBoundingClientRect(); return { x:r.x, y:r.y, w:r.width, h:r.height } }
+    return { viewport:[innerWidth,innerHeight], width:document.documentElement.scrollWidth, height:document.documentElement.scrollHeight, canvas:rect('.spatial-canvas'), inspector:rect('.spatial-inspector'), objects:rect('.spatial-outliner') }
+  })
+  check(name + ': no page overflow', value.width <= value.viewport[0] && value.height <= value.viewport[1])
+  check(name + ': usable canvas', value.canvas.w >= 220 && value.canvas.h >= 180)
+  check(name + ': tool labels fit buttons', await page.locator('.spatial-tool-grid .btn').evaluateAll(es=>es.filter(e=>e.offsetHeight>0).every(e=>e.scrollHeight<=e.clientHeight+1&&e.scrollWidth<=e.clientWidth+1)))
+  layouts.push({ name, ...value })
+  await page.screenshot({ path:resolve(out, name + '.png') })
+}
+try {
+  const page = await open({ viewport:{ width:1440,height:900 } })
+  const canvas = page.locator('.spatial-canvas canvas'), rows = page.locator('.spatial-object-pick')
+  await rows.first().click()
+  const position = page.getByRole('textbox', { name:'#1 x',exact:true })
+  check('selected properties visible immediately', await position.isVisible())
+  check('properties have no preceding tool scroll', await position.evaluate(e => e.getBoundingClientRect().top < 400))
+  const initial = await state(page)
+  await position.fill('0.45'); await position.press('Tab'); await settle(page)
+  check('numeric edit commits value', (await state(page)).doc.spatial.objects[0].p.x, .45)
+  check('numeric edit makes one undo', (await state(page)).undo, initial.undo + 1)
+  await canvas.focus(); await page.keyboard.press('Control+z'); await settle(page)
+  check('undo restores numeric edit', (await state(page)).doc, initial.doc)
+  await page.getByRole('textbox',{name:'图元名称',exact:true}).fill('主球域')
+  await page.getByRole('textbox',{name:'图元名称',exact:true}).press('Tab')
+  check('rename makes one undo', (await state(page)).undo, initial.undo + 1)
+  await canvas.focus(); await page.keyboard.press('Control+z'); await settle(page)
+  await page.evaluate(() => { const s=window.dimensionFixture.studio.getState(); window.beforeView={doc:s.doc,undo:s.undo,requests:window.analysisRequests} })
+  await canvas.focus(); await page.keyboard.press('h')
+  await page.waitForFunction(() => window.dimensionFixture.studio.getState().spatialEditor.hidden.includes('v1'))
+  check('H hides selected object', await page.locator('[data-object-id="v1"]').getAttribute('class').then(c=>c.includes('is-hidden')))
+  await rows.nth(1).click(); await rows.nth(3).click({ modifiers:['Shift'] })
+  check('list Shift selects range', (await state(page)).selected, ['v2','v3','v4'])
+  await rows.nth(2).click({ modifiers:['Control'] })
+  check('list Ctrl toggles selection', (await state(page)).selected, ['v2','v4'])
+  await canvas.focus(); await page.keyboard.press('/')
+  await page.waitForFunction(() => window.dimensionFixture.studio.getState().spatialEditor.isolated?.length===2)
+  check('multi object isolation shows only selection', await page.locator('.spatial-object-list>div:not(.is-hidden)').count(), 2)
+  await page.keyboard.press('/')
+  await page.waitForFunction(() => !window.dimensionFixture.studio.getState().spatialEditor.isolated)
+  check('leaving isolation restores prior visibility', await page.locator('.spatial-object-list>div.is-hidden').count(), 1)
+  await page.keyboard.press('Alt+h')
+  check('Alt H restores all', await page.locator('.spatial-object-list>div.is-hidden').count(), 0)
+  await page.getByRole('button',{name:'锁定编辑 · #1',exact:true}).click()
+  await rows.first().click()
+  check('locked properties cannot be edited', await position.isDisabled())
+  await canvas.focus(); await page.keyboard.press('g'); await page.keyboard.press('x'); await page.keyboard.press('1'); await page.keyboard.press('Enter'); await page.keyboard.press('Delete')
+  check('locked selection resists transforms and deletion', (await state(page)).doc, initial.doc)
+  await page.getByRole('button',{name:'取消选择',exact:true}).click()
+  const box = await canvas.boundingBox()
+  await page.mouse.move(box.x+10,box.y+10); await page.mouse.down(); await page.mouse.move(box.x+box.width-10,box.y+box.height-45,{steps:8}); await page.mouse.up()
+  check('box selection excludes locked object', (await state(page)).selected.sort(), ['v2','v3','v4','v5','v6'])
+  await page.getByRole('button',{name:'解锁编辑 · #1',exact:true}).click()
+  await page.getByRole('textbox',{name:'搜索名称、类型或编号',exact:true}).fill('球域')
+  check('object filter matches type', await rows.count(), 3)
+  await page.getByRole('button',{name:'全选可见',exact:true}).click()
+  check('select all respects filter', (await state(page)).selected.sort(), ['v1','v3','v5'])
+  await page.getByRole('textbox',{name:'搜索名称、类型或编号',exact:true}).press('Control+a')
+  check('shortcuts do not steal text input', (await state(page)).selected.sort(), ['v1','v3','v5'])
+  await page.getByRole('button',{name:'清除搜索',exact:true}).click()
+  await page.getByRole('button',{name:'隐藏未选中',exact:true}).click()
+  check('hide unselected works in bulk', await page.locator('.spatial-object-list>div.is-hidden').count(), 3)
+  await canvas.focus(); await page.keyboard.press('Alt+h')
+  await page.getByLabel('视图显示',{exact:true}).click()
+  await page.getByLabel('显示工作平面网格',{exact:true}).uncheck()
+  await page.getByLabel('显示界球',{exact:true}).uncheck()
+  await page.getByLabel('视图显示',{exact:true}).click()
+  check('display operations preserve geometry and undo', await page.evaluate(() => {const s=window.dimensionFixture.studio.getState();return s.doc===window.beforeView.doc&&s.undo===window.beforeView.undo}))
+  check('display operations request no extra analysis', await page.evaluate(() => window.analysisRequests-window.beforeView.requests),0)
+  await rows.first().click()
+  await canvas.focus(); await page.keyboard.press('g'); await page.keyboard.press('x'); await page.keyboard.type('0.1'); await page.keyboard.press('Escape')
+  check('modal cancellation restores drawing', (await state(page)).doc, initial.doc)
+  check('cancel makes no undo record', (await state(page)).undo, initial.undo)
+  await page.keyboard.press('g'); await page.keyboard.press('x'); await page.keyboard.type('0.1'); await page.keyboard.press('Enter')
+  check('modal transform still commits precisely', Math.abs((await state(page)).doc.spatial.objects[0].p.x-.4)<1e-9)
+  check('modal transform makes one undo', (await state(page)).undo, initial.undo+1)
+  await page.keyboard.press('Control+z'); await settle(page)
+  await layout(page,'desktop-properties')
+  await page.setViewportSize({width:1024,height:720});await layout(page,'desktop-compact')
+  await page.getByRole('button',{name:'English',exact:true}).click();await layout(page,'desktop-english')
+  check('English has no raw spatial keys', !(await page.locator('body').innerText()).match(/spatial\.[a-z]/))
+
+  const phone = await open({ viewport:{width:390,height:844},hasTouch:true,isMobile:true })
+  await layout(phone,'phone-tools')
+  check('phone uses touch instructions', await phone.locator('.spatial-canvas-hint').innerText().then(s=>s.includes('单指')&&!s.includes('中键')))
+  await phone.locator('.spatial-mobile-tabs').getByRole('button',{name:'图元',exact:true}).tap()
+  await phone.locator('.spatial-object-pick').first().tap()
+  await phone.getByRole('button',{name:'隐藏图元 · #1',exact:true}).tap()
+  check('touch visibility control works', await phone.locator('.spatial-object-list>div.is-hidden').count(),1)
+  await phone.locator('.spatial-mobile-tabs').getByRole('button',{name:'精确参数',exact:true}).tap()
+  check('phone has dedicated property panel', await phone.getByRole('textbox',{name:'#1 x',exact:true}).isVisible())
+  await phone.getByRole('button',{name:'显示图元',exact:true}).tap()
+  await phone.getByRole('textbox',{name:'#1 x',exact:true}).fill('0.42')
+  await phone.getByRole('textbox',{name:'#1 x',exact:true}).press('Enter')
+  check('touch numeric edit commits', (await state(phone)).doc.spatial.objects[0].p.x,.42)
+  await layout(phone,'phone-properties')
+  await phone.locator('.spatial-mobile-tabs').getByRole('button',{name:'精确参数',exact:true}).tap()
+  check('active mobile tab collapses for more canvas', await phone.locator('.spatial-inspector').isHidden())
+  await phone.locator('.spatial-mobile-tabs').getByRole('button',{name:'工具',exact:true}).tap()
+  await phone.locator('.spatial-tools').getByRole('button',{name:'球域',exact:true}).tap()
+  const beforeTouch = await state(phone), c = await phone.locator('.spatial-canvas canvas').boundingBox(), cdp = await phone.context().newCDPSession(phone)
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:c.x+80,y:c.y+100,id:0},{x:c.x+160,y:c.y+100,id:1}]})
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:c.x+70,y:c.y+120,id:0},{x:c.x+190,y:c.y+120,id:1}]})
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+  check('two finger navigation preserves drawing', (await state(phone)).doc, beforeTouch.doc)
+  check('two finger navigation makes no undo', (await state(phone)).undo, beforeTouch.undo)
+  const stroke=[{x:c.x+c.width*.6,y:c.y+c.height*.45,id:0}]
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:stroke})
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{...stroke[0],x:stroke[0].x+30,y:stroke[0].y+25}]})
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchCancel',touchPoints:[]})
+  check('cancelled touch stroke is discarded', (await state(phone)).doc,beforeTouch.doc)
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:stroke})
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{...stroke[0],x:stroke[0].x+30,y:stroke[0].y+25}]})
+  await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+  check('one finger drawing creates a sphere', (await state(phone)).doc.spatial.objects.length,beforeTouch.doc.spatial.objects.length+1)
+  check('touch drawing makes one undo', (await state(phone)).undo,beforeTouch.undo+1)
+  await phone.getByRole('button',{name:'English',exact:true}).click();await layout(phone,'phone-english')
+
+  await page.getByRole('button',{name:'中文',exact:true}).click()
+  await page.evaluate(()=>{const f=window.dimensionFixture,g=f.game();g.state.research=g.state.research.filter(id=>!id.startsWith('r.dimension.')||id==='r.dimension.entry');g.invalidate();f.studio.getState().set({solveEnabled:false})})
+  const sphereTool=page.locator('.spatial-tools').getByRole('button',{name:'球域',exact:true})
+  check('research still gates sphere construction',await sphereTool.isDisabled())
+  await sphereTool.hover({force:true});await page.locator('.tip').waitFor()
+  check('locked tool explains missing research',await page.locator('.tip').innerText().then(s=>s.includes('需要研究')))
+  await page.mouse.move(5,5)
+  await page.locator('.spatial-object-pick').first().click()
+  await canvas.focus();await page.keyboard.press('h')
+  check('visibility remains free at entry stage',await page.locator('.spatial-object-list>div.is-hidden').count(),1)
+  check('advanced imported parameters stay protected',await position.isDisabled())
+  check('no uncaught browser errors', errors, [])
+  console.log(JSON.stringify({passed:checks.length,checks,layouts,errors,physicalTouchDevice:false},null,2))
+} finally {
+  await writeFile(resolve(out,'report.json'),JSON.stringify({checks,layouts,errors,physicalTouchDevice:false},null,2)+'\n')
+  await browser.close()
+}

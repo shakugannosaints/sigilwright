@@ -42,8 +42,9 @@ export interface StudioDraft {
 }
 export interface SpatialEditorState {
   mode?:'draw'|'observe';tool?:string;solid?:import('../spatial/types').SolidKind;gizmo?:'translate'|'rotate'|'scale'
-  view?:'free'|'front'|'back'|'left'|'right'|'top'|'bottom'|'plane';panel?:'tools'|'objects'|'analysis'
-  hidden?:string[];solo?:string;clip?:number
+  view?:'free'|'front'|'back'|'left'|'right'|'top'|'bottom'|'plane';panel?:'tools'|'objects'|'properties'|'analysis'|'canvas'
+  hidden?:string[];solo?:string;isolated?:string[];locked?:string[];clip?:number
+  showGrid?:boolean;showBoundary?:boolean
   camera?:{position:number[];up:number[];target:number[];zoom:number}
 }
 export interface StudioEditorState {
