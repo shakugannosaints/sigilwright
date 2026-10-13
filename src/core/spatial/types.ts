@@ -1,5 +1,7 @@
 import type { ElementId, Params, SigilDoc } from '../sigil/types'
 import type { ConfluenceGroup } from './confluence'
+import type { ClosedCurveRelation } from './topology'
+import type { SpatialDuality } from './duality'
 export interface V3 { x:number; y:number; z:number }
 export type SolidKind = 'tetrahedron' | 'cube' | 'octahedron' | 'icosahedron' | 'dodecahedron'
 export type SpatialKind = 'point' | 'plane' | 'segment' | 'circle' | 'sphere' | 'solid' | 'planar' | 'reference'
@@ -22,10 +24,13 @@ export interface SpatialCore {
 export interface SpatialSphere { id:string; c:V3; r:number; ids:string[] }
 export interface SpatialPath { id:string; ids:string[]; points:V3[]; closed?:boolean; guide?:boolean;color?:string }
 export interface SpatialContact { ids:string[]; point:V3; kind:'point'|'circle'; radius?:number }
-export interface SpatialFusion { product:ElementId; sources:string[]; spheres:string[]; points:V3[]; angle:number; value:number }
+export interface SpatialConfluenceProof { route?:'geometric'|'linked'; rings?:string[]; links?:ClosedCurveRelation[]; stability?:number }
+export interface SpatialFusion extends SpatialConfluenceProof { product:ElementId; sources:string[]; spheres:string[]; points:V3[]; angle:number; value:number }
 export interface SpatialIssue { key:string; ids:string[]; detail?:string }
 export interface SpatialResult {
   confluences?:ConfluenceGroup[]
+  curveRelations?:ClosedCurveRelation[]
+  dualities?:SpatialDuality[]
   imports?: {did:number;scale:number;elements:ElementId[]}[]
   complete:boolean; paths:SpatialPath[]; spheres:SpatialSphere[]; cores:SpatialCore[]; contacts:SpatialContact[]
   fusions:SpatialFusion[]; issues:SpatialIssue[]; symmetry:number; elapsedMs:number; candidateCount:number

@@ -25,7 +25,7 @@ const stages:{id:string;icon:string;cost:Record<string,string>}[]=[
 for(const [i,s] of stages.entries())defineResearch({id:`r.dimension.${s.id}`,branch:'boundary',tier:6,visibleAfter:'ending',requiresFlag:'ending',
   nameKey:`rs.dimension.${s.id}`,descKey:`rs.dimension.${s.id}.desc`,icon:s.icon,cost:s.cost,
   requires:i?[`r.dimension.${stages[i-1].id}`]:[],col:i,row:0,
-  unlocks:s.id==='ternary'?{nodes:['fusion3'],rules:['st.space.ternary']}:s.id==='compound'?{rules:['st.space.symmetry']}:s.id==='solids'?{rules:['tetrahedron','cube','octahedron','icosahedron','dodecahedron'].map(k=>`core.space.${k}`)}:{},mods:[{stat:'dimension.stage',op:'add',value:1,source:`r.dimension.${s.id}`}],
+  unlocks:s.id==='spheres'?{rules:['st.space.binary']}:s.id==='binary'?{rules:['st.space.binaryComplete']}:s.id==='ternary'?{nodes:['fusion3'],rules:['st.space.ternary']}:s.id==='compound'?{rules:['st.space.symmetry']}:s.id==='solids'?{rules:['tetrahedron','cube','octahedron','icosahedron','dodecahedron'].map(k=>`core.space.${k}`)}:{},mods:[{stat:'dimension.stage',op:'add',value:1,source:`r.dimension.${s.id}`}],
 })
 for(const p of [
   {id:'planeOffset',requires:['spheres'],main:1,col:1},
@@ -36,6 +36,11 @@ for(const p of [
   cost:Object.fromEntries(Object.entries(stages[p.main].cost).map(([k,v])=>[k,new Decimal(v).mul(.25).toString()])),unlocks:{},
   mods:[{stat:'dimension.plane',op:'add',value:1,source:`r.dimension.${p.id}`}],
 })
+for(const p of [
+  {id:'link',main:3,requires:'binary',col:3},
+  {id:'duality',main:4,requires:'solids',col:4},
+])defineResearch({id:`r.dimension.${p.id}`,branch:'boundary',tier:6,visibleAfter:'ending',requiresFlag:'ending',requires:[`r.dimension.${p.requires}`],col:p.col,row:3,icon:p.id==='link'?'circle':'tri',
+  nameKey:`rs.dimension.${p.id}`,descKey:`rs.dimension.${p.id}.desc`,cost:Object.fromEntries(Object.entries(stages[p.main].cost).map(([k,v])=>[k,new Decimal(v).mul(.25).toString()])),unlocks:{rules:[`st.space.${p.id}`]},mods:[]})
 defineResearch({id:'r.dimension.capacity',branch:'boundary',tier:6,visibleAfter:'ending',requiresFlag:'ending',requires:['r.dimension.solids'],col:4,row:1,
   nameKey:'rs.dimension.capacity',descKey:'rs.dimension.capacity.desc',icon:'capacity',cost:{fireWind:'3e170',earthWater:'3e170'},growth:4,levels:12,
   unlocks:{},modsAt:n=>[{stat:'dimension.capacity',op:'add',value:n*32,source:'r.dimension.capacity'}]})

@@ -3,10 +3,12 @@ import { analyze } from '../sigil/analyze'
 import { emptyDoc, ELEMENTS, type AnalyzeContext, type ElementId, type SigilAnalysis, type SigilDoc } from '../sigil/types'
 import { secondaryOf, ternaryOf } from '../elements'
 import { allocateConfluences,type ConfluenceGroup } from './confluence'
+import { closedCircle, circleGeometryKey, relateClosedCurves, stableCurveTree, type ClosedCurveRelation } from './topology'
+import { spatialDualities } from './duality'
 import { resolveSpatial } from './ops'
 import { SOLID_ELEMENTS, recognizeSolid, solidGeometry,edgeSolids } from './solids'
 import { CONTACT_EPS, add3, center3, circlePoints, circleContacts, circleMaxDistance, segmentCircle, cross3, dist3, dot3, len3, pointKey, rotate3, scale3, segmentContact, spherePlane, sphereSphere, sub3, threeSpheres, transform3, unit3, v3 } from './math'
-import { isSpatial, type SpatialCore, type SpatialFusion, type SpatialIssue, type SpatialObject, type SpatialPath, type SpatialResult, type SpatialSigilDoc, type V3 } from './types'
+import { isSpatial, type SpatialConfluenceProof, type SpatialCore, type SpatialFusion, type SpatialIssue, type SpatialObject, type SpatialPath, type SpatialResult, type SpatialSigilDoc, type V3 } from './types'
 
 export interface SpatialResolver {
   owner?:object
@@ -135,6 +137,7 @@ export function analyzeSpatial(doc:SpatialSigilDoc,ctx:AnalyzeContext,resolver:S
     const world=(p:V3)=>poses.reduceRight((p,pose)=>transform3(p,pose),p)
     const worldScale=poses.reduce((n,p)=>n*(p.scale??1),1)
     const resolved=resolveSpatial(body),permissions=spatialPermissionIssues(body,spatialCapabilities(ctx))
+    if(resolved.invalid.length)complete=false
     for(const id of resolved.invalid)issue('binding',[`${prefix}${id}`])
     for(const o of resolved.objects) {
       if(++objectCount>MAX_OBJECTS){complete=false;return}
@@ -249,40 +252,92 @@ export function analyzeSpatial(doc:SpatialSigilDoc,ctx:AnalyzeContext,resolver:S
     const inner=c.solid&&spheres.find(s=>dist3(s.c,c.center)<=CONTACT_EPS&&Math.abs(s.r-c.radius*solidGeometry(c.solid!).inradius)<=CONTACT_EPS)
     if(inner)c.value*=structure('st.space.insphere',[...c.objectIds,inner.id],ctx.tune('st.incircle.mul',1.5))
   }
-  const groups:ConfluenceGroup[]=[]
+  const dualityResult=spatialDualities(cores,Math.max(0,MAX_CANDIDATES-candidateCount));candidateCount+=dualityResult.work
+  if(!dualityResult.complete){complete=false;issue('budget',[])}
+  for(const pair of dualityResult.pairs){
+    observations.push({rule:'st.space.duality',highlight:pair.ids})
+    const mul=structure('st.space.duality',pair.ids,1.25)
+    for(const id of [pair.inner,pair.outer])cores.find(c=>c.id===id)!.value*=mul
+  }
+  const groups:ConfluenceGroup[]=[],curveRelations:ClosedCurveRelation[]=[]
   let groupWeight=0
-  const addGroups=(ss:SpatialResult['spheres'],sourceSets:SpatialCore[][],points:V3[],angle:number)=>{
+  const addGroups=(ss:SpatialResult['spheres'],sourceSets:SpatialCore[][],points:V3[],angle:number,proof:SpatialConfluenceProof={route:'geometric'})=>{
     const buckets=sourceSets.map(xs=>ELEMENTS.flatMap(e=>{const members=xs.filter(c=>c.element===e).map(c=>c.id);return members.length?[{element:e,members}]:[]}))
     const sets:string[][]=[],elements:ElementId[]=[]
     const visit=(i:number)=>{
+      if(!complete)return
       if(i===buckets.length){const product=i===2?secondaryOf(elements[0],elements[1]):ternaryOf(elements);if(!product)return
+        const extended=product==='fireWind'||product==='earthWater',rule=i===3?'st.space.ternary':extended?'st.space.binaryComplete':'st.space.binary'
+        if(proof.route==='linked')observations.push({rule:'st.space.link',highlight:[...ss.map(s=>s.id),...proof.rings??[]]})
+        observations.push({rule,highlight:ss.map(s=>s.id)})
+        if(i===3&&level<5||extended&&level<3||ctx.ruleState(rule)!=='mastered'||proof.route==='linked'&&ctx.ruleState('st.space.link')!=='mastered')return
         groupWeight+=sets.reduce((n,xs)=>n+xs.length,0);if(groupWeight>100000||groups.length>=4096){complete=false;return}
-        groups.push({product,spheres:ss.map(s=>s.id),points,angle,sourceSets:[...sets],key:`${product}:${ss.map(s=>sphereKey(s.c,s.r)).sort().join('|')}`});return}
+        groups.push({product,spheres:ss.map(s=>s.id),points,angle,...proof,sourceSets:[...sets],key:product+':'+(proof.route??'geometric')+':'+ss.map(s=>sphereKey(s.c,s.r)).sort().join('|')+':'+(proof.rings??[]).map(id=>circleGeometryKey(circles.find(c=>c.id===id)!)).sort().join('|')});return}
       for(const bucket of buckets[i])if(!elements.includes(bucket.element)){sets.push(bucket.members);elements.push(bucket.element);visit(i+1);sets.pop();elements.pop()}
     }
     visit(0)
   }
-  for(let i=0;i<spheres.length;i++)for(const j of neighbors[i])if(j>i) {
-    const a=spheres[i],b=spheres[j]
-    if(level<2)continue
+  const sourcesFor=(indices:number[])=>indices.map(i=>eligible[i].filter(c=>indices.every(j=>i===j||dist3(c.center,spheres[j].c)>spheres[j].r+CONTACT_EPS)))
+  sphereConfluences:for(let i=0;i<spheres.length;i++)for(const j of neighbors[i])if(j>i) {
+    const a=spheres[i],b=spheres[j],circle=sphereSphere(a.c,a.r,b.c,b.r)!
+    const q=circlePoints(circle,4)[0],angle=Math.min(1,len3(cross3(unit3(sub3(q,a.c)),unit3(sub3(q,b.c)))))
+    if(angle>CONTACT_EPS)addGroups([a,b],sourcesFor([i,j]),[circle.c],angle)
     for(const k of neighbors[j])if(k>j&&neighbors[i].has(k)) {
-      if(++candidateCount>MAX_CANDIDATES){complete=false;break}
+      if(++candidateCount>MAX_CANDIDATES){complete=false;break sphereConfluences}
       const c=spheres[k],ps=threeSpheres(a.c,a.r,b.c,b.r,c.c,c.r)
       if(!ps.length){issue('degenerate',[a.id,b.id,c.id]);continue}
       const q=ps[0],angle=Math.min(1,Math.abs(dot3(unit3(sub3(q,a.c)),cross3(unit3(sub3(q,b.c)),unit3(sub3(q,c.c))))))
       if(angle<=CONTACT_EPS){issue('degenerate',[a.id,b.id,c.id]);continue}
-      const before=groups.length
-      addGroups([a,b,c],[eligible[i].filter(x=>dist3(x.center,b.c)>b.r+CONTACT_EPS&&dist3(x.center,c.c)>c.r+CONTACT_EPS),eligible[j].filter(y=>dist3(y.center,a.c)>a.r+CONTACT_EPS&&dist3(y.center,c.c)>c.r+CONTACT_EPS),eligible[k].filter(z=>dist3(z.center,a.c)>a.r+CONTACT_EPS&&dist3(z.center,b.c)>b.r+CONTACT_EPS)],ps,angle)
-      if(groups.length===before&&complete)issue('sources',[a.id,b.id,c.id])
-      if(!complete)break
+      const sourceSets=sourcesFor([i,j,k]);addGroups([a,b,c],sourceSets,ps,angle)
+      if(sourceSets.some(xs=>!xs.length))issue('sources',[a.id,b.id,c.id])
+      if(!complete)break sphereConfluences
     }
-    if(!complete)break
   }
-  const sourceKeys=new Map(cores.map(c=>[c.id,`${c.element}:${geometryKey(c.vertices.length?c.vertices:[c.center])}`]))
-  if(level<5){for(const group of groups)observations.push({rule:'st.space.ternary',highlight:group.spheres});groups.length=0}
+  // The production layer consumes a closed-curve relation graph. The first
+  // provider is an analytic equator; future curve providers keep this contract.
+  const equators=spheres.map(s=>[...new Map(circles.filter(c=>dist3(c.c,s.c)<=CONTACT_EPS&&Math.abs(c.r-s.r)<=CONTACT_EPS).map(c=>[circleGeometryKey(c),c])).values()])
+  const ringGraph=spheres.map(()=>new Set<number>()),relationCache=new Map<string,ClosedCurveRelation>()
+  const relation=(a:typeof circles[number],b:typeof circles[number])=>{
+    const key=[a.id,b.id].sort().join('|'),old=relationCache.get(key);if(old)return old
+    if(++candidateCount>MAX_CANDIDATES){complete=false;return}
+    const result=relateClosedCurves(closedCircle(a.id,a),closedCircle(b.id,b));relationCache.set(key,result);curveRelations.push(result);return result
+  }
+  type RingProof={rings:string[];links:ClosedCurveRelation[];stability:number;angle:number;points:V3[];key:string}
+  const better=(a:RingProof,b:RingProof|undefined)=>!b||a.stability>b.stability||a.stability===b.stability&&a.key.localeCompare(b.key)<0
+  const ringProof=(selected:typeof circles)=>{
+    const rs:ClosedCurveRelation[]=[]
+    for(let i=0;i<selected.length;i++)for(let j=i+1;j<selected.length;j++){const r=relation(selected[i],selected[j]);if(!r)return;rs.push(r)}
+    const links=stableCurveTree(selected.map(c=>c.id),rs);if(!links)return
+    return {rings:selected.map(c=>c.id),links,stability:links.reduce((n,r)=>n*r.stability,1)**(1/links.length),angle:links.reduce((n,r)=>n*r.angle,1)**(1/links.length),points:links.flatMap(r=>r.points),key:selected.map(circleGeometryKey).sort().join('|')}
+  }
+  ringPairs:for(let i=0;i<spheres.length;i++)for(const j of neighbors[i])if(j>i&&equators[i].length&&equators[j].length){
+    let best:RingProof|undefined
+    for(const a of equators[i])for(const b of equators[j]){const proof=ringProof([a,b]);if(proof&&better(proof,best))best=proof;if(!complete)break ringPairs}
+    if(best){ringGraph[i].add(j);ringGraph[j].add(i);addGroups([spheres[i],spheres[j]],sourcesFor([i,j]),best.points,best.angle,{route:'linked',...best})}
+  }
+  const triples=new Map<string,number[]>()
+  ringTriples:for(let center=0;center<ringGraph.length;center++){
+    const ns=[...ringGraph[center]]
+    for(let a=0;a<ns.length;a++)for(let b=a+1;b<ns.length;b++){
+      if(++candidateCount>MAX_CANDIDATES){complete=false;break ringTriples}
+      const ids=[center,ns[a],ns[b]].sort((a,b)=>a-b);triples.set(ids.join(','),ids)
+    }
+  }
+  ringTripleProofs:for(const indices of triples.values()){
+    let best:RingProof|undefined
+    for(const a of equators[indices[0]])for(const b of equators[indices[1]])for(const c of equators[indices[2]]){
+      if(++candidateCount>MAX_CANDIDATES){complete=false;break ringTripleProofs}
+      const proof=ringProof([a,b,c]);if(proof&&better(proof,best))best=proof
+    }
+    if(best)addGroups(indices.map(i=>spheres[i]),sourcesFor(indices),best.points,best.angle,{route:'linked',...best})
+  }
+  for(const r of curveRelations)if(r.kind==='touching')issue('linkContact',[r.a,r.b])
+  const sourceKeys=new Map(cores.map(c=>[c.id,c.element+':'+geometryKey(c.vertices.length?c.vertices:[c.center])]))
   const allocation=allocateConfluences(groups,new Map(cores.map(c=>[c.id,c.value])),sourceKeys)
   if(level>=5&&spheres.length>=3&&!groups.length)issue('confluence',spheres.slice(0,6).map(s=>s.id))
-  fusions.push(...allocation.fusions);for(const f of fusions)for(const p of f.points)contact(f.spheres,p)
+  fusions.push(...allocation.fusions)
+  const reportLaw=(rule:string,ids:string[])=>{structure(rule,ids,1);const line=lines.find(l=>l.rule===rule)!;line.phase='derive';delete line.mul}
+  for(const f of fusions){reportLaw(f.sources.length===3?'st.space.ternary':'st.space.binary',f.spheres);if(f.route==='linked')reportLaw('st.space.link',[...f.spheres,...f.rings??[]])}for(const f of fusions)for(const p of f.points)contact(f.spheres,p)
   if(candidateCount>MAX_CANDIDATES||pairs.length>MAX_CANDIDATES||!allocation.complete||groupWeight>100000||groups.length>=4096){complete=false;issue('budget',[])}
   const symmetryResult=spaceSymmetry(cores,spheres,live,circles),foundSymmetry=symmetryResult.n
   if(!symmetryResult.complete){complete=false;issue('budget',[])}
@@ -292,7 +347,7 @@ export function analyzeSpatial(doc:SpatialSigilDoc,ctx:AnalyzeContext,resolver:S
   if(complete){for(const extra of imports)output[extra.elements[0]]+=extra.value*eta*symMul;for(const c of cores)output[c.element]+=c.value*eta*symMul;for(const f of fusions)output[f.product]+=f.value*eta*symMul}
   for(const c of cores)if(c.solid)lines.push({rule:`core.space.${c.solid}`,phase:'core',state:'mastered',active:true,count:1,value:c.value,highlight:c.objectIds,points:[]})
   if(symmetry>1)lines.push({rule:'st.space.symmetry',phase:'global',state:'mastered',active:true,mul:symMul,count:symmetry,highlight:[...spheres.map(s=>s.id),...cores.flatMap(c=>c.objectIds)],points:[]})
-  const result:SpatialResult={confluences:groups,imports,complete,paths,spheres,cores,contacts,fusions,issues,symmetry,elapsedMs:performance.now()-start,candidateCount}
+  const result:SpatialResult={confluences:groups,curveRelations,dualities:dualityResult.pairs,imports,complete,paths,spheres,cores,contacts,fusions,issues,symmetry,elapsedMs:performance.now()-start,candidateCount}
   const base=analyze(emptyDoc(),{...ctx,ink:undefined},{namedFilter:()=>false})
   const total=ELEMENTS.reduce((n,e)=>n+output[e],0),geometricFour=['fire','earth','water','wind'].reduce((n,e)=>n+output[e as ElementId],0)
   const a:SigilAnalysis={...base,kind:'generator',purposeSwitchable:false,output,total,geometricFour,m:1,T:0,load,expandedLoad:load,capacity,eta,
@@ -310,6 +365,9 @@ function spaceSymmetry(cores:SpatialCore[],spheres:SpatialResult['spheres'],path
   const nonzero=points.filter(q=>len3(q.p)>CONTACT_EPS)
   const a=nonzero[0],b=a&&nonzero.find(q=>len3(cross3(a.p,q.p))>CONTACT_EPS)
   if(!a||!b)return {n:1,complete:true}
+  const origin=points[0].p,offsets=points.map(q=>sub3(q.p,origin)),first=offsets.find(p=>len3(p)>CONTACT_EPS),second=first&&offsets.find(p=>len3(cross3(first,p))>CONTACT_EPS)
+  if(!first||!second||!offsets.some(p=>Math.abs(dot3(p,unit3(cross3(first,second))))>CONTACT_EPS))return {n:1,complete:true}
+  const axes:V3[]=[]
   const u=unit3(a.p),v=unit3(sub3(b.p,scale3(u,dot3(u,b.p)))),w=cross3(u,v)
   const aCandidates=nonzero.filter(q=>q.tag===a.tag&&Math.abs(len3(q.p)-len3(a.p))<=CONTACT_EPS)
   const bCandidates=nonzero.filter(q=>q.tag===b.tag&&Math.abs(len3(q.p)-len3(b.p))<=CONTACT_EPS)
@@ -328,7 +386,9 @@ function spaceSymmetry(cores:SpatialCore[],spheres:SpatialResult['spheres'],path
       &&edges.every(edge=>{const a=turn(edge.a),b=turn(edge.b);return nearby(a,key=>(byEdge.get(key)??[]).some(o=>dist3(o.a,a)<=CONTACT_EPS&&dist3(o.b,b)<=CONTACT_EPS))})
       &&circles.every(c=>circles.some(o=>charge()&&Math.abs(o.r-c.r)<=CONTACT_EPS&&dist3(o.c,turn(c.c))<=CONTACT_EPS&&Math.abs(dot3(o.n,turn(c.n)))>=1-CONTACT_EPS))
     if(work>2_000_000)return {n:1,complete:false}
-    if(matches)count++
+    if(matches){count++;const ex=turn(v3(1,0,0)),ey=turn(v3(0,1,0)),ez=turn(v3(0,0,1)),trace=ex.x+ey.y+ez.z
+      if(trace<3-CONTACT_EPS){let axis=v3(ey.z-ez.y,ez.x-ex.z,ex.y-ey.x);if(len3(axis)<=CONTACT_EPS)axis=[add3(ex,v3(1,0,0)),add3(ey,v3(0,1,0)),add3(ez,v3(0,0,1))].sort((a,b)=>len3(b)-len3(a))[0];axis=unit3(axis);if(!axes.some(n=>Math.abs(dot3(n,axis))>=1-CONTACT_EPS))axes.push(axis)}
+    }
   }
-  return {n:Math.max(1,count),complete:true}
+  return {n:axes.length>1?Math.max(1,count):1,complete:true}
 }

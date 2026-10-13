@@ -1,10 +1,11 @@
 import Decimal,{type DecimalSource} from 'break_eternity.js'
 import type { ElementId } from '../sigil/types'
-import type { SpatialFusion,V3 } from './types'
+import type { SpatialConfluenceProof,SpatialFusion,V3 } from './types'
 
-export interface ConfluenceGroup {
+export interface ConfluenceGroup extends SpatialConfluenceProof {
   product:ElementId;spheres:string[];points:V3[];angle:number;sourceSets:string[][];key:string
 }
+export const confluenceEfficiency=(proof:SpatialConfluenceProof&{angle:number})=>proof.route==='linked'?.75*(proof.stability??0):proof.angle
 /** Each group is a Cartesian product of independent, distinct element classes.
  * Its best remaining tuple is simply the best unused member of each class.
  * A priority queue reproduces exhaustive greedy allocation without expanding that product. */
@@ -18,7 +19,7 @@ export function allocateConfluences(groups:ConfluenceGroup[],values:Map<string,D
   const refresh=(e:Entry):boolean=>{
     for(let i=0;i<e.sets.length;i++){while(e.indices[i]<e.sets[i].length&&used.has(e.sets[i][e.indices[i]]))e.indices[i]++;if(e.indices[i]>=e.sets[i].length)return false}
     e.sources=e.sets.map((xs,i)=>xs[e.indices[i]])
-    e.score=e.sources.reduce((n,id)=>n.mul(rates.get(id)??0),new Decimal(1)).pow(1/e.sources.length).mul(e.group.angle).mul(e.sources.length===2?.5:1).mul(income[e.group.product]??1)
+    e.score=e.sources.reduce((n,id)=>n.mul(rates.get(id)??0),new Decimal(1)).pow(1/e.sources.length).mul(confluenceEfficiency(e.group)).mul(e.sources.length===2?.5:1).mul(income[e.group.product]??1)
     e.key=`${e.group.key}:${e.sources.map(id=>keys.get(id)??id).sort().join('|')}`
     return e.score.gt(0)
   }
@@ -30,8 +31,8 @@ export function allocateConfluences(groups:ConfluenceGroup[],values:Map<string,D
     if(!refresh(e))continue
     if(e.sources.some((id,i)=>id!==sources[i])){push(e);continue}
     e.sources.forEach(id=>used.add(id))
-    fusions.push({product:e.group.product,spheres:e.group.spheres,points:e.group.points,angle:e.group.angle,sources:e.sources,value:e.score.toNumber()})
+    fusions.push({product:e.group.product,spheres:e.group.spheres,points:e.group.points,angle:e.group.angle,route:e.group.route??'geometric',rings:e.group.rings,links:e.group.links,stability:e.group.stability,sources:e.sources,value:e.score.toNumber()})
     if(refresh(e))push(e)
   }
-  return {fusions,complete,work,amount:(f:SpatialFusion)=>f.sources.reduce((n,id)=>n.mul(rates.get(id)??0),new Decimal(1)).pow(1/f.sources.length).mul(f.angle).mul(f.sources.length===2?.5:1)}
+  return {fusions,complete,work,amount:(f:SpatialFusion)=>f.sources.reduce((n,id)=>n.mul(rates.get(id)??0),new Decimal(1)).pow(1/f.sources.length).mul(confluenceEfficiency(f)).mul(f.sources.length===2?.5:1)}
 }

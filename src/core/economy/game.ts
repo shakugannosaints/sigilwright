@@ -299,7 +299,7 @@ export class Game {
         this._ctx.ins = { slots, cap: st.get('ins.cap'), a: st.get('ins.a'), p: st.get('ins.p'), capRatio: st.get('ins.capRatio') }
       }
       // Purpose selection invalidates previews made by the automatic processing classifier.
-      this._ctxKey = JSON.stringify([10, this._ctx.ink?.geometry, this._ctx.ins, this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, this._ctx.wardTier, this.economicSubDepth(), st.get('sub.cycles'), rules, paidResearch, [...tunes].sort(), [...tuneAdds].sort(),this._ctx.dimension])
+      this._ctxKey = JSON.stringify([11, this._ctx.ink?.geometry, this._ctx.ins, this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, this._ctx.wardTier, this.economicSubDepth(), st.get('sub.cycles'), rules, paidResearch, [...tunes].sort(), [...tuneAdds].sort(),this._ctx.dimension])
     }
     return this._ctx
   }

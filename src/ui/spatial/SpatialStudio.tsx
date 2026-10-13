@@ -223,8 +223,8 @@ export function SpatialStudio() {
           <p className="mono">{t('spatial.load')}: {fmt(analysis.load,nf)} / {fmt(analysis.capacity,nf)} · η {fmt(analysis.eta,nf)}</p>
           <p>{t('spatial.cores',{n:analysis.spatial?.cores.length??0})} · {t('spatial.symmetry',{n:analysis.spatial?.symmetry??1})}</p>
           <div className="spatial-rates">{ELEMENTS.filter(e=>rates?.[e].gt(0)||(analysis.output[e]??0)>0).map(e=><div key={e}><span style={{color:`var(--${e})`}}>{t(`res.${e}`)}</span><span className="mono">{fmt(rates?.[e]??analysis.output[e],nf,true)}/s</span></div>)}</div>
-          {displayedFusions.map((f,i)=><button key={i} className="spatial-fusion" onClick={()=>setHighlight([...f.spheres,...f.sources.flatMap(id=>analysis.spatial?.cores.find(c=>c.id===id)?.objectIds??[])])}>
-            {t(`res.${f.product}`)} · {t('spatial.angle')} {fmt(f.angle,nf)}<small>{f.spheres.join(' + ')}</small>
+          {displayedFusions.map((f,i)=><button key={i} className="spatial-fusion" onClick={()=>setHighlight([...f.spheres,...f.rings??[],...f.sources.flatMap(id=>analysis.spatial?.cores.find(c=>c.id===id)?.objectIds??[])])}>
+            {t(`res.${f.product}`)} · {t(`spatial.route.${f.route??'geometric'}`)}<small>{t(f.route==='linked'?'spatial.planeAngle':'spatial.angle')} {fmt(f.angle,nf)}{f.route==='linked'?` · ${t('spatial.stability')} ${fmt(f.stability??0,nf)}`:''}</small><small>{f.spheres.join(' + ')}</small>
           </button>)}
           {analysis.spatial?.issues.map((issue,i)=><button className="spatial-issue" key={i} onClick={()=>setHighlight(issue.ids)}>{t(`spatial.issue.${issue.key}`)} {issue.key==='permission'&&issue.detail?t('spatial.permission',{research:t(R.research.get(issue.detail)?.nameKey??issue.detail)}):issue.ids.join(', ')}</button>)}
           {analysis.lines.filter(l=>l.active&&l.phase!=='core').map(l=><button key={l.rule} className="spatial-fusion" onClick={()=>setHighlight(l.highlight)}>{t(`rule.${l.rule}`)} {l.mul?`×${fmt(l.mul,nf)}`:''}</button>)}
