@@ -3,6 +3,7 @@ import { shapePaths, pathPoint } from './paths'
 import { dist, TAU, type V2 } from '../math/vec'
 import type { Core, ShapeDef, SigilDoc, ElementId } from '../sigil/types'
 import { ELEMENTS, type SigilAnalysis } from '../sigil/types'
+import { ELEMENT_COLORS } from '../elements'
 
 // A shared colored design may serve many stages; logarithmic growth bounds its
 // marginal gain without removing the existing chain's attenuation or capacity.
@@ -35,7 +36,8 @@ export function pigmentRGB(amounts: InkAmounts): number[] {
 }
 export const pigmentColor = (amounts: InkAmounts) => `rgb(${pigmentRGB(amounts).map(n => Math.round(n)).join(',')})`
 export function colorAffinity(amounts: InkAmounts, element: ElementId): number {
-  const target = element === 'aether' ? [196, 174, 228] : inkRGB(element)
+  const target = element === 'aether' ? [196, 174, 228] : INK_IDS.includes(element as InkId) ? inkRGB(element as InkId)
+    : ELEMENT_COLORS[element].slice(1).match(/../g)!.map(x=>parseInt(x,16))
   const rgb = pigmentRGB(amounts), distance = Math.sqrt(rgb.reduce((n, v, i) => n + ((v - target[i]) / 255) ** 2, 0))
   return Math.exp(-14 * distance * distance)
 }
@@ -77,6 +79,7 @@ export function pigmentTotals(doc: SigilDoc): InkAmounts {
 }
 /** Strip paint from surfaces that cannot be colored here, without mutating editor snapshots. */
 export function cleanInkDoc(doc: SigilDoc): SigilDoc {
+  if(doc.purpose==='processing'){doc={...doc};delete doc.purpose}
   if (!doc.shapes.some(s => s.ink && (s.guide || s.prim === 'sub'))) return doc
   return { ...doc, shapes: doc.shapes.map(s => {
     if (!s.ink || !s.guide && s.prim !== 'sub') return s

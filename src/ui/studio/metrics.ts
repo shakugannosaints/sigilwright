@@ -20,6 +20,7 @@ export function solvedProduction(geometry: SigilAnalysis, detail?: EconomicDetai
       output: Object.fromEntries(ELEMENTS.map(element => [element, new Decimal(e.output[element])])) as Record<ElementId, Decimal>,
       total: new Decimal(e.total), geometricFour: new Decimal(e.geometricFour),
       ...(e.amplifierInk ? { amplifierInk: e.amplifierInk } : {}),
+      ...(e.spatialFusions?{spatialFusions:e.spatialFusions,spatialComplete:e.spatialComplete}:{}),
     } } : {}) }
 }
 /** Economy output per second of one instance of a design (generators), per element (exact). */

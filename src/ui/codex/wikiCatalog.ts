@@ -37,11 +37,6 @@ export const WIKI_GROUPS: WikiGroup[] = [
     "icon": "stars"
   },
   {
-    "id": "ink",
-    "title": "wiki.group.ink",
-    "icon": "inscription"
-  },
-  {
     "id": "console",
     "title": "wiki.group.console",
     "icon": "command"
@@ -49,11 +44,6 @@ export const WIKI_GROUPS: WikiGroup[] = [
 ]
 
 export const WIKI_ENTRIES: WikiEntry[] = [
-  { id: 'region-rules', group: 'geometry', title: 'wiki.region-rules.title', intro: 'wiki.region-rules.intro',
-    sections: [...['enclosure', 'annulus', 'shared', 'tangent', 'rotation', 'opposition']
-      .map(kind => ({ id: kind, title: `rule.st.region.${kind}`, blocks: [{ kind: 'text' as const, key: `rule.st.region.${kind}.desc` }] })),
-      { id: 'color', title: 'wiki.region-rules.color', blocks: [{ kind: 'text', key: 'wiki.ink-processing.coating.1' }, { kind: 'text', key: 'wiki.ink-processing.mixing.0' }] }],
-    related: ['ink-processing', 'ink-bonus', 'amplifier', 'phases'] },
   { id: 'term-index', group: 'start', title: 'wiki.term-index.title', intro: 'wiki.term-index.intro',
     sections: [{ id: 'definitions', title: 'wiki.term-index.definitions', blocks: [{ kind: 'glossary' }] }], related: ['terms', 'phases', 'console-reference'] },
   {
@@ -913,295 +903,6 @@ export const WIKI_ENTRIES: WikiEntry[] = [
     ]
   },
   {
-    "id": "ink-processing",
-    "group": "ink",
-    "title": "wiki.ink-processing.title",
-    "intro": "processing.help",
-    "sections": [
-      { "id": "use", "title": "wiki.ink-processing.use.title", "blocks": [
-        { "kind": "text", "key": "wiki.ink-processing.intro" },
-        { "kind": "text", "key": "wiki.ink-processing.purpose" },
-        { "kind": "text", "key": "processing.analysis.help" }
-      ] },
-      {"id":"methods","title":"processing.methods","blocks":[
-        {"kind":"text","key":"processing.methods.help"},
-        {"kind":"text","key":"wiki.processing.method.incircle"},
-        {"kind":"text","key":"wiki.processing.method.circum"},
-        {"kind":"text","key":"wiki.processing.method.partition"},
-        {"kind":"text","key":"wiki.processing.method.closed-tangent"},
-        {"kind":"text","key":"wiki.processing.method.annulus"},
-        {"kind":"text","key":"wiki.processing.method.smooth"},
-        {"kind":"text","key":"wiki.processing.method.equiangular"},
-        {"kind":"text","key":"wiki.processing.method.multi-hole"},
-        {"kind":"text","key":"wiki.processing.method.relay"},
-        {"kind":"text","key":"wiki.processing.method.coaxial"},
-        {"kind":"text","key":"wiki.processing.method.scaled"},
-        {"kind":"text","key":"wiki.processing.method.spiral"}
-      ]},
-      {"id":"spatial","title":"processing.spatial","blocks":[
-        {"kind":"text","key":"processing.spatial.help"},
-        {"kind":"text","key":"wiki.processing.spatial.rooms"},
-        {"kind":"text","key":"wiki.processing.spatial.weave"},
-        {"kind":"text","key":"wiki.processing.spatial.hole"},
-        {"kind":"text","key":"wiki.processing.spatial.compound"},
-        {"kind":"formula","key":"wiki.processing.spatial.settlement"},
-        {"kind":"text","key":"wiki.processing.spatial.phase"},
-        {"kind":"text","key":"wiki.processing.spatial.compatibility"}
-      ]},
-      { "id": "progression", "title": "wiki.ink-processing.progression.title", "blocks": [
-        { "kind": "text", "key": "wiki.ink-processing.progression.0" },
-        { "kind": "text", "key": "wiki.ink-processing.progression.1" }
-      ] },
-      { "id": "trials", "title": "wiki.ink-processing.trials.title", "blocks": [
-        { "kind": "text", "key": "wiki.ink-processing.trials.0" },
-        { "kind": "formula", "key": "wiki.ink-processing.trials.1" },
-        { "kind": "text", "key": "wiki.ink-processing.trials.2" }
-      ] },
-      { "id": "structure", "title": "processing.structure", "blocks": [
-        { "kind": "text", "key": "processing.geometry.help" },
-        { "kind": "table", "headers": ["processing.structure", "wiki.ui.context"], "rows": [
-          ["processing.law.interweave", "processing.law.interweave.desc"],
-          ["processing.law.harmony", "processing.law.harmony.desc"],
-          ["processing.law.cycle", "processing.law.cycle.desc"],
-          ["processing.law.enclosure", "processing.law.enclosure.desc"],
-          ["processing.law.hierarchy", "processing.law.hierarchy.desc"],
-          ["processing.law.correspondence", "processing.law.correspondence.desc"]
-        ] }
-      ] },
-      {
-        "id": "network",
-        "title": "wiki.ink-processing.network.title",
-        "blocks": [
-          {
-            "kind": "text",
-            "key": "wiki.ink-processing.network.0"
-          },
-          { "kind": "text", "key": "processing.references" },
-          {
-            "kind": "note",
-            "key": "wiki.ink-processing.network.1"
-          }
-        ]
-      },
-      {
-        "id": "coating",
-        "title": "wiki.ink-processing.coating.title",
-        "blocks": [
-          { "kind": "text", "key": "processing.color.help" },
-          {
-            "kind": "formula",
-            "key": "wiki.ink-processing.coating.0"
-          },
-          {
-            "kind": "text",
-            "key": "wiki.ink-processing.coating.1"
-          }
-        ]
-      },
-      {
-        "id": "mixing",
-        "title": "wiki.ink-processing.mixing.title",
-        "blocks": [
-          { "kind": "text", "key": "processing.basic.help" },
-          { "kind": "text", "key": "processing.mixing.help" },
-          {
-            "kind": "text",
-            "key": "wiki.ink-processing.mixing.0"
-          }
-        ]
-      },
-      {
-        "id": "settlement",
-        "title": "wiki.ink-processing.settlement.title",
-        "blocks": [
-          { "kind": "text", "key": "processing.factor.help" },
-          { "kind": "text", "key": "processing.yield.help" },
-          {
-            "kind": "formula",
-            "key": "wiki.ink-processing.settlement.0"
-          },
-          {
-            "kind": "text",
-            "key": "wiki.ink-processing.settlement.1"
-          },
-          {
-            "kind": "note",
-            "key": "wiki.ink-processing.settlement.2"
-          }
-        ]
-      },
-      { "id": "preview", "title": "processing.preview", "blocks": [
-        { "kind": "text", "key": "processing.preview.help" },
-        { "kind": "steps", "items": ["processing.warning.kind", "processing.warning.locked", "processing.warning.empty", "processing.warning.limit"] },
-        { "kind": "note", "key": "processing.limit" }
-      ] }
-    ],
-      "related": [
-        "region-rules",
-        "ink-production",
-        "ink-paint",
-        "ink-bonus",
-        "research"
-      ]
-  },
-  {
-    "id": "ink-production",
-    "group": "ink",
-    "title": "wiki.ink-production.title",
-    "intro": "wiki.ink-production.intro",
-    "sections": [
-      {
-        "id": "supply",
-        "title": "wiki.ink-production.supply.title",
-        "blocks": [
-          {
-            "kind": "text",
-            "key": "ink.source.help"
-          },
-          {
-            "kind": "formula",
-            "key": "wiki.ink-production.supply.0"
-          },
-          {
-            "kind": "text",
-            "key": "wiki.ink-production.supply.1"
-          }
-        ]
-      },
-      {
-        "id": "devices",
-        "title": "wiki.ink-production.devices.title",
-        "blocks": [
-          { "kind": "text", "key": "ink.dyer.help" },
-          { "kind": "text", "key": "ink.mixer.help" },
-          {
-            "kind": "text",
-            "key": "wiki.ink-production.devices.0"
-          }
-        ]
-      },
-      {
-        "id": "budget",
-        "title": "wiki.ink-production.budget.title",
-        "blocks": [
-          { "kind": "formula", "key": "wiki.ink-production.budget.0" },
-          { "kind": "text", "key": "wiki.ink-production.budget.1" }
-        ]
-      }
-    ],
-    "related": [
-      "ink-paint",
-      "ink-bonus",
-      "ink-processing",
-      "pricing"
-    ]
-  },
-  {
-    "id": "ink-paint",
-    "group": "ink",
-    "title": "wiki.ink-paint.title",
-    "intro": "wiki.ink-paint.intro",
-    "sections": [
-      {
-        "id": "material",
-        "title": "wiki.ink-paint.material.title",
-        "blocks": [
-          { "kind": "text", "key": "ink.paint.help" },
-          { "kind": "text", "key": "ink.precision.help" },
-          {
-            "kind": "text",
-            "key": "wiki.ink-paint.material.0"
-          }
-        ]
-      },
-      {
-        "id": "color",
-        "title": "wiki.ink-paint.color.title",
-        "blocks": [
-          {
-            "kind": "text",
-            "key": "wiki.ink-paint.color.0"
-          }
-        ]
-      },
-      { "id": "billing", "title": "ink.preview", "blocks": [{ "kind": "text", "key": "ink.preview.help" }] },
-      { "id": "sub", "title": "ink.sub.mode", "blocks": [{ "kind": "text", "key": "ink.sub.help" }] }
-    ],
-    "related": [
-      "ink-production",
-      "ink-bonus",
-      "geometry"
-    ]
-  },
-  {
-    "id": "ink-bonus",
-    "group": "ink",
-    "title": "wiki.ink-bonus.title",
-    "intro": "wiki.ink-bonus.intro",
-    "sections": [
-      {
-        "id": "core",
-        "title": "wiki.ink-bonus.core.title",
-        "blocks": [
-          {
-            "kind": "formula",
-            "key": "wiki.ink-bonus.core.0"
-          },
-          {
-            "kind": "text",
-            "key": "wiki.ink-bonus.core.1"
-          },
-          { "kind": "note", "key": "studio.ink.help" }
-        ]
-      },
-      {
-        "id": "amplifier",
-        "title": "wiki.ink-bonus.amplifier.title",
-        "blocks": [
-          { "kind": "text", "key": "studio.ink.amp.help" },
-          {
-            "kind": "formula",
-            "key": "wiki.ink-bonus.amplifier.0"
-          },
-          {
-            "kind": "text",
-            "key": "wiki.ink-bonus.amplifier.1"
-          },
-          {
-            "kind": "text",
-            "key": "wiki.ink-bonus.amplifier.2"
-          }
-        ]
-      },
-      {
-        "id": "coupling",
-        "title": "wiki.ink-bonus.coupling.title",
-        "blocks": [
-          {
-            "kind": "formula",
-            "key": "wiki.ink-bonus.coupling.0"
-          },
-          {
-            "kind": "text",
-            "key": "wiki.ink-bonus.coupling.1"
-          }
-        ]
-      },
-      {
-        "id": "regions",
-        "title": "wiki.region-rules.title",
-        "blocks": [{ "kind": "formula", "key": "wiki.ink-processing.coating.0" }, { "kind": "text", "key": "wiki.ink-processing.mixing.0" }]
-      }
-    ],
-    "related": [
-      "ink-paint",
-      "region-rules",
-      "amplifier",
-      "sub-transfer",
-      "terms"
-    ]
-  },
-  {
     "id": "console-start",
     "group": "console",
     "title": "wiki.console-start.title",
@@ -1688,3 +1389,13 @@ export const WIKI_ENTRIES: WikiEntry[] = [
     ]
   }
 ]
+
+WIKI_GROUPS.push({id:'dimension',title:'wiki.group.dimension',icon:'sub'})
+WIKI_ENTRIES.push({id:'dimension',group:'dimension',title:'wiki.dimension.title',intro:'wiki.dimension.intro',sections:[
+ {id:'geometry',title:'wiki.dimension.geometry.title',blocks:[{kind:'text',key:'wiki.dimension.geometry.0'}]},
+ {id:'fusion',title:'wiki.dimension.fusion.title',blocks:[{kind:'text',key:'wiki.dimension.fusion.0'},{kind:'formula',key:'wiki.dimension.fusion.1'}]},
+ {id:'furnace',title:'wiki.dimension.furnace.title',blocks:[{kind:'text',key:'wiki.dimension.furnace.0'}]},
+ {id:'migration',title:'wiki.dimension.migration.title',blocks:[{kind:'text',key:'wiki.dimension.migration.0'}]},
+],related:['confluence','sub','research','blueprint']})
+const currentWikiIds=new Set(WIKI_ENTRIES.map(e=>e.id))
+for(const entry of WIKI_ENTRIES){entry.related=entry.related.filter(id=>currentWikiIds.has(id));for(const section of entry.sections)section.blocks=section.blocks.filter(b=>!('key' in b)||!b.key.startsWith('wiki.ink-'));entry.sections=entry.sections.filter(s=>s.blocks.length)}

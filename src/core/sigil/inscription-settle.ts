@@ -4,6 +4,7 @@ import { ELEMENTS, type AnalysisLine, type AnalyzeContext, type ElementId, type 
 
 /** Re-settle a geometry-only analysis; no intersections, cores or symmetry are rebuilt. */
 export function settleInscription(base: SigilAnalysis, doc: SigilDoc, ctx: AnalyzeContext): SigilAnalysis {
+  if(base.spatial)return base
   const tokens = ctx.ins && doc.ins?.text ? transliterate(doc.ins.text) : []
   const inscribed = !!ctx.ins && tokens.some(t => t.glyph)
   if (!inscribed && !base.ins) return base

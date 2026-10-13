@@ -4,6 +4,7 @@ import Decimal from 'break_eternity.js'
 import { newState, SCHEMA } from '../src/core/economy/state'
 import { deserialize, exportSave, serialize } from '../src/core/save/save'
 import { createSaveLoader, readSaveCodeInBackground, readSaveSynchronously, SAVE_LOAD_TIMEOUT_MS } from '../src/ui/saveLoader'
+import * as backups from '../src/core/save/retiredBackup'
 
 const rawSave = () => JSON.parse(serialize(newState()))
 class LoaderWorker {
@@ -87,6 +88,30 @@ describe('legacy save compatibility', () => {
 })
 
 describe('bounded save loading worker', () => {
+  it('rejects an interrupted migration while its durable backup is still committing, and retries without a cached reset',async()=>{
+    let release:()=>void=()=>{}
+    const backup=vi.spyOn(backups,'backupRetiredStage').mockImplementation(()=>new Promise<void>(resolve=>{release=resolve}))
+    const loader=createSaveLoader(),old=JSON.stringify({...rawSave(),schema:13,flags:{'ink.0':1}}),fresh=serialize(newState())
+    try {
+      const pending=loader.read(old),failed=expect(pending).rejects.toThrow('取消'),worker=LoaderWorker.instances[0]
+      worker.onmessage?.({data:{id:worker.requests[0].id,raw:fresh,retiredStage:true}})
+      expect(backup).toHaveBeenCalledWith(old,true)
+      loader.cancel();release();await failed
+      backup.mockResolvedValue()
+      const next=loader.read(old)
+      expect(LoaderWorker.instances).toHaveLength(2)
+      LoaderWorker.instances[1].finish(0,fresh)
+      expect((await next).schema).toBe(SCHEMA)
+    }finally{loader.dispose();backup.mockRestore()}
+  })
+  it('preserves original whitespace-bearing SW1 bytes for backup when Workers are unavailable',async()=>{
+    vi.stubGlobal('Worker',undefined)
+    const backup=vi.spyOn(backups,'backupRetiredStage').mockResolvedValue(),loader=createSaveLoader(),old=newState()
+    old.flags['ink.0']=1
+    const code=`  ${exportSave(old)}\n`
+    try{expect((await loader.read(code)).research).toEqual([]);expect(backup).toHaveBeenCalledWith(code,true)}
+    finally{loader.dispose();backup.mockRestore()}
+  })
   it('decodes recovery journals in the same cancellable worker, independently of save-state cache entries', async () => {
     const loader=createSaveLoader(), pending=loader.journal('SWJ1.compressed-test'), worker=LoaderWorker.instances[0]
     expect(worker.requests[0].kind).toBe('journal')

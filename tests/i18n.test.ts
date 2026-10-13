@@ -9,7 +9,7 @@ import { PANEL_DEFAULTS } from '../src/ui/kit/panelLayout'
 const dict = zh as Record<string, string>
 
 /** Namespaces whose quoted strings in UI source are i18n keys. */
-const NS = ['ui', 'studio', 'bp', 'codex', 'settings', 'share', 'toast', 'reforge', 'stars', 'title', 'up', 'offline', 'stats', 'common', 'nav', 'game', 'flavor', 'snap', 'cmd', 'param', 'tool', 'res', 'prim', 'rule', 'construct', 'node', 'star', 'named', 'fam', 'stat', 'rs', 'speedrun', 'glossary', 'search']
+const NS = ['ui', 'studio', 'spatial', 'bp', 'codex', 'settings', 'share', 'toast', 'reforge', 'stars', 'title', 'up', 'offline', 'stats', 'common', 'nav', 'game', 'flavor', 'snap', 'cmd', 'param', 'tool', 'res', 'prim', 'rule', 'construct', 'node', 'star', 'named', 'fam', 'stat', 'rs', 'speedrun', 'glossary', 'search']
 
 function walk(dir: string, out: string[] = []): string[] {
   for (const f of readdirSync(dir)) {
@@ -80,6 +80,8 @@ describe('i18n', () => {
     operational.add('cmd.msg.loopFailed')
     operational.add('processing.limit')
     operational.add('processing.warning.empty')
+    for(const key of Object.keys(dict))if(key.startsWith('spatial.issue.'))operational.add(key)
+    for(const key of ['spatial.command.invalid','spatial.webglError','spatial.incomplete','studio.save.invalid'])operational.add(key)
     // These definitions explain material conservation, geometry scope and local colour matching.
     const technicalLimits = new Set(['processing.relation.opposition', 'wiki.ink-processing.network.0', 'wiki.ink-processing.coating.1', 'wiki.ink-processing.settlement.2'])
     const bad = Object.entries(dict).filter(([k, v]) => !narrative.has(k) && !operational.has(k) && !rewardDefinitions.has(k) && !technicalLimits.has(k) && k !== 'save.prepare.failed' && !k.startsWith('ui.text.') && !k.startsWith('named.curio.receipt.') && !k.startsWith('flavor.') && !k.endsWith('.riddle') && NEGATIVE.test(v)).map(([k, v]) => `${k}: ${v}`)

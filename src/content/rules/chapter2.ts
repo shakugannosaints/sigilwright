@@ -4,6 +4,7 @@ import { closedRegularPolygons, closedRegularPolygonsUncached } from '../../core
 import { dist, type V2 } from '../../core/math/vec'
 import type { CircleF, Core, ElementId, Features, RuleHit } from '../../core/sigil/types'
 import { fusionOf } from '../../core/sigil/types'
+import { secondaryOf } from '../../core/elements'
 import { BAL } from '../economy/balance'
 
 // Chapter II rules. All are discovered by drawing and take part in analysis from ward tier II.
@@ -153,7 +154,7 @@ defineRule({
       let best: Pair | undefined
       for (const x of A) for (const y of B) {
         if (used.has(x.id) || used.has(y.id)) continue
-        const e = fusionOf(x.element, y.element)
+        const e = (ctx.dimension?.level??0)>=3 ? secondaryOf(x.element,y.element) : fusionOf(x.element, y.element)
         if (!e) continue
         const v = coef * Math.sqrt((values.get(x.id) ?? 0) * (values.get(y.id) ?? 0))
         if (!(v > 0) || best && v < best.v) continue

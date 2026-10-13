@@ -35,7 +35,7 @@ import { researchLayout } from './researchLayout'
 import { researchExplanationAvailable, ruleHintAvailable, ruleRevealed } from '../kit/contentVisibility'
 import { researchFlagText } from '../kit/researchRequirements'
 
-type Tab = 'research' | 'ink' | 'rules' | 'techniques' | 'named' | 'trials'
+type Tab = 'research' | 'rules' | 'techniques' | 'named' | 'trials'
 const TABS: ('research' | 'rules' | 'techniques' | 'named')[] = ['research', 'rules', 'techniques', 'named']
 const BRANCHES: ResearchDef['branch'][] = ['form', 'system', 'drafting', 'deepen', 'boundary']
 function Cost({ cost }: { cost: Record<string, number | { toString(): string }> }) {
@@ -166,7 +166,7 @@ export function ResearchTree(props: { onPick: (id: string) => void; picked?: str
   const [hovered, setHovered] = useState<string>()
   const focused = hovered ?? props.picked
   const related = new Set([...(R.research.get(focused ?? '')?.requires ?? []), ...successorsOf(focused).map(r => r.id)])
-  return <div className="cx-branches">{(props.inkOnly ? ['ink' as const] : BRANCHES).map(b => <Branch key={b} branch={b} {...props} focused={focused} related={related} onFocus={setHovered} />)}</div>
+  return <div className="cx-branches">{BRANCHES.map(b => <Branch key={b} branch={b} {...props} focused={focused} related={related} onFocus={setHovered} />)}</div>
 }
 
 function unlockChips(r: ResearchDef) {
@@ -573,7 +573,7 @@ export function Codex() {
     setFocusOn(f => ({ sel: target ? `[data-guide="res-${target.id}"]` : `[data-branch="${branch ?? BRANCHES[0]}"]`, nonce: (f?.nonce ?? 0) + 1, align: target ? 'center' : 'start', fit: !!target }))
   }
   const showResearch = (id: string, mode: 'details' | 'locate' | 'passive' = 'details') => {
-    setTab(R.research.get(id)?.branch === 'ink' ? 'ink' : 'research')
+    setTab('research')
     if (mode === 'passive') setPicked(undefined); else pickEntry(id, mode === 'details')
     setFocusOn(f => ({ sel: `[data-guide="res-${id}"]`, nonce: (f?.nonce ?? 0) + 1, fit: true }))
   }
@@ -613,19 +613,18 @@ export function Codex() {
     if (!keys.length) return
     const tabs = new Set<Tab>()
     for (const k of TABS) if (game.codexNews(k).length) tabs.add(k)
-    if (keys.some(k => k.startsWith('r:r.ink.'))) tabs.add('ink')
     setFresh(f => new Set([...f, ...keys]))
     setUnvisited(u => { const n = new Set([...u, ...tabs]); n.delete(tab); return n })
     game.markSeen(keys)
   }, [gv])
   useEffect(() => setUnvisited(u => { if (!u.has(tab)) return u; const n = new Set(u); n.delete(tab); return n }), [tab])
-  const side = tab === 'research' || tab === 'ink' || tab === 'rules'
+  const side = tab === 'research' || tab === 'rules'
   return (
-    <div className={`view codex ${tab === 'research' || tab === 'ink' ? 'cx-research-view' : ''}`} data-panel-layout="codex" style={panelStyle}>
+    <div className={`view codex ${tab === 'research' ? 'cx-research-view' : ''}`} data-panel-layout="codex" style={panelStyle}>
       <div className="cx-main">
         <div className="cx-tabs">
-          {[...TABS, ...(game.state.inkWorld ? ['ink' as Tab] : []), ...(R.trials.all().some(x => game.trialOpen(x.id)) ? ['trials' as Tab] : [])].map(k => (
-            <button key={k} className={`tab ${tab === k ? 'on' : ''}`} onClick={() => { setTab(k); setPicked(undefined); if (k === 'research') jumpResearch(); if (k === 'ink') jumpResearch('ink'); sfx('tap') }}>
+          {[...TABS, ...(R.trials.all().some(x => game.trialOpen(x.id)) ? ['trials' as Tab] : [])].map(k => (
+            <button key={k} className={`tab ${tab === k ? 'on' : ''}`} onClick={() => { setTab(k); setPicked(undefined); if (k === 'research') jumpResearch(); sfx('tap') }}>
               {t(`codex.tab.${k}`)}{k !== tab && unvisited.has(k) && <i className="tb-dot" />}
             </button>
           ))}
@@ -633,10 +632,10 @@ export function Codex() {
           <Help title={t('codex.title')}>{t(`codex.help.${tab}`)}</Help>
         </div>
         {tab === 'research' && <ResearchTools onJump={jumpResearch} onlyReady={onlyReady} setOnlyReady={setOnlyReady} />}
-        {tab === 'research' || tab === 'ink' ? <div className="cx-research-workspace">
+        {tab === 'research' ? <div className="cx-research-workspace">
           {tab === 'research' && <div className="cx-projects" ref={projectPanel} {...projectReading}><Projects onPick={showProjectResearch} /></div>}
           <PanCanvas className="cx-body cx-research-canvas" resetKey={tab} focus={focusOn} pad={12} minZoom={0.25}>
-            <ResearchTree onPick={pickEntry} picked={picked} fresh={fresh} onlyReady={onlyReady} inkOnly={tab === 'ink'} />
+            <ResearchTree onPick={pickEntry} picked={picked} fresh={fresh} onlyReady={onlyReady} />
           </PanCanvas>
         </div> : <PanCanvas className="cx-body" fill resetKey={tab} focus={focusOn}>
           {tab === 'rules' && <RuleCards onPick={pickEntry} picked={picked} fresh={fresh} />}
@@ -647,7 +646,7 @@ export function Codex() {
       </div>
       {side && (
         <SidePanel id="codex.right" title={t('codex.detail')}><MobileSheet id="codex" peek={<span className="m-peek"><span className="m-peek-title">{t('codex.detail')}</span></span>}><aside className="cx-side panel">
-          {tab === 'research' || tab === 'ink' ? <ResearchDetail id={picked} onRule={showRule} onResearch={showResearch} /> : <RuleDetail id={picked} onResearch={showResearch} />}
+          {tab === 'research' ? <ResearchDetail id={picked} onRule={showRule} onResearch={showResearch} /> : <RuleDetail id={picked} onResearch={showResearch} />}
         </aside></MobileSheet></SidePanel>
       )}
     </div>

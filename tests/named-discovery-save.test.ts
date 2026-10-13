@@ -4,7 +4,7 @@ import { R } from '../src/core/registry'
 import { Game } from '../src/core/economy/game'
 import { newState } from '../src/core/economy/state'
 import { applyReset } from '../src/core/economy/reset'
-import { enterN0 } from '../src/core/ink/progression'
+import { retirePostInfinity } from '../src/core/save/retiredStage'
 import { emptyDoc } from '../src/core/sigil/types'
 import { cloneSaveState, deserialize, exportSave, importSave, serialize } from '../src/core/save/save'
 
@@ -102,13 +102,13 @@ describe('named diagram discovery saves', () => {
     expect(g.state.leyDiscoveries).toEqual({ [leyId]: 20 })
   })
 
-  it('copies discoveries into N0 without sharing the mutable dictionaries', () => {
+  it('clears legacy-stage discoveries while retaining drawings without sharing mutable dictionaries', () => {
     const g = new Game(), id = g.createDesign('N0 source', emptyDoc()), old = g.state
     old.namedDiscoveries[namedId] = 10
     old.leyDiscoveries[leyId] = 20
-    enterN0(g, id)
-    expect(g.state.namedDiscoveries).toEqual({ [namedId]: 10 })
-    expect(g.state.leyDiscoveries).toEqual({ [leyId]: 20 })
+    old.flags['ink.0']=1;g.state=retirePostInfinity(old) as unknown as typeof old;expect(g.state.designs[id]).toBeDefined()
+    expect(g.state.namedDiscoveries).toEqual({})
+    expect(g.state.leyDiscoveries).toEqual({})
     expect(g.state.namedDiscoveries).not.toBe(old.namedDiscoveries)
     expect(g.state.leyDiscoveries).not.toBe(old.leyDiscoveries)
   })

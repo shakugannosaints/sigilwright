@@ -10,7 +10,8 @@ import { crownGain, manaForCrowns } from '../../core/economy/prestige-ledger'
 import type { WardRequirement } from '../../core/economy/types'
 import { mulPow, type Modifier } from '../../core/stats/stats'
 import { fmtMul, mulText } from '../../core/math/format'
-import { FUSED_ELEMENTS, FUSIONS, type FusedElementId } from '../../core/sigil/types'
+import { FUSED_ELEMENTS, type FusedElementId } from '../../core/sigil/types'
+import { FUSION_RECIPES } from '../../core/elements'
 import { addFlow, compact, fuseFlow, times, zeroFlow } from '../../core/graph/types'
 import { BAL } from './balance'
 import { unitTotal } from './nodes'
@@ -38,7 +39,7 @@ defineStat({ id: 'keep.skyI', base: 0 })
 defineStat({ id: 'start.stardust', base: 0 })
 
 // ── Fusion node: consumes two base elements, emits the fused element; the rest passes through ──
-const RECIPES = FUSED_ELEMENTS
+const RECIPES = FUSION_RECIPES.filter(r=>r.research!=='r.dimension.ternary')
 defineNodeType({
   id: 'fusion',
   nameKey: 'node.fusion',
@@ -49,13 +50,14 @@ defineNodeType({
   ports: () => [{ id: 'in', dir: 'in' }, { id: 'out', dir: 'out' }],
   solve(node, input, env) {
     const f = Object.values(input).reduce(addFlow, zeroFlow())
-    const recipe = RECIPES[Math.max(0, Math.min(RECIPES.length - 1, node.cfg?.recipe ?? 0))]
-    const [a, b] = FUSIONS[recipe]
+    const index=Math.max(0,Math.min(RECIPES.length-1,Math.floor(node.cfg?.recipe??0))),entry=RECIPES[index],recipe=entry.product
+    if(entry.research&&env.stats.get('dimension.stage')<3)return {out:{out:f},produce:{},info:{in:unitTotal(f,env),made:0,recipe:index}}
+    const [a, b] = entry.ingredients.map(i=>i.element)
     const used = Decimal.min(f[a], f[b])
     // Apply the product's element bonus once, only to newly fused material.
-    const made = times(compact(used.mul(2 * C2.fusionRatio)), compact(env.stats.getD('fusion.mul').mul(env.stats.getD(`${recipe}.mul`))))
-    const out = fuseFlow(f, a, b, recipe, env.stats.getD('fusion.mul').mul(env.stats.getD(`${recipe}.mul`)).mul(2 * C2.fusionRatio))
-    return { out: { out }, produce: {}, info: { in: unitTotal(f, env), made, recipe: RECIPES.indexOf(recipe) } }
+    const made = times(compact(used.mul(entry.yield*2 * C2.fusionRatio)), compact(env.stats.getD('fusion.mul').mul(env.stats.getD(`${recipe}.mul`))))
+    const out = fuseFlow(f, a, b, recipe, env.stats.getD('fusion.mul').mul(env.stats.getD(`${recipe}.mul`)).mul(entry.yield*2 * C2.fusionRatio))
+    return { out: { out }, produce: {}, info: { in: unitTotal(f, env), made, recipe:index } }
   },
 })
 

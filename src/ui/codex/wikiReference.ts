@@ -5,10 +5,10 @@ import { useUI } from '../store'
 export interface WikiTarget { id: string; term?: string }
 export interface WikiDetail { title: ReactNode; content: ReactNode; related?: string[] }
 const topics: Record<string, string> = {
+  dimension:'dimension',fusion3:'dimension',fireWind:'dimension',earthWater:'dimension',fireEarthWater:'dimension',fireEarthWind:'dimension',fireWaterWind:'dimension',earthWaterWind:'dimension',
   reforge: 'stardust', ascend: 'crown', unity: 'seal', stardust: 'stardust', crown: 'crown', seal: 'seal',
   generator: 'generator', resonance: 'generator', k: 'generator', quality: 'generator', basefour: 'generator',
   amplifier: 'amplifier', multiplier: 'amplifier', throughput: 'amplifier',
-  processing: 'ink-processing', processingEfficiency: 'ink-processing', processingYield: 'ink-processing',
   condenser: 'condenser', mana: 'condenser', altar: 'altar', insight: 'altar',
   sub: 'sub', subcore: 'sub', embedded: 'sub', embedEfficiency: 'sub', embedDepth: 'sub-transfer',
   inscription: 'inscription', insring: 'inscription', insletter: 'inscription', insslot: 'inscription', inscap: 'inscription', inssystem: 'inscription',
@@ -20,7 +20,7 @@ const topics: Record<string, string> = {
   sigil: 'orientation', design: 'orientation', workshop: 'orientation',
 }
 export function topicForTerm(id: string): string {
-  return id.startsWith('ink.') ? 'ink-production' : id.startsWith('curio.') ? 'trial' : topics[id] ?? 'geometry'
+  return id.startsWith('core.space.')||id.startsWith('st.space.')?'dimension':id.startsWith('curio.') ? 'trial' : topics[id] ?? 'geometry'
 }
 /** Ephemeral reading context, never written to a game save or display preferences. */
 export const useWikiReference = create<{ target?: WikiTarget; detail?: WikiDetail; nonce: number }>(() => ({ nonce: 0 }))

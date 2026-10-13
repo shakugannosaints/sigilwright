@@ -5,6 +5,11 @@ import { emptyDoc, type SigilDoc } from '../../core/sigil/types'
 import { cloneDoc, sameDoc, shareDoc, shapesFrame } from '../../core/sigil/ops'
 import type { V2 } from '../../core/math/vec'
 import { game, onGameReplaced, saveNow } from '../runtime'
+
+function archivedEditAllowed(before:SigilDoc,after:SigilDoc):boolean {
+  if(!game.state.flags['dimension.migrated'])return true
+  return after.shapes.every(s=>{if(game.isUnlocked('prim',s.prim))return true;const old=before.shapes.find(o=>o.id===s.id);return !!old&&old.prim===s.prim&&JSON.stringify([old.p,old.bind,old.guide])===JSON.stringify([s.p,s.bind,s.guide])})
+}
 import { t } from '../../i18n'
 import { guideFact } from '../guide/facts'
 
@@ -90,10 +95,11 @@ const MAX_UNDO = 120
 const HISTORY_SHAPES = 240_000
 const history = (docs: SigilDoc[], latest: SigilDoc): SigilDoc[] => {
   const out: SigilDoc[] = [latest]
-  let shapes = latest.shapes.length
+  let shapes = latest.shapes.length + (latest.spatial?.objects.length??0)
   for (let i = docs.length - 1; i >= 0 && out.length < MAX_UNDO; i--) {
-    if (shapes + docs[i].shapes.length > HISTORY_SHAPES) break
-    out.push(docs[i]); shapes += docs[i].shapes.length
+    const count=docs[i].shapes.length+(docs[i].spatial?.objects.length??0)
+    if (shapes + count > HISTORY_SHAPES) break
+    out.push(docs[i]); shapes += count
   }
   return out.reverse()
 }
@@ -119,7 +125,7 @@ const draftChanged = (a: StudioState, b: StudioState) =>
 
 function visibleSelection(doc: SigilDoc, ids: string[], showGuides: boolean): string[] {
   if (showGuides) return ids
-  const visible = new Set(doc.shapes.filter(s => !s.guide).map(s => s.id))
+  const visible = new Set([...(doc.spatial?.objects??[]),...doc.shapes].filter(s => !s.guide).map(s => s.id))
   return ids.filter(id => visible.has(id))
 }
 
@@ -174,6 +180,7 @@ export const useStudio = create<StudioState>((set, get) => ({
     if (!studioLoaded) get().load(undefined, { resume: true })
     const base = dragBase ?? get().doc
     dragBase = undefined
+    if(!archivedEditAllowed(base,doc))return
     const shared = shareDoc(base, doc)
     const selected = select ? visibleSelection(shared, select, get().showGuides) : undefined
     if (shared === base) {
@@ -187,6 +194,7 @@ export const useStudio = create<StudioState>((set, get) => ({
   live(doc, persist = false) {
     if (!studioLoaded) get().load(undefined, { resume: true })
     const before = get()
+    if(!archivedEditAllowed(before.doc,doc))return
     set(s => ({ doc: shareDoc(s.doc, doc) }))
     if (persist && get().doc !== before.doc) scheduleLiveSave()
   },
@@ -196,7 +204,7 @@ export const useStudio = create<StudioState>((set, get) => ({
     const prev = s.undo[s.undo.length - 1]
     if (!prev) return
     dragBase = undefined
-    set({ doc: prev, undo: s.undo.slice(0, -1), redo: history(s.redo, s.doc), selection: s.selection.filter(id => prev.shapes.some(x => x.id === id)), preview: undefined })
+    set({ doc: prev, undo: s.undo.slice(0, -1), redo: history(s.redo, s.doc), selection: s.selection.filter(id => [...prev.shapes,...(prev.spatial?.objects??[])].some(x => x.id === id)), preview: undefined })
     saveDraftNow()
     guideFact('undo')
   },
@@ -205,7 +213,7 @@ export const useStudio = create<StudioState>((set, get) => ({
     const nx = s.redo[s.redo.length - 1]
     if (!nx) return
     dragBase = undefined
-    set({ doc: nx, redo: s.redo.slice(0, -1), undo: history(s.undo, s.doc), selection: s.selection.filter(id => nx.shapes.some(x => x.id === id)), preview: undefined })
+    set({ doc: nx, redo: s.redo.slice(0, -1), undo: history(s.undo, s.doc), selection: s.selection.filter(id => [...nx.shapes,...(nx.spatial?.objects??[])].some(x => x.id === id)), preview: undefined })
     saveDraftNow()
   },
   select(ids) { set(s => ({ selection: visibleSelection(s.doc, ids, s.showGuides), coreTarget: undefined })) },

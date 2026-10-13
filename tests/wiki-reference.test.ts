@@ -73,7 +73,8 @@ it('reuses processing-law names and definitions in wiki prose while reading live
 })
 it('searches unread articles by prose, formulas and command aliases in both languages', () => {
   setLocale('zh-CN')
-  expect(searchWiki('原墨').map(e => e.id)).toContain('ink-production')
+  expect(searchWiki('原墨').map(e => e.id)).not.toContain('ink-production')
+  expect(searchWiki('维度提升').map(e => e.id)).toContain('dimension')
   expect(searchWiki('512').map(e => e.id)).toContain('console-loop')
   expect(searchWiki('sqrt').map(e => e.id)).toContain('console-expressions')
   expect(searchWiki('rm').map(e => e.id)).toContain('console-reference')

@@ -4,8 +4,8 @@ import { PinPill } from './codex/PinPill'
 import { LeyMap } from './ley/LeyMap'
 import { Album } from './album/Album'
 import { useEffect, useLayoutEffect, useSyncExternalStore } from 'react'
-import { inkColor } from '../core/ink/pigment'
-import { FUSED_ELEMENTS } from '../core/sigil/types'
+import { ELEMENT_COLORS } from '../core/elements'
+import { R } from '../core/registry'
 import { useUI } from './store'
 import { initializeSaves, onGameReplaced, onOfflineReport, onSaveFailure, startLoop, type OfflineReport } from './runtime'
 import { BottomNav, TopBar } from './shell/TopBar'
@@ -34,7 +34,6 @@ import { EntryProgress } from './shell/EntryProgress'
 import { getEntryProgress, onEntryProgress } from './runtime'
 import { t } from '../i18n'
 import { PageSearch } from './kit/PageSearch'
-import { InkTransition } from './shell/InkTransition'
 import { Calculations } from './codex/Calculations'
 import { useReadingWheel } from './kit/readingZoom'
 
@@ -58,7 +57,7 @@ function useShellEffects() {
 
   useLayoutEffect(() => {
     // CSS fallbacks cover standalone drawings; the live UI uses the pigment model.
-    for (const id of FUSED_ELEMENTS) document.documentElement.style.setProperty(`--${id}`, inkColor(id))
+    for (const [id,color] of Object.entries(ELEMENT_COLORS)) document.documentElement.style.setProperty(`--${id}`, R.resources.get(id)?.color ?? color)
   }, [])
 
   useEffect(() => {
@@ -146,6 +145,6 @@ export function App() {
       {progress?<EntryProgress progress={progress}/>:<Modals />}
       {!progress&&<PageSearch />}
       <TipLayer />
-    </div><InkTransition /></ShellDisplayProvider>
+    </div></ShellDisplayProvider>
   )
 }

@@ -25,9 +25,9 @@ describe('English localization', () => {
       setLocale(locale)
       const aliases = GLOSSARY.flatMap(e => e.aliases.map(a => a.toLowerCase()))
       expect(new Set(aliases).size, locale).toBe(aliases.length)
-      const resources = ['res.dust', 'res.stardust', 'res.ink.dust'].map(key => t(key))
+      const resources = ['res.dust', 'res.stardust', 'res.fireEarthWater'].map(key => t(key))
       expect(new Set(resources).size).toBe(3)
-      expect(glossaryParts(resources.join('; ')).filter(p => p.entry).map(p => p.entry!.id)).toEqual(['dust', 'stardust', 'ink.dust'])
+      expect(glossaryParts(resources.join('; ')).filter(p => p.entry).map(p => p.entry!.id)).toEqual(['dust', 'stardust', 'fireEarthWater'])
     }
   })
   it('translates the complete catalogue with identical parameter contracts', () => {

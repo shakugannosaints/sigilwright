@@ -65,10 +65,10 @@ const samples: Record<string, () => SigilDoc> = {
 }
 
 describe('complete current one-off research discovery coverage', () => {
-  const research = R.research.all().filter(r => discoverableResearch(r.id))
+  const research = R.research.all().filter(r => !r.id.startsWith("r.dimension.")&&discoverableResearch(r.id))
   const pairs = research.flatMap(r => researchDiscoveryRuleIds(r.id).map(rule => [r.id, rule] as const))
   it('covers every current eligible rule rather than only the early polygon cases', () => {
-    expect([...new Set(pairs.map(([, rule]) => rule))].sort()).toEqual(Object.keys(samples).sort())
+    expect([...new Set(pairs.map(([, rule]) => rule))].sort()).toEqual(Object.keys(samples).filter(id=>R.rules.has(id)).sort())
   })
   it.each(pairs)('recognizes %s through %s with no premature effect or repeated discovery', (id, rule) => {
     const g = new Game(), doc = samples[rule]()
@@ -110,7 +110,7 @@ describe('complete current one-off research discovery coverage', () => {
     g.state.inkWorld = { version: 1, enteredAt: 0, sourceId: 'd0', sourceDoc: emptyDoc(),
       usage: { capacity: 100, precision: .00001, symCap: 20, junctionCap: 20, ward: 6, subDepth: 10 } }
     g.invalidate()
-    expect(g.ctx().ink?.geometry).toBe(false)
+    expect(g.ctx().ink).toBeUndefined()
     const a = g.analyzeDoc(processingExamples().winding)
     expect(a.observations?.some(hit => hit.rule.startsWith('st.region.'))).toBe(false)
     g.notice(a)

@@ -81,6 +81,22 @@ export function fuseFlow(input: Flow, a: ElementId, b: ElementId, product: Eleme
   return layeredFlow(out)
 }
 
+/** General stoichiometric fusion, preserving the deepest consumed amplifier history. */
+export function fuseRecipeFlow(input:Flow,ingredients:{element:ElementId;amount:number}[],product:ElementId,multiplier:Decimal):Flow {
+  if(ingredients.length<2||new Set(ingredients.map(i=>i.element)).size!==ingredients.length||ingredients.some(i=>!(i.amount>0)||i.element===product))return input
+  const used=ingredients.reduce((n,i)=>Decimal.min(n,new Decimal(input[i.element]).div(i.amount)),new Decimal(Infinity))
+  if(!used.gt(0))return input
+  const remaining=ingredients.map(i=>used.mul(i.amount)),cumulative=ingredients.map(()=>new Decimal(0))
+  let paired=new Decimal(0);const out=new Map<number,Flow>()
+  for(const [n,f] of [...flowDepths(input)].sort(([a],[b])=>a-b)) {
+    const row={...f}
+    ingredients.forEach((i,j)=>{const taken=Decimal.min(f[i.element],remaining[j]);remaining[j]=remaining[j].sub(taken).max(0);cumulative[j]=cumulative[j].add(taken.div(i.amount));row[i.element]=compact(new Decimal(f[i.element]).sub(taken).max(0))})
+    const next=cumulative.reduce((a,b)=>Decimal.min(a,b)),made=next.sub(paired).max(0).mul(multiplier)
+    row[product]=plus(f[product],compact(made));out.set(n,row);paired=next
+  }
+  return layeredFlow(out)
+}
+
 export interface BPNode {
   id: string
   type: string

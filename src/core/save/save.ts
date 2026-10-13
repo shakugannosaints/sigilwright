@@ -18,6 +18,8 @@ import { normalizeMergerInputs } from '../graph/routing'
 import { modValue } from '../stats/stats'
 import { validateSaveData, validateShapeParameters } from './validate'
 import { finitePrimitive, isRetiredInfinityResearch, retireInfinityDoc, retireInfinityState } from './retiredInfinity'
+import { retirePostInfinity } from './retiredStage'
+import { validSpatialBody } from '../spatial/validate'
 
 type Json = Record<string, unknown>
 
@@ -305,6 +307,7 @@ export function deserialize(text: string): GameState {
   validateSaveData(j)
   let v = Number(j.schema ?? 1)
   while (v < SCHEMA) { j = migrations[v]?.(j) ?? j; v++ }
+  j = retirePostInfinity(j)
   // Keep the ordinary save intact while discarding the removed prototype.
   delete j.infinity
   retireInfinityState(j as unknown as GameState)
@@ -471,13 +474,14 @@ function cleanStudioDraft(raw: unknown, designs: GameState['designs']): StudioDr
   const draft = raw as StudioDraft, doc = draft.doc
   const params = (p: unknown) => !!p && typeof p === 'object' && !Array.isArray(p) && Object.values(p).every(v => typeof v === 'number' && Number.isFinite(v))
   if (typeof draft.name !== 'string' || !doc || !Array.isArray(doc.shapes) || !Number.isInteger(doc.nextSeq) || doc.nextSeq < 1) return undefined
+  if(doc.dimension===3&&!validSpatialBody(doc.spatial))return undefined
   if (doc.shapes.some(s => !s || typeof s.id !== 'string' || typeof s.prim !== 'string' || !Number.isInteger(s.seq) || s.seq < 1 || !params(s.p) ||
     (s.ink && !validInkBands(s.ink)) ||
     (s.bind && (typeof s.bind.source !== 'string' || typeof s.bind.construct !== 'string' || !params(s.bind.args))))) return undefined
   try { for (const s of doc.shapes) { if (!R.primitives.has(s.prim)) return undefined; validateShapeParameters(s.prim, s.p, 'draft') } }
   catch { return undefined }
   cleanShapeNames(doc)
-  cleanPurpose(doc, designs[draft.designId ?? '']?.doc.purpose)
+  cleanPurpose(doc, designs[draft.designId ?? '']?.doc?.purpose)
   return {
     name: draft.name, doc: { ...doc, ins: cleanInscription(doc.ins) },
     designId: typeof draft.designId === 'string' && Object.prototype.hasOwnProperty.call(designs, draft.designId) && designs[draft.designId] ? draft.designId : undefined,
@@ -528,6 +532,7 @@ export const importSave = (code: string): GameState => deserialize(unpack('SW1.'
 const round = (x: number) => Math.round(x * 1e6) / 1e6
 
 export function exportDesign(name: string, doc: SigilDoc): string {
+  if(doc.dimension===3)throw new Error('Use exportDesignPackage for spatial documents and their dependencies')
   const slim = { n: name, ...(doc.purpose ? { u: doc.purpose } : {}), s: doc.shapes.map(s => ({ i: s.seq, p: s.prim, v: Object.fromEntries(Object.entries(s.p).map(([k, x]) => [k, round(x)])), ...(s.name ? { n: s.name } : {}), ...(s.guide ? { g: 1 } : {}), ...(s.bind ? { b: s.bind } : {}), ...(s.ink ? { k: s.ink } : {}) })), ...(doc.ins?.text ? { w: doc.ins } : {}) }
   return pack('SWD1.', JSON.stringify(slim))
 }

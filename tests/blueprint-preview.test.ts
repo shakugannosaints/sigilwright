@@ -97,26 +97,7 @@ it('updates only inventory on an unchanged warm engine without serializing the d
   expect(result.preview?.nodes).toHaveLength(2)
   expect(g.state.res.mana.eq(0)).toBe(true)
 })
-it('refreshes ink material availability through inventory frames without mutating the live wallet', () => {
-  const g = new Game()
-  g.state.flags['ink.0'] = 1
-  g.state.inkWorld = { version: 1, enteredAt: 0, sourceId: 'd0', sourceDoc: emptyDoc(),
-    usage: { capacity: 100, precision: .00001, symCap: 20, junctionCap: 20, ward: 6, subDepth: 10 } }
-  g.state.research = ['r.ink.foundation', 'r.ink.fire']
-  g.invalidate()
-  const id = g.createDesign('feed', drawing()), source = g.addNode('sigil', 0, 0, id)!
-  const dyer = g.addNode('ink-dyer', 200, 0, undefined, { color: 0, queued: 1 })!
-  expect(g.connect(source, 'fire', dyer, 'in')).toBeTruthy()
-  const engine = new BlueprintPreviewEngine(), key = blueprintPreviewKey(g)
-  const first = unpackBlueprintPreview(engine.evaluate({ seq: 1, key, snapshot: serialize(g.state) }).preview!)
-  const resources = Object.fromEntries(Object.entries(g.state.res).map(([res, n]) => [res, n.toString()]))
-  resources['ink.raw'] = '1000'; resources.fire = '1e1000'
-  const next = unpackBlueprintPreview(engine.evaluate({ seq: 2, key, inventory: { resources, queued: { [dyer]: .5 } } }).preview!)
-  expect(next.devices![dyer].rate.gte(first.devices![dyer].rate)).toBe(true)
-  expect(next.devices![dyer].rate.gt(0)).toBe(true)
-  expect(g.state.res['ink.raw'].eq(0)).toBe(true)
-  expect(g.state.blueprint.nodes.find(n => n.id === dyer)!.cfg!.queued).toBe(1)
-})
+it('keeps the withdrawn ink devices unavailable in current blueprint previews',()=>{const g=new Game();expect(g.canAddNode('ink-source')).toBe(false);expect(g.canAddNode('ink-dyer')).toBe(false);expect(g.canAddNode('ink-mixer')).toBe(false)})
 it('coalesces edits, rejects old and duplicate replies, and keeps the Worker warm', () => {
   const { g, id, client, worker, request, key } = setupClient()
   g.saveDesign(id, drawing(.7)); client.request(blueprintPreviewKey(g))

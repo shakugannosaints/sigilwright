@@ -10,9 +10,14 @@ import { amplifierInkBonus, coreInkMultiplier, pigmentSamples, subInkMultiplier 
 import type { AmplifierInkBonus, CoreInkBonus } from '../ink/types'
 import { regionGeometry } from '../geometry/regions'
 import { regionColorBonus, relevantRelations, REGION_COLOR } from '../ink/region-color'
+import { allocateConfluences } from '../spatial/confluence'
+import { pointKey } from '../spatial/math'
+import type { SpatialFusion } from '../spatial/types'
 
 /** Separate from numeric geometry and its fixed quality/certification benchmarks. */
 export interface SigilEconomy {
+  spatialFusions?:Omit<SpatialFusion,'value'>[]
+  spatialComplete?:boolean
   amplifierInk?: AmplifierInkBonus
   output: Record<ElementId, Decimal>
   geometricFour: Decimal
@@ -49,6 +54,28 @@ export function transferSub(total: Decimal, { reference, power }: SubTransfer): 
 export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
   transfer: SubTransfer = { reference: 100, power: 1 }, outer = true,
   child: (did: number) => (Pick<Body, 'economy'> & { doc?: SigilDoc }) | undefined = () => undefined, paintDoc?: SigilDoc) {
+  if (a.spatial) {
+    const output=empty(),sources=new Map<string,Decimal>(),sphereGain=1+.1*Math.log2(Math.max(1,a.spatial.symmetry))
+    let spatialFusions:SigilEconomy['spatialFusions']=[],spatialComplete=a.spatial.complete
+    if(a.spatial.complete) {
+      for(const c of a.spatial.cores) {
+        let value=new Decimal(c.value).mul(a.eta).mul(sphereGain)
+        if(c.planar&&c.planar.geometryValue>0){const actual=context.planarEconomy?.(c.planar.did)?.[c.element];if(actual)value=value.mul(actual).div(c.planar.geometryValue)}
+        sources.set(c.id,value);output[c.element]=output[c.element].add(value)
+      }
+      for(const module of a.spatial.imports??[]) {const actual=context.planarEconomy?.(module.did);if(actual)for(const e of module.elements)output[e]=output[e].add(actual[e].mul(module.scale**2*a.eta*sphereGain))}
+      const rates=new Map(a.spatial.cores.map(c=>[c.id,(sources.get(c.id)??new Decimal(0)).mul(context.elementIncome?.[c.element]??1)]))
+      const keys=new Map(a.spatial.cores.map(c=>[c.id,`${c.element}:${(c.vertices.length?c.vertices:[c.center]).map(pointKey).sort().join(';')}`]))
+      const groups=a.spatial.confluences??a.spatial.fusions.map(f=>({...f,sourceSets:f.sources.map(id=>[id]),key:`${f.product}:${f.spheres.join('|')}`}))
+      const allocation=allocateConfluences(groups,rates,keys,context.elementIncome)
+      spatialComplete=allocation.complete
+      spatialFusions=allocation.fusions.map(({value:_value,...f})=>f)
+      if(spatialComplete)for(const f of allocation.fusions)output[f.product]=output[f.product].add(allocation.amount(f))
+      else for(const e of ELEMENTS)output[e]=new Decimal(0)
+    }
+    return { economy: {spatialFusions,spatialComplete,output,total:ELEMENTS.reduce((n,e)=>n.add(output[e]),new Decimal(0)),geometricFour:new Decimal(a.geometricFour)},
+      overlap:coreOverlap([]),transfers:new Map<string,Map<ElementId,Decimal>>(),ink:undefined as CoreInkBonus[]|undefined }
+  }
   const localIds = context.ink ? new Set(a.features.active.flatMap(s => a.features.aliases?.get(s.id) ?? [s.id])) : undefined
   const doc: SigilDoc = { shapes: localIds ? (paintDoc?.shapes ?? [...(a.features.paint ?? a.features.src).values()]).filter(s => localIds.has(s.id)) : [], nextSeq: 1 }
   const samples = context.ink && a.kind === 'generator' ? pigmentSamples(doc) : []

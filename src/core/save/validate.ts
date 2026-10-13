@@ -3,6 +3,8 @@ import { validInkBands } from '../ink/pigment'
 import { R } from '../registry'
 import { SCHEMA } from '../economy/state'
 import { finitePrimitive } from './retiredInfinity'
+import { validSpatialBody,validDimensionReferences } from '../spatial/validate'
+import type { SigilDoc } from '../sigil/types'
 
 type Json = Record<string, unknown>
 const record = (v: unknown): v is Json => !!v && typeof v === 'object' && !Array.isArray(v)
@@ -54,7 +56,7 @@ export function validateSaveData(value: unknown): asserts value is Json {
     if (!record(raw) || !Array.isArray(raw.nodes) || !Array.isArray(raw.links)) bad(field)
     const ids = new Set<string>()
     for (const n of raw.nodes) {
-      if (!record(n) || typeof n.id !== 'string' || ids.has(n.id) || typeof n.type !== 'string' || knownNodes && !R.nodes.has(n.type) ||
+      if (!record(n) || typeof n.id !== 'string' || ids.has(n.id) || typeof n.type !== 'string' || knownNodes && !R.nodes.has(n.type) && !(version<=13&&['ink-source','ink-dyer','ink-mixer'].includes(n.type)) ||
         !Number.isFinite(n.x) || !Number.isFinite(n.y) || n.cfg != null && (!record(n.cfg) || Object.values(n.cfg).some(v => typeof v !== 'number' || !Number.isFinite(v)))) bad(`${field}.nodes`)
       ids.add(n.id)
     }
@@ -64,6 +66,8 @@ export function validateSaveData(value: unknown): asserts value is Json {
   if (value.blueprint != null) graph(value.blueprint, 'blueprint')
   const doc = (raw: unknown, field: string) => {
     if (!record(raw) || !Array.isArray(raw.shapes) || !Number.isSafeInteger(raw.nextSeq) || (raw.nextSeq as number) < 1) bad(field)
+    if(raw.dimension!==undefined&&raw.dimension!==2&&raw.dimension!==3)bad(`${field}.dimension`)
+    if(raw.dimension===3&&(!validSpatialBody(raw.spatial)||raw.shapes.length))bad(`${field}.spatial`)
     for (const shape of raw.shapes) {
       if (!record(shape) || typeof shape.id !== 'string' || typeof shape.prim !== 'string' || knownShapes && !R.primitives.has(finitePrimitive(shape.prim)) ||
         !Number.isSafeInteger(shape.seq) || (shape.seq as number) < 1 || !record(shape.p) || Object.values(shape.p).some(n => typeof n !== 'number' || !Number.isFinite(n))) bad(`${field}.shapes`)
@@ -82,6 +86,9 @@ export function validateSaveData(value: unknown): asserts value is Json {
       for (const rev of design.history) { if (!record(rev)) bad(`designs.${id}.history`); doc(rev.doc, `designs.${id}.history.doc`) }
     }
   }
+  const library=value.designs as Record<string,{doc:SigilDoc}>??{}
+  // Missing works stay recoverable and inert, but a saved dimension reversal or spatial cycle is invalid.
+  for(const [id,design]of Object.entries(library))if(!validDimensionReferences(design.doc,did=>library[`d${did}`]?.doc,Number(id.slice(1)),true))bad(`designs.${id}.dimensionReferences`)
   if (value.inkWorld != null) {
     const w = value.inkWorld
     if (!record(w) || w.version !== 1 || typeof w.sourceId !== 'string' || typeof w.enteredAt !== 'number' || !Number.isFinite(w.enteredAt) || !record(w.usage)) bad('inkWorld')

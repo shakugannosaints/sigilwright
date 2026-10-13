@@ -78,6 +78,8 @@ export interface ConstructDef {
 export type Discovery = 'start' | 'research' | 'explore'
 
 export interface RuleDef {
+  /** Missing means the legacy planar analyzer. Spatial rules use analyzeSpatial. */
+  dimension?:2|3
   id: string
   phase: RulePhase
   order: number

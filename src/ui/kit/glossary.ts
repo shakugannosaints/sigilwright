@@ -1,5 +1,5 @@
 import { getLocale, hasKey, t } from '../../i18n'
-import { INK_IDS } from '../../core/ink/types'
+import { EXTENDED_FUSED_ELEMENTS, TERNARY_ELEMENTS } from '../../core/sigil/types'
 /** Player-facing definitions. Keep these concrete; numbers and current bonuses belong in the live panels. */
 export interface GlossaryEntry { id: string; nameKey: string; bodyKey: string; name: string; aliases: readonly string[]; body: string }
 const entry = (id: string, nameKey: string, bodyKey: string, ...aliases: string[]): GlossaryEntry => ({ id, nameKey, bodyKey, get name() { return t(nameKey) }, get body() { return t(bodyKey) }, get aliases() { return [...new Set([t(nameKey), ...aliases.map(a => hasKey(a) ? t(a) : a)])] } })
@@ -12,25 +12,17 @@ export const GLOSSARY: readonly GlossaryEntry[] = [
     get aliases() { return [t(`glossary.curio.${id}.name`)] },
     get body() { return t(`glossary.curio.${id}.body`) },
   })),
-  ...['raw', ...INK_IDS].map(id => ({
-    id: `ink.${id}`,
-    nameKey: `res.ink.${id}`,
-    bodyKey: `res.ink.${id}.desc`,
-    get name() { return t(`res.ink.${id}`) },
-    get aliases() { return [t(`res.ink.${id}`)] },
-    get body() { return t(`res.ink.${id}.desc`) },
-  })),
+  ...[...EXTENDED_FUSED_ELEMENTS,...TERNARY_ELEMENTS].map(id=>entry(id,`res.${id}`,`res.${id}.desc`)),
+  entry('dimension','spatial.title','wiki.dimension.intro'),
+  entry('fusion3','node.fusion3','node.fusion3.desc'),
+  ...['tetrahedron','cube','octahedron','icosahedron','dodecahedron'].map(id=>entry(`core.space.${id}`,`rule.core.space.${id}`,`rule.core.space.${id}.desc`)),
+  ...['circumsphere','insphere','ternary','symmetry'].map(id=>entry(`st.space.${id}`,`rule.st.space.${id}`,['circumsphere','insphere'].includes(id)?`glossary.space.${id}.body`:`rule.st.space.${id}.desc`)),
   entry('sigil', 'node.sigil', 'ui.text.23470af7c8'),
   entry('design', 'bp.palette.design', 'ui.text.83894c919f'),
   entry('blueprint', 'nav.blueprint', 'ui.text.f7da1dce23', 'nav.blueprint.short'),
   entry('workshop', 'up.title', 'ui.text.b455f6f21d'),
   entry('generator', 'studio.kind.generator', 'ui.text.bc49cae891'),
   entry('amplifier', 'studio.kind.amplifier', 'ui.text.689921f20c'),
-  entry('processing', 'processing.design', 'processing.help'),
-  entry('processingEfficiency', 'processing.factor', 'processing.factor.help'),
-  entry('processingYield', 'processing.yield', 'processing.yield.help'),
-  ...['enclosure', 'annulus', 'shared', 'tangent', 'rotation', 'opposition'].map(kind =>
-    entry(`region.${kind}`, `rule.st.region.${kind}`, `glossary.region.${kind}`)),
   entry('slot', 'stat.slots', 'ui.text.d308e0cf0d'),
   entry('node', 'ui.text.e840cd6f1e', 'ui.text.b228692c1f'),
   entry('condenser', 'node.condenser', 'ui.text.c11539a871'),

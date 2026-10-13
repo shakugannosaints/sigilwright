@@ -18,7 +18,7 @@ const ports = (g: Game, n: BPNode) => R.nodes.must(n.type).ports(n, g.nodeEnv(n)
 
 describe('merger classification and splitter distribution', () => {
   it('classifies all channels without changing amount, type or Decimal scale', () => {
-    const g = unlocked(); g.state.ward = 3; g.invalidate()
+    const g = unlocked(); g.state.ward = 6;g.state.research.push('r.dimension.binary','r.dimension.ternary'); g.invalidate()
     const n: BPNode = { id: 'm', type: 'merger', x: 0, y: 0, cfg: { separate: 1 } }
     const input = { ...zeroFlow(), fire: 40, water: 20, steam: 8, aether: new Decimal('ee1000') }
     const separated = R.nodes.must('merger').solve(n, { in: input }, g.nodeEnv(n)).out

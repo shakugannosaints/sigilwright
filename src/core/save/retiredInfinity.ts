@@ -1,7 +1,7 @@
 import type { GameState } from '../economy/types'
 import type { SigilDoc } from '../sigil/types'
 
-export const isRetiredInfinityResearch = (id: string): boolean => id.startsWith('r.infinity.')
+export const isRetiredInfinityResearch = (id: string): boolean => id.startsWith('r.infinity.') || id.startsWith('r.ink.') || id.startsWith('r.boundary.')
 
 /** Read withdrawn container IDs as ordinary finite references, never as new tools. */
 export function finitePrimitive(id: string): string {
@@ -12,6 +12,7 @@ export function finitePrimitive(id: string): string {
 export function retireInfinityDoc(doc: SigilDoc | undefined): boolean {
   if (!Array.isArray(doc?.shapes)) return false
   let changed = false
+  if(doc.purpose==='processing'){delete doc.purpose;changed=true}
   for (const shape of doc.shapes) {
     if (!shape?.p || typeof shape.p !== 'object') continue
     if (finitePrimitive(shape.prim) !== shape.prim) {
@@ -34,10 +35,8 @@ export function retireInfinityState(state: GameState): void {
     ['tool.prim.sequence', 'tool.prim.limit', 'tool.construct.advance', 'tool.family.solutions', 'tool.tool.family.solutions'].includes(key))
     delete state.flags[key]
   const oldResearch = state.research ?? []
-  if (oldResearch.some(isRetiredInfinityResearch)) {
-    state.researchHistory = [...new Set([...(state.researchHistory ?? []), ...oldResearch])]
-    state.research = oldResearch.filter(id => !isRetiredInfinityResearch(id))
-  }
+  state.researchHistory=(state.researchHistory??[]).filter(id=>!isRetiredInfinityResearch(id))
+  state.research = oldResearch.filter(id => !isRetiredInfinityResearch(id))
   for (const key of Object.keys(state.researchLv ?? {})) if (isRetiredInfinityResearch(key)) delete state.researchLv[key]
   for (const key of Object.keys(state.rules ?? {})) if (key === 'core.family' || key === 'st.response' || key.startsWith('st.family.')) delete state.rules[key]
   for (const design of Object.values(state.designs ?? {})) {

@@ -6,13 +6,13 @@ import { useUI } from '../store'
 import { packPreview, pointTransfers, requiresBackgroundPreview, unpackPreview, type PreviewReply, type PreviewRequest } from './preview'
 import { settleInscription } from '../../core/sigil/inscription-settle'
 import { analysisSnapshot } from '../sigil/analysisSnapshot'
-import { canCachePackedPreview, previewHintsKey, previewKey, previewsFor, rememberSavedPreview, savedPreview, samePreviewGeometry } from './previewCache'
+import { canCachePackedPreview, currentPreviewContext, previewHintsKey, previewKey, previewsFor, rememberSavedPreview, savedPreview, samePreviewGeometry } from './previewCache'
 import { reportBackgroundPerformance } from '../../core/performance'
 import { draftPreviewSignal } from './draftPreviewSignal'
 import { geometryDoc, sameDoc } from '../../core/sigil/ops'
 import { R } from '../../core/registry'
 
-interface Desired { owner: typeof game; doc: SigilDoc; ctx: AnalyzeContext; contextKey: string; namedProgress: string; version: string; selfId?: string; trial?: string; epoch: number }
+interface Desired { owner: typeof game; doc: SigilDoc; ctx: AnalyzeContext; contextKey: string; references: string; namedProgress: string; version: string; selfId?: string; trial?: string; epoch: number }
 interface Settled { desired: Desired; analysis: SigilAnalysis; trial?: ReturnType<typeof game.trialCheck>; hints: ResonanceHint[] }
 
 export function substantial(doc: SigilDoc): boolean {
@@ -31,14 +31,15 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string,
     if (previousDoc.current && sameDoc(previousDoc.current, next)) return previousDoc.current
     previousDoc.current = next
     return next
-  }, [sourceDoc.shapes, sourceDoc.nextSeq, sourceDoc.purpose, enabled, processingTrial])
+  }, [sourceDoc.shapes, sourceDoc.nextSeq, sourceDoc.purpose, sourceDoc.spatial, sourceDoc.dimension, enabled, processingTrial])
   const contextKey = game.geometryContextKey(), version = game.designsKey()
   const namedProgress = game.namedProgressKey()
   // Ordinary income upgrades recreate ctx callbacks but do not change geometric semantics.
   const ctx = useMemo(() => !enabled || trial ? game.ctx() : game.analysisContext(doc, selfId), [game, contextKey, version, doc, selfId, trial, enabled])
   const epoch = useUI(s => s.studioNonce)
-  const desired = useMemo(() => ({ owner: game, doc, selfId, trial, ctx, contextKey, namedProgress, version, epoch }), [game, doc, selfId, trial, ctx, contextKey, namedProgress, version, epoch])
   const dependencies = game.referencedDesignKey(doc)
+  const desired = useMemo(() => ({ owner: game, doc, selfId, trial, ctx, contextKey, references:dependencies, namedProgress, version, epoch }), [game, doc, selfId, trial, ctx, contextKey, dependencies, namedProgress, version, epoch])
+  const fresh = (want:Desired) => currentPreviewContext(want.owner,game,want.doc,want.contextKey,want.references)
   const cacheKey = useMemo(() => previewKey(doc, contextKey, dependencies, selfId), [doc, contextKey, dependencies, selfId])
   // A completed job writes this cache without changing its semantic key. Read
   // it on render so a previously memoized miss cannot cause a redundant job.
@@ -91,16 +92,16 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string,
         if (data.type === 'hints') {
           if (data.id === state.seq) {
             const job = state.job
-            if (job?.desired === latest.current && !job.desired.trial) previewsFor(job.desired.owner).putHints(job.hintsKey, data.hints)
-            setSettled(old => old?.desired === latest.current ? { ...old, hints: data.hints } : old)
+            if (job?.desired === latest.current && fresh(job.desired) && !job.desired.trial) previewsFor(job.desired.owner).putHints(job.hintsKey, data.hints)
+            setSettled(old => old?.desired === latest.current && fresh(old.desired) ? { ...old, hints: data.hints } : old)
           }
           return
         }
         const job = state.job
         state.busy = false
-        const current = job && data.id === job.id && data.id === state.seq && job.desired === latest.current
+        const current = job && data.id === job.id && data.id === state.seq && job.desired === latest.current && fresh(job.desired)
         const want = job?.desired, next = latest.current
-        const reusable = want && !want.trial && want.owner === next.owner && want.contextKey === next.contextKey && want.version === next.version
+        const reusable = want && fresh(want) && !want.trial && want.owner === next.owner && want.contextKey === next.contextKey && want.version === next.version
         const key = reusable ? previewKey(want.doc, want.contextKey, want.owner.referencedDesignKey(want.doc), want.selfId) : undefined
         const analysis = job && data.id === job.id && (current || (key !== undefined && canCachePackedPreview(key, data))) ? unpackPreview(data) : undefined
         if (job && analysis && !job.desired.trial) {
@@ -129,6 +130,7 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string,
   submit.current = () => {
     if (!enabled || cached) return
     const state = work.current, want = latest.current
+    if (!fresh(want)) return
     if (state.busy) return
     if (state.fallback) {
       const trial = want.trial ? game.trialCheck(want.trial, want.doc) : undefined

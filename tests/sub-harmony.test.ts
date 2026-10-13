@@ -5,14 +5,14 @@ import { R } from '../src/core/registry'
 import { Game } from '../src/core/economy/game'
 import { analyze, defaultContext } from '../src/core/sigil/analyze'
 import { addShape } from '../src/core/sigil/ops'
-import { emptyDoc, type SubInfo } from '../src/core/sigil/types'
+import { emptyDoc, ELEMENTS, type ElementId, type SubInfo } from '../src/core/sigil/types'
 import { importDesignPackage } from '../src/core/save/designPackage'
 import { deserialize, serialize } from '../src/core/save/save'
 import { PreviewEngine, unpackPreview } from '../src/ui/studio/preview'
 import { EXTRA_RATIOS, HARMONIC_RATIOS } from '../src/content/rules/chapter3'
 
 const ctx = defaultContext({ wardTier: 3, precision: .03, capacity: 200 })
-const child: SubInfo = { output: { fire: 10, earth: 5, water: 2, wind: 0, steam: 0, magma: 0, thunder: 0, dust: 0, aether: 0 }, total: 17, load: 4, sym: 1 }
+const child: SubInfo = { output: { ...Object.fromEntries(ELEMENTS.map(e=>[e,0])) as Record<ElementId,number>, fire:10, earth:5, water:2 }, total: 17, load: 4, sym: 1 }
 const embed = (doc = emptyDoc(), did = 1, r = .25, cx = 0) => addShape(doc, 'sub', { did, r, cx, cy: 0, rot: 0 }).doc
 const hex = (doc = emptyDoc(), r = .5) => addShape(doc, 'hex', { cx: 0, cy: 0, R: r, rot: Math.PI / 2 }).doc
 const harmony = (c: ReturnType<typeof analyze>['cores'][number]) => c.muls.find(m => m.rule === 'st.harmony')?.mul

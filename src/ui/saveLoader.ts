@@ -6,13 +6,16 @@ import { validateSynchronousMigration } from '../core/save/validate'
 import { checkSaveText, SYNCHRONOUS_SAVE_LIMIT } from '../core/save/limits'
 import type { SavePatch } from '../core/save/parts'
 import { t } from '../i18n'
+import { backupRetiredStage } from '../core/save/retiredBackup'
+import { wasInRetiredStage } from '../core/save/retiredStage'
 
 export const SAVE_LOAD_TIMEOUT_MS = 10_000
 
 /** The synchronous compatibility path is bounded even when Worker construction is denied. */
-export function readSaveSynchronously(raw: string): GameState {
+export function readSaveSynchronously(raw: string, backupPrepared=false): GameState {
   checkSaveText(raw,SYNCHRONOUS_SAVE_LIMIT)
   if (raw.trim().startsWith('SW1.')) raw = unpack('SW1.', raw,SYNCHRONOUS_SAVE_LIMIT)
+  if(!backupPrepared&&typeof window!=='undefined'&&wasInRetiredStage(JSON.parse(raw)))throw new Error('legacy stage requires durable backup before migration')
   validateSynchronousMigration(JSON.parse(raw))
   saveHeader(raw)
   return new Game(deserialize(raw)).state
@@ -20,22 +23,29 @@ export function readSaveSynchronously(raw: string): GameState {
 
 /** Owns migration workers independently from database writes; a stuck job is never retried on the UI thread. */
 export function createSaveLoader() {
-  let worker: Worker | undefined, sequence = 0, stopped = false, unavailable = false
+  let worker: Worker | undefined, sequence = 0, stopped = false, unavailable = false, cancelEpoch=0
   type Kind='save'|'journal'
   const compatibilityRead=(raw:string,kind:Kind):GameState|SavePatch=>{
-    if(kind==='save')return readSaveSynchronously(raw)
+    if(kind==='save')return readSaveSynchronously(raw,true)
     checkSaveText(raw,SYNCHRONOUS_SAVE_LIMIT)
     return JSON.parse(raw.startsWith('SWJ1.')?unpack('SWJ1.',raw,SYNCHRONOUS_SAVE_LIMIT):raw) as SavePatch
+  }
+  const preparedCompatibilityRead=async(raw:string,kind:Kind)=>{
+    const epoch=cancelEpoch
+    if(kind==='save'){checkSaveText(raw,SYNCHRONOUS_SAVE_LIMIT);const text=raw.trim().startsWith('SW1.')?unpack('SW1.',raw,SYNCHRONOUS_SAVE_LIMIT):raw;await backupRetiredStage(raw,wasInRetiredStage(JSON.parse(text)))}
+    if(stopped||epoch!==cancelEpoch)throw new Error(t('save.load.cancelled'))
+    return compatibilityRead(raw,kind)
   }
   const jobs = new Map<number, { raw: string; kind:Kind; resolve: (state: GameState|SavePatch) => void; reject: (error: unknown) => void; timer: ReturnType<typeof setTimeout> }>()
   // Initialization checks the same image several times before clearing recovery bytes.
   const cache = new Map<string, GameState>()
   const fail = (error: Error, compatibility = false) => {
+    if(!compatibility)cancelEpoch++
     if (worker) { worker.onmessage = null; worker.onerror = null; worker.terminate(); worker = undefined }
     for (const job of jobs.values()) {
       clearTimeout(job.timer)
       if (compatibility) {
-        try { job.resolve(compatibilityRead(job.raw,job.kind)) } catch (cause) { job.reject(cause) }
+        void preparedCompatibilityRead(job.raw,job.kind).then(job.resolve,job.reject)
       } else job.reject(error)
     }
     jobs.clear()
@@ -45,18 +55,23 @@ export function createSaveLoader() {
     if (stopped) throw new Error(t('save.load.cancelled'))
     const cached = kind==='save'?cache.get(raw):undefined
     if (cached !== undefined) return cloneSaveState(cached)
-    if (typeof Worker === 'undefined' || unavailable) return compatibilityRead(raw,kind)
+    if (typeof Worker === 'undefined' || unavailable) {
+      return preparedCompatibilityRead(raw,kind)
+    }
     if (!worker) {
       try { worker = new Worker(new URL('./compute.worker.ts', import.meta.url), { type: 'module', name: 'saveLoad' }) }
-      catch { unavailable = true; return compatibilityRead(raw,kind) }
-      worker.onmessage = ({ data }: MessageEvent<{ id: number; raw?: string; patch?:SavePatch; error?: string }>) => {
+      catch { unavailable = true; return preparedCompatibilityRead(raw,kind) }
+      worker.onmessage = async ({ data }: MessageEvent<{ id: number; raw?: string; patch?:SavePatch; error?: string;retiredStage?:boolean }>) => {
         const job = jobs.get(data.id)
         if (!job) return
+        const epoch=cancelEpoch
         clearTimeout(job.timer); jobs.delete(data.id)
         if(data.error) {job.reject(new Error(data.error));return}
         if(job.kind==='journal') {if(data.patch&&typeof data.patch==='object')job.resolve(data.patch);else job.reject(new Error('bad journal worker response'));return}
         if (typeof data.raw !== 'string') { job.reject(new Error('bad save worker response')); return }
         try {
+          await backupRetiredStage(job.raw,data.retiredStage===true)
+          if(stopped||epoch!==cancelEpoch)throw new Error(t('save.load.cancelled'))
           const state = deserialize(data.raw)
           cache.set(job.raw, cloneSaveState(state))
           while (cache.size > 3) cache.delete(cache.keys().next().value!)

@@ -3,6 +3,8 @@ import { Game, type CurveProofCacheEntry, type CurveScoreResult, type GeometryCa
 import { deserialize, serialize } from '../core/save/save'
 import { packPreview, type PreviewResult } from './studio/preview'
 import { regionCacheStats } from '../core/geometry/regions'
+import { saveHeader } from '../core/save/slots'
+import { wasInRetiredStage } from '../core/save/retiredStage'
 
 export interface SimulationRequest {
   id: number; kind: 'prepare' | 'tick' | 'handoff' | 'begin' | 'advance' | 'skip'; now: number
@@ -36,6 +38,8 @@ export class SaveSimulationEngine {
   curveProofCacheEntries() {return this.game?.curveProofCacheEntries()??[]}
   compute(request: SimulationRequest): SimulationReply {
     const start = performance.now(), before = regionCacheStats(), timings: Record<string,number> = {}
+    const header=request.raw===undefined?undefined:saveHeader(request.raw)
+    const migrated=!!header&&wasInRetiredStage(header)
     let stage = start
     const mark = (name:string) => { const now=performance.now();timings[name]=now-stage;stage=now }
     if (request.kind === 'prepare'||request.kind==='begin'||request.kind==='skip'&&request.raw!==undefined) {
@@ -63,13 +67,13 @@ export class SaveSimulationEngine {
     let report: SimulationReply['report']
     const arrivalPending = !!g.state.flags['ink.entryPending']
     if (arrivalPending) g.state.lastSeen = request.now
-    const absent = arrivalPending ? 0 : request.absent ?? (request.offline ? (request.now - g.state.lastSeen) / 1000 : 0)
+    const absent = arrivalPending||migrated ? 0 : request.absent ?? (request.offline ? (request.now - g.state.lastSeen) / 1000 : 0)
     if (request.kind!=='begin'&&request.kind!=='advance'&&!g.state.speedrun && absent > (request.absent !== undefined ? 0 : 60) && g.state.designOrder.length) {
       const cap = g.stats.get('offline.cap') * 3600, seconds = Math.min(absent, cap)
       const gains = g.simulate(seconds)
       report = { seconds, capped: absent > cap, gains: Object.fromEntries(Object.entries(gains).map(([k, n]) => [k, n.toString()])) }
     }
-    const queued=arrivalPending?0:absent>60?absent:Math.max(0,request.waiting??0)
+    const queued=arrivalPending||migrated?0:absent>60?absent:Math.max(0,request.waiting??0)
     if(request.kind==='begin'&&!g.state.speedrun&&!g.state.offlineProgress&&g.state.designOrder.length&&queued>0) {
       const cap=g.stats.get('offline.cap')*3600,total=Math.min(queued,cap)
       g.state.offlineProgress={total,remaining:total,until:request.now,capped:queued>cap,started:false,before:Object.fromEntries(Object.entries(g.state.res).map(([id,n])=>[id,n.toString()]))}

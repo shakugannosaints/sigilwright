@@ -11,6 +11,7 @@ import { boundaryIndex, boundaryMembership } from '../../core/geometry/entities'
 /** Preview work scales with boundary pieces, not just the number of tools used.
  * Nested drawings count their contents once; dense sampled curves stay costly. */
 export function requiresBackgroundPreview(doc: SigilDoc, nestedDoc: (id: string) => SigilDoc | undefined = () => undefined): boolean {
+  if(doc.dimension===3)return true
   let weight = 0
   const seen = new Set<string>(), pending = [doc]
   while (pending.length) {
@@ -36,6 +37,7 @@ export interface PreviewRequest {
   base?: PreviewResult
 }
 export interface PackedPoints {
+  spatial?: { xyz:Float64Array;offsets:Uint32Array;paths:Omit<import('../../core/spatial/types').SpatialPath,'points'>[] }
   xy: Float64Array
   offsets: Uint32Array
   ids: Uint32Array
@@ -76,14 +78,21 @@ export function packPreview(id: number, a: SigilAnalysis, trial?: ReturnType<Gam
   geometryOffsets[points.length] = geometryCursor
   const features = { ...a.features, points: [] }
   delete features.ctx // Context contains callbacks; the UI consumes the resolved data.
-  const analysis = { ...a, features }
-  return { id, analysis, trial: trial ? { ...trial, a: analysis } : undefined, points: { xy, offsets, ids, names, geometryOffsets, geometryIds } }
+  let spatial:PackedPoints['spatial']
+  if(a.spatial) {
+    const xyz=new Float64Array(a.spatial.paths.reduce((n,p)=>n+p.points.length*3,0)),offsets=new Uint32Array(a.spatial.paths.length+1)
+    let pos=0;const paths=a.spatial.paths.map((p,i)=>{offsets[i]=pos;for(const q of p.points){xyz[pos++]=q.x;xyz[pos++]=q.y;xyz[pos++]=q.z}const {points:_points,...meta}=p;return meta});offsets[paths.length]=pos
+    spatial={xyz,offsets,paths}
+  }
+  const analysis = { ...a, features,...(a.spatial?{spatial:{...a.spatial,paths:[]}}:{}) }
+  return { id, analysis, trial: trial ? { ...trial, a: analysis } : undefined, points: { xy, offsets, ids, names, geometryOffsets, geometryIds,...(spatial?{spatial}:{}) } }
 }
 
 export function pointTransfers(points: PackedPoints): Transferable[] {
   const buffers: Transferable[] = [points.xy.buffer, points.offsets.buffer, points.ids.buffer]
   if (points.geometryOffsets) buffers.push(points.geometryOffsets.buffer)
   if (points.geometryIds) buffers.push(points.geometryIds.buffer)
+  if(points.spatial)buffers.push(points.spatial.xyz.buffer,points.spatial.offsets.buffer)
   return buffers
 }
 
@@ -103,7 +112,9 @@ export function unpackPreview(reply: PreviewResult): SigilAnalysis {
       const index = boundaryIndex(features)
       for (const p of points as SigilAnalysis['features']['points']) p.geometryIds = boundaryMembership(index, p, features.tol)
     }
-    return { ...reply.analysis, features }
+    const packed=reply.points.spatial
+    const spatial=reply.analysis.spatial&&packed?{...reply.analysis.spatial,paths:packed.paths.map((p,i)=>({...p,points:Array.from({length:(packed.offsets[i+1]-packed.offsets[i])/3},(_,j)=>{const k=packed.offsets[i]+j*3;return {x:packed.xyz[k],y:packed.xyz[k+1],z:packed.xyz[k+2]}})}))}:reply.analysis.spatial
+    return { ...reply.analysis, features,...(spatial?{spatial}:{}) }
   })
 }
 

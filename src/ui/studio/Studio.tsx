@@ -29,9 +29,9 @@ import { Tip, TipBody } from '../kit/Tip'
 import { SigilThumb } from '../sigil/render'
 import { resonate, sfx } from '../audio/sfx'
 import { useDiscoveryReveal } from './reveal'
+import { SpatialStudio } from '../spatial/SpatialStudio'
+import { emptySpatialDoc } from '../../core/spatial/types'
 import { InscriptionMenu } from './InscriptionMenu'
-import { InkControls } from './InkControls'
-import { ProcessingPanel } from './ProcessingPreview'
 import { useLibrarySummaries } from '../blueprint/useLibrarySummaries'
 import { summariesFor } from '../blueprint/librarySummaries'
 import type { SigilAnalysis, SigilDoc } from '../../core/sigil/types'
@@ -39,8 +39,8 @@ import type { SigilAnalysis, SigilDoc } from '../../core/sigil/types'
 function createStudioDesign(name: string, doc: SigilDoc, unresolved = false): string | undefined {
   try { return game.createDesign(name, doc, undefined, unresolved) }
   catch (error) {
-    if (!(error instanceof Error) || error.message !== 'ink.insufficient') throw error
-    useUI.getState().toast({ tone: 'plain', titleKey: 'ink.insufficient' })
+    if (!(error instanceof Error) || !['ink.insufficient','spatial.issue.reference'].includes(error.message)) throw error
+    useUI.getState().toast({ tone: 'plain', titleKey: error.message })
     return undefined
   }
 }
@@ -48,7 +48,7 @@ function createStudioDesign(name: string, doc: SigilDoc, unresolved = false): st
 export function saveCurrent(opts: { confirmed?: boolean; baseline?: { key: string; analysis: SigilAnalysis } } = {}): void {
   const s = useStudio.getState()
   const ui = useUI.getState()
-  if (!s.doc.shapes.length && !s.designId) return
+  if (!s.doc.shapes.length && !s.doc.spatial?.objects.length && !s.designId) return
   const original = s.designId ? game.state.designs[s.designId]?.doc : undefined
   const inkCost = game.inkEditBill(original ?? emptyDoc(), s.doc)
   if (!game.canAfford(inkCost)) { ui.toast({ tone: 'plain', titleKey: 'ink.insufficient', bodyKey: 'ink.preview.help' }); return }
@@ -138,7 +138,7 @@ export function deleteStudioDesign(id: string): void {
 
 export function copyStudioDesign(): void {
   const s = useStudio.getState()
-  if (!s.doc.shapes.length) return
+  if (!s.doc.shapes.length && !s.doc.spatial?.objects.length) return
   const name = t('studio.copyDesign.name', { name: s.name.trim() || nextDesignName() })
   if (!game.canAfford(game.inkEditBill(emptyDoc(), s.doc))) { useUI.getState().toast({ tone: 'plain', titleKey: 'ink.insufficient' }); return }
   const id = createStudioDesign(name, s.doc, !s.solveEnabled || !s.solveReady)
@@ -215,7 +215,7 @@ function InsertMenu() {
   )
 }
 
-export function Studio() {
+function PlanarStudio() {
   const panelStyle = usePanelLayout('studio')
   useLocale()
   const solveEnabled = useStudio(s => s.solveEnabled)
@@ -225,27 +225,9 @@ export function Studio() {
   useDiscoveryReveal()
   const st = useEditorState()
   const nonce = useUI(s => s.studioNonce)
-  const want = useUI(s => s.studioDesign)
-  const resume = useUI(s => s.studioResume)
   const setModal = useUI(s => s.setModal)
   const settings = useUI(s => s.settings)
   const [fitTick, setFitTick] = useState(0)
-  const loaded = useRef<number>(-1)
-
-  // Open the requested design (guarding unsaved edits).
-  useEffect(() => {
-    if (loaded.current === nonce) return
-    const cur = useStudio.getState()
-    loaded.current = nonce
-    if (resume && cur.savedDoc) return
-    if (!resume && want !== undefined && cur.designId === want && cur.savedDoc) return
-    if (!resume && isDirty(cur) && cur.doc.shapes.length) {
-      setModal({ kind: 'confirm', titleKey: 'studio.switch.title', bodyKey: 'studio.switch.body', confirmKey: 'studio.switch.go', onConfirm: () => { useStudio.getState().load(want); setFitTick(x => x + 1) } })
-      return
-    }
-    cur.load(want, { resume })
-    setFitTick(x => x + 1)
-  }, [nonce, want, resume, setModal])
 
   const dependenciesReady = designDependenciesReady(game, st.doc, st.designId)
   const solving = solveEnabled
@@ -385,7 +367,7 @@ export function Studio() {
         <DesignMenu onPick={id => useUI.getState().openStudio(id)} />
         <InsertMenu />
         <InscriptionMenu analysis={analysis} />
-        <InkControls />
+        {game.hasResearch('r.dimension.entry')&&<button className="btn ghost sm" onClick={newSpatialDrawing}>{t('spatial.new')}</button>}
         <span className="st-sep" />
         <input className="st-name serif" value={st.name} spellCheck={false} maxLength={24}
           onChange={e => st.set({ name: e.target.value })} onKeyDown={e => { e.stopPropagation(); if (e.key === 'Enter') (e.target as HTMLInputElement).blur() }} />
@@ -434,7 +416,7 @@ export function Studio() {
             <CommandBar onAction={onAction} />
           </div>
         </div>
-        <SidePanel id="studio.right" title={t('studio.analysis')}>{solving && !pending && (trialRes?.processing || !st.trial && analysis.kind==='processing' && game.hasResearch('r.ink.processing')) ? <ProcessingPanel switchable={analysis.purposeSwitchable} /> : solving ? <AnalysisPanel analysis={analysis} pending={pending} economic={economic} compare={compare} /> : (
+        <SidePanel id="studio.right" title={t('studio.analysis')}>{solving ? <AnalysisPanel analysis={analysis} pending={pending} economic={economic} compare={compare} /> : (
           <MobileSheet id="studio" peek={<span className="m-peek"><span className="m-peek-title">{t('studio.analysis')}</span><span className="mono dim">{t(solveEnabled ? 'studio.solve.unresolved' : 'studio.solve.off')}</span></span>}>
           <aside className="studio-analysis panel solve-paused" role="status">
             <div className="panel-title">{t('studio.solve')}</div>
@@ -446,4 +428,36 @@ export function Studio() {
       </div>
     </div>
   )
+}
+
+/** Both dimensions share the same saved draft, undo contract and unsaved-work guard. */
+export function Studio() {
+  const doc=useStudio(s=>s.doc),nonce=useUI(s=>s.studioNonce),want=useUI(s=>s.studioDesign),resume=useUI(s=>s.studioResume)
+  const loaded=useRef(-1)
+  useEffect(()=>{
+    if(loaded.current===nonce)return
+    loaded.current=nonce
+    const cur=useStudio.getState()
+    if(resume&&cur.savedDoc)return
+    if(!resume&&want!==undefined&&cur.designId===want&&cur.savedDoc)return
+    if(!resume&&isDirty(cur)&&(cur.doc.shapes.length||cur.doc.spatial?.objects.length)) {
+      useUI.getState().setModal({kind:'confirm',titleKey:'studio.switch.title',bodyKey:'studio.switch.body',confirmKey:'studio.switch.go',onConfirm:()=>useStudio.getState().load(want)})
+      return
+    }
+    cur.load(want,{resume})
+  },[nonce,want,resume])
+  return doc.dimension===3?<SpatialStudio/>:<PlanarStudio/>
+}
+export function newSpatialDrawing():void {
+  if(!game.hasResearch('r.dimension.entry'))return
+  const begin=()=>{
+    const s=useStudio.getState();s.load(undefined)
+    const doc=emptySpatialDoc()
+    useStudio.setState({doc,savedDoc:doc,savedJson:JSON.stringify(doc),name:nextDesignName(),savedName:'',designId:undefined,trial:undefined,selection:[],undo:[],redo:[],solveEnabled:true,solveReady:false})
+    useUI.getState().setView('studio')
+    saveNow()
+  }
+  const s=useStudio.getState()
+  if(isDirty(s)&&(s.doc.shapes.length||s.doc.spatial?.objects.length))useUI.getState().setModal({kind:'confirm',titleKey:'studio.switch.title',bodyKey:'studio.switch.body',confirmKey:'studio.switch.go',onConfirm:begin})
+  else begin()
 }

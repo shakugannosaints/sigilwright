@@ -89,23 +89,22 @@ it('hands off nested library rows and previews without repeating startup economi
   expect(summariesFor(g).pending(g).some(row => row.id === id)).toBe(true)
 })
 
-it('keeps a painted amplifier bonus in worker delivery and the completed library row', () => {
+it('retains historical appearance without a pigment bonus in worker delivery', () => {
   const g = setup()
-  g.state.inkWorld = { version: 1, enteredAt: 0, sourceId: 'd0', sourceDoc: emptyDoc(),
-    usage: { capacity: 355, precision: .00001, symCap: 20, junctionCap: 20, ward: 6, subDepth: 10 } }
-  g.state.res['ink.fire'] = g.state.res.mana.add(10_000)
   g.invalidate()
   let doc = addShape(emptyDoc(), 'circle', { cx: 0, cy: 0, r: .7 }).doc
   doc = { ...doc, shapes: doc.shapes.map(s => paintInterval(s, 0, 1, { fire: 30 })) }
   const id = g.createDesign('绘墨环', doc)
   g.state.blueprint.nodes.push({ id: 'n2', type: 'sigil', design: id, x: 0, y: 0 })
   const expected = computeSummary(g, { id, key: summariesFor(g).key(g, id) }).analysis
-  expect(expected.economy?.amplifierInk).toBeDefined()
+  expect(expected.economy?.amplifierInk).toBeUndefined()
+  expect(g.state.designs[id].doc.shapes[0].ink).toEqual(doc.shapes[0].ink)
   const engine = new SaveSimulationEngine()
   engine.compute({ id: 1, kind: 'begin', raw: serialize(g.state), now: g.state.lastSeen })
   const reply = engine.compute({ id: 2, kind: 'handoff', now: g.state.lastSeen })
   adoptSimulation(g, reply)
-  expect(g.peekProductionShape(id)?.economy?.amplifierInk).toEqual(expected.economy!.amplifierInk)
+  expect(g.peekProductionShape(id)?.economy?.amplifierInk).toBeUndefined()
+  expect(g.state.designs[id].doc.shapes[0].ink).toEqual(doc.shapes[0].ink)
   expect(summariesFor(g).current(g, id)).toEqual(expected)
 })
 

@@ -5,6 +5,10 @@ import { R } from '../registry'
 import { EventBus } from '../events/bus'
 import { StatSheet, modValue, type Modifier } from '../stats/stats'
 import { analyze, recognizeNamed } from '../sigil/analyze'
+import { analyzeSpatial } from '../spatial/analyze'
+import { isSpatial } from '../spatial/types'
+import { spatialDependencies } from '../spatial/ops'
+import { validDimensionReferences } from '../spatial/validate'
 import { namedProgressReady } from '../sigil/named-visibility'
 import type { CurioReward, CurioGrantResult } from '../sigil/defs'
 import { BAL } from '../../content/economy/balance'
@@ -23,20 +27,21 @@ import { discoverableResearch, discoveryResearchForRule, researchDiscoveryRuleId
 import { actGoal, goalComplete, goalProgress, goalStatus, type ProgressGoal } from './goals'
 import { solveBlueprint, wouldCycle, type FlowSolution } from '../graph/solve'
 import { plus, type FlowAmount, type BPNode, type Blueprint, type Flow } from '../graph/types'
-import { ELEMENTS } from '../sigil/types'
+import { ELEMENTS,EXTENDED_FUSED_ELEMENTS,TERNARY_ELEMENTS } from '../sigil/types'
 import { normalizeMergerInputs } from '../graph/routing'
 import { newState } from './state'
 import { isRetiredInfinityResearch, retireInfinityState } from '../save/retiredInfinity'
+import { retirePostInfinity,wasInRetiredStage } from '../save/retiredStage'
 import { CAPABILITIES, chartPermanent, resetRateLog, type ResetLayer } from './reset'
 import { creditPrestige } from './prestige-ledger'
 import { scheduleSupply, weightedSupply, weightedFunding, type SupplyPlan } from './supply'
 import type { GameState, NodeEnv, SnapSetDef, TrialDef, WardRequirement, StarSky, ResearchDef } from './types'
 import { blueprintMeaning, SpeedrunRecorder, type SpeedrunActionType, type SpeedrunSource } from './speedrun'
-import { enterN0, validN0, inInkWorld, inkContext, inkUnlocked } from '../ink/progression'
+import { inInkWorld, inkContext } from '../ink/progression'
 import { planInkProduction, finishInkOrders, inkProductionWake, type InkProduction } from '../ink/production'
 import { INK_IDS, type InkId } from '../ink/types'
 import { analyzeProcessing, PROCESSING_CACHE_LIMIT, type ProcessingSummary } from '../ink/processing'
-import { cleanInkDoc, inkBill, validInkBands } from '../ink/pigment'
+import { cleanInkDoc, validInkBands } from '../ink/pigment'
 import { checkProcessingTrial, processingTrialContext, type ProcessingTrialResult } from '../ink/trials'
 
 export interface GameEvents extends Record<string, unknown> {
@@ -123,6 +128,7 @@ export class Game {
   private keepAnalysis(designId: string, key: string, a: SigilAnalysis, recognized = true): void {
     this.dropAnalysis(designId)
     const weight = a.features.points.length + a.features.shapes.reduce((n, s) => n + 8 + s.geom.curves.length + s.geom.vertices.length, 0)
+      +(a.spatial?.paths.reduce((n,p)=>n+p.points.length*3+p.ids.length,0)??0)+(a.spatial?.cores.reduce((n,c)=>n+c.vertices.length*3,0)??0)
     this.cache.set(designId, { key, a, weight, recognized })
     this.cacheWeight += weight
     // Keep one large current design useful, but bound the library working set.
@@ -173,11 +179,8 @@ export class Game {
 
   constructor(state?: GameState) {
     this.state = state ?? newState()
+    if(wasInRetiredStage(this.state))this.state=retirePostInfinity(this.state) as unknown as GameState
     retireInfinityState(this.state)
-    // Existing processing-study saves acquire its replacement rules without
-    // buying the same research twice. Outside the ink world the rules are inert.
-    if (this.hasResearch('r.ink.processing')) for (const rule of R.rules.all())
-      if (rule.research === 'r.ink.processing') this.state.rules[rule.id] = 'mastered'
     let source = false
     this.state.blueprint.nodes = this.state.blueprint.nodes.filter(n => n.type !== 'ink-source' || inInkWorld(this) && !source && (source = true))
     normalizeMergerInputs(this.state.blueprint)
@@ -199,10 +202,6 @@ export class Game {
     this.bus.on('ending', () => {
       const run = this.state.speedrun
       if (run && run.finishedAt === undefined) { run.finishedAt = run.elapsed; this.recordAction('ending') }
-    })
-    this.bus.on('design:saved', ({ id }) => {
-      const design = this.state.designs[id]
-      if (design && !design.unresolved && validN0(this, id, design.doc)) enterN0(this, id)
     })
   }
 
@@ -283,6 +282,9 @@ export class Game {
         junctionCap: Math.max(st.get('junctionCap'), this.state.inkWorld?.usage.junctionCap ?? 0),
         wardTier: Math.max(this.state.ward, this.state.inkWorld?.usage.ward ?? 1),
         ink: inkContext(this),
+        elementIncome:Object.fromEntries(ELEMENTS.map(e=>[e,st.getD(`${e}.mul`).toString()])),
+        planarEconomy:did=>{const d=this.state.designs[`d${did}`];return d&&!isSpatial(d.doc)?this.economicForDesign(d.id)?.output:undefined},
+        dimension: {level:st.get('dimension.stage'),capacity:st.get('dimension.capacity'),depth:st.get('dimension.depth')},
         ruleState: id => rules[id] ?? 'unknown',
         researchPending: id => !paid.has(id),
         sub: this.subResolver(1, []),
@@ -295,7 +297,7 @@ export class Game {
         this._ctx.ins = { slots, cap: st.get('ins.cap'), a: st.get('ins.a'), p: st.get('ins.p'), capRatio: st.get('ins.capRatio') }
       }
       // Purpose selection invalidates previews made by the automatic processing classifier.
-      this._ctxKey = JSON.stringify([10, this._ctx.ink?.geometry, this._ctx.ins, this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, this._ctx.wardTier, this.economicSubDepth(), st.get('sub.cycles'), rules, paidResearch, [...tunes].sort(), [...tuneAdds].sort()])
+      this._ctxKey = JSON.stringify([10, this._ctx.ink?.geometry, this._ctx.ins, this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, this._ctx.wardTier, this.economicSubDepth(), st.get('sub.cycles'), rules, paidResearch, [...tunes].sort(), [...tuneAdds].sort(),this._ctx.dimension])
     }
     return this._ctx
   }
@@ -342,6 +344,14 @@ export class Game {
     return this.geometryEngine().context(this.ctx(), doc, selfId)
   }
   private geometryAnalysis(doc: SigilDoc, selfId = 'd-1'): SigilAnalysis {
+    if (isSpatial(doc)) return analyzeSpatial(doc,this.ctx(),{
+      owner:this.state,
+      document:did=>this.state.designs[`d${did}`]?.doc,
+      planar:did=>{const d=this.state.designs[`d${did}`];return d&&!isSpatial(d.doc)?this.analysisFor(d.id):undefined},
+      ready:did=>this.designReady(`d${did}`),planarDepth:this.economicSubDepth(),
+      planarKey:did=>this.savedAnalysisKey(`d${did}`)??'missing',
+      key:`${this.geometryContextKey()}|${this.referencedDesignKey(doc)}`,
+    })
     return doc.shapes.some(s => s.prim === 'sub')
       ? this.geometryEngine().evaluate(selfId, doc)!.analysis
       : analyze(doc, this.ctx(), { namedFilter: () => false })
@@ -457,7 +467,7 @@ export class Game {
     return { reference: this.stats.get('sub.reference'), power: this.stats.get('sub.full') >= 1 ? 1 : this.stats.get('sub.power'),
       coupling: modes[Math.min(4, Math.max(0, Math.floor(this.stats.get('sub.coupling'))))] }
   }
-  economicContextKey(): string { const t = this.subTransfer(); return `ink:5|processing:4|${JSON.stringify(inkContext(this))}|regions:2|core-overlap:3|sub-area-load:1|${this.geometryContextKey()}|${this.economicSubDepth()}|${this.stats.get('sub.cycles')}|${t.reference}|${t.power}|${t.coupling}` }
+  economicContextKey(): string { const t = this.subTransfer(); return `spatial-income:${JSON.stringify(this.ctx().elementIncome)}|ink:5|processing:4|${JSON.stringify(inkContext(this))}|regions:2|core-overlap:3|sub-area-load:1|${this.geometryContextKey()}|${this.economicSubDepth()}|${this.stats.get('sub.cycles')}|${t.reference}|${t.power}|${t.coupling}` }
   private productionKey(id: string): string { return `${this.savedAnalysisKey(id)}|${this.hasResearch('r.sub')}|${this.economicContextKey()}` }
   private cacheReferences(doc:SigilDoc):Record<string,SigilDoc|undefined> {
     return Object.fromEntries(this.referencedDesignKey(doc).split(',').filter(Boolean).map(ref=>{
@@ -562,6 +572,7 @@ export class Game {
   productionShape(designId: string): ProductionShape | undefined {
     const d = this.state.designs[designId]
     if (!d || !this.designReady(designId)) return undefined
+    if(this.state.flags['dimension.migrated']&&!this.designToolsAvailable(d.doc))return undefined
     const geometricKey = this.savedAnalysisKey(designId)!
     const active = (this.hasResearch('r.sub') || !!this.state.flags['tool.prim.sub']) && d.doc.shapes.some(s => !s.guide && s.prim === 'sub')
     const key = this.productionKey(designId), cached = this.productionShapes.get(designId)
@@ -668,7 +679,7 @@ export class Game {
   }
 
   isUnlocked(kind: 'prim' | 'construct' | 'node' | 'tool', id: string): boolean {
-    // Native drawing permissions already earned in a withdrawn test save remain usable.
+    // Ordinary campaign tool receipts remain valid; retired-stage migration clears them.
     if (this.state.flags[`tool.${kind}.${id}`] && (kind === 'prim' ? R.primitives.has(id) :
       kind === 'construct' ? R.constructs.has(id) : kind === 'tool' && R.research.all().some(r => !r.disabled && r.unlocks.tools?.includes(id)))) return true
     if (kind === 'prim') { const u = R.primitives.get(id)?.unlock; return u === null || (!!u && this.hasResearch(u)) }
@@ -786,7 +797,7 @@ export class Game {
     const env: NodeEnv = { stats: this.stats, k: this.stats.get('k'), unit: u.unit, aetherUnit: u.aetherUnit, inv: u.inv }
     if (node.type === 'merger') env.routingElements = ELEMENTS.filter(e =>
       ['fire', 'earth', 'water', 'wind'].includes(e)
-      || (e === 'aether' ? this.state.ward >= 3 || this.hasResearch('r.pent') : this.state.ward >= 2 || this.hasResearch('r.fusion'))
+      || (EXTENDED_FUSED_ELEMENTS.includes(e as typeof EXTENDED_FUSED_ELEMENTS[number])?this.hasResearch('r.dimension.binary'):TERNARY_ELEMENTS.includes(e as typeof TERNARY_ELEMENTS[number])?this.hasResearch('r.dimension.ternary'):e === 'aether' ? this.state.ward >= 3 || this.hasResearch('r.pent') : this.state.ward >= 2 || this.hasResearch('r.fusion'))
       || this.state.blueprint.links.some(l => l.from === node.id && l.fromPort === e))
     if (node.type === 'sigil' && node.design) {
       if (!this.designReady(node.design)) { env.unresolved = true; return env }
@@ -1822,16 +1833,22 @@ export class Game {
     // Read the draft's current references: callers may edit it without saving.
     // Once those roots and the library revisions agree, their transitive closure
     // is identical for every placement, analysis and preview in this revision.
-    const roots = [...new Set(doc.shapes.flatMap(shape => {
+    const roots = [...new Set([...spatialDependencies(doc).map(did=>`d${did}`),...doc.shapes.flatMap(shape => {
       const nested = !shape.guide && R.primitives.get(shape.prim)?.nested?.(shape.p)
       return nested ? [`d${nested.did}`] : []
-    }))].sort()
+    })])].sort()
     const rootKey = roots.join(',')
     const hit = this.referenceKeys.get(rootKey)
     if (hit !== undefined) return remember(hit)
     const seen = new Set<string>()
     const revisions: string[] = []
     const visit = (d: SigilDoc) => {
+      for (const did of spatialDependencies(d)) {
+        const id=`d${did}`;if(seen.has(id))continue;seen.add(id)
+        const child=this.state.designs[id]
+        revisions.push(`${id}:${child?.rev??'missing'}${child?.unresolved?':unsolved':''}`)
+        if(child)visit(child.doc)
+      }
       for (const shape of d.shapes) {
         const nested = !shape.guide && R.primitives.get(shape.prim)?.nested?.(shape.p)
         if (!nested) continue
@@ -2068,6 +2085,7 @@ export class Game {
   private trialScores = new WeakMap<SigilDoc, Map<string, { key: string; score: number }>>()
   private fixedTrialScores = new Map<string,number>()
   private documentAvailable(doc: SigilDoc): boolean {
+    if(isSpatial(doc))return this.hasResearch('r.dimension.entry')&&this.geometryAnalysis(doc).spatial?.complete===true
     const checked = new Map<number, boolean>()
     const available = (d: SigilDoc, seen: Set<number>): boolean => d.shapes.filter(s => !s.guide).every(s => {
       if (!this.isUnlocked('prim', s.prim)) return false
@@ -2080,6 +2098,16 @@ export class Game {
       return ok
     })
     return available(doc, new Set())
+  }
+  /** Archived works retain geometry, never their former tool permissions. */
+  designToolsAvailable(doc:SigilDoc):boolean {
+    const seen=new Set<number>(),level=['entry','spheres','binary','solids','ternary','compound'].filter(id=>this.hasResearch(`r.dimension.${id}`)).length
+    const visit=(body:SigilDoc):boolean=>{
+      if(isSpatial(body)){if(!level)return false;return body.spatial.objects.filter(o=>!o.guide).every(o=>{const stage=o.kind==='reference'?6:o.kind==='solid'?4:o.kind==='sphere'||o.kind==='circle'?2:1;if(level<stage)return false;if(o.kind!=='reference'&&o.kind!=='planar')return true;return child(o.p.did)})}
+      return body.shapes.filter(s=>!s.guide).every(s=>this.isUnlocked('prim',s.prim)&&(s.prim!=='sub'||child(s.p.did)))
+    }
+    const child=(did:number):boolean=>{if(seen.has(did))return true;seen.add(did);const d=this.state.designs[`d${did}`];return !!d&&visit(d.doc)}
+    return visit(doc)
   }
   submitTrial(id: string, doc: SigilDoc): boolean {
     if (!this.trialOpen(id)) return false
@@ -2212,6 +2240,7 @@ export class Game {
   }
 
   createDesign(name: string, doc: SigilDoc, prepared?: PreparedDesignImport, unresolved = false): string {
+    if(!validDimensionReferences(doc,did=>this.state.designs[`d${did}`]?.doc,this.state.nextId))throw new Error('spatial.issue.reference')
     if (prepared && (!this.preparedImportCurrent(prepared) || prepared.analyses.length !== 1 || prepared.analyses[0].source !== 1))
       throw new Error('Stale prepared design import')
     if (!doc.shapes.every(s => !s.ink || validInkBands(s.ink))) throw new Error('ink.invalid')
@@ -2238,10 +2267,12 @@ export class Game {
   }
 
   saveDesign(id: string, doc: SigilDoc, name?: string, unresolved = false): boolean {
+    if(!validDimensionReferences(doc,did=>this.state.designs[`d${did}`]?.doc,Number(id.slice(1))))return false
     if (!doc.shapes.every(s => !s.ink || validInkBands(s.ink))) return false
     doc = cleanInkDoc(doc)
     const d = this.state.designs[id]
     if (!d || !this.payInkEdit(d.doc, doc)) return false
+    if(isSpatial(d.doc)!==isSpatial(doc)&&Object.values(this.state.designs).some(parent=>parent.id!==id&&!validDimensionReferences(parent.doc,did=>`d${did}`===id?doc:this.state.designs[`d${did}`]?.doc,Number(parent.id.slice(1)),true)))return false
     const preview = this.draftAnalysis(doc, id)
     const changed = !sameDoc(d.doc, doc)
     this.dropAnalysis(id)
@@ -2267,14 +2298,8 @@ export class Game {
     return true
   }
 
-  inkEditBill(before: SigilDoc, after: SigilDoc): Record<string, number> { return inkBill(before, after) }
-  private payInkEdit(before: SigilDoc, after: SigilDoc): boolean {
-    for (const shape of after.shapes) if (shape.ink && !validInkBands(shape.ink)) return false
-    const bill = inkBill(before, after)
-    if (INK_IDS.some(id => bill[`ink.${id}`] && !inkUnlocked(this, id))) return false
-    if (Object.keys(bill).length && (!inInkWorld(this) || !this.hasResearch('r.ink.foundation') || !this.payCost(bill))) return false
-    return true
-  }
+  inkEditBill(_before: SigilDoc, _after: SigilDoc): Record<string, number> { return {} }
+  private payInkEdit(_before: SigilDoc, after: SigilDoc): boolean { return after.shapes.every(s=>!s.ink||validInkBands(s.ink)) }
 
   renameDesign(id: string, name: string): void {
     const d = this.state.designs[id]
@@ -3068,6 +3093,7 @@ export function defaultLeyPos(i: number, n: number): { x: number; y: number } {
 export function completeDesignSolve(g: Game, id: string, doc: SigilDoc, analysis: SigilAnalysis, context: string, version: string, production?: ProductionShape): boolean {
   const d = g.state.designs[id]
   if (!d?.unresolved || !sameDoc(d.doc, doc)
+    || g.state.flags['dimension.migrated']&&!g.designToolsAvailable(doc)
     || context !== g.geometryContextKey() || version !== g.designsKey()) return false
   delete d.unresolved
   g.invalidate('flow')

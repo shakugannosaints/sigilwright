@@ -1,5 +1,6 @@
 import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode, type SVGProps } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { SpatialThumb } from '../spatial/SpatialThumb'
 import { SIGIL_APPEARANCE as A, SIGIL_COLOR_TOKENS } from './appearance'
 import { coloredPaths, InkOverlay } from './inkDrawing'
 import { INS_VIEW_R, InscriptionRing } from './InscriptionRing'
@@ -233,6 +234,7 @@ export const NestedBitmapContents = memo(function NestedBitmapContents({ shapes,
 })
 
 export interface SigilThumbProps {
+  drawingLookup?: (id:string)=>SigilDoc|undefined
   doc: SigilDoc
   /** Exact reachable drawing revisions, when the caller already tracks them. */
   drawingVersion?: string
@@ -253,7 +255,7 @@ export interface SigilThumbProps {
 }
 
 /** Vector renderer, also retained for tracing ceremonies and DOM-free exports. */
-export const SigilVector = memo(function SigilVector({ doc, analysis, size = 64, ward = true, glow = false, stroke = 1, className, draw, inscription = true, nestedContent, frame }: SigilThumbProps) {
+export const SigilVector = memo(function SigilVector({ doc, analysis, size = 64, ward = true, glow = false, stroke = 1, className, draw, inscription = true, nestedContent, frame, drawingLookup, drawingVersion }: SigilThumbProps) {
   const clipId = useMemo(() => `swc${++clipSeq}`, [])
   const byId = useMemo(() => {
     const m = new Map<string, { id: string; active: boolean }>()
@@ -265,6 +267,7 @@ export const SigilVector = memo(function SigilVector({ doc, analysis, size = 64,
     return g ? { id: s.id, curves: g.curves, guide: !!s.guide } : null
   }).filter(Boolean) as { id: string; curves: Curve[]; guide: boolean }[], [doc])
   const cores = analysis?.cores ?? []
+  if(doc.dimension===3)return <SpatialThumb doc={doc} size={size} className={className} lookup={drawingLookup??designLookup} version={drawingVersion??designVersion()}/>
   const ins = inscription && ward && doc.ins?.text ? doc.ins : undefined
   const vr = frame?.radius ?? (ins ? INS_VIEW_R : 1.12)
   // Thumbnails clip just outside the ward, so rays dissolve inside the frame.
@@ -319,6 +322,7 @@ function observeThumb(element: Element, change: (visible: boolean) => void) {
  * Images have a shared byte budget; stale work is cancelled on revision / unmount.
  */
 export const SigilThumb = memo(function SigilThumb(props: SigilThumbProps) {
+  if(props.doc.dimension===3)return <SpatialThumb doc={props.doc} size={props.size} className={props.className} lookup={props.drawingLookup??designLookup} version={props.drawingVersion??designVersion()}/>
   if (props.draw || typeof document === 'undefined') return <SigilVector {...props} />
   return <CachedThumb {...props} />
 })

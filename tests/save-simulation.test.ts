@@ -32,18 +32,20 @@ beforeEach(() => { SimulationWorker.instances = []; vi.stubGlobal('Worker', Simu
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks() })
 
 describe('startup settlement keeps game semantics', () => {
-  it('prepares an unacknowledged ink arrival without crediting offline or title time', () => {
+  it('prepares a migrated old stage as a fresh game without old offline income', () => {
     const g = deployed(), engine = new SaveSimulationEngine()
-    g.state.flags['ink.entryPending'] = 1; g.state.res['ink.raw'] = new Decimal(1)
-    const now = 1_000_000 + 3600_000
+    g.state.flags['ink.0'] = 1; g.state.flags['ink.entryPending'] = 1; g.state.res['ink.raw'] = new Decimal(1)
+    const now = Date.now()
     const prepared = engine.compute({ id: 1, kind: 'begin', raw: serialize(g.state), now, offline: true, waiting: 3600 })
     expect(prepared.progress).toBeUndefined(); expect(prepared.report).toBeUndefined()
     const tick = engine.compute({ id: 2, kind: 'tick', now: now + 10000, dt: 10, onlineSeconds: 10, absent: 600 })
     const state = deserialize(tick.raw)
-    expect(state.life.playTime).toBe(0)
-    expect(state.res.mana.eq(0)).toBe(true); expect(state.res['ink.raw'].eq(1)).toBe(true)
-    expect(state.lastSeen).toBe(now + 10000)
-    expect(state.flags['ink.entryPending']).toBe(1)
+    expect(state.life.playTime).toBe(610)
+    expect(state.res.mana.eq(0)).toBe(true); expect(state.res['ink.raw']).toBeUndefined()
+    expect(state.lastSeen).toBe(deserialize(prepared.raw).lastSeen)
+    expect(state.flags['ink.entryPending']).toBeUndefined()
+    expect(state.flags['dimension.migrated']).toBe(1)
+    expect(state.designs.d2.unresolved).toBe(true)
   })
   it('preserves exact offline gains, automatic purchases and unlocks, including the offline cap', () => {
     const original = deployed(); original.state.stars = ['s.ink', 's.ring', 's.condense']; original.state.res.mana = new Decimal(1e8)

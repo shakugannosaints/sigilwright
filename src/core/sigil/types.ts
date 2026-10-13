@@ -28,6 +28,9 @@ export interface ShapeDef {
 }
 
 export interface SigilDoc {
+  /** Missing means the original planar format. Renderer state is never persisted here. */
+  dimension?: 2 | 3
+  spatial?: import('../spatial/types').SpatialBody
   shapes: ShapeDef[]
   nextSeq: number
   /** Intended use for coreless designs; older documents default to amplification. */
@@ -102,14 +105,20 @@ export interface Xf {
 
 export type BaseElementId = 'fire' | 'earth' | 'water' | 'wind'
 export type FusedElementId = 'steam' | 'magma' | 'thunder' | 'dust'
+export type ExtendedFusedElementId = 'fireWind' | 'earthWater'
+export type TernaryElementId = 'fireEarthWater' | 'fireEarthWind' | 'fireWaterWind' | 'earthWaterWind'
+export type SecondaryElementId = FusedElementId | ExtendedFusedElementId
 /** Aether: the fifth element of chapter III (pentagon cores). Stored, spent on aether upgrades. */
 export type AetherId = 'aether'
-export type ElementId = BaseElementId | FusedElementId | AetherId
+export type ElementId = BaseElementId | SecondaryElementId | TernaryElementId | AetherId
 /** The four elements produced by cores. */
 export const BASE_ELEMENTS: BaseElementId[] = ['fire', 'earth', 'water', 'wind']
 /** Fused elements, produced by confluence and the fusion node. */
 export const FUSED_ELEMENTS: FusedElementId[] = ['steam', 'magma', 'thunder', 'dust']
-export const ELEMENTS: ElementId[] = [...BASE_ELEMENTS, ...FUSED_ELEMENTS, 'aether']
+export const EXTENDED_FUSED_ELEMENTS: ExtendedFusedElementId[] = ['fireWind', 'earthWater']
+export const SECONDARY_ELEMENTS: SecondaryElementId[] = [...FUSED_ELEMENTS, ...EXTENDED_FUSED_ELEMENTS]
+export const TERNARY_ELEMENTS: TernaryElementId[] = ['fireEarthWater', 'fireEarthWind', 'fireWaterWind', 'earthWaterWind']
+export const ELEMENTS: ElementId[] = [...BASE_ELEMENTS, ...SECONDARY_ELEMENTS, ...TERNARY_ELEMENTS, 'aether']
 /** Fusion recipes: fused element ← two base elements. */
 export const FUSIONS: Record<FusedElementId, [BaseElementId, BaseElementId]> = {
   steam: ['fire', 'water'], magma: ['fire', 'earth'], thunder: ['wind', 'water'], dust: ['earth', 'wind'],
@@ -231,6 +240,10 @@ export interface SubInfo {
 }
 
 export interface AnalyzeContext {
+  /** Economic inputs stay out of the geometry context/cache identity. */
+  elementIncome?: Partial<Record<ElementId,string>>
+  planarEconomy?(did:number):Record<ElementId,import('break_eternity.js').default>|undefined
+  dimension?: { level: number; capacity: number; depth: number }
   ink?: InkContext
   capacity: number
   /** Minimum shape size (fraction of ward radius). */
@@ -304,6 +317,7 @@ export interface CoreResult {
 }
 
 export interface SigilAnalysis {
+  spatial?: import('../spatial/types').SpatialResult
   /** Resolved geometry factors, shared with the preview worker and the editor breakdown. */
   factors?: { global: number; amp: number; ampK: number; ampBaseT: number; throughput: number }
   /** Editor-only fixed curve benchmark; populated by preview, including its worker. */

@@ -8,18 +8,23 @@ import type { ResonanceHint } from '../../core/sigil/resonance'
 const MAX_ENTRY_WEIGHT = 200_000
 const MAX_CURRENT_WEIGHT = 1_000_000
 function previewWeight(key: string, a: SigilAnalysis, points: number): number {
-  return key.length + points + a.cores.reduce((n, c) => n + 8 + c.core.vertices.length * 2 + c.muls.length * 2, 0)
+  return key.length + points + a.cores.reduce((n, c) => n + 8 + c.core.vertices.length * 2 + c.muls.length * 2, 0)+(a.spatial?.paths.reduce((n,p)=>n+p.points.length*3,0)??0)
 }
 /** Check the history or current-preview budget before allocating point objects. */
 export function canCachePackedPreview(key: string, reply: PreviewResult, current = false): boolean {
   return previewWeight(key, reply.analysis, 5 * (reply.points.offsets.length - 1) + reply.points.ids.length +
-    (reply.points.geometryIds?.length ?? reply.points.ids.length))
+    (reply.points.geometryIds?.length ?? reply.points.ids.length)+(reply.points.spatial?.xyz.length??0))
     <= (current ? MAX_CURRENT_WEIGHT : MAX_ENTRY_WEIGHT)
 }
 
 /** Geometry-only previews; context, referenced revisions and self identity are exact. */
 export function previewKey(doc: SigilDoc, context: string, version: string, id?: string): string {
+  if(doc.dimension===3)return JSON.stringify([id,context,version,doc.dimension,doc.spatial])
   return JSON.stringify([id, context, version, geometryDoc(doc).shapes, doc.nextSeq, doc.purpose ?? 'amplifier'])
+}
+/** Check live state on delivery, including the interval before React renders an edit. */
+export function currentPreviewContext(owner:Game,liveOwner:Game,doc:SigilDoc,context:string,references:string):boolean {
+  return owner===liveOwner && owner.geometryContextKey()===context && owner.referencedDesignKey(doc)===references
 }
 export function previewHintsKey(doc: SigilDoc, context: string, dependencies: string, id: string | undefined, found: string[], progress = ''): string {
   return `${previewKey(doc, context, dependencies, id)}|${JSON.stringify([...found].sort())}|${progress}`

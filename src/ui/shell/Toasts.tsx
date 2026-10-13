@@ -3,8 +3,7 @@ import { R } from '../../core/registry'
 import { fmt, fmtMul, fmtQuality } from '../../core/math/format'
 import { listSeparator, t, useLocale } from '../../i18n'
 import { curioGrantText, curioRewardSummary } from '../curio'
-import { game, onGameReplaced } from '../runtime'
-import { beginInkTransition, recoverInkArrival } from './InkTransition'
+import { game, onGameReplaced,saveNow } from '../runtime'
 import { useUI } from '../store'
 import { Icon } from '../kit/Icon'
 import { sfx } from '../audio/sfx'
@@ -12,8 +11,8 @@ import { ruleParams } from '../kit/ruleText'
 
 /** Subscribes to game events and turns milestones into quiet notifications. */
 export function useGameToasts(): void {
-  const view = useUI(s => s.view), gameNonce = useUI(s => s.gameNonce)
-  useEffect(() => { recoverInkArrival() }, [view, gameNonce])
+  const nonce=useUI(s=>s.gameNonce)
+  useEffect(()=>{if(game.state.flags['dimension.migrated']&&!game.state.flags['dimension.notice']){game.state.flags['dimension.notice']=1;useUI.getState().toast({tone:'plain',titleKey:'dimension.migration.title',bodyKey:'dimension.migration.body'});saveNow()}},[nonce])
   useEffect(() => {
     let offs: (() => void)[] = []
     const bind = () => {
@@ -69,7 +68,6 @@ export function useGameToasts(): void {
           sfx('discover')
         }),
         game.bus.on('ending', () => { sfx('star'); ui().setModal({ kind: 'ending' }) }),
-        game.bus.on('ink:entered', beginInkTransition),
         game.bus.on('ley:named', ({ id, reward }) => {
           const n = R.leyNamed.get(id as string)
           if (n?.minor) ui().toast({ tone: 'gold', titleKey: 'toast.curio', bodyKey: 'toast.curio.body', params: { name: t(n.nameKey), r: reward ? curioGrantText(reward) : curioRewardSummary(n.minor.reward) }, ttl: 8000 })

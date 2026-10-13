@@ -70,7 +70,9 @@ describe('background persistence and recovery',()=>{
     const storage=memory(),db=transport(),saves=new BackgroundSaves(storage,db),s=newState()
     const write=storage.setItem
     storage.setItem=(key,value)=>{
-      if(value.length>12000)throw new DOMException('storage quota','QuotaExceededError')
+      // Leave room for the current manifest's resource/rule fields; the 1500-shape
+      // raw journal is still an order of magnitude larger than this quota.
+      if(value.length>13000)throw new DOMException('storage quota','QuotaExceededError')
       write(key,value)
     }
     await saves.initialize();saves.write(1,s);await saves.flush();db.pause()
