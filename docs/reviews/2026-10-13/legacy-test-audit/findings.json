@@ -1,0 +1,171 @@
+{
+  "baselineRevision": "7ffbdbd",
+  "scope": "20 pre-existing failures independently reproduced in 14 files. Meaningful assertions retained; no failing case was skipped or deleted.",
+  "before": {
+    "total": 159,
+    "passed": 139,
+    "failed": 20
+  },
+  "classification": {
+    "outdated": 17,
+    "gameFailures": 1,
+    "auditToolFailures": 2
+  },
+  "findings": [
+    {
+      "file": "chapter3.test.ts",
+      "name": "chapter III game nesting depth follows sub.depth",
+      "reason": "a.depth 已撤下新购入口；当前有限引用深度由 r.sub.depth2 等能力研究控制。保留一层截止、解锁二层后贯通的行为断言。",
+      "category": "outdated-fixture"
+    },
+    {
+      "file": "economy-v3-preservation.test.ts",
+      "name": "economy v3 preserves actual paid v2 production preserves chapter 2 paid economy and drawings",
+      "reason": "历史 v2 的绝对产速下限早于当前阵核重叠减益与逐层面积负载；二章源阵的 16 核各重叠 15 次，η重叠=0.9^8。迁移未丢普通升级或钱包。保留实付等级、旧章收入权利下限、原稿、钱包和幂等性，并用独立配送验证当前产速，不恢复旧几何／经济错误。",
+      "category": "outdated-economic-baseline"
+    },
+    {
+      "file": "economy-v6.test.ts",
+      "name": "staged economic coupling keeps the public first-layer aether construction within the entry growth budget at fixed paid investment",
+      "reason": "旧 3～10 倍区间早于子阵面积负载。固定实付夹具中根层负载约 209.875、承载 125，η约 0.3547；改为核对真实过载、完整引用和学习结构耦合后收益增加，几何品质不变。",
+      "category": "outdated-fixture"
+    },
+    {
+      "file": "economy-v6.test.ts",
+      "name": "v5 earned-right preservation keeps legacy coupling and earned wallets at just-sub and migrates idempotently",
+      "reason": "v5 产速金标早于当前真实重叠与面积负载，深层差异被递归放大。改为验证已获 reference/power/legacy 耦合权利不减少、完整钱包及升级保留、当前独立配送一致和迁移幂等，不把旧错误产速当作永久权益。",
+      "category": "outdated-economic-baseline"
+    },
+    {
+      "file": "economy-v6.test.ts",
+      "name": "v5 earned-right preservation keeps legacy coupling and earned wallets at ward5 and migrates idempotently",
+      "reason": "v5 产速金标早于当前真实重叠与面积负载，深层差异被递归放大。改为验证已获 reference/power/legacy 耦合权利不减少、完整钱包及升级保留、当前独立配送一致和迁移幂等，不把旧错误产速当作永久权益。",
+      "category": "outdated-economic-baseline"
+    },
+    {
+      "file": "economy-v6.test.ts",
+      "name": "v5 earned-right preservation keeps legacy coupling and earned wallets at work6 and migrates idempotently",
+      "reason": "v5 产速金标早于当前真实重叠与面积负载，深层差异被递归放大。改为验证已获 reference/power/legacy 耦合权利不减少、完整钱包及升级保留、当前独立配送一致和迁移幂等，不把旧错误产速当作永久权益。",
+      "category": "outdated-economic-baseline"
+    },
+    {
+      "file": "manual-economy-audit.test.ts",
+      "name": "independent hand-designed economy audit checks seven distinct hand-built methods, including actual triple intersections",
+      "reason": "v10 已恢复有限精研，绘制发现不再自动补满。改为核对可购买下一等级、完整扣费，并保留七种真实构图、方法份额和三线交点／室利证明。",
+      "category": "outdated-assertion"
+    },
+    {
+      "file": "manual-economy-audit.test.ts",
+      "name": "independent hand-designed economy audit ranks and predicts chains with the actually installed ley and lens 0",
+      "reason": "真实阵核重叠减益已进入生产，而候选排序仍读取几何品质产出，预测相差约 26%。新增候选生产结算接口，保留独立配送／增幅公式，与实际安装蓝图对照。",
+      "category": "audit-tool-bug"
+    },
+    {
+      "file": "manual-economy-audit.test.ts",
+      "name": "independent hand-designed economy audit ranks and predicts chains with the actually installed ley and lens 1",
+      "reason": "真实阵核重叠减益已进入生产，而候选排序仍读取几何品质产出，预测相差约 26%。新增候选生产结算接口，保留独立配送／增幅公式，与实际安装蓝图对照。",
+      "category": "audit-tool-bug"
+    },
+    {
+      "file": "mixed-rose-player.test.ts",
+      "name": "accounts for rose removal at junction upgrade 0 in draft, save and Worker",
+      "reason": "旧断言假定全部层 η=1，并使用旧 93/45 交汇数。独立解析核验当前 97/49，无漏检、误检或成员不符；两个升级档均饱和。原稿根层受真实子阵面积负载影响，η≈0.9521，删曲线后恢复 1，收益按根层 η 比例提高。保留草稿／保存／Worker 一致性和全部层引用核验。",
+      "category": "outdated-fixture"
+    },
+    {
+      "file": "mixed-rose-player.test.ts",
+      "name": "accounts for rose removal at junction upgrade 5 in draft, save and Worker",
+      "reason": "旧断言假定全部层 η=1，并使用旧 93/45 交汇数。独立解析核验当前 97/49，无漏检、误检或成员不符；两个升级档均饱和。原稿根层受真实子阵面积负载影响，η≈0.9521，删曲线后恢复 1，收益按根层 η 比例提高。保留草稿／保存／Worker 一致性和全部层引用核验。",
+      "category": "outdated-fixture"
+    },
+    {
+      "file": "pending-layout.test.ts",
+      "name": "stable layout while recalculating renders the trial constraints and disabled action before its first result",
+      "reason": "类名的尾空格不改变布局；未解算现在显示独立品质标题和破折号。仍检查 aria-busy、约束、占位及禁用提交。",
+      "category": "outdated-assertion"
+    },
+    {
+      "file": "r6_3.test.ts",
+      "name": "guide stages positions a step inside its stage",
+      "reason": "第三引导阶段已加入 g.projects，共六步；stagePos 的排序与定位正确。",
+      "category": "outdated-assertion"
+    },
+    {
+      "file": "round2.test.ts",
+      "name": "guide teaches editing and improving while the altar gathers insight",
+      "reason": "当前引导在改图后先介绍课题面板，再进行研究；旧断言遗漏 g.projects。",
+      "category": "outdated-assertion"
+    },
+    {
+      "file": "scribe.test.ts",
+      "name": "research history save compatibility merges current research into saved history, preserving unknown IDs and removing invalid entries",
+      "reason": "加载器的完整存档校验先于历史合并，明确要求 ID 列表为字符串。将有效历史合并与 malformed 输入拒绝分为独立回归；未知字符串 ID、去重和当前研究补齐仍保留。",
+      "category": "outdated-assertion"
+    },
+    {
+      "file": "simulator-growth-search.test.ts",
+      "name": "goal-directed growth search keeps delivery and purchases on the same decision clock at different tick sizes",
+      "reason": "被动祭坛解锁后未立即应用已获的可见升级保底，短 tick 提前获得奖励并改变购买与配送。解锁固定到原半秒事件时钟，门槛读取 BAL；新解锁后、下一生产段前立即应用保底，已达门槛的零产出存档也能唤醒。",
+      "category": "game-bug"
+    },
+    {
+      "file": "stars-ui.test.ts",
+      "name": "persistent star bulk action explains the inner crown tier gate with enough currency, then enables purchases at tier III",
+      "reason": "v5 以后冕晶固定价格已提高，1e6 不足购买十个外环星位，3310 也不足购买内环。按实际完整账单筹资，仍验证章数锁定、不扣费、读档解锁与单星／批购。",
+      "category": "outdated-fixture"
+    },
+    {
+      "file": "studio-inspection.test.ts",
+      "name": "core correspondence and scoped search searches only revealed research and rules and never performs a purchase",
+      "reason": "说明可见性已改为实际观察或初始阵律；ruleKnown 区分未解锁与未发现，不能再用它判定搜索是否公开具体说明。额外验证发现后进入索引，搜索不分析、不购买、不改稿。",
+      "category": "outdated-assertion"
+    },
+    {
+      "file": "sub-radius-boundaries.test.ts",
+      "name": "rejects old geometric and production caches while accepting current saved results",
+      "reason": "几何语义版本从 8 升到 11；原测试固定当前版本为 8。改为验证所有旧版本均拒绝、无版本键拒绝及当前结果接纳。",
+      "category": "outdated-assertion"
+    },
+    {
+      "file": "workshop-improvements.test.ts",
+      "name": "routing and catalogue progress shares chapter and research gates between riddles and discoveries",
+      "reason": "十九圆花只要求初始圆工具；图谱分组章节不再阻挡正式收录。保留黄金图样的原生工具门槛与隐藏发现检查。",
+      "category": "outdated-assertion"
+    }
+  ],
+  "firstFullRun": {
+    "total": 3705,
+    "passed": 3699,
+    "failed": 0,
+    "skipped": 6
+  },
+  "finalFullRun": {
+    "total": 3707,
+    "passed": 3701,
+    "failed": 0,
+    "skipped": 6,
+    "files": 257
+  },
+  "checks": {
+    "typecheck": true,
+    "viteBuild": true,
+    "bundleBudget": true,
+    "auditScriptSyntax": true
+  },
+  "newCoverage": [
+    "malformed research-history members are rejected separately from valid history merge",
+    "half-second passive unlock and earned-floor parity at large and sub-frame ticks",
+    "already-funded zero-production altar recovery",
+    "already-visible earned floor recovery from a partial clock phase",
+    "settled source candidates preserve quality and do not invoke native flow solver"
+  ],
+  "commands": {
+    "full": "node node_modules/vitest/vitest.mjs run --maxWorkers=2 --reporter=dot --reporter=json",
+    "typecheck": "node node_modules/typescript/bin/tsc --noEmit",
+    "build": "node node_modules/vite/bin/vite.js build",
+    "bundle": "node scripts/check-size.mjs",
+    "contactsBefore": "node docs/reviews/2026-10-11/player-concurrence/audit.mjs tests/fixtures/mixed-rose-player-code.txt <output-dir>",
+    "contactsAfter": "same command with rose-after.txt; only prim === rose was removed"
+  },
+  "addedTests": 6
+}
