@@ -132,7 +132,7 @@ function createCanvas(host:HTMLDivElement,get:()=>SpatialCanvasProps):Controller
     }
     for(const o of markers.children)disposeObject(o);markers.clear()
     for(const f of props.analysis?.fusions??[])for(const p of f.points) {
-      if(f.spheres.some(id=>props.hidden.has(id)))continue
+      if(f.spheres.some(id=>[...props.hidden].some(h=>id===h||id.startsWith(h+'/'))))continue
       const marker=new THREE.Mesh(new THREE.SphereGeometry(.012,8,6),new THREE.MeshBasicMaterial({color:0x8cdfcf}));marker.position.copy(to3(p));markers.add(marker)
     }
     const plane=currentWorkPlane(props.doc);grid.position.copy(to3(center3(plane)));grid.quaternion.setFromEuler(new THREE.Euler(plane.rx??0,plane.ry??0,plane.rz??0,'ZYX')).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),Math.PI/2))

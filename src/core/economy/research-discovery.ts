@@ -1,3 +1,4 @@
+import { SPATIAL_EXPLORATIONS } from '../spatial/exploration'
 import { R } from '../registry'
 import type { ResearchDef } from './types'
 
@@ -6,7 +7,7 @@ export function discoverableResearch(id: string): ResearchDef | undefined {
   const research = R.research.get(id)
   if (!research || research.disabled || research.retired || research.branch === 'deepen' || (research.levels ?? 1) !== 1) return undefined
   const rules = research.unlocks.rules ?? []
-  return rules.length || R.rules.all().some(rule => rule.research === id) ? research : undefined
+  return rules.length || R.rules.all().some(rule => rule.research === id) || SPATIAL_EXPLORATIONS.some(e => 'research' in e && 'r.dimension.' + e.research === id) ? research : undefined
 }
 
 /** Bind geometric evidence to its actual unlock, rather than every related research. */

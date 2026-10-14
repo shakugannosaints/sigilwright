@@ -19,6 +19,7 @@ const unlocked = () => {
     g.state.research.push(r.id)
     g.state.researchLv[r.id] = r.levels ?? 1
     if (r.requiresFlag) g.state.flags[r.requiresFlag] = 1
+    if(r.requiresPractice)g.state.dimensionProgress.practices[r.requiresPractice]=0
   }
   g.state.rules = Object.fromEntries(R.rules.all().map(r => [r.id, 'mastered']))
   g.state.stars = R.stars.all().map(s => s.id)

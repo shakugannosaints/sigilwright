@@ -1392,6 +1392,9 @@ export const WIKI_ENTRIES: WikiEntry[] = [
 
 WIKI_GROUPS.push({id:'dimension',title:'wiki.group.dimension',icon:'sub'})
 WIKI_ENTRIES.push({id:'dimension',group:'dimension',title:'wiki.dimension.title',intro:'wiki.dimension.intro',sections:[
+ {id:'chapters',title:'wiki.dimension.chapters.title',blocks:[{kind:'text',key:'wiki.dimension.chapters.0'},{kind:'steps',items:['dimension.question.entry','dimension.question.spheres','dimension.question.binary','dimension.question.solids','dimension.question.ternary','dimension.question.compound']}]},
+ {id:'world',title:'wiki.dimension.world.title',blocks:[{kind:'text',key:'wiki.dimension.world.0'},{kind:'text',key:'wiki.dimension.world.1'},{kind:'formula',key:'wiki.dimension.world.2'}]},
+ {id:'ending',title:'wiki.dimension.ending.title',blocks:[{kind:'text',key:'wiki.dimension.ending.0'},{kind:'text',key:'wiki.dimension.ending.1'}]},
  {id:'geometry',title:'wiki.dimension.geometry.title',blocks:[{kind:'text',key:'wiki.dimension.geometry.0'}]},
  {id:'planes',title:'wiki.dimension.planes.title',blocks:[{kind:'text',key:'wiki.dimension.planes.0'}]},
  {id:'navigation',title:'wiki.dimension.navigation.title',blocks:[{kind:'text',key:'wiki.dimension.navigation.0'}]},

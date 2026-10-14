@@ -11,6 +11,9 @@ import { CONTACT_EPS, add3, center3, circlePoints, circleContacts, circleMaxDist
 import { isSpatial, type SpatialConfluenceProof, type SpatialCore, type SpatialFusion, type SpatialIssue, type SpatialObject, type SpatialPath, type SpatialResult, type SpatialSigilDoc, type V3 } from './types'
 
 export interface SpatialResolver {
+  /** Trusted production instances, not document references and not an editing licence. */
+  deployments?: { id:string; doc:SpatialSigilDoc; pose:SpatialObject['p']; support?:boolean }[]
+  sourceFactor?(ids:string[]):number
   owner?:object
   document(did:number):SigilDoc|undefined
   planar(did:number):SigilAnalysis|undefined
@@ -85,12 +88,13 @@ export function analyzeSpatial(doc:SpatialSigilDoc,ctx:AnalyzeContext,resolver:S
   const start=performance.now(),cap=spatialCapabilities(ctx),level=cap.level,capacity=ctx.dimension?.capacity??64
   const nativeValue=(kind:keyof typeof SOLID_ELEMENTS,r:number)=>3*solidBase[kind]*ctx.tune(solidTune[kind],1)*r**3
   const observations:NonNullable<SigilAnalysis['observations']>=[],lines:SigilAnalysis['lines']=[],unknown:string[]=[],pending:string[]=[]
-  const paths:SpatialPath[]=[],spheres:SpatialResult['spheres']=[],cores:SpatialCore[]=[],contacts:SpatialResult['contacts']=[],issues:SpatialIssue[]=[],fusions:SpatialFusion[]=[]
+  const paths:SpatialPath[]=[],spheres:SpatialResult['spheres']=[],shells:SpatialResult['spheres']=[],cores:SpatialCore[]=[],contacts:SpatialResult['contacts']=[],issues:SpatialIssue[]=[],fusions:SpatialFusion[]=[]
   let complete=true,objectCount=0,pointCount=0,candidateCount=0,load=0,contactOverflow=false
   const coreSeen=new Map<string,number>(),sphereSeen=new Set<string>(),pathSeen=new Map<string,number>(),contactSeen=new Set<string>()
   const stack=new Set<number>(),circles:{id:string;c:V3;r:number;n:V3;owner?:string}[]=[],planes:{id:string;o:V3;n:V3}[]=[]
   const issue=(key:string,ids:string[],detail?:string)=>{issues.push({key,ids,detail})}
   const core=(c:SpatialCore)=>{
+    if(resolver.deployments){c={...c,value:c.value*(resolver.sourceFactor?.(c.objectIds)??1),deployment:[...new Set(c.objectIds.map(id=>id.split('/')[0]))].sort()[0]}}
     const k=`${c.element}|${geometryKey(c.vertices.length?c.vertices:[c.center])}|${Math.round(c.radius/CONTACT_EPS)}`
     const index=coreSeen.get(k)
     if(index!==undefined){const old=cores[index];cores[index]={...(c.value>old.value?c:old),objectIds:[...new Set([...old.objectIds,...c.objectIds])]};return}
@@ -109,7 +113,7 @@ export function analyzeSpatial(doc:SpatialSigilDoc,ctx:AnalyzeContext,resolver:S
     const k=`${[...ids].sort().join('|')}:${pointKey(point)}:${kind}`
     if(!contactSeen.has(k)){contactSeen.add(k);contacts.push({ids,point,kind,radius})}
   }
-  const extraSources=new Map<string,{did:number;scale:number;elements:ElementId[];value:number}>()
+  const extraSources=new Map<string,{did:number;scale:number;elements:ElementId[];value:number;owner?:string}>()
   const planar=(did:number,map:(p:V3)=>V3,scale:number,owner:string)=>{
     const root=resolver.document(did),a=resolver.planar(did)
     if(!root||isSpatial(root)||!a||resolver.ready&&!resolver.ready(did)){complete=false;issue('reference',[owner],String(did));return}
@@ -129,7 +133,7 @@ export function analyzeSpatial(doc:SpatialSigilDoc,ctx:AnalyzeContext,resolver:S
     for(const element of ELEMENTS) {
       const group=lifted.filter(c=>c.element===element),weight=group.reduce((n,c)=>n+c.value,0),value=a.output[element]*scale*scale
       if(weight>0)for(const c of group)core({...c,value:value*c.value/weight,planar:{did,geometryValue:a.output[element]}})
-      else if(value>0){const key=`${element}:${moduleKey}`,old=extraSources.get(key);if(!old||value>old.value)extraSources.set(key,{did,scale,elements:[element],value})}
+      else if(value>0){const factor=resolver.sourceFactor?.([owner])??1,key=`${element}:${moduleKey}`,old=extraSources.get(key),amount=value*factor;if(amount>0&&(!old||amount>old.value))extraSources.set(key,{did,scale:scale*Math.sqrt(factor),elements:[element],value:amount,owner:resolver.deployments?owner.split('/')[0]:undefined})}
     }
     load+=a.load*scale*scale
   }
@@ -163,7 +167,7 @@ export function analyzeSpatial(doc:SpatialSigilDoc,ctx:AnalyzeContext,resolver:S
       }
       if(o.kind==='sphere') {
         if(!(r>CONTACT_EPS)||len3(c)+r>1+CONTACT_EPS){issue('bounds',[id]);continue}
-        if(!o.guide){const k=sphereKey(c,r);if(!sphereSeen.has(k)){sphereSeen.add(k);spheres.push({id,c,r,ids:[id]});load+=.5}}
+        if(!o.guide){if(resolver.deployments?.some(d=>d.support&&id.startsWith(d.id+'/')))shells.push({id,c,r,ids:[id]});else{const k=sphereKey(c,r);if(!sphereSeen.has(k)){sphereSeen.add(k);spheres.push({id,c,r,ids:[id]});load+=.5}}}
         continue
       }
       if(o.kind==='circle') {
@@ -186,7 +190,7 @@ export function analyzeSpatial(doc:SpatialSigilDoc,ctx:AnalyzeContext,resolver:S
       }
     }
   }
-  if(level>0)visit(doc,[],'',0);else {complete=false;issue('locked',[])}
+  if(level>0){if(resolver.deployments)for(const d of resolver.deployments)visit(d.doc,[d.pose],d.id+'/',0);else visit(doc,[],'',0)}else {complete=false;issue('locked',[])}
   if(pointCount>MAX_PATH_POINTS||objectCount>MAX_OBJECTS)issue('budget',[])
   // Independent drawn edge components receive exactly the same regularity tests as shortcut solids.
   if(level>=1) {
@@ -256,7 +260,7 @@ export function analyzeSpatial(doc:SpatialSigilDoc,ctx:AnalyzeContext,resolver:S
     const inner=c.solid&&spheres.find(s=>dist3(s.c,c.center)<=CONTACT_EPS&&Math.abs(s.r-c.radius*solidGeometry(c.solid!).inradius)<=CONTACT_EPS)
     if(inner)c.value*=structure('st.space.insphere',[...c.objectIds,inner.id],ctx.tune('st.incircle.mul',1.5))
   }
-  const dualityResult=spatialDualities(cores,Math.max(0,MAX_CANDIDATES-candidateCount));candidateCount+=dualityResult.work
+  const dualityResult=spatialDualities(cores.filter(c=>c.value>0),Math.max(0,MAX_CANDIDATES-candidateCount));candidateCount+=dualityResult.work
   if(!dualityResult.complete){complete=false;issue('budget',[])}
   for(const pair of dualityResult.pairs){
     observations.push({rule:'st.space.duality',highlight:pair.ids})
@@ -344,7 +348,7 @@ export function analyzeSpatial(doc:SpatialSigilDoc,ctx:AnalyzeContext,resolver:S
   const reportLaw=(rule:string,ids:string[])=>{structure(rule,ids,1);const line=lines.find(l=>l.rule===rule)!;line.phase='derive';delete line.mul}
   for(const f of fusions){reportLaw(f.sources.length===3?'st.space.ternary':f.product==='fireWind'||f.product==='earthWater'?'st.space.binaryComplete':'st.space.binary',f.spheres);if(f.route==='linked')reportLaw('st.space.link',[...f.spheres,...f.rings??[]])}for(const f of fusions)for(const p of f.points)contact(f.spheres,p)
   if(candidateCount>MAX_CANDIDATES||pairs.length>MAX_CANDIDATES||!allocation.complete||groupWeight>100000||groups.length>4096){complete=false;issue('budget',[])}
-  const symmetryResult=spaceSymmetry(cores,spheres,live,circles),foundSymmetry=symmetryResult.n
+  const symmetryResult=spaceSymmetry(cores,[...spheres,...shells],live,circles,new Set(shells.map(s=>s.id))),foundSymmetry=symmetryResult.n
   if(!symmetryResult.complete){complete=false;issue('budget',[])}
   const symmetry=hasSpatialAbility(cap,'symmetry')?foundSymmetry:1,symMul=1+.1*Math.log2(Math.max(1,symmetry)),imports=[...extraSources.values()]
   if(!hasSpatialAbility(cap,'symmetry')&&foundSymmetry>1)observations.push({rule:'st.space.symmetry',highlight:[...spheres.map(s=>s.id),...paths.flatMap(p=>p.ids)]})
@@ -352,7 +356,7 @@ export function analyzeSpatial(doc:SpatialSigilDoc,ctx:AnalyzeContext,resolver:S
   if(complete){for(const extra of imports)output[extra.elements[0]]+=extra.value*eta*symMul;for(const c of cores)output[c.element]+=c.value*eta*symMul;for(const f of fusions)output[f.product]+=f.value*eta*symMul}
   for(const c of cores)if(c.solid)lines.push({rule:`core.space.${c.solid}`,phase:'core',state:'mastered',active:true,count:1,value:c.value,highlight:c.objectIds,points:[]})
   if(symmetry>1)lines.push({rule:'st.space.symmetry',phase:'global',state:'mastered',active:true,mul:symMul,count:symmetry,highlight:[...spheres.map(s=>s.id),...cores.flatMap(c=>c.objectIds)],points:[]})
-  const result:SpatialResult={confluences:groups,curveRelations,dualities:dualityResult.pairs,imports,complete,paths,spheres,cores,contacts,fusions,issues,symmetry,elapsedMs:performance.now()-start,candidateCount}
+  const result:SpatialResult={confluences:groups,curveRelations,dualities:dualityResult.pairs,imports,circles,complete,paths,spheres,cores,contacts,fusions,issues,symmetry,elapsedMs:performance.now()-start,candidateCount}
   const base=analyze(emptyDoc(),{...ctx,ink:undefined},{namedFilter:()=>false})
   const total=ELEMENTS.reduce((n,e)=>n+output[e],0),geometricFour=['fire','earth','water','wind'].reduce((n,e)=>n+output[e as ElementId],0)
   const a:SigilAnalysis={...base,kind:'generator',purposeSwitchable:false,output,total,geometricFour,m:1,T:0,load,expandedLoad:load,capacity,eta,
@@ -360,12 +364,12 @@ export function analyzeSpatial(doc:SpatialSigilDoc,ctx:AnalyzeContext,resolver:S
     junctions:contacts.filter(c=>c.kind==='point').length,features:{...base.features,ctx:{...ctx,ink:undefined}}}
   cache.set(doc,{key,owner:resolver.owner,result:a});return a
 }
-function spaceSymmetry(cores:SpatialCore[],spheres:SpatialResult['spheres'],paths:SpatialPath[],circles:{c:V3;r:number;n:V3}[]):{n:number;complete:boolean} {
+function spaceSymmetry(cores:SpatialCore[],spheres:SpatialResult['spheres'],paths:SpatialPath[],circles:{c:V3;r:number;n:V3}[],supports=new Set<string>()):{n:number;complete:boolean} {
   let work=0
   const charge=()=>++work<=2_000_000
   const points:{p:V3;tag:string}[]=[],strokes=new Set<string>()
   for(const c of cores){points.push({p:c.center,tag:`${c.element}:center:${Math.round(c.radius/CONTACT_EPS)}`});for(const p of c.vertices)points.push({p,tag:`${c.element}:vertex`})}
-  for(const s of spheres)points.push({p:s.c,tag:`sphere:${Math.round(s.r/CONTACT_EPS)}`})
+  for(const s of spheres)points.push({p:s.c,tag:`${supports.has(s.id)?'support':'sphere'}:${Math.round(s.r/CONTACT_EPS)}`})
   for(const path of paths)for(const p of path.points){const key=pointKey(p);if(!strokes.has(key)){strokes.add(key);points.push({p,tag:'stroke'})}}
   const nonzero=points.filter(q=>len3(q.p)>CONTACT_EPS)
   const a=nonzero[0],b=a&&nonzero.find(q=>len3(cross3(a.p,q.p))>CONTACT_EPS)

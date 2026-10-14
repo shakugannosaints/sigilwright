@@ -1,10 +1,12 @@
 import { defineNodeType, defineResearch, defineResource, defineStat } from '../../core/registry'
 import { ELEMENT_COLORS, FUSION_RECIPES } from '../../core/elements'
 import { EXTENDED_FUSED_ELEMENTS, TERNARY_ELEMENTS } from '../../core/sigil/types'
-import { addFlow, compact, fuseRecipeFlow, times, zeroFlow } from '../../core/graph/types'
+import { addFlow, compact, fuseRecipeFlow, times, zeroFlow, internalFlow, consumeFlow } from '../../core/graph/types'
 import { hasSpatialAbility } from '../../core/spatial/capabilities'
 import type { DimensionPractice } from '../../core/spatial/chapter'
-import { unitTotal } from './nodes'
+import { unitTotal, generatorRates } from './nodes'
+import { WORLD_CORE_DEMAND } from '../../core/spatial/worldBalance'
+import type { ElementId } from '../../core/sigil/types'
 import Decimal from 'break_eternity.js'
 
 for (const [i, e] of [...EXTENDED_FUSED_ELEMENTS, ...TERNARY_ELEMENTS].entries()) {
@@ -20,8 +22,8 @@ defineStat({ id: 'dimension.fusion.mul', base: 1 })
 
 const costs: Record<string, Record<string, string>> = {
   entry: {}, spheres: { insight: '1e84', aether: '3e55' }, binary: { insight: '3e84', aether: '9e55' },
-  solids: { fireWind: '8e60', earthWater: '8e60' }, ternary: { fireWind: '2e61', earthWater: '2e61', insight: '9e84' },
-  compound: { fireEarthWater: '5e61', fireEarthWind: '5e61', fireWaterWind: '5e61', earthWaterWind: '5e61' },
+  solids: { fireWind: '8e46', earthWater: '8e46' }, ternary: { fireWind: '2e47', earthWater: '2e47', insight: '9e84' },
+  compound: { fireEarthWater: '5e43', fireEarthWind: '5e43', fireWaterWind: '5e43', earthWaterWind: '5e43' },
 }
 const quote = (main: string, fraction = .25) => Object.fromEntries(Object.entries(costs[main]).map(([e, n]) => [e, new Decimal(n).mul(fraction)]))
 const id = (s: string) => `r.dimension.${s}`
@@ -47,7 +49,7 @@ const studies: Study[] = [
   { key: 'compound', chapter: 6, requires: ['ternary'], practice: 'ternary', cost: costs.compound, col: 7, row: 0, icon: 'sub' },
   { key: 'array', chapter: 6, requires: ['compound'], cost: quote('compound'), col: 7, row: 1, icon: 'sub' },
   { key: 'symmetry', chapter: 6, requires: ['compound'], cost: quote('compound'), rules: ['st.space.symmetry'], col: 7, row: 2 },
-  { key: 'depth', chapter: 6, requires: ['compound'], cost: { fireEarthWater: '1.5e62', earthWaterWind: '1.5e62' }, col: 8, row: 1, icon: 'sub', stat: 'dimension.depth' },
+  { key: 'depth', chapter: 6, requires: ['compound'], cost: { fireEarthWater: '1.5e44', earthWaterWind: '1.5e44' }, col: 8, row: 1, icon: 'sub', stat: 'dimension.depth' },
   { key: 'worldCore', chapter: 6, requires: ['compound', 'support'], cost: quote('compound'), nodes: ['world-core'], col: 8, row: 0, icon: 'album' },
 ]
 const main = new Set(['entry', 'spheres', 'binary', 'solids', 'ternary', 'compound'])
@@ -76,5 +78,25 @@ defineNodeType({ id: 'fusion3', nameKey: 'node.fusion3', descKey: 'node.fusion3.
     const gain = env.stats.getD('dimension.fusion.mul').mul(env.stats.getD(`${recipe.product}.mul`)).mul(recipe.yield)
     const batches = recipe.ingredients.reduce((a, i) => Decimal.min(a, new Decimal(flow[i.element]).div(i.amount)), new Decimal(Infinity))
     return { out: { out: fuseRecipeFlow(flow, recipe.ingredients, recipe.product, gain) }, produce: {}, info: { in: unitTotal(flow, env), made: times(compact(batches), compact(gain)), recipe: index } }
+  },
+})
+
+// This outlet owns only joint confluence products. Actual instances still own their base output.
+defineNodeType({ id: 'world-source', nameKey: 'node.world-source', descKey: 'node.world-source.desc', icon: 'fusion', usesSlot: false, unlock: 'r.dimension.entry',
+  ports: () => [{ id: 'out', dir: 'out' }],
+  solve(_node, _input, env) { const flow = generatorRates(env); return { out: { out: flow }, produce: {}, info: { total: unitTotal(flow, env) } } },
+})
+defineNodeType({ id: 'world-core', nameKey: 'node.world-core', descKey: 'node.world-core.desc', icon: 'album', usesSlot: false, unlock: 'r.dimension.worldCore',
+  ports: () => [{ id: 'in', dir: 'in' }, { id: 'out', dir: 'out' }],
+  solve(node, input, env) {
+    const flow = Object.values(input).reduce(addFlow, zeroFlow()), owned = internalFlow(flow), internalOnly = node.cfg?.externalOpen !== 1
+    const demand = Object.fromEntries(Object.entries(WORLD_CORE_DEMAND).map(([e, n]) => [e, new Decimal(n).div(e === 'aether' ? env.aetherUnit ?? 1 : env.unit)])) as Partial<Record<ElementId, Decimal>>
+    const supply = internalOnly ? owned : flow
+    const cover = Object.entries(demand).reduce((v, [e, n]) => Decimal.min(v, new Decimal(supply[e as ElementId]).div(n!)), new Decimal(Infinity))
+    const ownCover = Object.entries(demand).reduce((v, [e, n]) => Decimal.min(v, new Decimal(owned[e as ElementId]).div(n!)), new Decimal(Infinity))
+    const ratio = env.worldCore?.enabled ? Math.max(0, Math.min(env.worldCore.eta, cover.toNumber(), 1)) : 0
+    const cost = Object.fromEntries(Object.entries(demand).map(([e, n]) => [e, compact(n!.mul(ratio))]))
+    return { out: { out: consumeFlow(flow, cost, internalOnly) }, produce: {}, info: { ratio, cover: compact(ownCover), externalOpen: internalOnly ? 0 : 1, in: unitTotal(flow, env),
+      ...Object.fromEntries(Object.entries(WORLD_CORE_DEMAND).flatMap(([e,n])=>{const supplied=new Decimal(owned[e as ElementId]).mul(e==='aether'?env.aetherUnit??1:env.unit);return [['supply.'+e,compact(supplied)],['gap.'+e,compact(new Decimal(n).mul(1.1).sub(supplied).max(0))]]})) } }
   },
 })

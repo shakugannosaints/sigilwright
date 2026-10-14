@@ -11,6 +11,8 @@ import { R } from '../../core/registry'
 import { fmt, fmtMul, fmtQuality, tidyNums } from '../../core/math/format'
 import type { ResearchDef } from '../../core/economy/types'
 import { modValue } from '../../core/stats/stats'
+import { dimensionChapter } from '../../core/spatial/chapter'
+import { DimensionPanel } from './DimensionPanel'
 import { Projects } from './Projects'
 import { listSeparator, t, useLocale } from '../../i18n'
 import { statName } from '../kit/ruleText'
@@ -76,14 +78,14 @@ const successorsOf = (id?: string) => id ? R.research.all().filter(r => !r.retir
 const unlockResearchOf = (rule: string) => R.research.all().find(r => !r.retired && !r.disabled && r.branch !== 'deepen' && ((r.unlocks.rules ?? []).includes(rule) || R.rules.get(rule)?.research === r.id))
 const deepeningOf = (rule: string) => R.research.all().find(r => !r.retired && !r.disabled && r.branch === 'deepen' && r.gateRule === rule)
 
-function Branch({ branch, onPick, picked, fresh, onlyReady, focused, related, onFocus }: { branch: ResearchDef['branch']; onPick: (id: string) => void; picked?: string; fresh: Set<string>; onlyReady: boolean; focused?: string; related: ReadonlySet<string>; onFocus: (id?: string) => void }) {
+function Branch({ campaign, branch, onPick, picked, fresh, onlyReady, focused, related, onFocus }: { campaign?: 'ordinary'|'dimension'; branch: ResearchDef['branch']; onPick: (id: string) => void; picked?: string; fresh: Set<string>; onlyReady: boolean; focused?: string; related: ReadonlySet<string>; onFocus: (id?: string) => void }) {
   useLocale()
   const markerId = useId()
   const fontScale = useUI(s => s.settings.fontScale)
   // Ink studies have separate normal-currency and pigment bills. Leave room
   // for all payment rows, including wrapped English names at large font sizes.
   const CW = 188 * fontScale, CH = (branch === 'ink' ? 112 : 86) * fontScale
-  const all = R.research.all().filter(r => r.branch === branch && !r.disabled && !r.retired && (!r.visibleAfter || game.researchVisible(r.id) || game.researchDiscovered(r.id)))
+  const all = R.research.all().filter(r => (campaign === 'dimension' ? r.campaign === 'dimension' : r.campaign !== 'dimension') && r.branch === branch && !r.disabled && !r.retired && (!r.visibleAfter || game.researchVisible(r.id) || game.researchDiscovered(r.id)))
   // Geometry is fixed content; affordability, visibility and selection stay live below.
   const layoutKey = JSON.stringify(all.map(r => [r.id, r.col, r.row, r.requires]))
   const { width, height, positions, links } = useMemo(() => researchLayout(all, { w: CW, h: CH, scale: fontScale }), [branch, layoutKey, fontScale])
@@ -162,7 +164,7 @@ function Branch({ branch, onPick, picked, fresh, onlyReady, focused, related, on
   )
 }
 
-export function ResearchTree(props: { onPick: (id: string) => void; picked?: string; fresh: Set<string>; onlyReady: boolean; inkOnly?: boolean }) {
+export function ResearchTree(props: { onPick: (id: string) => void; picked?: string; fresh: Set<string>; onlyReady: boolean; inkOnly?: boolean; campaign?: 'ordinary'|'dimension' }) {
   useTicker(4)
   const [hovered, setHovered] = useState<string>()
   const focused = hovered ?? props.picked
@@ -532,16 +534,17 @@ export function NamedAtlas({ fresh }: { fresh: Set<string> }) {
 const ROMAN = ['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ', 'Ⅵ', 'Ⅶ']
 
 /** Prefer an unfinished entry in the current chapter, while keeping the entire tree open. */
-function researchTarget(branch?: ResearchDef['branch']) {
-  const visible = R.research.all().filter(r => !r.disabled && !r.retired && (branch ? r.branch === branch : r.branch !== 'ink') && (game.researchVisible(r.id) || game.researchDiscovered(r.id)))
+function researchTarget(branch?: ResearchDef['branch'], campaign: 'ordinary'|'dimension' = 'ordinary') {
+  const visible = R.research.all().filter(r => (campaign==='dimension'?r.campaign==='dimension':r.campaign!=='dimension') && !r.disabled && !r.retired && (branch ? r.branch === branch : r.branch !== 'ink') && (game.researchVisible(r.id) || game.researchDiscovered(r.id)))
   const ready = visible.filter(r => game.researchReady(r.id) && game.researchLevel(r.id) < levelsOf(r))
+  if(campaign==='dimension'){const c=Math.max(1,dimensionChapter(game.state)),main=['entry','spheres','binaryGeometry','binary','solids','ternary','compound','worldCore'];return ready.find(r=>main.includes(r.id.slice('r.dimension.'.length)))??ready.find(r=>r.chapter===c)??ready[0]??visible.find(r=>r.chapter===c&&!game.researchMaxed(r.id))??visible[0]}
   return ready.find(r => (r.tier ?? 1) === game.state.ward) ?? ready[0] ?? visible.find(r => (r.tier ?? 1) === game.state.ward) ?? visible[0]
 }
 
-function ResearchTools({ onJump, onlyReady, setOnlyReady }: { onJump: (b: ResearchDef['branch']) => void; onlyReady: boolean; setOnlyReady: (v: boolean) => void }) {
+function ResearchTools({ campaign, onJump, onlyReady, setOnlyReady }: { campaign: 'ordinary'|'dimension'; onJump: (b: ResearchDef['branch']) => void; onlyReady: boolean; setOnlyReady: (v: boolean) => void }) {
   useLocale()
   useTicker(2)
-  const visible = R.research.all().filter(r => !r.disabled && !r.retired && r.branch !== 'ink' && (game.researchVisible(r.id) || game.researchDiscovered(r.id)))
+  const visible = R.research.all().filter(r => (campaign==='dimension'?r.campaign==='dimension':r.campaign!=='dimension') && !r.disabled && !r.retired && r.branch !== 'ink' && (game.researchVisible(r.id) || game.researchDiscovered(r.id)))
   const branches = BRANCHES.filter(b => visible.some(r => r.branch === b))
   const n = visible.filter(r => game.researchReady(r.id) && game.researchLevel(r.id) < levelsOf(r)).length
   return (
@@ -563,6 +566,7 @@ export function Codex() {
   const focus = useUI(s => s.codexFocus)
   const passiveFocus = useUI(s => s.codexFocusPassive)
   const [tab, setTab] = useState<Tab>('research')
+  const [campaign,setCampaign]=useState<'ordinary'|'dimension'>(focus?.startsWith('r.dimension.')?'dimension':'ordinary')
   const [picked, setPicked] = useState<string | undefined>()
   const pickEntry = (id: string, openDetails = true) => { setPicked(id); if (isMobile()) openSheet('codex', openDetails ? 'main' : null) }
   const projectPanel = useRef<HTMLDivElement>(null)
@@ -572,11 +576,12 @@ export function Codex() {
   })
   const [onlyReady, setOnlyReady] = useState(false)
   const jumpResearch = (branch?: ResearchDef['branch']) => {
-    const target = researchTarget(branch)
+    const target = researchTarget(branch,campaign)
     setFocusOn(f => ({ sel: target ? `[data-guide="res-${target.id}"]` : `[data-branch="${branch ?? BRANCHES[0]}"]`, nonce: (f?.nonce ?? 0) + 1, align: target ? 'center' : 'start', fit: !!target }))
   }
   const showResearch = (id: string, mode: 'details' | 'locate' | 'passive' = 'details') => {
     setTab('research')
+    setCampaign(id.startsWith('r.dimension.')?'dimension':'ordinary')
     if (mode === 'passive') setPicked(undefined); else pickEntry(id, mode === 'details')
     setFocusOn(f => ({ sel: `[data-guide="res-${id}"]`, nonce: (f?.nonce ?? 0) + 1, fit: true }))
   }
@@ -634,11 +639,12 @@ export function Codex() {
           <span className="spacer" />
           <Help title={t('codex.title')}>{t(`codex.help.${tab}`)}</Help>
         </div>
-        {tab === 'research' && <ResearchTools onJump={jumpResearch} onlyReady={onlyReady} setOnlyReady={setOnlyReady} />}
+        {tab==='research'&&game.state.flags.ending===1&&<div className="cx-campaigns">{(['ordinary','dimension'] as const).map(k=><button key={k} className={'btn sm '+(campaign===k?'primary':'ghost')} onClick={()=>{setCampaign(k);setPicked(undefined);const target=researchTarget(undefined,k);setFocusOn(f=>target?{sel:'[data-guide="res-'+target.id+'"]',nonce:(f?.nonce??0)+1,fit:true}:undefined)}}>{t('dimension.campaign.'+k)}</button>)}</div>}
+        {tab === 'research' && <ResearchTools campaign={campaign} onJump={jumpResearch} onlyReady={onlyReady} setOnlyReady={setOnlyReady} />}
         {tab === 'research' ? <div className="cx-research-workspace">
-          {tab === 'research' && <div className="cx-projects" ref={projectPanel} {...projectReading}><Projects onPick={showProjectResearch} /></div>}
-          <PanCanvas className="cx-body cx-research-canvas" resetKey={tab} focus={focusOn} pad={12} minZoom={0.25}>
-            <ResearchTree onPick={pickEntry} picked={picked} fresh={fresh} onlyReady={onlyReady} />
+          {tab === 'research' && <div className="cx-projects" ref={projectPanel} {...projectReading}>{campaign==='dimension'?<DimensionPanel onPick={showProjectResearch}/>:<Projects onPick={showProjectResearch} />}</div>}
+          <PanCanvas className="cx-body cx-research-canvas" resetKey={tab+campaign} focus={focusOn} pad={12} minZoom={0.25}>
+            <ResearchTree campaign={campaign} onPick={pickEntry} picked={picked} fresh={fresh} onlyReady={onlyReady} />
           </PanCanvas>
         </div> : <PanCanvas className="cx-body" fill resetKey={tab} focus={focusOn}>
           {tab === 'rules' && <RuleCards onPick={pickEntry} picked={picked} fresh={fresh} />}

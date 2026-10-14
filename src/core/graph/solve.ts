@@ -1,5 +1,5 @@
 import type { NodeEnv, NodeTypeDef } from '../economy/types'
-import { addFlow, plus, zeroFlow, type FlowAmount, type BPLink, type BPNode, type Blueprint, type Flow, type NodeSolveResult, type PortDef } from './types'
+import { addFlow, plus, zeroFlow, markInternal, type FlowAmount, type BPLink, type BPNode, type Blueprint, type Flow, type NodeSolveResult, type PortDef } from './types'
 
 export interface NodeFlow extends NodeSolveResult {
   input: Record<string, Flow>
@@ -21,6 +21,7 @@ export interface SolveOptions {
   env(node: BPNode): NodeEnv
   /** Whether a node is active (e.g. slot limits). */
   active(node: BPNode): boolean
+  internalSource?(node: BPNode): boolean
 }
 
 /** Topological order; nodes on cycles are omitted. */
@@ -88,6 +89,7 @@ export function solveBlueprint(bp: Blueprint, opt: SolveOptions): FlowSolution {
     }
     const active = opt.active(node)
     const res: NodeSolveResult = active ? type.solve(node, input, env) : { out: {}, produce: {}, info: {} }
+    if (active && opt.internalSource?.(node)) for (const port of Object.keys(res.out)) res.out[port] = markInternal(res.out[port])
     nodes.set(node.id, { ...res, input, ports, active })
     for (const [k, v] of Object.entries(res.produce)) produce[k] = plus(produce[k] ?? 0, v)
     const outs = outLinks.get(node.id) ?? []

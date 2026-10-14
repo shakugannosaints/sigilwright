@@ -1,5 +1,6 @@
 import Decimal from 'break_eternity.js'
 import { R } from '../registry'
+import { DIMENSION_CHAPTERS } from '../spatial/chapter'
 import { isRetiredInfinityResearch } from '../save/retiredInfinity'
 import type { Game } from './game'
 
@@ -76,7 +77,7 @@ export function cleanGoal(raw: unknown): ProgressGoal | undefined {
   const g = raw as ProgressGoal | undefined
   if (!g || typeof g.id !== 'string' || !['research', 'upgrade', 'star', 'album', 'milestone'].includes(g.kind)) return
   if (g.kind === 'research' && (isRetiredInfinityResearch(g.id) || R.research.get(g.id)?.disabled)) return
-  if (g.kind === 'milestone') return ['ability.subLey', 'ability.crownInvestment'].includes(g.id) ? { kind: 'milestone', id: g.id } : undefined
+  if (g.kind === 'milestone') return ['ability.subLey', 'ability.crownInvestment', ...DIMENSION_CHAPTERS.map(c=>'dimension.practice.'+c.practice)].includes(g.id) ? { kind: 'milestone', id: g.id } : undefined
   if (g.kind === 'album') return Number.isInteger(g.slot) && g.slot >= 0 && g.slot < 7 && Number.isInteger(g.stage) && g.stage >= 1 && g.stage <= 3 ? { ...g } : undefined
   return g.level === undefined || Number.isSafeInteger(g.level) && g.level >= 1 ? { ...g } : undefined
 }

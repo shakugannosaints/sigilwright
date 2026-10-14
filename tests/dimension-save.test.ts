@@ -73,7 +73,7 @@ describe('spatial save and retired-stage migration',()=>{
     raw.schema=13;raw.flags['ink.0']=1;raw.flags.ending=1;raw.research=['r.square','r.boundary.precision','r.ink.foundation'];raw.res.mana='1e300';raw.res['ink.raw']='200';raw.upgrades['u.ink']=8
     raw.album=[{id:'old',did:id,name:'原稿',doc:triangle(),P:100,sig:[],named:[],at:1}];raw.studioDraft={name:'未保存',doc:triangle()}
     const state=deserialize(JSON.stringify(raw))
-    expect(state.schema).toBe(16);expect(state.research).toEqual(template.state.research);expect(state.upgrades).toEqual(template.state.upgrades);expect(state.res.mana.eq(0)).toBe(true)
+    expect(state.schema).toBe(17);expect(state.research).toEqual(template.state.research);expect(state.upgrades).toEqual(template.state.upgrades);expect(state.res.mana.eq(0)).toBe(true)
     expect(state.ward).toBe(6);expect(state.album).toHaveLength(7);expect(state.designOrder).toHaveLength(3+template.state.designOrder.length)
     expect(state.life.sealTotal.toString()).toBe('1000');expect(state.designFolders.some(f=>f.name==='毕业示例')).toBe(true)
     expect(state.designs[id].doc).toEqual(g.state.designs[id].doc);expect(state.designs[id].unresolved).toBe(true)

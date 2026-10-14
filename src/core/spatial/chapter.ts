@@ -6,8 +6,10 @@ export interface DimensionProgress {
   discoveries: Record<string, number>
   guideDone: string[]
   introSeen: boolean
+  guideHidden?:boolean
+  firstDeployment?:{at:number;members:number;objects:number}
 }
-export const newDimensionProgress = (): DimensionProgress => ({ version: 1, practices: {}, discoveries: {}, guideDone: [], introSeen: false })
+export const newDimensionProgress = (): DimensionProgress => ({ version: 1, practices: {}, discoveries: {}, guideDone: [], introSeen: false,guideHidden:false })
 export const DIMENSION_CHAPTERS = [
   { id: 'entry', practice: 'orientation', lesson: 'orient', next: 'spheres' },
   { id: 'spheres', practice: 'binary', lesson: 'contact', next: 'binary' },
@@ -32,7 +34,8 @@ export function cleanDimensionProgress(raw: unknown): DimensionProgress {
   const times = (v: unknown) => Object.fromEntries(Object.entries(v && typeof v === 'object' && !Array.isArray(v) ? v : {})
     .filter(([, n]) => typeof n === 'number' && Number.isFinite(n) && n >= 0)) as Record<string, number>
   return { version: 1, practices: Object.fromEntries(Object.entries(times(d?.practices)).filter(([id]) => DIMENSION_CHAPTERS.some(c => c.practice === id))),
-    discoveries: times(d?.discoveries), guideDone: Array.isArray(d?.guideDone) ? [...new Set(d.guideDone.filter(id => typeof id === 'string'))] : [], introSeen: d?.introSeen === true }
+    discoveries: times(d?.discoveries), guideDone: Array.isArray(d?.guideDone) ? [...new Set(d.guideDone.filter(id => typeof id === 'string'))] : [], introSeen: d?.introSeen === true, guideHidden:d?.guideHidden===true,
+    ...(d?.firstDeployment&&Object.values(d.firstDeployment).every(n=>typeof n==='number'&&Number.isFinite(n)&&n>=0)?{firstDeployment:{...d.firstDeployment}}:{}) }
 }
 /** Only paid historical capabilities are expanded; no practices or world ending are granted. */
 export function migrateDimensionResearch(s: Pick<GameState, 'research' | 'researchHistory' | 'rules' | 'flags'>): void {

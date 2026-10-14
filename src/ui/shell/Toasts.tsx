@@ -67,6 +67,7 @@ export function useGameToasts(): void {
           ui().toast({ tone: 'ley', titleKey: `toast.unlock.${what}`, bodyKey: `toast.unlock.${what}.body`, action: { labelKey: 'toast.view', run: () => ui().setView('blueprint') } })
           sfx('discover')
         }),
+        game.bus.on('dimension:ending',()=>{sfx('star');ui().setModal({kind:'world-ending'})}),
         game.bus.on('ending', () => { sfx('star'); ui().setModal({ kind: 'ending' }) }),
         game.bus.on('ley:named', ({ id, reward }) => {
           const n = R.leyNamed.get(id as string)

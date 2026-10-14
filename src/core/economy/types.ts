@@ -105,6 +105,9 @@ export interface GameState {
   research: string[]
   /** Independent second campaign; ordinary ward/reset multipliers never read this progress. */
   dimensionProgress: import('../spatial/chapter').DimensionProgress
+  spatialWorld: import('../spatial/worldTypes').SpatialWorldLayout
+  worldPlans?: import('../save/worldPackage').WorldPlan[]
+  worldEnding?: import('../spatial/worldTypes').WorldEndingSnapshot
   /** Entries researched at least once, retained through every reset. */
   researchHistory: string[]
   /** One-off research unlocks discovered through geometric evidence, retained through resets. */
@@ -340,6 +343,7 @@ export interface WardTierDef {
 }
 
 export interface NodeEnv {
+  worldCore?: { enabled: boolean; eta: number }
   dimension?: import('../spatial/capabilities').SpatialCapabilities
   /** Unsolved cards expose staging ports but cannot participate in production. */
   unresolved?: boolean

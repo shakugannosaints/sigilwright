@@ -61,8 +61,8 @@ describe('manual drawing solve gate', () => {
     expect(g.slotsUsed()).toBe(0)
     expect(g.state.blueprint.links.some(l => l.id === wire)).toBe(true)
     expect(finish(g, id)).toBe(true)
-    expect(g.rate('mana').eq(0)).toBe(true)
-    expect(g.setGeneratorEnabled(a, true)).toBe(true)
+    expect(g.generatorEnabled(node(g, a))).toBe(true)
+    expect(g.state.blueprint.links.some(l => l.id === wire)).toBe(true)
     expect(g.rate('mana').gt(0)).toBe(true)
   })
 

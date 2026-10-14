@@ -2,7 +2,7 @@ import type { GameState } from '../economy/types'
 import { serialize } from './save'
 import { checkSaveText, SAVE_TEXT_LIMIT } from './limits'
 
-export interface SaveParts { root: string; designs: string[]; album: number; steps: number; draft: boolean; drafts?: number[] }
+export interface SaveParts { root: string; designs: string[]; album: number; steps: number; draft: boolean; drafts?: number[]; worldEnding?: boolean }
 export interface SaveImage extends SaveParts { records: Record<string, string>; seq: number; deleted?: boolean; damage?: string }
 export interface SavePatch extends SaveImage { slot: number }
 export const journalKey = (slot: number) => `sigilwright.save.journal.slot${slot}.v1`
@@ -43,15 +43,16 @@ export class SavePartsBuilder {
       if (d) drafts.push(Number(dim))
       record(`draft:${dim}`, d, [d?.doc,d?.designId,d?.name,d?.trial,d?.solveEnabled,d?.editor])
     }
+    record('world-ending',state.worldEnding,[state.worldEnding])
     state.album.forEach((a,i) => record(`album:${i}`, a, Object.values(a)))
     const run = state.speedrun
     if (run?.steps !== this.steps || (run?.steps.length ?? 0) < this.stepCount) this.stepCount = 0
     if (run) for (let i=this.stepCount;i<run.steps.length;i++) records[`step:${i}`] = JSON.stringify(run.steps[i])
     this.steps = run?.steps; this.stepCount = run?.steps.length ?? 0
     // Decimal conversion remains identical to exports, without library/history traversal.
-    const root = JSON.parse(serialize({ ...state, designs: {}, album: [], studioDraft: undefined, studioDrafts: undefined, speedrun: undefined }))
+    const root = JSON.parse(serialize({ ...state, designs: {}, album: [], studioDraft: undefined, studioDrafts: undefined, worldEnding: undefined, speedrun: undefined }))
     if (run) root.speedrun = {version:run.version,economyVersion:run.economyVersion,elapsed:run.elapsed,finishedAt:run.finishedAt,steps:[]}
-    return {root:JSON.stringify(root),designs,album:state.album.length,steps:this.stepCount,draft:!!draft,drafts,records}
+    return {root:JSON.stringify(root),designs,album:state.album.length,steps:this.stepCount,draft:!!draft,drafts,worldEnding:!!state.worldEnding,records}
   }
 }
 
@@ -73,6 +74,7 @@ export function joinSave(image: SaveImage): string | null {
   }
   root.designs = Object.fromEntries(image.designs.map(id => [id,read(`design:${id}`)]))
   root.album = Array.from({length:image.album},(_,i)=>read(`album:${i}`))
+  if (image.worldEnding) root.worldEnding=read('world-ending')
   if (image.draft) root.studioDraft = read('draft')
   if (image.drafts) root.studioDrafts = Object.fromEntries(image.drafts.map(dim=>[String(dim),read(`draft:${dim}`)]))
   if (root.speedrun) root.speedrun.steps = Array.from({length:image.steps},(_,i)=>read(`step:${i}`))
@@ -84,7 +86,7 @@ export function validSaveManifest(value: unknown): value is SaveParts & {seq:num
   return !!v && typeof v.root==='string' && Number.isSafeInteger(v.seq) && v.seq>=0 &&
     Array.isArray(v.designs) && v.designs.every(id=>typeof id==='string') &&
     Number.isSafeInteger(v.album) && v.album>=0 && Number.isSafeInteger(v.steps) && v.steps>=0 &&
-    typeof v.draft==='boolean' && (v.drafts===undefined || Array.isArray(v.drafts) && v.drafts.length<=2 && new Set(v.drafts).size===v.drafts.length && v.drafts.every(d=>d===2||d===3)) && (v.deleted===undefined || typeof v.deleted==='boolean')
+    typeof v.draft==='boolean' && (v.worldEnding===undefined||typeof v.worldEnding==='boolean') && (v.drafts===undefined || Array.isArray(v.drafts) && v.drafts.length<=2 && new Set(v.drafts).size===v.drafts.length && v.drafts.every(d=>d===2||d===3)) && (v.deleted===undefined || typeof v.deleted==='boolean')
 }
 
 export function mergeSave(base: SaveImage | undefined, patch: SaveImage): SaveImage {

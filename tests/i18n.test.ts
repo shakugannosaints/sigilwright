@@ -9,7 +9,7 @@ import { PANEL_DEFAULTS } from '../src/ui/kit/panelLayout'
 const dict = zh as Record<string, string>
 
 /** Namespaces whose quoted strings in UI source are i18n keys. */
-const NS = ['ui', 'studio', 'spatial', 'bp', 'codex', 'settings', 'share', 'toast', 'reforge', 'stars', 'title', 'up', 'offline', 'stats', 'common', 'nav', 'game', 'flavor', 'snap', 'cmd', 'param', 'tool', 'res', 'prim', 'rule', 'construct', 'node', 'star', 'named', 'fam', 'stat', 'rs', 'speedrun', 'glossary', 'search']
+const NS = ['dimension','world','ui', 'studio', 'spatial', 'bp', 'codex', 'settings', 'share', 'toast', 'reforge', 'stars', 'title', 'up', 'offline', 'stats', 'common', 'nav', 'game', 'flavor', 'snap', 'cmd', 'param', 'tool', 'res', 'prim', 'rule', 'construct', 'node', 'star', 'named', 'fam', 'stat', 'rs', 'speedrun', 'glossary', 'search']
 
 function walk(dir: string, out: string[] = []): string[] {
   for (const f of readdirSync(dir)) {
@@ -53,6 +53,7 @@ function requiredKeys(): Set<string> {
       const k = m[1]
       if (!NS.includes(k.split('.')[0])) continue
       if (/\.(mp3|woff2|css|png|svg|ts|tsx)$/.test(k)) continue
+      if(['dimension.ending','dimension.exampleFolder','dimension.migrated','dimension.notice'].includes(k))continue // Persisted flags are not UI labels.
       if (k in PANEL_DEFAULTS) continue // Layout identities are not translation keys.
       if (k.startsWith('rule.') && R.rules.get(k.slice(5))) continue
       keys.add(k)
@@ -71,19 +72,20 @@ describe('i18n', () => {
     expect(missing).toEqual([])
   })
   it('states capabilities positively outside flavour text', () => {
-    const narrative = new Set(['ink.entry.body']) // The ink introduction is narrative flavour.
+    const narrative = new Set(['ink.entry.body','dimension.intro.body','dimension.ending.body','dimension.ending.keep']) // The ink introduction is narrative flavour.
     // Reward glossary definitions must state skipped payouts and locked tools precisely.
     const rewardDefinitions = new Set(['codex.state.locked', 'codex.named.purchase.tools', ...['instant', 'floor', 'burst', 'cut'].map(id => `glossary.curio.${id}.body`)])
     // Action failures, discovery receipts and legacy-import warnings need their actual cause.
     // ui.text preserves pre-existing UI literals and archived announcements verbatim.
     const operational = new Set(['named.collection.locked', 'named.collection.reward', 'research.discovery.status', 'studio.solve.help', 'studio.solve.dependencies', 'studio.solve.saved', 'studio.solve.unresolved', 'album.snapshot.failed', 'save.status.error', 'save.status.blocked', 'save.status.pending', 'save.backup.partial', 'save.damaged.cause', 'save.unavailable', 'save.unavailable.help', 'studio.delta.help', 'studio.sub.inactive', 'studio.sub.mergedHelp', 'studio.sub.structureLocked', 'studio.sub.stop.unresolved', 'studio.sub.stop.no-output', 'studio.sub.help', 'stars.needCurrency', 'bp.folder.empty', 'share.error.invalid', 'share.copy.failed', 'share.legacy.sub', 'settings.slots.storage', 'settings.import.file.bad', 'performance.warning.body', 'performance.warning.suppress'])
+    for(const key of ['world.empty','world.error','world.plans.help','world.package.invalid','world.routeManual','world.slots','world.imported','world.plan.preview'])operational.add(key)
     operational.add('cmd.msg.loopFailed')
     operational.add('processing.limit')
     operational.add('processing.warning.empty')
     for(const key of Object.keys(dict))if(key.startsWith('spatial.issue.'))operational.add(key)
     for(const key of ['spatial.command.invalid','spatial.webglError','spatial.incomplete','studio.save.invalid'])operational.add(key)
     // These definitions explain material conservation, geometry scope and local colour matching.
-    const technicalLimits = new Set(['wiki.dimension.geometry.0','wiki.dimension.fusion.0','wiki.dimension.planes.0','wiki.dimension.links.0','wiki.dimension.previews.0','spatial.construct.sphereSphere.help','spatial.construct.segmentPoints.help','spatial.permission','processing.relation.opposition', 'wiki.ink-processing.network.0', 'wiki.ink-processing.coating.1', 'wiki.ink-processing.settlement.2'])
+    const technicalLimits = new Set(['world.practice.help','glossary.worldSupport.body','dimension.lesson.competition.body','dimension.lesson.system.body','dimension.explore.linkedTriple.desc','world.visibility','world.role.help','wiki.dimension.chapters.0','wiki.dimension.world.0','wiki.dimension.world.1','wiki.dimension.ending.0','wiki.dimension.ending.1','wiki.dimension.geometry.0','wiki.dimension.fusion.0','wiki.dimension.planes.0','wiki.dimension.links.0','wiki.dimension.previews.0','spatial.construct.sphereSphere.help','spatial.construct.segmentPoints.help','spatial.permission','processing.relation.opposition', 'wiki.ink-processing.network.0', 'wiki.ink-processing.coating.1', 'wiki.ink-processing.settlement.2'])
     const bad = Object.entries(dict).filter(([k, v]) => !narrative.has(k) && !operational.has(k) && !rewardDefinitions.has(k) && !technicalLimits.has(k) && k !== 'save.prepare.failed' && !k.startsWith('ui.text.') && !k.startsWith('named.curio.receipt.') && !k.startsWith('flavor.') && !k.endsWith('.riddle') && NEGATIVE.test(v)).map(([k, v]) => `${k}: ${v}`)
     expect(bad).toEqual([])
   })

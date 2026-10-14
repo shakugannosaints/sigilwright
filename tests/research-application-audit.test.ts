@@ -42,10 +42,9 @@ describe('current research prerequisites and purchases', () => {
     const g = new Game()
     g.state.ward = 6
     const r = R.research.must(id)
-    for (const q of new Set([...r.requires, ...Object.keys(r.requiresLevels ?? {})])) {
-      g.state.research.push(q)
-      g.state.researchLv[q] = r.requiresLevels?.[q] ?? 1
-    }
+    const grant=(q:string)=>{if(g.state.research.includes(q))return;for(const p of R.research.must(q).requires)grant(p);g.state.research.push(q);g.state.researchLv[q]=r.requiresLevels?.[q]??1}
+    for(const q of new Set([...r.requires,...Object.keys(r.requiresLevels??{})]))grant(q)
+    if(r.requiresPractice)g.state.dimensionProgress.practices[r.requiresPractice]=0
     for (const flag of [r.requiresFlag, r.visibleAfter]) if (flag) g.state.flags[flag] = 1
     if (r.gateRule) g.state.rules[r.gateRule] = 'mastered'
     g.invalidate()

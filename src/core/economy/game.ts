@@ -1,7 +1,11 @@
 import { geometryDoc } from '../sigil/ops'
 import { spatialCapabilities, spatialPermissionIssues } from '../spatial/permissions'
 import { capabilitiesFromResearch } from '../spatial/capabilities'
-import { dimensionChapter } from '../spatial/chapter'
+import { dimensionChapter, newDimensionProgress } from '../spatial/chapter'
+import { analyzeSpatialWorld, settleSpatialWorld, worldPosePermission } from '../spatial/world'
+import { emptyWorldLayout, type SpatialWorldLayout, type WorldAnalysis } from '../spatial/worldTypes'
+import { noticeSpatial, SPATIAL_EXPLORATIONS } from '../spatial/exploration'
+import { settleDimensionProgress } from '../spatial/practices'
 import { analyzeLey, type LeyAnalysis, type LeyCtx, type LeyPoint, type LeyState } from '../ley/ley'
 import { captureLey, LEY_PRESET_LIMIT } from '../ley/presets'
 import Decimal from 'break_eternity.js'
@@ -10,8 +14,8 @@ import { EventBus } from '../events/bus'
 import { StatSheet, modValue, type Modifier } from '../stats/stats'
 import { analyze, recognizeNamed } from '../sigil/analyze'
 import { analyzeSpatial } from '../spatial/analyze'
-import { isSpatial } from '../spatial/types'
-import { spatialDependencies } from '../spatial/ops'
+import { isSpatial, emptySpatialDoc } from '../spatial/types'
+import { spatialDependencies, addSpatial } from '../spatial/ops'
 import { validDimensionReferences } from '../spatial/validate'
 import { namedProgressReady } from '../sigil/named-visibility'
 import type { CurioReward, CurioGrantResult } from '../sigil/defs'
@@ -23,7 +27,7 @@ import { inspectSubarray } from '../sigil/sub-inspection'
 import { ReferenceGeometry } from '../sigil/reference-geometry'
 import { subInfoBytes } from '../sigil/cache-weight'
 import { remapDocument, validateDesignPackage, type DesignPackage } from '../save/designPackage'
-import type { AnalyzeContext, SigilAnalysis, SigilDoc, SubInfo } from '../sigil/types'
+import type { AnalyzeContext, SigilAnalysis, SigilDoc, SubInfo, Params } from '../sigil/types'
 import Dec from 'break_eternity.js'
 import type { DecimalSource } from '../math/format'
 import { curveCost, sumCosts, affordableCount } from './cost'
@@ -52,6 +56,7 @@ import { checkProcessingTrial, processingTrialContext, type ProcessingTrialResul
 export interface GameEvents extends Record<string, unknown> {
   'album:enshrine': { id: string }
   ending: { at: number }
+  'dimension:ending': { at: number }
   'ink:entered': { id: string; resources: Record<string, string> }
   'ley:named': { id: string; reward?: CurioGrantResult }
   change: void
@@ -184,6 +189,8 @@ export class Game {
 
   constructor(state?: GameState) {
     this.state = state ?? newState()
+    this.state.dimensionProgress ??= newDimensionProgress()
+    this.state.spatialWorld ??= emptyWorldLayout()
     if(needsGraduationMigration(this.state))this.state=deserialize(JSON.stringify(retirePostInfinity(this.state)))
     retireInfinityState(this.state)
     let source = false
@@ -325,9 +332,14 @@ export class Game {
   }
   private holdUnsolvedCards(): void {
     for (const n of this.state.blueprint.nodes) if (n.type === 'sigil' && n.design && !this.designReady(n.design))
-      n.cfg = { ...n.cfg, disabled: 1, solveHeld: 1 }
+      n.cfg = { ...n.cfg, resumeAfterSolve: n.cfg?.disabled!==1&&n.cfg?.solveHeld!==1?1:n.cfg?.resumeAfterSolve??0, disabled: 1, solveHeld: 1 }
   }
 
+  resumeSolvedInstances(): void {
+    for(const n of this.state.blueprint.nodes)if(n.type==='sigil'&&n.design&&n.cfg?.resumeAfterSolve===1&&this.designReady(n.design)&&this.designToolsAvailable(this.state.designs[n.design].doc)){
+      if(this.setGeneratorEnabled(n.id,true))delete n.cfg!.resumeAfterSolve
+    }
+  }
   /** Analysis uses the same finite reference policy as economic settlement. */
   analyzeDoc(doc: SigilDoc, selfId?: string): SigilAnalysis {
     const preview = this.draftAnalysis(doc, selfId)
@@ -638,7 +650,7 @@ export class Game {
 
   /** A drawing is remembered independently of activation and paid research. */
   researchDiscovered(id: string): boolean {
-    return !!discoverableResearch(id) && (this.state.researchDiscoveries ?? []).includes(id)
+    return (!!discoverableResearch(id) || SPATIAL_EXPLORATIONS.some(e => 'research' in e && 'r.dimension.' + e.research === id)) && (this.state.researchDiscoveries ?? []).includes(id)
   }
 
   researchDiscount(id: string): number {
@@ -798,14 +810,14 @@ export class Game {
 
   get produce(): Record<string, Decimal> { return this.productionFor().rates }
 
-  nodeEnv(node: BPNode): NodeEnv {
+  nodeEnv(node: BPNode, preparedWorld?: WorldAnalysis | null): NodeEnv {
     const u = this.flowUnit()
     const env: NodeEnv = { dimension: spatialCapabilities(this.ctx()), stats: this.stats, k: this.stats.get('k'), unit: u.unit, aetherUnit: u.aetherUnit, inv: u.inv }
     if (node.type === 'merger') env.routingElements = ELEMENTS.filter(e =>
       ['fire', 'earth', 'water', 'wind'].includes(e)
       || (EXTENDED_FUSED_ELEMENTS.includes(e as typeof EXTENDED_FUSED_ELEMENTS[number])?this.hasResearch('r.dimension.binary'):TERNARY_ELEMENTS.includes(e as typeof TERNARY_ELEMENTS[number])?this.hasResearch('r.dimension.ternary'):e === 'aether' ? this.state.ward >= 3 || this.hasResearch('r.pent') : this.state.ward >= 2 || this.hasResearch('r.fusion'))
       || this.state.blueprint.links.some(l => l.from === node.id && l.fromPort === e))
-    if (node.type === 'sigil' && node.design) {
+    if (node.type === 'sigil' && node.design && !this.state.spatialWorld.placements.some(p => p.node === node.id)) {
       if (!this.designReady(node.design)) { env.unresolved = true; return env }
       let a = this.productionShape(node.design)
       if (a && a.kind === 'amplifier' && !this.hasResearch('r.amplifier')) a = { ...a, m: 1, T: 0 }
@@ -814,6 +826,10 @@ export class Game {
       env.analysis = a
       if (a?.kind === 'generator' && this.leyOpen()) env.ley = this.ley().mul[node.id] ?? 1
     }
+    const world = this.state.spatialWorld, shared = () => preparedWorld === undefined ? this.worldAnalysis() : preparedWorld ?? undefined
+    if (world.placements.some(p => p.node === node.id)) { env.analysis = shared()?.members.get(node.id); env.ley = 1 }
+    if (node.type === 'world-source') env.analysis = node.id === world.hub ? shared()?.hub : undefined
+    if (node.type === 'world-core') { const a = shared(); env.worldCore = { enabled: this.hasResearch('r.dimension.worldCore') && node.id === world.core && a?.complete === true, eta: a?.eta ?? 0 } }
     return env
   }
 
@@ -828,14 +844,122 @@ export class Game {
 
   get flow(): FlowSolution {
     if (!this._flow) {
-      const active = this.activeSigilNodes()
+      const active = this.activeSigilNodes(), world = this.worldAnalysis() ?? null
+      const owned = new Set(this.state.spatialWorld.placements.filter(p => p.role === 'generator').map(p => p.node))
       this._flow = solveBlueprint(this.state.blueprint, {
         type: id => R.nodes.get(id),
-        env: n => this.nodeEnv(n),
+        env: n => this.nodeEnv(n, world),
         active: n => !R.nodes.get(n.type)?.usesSlot || active.has(n.id),
+        internalSource: n => world?.complete === true && (n.type === 'world-source' && n.id === this.state.spatialWorld.hub || n.type === 'sigil' && owned.has(n.id)),
       })
     }
     return this._flow
+  }
+
+  private worldMemo?: { owner: GameState; key: string; geometry: string; value: WorldAnalysis }
+  private worldGeometryKey(): string {
+    const w = this.state.spatialWorld, active = this.activeSigilNodes()
+    return JSON.stringify([this.geometryContextKey(), this.stats.get('dimension.worldCapacity'), w.placements,
+      w.placements.map(p => { const n = this.state.blueprint.nodes.find(n => n.id === p.node); return [p.node, n?.design, n?.cfg, n?.design && this.savedAnalysisKey(n.design), active.has(p.node)] })])
+  }
+  worldAnalysisKey():string { return this.worldGeometryKey()+'|'+this.economicContextKey() }
+  peekWorldAnalysis(): WorldAnalysis | undefined { return this.worldMemo?.owner === this.state && this.worldMemo.key === this.worldAnalysisKey() ? this.worldMemo.value : undefined }
+  adoptWorldAnalysis(value: WorldAnalysis): boolean {
+    if (value.key !== this.worldAnalysisKey()) return false
+    value.analysis.features.ctx=this.ctx()
+    this.worldMemo = { owner: this.state, key: value.key, geometry: this.worldGeometryKey(), value }; return true
+  }
+  worldAnalysis(): WorldAnalysis | undefined {
+    if (!this.hasResearch('r.dimension.entry') || !this.state.spatialWorld.placements.length) return undefined
+    const key = this.worldAnalysisKey(),geometry=this.worldGeometryKey()
+    if (this.worldMemo?.owner === this.state && this.worldMemo.key === key) return this.worldMemo.value
+    const resolver = { owner: this.state, document: (did: number) => this.state.designs['d' + did]?.doc,
+      planar: (did: number) => this.analysisFor('d' + did), ready: (did: number) => this.designReady('d' + did),
+      planarKey: (did: number) => this.savedAnalysisKey('d' + did) ?? 'missing', planarDepth: this.economicSubDepth(), key: this.geometryContextKey() }
+    const value = this.worldMemo?.owner===this.state&&this.worldMemo.geometry===geometry ? settleSpatialWorld(this.state.spatialWorld,this.worldMemo.value,this.ctx(),key) : analyzeSpatialWorld(this.state.spatialWorld, this.ctx(), {
+      nodes: this.state.blueprint.nodes, active: this.activeSigilNodes(), document: id => this.state.designs[id]?.doc,
+    }, resolver, this.stats.get('dimension.worldCapacity'), key)
+    this.worldMemo = { owner: this.state, key, geometry, value }
+    return value
+  }
+  replaceWorldLayout(next: SpatialWorldLayout): string | undefined {
+    if (!this.hasResearch('r.dimension.entry')) return 'r.dimension.entry'
+    if (next.placements.length > 32 || new Set(next.placements.map(p => p.node)).size !== next.placements.length) return 'spatial.issue.budget'
+    for (const p of next.placements) {
+      const n = this.state.blueprint.nodes.find(n => n.id === p.node), old = this.state.spatialWorld.placements.find(o => o.node === p.node)
+      if (!n?.design || n.type !== 'sigil' || !isSpatial(this.state.designs[n.design]?.doc)) return 'spatial.issue.reference'
+      if (JSON.stringify(old) === JSON.stringify(p)) continue
+      const missing = worldPosePermission(p.pose, this.ctx())
+      if (missing) return missing
+      if (p.role === 'support' && !this.hasResearch('r.dimension.support')) return 'r.dimension.support'
+      if (!this.designToolsAvailable(this.state.designs[n.design].doc)) return 'spatial.issue.permission'
+    }
+    if(JSON.stringify([next.placements,next.hub,next.core])===JSON.stringify([this.state.spatialWorld.placements,this.state.spatialWorld.hub,this.state.spatialWorld.core]))return
+    this.state.spatialWorld = { ...next, revision: this.state.spatialWorld.revision + 1, run: { key: '', seconds: 0 } }
+    this.invalidate('flow'); this.ensureWorldHub()
+  }
+  applyWorldPlan(index: number): string | undefined {
+    const plan=this.state.worldPlans?.[index];if(!plan||plan.placements.length>32||new Set(plan.placements.map(p=>p.node)).size!==plan.placements.length)return 'world.package.invalid'
+    if(!this.hasResearch('r.dimension.entry'))return 'r.dimension.entry'
+    for(const n of plan.blueprint.nodes){const def=R.nodes.get(n.type);if(!def)return 'world.package.invalid';if(def.unlock&&!this.isUnlocked('node',n.type))return def.unlock}
+    for(const p of plan.placements){const n=plan.blueprint.nodes.find(n=>n.id===p.node),doc=n?.design&&this.state.designs[n.design]?.doc
+      if(!doc||!isSpatial(doc)||!this.designToolsAvailable(doc))return 'spatial.issue.permission'
+      const missing=worldPosePermission(p.pose,this.ctx());if(missing)return missing
+      if(p.role==='support'&&!this.hasResearch('r.dimension.support'))return 'r.dimension.support'
+    }
+    this.state.worldPlans=[...(this.state.worldPlans??[]),{name:'Previous layout',blueprint:clone(this.state.blueprint),placements:clone(this.state.spatialWorld.placements),hub:this.state.spatialWorld.hub,core:this.state.spatialWorld.core}]
+    const ids=new Map(plan.blueprint.nodes.map(n=>[n.id,this.uid('n')]))
+    this.setBlueprint({...clone(plan.blueprint),nodes:plan.blueprint.nodes.map(n=>({...clone(n),id:ids.get(n.id)!})),links:plan.blueprint.links.map(l=>({...l,id:this.uid('l'),from:ids.get(l.from)!,to:ids.get(l.to)!}))},false)
+    return this.replaceWorldLayout({version:1,revision:0,placements:plan.placements.map(p=>({...clone(p),node:ids.get(p.node)!})),hub:plan.hub&&ids.get(plan.hub),core:plan.core&&ids.get(plan.core),run:{key:'',seconds:0}})
+  }
+  acknowledgeDimensionLesson(id: string): boolean {
+    if (!['orient','contact','routes','volume','competition','system'].includes(id) || !this.worldAnalysis()?.complete) return false
+    const p=this.state.dimensionProgress
+    if(!p.guideDone.includes(id)) { p.guideDone=[...p.guideDone,id]; this.bus.emit('change',undefined) }
+    return true
+  }
+  createSpatialPractice(name: string): string | undefined {
+    if(!this.hasResearch('r.dimension.entry'))return
+    const reusable=this.state.blueprint.nodes.find(n=>n.type==='sigil'&&n.design&&!this.state.spatialWorld.placements.some(p=>p.node===n.id)&&this.isGeneratorNode(n)&&this.generatorEnabled(n))
+    if(!reusable&&this.slotsUsed()>=this.slotsMax())return
+    const old=Object.values(this.state.designs).find(d=>!isSpatial(d.doc)&&d.doc.shapes.length<=12&&!d.doc.shapes.some(s=>s.prim==='sub')&&this.productionShape(d.id)?.kind==='generator')
+    const original=old?.id??this.createDesign(name+' · source',{shapes:[{id:'s1',seq:1,prim:'tri',p:{cx:0,cy:0,R:.45,rot:0}}],nextSeq:2})
+    let doc=addSpatial(emptySpatialDoc(),'planar',{did:Number(original.slice(1)),x:0,y:0,z:0,scale:.6,rx:0,ry:0,rz:0})
+    doc=addSpatial(doc,'planar',{did:Number(original.slice(1)),x:0,y:0,z:0,scale:.4,rx:0,ry:0,rz:0})
+    const id=this.createDesign(name,doc),node=reusable?.id??this.addNode('sigil',200,200,id)
+    if(!node)return
+    if(reusable){reusable.design=id;this.blueprintChanged()}
+    const missing=this.deployWorldNode(node,{x:0,y:0,z:0,rx:0,ry:0,rz:0,scale:.5});return missing?undefined:id
+  }
+  /** Reuse an existing production instance and its wires; keep the original artwork. */
+  wrapWorldNode(node: string, name: string): string | undefined {
+    const n=this.state.blueprint.nodes.find(n=>n.id===node),original=n?.design && this.state.designs[n.design]
+    if(!n || n.type!=='sigil' || !original || isSpatial(original.doc) || !this.hasResearch('r.dimension.entry')) return
+    if(this.productionShape(original.id)?.kind!=='generator') return
+    const doc=addSpatial(emptySpatialDoc(),'planar',{x:0,y:0,z:0,rx:0,ry:0,rz:0,scale:.75,did:Number(original.id.slice(1))})
+    const id=this.createDesign(name,doc);n.design=id;this.blueprintChanged();return id
+  }
+  deployWorldNode(node: string, pose: Params = {x:0,y:0,z:0,rx:0,ry:0,rz:0,scale:.25}): string | undefined {
+    const w = this.state.spatialWorld
+    if (w.placements.some(p => p.node === node)) return
+    return this.replaceWorldLayout({ ...w, placements: [...w.placements, { node, pose, role: 'generator' }] })
+  }
+  ensureWorldHub(): string | undefined {
+    const w = this.state.spatialWorld
+    if (w.hub && this.state.blueprint.nodes.some(n => n.id === w.hub && n.type === 'world-source')) return w.hub
+    const existing = this.state.blueprint.nodes.find(n => n.type === 'world-source')
+    const id = existing?.id ?? this.addNode('world-source', 400, 320)
+    if (id) { this.state.spatialWorld = { ...w, hub: id }; this.invalidate('flow') }
+    return id ?? undefined
+  }
+  ensureWorldCore(): string | undefined {
+    if (!this.hasResearch('r.dimension.worldCore')) return
+    const w = this.state.spatialWorld
+    if (w.core && this.state.blueprint.nodes.some(n => n.id === w.core && n.type === 'world-core')) return w.core
+    const existing = this.state.blueprint.nodes.find(n => n.type === 'world-core')
+    const id = existing?.id ?? this.addNode('world-core', 800, 320, undefined, {externalOpen:1})
+    if (id) { this.state.spatialWorld = { ...this.state.spatialWorld, core: id, run: {key:'',seconds:0} }; this.invalidate('flow') }
+    return id ?? undefined
   }
 
   /** Production per second of `res` (exact). */
@@ -1222,9 +1346,9 @@ export class Game {
 
   /** Own mutable economic tables; geometry stays shared and must remain read-only. */
   economicSnapshot(): GameState {
-    const s: GameState = clone({ ...this.state, speedrun: undefined, designs: {}, designOrder: [] })
+    const s: GameState = clone({ ...this.state, speedrun: undefined, worldEnding: undefined, designs: {}, designOrder: [] })
     // Forecasts only read drawings. Mutable economic state is isolated above.
-    s.designs = this.state.designs; s.designOrder = this.state.designOrder
+    s.designs = this.state.designs; s.designOrder = this.state.designOrder; s.worldEnding = this.state.worldEnding
     s.res = Object.fromEntries(Object.entries(this.state.res).map(([id, n]) => [id, new Decimal(n)]))
     s.starCosts = Object.fromEntries(Object.entries(this.state.starCosts).map(([id, n]) => [id, new Decimal(n)]))
     s.run.manaTotal = new Decimal(this.state.run.manaTotal); s.run.insightTotal = new Decimal(this.state.run.insightTotal)
@@ -2316,6 +2440,7 @@ export class Game {
       if (preview.curveQuality) this.rememberCurveScore({ id, key: this.curveScoreKey(id), q: preview.curveQuality.eligible ? preview.curveQuality.contribution : 0 })
     }
     this.holdUnsolvedCards()
+    if(!unresolved)this.resumeSolvedInstances()
     this.pruneLinks()
     this.blueprintChanged()
     this.bus.emit('design:saved', { id, created: false })
@@ -2352,7 +2477,7 @@ export class Game {
 
   // ── Blueprint ───────────────────────────────────────────────
   isGeneratorNode(node: BPNode): boolean {
-    return node.type === 'sigil' && !!node.design && this.productionShape(node.design)?.kind === 'generator'
+    return node.type === 'sigil' && !!node.design && (isSpatial(this.state.designs[node.design]?.doc) || this.productionShape(node.design)?.kind === 'generator')
   }
 
   /** The switch belongs to the instance. Amplifiers keep their existing behavior. */
@@ -2379,7 +2504,7 @@ export class Game {
       if (type==='sigil') return false
       if (['ink-dyer','ink-mixer'].includes(type) && (!this.hasResearch('r.ink.processing')||!this.designReady(design))) return false
     } else if (design && ['ink-dyer','ink-mixer'].includes(type)) return false
-    if (type === 'ink-source' && this.state.blueprint.nodes.some(n => n.type === type)) return false
+    if (['ink-source','world-source','world-core'].includes(type) && this.state.blueprint.nodes.some(n => n.type === type)) return false
     const t = R.nodes.get(type)
     if (!t || !this.isUnlocked('node', type)) return false
     return !t.usesSlot || this.slotsUsed() < this.slotsMax()
@@ -2395,6 +2520,7 @@ export class Game {
     if (type === 'sigil' && design && !this.designReady(design)) cfg = { ...cfg, disabled: 1, solveHeld: 1 }
     if (type === 'sigil' && design && this.productionShape(design)?.kind === 'amplifier') cfg = { separate: 1, ...cfg }
     if (type === 'sigil' && design && this.productionShape(design)?.kind === 'generator' && this.slotsUsed() >= this.slotsMax()) cfg = { ...cfg, disabled: 1 }
+    if(type === 'world-core')cfg={externalOpen:1,...cfg}
     if (type === 'merger') cfg = { separate: 1, ...cfg }
     if (type === 'sigil' && cfg?.disabled === 1 && design && this.productionShape(design)?.kind === 'generator') {
       // Staging an off card must not change unsaved ley positions of the live graph.
@@ -2402,6 +2528,7 @@ export class Game {
       points.forEach((n, i) => { this.state.ley.pos[n.id] ??= defaultLeyPos(i, points.length) })
     }
     this.state.blueprint.nodes.push({ id, type, x, y, ...(design ? { design } : {}), ...(cfg ? { cfg } : {}) })
+    if(type==='world-source'||type==='world-core')this.state.spatialWorld={...this.state.spatialWorld,[type==='world-source'?'hub':'core']:id,run:{key:'',seconds:0}}
     this.recordAction('node-add', { id, type, design, name: design ? this.state.designs[design]?.name : undefined, cfg })
     this.blueprintChanged()
     return id
@@ -2410,7 +2537,7 @@ export class Game {
   /** Generators can be staged while off; the other slot users still need room. */
   canDuplicateNodes(ids: string[]): boolean {
     const src = this.state.blueprint.nodes.filter(n => ids.includes(n.id))
-    return src.length > 0 && src.every(n => n.type !== 'ink-source' && this.isUnlocked('node', n.type))
+    return src.length > 0 && src.every(n => !['ink-source','world-source','world-core'].includes(n.type) && this.isUnlocked('node', n.type))
       && src.filter(n => this.nodeUsesSlot(n) && !this.isGeneratorNode(n)).length <= Math.max(0, this.slotsMax() - this.slotsUsed())
   }
 
@@ -2418,7 +2545,7 @@ export class Game {
   duplicateNodes(ids: string[], copies = 1, offset = { x: 56, y: 56 }): string[] {
     if (!Number.isSafeInteger(copies) || copies < 1) return []
     const src = this.state.blueprint.nodes.filter(n => ids.includes(n.id))
-    if (!src.length || src.some(n => n.type === 'ink-source' || !this.isUnlocked('node', n.type))) return []
+    if (!src.length || src.some(n => ['ink-source','world-source','world-core'].includes(n.type) || !this.isUnlocked('node', n.type))) return []
     const wires = this.state.blueprint.links.filter(l => ids.includes(l.from) && ids.includes(l.to))
     const fixedSlots = src.filter(n => this.nodeUsesSlot(n) && !this.isGeneratorNode(n)).length
     const made: string[] = []
@@ -2450,6 +2577,8 @@ export class Game {
     if (!removed.length) return
     bp.nodes = bp.nodes.filter(n => !set.has(n.id))
     bp.links = bp.links.filter(l => !set.has(l.from) && !set.has(l.to))
+    const w = this.state.spatialWorld
+    this.state.spatialWorld = { ...w, placements: w.placements.filter(p => !set.has(p.node)), hub: set.has(w.hub ?? '') ? undefined : w.hub, core: set.has(w.core ?? '') ? undefined : w.core }
     this.recordAction('node-remove', { nodes: removed })
     this.blueprintChanged()
   }
@@ -2573,7 +2702,13 @@ export class Game {
     this.blueprintChanged()
   }
 
-  setBlueprint(bp: Blueprint): void {
+  setBlueprint(bp: Blueprint, archiveWorld=true): void {
+    const w=this.state.spatialWorld
+    const placements=w.placements.filter(p=>bp.nodes.some(n=>n.id===p.node&&n.type==='sigil'&&n.design&&isSpatial(this.state.designs[n.design]?.doc)))
+    if(archiveWorld&&(placements.length!==w.placements.length||w.core&&!bp.nodes.some(n=>n.id===w.core)||w.hub&&!bp.nodes.some(n=>n.id===w.hub))){
+      if(w.placements.length)this.state.worldPlans=[...(this.state.worldPlans??[]),{name:'原空间布局',blueprint:clone(this.state.blueprint),placements:clone(w.placements),hub:w.hub,core:w.core}]
+      this.state.spatialWorld={...w,placements,hub:bp.nodes.some(n=>n.id===w.hub)?w.hub:undefined,core:bp.nodes.some(n=>n.id===w.core)?w.core:undefined,revision:w.revision+1,run:{key:'',seconds:0}}
+    }
     const changed = blueprintMeaning(this.state.blueprint) !== blueprintMeaning(bp)
     this.state.blueprint = clone(bp)
     this.holdUnsolvedCards()
@@ -2711,6 +2846,7 @@ export class Game {
    * (active at once), hand-made constructions teach techniques, named figures are recognized.
    */
   notice(a: SigilAnalysis): void {
+    noticeSpatial(this, a)
     let changed = false
     const found = { rules: [] as string[], techniques: [] as string[], named: [] as string[], research: [] as string[] }
     for (const observation of a.observations ?? []) {
@@ -2870,6 +3006,7 @@ export class Game {
       finishInkOrders(this, production)
       this.state.run.time += step
       this.state.life.playTime += step
+      settleDimensionProgress(this,step)
       this.state.automationPhase = (this.state.automationPhase + step) % 0.5
       left -= step
       if (Math.abs(step - wake) < 1e-7) {
@@ -3125,6 +3262,7 @@ export function completeDesignSolve(g: Game, id: string, doc: SigilDoc, analysis
   g.invalidate('flow')
   g.rememberAnalysis(id, doc, analysis, g.ctx(), g.designsKey(), context)
   if (production) g.rememberSolvedProduction(id, production)
+  g.resumeSolvedInstances()
   g.bus.emit('design:saved', { id, created: false })
   return true
 }

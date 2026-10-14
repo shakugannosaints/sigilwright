@@ -25,6 +25,7 @@ export function ResGlyph({ id, size = 18 }: { id: string; size?: number }) {
 
 const NAV: { view: View; icon: string; key: string; visible: () => boolean }[] = [
   { view: 'blueprint', icon: 'blueprint', key: 'nav.blueprint', visible: () => true },
+  { view: 'world', icon: 'globe', key: 'nav.world', visible: () => game.state.flags.ending === 1 },
   { view: 'studio', icon: 'studio', key: 'nav.studio', visible: () => true },
   { view: 'ley', icon: 'ley', key: 'nav.ley', visible: () => game.leyOpen() },
   { view: 'album', icon: 'album', key: 'nav.album', visible: () => game.state.ward >= 6 },

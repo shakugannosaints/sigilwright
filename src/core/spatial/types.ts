@@ -17,6 +17,7 @@ export interface SpatialSigilDoc extends SigilDoc { dimension:3; spatial:Spatial
 export const isSpatial = (doc:SigilDoc|undefined):doc is SpatialSigilDoc => doc?.dimension === 3 && !!doc.spatial
 export const emptySpatialDoc = ():SpatialSigilDoc => ({ dimension:3, shapes:[], nextSeq:1, spatial:{ objects:[], nextSeq:1, workPlane:{ x:0,y:0,z:0,rx:0,ry:0,rz:0 } } })
 export interface SpatialCore {
+  deployment?:string
   id:string; objectIds:string[]; element:ElementId; center:V3; vertices:V3[]; radius:number; value:number
   solid?:SolidKind
   planar?: { did:number; geometryValue:number }
@@ -28,10 +29,11 @@ export interface SpatialConfluenceProof { route?:'geometric'|'linked'; rings?:st
 export interface SpatialFusion extends SpatialConfluenceProof { product:ElementId; sources:string[]; spheres:string[]; points:V3[]; angle:number; value:number }
 export interface SpatialIssue { key:string; ids:string[]; detail?:string }
 export interface SpatialResult {
+  circles?: {id:string;c:V3;r:number;n:V3}[]
   confluences?:ConfluenceGroup[]
   curveRelations?:ClosedCurveRelation[]
   dualities?:SpatialDuality[]
-  imports?: {did:number;scale:number;elements:ElementId[]}[]
+  imports?: {did:number;scale:number;elements:ElementId[];owner?:string}[]
   complete:boolean; paths:SpatialPath[]; spheres:SpatialSphere[]; cores:SpatialCore[]; contacts:SpatialContact[]
   fusions:SpatialFusion[]; issues:SpatialIssue[]; symmetry:number; elapsedMs:number; candidateCount:number
 }

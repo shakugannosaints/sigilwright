@@ -19,6 +19,7 @@ import { TipLayer, useTipStore } from './kit/Tip'
 import { Guide } from './guide/Guide'
 import { Title } from './title/Title'
 import { Blueprint } from './blueprint/Blueprint'
+import { SpatialWorld } from './spatial/SpatialWorld'
 import { Studio } from './studio/Studio'
 import { Codex } from './codex/Codex'
 import { Stars } from './stars/Stars'
@@ -129,6 +130,7 @@ export function App() {
         {view === 'title' && <Title />}
         {view === 'blueprint' && <Blueprint />}
         {view === 'studio' && <Studio />}
+         {view === 'world' && <SpatialWorld />}
         {view === 'ley' && <LeyMap />}
         {view === 'album' && <Album />}
         {view === 'codex' && <Codex />}

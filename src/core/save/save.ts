@@ -21,6 +21,7 @@ import { finitePrimitive, isRetiredInfinityResearch, retireInfinityDoc, retireIn
 import { retirePostInfinity } from './retiredStage'
 import { validSpatialBody } from '../spatial/validate'
 import { cleanDimensionProgress, migrateDimensionResearch } from '../spatial/chapter'
+import { cleanWorldLayout } from '../spatial/worldTypes'
 
 type Json = Record<string, unknown>
 
@@ -361,7 +362,9 @@ export function deserialize(text: string): GameState {
   s.techniques = Array.isArray(s.techniques) ? s.techniques : []
   s.researchLv = s.researchLv && typeof s.researchLv === 'object' ? s.researchLv : {}
   s.dimensionProgress = cleanDimensionProgress(j.dimensionProgress)
+  s.spatialWorld = cleanWorldLayout(j.spatialWorld)
   migrateDimensionResearch(s)
+  s.flags['fix.worldChapter']=1
   s.researchDiscoveries = [...new Set((Array.isArray(s.researchDiscoveries) ? s.researchDiscoveries : [])
     .filter(id => typeof id === 'string' && discoverableResearch(id)))]
   const validDiscoveryTime = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value) && value > 0

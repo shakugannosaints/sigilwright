@@ -1,3 +1,4 @@
+import { DimensionStudioGuide } from './DimensionStudioGuide'
 import { spatialCapabilities, spatialEditPermission, spatialPermissionIssues, hasSpatialAbility, spatialAbilityResearch } from '../../core/spatial/permissions'
 import { R } from '../../core/registry'
 import { Help, Tip, TipBody } from '../kit/Tip'
@@ -41,7 +42,7 @@ function SpatialName({value,placeholder,disabled,onValue}:{value:string;placehol
   return <input aria-label={t('spatial.objectName')} placeholder={placeholder} disabled={disabled} maxLength={64} value={draft} onChange={e=>setDraft(e.target.value)} onBlur={()=>{if(!cancelled.current&&draft!==value)onValue(draft);cancelled.current=false}} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();e.currentTarget.blur()}else if(e.key==='Escape'){cancelled.current=true;setDraft(value);e.currentTarget.blur()}}}/>
 }
 /** Keep partial decimal input local; geometry changes only when the field commits. */
-function SpatialNumber({label,value,step,disabled,onValue}:{label:string;value:number;step:number;disabled?:boolean;onValue:(value:number)=>void}) {
+export function SpatialNumber({label,value,step,disabled,onValue}:{label:string;value:number;step:number;disabled?:boolean;onValue:(value:number)=>void}) {
   const text=value.toString(),[draft,setDraft]=useState(text),[focused,setFocused]=useState(false)
   const pending=useRef(text)
   useLayoutEffect(()=>{if(!focused){pending.current=text;setDraft(text)}},[text,focused])
@@ -202,9 +203,11 @@ export function SpatialStudio() {
         <IconButton label={t('studio.redo')+' · Ctrl Shift Z'} icon="redo" disabled={!st.redo.length} onClick={st.redoAct}/>
       </div>
       <button className={'btn ghost sm spatial-solve '+(st.solveEnabled?'active':'')} onClick={()=>st.set({solveEnabled:!st.solveEnabled})}>{t(st.solveEnabled?'studio.solve.on':'studio.solve.off')}</button>
-      {st.designId&&<IconButton label={t('share.title')} icon="share" onClick={()=>useUI.getState().setModal({kind:'share',designId:st.designId!})}/>}
+      {st.designId&&<button className="btn ghost sm" onClick={()=>useUI.getState().setView('world')}>{t('world.deploy')}</button>}
+       {st.designId&&<IconButton label={t('share.title')} icon="share" onClick={()=>useUI.getState().setModal({kind:'share',designId:st.designId!})}/>}
       <button className="btn primary sm" data-guide="save" disabled={!doc.spatial.objects.length||!!st.designId&&!dirty} onClick={()=>saveCurrent()}><Icon name="save"/>{t('studio.save')}</button>
     </header>
+    <DimensionStudioGuide doc={doc} saved={!!st.designId&&!dirty} save={()=>saveCurrent()} view={()=>navigate('plane')} section={()=>setClip(0)}/>
     <div className={'spatial-workspace mobile-'+panel}>
       <aside className="spatial-tools panel">
         <section className="spatial-tool-section">
@@ -289,7 +292,7 @@ export function SpatialStudio() {
             <Tip content={explanation('spatial.array','spatial.array.help','r.dimension.array')}><button className="btn ghost sm spatial-wide" onClick={()=>duplicate(true)} disabled={!hasSpatialAbility(cap,'array')||!selectedEditable}><Icon name="grid"/>{t('spatial.array')}{!hasSpatialAbility(cap,'array')&&<Icon name="lock" size={12}/>}</button></Tip>
           </>}
         </div>
-        <div className="spatial-analysis-panel spatial-panel-scroll">{!st.solveEnabled?<p>{t('studio.solve.off')}</p>:result.pending||economic.pending?<p role="status">{t('spatial.pending')}</p>:<>
+        <div className="spatial-analysis-panel spatial-panel-scroll"><h3>{t('world.result.independent')}<Help>{t('world.result.independent.help')}</Help></h3>{!st.solveEnabled?<p>{t('studio.solve.off')}</p>:result.pending||economic.pending?<p role="status">{t('spatial.pending')}</p>:<>
           <p className="mono">{t('spatial.load')}: {fmtLoad(analysis.load,analysis.capacity)} · η {fmtPct(analysis.eta)}</p>
           <p>{t('spatial.cores',{n:analysis.spatial?.cores.length??0})} · {t('spatial.symmetry',{n:analysis.spatial?.symmetry??1})}</p>
           <div className="spatial-rates">{ELEMENTS.filter(e=>rates?.[e].gt(0)||(analysis.output[e]??0)>0).map(e=><div key={e}><span style={{color:`var(--${e})`}}>{t(`res.${e}`)}</span><span className="mono">{fmt(rates?.[e]??analysis.output[e],nf,true)}/s</span></div>)}</div>

@@ -30,7 +30,7 @@ const unpackFlows = (x: Record<string, WireFlow>) => Object.fromEntries(Object.e
 /** Excludes node dragging; includes the full delivery context and nested revisions. */
 export function blueprintPreviewKey(g: Game): string {
   return JSON.stringify([g.geometryContextKey(), g.economicContextKey(), g.designsKey(),
-    g.modifiers().map(m => [m.stat, m.op, modValue(m).toString()]),
+    g.modifiers().map(m => [m.stat, m.op, modValue(m).toString()]), g.state.spatialWorld.placements, g.state.spatialWorld.hub, g.state.spatialWorld.core,
     g.state.blueprint.nodes.map(({ x: _x, y: _y, ...n }) => ({ ...n,
       ...(n.cfg?.queued !== undefined ? { cfg: { ...n.cfg, queued: n.cfg.queued > 0 } } : {}) })), g.state.blueprint.links, g.state.ley])
 }

@@ -1,3 +1,4 @@
+import { WorldEnding } from '../spatial/WorldRites'
 import { GlossaryText } from '../kit/Tip'
 import { EDIT_ACTIONS } from '../studio/actions'
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
@@ -523,6 +524,7 @@ export function Modals() {
   if (m.kind === 'share-folder') return <ShareModal folderId={m.folderId} onClose={close} />
   if (m.kind === 'import-design') return <ImportDesignModal onClose={close} />
   if (m.kind === 'confirm') return <ConfirmModal m={m} onClose={close} />
+  if(m.kind === 'world-ending') return <WorldEnding onClose={close}/>
   if (m.kind === 'ending') return <EndingModal onClose={close} />
   return null
 }

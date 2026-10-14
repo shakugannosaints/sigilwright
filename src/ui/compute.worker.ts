@@ -1,3 +1,4 @@
+import { installWorldWorker } from './spatial/world.worker'
 import { installAnalysisWorker } from './studio/analysis.worker'
 import { installEconomyWorker } from './studio/economy.worker'
 import { installHintsWorker } from './studio/hints.worker'
@@ -12,6 +13,7 @@ import { installShellWorker } from './shell/shell.worker'
 // One bundled runtime, separate Worker instances. Select the original handler
 // synchronously so the first queued request needs no extra handshake or replay.
 const installers = {
+  world: installWorldWorker,
   analysis: installAnalysisWorker,
   economy: installEconomyWorker,
   hints: installHintsWorker,
