@@ -150,13 +150,14 @@ defineRule({
     const keys = new Map(f.cores.map(k => [k, coreGeometryKey(k)]))
     const circleKey = (c: CircleF) => JSON.stringify([c.c.x, c.c.y, c.r])
     const better = (a: Pair, b: Pair) => a.v > b.v || a.v === b.v && a.key < b.key
-    const bestPair = (A: Core[], B: Core[], key: string): Pair | undefined => {
+    const bestPair = (A: Core[], B: Core[], key: string, domains: [string, string]): Pair | undefined => {
       let best: Pair | undefined
       for (const x of A) for (const y of B) {
         if (used.has(x.id) || used.has(y.id)) continue
         const e = (ctx.dimension?.level??0)>=3 ? secondaryOf(x.element,y.element) : fusionOf(x.element, y.element)
         if (!e) continue
         const v = coef * Math.sqrt((values.get(x.id) ?? 0) * (values.get(y.id) ?? 0))
+          * (ctx.paintFusionGain?.([x.id, y.id], domains, e) ?? 1)
         if (!(v > 0) || best && v < best.v) continue
         const pair = { x, y, e, v, key: JSON.stringify([[keys.get(x), keys.get(y)].sort(), key]) }
         if (!best || better(pair, best)) best = pair
@@ -168,19 +169,19 @@ defineRule({
     const lenses = findLenses(f).map(([a, b]) => {
       const A = side(a, b), B = side(b, a)
       const key = JSON.stringify([circleKey(a), circleKey(b)].sort())
-      return { a, b, A, B, key, best: bestPair(A, B, key) }
+      return { a, b, A, B, key, best: bestPair(A, B, key, [a.id, b.id]) }
     }).filter(l => l.best)
     while (lenses.length) {
       let selected = -1, best: Pair | undefined
       for (let i = 0; i < lenses.length; i++) {
         const l = lenses[i]
-        if (l.best && (used.has(l.best.x.id) || used.has(l.best.y.id))) l.best = bestPair(l.A, l.B, l.key)
+        if (l.best && (used.has(l.best.x.id) || used.has(l.best.y.id))) l.best = bestPair(l.A, l.B, l.key, [l.a.id, l.b.id])
         if (l.best && (!best || better(l.best, best))) { best = l.best; selected = i }
       }
       if (!best) break
       const { a, b } = lenses.splice(selected, 1)[0]
       used.add(best.x.id); used.add(best.y.id)
-      hits.push({ produce: { [best.e]: best.v }, value: best.v, highlight: [...best.x.shapeIds, ...best.y.shapeIds, a.id, b.id] })
+      hits.push({ produce: { [best.e]: best.v }, value: best.v, sourceIds: [best.x.id, best.y.id], domainIds: [a.id, b.id], highlight: [...best.x.shapeIds, ...best.y.shapeIds, a.id, b.id] })
     }
     return hits
   },

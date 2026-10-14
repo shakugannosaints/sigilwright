@@ -45,7 +45,7 @@ export function settleDimensionProgress(g: Game, seconds: number): void {
   const firstCores=g.hasResearch('r.dimension.spheres')||g.hasResearch('r.dimension.solids')?cores:cores.filter(c=>!!c.deployment&&producing.has(c.deployment))
   const normals=firstCores.filter(c=>c.planar).map(planeNormal).filter(n=>n!==undefined)
   if(normals.some((n,i)=>normals.slice(i+1).some(m=>Math.abs(dot3(n,m))<1-CONTACT_EPS))||firstCores.some(c=>c.solid))record(g,'orientation')
-  if(analyses.some(a=>a.spatial!.fusions.some(f=>f.route!=='linked'&&f.sources.length===2)))record(g,'binary')
+  if(analyses.some(a=>a.spatial!.fusions.some(f=>f.route==='geometric'&&f.sources.length===2)))record(g,'binary')
   const inspected=g.state.dimensionProgress.guideDone
   if(g.hasResearch('r.dimension.binary')&&g.rate('fireWind').gt(0)&&g.rate('earthWater').gt(0)&&inspected.includes('routes'))record(g,'supply')
   if(analyses.some(a=>a.spatial!.cores.some(c=>c.value>0&&c.solid)&&a.lines.some(l=>l.active&&['st.space.insphere','st.space.circumsphere'].includes(l.rule))))record(g,'solid')

@@ -6,14 +6,14 @@ import type { AmplifierInkBonus } from '../../core/ink/types'
 import { sameDoc } from '../../core/sigil/ops'
 
 /** Strings survive worker cloning and remain separate from geometric P. */
-export interface EconomicPreview { output: Record<ElementId, string>; geometricFour: string; total: string; amplifierInk?: AmplifierInkBonus;spatialFusions?:SigilEconomy['spatialFusions'];spatialComplete?:boolean }
+export interface EconomicPreview { output: Record<ElementId, string>; geometricFour: string; total: string; paint?:SigilEconomy['paint']; amplifierInk?: AmplifierInkBonus;spatialFusions?:SigilEconomy['spatialFusions'];spatialComplete?:boolean }
 export interface EconomicDetail {
   economy?: EconomicPreview
   inspection?: SubInspection
 }
 export function packEconomy(e?: SigilEconomy): EconomicPreview | undefined {
   return e && { output: Object.fromEntries(Object.entries(e.output).map(([id, value]) => [id, value.toString()])) as EconomicPreview['output'],
-    geometricFour: e.geometricFour.toString(), total: e.total.toString(), ...(e.amplifierInk ? { amplifierInk: e.amplifierInk } : {}),...(e.spatialFusions?{spatialFusions:e.spatialFusions,spatialComplete:e.spatialComplete}:{}) }
+    geometricFour: e.geometricFour.toString(), total: e.total.toString(), ...(e.paint ? {paint:e.paint}:{}), ...(e.amplifierInk ? { amplifierInk: e.amplifierInk } : {}),...(e.spatialFusions?{spatialFusions:e.spatialFusions,spatialComplete:e.spatialComplete}:{}) }
 }
 export const economicContext = (g: Game) => g.economicContextKey()
 /** Legacy callers without a target still use a whole-library version. Editor

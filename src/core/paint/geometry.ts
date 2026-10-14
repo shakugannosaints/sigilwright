@@ -1,8 +1,9 @@
 import { shapePaths } from '../ink/paths'
+import { cloneDoc, resolveDoc } from '../sigil/ops'
 import { resolveSpatial } from '../spatial/ops'
 import { solidGeometry } from '../spatial/solids'
 import { isSpatial, type V3 } from '../spatial/types'
-import { add3, basis3, center3, cross3, dist3, dot3, len3, pointKey, rotate3, scale3, sub3, unit3, v3 } from '../spatial/math'
+import { add3, basis3, center3, cross3, dist3, dot3, len3, pointKey, rotate3, scale3, sub3, transform3, unit3, v3 } from '../spatial/math'
 import { ELEMENTS, type ElementId, type ShapeDef, type SigilDoc } from '../sigil/types'
 import type { PaintBand } from './types'
 
@@ -90,7 +91,7 @@ export function localPaintGeometry(doc: SigilDoc): PaintGeometry {
       for (const [a, b] of geometry.edges) { strokes.push(...segment(vs[a], vs[b], bands, offset, total, ids)); offset += dist3(vs[a], vs[b]) }
     }
   }
-  else for (const s of doc.shapes) {
+  else for (const s of resolveDoc(cloneDoc(doc)).shapes) {
     const bands = s.paint ?? []
     if (!bands.length) continue
     if (s.prim === 'sub') { strokes.push(...circle(v3(s.p.cx, s.p.cy), s.p.r, v3(0, 0, 1), v3(1), bands, [s.id])); continue }
@@ -112,6 +113,29 @@ export function edgeCoverage(g: PaintGeometry, a: V3, b: V3, e: ElementId): numb
   return Math.min(1, g.strokes.filter(s => s.kind === 'line' && s.color === e && len3(cross3(s.u, u)) < EPS
     && dist3(s.origin, origin) < EPS).reduce((n, s) => n + Math.max(0, Math.min(hi, s.to) - Math.max(lo, s.from)) * s.strength, 0) / length)
 }
+export function circlePaint(g: PaintGeometry, c: V3, r: number, normal = v3(0, 0, 1)): PaintBand[] {
+  return g.strokes.filter(s => s.kind === 'circle' && dist3(s.origin, c) <= EPS && Math.abs(s.radius! - r) <= EPS
+    && len3(cross3(s.n!, normal)) <= EPS).map(s => ({ from: s.from, to: s.to, color: s.color, strength: s.strength }))
+}
+export function circleParameter(g: PaintGeometry, c: V3, r: number, normal: V3, p: V3): number {
+  const s = g.strokes.find(s => s.kind === 'circle' && dist3(s.origin, c) <= EPS && Math.abs(s.radius! - r) <= EPS
+    && len3(cross3(s.n!, normal)) <= EPS)
+  const n = canonicalDirection(normal), [u, w] = s ? [s.u, cross3(s.n!, s.u)] : basis3(n), d = sub3(p, c)
+  return ((Math.atan2(dot3(d, w), dot3(d, u)) / TAU) % 1 + 1) % 1
+}
+export function transformPaintGeometry(g: PaintGeometry, poses: readonly Record<string,number>[], prefix = ''): PaintGeometry {
+  const map = (p: V3) => poses.reduceRight((q, pose) => transform3(pose.w===-1?{...q,y:-q.y}:q, pose), p)
+  const origin = map(v3()), direction = (p: V3) => unit3(sub3(map(p), origin)), scale = poses.reduce((n, p) => n * (p.scale ?? 1), 1)
+  const strokes: PaintStroke[] = []
+  for (const s of g.strokes) {
+    const ids = s.ids.map(id => prefix + id), bands = [{ from: 0, to: 1, color: s.color, strength: s.strength }]
+    if (s.kind === 'line') strokes.push(...segment(map(add3(s.origin, scale3(s.u, s.from))), map(add3(s.origin, scale3(s.u, s.to))), bands, 0, (s.to - s.from) * scale, ids))
+    else if (s.kind === 'circle') strokes.push(...circle(map(s.origin), s.radius! * scale, cross3(direction(s.u),direction(cross3(s.n!,s.u))), direction(s.u),
+      [{ ...bands[0], from: s.from, to: s.to }], ids))
+    else strokes.push({ ...s, ids, origin: map(s.origin), radius: s.radius! * scale, length: s.length * scale * scale })
+  }
+  const result = merge(strokes); result.complete &&= g.complete; return result
+}
 export function shapePaintLength(s: ShapeDef): number {
   return s.prim === 'sub' ? TAU * s.p.r : shapePaths({ ...s, guide: false })[0]?.total ?? 0
 }
@@ -127,7 +151,7 @@ export function measurePaint(doc: SigilDoc, lookup: (did: number) => SigilDoc | 
     const local = localPaintGeometry(body)
     let line = local.line, surface = local.surface, complete = local.complete
     const refs = isSpatial(body) ? body.spatial.objects.filter(o => o.kind === 'planar' || o.kind === 'reference').map(o => ({
-      did: o.p.did, scale: o.p.scale ?? .25, space: o.kind === 'reference', disabled: !!o.guide,
+      did: o.p.did, scale: o.p.scale ?? .25, space: o.kind === 'reference', disabled: false,
     })) : body.shapes.filter(s => s.prim === 'sub').map(s => ({ did: s.p.did, scale: s.p.r, space: false, disabled: false }))
     for (const ref of refs) {
       if (++work > WORK_LIMIT) { complete = false; break }

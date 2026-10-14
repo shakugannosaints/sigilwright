@@ -3,6 +3,7 @@ import type { PaintBand } from './types'
 
 export const MAX_PAINT_BANDS = 256
 export function validDocumentPaint(doc: SigilDoc): boolean {
+  if(!doc||!Array.isArray(doc.shapes)||doc.shapes.some(s=>!s)||doc.spatial&&(!Array.isArray(doc.spatial.objects)||doc.spatial.objects.some(o=>!o)))return false
   if (doc.paint && (doc.paint.version !== 1 || !validPaintBands(doc.paint.bands)
     || doc.dimension === 3 && doc.paint.bands.some(b => b.from !== 0 || b.to !== 1))) return false
   return doc.shapes.every(s => s.paint === undefined || validPaintBands(s.paint))
@@ -60,13 +61,17 @@ export function wrappedCoverage(bands: readonly PaintBand[] | undefined, color: 
 }
 export function correspondingCoverage(a: readonly PaintBand[] | undefined, b: readonly PaintBand[] | undefined,
   color: ElementId, angle = 0, mirror = false): number {
+  return correspondingColors(a, b, color, color, angle, mirror)
+}
+export function correspondingColors(a: readonly PaintBand[] | undefined, b: readonly PaintBand[] | undefined,
+  first: ElementId, second: ElementId, angle = 0, mirror = false): number {
   const phase = angle / (2 * Math.PI), cuts = new Set([0, 1, ...(a ?? []).flatMap(x => [x.from, x.to])])
   for (const band of b ?? []) for (const t of [band.from, band.to]) cuts.add((((mirror ? -t : t) + phase) % 1 + 1) % 1)
   const points = [...cuts].sort((a, b) => a - b)
   let value = 0
   for (let i = 1; i < points.length; i++) {
     const t = (points[i] + points[i - 1]) / 2, child = mirror ? phase - t : t - phase
-    value += (points[i] - points[i - 1]) * Math.min(paintAt(a, t, color), paintAt(b, child, color))
+    value += (points[i] - points[i - 1]) * Math.min(paintAt(a, t, first), paintAt(b, child, second))
   }
   return value
 }

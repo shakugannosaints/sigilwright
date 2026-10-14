@@ -246,9 +246,17 @@ export interface SubInfo {
 export interface AnalyzeContext {
   /** Economic-only coloring context. It is not part of geometric quality or trial rights. */
   paint?: import('../paint/types').PaintContext
+  /** Ephemeral economic callbacks; never serialized, used by geometric proofs or scoring. */
+  paintRuntime?: import('../paint/planar').PlanarPaintSession & { inherited?: Partial<Record<ElementId, number>> }
+  paintFusionGain?(sources: string[], domains: string[], element: ElementId): number
+  paintSpatial?: import('../paint/spatial').SpatialPaintSession
+  paintDocument?(did:number):SigilDoc|undefined
+  paintNodeDocument?(node:string):SigilDoc|undefined
+  paintDepth?:number
   /** Economic inputs stay out of the geometry context/cache identity. */
   elementIncome?: Partial<Record<ElementId,string>>
   planarEconomy?(did:number):Record<ElementId,import('break_eternity.js').default>|undefined
+  planarDetails?(did:number, budget?:{dilution:number;used:number;inherited?:Partial<Record<ElementId,number>>}):import('./economy').SigilEconomy|undefined
   dimension?: { level: number; capacity: number; depth: number; planeLevel?:number; abilities?:string[] }
   ink?: InkContext
   capacity: number
@@ -278,6 +286,9 @@ export interface AnalyzeContext {
 }
 
 export interface RuleHit {
+  /** Economic provenance for shared source allocation and color diagnosis. */
+  sourceIds?: string[]
+  domainIds?: string[]
   core?: string
   /** A new core created by a core-phase rule. */
   newCore?: Core

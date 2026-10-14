@@ -53,6 +53,8 @@ import { analyzeProcessing, PROCESSING_CACHE_LIMIT, type ProcessingSummary } fro
 import { cleanInkDoc, validInkBands } from '../ink/pigment'
 import { paintContext } from '../paint/progression'
 import { validDocumentPaint } from '../paint/profile'
+import type { PaintResult } from '../paint/types'
+import { paintLawResearch } from '../paint/progression'
 import { checkProcessingTrial, processingTrialContext, type ProcessingTrialResult } from '../ink/trials'
 
 export interface GameEvents extends Record<string, unknown> {
@@ -297,8 +299,13 @@ export class Game {
         wardTier: Math.max(this.state.ward, this.state.inkWorld?.usage.ward ?? 1),
         ink: inkContext(this),
         paint: paintContext(this.state),
+        paintDocument:did=>this.state.designs[`d${did}`]?.doc,
+        paintNodeDocument:node=>{const id=this.state.blueprint.nodes.find(n=>n.id===node)?.design;return id?this.state.designs[id]?.doc:undefined},
+        paintDepth:this.economicSubDepth(),
         elementIncome:Object.fromEntries(ELEMENTS.map(e=>[e,st.getD(`${e}.mul`).toString()])),
         planarEconomy:did=>{const d=this.state.designs[`d${did}`];return d&&!isSpatial(d.doc)?this.economicForDesign(d.id)?.output:undefined},
+        planarDetails:(did,budget)=>{const d=this.state.designs[`d${did}`];if(!d||isSpatial(d.doc))return undefined
+          const engine=this.economicEngine();return (budget?engine.evaluateInPaintBudget(d.id,budget.dilution,budget.used,budget.inherited):engine.evaluateUnpainted(d.id))?.economy},
         dimension: {...capabilitiesFromResearch(this.state.research),capacity:st.get('dimension.capacity'),depth:st.get('dimension.depth')},
         ruleState: id => rules[id] ?? 'unknown',
         researchPending: id => !paid.has(id),
@@ -2905,6 +2912,21 @@ export class Game {
       changed = true
     }
     if (changed) { this.recordAction('discovery', found); this.invalidate('stats') }
+  }
+  /** Color discoveries grant only an unpaid first-study discount, never a production practice. */
+  noticePaint(result: PaintResult | undefined): void {
+    if (!result?.complete || !this.ctx().paint) return
+    let changed = false
+    const found: string[] = []
+    for (const line of result.lines) {
+      if (line.law === 'core' || line.score < .8) continue
+      const id = paintLawResearch(line.law), rule = 'paint.' + line.law
+      if (this.hasResearched(id) || this.researchDiscovered(id)) continue
+      if ((this.state.rules[rule] ?? 'unknown') === 'unknown') this.state.rules[rule] = 'aware'
+      this.state.researchDiscoveries.push(id); found.push(id); changed = true
+      this.bus.emit('research:discovered', { research: id, rule })
+    }
+    if (changed) { this.recordAction('discovery', { research: found }); this.invalidate('stats') }
   }
 
   // ── Time ────────────────────────────────────────────────────

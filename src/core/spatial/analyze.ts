@@ -97,7 +97,7 @@ export function analyzeSpatial(doc:SpatialSigilDoc,ctx:AnalyzeContext,resolver:S
     if(resolver.deployments){c={...c,value:c.value*(resolver.sourceFactor?.(c.objectIds)??1),deployment:[...new Set(c.objectIds.map(id=>id.split('/')[0]))].sort()[0]}}
     const k=`${c.element}|${geometryKey(c.vertices.length?c.vertices:[c.center])}|${Math.round(c.radius/CONTACT_EPS)}`
     const index=coreSeen.get(k)
-    if(index!==undefined){const old=cores[index];cores[index]={...(c.value>old.value?c:old),objectIds:[...new Set([...old.objectIds,...c.objectIds])]};return}
+    if(index!==undefined){const old=cores[index];cores[index]={...(c.value>old.value?c:old),aliases:[...new Set([old.id,c.id,...old.aliases??[],...c.aliases??[]])],objectIds:[...new Set([...old.objectIds,...c.objectIds])]};return}
     coreSeen.set(k,cores.length);cores.push(c)
   }
   const path=(p:SpatialPath)=>{
@@ -114,9 +114,11 @@ export function analyzeSpatial(doc:SpatialSigilDoc,ctx:AnalyzeContext,resolver:S
     if(!contactSeen.has(k)){contactSeen.add(k);contacts.push({ids,point,kind,radius})}
   }
   const extraSources=new Map<string,{did:number;scale:number;elements:ElementId[];value:number;owner?:string}>()
+  const planarModules:NonNullable<SpatialResult['planarModules']>=[]
   const planar=(did:number,map:(p:V3)=>V3,scale:number,owner:string)=>{
     const root=resolver.document(did),a=resolver.planar(did)
     if(!root||isSpatial(root)||!a||resolver.ready&&!resolver.ready(did)){complete=false;issue('reference',[owner],String(did));return}
+    planarModules.push({did,owner,scale,factor:resolver.sourceFactor?.([owner])??1})
     const local=localPlanarGeometry(did,root,resolver)
     if(!local.complete){complete=false;issue('budget',[owner]);return}
     const placedPaths=local.paths.map(p=>({...p,id:owner+p.id,ids:[owner],points:p.points.map(map)}))
@@ -356,7 +358,7 @@ export function analyzeSpatial(doc:SpatialSigilDoc,ctx:AnalyzeContext,resolver:S
   if(complete){for(const extra of imports)output[extra.elements[0]]+=extra.value*eta*symMul;for(const c of cores)output[c.element]+=c.value*eta*symMul;for(const f of fusions)output[f.product]+=f.value*eta*symMul}
   for(const c of cores)if(c.solid)lines.push({rule:`core.space.${c.solid}`,phase:'core',state:'mastered',active:true,count:1,value:c.value,highlight:c.objectIds,points:[]})
   if(symmetry>1)lines.push({rule:'st.space.symmetry',phase:'global',state:'mastered',active:true,mul:symMul,count:symmetry,highlight:[...spheres.map(s=>s.id),...cores.flatMap(c=>c.objectIds)],points:[]})
-  const result:SpatialResult={confluences:groups,curveRelations,dualities:dualityResult.pairs,imports,circles,complete,paths,spheres,cores,contacts,fusions,issues,symmetry,elapsedMs:performance.now()-start,candidateCount}
+  const result:SpatialResult={planarModules,confluences:groups,curveRelations,dualities:dualityResult.pairs,imports,circles,complete,paths,spheres,cores,contacts,fusions,issues,symmetry,elapsedMs:performance.now()-start,candidateCount}
   const base=analyze(emptyDoc(),{...ctx,ink:undefined},{namedFilter:()=>false})
   const total=ELEMENTS.reduce((n,e)=>n+output[e],0),geometricFour=['fire','earth','water','wind'].reduce((n,e)=>n+output[e as ElementId],0)
   const a:SigilAnalysis={...base,kind:'generator',purposeSwitchable:false,output,total,geometricFour,m:1,T:0,load,expandedLoad:load,capacity,eta,

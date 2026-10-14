@@ -8,6 +8,7 @@ import { solidGeometry } from './solids'
 import { ELEMENTS, type AnalyzeContext, type ElementId, type Params, type SigilAnalysis } from '../sigil/types'
 import { settleEconomy, type ProductionShape } from '../sigil/economy'
 import type { SpatialWorldLayout, WorldAnalysis, WorldDocuments, WorldSupport } from './worldTypes'
+import { spatialPaint } from '../paint/spatial'
 
 const zeroOutput = () => Object.fromEntries(ELEMENTS.map(e => [e, new Decimal(0)])) as Record<ElementId, Decimal>
 const shape = (a: SigilAnalysis, output = zeroOutput()): ProductionShape => ({ kind: 'generator', m: 1, T: 0, quality: 0,
@@ -109,24 +110,29 @@ export function analyzeSpatialWorld(layout: SpatialWorldLayout, ctx: AnalyzeCont
   for (const e of ELEMENTS) a.output[e] *= eta
   a.geometricFour *= eta; a.total = ELEMENTS.reduce((v, e) => v + a.output[e], 0)
   a.spatial!.complete = a.spatial!.complete && issues.length === 0
+  const settlementContext:AnalyzeContext={...ctx,paintDocument:resolver.document,paintNodeDocument:id=>{const n=nodes.get(id);return n?.design?docs.document(n.design):undefined}}
   return settleSpatialWorld(layout, {key,complete:a.spatial!.complete,analysis:a,members:new Map(),hub:shape(a),support,load,rawLoad,capacity,eta,crossBenefit:false,
-    nonCoplanar:nonCoplanar(a.spatial!.cores.filter(c=>c.value>0).map(c=>c.center)),active:[...parts.keys()],issues:[...issues,...a.spatial!.issues]}, ctx, key)
+    nonCoplanar:nonCoplanar(a.spatial!.cores.filter(c=>c.value>0).map(c=>c.center)),active:[...parts.keys()],issues:[...issues,...a.spatial!.issues]}, settlementContext, key)
 }
 
 /** Income changes reuse physical relationships and only rerun source allocation and settlement. */
 export function settleSpatialWorld(layout:SpatialWorldLayout,geometry:WorldAnalysis,ctx:AnalyzeContext,key:string):WorldAnalysis {
   const a:SigilAnalysis={...geometry.analysis,spatial:{...geometry.analysis.spatial!}}
+  const deployments=layout.placements.filter(p=>geometry.active.includes(p.node)).flatMap(p=>{const doc=ctx.paintNodeDocument?.(p.node);return doc?[{owner:p.node,doc,pose:p.pose}]:[]})
+  const coating=spatialPaint(a,ctx,deployments,ctx.paintDocument??(()=>undefined),ctx.paintDepth)
+  const economicContext:AnalyzeContext=coating?{...ctx,paintSpatial:coating}:ctx
   const members = new Map<string, ProductionShape>(), base = zeroOutput()
   for (const p of layout.placements) {
     const body: SigilAnalysis = { ...a, spatial: { ...a.spatial!, cores: a.spatial!.cores.filter(c => c.deployment === p.node),
-      imports: a.spatial!.imports?.filter(m => m.owner === p.node), confluences: [], fusions: [] } }
-    const output = p.role === 'support' ? zeroOutput() : settleEconomy(body, ctx).economy.output
+      imports: a.spatial!.imports?.filter(m => m.owner === p.node), planarModules:a.spatial!.planarModules?.filter(m=>m.owner.startsWith(p.node+'/')), baseOnly:true, confluences: [], fusions: [] } }
+    const output = p.role === 'support' ? zeroOutput() : settleEconomy(body, economicContext).economy.output
     for (const e of ELEMENTS) base[e] = base[e].add(output[e])
     members.set(p.node, shape(a, output))
   }
-  const total = settleEconomy(a, ctx).economy
+  const total = settleEconomy(a, economicContext).economy
   const fused = Object.fromEntries(ELEMENTS.map(e => [e, total.output[e].sub(base[e]).max(0)])) as Record<ElementId, Decimal>
   const hub = shape(a, fused)
+  if(total.paint)hub.economy!.paint=total.paint
   const fusions = total.spatialFusions ?? []
   const crossBenefit = geometry.support.some(s => s.reduction > 0)
     || fusions.some(f => new Set(f.spheres.map(id => id.split('/')[0])).size > 1)

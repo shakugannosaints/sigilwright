@@ -1,4 +1,5 @@
 import { R } from '../registry'
+import { transformShapePaint } from '../paint/transform'
 import { contour, sameContour, INK_EPS } from '../geometry/contour'
 import { TAU, angleNear, type V2 } from '../math/vec'
 import { xfTranslate } from './xf'
@@ -372,7 +373,11 @@ export function transformShapes(doc: SigilDoc, ids: string[], xf: Xf): SigilDoc 
   const targets = new Map<string, Params>()
   for (const id of ids) {
     const s = findShape(next, id)
-    if (s) targets.set(id, R.primitives.must(s.prim).transform(s.p, xf))
+    if (s) {
+      const p = R.primitives.must(s.prim).transform(s.p, xf)
+      s.paint = transformShapePaint(s, { ...s, p }, xf)
+      targets.set(id, p)
+    }
   }
   return settle(next, targets)
 }
