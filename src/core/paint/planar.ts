@@ -15,7 +15,7 @@ export interface PlanarPaintSession {
 }
 /** The same economic pass owns evidence, candidate ordering and displayed results. */
 export function planarPaint(a: SigilAnalysis, doc: SigilDoc, ctx: PaintContext, used: number, dilution: number,
-  income: Partial<Record<ElementId, string>> = {}): PlanarPaintSession {
+  income: Partial<Record<ElementId, string>> = {}, supply?:Map<string,{element:ElementId;value:Decimal}>): PlanarPaintSession {
   const geometry = localPaintGeometry(doc), caps = paintCaps(ctx), allowed = new Set(ctx.colors)
   const result: PaintResult = { version: 1, complete: geometry.complete, used, budget: ctx.budget, dilution,
     lines: [], source: {}, fusion: {} }
@@ -57,7 +57,7 @@ export function planarPaint(a: SigilAnalysis, doc: SigilDoc, ctx: PaintContext, 
     const x = carriers[i], y = carriers[j]
     if (x.core.id === y.core.id || Math.abs(x.circle.r - y.circle.r) > a.features.tol
       || Math.hypot(x.circle.c.x - y.circle.c.x, x.circle.c.y - y.circle.c.y) <= a.features.tol) continue
-    const rates = [x.core, y.core].map(c => new Decimal(a.cores.find(k => k.core.id === c.id)!.value).mul(income[c.element] ?? 1))
+    const rates = [x.core, y.core].map(c => (supply?.get(c.id)?.value??new Decimal(a.cores.find(k => k.core.id === c.id)!.value)).mul(income[c.element] ?? 1))
     const balance = Decimal.min(rates[0], rates[1]).div(Decimal.max(rates[0], rates[1])).toNumber()
     const bx = circlePaint(geometry, point(x.circle.c), x.circle.r), by = circlePaint(geometry, point(y.circle.c), y.circle.r)
     const correspondence = allowed.has(x.core.element) && allowed.has(y.core.element)
@@ -71,6 +71,7 @@ export function planarPaint(a: SigilAnalysis, doc: SigilDoc, ctx: PaintContext, 
   }
   for (const core of cores) result.source[core.id] = 1 + Math.min(caps[0], Object.entries(sourceScores.get(core.id)!)
     .reduce((n, [law, score]) => n + (ctx.laws.includes(law as PaintLaw) ? paintCoefficient(ctx, law as PaintLaw) * score! : 0), 0))
+  result.scores=Object.fromEntries(sourceScores)
   const byCore = new Map(cores.map(c => [c.id, c])), byCircle = new Map(circles.map(c => [c.id, c]))
   const contactWindows = (first: CircleF, second: CircleF, e: ElementId) => {
     if (!allowed.has(e)) return 0

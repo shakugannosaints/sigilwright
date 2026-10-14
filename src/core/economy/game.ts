@@ -306,6 +306,7 @@ export class Game {
         planarEconomy:did=>{const d=this.state.designs[`d${did}`];return d&&!isSpatial(d.doc)?this.economicForDesign(d.id)?.output:undefined},
         planarDetails:(did,budget)=>{const d=this.state.designs[`d${did}`];if(!d||isSpatial(d.doc))return undefined
           const engine=this.economicEngine();return (budget?engine.evaluateInPaintBudget(d.id,budget.dilution,budget.used,budget.inherited):engine.evaluateUnpainted(d.id))?.economy},
+        planarSource:(did,source,budget)=>this.economicEngine().sourceValue(`d${did}`,source,budget),
         dimension: {...capabilitiesFromResearch(this.state.research),capacity:st.get('dimension.capacity'),depth:st.get('dimension.depth')},
         ruleState: id => rules[id] ?? 'unknown',
         researchPending: id => !paid.has(id),
@@ -370,15 +371,32 @@ export class Game {
   analysisContext(doc: SigilDoc, selfId = 'd-1'): AnalyzeContext {
     return this.geometryEngine().context(this.ctx(), doc, selfId)
   }
+  private spatialGeometryOwner?:GameState
+  private spatialGeometry=new Map<string,SigilAnalysis>()
+  private geometrySignatures=new WeakMap<SigilDoc,string>()
+  private spatialGeometrySignature(doc:SigilDoc):string {
+    let key=this.geometrySignatures.get(doc)
+    if(key===undefined){key=JSON.stringify(geometryDoc(doc));this.geometrySignatures.set(doc,key)}
+    return key
+  }
   private geometryAnalysis(doc: SigilDoc, selfId = 'd-1'): SigilAnalysis {
-    if (isSpatial(doc)) return analyzeSpatial(doc,this.ctx(),{
+    if (isSpatial(doc)) {
+      if(this.spatialGeometryOwner!==this.state){this.spatialGeometry.clear();this.spatialGeometryOwner=this.state}
+      const ctx=this.ctx(),references=this.cacheReferences(doc)
+      const signature=this.geometryContextKey()+'|'+JSON.stringify(ctx.elementIncome)+'|'+this.spatialGeometrySignature(doc)+'|'+JSON.stringify(Object.entries(references).map(([id,body])=>[id,body?this.spatialGeometrySignature(body):null,this.designReady(id)]))
+      const old=this.spatialGeometry.get(signature)
+      if(old){this.spatialGeometry.delete(signature);this.spatialGeometry.set(signature,old);return {...old,features:{...old.features,ctx}}}
+      const result=analyzeSpatial(doc,ctx,{
       owner:this.state,
       document:did=>this.state.designs[`d${did}`]?.doc,
       planar:did=>{const d=this.state.designs[`d${did}`];return d&&!isSpatial(d.doc)?this.analysisFor(d.id):undefined},
       ready:did=>this.designReady(`d${did}`),planarDepth:this.economicSubDepth(),
       planarKey:did=>this.savedAnalysisKey(`d${did}`)??'missing',
       key:`${this.geometryContextKey()}|${this.referencedDesignKey(doc)}`,
-    })
+      })
+      if(signature.length<=1048576){this.spatialGeometry.set(signature,result);while(this.spatialGeometry.size>4)this.spatialGeometry.delete(this.spatialGeometry.keys().next().value!)}
+      return result
+    }
     return doc.shapes.some(s => s.prim === 'sub')
       ? this.geometryEngine().evaluate(selfId, doc)!.analysis
       : analyze(doc, this.ctx(), { namedFilter: () => false })

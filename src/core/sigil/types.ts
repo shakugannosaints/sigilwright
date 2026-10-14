@@ -257,6 +257,7 @@ export interface AnalyzeContext {
   elementIncome?: Partial<Record<ElementId,string>>
   planarEconomy?(did:number):Record<ElementId,import('break_eternity.js').default>|undefined
   planarDetails?(did:number, budget?:{dilution:number;used:number;inherited?:Partial<Record<ElementId,number>>}):import('./economy').SigilEconomy|undefined
+  planarSource?(did:number,source:string,budget?:{dilution:number;used:number;inherited?:Partial<Record<ElementId,number>>}):{element:ElementId;value:string}|undefined
   dimension?: { level: number; capacity: number; depth: number; planeLevel?:number; abilities?:string[] }
   ink?: InkContext
   capacity: number

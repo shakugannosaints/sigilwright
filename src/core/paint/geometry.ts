@@ -72,7 +72,7 @@ export function localPaintGeometry(doc: SigilDoc): PaintGeometry {
   if (root.length) {
     if (isSpatial(doc)) for (const b of root) strokes.push({ key: 'boundary', ids: ['$boundary'], from: b.from, to: b.to,
       color: b.color, strength: b.strength, kind: 'sphere', length: TAU, origin: v3(), u: v3(1), radius: 1 })
-    else strokes.push(...circle(v3(), 1, v3(0, 0, 1), v3(1), root, ['$boundary']))
+    else strokes.push(...circle(v3(), 1, v3(0, 0, 1), v3(1), root, ['$boundary']).map(s=>({...s,key:'boundary:'+s.key})))
   }
   if (isSpatial(doc)) for (const o of resolveSpatial(doc).objects) {
     const bands = o.paint ?? [], p = o.p, c = center3(p), r = p.r ?? p.scale ?? 0, ids = [o.id]
@@ -105,13 +105,25 @@ export function localPaintGeometry(doc: SigilDoc): PaintGeometry {
   const result = merge(strokes); cache.set(doc, result); return result
 }
 /** Query actual physical edges, not the source tool or object count. */
+const lineIndexes=new WeakMap<PaintGeometry,Map<string,PaintStroke[]>>()
+function nearbyLines(g:PaintGeometry,u:V3,e:ElementId):PaintStroke[]{
+  let index=lineIndexes.get(g)
+  const key=(e:ElementId,x:number,y:number,z:number)=>e+':'+x+','+y+','+z
+  if(!index){index=new Map();for(const s of g.strokes)if(s.kind==='line'){const k=key(s.color,Math.round(s.u.x*1e4),Math.round(s.u.y*1e4),Math.round(s.u.z*1e4)),xs=index.get(k)??[];xs.push(s);index.set(k,xs)}lineIndexes.set(g,index)}
+  const out:PaintStroke[]=[]
+  // Neighbor cells preserve the original exact tolerance, including reflected directions.
+  for(const sign of [1,-1]){const x=Math.round(sign*u.x*1e4),y=Math.round(sign*u.y*1e4),z=Math.round(sign*u.z*1e4)
+    for(let dx=-1;dx<=1;dx++)for(let dy=-1;dy<=1;dy++)for(let dz=-1;dz<=1;dz++)out.push(...index.get(key(e,x+dx,y+dy,z+dz))??[])
+  }
+  return out
+}
 export function edgeCoverage(g: PaintGeometry, a: V3, b: V3, e: ElementId): number {
   const length = dist3(a, b)
   if (!(length > EPS)) return 0
   const u = canonicalDirection(sub3(b, a)), lo = Math.min(dot3(a, u), dot3(b, u)), hi = lo + length
   const origin = sub3(a, scale3(u, dot3(a, u)))
-  return Math.min(1, g.strokes.filter(s => s.kind === 'line' && s.color === e && len3(cross3(s.u, u)) < EPS
-    && dist3(s.origin, origin) < EPS).reduce((n, s) => n + Math.max(0, Math.min(hi, s.to) - Math.max(lo, s.from)) * s.strength, 0) / length)
+  return Math.min(1, nearbyLines(g,u,e).filter(s => len3(cross3(s.u, u)) < EPS
+    && dist3(s.origin, origin) < EPS).reduce((n, s) => {const reverse=dot3(s.u,u)<0,from=reverse?-s.to:s.from,to=reverse?-s.from:s.to;return n+Math.max(0,Math.min(hi,to)-Math.max(lo,from))*s.strength},0)/length)
 }
 export function circlePaint(g: PaintGeometry, c: V3, r: number, normal = v3(0, 0, 1)): PaintBand[] {
   return g.strokes.filter(s => s.kind === 'circle' && dist3(s.origin, c) <= EPS && Math.abs(s.radius! - r) <= EPS

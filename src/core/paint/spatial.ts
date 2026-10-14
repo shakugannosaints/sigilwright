@@ -14,6 +14,7 @@ export interface SpatialPaintSession {
   result: PaintResult
   module(owner: string): SigilEconomy | undefined
   localSource(id: string): number
+  sourceValue(id:string):{element:ElementId;value:string}|undefined
   sourceGain(id: string): number
   referenceGain(id: string): number
   sourceRateMultiplier(group:ConfluenceGroup,id:string):number
@@ -61,6 +62,11 @@ export function spatialPaint(a: SigilAnalysis, context: AnalyzeContext, deployme
     for(const line of detail?.paint?.lines??[])result.lines.push({...line,ids:line.ids.map(id=>module.owner+'/'+id)})
   }
   const moduleFor=(id:string)=>[...(spatial.planarModules??[])].filter(m=>id.startsWith(m.owner+'/')).sort((a,b)=>b.owner.length-a.owner.length)[0]
+  const sourceValue=(id:string,painted=true)=>{
+    const module=moduleFor(id),scene=sceneFor(id)
+    return module&&context.planarSource?.(module.did,id.slice(module.owner.length+1),painted&&scene?{dilution:scene.dilution,used:scene.used,inherited:inheritedPaint(scene,module.owner+'/')}:undefined)
+  }
+  const unpainted=new Map<string,Decimal>()
   const geometries=(c:SpatialCore):{geometry:PaintGeometry;dilution:number;id:string;scene:PaintScene}[]=>{
     const ids=c.planar?[c.id,...c.aliases??[]]:c.objectIds
     return ids.flatMap(id=>{const scene=sceneFor(id),geometry=scene&&paintLayer(scene,id);return scene&&geometry?[{scene,geometry,dilution:scene.dilution,id}]:[]})
@@ -78,7 +84,10 @@ export function spatialPaint(a: SigilAnalysis, context: AnalyzeContext, deployme
     const fields=geometries(c),edges=coreEdges(c),length=edges.reduce((n,[x,y])=>n+dist3(x,y),0)
     const covered=allowed.has(c.element)&&length>0?edges.reduce((n,[x,y])=>n+dist3(x,y)*Math.max(0,...fields.map(f=>edgeCoverage(f.geometry,x,y,c.element)*f.dilution)),0)/length:0
     const score=covered**2
-    scores.set(c.id,{core:score})
+    const oldScores=module?modules.get(module.owner)?.paint?.scores?.[c.id.slice(module.owner.length+1)]:undefined
+    scores.set(c.id,{...oldScores,core:Math.max(score,oldScores?.core??0)})
+    const base=sourceValue(c.id,false)
+    unpainted.set(c.id,base&&module?new Decimal(base.value).mul(module.scale**2*module.factor):new Decimal(c.value))
     let reference=0
     for(const field of fields)reference=Math.max(reference,inheritedPaint(field.scene,field.id)[c.element]??0)
     references.set(c.id,reference)
@@ -90,7 +99,8 @@ export function spatialPaint(a: SigilAnalysis, context: AnalyzeContext, deployme
     const score=gm(cs.map(c=>scores.get(c!.id)?.core??0))
     for(const c of cs){scores.get(c!.id)!.duality=score;record('duality',score,pair.ids,c!.element,'duality:'+c!.id)}
   }
-  const carrierCoverage=(id:string,color:ElementId,point?:V3,width=.25)=>{
+  const carrierMemo=new Map<string,number>()
+  const carrierValue=(id:string,color:ElementId,point?:V3,width=.25)=>{
     if(!allowed.has(color))return 0
     const scene=sceneFor(id),geometry=scene&&paintLayer(scene,id)
     if(!scene||!geometry)return 0
@@ -101,6 +111,11 @@ export function spatialPaint(a: SigilAnalysis, context: AnalyzeContext, deployme
       return (point?wrappedCoverage(bands,color,circleParameter(geometry,circle.c,circle.r,circle.n,point),width):paintCoverage(bands,color))*scene.dilution}
     return 0
   }
+  const carrierCoverage=(id:string,color:ElementId,point?:V3,width=.25)=>{
+    if(point)return carrierValue(id,color,point,width)
+    const key=id+':'+color,old=carrierMemo.get(key);if(old!==undefined)return old
+    const value=carrierValue(id,color);carrierMemo.set(key,value);return value
+  }
   // Equal real spheres form a half-turn orbit; only enclosed, distinct production sources participate.
   const candidates=spatial.spheres.flatMap(s=>spatial.cores.filter(c=>c.value>0&&(c.vertices.length?c.vertices.every(p=>dist3(p,s.c)<=s.r+1e-8):dist3(c.center,s.c)+c.radius<=s.r+1e-8)).map(c=>({s,c})))
   let work=0
@@ -108,7 +123,7 @@ export function spatialPaint(a: SigilAnalysis, context: AnalyzeContext, deployme
     if(++work>100000){result.complete=false;break orbit}
     const x=candidates[i],y=candidates[j]
     if(x.c.id===y.c.id||Math.abs(x.s.r-y.s.r)>1e-8||dist3(x.s.c,y.s.c)<=1e-8)continue
-    const rx=new Decimal(x.c.value).mul(context.elementIncome?.[x.c.element]??1),ry=new Decimal(y.c.value).mul(context.elementIncome?.[y.c.element]??1)
+    const rx=unpainted.get(x.c.id)!.mul(context.elementIncome?.[x.c.element]??1),ry=unpainted.get(y.c.id)!.mul(context.elementIncome?.[y.c.element]??1)
     const balance=Decimal.min(rx,ry).div(Decimal.max(rx,ry)).toNumber()
     const score=Math.min(carrierCoverage(x.s.id,x.c.element),carrierCoverage(y.s.id,y.c.element))**2*balance
     for(const member of [x,y]){const existing=scores.get(member.c.id)!;existing.symmetry=Math.max(existing.symmetry??0,score)
@@ -117,7 +132,7 @@ export function spatialPaint(a: SigilAnalysis, context: AnalyzeContext, deployme
   for(const c of spatial.cores){
     const own=scores.get(c.id)!,coreGain=ctx.laws.includes('core')?paintCoefficient(ctx,'core')*(own.core??0):0
     const extra=(ctx.laws.includes('symmetry')?paintCoefficient(ctx,'symmetry')*(own.symmetry??0):0)+(ctx.laws.includes('duality')?paintCoefficient(ctx,'duality')*(own.duality??0):0)
-    result.source[c.id]=1+Math.min(caps[0],Math.max(coreGain,(local.get(c.id)??1)-1)+extra)
+    result.source[c.id]=1+Math.min(caps[0],coreGain+extra)
   }
   const linkScore=(group:ConfluenceGroup,sources:string[])=>{
     const rings=group.rings??[],requirements=new Map<string,{center:number;color:ElementId}[]>()
@@ -139,7 +154,7 @@ export function spatialPaint(a: SigilAnalysis, context: AnalyzeContext, deployme
     }
     return Math.min(...coverages)**2
   }
-  return {result,module:owner=>modules.get(owner),localSource:id=>local.get(id)??1,sourceGain:id=>result.source[id]??1,
+  return {result,module:owner=>modules.get(owner),localSource:id=>local.get(id)??1,sourceValue,sourceGain:id=>result.source[id]??1,
     referenceGain:id=>references.get(id)??0,
     sourceRateMultiplier(group,id){
       if(group.route==='planar')return 1

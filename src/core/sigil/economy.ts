@@ -40,6 +40,8 @@ interface Body {
   doc: SigilDoc
   analysis: SigilAnalysis; economy: SigilEconomy; identity: string; step: ReferenceStep
   overlap: CoreOverlap
+  sourceValues:Map<string,{element:ElementId;value:Decimal}>
+  placed?:Map<string,Body>
   ink?: CoreInkBonus[]
   children: Map<number, Body | undefined>; transfers: Map<string, Map<ElementId, Decimal>>; structure: boolean
 }
@@ -62,7 +64,8 @@ export function transferSub(total: Decimal, { reference, power }: SubTransfer): 
  * fusion, inscription and transport; quality/certification remain untouched. */
 export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
   transfer: SubTransfer = { reference: 100, power: 1 }, outer = true,
-  child: (did: number, reference?: string) => (Pick<Body, 'economy'> & { doc?: SigilDoc }) | undefined = () => undefined, paintDoc?: SigilDoc) {
+  child: (did: number, reference?: string) => (Pick<Body, 'economy'> & { doc?: SigilDoc }) | undefined = () => undefined, paintDoc?: SigilDoc):
+  {economy:SigilEconomy;overlap:CoreOverlap;transfers:Map<string,Map<ElementId,Decimal>>;sourceValues:Map<string,{element:ElementId;value:Decimal}>;ink?:CoreInkBonus[]} {
   if (a.spatial) {
     const coating=context.paintSpatial??(paintDoc&&context.paint?spatialPaint(a,context,[{owner:'',doc:paintDoc,pose:{}}],context.paintDocument??(()=>undefined),context.paintDepth):undefined)
     const output=empty(),sources=new Map<string,Decimal>(),sphereGain=1+.1*Math.log2(Math.max(1,a.spatial.symmetry))
@@ -74,10 +77,12 @@ export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
       for(const c of a.spatial.cores) {
         let value=new Decimal(c.value).mul(a.eta).mul(sphereGain)
         const module=moduleFor(c.id)
-        if(c.planar&&c.planar.geometryValue>0){const actual=module?.detail?.output[c.element]??context.planarEconomy?.(c.planar.did)?.[c.element];if(actual)value=value.mul(actual).div(c.planar.geometryValue)
+        if(c.planar&&c.planar.geometryValue>0){const source=coating?.sourceValue(c.id)??(module?context.planarSource?.(module.did,c.id.slice(module.owner.length+1)):undefined)
+          if(source&&module)value=new Decimal(source.value).mul(module.scale**2*module.factor*a.eta*sphereGain)
+          else {const actual=module?.detail?.output[c.element]??context.planarEconomy?.(c.planar.did)?.[c.element];if(actual)value=value.mul(actual).div(c.planar.geometryValue)
           if(coating&&module){const same=a.spatial.cores.filter(k=>k.element===c.element&&moduleFor(k.id)?.owner===module.owner)
             const plain=same.reduce((n,k)=>n+k.value,0),weighted=same.reduce((n,k)=>n+k.value*coating.localSource(k.id),0)
-            if(weighted>0)value=value.mul(coating.localSource(c.id)*plain/weighted)}
+            if(weighted>0)value=value.mul(coating.localSource(c.id)*plain/weighted)}}
         }
         if(coating)value=value.mul(coating.sourceGain(c.id)/coating.localSource(c.id)).mul(c.planar?1:1+coating.referenceGain(c.id))
         sources.set(c.id,value);output[c.element]=output[c.element].add(value)
@@ -103,12 +108,13 @@ export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
       else for(const e of ELEMENTS)output[e]=new Decimal(0)
     }
     return { economy: {spatialFusions,spatialComplete,...(coating?{paint:coating.result}:{}),output,total:ELEMENTS.reduce((n,e)=>n.add(output[e]),new Decimal(0)),geometricFour:new Decimal(a.geometricFour)},
-      overlap:coreOverlap([]),transfers:new Map<string,Map<ElementId,Decimal>>(),ink:undefined as CoreInkBonus[]|undefined }
+      overlap:coreOverlap([]),transfers:new Map<string,Map<ElementId,Decimal>>(),sourceValues:new Map<string,{element:ElementId;value:Decimal}>(),ink:undefined as CoreInkBonus[]|undefined }
   }
   const coatingDoc = paintDoc ?? { shapes: [...a.features.src.values()], nextSeq: 1 }
   const measure = context.paint && !context.paintRuntime ? measurePaint(coatingDoc) : undefined
   const coating = context.paintRuntime ?? (context.paint && measure ? planarPaint(a, coatingDoc, context.paint,
-    measure.used, measure.used > 0 ? Math.min(1, context.paint.budget / measure.used) : 1, context.elementIncome) : undefined)
+    measure.used, measure.used > 0 ? Math.min(1, context.paint.budget / measure.used) : 1, context.elementIncome,
+    settleEconomy(a,{...context,paint:undefined},transfer,outer,child,paintDoc).sourceValues) : undefined)
   const dyeContext: AnalyzeContext = coating ? { ...context, paintFusionGain: (sources, domains, e) => coating.fusionGain(sources, domains, e) } : context
   const localIds = context.ink ? new Set(a.features.active.flatMap(s => a.features.aliases?.get(s.id) ?? [s.id])) : undefined
   const doc: SigilDoc = { shapes: localIds ? (paintDoc?.shapes ?? [...(a.features.paint ?? a.features.src).values()]).filter(s => localIds.has(s.id)) : [], nextSeq: 1 }
@@ -128,6 +134,7 @@ export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
     const transfers = new Map<string, Map<ElementId, Decimal>>()
     const ink: CoreInkBonus[] = []
     const confluences: NonNullable<SigilEconomy['planarConfluences']> = []
+    const sourceValues=new Map<string,{element:ElementId;value:Decimal}>()
     const eta = a.load > capacity && a.load > 0 ? (capacity / a.load) ** 2 : 1
     for (const [index, c] of a.cores.entries()) {
       if (c.core.kind === 'sub' && context.localSubLoad) {
@@ -163,6 +170,7 @@ export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
         if (topology && topology.multiplier > 1 && value.gt(0)) ink.push({ coreId: c.core.id, index: index + 1, element: c.core.element,
           shapeIds: topology.shapeIds, kind: 'geometry', multiplier: topology.multiplier })
         values.set(c.core.id, value.toNumber())
+        if(c.core.kind!=='sub')sourceValues.set(c.core.id,{element:c.core.element,value:value.mul(1+(context.paintRuntime?.inherited?.[c.core.element]??0))})
         output[c.core.element] = output[c.core.element].add(value.mul(1 + (context.paintRuntime?.inherited?.[c.core.element] ?? 0)))
       }
     }
@@ -184,7 +192,7 @@ export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
             shapeIds: hit.highlight, kind: 'harmonization', multiplier: mul })
         }
     }
-    return { output, imported, transfers, ink, confluences }
+    return { output, imported, transfers, ink, confluences,sourceValues }
   }
   const raw = settle(context.capacity), delivered = a.ins ? settle(a.capacity) : raw
   const output = { ...delivered.output }, imported = { ...delivered.imported }
@@ -192,6 +200,7 @@ export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
     const target = R.houses.get(house.house)?.target
     if (house.applies && target?.kind === 'element') for (const e of target.elements) {
       output[e] = output[e].mul(house.eff)
+      for(const source of delivered.sourceValues.values())if(source.element===e)source.value=source.value.mul(house.eff)
       if (inscribed) {
         imported[e] = imported[e].mul(house.eff)
         for (const channels of delivered.transfers.values()) if (channels.has(e)) channels.set(e, channels.get(e)!.mul(house.eff))
@@ -215,7 +224,7 @@ export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
     ...(delivered.confluences.length ? { planarConfluences: delivered.confluences } : {}),
     geometricFour: coating ? new Decimal(a.geometricFour) : ELEMENTS.filter(e => e !== 'aether').reduce((v, e) => v.add(raw.output[e]).add(raw.imported[e]), new Decimal(0)) }
   if (economy.paint?.complete === false) { for (const e of ELEMENTS) economy.output[e] = new Decimal(0); economy.total = new Decimal(0) }
-  return { economy, overlap, transfers: delivered.transfers, ...(delivered.ink.length ? { ink: delivered.ink } : {}) }
+  return { economy, overlap, transfers: delivered.transfers,sourceValues:delivered.sourceValues, ...(delivered.ink.length ? { ink: delivered.ink } : {}) }
 }
 
 /** A bounded reference program. Each path spends its own edge budget; memoized
@@ -244,6 +253,19 @@ export class EconomicSigils {
       paint: { ...painted.economy.paint!, complete: false } } }
   }
   evaluateUnpainted(id: string, draft?: SigilDoc): Body | undefined { return this.program.evaluate(id, draft) }
+  sourceValue(id:string,source:string,budget?:{dilution:number;used:number;inherited?:Partial<Record<ElementId,number>>}):{element:ElementId;value:string}|undefined {
+    const body=budget?this.evaluateInPaintBudget(id,budget.dilution,budget.used,budget.inherited):this.evaluateUnpainted(id)
+    const read=(body:Body,path:string):{element:ElementId;value:Decimal}|undefined=>{
+      const local=body.sourceValues.get(path);if(local)return local
+      const ref=body.doc.shapes.find(s=>s.prim==='sub'&&path.startsWith(s.id+'/')),child=ref&&(body.placed?.get(ref.id)??body.children.get(ref.p.did))
+      if(!ref||!child)return
+      const value=read(child,path.slice(ref.id.length+1));if(!value)return
+      const total=child.economy.output[value.element],transmitted=body.transfers.get(ref.id)?.get(value.element)??new Decimal(0)
+      return {element:value.element,value:total.gt(0)?value.value.mul(transmitted).div(total):new Decimal(0)}
+    }
+    const value=body&&read(body,source)
+    return value&&{element:value.element,value:value.value.toString()}
+  }
   evaluateInPaintBudget(id: string, dilution: number, used: number, inherited: Partial<Record<ElementId, number>> = {}): Body | undefined {
     const body = this.program.evaluate(id)
     return body && this.ctx.paint ? used === 0 ? this.uncoloredBody(body) : this.paintBody(body, dilution, used, inherited) : body
@@ -281,7 +303,7 @@ export class EconomicSigils {
   private paintBody(body: Body, dilution: number, used: number, inherited: Partial<Record<ElementId, number>>): Body {
     const key = JSON.stringify([dilution, used, inherited]), rows = this.colored.get(body) ?? new Map<string, Body>(), old = rows.get(key)
     if (old) return old
-    const ctx = this.ctx.paint!, coating = planarPaint(body.analysis, body.doc, ctx, used, dilution, this.ctx.elementIncome)
+    const ctx = this.ctx.paint!, coating = planarPaint(body.analysis, body.doc, ctx, used, dilution, this.ctx.elementIncome,body.sourceValues)
     const placed = new Map<string, Body>(), children = new Map<number, Body | undefined>()
     for (const core of body.analysis.cores) if (core.core.kind === 'sub') {
       const id = core.core.shapeIds[0], s = body.doc.shapes.find(s => s.id === id), child = body.children.get(core.core.sub!.did)
@@ -299,6 +321,7 @@ export class EconomicSigils {
       if (childLines.length + coating.result.lines.length > 16384) coating.result.complete = false
       else coating.result.lines.push(...childLines.map(l => ({ ...l, ids: [id, ...l.ids.map(x => id + '/' + x)] })))
       for (const [source, gain] of Object.entries(result.economy.paint?.source ?? {})) coating.result.source[id + '/' + source] = gain
+      for(const [source,scores]of Object.entries(result.economy.paint?.scores??{}))coating.result.scores![id+'/'+source]=scores
       coating.result.complete &&= result.economy.paint?.complete !== false
     }
     const child = (did: number, reference?: string) => reference ? placed.get(reference) : children.get(did)
@@ -306,7 +329,7 @@ export class EconomicSigils {
       subLoad: did => body.children.get(did)?.analysis.load ?? 0 }
     const settled = settleEconomy(body.analysis, context, this.transfer, body.step.remaining === this.depth, child, body.doc)
     settled.economy.geometricFour = body.economy.geometricFour
-    const result = { ...body, ...settled, children }
+    const result = { ...body, ...settled, children,placed }
     rows.set(key, result); this.colored.set(body, rows)
     return result
   }

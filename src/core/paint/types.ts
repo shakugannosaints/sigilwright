@@ -16,6 +16,7 @@ export interface PaintLine {
 export interface PaintResult {
   version: 1; complete: boolean; used: number; budget: number; dilution: number
   lines: PaintLine[]; source: Record<string, number>; fusion: Record<string, number>
+  scores?:Record<string,Partial<Record<PaintLaw,number>>>
 }
 export const PAINT_COEFFICIENTS: Record<PaintLaw, readonly [number, number]> = {
   core: [.15, 1.05], symmetry: [.05, .55], duality: [.08, .60],
