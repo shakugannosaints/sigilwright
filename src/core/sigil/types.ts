@@ -244,6 +244,8 @@ export interface SubInfo {
 }
 
 export interface AnalyzeContext {
+  /** Economic-only coloring context. It is not part of geometric quality or trial rights. */
+  paint?: import('../paint/types').PaintContext
   /** Economic inputs stay out of the geometry context/cache identity. */
   elementIncome?: Partial<Record<ElementId,string>>
   planarEconomy?(did:number):Record<ElementId,import('break_eternity.js').default>|undefined

@@ -51,6 +51,8 @@ import { planInkProduction, finishInkOrders, inkProductionWake, type InkProducti
 import { INK_IDS, type InkId } from '../ink/types'
 import { analyzeProcessing, PROCESSING_CACHE_LIMIT, type ProcessingSummary } from '../ink/processing'
 import { cleanInkDoc, validInkBands } from '../ink/pigment'
+import { paintContext } from '../paint/progression'
+import { validDocumentPaint } from '../paint/profile'
 import { checkProcessingTrial, processingTrialContext, type ProcessingTrialResult } from '../ink/trials'
 
 export interface GameEvents extends Record<string, unknown> {
@@ -294,6 +296,7 @@ export class Game {
         junctionCap: Math.max(st.get('junctionCap'), this.state.inkWorld?.usage.junctionCap ?? 0),
         wardTier: Math.max(this.state.ward, this.state.inkWorld?.usage.ward ?? 1),
         ink: inkContext(this),
+        paint: paintContext(this.state),
         elementIncome:Object.fromEntries(ELEMENTS.map(e=>[e,st.getD(`${e}.mul`).toString()])),
         planarEconomy:did=>{const d=this.state.designs[`d${did}`];return d&&!isSpatial(d.doc)?this.economicForDesign(d.id)?.output:undefined},
         dimension: {...capabilitiesFromResearch(this.state.research),capacity:st.get('dimension.capacity'),depth:st.get('dimension.depth')},
@@ -309,7 +312,7 @@ export class Game {
         this._ctx.ins = { slots, cap: st.get('ins.cap'), a: st.get('ins.a'), p: st.get('ins.p'), capRatio: st.get('ins.capRatio') }
       }
       // Purpose selection invalidates previews made by the automatic processing classifier.
-      this._ctxKey = JSON.stringify([11, this._ctx.ink?.geometry, this._ctx.ins, this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, this._ctx.wardTier, this.economicSubDepth(), st.get('sub.cycles'), rules, paidResearch, [...tunes].sort(), [...tuneAdds].sort(),this._ctx.dimension])
+      this._ctxKey = JSON.stringify([11, this._ctx.ink?.geometry, this._ctx.ins, this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, this._ctx.wardTier, this.economicSubDepth(), st.get('sub.cycles'), Object.fromEntries(Object.entries(rules).filter(([id])=>!id.startsWith('paint.'))), paidResearch.filter(id=>!id.startsWith('r.coating.')), [...tunes].sort(), [...tuneAdds].sort(),this._ctx.dimension])
     }
     return this._ctx
   }
@@ -484,7 +487,7 @@ export class Game {
     return { reference: this.stats.get('sub.reference'), power: this.stats.get('sub.full') >= 1 ? 1 : this.stats.get('sub.power'),
       coupling: modes[Math.min(4, Math.max(0, Math.floor(this.stats.get('sub.coupling'))))] }
   }
-  economicContextKey(): string { const t = this.subTransfer(); return `spatial-income:${JSON.stringify(this.ctx().elementIncome)}|ink:5|processing:4|${JSON.stringify(inkContext(this))}|regions:2|core-overlap:3|sub-area-load:1|${this.geometryContextKey()}|${this.economicSubDepth()}|${this.stats.get('sub.cycles')}|${t.reference}|${t.power}|${t.coupling}` }
+  economicContextKey(): string { const t = this.subTransfer(); return `coating:1:${JSON.stringify(this.ctx().paint)}|spatial-income:${JSON.stringify(this.ctx().elementIncome)}|ink:5|processing:4|${JSON.stringify(inkContext(this))}|regions:2|core-overlap:3|sub-area-load:1|${this.geometryContextKey()}|${this.economicSubDepth()}|${this.stats.get('sub.cycles')}|${t.reference}|${t.power}|${t.coupling}` }
   private productionKey(id: string): string { return `${this.savedAnalysisKey(id)}|${this.hasResearch('r.sub')}|${this.economicContextKey()}` }
   private cacheReferences(doc:SigilDoc):Record<string,SigilDoc|undefined> {
     return Object.fromEntries(this.referencedDesignKey(doc).split(',').filter(Boolean).map(ref=>{
@@ -643,6 +646,11 @@ export class Game {
     return !!r && this.researchLevel(id) >= (r.levels ?? 1)
   }
 
+  researchLimit(id: string): number {
+    const r = R.research.get(id)
+    return r ? Math.max(this.researchLevel(id), Math.min(r.levels ?? 1, r.levelCap?.(this.state) ?? r.levels ?? 1)) : 0
+  }
+
   /** Cost of the next level of a research entry. */
   researchCost(id: string): Record<string, Decimal> {
     return this.researchCostAt(id, this.researchLevel(id))
@@ -679,7 +687,7 @@ export class Game {
   researchBulk(id: string, n = Infinity): { levels: number; cost: Record<string, Decimal> } {
     const cost: Record<string, Decimal> = {}
     if (!this.researchReady(id) || Number.isNaN(n) || n <= 0) return { levels: 0, cost }
-    const start = this.researchLevel(id), remaining = (R.research.must(id).levels ?? 1) - start
+    const start = this.researchLevel(id), remaining = this.researchLimit(id) - start
     let levels = 0
     for (; levels < Math.min(remaining, Math.floor(n)); levels++) {
       const next = { ...cost }
@@ -1078,6 +1086,7 @@ export class Game {
     const r = R.research.get(id)
     if (!r || r.retired || r.disabled) return false
     if (r.campaign === 'dimension' && (!this.state.flags.ending || (r.chapter ?? 1) > Math.max(1, dimensionChapter(this.state)) + 1)) return false
+    if (r.campaign === 'coating' && !this.state.flags.ending) return false
     if ((r.tier ?? 1) > this.state.ward) return false
     if (r.visibleAfter && !this.state.flags[r.visibleAfter]) return false
     if (r.gateRule) return this.state.rules[r.gateRule] !== 'unknown'
@@ -1087,6 +1096,7 @@ export class Game {
   researchReady(id: string): boolean {
     const r = R.research.get(id)
     return !!r && this.researchVisible(id) && !this.researchMaxed(id) && r.requires.every(q => this.hasResearch(q))
+      && this.researchLevel(id) < this.researchLimit(id)
       && Object.entries(r.requiresLevels ?? {}).every(([q, level]) => this.researchLevel(q) >= level)
       && (!r.requiresFlag || !!this.state.flags[r.requiresFlag])
       && (!r.requiresPractice || this.state.dimensionProgress.practices[r.requiresPractice] !== undefined)
@@ -1109,7 +1119,7 @@ export class Game {
     if ((r.levels ?? 1) > 1) this.state.researchLv[id] = level
     if (!this.state.researchHistory.includes(id)) this.state.researchHistory.push(id)
     // A tracked target stops being tracked once it is fully researched.
-    if (this.state.pin === id && level >= (r.levels ?? 1)) this.state.pin = undefined
+    if (this.state.pin === id && level >= this.researchLimit(id)) this.state.pin = undefined
     for (const rule of R.rules.all()) {
       if (rule.research === id || r.unlocks.rules?.includes(rule.id)) {
         if (this.state.rules[rule.id] !== 'mastered') {
@@ -2392,6 +2402,7 @@ export class Game {
     if(!validDimensionReferences(doc,did=>this.state.designs[`d${did}`]?.doc,this.state.nextId))throw new Error('spatial.issue.reference')
     if (prepared && (!this.preparedImportCurrent(prepared) || prepared.analyses.length !== 1 || prepared.analyses[0].source !== 1))
       throw new Error('Stale prepared design import')
+    if (!validDocumentPaint(doc)) throw new Error('paint.invalid')
     if (!doc.shapes.every(s => !s.ink || validInkBands(s.ink))) throw new Error('ink.invalid')
     doc = cleanInkDoc(doc)
     if (!this.payInkEdit({ shapes: [], nextSeq: 1 }, doc)) throw new Error('ink.insufficient')
@@ -2417,6 +2428,7 @@ export class Game {
 
   saveDesign(id: string, doc: SigilDoc, name?: string, unresolved = false): boolean {
     if(!validDimensionReferences(doc,did=>this.state.designs[`d${did}`]?.doc,Number(id.slice(1))))return false
+    if (!validDocumentPaint(doc)) return false
     if (!doc.shapes.every(s => !s.ink || validInkBands(s.ink))) return false
     doc = cleanInkDoc(doc)
     const d = this.state.designs[id]

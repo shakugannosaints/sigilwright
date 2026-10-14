@@ -43,7 +43,7 @@ describe('research tree layout', () => {
   it('gives every research node a distinct position within its branch', () => {
     const cells = new Map<string, string>()
     for (const r of R.research.all().filter(r => !r.retired)) {
-      const cell = `${r.branch}:${r.col}:${r.row}`
+      const cell = `${r.campaign ?? 'ordinary'}:${r.branch}:${r.col}:${r.row}`
       expect(cells.get(cell), `${r.id} overlaps ${cells.get(cell)} at ${cell}`).toBeUndefined()
       cells.set(cell, r.id)
     }
@@ -80,8 +80,8 @@ describe('research tree layout', () => {
 
   it.each([1, 1.5])('keeps all registered cards separate and within their branches at font scale %s', scale => {
     const all = R.research.all().filter(r => !r.disabled && !r.retired)
-    for (const branch of new Set(all.map(r => r.branch))) {
-      const nodes = all.filter(r => r.branch === branch)
+    for (const campaign of [undefined, 'dimension', 'coating'] as const) for (const branch of new Set(all.map(r => r.branch))) {
+      const nodes = all.filter(r => r.branch === branch && r.campaign === campaign)
       const w = 188 * scale, h = 86 * scale
       const layout = researchLayout(nodes, { w, h, scale })
       expect(layout.positions.size).toBe(nodes.length)
@@ -105,8 +105,8 @@ describe('research tree layout', () => {
   it.each([1, 1.15, 1.3, 1.5])('routes every real prerequisite without covering cards or merging unrelated paths at scale %s', scale => {
     const all = R.research.all().filter(r => !r.disabled && !r.retired)
     const w = 188 * scale, h = 86 * scale
-    for (const branch of new Set(all.map(r => r.branch))) {
-      const nodes = all.filter(r => r.branch === branch), layout = researchLayout(nodes, { w, h, scale })
+    for (const campaign of [undefined, 'dimension', 'coating'] as const) for (const branch of new Set(all.map(r => r.branch))) {
+      const nodes = all.filter(r => r.branch === branch && r.campaign === campaign), layout = researchLayout(nodes, { w, h, scale })
       const overlaps: string[] = []
       const segments = layout.links.flatMap(link => {
         expect(link.d).not.toMatch(/NaN|Infinity|[CHV]/)

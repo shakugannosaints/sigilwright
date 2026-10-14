@@ -20,6 +20,11 @@ export const ELEMENT_COLORS: Record<ElementId, string> = {
   steam:'#a19995', magma:'#cfa46f', thunder:'#87c0d6', dust:'#adcd9f', fireWind:'#efb66b', earthWater:'#729e83',
   fireEarthWater:'#d9a37a', fireEarthWind:'#dbd083', fireWaterWind:'#a7cde9', earthWaterWind:'#a6d3b1',
 }
+export function elementBases(e: ElementId): BaseElementId[] | undefined {
+  if (['fire', 'earth', 'water', 'wind'].includes(e)) return [e as BaseElementId]
+  return (SECONDARY_FUSIONS as Partial<Record<ElementId, BaseElementId[]>>)[e]
+    ?? (TERNARY_FUSIONS as Partial<Record<ElementId, BaseElementId[]>>)[e]
+}
 export function secondaryOf(a: ElementId, b: ElementId): SecondaryElementId | undefined {
   return (Object.entries(SECONDARY_FUSIONS) as [SecondaryElementId, BaseElementId[]][])
     .find(([, xs]) => a !== b && xs.includes(a as BaseElementId) && xs.includes(b as BaseElementId))?.[0]

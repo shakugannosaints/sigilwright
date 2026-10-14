@@ -204,7 +204,7 @@ export interface UpgradeDef {
 }
 
 export interface ResearchDef {
-  campaign?: 'dimension'
+  campaign?: 'dimension' | 'coating'
   chapter?: number
   requiresPractice?: import('../spatial/chapter').DimensionPractice
   /** Dormant content: hidden, unavailable to all grants, and without active effects. */
@@ -233,6 +233,8 @@ export interface ResearchDef {
   requiresFlag?: string
   /** Multi-level research: number of levels (default 1). */
   levels?: number
+  /** Current chapter limit; already-paid levels are never revoked. */
+  levelCap?(s: GameState): number
   /** Cost growth per level for multi-level research. */
   growth?: number
   /** Effects at a given level (multi-level research). */
