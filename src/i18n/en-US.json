@@ -1363,6 +1363,7 @@
  "trial.nest": "Seven Strokes",
  "trial.nest.desc": "Draw a generator with at most 7 local non-guide shapes. Each sub-sigil reference counts as one stroke; internal expanded complexity still adds load. Best geometric quality P improves sub-sigil core output.",
  "trial.none": "Unattempted",
+ "trial.reward.capped": "(Cap reached)",
  "trial.pair": "Twins",
  "trial.pair.desc": "Draw a generator with exactly two cores at fixed capacity 6. Best geometric quality P improves stardust yield.",
  "trial.pentad": "Fivefold Law",

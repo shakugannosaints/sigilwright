@@ -1783,6 +1783,7 @@
  "trial.nest": "七笔",
  "trial.nest.desc": "用至多 7 个本层非辅助图元绘制一个生成阵，子阵引用计为一笔，内部展开复杂度仍计入负载。最高几何品质 P 提高子阵核产出。",
  "trial.none": "待挑战",
+ "trial.reward.capped": "(已达上限)",
  "trial.pair": "双生",
  "trial.pair.desc": "承载固定为 6，绘制恰好含两个阵核的生成阵。最高几何品质 P 提高星尘收益。",
  "trial.pentad": "五律",

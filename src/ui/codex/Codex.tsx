@@ -413,13 +413,14 @@ function Techniques({ fresh }: { fresh: Set<string> }) {
   )
 }
 
-function Trials() {
+export function Trials() {
   useLocale()
   const resumeStudio = useUI(s => s.resumeStudio)
   return (
     <div className="cx-techs">
       {[...R.trials.all()].filter(x => game.trialOpen(x.id)).sort((a, b) => a.order - b.order).map(d => {
         const rec = game.state.trials[d.id] ?? 0
+        const reward = game.trialReward(d.id)
         return (
           <div key={d.id} data-search-title={t(d.nameKey)} data-search-text={t(d.descKey)} className={`cx-tech panel ${rec > 0 ? 'learned' : 'open'}`}>
             <div className="cx-tech-head">
@@ -430,7 +431,7 @@ function Trials() {
             </div>
             <p className="cx-tech-body"><GlossaryText>{t(d.descKey)}</GlossaryText></p>
             <div className="cx-unlocks">
-              <span className={`chip ${rec > 0 ? 'gold' : ''}`}>{statName(d.reward.stat)} {fmtMul(game.trialReward(d.id))}</span>
+              <span className={`chip ${rec > 0 ? 'gold' : ''}`}>{statName(d.reward.stat)} {fmtMul(reward)}{reward >= (d.reward.cap ?? 3) && <> {t('trial.reward.capped')}</>}</span>
               <span className="spacer" />
               <button className="btn sm" onClick={() => { useStudio.getState().set({ trial: d.id }); resumeStudio(); sfx('tap') }}>
                 <Icon name="trial" size={13} />{t('trial.enter')}

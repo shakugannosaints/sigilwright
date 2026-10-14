@@ -65,7 +65,7 @@ export function TrialBar({ id, res, pending = false }: { id: string; res?: Trial
         </div>
         <div className="tr-col">
           <span className="eyebrow">{statName(def.reward.stat)}</span>
-          <span className="mono tr-num">{fmtMul(rewardNow)}{better && <><span className="dim"> → </span><span className="gold">{fmtMul(rewardNext)}</span></>}</span>
+          <span className="mono tr-num">{fmtMul(rewardNow)}{better && <><span className="dim"> → </span><span className="gold">{fmtMul(rewardNext)}</span></>}{rewardNow >= (def.reward.cap ?? 3) && <> {t('trial.reward.capped')}</>}</span>
         </div>
         <button className="btn primary tr-go" disabled={pending || !better} title={pending ? t('studio.analyzing') : undefined} onClick={submit}>{t('trial.submit')}</button>
       </div>
