@@ -1,0 +1,16 @@
+{
+  "hashes": {
+    "src/content/migrations/graduation-v1.json": "3c2271b7c262a5d35b5afb360adfa8582d89c0c95db4f51505f5269cabd79e96",
+    "src/content/economy/dimension.ts": "ed028ebf23d8ac41af77ab484495642e1bc5de470ee3b495ac02522d48c124ca",
+    "src/content/economy/balance.ts": "68db7ee9062d0684b9da28f746274974cfe18b9cf80fe398d4b449de986949a6",
+    "src/content/economy/project-prices.ts": "d30676189ed29b72bc6d0f1a5813175ca28190ed4baee0d1273447597c42c5a3",
+    "src/content/economy/progression.ts": "c383c7005d20e437c926d4efba2336a040e04e29089824429842da4b713c2a73",
+    "src/content/economy/upgrades.ts": "cf0b67785ad8b2fa3fcc79dc824e3e092c6e6813ab23382017b02b7fe3eea6ec",
+    "src/core/spatial/worldBalance.ts": "40e4e6a64e0b02c26da372641c7af4c6c8e964df1303fa314d4d5c282bb05545",
+    "tools/simulator/dimension-route.ts": "259aea3bd90965960626261ad393da42858c8b9a4c596ba7e3b7e9dfd97d9083"
+  },
+  "constructionTimeIncluded": false,
+  "initialWallet": "zero",
+  "familiars": false,
+  "actualResearchPayments": true
+}
