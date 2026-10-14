@@ -41,8 +41,10 @@ export function settleDimensionProgress(g: Game, seconds: number): void {
   if(!analyses.length)return
   const producing = new Set([...(w?.members??[])].filter(([id]) => Object.values(flow.nodes.get(id)?.out ?? {}).some(f => g.flowTotalD(f).gt(0))).map(([id]) => id))
   const cores=analyses.flatMap(a=>a.spatial!.cores.filter(c=>c.value>0&&(!c.deployment||producing.has(c.deployment))))
-  const normals=cores.filter(c=>c.planar).map(planeNormal).filter(n=>n!==undefined)
-  if(normals.some((n,i)=>normals.slice(i+1).some(m=>Math.abs(dot3(n,m))<1-CONTACT_EPS))||cores.some(c=>c.solid))record(g,'orientation')
+  // New entrants prove the full deployment loop; already-paid later licences may recover old facts.
+  const firstCores=g.hasResearch('r.dimension.spheres')||g.hasResearch('r.dimension.solids')?cores:cores.filter(c=>!!c.deployment&&producing.has(c.deployment))
+  const normals=firstCores.filter(c=>c.planar).map(planeNormal).filter(n=>n!==undefined)
+  if(normals.some((n,i)=>normals.slice(i+1).some(m=>Math.abs(dot3(n,m))<1-CONTACT_EPS))||firstCores.some(c=>c.solid))record(g,'orientation')
   if(analyses.some(a=>a.spatial!.fusions.some(f=>f.route!=='linked'&&f.sources.length===2)))record(g,'binary')
   const inspected=g.state.dimensionProgress.guideDone
   if(g.hasResearch('r.dimension.binary')&&g.rate('fireWind').gt(0)&&g.rate('earthWater').gt(0)&&inspected.includes('routes'))record(g,'supply')
