@@ -5,6 +5,7 @@ import { SCHEMA } from '../economy/state'
 import { finitePrimitive } from './retiredInfinity'
 import { validSpatialBody,validDimensionReferences } from '../spatial/validate'
 import type { SigilDoc } from '../sigil/types'
+import { validDocumentPaint } from '../paint/profile'
 
 type Json = Record<string, unknown>
 const record = (v: unknown): v is Json => !!v && typeof v === 'object' && !Array.isArray(v)
@@ -68,6 +69,7 @@ export function validateSaveData(value: unknown): asserts value is Json {
     if (!record(raw) || !Array.isArray(raw.shapes) || !Number.isSafeInteger(raw.nextSeq) || (raw.nextSeq as number) < 1) bad(field)
     if(raw.dimension!==undefined&&raw.dimension!==2&&raw.dimension!==3)bad(`${field}.dimension`)
     if(raw.dimension===3&&(!validSpatialBody(raw.spatial)||raw.shapes.length))bad(`${field}.spatial`)
+    if (!validDocumentPaint(raw as unknown as SigilDoc)) bad(`${field}.paint`)
     for (const shape of raw.shapes) {
       if (!record(shape) || typeof shape.id !== 'string' || typeof shape.prim !== 'string' || knownShapes && !R.primitives.has(finitePrimitive(shape.prim)) ||
         !Number.isSafeInteger(shape.seq) || (shape.seq as number) < 1 || !record(shape.p) || Object.values(shape.p).some(n => typeof n !== 'number' || !Number.isFinite(n))) bad(`${field}.shapes`)

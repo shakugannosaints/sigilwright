@@ -24,10 +24,14 @@ export interface ShapeDef {
   guide?: boolean
   /** Durable pigment layer; excluded from geometric quality and discoveries. */
   ink?: InkBand[]
+  /** Graduation-side coloring; independent of historical pigment doses. */
+  paint?: import('../paint/types').PaintBand[]
   bind?: Binding
 }
 
 export interface SigilDoc {
+  /** A painted reference interface; never a geometric primitive or a permission receipt. */
+  paint?: import('../paint/types').BoundaryPaint
   /** Missing means the original planar format. Renderer state is never persisted here. */
   dimension?: 2 | 3
   spatial?: import('../spatial/types').SpatialBody

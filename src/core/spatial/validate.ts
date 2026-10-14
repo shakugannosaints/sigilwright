@@ -1,6 +1,7 @@
 import type { SpatialBody, SpatialObject } from './types'
 import { isSpatial } from './types'
 import type { SigilDoc } from '../sigil/types'
+import { validPaintBands } from '../paint/profile'
 const record=(x:unknown):x is Record<string,any>=>!!x&&typeof x==='object'&&!Array.isArray(x)
 const params=(x:unknown)=>record(x)&&Object.values(x).every(v=>typeof v==='number'&&Number.isFinite(v))
 const kinds=new Set(['point','plane','segment','circle','sphere','solid','planar','reference'])
@@ -13,6 +14,7 @@ export function validSpatialBody(raw:unknown):raw is SpatialBody {
   for(const o of raw.objects as SpatialObject[]) {
     if(!record(o)||typeof o.id!=='string'||!o.id||ids.has(o.id)||!Number.isSafeInteger(o.seq)||o.seq<1||seqs.has(o.seq)||o.seq>=raw.nextSeq||!kinds.has(o.kind)||!params(o.p))return false
     if(o.guide!==undefined&&typeof o.guide!=='boolean'||o.name!==undefined&&typeof o.name!=='string')return false
+    if(o.paint!==undefined&&(!validPaintBands(o.paint)||['sphere','reference'].includes(o.kind)&&o.paint.some(b=>b.from!==0||b.to!==1)))return false
     const keys=o.kind==='segment'?['ax','ay','az','bx','by','bz']:['x','y','z']
     if(keys.some(k=>typeof o.p[k]!=='number'))return false
     if(['sphere','circle','solid'].includes(o.kind)&&(!(o.p.r>0)))return false

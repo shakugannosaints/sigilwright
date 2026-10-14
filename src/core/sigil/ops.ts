@@ -4,7 +4,7 @@ import { TAU, angleNear, type V2 } from '../math/vec'
 import { xfTranslate } from './xf'
 import type { Params, ShapeDef, SigilDoc, Xf } from './types'
 
-const clone = (d: SigilDoc): SigilDoc => d.dimension === 3 ? structuredClone(d) : ({ nextSeq: d.nextSeq, ...(d.purpose ? { purpose: d.purpose } : {}), ...(d.ins ? { ins: { ...d.ins } } : {}), shapes: d.shapes.map(s => ({ ...s, p: { ...s.p }, bind: s.bind ? { ...s.bind, args: { ...s.bind.args } } : undefined })) })
+const clone = (d: SigilDoc): SigilDoc => d.dimension === 3 ? structuredClone(d) : ({ ...d, nextSeq: d.nextSeq, ...(d.ins ? { ins: { ...d.ins } } : {}), shapes: d.shapes.map(s => ({ ...s, p: { ...s.p }, bind: s.bind ? { ...s.bind, args: { ...s.bind.args } } : undefined })) })
 
 const sameParams = (a: Params, b: Params): boolean => a === b ||
   (Object.keys(a).length === Object.keys(b).length && Object.keys(a).every(k => Object.prototype.hasOwnProperty.call(b, k) && Object.is(a[k], b[k])))
@@ -12,6 +12,7 @@ const sameParams = (a: Params, b: Params): boolean => a === b ||
 function sameShape(a: ShapeDef, b: ShapeDef): boolean {
   return a === b || (a.id === b.id && a.seq === b.seq && a.prim === b.prim && a.name === b.name && a.guide === b.guide && sameParams(a.p, b.p) &&
     (a.ink === b.ink || JSON.stringify(a.ink) === JSON.stringify(b.ink)) &&
+    (a.paint === b.paint || JSON.stringify(a.paint) === JSON.stringify(b.paint)) &&
     (a.bind === b.bind || (!!a.bind && !!b.bind && a.bind.source === b.bind.source && a.bind.construct === b.bind.construct && sameParams(a.bind.args, b.bind.args))))
 }
 
@@ -21,7 +22,7 @@ const sameIns = (a: SigilDoc, b: SigilDoc) => a.ins === b.ins ||
 
 /** Compare immutable editor snapshots without serialising the whole document. */
 export function sameDoc(a: SigilDoc, b: SigilDoc): boolean {
-  return a === b || (a.dimension === b.dimension && (a.spatial === b.spatial || JSON.stringify(a.spatial) === JSON.stringify(b.spatial)) && a.nextSeq === b.nextSeq && a.purpose === b.purpose && sameIns(a, b) && a.shapes.length === b.shapes.length &&
+  return a === b || (a.dimension === b.dimension && (a.paint === b.paint || JSON.stringify(a.paint) === JSON.stringify(b.paint)) && (a.spatial === b.spatial || JSON.stringify(a.spatial) === JSON.stringify(b.spatial)) && a.nextSeq === b.nextSeq && a.purpose === b.purpose && sameIns(a, b) && a.shapes.length === b.shapes.length &&
     a.shapes.every((s, i) => sameShape(s, b.shapes[i])))
 }
 
@@ -59,8 +60,8 @@ export function withoutShapeNames(doc: SigilDoc): SigilDoc {
 
 /** The geometric preview also settles the outer inscription separately. */
 export function geometryDoc(doc: SigilDoc): SigilDoc {
-  if (doc.dimension === 3) return withoutShapeNames(doc)
-  return { nextSeq: doc.nextSeq, ...(doc.purpose ? { purpose: doc.purpose } : {}), shapes: withoutShapeNames(doc).shapes.map(s => { if (!s.ink) return s; const { ink: _ink, ...shape } = s; return shape }) }
+  if (doc.dimension === 3) { const {paint:_paint,...base}=withoutShapeNames(doc);return {...base,spatial:base.spatial&&{...base.spatial,objects:base.spatial.objects.map(o=>{const {paint:_paint,...object}=o;return object})}} }
+  return { nextSeq: doc.nextSeq, ...(doc.purpose ? { purpose: doc.purpose } : {}), shapes: withoutShapeNames(doc).shapes.map(s => { const { ink: _ink, paint: _paint, ...shape } = s; return shape }) }
 }
 
 const purposeDocs = new WeakMap<SigilDoc, Partial<Record<NonNullable<SigilDoc['purpose']>, SigilDoc>>>()

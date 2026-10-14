@@ -2,6 +2,7 @@ import { R } from '../registry'
 import type { Design } from '../economy/types'
 import type { SigilDoc } from '../sigil/types'
 import { cleanShapeName } from '../sigil/ops'
+import { validDocumentPaint } from '../paint/profile'
 import { validInkBands } from '../ink/pigment'
 import { cleanInscription, importDesign, pack, unpack } from './save'
 import { validateShapeParameters } from './validate'
@@ -83,6 +84,7 @@ export function validateDesignPackage(raw: unknown): DesignPackage {
     if (!d || !Number.isSafeInteger(d.id) || d.id < 1 || ids.has(d.id) || typeof d.name !== 'string' ||
       !d.doc || !Array.isArray(d.doc.shapes) || !Number.isSafeInteger(d.doc.nextSeq)) return fail()
     ids.add(d.id)
+    if (!validDocumentPaint(d.doc)) return fail()
     shapes+=d.doc.spatial?.objects.length??0;if(shapes>100000)return fail()
     if(d.doc.dimension===3&&(p.version!==2||!validSpatialBody(d.doc.spatial)||d.doc.shapes.length))return fail()
     const seqs = new Set<number>(), shapeIds = new Set<string>()

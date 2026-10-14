@@ -8,6 +8,7 @@ export type SpatialKind = 'point' | 'plane' | 'segment' | 'circle' | 'sphere' | 
 export type SpatialConstruct = 'spherePlane' | 'sphereSphere' | 'triplePoint' | 'circumsphere' | 'insphere' | 'planePoints' | 'planeCircle' | 'planeCenter' | 'segmentPoints'
 export interface SpatialObject {
   id:string; seq:number; kind:SpatialKind; p:Params; name?:string; guide?:boolean; solid?:SolidKind
+  paint?: import('../paint/types').PaintBand[]
   bind?: { construct:SpatialConstruct; sources:string[]; branch?:number }
   /** A real earlier plane object and an editable local pose; never an unlock receipt. */
   frame?: { plane:string; local:Params }

@@ -6,7 +6,7 @@ import type { AnalyzeContext, SigilAnalysis, SigilDoc, SubInfo } from './types'
 /** Geometric content, independent of names, IDs and inscription aliases. The
  * caller supplies already bounded child identities for cyclic programs. */
 export function contentKey(doc: SigilDoc, identity: (did: number) => string, rotationOrder: (did: number) => number): string {
-  if (doc.dimension === 3) return JSON.stringify(['spatial:1', doc.spatial?.objects.map(o => ({...o, name:undefined, p:(o.kind==='planar'||o.kind==='reference')?{...o.p,did:identity(o.p.did)}:o.p}))])
+  if (doc.dimension === 3) return JSON.stringify(['spatial:1', doc.spatial?.objects.map(o => ({...o, paint:undefined, name:undefined, p:(o.kind==='planar'||o.kind==='reference')?{...o.p,did:identity(o.p.did)}:o.p}))])
   const parts = resolveDoc(cloneDoc(doc)).shapes.filter(s => !s.guide).map(s => {
     if (!R.primitives.must(s.prim).nested) {
       const point = (p: { x: number; y: number }) => [Math.round(p.x * 1e9) / 1e9, Math.round(p.y * 1e9) / 1e9]
