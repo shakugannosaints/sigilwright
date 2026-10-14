@@ -642,7 +642,7 @@ export function Codex() {
         {tab==='research'&&game.state.flags.ending===1&&<div className="cx-campaigns">{(['ordinary','dimension'] as const).map(k=><button key={k} className={'btn sm '+(campaign===k?'primary':'ghost')} onClick={()=>{setCampaign(k);setPicked(undefined);const target=researchTarget(undefined,k);setFocusOn(f=>target?{sel:'[data-guide="res-'+target.id+'"]',nonce:(f?.nonce??0)+1,fit:true}:undefined)}}>{t('dimension.campaign.'+k)}</button>)}</div>}
         {tab === 'research' && <ResearchTools campaign={campaign} onJump={jumpResearch} onlyReady={onlyReady} setOnlyReady={setOnlyReady} />}
         {tab === 'research' ? <div className="cx-research-workspace">
-          {tab === 'research' && <div className="cx-projects" ref={projectPanel} {...projectReading}>{campaign==='dimension'?<DimensionPanel onPick={showProjectResearch}/>:<Projects onPick={showProjectResearch} />}</div>}
+          {tab === 'research' && <div className={'cx-projects '+(campaign==='dimension'?'cx-dimension-projects':'')} ref={projectPanel} {...projectReading}>{campaign==='dimension'?<DimensionPanel onPick={showProjectResearch}/>:<Projects onPick={showProjectResearch} />}</div>}
           <PanCanvas className="cx-body cx-research-canvas" resetKey={tab+campaign} focus={focusOn} pad={12} minZoom={0.25}>
             <ResearchTree campaign={campaign} onPick={pickEntry} picked={picked} fresh={fresh} onlyReady={onlyReady} />
           </PanCanvas>

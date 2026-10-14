@@ -4621,7 +4621,7 @@
  "glossary.worldCore.body": "The world core consumes fixed element flows to maintain the world. Closing external input checks internal supply, surplus, and autonomy time.",
  "glossary.worldSupport.body": "Support stops producing elements and reduces the world load of fully contained producers. Its own load is unchanged; a member receives its strongest support only.",
  "construct.triplePoint": "Triple-sphere common point",
- "dimension.orientShortcut": "Turn the second reference toward XZ",
+ "dimension.orientShortcut": "Use another orthogonal plane",
  "dimension.checkView": "Orthographic view and section",
  "world.result.independent": "Independent drawing result",
  "world.result.independent.help": "Analyzes one drawing in its original coordinates. Inspect deployed cooperation and operation in the spatial layout.",
@@ -4632,5 +4632,18 @@
  "world.growth": "From {a} running members in the first deployment to {b} members sustaining this small world.",
  "spatial.issue.incomplete": "Referenced works or spatial relationships have not finished analysis.",
  "world.enable": "Enable production instance",
- "world.inactive": "Inactive"
+ "world.inactive": "Inactive",
+ "dimension.optional": "Optional branches",
+ "dimension.optional.help": "These branches solve different construction problems. Pick what your current work needs; the main route does not require them all.",
+ "dimension.hint.reuse": "Keep familiar planar generators and the existing production chain. Orient two references differently, then save and deploy.",
+ "dimension.hint.contact": "Research sphere domains and Two-Sphere Confluence, then verify a real intersection circle between distinct basic sources. Section tools and offsets are optional aids; a projected overlap alone contributes nothing.",
+ "dimension.hint.materials": "The spatial confluence outlet can join the existing merger and amplifier chain. Split flow according to Insight and Aether deficits while retaining Fire-Wind and Earth-Water construction supply.",
+ "dimension.hint.solids": "Start with a tetrahedron or cube and an insphere or circumsphere. Other solids, duality and free planes offer different improvements; planar references remain useful.",
+ "dimension.hint.routes": "Deliver any two tertiary elements first. Geometry, rings and furnaces can mix. Check the weakest source and competition, retain precursor supply, and keep useful planar producers.",
+ "dimension.hint.world": "The world core consumes maintenance and forwards surplus for routing and supply. Establish effective cross-instance confluence, support or a world law, then close external input for the review.",
+ "dimension.firstUpdate": "Your first spatial production is running. Edit a position or orientation in the original, save, and observe the deployed instance update. Then finish this introduction.",
+ "dimension.finishIntro": "Finish introduction",
+ "wiki.dimension.pacing.title": "Production and construction pacing",
+ "wiki.dimension.pacing.0": "Part II reuses planar production knowledge. The spatial confluence outlet delivers composite elements and can feed existing mergers, amplifiers and splitters. Fund Insight and Aether deficits with the actual flow allocation.",
+ "wiki.dimension.pacing.1": "Retain effective planar production and precursor construction supply while replacing instances gradually. Tertiary source competition can reduce binary output; capacity still needs Fire-Wind and Earth-Water. Keep binary confluence in separate regions and reuse core surplus."
 }

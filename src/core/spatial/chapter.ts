@@ -18,6 +18,14 @@ export const DIMENSION_CHAPTERS = [
   { id: 'ternary', practice: 'ternary', lesson: 'competition', next: 'compound' },
   { id: 'compound', practice: 'world', lesson: 'system', next: undefined },
 ] as const
+export const DIMENSION_LEARNING = [
+  { required:['entry'], optional:[], hint:'reuse' },
+  { required:['spheres','binaryGeometry'], optional:['intersections','planeOffset'], hint:'contact' },
+  { required:['binary'], optional:['link','planeConstruct','support'], hint:'materials' },
+  { required:['solids'], optional:['octahedron','icosahedron','dodecahedron','duality','planeFree','supportSolid'], hint:'solids' },
+  { required:['ternary'], optional:['ternaryDirect','ternaryMixed','link'], hint:'routes' },
+  { required:['compound','worldCore'], optional:['array','symmetry','depth','capacity','worldCapacity','support'], hint:'world' },
+] as const
 export type DimensionPractice = typeof DIMENSION_CHAPTERS[number]['practice']
 
 /** Chapters belong to the second campaign, never to the ordinary ward multiplier. */

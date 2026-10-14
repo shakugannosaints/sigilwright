@@ -4621,7 +4621,7 @@
  "glossary.worldCore.body": "世界核心消耗固定元素流维持小世界；关闭外部输入后，检查内部供给、余量和自主运行时间。",
  "glossary.worldSupport.body": "支撑阵通过完整包容生产成员的空间界域，减轻其世界负载。支撑用途停止自身元素生成与融合来源贡献；支撑自身负载不减免，同一成员只取最强的一份。",
  "construct.triplePoint": "三球共同点",
- "dimension.orientShortcut": "将第二个引用转到 XZ",
+ "dimension.orientShortcut": "转到另一正交平面",
  "dimension.checkView": "正视与剖切",
  "world.result.independent": "本阵独立结果",
  "world.result.independent.help": "按原稿坐标分析单个法阵。部署后的空间协同与运行结果请在空间布局查看。",
@@ -4632,5 +4632,18 @@
  "world.growth": "从最初的 {a} 个运行成员，到 {b} 个成员共同维持这个小世界。",
  "spatial.issue.incomplete": "引用或空间关系尚未完成解算。",
  "world.enable": "启用生产实例",
- "world.inactive": "未运行"
+ "world.inactive": "未运行",
+ "dimension.optional": "可选拓展",
+ "dimension.optional.help": "这些分支解决不同构筑问题，主线只需要关键研究。选择当前作品最需要的能力即可。",
+ "dimension.hint.reuse": "先沿用熟悉的二维生成阵和已有生产链。把两个引用放在不同朝向，先完成一次保存与部署。",
+ "dimension.hint.contact": "先研究球域与二球几何汇流，再用两个不同基础元素验证真实交圆与完整来源。截交工具与平行偏移可以按需要选择，优化交汇角度。",
+ "dimension.hint.materials": "空间汇流出口也可接入已有合流与增幅链。按灵感和玄质缺口调整分流，同时保留炎岚、磐潮的建设材料供给。",
+ "dimension.hint.solids": "先用四面体或立方体配合内切球、外接球完成实践。其它阵核、对偶和自由定面是不同优化方向，二维引用仍然有效。",
+ "dimension.hint.routes": "先交付任意两种三级元素。几何、环链和炉可以混用；检查最弱来源与争用，保留二级材料链和高效二维生产阵。",
+ "dimension.hint.world": "世界核心只消耗维持所需流量，余流可继续分流和供给。跨阵汇流、支撑或整体空间阵律任选一种形成有效协同，再关闭外部输入验收。",
+ "dimension.firstUpdate": "第一次空间生产已经完成。返回原稿改动一个位置或朝向，保存后观察部署实例同步更新；完成这个小循环后可收起入门教学。",
+ "dimension.finishIntro": "完成入门教学",
+ "wiki.dimension.pacing.title": "生产链与建设节奏",
+ "wiki.dimension.pacing.0": "第二篇沿用二维本篇的生产知识。空间汇流出口交付复合元素，可接入已有合流、增幅和分流链；研究灵感与玄质时按实际缺口分配，优先供给当前建设所需的资源。",
+ "wiki.dimension.pacing.1": "保留高效二维生产与二级建设材料链，逐步替换实例。三级来源争用可能减少二级产物；扩容仍需要炎岚和磐潮，可以在互不争用的区域保留二元汇流。世界核心余流继续用于供给。"
 }

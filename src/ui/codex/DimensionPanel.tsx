@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { DimensionSteps } from './DimensionSteps'
 import { DIMENSION_CHAPTERS,dimensionChapter } from '../../core/spatial/chapter'
 import { SPATIAL_EXPLORATIONS } from '../../core/spatial/exploration'
 import { t,useLocale } from '../../i18n'
@@ -19,6 +20,7 @@ export function DimensionPanel({onPick}:{onPick:(id:string)=>void}) {
       <h3 className="serif">{shown} · {t('rs.dimension.'+c.id)}</h3><p>{t('dimension.question.'+c.id)}</p>
       <div className={'dimension-practice '+(done?'done':'')}><Icon name={done?'check':'goal'} size={15}/><span>{t('dimension.practice.'+c.practice)}</span></div>
       <p className="dim">{t('dimension.practice.'+c.practice+'.help')}</p>
+      <DimensionSteps chapter={shown} onPick={onPick}/>
       <div className="dimension-actions"><button className="btn primary sm" onClick={()=>{if(!game.hasResearch(study))onPick(study);else useUI.getState().setView('world')}}>{t(!game.hasResearch(study)?'dimension.research':'nav.world')}</button>{next&&done&&<button className="btn ghost sm" onClick={()=>onPick(next)}>{t('dimension.next')}</button>}</div>
       {(replay||!done)&&<details className="dimension-lesson" open={!p.guideDone.includes(c.lesson)}><summary>{t('dimension.lesson.'+c.lesson)}</summary><p>{t('dimension.lesson.'+c.lesson+'.body')}</p><button className="btn ghost sm" onClick={()=>useUI.getState().setView('world')}>{t('dimension.diagnose')}</button></details>}
       <button className="btn ghost sm" onClick={()=>setReplay(v=>!v)}>{t('dimension.review')}</button>

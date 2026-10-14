@@ -21,8 +21,8 @@ defineStat({ id: 'dimension.plane', base: 0 })
 defineStat({ id: 'dimension.fusion.mul', base: 1 })
 
 const costs: Record<string, Record<string, string>> = {
-  entry: {}, spheres: { insight: '1e84', aether: '3e55' }, binary: { insight: '3e84', aether: '9e55' },
-  solids: { fireWind: '8e46', earthWater: '8e46' }, ternary: { fireWind: '2e47', earthWater: '2e47', insight: '9e84' },
+  entry: {}, spheres: { insight: '1e84', aether: '3e55' }, binary: { insight: '1.2e84', aether: '3.6e55' },
+  solids: { fireWind: '8e46', earthWater: '8e46' }, ternary: { fireWind: '2e47', earthWater: '2e47', insight: '1.5e84' },
   compound: { fireEarthWater: '5e43', fireEarthWind: '5e43', fireWaterWind: '5e43', earthWaterWind: '5e43' },
 }
 const quote = (main: string, fraction = .25) => Object.fromEntries(Object.entries(costs[main]).map(([e, n]) => [e, new Decimal(n).mul(fraction)]))
@@ -50,7 +50,7 @@ const studies: Study[] = [
   { key: 'array', chapter: 6, requires: ['compound'], cost: quote('compound'), col: 7, row: 1, icon: 'sub' },
   { key: 'symmetry', chapter: 6, requires: ['compound'], cost: quote('compound'), rules: ['st.space.symmetry'], col: 7, row: 2 },
   { key: 'depth', chapter: 6, requires: ['compound'], cost: { fireEarthWater: '1.5e44', earthWaterWind: '1.5e44' }, col: 8, row: 1, icon: 'sub', stat: 'dimension.depth' },
-  { key: 'worldCore', chapter: 6, requires: ['compound', 'support'], cost: quote('compound'), nodes: ['world-core'], col: 8, row: 0, icon: 'album' },
+  { key: 'worldCore', chapter: 6, requires: ['compound'], cost: quote('compound'), nodes: ['world-core'], col: 8, row: 0, icon: 'album' },
 ]
 const main = new Set(['entry', 'spheres', 'binary', 'solids', 'ternary', 'compound'])
 for (const s of studies) defineResearch({ id: id(s.key), campaign: 'dimension', chapter: s.chapter, branch: 'boundary', tier: 6,

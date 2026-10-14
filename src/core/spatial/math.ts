@@ -18,6 +18,11 @@ export function rotate3(a:V3,p:Params):V3 {
   return v3(c.x*Math.cos(z)-c.y*Math.sin(z),c.x*Math.sin(z)+c.y*Math.cos(z),c.z)
 }
 export const transform3=(a:V3,p:Params):V3=>add3(center3(p),rotate3(scale3(a,p.scale??1),p))
+/** Plane direction ignores an in-plane spin and treats opposite normals as the same plane. */
+export function hasDifferentPlaneDirections(poses:readonly Params[]):boolean {
+  const normals=poses.map(p=>rotate3(v3(0,0,1),p))
+  return normals.some((n,i)=>normals.slice(i+1).some(m=>Math.abs(dot3(n,m))<1-CONTACT_EPS))
+}
 export function inverseRotate3(a:V3,p:Params):V3 {
   return v3(dot3(a,rotate3(v3(1,0,0),p)),dot3(a,rotate3(v3(0,1,0),p)),dot3(a,rotate3(v3(0,0,1),p)))
 }

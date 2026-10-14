@@ -915,6 +915,7 @@ export class Game {
   acknowledgeDimensionLesson(id: string): boolean {
     if (!['orient','contact','routes','volume','competition','system'].includes(id) || !this.worldAnalysis()?.complete) return false
     const p=this.state.dimensionProgress
+    if(id==='orient'&&p.practices.orientation===undefined)return false
     if(!p.guideDone.includes(id)) { p.guideDone=[...p.guideDone,id]; this.bus.emit('change',undefined) }
     return true
   }
