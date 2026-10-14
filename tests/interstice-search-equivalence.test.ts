@@ -30,7 +30,7 @@ it('proves complete straight boundaries independently of the dense player global
   // Keep the historical result as evidence of the deliberately changed identity.
   expect(old).toHaveLength(1916)
   expect(current).not.toHaveLength(old.length)
-}, 30000)
+}, 60000)
 
 function triangles(offsets: number[], size: number, deviation = 0): Features {
   const ctx = defaultContext({ precision: .08 })

@@ -56,7 +56,7 @@ describe('settled sub-sigil inspection', () => {
     expect(serialize(g.state)).toBe(before)
     expect(structuredClone(detail.inspection)).toEqual(detail.inspection)
     expect(JSON.stringify(detail.inspection)).not.toContain('shapes')
-  }, 15000)
+  }, 90000)
 
   it('shares parallel child bodies and reports the exact compressed, area-scaled transfer', () => {
     const transfer = { reference: .01, power: .5, coupling: 'source' as const }

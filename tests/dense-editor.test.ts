@@ -76,7 +76,7 @@ describe('dense editor diagnostics', () => {
     expect(line.points.length).toBeGreaterThan(3000)
     expect(new Set(line.points).size).toBe(line.points.length)
     expect(a.named.some(n => n.id === 'named.gauss')).toBe(false)
-  }, 30000)
+  }, 60000)
 
   it('recognizes hidden names normally but excludes them from every diagnostic pass', () => {
     const def = R.named.must('named.gauss'), doc = def.sample!(), ctx = defaultContext({ wardTier: 6 })

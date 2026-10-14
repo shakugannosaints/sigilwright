@@ -9,7 +9,9 @@ beforeAll(async () => {
   server = await createServer({ configFile: 'vite.config.ts', cacheDir: 'node_modules/.vite-preview-test', server: { host: '127.0.0.1', port: 0 } })
   await server.listen()
   port = server.httpServer.address().port
-})
+  // These cases test Host permissions. Complete cold source transformation in setup.
+  expect(await readSource('localhost')).toBe(200)
+}, 60000)
 afterAll(async () => { await server?.close() })
 
 function readSource(host) {
