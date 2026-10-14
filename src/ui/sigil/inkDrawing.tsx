@@ -3,6 +3,7 @@ import { shapePaths, pathPoint } from '../../core/ink/paths'
 import { pigmentRGB } from '../../core/ink/pigment'
 import { SIGIL_APPEARANCE as A } from './appearance'
 import type { PaintPath } from './tile-plan'
+import { ELEMENT_COLORS } from '../../core/elements'
 
 const rgb = (channels: number[]) => `rgb(${channels.map(n => Math.round(n)).join(',')})`
 /** Presentation only: affinity and mixing continue to use the original RGB. */
@@ -24,7 +25,7 @@ export function pigmentAppearance(channels: number[]) {
 interface InkPaintStyle { stroke?: number; opacity?: number; relativeStyle?: boolean }
 const cache = new WeakMap<ShapeDef, PaintPath[]>()
 export function coloredPaths(shape: ShapeDef, { stroke = 1, opacity = 1, relativeStyle = false }: InkPaintStyle = {}): PaintPath[] {
-  if (shape.guide || shape.prim === 'sub' || !shape.ink?.length || opacity <= 0) return []
+  if ((shape.paint!==undefined?!shape.paint.length:shape.guide||shape.prim==='sub'||!shape.ink?.length) || opacity <= 0) return []
   let paths = cache.get(shape)
   if (!paths) { paths = buildColoredPaths(shape); cache.set(shape, paths) }
   if (stroke === 1 && opacity === 1 && !relativeStyle) return paths
@@ -33,9 +34,12 @@ export function coloredPaths(shape: ShapeDef, { stroke = 1, opacity = 1, relativ
 
 function buildColoredPaths(shape: ShapeDef): PaintPath[] {
   const out: PaintPath[] = []
-  const paths = shapePaths(shape)
-  for (const band of shape.ink!) {
-    const color = pigmentAppearance(pigmentRGB(band.amounts))
+  const geometry = shape.prim === 'sub' ? { ...shape, prim: 'circle', p: { cx: shape.p.cx, cy: shape.p.cy, r: shape.p.r } } : { ...shape, guide: false }
+  const paths = shapePaths(geometry)
+  const bands = shape.paint!==undefined ? shape.paint.map(b => ({ ...b, color: pigmentAppearance(hexChannels(ELEMENT_COLORS[b.color])), opacity: .25 + .75 * b.strength }))
+    : (shape.ink ?? []).map(b => ({ ...b, color: pigmentAppearance(pigmentRGB(b.amounts)), opacity: 1 }))
+  for (const band of bands) {
+    const color = band.color
     for (const path of paths) {
       const lo = Math.max(band.from, path.offset / path.total), hi = Math.min(band.to, (path.offset + path.length) / path.total)
       if (!(hi > lo)) continue
@@ -47,16 +51,24 @@ function buildColoredPaths(shape: ShapeDef): PaintPath[] {
         d += ` A${r},${r} 0 0,1 ${mid.x},${mid.y} A${r},${r} 0 0,1 ${b.x},${b.y}`
       } else d += ` L${b.x},${b.y}`
       out.push({ d, fade: null, ink: A.brass, opacity: A.pigment.edgeOpacity, width: A.pigment.edgeWidth },
-        { d, fade: null, ink: color.body, opacity: 1, width: A.pigment.width },
-        { d, fade: null, ink: color.core, opacity: A.pigment.coreOpacity, width: A.pigment.coreWidth })
+        { d, fade: null, ink: color.body, opacity: band.opacity, width: A.pigment.width },
+        { d, fade: null, ink: color.core, opacity: A.pigment.coreOpacity * band.opacity, width: A.pigment.coreWidth })
     }
   }
   return out
 }
+const hexChannels = (hex: string) => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16))
+const boundaryCache = new WeakMap<SigilDoc, ShapeDef>()
+export function coloredBoundaryPaths(doc: SigilDoc, style: InkPaintStyle = {}): PaintPath[] {
+  if (!doc.paint?.bands.length || doc.dimension === 3) return []
+  let shape = boundaryCache.get(doc)
+  if (!shape) { shape = { id: '$boundary', seq: 0, prim: 'circle', p: { cx: 0, cy: 0, r: 1 }, paint: doc.paint.bands }; boundaryCache.set(doc, shape) }
+  return coloredPaths(shape, style)
+}
 export function InkOverlay({ doc, stroke = 1, opacity = 1, scaling = false, shapeOpacity }: {
   doc: SigilDoc; stroke?: number; opacity?: number; scaling?: boolean; shapeOpacity?: (shape: ShapeDef) => number
 }) {
-  return <g data-ink-overlay pointerEvents="none" fill="none" strokeLinecap="round" strokeLinejoin="round">{doc.shapes.flatMap((s, i) =>
+  return <g data-ink-overlay pointerEvents="none" fill="none" strokeLinecap="round" strokeLinejoin="round">{coloredBoundaryPaths(doc, { stroke, opacity }).map((p, i) => <path key={'boundary:' + i} d={p.d} stroke={p.ink} strokeOpacity={p.opacity} strokeWidth={p.width} vectorEffect={scaling ? undefined : 'non-scaling-stroke'} />)}{doc.shapes.flatMap((s, i) =>
     coloredPaths(s, { stroke, opacity: opacity * (shapeOpacity?.(s) ?? 1) }).map((p, j) =>
       <path key={`${i}:${j}`} d={p.d} stroke={p.ink} strokeOpacity={p.opacity} strokeWidth={p.width} vectorEffect={scaling ? undefined : 'non-scaling-stroke'} />))}</g>
 }

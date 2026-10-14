@@ -5,7 +5,7 @@ import type { ResearchDef } from './types'
 /** Only a first, one-off unlock can earn an exploration discount. Deepening is separate. */
 export function discoverableResearch(id: string): ResearchDef | undefined {
   const research = R.research.get(id)
-  if (!research || research.disabled || research.retired || research.branch === 'deepen' || (research.levels ?? 1) !== 1) return undefined
+  if (!research || id==='r.coating.entry' || research.disabled || research.retired || research.branch === 'deepen' || (research.levels ?? 1) !== 1) return undefined
   const rules = research.unlocks.rules ?? []
   return rules.length || R.rules.all().some(rule => rule.research === id) || SPATIAL_EXPLORATIONS.some(e => 'research' in e && 'r.dimension.' + e.research === id) ? research : undefined
 }

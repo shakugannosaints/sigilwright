@@ -1,4 +1,5 @@
 import { PreviewPlaceholder, useSigilPreviews } from '../kit/PreviewPolicy'
+import { PaintRefinement } from '../studio/PaintRefinement'
 import { SidePanel, usePanelLayout } from '../kit/SidePanel'
 import { GlossaryText } from '../kit/Tip'
 import { MobileSheet } from '../kit/MobileSheet'
@@ -46,7 +47,7 @@ function Cost({ cost }: { cost: Record<string, number | { toString(): string }> 
   return (
     <span className="cx-cost">
       {Object.entries(cost).map(([k, v]) => (
-        <span key={k} className={`cx-cost-item mono ${game.state.res[k]?.gte(v as number) ? '' : 'short'}`}><ResGlyph id={k} size={13} />{fmt(v as number, nf)}</span>
+        <span key={k} className={`cx-cost-item mono ${game.state.res[k]?.gte(v as number) ? '' : 'short'}`}><ResGlyph id={k} size={13} />{R.resources.get(k)?.resetOn==='never'&&<span>{t('res.'+k)}</span>}{fmt(v as number, nf)}</span>
       ))}
     </span>
   )
@@ -217,6 +218,7 @@ export function ResearchDetail({ id, onRule, onResearch }: { id?: string; onRule
         <div className="cx-d-title serif">{t(r.nameKey)}</div>
         <p className="cx-d-desc"><GlossaryText>{explain ? t(r.descKey, r.branch === 'drafting' && divisionLabel(r.id) ? { v: divisionLabel(r.id) } : undefined) : t('codex.description.locked')}</GlossaryText></p>
         {r.levelCap && <p className="dim" role="status">{t('coating.phaseLimit',{n:game.researchLimit(id),max})}</p>}
+        {id.startsWith('r.coating.refine.')&&<PaintRefinement id={id}/>}
         {discounted && <div className="cx-discovery-info" data-research-discovery={id}>
           <span className="cx-discovery-badge">{t('codex.discovery.badge')}</span>
           <p>{t('codex.discovery.help')}</p>

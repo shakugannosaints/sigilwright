@@ -366,6 +366,8 @@ export function deserialize(text: string): GameState {
   s.spatialWorld = cleanWorldLayout(j.spatialWorld)
   migrateDimensionResearch(s)
   s.flags['fix.worldChapter']=1
+  // Old RGB bands remain appearance. No palette, level, bill or completion is granted or charged again.
+  s.flags['fix.coating1']=1
   s.researchDiscoveries = [...new Set((Array.isArray(s.researchDiscoveries) ? s.researchDiscoveries : [])
     .filter(id => typeof id === 'string' && discoverableResearch(id)))]
   const validDiscoveryTime = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value) && value > 0

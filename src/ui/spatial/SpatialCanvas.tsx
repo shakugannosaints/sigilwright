@@ -3,7 +3,8 @@ import * as THREE from 'three'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { TransformControls } from 'three/addons/controls/TransformControls.js'
 import { spatialDrawing } from '../../core/spatial/drawing'
-import { center3, inverseRotate3, rotate3, transform3, v3 } from '../../core/spatial/math'
+import { ELEMENT_COLORS } from '../../core/elements'
+import { add3,basis3,center3,dist3,dot3,inverseRotate3,rotate3,scale3,sub3,transform3,v3 } from '../../core/spatial/math'
 import type { SolidKind, SpatialObject, SpatialResult, SpatialSigilDoc, V3 } from '../../core/spatial/types'
 import { solidGeometry } from '../../core/spatial/solids'
 import type { Params, SigilDoc } from '../../core/sigil/types'
@@ -77,8 +78,8 @@ function createCanvas(host:HTMLDivElement,get:()=>SpatialCanvasProps):Controller
   const resize=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.left=-1.4*w/h;camera.right=1.4*w/h;camera.top=1.4;camera.bottom=-1.4;camera.updateProjectionMatrix();request()}
   const observer=new ResizeObserver(resize);observer.observe(host)
   const group=(id:string)=>{let g=objects.get(id);if(!g){g=new THREE.Group();g.userData.id=id;objects.set(id,g);root.add(g)}return g}
-  const line=(g:THREE.Group,ps:V3[],guide=false,color?:string)=>{
-    const mat=new THREE.LineBasicMaterial({color:color??(guide?0x73949b:0xddbca1),transparent:true,opacity:guide?.35:.9})
+  const line=(g:THREE.Group,ps:V3[],guide=false,color?:string,opacity?:number)=>{
+    const mat=new THREE.LineBasicMaterial({color:color??(guide?0x73949b:0xddbca1),transparent:true,opacity:opacity??(guide?.35:.9)})
     mat.userData.baseColor=mat.color.clone()
     g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(ps.map(to3)),mat))
   }
@@ -107,15 +108,15 @@ function createCanvas(host:HTMLDivElement,get:()=>SpatialCanvasProps):Controller
       const resolved=resolveSpatial(props.doc).objects,alive=new Set(resolved.map(o=>o.id))
       for(const [id,g]of objects)if(!alive.has(id)){disposeObject(g);root.remove(g);objects.delete(id);bodies.delete(id)}
       for(const object of resolved) {
-        const signature=JSON.stringify([object.kind,object.p,object.solid,object.guide,object.kind==='planar'||object.kind==='reference'?props.version:''])
+        const signature=JSON.stringify([object.kind,object.p,object.solid,object.guide,object.paint,object.kind==='planar'||object.kind==='reference'?props.version:''])
         if(bodies.get(object.id)===signature)continue
         const old=objects.get(object.id);if(old){disposeObject(old);root.remove(old);objects.delete(object.id)}
-        const single={...props.doc,spatial:{...props.doc.spatial,objects:[{...object,bind:undefined,frame:undefined}]}}
+        const single={...props.doc,paint:undefined,spatial:{...props.doc.spatial,objects:[{...object,bind:undefined,frame:undefined}]}}
         const drawing=spatialDrawing(single,props.lookup)
-        for(const p of drawing.paths){const g=group(p.ids[0]);if(p.points.length===1){const dot=new THREE.Mesh(new THREE.SphereGeometry(.008,8,6),new THREE.MeshBasicMaterial({color:0xddbca1}));dot.position.copy(to3(p.points[0]));g.add(dot)}else line(g,p.points,p.guide,p.color)}
+        for(const p of drawing.paths){const g=group(p.ids[0]);if(p.points.length===1){const dot=new THREE.Mesh(new THREE.SphereGeometry(.008,8,6),new THREE.MeshBasicMaterial({color:0xddbca1}));dot.position.copy(to3(p.points[0]));g.add(dot)}else line(g,p.points,p.guide,p.color,p.opacity)}
         for(const s of drawing.spheres) {
-        const g=group(s.ids[0]),sphere=new THREE.Mesh(new THREE.SphereGeometry(s.r,24,16),new THREE.MeshBasicMaterial({color:0xa9cbbb,transparent:true,opacity:.035,depthWrite:false,side:THREE.DoubleSide}))
-        sphere.userData.pickSurface=true;sphere.position.copy(to3(s.c));g.add(sphere)
+        const g=group(s.ids[0]),sphere=new THREE.Mesh(new THREE.SphereGeometry(s.r,24,16),new THREE.MeshBasicMaterial({color:s.color??0xa9cbbb,transparent:true,opacity:s.opacity??.035,depthWrite:false,side:THREE.DoubleSide}))
+        sphere.material.userData.baseColor=sphere.material.color.clone();sphere.userData.pickSurface=true;sphere.position.copy(to3(s.c));g.add(sphere)
         for(const axis of [0,1,2])line(g,Array.from({length:65},(_,i)=>{const a=i*Math.PI*2/64;return v3(s.c.x+(axis===2?0:s.r*Math.cos(a)),s.c.y+(axis===1?0:s.r*Math.sin(a)),s.c.z+(axis===0?0:axis===1?s.r*Math.sin(a):s.r*Math.cos(a)))}))
         }
         bodies.set(object.id,signature)
@@ -133,10 +134,21 @@ function createCanvas(host:HTMLDivElement,get:()=>SpatialCanvasProps):Controller
     for(const o of markers.children)disposeObject(o);markers.clear()
     for(const f of props.analysis?.fusions??[])for(const p of f.points) {
       if(f.spheres.some(id=>[...props.hidden].some(h=>id===h||id.startsWith(h+'/'))))continue
+      if(props.highlight.length&&![...f.spheres,...f.rings??[]].some(id=>props.highlight.some(h=>id===h||id.startsWith(h+'/'))))continue
       const marker=new THREE.Mesh(new THREE.SphereGeometry(.012,8,6),new THREE.MeshBasicMaterial({color:0x8cdfcf}));marker.position.copy(to3(p));markers.add(marker)
+    }
+    if(props.highlight.length)for(const f of props.analysis?.fusions??[])if(f.route==='linked'&&f.rings?.some(id=>props.highlight.includes(id)))for(const link of f.links??[])for(const [id,other]of [[link.a,link.b],[link.b,link.a]]){
+      const c=props.analysis?.circles?.find(c=>c.id===id),neighbor=props.analysis?.circles?.find(c=>c.id===other)
+      if(!c||!neighbor||[...props.hidden].some(h=>id===h||id.startsWith(h+'/')))continue
+      const p=link.points.find(p=>Math.abs(dist3(p,c.c)-c.r)<1e-8&&Math.abs(dot3(sub3(p,c.c),c.n))<1e-8&&dist3(p,neighbor.c)<neighbor.r-1e-8)
+      if(!p)continue
+      const [u,w]=basis3(c.n),delta=sub3(p,c.c),angle=Math.atan2(dot3(delta,w),dot3(delta,u))
+      line(markers,Array.from({length:25},(_,i)=>{const a=angle-Math.PI/4+i*Math.PI/48;return add3(c.c,scale3(add3(scale3(u,Math.cos(a)),scale3(w,Math.sin(a))),c.r))}),false,'#f3d180',1)
     }
     const plane=currentWorkPlane(props.doc);grid.position.copy(to3(center3(plane)));grid.quaternion.setFromEuler(new THREE.Euler(plane.rx??0,plane.ry??0,plane.rz??0,'ZYX')).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),Math.PI/2))
     grid.visible=props.showGrid;boundary.visible=props.showBoundary
+    const dye=props.doc.paint?.bands[0]
+    boundary.traverse(o=>{if(o instanceof THREE.Line){o.material.color.set(dye?ELEMENT_COLORS[dye.color]:0x998875);o.material.opacity=dye?.strength??.22}})
     orbit.mouseButtons.LEFT=props.mode==='observe'?THREE.MOUSE.ROTATE:undefined
     orbit.enableRotate=true;orbit.enablePan=true;orbit.enabled=!transforming&&!modal
     orbit.touches.ONE=props.mode==='observe'?THREE.TOUCH.ROTATE:undefined

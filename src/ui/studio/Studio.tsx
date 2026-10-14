@@ -413,7 +413,7 @@ function PlanarStudio() {
             <SidePanel id="studio.left" title={t('layout.tools')}><Toolbar /></SidePanel>
             {st.tool !== 'rotate' && <ActionBar analysis={analysis} economic={economic} />}
             <ConstructionMenu />
-            {st.tool !== 'rotate' && <PropsPanel />}
+            {st.tool !== 'rotate' && <PropsPanel paint={economic.economy?.paint}/>}
             <CommandBar onAction={onAction} />
           </div>
         </div>

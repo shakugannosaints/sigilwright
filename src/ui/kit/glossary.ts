@@ -1,9 +1,13 @@
 import { getLocale, hasKey, t } from '../../i18n'
 import { EXTENDED_FUSED_ELEMENTS, TERNARY_ELEMENTS } from '../../core/sigil/types'
+import { PAINT_LAWS } from '../../core/paint/types'
 /** Player-facing definitions. Keep these concrete; numbers and current bonuses belong in the live panels. */
 export interface GlossaryEntry { id: string; nameKey: string; bodyKey: string; name: string; aliases: readonly string[]; body: string }
 const entry = (id: string, nameKey: string, bodyKey: string, ...aliases: string[]): GlossaryEntry => ({ id, nameKey, bodyKey, get name() { return t(nameKey) }, get body() { return t(bodyKey) }, get aliases() { return [...new Set([t(nameKey), ...aliases.map(a => hasKey(a) ? t(a) : a)])] } })
 export const GLOSSARY: readonly GlossaryEntry[] = [
+  entry('coating','coating.title','coating.help'),
+  entry('paintQuota','glossary.paintQuota.name','glossary.paintQuota.body'),
+  ...PAINT_LAWS.map(law=>entry('paint.'+law,'rule.paint.'+law,'rs.coating.law.'+law+'.desc')),
   ...['instant', 'floor', 'burst', 'cut'].map(id => ({
     id: `curio.${id}`,
     nameKey: `glossary.curio.${id}.name`,

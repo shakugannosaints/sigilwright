@@ -11,6 +11,7 @@ import { useGameChange, useUI } from '../store'
 import { useStudio, isDirty } from '../studio/studioStore'
 import { usePreview } from '../studio/usePreview'
 import { useEconomicPreview } from '../studio/useEconomicPreview'
+import { PaintControls, PaintAnalysis } from '../studio/PaintControls'
 import { completeDesignSolve } from '../../core/economy/game'
 import { solvedProduction, designRates } from '../studio/metrics'
 import { saveCurrent, switchStudioDimension } from '../studio/Studio'
@@ -284,6 +285,7 @@ export function SpatialStudio() {
               <label className="spatial-check"><input type="checkbox" checked={!!selected.guide} disabled={!selectedEditable} onChange={e=>apply({...doc,spatial:{...doc.spatial,objects:doc.spatial.objects.map(o=>o.id===selected.id?{...o,guide:e.target.checked}:o)}})}/>{t('spatial.guide')}<Help>{t('spatial.guide.help')}</Help></label>
               {selected.bind&&<p className="spatial-note">{t('spatial.bound',{sources:selected.bind.sources.map(id=>{const o=resolved.find(o=>o.id===id);return o?objectLabel(o)+' #'+o.seq:id}).join(', ')})}{selected.bind.sources.map(id=><button key={id} className="btn ghost sm" onClick={()=>choose(id)}>{t('spatial.inspectSource',{n:resolved.find(o=>o.id===id)?.seq??id})}</button>)}<button className="btn ghost sm" disabled={!selectedEditable} onClick={()=>apply(updateSpatial(doc,selected.id,selected.p))}>{t('spatial.unbind')}</button></p>}
             </>}
+            <PaintControls result={economic.economy?.paint} doc={doc} selection={st.selection} commit={next=>apply(next as SpatialSigilDoc)} disabled={!selectedEditable}/>
             <div className="spatial-selection-actions">
               <IconButton label={t('spatial.hideSelected')+' · H'} icon="eyeOff" onClick={()=>hideSelected()}/>
               <IconButton label={t(isolated?'spatial.exitIsolation':'spatial.isolate')+' · /'} icon="goal" active={!!isolated} onClick={isolate}/>
@@ -293,6 +295,7 @@ export function SpatialStudio() {
             </div>
             <Tip content={explanation('spatial.array','spatial.array.help','r.dimension.array')}><button className="btn ghost sm spatial-wide" onClick={()=>duplicate(true)} disabled={!hasSpatialAbility(cap,'array')||!selectedEditable}><Icon name="grid"/>{t('spatial.array')}{!hasSpatialAbility(cap,'array')&&<Icon name="lock" size={12}/>}</button></Tip>
           </>}
+          {!selected&&<PaintControls result={economic.economy?.paint} doc={doc} selection={[]} commit={next=>apply(next as SpatialSigilDoc)} disabled={level===0}/>}
         </div>
         <div className="spatial-analysis-panel spatial-panel-scroll"><h3>{t('world.result.independent')}<Help>{t('world.result.independent.help')}</Help></h3>{!st.solveEnabled?<p>{t('studio.solve.off')}</p>:result.pending||economic.pending?<p role="status">{t('spatial.pending')}</p>:<>
           <p className="mono">{t('spatial.load')}: {fmtLoad(analysis.load,analysis.capacity)} · η {fmtPct(analysis.eta)}</p>
@@ -301,6 +304,7 @@ export function SpatialStudio() {
           {displayedFusions.map((f,i)=><button key={i} className="spatial-fusion" onClick={()=>setHighlight([...f.spheres,...f.rings??[],...f.sources.flatMap(id=>analysis.spatial?.cores.find(c=>c.id===id)?.objectIds??[])])}>
             {t(`res.${f.product}`)} · {t(`spatial.route.${f.route??'geometric'}`)}<small>{t(f.route==='linked'?'spatial.planeAngle':'spatial.angle')} {fmt(f.angle,nf)}{f.route==='linked'?` · ${t('spatial.stability')} ${fmt(f.stability??0,nf)}`:''}</small><small>{f.spheres.join(' + ')}</small>
           </button>)}
+          <PaintAnalysis result={economic.economy?.paint} highlight={setHighlight}/>
           {analysis.spatial?.issues.map((issue,i)=><button className="spatial-issue" key={i} onClick={()=>setHighlight(issue.ids)}>{t(`spatial.issue.${issue.key}`)} {issue.key==='permission'&&issue.detail?t('spatial.permission',{research:t(R.research.get(issue.detail)?.nameKey??issue.detail)}):issue.ids.join(', ')}</button>)}
           {analysis.lines.filter(l=>l.active&&l.phase!=='core').map(l=><button key={l.rule} className="spatial-fusion" onClick={()=>setHighlight(l.highlight)}>{t(`rule.${l.rule}`)} {l.mul?`×${fmt(l.mul,nf)}`:''}</button>)}
           {(!analysis.spatial?.complete||economic.economy?.spatialComplete===false)&&<p role="alert">{t('spatial.incomplete')}</p>}

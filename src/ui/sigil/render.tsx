@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { SpatialThumb } from '../spatial/SpatialThumb'
 import { PreviewPlaceholder, useSigilPreviews } from '../kit/PreviewPolicy'
 import { SIGIL_APPEARANCE as A, SIGIL_COLOR_TOKENS } from './appearance'
-import { coloredPaths, InkOverlay } from './inkDrawing'
+import { coloredPaths, coloredBoundaryPaths, InkOverlay } from './inkDrawing'
 import { INS_VIEW_R, InscriptionRing } from './InscriptionRing'
 import { TiledNested } from './TiledNested'
 import { expandedPaths, SMALL_VECTOR_PATHS, type PaintDefinition, type PaintPath, type PaintPlan, type PaintView } from './tile-plan'
@@ -198,6 +198,7 @@ export function packNestedPaint(plan: ReturnType<typeof buildNestedDrawing>): Pa
         own.paths.push(...coloredPaths(s, { relativeStyle: true }))
         own.extent = Math.max(own.extent, g.extent, fade?.to ?? 0)
       }
+      own.paths.push(...coloredBoundaryPaths(d.doc, { relativeStyle: true }))
       paintPaths.set(d.doc, own)
     }
     defs.set(d.key, { key: d.key, depth: d.depth, children: d.children, ...own })

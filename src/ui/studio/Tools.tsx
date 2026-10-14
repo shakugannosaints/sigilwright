@@ -23,6 +23,9 @@ import { STAR_COMPOUNDS, STAR_PAIRS } from '../../content/primitives/shapes'
 import { actionKey, editingText, runEditAction } from './actions'
 import { toolbarLayout } from './toolbarLayout'
 import { designRate } from './metrics'
+import { PaintControls } from './PaintControls'
+import { paintContext } from '../../core/paint/progression'
+import type { PaintResult } from '../../core/paint/types'
 
 /** Tool groups, in rail order. A group collapses into one flyout button only when the rail runs out of height. */
 const GROUPS: { id: string; members: string[] }[] = [
@@ -401,10 +404,10 @@ function ShapeNameField({ value, placeholder, onCommit }: { value: string; place
   </label>
 }
 
-export function PropsPanel() {
+export function PropsPanel({paint}:{paint?:PaintResult}={}) {
   useLocale()
   const st = useEditorState()
-  if (st.selection.length !== 1) return null
+  if (st.selection.length !== 1) return !st.trial && paintContext(game.state) ? <div className="studio-props panel"><PaintControls result={paint} doc={st.doc} selection={st.selection} commit={doc => st.commit(doc, st.selection)} /></div> : null
   const s = st.doc.shapes.find(x => x.id === st.selection[0])
   if (!s) return null
   const def = R.primitives.must(s.prim)
@@ -442,6 +445,7 @@ export function PropsPanel() {
           <NumField key={spec.key} spec={spec} value={s.p[spec.key] ?? 0} onCommit={v => st.commit(updateShape(st.doc, s.id, { ...s.p, [spec.key]: v }), st.selection)} />
         )))}
       </div>
+      {!st.trial && <PaintControls result={paint} doc={st.doc} selection={st.selection} commit={doc => st.commit(doc, st.selection)} />}
       <div className="props-row">
         <button className={`btn sm ${s.guide ? 'ley' : ''}`} onClick={() => runEditAction('guideSelection')}><Icon name="guide" size={14} />{t('studio.act.guide')} · {actionKey('guideSelection')}</button>
         {s.bind && (

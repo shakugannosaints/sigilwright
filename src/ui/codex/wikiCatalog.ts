@@ -1407,5 +1407,11 @@ WIKI_ENTRIES.push({id:'dimension',group:'dimension',title:'wiki.dimension.title'
  {id:'furnace',title:'wiki.dimension.furnace.title',blocks:[{kind:'text',key:'wiki.dimension.furnace.0'}]},
  {id:'migration',title:'wiki.dimension.migration.title',blocks:[{kind:'text',key:'wiki.dimension.migration.0'}]},
 ],related:['confluence','sub','research','blueprint']})
+WIKI_ENTRIES.push({id:'coating',group:'dimension',title:'wiki.coating.title',intro:'coating.overview',sections:[
+ {id:'quota',title:'wiki.coating.quota.title',blocks:[{kind:'text',key:'wiki.coating.quota.0'},{kind:'formula',key:'wiki.coating.quota.1'}]},
+ {id:'palette',title:'wiki.coating.palette.title',blocks:[{kind:'text',key:'wiki.coating.palette.0'}]},
+ {id:'laws',title:'wiki.coating.laws.title',blocks:['core','reference','weave','domain','symmetry','duality','link'].map(law=>({kind:'text' as const,key:'rs.coating.law.'+law+'.desc'}))},
+ {id:'refine',title:'wiki.coating.refine.title',blocks:[{kind:'text',key:'wiki.coating.refine.0'},{kind:'formula',key:'wiki.coating.refine.1'},{kind:'text',key:'wiki.coating.refine.2'}]},
+],related:['dimension','sub','confluence','research']})
 const currentWikiIds=new Set(WIKI_ENTRIES.map(e=>e.id))
 for(const entry of WIKI_ENTRIES){entry.related=entry.related.filter(id=>currentWikiIds.has(id));for(const section of entry.sections)section.blocks=section.blocks.filter(b=>!('key' in b)||!b.key.startsWith('wiki.ink-'));entry.sections=entry.sections.filter(s=>s.blocks.length)}

@@ -1,0 +1,8 @@
+.paint-controls,.paint-analysis{border-top:1px solid var(--line);padding-top:10px;margin-top:10px;text-align:left}
+.paint-controls .props-head{padding:0 0 8px;gap:8px}.paint-check{display:flex;align-items:center;gap:7px;margin-bottom:8px;font-size:.8rem}
+.paint-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.paint-fields label{display:grid;gap:4px;font-size:.75rem;color:var(--text-2)}
+.paint-fields .field{width:100%;min-width:0}.paint-actions{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}
+.paint-evidence{display:grid;gap:3px;width:100%;border:1px solid var(--line);border-radius:5px;background:var(--bg-2);padding:8px;margin:6px 0;text-align:left;color:var(--text-1);font-size:.8rem}
+.paint-evidence:hover{border-color:var(--gold)}.paint-evidence small,.paint-applied{font-size:.72rem}.paint-applied{overflow-wrap:anywhere;color:var(--gold);margin:4px 0}
+.studio-props:has(.paint-controls){max-height:calc(100% - 150px);overflow-y:auto;overscroll-behavior:contain;min-width:260px}.paint-analysis h4{display:flex;gap:8px;align-items:center}
+@media(max-width:700px){.studio-props:has(.paint-controls){max-width:calc(100% - 20px);max-height:45%;min-width:240px}.paint-actions .btn{min-height:36px}.paint-fields .field{min-height:34px}}

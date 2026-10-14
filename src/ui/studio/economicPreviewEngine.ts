@@ -3,9 +3,10 @@ import { deserialize } from '../../core/save/save'
 import type { SigilDoc } from '../../core/sigil/types'
 import { economicDetail, economicPreview, type EconomicDetail, type EconomicPreview } from '../sigil/economicPreview'
 import type { SubInspection } from '../../core/sigil/sub-inspection'
+import {designRate} from './metrics'
 
-export interface EconomicPreviewRequest { seq: number; snapshot?: string; doc: SigilDoc; id?: string; inspect?: boolean; compare?: boolean }
-export interface EconomicPreviewReply { seq: number; economy?: EconomicPreview; inspection?: SubInspection; baseline?: EconomicDetail; error?: boolean; performanceMs?: number }
+export interface EconomicPreviewRequest { seq: number; snapshot?: string; doc: SigilDoc; id?: string; inspect?: boolean; compare?: boolean; refine?: string }
+export interface EconomicPreviewReply { seq: number; economy?: EconomicPreview; inspection?: SubInspection; baseline?: EconomicDetail; error?: boolean; performanceMs?: number; marginal?: { before: string; after: string } }
 
 /** The client sends another snapshot only when economic semantics or saved designs change. */
 export class EconomicPreviewEngine {
@@ -17,6 +18,18 @@ export class EconomicPreviewEngine {
       this.game = next
     }
     if (!this.game) throw new Error('Economic preview requires an initial snapshot')
+    if(request.refine){
+      const g=this.game,id=request.refine,level=g.researchLevel(id)
+      if(!id.startsWith('r.coating.refine.')||!g.researchReady(id)||level>=g.researchLimit(id))throw new Error('paint.invalid')
+      const before=economicPreview(g,request.doc,request.id)
+      const geometry=g.analyzeDoc(request.doc,request.id),rate=(economy:NonNullable<typeof before>)=>designRate({...geometry,kind:'generator',economy},g).toString()
+      try{
+        g.state.researchLv[id]=level+1;if(!g.state.research.includes(id))g.state.research.push(id);g.invalidate()
+        const after=economicPreview(g,request.doc,request.id)
+        if(!before||!after||before.paint?.complete===false||after.paint?.complete===false)throw new Error('coating.unfinished')
+        return {seq:request.seq,marginal:{before:rate(before),after:rate(after)}}
+      }finally{g.state.researchLv[id]=level;if(level===0)g.state.research=g.state.research.filter(r=>r!==id);g.invalidate()}
+    }
     return request.inspect ? { seq: request.seq, ...economicDetail(this.game, request.doc, request.id, request.compare) }
       : { seq: request.seq, economy: economicPreview(this.game, request.doc, request.id) }
   }

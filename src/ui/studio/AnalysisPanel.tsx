@@ -1,4 +1,5 @@
 import { GlossaryText } from '../kit/Tip'
+import { PaintAnalysis } from './PaintControls'
 import Decimal from 'break_eternity.js'
 import { MobileSheet, openSheet } from '../kit/MobileSheet'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
@@ -317,6 +318,7 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
   return (
     <MobileSheet id="studio" peek={peek}>
     <aside className="studio-analysis panel" data-guide="analysis" aria-busy={pending}>
+      {!pending && !economic?.pending && <PaintAnalysis result={economic?.economy?.paint} highlight={ids => useStudio.getState().set({ focusShapes: ids.map(id => id.split('/')[0]) })} />}
       {economic.error && <p className="warn" role="status">{t('ui.text.6a827db068')}</p>}
       <div className="an-tabs" role="tablist" aria-label={t('studio.analysis')} onKeyDown={e => {
         e.stopPropagation()

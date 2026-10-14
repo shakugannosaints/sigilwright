@@ -33,6 +33,7 @@ useUI.setState(s=>({settings:{...s.settings,guide:false,reduceMotion:true,geomet
 function seed() {
   const g=new Game();g.state.ward=6;g.state.flags.ending=1;g.state.flags.started=1
   g.state.research=R.research.all().filter(r=>!r.disabled).map(r=>r.id)
+  for(const r of R.research.all())if(r.campaign==='coating'&&r.levels)g.state.researchLv[r.id]=1
   for(const r of R.rules.all())g.state.rules[r.id]='mastered'
   for(const r of R.resources.all())g.state.res[r.id]=new Decimal('1e240')
   g.invalidate()
