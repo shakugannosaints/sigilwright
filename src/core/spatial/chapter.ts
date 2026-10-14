@@ -4,6 +4,7 @@ export interface DimensionProgress {
   version: 1
   practices: Record<string, number>
   discoveries: Record<string, number>
+  /** Preserved legacy tutorial bookkeeping; practices come from actual production. */
   guideDone: string[]
   introSeen: boolean
   /** The editor arrival is independent of the retired explanatory popup. */
@@ -19,14 +20,6 @@ export const DIMENSION_CHAPTERS = [
   { id: 'solids', practice: 'solid', lesson: 'volume', next: 'ternary' },
   { id: 'ternary', practice: 'ternary', lesson: 'competition', next: 'compound' },
   { id: 'compound', practice: 'world', lesson: 'system', next: undefined },
-] as const
-export const DIMENSION_LEARNING = [
-  { required:['entry'], optional:[], hint:'reuse' },
-  { required:['spheres','binaryGeometry'], optional:['intersections','planeOffset'], hint:'contact' },
-  { required:['binary'], optional:['link','planeConstruct','support'], hint:'materials' },
-  { required:['solids'], optional:['octahedron','icosahedron','dodecahedron','duality','planeFree','supportSolid'], hint:'solids' },
-  { required:['ternary'], optional:['ternaryDirect','ternaryMixed','link'], hint:'routes' },
-  { required:['compound','worldCore'], optional:['array','symmetry','depth','capacity','worldCapacity','support'], hint:'world' },
 ] as const
 export type DimensionPractice = typeof DIMENSION_CHAPTERS[number]['practice']
 

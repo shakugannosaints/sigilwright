@@ -1,4 +1,3 @@
-import { DimensionStudioGuide } from './DimensionStudioGuide'
 import { spatialCapabilities, spatialEditPermission, spatialPermissionIssues, hasSpatialAbility, spatialAbilityResearch } from '../../core/spatial/permissions'
 import { R } from '../../core/registry'
 import { Help, Tip, TipBody } from '../kit/Tip'
@@ -210,7 +209,6 @@ export function SpatialStudio() {
        {st.designId&&<IconButton label={t('share.title')} icon="share" onClick={()=>useUI.getState().setModal({kind:'share',designId:st.designId!})}/>}
       <button className="btn primary sm" data-guide="save" disabled={!doc.spatial.objects.length||!!st.designId&&!dirty} onClick={()=>saveCurrent()}><Icon name="save"/>{t('studio.save')}</button>
     </header>
-    <DimensionStudioGuide doc={doc} saved={!!st.designId&&!dirty} save={()=>saveCurrent()} view={()=>navigate('plane')} section={()=>setClip(0)}/>
     <div className={'spatial-workspace mobile-'+panel}>
       <aside className="spatial-tools panel">
         <section className="spatial-tool-section">

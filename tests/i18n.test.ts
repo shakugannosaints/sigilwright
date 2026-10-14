@@ -63,7 +63,7 @@ function requiredKeys(): Set<string> {
 }
 
 // Prefer positive capability prose; status messages and technical limits need precise causes.
-const NEGATIVE = /不能|无法|不会|不可|不得|没有|未解锁|不足|禁止|无效|不再|不支持|失败|错误|(?<!分|识)别(?!名)|勿|非法|不允许|尚未|未能/
+const NEGATIVE = /不能|无法|不会|不可|不得|没有|未解锁|不足|禁止|无效|不再|不支持|失败|错误|(?<!分|识)别(?!名)|勿|非法|不允许|尚未|未能|不作为[^。；]*前置|不是[^。；]*前置|不改变几何判据/
 
 describe('i18n', () => {
   const need = requiredKeys()
@@ -87,7 +87,7 @@ describe('i18n', () => {
     for(const key of Object.keys(dict))if(key.startsWith('coating.reason.')||key.startsWith('paint.'))operational.add(key)
     for(const key of ['coating.unfinished','coating.unmastered','coating.unresolved'])operational.add(key)
     // These definitions explain material conservation, geometry scope and local colour matching.
-    const technicalLimits = new Set(['world.practice.help','glossary.worldSupport.body','dimension.lesson.competition.body','dimension.lesson.system.body','dimension.explore.linkedTriple.desc','world.visibility','world.role.help','wiki.dimension.chapters.0','wiki.dimension.world.0','wiki.dimension.world.1','wiki.dimension.ending.0','wiki.dimension.ending.1','wiki.dimension.geometry.0','wiki.dimension.fusion.0','wiki.dimension.planes.0','wiki.dimension.links.0','wiki.dimension.previews.0','spatial.construct.sphereSphere.help','spatial.construct.segmentPoints.help','spatial.permission','processing.relation.opposition', 'wiki.ink-processing.network.0', 'wiki.ink-processing.coating.1', 'wiki.ink-processing.settlement.2'])
+    const technicalLimits = new Set(['wiki.dimension.previews.0','spatial.permission','processing.relation.opposition', 'wiki.ink-processing.network.0', 'wiki.ink-processing.coating.1', 'wiki.ink-processing.settlement.2', 'wiki.ink-processing.trials.0'])
     const bad = Object.entries(dict).filter(([k, v]) => !narrative.has(k) && !operational.has(k) && !rewardDefinitions.has(k) && !technicalLimits.has(k) && k !== 'save.prepare.failed' && !k.startsWith('ui.text.') && !k.startsWith('named.curio.receipt.') && !k.startsWith('flavor.') && !k.endsWith('.riddle') && NEGATIVE.test(v)).map(([k, v]) => `${k}: ${v}`)
     expect(bad).toEqual([])
   })

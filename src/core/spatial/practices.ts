@@ -46,10 +46,9 @@ export function settleDimensionProgress(g: Game, seconds: number): void {
   const normals=firstCores.filter(c=>c.planar).map(planeNormal).filter(n=>n!==undefined)
   if(normals.some((n,i)=>normals.slice(i+1).some(m=>Math.abs(dot3(n,m))<1-CONTACT_EPS))||firstCores.some(c=>c.solid))record(g,'orientation')
   if(analyses.some(a=>a.spatial!.fusions.some(f=>f.route==='geometric'&&f.sources.length===2)))record(g,'binary')
-  const inspected=g.state.dimensionProgress.guideDone
-  if(g.hasResearch('r.dimension.binary')&&g.rate('fireWind').gt(0)&&g.rate('earthWater').gt(0)&&inspected.includes('routes'))record(g,'supply')
+  if(g.hasResearch('r.dimension.binary')&&g.rate('fireWind').gt(0)&&g.rate('earthWater').gt(0))record(g,'supply')
   if(analyses.some(a=>a.spatial!.cores.some(c=>c.value>0&&c.solid)&&a.lines.some(l=>l.active&&['st.space.insphere','st.space.circumsphere'].includes(l.rule))))record(g,'solid')
-  if(g.hasResearch('r.dimension.ternary')&&TERNARY_ELEMENTS.filter(e=>g.rate(e).gt(0)).length>=2&&inspected.includes('competition'))record(g,'ternary')
+  if(g.hasResearch('r.dimension.ternary')&&TERNARY_ELEMENTS.filter(e=>g.rate(e).gt(0)).length>=2)record(g,'ternary')
   for(const a of analyses)g.notice(a)
   if(!w?.complete)return
   noticeSpatial(g,w.analysis,w.support.length&&w.nonCoplanar?['support']:[])

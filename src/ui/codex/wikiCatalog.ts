@@ -1,3 +1,5 @@
+import { SPATIAL_EXPLORATIONS } from '../../core/spatial/exploration'
+
 export type WikiBlock =
   | { kind: 'text' | 'note' | 'formula'; key: string }
   | { kind: 'steps'; items: string[] }
@@ -1392,8 +1394,7 @@ export const WIKI_ENTRIES: WikiEntry[] = [
 
 WIKI_GROUPS.push({id:'dimension',title:'wiki.group.dimension',icon:'sub'})
 WIKI_ENTRIES.push({id:'dimension',group:'dimension',title:'wiki.dimension.title',intro:'wiki.dimension.intro',sections:[
- {id:'chapters',title:'wiki.dimension.chapters.title',blocks:[{kind:'text',key:'wiki.dimension.chapters.0'},{kind:'steps',items:['dimension.question.entry','dimension.question.spheres','dimension.question.binary','dimension.question.solids','dimension.question.ternary','dimension.question.compound']}]},
- {id:'pacing',title:'wiki.dimension.pacing.title',blocks:[{kind:'text',key:'wiki.dimension.pacing.0'},{kind:'text',key:'wiki.dimension.pacing.1'}]},
+ {id:'chapters',title:'wiki.dimension.chapters.title',blocks:[{kind:'text',key:'wiki.dimension.chapters.0'},{kind:'text',key:'wiki.dimension.chapters.1'}]},
  {id:'world',title:'wiki.dimension.world.title',blocks:[{kind:'text',key:'wiki.dimension.world.0'},{kind:'text',key:'wiki.dimension.world.1'},{kind:'formula',key:'wiki.dimension.world.2'}]},
  {id:'ending',title:'wiki.dimension.ending.title',blocks:[{kind:'text',key:'wiki.dimension.ending.0'},{kind:'text',key:'wiki.dimension.ending.1'}]},
  {id:'geometry',title:'wiki.dimension.geometry.title',blocks:[{kind:'text',key:'wiki.dimension.geometry.0'}]},
@@ -1403,6 +1404,7 @@ WIKI_ENTRIES.push({id:'dimension',group:'dimension',title:'wiki.dimension.title'
  {id:'fusion',title:'wiki.dimension.fusion.title',blocks:[{kind:'text',key:'wiki.dimension.fusion.0'},{kind:'formula',key:'wiki.dimension.fusion.1'}]},
  {id:'links',title:'wiki.dimension.links.title',blocks:[{kind:'text',key:'wiki.dimension.links.0'},{kind:'formula',key:'wiki.dimension.links.1'}]},
  {id:'duality',title:'wiki.dimension.duality.title',blocks:[{kind:'text',key:'wiki.dimension.duality.0'}]},
+ {id:'exploration',title:'wiki.dimension.exploration.title',blocks:[{kind:'table',headers:['wiki.dimension.exploration.name','wiki.dimension.exploration.condition'],rows:SPATIAL_EXPLORATIONS.map(e=>['dimension.explore.'+e.id,'dimension.explore.'+e.id+'.desc'])}]},
  {id:'previews',title:'wiki.dimension.previews.title',blocks:[{kind:'text',key:'wiki.dimension.previews.0'}]},
  {id:'furnace',title:'wiki.dimension.furnace.title',blocks:[{kind:'text',key:'wiki.dimension.furnace.0'}]},
  {id:'migration',title:'wiki.dimension.migration.title',blocks:[{kind:'text',key:'wiki.dimension.migration.0'}]},

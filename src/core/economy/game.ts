@@ -945,13 +945,6 @@ export class Game {
     this.setBlueprint({...clone(plan.blueprint),nodes:plan.blueprint.nodes.map(n=>({...clone(n),id:ids.get(n.id)!})),links:plan.blueprint.links.map(l=>({...l,id:this.uid('l'),from:ids.get(l.from)!,to:ids.get(l.to)!}))},false)
     return this.replaceWorldLayout({version:1,revision:0,placements:plan.placements.map(p=>({...clone(p),node:ids.get(p.node)!})),hub:plan.hub&&ids.get(plan.hub),core:plan.core&&ids.get(plan.core),run:{key:'',seconds:0}})
   }
-  acknowledgeDimensionLesson(id: string): boolean {
-    if (!['orient','contact','routes','volume','competition','system'].includes(id) || !this.worldAnalysis()?.complete) return false
-    const p=this.state.dimensionProgress
-    if(id==='orient'&&p.practices.orientation===undefined)return false
-    if(!p.guideDone.includes(id)) { p.guideDone=[...p.guideDone,id]; this.bus.emit('change',undefined) }
-    return true
-  }
   createSpatialPractice(name: string): string | undefined {
     if(!this.hasResearch('r.dimension.entry'))return
     const reusable=this.state.blueprint.nodes.find(n=>n.type==='sigil'&&n.design&&!this.state.spatialWorld.placements.some(p=>p.node===n.id)&&this.isGeneratorNode(n)&&this.generatorEnabled(n))

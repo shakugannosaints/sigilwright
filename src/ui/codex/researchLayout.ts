@@ -1,6 +1,17 @@
 import type { ResearchDef } from '../../core/economy/types'
 
 type Node = Pick<ResearchDef, 'id' | 'col' | 'row' | 'requires'>
+/** Append later studies to each original branch without reusing its grid cells. */
+export function unifiedResearchNodes<T extends Node & Pick<ResearchDef, 'campaign'>>(nodes: readonly T[]): T[] {
+  const offsets = new Map<ResearchDef['campaign'], number>()
+  let next = 0
+  for (const campaign of [undefined, 'dimension', 'coating'] as const) {
+    const group = nodes.filter(r => r.campaign === campaign)
+    offsets.set(campaign, next)
+    if (group.length) next += Math.max(...group.map(r => r.col)) + 1
+  }
+  return nodes.map(r => ({ ...r, col: r.col + offsets.get(r.campaign)! }))
+}
 type Point = { x: number; y: number }
 type Side = 'left' | 'right' | 'top' | 'bottom'
 type GridNode = Node & { ci: number; ri: number }

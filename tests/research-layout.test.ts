@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import '../src/content'
 import { R } from '../src/core/registry'
 import { BAL } from '../src/content/economy/balance'
-import { researchLayout } from '../src/ui/codex/researchLayout'
+import { researchLayout, unifiedResearchNodes } from '../src/ui/codex/researchLayout'
 
 type Point = { x: number; y: number }
 function renderedSegments(d: string): { a: Point; b: Point }[] {
@@ -49,6 +49,18 @@ describe('research tree layout', () => {
     }
   })
 
+  it('joins later studies to original branches without changing content or original grid coordinates', () => {
+    const all = R.research.all().filter(r => !r.disabled && !r.retired)
+    const before = JSON.stringify(all)
+    for (const branch of new Set(all.map(r => r.branch))) {
+      const original = all.filter(r => r.branch === branch), nodes = unifiedResearchNodes(original)
+      expect(new Set(nodes.map(r => `${r.col}:${r.row}`)).size).toBe(nodes.length)
+      expect(unifiedResearchNodes([...original].reverse()).reverse()).toEqual(nodes)
+      for (const r of nodes.filter(r => !r.campaign)) expect(r.col).toBe(R.research.must(r.id).col)
+    }
+    expect(JSON.stringify(all)).toBe(before)
+  })
+
   it('reserves enough columns for each complete chapter of engineering', () => {
     let previousRight = -1
     for (const course of BAL.progression.courses) {
@@ -80,8 +92,8 @@ describe('research tree layout', () => {
 
   it.each([1, 1.5])('keeps all registered cards separate and within their branches at font scale %s', scale => {
     const all = R.research.all().filter(r => !r.disabled && !r.retired)
-    for (const campaign of [undefined, 'dimension', 'coating'] as const) for (const branch of new Set(all.map(r => r.branch))) {
-      const nodes = all.filter(r => r.branch === branch && r.campaign === campaign)
+    for (const branch of new Set(all.map(r => r.branch))) {
+      const nodes = unifiedResearchNodes(all.filter(r => r.branch === branch))
       const w = 188 * scale, h = 86 * scale
       const layout = researchLayout(nodes, { w, h, scale })
       expect(layout.positions.size).toBe(nodes.length)
@@ -95,7 +107,7 @@ describe('research tree layout', () => {
         expect(p.y + h).toBeLessThanOrEqual(layout.height)
         for (const [other, q] of points.slice(i + 1)) {
           expect(p.x + w <= q.x || q.x + w <= p.x || p.y + h <= q.y || q.y + h <= p.y, `${id} overlaps ${other}`).toBe(true)
-          expect(Math.sign(p.x - q.x), `${id} and ${other} changed column order`).toBe(Math.sign(R.research.must(id).col - R.research.must(other).col))
+          expect(Math.sign(p.x - q.x), `${id} and ${other} changed column order`).toBe(Math.sign(nodes.find(r => r.id === id)!.col - nodes.find(r => r.id === other)!.col))
           expect(Math.sign(p.y - q.y), `${id} and ${other} changed row order`).toBe(Math.sign(R.research.must(id).row - R.research.must(other).row))
         }
       }
@@ -105,8 +117,8 @@ describe('research tree layout', () => {
   it.each([1, 1.15, 1.3, 1.5])('routes every real prerequisite without covering cards or merging unrelated paths at scale %s', scale => {
     const all = R.research.all().filter(r => !r.disabled && !r.retired)
     const w = 188 * scale, h = 86 * scale
-    for (const campaign of [undefined, 'dimension', 'coating'] as const) for (const branch of new Set(all.map(r => r.branch))) {
-      const nodes = all.filter(r => r.branch === branch && r.campaign === campaign), layout = researchLayout(nodes, { w, h, scale })
+    for (const branch of new Set(all.map(r => r.branch))) {
+      const nodes = unifiedResearchNodes(all.filter(r => r.branch === branch)), layout = researchLayout(nodes, { w, h, scale })
       const overlaps: string[] = []
       const segments = layout.links.flatMap(link => {
         expect(link.d).not.toMatch(/NaN|Infinity|[CHV]/)

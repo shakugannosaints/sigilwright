@@ -14,6 +14,7 @@ import { CALCULATION_TERMS, calculationText } from '../src/ui/kit/calculations'
 import { WIKI_ENTRIES, WIKI_GROUPS, type WikiBlock } from '../src/ui/codex/wikiCatalog'
 import { searchWiki, wikiBlockText, wikiEntryText, wikiText } from '../src/ui/codex/wikiText'
 import { PROCESSING_METHODS, PROCESSING_SPATIAL_LAWS } from '../src/core/ink/processing'
+import { SPATIAL_EXPLORATIONS } from '../src/core/spatial/exploration'
 
 const locale = getLocale()
 afterEach(() => setLocale(locale))
@@ -25,6 +26,13 @@ const keys = (block: WikiBlock): string[] => {
     default: return []
   }
 }
+it('explains spatial mechanisms and every exploration in the embedded wiki', () => {
+  const entry = WIKI_ENTRIES.find(e => e.id === 'dimension')!
+  const referenced = entry.sections.flatMap(s => s.blocks.flatMap(keys))
+  for (const e of SPATIAL_EXPLORATIONS) expect(referenced).toContain('dimension.explore.' + e.id + '.desc')
+  expect(referenced.some(k => /^dimension\.(question|lesson|step)\./.test(k))).toBe(false)
+  expect(entry.sections.some(s => s.id === 'pacing')).toBe(false)
+})
 it('has stable unique entry IDs, complete translations and valid related links', () => {
   const wikiKeys = (dict: Record<string, string>) => Object.keys(dict).filter(key => key.startsWith('wiki.')).sort()
   expect(wikiKeys(en)).toEqual(wikiKeys(zh))

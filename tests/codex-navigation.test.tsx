@@ -51,6 +51,18 @@ it('shows the first research at the start of the connected tree, even before it 
   expect(html).not.toContain('cx-chapter-label')
 })
 
+it('shows planar, spatial and coloring studies together after graduation', () => {
+  game.state = new Game().state
+  game.state.flags.altar = 1
+  game.state.flags.ending = 1
+  game.state.ward = 6
+  game.invalidate()
+  const html = tree('r.coating.entry')
+  for (const id of ['r.square', 'r.dimension.entry', 'r.coating.entry']) expect(html).toContain(`data-guide="res-${id}"`)
+  expect(html).toMatch(/data-guide="res-r.coating.entry"[^>]*class="[^"]*picked/)
+  expect(html).not.toContain('cx-campaigns')
+})
+
 it('highlights available research while retaining prerequisites and selected completed research', () => {
   game.state = new Game().state
   game.state.flags.altar = 1
