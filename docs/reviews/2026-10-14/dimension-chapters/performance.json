@@ -1,0 +1,26 @@
+[
+  {
+    "objects": 128,
+    "refs": 8,
+    "standaloneMs": 225.72270000000003,
+    "worldMs": 260.9871999999999,
+    "cachedMs": 0.34369999999989886,
+    "paths": 398,
+    "points": 3697,
+    "cores": 95,
+    "candidates": 4920,
+    "complete": true
+  },
+  {
+    "objects": 512,
+    "refs": 32,
+    "standaloneMs": 378.1505000000002,
+    "worldMs": 1453.2977999999998,
+    "cachedMs": 0.5753999999997177,
+    "paths": 1592,
+    "points": 14788,
+    "cores": 380,
+    "candidates": 21030,
+    "complete": true
+  }
+]

@@ -1,0 +1,92 @@
+{
+  "geometry": {
+    "load": 5.798433803181955,
+    "capacity": 256,
+    "slots": 6,
+    "unit": "5.533291803101657e49",
+    "rates": {
+      "fireEarthWater": "2.2025516036066355e40",
+      "fireEarthWind": "2.797044785383791e40",
+      "fireWaterWind": "2.4498441357134384e40",
+      "earthWaterWind": "2.2025516036063113e40",
+      "aether": "7669427.8301214"
+    },
+    "core": {
+      "ratio": 1,
+      "cover": 1.38347139150607,
+      "externalOpen": 0,
+      "in": 3.723896211511965e-9,
+      "supply.fireEarthWater": 3.2025516036066227e+40,
+      "gap.fireEarthWater": 0,
+      "supply.fireEarthWind": 3.7970447853838126e+40,
+      "gap.fireEarthWind": 0,
+      "supply.fireWaterWind": 3.4498441357134656e+40,
+      "gap.fireWaterWind": 0,
+      "supply.earthWaterWind": 3.2025516036063083e+40,
+      "gap.earthWaterWind": 0,
+      "supply.aether": 27669427.830121398,
+      "gap.aether": 0
+    },
+    "seconds": 60
+  },
+  "rings": {
+    "load": 9.638433803181957,
+    "capacity": 256,
+    "slots": 6,
+    "unit": "5.533291803101657e49",
+    "rates": {
+      "fireEarthWater": "1.401913702705063e40",
+      "fireEarthWind": "1.8477835890379077e40",
+      "fireWaterWind": "1.5873831017851427e40",
+      "earthWaterWind": "1.401913702704719e40",
+      "aether": "7669427.8301214"
+    },
+    "core": {
+      "ratio": 1,
+      "cover": 1.38347139150607,
+      "externalOpen": 0,
+      "in": 3.107084708788736e-9,
+      "supply.fireEarthWater": 2.4019137027050456e+40,
+      "gap.fireEarthWater": 0,
+      "supply.fireEarthWind": 2.847783589037906e+40,
+      "gap.fireEarthWind": 0,
+      "supply.fireWaterWind": 2.587383101785142e+40,
+      "gap.fireWaterWind": 0,
+      "supply.earthWaterWind": 2.4019137027047312e+40,
+      "gap.earthWaterWind": 0,
+      "supply.aether": 27669427.830121398,
+      "gap.aether": 0
+    },
+    "seconds": 60
+  },
+  "furnaces": {
+    "load": 5.798433803181956,
+    "capacity": 256,
+    "slots": 6,
+    "unit": "5.533291803101657e49",
+    "rates": {
+      "fireEarthWater": "2.2707275078577247e39",
+      "fireEarthWind": "6.3609700104715925e39",
+      "fireWaterWind": "2.2707275078541582e39",
+      "earthWaterWind": "2.2707275078527465e39",
+      "aether": "7669427.8301214"
+    },
+    "core": {
+      "ratio": 1,
+      "cover": 1.2270727507852761,
+      "externalOpen": 0,
+      "in": 2.3279508777568713e-9,
+      "supply.fireEarthWater": 1.227072750785762e+40,
+      "gap.fireEarthWater": 0,
+      "supply.fireEarthWind": 1.6360970010471467e+40,
+      "gap.fireEarthWind": 0,
+      "supply.fireWaterWind": 1.2270727507854205e+40,
+      "gap.fireWaterWind": 0,
+      "supply.earthWaterWind": 1.22707275078528e+40,
+      "gap.earthWaterWind": 0,
+      "supply.aether": 27669427.830121398,
+      "gap.aether": 0
+    },
+    "seconds": 60
+  }
+}

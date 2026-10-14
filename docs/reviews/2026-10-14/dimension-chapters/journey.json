@@ -1,0 +1,69 @@
+{
+  "waits": [
+    {
+      "research": "entry",
+      "seconds": 0
+    },
+    {
+      "research": "spheres",
+      "seconds": 334.892290577769
+    },
+    {
+      "research": "binaryGeometry",
+      "seconds": 75.86536322222453
+    },
+    {
+      "research": "planeOffset",
+      "seconds": 38.85189954444491
+    },
+    {
+      "research": "binary",
+      "seconds": 1004.5287712777663
+    },
+    {
+      "research": "solids",
+      "seconds": 0
+    },
+    {
+      "research": "octahedron",
+      "seconds": 0
+    },
+    {
+      "research": "icosahedron",
+      "seconds": 0
+    },
+    {
+      "research": "dodecahedron",
+      "seconds": 0
+    },
+    {
+      "research": "support",
+      "seconds": 0
+    },
+    {
+      "research": "ternary",
+      "seconds": 2997.559386477732
+    },
+    {
+      "research": "ternaryDirect",
+      "seconds": 694.3170402776493
+    },
+    {
+      "research": "compound",
+      "seconds": 0
+    },
+    {
+      "research": "worldCore",
+      "seconds": 0
+    }
+  ],
+  "economicWait": 5146.014751377586,
+  "practices": {
+    "orientation": 1,
+    "binary": 465,
+    "supply": 1493,
+    "solid": 1495,
+    "ternary": 5266,
+    "world": 5331
+  }
+}
