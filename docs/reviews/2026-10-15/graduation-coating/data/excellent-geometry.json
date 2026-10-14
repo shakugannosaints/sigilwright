@@ -1,0 +1,1994 @@
+{
+  "optimized": true,
+  "route": "geometry",
+  "coating": true,
+  "colorCheckpoints": [
+    {
+      "chapter": 1,
+      "research": [
+        "r.coating.entry",
+        "r.coating.color.earth",
+        "r.coating.color.water",
+        "r.coating.color.wind",
+        "r.coating.color.aether",
+        "r.coating.law.reference",
+        "r.coating.refine.core"
+      ],
+      "rates": {
+        "mana": "0",
+        "fire": "2.07993724806175e80",
+        "earth": "3.1013587491832593e77",
+        "water": "3.485830628198664e77",
+        "wind": "4.062307746374602e76",
+        "insight": "3.2598939758983283e82",
+        "stardust": "0",
+        "steam": "1.1066838046551957e78",
+        "magma": "9.913422409505701e77",
+        "thunder": "1.828038485868572e77",
+        "dust": "1.828038485868572e77",
+        "crown": "0",
+        "aether": "9.722082744465041e52",
+        "seal": "0",
+        "fireWind": "0",
+        "earthWater": "0",
+        "fireEarthWater": "0",
+        "fireEarthWind": "0",
+        "fireWaterWind": "0",
+        "earthWaterWind": "0"
+      },
+      "quota": 8
+    },
+    {
+      "chapter": 2,
+      "research": [
+        "r.coating.entry",
+        "r.coating.color.earth",
+        "r.coating.color.water",
+        "r.coating.color.wind",
+        "r.coating.color.aether",
+        "r.coating.law.reference",
+        "r.coating.refine.core",
+        "r.coating.law.weave",
+        "r.coating.law.domain",
+        "r.coating.capacity"
+      ],
+      "rates": {
+        "mana": "0",
+        "fire": "6.925904500860485e79",
+        "earth": "2.0675724994555056e77",
+        "water": "2.184575138001285e77",
+        "wind": "2.708205164249734e76",
+        "insight": "2.1832395500114816e82",
+        "stardust": "0",
+        "steam": "6.9599561886413035e77",
+        "magma": "6.6089482730038e77",
+        "thunder": "1.218692323912381e77",
+        "dust": "1.218692323912381e77",
+        "crown": "0",
+        "aether": "6.481388496310026e52",
+        "seal": "0",
+        "fireWind": "0",
+        "earthWater": "0",
+        "fireEarthWater": "0",
+        "fireEarthWind": "0",
+        "fireWaterWind": "0",
+        "earthWaterWind": "0"
+      },
+      "quota": 12
+    },
+    {
+      "chapter": 3,
+      "research": [
+        "r.coating.entry",
+        "r.coating.color.earth",
+        "r.coating.color.water",
+        "r.coating.color.wind",
+        "r.coating.color.aether",
+        "r.coating.law.reference",
+        "r.coating.refine.core",
+        "r.coating.law.weave",
+        "r.coating.law.domain",
+        "r.coating.capacity",
+        "r.coating.law.symmetry",
+        "r.coating.refine.symmetry"
+      ],
+      "rates": {
+        "mana": "0",
+        "fire": "2.0777713502581463e80",
+        "earth": "6.202717498366519e77",
+        "water": "6.553725414003858e77",
+        "wind": "8.124615492749205e76",
+        "insight": "0",
+        "stardust": "0",
+        "steam": "2.087986856592392e78",
+        "magma": "1.9826844819011407e78",
+        "thunder": "3.6560769717371446e77",
+        "dust": "3.6560769717371446e77",
+        "crown": "0",
+        "aether": "1.9444165488930083e53",
+        "seal": "0",
+        "fireWind": "7.438212752058214e58",
+        "earthWater": "6.70935475976959e58",
+        "fireEarthWater": "0",
+        "fireEarthWind": "0",
+        "fireWaterWind": "0",
+        "earthWaterWind": "0"
+      },
+      "quota": 18
+    },
+    {
+      "chapter": 4,
+      "research": [
+        "r.coating.entry",
+        "r.coating.color.earth",
+        "r.coating.color.water",
+        "r.coating.color.wind",
+        "r.coating.color.aether",
+        "r.coating.law.reference",
+        "r.coating.refine.core",
+        "r.coating.law.weave",
+        "r.coating.law.domain",
+        "r.coating.capacity",
+        "r.coating.law.symmetry",
+        "r.coating.refine.symmetry",
+        "r.coating.law.duality"
+      ],
+      "rates": {
+        "mana": "0",
+        "fire": "2.0777713502581463e80",
+        "earth": "6.202717498366519e77",
+        "water": "6.553725414003858e77",
+        "wind": "8.124615492749205e76",
+        "insight": "0",
+        "stardust": "0",
+        "steam": "2.087986856592392e78",
+        "magma": "1.9826844819011407e78",
+        "thunder": "3.6560769717371446e77",
+        "dust": "3.6560769717371446e77",
+        "crown": "0",
+        "aether": "1.9444165488930083e53",
+        "seal": "0",
+        "fireWind": "8.355253260956031e58",
+        "earthWater": "7.260026673938669e58",
+        "fireEarthWater": "0",
+        "fireEarthWind": "0",
+        "fireWaterWind": "0",
+        "earthWaterWind": "0"
+      },
+      "quota": 26
+    },
+    {
+      "chapter": 5,
+      "research": [
+        "r.coating.entry",
+        "r.coating.color.earth",
+        "r.coating.color.water",
+        "r.coating.color.wind",
+        "r.coating.color.aether",
+        "r.coating.law.reference",
+        "r.coating.refine.core",
+        "r.coating.law.weave",
+        "r.coating.law.domain",
+        "r.coating.capacity",
+        "r.coating.law.symmetry",
+        "r.coating.refine.symmetry",
+        "r.coating.law.duality"
+      ],
+      "rates": {
+        "mana": "0",
+        "fire": "2.07993724806175e80",
+        "earth": "3.1013587491832593e77",
+        "water": "3.485830628198664e77",
+        "wind": "4.062307746374602e76",
+        "insight": "0",
+        "stardust": "0",
+        "steam": "1.1066838046551957e78",
+        "magma": "9.913422409505701e77",
+        "thunder": "1.828038485868572e77",
+        "dust": "1.828038485868572e77",
+        "crown": "0",
+        "aether": "1.434282416753631e53",
+        "seal": "0",
+        "fireWind": "0",
+        "earthWater": "0",
+        "fireEarthWater": "1.5943568748179413e58",
+        "fireEarthWind": "2.165875505857879e58",
+        "fireWaterWind": "2.173089040043082e58",
+        "earthWaterWind": "2.160817069923021e58"
+      },
+      "quota": 36
+    },
+    {
+      "chapter": 6,
+      "research": [
+        "r.coating.entry",
+        "r.coating.color.earth",
+        "r.coating.color.water",
+        "r.coating.color.wind",
+        "r.coating.color.aether",
+        "r.coating.law.reference",
+        "r.coating.refine.core",
+        "r.coating.law.weave",
+        "r.coating.law.domain",
+        "r.coating.capacity",
+        "r.coating.law.symmetry",
+        "r.coating.refine.symmetry",
+        "r.coating.law.duality"
+      ],
+      "rates": {
+        "mana": "0",
+        "fire": "2.07993724806175e80",
+        "earth": "3.1013587491832593e77",
+        "water": "3.485830628198664e77",
+        "wind": "4.062307746374602e76",
+        "insight": "0",
+        "stardust": "0",
+        "steam": "1.1066838046551957e78",
+        "magma": "9.913422409505701e77",
+        "thunder": "1.828038485868572e77",
+        "dust": "1.828038485868572e77",
+        "crown": "0",
+        "aether": "1.434282416753631e53",
+        "seal": "0",
+        "fireWind": "0",
+        "earthWater": "0",
+        "fireEarthWater": "1.5943568748179413e58",
+        "fireEarthWind": "2.165875505857879e58",
+        "fireWaterWind": "2.173089040043082e58",
+        "earthWaterWind": "2.160817069923021e58"
+      },
+      "quota": 48
+    }
+  ],
+  "coatingOptional": [
+    {
+      "research": "r.coating.refine.reference",
+      "chapter": 1,
+      "level": 1,
+      "seconds": 22.920409489898017,
+      "cost": {
+        "insight": "2.4000000000000017e84"
+      }
+    },
+    {
+      "research": "r.coating.refine.reference",
+      "chapter": 1,
+      "level": 2,
+      "seconds": 157.4203717350374,
+      "cost": {
+        "insight": "3.840000000000005e84",
+        "aether": "1.6000000000000008e55"
+      }
+    },
+    {
+      "research": "r.dimension.intersections",
+      "chapter": 2,
+      "level": 1,
+      "seconds": 18.83290314860302,
+      "cost": {
+        "insight": "1.2499999999999996e83",
+        "aether": "3.75e54"
+      }
+    },
+    {
+      "research": "r.coating.color.steam",
+      "chapter": 2,
+      "level": 1,
+      "seconds": 87.78271174595736,
+      "cost": {
+        "insight": "3.0000000000000013e84"
+      }
+    },
+    {
+      "research": "r.coating.color.magma",
+      "chapter": 2,
+      "level": 1,
+      "seconds": 87.78271174595736,
+      "cost": {
+        "insight": "3.0000000000000013e84"
+      }
+    },
+    {
+      "research": "r.coating.color.thunder",
+      "chapter": 2,
+      "level": 1,
+      "seconds": 87.78271174595736,
+      "cost": {
+        "insight": "3.0000000000000013e84"
+      }
+    },
+    {
+      "research": "r.coating.color.dust",
+      "chapter": 2,
+      "level": 1,
+      "seconds": 87.78271174595736,
+      "cost": {
+        "insight": "3.0000000000000013e84"
+      }
+    },
+    {
+      "research": "r.coating.refine.weave",
+      "chapter": 2,
+      "level": 1,
+      "seconds": 67.1711393695932,
+      "cost": {
+        "insight": "2.4000000000000017e84"
+      }
+    },
+    {
+      "research": "r.coating.refine.weave",
+      "chapter": 2,
+      "level": 2,
+      "seconds": 222.50142093230923,
+      "cost": {
+        "insight": "3.840000000000005e84",
+        "aether": "1.6000000000000008e55"
+      }
+    },
+    {
+      "research": "r.coating.refine.weave",
+      "chapter": 2,
+      "level": 3,
+      "seconds": 65.14306446013629,
+      "cost": {
+        "insight": "3.0000000000000013e84",
+        "steam": "1e46"
+      }
+    },
+    {
+      "research": "r.coating.refine.weave",
+      "chapter": 2,
+      "level": 4,
+      "seconds": 223.02877198950335,
+      "cost": {
+        "insight": "4.800000000000004e84",
+        "aether": "1.6000000000000008e55",
+        "magma": "1.6000000000000008e46"
+      }
+    },
+    {
+      "research": "r.coating.refine.domain",
+      "chapter": 2,
+      "level": 1,
+      "seconds": 67.1711393695932,
+      "cost": {
+        "insight": "2.4000000000000017e84"
+      }
+    },
+    {
+      "research": "r.coating.refine.domain",
+      "chapter": 2,
+      "level": 2,
+      "seconds": 222.50142093230923,
+      "cost": {
+        "insight": "3.840000000000005e84",
+        "aether": "1.6000000000000008e55"
+      }
+    },
+    {
+      "research": "r.coating.refine.domain",
+      "chapter": 2,
+      "level": 3,
+      "seconds": 65.14306446013629,
+      "cost": {
+        "insight": "3.0000000000000013e84",
+        "steam": "1e46"
+      }
+    },
+    {
+      "research": "r.coating.refine.domain",
+      "chapter": 2,
+      "level": 4,
+      "seconds": 223.02877198950335,
+      "cost": {
+        "insight": "4.800000000000004e84",
+        "aether": "1.6000000000000008e55",
+        "magma": "1.6000000000000008e46"
+      }
+    },
+    {
+      "research": "r.coating.refine.reference",
+      "chapter": 2,
+      "level": 3,
+      "seconds": 65.14306446013629,
+      "cost": {
+        "insight": "3.0000000000000013e84",
+        "steam": "1e46"
+      }
+    },
+    {
+      "research": "r.coating.refine.reference",
+      "chapter": 2,
+      "level": 4,
+      "seconds": 223.02877198950335,
+      "cost": {
+        "insight": "4.800000000000004e84",
+        "aether": "1.6000000000000008e55",
+        "magma": "1.6000000000000008e46"
+      }
+    },
+    {
+      "research": "r.dimension.link",
+      "chapter": 3,
+      "level": 1,
+      "seconds": 30.783340828611447,
+      "cost": {
+        "fireWind": "1.2499999999999996e53",
+        "earthWater": "1.2499999999999996e53",
+        "insight": "1.2499999999999996e84"
+      }
+    },
+    {
+      "research": "r.dimension.planeConstruct",
+      "chapter": 3,
+      "level": 1,
+      "seconds": 0,
+      "cost": {
+        "fireWind": "1.2499999999999996e53",
+        "earthWater": "1.2499999999999996e53",
+        "insight": "1.2499999999999996e84"
+      }
+    },
+    {
+      "research": "r.dimension.support",
+      "chapter": 3,
+      "level": 1,
+      "seconds": 30.783340828611447,
+      "cost": {
+        "fireWind": "1.2499999999999996e53",
+        "earthWater": "1.2499999999999996e53",
+        "insight": "1.2499999999999996e84"
+      }
+    },
+    {
+      "research": "r.dimension.worldCapacity",
+      "chapter": 3,
+      "level": 1,
+      "seconds": 8.883545178725765,
+      "cost": {
+        "fireWind": "4.000000000000001e52",
+        "earthWater": "4.000000000000001e52",
+        "insight": "4.000000000000001e83"
+      }
+    },
+    {
+      "research": "r.dimension.worldCapacity",
+      "chapter": 3,
+      "level": 2,
+      "seconds": 12.624593429634668,
+      "cost": {
+        "fireWind": "5.333333333333334e52",
+        "earthWater": "5.333333333333334e52",
+        "insight": "5.333333333333334e83"
+      }
+    },
+    {
+      "research": "r.dimension.worldCapacity",
+      "chapter": 3,
+      "level": 3,
+      "seconds": 15.800903743270931,
+      "cost": {
+        "fireWind": "6.666666666666665e52",
+        "earthWater": "6.666666666666665e52",
+        "insight": "6.666666666666665e83"
+      }
+    },
+    {
+      "research": "r.coating.color.fireWind",
+      "chapter": 3,
+      "level": 1,
+      "seconds": 0,
+      "cost": {
+        "fireWind": "3.0000000000000013e60",
+        "earthWater": "3.0000000000000013e60"
+      }
+    },
+    {
+      "research": "r.coating.color.earthWater",
+      "chapter": 3,
+      "level": 1,
+      "seconds": 0,
+      "cost": {
+        "fireWind": "3.0000000000000013e60",
+        "earthWater": "3.0000000000000013e60"
+      }
+    },
+    {
+      "research": "r.coating.law.link",
+      "chapter": 3,
+      "level": 1,
+      "seconds": 0,
+      "cost": {
+        "fireWind": "3.0000000000000013e60",
+        "earthWater": "3.0000000000000013e60"
+      }
+    },
+    {
+      "research": "r.coating.refine.weave",
+      "chapter": 3,
+      "level": 5,
+      "seconds": 63.41675060707863,
+      "cost": {
+        "insight": "3.0000000000000013e84",
+        "fireWind": "3.0000000000000013e60"
+      }
+    },
+    {
+      "research": "r.coating.refine.weave",
+      "chapter": 3,
+      "level": 6,
+      "seconds": 74.5895779402837,
+      "cost": {
+        "aether": "1.6000000000000008e55",
+        "earthWater": "4.800000000000004e60"
+      }
+    },
+    {
+      "research": "r.coating.refine.domain",
+      "chapter": 3,
+      "level": 5,
+      "seconds": 63.41675060707863,
+      "cost": {
+        "insight": "3.0000000000000013e84",
+        "fireWind": "3.0000000000000013e60"
+      }
+    },
+    {
+      "research": "r.coating.refine.domain",
+      "chapter": 3,
+      "level": 6,
+      "seconds": 74.5895779402837,
+      "cost": {
+        "aether": "1.6000000000000008e55",
+        "earthWater": "4.800000000000004e60"
+      }
+    },
+    {
+      "research": "r.coating.refine.link",
+      "chapter": 3,
+      "level": 1,
+      "seconds": 60.61805795770071,
+      "cost": {
+        "insight": "2.4000000000000017e84"
+      }
+    },
+    {
+      "research": "r.coating.refine.link",
+      "chapter": 3,
+      "level": 2,
+      "seconds": 173.42863175865435,
+      "cost": {
+        "insight": "3.840000000000005e84",
+        "aether": "1.6000000000000008e55"
+      }
+    },
+    {
+      "research": "r.coating.refine.link",
+      "chapter": 3,
+      "level": 3,
+      "seconds": 76.40950177560616,
+      "cost": {
+        "insight": "3.0000000000000013e84",
+        "steam": "1e46"
+      }
+    },
+    {
+      "research": "r.coating.refine.link",
+      "chapter": 3,
+      "level": 4,
+      "seconds": 168.9080494303233,
+      "cost": {
+        "insight": "4.800000000000004e84",
+        "aether": "1.6000000000000008e55",
+        "magma": "1.6000000000000008e46"
+      }
+    },
+    {
+      "research": "r.coating.refine.link",
+      "chapter": 3,
+      "level": 5,
+      "seconds": 71.87233244514833,
+      "cost": {
+        "insight": "3.0000000000000013e84",
+        "fireWind": "3.0000000000000013e60"
+      }
+    },
+    {
+      "research": "r.coating.refine.link",
+      "chapter": 3,
+      "level": 6,
+      "seconds": 73.81180016250605,
+      "cost": {
+        "aether": "1.6000000000000008e55",
+        "earthWater": "4.800000000000004e60"
+      }
+    },
+    {
+      "research": "r.coating.refine.reference",
+      "chapter": 3,
+      "level": 5,
+      "seconds": 63.41675060707863,
+      "cost": {
+        "insight": "3.0000000000000013e84",
+        "fireWind": "3.0000000000000013e60"
+      }
+    },
+    {
+      "research": "r.coating.refine.reference",
+      "chapter": 3,
+      "level": 6,
+      "seconds": 74.5895779402837,
+      "cost": {
+        "aether": "1.6000000000000008e55",
+        "earthWater": "4.800000000000004e60"
+      }
+    },
+    {
+      "research": "r.dimension.octahedron",
+      "chapter": 4,
+      "level": 1,
+      "seconds": 30.25236638656251,
+      "cost": {
+        "fireWind": "1.2499999999999996e53",
+        "earthWater": "1.2499999999999996e53",
+        "insight": "1.2499999999999996e84"
+      }
+    },
+    {
+      "research": "r.dimension.icosahedron",
+      "chapter": 4,
+      "level": 1,
+      "seconds": 30.25236638656251,
+      "cost": {
+        "fireWind": "1.2499999999999996e53",
+        "earthWater": "1.2499999999999996e53",
+        "insight": "1.2499999999999996e84"
+      }
+    },
+    {
+      "research": "r.dimension.dodecahedron",
+      "chapter": 4,
+      "level": 1,
+      "seconds": 30.25236638656251,
+      "cost": {
+        "fireWind": "1.2499999999999996e53",
+        "earthWater": "1.2499999999999996e53",
+        "insight": "1.2499999999999996e84"
+      }
+    },
+    {
+      "research": "r.dimension.supportSolid",
+      "chapter": 4,
+      "level": 1,
+      "seconds": 30.45794822462977,
+      "cost": {
+        "fireWind": "1.2499999999999996e53",
+        "earthWater": "1.2499999999999996e53",
+        "insight": "1.2499999999999996e84"
+      }
+    },
+    {
+      "research": "r.dimension.planeFree",
+      "chapter": 4,
+      "level": 1,
+      "seconds": 37.119622776049866,
+      "cost": {
+        "fireWind": "1.5000000000000004e53",
+        "earthWater": "1.5000000000000004e53",
+        "insight": "1.5000000000000004e84"
+      }
+    },
+    {
+      "research": "r.dimension.capacity",
+      "chapter": 4,
+      "level": 1,
+      "seconds": 1.911454369063236,
+      "cost": {
+        "fireWind": "1.5000000000000004e52",
+        "earthWater": "1.5000000000000004e52",
+        "insight": "1.5000000000000004e83"
+      }
+    },
+    {
+      "research": "r.dimension.capacity",
+      "chapter": 4,
+      "level": 2,
+      "seconds": 3.4202358263925694,
+      "cost": {
+        "fireWind": "1.75e52",
+        "earthWater": "1.75e52",
+        "insight": "1.7499999999999714e83"
+      }
+    },
+    {
+      "research": "r.dimension.capacity",
+      "chapter": 4,
+      "level": 3,
+      "seconds": 3.5731289204833767,
+      "cost": {
+        "fireWind": "2.0000000000000004e52",
+        "earthWater": "2.0000000000000004e52",
+        "insight": "2.0000000000000004e83"
+      }
+    },
+    {
+      "research": "r.dimension.capacity",
+      "chapter": 4,
+      "level": 4,
+      "seconds": 4.3701336513356,
+      "cost": {
+        "fireWind": "2.250000000000001e52",
+        "earthWater": "2.250000000000001e52",
+        "insight": "2.250000000000001e83"
+      }
+    },
+    {
+      "research": "r.dimension.capacity",
+      "chapter": 4,
+      "level": 5,
+      "seconds": 4.811250018948977,
+      "cost": {
+        "fireWind": "2.499999999999999e52",
+        "earthWater": "2.499999999999999e52",
+        "insight": "2.499999999999999e83"
+      }
+    },
+    {
+      "research": "r.dimension.capacity",
+      "chapter": 4,
+      "level": 6,
+      "seconds": 5.896478023323744,
+      "cost": {
+        "fireWind": "2.7499999999999787e52",
+        "earthWater": "2.7499999999999787e52",
+        "insight": "2.750000000000024e83"
+      }
+    },
+    {
+      "research": "r.dimension.capacity",
+      "chapter": 4,
+      "level": 7,
+      "seconds": 6.625817664460138,
+      "cost": {
+        "fireWind": "3.0000000000000013e52",
+        "earthWater": "3.0000000000000013e52",
+        "insight": "3.0000000000000013e83"
+      }
+    },
+    {
+      "research": "r.dimension.capacity",
+      "chapter": 4,
+      "level": 8,
+      "seconds": 6.999268942357707,
+      "cost": {
+        "fireWind": "3.249999999999974e52",
+        "earthWater": "3.249999999999974e52",
+        "insight": "3.249999999999974e83"
+      }
+    },
+    {
+      "research": "r.dimension.capacity",
+      "chapter": 4,
+      "level": 9,
+      "seconds": 8.016831857016337,
+      "cost": {
+        "fireWind": "3.5000000000000004e52",
+        "earthWater": "3.5000000000000004e52",
+        "insight": "3.499999999999943e83"
+      }
+    },
+    {
+      "research": "r.dimension.capacity",
+      "chapter": 4,
+      "level": 10,
+      "seconds": 7.6785064084366255,
+      "cost": {
+        "fireWind": "3.75e52",
+        "earthWater": "3.75e52",
+        "insight": "3.75e83"
+      }
+    },
+    {
+      "research": "r.dimension.capacity",
+      "chapter": 4,
+      "level": 11,
+      "seconds": 8.984292596618179,
+      "cost": {
+        "fireWind": "4.000000000000001e52",
+        "earthWater": "4.000000000000001e52",
+        "insight": "4.000000000000001e83"
+      }
+    },
+    {
+      "research": "r.dimension.capacity",
+      "chapter": 4,
+      "level": 12,
+      "seconds": 9.934190421560695,
+      "cost": {
+        "fireWind": "4.250000000000018e52",
+        "earthWater": "4.250000000000018e52",
+        "insight": "4.2499999999999485e83"
+      }
+    },
+    {
+      "research": "r.coating.refine.duality",
+      "chapter": 4,
+      "level": 1,
+      "seconds": 59.88150167758491,
+      "cost": {
+        "insight": "2.4000000000000017e84"
+      }
+    },
+    {
+      "research": "r.coating.refine.duality",
+      "chapter": 4,
+      "level": 2,
+      "seconds": 108.68561009347331,
+      "cost": {
+        "insight": "3.840000000000005e84",
+        "aether": "1.6000000000000008e55"
+      }
+    },
+    {
+      "research": "r.coating.refine.duality",
+      "chapter": 4,
+      "level": 3,
+      "seconds": 76.11044549548562,
+      "cost": {
+        "insight": "3.0000000000000013e84",
+        "steam": "1e46"
+      }
+    },
+    {
+      "research": "r.coating.refine.duality",
+      "chapter": 4,
+      "level": 4,
+      "seconds": 202.1294182113799,
+      "cost": {
+        "insight": "4.800000000000004e84",
+        "aether": "1.6000000000000008e55",
+        "magma": "1.6000000000000008e46"
+      }
+    },
+    {
+      "research": "r.coating.refine.duality",
+      "chapter": 4,
+      "level": 5,
+      "seconds": 46.07327616502756,
+      "cost": {
+        "insight": "3.0000000000000013e84",
+        "fireWind": "3.0000000000000013e60"
+      }
+    },
+    {
+      "research": "r.coating.refine.duality",
+      "chapter": 4,
+      "level": 6,
+      "seconds": 76.33003420063596,
+      "cost": {
+        "aether": "1.6000000000000008e55",
+        "earthWater": "4.800000000000004e60"
+      }
+    },
+    {
+      "research": "r.coating.refine.duality",
+      "chapter": 4,
+      "level": 7,
+      "seconds": 0,
+      "cost": {
+        "fireWind": "3.0000000000000013e60",
+        "earthWater": "3.0000000000000013e60"
+      }
+    },
+    {
+      "research": "r.coating.refine.duality",
+      "chapter": 4,
+      "level": 8,
+      "seconds": 80.61692899747895,
+      "cost": {
+        "fireWind": "4.800000000000004e60",
+        "earthWater": "4.800000000000004e60",
+        "aether": "1.6000000000000008e55"
+      }
+    },
+    {
+      "research": "r.coating.refine.weave",
+      "chapter": 4,
+      "level": 7,
+      "seconds": 0,
+      "cost": {
+        "fireWind": "3.0000000000000013e60",
+        "earthWater": "3.0000000000000013e60"
+      }
+    },
+    {
+      "research": "r.coating.refine.weave",
+      "chapter": 4,
+      "level": 8,
+      "seconds": 80.61692899747895,
+      "cost": {
+        "fireWind": "4.800000000000004e60",
+        "earthWater": "4.800000000000004e60",
+        "aether": "1.6000000000000008e55"
+      }
+    },
+    {
+      "research": "r.coating.refine.domain",
+      "chapter": 4,
+      "level": 7,
+      "seconds": 0,
+      "cost": {
+        "fireWind": "3.0000000000000013e60",
+        "earthWater": "3.0000000000000013e60"
+      }
+    },
+    {
+      "research": "r.coating.refine.domain",
+      "chapter": 4,
+      "level": 8,
+      "seconds": 80.61692899747895,
+      "cost": {
+        "fireWind": "4.800000000000004e60",
+        "earthWater": "4.800000000000004e60",
+        "aether": "1.6000000000000008e55"
+      }
+    },
+    {
+      "research": "r.coating.refine.link",
+      "chapter": 4,
+      "level": 7,
+      "seconds": 0,
+      "cost": {
+        "fireWind": "3.0000000000000013e60",
+        "earthWater": "3.0000000000000013e60"
+      }
+    },
+    {
+      "research": "r.coating.refine.link",
+      "chapter": 4,
+      "level": 8,
+      "seconds": 81.17248455303562,
+      "cost": {
+        "fireWind": "4.800000000000004e60",
+        "earthWater": "4.800000000000004e60",
+        "aether": "1.6000000000000008e55"
+      }
+    },
+    {
+      "research": "r.coating.refine.reference",
+      "chapter": 4,
+      "level": 7,
+      "seconds": 0,
+      "cost": {
+        "fireWind": "3.0000000000000013e60",
+        "earthWater": "3.0000000000000013e60"
+      }
+    },
+    {
+      "research": "r.coating.refine.reference",
+      "chapter": 4,
+      "level": 8,
+      "seconds": 80.61692899747895,
+      "cost": {
+        "fireWind": "4.800000000000004e60",
+        "earthWater": "4.800000000000004e60",
+        "aether": "1.6000000000000008e55"
+      }
+    },
+    {
+      "research": "r.dimension.ternaryDirect",
+      "chapter": 5,
+      "level": 1,
+      "seconds": 27.961135917882828,
+      "cost": {
+        "fireWind": "1.5000000000000004e53",
+        "earthWater": "1.5000000000000004e53",
+        "insight": "1.5000000000000004e84"
+      }
+    },
+    {
+      "research": "r.dimension.ternaryMixed",
+      "chapter": 5,
+      "level": 1,
+      "seconds": 27.961135917882828,
+      "cost": {
+        "fireWind": "1.5000000000000004e53",
+        "earthWater": "1.5000000000000004e53",
+        "insight": "1.5000000000000004e84"
+      }
+    },
+    {
+      "research": "r.coating.color.fireEarthWater",
+      "chapter": 5,
+      "level": 1,
+      "seconds": 49.13172144441757,
+      "cost": {
+        "fireEarthWater": "8.000000000000004e59",
+        "fireEarthWind": "8.000000000000004e59"
+      }
+    },
+    {
+      "research": "r.coating.color.fireEarthWind",
+      "chapter": 5,
+      "level": 1,
+      "seconds": 49.13172144441757,
+      "cost": {
+        "fireEarthWater": "8.000000000000004e59",
+        "fireEarthWind": "8.000000000000004e59"
+      }
+    },
+    {
+      "research": "r.coating.color.fireWaterWind",
+      "chapter": 5,
+      "level": 1,
+      "seconds": 49.13172144441757,
+      "cost": {
+        "fireEarthWater": "8.000000000000004e59",
+        "fireEarthWind": "8.000000000000004e59"
+      }
+    },
+    {
+      "research": "r.coating.color.earthWaterWind",
+      "chapter": 5,
+      "level": 1,
+      "seconds": 49.13172144441757,
+      "cost": {
+        "fireEarthWater": "8.000000000000004e59",
+        "fireEarthWind": "8.000000000000004e59"
+      }
+    },
+    {
+      "research": "r.coating.refine.core",
+      "chapter": 5,
+      "level": 9,
+      "seconds": 49.13172144441757,
+      "cost": {
+        "fireEarthWater": "8.000000000000004e59"
+      }
+    },
+    {
+      "research": "r.coating.refine.core",
+      "chapter": 5,
+      "level": 10,
+      "seconds": 0,
+      "cost": {
+        "fireEarthWind": "1.2800000000000011e60"
+      }
+    },
+    {
+      "research": "r.coating.refine.symmetry",
+      "chapter": 5,
+      "level": 9,
+      "seconds": 49.13172144441757,
+      "cost": {
+        "fireEarthWater": "8.000000000000004e59"
+      }
+    },
+    {
+      "research": "r.coating.refine.symmetry",
+      "chapter": 5,
+      "level": 10,
+      "seconds": 0,
+      "cost": {
+        "fireEarthWind": "1.2800000000000011e60"
+      }
+    },
+    {
+      "research": "r.coating.refine.duality",
+      "chapter": 5,
+      "level": 9,
+      "seconds": 0,
+      "cost": {
+        "fireEarthWater": "8.000000000000004e59"
+      }
+    },
+    {
+      "research": "r.coating.refine.duality",
+      "chapter": 5,
+      "level": 10,
+      "seconds": 0,
+      "cost": {
+        "fireEarthWind": "1.2800000000000011e60"
+      }
+    },
+    {
+      "research": "r.coating.refine.weave",
+      "chapter": 5,
+      "level": 9,
+      "seconds": 0,
+      "cost": {
+        "fireEarthWater": "8.000000000000004e59"
+      }
+    },
+    {
+      "research": "r.coating.refine.weave",
+      "chapter": 5,
+      "level": 10,
+      "seconds": 0,
+      "cost": {
+        "fireEarthWind": "1.2800000000000011e60"
+      }
+    },
+    {
+      "research": "r.coating.refine.domain",
+      "chapter": 5,
+      "level": 9,
+      "seconds": 0,
+      "cost": {
+        "fireEarthWater": "8.000000000000004e59"
+      }
+    },
+    {
+      "research": "r.coating.refine.domain",
+      "chapter": 5,
+      "level": 10,
+      "seconds": 0,
+      "cost": {
+        "fireEarthWind": "1.2800000000000011e60"
+      }
+    },
+    {
+      "research": "r.coating.refine.link",
+      "chapter": 5,
+      "level": 9,
+      "seconds": 0,
+      "cost": {
+        "fireEarthWater": "8.000000000000004e59"
+      }
+    },
+    {
+      "research": "r.coating.refine.link",
+      "chapter": 5,
+      "level": 10,
+      "seconds": 0,
+      "cost": {
+        "fireEarthWind": "1.2800000000000011e60"
+      }
+    },
+    {
+      "research": "r.coating.refine.reference",
+      "chapter": 5,
+      "level": 9,
+      "seconds": 0,
+      "cost": {
+        "fireEarthWater": "8.000000000000004e59"
+      }
+    },
+    {
+      "research": "r.coating.refine.reference",
+      "chapter": 5,
+      "level": 10,
+      "seconds": 0,
+      "cost": {
+        "fireEarthWind": "1.2800000000000011e60"
+      }
+    },
+    {
+      "research": "r.dimension.array",
+      "chapter": 6,
+      "level": 1,
+      "seconds": 98.44568273595031,
+      "cost": {
+        "fireEarthWater": "1.6000000000000008e60",
+        "fireEarthWind": "1.6000000000000008e60",
+        "fireWaterWind": "1.6000000000000008e60",
+        "earthWaterWind": "1.6000000000000008e60"
+      }
+    },
+    {
+      "research": "r.dimension.symmetry",
+      "chapter": 6,
+      "level": 1,
+      "seconds": 48.268710902629735,
+      "cost": {
+        "fireEarthWater": "8.000000000000004e59",
+        "fireEarthWind": "8.000000000000004e59",
+        "fireWaterWind": "8.000000000000004e59",
+        "earthWaterWind": "8.000000000000004e59"
+      }
+    },
+    {
+      "research": "r.dimension.depth",
+      "chapter": 6,
+      "level": 1,
+      "seconds": 0,
+      "cost": {
+        "fireEarthWater": "1.5000000000000004e44",
+        "earthWaterWind": "1.5000000000000004e44"
+      }
+    },
+    {
+      "research": "r.coating.refine.core",
+      "chapter": 6,
+      "level": 11,
+      "seconds": 59.01496692319104,
+      "cost": {
+        "fireEarthWater": "1e60",
+        "fireEarthWind": "1e60",
+        "fireWaterWind": "1e60",
+        "earthWaterWind": "1e60"
+      }
+    },
+    {
+      "research": "r.coating.refine.core",
+      "chapter": 6,
+      "level": 12,
+      "seconds": 93.60375193817592,
+      "cost": {
+        "fireEarthWater": "1.6000000000000008e60",
+        "fireEarthWind": "1.6000000000000008e60",
+        "fireWaterWind": "1.6000000000000008e60",
+        "earthWaterWind": "1.6000000000000008e60",
+        "aether": "1.6000000000000008e55"
+      }
+    },
+    {
+      "research": "r.coating.refine.symmetry",
+      "chapter": 6,
+      "level": 11,
+      "seconds": 59.87670502663962,
+      "cost": {
+        "fireEarthWater": "1e60",
+        "fireEarthWind": "1e60",
+        "fireWaterWind": "1e60",
+        "earthWaterWind": "1e60"
+      }
+    },
+    {
+      "research": "r.coating.refine.symmetry",
+      "chapter": 6,
+      "level": 12,
+      "seconds": 96.5180851943341,
+      "cost": {
+        "fireEarthWater": "1.6000000000000008e60",
+        "fireEarthWind": "1.6000000000000008e60",
+        "fireWaterWind": "1.6000000000000008e60",
+        "earthWaterWind": "1.6000000000000008e60",
+        "aether": "1.6000000000000008e55"
+      }
+    },
+    {
+      "research": "r.coating.refine.duality",
+      "chapter": 6,
+      "level": 11,
+      "seconds": 0,
+      "cost": {
+        "fireEarthWater": "1e60",
+        "fireEarthWind": "1e60",
+        "fireWaterWind": "1e60",
+        "earthWaterWind": "1e60"
+      }
+    },
+    {
+      "research": "r.coating.refine.duality",
+      "chapter": 6,
+      "level": 12,
+      "seconds": 64.34386936092142,
+      "cost": {
+        "fireEarthWater": "1.6000000000000008e60",
+        "fireEarthWind": "1.6000000000000008e60",
+        "fireWaterWind": "1.6000000000000008e60",
+        "earthWaterWind": "1.6000000000000008e60",
+        "aether": "1.6000000000000008e55"
+      }
+    },
+    {
+      "research": "r.coating.refine.weave",
+      "chapter": 6,
+      "level": 11,
+      "seconds": 0,
+      "cost": {
+        "fireEarthWater": "1e60",
+        "fireEarthWind": "1e60",
+        "fireWaterWind": "1e60",
+        "earthWaterWind": "1e60"
+      }
+    },
+    {
+      "research": "r.coating.refine.weave",
+      "chapter": 6,
+      "level": 12,
+      "seconds": 58.47130028867284,
+      "cost": {
+        "fireEarthWater": "1.6000000000000008e60",
+        "fireEarthWind": "1.6000000000000008e60",
+        "fireWaterWind": "1.6000000000000008e60",
+        "earthWaterWind": "1.6000000000000008e60",
+        "aether": "1.6000000000000008e55"
+      }
+    },
+    {
+      "research": "r.coating.refine.domain",
+      "chapter": 6,
+      "level": 11,
+      "seconds": 0,
+      "cost": {
+        "fireEarthWater": "1e60",
+        "fireEarthWind": "1e60",
+        "fireWaterWind": "1e60",
+        "earthWaterWind": "1e60"
+      }
+    },
+    {
+      "research": "r.coating.refine.domain",
+      "chapter": 6,
+      "level": 12,
+      "seconds": 64.34386936092142,
+      "cost": {
+        "fireEarthWater": "1.6000000000000008e60",
+        "fireEarthWind": "1.6000000000000008e60",
+        "fireWaterWind": "1.6000000000000008e60",
+        "earthWaterWind": "1.6000000000000008e60",
+        "aether": "1.6000000000000008e55"
+      }
+    },
+    {
+      "research": "r.coating.refine.link",
+      "chapter": 6,
+      "level": 11,
+      "seconds": 0,
+      "cost": {
+        "fireEarthWater": "1e60",
+        "fireEarthWind": "1e60",
+        "fireWaterWind": "1e60",
+        "earthWaterWind": "1e60"
+      }
+    },
+    {
+      "research": "r.coating.refine.link",
+      "chapter": 6,
+      "level": 12,
+      "seconds": 0,
+      "cost": {
+        "fireEarthWater": "1.6000000000000008e60",
+        "fireEarthWind": "1.6000000000000008e60",
+        "fireWaterWind": "1.6000000000000008e60",
+        "earthWaterWind": "1.6000000000000008e60",
+        "aether": "1.6000000000000008e55"
+      }
+    },
+    {
+      "research": "r.coating.refine.reference",
+      "chapter": 6,
+      "level": 11,
+      "seconds": 0,
+      "cost": {
+        "fireEarthWater": "1e60",
+        "fireEarthWind": "1e60",
+        "fireWaterWind": "1e60",
+        "earthWaterWind": "1e60"
+      }
+    },
+    {
+      "research": "r.coating.refine.reference",
+      "chapter": 6,
+      "level": 12,
+      "seconds": 64.34386936092142,
+      "cost": {
+        "fireEarthWater": "1.6000000000000008e60",
+        "fireEarthWind": "1.6000000000000008e60",
+        "fireWaterWind": "1.6000000000000008e60",
+        "earthWaterWind": "1.6000000000000008e60",
+        "aether": "1.6000000000000008e55"
+      }
+    }
+  ],
+  "scope": "Fixed ordinary graduation, zero initial wallet; real research payments and production; existing planar source and amplifier chain reused; construction time excluded.",
+  "waits": [
+    {
+      "research": "r.coating.entry",
+      "level": 1,
+      "seconds": 17.255162411992007,
+      "bottleneck": "insight",
+      "cost": {
+        "insight": "1e84"
+      },
+      "rates": {
+        "insight": "5.795367068263694e82"
+      }
+    },
+    {
+      "research": "r.coating.color.earth",
+      "level": 1,
+      "seconds": 39.66755220077333,
+      "bottleneck": "insight",
+      "cost": {
+        "insight": "2.4000000000000017e84"
+      },
+      "rates": {
+        "insight": "5.795367068263694e82"
+      }
+    },
+    {
+      "research": "r.coating.color.water",
+      "level": 1,
+      "seconds": 40.07994198955459,
+      "bottleneck": "insight",
+      "cost": {
+        "insight": "2.4000000000000017e84"
+      },
+      "rates": {
+        "insight": "5.795367068263694e82"
+      }
+    },
+    {
+      "research": "r.coating.color.wind",
+      "level": 1,
+      "seconds": 39.492331778335846,
+      "bottleneck": "insight",
+      "cost": {
+        "insight": "2.4000000000000017e84"
+      },
+      "rates": {
+        "insight": "5.795367068263694e82"
+      }
+    },
+    {
+      "research": "r.coating.color.aether",
+      "level": 1,
+      "seconds": 89.34723380322069,
+      "bottleneck": "insight",
+      "cost": {
+        "insight": "3.0000000000000013e84",
+        "aether": "1e55"
+      },
+      "rates": {
+        "insight": "3.2598939758983283e82",
+        "aether": "9.722082744465041e52"
+      }
+    },
+    {
+      "research": "r.coating.law.reference",
+      "level": 1,
+      "seconds": 90.37476666717932,
+      "bottleneck": "insight",
+      "cost": {
+        "insight": "3.0000000000000013e84",
+        "aether": "1e55"
+      },
+      "rates": {
+        "insight": "3.2598939758983283e82",
+        "aether": "9.722082744465041e52"
+      }
+    },
+    {
+      "research": "r.coating.refine.core",
+      "level": 1,
+      "seconds": 40.49819603906717,
+      "bottleneck": "insight",
+      "cost": {
+        "insight": "2.4000000000000017e84"
+      },
+      "rates": {
+        "insight": "5.795367068263694e82"
+      }
+    },
+    {
+      "research": "r.coating.refine.core",
+      "level": 2,
+      "seconds": 146.17991547468438,
+      "bottleneck": "aether",
+      "cost": {
+        "insight": "3.840000000000005e84",
+        "aether": "1.6000000000000008e55"
+      },
+      "rates": {
+        "insight": "3.2598939758983283e82",
+        "aether": "9.722082744465041e52"
+      }
+    },
+    {
+      "research": "entry",
+      "level": 1,
+      "seconds": 0,
+      "bottleneck": "",
+      "cost": {},
+      "rates": {}
+    },
+    {
+      "research": "spheres",
+      "level": 1,
+      "seconds": 152.37788548142376,
+      "bottleneck": "aether",
+      "cost": {
+        "insight": "1e84",
+        "aether": "3.0000000000000013e55"
+      },
+      "rates": {
+        "insight": "0",
+        "aether": "1.9444165488930083e53"
+      }
+    },
+    {
+      "research": "binaryGeometry",
+      "level": 1,
+      "seconds": 19.871861005614964,
+      "bottleneck": "aether",
+      "cost": {
+        "insight": "1.2499999999999996e83",
+        "aether": "3.75e54"
+      },
+      "rates": {
+        "insight": "3.6387325833524673e81",
+        "aether": "1.7283702656826736e53"
+      }
+    },
+    {
+      "research": "planeOffset",
+      "level": 1,
+      "seconds": 22.854000938473874,
+      "bottleneck": "aether",
+      "cost": {
+        "insight": "1.2499999999999996e83",
+        "aether": "3.75e54"
+      },
+      "rates": {
+        "insight": "6.549718650034447e81",
+        "aether": "1.5555332391144074e53"
+      }
+    },
+    {
+      "research": "r.coating.law.weave",
+      "level": 1,
+      "seconds": 151.53752999641907,
+      "bottleneck": "aether",
+      "cost": {
+        "insight": "3.0000000000000013e84",
+        "aether": "1e55"
+      },
+      "rates": {
+        "insight": "2.1832395500114816e82",
+        "aether": "6.481388496310026e52"
+      }
+    },
+    {
+      "research": "r.coating.law.domain",
+      "level": 1,
+      "seconds": 152.82545774049737,
+      "bottleneck": "aether",
+      "cost": {
+        "insight": "3.0000000000000013e84",
+        "aether": "1e55"
+      },
+      "rates": {
+        "insight": "2.1832395500114816e82",
+        "aether": "6.481388496310026e52"
+      }
+    },
+    {
+      "research": "r.coating.refine.core",
+      "level": 3,
+      "seconds": 77.02440897142623,
+      "bottleneck": "insight",
+      "cost": {
+        "insight": "3.0000000000000013e84",
+        "steam": "1e46"
+      },
+      "rates": {
+        "insight": "2.910986066681975e82",
+        "steam": "2.319985396213767e77"
+      }
+    },
+    {
+      "research": "r.coating.refine.core",
+      "level": 4,
+      "seconds": 219.35280879769826,
+      "bottleneck": "aether",
+      "cost": {
+        "insight": "4.800000000000004e84",
+        "aether": "1.6000000000000008e55",
+        "magma": "1.6000000000000008e46"
+      },
+      "rates": {
+        "insight": "2.1832395500114816e82",
+        "aether": "6.481388496310026e52",
+        "magma": "6.6089482730038e77"
+      }
+    },
+    {
+      "research": "r.coating.capacity",
+      "level": 1,
+      "seconds": 152.64073654177645,
+      "bottleneck": "aether",
+      "cost": {
+        "insight": "3.0000000000000013e84",
+        "aether": "1e55"
+      },
+      "rates": {
+        "insight": "2.1832395500114816e82",
+        "aether": "6.481388496310026e52"
+      }
+    },
+    {
+      "research": "binary",
+      "level": 1,
+      "seconds": 207.40397865767633,
+      "bottleneck": "aether",
+      "cost": {
+        "insight": "1.2000000000000008e84",
+        "aether": "3.6000000000000036e55"
+      },
+      "rates": {
+        "insight": "4.24518801391128e81",
+        "aether": "1.7283702656826736e53"
+      }
+    },
+    {
+      "research": "r.coating.law.symmetry",
+      "level": 1,
+      "seconds": 46.96818346605784,
+      "bottleneck": "fireWind",
+      "cost": {
+        "fireWind": "3.0000000000000013e60",
+        "earthWater": "3.0000000000000013e60"
+      },
+      "rates": {
+        "fireWind": "6.15435601934999e58",
+        "earthWater": "6.158682840058583e58"
+      }
+    },
+    {
+      "research": "r.coating.refine.core",
+      "level": 5,
+      "seconds": 129.7578086649108,
+      "bottleneck": "insight",
+      "cost": {
+        "insight": "3.0000000000000013e84",
+        "fireWind": "3.0000000000000013e60"
+      },
+      "rates": {
+        "insight": "2.1832395500114816e82",
+        "fireWind": "3.1601698612602123e58"
+      }
+    },
+    {
+      "research": "r.coating.refine.core",
+      "level": 6,
+      "seconds": 10.88599992159476,
+      "bottleneck": "earthWater",
+      "cost": {
+        "aether": "1.6000000000000008e55",
+        "earthWater": "4.800000000000004e60"
+      },
+      "rates": {
+        "aether": "1.9444165488930083e53",
+        "earthWater": "6.434018800695961e58"
+      }
+    },
+    {
+      "research": "r.coating.refine.symmetry",
+      "level": 1,
+      "seconds": 61.13598450310041,
+      "bottleneck": "insight",
+      "cost": {
+        "insight": "2.4000000000000017e84"
+      },
+      "rates": {
+        "insight": "3.8813147555759664e82"
+      }
+    },
+    {
+      "research": "r.coating.refine.symmetry",
+      "level": 2,
+      "seconds": 129.4287092128598,
+      "bottleneck": "insight",
+      "cost": {
+        "insight": "3.840000000000005e84",
+        "aether": "1.6000000000000008e55"
+      },
+      "rates": {
+        "insight": "2.910986066681975e82",
+        "aether": "6.481388496310026e52"
+      }
+    },
+    {
+      "research": "r.coating.refine.symmetry",
+      "level": 3,
+      "seconds": 76.11492832100609,
+      "bottleneck": "insight",
+      "cost": {
+        "insight": "3.0000000000000013e84",
+        "steam": "1e46"
+      },
+      "rates": {
+        "insight": "3.8813147555759664e82",
+        "steam": "2.319985396213767e77"
+      }
+    },
+    {
+      "research": "r.coating.refine.symmetry",
+      "level": 4,
+      "seconds": 176.49266292540037,
+      "bottleneck": "aether",
+      "cost": {
+        "insight": "4.800000000000004e84",
+        "aether": "1.6000000000000008e55",
+        "magma": "1.6000000000000008e46"
+      },
+      "rates": {
+        "insight": "2.910986066681975e82",
+        "aether": "6.481388496310026e52",
+        "magma": "6.6089482730038e77"
+      }
+    },
+    {
+      "research": "r.coating.refine.symmetry",
+      "level": 5,
+      "seconds": 65.57775899054606,
+      "bottleneck": "insight",
+      "cost": {
+        "insight": "3.0000000000000013e84",
+        "fireWind": "3.0000000000000013e60"
+      },
+      "rates": {
+        "insight": "3.8813147555759664e82",
+        "fireWind": "8.248714488482983e57"
+      }
+    },
+    {
+      "research": "r.coating.refine.symmetry",
+      "level": 6,
+      "seconds": 74.34000466086597,
+      "bottleneck": "aether",
+      "cost": {
+        "aether": "1.6000000000000008e55",
+        "earthWater": "4.800000000000004e60"
+      },
+      "rates": {
+        "aether": "1.9444165488930083e53",
+        "earthWater": "6.70935475976959e58"
+      }
+    },
+    {
+      "research": "r.coating.capacity",
+      "level": 2,
+      "seconds": 0,
+      "bottleneck": "",
+      "cost": {
+        "fireWind": "3.0000000000000013e60",
+        "earthWater": "3.0000000000000013e60"
+      },
+      "rates": {
+        "fireWind": "7.438212752058214e58",
+        "earthWater": "6.70935475976959e58"
+      }
+    },
+    {
+      "research": "solids",
+      "level": 1,
+      "seconds": 127.4000863428135,
+      "bottleneck": "insight",
+      "cost": {
+        "fireWind": "4.999999999999999e53",
+        "earthWater": "4.999999999999999e53",
+        "insight": "4.999999999999999e84"
+      },
+      "rates": {
+        "fireWind": "8.264680835620231e57",
+        "earthWater": "7.454838621966205e57",
+        "insight": "3.8813147555759664e82"
+      }
+    },
+    {
+      "research": "duality",
+      "level": 1,
+      "seconds": 37.046784548494365,
+      "bottleneck": "insight",
+      "cost": {
+        "fireWind": "1.5000000000000004e53",
+        "earthWater": "1.5000000000000004e53",
+        "insight": "1.5000000000000004e84"
+      },
+      "rates": {
+        "fireWind": "8.55609170965321e57",
+        "earthWater": "7.454838621966205e57",
+        "insight": "3.8813147555759664e82"
+      }
+    },
+    {
+      "research": "r.coating.law.duality",
+      "level": 1,
+      "seconds": 0,
+      "bottleneck": "",
+      "cost": {
+        "fireWind": "3.0000000000000013e60",
+        "earthWater": "3.0000000000000013e60"
+      },
+      "rates": {
+        "fireWind": "7.7004825386878935e58",
+        "earthWater": "6.70935475976959e58"
+      }
+    },
+    {
+      "research": "r.coating.refine.core",
+      "level": 7,
+      "seconds": 0,
+      "bottleneck": "",
+      "cost": {
+        "fireWind": "3.0000000000000013e60",
+        "earthWater": "3.0000000000000013e60"
+      },
+      "rates": {
+        "fireWind": "7.7004825386878935e58",
+        "earthWater": "6.70935475976959e58"
+      }
+    },
+    {
+      "research": "r.coating.refine.core",
+      "level": 8,
+      "seconds": 61.96023279104134,
+      "bottleneck": "aether",
+      "cost": {
+        "fireWind": "4.800000000000004e60",
+        "earthWater": "4.800000000000004e60",
+        "aether": "1.6000000000000008e55"
+      },
+      "rates": {
+        "fireWind": "7.9755946915016604e58",
+        "earthWater": "6.984690717465176e58",
+        "aether": "1.9444165488930083e53"
+      }
+    },
+    {
+      "research": "r.coating.refine.symmetry",
+      "level": 7,
+      "seconds": 31.889775143341023,
+      "bottleneck": "earthWater",
+      "cost": {
+        "fireWind": "3.0000000000000013e60",
+        "earthWater": "3.0000000000000013e60"
+      },
+      "rates": {
+        "fireWind": "8.250706843496987e58",
+        "earthWater": "7.260026673938669e58"
+      }
+    },
+    {
+      "research": "r.coating.refine.symmetry",
+      "level": 8,
+      "seconds": 65.00523470811922,
+      "bottleneck": "earthWater",
+      "cost": {
+        "fireWind": "4.800000000000004e60",
+        "earthWater": "4.800000000000004e60",
+        "aether": "1.6000000000000008e55"
+      },
+      "rates": {
+        "fireWind": "8.355253260956031e58",
+        "earthWater": "7.260026673938669e58",
+        "aether": "1.9444165488930083e53"
+      }
+    },
+    {
+      "research": "r.coating.capacity",
+      "level": 3,
+      "seconds": 39.32739693610503,
+      "bottleneck": "earthWater",
+      "cost": {
+        "fireWind": "3.0000000000000013e60",
+        "earthWater": "3.0000000000000013e60"
+      },
+      "rates": {
+        "fireWind": "8.355253260956031e58",
+        "earthWater": "7.260026673938669e58"
+      }
+    },
+    {
+      "research": "ternary",
+      "level": 1,
+      "seconds": 152.63357737121976,
+      "bottleneck": "insight",
+      "cost": {
+        "fireWind": "6.000000000000003e53",
+        "earthWater": "6.000000000000003e53",
+        "insight": "6.000000000000003e84"
+      },
+      "rates": {
+        "fireWind": "9.283614734395584e57",
+        "earthWater": "8.066696304376293e57",
+        "insight": "3.8813147555759664e82"
+      }
+    },
+    {
+      "research": "r.coating.capacity",
+      "level": 4,
+      "seconds": 49.954749611097824,
+      "bottleneck": "fireEarthWater",
+      "cost": {
+        "fireEarthWater": "8.000000000000004e59",
+        "fireEarthWind": "8.000000000000004e59"
+      },
+      "rates": {
+        "fireEarthWater": "1.5943568748179413e58",
+        "fireEarthWind": "2.165875505857879e58"
+      }
+    },
+    {
+      "research": "compound",
+      "level": 1,
+      "seconds": 400.37052427765576,
+      "bottleneck": "fireEarthWater",
+      "cost": {
+        "fireEarthWater": "6.400000000000005e60",
+        "fireEarthWind": "6.400000000000005e60",
+        "fireWaterWind": "6.400000000000005e60",
+        "earthWaterWind": "6.400000000000005e60"
+      },
+      "rates": {
+        "fireEarthWater": "1.5943568748179413e58",
+        "fireEarthWind": "2.165875505857879e58",
+        "fireWaterWind": "2.173089040043082e58",
+        "earthWaterWind": "2.160817069923021e58"
+      }
+    },
+    {
+      "research": "r.coating.capacity",
+      "level": 5,
+      "seconds": 61.09173906930946,
+      "bottleneck": "fireEarthWater",
+      "cost": {
+        "fireEarthWater": "1e60",
+        "fireEarthWind": "1e60",
+        "fireWaterWind": "1e60",
+        "earthWaterWind": "1e60"
+      },
+      "rates": {
+        "fireEarthWater": "1.5943568748179413e58",
+        "fireEarthWind": "2.165875505857879e58",
+        "fireWaterWind": "2.173089040043082e58",
+        "earthWaterWind": "2.160817069923021e58"
+      }
+    },
+    {
+      "research": "worldCore",
+      "level": 1,
+      "seconds": 98.44568273595031,
+      "bottleneck": "fireEarthWater",
+      "cost": {
+        "fireEarthWater": "1.6000000000000008e60",
+        "fireEarthWind": "1.6000000000000008e60",
+        "fireWaterWind": "1.6000000000000008e60",
+        "earthWaterWind": "1.6000000000000008e60"
+      },
+      "rates": {
+        "fireEarthWater": "1.5943568748179413e58",
+        "fireEarthWind": "2.165875505857879e58",
+        "fireWaterWind": "2.173089040043082e58",
+        "earthWaterWind": "2.160817069923021e58"
+      }
+    }
+  ],
+  "optional": [],
+  "search": [
+    {
+      "phase": "binary practice",
+      "candidates": 4,
+      "chosen": 0,
+      "load": 1.2785,
+      "rate": "6.6089482730038e77"
+    },
+    {
+      "phase": "binary supply",
+      "candidates": 3,
+      "chosen": 0,
+      "load": 2.56725,
+      "rate": "5.470538683866656e58"
+    }
+  ],
+  "maximumWait": 400.37052427765576,
+  "maximumOptionalWait": 223.02877198950335,
+  "economicWait": 3554.6115926973034,
+  "slots": 20,
+  "slotBudget": 20,
+  "worldLoad": 6.1730088136250005,
+  "worldCapacity": 128,
+  "complete": true,
+  "practices": {
+    "orientation": 517,
+    "binary": 716,
+    "supply": 1689,
+    "solid": 2847,
+    "ternary": 3003,
+    "world": 3679
+  }
+}

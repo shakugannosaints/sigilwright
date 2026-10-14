@@ -1,0 +1,81 @@
+{
+  "scope": "Local Node CPU; mesh preparation only, not frame rates or physical phone validation",
+  "rows": [
+    {
+      "kind": "mixed",
+      "count": 128,
+      "refs": 8,
+      "expandedObjects": 192,
+      "paintBands": 887,
+      "coldMs": 218.5861,
+      "warmEditMs": [
+        41.36120000000028,
+        39.40700000000015,
+        35.104199999999764
+      ],
+      "drawingMs": 12.041200000000117,
+      "displayPoints": 8481,
+      "complete": true,
+      "used": 11.404894770302281,
+      "budget": 48,
+      "dilution": 1
+    },
+    {
+      "kind": "linked",
+      "count": 128,
+      "refs": 8,
+      "expandedObjects": 192,
+      "paintBands": 1175,
+      "coldMs": 317.5783000000001,
+      "warmEditMs": [
+        78.14840000000004,
+        72.48300000000017,
+        71.59349999999995
+      ],
+      "drawingMs": 10.56500000000051,
+      "displayPoints": 12496,
+      "complete": true,
+      "used": 7.7749531940307826,
+      "budget": 48,
+      "dilution": 1
+    },
+    {
+      "kind": "mixed",
+      "count": 512,
+      "refs": 32,
+      "expandedObjects": 768,
+      "paintBands": 3548,
+      "coldMs": 454.4884000000002,
+      "warmEditMs": [
+        119.57130000000052,
+        119.56869999999981,
+        117.8085000000001
+      ],
+      "drawingMs": 19.03189999999995,
+      "displayPoints": 33986,
+      "complete": true,
+      "used": 45.619579081209324,
+      "budget": 48,
+      "dilution": 1
+    },
+    {
+      "kind": "linked",
+      "count": 512,
+      "refs": 32,
+      "expandedObjects": 768,
+      "paintBands": 4751,
+      "coldMs": 1444.7403000000004,
+      "warmEditMs": [
+        513.3949999999995,
+        523.9557000000004,
+        556.7885999999999
+      ],
+      "drawingMs": 21.774100000000544,
+      "displayPoints": 50642,
+      "complete": true,
+      "used": 31.583728500147814,
+      "budget": 48,
+      "dilution": 1
+    }
+  ]
+}

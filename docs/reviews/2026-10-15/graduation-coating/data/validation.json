@@ -1,0 +1,45 @@
+{
+  "typecheck": true,
+  "fullSuite": {
+    "filesPassed": 274,
+    "filesSkipped": 5,
+    "testsPassed": 3868,
+    "testsSkipped": 6,
+    "durationSeconds": 317.36
+  },
+  "build": {
+    "command": "pnpm manus:build-source",
+    "passed": true,
+    "jsGzipKiB": 1462.4,
+    "jsBudgetKiB": 2073.5,
+    "unchangedBudgets": true
+  },
+  "ordinaryPriceHashesUnchanged": [
+    "src/content/economy/balance.ts",
+    "src/content/economy/project-prices.ts",
+    "src/content/economy/progression.ts",
+    "src/content/economy/upgrades.ts"
+  ],
+  "excellentCalibrationCeilingSeconds": 540,
+  "routes": [
+    {
+      "name": "excellent-geometry",
+      "maximumWait": 400.37052427765576,
+      "maximumOptionalWait": 223.02877198950335,
+      "complete": true
+    },
+    {
+      "name": "excellent-rings",
+      "maximumWait": 433.8698145867084,
+      "maximumOptionalWait": 223.02877198950335,
+      "complete": true
+    },
+    {
+      "name": "excellent-furnaces",
+      "maximumWait": 515.8226868642595,
+      "maximumOptionalWait": 223.02877198950335,
+      "complete": true
+    }
+  ],
+  "sourceValidation": "Real paid route states and complete computation; no physical-device FPS claim"
+}

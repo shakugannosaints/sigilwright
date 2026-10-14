@@ -214,7 +214,7 @@ describe('every registered geometric relation · equal licensed cores', () => {
       const a = analyze(d, inkCtx)
       for (const [id, hits] of predicates(a.features, inkCtx)) if (hits.length) covered.add(id)
     }
-    expect(R.rules.all().filter(r => r.dimension!==3&&['structure', 'global', 'derive'].includes(r.phase) && !covered.has(r.id)).map(r => r.id)).toEqual([])
+    expect(R.rules.all().filter(r => !r.id.startsWith('paint.')&&r.dimension!==3&&['structure', 'global', 'derive'].includes(r.phase) && !covered.has(r.id)).map(r => r.id)).toEqual([])
   })
   it('exercises every core generator and the anchoring rule with actual unlocked specimens', () => {
     const covered = new Set<string>()

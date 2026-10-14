@@ -1,34 +1,33 @@
-import Decimal from 'break_eternity.js'
 import { defineResearch, defineRule } from '../../core/registry'
 import { SECONDARY_ELEMENTS, TERNARY_ELEMENTS, type ElementId } from '../../core/sigil/types'
 import { elementBases } from '../../core/elements'
-import { paintCoefficient, PAINT_LAWS, type PaintLaw } from '../../core/paint/types'
+import { paintCoefficient, PAINT_COEFFICIENTS, PAINT_LAWS, type PaintLaw } from '../../core/paint/types'
 import { paintColorResearch, paintGrade, paintLawResearch } from '../../core/paint/progression'
 import type { ResearchDef } from '../../core/economy/types'
 
-// Fixed seeds. The campaign audit freezes calibrated bills in this table, never in a live-rate callback.
+// Fixed offline-calibrated bills. Live production rates never participate in quoting.
 export const COATING_COSTS: Record<string, Record<string, string>[]> = {
-  entry: [{ insight: '1e83' }],
-  earth: [{ insight: '1.5e83' }], water: [{ insight: '1.5e83' }], wind: [{ insight: '1.5e83' }],
-  aether: [{ insight: '1e83', aether: '5e54' }],
-  secondary: [{ insight: '2e83' }], extended: [{ fireWind: '1e46', earthWater: '1e46' }],
-  ternary: [{ fireEarthWater: '5e42', fireEarthWind: '5e42' }],
-  reference: [{ insight: '2e83', aether: '5e54' }], weave: [{ insight: '2.5e83', aether: '7.5e54' }],
-  domain: [{ insight: '2.5e83', aether: '7.5e54' }], symmetry: [{ fireWind: '2e46', earthWater: '2e46' }],
-  link: [{ fireWind: '2e46', earthWater: '2e46' }], duality: [{ fireWind: '5e46', earthWater: '5e46' }],
+  entry: [{ insight: '1e84' }],
+  earth: [{ insight: '2.4e84' }], water: [{ insight: '2.4e84' }], wind: [{ insight: '2.4e84' }],
+  aether: [{ insight: '3e84', aether: '1e55' }],
+  secondary: [{ insight: '3e84' }], extended: [{ fireWind: '3e60', earthWater: '3e60' }],
+  ternary: [{ fireEarthWater: '8e59', fireEarthWind: '8e59' }],
+  reference: [{ insight: '3e84', aether: '1e55' }], weave: [{ insight: '3e84', aether: '1e55' }],
+  domain: [{ insight: '3e84', aether: '1e55' }], symmetry: [{ fireWind: '3e60', earthWater: '3e60' }],
+  link: [{ fireWind: '3e60', earthWater: '3e60' }], duality: [{ fireWind: '3e60', earthWater: '3e60' }],
   capacity: [
-    { insight: '2.5e83', aether: '7.5e54' }, { fireWind: '2e46', earthWater: '2e46' },
-    { fireWind: '2e46', earthWater: '2e46' }, { fireEarthWater: '1e43', fireEarthWind: '1e43' },
-    { fireEarthWater: '1e43', fireEarthWind: '1e43', fireWaterWind: '1e43', earthWaterWind: '1e43' },
+    { insight: '3e84', aether: '1e55' }, { fireWind: '3e60', earthWater: '3e60' },
+    { fireWind: '3e60', earthWater: '3e60' }, { fireEarthWater: '8e59', fireEarthWind: '8e59' },
+    { fireEarthWater: '1e60', fireEarthWind: '1e60', fireWaterWind: '1e60', earthWaterWind: '1e60' },
   ],
   refine: [
-    { insight: '1e83' }, { insight: '1.6e83', aether: '5e54' },
-    { insight: '2e83', steam: '1e46' }, { aether: '8e54', magma: '1.6e46' },
-    { insight: '2e83', fireWind: '1e46' }, { aether: '8e54', earthWater: '1.6e46' },
-    { fireWind: '2e46', earthWater: '2e46' }, { fireWind: '3.2e46', earthWater: '3.2e46', aether: '8e54' },
-    { fireEarthWater: '1e43' }, { fireEarthWind: '1.6e43' },
-    { fireEarthWater: '2e43', fireEarthWind: '2e43', fireWaterWind: '2e43', earthWaterWind: '2e43' },
-    { fireEarthWater: '3.2e43', fireEarthWind: '3.2e43', fireWaterWind: '3.2e43', earthWaterWind: '3.2e43', aether: '1e55' },
+    { insight: '2.4e84' }, { insight: '3.84e84', aether: '1.6e55' },
+    { insight: '3e84', steam: '1e46' }, { insight: '4.8e84', aether: '1.6e55', magma: '1.6e46' },
+    { insight: '3e84', fireWind: '3e60' }, { aether: '1.6e55', earthWater: '4.8e60' },
+    { fireWind: '3e60', earthWater: '3e60' }, { fireWind: '4.8e60', earthWater: '4.8e60', aether: '1.6e55' },
+    { fireEarthWater: '8e59' }, { fireEarthWind: '1.28e60' },
+    { fireEarthWater: '1e60', fireEarthWind: '1e60', fireWaterWind: '1e60', earthWaterWind: '1e60' },
+    { fireEarthWater: '1.6e60', fireEarthWind: '1.6e60', fireWaterWind: '1.6e60', earthWaterWind: '1.6e60', aether: '1.6e55' },
   ],
 }
 const study = (key: string, requires: string[], chapter: number, row: number, bill: string,
@@ -66,13 +65,14 @@ for (const [i, law] of PAINT_LAWS.entries()) {
       levelCap: s => paintGrade(s) * 2, costAt: level => COATING_COSTS.refine[Math.min(11, level)],
       show: level => {
         const make = (n: number) => paintCoefficient({ version: 1, grade: 6, budget: 48, colors: [], laws: [], levels: { [law]: n } }, law)
-        return { cur: new Decimal(make(level)).toString(), next: new Decimal(make(Math.min(12, level + 1))).toString() }
+        const display=(n:number)=>String(Number(make(n).toFixed(4)))
+        return { cur: display(level), next: display(Math.min(12, level + 1)) }
       },
     })
   defineRule({ id: 'paint.' + law, phase: 'structure', order: 500 + i, tier: 6,
     nameKey: 'rule.paint.' + law, descKey: 'rule.paint.' + law + '.desc', hintKey: 'hint.paint.' + law,
     icon: 'inscription', discovery: 'research', research: paintLawResearch(law), evaluate: () => [],
-    params: ctx => ({ v: ctx.paint ? paintCoefficient(ctx.paint, law) : 0 }),
+    params: ctx => ({ v: ctx.paint ? paintCoefficient(ctx.paint, law) : PAINT_COEFFICIENTS[law][0] }),
   })
 }
 /** Public semantic names use existing elements, not ink inventory IDs. */

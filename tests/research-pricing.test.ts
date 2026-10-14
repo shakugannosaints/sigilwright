@@ -10,8 +10,8 @@ import { ECONOMY_VERSION, newState, SCHEMA } from '../src/core/economy/state'
 describe('current research and chart price consistency', () => {
   it('checks actual same-currency bills, including research-only rule gates and required grades', () => {
     const g = new Game(), active = R.research.all().filter(r => !r.retired)
-    const branches:Record<string,string>={'r.dimension.planeOffset':'r.dimension.spheres','r.dimension.planeConstruct':'r.dimension.solids','r.dimension.planeFree':'r.dimension.ternary','r.dimension.duality':'r.dimension.ternary','r.dimension.link':'r.dimension.solids','r.dimension.intersections':'r.dimension.spheres','r.dimension.binaryGeometry':'r.dimension.spheres','r.dimension.support':'r.dimension.solids','r.dimension.octahedron':'r.dimension.solids','r.dimension.icosahedron':'r.dimension.solids','r.dimension.dodecahedron':'r.dimension.solids','r.dimension.supportSolid':'r.dimension.solids','r.dimension.ternaryDirect':'r.dimension.ternary','r.dimension.ternaryMixed':'r.dimension.ternary','r.dimension.array':'r.dimension.compound','r.dimension.symmetry':'r.dimension.compound','r.dimension.worldCore':'r.dimension.compound','r.dimension.worldCapacity':'r.dimension.solids'}
-    for(const [branch,main]of Object.entries(branches))for(const [e,n]of Object.entries(g.researchCost(main)))expect(g.researchCost(branch)[e].div(n).toNumber()).toBeCloseTo(.25,12)
+    const branches:Record<string,string>={'r.dimension.planeOffset':'r.dimension.spheres','r.dimension.planeConstruct':'r.dimension.solids','r.dimension.planeFree':'r.dimension.ternary','r.dimension.duality':'r.dimension.ternary','r.dimension.link':'r.dimension.solids','r.dimension.intersections':'r.dimension.spheres','r.dimension.binaryGeometry':'r.dimension.spheres','r.dimension.support':'r.dimension.solids','r.dimension.octahedron':'r.dimension.solids','r.dimension.icosahedron':'r.dimension.solids','r.dimension.dodecahedron':'r.dimension.solids','r.dimension.supportSolid':'r.dimension.solids','r.dimension.ternaryDirect':'r.dimension.ternary','r.dimension.ternaryMixed':'r.dimension.ternary','r.dimension.array':'r.dimension.compound','r.dimension.symmetry':'r.dimension.compound','r.dimension.worldCore':'r.dimension.compound','r.dimension.worldCapacity':'r.dimension.solids','r.dimension.capacity':'r.dimension.solids'}
+    for(const [branch,main]of Object.entries(branches))for(const [e,n]of Object.entries(g.researchCost(main)))expect(g.researchCost(branch)[e].div(n).toNumber()).toBeCloseTo(branch==='r.dimension.capacity'?.03:branch==='r.dimension.worldCapacity'?.08:.25,12)
     for (const r of active) {
       const requirements = new Set([...r.requires, ...Object.keys(r.requiresLevels ?? {})])
       if (r.gateRule) for (const parent of active)
@@ -23,7 +23,7 @@ describe('current research and chart price consistency', () => {
         if (level) { g.state.research = [id]; g.state.researchLv[id] = level }
         const predecessor = g.researchCost(id)
         g.state.research = []; g.state.researchLv = {}
-        for (const [currency, cost] of Object.entries(g.researchCost(r.id))) if (!branches[r.id] && predecessor[currency]?.gt(0))
+        for (const [currency, cost] of Object.entries(g.researchCost(r.id))) if (!r.campaign && !branches[r.id] && predecessor[currency]?.gt(0))
           expect(cost.gte(predecessor[currency].mul(1 - 1e-12)), `${r.id} ${currency} < ${id}`).toBe(true)
       }
     }

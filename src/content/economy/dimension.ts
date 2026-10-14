@@ -10,7 +10,8 @@ import type { ElementId } from '../../core/sigil/types'
 import Decimal from 'break_eternity.js'
 
 for (const [i, e] of [...EXTENDED_FUSED_ELEMENTS, ...TERNARY_ELEMENTS].entries()) {
-  defineResource({ id: e, nameKey: `res.${e}`, glyph: i < 2 ? '熔' : '三', color: ELEMENT_COLORS[e], kind: 'element', element: e, condense: i < 2 ? 5 : 10, resetOn: 'never' })
+  const glyph=['炎岚','磐潮','炎磐潮','炎磐岚','炎潮岚','磐潮岚'][i]
+  defineResource({ id: e, nameKey: `res.${e}`, glyph, color: ELEMENT_COLORS[e], kind: 'element', element: e, condense: i < 2 ? 5 : 10, resetOn: 'never' })
   defineStat({ id: `${e}.mul`, base: 1, nameKey: `res.${e}` })
 }
 defineStat({ id: 'dimension.stage', base: 0 })
@@ -22,8 +23,8 @@ defineStat({ id: 'dimension.fusion.mul', base: 1 })
 
 const costs: Record<string, Record<string, string>> = {
   entry: {}, spheres: { insight: '1e84', aether: '3e55' }, binary: { insight: '1.2e84', aether: '3.6e55' },
-  solids: { fireWind: '8e46', earthWater: '8e46' }, ternary: { fireWind: '2e47', earthWater: '2e47', insight: '1.5e84' },
-  compound: { fireEarthWater: '5e43', fireEarthWind: '5e43', fireWaterWind: '5e43', earthWaterWind: '5e43' },
+  solids: { fireWind: '5e53', earthWater: '5e53', insight: '5e84' }, ternary: { fireWind: '6e53', earthWater: '6e53', insight: '6e84' },
+  compound: { fireEarthWater: '6.4e60', fireEarthWind: '6.4e60', fireWaterWind: '6.4e60', earthWaterWind: '6.4e60' },
 }
 const quote = (main: string, fraction = .25) => Object.fromEntries(Object.entries(costs[main]).map(([e, n]) => [e, new Decimal(n).mul(fraction)]))
 const id = (s: string) => `r.dimension.${s}`
@@ -61,10 +62,10 @@ for (const s of studies) defineResearch({ id: id(s.key), campaign: 'dimension', 
     ...(s.stat ? [{ stat: s.stat, op: 'add' as const, value: s.value ?? 1, source: id(s.key) }] : [])],
 })
 defineResearch({ id: id('capacity'), campaign: 'dimension', chapter: 4, branch: 'boundary', tier: 6, visibleAfter: 'ending', requiresFlag: 'ending', requires: [id('solids')], col: 4, row: 1,
-  nameKey: 'rs.dimension.capacity', descKey: 'rs.dimension.capacity.desc', icon: 'capacity', cost: costs.solids, growth: 4, levels: 12, unlocks: {},
+  nameKey: 'rs.dimension.capacity', descKey: 'rs.dimension.capacity.desc', icon: 'capacity', cost: quote('solids',.03), costAt: n=>quote('solids',.03*(1+n/6)), levels: 12, unlocks: {},
   modsAt: n => [{ stat: 'dimension.capacity', op: 'add', value: n * 32, source: id('capacity') }] })
 defineResearch({ id: id('worldCapacity'), campaign: 'dimension', chapter: 3, branch: 'boundary', tier: 6, visibleAfter: 'ending', requiresFlag: 'ending', requires: [id('binary')], col: 2, row: 4,
-  nameKey: 'rs.dimension.worldCapacity', descKey: 'rs.dimension.worldCapacity.desc', icon: 'capacity', cost: quote('solids'), growth: 4, levels: 3, unlocks: {},
+  nameKey: 'rs.dimension.worldCapacity', descKey: 'rs.dimension.worldCapacity.desc', icon: 'capacity', cost: quote('solids',.08), costAt: n=>quote('solids',.08*(1+n/3)), levels: 3, unlocks: {},
   modsAt: n => [{ stat: 'dimension.worldCapacity', op: 'add', value: n * 128, source: id('worldCapacity') }] })
 
 // Stable recipe indices preserve existing blueprint settings.

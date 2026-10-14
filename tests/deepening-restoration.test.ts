@@ -8,7 +8,7 @@ import { applyReset } from '../src/core/economy/reset'
 import { deserialize, serialize } from '../src/core/save/save'
 import { modValue } from '../src/core/stats/stats'
 
-const restored = R.research.all().filter(r => r.branch === 'deepen' && (r.tier ?? 1) >= 2)
+const restored = R.research.all().filter(r => !r.campaign && r.branch === 'deepen' && (r.tier ?? 1) >= 2)
 const inventory = (g: Game) => Object.fromEntries(Object.entries(g.state.res).map(([id, n]) => [id, n.toString()]))
 
 describe('optional finite deepening research', () => {

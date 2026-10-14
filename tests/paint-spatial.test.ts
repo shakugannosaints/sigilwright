@@ -58,6 +58,11 @@ describe('true spatial coloring and shared economic allocation',()=>{
   const doc={...base,spatial:{...base.spatial,objects}},result=economy(doc),raw=economy(base,false)
   expect(result.output.fireEarthWater.div(raw.output.fireEarthWater).toNumber()).toBeCloseTo(2.05*1.2)
   expect(result.paint!.lines.find(l=>l.law==='link'&&l.element==='fireEarthWater')!.score).toBeCloseTo(1)
+  const uniform={...doc,spatial:{...doc.spatial,objects:objects.map(o=>o.kind==='circle'?{...o,paint:band(elements[rings.indexOf(o.id)])}:o)}}
+  const simple=economy(uniform)
+  expect(simple.spatialComplete).toBe(true)
+  expect(simple.paint!.lines.find(l=>l.law==='link'&&l.element==='fireEarthWater')!.score).toBe(0)
+  expect(simple.output.fireEarthWater.lt(result.output.fireEarthWater)).toBe(true)
   const rotation={rx:.31,ry:.47,rz:.82},turned={...doc,spatial:{...doc.spatial,objects:objects.map(o=>{
    const c=rotate3(center3(o.p),rotation);return {...o,p:{...o.p,...c,...composeRotation(rotation,o.p)}}
   })}}
@@ -70,6 +75,20 @@ describe('true spatial coloring and shared economic allocation',()=>{
   for(const [x,y]of g.edges){const a=scale3(g.vertices[x],.2),b=scale3(g.vertices[y],.2);manual=addSpatial(manual,'segment',{ax:a.x,ay:a.y,az:a.z,bx:b.x,by:b.y,bz:b.z})}
   manual={...manual,spatial:{...manual.spatial,objects:manual.spatial.objects.map(o=>({...o,paint:band('earth')}))}}
   expect(economy(manual).output.earth.toNumber()).toBeCloseTo(economy(doc).output.earth.toNumber(),12)
+ })
+ it('combines correct dual colors under the shared source cap and does not repair a wrong dual orientation',()=>{
+  let raw=addSpatial(emptySpatialDoc(),'solid',{x:0,y:0,z:0,r:.4},{solid:'tetrahedron'})
+  raw=addSpatial(raw,'solid',{x:0,y:0,z:0,r:.4/3,rz:Math.PI/2},{solid:'tetrahedron'})
+  const colored={...raw,spatial:{...raw.spatial,objects:raw.spatial.objects.map(o=>({...o,paint:band('fire')}))}}
+  const result=economy(colored),base=economy(raw,false)
+  expect(result.output.fire.div(base.output.fire).toNumber()).toBeCloseTo(2.5)
+  expect(result.paint!.lines.filter(l=>l.law==='duality'&&Math.abs(l.score-1)<1e-8)).toHaveLength(2)
+  const wrong={...colored,spatial:{...colored.spatial,objects:colored.spatial.objects.map((o,i)=>i?{...o,paint:band('water')}:o)}}
+  expect(economy(wrong).paint!.lines.filter(l=>l.law==='duality').every(l=>l.score===0)).toBe(true)
+  expect(economy(wrong).output.steam.eq(0)).toBe(true)
+  const turned={...colored,spatial:{...colored.spatial,objects:colored.spatial.objects.map((o,i)=>i?{...o,p:{...o.p,rz:0}}:o)}}
+  expect(analysis(turned).spatial!.dualities).toHaveLength(0)
+  expect(economy(turned).paint!.lines.some(l=>l.law==='duality')).toBe(false)
  })
  it('retains authentic geometry failure and refuses a colored tangent or duplicated source payout',()=>{
   const base=pair(),doc={...base,spatial:{...base.spatial,objects:base.spatial.objects.map(o=>({...o,paint:o.solid?band(SOLID_ELEMENTS[o.solid]):band('steam')}))}}

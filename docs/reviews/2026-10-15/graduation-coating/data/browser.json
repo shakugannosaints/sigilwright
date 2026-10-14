@@ -1,0 +1,39 @@
+{
+  "desktop": {
+    "viewport": {
+      "width": 1440,
+      "height": 960
+    },
+    "desktopUndo": true,
+    "partialPaintSaved": true,
+    "previewsOffProductionUnchanged": true,
+    "marginal": "实际边际收益按当前作品、阶段上限、覆盖率及其他已生效阵律计算；达到上限后可转向其他配色结构。\n\n核对当前作品的下一级收益\n\n当前产出 1.09e33/s；下一级 1.1e33/s；实际增长 0.66%",
+    "pageErrors": []
+  },
+  "mobile": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "hasTouch": true,
+    "isMobile": true,
+    "colored": {
+      "undo": 1,
+      "paint": [
+        {
+          "from": 0,
+          "to": 1,
+          "color": "fire",
+          "strength": 1
+        }
+      ],
+      "touch": 1
+    },
+    "navigationUnchanged": true,
+    "saved": true
+  },
+  "physicalPhoneTested": false,
+  "frameRateMeasured": false,
+  "fixture": "tests/fixtures/dimension.html",
+  "favicon404": "fixture only; no application page errors"
+}

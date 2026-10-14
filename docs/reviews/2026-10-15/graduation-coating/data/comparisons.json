@@ -1,0 +1,344 @@
+{
+  "checkpoints": [
+    {
+      "chapter": 3,
+      "sameResearch": true,
+      "sameWallet": true,
+      "edits": [
+        {
+          "id": "d77",
+          "before": 39.68004784128,
+          "after": 39.68004784128
+        },
+        {
+          "id": "d78",
+          "before": 38.597864718336,
+          "after": 38.59786471833601
+        },
+        {
+          "id": "d79",
+          "before": 39.22913820671999,
+          "after": 39.229138206719995
+        },
+        {
+          "id": "d80",
+          "before": 211.381121053489,
+          "after": 35.91030627935722
+        },
+        {
+          "id": "d81",
+          "before": 73.85899814092801,
+          "after": 73.85899814092801
+        }
+      ],
+      "slots": [
+        20,
+        20
+      ],
+      "budget": [
+        20,
+        20
+      ],
+      "capacity": [
+        128,
+        128
+      ],
+      "elements": {
+        "fireWind": {
+          "optimized": "7.438212752058214e58",
+          "simple": "2.704804637112099e58",
+          "ratio": 2.7499999999999787,
+          "nativeRatio": 1
+        },
+        "earthWater": {
+          "optimized": "6.70935475976959e58",
+          "simple": "2.4397653671889605e58",
+          "ratio": 2.7499999999999787,
+          "nativeRatio": 1
+        }
+      }
+    },
+    {
+      "chapter": 5,
+      "sameResearch": true,
+      "sameWallet": true,
+      "edits": [
+        {
+          "id": "d77",
+          "before": 43.4000523264,
+          "after": 43.4000523264
+        },
+        {
+          "id": "d78",
+          "before": 42.216414535679995,
+          "after": 42.21641453568001
+        },
+        {
+          "id": "d79",
+          "before": 42.906869913599984,
+          "after": 42.90686991359999
+        },
+        {
+          "id": "d80",
+          "before": 231.1981011522536,
+          "after": 39.27689749304696
+        },
+        {
+          "id": "d81",
+          "before": 80.78327921664001,
+          "after": 80.78327921664001
+        }
+      ],
+      "slots": [
+        20,
+        20
+      ],
+      "budget": [
+        20,
+        20
+      ],
+      "capacity": [
+        128,
+        128
+      ],
+      "elements": {
+        "fireEarthWater": {
+          "optimized": "1.5943568748179413e58",
+          "simple": "5.340549952516319e57",
+          "ratio": 2.98537957512545,
+          "nativeRatio": 1.0000000000000002
+        },
+        "fireEarthWind": {
+          "optimized": "2.165875505857879e58",
+          "simple": "5.273702047090607e57",
+          "ratio": 4.106935671598565,
+          "nativeRatio": 1.8055756776591172
+        },
+        "fireWaterWind": {
+          "optimized": "2.173089040043082e58",
+          "simple": "5.28582324184278e57",
+          "ratio": 4.111164790454636,
+          "nativeRatio": 1.8055756776591174
+        },
+        "earthWaterWind": {
+          "optimized": "2.160817069923021e58",
+          "simple": "5.265202151527227e57",
+          "ratio": 4.1039584193291665,
+          "nativeRatio": 1.8055756776591168
+        }
+      }
+    },
+    {
+      "chapter": 6,
+      "sameResearch": true,
+      "sameWallet": true,
+      "edits": [
+        {
+          "id": "d77",
+          "before": 43.4000523264,
+          "after": 43.4000523264
+        },
+        {
+          "id": "d78",
+          "before": 42.216414535679995,
+          "after": 42.21641453568001
+        },
+        {
+          "id": "d79",
+          "before": 42.906869913599984,
+          "after": 42.90686991359999
+        },
+        {
+          "id": "d80",
+          "before": 231.1981011522536,
+          "after": 39.27689749304696
+        },
+        {
+          "id": "d81",
+          "before": 80.78327921664001,
+          "after": 80.78327921664001
+        }
+      ],
+      "slots": [
+        20,
+        20
+      ],
+      "budget": [
+        20,
+        20
+      ],
+      "capacity": [
+        128,
+        128
+      ],
+      "elements": {
+        "fireEarthWater": {
+          "optimized": "1.5943568748179413e58",
+          "simple": "5.340549952516319e57",
+          "ratio": 2.98537957512545,
+          "nativeRatio": 1.0000000000000002
+        },
+        "fireEarthWind": {
+          "optimized": "2.165875505857879e58",
+          "simple": "5.273702047090607e57",
+          "ratio": 4.106935671598565,
+          "nativeRatio": 1.8055756776591172
+        },
+        "fireWaterWind": {
+          "optimized": "2.173089040043082e58",
+          "simple": "5.28582324184278e57",
+          "ratio": 4.111164790454636,
+          "nativeRatio": 1.8055756776591174
+        },
+        "earthWaterWind": {
+          "optimized": "2.160817069923021e58",
+          "simple": "5.265202151527227e57",
+          "ratio": 4.1039584193291665,
+          "nativeRatio": 1.8055756776591168
+        }
+      }
+    }
+  ],
+  "chains": {
+    "payments": [
+      {
+        "research": "r.dimension.link",
+        "seconds": 18.63587214600852
+      },
+      {
+        "research": "r.coating.law.link",
+        "seconds": 139.15650157703953
+      }
+    ],
+    "cases": [
+      {
+        "painted": false,
+        "rows": [
+          {
+            "route": "geometry",
+            "painted": false,
+            "sourceInputs": {
+              "fire": "8.572330249421015e48",
+              "earth": "8.672452627211015e48",
+              "water": "8.613527524671843e48"
+            },
+            "output": "5.1716033611372545e49",
+            "slots": 1,
+            "load": 2.7701809391816283,
+            "paintUsed": 0,
+            "remaining": {
+              "fire": "8.572330249421015e48",
+              "earth": "8.672452627211015e48",
+              "water": "8.613527524671843e48"
+            },
+            "complete": true
+          },
+          {
+            "route": "rings",
+            "painted": false,
+            "sourceInputs": {
+              "fire": "8.572330249421015e48",
+              "earth": "8.672452627211015e48",
+              "water": "8.613527524671843e48"
+            },
+            "output": "3.8787025208529413e49",
+            "slots": 1,
+            "load": 2.7701809391816283,
+            "paintUsed": 0,
+            "remaining": {
+              "fire": "8.572330249421015e48",
+              "earth": "8.672452627211015e48",
+              "water": "8.613527524671843e48"
+            },
+            "complete": true
+          },
+          {
+            "route": "furnaces",
+            "painted": false,
+            "sourceInputs": {
+              "fire": "8.572330249421015e48",
+              "earth": "8.672452627211015e48",
+              "water": "8.613527524671843e48"
+            },
+            "output": "2.5716990748263053e49",
+            "slots": 1,
+            "load": 2.7701809391816283,
+            "paintUsed": 0,
+            "remaining": {
+              "fire": "0",
+              "earth": "1.0012237779003126e47",
+              "water": "4.119727525091037e46"
+            },
+            "complete": true
+          }
+        ],
+        "geometryToFurnace": 2.0109675396164106,
+        "ringsToFurnace": 1.508225654712308
+      },
+      {
+        "painted": true,
+        "rows": [
+          {
+            "route": "geometry",
+            "painted": true,
+            "sourceInputs": {
+              "fire": "1.8271921108853277e49",
+              "earth": "1.8478644315410113e49",
+              "water": "1.835973309712056e49"
+            },
+            "output": "1.1352600852965975e50",
+            "slots": 1,
+            "load": 2.7701809391816283,
+            "paintUsed": 2.0886435765194,
+            "remaining": {
+              "fire": "1.8271921108853277e49",
+              "earth": "1.8478644315410113e49",
+              "water": "1.835973309712056e49"
+            },
+            "complete": true
+          },
+          {
+            "route": "rings",
+            "painted": true,
+            "sourceInputs": {
+              "fire": "1.8271921108853277e49",
+              "earth": "1.8478644315410113e49",
+              "water": "1.835973309712056e49"
+            },
+            "output": "8.59711520904226e49",
+            "slots": 1,
+            "load": 2.7701809391816283,
+            "paintUsed": 5.858554760827152,
+            "remaining": {
+              "fire": "1.8271921108853277e49",
+              "earth": "1.8478644315410113e49",
+              "water": "1.835973309712056e49"
+            },
+            "complete": true
+          },
+          {
+            "route": "furnaces",
+            "painted": true,
+            "sourceInputs": {
+              "fire": "1.8271921108853277e49",
+              "earth": "1.8478644315410113e49",
+              "water": "1.835973309712056e49"
+            },
+            "output": "5.481576332655985e49",
+            "slots": 1,
+            "load": 2.7701809391816283,
+            "paintUsed": 2.0886435765194,
+            "remaining": {
+              "fire": "0",
+              "earth": "2.067232065567961e47",
+              "water": "8.78119882671535e46"
+            },
+            "complete": true
+          }
+        ],
+        "geometryToFurnace": 2.0710467507920858,
+        "ringsToFurnace": 1.5683655005998436
+      }
+    ]
+  }
+}

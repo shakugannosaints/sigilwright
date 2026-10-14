@@ -65,7 +65,7 @@ const samples: Record<string, () => SigilDoc> = {
 }
 
 describe('complete current one-off research discovery coverage', () => {
-  const research = R.research.all().filter(r => !r.id.startsWith("r.dimension.")&&discoverableResearch(r.id))
+  const research = R.research.all().filter(r => !r.campaign&&discoverableResearch(r.id))
   const pairs = research.flatMap(r => researchDiscoveryRuleIds(r.id).map(rule => [r.id, rule] as const))
   it('covers every current eligible rule rather than only the early polygon cases', () => {
     expect([...new Set(pairs.map(([, rule]) => rule))].sort()).toEqual(Object.keys(samples).filter(id=>R.rules.has(id)).sort())
