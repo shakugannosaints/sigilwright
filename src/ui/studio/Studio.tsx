@@ -30,6 +30,7 @@ import { SigilThumb } from '../sigil/render'
 import { resonate, sfx } from '../audio/sfx'
 import { useDiscoveryReveal } from './reveal'
 import { SpatialStudio } from '../spatial/SpatialStudio'
+import { beginDimensionTransition, getDimensionTransition } from '../spatial/DimensionTransition'
 import { InscriptionMenu } from './InscriptionMenu'
 import { useLibrarySummaries } from '../blueprint/useLibrarySummaries'
 import { summariesFor } from '../blueprint/librarySummaries'
@@ -433,6 +434,7 @@ function PlanarStudio() {
 /** Both dimensions share the same saved draft, undo contract and unsaved-work guard. */
 export function Studio() {
   const doc=useStudio(s=>s.doc),nonce=useUI(s=>s.studioNonce),want=useUI(s=>s.studioDesign),resume=useUI(s=>s.studioResume)
+  const modal=useUI(s=>s.modal)
   const loaded=useRef(-1)
   useEffect(()=>{
     if(loaded.current===nonce)return
@@ -446,6 +448,16 @@ export function Studio() {
     }
     cur.load(want,{resume})
   },[nonce,want,resume])
+  useEffect(()=>{
+    if(loaded.current!==nonce||useUI.getState().modal||getDimensionTransition())return
+    const cur=useStudio.getState()
+    if(cur.trial||!game.hasResearch('r.dimension.entry'))return
+    const cross=()=>{if(useStudio.getState().doc.dimension!==3)useStudio.getState().load(undefined,{dimension:3})}
+    if(game.state.flags['dimension.arrivalPending']) {
+      cross();delete game.state.flags['dimension.arrivalPending'];saveNow();return
+    }
+    beginDimensionTransition(cur.doc,cur.planarView,cross)
+  },[nonce,doc,modal])
   return doc.dimension===3?<SpatialStudio/>:<PlanarStudio/>
 }
 export function switchStudioDimension(dimension:2|3):void {

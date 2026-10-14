@@ -131,8 +131,15 @@ export function playStarNote(hz: number): void {
   voice({ hz: hz * 2, dur: .65, gain: .012, wet: .35 })
 }
 
+export interface CinematicTone { from:number;to:number;duration:number;gain:number;delay?:number }
+export const DIMENSION_SOUND_CUES:Readonly<Record<string,readonly CinematicTone[]>>={
+  charge:[{from:55,to:165,duration:1.18,gain:.09},{from:293.66,to:440,duration:1.1,gain:.025}],
+  cross:[{from:165,to:34,duration:.7,gain:.15},{from:1174.64,to:293.66,duration:.7,gain:.045}],
+  reveal:[0,2,4].map((n,i)=>({from:noteHz(n,-1),to:noteHz(n),duration:1.9,gain:.025,delay:i*.08})),
+  land:[0,2,4].map((n,i)=>({from:noteHz(n),to:noteHz(n),duration:.85,gain:.033,delay:i*.07})),
+}
 /** Cancellable ritual tones, all routed through the player's effects volume. */
-export function infinitySound() {
+function cinematicSound(cue:(stage:string,tone:(from:number,to:number,duration:number,gain:number,delay?:number)=>void)=>void) {
   const ac = volume > 0 ? audioContext() : undefined
   const bus = ac?.createGain(), sources = new Set<AudioScheduledSourceNode>()
   if (bus && master) bus.connect(master)
@@ -148,7 +155,19 @@ export function infinitySound() {
     osc.start(at); osc.stop(at + duration + .05)
   }
   return {
-    cue(stage: 'rise' | 'break' | 'gather' | 'settle') {
+    cue(stage:string) { cue(stage,tone) },
+    mute(hidden: boolean) { if (bus && ac) bus.gain.setTargetAtTime(hidden ? 0 : 1, ac.currentTime, .04) },
+    stop() {
+      for (const source of sources) { source.onended = null; try { source.stop() } catch { /* already ended */ }; source.disconnect() }
+      sources.clear(); bus?.disconnect()
+    },
+  }
+}
+export const dimensionSound=()=>cinematicSound((stage,tone)=>{
+  for(const n of DIMENSION_SOUND_CUES[stage]??[])tone(n.from,n.to,n.duration,n.gain,n.delay)
+})
+export function infinitySound() {
+  return cinematicSound((stage,tone)=>{
       if (stage === 'rise') {
         tone(55, 220, 3, .08)
         for (let i = 0; i < 6; i++) tone(220 * 2 ** (i / 6), 440 * 2 ** (i / 6), .35, .025, i * .43)
@@ -159,11 +178,5 @@ export function infinitySound() {
       } else {
         for (let i = 0; i < 4; i++) tone(noteHz(i * 2), noteHz(i * 2), 1.5, .035, i * .1)
       }
-    },
-    mute(hidden: boolean) { if (bus && ac) bus.gain.setTargetAtTime(hidden ? 0 : 1, ac.currentTime, .04) },
-    stop() {
-      for (const source of sources) { source.onended = null; try { source.stop() } catch { /* already ended */ }; source.disconnect() }
-      sources.clear(); bus?.disconnect()
-    },
-  }
+  })
 }

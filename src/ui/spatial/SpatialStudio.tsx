@@ -26,6 +26,7 @@ import { SpatialCanvas, type SpatialView } from './SpatialCanvas'
 import { downloadRetiredBackup } from '../../core/save/retiredBackup'
 import { validDimensionReferences, validSpatialBody } from '../../core/spatial/validate'
 import './spatial.css'
+import { useDisplayActive } from '../kit/DisplayActivity'
 
 const toolResearch=(stage:number)=>`r.dimension.${stage===6?'compound':stage===4?'solids':stage===2?'spheres':'entry'}`
 const toolStage=(kind:string)=>kind==='sphere'||kind==='circle'?2:kind==='solid'?4:kind==='reference'?6:1
@@ -53,6 +54,7 @@ export function SpatialNumber({label,value,step,disabled,onValue}:{label:string;
 }
 export function SpatialStudio() {
   useLocale();useGameChange(true)
+  const displayActive=useDisplayActive()
   const st=useStudio(),doc=st.doc as SpatialSigilDoc,nf=useUI(s=>s.settings.numberFormat),level=game.ctx().dimension?.level??0
   const [mode,setMode]=useState<'draw'|'observe'>(st.spatialEditor?.mode??'draw'),[tool,setTool]=useState(st.spatialEditor?.tool??'select'),[solid,setSolid]=useState<keyof typeof SOLID_ELEMENTS>(st.spatialEditor?.solid??'tetrahedron')
   const [gizmo,setGizmo]=useState<'translate'|'rotate'|'scale'>(st.spatialEditor?.gizmo??'translate'),[view,setView]=useState<SpatialView>(st.spatialEditor?.view??'free'),[viewTick,setViewTick]=useState(0)
@@ -68,7 +70,7 @@ export function SpatialStudio() {
   useLayoutEffect(()=>{if(loadedEpoch.current===st.canvasEpoch)return;loadedEpoch.current=st.canvasEpoch;skipProfile.current=true;const p=st.spatialEditor;setMode(p?.mode??'draw');setTool(p?.tool??'select');setSolid(p?.solid??'tetrahedron');setGizmo(p?.gizmo??'translate');setView(p?.view??'free');setPanel(p?.panel??'tools');setHidden(new Set(p?.hidden));setIsolated(p?.isolated?new Set(p.isolated):p?.solo?new Set([p.solo]):undefined);setLocked(new Set(p?.locked));setShowGrid(p?.showGrid!==false);setShowBoundary(p?.showBoundary!==false);setClip(p?.clip);setQuery('');setHighlight([]);setError('');setViewTick(n=>n+1)},[st.canvasEpoch])
   useEffect(()=>{if(skipProfile.current){skipProfile.current=false;return}const current=useStudio.getState();if(current.doc.dimension!==3)return;const next={...current.spatialEditor,mode,tool,solid,gizmo,view,panel,hidden:[...hidden],isolated:isolated?[...isolated]:undefined,solo:undefined,locked:[...locked],showGrid,showBoundary,clip};if(JSON.stringify(next)!==JSON.stringify(current.spatialEditor))current.set({spatialEditor:next})},[mode,tool,solid,gizmo,view,panel,hidden,isolated,locked,showGrid,showBoundary,clip])
   const cap=spatialCapabilities(game.ctx()),plane=currentWorkPlane(doc),permissionIssues=spatialPermissionIssues(doc,cap)
-  const enabled=st.solveEnabled&&level>0&&!editing,result=usePreview(doc,st.designId,undefined,enabled),analysis=result.analysis
+  const enabled=st.solveEnabled&&level>0&&!editing&&displayActive,result=usePreview(doc,st.designId,undefined,enabled),analysis=result.analysis
   const economic=useEconomicPreview(game,doc,st.designId,enabled,false,true),context=game.geometryContextKey(),version=game.designsKey()
   const ready=enabled&&!result.pending&&!economic.pending&&!economic.error&&analysis.spatial?.complete===true&&economic.economy?.spatialComplete!==false
   const displayedFusions=economic.economy?.spatialFusions??analysis.spatial?.fusions??[]

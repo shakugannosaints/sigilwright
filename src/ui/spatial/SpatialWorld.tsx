@@ -18,7 +18,7 @@ import { worldPreviewsFor,worldPreviewKey } from './worldPreview'
 import { Icon } from '../kit/Icon'
 import { Tip,TipBody } from '../kit/Tip'
 import { useDisplayActive } from '../kit/DisplayActivity'
-import { DimensionIntro,WorldPlanPreview } from './WorldRites'
+import { WorldPlanPreview } from './WorldRites'
 import { downloadText } from '../kit/download'
 import { exportWorldPackage,exportWorldPlan,readWorldPackage,importWorldPackage } from '../../core/save/worldPackage'
 import './spatial.css'
@@ -27,7 +27,7 @@ import {DimensionSteps} from '../codex/DimensionSteps'
 const clone=<T,>(v:T):T=>structuredClone(v)
 export function SpatialWorld() {
   useLocale();useGameChange(true);useTicker(2)
-  const globalModal=useUI(s=>s.modal),w=game.state.spatialWorld,active=useDisplayActive(),nf=useUI(s=>s.settings.numberFormat)
+  const w=game.state.spatialWorld,active=useDisplayActive(),nf=useUI(s=>s.settings.numberFormat)
   const [draft,setDraft]=useState<SpatialWorldLayout>(),[selected,setSelected]=useState<string[]>([]),[hidden,setHidden]=useState(new Set<string>()),[solo,setSolo]=useState<string>(),[query,setQuery]=useState(''),[error,setError]=useState('')
   const [panel,setPanel]=useState('tools'),[mode,setMode]=useState<'draw'|'observe'>('draw'),[gizmo,setGizmo]=useState<'translate'|'rotate'|'scale'>('translate'),[view,setView]=useState<SpatialView>('free'),[viewTick,setViewTick]=useState(0),[fitMode,setFitMode]=useState<'view'|'all'|'selected'>('view'),[clip,setClip]=useState<number>()
   const [undo,setUndo]=useState<SpatialWorldLayout[]>([]),[redo,setRedo]=useState<SpatialWorldLayout[]>([]),[previewPlan,setPreviewPlan]=useState<number>(),[replay,setReplay]=useState(false),[guide,setGuide]=useState(useUI.getState().settings.guide&&!game.state.dimensionProgress.guideHidden)
@@ -54,7 +54,6 @@ export function SpatialWorld() {
   const routeUnused=()=>{const id=game.ensureWorldCore();if(!id)return;const sourceIds=[...w.placements.filter(p=>p.role==='generator').map(p=>p.node),w.hub].filter(x=>!!x);let count=0;for(const node of nodes)if(sourceIds.includes(node.id))for(const port of R.nodes.get(node.type)?.ports(node,game.nodeEnv(node))??[])if(port.dir==='out'&&!game.state.blueprint.links.some(l=>l.from===node.id&&l.fromPort===port.id)&&game.connect(node.id,port.id,id,'in'))count++;setError(count?'':t('world.routeManual'));saveNow()}
   const exportLayout=()=>{try{downloadText(exportWorldPackage(game),t('world.file')+'.txt')}catch(e){setError(String(e))}}
   return <div className={'view spatial-studio spatial-world mobile-'+panel}>
-    {!globalModal&&!game.state.dimensionProgress.introSeen&&<DimensionIntro onClose={()=>{game.state.dimensionProgress.introSeen=true;game.bus.emit('change',undefined);saveNow()}}/>}
     {previewPlan!==undefined&&game.state.worldPlans?.[previewPlan]&&<WorldPlanPreview plan={game.state.worldPlans[previewPlan]} onClose={()=>setPreviewPlan(undefined)}/>}
     <header className="spatial-header"><div className="spatial-brand"><Icon name="globe"/><span className="serif">{t('nav.world')}</span><span className="chip">{t('dimension.book')}</span></div><button className="btn ghost sm" onClick={()=>useUI.getState().focusCodex('r.dimension.'+chapter.id)}>{t('dimension.project')}</button><button className="btn ghost sm" onClick={()=>useUI.getState().resumeStudio()}>{t('nav.studio')}</button><button className="btn ghost sm" onClick={()=>useUI.getState().setView('blueprint')}>{t('nav.blueprint')}</button><span className="spacer"/><button className="btn ghost sm" disabled={!undo.length} aria-label={t('studio.undo')} onClick={()=>{const next=undo.at(-1)!;if(commit(next,false)){setUndo(a=>a.slice(0,-1));setRedo(a=>[...a,clone(w)])}}}><Icon name="undo"/></button><button className="btn ghost sm" disabled={!redo.length} aria-label={t('studio.redo')} onClick={()=>{const next=redo.at(-1)!;if(commit(next,false)){setRedo(a=>a.slice(0,-1));setUndo(a=>[...a,clone(w)])}}}><Icon name="redo"/></button><button className="btn ghost sm" disabled={!w.placements.length} onClick={exportLayout}><Icon name="share"/>{t('world.export')}</button><button className="btn ghost sm" onClick={()=>file.current?.click()}>{t('world.import')}</button><input ref={file} hidden type="file" accept=".txt" onChange={async e=>{try{const f=e.target.files?.[0];if(f){const bundle=readWorldPackage(await f.text());const ids=importWorldPackage(game,bundle);setError(t('world.imported',{n:ids.length}));saveNow()}}catch(error){setError(String(error))}e.target.value=''}}/></header>
     <div className={'spatial-workspace mobile-'+panel}>

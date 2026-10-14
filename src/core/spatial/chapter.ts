@@ -6,6 +6,8 @@ export interface DimensionProgress {
   discoveries: Record<string, number>
   guideDone: string[]
   introSeen: boolean
+  /** The editor arrival is independent of the retired explanatory popup. */
+  studioArrivalSeen?: boolean
   guideHidden?:boolean
   firstDeployment?:{at:number;members:number;objects:number}
 }
@@ -43,6 +45,7 @@ export function cleanDimensionProgress(raw: unknown): DimensionProgress {
     .filter(([, n]) => typeof n === 'number' && Number.isFinite(n) && n >= 0)) as Record<string, number>
   return { version: 1, practices: Object.fromEntries(Object.entries(times(d?.practices)).filter(([id]) => DIMENSION_CHAPTERS.some(c => c.practice === id))),
     discoveries: times(d?.discoveries), guideDone: Array.isArray(d?.guideDone) ? [...new Set(d.guideDone.filter(id => typeof id === 'string'))] : [], introSeen: d?.introSeen === true, guideHidden:d?.guideHidden===true,
+    ...(d?.studioArrivalSeen === true ? {studioArrivalSeen:true} : {}),
     ...(d?.firstDeployment&&Object.values(d.firstDeployment).every(n=>typeof n==='number'&&Number.isFinite(n)&&n>=0)?{firstDeployment:{...d.firstDeployment}}:{}) }
 }
 /** Only paid historical capabilities are expanded; no practices or world ending are granted. */

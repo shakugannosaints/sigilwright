@@ -2,6 +2,12 @@
 
 维度提升是独立的六章持续建设篇章。正常进入保留本篇成果，不提高普通 ward，不增加重置循环或货币。操作便利保持免费，构筑工具和空间阵律通过能力研究开放。
 
+## 首次进入工坊的过渡
+
+购买免费「空间展开」后，首次进入阵图工坊播放约 6 秒的无字幕演出：当前二维原稿蓄光，界环迎面掠过，以光幕遮住编辑器切换，随后在球形界域中显示原稿的平面截面与真实相机视差，最终对齐实际三维编辑画布。演出不创建、保存或部署示例作品；原有二维和三维草稿分别保留。旧文字入篇弹窗撤下，教学仍通过工坊与章节工程进行。
+
+支持 Esc、点击或触屏跳过；减少动态效果使用约 1.1 秒短淡入，WebGL 不可用时同样降级。切到后台立即结束演出，使正常离线结算继续运行。首次标记是独立的 studioArrivalSeen，历史 introSeen 不能替代它；演出前将 pending 标记写入同步恢复日志，刷新恢复三维编辑器而不重复播放。
+
 ## 进程与教学
 
 空间展开 → 球域与截交 → 二元完备 → 立体成核 → 三元汇流 → 空间复合。主线检查真实运行事实：不同朝向来源、二球几何生产、炎岚／磐潮供给与负载检查、立体阵核内外接关系、两种三级实际交付与竞争诊断、小世界自主运行。预览与库存不授予这些事实。
@@ -41,7 +47,8 @@
 - core/spatial/practices.ts：仅实际 tick 后确认成果与结局，结构摘要不存完整原稿。
 - core/graph/types.ts：内部来源标签跟随分流、融合、增幅及实际消耗；标签不进入存档。
 - core/save/worldPackage.ts：完整依赖方案，不携带进度权益。
-- ui/spatial/SpatialWorld.tsx、WorldRites.tsx：布局编辑、诊断、演示和结局。
+- ui/spatial/SpatialWorld.tsx、WorldRites.tsx：布局编辑、诊断和结局。
+- ui/spatial/DimensionTransition.tsx、dimensionTransitionScene.ts：首次工坊演出与只读 Three.js 场景，不接经济解算。
 - ui/spatial/worldPreview.ts、world.worker.ts：复用 compute Worker 与最新请求、归属和上下文校验；展示回包只采用缓存，不授予成果。
 
 运行 node node_modules/typescript/bin/tsc --noEmit 与相关 tests/world-*、tests/spatial-world、tests/dimension-*。设置 DIMENSION_BALANCE_REPORT=1 可记录固定生产链、自然流程与 128/8、512/32 基准到 F:/temp/codex/dimension-chapters。实际验收记录在 docs/reviews/2026-10-14/dimension-chapters。

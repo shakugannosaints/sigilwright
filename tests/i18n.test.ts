@@ -53,7 +53,7 @@ function requiredKeys(): Set<string> {
       const k = m[1]
       if (!NS.includes(k.split('.')[0])) continue
       if (/\.(mp3|woff2|css|png|svg|ts|tsx)$/.test(k)) continue
-      if(['dimension.ending','dimension.exampleFolder','dimension.migrated','dimension.notice'].includes(k))continue // Persisted flags are not UI labels.
+      if(['dimension.ending','dimension.exampleFolder','dimension.migrated','dimension.notice','dimension.arrivalPending'].includes(k))continue // Persisted flags are not UI labels.
       if (k in PANEL_DEFAULTS) continue // Layout identities are not translation keys.
       if (k.startsWith('rule.') && R.rules.get(k.slice(5))) continue
       keys.add(k)

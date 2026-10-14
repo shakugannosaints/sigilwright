@@ -9,6 +9,9 @@ export default defineConfig(({ mode }) => {
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid PORT')
   return {
     base: './',
+    // The cinematic is lazy-loaded. Prebundle its passes before the first visit;
+    // discovering them during playback would reload a cold development server.
+    optimizeDeps:{include:['three/addons/postprocessing/EffectComposer.js','three/addons/postprocessing/RenderPass.js','three/addons/postprocessing/UnrealBloomPass.js','three/addons/postprocessing/OutputPass.js','three/addons/loaders/SVGLoader.js']},
     plugins: [{ name: 'reload-game-rules', enforce: 'pre', handleHotUpdate({ file, server }) {
       // Registries and Game hooks are process-wide. Reload content atomically;
       // React HMR alone would accumulate hooks and alter the measured economy.
