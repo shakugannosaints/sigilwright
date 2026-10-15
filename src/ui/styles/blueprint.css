@@ -3,16 +3,21 @@
 .bp-canvas { position: relative; flex: 1; min-width: 0; }
 .bp-preview-status { position: absolute; z-index: 5; left: 50%; top: 12px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; background: var(--bg-1); color: var(--text-1); }
 .bp-canvas .react-flow { background: transparent; position: absolute !important; left: 280px; top: 0; right: 0; bottom: 0; width: auto !important; height: auto !important; }
-.react-flow__pane { cursor: default; }
-.react-flow__node { touch-action: none; }
-.react-flow__pane.dragging { cursor: grabbing; }
+.bp-canvas .react-flow__pane { cursor: var(--cursor-default, default); }
+.bp-canvas .react-flow__node { touch-action: none; cursor: var(--cursor-default, default); }
+.bp-canvas .react-flow__pane.draggable, .bp-canvas .react-flow__nodesselection-rect { cursor: var(--cursor-grab, grab); }
+.bp-canvas .react-flow__pane.selection, .bp-canvas .react-flow__node.selectable, .bp-canvas .react-flow__edge.selectable { cursor: var(--cursor-pointer, pointer); }
+.bp-canvas .react-flow__node.draggable { cursor: var(--cursor-grab, grab); }
+.bp-canvas .react-flow__pane.dragging, .bp-canvas .react-flow__node.draggable.dragging { cursor: var(--cursor-grabbing, grabbing); }
+.bp-canvas .react-flow__handle.connectionindicator { cursor: var(--cursor-crosshair, crosshair); }
+.bp-canvas .react-flow__edgeupdater { cursor: var(--cursor-move, move); }
 .react-flow__selection, .react-flow__nodesselection-rect { background: rgba(111, 227, 255, 0.04); border: 1px dashed var(--ley-a3); }
 .react-flow__controls { box-shadow: none; display: flex; flex-direction: column; gap: 2px; padding: 4px; border-radius: var(--r-3); border: 1px solid var(--line); background: var(--glass); backdrop-filter: blur(12px); margin: 14px !important; }
 .react-flow__controls-button { width: 28px; height: 28px; border: 0; border-radius: var(--r-2); background: none; color: var(--text-1); display: grid; place-items: center; }
 .react-flow__controls-button[aria-pressed="true"] { color: var(--gold); background: var(--gold-a1); }
 .react-flow__controls-button:hover { background: var(--gold-a1); color: var(--gold); }
 .react-flow__controls-button svg { width: 11px; height: 11px; fill: currentColor; max-width: 11px; max-height: 11px; }
-.react-flow__edge { cursor: pointer; }
+.react-flow__edge { cursor: var(--cursor-pointer, pointer); }
 .react-flow__connectionline path, .react-flow__connection-path { stroke: var(--ley); stroke-width: 1.2; stroke-dasharray: 5 4; }
 
 /* ── Nodes ──────────────────────────────────────────────── */
@@ -29,7 +34,7 @@
 .bpn-title { flex: 1; font-size: .8125rem; letter-spacing: 0.1em; color: var(--text-0); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .bpn-kind { font-size: var(--fs-micro); letter-spacing: 0.1em; color: var(--gold-a4); }
 .bpn-kind.ley { color: var(--ley); }
-.bpn-toggle { flex: none; width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: var(--r-2); background: var(--bg-0); color: var(--text-2); cursor: pointer; touch-action: manipulation; }
+.bpn-toggle { flex: none; width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: var(--r-2); background: var(--bg-0); color: var(--text-2); cursor: var(--cursor-pointer, pointer); touch-action: manipulation; }
 .bpn-toggle[aria-checked="true"] { color: var(--gold); border-color: var(--gold-a3); background: var(--gold-a1); }
 .bpn-toggle:hover { border-color: var(--gold-a3); color: var(--gold); }
 .bpn-toggle:focus-visible { outline: 2px solid var(--ley); outline-offset: 2px; }
@@ -46,7 +51,7 @@
 .bpn-stat .mono { color: var(--ley); }
 .bpn-inactive { padding: 0 12px 9px; font-size: var(--fs-func); color: var(--warn); }
 .bp-node.system { min-width: 180px; }
-.bp-node.condenser .bpn-head, .bp-node.altar .bpn-head, .bp-node.splitter .bpn-head { cursor: default; }
+.bp-node.condenser .bpn-head, .bp-node.altar .bpn-head, .bp-node.splitter .bpn-head { cursor: var(--cursor-default, default); }
 .bpn-sys { display: flex; align-items: center; gap: 8px; padding: 12px 14px 14px; }
 .bpn-big { font-size: 1.25rem; color: var(--gold); }
 .bp-node.altar .bpn-big { color: var(--insight); }
@@ -121,9 +126,9 @@
 .lib-elements { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
 .lib-element { min-height: 26px; border: 1px solid var(--line-soft); border-radius: var(--r-2); font-size: .75rem; opacity: 0.6; }
 .lib-element:hover, .lib-element.on { opacity: 1; border-color: currentColor; background: var(--gold-a1); }
-.lib-item { position: relative; flex: none; display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: var(--r-2); cursor: grab; transition: background var(--t-fast); }
+.lib-item { position: relative; flex: none; display: flex; align-items: center; gap: 10px; padding: 7px 8px; border-radius: var(--r-2); cursor: var(--cursor-grab, grab); transition: background var(--t-fast); }
 .lib-item:hover { background: var(--gold-a1); }
-.lib-item:active { cursor: grabbing; }
+.lib-item:active { cursor: var(--cursor-grabbing, grabbing); }
 .lib-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
 .lib-name { font-size: .8125rem; letter-spacing: 0.06em; color: var(--text-0); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lib-sub { font-size: var(--fs-func); color: var(--gold-a4); }
@@ -139,7 +144,7 @@
 .up-list { flex: 1; min-height: 0; padding: 6px; display: flex; flex-direction: column; gap: 2px; }
 .up-row { display: flex; align-items: center; gap: 6px; padding: 7px 6px 7px 8px; border-radius: var(--r-2); transition: background var(--t-fast); }
 .up-row:hover { background: rgba(237, 231, 216, 0.03); }
-.up-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; cursor: default; }
+.up-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; cursor: var(--cursor-default, default); }
 .up-ico { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: var(--r-2); border: 1px solid var(--line-soft); color: var(--text-2); }
 .up-row.afford .up-ico { color: var(--gold); border-color: var(--gold-a2); }
 .up-text { min-width: 0; display: flex; flex-direction: column; }
@@ -152,7 +157,7 @@
 }
 .up-row.afford .up-cost { border-color: var(--gold-a3); color: var(--gold); background: var(--gold-a1); }
 .up-row.afford .up-cost:hover { background: var(--gold-a2); }
-.up-cost[disabled] { cursor: default; }
+.up-cost[disabled] { cursor: var(--cursor-default, default); }
 .up-row.maxed .up-cost { justify-content: center; color: var(--gold-a4); border-color: transparent; }
 .up-fam { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; color: var(--text-3); border: 1px solid var(--line-soft); }
 .up-fam.on { color: var(--ley); border-color: var(--ley-a3); background: var(--ley-a1); }
@@ -165,7 +170,7 @@
 .up-fam.wide { width: auto; border-radius: 12px; padding: 0 9px; gap: 6px; display: inline-flex; align-items: center; font-size: .75rem; }
 .up-fam.paused { color: var(--gold); border-color: var(--gold-a3); background: var(--gold-a1); }
 .up-fam-status { font-size: var(--fs-func); }
-.up-fam-option { width: 100%; display: flex; align-items: center; gap: 6px; font-size: .75rem; color: var(--text-2); cursor: pointer; }
+.up-fam-option { width: 100%; display: flex; align-items: center; gap: 6px; font-size: .75rem; color: var(--text-2); cursor: var(--cursor-pointer, pointer); }
 .up-fam-option input { flex: none; margin: 0; accent-color: var(--ley); }
 
 .bpn-recipes { display: flex; gap: 4px; padding: 8px 12px 4px; }

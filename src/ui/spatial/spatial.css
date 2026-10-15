@@ -23,7 +23,7 @@
 .spatial-level{display:block;margin-left:auto;font-size:10px;color:var(--text-3)}
 .spatial-check{display:flex;align-items:center;gap:6px;font-size:12px;margin-top:10px;color:var(--text-2)}
 .spatial-check input{accent-color:var(--gold)}
-.spatial-details summary{cursor:pointer;font-size:12px;color:var(--text-2);padding:7px 0;user-select:none}
+.spatial-details summary{cursor:var(--cursor-pointer, pointer);font-size:12px;color:var(--text-2);padding:7px 0;user-select:none}
 .spatial-details>summary .help{margin-left:6px}.spatial-details:not(.spatial-tool-section){margin:2px 0}
 .spatial-construct-grid .btn{font-size:11px;justify-content:center}
 .spatial-details p{margin:3px 0 9px}
@@ -34,7 +34,7 @@
 .spatial-toolbar-separator{width:1px;height:19px;background:var(--line-2);margin:0 4px}
 .spatial-camera-bar select{max-width:108px;padding:5px}
 .spatial-mode-switch{margin-left:auto}.spatial-mode-switch .btn{font-size:11px;padding:5px}
-.spatial-view-options{position:relative}.spatial-view-options>summary{display:flex;cursor:pointer;padding:5px;border-radius:4px;list-style:none;color:var(--text-2)}
+.spatial-view-options{position:relative}.spatial-view-options>summary{display:flex;cursor:var(--cursor-pointer, pointer);padding:5px;border-radius:4px;list-style:none;color:var(--text-2)}
 .spatial-view-options>summary::-webkit-details-marker{display:none}.spatial-view-options[open]>summary{background:var(--spatial-accent);color:var(--gold)}
 .spatial-view-options>div{position:absolute;top:calc(100% + 7px);right:0;width:225px;background:var(--bg-1);border:1px solid var(--line-2);border-radius:7px;box-shadow:0 10px 30px #0007;padding:14px;font-size:12px;z-index:10}
 .spatial-view-options input[type=range]{width:100%;margin-top:10px}
@@ -105,3 +105,6 @@
 
 .spatial-studio:lang(en) .spatial-tool-grid{grid-template-columns:1fr}
 @media(max-width:720px){.spatial-studio:lang(en) .spatial-tool-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.spatial-studio .spatial-mobile-tabs .btn{min-height:37px}.spatial-studio .spatial-inspector .spatial-icon-button,.spatial-studio .spatial-outliner .spatial-icon-button{min-height:34px;min-width:34px}}
+.spatial-canvas.drawing { cursor: var(--cursor-crosshair, crosshair); }
+.spatial-canvas.observing { cursor: var(--cursor-grab, grab); }
+.spatial-canvas > canvas[data-navigating="true"], .spatial-canvas > canvas[data-transforming="true"] { cursor: var(--cursor-grabbing, grabbing); }

@@ -170,6 +170,7 @@ function SettingsModal({ onClose, initialTab = 'general' }: { onClose: () => voi
           </Row>
           <Row label={t('keys.title')}><button className="btn sm" onClick={() => useUI.getState().setModal({ kind: 'keys' })}>{t('keys.open')} <span className="kbd">?</span></button></Row>
           <div className="eyebrow">{t('settings.display')}</div>
+          <Row label={t('settings.cursor')}><Seg value={s.cursorStyle} options={[{ v: 'sigil', label: t('settings.cursor.sigil') }, { v: 'system', label: t('settings.cursor.system') }]} onChange={v => p({ cursorStyle: v })} /></Row>
           <Row label={t('settings.fontScale')}>
             <select className="field set-font-size" aria-label={t('settings.fontScale')} value={s.fontScale} onChange={e => p({ fontScale: Number(e.target.value) })}>
               {FONT_SCALES.map(v => <option key={v} value={v}>{Math.round(v * 100)}%</option>)}

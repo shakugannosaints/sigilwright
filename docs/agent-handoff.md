@@ -1,5 +1,7 @@
 # 技术交接
 
+- 页面鼠标主题使用 `ui/styles/cursors.css` 与同目录下 `cursors/` 的原生 SVG 光标，默认金墨刻针；`settings.cursorStyle` 随设备偏好持久化，可切换系统鼠标。新增交互样式通过 `cursor: var(--cursor-操作名, 原生关键字)` 保留系统回退，动态画布同样使用变量；文字输入保留原生文字光标。主题只在具备精细指针及悬停能力的设备启用，不创建鼠标跟随浮层。
+
 当前发行号 0.3.1.0，存档 schema 18、普通经济 v13。毕业后的当前路线为维度提升；旧五项承接研究、无穷／墨水经济、加工阵与突破演出已经撤下。完整接口、规则、预算与迁移合同见 [维度提升二版](design/dimension-v2.md)，当前验证见 [空间验收](reviews/2026-10-13/dimension-v2/README.md)。旧阶段说明在 [历史归档](design/retired-source/README.md)，不要重新接入退役注册模块或用旧演示夹具宣称当前验收。
 
 - 维度提升现为独立六章第二篇，见 [章节合同](design/dimension-chapters.md) 与 [流程时间墙核对](reviews/2026-10-14/dimension-pacing/README.md)。研究沿用原研究树的五个分支；`unifiedResearchNodes` 只调整展示网格，`campaign` 仍用于能力、费用与重置语义。机制与空间探索目录集中在内嵌 WIKI，旧章节面板、工坊流程条与诊断确认按钮已撤下。世界核心只前置空间复合，实际协同验收仍强制。经济回归入口为 tools/audits/dimension-campaign.mjs，使用零钱包毕业模板、真实付费与正式实践，复用已有混流／增幅并按各币种缺口分流；二维价格与经济不变。界面回归入口为 `tools/playtests/dimension-pacing.mjs`（桌面与模拟触屏），覆盖保存、部署、原稿更新、统一研究树及内嵌 WIKI。dimensionProgress 实践只由真实 tick 确认，二级双供给与三级双交付自动记录；`guideDone/guideHidden` 仅保留为旧档字段，推进不读取这些字段。研究按明确能力而非研究数量授权；旧主研究迁移扩展已付许可。空间布局与蓝图共用实例，world-source 统一交付局部／跨阵汇流，world-core 真正耗流；FLOW_INTERNAL 随分流、增幅和融合传递，防止外部来源伪装内部供给。WorldAnalysis 几何与经济缓存分离，Worker 回包按 owner／结构／上下文校验，不授予实践。60 秒凭证用紧凑结构摘要，相机、活动平面和名称不重置它；worldEnding 是独立不可变分片，IndexedDB 必须读取 world-ending 与两个 draft 分片。原本运行的实例用 resumeAfterSolve 记录待解算后的恢复意图，明确停用或迁移暂挂的实例不自动启动。切换整套蓝图会把撤出的布局存为 worldPlans；SWWP1 只分享依赖及配置，导入不带权限或凭证。

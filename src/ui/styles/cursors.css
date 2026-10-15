@@ -1,0 +1,19 @@
+/* Native cursor images keep the browser's hotspot, capture and text selection. */
+html { cursor: var(--cursor-default, default); }
+a[href], select, input[type="range"], input[type="checkbox"], input[type="radio"] { cursor: var(--cursor-pointer, pointer); }
+input:not([type]), input[type="text"], input[type="number"], input[type="search"], input[type="email"], input[type="password"], input[type="url"], input[type="tel"], textarea, [contenteditable="true"] { cursor: text; }
+
+/* A connected mouse also works on a touch device; touch itself has no cursor. */
+@media (any-hover: hover) and (any-pointer: fine) {
+  html[data-cursor="sigil"] {
+    --cursor-default: url('./cursors/needle.svg') 3 3, default;
+    --cursor-pointer: url('./cursors/activate.svg') 3 3, pointer;
+    --cursor-crosshair: url('./cursors/draw.svg') 14 14, crosshair;
+    --cursor-grab: url('./cursors/grab.svg') 14 13, grab;
+    --cursor-grabbing: url('./cursors/grabbing.svg') 14 13, grabbing;
+    --cursor-move: url('./cursors/move.svg') 14 14, move;
+    --cursor-nwse-resize: url('./cursors/resize-diagonal.svg') 14 14, nwse-resize;
+    --cursor-col-resize: url('./cursors/resize-horizontal.svg') 14 14, col-resize;
+    --cursor-help: url('./cursors/help.svg') 3 3, help;
+  }
+}

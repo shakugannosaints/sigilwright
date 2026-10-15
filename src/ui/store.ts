@@ -23,6 +23,8 @@ export interface Settings {
   music: number
   sfx: number
   reduceMotion: boolean
+  /** Page cursor theme; kept with device preferences rather than the game save. */
+  cursorStyle: 'sigil' | 'system'
   uiScale: number
   /** Text size, independent of panel zoom and canvas coordinates. */
   fontScale: number
@@ -74,14 +76,14 @@ const normalizeFontScale = (v: unknown): number => typeof v === 'number' && FONT
 export const MAX_TOASTS = 3
 /** Phones keep the stack short so the canvas stays in view. */
 export const MAX_TOASTS_PHONE = 2
-const defaults: Settings = { locale: 'zh-CN', music: 0.55, sfx: 0.7, reduceMotion: false, uiScale: 1, fontScale: 1, numberFormat: 'scientific', geometrySound: true, guide: true, promptKindChange: true, performanceWarnings: true, sigilPreviews: true, layout: 'auto', perf: 'auto', buyQty: 1, buyLevel: '10', blueprintSnap: false, resourceOrder: [], resourceBarCollapsed: false, panels: {}, readingZoom: {} }
+const defaults: Settings = { locale: 'zh-CN', music: 0.55, sfx: 0.7, reduceMotion: false, cursorStyle: 'sigil', uiScale: 1, fontScale: 1, numberFormat: 'scientific', geometrySound: true, guide: true, promptKindChange: true, performanceWarnings: true, sigilPreviews: true, layout: 'auto', perf: 'auto', buyQty: 1, buyLevel: '10', blueprintSnap: false, resourceOrder: [], resourceBarCollapsed: false, panels: {}, readingZoom: {} }
 
 function loadSettings(): Settings {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY)
     if (raw) {
       const parsed = JSON.parse(raw)
-      return { ...defaults, ...parsed, locale: normalizeLocale(parsed.locale), fontScale: normalizeFontScale(parsed.fontScale), resourceBarCollapsed: parsed.resourceBarCollapsed === true, panels: normalizePanels(parsed.panels), readingZoom: normalizeReadingZoom(parsed.readingZoom) }
+      return { ...defaults, ...parsed, locale: normalizeLocale(parsed.locale), cursorStyle: parsed.cursorStyle === 'system' ? 'system' : 'sigil', fontScale: normalizeFontScale(parsed.fontScale), resourceBarCollapsed: parsed.resourceBarCollapsed === true, panels: normalizePanels(parsed.panels), readingZoom: normalizeReadingZoom(parsed.readingZoom) }
     }
   } catch { /* defaults */ }
   const prefersReduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches

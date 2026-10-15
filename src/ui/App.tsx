@@ -59,6 +59,10 @@ function useShellEffects() {
   const arrival=useSyncExternalStore(subscribeDimensionTransition,getDimensionTransition)
 
   useLayoutEffect(() => {
+    document.documentElement.dataset.cursor = settings.cursorStyle
+  }, [settings.cursorStyle])
+
+  useLayoutEffect(() => {
     // CSS fallbacks cover standalone drawings; the live UI uses the pigment model.
     for (const [id,color] of Object.entries(ELEMENT_COLORS)) document.documentElement.style.setProperty(`--${id}`, R.resources.get(id)?.color ?? color)
   }, [])

@@ -39,7 +39,7 @@ export function SpatialCanvas(props:SpatialCanvasProps) {
     return ()=>{controller.current?.dispose();controller.current=undefined}
   },[])
   useEffect(()=>controller.current?.update(props),[props.doc,props.version,props.analysis,props.selected,props.highlight,props.hidden,props.locked,props.showGrid,props.showBoundary,props.mode,props.tool,props.gizmo,props.snap,props.clip,props.viewTick,props.editable,props.planeLevel,props.fitMode])
-  return <div className="spatial-canvas" ref={host} data-spatial-canvas>
+  return <div className={`spatial-canvas ${props.mode==='observe'?'observing':props.tool!=='select'?'drawing':''}`} ref={host} data-spatial-canvas>
     {error&&<p className="spatial-canvas-error" role="alert">{t('spatial.webglError')}</p>}
     <span className="spatial-canvas-hint">{t(mobile?'spatial.touchHint':props.mode==='draw'?'spatial.canvasHint':'spatial.observeHint')}</span>
   </div>
@@ -242,7 +242,7 @@ function createCanvas(host:HTMLDivElement,get:()=>SpatialCanvasProps):Controller
   }
   const finishModal=(cancel:boolean)=>{
     if(!modal||!cancel&&!modal.valid)return
-    modal=undefined;operation.textContent='';orbit.enabled=true;get().endTransform(cancel);request()
+    modal=undefined;delete canvas.dataset.transforming;operation.textContent='';orbit.enabled=true;get().endTransform(cancel);request()
   }
   const applyModal=(event?:PointerEvent)=>{
     const m=modal;if(!m)return
@@ -268,6 +268,7 @@ function createCanvas(host:HTMLDivElement,get:()=>SpatialCanvasProps):Controller
     if(!selected.length||selected.length!==p.selected.length)return
     const plane=currentWorkPlane(p.doc),pivot=v3(...['x','y','z'].map(k=>selected.reduce((n,o)=>n+objectCenter(o)[k as keyof V3],0)/selected.length) as [number,number,number])
     modal={mode,valid:true,number:'',objects:selected,pivot,plane,start:{...lastPointer},point:point(lastPointer,plane)}
+    canvas.dataset.transforming='true'
     start=undefined;gizmo.enabled=false;helper.visible=false;orbit.enabled=false;p.beginTransform();applyModal()
   }
   const key=(e:KeyboardEvent)=>{
@@ -308,9 +309,9 @@ function createCanvas(host:HTMLDivElement,get:()=>SpatialCanvasProps):Controller
     if(p.gizmo==='scale'){const factor=gizmo.axis==='Y'?target.scale.y:gizmo.axis==='Z'?target.scale.z:target.scale.x;if(o.p.r!==undefined)next.r=o.p.r*factor;if(o.p.scale!==undefined)next.scale=o.p.scale*factor}
     if(p.transformMany)p.transformMany([{id:o.id,p:next}]);else p.transform(o.id,next)
   }
-  const dragging=(event:{value:unknown})=>{transforming=!!event.value;orbit.enabled=!transforming;start=undefined;if(transforming){transformBase=resolveSpatial(get().doc).objects.find(o=>o.id===get().selected[0]);get().beginTransform()}else{transformBase=undefined;target.scale.setScalar(1);get().endTransform()}request()}
+  const dragging=(event:{value:unknown})=>{transforming=!!event.value;canvas.dataset.transforming=String(transforming);orbit.enabled=!transforming;start=undefined;if(transforming){transformBase=resolveSpatial(get().doc).objects.find(o=>o.id===get().selected[0]);get().beginTransform()}else{transformBase=undefined;target.scale.setScalar(1);get().endTransform()}request()}
   const lost=(e:Event)=>{e.preventDefault();start=undefined},restored=()=>{resize();request()}
-  orbit.addEventListener('change',request);orbit.addEventListener('end',rememberCamera);gizmo.addEventListener('change',request);gizmo.addEventListener('objectChange',objectChange);gizmo.addEventListener('dragging-changed',dragging)
+  orbit.addEventListener('change',request);orbit.addEventListener('start',()=>{canvas.dataset.navigating='true'});orbit.addEventListener('end',()=>{delete canvas.dataset.navigating;rememberCamera()});gizmo.addEventListener('change',request);gizmo.addEventListener('objectChange',objectChange);gizmo.addEventListener('dragging-changed',dragging)
   window.addEventListener('keydown',key,true);canvas.addEventListener('pointerdown',navStart,true);canvas.addEventListener('pointerenter',enter);canvas.addEventListener('pointerleave',leave);canvas.addEventListener('contextmenu',context)
   canvas.addEventListener('pointerdown',down);document.addEventListener('pointermove',move,true);document.addEventListener('pointerup',up,true);document.addEventListener('pointercancel',cancel,true)
   canvas.addEventListener('wheel',wheel,{passive:false,capture:true});canvas.addEventListener('webglcontextlost',lost);canvas.addEventListener('webglcontextrestored',restored)

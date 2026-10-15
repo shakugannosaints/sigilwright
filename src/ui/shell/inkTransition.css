@@ -9,7 +9,7 @@
 .ink-shard-content,.ink-glass-surface { position:absolute; pointer-events:none }
 .ink-glass-surface { inset:0; max-width:none; z-index:1 }
 .ink-overflow .res-amt { color:#ffedc0!important; text-shadow:0 0 14px #ffc46b; font-size:1.35em }
-.ink-transition-skip { position:absolute; right:max(22px,env(safe-area-inset-right)); bottom:max(22px,env(safe-area-inset-bottom)); z-index:5; display:flex; align-items:center; gap:14px; background:rgba(8,12,22,.78); border:1px solid #71613e; border-radius:5px; padding:10px 16px; color:#dfd0ad; font:inherit; font-size:13px; cursor:pointer }
+.ink-transition-skip { position:absolute; right:max(22px,env(safe-area-inset-right)); bottom:max(22px,env(safe-area-inset-bottom)); z-index:5; display:flex; align-items:center; gap:14px; background:rgba(8,12,22,.78); border:1px solid #71613e; border-radius:5px; padding:10px 16px; color:#dfd0ad; font:inherit; font-size:13px; cursor:var(--cursor-pointer, pointer) }
 .ink-transition-skip:hover,.ink-transition-skip:focus-visible { background:#191d29; outline:2px solid #cfb779; outline-offset:3px }
 .ink-transition-skip kbd { font-size:11px; color:#a79d86; font-family:inherit }
 .ink-transition-caption { position:absolute; left:10%; right:10%; top:79%; z-index:3; text-align:center; pointer-events:none; opacity:0; transition:opacity .65s; text-shadow:0 0 20px #bb9459 }

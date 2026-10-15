@@ -20,7 +20,7 @@
 .release-pagination { flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 28px; border-bottom: 1px solid var(--line); }
 .release-page { display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--gold); font-size: .75rem; }
 .release-page small { color: var(--text-2); font-size: .625rem; }
-.release-pagination .btn:disabled { opacity: .35; cursor: default; }
+.release-pagination .btn:disabled { opacity: .35; cursor: var(--cursor-default, default); }
 .release-content { flex: none; padding: 4px 28px 24px; }
 .release-content:focus-visible { outline: 1px solid var(--ley); outline-offset: -3px; }
 .release-section { padding: 22px 0 4px; }

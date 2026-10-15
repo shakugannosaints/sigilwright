@@ -1,14 +1,14 @@
 .resource-bar { container: resource-strip / inline-size; position: relative; z-index: 19; flex: none; display: flex; align-items: center; gap: 8px; padding: 5px 12px; zoom: var(--ui-scale); background: rgba(11, 14, 26, .82); border-bottom: 1px solid var(--line-soft); }
 .resource-list { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 4px 8px; list-style: none; margin: 0; padding: 0; }
 .resource-cell { flex: none; display: flex; align-items: center; gap: 3px; border: 1px solid transparent; border-radius: var(--r-2); padding: 2px 6px 2px 0; }
-.resource-value { display: flex; align-items: center; gap: 8px; cursor: default; }
+.resource-value { display: flex; align-items: center; gap: 8px; cursor: var(--cursor-default, default); }
 .resource-label { display: flex; align-items: center; gap: 4px; white-space: nowrap; color: var(--text-2); font-size: .6875rem; }
 .resource-value .res-nums { min-width: 8.5ch; }
 .resource-cell[data-resource=mana] .res-amt { color: var(--gold); }
-.resource-grip { flex: none; align-self: stretch; display: grid; place-items: center; width: 16px; color: var(--text-3); cursor: grab; touch-action: none; }
+.resource-grip { flex: none; align-self: stretch; display: grid; place-items: center; width: 16px; color: var(--text-3); cursor: var(--cursor-grab, grab); touch-action: none; }
 .resource-grip:hover, .resource-grip:focus-visible { color: var(--gold); }
 .resource-cell.dragging { border-color: var(--gold-a3); background: var(--gold-a1); }
-.resource-bar.sorting, .resource-bar.sorting .resource-grip { cursor: grabbing; user-select: none; }
+.resource-bar.sorting, .resource-bar.sorting .resource-grip { cursor: var(--cursor-grabbing, grabbing); user-select: none; }
 .resource-bar.sorting .resource-value { pointer-events: none; }
 .resource-reset { flex: none; }
 .resource-toggle { flex: none; margin-left: auto; display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 26px; min-height: 26px; padding: 2px 6px; border: 1px solid var(--line-soft); border-radius: var(--r-2); color: var(--ley); font-size: .75rem; }

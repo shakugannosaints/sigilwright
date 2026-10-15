@@ -1,5 +1,5 @@
 .dimension-transition{position:fixed;inset:0;z-index:1000;isolation:isolate;overflow:hidden;background:#000;opacity:0;touch-action:none;user-select:none}
 .dimension-transition>canvas,.dimension-transition-veil{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .dimension-transition-veil{opacity:0;background:radial-gradient(ellipse at center,#d5e7d7 0%,#82c4d0 25%,#426c87 60%,#253b57 100%);mix-blend-mode:screen}
-.dimension-transition-skip{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:3;width:44px;height:44px;display:grid;place-items:center;border:1px solid #97875c66;border-radius:50%;color:#dfd0ad;background:#080c16aa;opacity:.5;cursor:pointer}
+.dimension-transition-skip{position:absolute;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:3;width:44px;height:44px;display:grid;place-items:center;border:1px solid #97875c66;border-radius:50%;color:#dfd0ad;background:#080c16aa;opacity:.5;cursor:var(--cursor-pointer, pointer)}
 .dimension-transition-skip:hover,.dimension-transition-skip:focus-visible{opacity:1;outline:2px solid #cfb779;outline-offset:3px}

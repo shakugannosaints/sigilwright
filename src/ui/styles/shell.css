@@ -49,7 +49,7 @@
 .language-toggle { min-width: 36px; min-height: 36px; }
 .ts-top .language-toggle { min-width: 44px; min-height: 44px; }
 .language-menu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 30; min-width: 150px; padding: 6px; }
-.language-option { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 38px; padding: 8px 12px; border: 0; border-radius: 4px; background: transparent; color: var(--text-1); font: inherit; white-space: nowrap; cursor: pointer; text-align: left; }
+.language-option { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 38px; padding: 8px 12px; border: 0; border-radius: 4px; background: transparent; color: var(--text-1); font: inherit; white-space: nowrap; cursor: var(--cursor-pointer, pointer); text-align: left; }
 .language-option:hover, .language-option:focus-visible { background: var(--gold-a1); }
 .language-option.on { color: var(--gold); }
 .tb-right .speedrun-badge { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
@@ -94,8 +94,8 @@
 .slider { display: flex; align-items: center; gap: 10px; }
 .slider span { width: 26px; text-align: right; font-size: var(--fs-func); }
 .slider input { -webkit-appearance: none; appearance: none; width: 180px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--gold) var(--v), rgba(237, 231, 216, 0.12) var(--v)); outline: none; }
-.slider input::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: var(--bg-0); border: 1px solid var(--gold); cursor: pointer; }
-.slider input::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--bg-0); border: 1px solid var(--gold); cursor: pointer; }
+.slider input::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: var(--bg-0); border: 1px solid var(--gold); cursor: var(--cursor-pointer, pointer); }
+.slider input::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--bg-0); border: 1px solid var(--gold); cursor: var(--cursor-pointer, pointer); }
 
 /* ── Toasts ─────────────────────────────────────────────── */
 .toasts { position: fixed; left: 50%; transform: translateX(-50%); top: calc(var(--shell-header-bottom, var(--topbar-h)) / var(--ui-scale) + 8px); z-index: 900; display: flex; flex-direction: column; align-items: stretch; gap: 8px; width: 360px; pointer-events: none; }
@@ -136,7 +136,7 @@
 .set-label { flex: 1 0 auto; max-width: 100%; color: var(--text-1); }
 .set-ctrl { display: flex; align-items: center; max-width: 100%; }
 .set-ctrl .seg { flex-wrap: wrap; max-width: 100%; }
-.set-font-size { width: 110px; cursor: pointer; }
+.set-font-size { width: 110px; cursor: var(--cursor-pointer, pointer); }
 .set-code { display: flex; flex-direction: column; gap: 8px; }
 .set-code-acts { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 .set-foot { display: flex; gap: 8px; margin-top: 14px; }
@@ -154,7 +154,7 @@
   width: max-content; min-height: 34px; padding: 6px 10px; max-width: min(620px, calc(100vw - 32px));
   border-radius: 14px; overflow: hidden; animation: gb-in 320ms var(--ease); zoom: 1;
 }
-.guide-bar.min { display: flex; gap: 6px; padding: 4px 12px; min-height: calc(1.5em + 10px); border-radius: 999px; cursor: pointer; color: var(--text-1); }
+.guide-bar.min { display: flex; gap: 6px; padding: 4px 12px; min-height: calc(1.5em + 10px); border-radius: 999px; cursor: var(--cursor-pointer, pointer); color: var(--text-1); }
 .guide-bar.min:hover { color: var(--text-0); }
 .guide-bar .gb-mark { color: var(--ley); flex: none; }
 .gb-count { grid-column: 2; font-size: var(--fs-func); color: var(--text-2); min-width: 0; overflow-wrap: anywhere; }
@@ -192,7 +192,7 @@
 @keyframes guide-tip-in { from { opacity: 0; } to { opacity: 1; } }
 
 /* ── Confirm: "don't ask again" check ── */
-.check { margin-right: auto; display: inline-flex; align-items: center; gap: 8px; font-size: .75rem; color: var(--text-2); cursor: pointer; user-select: none; }
+.check { margin-right: auto; display: inline-flex; align-items: center; gap: 8px; font-size: .75rem; color: var(--text-2); cursor: var(--cursor-pointer, pointer); user-select: none; }
 .check i { width: 14px; height: 14px; border: 1px solid var(--line-2, rgba(255,255,255,.22)); border-radius: 3px; display: inline-grid; place-items: center; transition: border-color .15s, background .15s; }
 .check i.on { border-color: var(--ley); background: color-mix(in srgb, var(--ley) 18%, transparent); }
 .check i.on::after { content: ''; width: 7px; height: 4px; border-left: 1.5px solid var(--ley); border-bottom: 1.5px solid var(--ley); transform: translateY(-1px) rotate(-45deg); }
@@ -218,9 +218,9 @@
 /* Context menu (app-wide) */
 .ctx-menu { position: fixed; z-index: 90; min-width: 196px; padding: 5px; display: flex; flex-direction: column; gap: 1px; animation: fade-in 90ms ease-out; }
 .ctx-title { padding: 6px 10px 5px; font-size: .75rem; color: var(--text-3); letter-spacing: 0.04em; max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ctx-item { display: flex; align-items: center; gap: 9px; height: 30px; min-height: calc(1.5em + 8px); padding: 0 10px; border: 0; border-radius: 6px; background: none; color: var(--text); font-size: .8125rem; text-align: left; cursor: pointer; }
+.ctx-item { display: flex; align-items: center; gap: 9px; height: 30px; min-height: calc(1.5em + 8px); padding: 0 10px; border: 0; border-radius: 6px; background: none; color: var(--text); font-size: .8125rem; text-align: left; cursor: var(--cursor-pointer, pointer); }
 .ctx-item:hover:not(:disabled), .ctx-item:focus-visible { background: var(--glass-2); color: var(--gold); }
-.ctx-item:disabled { color: var(--text-3); cursor: default; }
+.ctx-item:disabled { color: var(--text-3); cursor: var(--cursor-default, default); }
 .ctx-item.danger:hover:not(:disabled) { color: var(--clash); }
 .ctx-ic { width: 14px; display: inline-flex; color: var(--text-2); }
 .ctx-item:hover:not(:disabled) .ctx-ic { color: inherit; }

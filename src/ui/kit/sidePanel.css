@@ -8,7 +8,7 @@
 .side-panel-toggle:hover { color: var(--gold); border-color: var(--gold-a3); }
 .side-panel-shell[data-collapsed=true] > .side-panel-toggle { position: static; width: 26px; height: auto; min-height: 100px; flex-direction: column; gap: 8px; padding: 8px 4px; }
 .side-panel-toggle span { writing-mode: vertical-rl; font-size: .75rem; letter-spacing: .12em; }
-.side-panel-resize { position: absolute; z-index: 14; top: 46px; bottom: 0; width: 8px; touch-action: none; cursor: col-resize; border-radius: 4px; }
+.side-panel-resize { position: absolute; z-index: 14; top: 46px; bottom: 0; width: 8px; touch-action: none; cursor: var(--cursor-col-resize, col-resize); border-radius: 4px; }
 .side-right > .side-panel-resize { left: -4px; }
 .side-left > .side-panel-resize { right: -4px; }
 .side-panel-resize:hover, .side-panel-resize:focus-visible { background: var(--ley-a2); }
