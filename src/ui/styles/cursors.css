@@ -1,13 +1,20 @@
 /* Native cursor images keep the browser's hotspot, capture and text selection. */
 html { cursor: var(--cursor-default, default); }
 a[href], select, input[type="range"], input[type="checkbox"], input[type="radio"] { cursor: var(--cursor-pointer, pointer); }
-input:not([type]), input[type="text"], input[type="number"], input[type="search"], input[type="email"], input[type="password"], input[type="url"], input[type="tel"], textarea, [contenteditable="true"] { cursor: text; }
+:where(p, h1, h2, h3, h4, h5, h6, blockquote, pre, code, figcaption, dt, dd) { cursor: var(--cursor-reading, inherit); }
+:where(.wiki-article, .tip-summary, .tip-facts, .tip-flavor) { cursor: var(--cursor-reading, inherit); }
+/* Text inside an action or editable surface follows that surface's cursor. */
+:where(button, a[href], summary, [role="button"], [draggable="true"], .react-flow__node, .lib-item, [contenteditable]) :where(p, h1, h2, h3, h4, h5, h6, blockquote, pre, code, figcaption, dt, dd) { cursor: inherit; }
+input:not([type]), input[type=""], input[type="text"], input[type="number"], input[type="search"], input[type="email"], input[type="password"], input[type="url"], input[type="tel"], textarea, [contenteditable=""], [contenteditable="true"], [contenteditable="plaintext-only"], .release-group strong { cursor: var(--cursor-text, text); }
 
 /* A connected mouse also works on a touch device; touch itself has no cursor. */
 @media (any-hover: hover) and (any-pointer: fine) {
   html[data-cursor="sigil"] {
     --cursor-default: url('./cursors/needle.svg') 3 3, default;
     --cursor-pointer: url('./cursors/activate.svg') 3 3, pointer;
+    --cursor-pressed: url('./cursors/pressed.svg') 3 3, pointer;
+    --cursor-reading: url('./cursors/read.svg') 3 3, default;
+    --cursor-text: url('./cursors/text.svg') 14 14, text;
     --cursor-crosshair: url('./cursors/draw.svg') 14 14, crosshair;
     --cursor-grab: url('./cursors/grab.svg') 14 13, grab;
     --cursor-grabbing: url('./cursors/grabbing.svg') 14 13, grabbing;
@@ -15,5 +22,11 @@ input:not([type]), input[type="text"], input[type="number"], input[type="search"
     --cursor-nwse-resize: url('./cursors/resize-diagonal.svg') 14 14, nwse-resize;
     --cursor-col-resize: url('./cursors/resize-horizontal.svg') 14 14, col-resize;
     --cursor-help: url('./cursors/help.svg') 3 3, help;
+  }
+  /* Keep press feedback in CSS, following the browser's active gesture. */
+  html[data-cursor="sigil"]:active {
+    --cursor-default: var(--cursor-pressed);
+    --cursor-pointer: var(--cursor-pressed);
+    --cursor-help: var(--cursor-pressed);
   }
 }
