@@ -8,8 +8,9 @@ import { searchWiki, wikiBlockText, wikiEntryText, wikiText, wikiCommands, wikiG
 import './wiki.css'
 import { useGameChange } from '../store'
 import { calculationText } from '../kit/calculations'
-import { openWiki, useWikiReference } from './wikiReference'
+import { openWiki, useWikiReference, referenceTargetForTerm, topicForTerm } from './wikiReference'
 import { useReadingZoom } from '../kit/readingZoom'
+import { mechanismReferences, fusionRecipeRows, paintProgressRows } from './mechanismReference'
 
 function CodeExample({ value }: { value: string }) {
   const [notice, setNotice] = useState<'copied' | 'copyError'>()
@@ -44,7 +45,18 @@ function Block({ block }: { block: WikiBlock }) {
       <h3 className="serif" tabIndex={-1} id={`wiki-term-${entry.id}`}>{entry.name}</h3>
       <p><GlossaryText exclude={[entry.id]}>{entry.body}</GlossaryText></p>
       {calculationText(entry.id) && <div className="wiki-calculation"><p><GlossaryText exclude={[entry.id]}>{calculationText(entry.id)}</GlossaryText></p></div>}
+      {topicForTerm(entry.id)!=='term-index'&&<button className="btn ghost sm" onClick={()=>openWiki(referenceTargetForTerm(entry.id))}>{t('wiki.ui.mechanism')}</button>}
     </section>)}</div>
+    case 'reference': return <div className="wiki-definitions">{mechanismReferences(block.source).map(item=><section key={item.id} className="wiki-definition">
+      <h3 className="serif" tabIndex={-1} id={'wiki-'+item.id}>{item.name}</h3>
+      <p><GlossaryText>{item.description}</GlossaryText></p>
+      {item.facts.map((fact,i)=><p key={i} className="dim"><GlossaryText>{fact}</GlossaryText></p>)}
+    </section>)}</div>
+    case 'recipes': case 'paintProgress': {
+      const headers=block.kind==='recipes'?['wiki.catalog.recipes.input','wiki.catalog.recipes.output','wiki.catalog.recipes.ability']:['wiki.coating.progress.stage','wiki.coating.progress.level','wiki.coating.progress.source','wiki.coating.progress.fusion','wiki.coating.progress.reference']
+      const rows=block.kind==='recipes'?fusionRecipeRows():paintProgressRows()
+      return <div className="wiki-table-wrap" tabIndex={0}><table className="wiki-table"><thead><tr>{headers.map(k=><th key={k} scope="col">{t(k)}</th>)}</tr></thead><tbody>{rows.map((row,i)=><tr key={i}>{row.map((cell,j)=><td key={j}>{cell}</td>)}</tr>)}</tbody></table></div>
+    }
   }
 }
 
@@ -76,7 +88,9 @@ export function Calculations() {
     const frame = requestAnimationFrame(() => { inner = requestAnimationFrame(() => {
       if (useWikiReference.getState().nonce !== nonce) return
       const term = target.term && document.getElementById(`wiki-term-${target.term}`)
-      if (term) { term.scrollIntoView({ block: 'start' }); term.focus({ preventScroll: true }) }
+      const section = target.section && (document.getElementById(`wiki-${target.section}`) ?? document.getElementById(`wiki-${target.id}-${target.section}`))
+      const destination = term || section
+      if (destination) { destination.scrollIntoView({ block: 'start' }); destination.focus({ preventScroll: true }) }
       useWikiReference.setState({ target: undefined })
     }) })
     return () => { cancelAnimationFrame(frame); cancelAnimationFrame(inner) }

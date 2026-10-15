@@ -30,7 +30,7 @@ export function PaintControls({ doc, selection, commit, disabled = false, result
     catch (e) { setError(t(e instanceof Error ? e.message : 'paint.invalid')) }
   }
   return <section className="paint-controls" data-paint-controls onKeyDown={e => {if(e.target instanceof HTMLInputElement||e.target instanceof HTMLSelectElement)e.stopPropagation()}}>
-    <div className="props-head"><strong>{t('coating.title')}</strong><Help title={t('coating.title')}>{t('coating.help')}</Help></div>
+    <div className="props-head"><strong>{t('coating.title')}</strong><Help title={t('coating.title')} article="coating">{t('coating.help')}</Help></div>
     {result?.complete?<small className="mono">{t('coating.quota',{used:result.used.toFixed(2),budget:result.budget})}{result.dilution<1?' · '+t('coating.effective',{n:Math.round(result.dilution*1000)/10}):''}</small>:<small className="dim">{t('coating.unresolved')}</small>}
     <label className="paint-check"><input type="checkbox" checked={boundary || !selection.length} disabled={!selection.length} onChange={e => setBoundary(e.target.checked)} />{t('coating.boundary')}</label>
     <div className="paint-fields"><label>{t('coating.color')}<select className="field" value={ctx.colors.includes(color) ? color : ctx.colors[0]} style={{ color: ELEMENT_COLORS[color] }} onChange={e => setColor(e.target.value as ElementId)}>
@@ -47,7 +47,7 @@ export function PaintAnalysis({ result, highlight }: { result?: PaintResult; hig
   if (!result) return null
   const pct = (n: number) => Math.round(n * 1000) / 10
   return <section className="paint-analysis" data-paint-analysis>
-    <h4>{t('coating.title')}<Help>{t('coating.help')}</Help></h4>
+    <h4>{t('coating.title')}<Help article="coating">{t('coating.help')}</Help></h4>
     <p className="mono">{t('coating.quota', { used: result.used.toFixed(2), budget: result.budget })}</p>
     {result.dilution < 1 && <p>{t('coating.dilution', { n: pct(result.dilution) })}</p>}
     {!result.complete ? <p role="alert">{t('coating.unfinished')}</p> : <>

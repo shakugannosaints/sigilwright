@@ -23,6 +23,7 @@ import { ELEMENTS } from '../../core/sigil/types'
 import { fmt, fmtLoad, fmtPct } from '../../core/math/format'
 import { spatialTransformChanges } from './spatialTransforms'
 import { SpatialCanvas, type SpatialView } from './SpatialCanvas'
+import { spatialFusionMetrics } from './fusionMetrics'
 import { downloadRetiredBackup } from '../../core/save/retiredBackup'
 import { validDimensionReferences, validSpatialBody } from '../../core/spatial/validate'
 import './spatial.css'
@@ -188,7 +189,7 @@ export function SpatialStudio() {
   const navigate=(v:SpatialView)=>{setFitMode('view');setView(v);setViewTick(n=>n+1)}
   const fit=(mode:'all'|'selected')=>{setFitMode(mode);setViewTick(n=>n+1)}
   const dirty=isDirty(st),canEdit=level>0
-  const explanation=(title:string,body:string,research?:string)=><TipBody title={t(title)} body={t(body)} target={{id:'dimension'}} facts={research&&!game.hasResearch(research)?<p>{t('spatial.permission',{research:t(R.research.get(research)?.nameKey??research)})}</p>:null}/>
+  const explanation=(title:string,body:string,research?:string)=><TipBody title={t(title)} body={t(body)} target={{id:'spatial-tools',section:'tool-'+title}} facts={research&&!game.hasResearch(research)?<p>{t('spatial.permission',{research:t(R.research.get(research)?.nameKey??research)})}</p>:null}/>
 
   return <div className="view spatial-studio" ref={root}>
     <header className="spatial-header">
@@ -218,7 +219,7 @@ export function SpatialStudio() {
           <label className="spatial-check"><input type="checkbox" checked={st.guideMode} disabled={!canEdit} onChange={e=>st.set({guideMode:e.target.checked})}/>{t('spatial.createGuide')}<Help>{t('spatial.guide.help')}</Help></label>
         </section>
         <section className="spatial-tool-section">
-          <h3>{t('spatial.workPlane')} <Help>{t('spatial.workPlane.help')}</Help><span className="spatial-level">{t('spatial.planeLevel.'+cap.planeLevel)}</span></h3>
+          <h3>{t('spatial.workPlane')} <Help article="dimension" section="planes">{t('spatial.workPlane.help')}</Help><span className="spatial-level">{t('spatial.planeLevel.'+cap.planeLevel)}</span></h3>
           <div className="spatial-plane-presets">{['XY','XZ','YZ'].map((k,i)=><button className="btn ghost sm" key={k} onClick={()=>apply({...doc,spatial:{...doc.spatial,workPlaneId:undefined,workPlane:{x:0,y:0,z:0,rx:i===1?Math.PI/2:0,ry:i===2?Math.PI/2:0,rz:0}}})}>{k}</button>)}</div>
           <select aria-label={t('spatial.workPlane')} value={doc.spatial.workPlaneId??''} onChange={e=>{if(e.target.value)usePlane(e.target.value)}}><option value="">{t('spatial.workPlane.preset')}</option>{resolved.filter(o=>o.kind==='plane').map(o=><option key={o.id} value={o.id} disabled={permissionIssues.has(o.id)}>{o.name??'#'+o.seq}</option>)}</select>
           <details className="spatial-details"><summary>{t('spatial.planeParameters')}</summary>
@@ -300,7 +301,7 @@ export function SpatialStudio() {
           <p>{t('spatial.cores',{n:analysis.spatial?.cores.length??0})} · {t('spatial.symmetry',{n:analysis.spatial?.symmetry??1})}</p>
           <div className="spatial-rates">{ELEMENTS.filter(e=>rates?.[e].gt(0)||(analysis.output[e]??0)>0).map(e=><div key={e}><span style={{color:`var(--${e})`}}>{t(`res.${e}`)}</span><span className="mono">{fmt(rates?.[e]??analysis.output[e],nf,true)}/s</span></div>)}</div>
           {displayedFusions.map((f,i)=><button key={i} className="spatial-fusion" onClick={()=>setHighlight([...f.spheres,...f.rings??[],...f.sources.flatMap(id=>analysis.spatial?.cores.find(c=>c.id===id)?.objectIds??[])])}>
-            {t(`res.${f.product}`)} · {t(`spatial.route.${f.route??'geometric'}`)}<small>{t(f.route==='linked'?'spatial.planeAngle':'spatial.angle')} {fmt(f.angle,nf)}{f.route==='linked'?` · ${t('spatial.stability')} ${fmt(f.stability??0,nf)}`:''}</small><small>{f.spheres.join(' + ')}</small>
+            {t(`res.${f.product}`)} · {t(`spatial.route.${f.route??'geometric'}`)}<small>{spatialFusionMetrics(f)}</small><small>{f.spheres.join(' + ')}</small>
           </button>)}
           <PaintAnalysis result={economic.economy?.paint} highlight={setHighlight}/>
           {analysis.spatial?.issues.map((issue,i)=><button className="spatial-issue" key={i} onClick={()=>setHighlight(issue.ids)}>{t(`spatial.issue.${issue.key}`)} {issue.key==='permission'&&issue.detail?t('spatial.permission',{research:t(R.research.get(issue.detail)?.nameKey??issue.detail)}):issue.ids.join(', ')}</button>)}

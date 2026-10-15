@@ -90,7 +90,9 @@ describe('canonical player terminology', () => {
       expect(hasKey(entry.nameKey), entry.id).toBe(true)
       expect(hasKey(entry.bodyKey), entry.id).toBe(true)
       expect(entry.name, entry.id).toBe(t(entry.nameKey))
-      expect(entry.body, entry.id).toBe(t(entry.bodyKey))
+      const rule = R.rules.all().find(r => r.nameKey === entry.nameKey)
+      expect(entry.body, entry.id).toBe(rule ? ruleDesc(rule) : t(entry.bodyKey))
+      if (rule) expect(entry.bodyKey, entry.id).toBe(rule.descKey)
     }
     const names = Object.fromEntries(GLOSSARY.map(entry => [entry.id, entry.name]))
     expect(names.design).toBe(locale === 'zh-CN' ? '阵图' : 'Design')

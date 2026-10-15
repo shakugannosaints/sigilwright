@@ -283,8 +283,8 @@ export function TipLayer() {
 }
 
 /** The '?' shows a summary on hover and opens the full reference on activation. */
-export function Help({ title, children, article }: { title?: ReactNode; children: ReactNode; article?: string }) {
-  const target = article ? { id: article } : { id: 'context' }
+export function Help({ title, children, article, section }: { title?: ReactNode; children: ReactNode; article?: string; section?: string }) {
+  const target = article ? { id: article, section } : { id: 'context' }
   const detail = { title: title ?? t('wiki.ui.context'), content: <GlossaryText>{children}</GlossaryText>, related: referenceTopics(title) }
   const open = () => { useTipStore.getState().clear(); openWiki(target, detail) }
   const body = <TipBody title={detail.title} body={explanationSummary(textOf(children))} target={target} detail={detail} />

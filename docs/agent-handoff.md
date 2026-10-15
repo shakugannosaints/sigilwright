@@ -350,6 +350,8 @@ schema 18／经济版本 13 的配色迁移先备份再标记 `fix.coating1`，�
 
 两份 JSON 的键与参数名须一致；手机 `.m` 文案仍优先使用触摸版本。新文案优先用语义键，`ui.text.*` 是既有硬编码与历史公告的迁移键。`localizeText` 仅供阶段工程及历史公告，并处理三种生成的工程元数据模板；禁止传入玩家名称或铭文内容。名词浮窗使用固定翻译键，避免同一中文对应多个英文时误译。资源印记和铭文字符保留原字形，英文说明解释其含义。UI 时长使用 i18n 的 `fmtDuration`，底层时间取整与游戏逻辑不变。
 
+阵律释义统一读取注册表和 `ruleDesc`，随当前研究参数更新；`mechanismReference.ts` 为大书库正文与全文搜索提供同一份阵律、蓝图节点、空间工具和编辑功能资料。新概念同时补齐 `GLOSSARY`、详细机制文章和 `referenceTargetForTerm` 的稳定锚点，问号可用 `Help.article/section` 直接定位。配色中的「强度保留率」是额度稀释比例，「有效着色强度」是原强度乘保留率；「配色评分」「配色贡献」和实际倍率分别说明。空间工坊与空间布局共用 `spatialFusionMetrics`，区分角度效率、拓扑稳定性和最终汇流效率。相关回归为 `tests/mechanism-reference.test.ts`，同时核验两种语言、链接目标，以及阅读和搜索不触发解算或进度变更。
+
 几何评分名词统一为「几何品质 P」「曲线贡献」「曲线贡献占比」。图录的指定方法贡献按本层阵律增益计算，不复用归一的移除曲线差值基准。工坊、曲线研究前置与归一面板通过 `kit/calculations.curveRequirementText` 共用 `curve.requirements`，门槛从 `unity.designP` 读取并传入各文案的 `requirements` 参数；重叠帮助通过 `overlapHelpText` 读取实际规则常量，不能另写一套数字。
 
 检查 `tests/localization.test.ts`、`tests/i18n.test.ts`、`tests/glossary.test.tsx`、`tests/terminology.test.ts`；字体子集读取两份词库。浏览器验收入口 `tests/fixtures/localization.html` 使用内存游戏存档，仅将测试设置存于专用 sessionStorage 键，可验证刷新记忆而不接触玩家存档。

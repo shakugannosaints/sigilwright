@@ -1,4 +1,6 @@
 import { SPATIAL_EXPLORATIONS } from '../../core/spatial/exploration'
+import type { ReferenceSource } from './mechanismReference'
+import { PAINT_LAWS } from '../../core/paint/types'
 
 export type WikiBlock =
   | { kind: 'text' | 'note' | 'formula'; key: string }
@@ -8,6 +10,8 @@ export type WikiBlock =
   | { kind: 'calculation'; id: string }
   | { kind: 'commands' }
   | { kind: 'glossary' }
+  | { kind: 'reference'; source: ReferenceSource }
+  | { kind: 'recipes' | 'paintProgress' }
 export interface WikiSection { id: string; title: string; blocks: WikiBlock[] }
 export interface WikiEntry { id: string; group: string; title: string; intro: string; sections: WikiSection[]; related: string[] }
 export interface WikiGroup { id: string; title: string; icon: string }
@@ -1393,27 +1397,43 @@ export const WIKI_ENTRIES: WikiEntry[] = [
 ]
 
 WIKI_GROUPS.push({id:'dimension',title:'wiki.group.dimension',icon:'sub'})
+WIKI_ENTRIES.push({id:'law-reference',group:'geometry',title:'wiki.catalog.rules.title',intro:'wiki.catalog.rules.intro',sections:[
+ {id:'rules',title:'wiki.catalog.rules.title',blocks:[{kind:'reference',source:'rules'}]},
+],related:['phases','term-index','research']})
+WIKI_ENTRIES.push({id:'node-reference',group:'flow',title:'wiki.catalog.nodes.title',intro:'wiki.catalog.nodes.intro',sections:[
+ {id:'nodes',title:'wiki.catalog.nodes.title',blocks:[{kind:'reference',source:'nodes'}]},
+ {id:'recipes',title:'wiki.catalog.recipes.title',blocks:[{kind:'text',key:'wiki.catalog.recipes.0'},{kind:'recipes'}]},
+ {id:'production',title:'wiki.catalog.production.title',blocks:[{kind:'text',key:'wiki.catalog.production.0'}]},
+],related:['blueprint','amplifier','condenser','dimension']})
+WIKI_ENTRIES.push({id:'spatial-tools',group:'dimension',title:'wiki.catalog.spatial.title',intro:'wiki.catalog.spatial.intro',sections:[
+ {id:'tools',title:'wiki.catalog.spatial.title',blocks:[{kind:'reference',source:'spatialTools'}]},
+ {id:'editing',title:'wiki.dimension.editing.title',blocks:[{kind:'reference',source:'editorFunctions'},{kind:'text',key:'wiki.dimension.parameters.0'}]},
+],related:['dimension','console-reference','solve']})
 WIKI_ENTRIES.push({id:'dimension',group:'dimension',title:'wiki.dimension.title',intro:'wiki.dimension.intro',sections:[
  {id:'chapters',title:'wiki.dimension.chapters.title',blocks:[{kind:'text',key:'wiki.dimension.chapters.0'},{kind:'text',key:'wiki.dimension.chapters.1'}]},
- {id:'world',title:'wiki.dimension.world.title',blocks:[{kind:'text',key:'wiki.dimension.world.0'},{kind:'text',key:'wiki.dimension.world.1'},{kind:'formula',key:'wiki.dimension.world.2'}]},
- {id:'ending',title:'wiki.dimension.ending.title',blocks:[{kind:'text',key:'wiki.dimension.ending.0'},{kind:'text',key:'wiki.dimension.ending.1'}]},
- {id:'geometry',title:'wiki.dimension.geometry.title',blocks:[{kind:'text',key:'wiki.dimension.geometry.0'}]},
+ {id:'world',title:'wiki.dimension.world.title',blocks:[{kind:'text',key:'wiki.dimension.world.0'},{kind:'text',key:'wiki.dimension.results.0'},{kind:'text',key:'wiki.dimension.world.1'},{kind:'formula',key:'wiki.dimension.world.2'}]},
+ {id:'ending',title:'wiki.dimension.ending.title',blocks:[{kind:'text',key:'wiki.dimension.ending.0'},{kind:'formula',key:'wiki.dimension.ending.demand'},{kind:'text',key:'wiki.dimension.ending.1'}]},
+ {id:'geometry',title:'wiki.dimension.geometry.title',blocks:[{kind:'text',key:'wiki.dimension.geometry.0'},{kind:'text',key:'wiki.dimension.objects.0'}]},
  {id:'planes',title:'wiki.dimension.planes.title',blocks:[{kind:'text',key:'wiki.dimension.planes.0'}]},
  {id:'navigation',title:'wiki.dimension.navigation.title',blocks:[{kind:'text',key:'wiki.dimension.navigation.0'}]},
  {id:'workbench',title:'wiki.dimension.workbench.title',blocks:[{kind:'text',key:'wiki.dimension.workbench.0'},{kind:'text',key:'wiki.dimension.workbench.1'}]},
- {id:'fusion',title:'wiki.dimension.fusion.title',blocks:[{kind:'text',key:'wiki.dimension.fusion.0'},{kind:'formula',key:'wiki.dimension.fusion.1'}]},
+ {id:'fusion',title:'wiki.dimension.fusion.title',blocks:[{kind:'text',key:'wiki.dimension.fusion.0'},{kind:'formula',key:'wiki.dimension.fusion.1'},{kind:'text',key:'wiki.dimension.normal.0'},{kind:'text',key:'wiki.dimension.metrics.0'},{kind:'text',key:'wiki.dimension.sources.0'}]},
  {id:'links',title:'wiki.dimension.links.title',blocks:[{kind:'text',key:'wiki.dimension.links.0'},{kind:'formula',key:'wiki.dimension.links.1'}]},
  {id:'duality',title:'wiki.dimension.duality.title',blocks:[{kind:'text',key:'wiki.dimension.duality.0'}]},
+ {id:'solids',title:'spatial.kind.solid',blocks:[{kind:'text',key:'wiki.dimension.solids.0'},{kind:'reference',source:'solids'}]},
  {id:'exploration',title:'wiki.dimension.exploration.title',blocks:[{kind:'table',headers:['wiki.dimension.exploration.name','wiki.dimension.exploration.condition'],rows:SPATIAL_EXPLORATIONS.map(e=>['dimension.explore.'+e.id,'dimension.explore.'+e.id+'.desc'])}]},
  {id:'previews',title:'wiki.dimension.previews.title',blocks:[{kind:'text',key:'wiki.dimension.previews.0'}]},
  {id:'furnace',title:'wiki.dimension.furnace.title',blocks:[{kind:'text',key:'wiki.dimension.furnace.0'}]},
  {id:'migration',title:'wiki.dimension.migration.title',blocks:[{kind:'text',key:'wiki.dimension.migration.0'}]},
-],related:['confluence','sub','research','blueprint']})
+],related:['spatial-tools','node-reference','confluence','sub','research','blueprint']})
 WIKI_ENTRIES.push({id:'coating',group:'dimension',title:'wiki.coating.title',intro:'coating.overview',sections:[
- {id:'quota',title:'wiki.coating.quota.title',blocks:[{kind:'text',key:'wiki.coating.quota.0'},{kind:'formula',key:'wiki.coating.quota.1'}]},
+ {id:'quota',title:'wiki.coating.quota.title',blocks:[{kind:'text',key:'wiki.coating.quota.0'},{kind:'formula',key:'wiki.coating.quota.1'},{kind:'text',key:'wiki.coating.quota.2'}]},
  {id:'palette',title:'wiki.coating.palette.title',blocks:[{kind:'text',key:'wiki.coating.palette.0'}]},
  {id:'laws',title:'wiki.coating.laws.title',blocks:['core','reference','weave','domain','symmetry','duality','link'].map(law=>({kind:'text' as const,key:'rs.coating.law.'+law+'.desc'}))},
- {id:'refine',title:'wiki.coating.refine.title',blocks:[{kind:'text',key:'wiki.coating.refine.0'},{kind:'formula',key:'wiki.coating.refine.1'},{kind:'text',key:'wiki.coating.refine.2'}]},
+ ...PAINT_LAWS.map(law=>({id:'law-'+law,title:'rule.paint.'+law,blocks:[{kind:'text' as const,key:'wiki.coating.law.'+law+'.0'},{kind:'formula' as const,key:'wiki.coating.law.'+law+'.1'},{kind:'text' as const,key:'wiki.coating.law.'+law+'.2'}]})),
+ {id:'refine',title:'wiki.coating.refine.title',blocks:[{kind:'text',key:'wiki.coating.refine.0'},{kind:'formula',key:'wiki.coating.refine.1'},{kind:'text',key:'wiki.coating.refine.2'},{kind:'paintProgress'}]},
+ {id:'reading',title:'wiki.coating.reading.title',blocks:[{kind:'text',key:'wiki.coating.reading.0'},{kind:'formula',key:'wiki.coating.reading.1'},{kind:'text',key:'wiki.coating.refine.example'}]},
+ {id:'editing',title:'wiki.coating.editing.title',blocks:[{kind:'text',key:'wiki.coating.editing.0'}]},
 ],related:['dimension','sub','confluence','research']})
 const currentWikiIds=new Set(WIKI_ENTRIES.map(e=>e.id))
 for(const entry of WIKI_ENTRIES){entry.related=entry.related.filter(id=>currentWikiIds.has(id));for(const section of entry.sections)section.blocks=section.blocks.filter(b=>!('key' in b)||!b.key.startsWith('wiki.ink-'));entry.sections=entry.sections.filter(s=>s.blocks.length)}

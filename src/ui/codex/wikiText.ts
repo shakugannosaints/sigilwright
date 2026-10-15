@@ -1,6 +1,6 @@
 import { R } from '../../core/registry'
 import { BAL } from '../../content/economy/balance'
-import { t } from '../../i18n'
+import { t, listSeparator } from '../../i18n'
 import { MAX_LOOP_COMMANDS, MAX_LOOP_ITERATIONS, MAX_LOOP_SHAPES } from '../../core/commands/script'
 import { OVERLAP_FREE, OVERLAP_RETAIN } from '../../core/sigil/overlap'
 import { INK_FEED_REFERENCE } from '../../core/ink/production'
@@ -15,6 +15,8 @@ import { GLOSSARY } from '../kit/glossary'
 import { WIKI_ENTRIES, WIKI_GROUPS, type WikiBlock, type WikiEntry } from './wikiCatalog'
 import { game } from '../runtime'
 import { commandAvailable, glossaryAvailable } from '../kit/contentVisibility'
+import { mechanismReferences, fusionRecipeRows, paintProgressRows } from './mechanismReference'
+import { WORLD_CORE_DEMAND, WORLD_BIRTH_SECONDS, WORLD_SURPLUS } from '../../core/spatial/worldBalance'
 
 export const wikiGlossary = () => GLOSSARY.filter(entry => glossaryAvailable(game, entry))
 export const wikiCommands = () => R.commands.all().filter(command => commandAvailable(game, command.id))
@@ -25,6 +27,8 @@ export function wikiText(key: string): string {
   const lawKey = /^wiki\.processing\.(?:method\.[\w-]+|spatial\.(?:rooms|weave|hole|compound))$/.test(key)
     ? key.slice('wiki.'.length) : undefined
   return t(key, { iterations: MAX_LOOP_ITERATIONS, commands: MAX_LOOP_COMMANDS, shapes: MAX_LOOP_SHAPES,
+    worldSeconds:WORLD_BIRTH_SECONDS,worldSurplus:WORLD_SURPLUS*100,
+    worldDemand:Object.entries(WORLD_CORE_DEMAND).map(([e,value])=>`${t('res.'+e)} ${value} / s`).join(listSeparator()),
     ...(lawKey ? { name: lawKey, description: `${lawKey}.desc` } : {}),
     free: OVERLAP_FREE, retain: OVERLAP_RETAIN, length: inkCoverage(game).toFixed(3), feedReference: INK_FEED_REFERENCE, amplifierInkGain: AMPLIFIER_INK_GAIN,
     leyLine: BAL.ch5.rules.line * 100, leyCross: (BAL.ch5.rules.cross - 1) * 100,
@@ -52,6 +56,9 @@ export function wikiBlockText(block: WikiBlock): string {
     case 'table': return [...block.headers, ...block.rows.flat()].map(wikiText).join(' ')
     case 'commands': return wikiCommands().map(c => `${c.verbs.join(' ')} ${c.syntax} ${t(c.descKey)}`).join(' ')
     case 'glossary': return wikiGlossary().map(entry => `${entry.name} ${entry.body} ${calculationText(entry.id) ?? ''}`).join(' ')
+    case 'reference': return mechanismReferences(block.source).map(entry=>[entry.name,entry.description,...entry.facts].join(' ')).join(' ')
+    case 'recipes': return fusionRecipeRows().flat().join(' ')
+    case 'paintProgress': return paintProgressRows().flat().join(' ')
   }
 }
 export function wikiEntryText(entry: WikiEntry): string {

@@ -1,12 +1,26 @@
 import { getLocale, hasKey, t } from '../../i18n'
 import { EXTENDED_FUSED_ELEMENTS, TERNARY_ELEMENTS } from '../../core/sigil/types'
 import { PAINT_LAWS } from '../../core/paint/types'
+import { R } from '../../core/registry'
+import { ruleDesc } from './ruleText'
 /** Player-facing definitions. Keep these concrete; numbers and current bonuses belong in the live panels. */
 export interface GlossaryEntry { id: string; nameKey: string; bodyKey: string; name: string; aliases: readonly string[]; body: string }
-const entry = (id: string, nameKey: string, bodyKey: string, ...aliases: string[]): GlossaryEntry => ({ id, nameKey, bodyKey, get name() { return t(nameKey) }, get body() { return t(bodyKey) }, get aliases() { return [...new Set([t(nameKey), ...aliases.map(a => hasKey(a) ? t(a) : a)])] } })
+const entry = (id: string, nameKey: string, bodyKey: string, ...aliases: string[]): GlossaryEntry => ({ id, nameKey, get bodyKey() {
+  const rule = nameKey.startsWith('rule.') && R.rules.get(nameKey.slice(5))
+  return rule ? rule.descKey : bodyKey
+}, get name() { return t(nameKey) }, get body() {
+  const rule = nameKey.startsWith('rule.') && R.rules.get(nameKey.slice(5))
+  return rule ? ruleDesc(rule) : t(bodyKey)
+}, get aliases() { return [...new Set([t(nameKey), ...aliases.map(a => hasKey(a) ? t(a) : a)])] } })
 export const GLOSSARY: readonly GlossaryEntry[] = [
   entry('coating','coating.title','coating.help'),
   entry('paintQuota','glossary.paintQuota.name','glossary.paintQuota.body'),
+  ...['color','strength','effective','retention','coverage','score','contribution'].map(id=>entry('paint.'+id,'glossary.paint.'+id+'.name','glossary.paint.'+id+'.body')),
+  entry('referencedContent','glossary.reference.name','glossary.reference.body'),
+  ...['source','instance','ring','angle','planeAngle','stability','normal','transverse','mean'].map(id=>entry('space.'+id,'glossary.space.'+id+'.name','glossary.space.'+id+'.body')),
+  entry('solve','studio.solve','glossary.solve.body'),
+  entry('sigilPreviews','settings.sigilPreviews','settings.sigilPreviews.help'),
+  entry('researchUnlock','codex.tab.research','glossary.research.body'),
   ...PAINT_LAWS.map(law=>entry('paint.'+law,'rule.paint.'+law,'rs.coating.law.'+law+'.desc')),
   ...['instant', 'floor', 'burst', 'cut'].map(id => ({
     id: `curio.${id}`,
@@ -59,7 +73,7 @@ export const GLOSSARY: readonly GlossaryEntry[] = [
   entry('curveContribution', 'studio.curve.contribution', 'studio.curve.benchmark', 'studio.curve.share'),
   entry('resonance', 'ui.text.7c4a58ca1b', 'ui.text.0d24aed7f5'),
   entry('k', 'ui.text.eb343a170a', 'ui.text.638e3d0b3e', 'stat.k'),
-  entry('basefour', 'ui.text.bea940cb87', 'ui.text.c12f9d45b9', 'ui.text.ea8b9bbc4f'),
+  entry('basefour', 'ui.text.bea940cb87', 'ui.text.c12f9d45b9', 'ui.text.ea8b9bbc4f', 'glossary.elements.primary.name'),
   entry('fire', 'res.fire', 'ui.text.77bed79f4b'),
   entry('earth', 'res.earth', 'ui.text.686d3361e7'),
   entry('water', 'res.water', 'ui.text.4e7c432d93'),
@@ -68,7 +82,9 @@ export const GLOSSARY: readonly GlossaryEntry[] = [
   entry('steam', 'res.steam', 'ui.text.31cb2dc8c2'),
   entry('thunder', 'res.thunder', 'ui.text.8ccaae2f40'),
   entry('dust', 'res.dust', 'ui.text.86b7d9a21c'),
-  entry('fusion', 'ui.text.302fdbe7a2', 'ui.text.71dc97d730', 'ui.text.e05ec749bb', 'ui.text.6f91728b24'),
+  entry('fusion', 'ui.text.302fdbe7a2', 'ui.text.71dc97d730', 'ui.text.e05ec749bb'),
+  entry('secondary','ui.text.6f91728b24','glossary.elements.secondary.body'),
+  entry('tertiary','glossary.elements.tertiary.name','glossary.elements.tertiary.body'),
   entry('mana', 'res.mana', 'ui.text.a3635961dd'),
   entry('insight', 'res.insight', 'ui.text.97753f67a9'),
   entry('aether', 'res.aether', 'ui.text.6868625711'),
