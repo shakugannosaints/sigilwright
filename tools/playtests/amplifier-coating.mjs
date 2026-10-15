@@ -11,7 +11,7 @@ let active
 try{
  for(const mobile of [false,true]){
   const context=await browser.newContext(mobile?{viewport:{width:390,height:844},isMobile:true,hasTouch:true}:{viewport:{width:1440,height:960}})
-  const page=await context.newPage(),errors=[];active=page;page.on('pageerror',e=>errors.push(e.message))
+  const page=await context.newPage(),errors=[];active=page;page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')errors.push(m.text())})
   await page.goto(base,{waitUntil:'domcontentloaded',timeout:90000})
   await page.waitForFunction(()=>window.__sw&&!window.__sw.getEntryProgress(),{timeout:90000})
   await page.evaluate(async snapshot=>{

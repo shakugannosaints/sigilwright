@@ -408,8 +408,8 @@ function PlanarStudio() {
         <div className="studio-col">
           {st.trial && <TrialBar id={st.trial} res={solving ? trialRes : undefined} pending={pending || !solving} />}
           <div className="studio-stage">
-            <StudioCanvas key={st.canvasEpoch} analysis={result.geometry} inscriptionAnalysis={analysis} fitTick={fitTick} unscored={!solving || analysis.kind === 'processing' && game.hasResearch('r.ink.processing')} />
-            <BackgroundWorkStatus key={nonce} pending={solving && (pending || economic.pending) && !economic.error} />
+            <StudioCanvas key={`canvas:${st.canvasEpoch}`} analysis={result.geometry} inscriptionAnalysis={analysis} fitTick={fitTick} unscored={!solving || analysis.kind === 'processing' && game.hasResearch('r.ink.processing')} />
+            <BackgroundWorkStatus key={`work:${nonce}`} pending={solving && (pending || economic.pending) && !economic.error} />
             <SidePanel id="studio.left" title={t('layout.tools')}><Toolbar /></SidePanel>
             {st.tool !== 'rotate' && <ActionBar analysis={analysis} economic={economic} />}
             <ConstructionMenu />
