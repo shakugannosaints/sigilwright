@@ -6,6 +6,8 @@ import { PAINT_LAWS } from '../../core/paint/types'
 
 export interface WikiTarget { id: string; term?: string; section?: string }
 export interface WikiDetail { title: ReactNode; content: ReactNode; related?: string[] }
+export const referenceTargetForResearch=(id:string):WikiTarget=>({id:'research-reference',section:'research-'+id})
+export const referenceTargetForRule=(id:string):WikiTarget=>({id:'law-reference',section:'rule-'+id})
 const topics: Record<string, string> = {
   studio:'dimension',worldLayout:'dimension',worldCore:'dimension',worldSupport:'dimension',boundarySphere:'dimension',sphereDomain:'dimension',workPlane:'dimension',spatialCircle:'dimension',geometricConfluence:'dimension',dimension:'dimension',fusion3:'node-reference',fireWind:'dimension',earthWater:'dimension',fireEarthWater:'dimension',fireEarthWind:'dimension',fireWaterWind:'dimension',earthWaterWind:'dimension',
   coating:'coating',paintQuota:'coating',researchUnlock:'research',solve:'solve',sigilPreviews:'dimension',secondary:'node-reference',tertiary:'node-reference',fusion:'node-reference',furnace:'node-reference',
@@ -43,14 +45,14 @@ export function referenceTargetForTerm(id: string): WikiTarget {
   return topic==='term-index'?{id:topic,term:id}:{id:topic}
 }
 /** Ephemeral reading context, never written to a game save or display preferences. */
-export const useWikiReference = create<{ target?: WikiTarget; detail?: WikiDetail; nonce: number }>(() => ({ nonce: 0 }))
+export const useWikiReference = create<{ target?: WikiTarget; reading?:WikiTarget; detail?: WikiDetail; nonce: number }>(() => ({ nonce: 0 }))
 export function openWiki(target: WikiTarget, detail?: WikiDetail) {
-  useWikiReference.setState(s => ({ target, detail: target.id === 'context' ? detail : s.detail, nonce: s.nonce + 1 }))
+  useWikiReference.setState(s => ({ target, reading:target, detail: target.id === 'context' ? detail : s.detail, nonce: s.nonce + 1 }))
   useUI.getState().setModal(null)
   useUI.getState().focusCodex(`wiki:${target.id}`)
 }
 useUI.subscribe((state, previous) => {
-  if (state.gameNonce !== previous.gameNonce) useWikiReference.setState({ target: undefined, detail: undefined })
+  if (state.gameNonce !== previous.gameNonce) useWikiReference.setState({ target: undefined, reading:undefined, detail: undefined })
 })
 /** A complete first sentence, capped at a word boundary for unusually long definitions. */
 export function explanationSummary(text: string): string {

@@ -58,7 +58,7 @@ it('resolves every definition to a real article and every detailed anchor to its
 it.each(['zh-CN','en-US'] as const)('indexes detailed color laws, recipes, caps and fixed maintenance demand in %s',lang=>{
   setLocale(lang);allCapabilities()
   const article=WIKI_ENTRIES.find(e=>e.id==='coating')!
-  for(const law of PAINT_LAWS){const section=article.sections.find(s=>s.id==='law-'+law)!;expect(section.title).toBe('rule.paint.'+law);expect(section.blocks.map(b=>'key'in b?b.key:'')).toEqual([0,1,2].map(i=>'wiki.coating.law.'+law+'.'+i))}
+  for(const law of PAINT_LAWS){const section=article.sections.find(s=>s.id==='law-'+law)!;expect(section.title).toBe('rule.paint.'+law);expect(section.blocks.flatMap(b=>'key'in b?[b.key]:[])).toEqual([0,1,2].map(i=>'wiki.coating.law.'+law+'.'+i));expect(section.blocks.some(b=>b.kind==='example')).toBe(true)}
   expect(fusionRecipeRows()).toHaveLength(FUSION_RECIPES.length)
   expect(paintProgressRows().map(r=>r.slice(2))).toEqual(PAINT_CAPS.map(row=>row.map(v=>`${Number((v*100).toFixed(2))}%`)))
   for(const n of Object.values(WORLD_CORE_DEMAND))expect(wikiText('wiki.dimension.ending.demand')).toContain(n)

@@ -15,6 +15,9 @@ import { WIKI_ENTRIES, WIKI_GROUPS, type WikiBlock } from '../src/ui/codex/wikiC
 import { searchWiki, wikiBlockText, wikiEntryText, wikiText } from '../src/ui/codex/wikiText'
 import { PROCESSING_METHODS, PROCESSING_SPATIAL_LAWS } from '../src/core/ink/processing'
 import { SPATIAL_EXPLORATIONS } from '../src/core/spatial/exploration'
+import { runSpatialCommands } from '../src/core/spatial/commands'
+import { emptySpatialDoc } from '../src/core/spatial/types'
+import { EXAMPLE_PAINT } from '../src/ui/codex/referenceExamples'
 
 const locale = getLocale()
 afterEach(() => setLocale(locale))
@@ -117,6 +120,7 @@ it('documents available commands without exposing locked drawing instructions or
 it('ships executable drawing examples, with the saved-design example explicitly requiring a source', async () => {
   for (const entry of WIKI_ENTRIES) for (const block of entry.sections.flatMap(s => s.blocks)) {
     if (block.kind !== 'code' || block.value.startsWith('sub ')) continue
+    if(block.dimension===3){expect(()=>runSpatialCommands(block.value,emptySpatialDoc(),{cap:{level:6,planeLevel:3},paint:EXAMPLE_PAINT}),entry.id).not.toThrow();continue}
     let doc = emptyDoc(), selection: string[] = []
     // #1 examples are explained as transforms on an existing selected drawing.
     if (block.value.includes('#1')) {

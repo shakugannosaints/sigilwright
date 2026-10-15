@@ -11,6 +11,8 @@ import { calculationText } from '../kit/calculations'
 import { openWiki, useWikiReference, referenceTargetForTerm, topicForTerm } from './wikiReference'
 import { useReadingZoom } from '../kit/readingZoom'
 import { mechanismReferences, fusionRecipeRows, paintProgressRows } from './mechanismReference'
+import { WikiExample } from './WikiExample'
+import { exampleForRule,exampleForTool,referenceExamples } from './referenceExamples'
 
 function CodeExample({ value }: { value: string }) {
   const [notice, setNotice] = useState<'copied' | 'copyError'>()
@@ -51,7 +53,12 @@ function Block({ block }: { block: WikiBlock }) {
       <h3 className="serif" tabIndex={-1} id={'wiki-'+item.id}>{item.name}</h3>
       <p><GlossaryText>{item.description}</GlossaryText></p>
       {item.facts.map((fact,i)=><p key={i} className="dim"><GlossaryText>{fact}</GlossaryText></p>)}
+      {item.related?.map(target=><button key={target.section??target.id} className="btn ghost sm" onClick={()=>openWiki(target)}>{t('wiki.ui.mechanism')} · {t('rule.'+target.section?.replace('rule-',''))}</button>)}
+      {item.available!==false&&item.id.startsWith('rule-')&&exampleForRule(item.id.slice(5))&&<WikiExample id={exampleForRule(item.id.slice(5))!.id} code={value=><CodeExample value={value}/>}/>}
+      {item.id.startsWith('tool-')&&exampleForTool(item.id.slice(5))&&<WikiExample id={exampleForTool(item.id.slice(5))!} code={value=><CodeExample value={value}/>}/>}
+      {referenceExamples().filter(e=>item.id==='named-'+e.named||e.leyRules?.some(r=>item.id==='ley-'+r)||item.id==='ley-named-'+e.leyNamed).map(e=><WikiExample key={e.id} id={e.id} code={value=><CodeExample value={value}/>}/>)}
     </section>)}</div>
+    case 'example': return <WikiExample id={block.id} code={value=><CodeExample value={value}/>}/>
     case 'recipes': case 'paintProgress': {
       const headers=block.kind==='recipes'?['wiki.catalog.recipes.input','wiki.catalog.recipes.output','wiki.catalog.recipes.ability']:['wiki.coating.progress.stage','wiki.coating.progress.level','wiki.coating.progress.source','wiki.coating.progress.fusion','wiki.coating.progress.reference']
       const rows=block.kind==='recipes'?fusionRecipeRows():paintProgressRows()

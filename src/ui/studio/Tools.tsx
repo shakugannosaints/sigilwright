@@ -499,6 +499,8 @@ export function CommandBar({ onAction }: { onAction: (a: 'save' | 'undo' | 'redo
           selection: current.selection,
           unlocked: (k, id) => game.isUnlocked(k, id),
           num: s => tryEvaluate(s),
+          paint: game.ctx().paint,
+          inscription: game.hasResearch('r.ins'),
           canEmbed: did => (`d${did}` !== current.designId || game.stats.get('sub.cycles') >= 1) && game.productionShape(`d${did}`)?.kind === 'generator',
           runTestCode: code => {
             if (!executeTestCode(game, code)) return false

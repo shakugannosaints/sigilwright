@@ -24,6 +24,7 @@ import { fmt, fmtLoad, fmtPct } from '../../core/math/format'
 import { spatialTransformChanges } from './spatialTransforms'
 import { SpatialCanvas, type SpatialView } from './SpatialCanvas'
 import { spatialFusionMetrics } from './fusionMetrics'
+import { runSpatialCommands } from '../../core/spatial/commands'
 import { downloadRetiredBackup } from '../../core/save/retiredBackup'
 import { validDimensionReferences, validSpatialBody } from '../../core/spatial/validate'
 import './spatial.css'
@@ -102,11 +103,12 @@ export function SpatialStudio() {
   const isolate=()=>{if(isolated)setIsolated(undefined);else if(st.selection.length)setIsolated(new Set(st.selection))}
   const toggleLock=(ids:string[])=>{const next=new Set(locked),unlock=ids.every(id=>next.has(id));for(const id of ids){if(unlock)next.delete(id);else next.add(id)}setLocked(next)}
   const apply=(next:SpatialSigilDoc,selection?:string[])=>{
-    if(level===0){setError(t('spatial.issue.locked'));return}
-    if(doc.spatial.objects.some(o=>locked.has(o.id)&&JSON.stringify(o)!==JSON.stringify(next.spatial.objects.find(n=>n.id===o.id)))){setError(t('spatial.editLocked.help'));return}
-    const missing=spatialEditPermission(doc,next,cap);if(missing){setError(t('spatial.permission',{research:t(R.research.get(missing)?.nameKey??missing)}));return}
-    if(!validDimensionReferences(next,did=>game.state.designs[`d${did}`]?.doc,st.designId?Number(st.designId.slice(1)):undefined)){setError(t('spatial.issue.reference'));return}
+    if(level===0){setError(t('spatial.issue.locked'));return false}
+    if(doc.spatial.objects.some(o=>locked.has(o.id)&&JSON.stringify(o)!==JSON.stringify(next.spatial.objects.find(n=>n.id===o.id)))){setError(t('spatial.editLocked.help'));return false}
+    const missing=spatialEditPermission(doc,next,cap);if(missing){setError(t('spatial.permission',{research:t(R.research.get(missing)?.nameKey??missing)}));return false}
+    if(!validDimensionReferences(next,did=>game.state.designs[`d${did}`]?.doc,st.designId?Number(st.designId.slice(1)):undefined)){setError(t('spatial.issue.reference'));return false}
     st.commit(next,selection);setError('');if(isolated){const added=next.spatial.objects.filter(o=>!doc.spatial.objects.some(old=>old.id===o.id));if(added.length)setIsolated(new Set([...isolated,...added.map(o=>o.id)]))}
+    return true
   }
   const place=(a:V3,b:V3)=>{
     if(!hasSpatialAbility(cap,tool==='solid'?'solid.'+solid:tool)||level===0||tool==='select')return
@@ -147,15 +149,8 @@ export function SpatialStudio() {
   const usePlane=(id:string)=>apply({...doc,spatial:{...doc.spatial,workPlaneId:id}})
   const commandRun=()=>{
     try {
-      const [verb,...args]=command.trim().split(/\s+/),p:Params={x:0,y:0,z:0,rx:0,ry:0,rz:0,r:.15}
-      for(const arg of args){const [k,s]=arg.split('=');const v=Number(s);if(!k||s===undefined||!Number.isFinite(v))throw new Error(t('spatial.command.invalid'));p[k]=angles.has(k)?radians(v):v}
-      const kind=verb as SpatialKind
-      if(!['point','plane','segment','circle','sphere','solid','planar','reference'].includes(kind)||!hasSpatialAbility(cap,kind==='solid'?'solid.'+solid:kind))throw new Error(t('spatial.issue.locked'))
-      if(kind==='planar'||kind==='reference'){if(!Number.isSafeInteger(p.did)||p.did<1||!game.state.designs[`d${p.did}`])throw new Error(t('spatial.issue.reference'));p.scale=p.scale??.25}
-      if(kind==='segment'&&['ax','ay','az','bx','by','bz'].some(k=>!Number.isFinite(p[k])))throw new Error(t('spatial.command.invalid'))
-      if(['circle','sphere','solid'].includes(kind)&&!(p.r>0))throw new Error(t('spatial.command.invalid'))
-      const next=addSpatial(doc,kind,p,kind==='solid'?{solid}:{});apply(next,[next.spatial.objects.at(-1)!.id]);setCommand('')
-    }catch(e){setError(String(e instanceof Error?e.message:e))}
+      const next=runSpatialCommands(command,doc,{cap,solid,paint:game.ctx().paint,lookup:did=>game.state.designs[`d${did}`]?.doc});if(apply(next.doc,next.selection))setCommand('')
+    }catch(e){const key=e instanceof Error?e.message:String(e);setError(R.research.has(key)?t('spatial.permission',{research:t(R.research.must(key).nameKey)}):t(key))}
   }
   useEffect(()=>{
     const key=(e:KeyboardEvent)=>{
@@ -264,7 +259,7 @@ export function SpatialStudio() {
           select={choose} selectMany={(ids,extend)=>{st.select(extend?[...new Set([...st.selection,...ids])]:ids);setHighlight([]);setInspector('properties');if(mobile&&ids.length)setPanel('properties')}} draw={place} beginTransform={beginTransform} transform={(id,p)=>{transformMany([{id,p}])}} transformMany={transformMany} endTransform={endTransform}/>
         {helpOpen&&<div className="spatial-shortcuts panel"><div><strong>{t('spatial.shortcuts')}</strong><IconButton label={t('spatial.close')} icon="close" onClick={()=>setHelpOpen(false)}/></div><p>{t(mobile?'spatial.touchHint':'spatial.navigationHelp')}</p><p>{t('spatial.selectionHelp')}</p><dl>{[['G / R / S','spatial.transformHelp'],['H / Shift H','spatial.hideHelp'],['Alt H','spatial.showAll'],['/','spatial.isolateHelp'],['F / Home','spatial.focusHelp'],['Shift D','spatial.duplicate'],['Ctrl A','spatial.selectAll'],['Ctrl Z','studio.undo']].map(([key,label])=><div key={key}><dt><kbd>{key}</kbd></dt><dd>{t(label)}</dd></div>)}</dl></div>}
         {(isolated||viewHidden.size>0)&&<div className="spatial-visibility-banner"><Icon name={isolated?'goal':'eyeOff'} size={14}/><span>{isolated?t('spatial.isolated',{n:doc.spatial.objects.length-viewHidden.size}):t('spatial.hiddenCount',{n:doc.spatial.objects.filter(o=>viewHidden.has(o.id)).length})}</span><button className="btn ghost sm" onClick={isolated?()=>setIsolated(undefined):showAll}>{t(isolated?'spatial.exitIsolation':'spatial.showAll')}</button></div>}
-        {commandOpen&&<form className="spatial-command" onSubmit={e=>{e.preventDefault();commandRun()}}><input autoFocus aria-label={t('spatial.command')} placeholder="sphere x=0 y=0 z=0 r=0.4" value={command} disabled={!canEdit} onChange={e=>setCommand(e.target.value)}/><button className="btn ghost sm" disabled={!command.trim()||!canEdit}>{t('spatial.run')}</button></form>}
+        {commandOpen&&<form className="spatial-command" onSubmit={e=>{e.preventDefault();commandRun()}}><textarea autoFocus rows={Math.min(6,command.split('\n').length)} aria-label={t('spatial.command')} placeholder="sphere x=0 y=0 z=0 r=0.4" value={command} disabled={!canEdit} onChange={e=>setCommand(e.target.value)} onKeyDown={e=>{e.stopPropagation();if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();commandRun()}}}/><button className="btn ghost sm" disabled={!command.trim()||!canEdit}>{t('spatial.run')}</button></form>}
         {error&&<div className="spatial-error" role="alert"><span>{error}</span><IconButton label={t('spatial.close')} icon="close" onClick={()=>setError('')}/></div>}
         <footer className="spatial-status"><span><Icon name={objectIcon(tool)} size={14}/>{t('spatial.kind.'+tool)}</span><span>{t('spatial.selectedCount',{n:st.selection.length})}</span><span className="spatial-status-solve" role="status">{!st.solveEnabled?t('studio.solve.off'):result.pending||economic.pending?t('spatial.pending'):t(ready?'spatial.ready':'spatial.unfinished')}</span><IconButton label={t('spatial.command')} icon="command" active={commandOpen} onClick={()=>setCommandOpen(v=>!v)}/></footer>
       </div>

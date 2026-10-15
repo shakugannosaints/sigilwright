@@ -36,7 +36,8 @@ import { usePageSearchSource, type SearchSource } from '../kit/PageSearch'
 import { codexSearchItems, ruleKnown, ruleStateKey } from './search'
 import { researchLayout, unifiedResearchNodes } from './researchLayout'
 import { researchExplanationAvailable, ruleHintAvailable, ruleRevealed } from '../kit/contentVisibility'
-import { researchFlagText } from '../kit/researchRequirements'
+import { researchFlagText,researchDescription } from '../kit/researchRequirements'
+import { openWiki, referenceTargetForResearch, referenceTargetForRule } from './wikiReference'
 
 type Tab = 'research' | 'rules' | 'techniques' | 'named' | 'trials'
 const TABS: ('research' | 'rules' | 'techniques' | 'named')[] = ['research', 'rules', 'techniques', 'named']
@@ -194,7 +195,7 @@ export function ResearchDetail({ id, onRule, onResearch }: { id?: string; onRule
   const r = R.research.must(id)
   const discovered = game.researchDiscovered(id)
   const explain = researchExplanationAvailable(game, id)
-  if (!game.researchVisible(id) && !discovered) return <div className="cx-detail"><div className="cx-d-title serif">？</div><p className="dim"><GlossaryText>{t(r.gateRule ? 'codex.veiled.rule.help' : 'codex.veiled.help')}</GlossaryText></p></div>
+  if (!game.researchVisible(id) && !discovered) return <div className="cx-detail"><div className="cx-d-title serif">？</div><p className="dim"><GlossaryText>{t(r.gateRule ? 'codex.veiled.rule.help' : 'codex.veiled.help')}</GlossaryText></p><button className="btn ghost sm" data-wiki-research={id} onClick={()=>openWiki(referenceTargetForResearch(id))}><Icon name="codex" size={14}/>{t('wiki.ui.mechanism')}</button></div>
   const L = game.researchLevel(id)
   const max = levelsOf(r)
   const maxed = L >= max
@@ -216,7 +217,8 @@ export function ResearchDetail({ id, onRule, onResearch }: { id?: string; onRule
       <div className="cx-d-content">
         <div className="eyebrow">{t(`codex.branch.${r.branch}`)}</div>
         <div className="cx-d-title serif">{t(r.nameKey)}</div>
-        <p className="cx-d-desc"><GlossaryText>{explain ? t(r.descKey, r.branch === 'drafting' && divisionLabel(r.id) ? { v: divisionLabel(r.id) } : undefined) : t('codex.description.locked')}</GlossaryText></p>
+        <button className="btn ghost sm" data-wiki-research={id} onClick={()=>openWiki(referenceTargetForResearch(id))}><Icon name="codex" size={14}/>{t('wiki.ui.mechanism')}</button>
+        <p className="cx-d-desc"><GlossaryText>{explain ? researchDescription(r.id) : t('codex.description.locked')}</GlossaryText></p>
         {r.levelCap && <p className="dim" role="status">{t('coating.phaseLimit',{n:game.researchLimit(id),max})}</p>}
         {id.startsWith('r.coating.refine.')&&<PaintRefinement id={id}/>}
         {discounted && <div className="cx-discovery-info" data-research-discovery={id}>
@@ -366,6 +368,7 @@ export function RuleDetail({ id, onResearch }: { id?: string; onResearch: (id: s
       <div className="cx-d-content">
         <div className="eyebrow">{t(`studio.phase.${r.phase}`)}</div>
         <div className="cx-d-title serif">{known ? t(r.nameKey) : t('codex.rule.unknown')}</div>
+        <button className="btn ghost sm" data-wiki-rule={id} onClick={()=>openWiki(referenceTargetForRule(id))}><Icon name="codex" size={14}/>{t('wiki.ui.mechanism')}</button>
         <p className="cx-d-desc"><GlossaryText>{revealed ? ruleDesc(r) : ruleHintAvailable(game, id) ? t(r.hintKey ?? `codex.rule.hint.${r.phase}`) : t('codex.description.locked')}</GlossaryText></p>
         {revealed && r.flavorKey && <p className="cx-flavor serif">{t(r.flavorKey)}</p>}
       </div>

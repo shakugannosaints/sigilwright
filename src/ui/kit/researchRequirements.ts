@@ -3,6 +3,12 @@ import type { NumberFormat } from '../../core/math/format'
 import { BAL } from '../../content/economy/balance'
 import { hasKey, t } from '../../i18n'
 import { curveRequirementText } from './calculations'
+import { divisionLabel } from '../../content/drafting'
+
+export function researchDescription(id:string):string {
+  const r=R.research.must(id),label=divisionLabel(id)
+  return t(r.descKey,r.branch==='drafting'&&label?{v:label}:undefined)
+}
 
 /** Application certificates have their own gate; unity's current price/gate is separate. */
 export function researchFlagText(flag: string, nf: NumberFormat): string {

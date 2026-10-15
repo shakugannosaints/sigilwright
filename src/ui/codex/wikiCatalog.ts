@@ -6,12 +6,13 @@ export type WikiBlock =
   | { kind: 'text' | 'note' | 'formula'; key: string }
   | { kind: 'steps'; items: string[] }
   | { kind: 'table'; headers: string[]; rows: string[][] }
-  | { kind: 'code'; value: string }
+  | { kind: 'code'; value: string; dimension?:2|3 }
   | { kind: 'calculation'; id: string }
   | { kind: 'commands' }
   | { kind: 'glossary' }
   | { kind: 'reference'; source: ReferenceSource }
   | { kind: 'recipes' | 'paintProgress' }
+  | { kind:'example';id:string }
 export interface WikiSection { id: string; title: string; blocks: WikiBlock[] }
 export interface WikiEntry { id: string; group: string; title: string; intro: string; sections: WikiSection[]; related: string[] }
 export interface WikiGroup { id: string; title: string; icon: string }
@@ -50,6 +51,8 @@ export const WIKI_GROUPS: WikiGroup[] = [
 ]
 
 export const WIKI_ENTRIES: WikiEntry[] = [
+  {id:'research-reference',group:'progress',title:'wiki.catalog.research.title',intro:'wiki.catalog.research.intro',sections:[{id:'entries',title:'wiki.catalog.research.title',blocks:[{kind:'reference',source:'research'}]}],related:['research','law-reference']},
+  {id:'named-reference',group:'geometry',title:'wiki.example.namedTitle',intro:'wiki.example.named',sections:[{id:'entries',title:'wiki.example.namedTitle',blocks:[{kind:'reference',source:'named'}]}],related:['geometry','trial','ley']},
   { id: 'term-index', group: 'start', title: 'wiki.term-index.title', intro: 'wiki.term-index.intro',
     sections: [{ id: 'definitions', title: 'wiki.term-index.definitions', blocks: [{ kind: 'glossary' }] }], related: ['terms', 'phases', 'console-reference'] },
   {
@@ -1408,7 +1411,11 @@ WIKI_ENTRIES.push({id:'node-reference',group:'flow',title:'wiki.catalog.nodes.ti
 WIKI_ENTRIES.push({id:'spatial-tools',group:'dimension',title:'wiki.catalog.spatial.title',intro:'wiki.catalog.spatial.intro',sections:[
  {id:'tools',title:'wiki.catalog.spatial.title',blocks:[{kind:'reference',source:'spatialTools'}]},
  {id:'editing',title:'wiki.dimension.editing.title',blocks:[{kind:'reference',source:'editorFunctions'},{kind:'text',key:'wiki.dimension.parameters.0'}]},
-],related:['dimension','console-reference','solve']})
+],related:['dimension','spatial-console','console-reference','solve']})
+WIKI_ENTRIES.push({id:'spatial-console',group:'console',title:'wiki.spatialConsole.title',intro:'wiki.spatialConsole.intro',sections:[
+ {id:'syntax',title:'wiki.example.method',blocks:[{kind:'text',key:'wiki.spatialConsole.syntax'},{kind:'code',dimension:3,value:'sphere x=0 y=0 z=0 r=0.4\nsolid kind=cube x=0 y=0 z=0 r=0.2\ncircle x=0 y=0 z=0 r=0.4 rx=90'},{kind:'text',key:'wiki.spatialConsole.derive'},{kind:'code',dimension:3,value:'sphere r=0.5\nplane z=0.3\nderive spherePlane #1 #2'},{kind:'text',key:'wiki.spatialConsole.paint'},{kind:'code',dimension:3,value:'circle r=0.4\npaint #1 color=fire from=0.25 to=0.75 strength=1'}]},
+ {id:'permissions',title:'wiki.spatialConsole.permissions.title',blocks:[{kind:'text',key:'wiki.spatialConsole.permissions'}]},
+],related:['spatial-tools','dimension','console-expressions','coating']})
 WIKI_ENTRIES.push({id:'dimension',group:'dimension',title:'wiki.dimension.title',intro:'wiki.dimension.intro',sections:[
  {id:'chapters',title:'wiki.dimension.chapters.title',blocks:[{kind:'text',key:'wiki.dimension.chapters.0'},{kind:'text',key:'wiki.dimension.chapters.1'}]},
  {id:'world',title:'wiki.dimension.world.title',blocks:[{kind:'text',key:'wiki.dimension.world.0'},{kind:'text',key:'wiki.dimension.results.0'},{kind:'text',key:'wiki.dimension.world.1'},{kind:'formula',key:'wiki.dimension.world.2'}]},
@@ -1436,4 +1443,24 @@ WIKI_ENTRIES.push({id:'coating',group:'dimension',title:'wiki.coating.title',int
  {id:'editing',title:'wiki.coating.editing.title',blocks:[{kind:'text',key:'wiki.coating.editing.0'}]},
 ],related:['dimension','sub','confluence','research']})
 const currentWikiIds=new Set(WIKI_ENTRIES.map(e=>e.id))
+const addExamples=(entry:string,section:string,ids:string[])=>{
+  const article=WIKI_ENTRIES.find(e=>e.id===entry)!,target=article.sections.find(s=>s.id===section)??article.sections[0]
+  target.blocks.push(...ids.map(id=>({kind:'example' as const,id})))
+}
+addExamples('geometry','basis',['circum','incircle'])
+addExamples('generator','practice',['triangle'])
+addExamples('amplifier','calculation',['amplifier'])
+addExamples('overlap','geometry',['overlap'])
+addExamples('sub','reference',['sub','nest'])
+addExamples('inscription','inscription',['ins-word','ins-period','ins-mirror','ins-close'])
+addExamples('generator','regions',['fusion'])
+addExamples('ley','geometry',['ley-line','ley-cross','ley-ratio','ley-quad','ley-grid','ley-pappus','ley-desargues','ley-trio','ley-hub'])
+WIKI_ENTRIES.find(e=>e.id==='ley')!.sections.push({id:'laws',title:'wiki.example.leyTitle',blocks:[{kind:'reference',source:'ley'}]})
+addExamples('dimension','geometry',['orthogonal','skew'])
+addExamples('dimension','planes',['plane-points'])
+addExamples('dimension','fusion',['binary','ternary'])
+addExamples('dimension','links',['linked'])
+addExamples('dimension','duality',['duality','space-symmetry'])
+addExamples('dimension','world',['support-shell','support-solid','support-dual','noncoplanar'])
+for(const law of PAINT_LAWS)addExamples('coating','law-'+law,['paint-'+law])
 for(const entry of WIKI_ENTRIES){entry.related=entry.related.filter(id=>currentWikiIds.has(id));for(const section of entry.sections)section.blocks=section.blocks.filter(b=>!('key' in b)||!b.key.startsWith('wiki.ink-'));entry.sections=entry.sections.filter(s=>s.blocks.length)}

@@ -4,6 +4,8 @@ import { applyConstruct, clearGuides, deleteShapes, moveShapes, placeShape, setG
 import { xfRotate, xfScale } from '../core/sigil/xf'
 import type { CommandEnv, CommandResult, ParsedCommand } from '../core/commands/types'
 import type { Params } from '../core/sigil/types'
+import { commandPaint } from '../core/commands/paint'
+import { INSCRIPTION_MAX_CHARS } from '../core/sigil/inscription'
 
 const num = (env: CommandEnv, v: string | undefined, fallback: number): number => {
   if (v === undefined) return fallback
@@ -158,6 +160,15 @@ defineCommand({ id: 'cmd.redo', verbs: ['redo'], syntax: 'redo', descKey: 'cmd.r
 defineCommand({ id: 'cmd.save', verbs: ['save', 's'], syntax: 'save', descKey: 'cmd.save', run: () => ({ ok: true, action: 'save' }) })
 defineCommand({ id: 'cmd.fit', verbs: ['fit', 'f'], syntax: 'fit', descKey: 'cmd.fit', run: () => ({ ok: true, action: 'fit' }) })
 defineCommand({ id: 'cmd.clear', verbs: ['clear'], syntax: 'clear', descKey: 'cmd.clear', run: () => ({ ok: true, action: 'clear' }) })
+defineCommand({id:'cmd.paint',verbs:['paint'],syntax:'paint #1 color=fire from=0 to=1 strength=1',descKey:'cmd.paint',run(cmd,env){
+  try{return {ok:true,doc:commandPaint(cmd,env)}}catch(error){return {ok:false,message:{key:error instanceof Error?error.message:'cmd.paint.invalid'}}}
+}})
+defineCommand({id:'cmd.ins',verbs:['ins'],syntax:'ins text=ABC',descKey:'cmd.ins',run(cmd,env){
+  if(!env.inscription)return {ok:false,message:{key:'cmd.msg.research',params:{name:'rs.ins'}}}
+  const text=cmd.named.text??cmd.positional.join(' ')
+  if(text.length>INSCRIPTION_MAX_CHARS)return {ok:false,message:{key:'cmd.ins.invalid'}}
+  return {ok:true,doc:{...env.doc,ins:{...env.doc.ins,text}}}
+}})
 
 /** Pivot for whole-selection transforms: x= y= when given, else the centre of the shapes. */
 const pivot = (cmd: ParsedCommand, env: CommandEnv, ids: string[]) => {

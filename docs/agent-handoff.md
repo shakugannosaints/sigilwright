@@ -350,7 +350,9 @@ schema 18／经济版本 13 的配色迁移先备份再标记 `fix.coating1`，�
 
 两份 JSON 的键与参数名须一致；手机 `.m` 文案仍优先使用触摸版本。新文案优先用语义键，`ui.text.*` 是既有硬编码与历史公告的迁移键。`localizeText` 仅供阶段工程及历史公告，并处理三种生成的工程元数据模板；禁止传入玩家名称或铭文内容。名词浮窗使用固定翻译键，避免同一中文对应多个英文时误译。资源印记和铭文字符保留原字形，英文说明解释其含义。UI 时长使用 i18n 的 `fmtDuration`，底层时间取整与游戏逻辑不变。
 
-阵律释义统一读取注册表和 `ruleDesc`，随当前研究参数更新；`mechanismReference.ts` 为大书库正文与全文搜索提供同一份阵律、蓝图节点、空间工具和编辑功能资料。新概念同时补齐 `GLOSSARY`、详细机制文章和 `referenceTargetForTerm` 的稳定锚点，问号可用 `Help.article/section` 直接定位。配色中的「强度保留率」是额度稀释比例，「有效着色强度」是原强度乘保留率；「配色评分」「配色贡献」和实际倍率分别说明。空间工坊与空间布局共用 `spatialFusionMetrics`，区分角度效率、拓扑稳定性和最终汇流效率。相关回归为 `tests/mechanism-reference.test.ts`，同时核验两种语言、链接目标，以及阅读和搜索不触发解算或进度变更。
+阵律释义统一读取注册表和 `ruleDesc`，随当前研究参数更新；`mechanismReference.ts` 为大书库正文与全文搜索提供同一份阵律、蓝图节点、空间工具和编辑功能资料。新概念同时补齐 `GLOSSARY`、详细机制文章和 `referenceTargetForTerm` 的稳定锚点，问号可用 `Help.article/section` 直接定位。配色中的「强度保留率」是额度稀释比例，「有效强度」是原强度乘保留率；「配色评分」「配色贡献」和实际倍率分别说明。空间工坊与空间布局共用 `spatialFusionMetrics`，区分角度效率、拓扑稳定性和最终汇流效率。相关回归为 `tests/mechanism-reference.test.ts`，同时核验两种语言、链接目标，以及阅读和搜索不触发解算或进度变更。
+
+研究与阵律详情经 `referenceTargetForResearch/Rule` 定位精确条目；未发现条目按当前 `reading` 目标保留专属占位锚点，沿用原有释义权限，换档清理阅读目标。研究说明共用 `researchDescription` 填充角度分度参数。`referenceExamples.ts` 的普通控制台脚本同时提供 WIKI 参考几何与复制内容，具名阵复用注册样稿，子阵示例明确要求保存依赖并替换 did。`WikiExample` 只绘制几何，关闭预览时跳过绘制；绘制方法展开后才生成代码。`tests/reference-examples.test.ts` 以真实二维／三维／配色／地脉与世界支撑结算核验正反例，`tests/wiki-detail-links.test.tsx` 覆盖详情入口与预览关闭。三维控制台经 `core/spatial/commands.ts` 原子执行最多 256 条语句，并在工坊提交前复查对象编辑锁定及引用；`solid kind=` 与 `derive` 使用明确能力，`paint` 共用属性编辑事务，二维 `ins` 保持铭文权限。阵位、连线、空间部署仍由各自编辑器配置，示意图提供位置与配置方法。
 
 几何评分名词统一为「几何品质 P」「曲线贡献」「曲线贡献占比」。图录的指定方法贡献按本层阵律增益计算，不复用归一的移除曲线差值基准。工坊、曲线研究前置与归一面板通过 `kit/calculations.curveRequirementText` 共用 `curve.requirements`，门槛从 `unity.designP` 读取并传入各文案的 `requirements` 参数；重叠帮助通过 `overlapHelpText` 读取实际规则常量，不能另写一套数字。
 
