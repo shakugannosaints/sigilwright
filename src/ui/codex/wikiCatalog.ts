@@ -840,6 +840,28 @@ export const WIKI_ENTRIES: WikiEntry[] = [
             ]
           }
         ]
+      },
+      {
+        "id": "references",
+        "title": "wiki.sub-transfer.references.title",
+        "blocks": [
+          {
+            "kind": "steps",
+            "items": [
+              "wiki.sub-transfer.references.step.0",
+              "wiki.sub-transfer.references.step.1",
+              "wiki.sub-transfer.references.step.2"
+            ]
+          },
+          {
+            "kind": "text",
+            "key": "wiki.sub-transfer.references.change"
+          },
+          {
+            "kind": "text",
+            "key": "wiki.sub-transfer.references.copy"
+          }
+        ]
       }
     ],
     "related": [

@@ -10,7 +10,8 @@ vi.hoisted(() => vi.stubGlobal('localStorage', { getItem: () => null, setItem: (
 let game: typeof import('../src/ui/runtime')['game']
 let embeddable: typeof import('../src/ui/studio/Tools')['embeddable']
 let subarrayRate: typeof import('../src/ui/studio/Tools')['subarrayRate']
-beforeAll(async () => { ({ game } = await import('../src/ui/runtime')); ({ embeddable, subarrayRate } = await import('../src/ui/studio/Tools')) })
+let subarrayTarget: typeof import('../src/ui/studio/Tools')['subarrayTarget']
+beforeAll(async () => { ({ game } = await import('../src/ui/runtime')); ({ embeddable, subarrayRate, subarrayTarget } = await import('../src/ui/studio/Tools')) })
 const triangle = () => addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: .6, rot: 0 }).doc
 const ring = () => addShape(emptyDoc(), 'circle', { cx: 0, cy: 0, r: .5 }).doc
 const warmSave = (name: string, doc = triangle(), id?: string) => {
@@ -82,4 +83,21 @@ it('does not use stale geometry after the analysis context changes', () => {
   const cache = summariesFor(game)
   cache.accept(game, computeSummary(game, { id, key: cache.key(game, id) }))
   expect(embeddable().some(d => d.id === id)).toBe(true)
+})
+
+it('shows the actual placement target when a previous selection is unavailable, without solving', () => {
+  const first = warmSave('同名阵图'), second = warmSave('同名阵图')
+  const solve = vi.spyOn(game, 'analyzeDoc'), production = vi.spyOn(game, 'productionShape')
+  expect(subarrayTarget(Number(second.slice(1)))?.id).toBe(second)
+  expect(subarrayTarget(99999)?.id).toBe(first)
+  expect(subarrayTarget(Number(second.slice(1)), second)?.id).toBe(first)
+  expect(solve).not.toHaveBeenCalled(); expect(production).not.toHaveBeenCalled()
+})
+
+it('offers the current design as an identifiable target only after cyclic references unlock', () => {
+  const id = warmSave('B'), did = Number(id.slice(1))
+  expect(subarrayTarget(did, id)).toBeUndefined()
+  game.state.research.push('r.sub.cycle'); game.invalidate()
+  warmSave('B', triangle(), id)
+  expect(subarrayTarget(did, id)).toEqual({ id, did, name: 'B' })
 })

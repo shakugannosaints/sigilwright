@@ -88,7 +88,7 @@ export function SubarrayBreakdown(props: Props) {
     <summary className="eyebrow an-eyebrow">
       {t('studio.sub.title')}
       <span className="an-sub-overview">
-        <span>{inspection.self && `${t('studio.sub.self')} · `}{t('studio.sub.depth', { n: inspection.used })}</span>
+        <span>{inspection.self && `${t('studio.sub.containsSelf')} · `}{t('studio.sub.depth', { n: inspection.used })}</span>
         <span className="mono">{t('studio.sub.budget', { n: inspection.limit, used: inspection.used, limit: inspection.limit })}</span>
       </span>
     </summary>

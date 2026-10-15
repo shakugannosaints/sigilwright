@@ -395,7 +395,7 @@ function PlanarStudio() {
             </button>
           </Tip>
           {exists && <Tip content={t('share.title')}><button className="btn ghost icon" onClick={() => setModal({ kind: 'share', designId: st.designId! })}><Icon name="share" /></button></Tip>}
-          <Tip content={t('studio.copyDesign')}><button aria-label={t('studio.copyDesign')} className="btn ghost icon" disabled={!st.doc.shapes.length} onClick={copyStudioDesign}><Icon name="duplicate" /></button></Tip>
+          <Tip content={<TipBody title={t('studio.copyDesign')} body={t('studio.copyDesign.help')} />}><button aria-label={t('studio.copyDesign')} className="btn ghost icon" disabled={!st.doc.shapes.length} onClick={copyStudioDesign}><Icon name="duplicate" /></button></Tip>
           {exists && <Tip content={t('bp.delete.title')}><button aria-label={t('bp.delete.title')} className="btn ghost icon danger" onClick={() => deleteStudioDesign(st.designId!)}><Icon name="trash" /></button></Tip>}
           <Tip content={<>{t(exists ? 'studio.save' : 'studio.saveNew')} <span className="kbd">Ctrl S</span></>}>
             <button data-guide="save" className="btn primary" disabled={!st.doc.shapes.length || (exists && !dirty)} onClick={() => saveCurrent()}>

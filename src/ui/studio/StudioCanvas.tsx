@@ -9,15 +9,12 @@ import { xfRotate, xfScale } from '../../core/sigil/xf'
 import { STAR_COMPOUNDS } from '../../content/primitives/shapes'
 import type { Curve, Params, ShapeDef, ShapeGeom, SigilAnalysis, SigilDoc } from '../../core/sigil/types'
 import { curvesPath, polyPath, ELEMENT_COLOR, FadedPath, NestedBitmapContents, STUDIO_RAY_FADE, type RayFade } from '../sigil/render'
-import { embeddable } from './Tools'
+import { subarrayTarget } from './Tools'
 import { StudioPaint, studioGeometries, paintJunctions } from '../sigil/StudioPaint'
 import { junctionPaths } from '../sigil/tile-plan'
 
 /** The design a new sub-sigil embeds: the picked one, or the first embeddable design. */
-const subTarget = (did: number, selfId?: string) => {
-  const list = embeddable(selfId)
-  return list.some(d => d.did === did) ? did : list[0]?.did ?? 0
-}
+const subTarget = (did: number, selfId?: string) => subarrayTarget(did, selfId)?.did ?? 0
 import { buildAngles, buildSnapIndex, snapArcBulge, snapMove, snapPoint, type Snap, type SnapIndex } from './snap'
 import { useStudio } from './studioStore'
 import { REVEAL_STEP_MS, revealTargets } from './reveal'

@@ -1,6 +1,6 @@
 import { useDevice } from '../kit/device'
 import { useDismiss } from '../kit/useDismiss'
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { R } from '../../core/registry'
 import { deg, rad } from '../../core/math/vec'
 import { tryEvaluate } from '../../core/math/expr'
@@ -26,6 +26,7 @@ import { designRate } from './metrics'
 import { PaintControls } from './PaintControls'
 import { paintContext } from '../../core/paint/progression'
 import type { PaintResult } from '../../core/paint/types'
+import type { ShapeDef } from '../../core/sigil/types'
 
 /** Tool groups, in rail order. A group collapses into one flyout button only when the rail runs out of height. */
 const GROUPS: { id: string; members: string[] }[] = [
@@ -69,7 +70,10 @@ const hasVariants = (id: string) => id === 'star' || id === 'sub' || !!CURVE_VAR
 function VariantBadge({ id }: { id: string }) {
   const st = useEditorState()
   if (id === 'star') return <span className="tool-badge mono">{st.starVariant.n}/{st.starVariant.k}</span>
-  if (id === 'sub') return st.subDid > 0 ? <span className="tool-badge mono">#{st.subDid}</span> : null
+  if (id === 'sub') {
+    const target = subarrayTarget(st.subDid, st.designId)
+    return target ? <span className="tool-badge mono">#{target.did}</span> : null
+  }
   const cv = CURVE_VARIANTS[id]
   if (!cv) return null
   return <span className="tool-badge mono">{cv.label(st.curveVariant[id]?.[cv.key] ?? 0)}{id === 'spiral' && (st.curveVariant.spiral?.w === -1 ? '↺' : '↻')}</span>
@@ -121,8 +125,11 @@ export function Toolbar() {
   // Flyouts open beyond the complete rail, then fit the current canvas bounds.
   useLayoutEffect(() => {
     const rail = ref.current
-    if (!rail || mobile || lanes === 1) return
+    if (!rail || mobile) return
     const zoom = scale
+    const target = rail.querySelector<HTMLElement>('.sub-tool-target')
+    if (target) target.style.left = `${(rail.getBoundingClientRect().right - target.parentElement!.getBoundingClientRect().left) / zoom + 8}px`
+    if (lanes === 1) return
     const bounds = rail.closest<HTMLElement>('.studio-stage')!.getBoundingClientRect()
     rail.closest<HTMLElement>('.studio-stage')?.style.setProperty('--tool-rail-width', `${rail.getBoundingClientRect().width / zoom}px`)
     for (const popup of rail.querySelectorAll<HTMLElement>('.tool-pop')) {
@@ -137,7 +144,7 @@ export function Toolbar() {
       const y = Math.max(bounds.top + 8, Math.min(box.top, bounds.bottom - box.height - 8))
       popup.style.translate = `${(x - box.left) / zoom}px ${(y - box.top) / zoom}px`
     }
-  }, [pop, lanes, mobile, scale, fontScale, stage.w, stage.h])
+  }, [pop, st.tool, lanes, mobile, scale, fontScale, stage.w, stage.h])
   const pick = (tool: string) => { st.setTool(tool); setPop(null); sfx('tap') }
   // Name + hotkey of the active tool, shown briefly beside its button after each change.
   const [now, setNow] = useState<{ top: number; n: number } | null>(null)
@@ -153,6 +160,18 @@ export function Toolbar() {
     return () => clearTimeout(id)
   }, [st.tool, scale])
   const nowPrim = R.primitives.get(st.tool)
+  const subTargetLabel = (popup: string) => {
+    if (st.tool !== 'sub' || pop) return null
+    const target = subarrayTarget(st.subDid, st.designId)
+    return <button className="sub-tool-target panel" title={target ? subarrayLabel(target.did, st.designId, st.name) : undefined}
+      aria-label={`${t('studio.sub.choose')}${target ? `: ${subarrayLabel(target.did, st.designId, st.name)}` : ''}`} onClick={() => setPop(popup)}>
+      <span className="dim">{t('studio.sub.target')}</span>
+      <span className="sub-tool-name">{target ? target.id === st.designId ? st.name : target.name : t('studio.sub.choose')}</span>
+      {target && <span className="dim">#{target.did}</span>}
+      {target?.id === st.designId && <span className="sub-self-badge">{t('studio.sub.self')}</span>}
+      <Icon name="chevronDown" size={12} />
+    </button>
+  }
   const flatTool = (p: Prim) => (
     <div key={p.id} className="tool-wrap">
       <Tip content={toolTip(p)}>
@@ -161,6 +180,7 @@ export function Toolbar() {
           <VariantBadge id={p.id} />
         </button>
       </Tip>
+      {p.id === 'sub' && subTargetLabel(p.id)}
       {pop === p.id && <VariantPicker id={p.id} onPick={() => setPop(null)} />}
     </div>
   )
@@ -178,6 +198,7 @@ export function Toolbar() {
             <i className="tool-more" />
           </button>
         </Tip>
+        {cur.id === 'sub' && subTargetLabel(`g:${g.id}`)}
         {open && (
           <div className="tool-pop panel tool-group-pop">
             <div className="tool-pop-row">
@@ -198,7 +219,7 @@ export function Toolbar() {
   }
   return (
     <div ref={ref} className={`studio-tools panel ${lanes > 1 ? 'two-columns' : ''}`} style={{ '--tool-lanes': lanes } as CSSProperties} data-guide="toolbar" onPointerEnter={popDis.onPointerEnter} onPointerLeave={popDis.onPointerLeave}>
-      {now && !pop && (
+      {now && !pop && st.tool !== 'sub' && (
         <div key={now.n} className="tool-now" style={{ top: now.top }}>
           {nowPrim ? toolTip(nowPrim) : st.tool === 'rotate' ? t('studio.tool.rotate') : <>{t('studio.tool.select')} <span className="kbd">V</span></>}
         </div>
@@ -287,6 +308,18 @@ export function embeddable(selfId?: string): { id: string; did: number; name: st
     .map(id => ({ id, did: Number(id.slice(1)), name: game.state.designs[id].name }))
 }
 
+/** The label and placement preview must describe the same fallback target. */
+export function subarrayTarget(did: number, selfId?: string) {
+  const list = embeddable(selfId)
+  return list.find(d => d.did === did) ?? list[0]
+}
+
+function subarrayLabel(did: number, selfId?: string, currentName?: string) {
+  const id = `d${did}`, design = game.state.designs[id]
+  const name = id === selfId ? currentName || design?.name : design?.name
+  return `${name || t('studio.sub.missing')} · ${t('studio.sub.designId', { n: did })}${id === selfId ? ` · ${t('studio.sub.current')}` : ''}`
+}
+
 /** A picker reads completed delivery only; never run a solver while rendering it. */
 export function subarrayRate(id: string) {
   const a = subAnalysis(id)
@@ -297,6 +330,10 @@ function SubPicker({ inline, onPick }: { inline?: boolean; onPick: () => void })
   useLocale()
   const st = useEditorState()
   const list = embeddable(st.designId)
+  const selected = subarrayTarget(st.subDid, st.designId)
+  const self = list.find(d => d.id === st.designId)
+  const selfUnavailable = !st.designId ? 'studio.sub.selfSave' : game.stats.get('sub.cycles') < 1 ? 'studio.sub.selfLocked' : !self ? 'studio.sub.selfGenerator' : undefined
+  const rows = self ? [self, ...list.filter(d => d !== self)] : list
   const ref = useRef<HTMLDivElement>(null)
   const mobile = useDevice(d => d.mobile)
   const scale = useUI(s => s.settings.uiScale)
@@ -320,14 +357,19 @@ function SubPicker({ inline, onPick }: { inline?: boolean; onPick: () => void })
       pop.style.maxHeight = `${Math.min(320, (bottom - top) / zoom)}px`
       pop.style.maxWidth = `${(right - left) / zoom}px`
       pop.style.minWidth = `${Math.min(220, (right - left) / zoom)}px`
-      // Keep the mobile CSS anchor above the rail; center desktop lists on the tool.
+      // Use a single origin: clamping a bottom-anchored list changes its position
+      // again on short viewports. Place it explicitly above the mobile rail.
+      pop.style.bottom = 'auto'
+      pop.style.transform = 'none'
       pop.style.translate = 'none'
       const box = pop.getBoundingClientRect()
       const trigger = anchor.getBoundingClientRect()
-      const preferredTop = mobile ? box.top : (trigger.top + trigger.bottom - box.height) / 2
+      const preferredTop = mobile ? railBounds.top - box.height - 14 : (trigger.top + trigger.bottom - box.height) / 2
       const y = Math.max(top, Math.min(preferredTop, bottom - box.height))
-      const x = Math.max(left, Math.min(box.left, right - box.width))
-      pop.style.translate = `${(x - box.left) / zoom}px ${(y - box.top) / zoom}px`
+      const x = Math.max(left, Math.min(mobile ? (railBounds.left + railBounds.right - box.width) / 2 : trigger.right + 8, right - box.width))
+      const parent = pop.offsetParent, origin = parent?.getBoundingClientRect() ?? bounds
+      pop.style.left = `${(x - origin.left) / zoom - (parent?.clientLeft ?? 0)}px`
+      pop.style.top = `${(y - origin.top) / zoom - (parent?.clientTop ?? 0)}px`
     }
     place()
     const ro = new ResizeObserver(place)
@@ -346,21 +388,70 @@ function SubPicker({ inline, onPick }: { inline?: boolean; onPick: () => void })
   }, [inline, list.length, mobile, scale])
   return (
     <div ref={ref} className={inline ? 'tool-pop-row sub-pick' : 'tool-pop panel sub-pick'}>
-      {list.length === 0 && <span className="sub-pick-empty dim">{t(useUI.getState().settings.sigilPreviews !== false && summariesFor(game).pending(game).length ? 'analysis.updating' : 'studio.sub.empty')}</span>}
-      {list.map(d => {
+      <div className="sub-pick-heading">
+        <strong>{t('studio.sub.choose')}</strong>
+        <span className="dim">{t('studio.sub.editing', { name: st.name })}</span>
+      </div>
+      {selfUnavailable && <div className="sub-pick-unavailable">
+        <span>{t('studio.sub.current')}</span><span className="dim">{t(selfUnavailable)}</span>
+      </div>}
+      {rows.length === 0 && <span className="sub-pick-empty dim">{t(useUI.getState().settings.sigilPreviews !== false && summariesFor(game).pending(game).length ? 'analysis.updating' : 'studio.sub.empty')}</span>}
+      {rows.map(d => {
         const a = subAnalysis(d.id)
         const rate = subarrayRate(d.id)
         return (
-          <button key={d.id} className={`sub-pick-row ${st.subDid === d.did ? 'on' : ''}`}
+          <button key={d.id} className={`sub-pick-row ${selected?.did === d.did ? 'on' : ''}`} aria-pressed={selected?.did === d.did}
+            title={subarrayLabel(d.did, st.designId, st.name)}
             onClick={() => { st.set({ subDid: d.did, tool: 'sub' }); onPick(); sfx('tap') }}>
             <SigilThumb doc={game.state.designs[d.id].doc} analysis={a} size={30} />
-            <span className="sub-pick-name">{d.name}</span>
-            <span className="mono dim">{rate ? fmtRate(rate, numberFormat()) : t('studio.solve.unresolved')}</span>
+            <span className="sub-pick-info">
+              <span className="sub-pick-name">{d.id === st.designId ? st.name : d.name}</span>
+              <span className="sub-pick-meta">
+                <span>{t('studio.sub.designId', { n: d.did })}</span>
+                {d.id === st.designId && <span className="sub-self-badge">{t('studio.sub.current')}</span>}
+                <span className="sub-pick-rate mono">{rate ? fmtRate(rate, numberFormat()) : t(a ? 'studio.sub.ratePending' : 'studio.solve.unresolved')}</span>
+              </span>
+            </span>
           </button>
         )
       })}
     </div>
   )
+}
+
+function SubReferenceField({ shape }: { shape: ShapeDef }) {
+  const st = useEditorState(), [replaceAll, setReplaceAll] = useState(false)
+  const fieldId = useId()
+  const list = embeddable(st.designId), self = list.find(d => d.id === st.designId)
+  const rows = self ? [self, ...list.filter(d => d !== self)] : list
+  const matching = st.doc.shapes.filter(s => s.prim === 'sub' && s.p.did === shape.p.did).length
+  const targetName = `d${shape.p.did}` === st.designId ? st.name : game.state.designs[`d${shape.p.did}`]?.name ?? t('studio.sub.missing')
+  return <div className="prop-sub-reference wide">
+    <div className="prop-field prop-sub-target">
+      <div className="prop-sub-caption">
+        <label htmlFor={fieldId} className="prop-key">{t('studio.sub.target')}</label>
+        <Help title={t('studio.sub.target')} article="sub-transfer" section="references">{t('studio.sub.target.help')}</Help>
+      </div>
+      <select id={fieldId} className="field" value={shape.p.did} onChange={e => {
+        const did = Number(e.target.value)
+        if (!rows.some(d => d.did === did)) return
+        st.commit(replaceAll ? { ...st.doc, shapes: st.doc.shapes.map(s => s.prim === 'sub' && s.p.did === shape.p.did ? { ...s, p: { ...s.p, did } } : s) }
+          : updateShape(st.doc, shape.id, { ...shape.p, did }), st.selection)
+        setReplaceAll(false)
+      }}>
+        {!list.some(d => d.did === shape.p.did) && <option value={shape.p.did} disabled>{subarrayLabel(shape.p.did, st.designId, st.name)}</option>}
+        {rows.map(d => <option key={d.id} value={d.did}>{subarrayLabel(d.did, st.designId, st.name)}</option>)}
+      </select>
+    </div>
+    <div className="sub-reference-relation" aria-label={t('studio.sub.relation')}>
+      <span>{st.name}{st.designId && <span className="dim"> · {t('studio.sub.designId', { n: Number(st.designId.slice(1)) })}</span>}</span>
+      <span aria-hidden="true">→</span><span>{subarrayLabel(shape.p.did, st.designId, st.name)}</span>
+    </div>
+    {game.hasResearch('r.sub.depth2') && matching > 1 && <label className="sub-reference-all">
+      <input type="checkbox" checked={replaceAll} onChange={e => setReplaceAll(e.target.checked)} />
+      <span>{t('studio.sub.replaceAll', { n: matching, name: targetName })}</span>
+    </label>}
+  </div>
 }
 
 function NumField({ spec, value, onCommit }: { spec: ParamSpec; value: number; onCommit: (v: number) => void }) {
@@ -468,19 +559,7 @@ export function PropsPanel({paint}:{paint?:PaintResult}={}) {
           if (current.savedDoc === st.savedDoc) current.commit(renameShape(current.doc, s.id, name), current.selection)
         }} />
         {def.params.map(spec => (s.prim === 'sub' && spec.key === 'did' ? (
-          <label key={spec.key} className="prop-field wide">
-            <span className="prop-key mono">{t('param.did')}</span>
-            <select className="field" value={s.p.did} onChange={e => st.commit(updateShape(st.doc, s.id, { ...s.p, did: Number(e.target.value) }), st.selection)}>
-              {!embeddable(st.designId).some(d => d.did === s.p.did) && <option value={s.p.did}>—</option>}
-              {embeddable(st.designId).map(d => <option key={d.id} value={d.did}>{d.name}</option>)}
-            </select>
-            {game.hasResearch('r.sub.depth2') && <button className="btn sm" onClick={() => {
-              const replacement = st.subDid
-              if (!embeddable(st.designId).some(d => d.did === replacement)) return
-              st.commit({ ...st.doc, shapes: st.doc.shapes.map(shape => shape.prim === 'sub' && shape.p.did === s.p.did
-                ? { ...shape, p: { ...shape.p, did: replacement } } : shape) }, st.selection)
-            }}>{t('ui.text.aa542a01de')}</button>}
-          </label>
+          <SubReferenceField key={`${st.designId}:${s.id}:${s.p.did}`} shape={s} />
         ) : (
           <NumField key={spec.key} spec={spec} value={s.p[spec.key] ?? 0} onCommit={v => st.commit(updateShape(st.doc, s.id, { ...s.p, [spec.key]: v }), st.selection)} />
         )))}

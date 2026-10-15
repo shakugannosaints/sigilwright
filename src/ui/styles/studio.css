@@ -84,6 +84,10 @@ html:not(.is-mobile) .studio-stage:has([data-panel='studio.left'][data-collapsed
 .tool.on.ley { color: var(--ley); background: var(--ley-a1); }
 .tool-badge { position: absolute; right: 2px; bottom: 1px; font-size: .53125rem; color: var(--text-2); }
 .tool.on .tool-badge { color: var(--gold); }
+.sub-tool-target { position: absolute; left: 44px; top: 0; display: flex; align-items: center; gap: 6px; width: max-content; max-width: min(320px, 50vw); min-height: 36px; padding: 6px 9px; font-size: .75rem; text-align: left; color: var(--gold); }
+.sub-tool-target > .dim, .sub-tool-target > svg, .sub-self-badge { flex: none; }
+.sub-tool-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sub-tool-target:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
 .tool-sep { height: 1px; margin: 4px 6px; background: var(--line-soft); }
 .tool-pop { position: absolute; left: 44px; top: 0; display: flex; gap: 2px; padding: 4px; z-index: 6; }
 .tool-group-pop { flex-direction: column; align-items: flex-start; gap: 4px; }
@@ -269,14 +273,31 @@ html:not(.is-mobile) .studio-stage:has([data-panel='studio.left'][data-collapsed
 .tr-issues { display: flex; flex-direction: column; gap: 3px; margin-top: 9px; padding-top: 8px; border-top: 1px solid var(--line-soft); font-size: .75rem; color: var(--warn); }
 
 /* sub-sigil picker (Chapter III) */
-.tool-pop.sub-pick { flex-direction: column; align-items: stretch; min-width: 220px; max-height: 320px; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; padding: 6px; gap: 2px; }
-.sub-pick-row { display: grid; flex-shrink: 0; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 4px 8px 4px 4px; border-radius: var(--r-1); text-align: left; color: var(--text-1); font-size: .78125rem; }
+.tool-pop.sub-pick { flex-direction: column; align-items: stretch; width: 320px; min-width: 220px; max-height: 320px; overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; padding: 6px; gap: 2px; }
+.sub-pick-heading { display: grid; gap: 4px; padding: 6px 8px 9px; border-bottom: 1px solid var(--line-soft); margin-bottom: 3px; font-size: .75rem; overflow-wrap: anywhere; }
+.sub-pick-heading strong { color: var(--gold); font-weight: 500; }
+.sub-pick-unavailable { display: grid; gap: 4px; padding: 7px 8px; border-bottom: 1px solid var(--line-soft); font-size: .71875rem; line-height: 1.5; }
+.sub-pick-row { display: grid; flex-shrink: 0; grid-template-columns: 30px minmax(0, 1fr); align-items: center; gap: 10px; min-height: 48px; padding: 5px 8px 5px 4px; border-radius: var(--r-1); text-align: left; color: var(--text-1); font-size: .78125rem; }
 .sub-pick-row:hover { background: var(--gold-a1); color: var(--text-0); }
 .sub-pick-row.on { background: var(--gold-a2); color: var(--gold); }
+.sub-pick-row:focus-visible { outline: 1px solid var(--gold); outline-offset: -1px; }
+.sub-pick-info { display: grid; gap: 5px; min-width: 0; }
 .sub-pick-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sub-pick-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; color: var(--text-2); font-size: .625rem; }
+.sub-self-badge { color: var(--gold); font-size: .625rem; }
+.sub-pick-rate { margin-left: auto; }
 .sub-pick-empty { padding: 8px 10px; font-size: .75rem; max-width: 220px; line-height: 1.5; }
 .prop-field.wide { grid-column: 1 / -1; }
 .prop-field select.field { flex: 1; min-width: 0; }
+.prop-sub-reference { grid-column: 1 / -1; display: grid; gap: 7px; margin-top: 3px; padding-top: 8px; border-top: 1px solid var(--line-soft); }
+.prop-sub-target { flex-direction: column; align-items: stretch; }
+.prop-sub-caption { display: flex; align-items: center; gap: 7px; }
+.prop-sub-target .prop-key { width: auto; text-align: left; }
+.prop-sub-target .field { width: 100%; }
+.sub-reference-relation { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 6px; font-size: .71875rem; line-height: 1.6; color: var(--gold); }
+.sub-reference-relation > span { min-width: 0; overflow-wrap: anywhere; }
+.sub-reference-all { display: flex; align-items: flex-start; gap: 7px; font-size: .71875rem; line-height: 1.6; color: var(--text-1); overflow-wrap: anywhere; }
+.sub-reference-all input { flex: none; margin-top: 3px; accent-color: var(--gold); }
 
 /* R6-2 · since-last-save diff, rate breakdown, changed-line flash */
 .an-rate-bd { margin-top: 6px; font-size: .75rem; color: var(--text-1); cursor: var(--cursor-default, default); }

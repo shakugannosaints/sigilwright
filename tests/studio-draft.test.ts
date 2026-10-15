@@ -166,6 +166,20 @@ describe('editor design management and reforge shortcut', () => {
     expect(studio.isDirty(canvas())).toBe(false)
     expect(ui.useUI.getState().studioDesign).toBe(copy)
   })
+  it('preserves the original referenced design when duplicating a self-referencing design', () => {
+    runtime.game.state.ward = 4
+    runtime.game.state.research = ['r.sub', 'r.sub.cycle']
+    runtime.game.invalidate()
+    const original = runtime.game.createDesign('A', triangle())
+    const doc = addShape(triangle(), 'sub', { cx: 0, cy: 0, r: .4, rot: 0, did: Number(original.slice(1)) }).doc
+    runtime.game.saveDesign(original, doc)
+    canvas().load(original)
+    actions.copyStudioDesign()
+    const copy = canvas().designId!
+    expect(copy).not.toBe(original)
+    expect(runtime.game.state.designs[copy].doc.shapes.find(s => s.prim === 'sub')?.p.did).toBe(Number(original.slice(1)))
+    expect(runtime.game.state.designs[original].doc.shapes.find(s => s.prim === 'sub')?.p.did).toBe(Number(original.slice(1)))
+  })
   it('preserves the geometry array through inscription input, commit, undo and redo', () => {
     canvas().commit(triangle())
     const shapes = canvas().doc.shapes

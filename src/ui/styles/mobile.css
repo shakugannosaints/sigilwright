@@ -120,6 +120,9 @@
 .is-mobile .studio-tools .tool-group-pop { align-items: center; }
 .is-mobile .tool-pop .tool-var { min-width: 44px; height: 38px; }
 .is-mobile .tool-now { display: none; }
+.is-mobile .sub-tool-target { left: 0; top: auto; bottom: calc(100% + 6px); max-width: calc(100vw - 24px); min-height: 40px; }
+.is-mobile .sub-reference-all { min-height: 40px; align-items: center; }
+.is-mobile .sub-reference-all input { margin-top: 0; }
 .is-mobile .cmdbar { display: none; }
 .is-mobile .action-bar { top: 8px; max-width: calc(100% - 12px); flex-wrap: wrap; justify-content: center; }
 .is-mobile .ab-btn { height: 38px; min-width: 38px; }
