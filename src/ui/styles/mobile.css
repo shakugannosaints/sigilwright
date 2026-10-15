@@ -4,7 +4,7 @@
 /* ── Touch input (phones and tablets) ── */
 .is-touch body { -webkit-tap-highlight-color: transparent; -webkit-touch-callout: none; overscroll-behavior: none; }
 .is-touch button, .is-touch [role='button'], .is-touch a { touch-action: manipulation; }
-.is-touch .app-root :not(input):not(textarea):not([contenteditable='true']) { -webkit-user-select: none; user-select: none; }
+.is-touch .app-root :not(input):not(textarea):not([contenteditable='true']):not(:where([data-selectable-text], [data-selectable-text] *)) { -webkit-user-select: none; user-select: none; }
 .is-touch .help { width: 18px; height: 18px; }
 .is-touch .help::after { content: ''; position: absolute; inset: -10px; }
 .is-touch .help { position: relative; }

@@ -42,6 +42,8 @@ export function installLongPress(): void {
     if (e.pointerType !== 'touch' || !e.isPrimary) return
     const target = e.target as Element | null
     if (!target || target.closest('[data-longpress="off"], input, textarea, select, [contenteditable="true"]')) return
+    // Reading surfaces keep native word selection; their images still get our menu.
+    if (target.closest('[data-selectable-text]') && !target.closest('img, canvas, svg[role="img"]')) return
     press = { id: e.pointerId, x: e.clientX, y: e.clientY, target, at: performance.now(), timer: window.setTimeout(fire, HOLD_MS) }
   }, true)
   document.addEventListener('pointermove', e => {

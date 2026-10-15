@@ -178,7 +178,7 @@ function Term({ entry, children }: { entry: GlossaryEntry; children: string }) {
   const open = () => { useTipStore.getState().clear(); openWiki(target) }
   return <Tip content={body} label={entry.name}>
     <span className="glossary-term" role="button" tabIndex={0} aria-label={t('glossary.explain', { term: entry.name })}
-      onClick={e => { e.stopPropagation(); open() }}
+      onClick={e => { e.stopPropagation(); const selection = window.getSelection(); if (e.currentTarget.closest('[data-selectable-text]') && selection && !selection.isCollapsed) return; open() }}
       onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); open() } }}>{children}</span>
   </Tip>
 }

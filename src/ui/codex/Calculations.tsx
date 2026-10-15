@@ -13,6 +13,7 @@ import { useReadingZoom } from '../kit/readingZoom'
 import { mechanismReferences, fusionRecipeRows, paintProgressRows } from './mechanismReference'
 import { WikiExample } from './WikiExample'
 import { exampleForRule,exampleForTool,referenceExamples } from './referenceExamples'
+import { selectWikiArticle, wikiContextMenu } from './wikiCopy'
 
 function CodeExample({ value }: { value: string }) {
   const [notice, setNotice] = useState<'copied' | 'copyError'>()
@@ -109,7 +110,12 @@ export function Calculations() {
         text: `${term.body} ${calculationText(term.id) ?? ''}`, select: () => openWiki({ id: 'term-index', term: term.id }) }))],
   }), [locale, navigate, progress])
   usePageSearchSource(source)
-  return <div className="wiki-library">
+  return <div className="wiki-library" onContextMenu={wikiContextMenu} onKeyDown={event => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'a' && !(event.target as Element).closest('input, textarea, [contenteditable]')) {
+      const article = reader.current?.querySelector<HTMLElement>('.wiki-article')
+      if (article) { event.preventDefault(); selectWikiArticle(article) }
+    }
+  }}>
     <aside className="wiki-sidebar" data-open={catalogVisible}>
       <div className="wiki-search"><Icon name="search" size={15} /><input type="search" value={query} maxLength={160}
         aria-label={t('wiki.ui.search')} placeholder={t('wiki.ui.search')} onChange={e => setQuery(e.target.value)} />
@@ -132,7 +138,7 @@ export function Calculations() {
       </nav>
     </aside>
     <div className="wiki-reader" ref={reader} {...reading}>
-      <article className="wiki-article" id={`calculation-${entry.id}`}>
+      <article className="wiki-article" data-selectable-text id={`calculation-${entry.id}`}>
         <div className="wiki-breadcrumb"><button type="button" onClick={() => navigate('orientation')}>{t('wiki.ui.title')}</button><span>/</span><span>{wikiText(group.title)}</span></div>
         <header className="wiki-article-head"><div className="wiki-entry-mark mono"><Icon name={group.icon} size={14} />{t('wiki.ui.reference')}</div>
           <h1 ref={heading} tabIndex={-1} className="serif">{entry.id === 'context' ? detail?.title : wikiText(entry.title)}</h1><p><GlossaryText>{wikiText(entry.intro)}</GlossaryText></p></header>
