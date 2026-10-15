@@ -18,6 +18,8 @@ import { SPATIAL_EXPLORATIONS } from '../src/core/spatial/exploration'
 import { runSpatialCommands } from '../src/core/spatial/commands'
 import { emptySpatialDoc } from '../src/core/spatial/types'
 import { EXAMPLE_PAINT } from '../src/ui/codex/referenceExamples'
+import { PAINT_COEFFICIENTS, PAINT_LAWS } from '../src/core/paint/types'
+import { SPATIAL_SOLID_GROWTH } from '../src/content/economy/dimension'
 
 const locale = getLocale()
 afterEach(() => setLocale(locale))
@@ -29,6 +31,28 @@ const keys = (block: WikiBlock): string[] => {
     default: return []
   }
 }
+it('documents growth, every coating coefficient and illustrated upgrade examples using the established terms',()=>{
+  const dimension=WIKI_ENTRIES.find(e=>e.id==='dimension')!,coating=WIKI_ENTRIES.find(e=>e.id==='coating')!
+  const growth=dimension.sections.find(s=>s.id==='growth')!,refine=coating.sections.find(s=>s.id==='refine')!
+  const table=refine.blocks.find(b=>b.kind==='table')!
+  expect(table.kind).toBe('table')
+  for(const section of [growth,refine,coating.sections.find(s=>s.id==='amplifier')!])expect(section.blocks.some(b=>b.kind==='example')).toBe(true)
+  for(const lang of ['zh-CN','en-US'] as const){
+    setLocale(lang)
+    const growthText=growth.blocks.map(wikiBlockText).join(' ')
+    expect(growthText).toContain(String(SPATIAL_SOLID_GROWTH.solids).replace('e+','e'))
+    for(const stage of ['solids','ternary','compound'])expect(growthText).toContain(t('rs.dimension.'+stage))
+    expect(t('rs.coating.capacity.desc').toLowerCase()).toContain(t('glossary.paintQuota.name').toLowerCase())
+    expect(t('coating.quota',{used:1,budget:8}).toLowerCase()).toContain(t('glossary.paintQuota.name').toLowerCase())
+    if(table.kind==='table')for(const [i,law]of PAINT_LAWS.entries()){
+      const [base,max]=PAINT_COEFFICIENTS[law]
+      expect(table.rows[i].map(wikiText)).toEqual([t('rule.paint.'+law),... [base,(max-base)/12,max].map(n=>String(Number(n.toFixed(4))))])
+      expect(t('rs.coating.law.'+law)).toBe(t('rule.paint.'+law))
+      expect(t('rs.coating.refine.'+law)).toBe(t('rule.paint.'+law)+(lang==='zh-CN'?'精研':' Advanced Research'))
+    }
+    expect(WIKI_ENTRIES.find(e=>e.id==='amplifier')!.related).toContain('coating')
+  }
+})
 it('explains spatial mechanisms and every exploration in the embedded wiki', () => {
   const entry = WIKI_ENTRIES.find(e => e.id === 'dimension')!
   const referenced = entry.sections.flatMap(s => s.blocks.flatMap(keys))

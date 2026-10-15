@@ -12,11 +12,14 @@ function Drawing({example,counter}:{example:ReferenceExample;counter:boolean}){
     return {doc,...spatialDrawing(doc,()=>dependency,{nativePlanar:true,points:20000,circleSegments:96})}
   },[example,counter])
   const project=(p:{x:number;y:number;z:number})=>isSpatial(drawing.doc)?spatialProjection(p):p
+  // The adapter emits paint before bare geometry; paint must be drawn on top.
+  const paths=[...drawing.paths].sort((a,b)=>Number(!!a.color)-Number(!!b.color))
+  const spheres=[...drawing.spheres].sort((a,b)=>Number(!!a.color)-Number(!!b.color))
   return <svg viewBox="-1.15 -1.15 2.3 2.3" role="img" aria-label={t(counter?'wiki.example.counter':'wiki.example.reference')+' · '+t(example.note)} data-wiki-diagram={example.id}>
     <circle r="1" fill="none" stroke="var(--text-2)" strokeWidth=".008" strokeDasharray=".025 .035" opacity=".4"/>
     <g fill="none" stroke={counter?'var(--fire)':'var(--gold)'} strokeWidth=".012" strokeLinecap="round" strokeLinejoin="round">
-      {drawing.paths.map((path,i)=><polyline key={i} points={path.points.map(p=>{const q=project(p);return q.x+','+-q.y}).join(' ')} stroke={path.color} opacity={path.opacity??(path.guide?.4:.9)} strokeDasharray={path.guide?'.03 .025':undefined}/>)}
-      {drawing.spheres.map(s=>{const c=project(s.c);return <g key={s.id} stroke={s.color??'var(--ley)'} opacity={s.opacity??.65}><circle cx={c.x} cy={-c.y} r={s.r}/><ellipse cx={c.x} cy={-c.y} rx={s.r} ry={s.r*.28} strokeDasharray=".02 .03"/></g>})}
+      {paths.map((path,i)=><polyline key={i} points={path.points.map(p=>{const q=project(p);return q.x+','+-q.y}).join(' ')} stroke={path.color} opacity={path.opacity??(path.guide?.4:.9)} strokeDasharray={path.guide?'.03 .025':undefined}/>)}
+      {spheres.map(s=>{const c=project(s.c);return <g key={s.id} stroke={s.color??'var(--ley)'} opacity={s.opacity??.65}><circle cx={c.x} cy={-c.y} r={s.r}/><ellipse cx={c.x} cy={-c.y} rx={s.r} ry={s.r*.28} strokeDasharray=".02 .03"/></g>})}
     </g>
     {isSpatial(drawing.doc)&&drawing.doc.spatial.objects.filter(o=>o.kind==='point').map(o=>{const q=project({x:o.p.x,y:o.p.y,z:o.p.z});return <circle key={o.id} cx={q.x} cy={-q.y} r=".02" fill="var(--ley)"/>})}
     {drawing.doc.ins?.text&&<text x="0" y="1.08" textAnchor="middle" fill="var(--gold)" fontSize=".1" fontFamily="monospace">{drawing.doc.ins.text}</text>}

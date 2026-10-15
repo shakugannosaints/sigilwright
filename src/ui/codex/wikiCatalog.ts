@@ -403,6 +403,7 @@ export const WIKI_ENTRIES: WikiEntry[] = [
       "region-rules",
       "routing",
       "efficiency",
+      "coating",
       "ink-bonus"
     ]
   },
@@ -1428,6 +1429,7 @@ WIKI_ENTRIES.push({id:'dimension',group:'dimension',title:'wiki.dimension.title'
  {id:'links',title:'wiki.dimension.links.title',blocks:[{kind:'text',key:'wiki.dimension.links.0'},{kind:'formula',key:'wiki.dimension.links.1'}]},
  {id:'duality',title:'wiki.dimension.duality.title',blocks:[{kind:'text',key:'wiki.dimension.duality.0'}]},
  {id:'solids',title:'spatial.kind.solid',blocks:[{kind:'text',key:'wiki.dimension.solids.0'},{kind:'reference',source:'solids'}]},
+ {id:'growth',title:'stat.dimension.solidGrowth',blocks:[{kind:'text',key:'wiki.dimension.growth.0'},{kind:'formula',key:'wiki.dimension.growth.1'},{kind:'text',key:'wiki.dimension.growth.example'}]},
  {id:'exploration',title:'wiki.dimension.exploration.title',blocks:[{kind:'table',headers:['wiki.dimension.exploration.name','wiki.dimension.exploration.condition'],rows:SPATIAL_EXPLORATIONS.map(e=>['dimension.explore.'+e.id,'dimension.explore.'+e.id+'.desc'])}]},
  {id:'previews',title:'wiki.dimension.previews.title',blocks:[{kind:'text',key:'wiki.dimension.previews.0'}]},
  {id:'furnace',title:'wiki.dimension.furnace.title',blocks:[{kind:'text',key:'wiki.dimension.furnace.0'}]},
@@ -1438,10 +1440,11 @@ WIKI_ENTRIES.push({id:'coating',group:'dimension',title:'wiki.coating.title',int
  {id:'palette',title:'wiki.coating.palette.title',blocks:[{kind:'text',key:'wiki.coating.palette.0'}]},
  {id:'laws',title:'wiki.coating.laws.title',blocks:PAINT_LAWS.map(law=>({kind:'text' as const,key:'rs.coating.law.'+law+'.desc'}))},
  ...PAINT_LAWS.map(law=>({id:'law-'+law,title:'rule.paint.'+law,blocks:[{kind:'text' as const,key:'wiki.coating.law.'+law+'.0'},{kind:'formula' as const,key:'wiki.coating.law.'+law+'.1'},{kind:'text' as const,key:'wiki.coating.law.'+law+'.2'}]})),
- {id:'refine',title:'wiki.coating.refine.title',blocks:[{kind:'text',key:'wiki.coating.refine.0'},{kind:'formula',key:'wiki.coating.refine.1'},{kind:'text',key:'wiki.coating.refine.2'},{kind:'paintProgress'}]},
+ {id:'refine',title:'wiki.coating.refine.title',blocks:[{kind:'text',key:'wiki.coating.refine.0'},{kind:'table',headers:['wiki.coating.coefficient.law','wiki.coating.coefficient.base','wiki.coating.coefficient.step','wiki.coating.coefficient.max'],rows:PAINT_LAWS.map(law=>['rule.paint.'+law,...['base','step','max'].map(part=>'wiki.coating.coefficient.'+law+'.'+part)])},{kind:'formula',key:'wiki.coating.refine.1'},{kind:'text',key:'wiki.coating.refine.2'},{kind:'text',key:'wiki.coating.refine.upgradeExample'},{kind:'paintProgress'}]},
+ {id:'amplifier',title:'wiki.amplifier.title',blocks:[{kind:'text',key:'wiki.coating.amplifier.0'},{kind:'text',key:'wiki.coating.amplifier.example'}]},
  {id:'reading',title:'wiki.coating.reading.title',blocks:[{kind:'text',key:'wiki.coating.reading.0'},{kind:'formula',key:'wiki.coating.reading.1'},{kind:'text',key:'wiki.coating.refine.example'}]},
  {id:'editing',title:'wiki.coating.editing.title',blocks:[{kind:'text',key:'wiki.coating.editing.0'}]},
-],related:['dimension','sub','confluence','research']})
+],related:['dimension','amplifier','sub','confluence','research']})
 const currentWikiIds=new Set(WIKI_ENTRIES.map(e=>e.id))
 const addExamples=(entry:string,section:string,ids:string[])=>{
   const article=WIKI_ENTRIES.find(e=>e.id===entry)!,target=article.sections.find(s=>s.id===section)??article.sections[0]
@@ -1461,6 +1464,9 @@ addExamples('dimension','planes',['plane-points'])
 addExamples('dimension','fusion',['binary','ternary'])
 addExamples('dimension','links',['linked'])
 addExamples('dimension','duality',['duality','space-symmetry'])
+addExamples('dimension','growth',['tetrahedron'])
+addExamples('coating','refine',['paint-core'])
+addExamples('coating','amplifier',['paint-amplifier'])
 addExamples('dimension','world',['support-shell','support-solid','support-dual','noncoplanar'])
 for(const law of PAINT_LAWS)addExamples('coating','law-'+law,['paint-'+law])
 for(const entry of WIKI_ENTRIES){entry.related=entry.related.filter(id=>currentWikiIds.has(id));for(const section of entry.sections)section.blocks=section.blocks.filter(b=>!('key' in b)||!b.key.startsWith('wiki.ink-'));entry.sections=entry.sections.filter(s=>s.blocks.length)}

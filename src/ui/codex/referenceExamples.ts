@@ -86,8 +86,9 @@ add('paint-weave',['paint.weave'],fusion+'\npaint #1 color=fire\npaint #2 color=
 add('paint-domain',['paint.domain'],fusion+'\npaint #1 color=magma\npaint #2 color=magma')
 add('paint-symmetry',['paint.symmetry'],'circle x=-0.35 r=0.25\ntri x=-0.35 r=0.1 rot=90\ncircle x=0.35 r=0.25\ntri x=0.35 r=0.1 rot=270\npaint #1 color=fire\npaint #3 color=fire')
 add('paint-reference',['paint.reference'],'sub did=1 r=0.5 rot=0\npaint #1 color=fire',{dependency:child+'\npaint boundary color=fire'})
-add('paint-ampCapacity',['paint.ampCapacity'],'circle r=0.2\ncircle r=0.4\npaint #1 color=fire\npaint #2 color=fire')
-add('paint-ampFollow',['paint.ampFollow'],'circle r=0.2\ncircle r=0.4\npaint #1 color=fire\npaint #2 color=water')
+add('paint-ampCapacity',['paint.ampCapacity'],'circle r=0.2\ncircle r=0.4\npaint #1 color=fire\npaint #2 color=fire',{counter:'circle r=0.2\ncircle r=0.4\npaint #1 color=fire'})
+add('paint-ampFollow',['paint.ampFollow'],'circle r=0.2\ncircle r=0.4\npaint #1 color=fire\npaint #2 color=water',{counter:'circle r=0.2\ncircle r=0.4\npaint #1 color=fire\npaint #2 color=fire'})
+add('paint-amplifier',['paint.ampCapacity','paint.ampFollow'],'circle r=0.2\ncircle r=0.4\ncircle r=0.6\npaint #1 color=fire\npaint #2 color=fire\npaint #3 color=water')
 add('paint-duality',['paint.duality'],duality+'\npaint #1 color=fire\npaint #2 color=fire',{dimension:3})
 add('paint-link',['paint.link'],linked+'\npaint #2 color=fire\npaint #5 color=earth\npaint #8 color=water\npaint #2 color=earth from=0 to=0.125\npaint #2 color=earth from=0.875 to=1\npaint #5 color=fire from=0.375 to=0.625\npaint #5 color=water from=0 to=0.125\npaint #5 color=water from=0.875 to=1\npaint #8 color=earth from=0.375 to=0.625',{dimension:3})
 // Construction-only relations also have a reference, independent of production eligibility.

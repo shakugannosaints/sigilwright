@@ -345,7 +345,7 @@ Shell 首次启动现在通过 `shellCacheSeed` 将入场已准备的缓存交�
 
 三维篇章状态独立保存在 `dimensionProgress`，研究使用 `campaign/chapter/requiresPractice`；`spatial/capabilities.ts` 从具体已购研究生成能力集合，不能用主研究数量推断权限。schema 16 的旧权益拆分由 `migrateDimensionResearch` 幂等执行，不授予实践或终局；加载器先通过现有完整字节备份流程保护旧档。新增六元素库存跨普通三层重置保留。
 
-毕业后染色使用独立 `r.coating.*` 研究、`PaintBand` 和 `PaintContext`，见 [染色合同](design/graduation-coating.md) 与 [实际校准](reviews/2026-10-15/graduation-coating/README.md)。旧 `ShapeDef.ink` 只显示外观，不能转成新权限或收益。一个运行根实例和完整引用共享额度；部署缩放不改变额度。七律只增强真实生产关系，不能写入几何品质、认证或本篇发现。`paint.*` 的几何 evaluate 为空，发现由最新完整经济结果确认；普通几何测试不要把这些经济阵律当作可绘制几何规则。十二级精研读取明确主研究上限，不以研究数量判断。
+毕业后染色使用独立 `r.coating.*` 研究、`PaintBand` 和 `PaintContext`，见 [染色合同](design/graduation-coating.md) 与 [实际校准](reviews/2026-10-15/graduation-coating/README.md)。旧 `ShapeDef.ink` 只显示外观，不能转成新权限或收益。一个运行根实例和完整引用共享额度；部署缩放不改变额度。九条配色阵律只增强真实生产关系或增幅吞吐，不能写入几何品质、认证或本篇发现。`paint.*` 的几何 evaluate 为空，发现由最新完整经济结果确认；普通几何测试不要把这些经济阵律当作可绘制几何规则。十二级精研读取明确主研究上限，不以研究数量判断。
 
 经济 DAG 保留每个原生阵核的实际来源收益与每个引用实例的传递比例。`planarSource` 以来源路径查询单个贡献，不按子阵总产出再次分配，整条引用取最强色契；局部与世界同律取最高评分。几何缓存排除语义配色，经济缓存包含正文、引用变换、研究、额度与 owner。空间几何新增最多四份、有界的纯内容缓存，引用正文与可用状态必须参与签名，不能只缓存根文件。正文遵守不可变编辑契约。
 

@@ -18,6 +18,7 @@ import { commandAvailable, glossaryAvailable } from '../kit/contentVisibility'
 import { mechanismReferences, fusionRecipeRows, paintProgressRows } from './mechanismReference'
 import { WORLD_CORE_DEMAND, WORLD_BIRTH_SECONDS, WORLD_SURPLUS } from '../../core/spatial/worldBalance'
 import { SPATIAL_SOLID_GROWTH } from '../../content/economy/dimension'
+import { PAINT_COEFFICIENTS, paintCoefficient } from '../../core/paint/types'
 import { exampleForRule, referenceExamples } from './referenceExamples'
 
 export const wikiGlossary = () => GLOSSARY.filter(entry => glossaryAvailable(game, entry))
@@ -25,12 +26,19 @@ export const wikiCommands = () => R.commands.all().filter(command => commandAvai
 
 /** Only balance constants and reference text; browsing never asks Game to solve. */
 export function wikiText(key: string): string {
+  const coefficient = /^wiki\.coating\.coefficient\.(\w+)\.(base|step|max)$/.exec(key)
+  if(coefficient&&coefficient[1] in PAINT_COEFFICIENTS){
+    const [base,max]=PAINT_COEFFICIENTS[coefficient[1] as keyof typeof PAINT_COEFFICIENTS]
+    return t(key,{value:Number((coefficient[2]==='base'?base:coefficient[2]==='max'?max:(max-base)/12).toFixed(4))})
+  }
   // Construction-law articles reuse the analysis name and definition.
   const lawKey = /^wiki\.processing\.(?:method\.[\w-]+|spatial\.(?:rooms|weave|hole|compound))$/.test(key)
     ? key.slice('wiki.'.length) : undefined
   return t(key, { iterations: MAX_LOOP_ITERATIONS, commands: MAX_LOOP_COMMANDS, shapes: MAX_LOOP_SHAPES,
     worldSeconds:WORLD_BIRTH_SECONDS,worldSurplus:WORLD_SURPLUS*100,
     solidGrowth:String(SPATIAL_SOLID_GROWTH.solids).replace('e+','e'),ternaryGrowth:SPATIAL_SOLID_GROWTH.ternary,compoundGrowth:SPATIAL_SOLID_GROWTH.compound,
+    growthExampleMiddle:10*SPATIAL_SOLID_GROWTH.ternary,growthExampleFinal:10*SPATIAL_SOLID_GROWTH.ternary*SPATIAL_SOLID_GROWTH.compound,
+    coreNext:paintCoefficient({version:1,grade:1,budget:8,colors:[],laws:[],levels:{core:1}},'core'),
     worldDemand:Object.entries(WORLD_CORE_DEMAND).map(([e,value])=>`${t('res.'+e)} ${value} / s`).join(listSeparator()),
     ...(lawKey ? { name: lawKey, description: `${lawKey}.desc` } : {}),
     free: OVERLAP_FREE, retain: OVERLAP_RETAIN, length: inkCoverage(game).toFixed(3), feedReference: INK_FEED_REFERENCE, amplifierInkGain: AMPLIFIER_INK_GAIN,

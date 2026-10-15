@@ -12,6 +12,7 @@ import {WikiExample} from '../src/ui/codex/WikiExample'
 import {setSigilPreviews} from '../src/ui/kit/PreviewPolicy'
 import {exampleDrawing} from '../src/ui/codex/referenceExamples'
 import * as exampleModule from '../src/ui/codex/referenceExamples'
+import {ELEMENT_COLORS} from '../src/core/elements'
 
 vi.hoisted(()=>vi.stubGlobal('localStorage',{getItem:()=>null,setItem:()=>{},removeItem:()=>{}}))
 const state=game.state,locale=getLocale()
@@ -22,6 +23,15 @@ function unlocked(){
   for(const r of R.rules.all())game.state.rules[r.id]='mastered'
   game.invalidate()
 }
+it('keeps the illustrated ring colors visible above the uncolored outlines',()=>{
+  const html=renderToStaticMarkup(<WikiExample id="paint-amplifier" code={value=><pre>{value}</pre>}/>)
+  const strokes=[...html.matchAll(/<polyline\b[^>]*>/g)].map(m=>m[0].match(/stroke="([^"]+)"/)?.[1])
+  expect(strokes).toContain(ELEMENT_COLORS.fire)
+  expect(strokes).toContain(ELEMENT_COLORS.water)
+  const lastBare=strokes.lastIndexOf(undefined),firstPaint=strokes.findIndex(s=>!!s)
+  expect(lastBare).toBeGreaterThanOrEqual(0)
+  expect(firstPaint).toBeGreaterThan(lastBare)
+})
 it.each(['zh-CN','en-US'] as const)('links every active research and law detail to its exact article entry in %s',lang=>{
   setLocale(lang);unlocked()
   const researches=new Set(mechanismReferences('research').map(e=>e.id)),rules=new Set(mechanismReferences('rules').map(e=>e.id))
