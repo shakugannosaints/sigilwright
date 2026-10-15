@@ -1,5 +1,6 @@
 import { R } from '../registry'
-import { contour, distinctInk, sameContour, type Contour } from '../geometry/contour'
+import { contour, covered, distinctInk, INK_EPS, sameContour, type Contour } from '../geometry/contour'
+import { circularPaths } from '../geometry/circular'
 import { type BoundaryIndex } from '../geometry/entities'
 import { straightSpans } from '../geometry/straight'
 import { polygonFacts } from '../geometry/facts'
@@ -280,9 +281,11 @@ function radialExtent(s: SymmetryShape): number {
 }
 
 function continuous(s: SymmetryShape): boolean {
-  if (s.prim === 'sub') return !!geom(s).center && len(geom(s).center!) <= TOL && s.child?.order === Infinity
+  // Every rotation must fit the ordinary matching tolerance. The largest
+  // displacement of a centre is its full diameter, reached at a half-turn.
+  if (s.prim === 'sub') return !!geom(s).center && 2 * len(geom(s).center!) <= TOL && s.child?.order === Infinity
   const curves = geom(s).curves
-  return curves.length > 0 && curves.every(c => c.t === 'circle' && len(c.c) <= TOL)
+  return curves.length > 0 && curves.every(c => c.t === 'circle' && 2 * len(c.c) <= TOL)
 }
 
 /** A finite component orbit bounds the group's order, independent of progression caps. */
@@ -295,7 +298,9 @@ function rotationCandidates(body: SymmetryGeometry): number[] | undefined {
     const count = body.shapes.filter(t => matchClass(t) === matchClass(s)
       && (radialExtent(t) === radius || Math.abs(radialExtent(t) - radius) <= TOL * 2)
       && (!off || !!geom(t).center && len(geom(t).center!) > TOL)).length
-    const own = off ? 1 : s.prim === 'sub' ? s.child?.order ?? 1
+    // A continuous child not accepted above is displaced from the ward centre;
+    // its placement has no infinite stabilizer and must not enter divisors(Infinity).
+    const own = off ? 1 : s.prim === 'sub' ? (s.child?.order === Infinity ? 1 : s.child?.order ?? 1)
       : s.outline ? polygonFacts(g)?.regular?.n ?? g.star?.n ?? (g.family === 'segment' ? 2 : 1)
         : rotationalOrder([{ id: '', seq: 0, prim: s.prim, p: s.p }], Math.max(2, polygonFacts(g)?.vertices.length ?? g.sides ?? g.curve?.n ?? 1))
     const candidates = new Set<number>()
@@ -328,9 +333,12 @@ function reflectionAngles(a: SymmetryGeometry, b: SymmetryGeometry): number[] {
     if (continuous(s)) continue
     for (const t of b.shapes.filter(t => matchClass(t) === matchClass(s))) {
       const h = geom(t)
-      if (g.center && len(g.center) > TOL && h.center && len(h.center) > TOL) {
+      if (g.center && len(g.center) > INK_EPS && h.center && len(h.center) > INK_EPS) {
         candidates.add(modAngle(angleOf(g.center) + angleOf(h.center)))
-      } else if (s.prim === 'sub' && s.child && t.child) {
+        // Near-centred components can also match through their local axes.
+        if (len(g.center) > TOL && len(h.center) > TOL) continue
+      }
+      if (s.prim === 'sub' && s.child && t.child) {
         const sameW = (s.p.w ?? 1) === (t.p.w ?? 1)
         const target = sameW ? t.child : { ...t.child, shapes: t.child.shapes.map(child => ({ ...child,
           p: R.primitives.must(child.prim).transform(child.p, xfReflect(0)),
@@ -359,7 +367,12 @@ function reflectionAngles(a: SymmetryGeometry, b: SymmetryGeometry): number[] {
 export function geometryRotationOrder(body: SymmetryGeometry): number {
   if (body.shapes.length === 0) return 1
   const candidates = rotationCandidates(body)
-  return candidates === undefined ? Infinity : candidates.find(n => geometryMatches(body, body, TAU / n)) ?? 1
+  return candidates === undefined ? Infinity : candidates.find(n => {
+    // A near single-step match need not close into an n-fold rotation group.
+    // Check every power against the original ink, without accumulating error.
+    for (let k = 1; k < n; k++) if (!geometryMatches(body, body, k * TAU / n)) return false
+    return true
+  }) ?? 1
 }
 
 /** Plain recursive geometry is shared by references; it contains no economic rewards. */
@@ -391,6 +404,24 @@ function assembledComponents(shapes: ShapeDef[], items: SymmetryShape[], boundar
   return strokes.concat(items.filter(s => !ordinary.includes(s)))
 }
 
+/** Circular ink has the same union semantics as maximal straight strokes.
+ * This view affects symmetry only; source tools, costs and cores stay intact. */
+function assembledCircularComponents(items: SymmetryShape[]): SymmetryShape[] {
+  if (!items.some(s => geom(s).arc && !R.primitives.must(s.prim).nested)) return items
+  const circular = new Set(items.filter(s => !s.child && !R.primitives.must(s.prim).nested &&
+    (geom(s).arc || geom(s).curves.length > 0 && geom(s).curves.every(c => c.t === 'circle'))))
+  const paths = circularPaths({ active: [...circular].map((s, i) => ({ id: `symmetry:${i}`, prim: s.prim, geom: geom(s) })) })
+  const proved = paths.flatMap(p => p.curves)
+  const consumed = new Set([...circular].filter(s => geom(s).curves.every(c => covered(c, proved, INK_EPS))))
+  const normalized = paths.map(({ c, r, start, sweep, closed }): SymmetryShape => {
+    if (closed) return { prim: 'circle', p: { cx: c.x, cy: c.y, r } }
+    return { prim: 'arc', p: { x1: c.x + r * Math.cos(start), y1: c.y + r * Math.sin(start),
+      x2: c.x + r * Math.cos(start + sweep), y2: c.y + r * Math.sin(start + sweep), h: -2 * r * Math.sin(sweep / 4) ** 2 } }
+  })
+  // A nearly flat or otherwise unproved arc must retain all of its original ink.
+  return normalized.concat(items.filter(s => !consumed.has(s)))
+}
+
 function buildSymmetryGeometry(shapes: ShapeDef[], ctx: Pick<AnalyzeContext, 'sub'>, built: ReadonlyMap<string, ShapeGeom> | undefined, cached: boolean, boundaries?: BoundaryIndex): SymmetryGeometry {
   const body: SymmetryGeometry = { shapes: shapes.map(s => {
     const item: SymmetryShape = { prim: s.prim, p: s.p }
@@ -402,7 +433,7 @@ function buildSymmetryGeometry(shapes: ShapeDef[], ctx: Pick<AnalyzeContext, 'su
     }
     return item
   }), order: 1 }
-  body.shapes = assembledComponents(shapes, body.shapes, boundaries)
+  body.shapes = assembledCircularComponents(assembledComponents(shapes, body.shapes, boundaries))
   if (body.shapes.length === 0) return body
   const key = cached ? bodyKey(body) : ''
   const facts = cached ? symmetryFacts.get(key) : undefined

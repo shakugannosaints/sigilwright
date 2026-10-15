@@ -1,6 +1,6 @@
 import { R } from '../registry'
 import { angleOf, cross, dist, dot, len, modAngle, sub, TAU, type V2 } from '../math/vec'
-import type { ArcInfo, Curve, Features } from '../sigil/types'
+import type { ArcInfo, Curve, Features, FeatureShape } from '../sigil/types'
 import { covered, INK_EPS } from './contour'
 
 /** A continuous circular boundary, independent of editing objects and seams. */
@@ -30,7 +30,7 @@ function circleThrough(a: V2, b: V2, c: V2): { c: V2; r: number } | undefined {
 
 /** Circular facts come from effective ink; a nested body supplies only its
  * outer ring. Arc metadata is used only if its sampled contour is present. */
-export function circularPaths(f: Pick<Features, 'active' | 'aliases'>): CircularPath[] {
+export function circularPaths(f: Pick<Features, 'aliases'> & { active: readonly Pick<FeatureShape, 'id' | 'prim' | 'geom'>[] }): CircularPath[] {
   const groups: Group[] = [], buckets = new Map<string, Group[]>()
   const sources = f.active.filter(s => !R.primitives.get(s.prim)?.nested)
   const group = (c: V2, r: number): Group => {
