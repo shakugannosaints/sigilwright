@@ -56,6 +56,8 @@
 .spatial-inspector-tabs{display:flex;gap:4px;padding:7px;border-bottom:1px solid var(--line-1);flex-shrink:0}.spatial-inspector-tabs .btn{flex:1}
 .spatial-panel-scroll{padding:12px;overflow:auto;min-height:0;flex:1}
 .inspector-properties .spatial-analysis-panel,.inspector-analysis .spatial-property-panel{display:none}
+.spatial-coating-panel{display:none}.inspector-coating .spatial-property-panel,.inspector-coating .spatial-analysis-panel{display:none}.inspector-coating .spatial-coating-panel{display:block}
+.spatial-coating-panel>.paint-analysis{border:0;padding:0;margin:0}.spatial-console-toggle{white-space:nowrap}.spatial-console-toggle[aria-expanded=true]{color:var(--gold)}
 .spatial-selection-heading{display:flex;align-items:center;gap:9px;margin-bottom:13px;color:var(--gold)}.spatial-selection-heading>div{flex:1;min-width:0}
 .spatial-selection-heading strong{display:block;font-size:13px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.spatial-selection-heading small{display:block;font-size:11px;color:var(--text-3);margin-top:4px}
 .spatial-property-panel>input{width:100%}
@@ -93,6 +95,7 @@
 .spatial-tools,.spatial-inspector,.spatial-outliner{order:1;display:none;flex:0 0 36%;min-height:120px;max-height:40%}
 .mobile-tools .spatial-tools{display:block}.mobile-properties .spatial-inspector,.mobile-analysis .spatial-inspector,.mobile-objects .spatial-outliner{display:flex}
 .spatial-inspector-tabs{display:none}.mobile-properties .spatial-property-panel{display:block}.mobile-properties .spatial-analysis-panel{display:none}.mobile-analysis .spatial-property-panel{display:none}.mobile-analysis .spatial-analysis-panel{display:block}
+.mobile-analysis .spatial-inspector-tabs{display:flex}.mobile-analysis .spatial-inspector-tabs button:first-child{display:none}.mobile-analysis .inspector-coating .spatial-analysis-panel{display:none}
 .spatial-tool-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.spatial-studio .spatial-tool-grid .btn{justify-content:center;flex-direction:column;gap:4px;font-size:11px;min-height:52px}.spatial-tool-grid .btn>span{flex:0}.spatial-tool-grid .btn>svg:last-child:not(:first-child){display:none}.spatial-construct-grid .btn{flex-direction:row}.spatial-tool-section{padding:10px}.spatial-level{margin-left:8px}
 .spatial-properties{grid-template-columns:repeat(3,minmax(0,1fr))}.spatial-selection-heading{margin-bottom:8px}.spatial-property-group{margin-top:9px}.spatial-panel-scroll{padding:10px}
 .spatial-canvas-hint{font-size:10px;bottom:7px;left:9px;right:9px}.spatial-status{padding:2px 6px;gap:6px}.spatial-status-solve{font-size:9px}

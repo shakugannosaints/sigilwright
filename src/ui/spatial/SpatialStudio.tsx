@@ -63,7 +63,7 @@ export function SpatialStudio() {
   const [panel,setPanel]=useState<'tools'|'objects'|'properties'|'analysis'|'canvas'>(st.spatialEditor?.panel??'tools'),[hidden,setHidden]=useState<Set<string>>(new Set(st.spatialEditor?.hidden)),[clip,setClip]=useState<number|undefined>(st.spatialEditor?.clip)
   const [isolated,setIsolated]=useState<Set<string>|undefined>(st.spatialEditor?.isolated?new Set(st.spatialEditor.isolated):st.spatialEditor?.solo?new Set([st.spatialEditor.solo]):undefined),[locked,setLocked]=useState(new Set(st.spatialEditor?.locked))
   const [showGrid,setShowGrid]=useState(st.spatialEditor?.showGrid!==false),[showBoundary,setShowBoundary]=useState(st.spatialEditor?.showBoundary!==false)
-  const [query,setQuery]=useState(''),[inspector,setInspector]=useState<'properties'|'analysis'>('properties'),[commandOpen,setCommandOpen]=useState(false),[helpOpen,setHelpOpen]=useState(false)
+  const [query,setQuery]=useState(''),[inspector,setInspector]=useState<'properties'|'analysis'|'coating'>('properties'),[commandOpen,setCommandOpen]=useState(false),[helpOpen,setHelpOpen]=useState(false)
   const mobile=useDevice(s=>s.mobile),listAnchor=useRef<string>(undefined),root=useRef<HTMLDivElement>(null)
   const [editing,setEditing]=useState(false),[fitMode,setFitMode]=useState<'view'|'all'|'selected'>('view')
   const transformSession=useRef<{base:SpatialSigilDoc;latest:SigilDoc;id?:string}>(undefined)
@@ -163,7 +163,8 @@ export function SpatialStudio() {
       if(e.key==='/'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();isolate()}
       if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='a'){e.preventDefault();st.select(e.shiftKey?[]:filtered.filter(o=>!viewHidden.has(o.id)&&!locked.has(o.id)).map(o=>o.id))}
       if(e.shiftKey&&e.key.toLowerCase()==='d'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();duplicate()}
-      if(e.key==='Escape'){setTool('select');st.select([]);setError('');setHelpOpen(false)}
+      if(e.code==='Backquote'&&!e.ctrlKey&&!e.metaKey){e.preventDefault();setCommandOpen(v=>!v)}
+      if(e.key==='Escape'){setTool('select');st.select([]);setError('');setHelpOpen(false);setCommandOpen(false)}
     }
     window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)
   })
@@ -253,18 +254,19 @@ export function SpatialStudio() {
             {clip!==undefined&&<input aria-label={t('spatial.clip')} type="range" min="-1" max="1" step=".01" value={clip} onChange={e=>setClip(Number(e.target.value))}/>}
             <p className="dim">{t('spatial.visibility.help')}</p>
           </div></details>
+          <button type="button" className={'btn ghost sm spatial-console-toggle '+(commandOpen?'active':'')} aria-expanded={commandOpen} aria-controls="spatial-console" onClick={()=>setCommandOpen(v=>!v)}><Icon name="command" size={16}/>{t('studio.console')}</button>
           <IconButton label={t('spatial.shortcuts')} icon="codex" active={helpOpen} onClick={()=>setHelpOpen(v=>!v)}/>
         </div>
         <SpatialCanvas key={st.canvasEpoch} doc={doc} version={version} lookup={id=>game.state.designs[id]?.doc} analysis={canvasAnalysis} selected={st.selection} highlight={highlight} hidden={viewHidden} locked={locked} showGrid={showGrid} showBoundary={showBoundary} mode={mode} tool={canEdit?tool:'select'} solid={solid} gizmo={gizmo} editable={transformEditable} snap={st.snap} clip={clip} view={view} viewTick={viewTick} planeLevel={cap.planeLevel} fitMode={fitMode} navigate={navigate} fit={fit} camera={st.spatialEditor?.camera} cameraChanged={(camera,rotated)=>{const s=useStudio.getState();if(s.doc.dimension===3){s.set({spatialEditor:{...s.spatialEditor,camera}});if(rotated)setView('free')}}}
           select={choose} selectMany={(ids,extend)=>{st.select(extend?[...new Set([...st.selection,...ids])]:ids);setHighlight([]);setInspector('properties');if(mobile&&ids.length)setPanel('properties')}} draw={place} beginTransform={beginTransform} transform={(id,p)=>{transformMany([{id,p}])}} transformMany={transformMany} endTransform={endTransform}/>
         {helpOpen&&<div className="spatial-shortcuts panel"><div><strong>{t('spatial.shortcuts')}</strong><IconButton label={t('spatial.close')} icon="close" onClick={()=>setHelpOpen(false)}/></div><p>{t(mobile?'spatial.touchHint':'spatial.navigationHelp')}</p><p>{t('spatial.selectionHelp')}</p><dl>{[['G / R / S','spatial.transformHelp'],['H / Shift H','spatial.hideHelp'],['Alt H','spatial.showAll'],['/','spatial.isolateHelp'],['F / Home','spatial.focusHelp'],['Shift D','spatial.duplicate'],['Ctrl A','spatial.selectAll'],['Ctrl Z','studio.undo']].map(([key,label])=><div key={key}><dt><kbd>{key}</kbd></dt><dd>{t(label)}</dd></div>)}</dl></div>}
         {(isolated||viewHidden.size>0)&&<div className="spatial-visibility-banner"><Icon name={isolated?'goal':'eyeOff'} size={14}/><span>{isolated?t('spatial.isolated',{n:doc.spatial.objects.length-viewHidden.size}):t('spatial.hiddenCount',{n:doc.spatial.objects.filter(o=>viewHidden.has(o.id)).length})}</span><button className="btn ghost sm" onClick={isolated?()=>setIsolated(undefined):showAll}>{t(isolated?'spatial.exitIsolation':'spatial.showAll')}</button></div>}
-        {commandOpen&&<form className="spatial-command" onSubmit={e=>{e.preventDefault();commandRun()}}><textarea autoFocus rows={Math.min(6,command.split('\n').length)} aria-label={t('spatial.command')} placeholder="sphere x=0 y=0 z=0 r=0.4" value={command} disabled={!canEdit} onChange={e=>setCommand(e.target.value)} onKeyDown={e=>{e.stopPropagation();if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();commandRun()}}}/><button className="btn ghost sm" disabled={!command.trim()||!canEdit}>{t('spatial.run')}</button></form>}
+        {commandOpen&&<form id="spatial-console" className="spatial-command" onSubmit={e=>{e.preventDefault();commandRun()}}><textarea autoFocus rows={Math.min(6,command.split('\n').length)} aria-label={t('spatial.command')} placeholder="sphere x=0 y=0 z=0 r=0.4" value={command} disabled={!canEdit} onChange={e=>setCommand(e.target.value)} onKeyDown={e=>{e.stopPropagation();if(e.key==='Escape'){e.preventDefault();setCommandOpen(false);return}if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();commandRun()}}}/><button className="btn ghost sm" disabled={!command.trim()||!canEdit}>{t('spatial.run')}</button></form>}
         {error&&<div className="spatial-error" role="alert"><span>{error}</span><IconButton label={t('spatial.close')} icon="close" onClick={()=>setError('')}/></div>}
-        <footer className="spatial-status"><span><Icon name={objectIcon(tool)} size={14}/>{t('spatial.kind.'+tool)}</span><span>{t('spatial.selectedCount',{n:st.selection.length})}</span><span className="spatial-status-solve" role="status">{!st.solveEnabled?t('studio.solve.off'):result.pending||economic.pending?t('spatial.pending'):t(ready?'spatial.ready':'spatial.unfinished')}</span><IconButton label={t('spatial.command')} icon="command" active={commandOpen} onClick={()=>setCommandOpen(v=>!v)}/></footer>
+        <footer className="spatial-status"><span><Icon name={objectIcon(tool)} size={14}/>{t('spatial.kind.'+tool)}</span><span>{t('spatial.selectedCount',{n:st.selection.length})}</span><span className="spatial-status-solve" role="status">{!st.solveEnabled?t('studio.solve.off'):result.pending||economic.pending?t('spatial.pending'):t(ready?'spatial.ready':'spatial.unfinished')}</span></footer>
       </div>
-      <aside className={'spatial-inspector panel inspector-'+(mobile&&panel==='analysis'?'analysis':inspector)}>
-        <nav className="spatial-inspector-tabs">{(['properties','analysis'] as const).map(p=><button key={p} className={'btn ghost sm '+(inspector===p?'active':'')} onClick={()=>setInspector(p)}>{t(p==='analysis'?'studio.analysis':'spatial.properties')}</button>)}</nav>
+      <aside className={'spatial-inspector panel inspector-'+(mobile&&panel==='analysis'&&inspector==='properties'?'analysis':inspector)}>
+        <nav className="spatial-inspector-tabs">{(['properties','analysis',...(game.ctx().paint?['coating' as const]:[])] as const).map(p=><button key={p} className={'btn ghost sm '+((mobile&&panel==='analysis'&&inspector==='properties'?'analysis':inspector)===p?'active':'')} onClick={()=>setInspector(p)}>{t(p==='analysis'?'studio.analysis':p==='coating'?'coating.title':'spatial.properties')}</button>)}</nav>
         <div className="spatial-property-panel spatial-panel-scroll">
           {!selected?<div className="spatial-empty"><Icon name="select" size={30}/><h3>{t('spatial.noSelection')}</h3><p>{t('spatial.selectionHelp')}</p></div>:<>
             <div className="spatial-selection-heading"><Icon name={objectIcon(selected.kind)} size={22}/><div><strong>{selection.length>1?t('spatial.selectedCount',{n:selection.length}):objectLabel(selected)}</strong><small>{selection.length>1?t('spatial.multiEdit'):t('spatial.kind.'+selected.kind)+' · #'+selected.seq}</small></div><IconButton label={t('spatial.fitSelected')+' · F'} icon="goal" onClick={()=>fit('selected')}/></div>
@@ -298,13 +300,13 @@ export function SpatialStudio() {
           {displayedFusions.map((f,i)=><button key={i} className="spatial-fusion" onClick={()=>setHighlight([...f.spheres,...f.rings??[],...f.sources.flatMap(id=>analysis.spatial?.cores.find(c=>c.id===id)?.objectIds??[])])}>
             {t(`res.${f.product}`)} · {t(`spatial.route.${f.route??'geometric'}`)}<small>{spatialFusionMetrics(f)}</small><small>{f.spheres.join(' + ')}</small>
           </button>)}
-          <PaintAnalysis result={economic.economy?.paint} highlight={setHighlight}/>
           {analysis.spatial?.issues.map((issue,i)=><button className="spatial-issue" key={i} onClick={()=>setHighlight(issue.ids)}>{t(`spatial.issue.${issue.key}`)} {issue.key==='permission'&&issue.detail?t('spatial.permission',{research:t(R.research.get(issue.detail)?.nameKey??issue.detail)}):issue.ids.join(', ')}</button>)}
           {analysis.lines.filter(l=>l.active&&l.phase!=='core').map(l=><button key={l.rule} className="spatial-fusion" onClick={()=>setHighlight(l.highlight)}>{t(`rule.${l.rule}`)} {l.mul?`×${fmt(l.mul,nf)}`:''}</button>)}
           {(!analysis.spatial?.complete||economic.economy?.spatialComplete===false)&&<p role="alert">{t('spatial.incomplete')}</p>}
         </>}
         {game.state.flags['dimension.migrated']===1&&<button className="btn ghost sm" onClick={()=>void downloadRetiredBackup().catch(e=>setError(String(e)))}>{t('spatial.legacyBackup')}</button>}
 </div>
+        <div className="spatial-coating-panel spatial-panel-scroll">{!st.solveEnabled?<p>{t('studio.solve.off')}</p>:result.pending||economic.pending?<p role="status">{t('spatial.pending')}</p>:<PaintAnalysis result={economic.economy?.paint} highlight={setHighlight}/>}</div>
       </aside>
       <aside className="spatial-outliner panel">
         <div className="spatial-section-heading"><h3>{t('spatial.objects')} <span className="dim">{doc.spatial.objects.length}</span></h3><Help>{t('spatial.visibility.help')+' '+t('spatial.editLocked.help')}</Help><IconButton label={t('spatial.showAll')+' · Alt H'} icon="eye" disabled={!viewHidden.size&&!isolated} onClick={showAll}/><IconButton label={t(isolated?'spatial.exitIsolation':'spatial.isolate')+' · /'} icon="goal" active={!!isolated} disabled={!st.selection.length&&!isolated} onClick={isolate}/></div>

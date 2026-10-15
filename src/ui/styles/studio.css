@@ -125,6 +125,12 @@ html:not(.is-mobile) .studio-stage:has([data-panel='studio.left'][data-collapsed
 .prop-key { width: 18px; font-size: var(--fs-func); color: var(--text-2); text-align: right; flex: none; }
 .prop-unit { position: absolute; right: 7px; font-size: var(--fs-func); color: var(--text-2); pointer-events: none; }
 .props-row { display: flex; gap: 6px; margin-top: 10px; }
+.studio-props { left: calc(28px + var(--tool-rail-width, 44px)); max-width: calc(100% - 12px); max-height: calc(100% - 76px); overflow-y: auto; overscroll-behavior: contain; }
+.props-drag-handle { display: flex; align-items: center; gap: 7px; width: 100%; padding: 5px 0 9px; margin-bottom: 9px; border-bottom: 1px solid var(--line-soft); text-align: left; color: var(--text-2); font-size: .72rem; cursor: var(--cursor-grab, grab); touch-action: none; }
+.props-drag-handle:active { cursor: var(--cursor-grabbing, grabbing); }
+.props-drag-handle:focus-visible { outline: 1px solid var(--gold); outline-offset: 2px; }
+.props-grip { margin-left: auto; color: var(--text-3); }
+.an-sigil-page > .paint-analysis { padding: 12px; margin: 0; border: 0; }
 
 /* ── Command bar ────────────────────────────────────────── */
 .cmdbar {

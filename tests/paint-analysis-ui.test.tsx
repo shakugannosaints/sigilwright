@@ -1,0 +1,30 @@
+import {renderToStaticMarkup} from 'react-dom/server'
+import {afterEach,expect,it} from 'vitest'
+import '../src/content'
+import {PaintAnalysis} from '../src/ui/studio/PaintControls'
+import type {PaintResult} from '../src/core/paint/types'
+import {getLocale,setLocale,t} from '../src/i18n'
+
+const locale=getLocale()
+afterEach(()=>setLocale(locale))
+it.each(['zh-CN','en-US'] as const)('summarizes hundreds of contributions by law without mounting hidden evidence in %s',locale=>{
+  setLocale(locale)
+  const result:PaintResult={version:1,complete:true,used:0,budget:48,dilution:1,
+    source:Object.fromEntries(Array.from({length:200},(_,i)=>['c'+i,1.15])),fusion:{f1:1.1,f2:1.2},
+    lines:Array.from({length:300},(_,i)=>({law:i<200?'core':'symmetry',score:i<100?0:1,gain:i<100?0:.15,active:true,ids:['s'+i],element:'fire'}))}
+  const html=renderToStaticMarkup(<PaintAnalysis result={result} highlight={()=>{}}/>)
+  expect(html.match(/class="paint-law-group"/g)).toHaveLength(2)
+  expect(html).toContain(t('coating.relations',{n:200}))
+  expect(html).toContain(t('coating.relations',{n:100}))
+  expect(html).not.toContain('class="paint-evidence"')
+  expect(html).toContain(t('coating.sourceSummary',{n:200,range:'×1.150'}))
+  expect(html).toContain(t('coating.fusionSummary',{n:2,range:'×1.100–×1.200'}))
+  expect(html).not.toMatch(/\{\w+\}/)
+})
+it('keeps incomplete and unresolved results explicit rather than rendering partial contributions',()=>{
+  expect(renderToStaticMarkup(<PaintAnalysis/>)).toContain(t('coating.unresolved'))
+  const result:PaintResult={version:1,complete:false,used:5,budget:4,dilution:.8,source:{},fusion:{},lines:[]}
+  const html=renderToStaticMarkup(<PaintAnalysis result={result}/>)
+  expect(html).toContain(t('coating.unfinished'))
+  expect(html).not.toContain('paint-law-group')
+})

@@ -1,6 +1,6 @@
 import { useDevice } from '../kit/device'
 import { useDismiss } from '../kit/useDismiss'
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { R } from '../../core/registry'
 import { deg, rad } from '../../core/math/vec'
 import { tryEvaluate } from '../../core/math/expr'
@@ -404,17 +404,57 @@ function ShapeNameField({ value, placeholder, onCommit }: { value: string; place
   </label>
 }
 
+function PropsWindow({children}:{children:ReactNode}) {
+  const host=useRef<HTMLDivElement>(null),moved=useRef(false)
+  const [position,setPosition]=useState<{x:number;y:number;maxHeight?:number}>()
+  const drag=useRef<{x:number;y:number;left:number;top:number;scale:number;before?:{x:number;y:number}}>(undefined)
+  const mobile=useDevice(s=>s.mobile),scale=useUI(s=>s.settings.uiScale)
+  const locate=(next?:{x:number;y:number})=>{
+    const el=host.current,stage=el?.closest<HTMLElement>('.studio-stage');if(!el||!stage)return
+    const box=el.getBoundingClientRect(),bounds=stage.getBoundingClientRect(),zoom=box.width/el.offsetWidth||1
+    const rail=stage.querySelector<HTMLElement>('[data-panel="studio.left"]')?.getBoundingClientRect()
+    const toolbar=stage.querySelector(mobile?'.action-bar':'.studio-tools')?.getBoundingClientRect()
+    const tools=stage.querySelector('.studio-tools')?.getBoundingClientRect()
+    const maxHeight=mobile?Math.max(60,((tools?.top??bounds.bottom)-(toolbar?.bottom??bounds.top+50))/zoom-20):undefined
+    const value=next??{x:mobile?6:((rail?.right??bounds.left)-bounds.left)/zoom+12,y:mobile?((toolbar?.bottom??bounds.top+50)-bounds.top)/zoom+10:(bounds.height-box.height)/zoom-64}
+    const x=Math.max(6,Math.min(value.x,(bounds.width-box.width)/zoom-6)),y=Math.max(6,Math.min(value.y,(bounds.height-box.height)/zoom-6))
+    setPosition(old=>old?.x===x&&old.y===y&&old.maxHeight===maxHeight?old:{x,y,maxHeight})
+  }
+  useLayoutEffect(()=>{
+    const el=host.current,stage=el?.closest<HTMLElement>('.studio-stage');if(!el||!stage)return
+    const fit=()=>{if(!moved.current)locate();else{const box=el.getBoundingClientRect(),bounds=stage.getBoundingClientRect(),zoom=box.width/el.offsetWidth||1;locate({x:(box.left-bounds.left)/zoom,y:(box.top-bounds.top)/zoom})}}
+    const observer=new ResizeObserver(fit);observer.observe(stage);observer.observe(el)
+    const rail=stage.querySelector('[data-panel="studio.left"]');if(rail)observer.observe(rail)
+    const watchTools=()=>{for(const toolbar of stage.querySelectorAll(mobile?'.action-bar,.studio-tools':'.studio-tools'))observer.observe(toolbar)}
+    watchTools()
+    // The action bar mounts only after a selection exists; boundary paint controls mount earlier.
+    const children=new MutationObserver(()=>{watchTools();fit()});children.observe(stage,{childList:true})
+    fit();return()=>{observer.disconnect();children.disconnect()}
+  },[mobile,scale])
+  const finish=(cancel=false)=>{const state=drag.current;drag.current=undefined;if(cancel&&state){moved.current=!!state.before;locate(state.before)}}
+  return <div ref={host} className="studio-props panel" style={position?{left:position.x,top:position.y,maxHeight:position.maxHeight,bottom:'auto',right:'auto'}:undefined}>
+    <button type="button" className="props-drag-handle" aria-label={t('studio.props.move')} title={t('studio.props.move')} onDoubleClick={()=>{moved.current=false;locate()}}
+      onKeyDown={e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(e.key))return;e.preventDefault();e.stopPropagation();if(e.key==='Home'){moved.current=false;locate();return}moved.current=true;const step=e.shiftKey?24:8;locate({x:(position?.x??6)+(e.key==='ArrowRight'?step:e.key==='ArrowLeft'?-step:0),y:(position?.y??6)+(e.key==='ArrowDown'?step:e.key==='ArrowUp'?-step:0)})}}
+      onPointerDown={e=>{if(e.button!==0)return;e.preventDefault();e.stopPropagation();const box=host.current!.getBoundingClientRect(),bounds=host.current!.closest('.studio-stage')!.getBoundingClientRect(),zoom=box.width/host.current!.offsetWidth||1;drag.current={x:e.clientX,y:e.clientY,left:(box.left-bounds.left)/zoom,top:(box.top-bounds.top)/zoom,scale:zoom,before:moved.current?position:undefined};e.currentTarget.setPointerCapture(e.pointerId)}}
+      onPointerMove={e=>{const d=drag.current;if(!d)return;e.preventDefault();e.stopPropagation();moved.current=true;locate({x:d.left+(e.clientX-d.x)/d.scale,y:d.top+(e.clientY-d.y)/d.scale})}}
+      onPointerUp={()=>finish()} onPointerCancel={()=>finish(true)} onLostPointerCapture={()=>finish()}>
+      <Icon name="move" size={13}/><span>{t('studio.props')}</span><span className="props-grip" aria-hidden>⠿</span>
+    </button>
+    {children}
+  </div>
+}
+
 export function PropsPanel({paint}:{paint?:PaintResult}={}) {
   useLocale()
   const st = useEditorState()
-  if (st.selection.length !== 1) return !st.trial && paintContext(game.state) ? <div className="studio-props panel"><PaintControls result={paint} doc={st.doc} selection={st.selection} commit={doc => st.commit(doc, st.selection)} /></div> : null
+  if (st.selection.length !== 1) return !st.trial && paintContext(game.state) ? <PropsWindow><PaintControls result={paint} doc={st.doc} selection={st.selection} commit={doc => st.commit(doc, st.selection)} /></PropsWindow> : null
   const s = st.doc.shapes.find(x => x.id === st.selection[0])
   if (!s) return null
   const def = R.primitives.must(s.prim)
   const bindName = s.bind ? R.constructs.get(s.bind.construct)?.nameKey : undefined
   const src = s.bind ? st.doc.shapes.find(x => x.id === s.bind!.source) : undefined
   return (
-    <div className="studio-props panel">
+    <PropsWindow>
       <div className="props-head">
         <Icon name={def.icon} size={15} />
         <span className="serif">{s.name || t(def.nameKey)}</span>
@@ -454,7 +494,7 @@ export function PropsPanel({paint}:{paint?:PaintResult}={}) {
           </Tip>
         )}
       </div>
-    </div>
+    </PropsWindow>
   )
 }
 

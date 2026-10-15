@@ -5045,5 +5045,12 @@
  "wiki.catalog.elements.title": "Element Names and Chinese Pronunciation",
  "wiki.catalog.elements.name": "Element",
  "wiki.catalog.elements.reading": "Chinese pronunciation",
- "wiki.catalog.elements.0": "The four primary elements are Fire, Earth, Water and Wind. Aether is produced independently by a pentagonal or corresponding solid core. The six secondary elements are Steam, Magma, Thunder, Sand, Blaze and Marsh; the four ternary elements are Ceramic, Ember, Mist and Loam. The recipe table below lists their ingredients; ingredient order does not change the product. The readings in this table are the Chinese names’ pronunciations."
+ "wiki.catalog.elements.0": "The four primary elements are Fire, Earth, Water and Wind. Aether is produced independently by a pentagonal or corresponding solid core. The six secondary elements are Steam, Magma, Thunder, Sand, Blaze and Marsh; the four ternary elements are Ceramic, Ember, Mist and Loam. The recipe table below lists their ingredients; ingredient order does not change the product. The readings in this table are the Chinese names’ pronunciations.",
+ "studio.console": "Console",
+ "studio.props.move": "Drag properties; arrow keys move, Home restores the default position",
+ "coating.relations": "{n} relations",
+ "coating.relation": "Relation {n}",
+ "coating.details": "Coloring details",
+ "coating.sourceSummary": "Source multiplier {range} · {n} sources",
+ "coating.fusionSummary": "Confluence multiplier {range} · {n} confluences"
 }

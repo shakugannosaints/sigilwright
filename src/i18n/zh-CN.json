@@ -5045,5 +5045,12 @@
  "wiki.catalog.elements.title": "元素名称与读音",
  "wiki.catalog.elements.name": "元素",
  "wiki.catalog.elements.reading": "读音",
- "wiki.catalog.elements.0": "四种基础元素为炎、磐、潮、岚；玄由五边形或对应立体阵核独立生成。六种二级元素为汽、熔、霆、砂、燎、泽，四种三级元素为陶、烬、雾、壤。下方配方表列出各复合元素的原料组合，组合顺序不影响产物。"
+ "wiki.catalog.elements.0": "四种基础元素为炎、磐、潮、岚；玄由五边形或对应立体阵核独立生成。六种二级元素为汽、熔、霆、砂、燎、泽，四种三级元素为陶、烬、雾、壤。下方配方表列出各复合元素的原料组合，组合顺序不影响产物。",
+ "studio.console": "控制台",
+ "studio.props.move": "拖动属性窗；方向键移动，Home 恢复默认位置",
+ "coating.relations": "{n} 项",
+ "coating.relation": "第 {n} 项",
+ "coating.details": "配色明细",
+ "coating.sourceSummary": "来源倍率 {range} · {n} 处",
+ "coating.fusionSummary": "汇流倍率 {range} · {n} 处"
 }

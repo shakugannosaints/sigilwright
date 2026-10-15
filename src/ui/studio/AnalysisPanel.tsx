@@ -269,7 +269,7 @@ function CoreBreakdown({ a, nf }: { a: SigilAnalysis; nf: NonNullable<Parameters
 
 export function AnalysisPanel({ analysis: geometry, pending: geometryPending = false, economic = { economy: undefined, inspection: undefined, baseline: undefined, pending: false, error: undefined }, compare = false }: { analysis: SigilAnalysis; pending?: boolean; economic?: ReturnType<typeof useEconomicPreview>; compare?: boolean }) {
   const locale = useLocale()
-  const [tab, setTab] = useState<'sigil' | 'global'>('sigil')
+  const [tab, setTab] = useState<'sigil' | 'global' | 'coating'>('sigil')
   const nf = useUI(s => s.settings.numberFormat)
   const trial = useStudio(s => s.trial)
   const doc = useStudio(s => s.doc), selfId = useStudio(s => s.designId)
@@ -308,6 +308,8 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
   const empty = a.shapesTotal === 0
   const named = a.named.filter(n => !R.named.get(n.id)?.hidden || game.namedDiscovered(n.id) || game.namedCollected(n.id))
   const observations = (a.observations ?? []).filter(hit => game.state.rules[hit.rule] !== 'mastered' && !a.lines.some(line => line.rule === hit.rule))
+  useEffect(()=>{if(!economy?.paint&&tab==='coating')setTab('sigil')},[economy?.paint,tab])
+  const tabs = economy?.paint ? ['sigil','global','coating'] as const : ['sigil','global'] as const
 
   const peek = (
     <span className="m-peek">
@@ -319,20 +321,23 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
   return (
     <MobileSheet id="studio" peek={peek}>
     <aside className="studio-analysis panel" data-guide="analysis" aria-busy={pending}>
-      {!pending && !economic?.pending && <PaintAnalysis result={economic?.economy?.paint} highlight={ids => useStudio.getState().set({ focusShapes: ids.map(id => id.split('/')[0]) })} />}
       {economic.error && <p className="warn" role="status">{t('ui.text.6a827db068')}</p>}
       <div className="an-tabs" role="tablist" aria-label={t('studio.analysis')} onKeyDown={e => {
         e.stopPropagation()
         if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return
         e.preventDefault()
-        const next = e.key === 'Home' ? 'sigil' : e.key === 'End' ? 'global' : tab === 'sigil' ? 'global' : 'sigil'
+        const index = Math.max(0, tabs.findIndex(t => t === tab))
+        const next = e.key === 'Home' ? tabs[0] : e.key === 'End' ? tabs[tabs.length-1] : tabs[(index + (e.key === 'ArrowLeft' ? tabs.length-1 : 1)) % tabs.length]
         setTab(next)
         document.getElementById(`studio-${next}-tab`)?.focus()
       }}>
         <button id="studio-sigil-tab" role="tab" tabIndex={tab === 'sigil' ? 0 : -1} aria-selected={tab === 'sigil'} aria-controls="studio-sigil-panel" onClick={() => setTab('sigil')}>{t('studio.bonuses.tab.sigil')}</button>
         <button id="studio-global-tab" role="tab" tabIndex={tab === 'global' ? 0 : -1} aria-selected={tab === 'global'} aria-controls="studio-global-panel" onClick={() => setTab('global')}>{t('studio.bonuses.tab.global')}</button>
+        {economy?.paint && <button id="studio-coating-tab" role="tab" tabIndex={tab === 'coating' ? 0 : -1} aria-selected={tab === 'coating'} aria-controls="studio-coating-panel" onClick={() => setTab('coating')}>{t('coating.title')}</button>}
       </div>
-      {tab === 'global' ? <GlobalBonuses analysis={a} pending={pending} /> : <div className="an-sigil-page scroll" role="tabpanel" id="studio-sigil-panel" aria-labelledby="studio-sigil-tab">
+      {tab === 'coating' && economy?.paint ? <div className="an-sigil-page scroll" role="tabpanel" id="studio-coating-panel" aria-labelledby="studio-coating-tab">
+        {pending ? <p className="dim" role="status">{t('studio.analyzing')}</p> : <PaintAnalysis result={economy.paint} highlight={ids => useStudio.getState().set({ focusShapes: ids.map(id => id.split('/')[0]) })} />}
+      </div> : tab === 'global' ? <GlobalBonuses analysis={a} pending={pending} /> : <div className="an-sigil-page scroll" role="tabpanel" id="studio-sigil-panel" aria-labelledby="studio-sigil-tab">
       <>
       <div className="panel-title">
         <span>{t('studio.analysis')}</span>
