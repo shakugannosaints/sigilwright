@@ -23,7 +23,7 @@ add(2, '联合供给', '增加十二点承载，开放目标队列和供给预�
 add(2, '复合构筑', '应用任一种第二章结构阵律，扩建十二点承载。发现阵律后，可用精研继续强化结构收益。', [research('r.matrix.composite')], 'project.workshop.composite')
 add(2, '首次升阶', '完成升阶并投入冕晶成长；可购买第四级串联，旧星图与投资自动恢复。', [{ kind: 'milestone', id: 'ability.crownInvestment' }], 'project.workshop.ascend')
 add(2, '冕晶整合', '扩建最后十二点承载，应用两种熔合材料后进入第三章。', [research('r.crown.integration')], 'project.workshop.crown')
-add(3, '黄金阵核', '获得五角阵核，建立独立的玄质供给；用精研强化黄金阵核与嵌套结构。', [research('r.pent')])
+add(3, '黄金阵核', '获得五角阵核，建立独立的玄供给；用精研强化黄金阵核与嵌套结构。', [research('r.pent')])
 add(3, '子阵传递', '开放单层子阵与八点承载。领取可复制样机；供给预设在原位替换源阵，保留增幅链。', [research('r.sub')])
 add(3, '结构耦合', '让母阵的和声、同调等局部结构增强引入的产出，并开放可配置的自动升阶与冕晶投资。', [research('r.sub.structure')], 'project.sub.structure')
 add(3, '宽带嵌套', '提升传递阈值至三百，超额部分按四次根传递。强化子阵构筑，保留更多传递收益。', [research('r.sub.bandwidth')])

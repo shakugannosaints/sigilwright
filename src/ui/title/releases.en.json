@@ -16,7 +16,7 @@
   "支持绘图与观察模式、六向正视、工作平面正视、剖切、隐藏与独显、对象列表、撤销和重做。触屏编辑已加入，不同设备的性能仍在验证。": "Use drawing and observation modes, six axis views, work plane views, sections, hide and isolate controls, object lists, undo and redo. Touch editing is available; performance across devices is still being validated.",
   "元素与生产": "Elements and production",
   "补齐二元组合": "Complete the binary pairs",
-  "新增炎岚、磐潮，补齐六种二级元素；新增炎磐潮、炎磐岚、炎潮岚、磐潮岚四种三级元素。": "Fire-Wind and Earth-Water complete the six secondary elements. Four tertiary elements combine Fire-Earth-Water, Fire-Earth-Wind, Fire-Water-Wind and Earth-Water-Wind.",
+  "新增燎、泽，补齐六种二级元素；新增陶、烬、雾、壤四种三级元素。": "Blaze and Marsh complete the six secondary elements. The four new tertiary elements are Ceramic, Ember, Mist and Loam.",
   "几何汇流与熔合节点": "Geometric confluence and fusion nodes",
   "三个来源区域和真实三球交点可直接生成三级元素，交汇角度影响效率。专用节点同时支持二级加一级与三个一级直投，消耗原料并让余流继续通过。": "Three source regions and a real three-sphere intersection generate tertiary elements directly, with efficiency determined by intersection angles. Dedicated nodes accept either a secondary plus a missing base element or three base elements, consuming ingredients and passing leftovers through.",
   "逐步组合空间工具": "Combine spatial tools",

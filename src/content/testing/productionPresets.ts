@@ -10,7 +10,7 @@ import Decimal from 'break_eternity.js'
 
 type ProductionElement = BaseElementId | 'aether'
 const ELEMENT_NAMES: Record<ProductionElement, string> = { fire: '炎', earth: '磐', water: '潮', wind: '岚', aether: '玄' }
-const CURRENCY_NAMES: Record<string, string> = { ...ELEMENT_NAMES, mana: '魔力', insight: '灵感', aether: '玄质', steam: '汽', magma: '熔', thunder: '霆', dust: '砂' }
+const CURRENCY_NAMES: Record<string, string> = { ...ELEMENT_NAMES, mana: '魔力', insight: '灵感', aether: '玄', steam: '汽', magma: '熔', thunder: '霆', dust: '砂' }
 const WORDS: Record<ProductionElement, string> = { fire: 'ABC', earth: 'GHI', water: 'DEF', wind: 'KLM', aether: 'QRS' }
 const PI = Math.PI
 const put = (doc: SigilDoc, prim: string, p: Record<string, number>) => addShape(doc, prim, p).doc

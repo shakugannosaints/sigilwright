@@ -34,6 +34,8 @@ export function graduationFromWorks(raw:Raw,now:number):Raw {
     return value
   }
   state.blueprint=rewrite(state.blueprint);state.supplyPlans=rewrite(state.supplyPlans)
+  // Update only the built-in label; frozen fixture and player-authored names stay intact.
+  state.supplyPlans.aether.name='毕业·玄供给'
   state.album=state.album.map((e:any)=>({...e,id:`a${allocate()}`,did:ids.get(e.did),doc:rewriteDoc(e.doc),at:now}))
   state.designFolders=[...folders,...state.designFolders.map((f:any)=>({...f,id:folderIds.get(f.id)}))]
   state.designs={...originals,...examples}

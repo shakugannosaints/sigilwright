@@ -61,7 +61,7 @@ export function createSubarraySample(g: Game, kind: SubarraySample, references =
     return [save('样机 · 闭合流线', curveSampleDocument())]
   }
   if (leaf.shapes.some(s => !g.isUnlocked('prim', s.prim))) return []
-  const prefix = `样机 · ${aether ? '玄质' : kind === 'cycle' ? '回环' : '炎核'}`
+  const prefix = `样机 · ${aether ? '玄' : kind === 'cycle' ? '回环' : '炎核'}`
   const ids = [save(`${prefix}内核`, leaf)]
   for (let depth = 1; depth <= (kind === 'cycle' ? 2 : g.economicSubDepth()); depth++)
     ids.push(save(`${prefix} ${depth} 层`, frame(Number(ids.at(-1)!.slice(1)))))

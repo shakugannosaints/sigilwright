@@ -10,7 +10,7 @@ import type { ElementId } from '../../core/sigil/types'
 import Decimal from 'break_eternity.js'
 
 for (const [i, e] of [...EXTENDED_FUSED_ELEMENTS, ...TERNARY_ELEMENTS].entries()) {
-  const glyph=['炎岚','磐潮','炎磐潮','炎磐岚','炎潮岚','磐潮岚'][i]
+  const glyph=['燎','泽','陶','烬','雾','壤'][i]
   defineResource({ id: e, nameKey: `res.${e}`, glyph, color: ELEMENT_COLORS[e], kind: 'element', element: e, condense: i < 2 ? 5 : 10, resetOn: 'never' })
   defineStat({ id: `${e}.mul`, base: 1, nameKey: `res.${e}` })
 }

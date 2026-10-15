@@ -1,6 +1,7 @@
 import { SPATIAL_EXPLORATIONS } from '../../core/spatial/exploration'
 import type { ReferenceSource } from './mechanismReference'
 import { PAINT_LAWS } from '../../core/paint/types'
+import { ELEMENTS } from '../../core/sigil/types'
 
 export type WikiBlock =
   | { kind: 'text' | 'note' | 'formula'; key: string }
@@ -1405,6 +1406,7 @@ WIKI_ENTRIES.push({id:'law-reference',group:'geometry',title:'wiki.catalog.rules
  {id:'rules',title:'wiki.catalog.rules.title',blocks:[{kind:'reference',source:'rules'}]},
 ],related:['phases','term-index','research']})
 WIKI_ENTRIES.push({id:'node-reference',group:'flow',title:'wiki.catalog.nodes.title',intro:'wiki.catalog.nodes.intro',sections:[
+ {id:'elements',title:'wiki.catalog.elements.title',blocks:[{kind:'text',key:'wiki.catalog.elements.0'},{kind:'table',headers:['wiki.catalog.elements.name','wiki.catalog.elements.reading'],rows:ELEMENTS.map(id=>['res.'+id,'res.'+id+'.reading'])}]},
  {id:'nodes',title:'wiki.catalog.nodes.title',blocks:[{kind:'reference',source:'nodes'}]},
  {id:'recipes',title:'wiki.catalog.recipes.title',blocks:[{kind:'text',key:'wiki.catalog.recipes.0'},{kind:'recipes'}]},
  {id:'production',title:'wiki.catalog.production.title',blocks:[{kind:'text',key:'wiki.catalog.production.0'}]},
