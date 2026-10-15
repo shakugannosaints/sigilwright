@@ -6,6 +6,7 @@ import type { NodeEnv } from '../../core/economy/types'
 import { BAL } from './balance'
 import type { BPNode } from '../../core/graph/types'
 import type { AmplifierInkBonus } from '../../core/ink/types'
+import type { PaintResult } from '../../core/paint/types'
 
 export const routingLimit = (env: NodeEnv): number => env.stats.get('routing.ports') >= 6 ? 6 : 3
 export const routingCount = (node: BPNode, env: NodeEnv): number => Math.max(2, Math.min(routingLimit(env), Math.floor(Number.isFinite(node.cfg?.n) ? node.cfg!.n : 2)))
@@ -41,9 +42,10 @@ export function generatorRates(env: Omit<NodeEnv, 'analysis'> & { analysis?: Pic
 }
 
 /** Real per-second budget, shared by the solver and the design preview. */
-export function amplifierCapacity(env: { stats: NodeEnv['stats']; analysis?: Pick<SigilAnalysis, 'kind' | 'T'> }): Decimal {
+export function amplifierCapacity(env: { stats: NodeEnv['stats']; analysis?: Pick<SigilAnalysis, 'kind' | 'T'> & { economy?: { paint?: PaintResult } } }): Decimal {
   const a = env.analysis
-  return a?.kind === 'amplifier' ? env.stats.getD('ampT.mul').mul(env.stats.getD('output.mul')).mul(a.T) : new Decimal(0)
+  return a?.kind === 'amplifier' ? env.stats.getD('ampT.mul').mul(env.stats.getD('output.mul')).mul(a.T)
+    .mul(a.economy?.paint?.amplifier?.capacity ?? 1) : new Decimal(0)
 }
 
 export function amplifierTerms(env: NodeEnv): { m: number; T: FlowAmount } {
@@ -92,6 +94,11 @@ defineNodeType({
     const tot = unitTotal(inF, env)
     const { m, T } = amplifierTerms(env)
     const capacity = amplifierCapacity(env)
+    const coating = a.economy?.paint?.amplifier
+    const baseCapacity = capacity.div(coating?.capacity ?? 1)
+    // Convert the bounded extra-output share into an INPUT throughput budget.
+    // Very high geometric m therefore cannot turn one coating into unbounded gain.
+    const paintFollow = (coating?.follow ?? 0) / Math.max(1, ...ELEMENTS.map(e => amplifierElementMultiplier(a, e) - 1))
     // One shared Decimal budget also works when the independent aether scale is
     // hundreds of orders below the four-element scale.
     const follow = env.stats.get('amp.follow')
@@ -101,15 +108,26 @@ defineNodeType({
     const result = amplifyFlow(inF, chainLimit, eligible => {
       const ordinary = ELEMENTS.reduce<FlowAmount>((sum, e) => e === 'aether' ? sum : plus(sum, eligible[e]), 0)
       const raw = env.unit.mul(ordinary).add(env.aetherUnit ? env.aetherUnit.mul(eligible.aether) : eligible.aether)
-      const fraction = raw.gt(0) ? capacity.div(raw).min(1) : new Decimal(0)
+      const fraction = raw.gt(0) ? baseCapacity.div(raw).min(1) : new Decimal(0)
       // Preserve the established fast path and rounding for unpainted circuits.
-      if (!a.economy?.amplifierInk && follow <= 0)
-        return scaleFlow(eligible, raw.gt(0) ? compact(fraction.mul(m - 1).add(1)) : 1)
-      return Object.fromEntries(ELEMENTS.map(e => {
+      if (!a.economy?.amplifierInk && follow <= 0) {
+        const coloredFraction = raw.gt(0) ? capacity.div(raw).add(paintFollow).min(1) : new Decimal(0)
+        return scaleFlow(eligible, raw.gt(0) ? compact(coloredFraction.mul(m - 1).add(1)) : 1)
+      }
+      const channels = ELEMENTS.map(e => {
         const unit = e === 'aether' ? env.aetherUnit ?? new Decimal(1) : env.unit
         const input = unit.mul(eligible[e])
+        const base = follow > 0 ? input.min(baseCapacity.add(input.mul(follow))) : input.mul(fraction)
+        return { e, unit, input, base, remaining: input.sub(base).max(0) }
+      })
+      const remaining = channels.reduce((n, c) => n.add(c.remaining), new Decimal(0))
+      // Keep the earned legacy following effect. All NEW coating throughput is
+      // a single budget, allocated proportionally across the remaining channels.
+      const extraBudget = capacity.sub(baseCapacity).add(raw.mul(paintFollow))
+      const extraFraction = remaining.gt(0) ? extraBudget.div(remaining).clamp(0, 1) : new Decimal(0)
+      return Object.fromEntries(channels.map(({ e, unit, input, base, remaining }) => {
         const extra = amplifierElementMultiplier(a, e) - 1
-        const amplified = follow > 0 ? input.min(capacity.add(input.mul(follow))) : input.mul(fraction)
+        const amplified = base.add(remaining.mul(extraFraction))
         return [e, compact(input.add(amplified.mul(extra)).div(unit))]
       })) as Flow
     }, { efficiency: chainEfficiency, fullDepth: chainFullDepth })
@@ -121,7 +139,7 @@ defineNodeType({
     const ordinary = ELEMENTS.reduce<FlowAmount>((sum, e) => e === 'aether' ? sum : plus(sum, result.eligible[e]), 0)
     const raw = env.unit.mul(ordinary).add(env.aetherUnit ? env.aetherUnit.mul(result.eligible.aether) : result.eligible.aether)
     const util = capacity.gt(0) ? raw.div(capacity).clamp(0, 1).toNumber() : 0
-    return { out, produce: {}, info: { util, m, T, in: tot, total: outTot,
+    return { out, produce: {}, info: { util, m, T, paintFollow: coating?.follow ?? 0, in: tot, total: outTot,
       ...(a.economy?.amplifierInk ? {
         ...Object.fromEntries(ELEMENTS.map(e => [`m.${e}`, amplifierElementMultiplier(a, e)])),
         ...Object.fromEntries(ELEMENTS.map(e => [`in.${e}`, result.eligible[e]])),

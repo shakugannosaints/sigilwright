@@ -30,11 +30,21 @@ export function coatingController(g:Game,optimized:boolean,buy:(id:string)=>void
  }
  const stage=(chapter:number)=>{
    if(chapter===1){purchase('r.coating.entry');for(const e of ['earth','water','wind','aether'])purchase('r.coating.color.'+e);purchase('r.coating.law.reference')}
+   purchase('r.coating.law.ampCapacity');if(chapter>=2)purchase('r.coating.law.ampFollow')
    if(optimized&&chapter>=2){purchase('r.coating.law.weave');purchase('r.coating.law.domain')}
    if(optimized&&chapter>=3)purchase('r.coating.law.symmetry')
    if(g.hasResearch('r.dimension.link'))purchase('r.coating.law.link')
    if(g.hasResearch('r.dimension.duality'))purchase('r.coating.law.duality')
    if(optimized){upgrade('core',Math.min(8,chapter*2));if(chapter>=3)upgrade('symmetry',Math.min(8,chapter*2));if(g.hasResearch('r.coating.law.link'))upgrade('link',Math.min(8,chapter*2));while(g.researchReady('r.coating.capacity'))purchase('r.coating.capacity')}
+   if(optimized){upgrade('ampCapacity',chapter*2);if(chapter>=2)upgrade('ampFollow',chapter*2)}
+   for(const did of new Set(g.state.blueprint.nodes.filter(n=>n.type==='sigil'&&n.id.startsWith('gp-amp-')).map(n=>n.design!))){
+     const design=g.state.designs[did],ctx=paintContext(g.state),a=g.analysisFor(did)
+     if(!design||!ctx||a?.kind!=='amplifier')continue
+     const rings=[...a.features.circles].sort((x,y)=>x.r-y.r).slice(0,3)
+     let doc=design.doc
+     for(const [i,c] of rings.entries())doc=editPaint(doc,[c.id],ctx,{color:i===2&&ctx.laws.includes('ampFollow')?'water':'fire'})
+     if(!g.saveDesign(did,doc))throw new Error('Amplifier coloring save')
+   }
    snapshots.push({chapter,research:g.state.research.filter(id=>id.startsWith('r.coating.')),rates:Object.fromEntries(R.resources.all().map(e=>[e.id,g.rate(e.id).toString()])),quota:paintContext(g.state)?.budget??0})
    onCheckpoint?.(chapter,g)
  }

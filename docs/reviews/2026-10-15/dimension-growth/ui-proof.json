@@ -1,0 +1,26 @@
+[
+  {
+    "mobile": false,
+    "actual": {
+      "capacity": 14,
+      "follow": 1.3
+    },
+    "saved": true,
+    "sharedBudget": true,
+    "wiki": true,
+    "overflow": false,
+    "errors": []
+  },
+  {
+    "mobile": true,
+    "actual": {
+      "capacity": 14,
+      "follow": 1.3
+    },
+    "saved": true,
+    "sharedBudget": true,
+    "wiki": true,
+    "overflow": false,
+    "errors": []
+  }
+]

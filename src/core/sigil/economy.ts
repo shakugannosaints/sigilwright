@@ -16,6 +16,7 @@ import type { ConfluenceGroup } from '../spatial/confluence'
 import { spatialPaint } from '../paint/spatial'
 import type { SpatialFusion } from '../spatial/types'
 import { planarPaint } from '../paint/planar'
+import { amplifierPaint } from '../paint/amplifier'
 import { measurePaint } from '../paint/geometry'
 import { correspondingCoverage } from '../paint/profile'
 import { paintCaps, paintCoefficient, type PaintResult } from '../paint/types'
@@ -76,6 +77,7 @@ export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
     if(a.spatial.complete) {
       for(const c of a.spatial.cores) {
         let value=new Decimal(c.value).mul(a.eta).mul(sphereGain)
+        if(c.solid)value=value.mul(context.tune('space.solid.mul',1))
         const module=moduleFor(c.id)
         if(c.planar&&c.planar.geometryValue>0){const source=coating?.sourceValue(c.id)??(module?context.planarSource?.(module.did,c.id.slice(module.owner.length+1)):undefined)
           if(source&&module)value=new Decimal(source.value).mul(module.scale**2*module.factor*a.eta*sphereGain)
@@ -220,7 +222,8 @@ export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
     }
   }
   const economy: SigilEconomy = { ...(amplifierInk ? { amplifierInk } : {}), output, total: ELEMENTS.reduce((v, e) => v.add(output[e]), new Decimal(0)),
-    ...(coating ? { paint: { ...coating.result, complete: coating.result.complete && measure?.complete !== false } } : {}),
+    ...(coating ? { paint: context.paint ? amplifierPaint(a, coatingDoc, context.paint,
+      { ...coating.result, complete: coating.result.complete && measure?.complete !== false }) : coating.result } : {}),
     ...(delivered.confluences.length ? { planarConfluences: delivered.confluences } : {}),
     geometricFour: coating ? new Decimal(a.geometricFour) : ELEMENTS.filter(e => e !== 'aether').reduce((v, e) => v.add(raw.output[e]).add(raw.imported[e]), new Decimal(0)) }
   if (economy.paint?.complete === false) { for (const e of ELEMENTS) economy.output[e] = new Decimal(0); economy.total = new Decimal(0) }

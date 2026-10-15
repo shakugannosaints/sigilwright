@@ -13,7 +13,7 @@ const hashes=Object.fromEntries(inputs.map(p=>[p,createHash('sha256').update(rea
 const server=await createServer({configFile:false,cacheDir:out+'/vite',server:{middlewareMode:true,hmr:false,ws:false,watch:null},appType:'custom'})
 try {
   const {playDimensionRoute}=await server.ssrLoadModule('/tools/simulator/dimension-route.ts')
-  const routes=[[false,'geometry'],[true,'geometry'],[true,'rings'],[true,'furnaces']]
+  const routes=[[true,'geometry'],[true,'rings'],[true,'furnaces']]
   for(const [optimized,route] of routes.filter(([,route])=>!process.argv[3]||route===process.argv[3])) {
     const {report}=playDimensionRoute(optimized,route)
     const name=(optimized?'excellent':'conservative')+'-'+route

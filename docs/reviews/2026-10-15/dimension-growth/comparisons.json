@@ -1,0 +1,242 @@
+[
+  {
+    "name": "binary",
+    "samePaidInvestment": true,
+    "sameGraphAndPoses": true,
+    "actual": {
+      "rates": {
+        "fireWind": "1.2659291984670829e59",
+        "earthWater": "1.2964173906493452e59",
+        "fireEarthWater": "0",
+        "fireEarthWind": "0",
+        "fireWaterWind": "0",
+        "earthWaterWind": "0",
+        "aether": "1.9506923673209389e53"
+      },
+      "worldComplete": true,
+      "slots": 20,
+      "nextBill": "solids",
+      "grossFundingSeconds": 355.47011676869965,
+      "altarWeight": 2
+    },
+    "unpainted": {
+      "rates": {
+        "fireWind": "4.3968433318607145e58",
+        "earthWater": "4.506667027348799e58",
+        "fireEarthWater": "0",
+        "fireEarthWind": "0",
+        "fireWaterWind": "0",
+        "earthWaterWind": "0",
+        "aether": "1.9444165488930083e53"
+      },
+      "worldComplete": true,
+      "slots": 20,
+      "nextBill": "solids",
+      "grossFundingSeconds": 852.8846076516957,
+      "altarWeight": 1
+    },
+    "planarSources": {
+      "rates": {
+        "fireWind": "1.2659291984670829e59",
+        "earthWater": "1.2964173906493452e59",
+        "fireEarthWater": "0",
+        "fireEarthWind": "0",
+        "fireWaterWind": "0",
+        "earthWaterWind": "0",
+        "aether": "1.9506923673209389e53"
+      },
+      "worldComplete": true,
+      "slots": 20,
+      "nextBill": "solids",
+      "grossFundingSeconds": 355.47011676869965,
+      "altarWeight": 2
+    },
+    "sourceElements": [
+      "fire",
+      "earth",
+      "water",
+      "wind",
+      "aether"
+    ]
+  },
+  {
+    "name": "solid-sources",
+    "samePaidInvestment": true,
+    "sameGraphAndPoses": true,
+    "actual": {
+      "rates": {
+        "fireWind": "3.019707748151507e77",
+        "earthWater": "1.9820706249049438e77",
+        "fireEarthWater": "0",
+        "fireEarthWind": "0",
+        "fireWaterWind": "0",
+        "earthWaterWind": "0",
+        "aether": "1.952479418900152e53"
+      },
+      "worldComplete": true,
+      "slots": 20,
+      "nextBill": "ternary",
+      "grossFundingSeconds": 454.07060106304885,
+      "altarWeight": 2
+    },
+    "unpainted": {
+      "rates": {
+        "fireWind": "6.808716202210745e76",
+        "earthWater": "4.717216958618415e76",
+        "fireEarthWater": "0",
+        "fireEarthWind": "0",
+        "fireWaterWind": "0",
+        "earthWaterWind": "0",
+        "aether": "1.9444165488930083e53"
+      },
+      "worldComplete": true,
+      "slots": 20,
+      "nextBill": "ternary",
+      "grossFundingSeconds": 1430.9284604066536,
+      "altarWeight": 0.5
+    },
+    "planarSources": {
+      "rates": {
+        "fireWind": "1.3749872170657673e59",
+        "earthWater": "1.1970900027283884e59",
+        "fireEarthWater": "0",
+        "fireEarthWind": "0",
+        "fireWaterWind": "0",
+        "earthWaterWind": "0",
+        "aether": "1.952479418900152e53"
+      },
+      "worldComplete": true,
+      "slots": 20,
+      "nextBill": "ternary",
+      "grossFundingSeconds": 532541411712588900000,
+      "altarWeight": 0.25
+    },
+    "sourceElements": [
+      "fire",
+      "earth",
+      "water",
+      "wind",
+      "aether"
+    ]
+  },
+  {
+    "name": "ternary",
+    "samePaidInvestment": true,
+    "sameGraphAndPoses": true,
+    "actual": {
+      "rates": {
+        "fireWind": "7.804608331096238e79",
+        "earthWater": "5.122775514095085e79",
+        "fireEarthWater": "3.45856163599299e77",
+        "fireEarthWind": "4.100578242076509e77",
+        "fireWaterWind": "3.7256225830983194e77",
+        "earthWaterWind": "3.45856163599299e77",
+        "aether": "7.846559543908355e52"
+      },
+      "worldComplete": true,
+      "slots": 20,
+      "nextBill": "compound",
+      "grossFundingSeconds": 433.70630853867505,
+      "altarWeight": 0
+    },
+    "unpainted": {
+      "rates": {
+        "fireWind": "1.6369540121948345e79",
+        "earthWater": "1.1341150075100341e79",
+        "fireEarthWater": "7.254055689001202e76",
+        "fireEarthWind": "8.600634036868994e76",
+        "fireWaterWind": "7.814194609903833e76",
+        "earthWaterWind": "7.254055689001202e76",
+        "aether": "4.681691863853905e52"
+      },
+      "worldComplete": true,
+      "slots": 20,
+      "nextBill": "compound",
+      "grossFundingSeconds": 2067.8087738895383,
+      "altarWeight": 0
+    },
+    "planarSources": {
+      "rates": {
+        "fireWind": "1.5791075720367487e59",
+        "earthWater": "1.5106199467131491e59",
+        "fireEarthWater": "4.649998352448647e58",
+        "fireEarthWind": "7.354510172302535e58",
+        "fireWaterWind": "7.388645703266976e58",
+        "earthWaterWind": "7.330572891135822e58",
+        "aether": "9.07793794053267e31"
+      },
+      "worldComplete": true,
+      "slots": 20,
+      "nextBill": "compound",
+      "grossFundingSeconds": 3.225807594555628e+21,
+      "altarWeight": 0
+    },
+    "sourceElements": [
+      "fire",
+      "earth",
+      "water",
+      "wind",
+      "aether"
+    ]
+  },
+  {
+    "name": "compound",
+    "samePaidInvestment": true,
+    "sameGraphAndPoses": true,
+    "actual": {
+      "rates": {
+        "fireWind": "1.233442366303054e81",
+        "earthWater": "8.096047980997485e80",
+        "fireEarthWater": "4.96292119371356e78",
+        "fireEarthWind": "5.884193721543799e78",
+        "fireWaterWind": "5.346144791815411e78",
+        "earthWaterWind": "4.96292119371356e78",
+        "aether": "3.432391366188103e53"
+      },
+      "worldComplete": true,
+      "slots": 20,
+      "nextBill": "worldCore",
+      "grossFundingSeconds": 7.556033742284796,
+      "altarWeight": 0
+    },
+    "unpainted": {
+      "rates": {
+        "fireWind": "2.459774356312983e80",
+        "earthWater": "1.7041816641156478e80",
+        "fireEarthWater": "9.897232832441428e77",
+        "fireEarthWind": "1.1734467064896965e78",
+        "fireWaterWind": "1.0661470874767396e78",
+        "earthWaterWind": "9.897232832441428e77",
+        "aether": "2.3295982168927836e53"
+      },
+      "worldComplete": true,
+      "slots": 20,
+      "nextBill": "worldCore",
+      "grossFundingSeconds": 37.8893784099748,
+      "altarWeight": 0
+    },
+    "planarSources": {
+      "rates": {
+        "fireWind": "2.8396516576224915e59",
+        "earthWater": "2.704354128002018e59",
+        "fireEarthWater": "8.162338532883625e58",
+        "fireEarthWind": "1.301752597040481e59",
+        "fireWaterWind": "1.307880668000982e59",
+        "earthWaterWind": "1.2974553339420578e59",
+        "aether": "2.4178748496046425e32"
+      },
+      "worldComplete": true,
+      "slots": 20,
+      "nextBill": "worldCore",
+      "grossFundingSeconds": 459427158637487200000,
+      "altarWeight": 0
+    },
+    "sourceElements": [
+      "fire",
+      "earth",
+      "water",
+      "wind",
+      "aether"
+    ]
+  }
+]

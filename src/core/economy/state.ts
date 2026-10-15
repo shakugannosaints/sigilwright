@@ -7,7 +7,7 @@ import { newDimensionProgress } from '../spatial/chapter'
 import { emptyWorldLayout } from '../spatial/worldTypes'
 
 export const SCHEMA = 18
-export const ECONOMY_VERSION = 13
+export const ECONOMY_VERSION = 14
 
 /** All prestige layers start a fresh run, including automation's per-run observations. */
 export function newRun(now = Date.now()): GameState['run'] {

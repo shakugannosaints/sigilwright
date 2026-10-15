@@ -93,6 +93,7 @@ function SinceSave({ a, production, detail, baseline, pending, changed }: {
           : <>
             <DeltaRow label={t('studio.amp.m')} before={fmtMul(actual.m.a, nf)} after={fmtMul(actual.m.b, nf)} up={actual.m.b.gte(actual.m.a)} same={actual.m.same} pct={pctDelta(actual.m.a, actual.m.b, nf)} />
             <DeltaRow label={t('studio.amp.T')} before={rate(actual.throughput.a)} after={rate(actual.throughput.b)} up={actual.throughput.b.gte(actual.throughput.a)} same={actual.throughput.same} pct={pctDelta(actual.throughput.a, actual.throughput.b, nf)} />
+            <DeltaRow label={t('coating.ampFollow')} before={`${actual.follow.a.mul(100).toNumber().toFixed(2)}%`} after={`${actual.follow.b.mul(100).toNumber().toFixed(2)}%`} up={actual.follow.b.gte(actual.follow.a)} same={actual.follow.same} />
             {actual.amplifierElements.filter(e => !e.same).map(e => <DeltaRow key={e.id} label={t('studio.ink.amp.element', { element: t(`res.${e.id}`) })}
               before={fmtMul(e.a, nf)} after={fmtMul(e.b, nf)} up={e.b.gte(e.a)} pct={pctDelta(e.a, e.b, nf)} />)}
           </>}
@@ -359,6 +360,7 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
             <Tip content={<TipBody title={t('studio.amp.T')} body={t(!trial && game.stats.get('amp.follow') > 0 ? 'studio.amp.follow.help' : 'studio.amp.T.help', { p: game.stats.get('amp.follow') * 100 })} />}>
               <div className="an-sub mono">T {fmt(trial ? new Decimal(a.T) : amplifierCapacity({ stats: game.stats, analysis: a }), nf, true)}/s</div>
             </Tip>
+            {!trial && (a.economy?.paint?.amplifier?.follow ?? 0) > 0 && <div className="an-sub mono">{t('coating.ampFollow')} +{((a.economy?.paint?.amplifier?.follow ?? 0)*100).toFixed(2)}%</div>}
           </div>
         )}
         {a.kind === 'generator' && !empty && (

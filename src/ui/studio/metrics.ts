@@ -19,6 +19,7 @@ export function solvedProduction(geometry: SigilAnalysis, detail?: EconomicDetai
     m: settled.m, T: settled.T, quality: designP(geometry), ...(e ? { economy: {
       output: Object.fromEntries(ELEMENTS.map(element => [element, new Decimal(e.output[element])])) as Record<ElementId, Decimal>,
       total: new Decimal(e.total), geometricFour: new Decimal(e.geometricFour),
+      ...(e.paint ? { paint: e.paint } : {}),
       ...(e.amplifierInk ? { amplifierInk: e.amplifierInk } : {}),
       ...(e.spatialFusions?{spatialFusions:e.spatialFusions,spatialComplete:e.spatialComplete}:{}),
     } } : {}) }

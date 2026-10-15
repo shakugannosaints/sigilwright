@@ -58,6 +58,7 @@ export function PaintAnalysis({ result, highlight }: { result?: PaintResult; hig
       </button>)}
       {Object.entries(result.source).map(([id, gain]) => gain > 1 && <div className="paint-applied" key={id}>{t('coating.sourceApplied', { n: gain.toFixed(3) })}</div>)}
       {Object.entries(result.fusion).map(([id, gain]) => gain > 1 && <div className="paint-applied" key={id}>{t('coating.fusionApplied', { n: gain.toFixed(3) })}</div>)}
+      {result.amplifier && <div className="paint-applied">{t('coating.amplifierApplied', { n: result.amplifier.capacity.toFixed(3), p: pct(result.amplifier.follow) })}</div>}
       <p className="dim">{t('coating.marginal')}</p>
     </>}
   </section>

@@ -13,6 +13,42 @@ import type {ElementId} from '../../src/core/sigil/types'
 import {TERNARY_RECIPES} from '../../src/content/economy/dimension'
 import graduation from '../../src/content/migrations/graduation-v1.json'
 
+/** Fixed paid inventory, graph and poses. Only authored source/paint choices
+ * change; quotations remain the registry's fixed bills. No research is granted. */
+export function compareGrowthMilestone(name:string,g:Game){
+ const snapshot=serialize(g.state),fork=()=>new Game(deserialize(snapshot))
+ const plain=fork(),planar=fork(),elements:ElementId[]=['fire','earth','water','wind','aether']
+ const kinds=['tetrahedron','cube','icosahedron','octahedron','dodecahedron']
+ const leafNames=['tri','square','hex','wind','pent']
+ const leaves=leafNames.map(p=>g.state.designOrder.filter(id=>g.state.designs[id].name==='Planar '+p+' circle').at(-1)!)
+ for(const id of g.state.designOrder){
+  const d=g.state.designs[id].doc
+  const unpainted={...d,paint:undefined,shapes:d.shapes.map(s=>({...s,paint:undefined})),...(d.spatial?{spatial:{...d.spatial,objects:d.spatial.objects.map(o=>({...o,paint:undefined}))}}:{})}
+  plain.state.designs[id]={...plain.state.designs[id],doc:unpainted}
+  if(d.spatial)planar.state.designs[id]={...planar.state.designs[id],doc:{...d,spatial:{...d.spatial,objects:d.spatial.objects.map(o=>{
+   if(o.kind!=='solid'||!o.solid||!leaves[kinds.indexOf(o.solid)])return o
+   const {r,...p}=o.p,index=kinds.indexOf(o.solid)
+   return {...o,kind:'planar' as const,solid:undefined,paint:undefined,p:{...p,scale:r/.8,did:Number(leaves[index].slice(1))}}
+  })}}}
+ }
+ plain.invalidate();planar.invalidate()
+ const currencies=['fireWind','earthWater','fireEarthWater','fireEarthWind','fireWaterWind','earthWaterWind','aether']
+ const next=name==='binary'?'solids':name==='solid-sources'?'ternary':name==='ternary'?'compound':name==='compound'?'worldCore':undefined
+ const row=(q:Game)=>{
+  const rates=Object.fromEntries(currencies.map(e=>[e,q.rate(e).toString()])),worldComplete=q.worldAnalysis()?.complete
+  let seconds=Infinity,weight=0
+  if(next)for(const w of [0,.25,.5,1,2,4,8,16,32]){
+   q.setNodeCfg('gp-split',{n:6,w1:0,w2:w,w3:1,w4:1,w5:1,w6:1})
+   const t=Object.entries(q.researchCost('r.dimension.'+next)).reduce((n,[e,c])=>c.gt(0)?Math.max(n,q.rate(e).gt(0)?c.div(q.rate(e)).toNumber():Infinity):n,0)
+   if(t<seconds){seconds=t;weight=w}
+  }
+  return {rates,worldComplete,slots:q.slotsUsed(),...(next?{nextBill:next,grossFundingSeconds:seconds,altarWeight:weight}:{})}
+ }
+ const inventory=(q:Game)=>JSON.stringify([q.state.research,q.state.researchLv,q.state.upgrades,q.state.res,q.state.blueprint,q.state.spatialWorld.placements])
+ if(inventory(g)!==inventory(plain)||inventory(g)!==inventory(planar))throw new Error('Growth comparison changed paid investment or graph')
+ return {name,samePaidInvestment:true,sameGraphAndPoses:true,actual:row(fork()),unpainted:row(plain),planarSources:row(planar),sourceElements:elements}
+}
+
 /** Same paid inventory, rights and levels. Only source size, segmentation and paint allocation differ. */
 export function compareCheckpoint(chapter:number,g:Game){
  if(![3,5,6].includes(chapter))return

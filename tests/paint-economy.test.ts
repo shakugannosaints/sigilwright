@@ -28,6 +28,15 @@ function unlock(g: Game, full = false) {
 }
 const clear = (doc: SigilDoc): SigilDoc => ({ ...doc, paint: undefined, shapes: doc.shapes.map(s => ({ ...s, paint: undefined })) })
 describe('planar coloring in the authoritative economic pass', () => {
+  it('gives every legal core refinement level a real source-output gain below the shared cap', () => {
+    const g = game(); unlock(g, true)
+    const doc = triangle(); doc.shapes[0].paint = color('fire')
+    const unpainted = g.economicForDoc(clear(doc))!.output.fire
+    for (let level = 0; level <= 12; level++) {
+      g.state.researchLv['r.coating.refine.core'] = level; g.invalidate()
+      expect(g.economicForDoc(doc)!.output.fire.div(unpainted).toNumber()).toBeCloseTo(1.15 + .15 * level)
+    }
+  })
   it('has no effect before purchase, boosts the matched source after purchase, and leaves P untouched', () => {
     const g = game(), doc = triangle(); doc.shapes[0].paint = color('fire')
     const base = g.economicForDoc(clear(doc))!.output.fire, P = g.analyzeDoc(doc).geometricFour
@@ -61,7 +70,7 @@ describe('planar coloring in the authoritative economic pass', () => {
     expect(base.gt(0)).toBe(true)
     const painted = { ...doc, shapes: doc.shapes.map(s => s.prim === 'circle' ? { ...s, paint: color('steam') } : s) }
     const result = g.economicForDoc(painted)!
-    expect(result.output.steam.div(base).toNumber()).toBeCloseTo(1.2)
+    expect(result.output.steam.div(base).toNumber()).toBeCloseTo(1.5)
     expect(result.paint!.lines.some(l => l.law === 'domain' && l.score === 1)).toBe(true)
   })
   it('shares one root quota between nested designs and takes reference accord once per path', () => {
@@ -77,7 +86,7 @@ describe('planar coloring in the authoritative economic pass', () => {
     g.state.research = g.state.research.filter(id => id !== 'r.coating.law.reference'); g.invalidate()
     const without = g.economicForDoc(root)!
     const gain = withAccord.output.fire.div(without.output.fire).toNumber()
-    expect(gain).toBeGreaterThan(1); expect(gain).toBeLessThanOrEqual(7 / 6 + 1e-9)
+    expect(gain).toBeGreaterThan(1); expect(gain).toBeLessThanOrEqual(1.5 + 1e-9)
     g.state.research = original; g.invalidate()
     expect(g.economicForDoc(root)!.paint!.budget).toBe(48)
     expect(g.economicForDoc(root)!.paint!.used).toBeGreaterThan(without.paint!.used - 1e-8)

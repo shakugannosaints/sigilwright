@@ -87,7 +87,7 @@ export function spatialPaint(a: SigilAnalysis, context: AnalyzeContext, deployme
     const oldScores=module?modules.get(module.owner)?.paint?.scores?.[c.id.slice(module.owner.length+1)]:undefined
     scores.set(c.id,{...oldScores,core:Math.max(score,oldScores?.core??0)})
     const base=sourceValue(c.id,false)
-    unpainted.set(c.id,base&&module?new Decimal(base.value).mul(module.scale**2*module.factor):new Decimal(c.value))
+    unpainted.set(c.id,base&&module?new Decimal(base.value).mul(module.scale**2*module.factor):new Decimal(c.value).mul(c.solid?context.tune('space.solid.mul',1):1))
     let reference=0
     for(const field of fields)reference=Math.max(reference,inheritedPaint(field.scene,field.id)[c.element]??0)
     references.set(c.id,reference)

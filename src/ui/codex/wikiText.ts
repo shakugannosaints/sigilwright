@@ -17,6 +17,7 @@ import { game } from '../runtime'
 import { commandAvailable, glossaryAvailable } from '../kit/contentVisibility'
 import { mechanismReferences, fusionRecipeRows, paintProgressRows } from './mechanismReference'
 import { WORLD_CORE_DEMAND, WORLD_BIRTH_SECONDS, WORLD_SURPLUS } from '../../core/spatial/worldBalance'
+import { SPATIAL_SOLID_GROWTH } from '../../content/economy/dimension'
 import { exampleForRule, referenceExamples } from './referenceExamples'
 
 export const wikiGlossary = () => GLOSSARY.filter(entry => glossaryAvailable(game, entry))
@@ -29,6 +30,7 @@ export function wikiText(key: string): string {
     ? key.slice('wiki.'.length) : undefined
   return t(key, { iterations: MAX_LOOP_ITERATIONS, commands: MAX_LOOP_COMMANDS, shapes: MAX_LOOP_SHAPES,
     worldSeconds:WORLD_BIRTH_SECONDS,worldSurplus:WORLD_SURPLUS*100,
+    solidGrowth:String(SPATIAL_SOLID_GROWTH.solids).replace('e+','e'),ternaryGrowth:SPATIAL_SOLID_GROWTH.ternary,compoundGrowth:SPATIAL_SOLID_GROWTH.compound,
     worldDemand:Object.entries(WORLD_CORE_DEMAND).map(([e,value])=>`${t('res.'+e)} ${value} / s`).join(listSeparator()),
     ...(lawKey ? { name: lawKey, description: `${lawKey}.desc` } : {}),
     free: OVERLAP_FREE, retain: OVERLAP_RETAIN, length: inkCoverage(game).toFixed(3), feedReference: INK_FEED_REFERENCE, amplifierInkGain: AMPLIFIER_INK_GAIN,

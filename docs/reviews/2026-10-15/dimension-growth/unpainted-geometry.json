@@ -1,0 +1,437 @@
+{
+  "optimized": true,
+  "route": "geometry",
+  "coating": false,
+  "planarOnly": false,
+  "milestones": [
+    {
+      "name": "binary",
+      "at": 466,
+      "rates": {
+        "mana": "0",
+        "fire": "1.6622170802065177e80",
+        "earth": "4.962173998693218e77",
+        "water": "5.242980331203088e77",
+        "wind": "6.499692394199367e76",
+        "insight": "8.732958200045928e81",
+        "stardust": "0",
+        "steam": "1.6703894852739143e78",
+        "magma": "1.586147585520913e78",
+        "thunder": "2.924861577389717e77",
+        "dust": "2.924861577389717e77",
+        "crown": "0",
+        "aether": "1.5555332391144074e53",
+        "seal": "0",
+        "fireWind": "3.517474665488573e58",
+        "earthWater": "3.6053336218790406e58",
+        "fireEarthWater": "0",
+        "fireEarthWind": "0",
+        "fireWaterWind": "0",
+        "earthWaterWind": "0"
+      },
+      "solidCores": 0,
+      "members": [
+        "gp-source-1"
+      ],
+      "slots": 20,
+      "load": 2.56725,
+      "capacity": 128
+    },
+    {
+      "name": "solid-entry",
+      "at": 1319,
+      "rates": {
+        "mana": "0",
+        "fire": "1.662432187180881e80",
+        "earth": "5.1235042294331725e77",
+        "water": "5.242980331203088e77",
+        "wind": "6.499692394199367e76",
+        "insight": "8.735471668253084e81",
+        "stardust": "0",
+        "steam": "1.6703894852739143e78",
+        "magma": "1.6345466547429026e78",
+        "thunder": "2.924861577389717e77",
+        "dust": "2.924861577389717e77",
+        "crown": "0",
+        "aether": "1.5555332391144074e53",
+        "seal": "0",
+        "fireWind": "2.141204992916114e66",
+        "earthWater": "8.250391427650076e65",
+        "fireEarthWater": "0",
+        "fireEarthWind": "0",
+        "fireWaterWind": "0",
+        "earthWaterWind": "0"
+      },
+      "solidCores": 2,
+      "members": [
+        "gp-source-1"
+      ],
+      "slots": 20,
+      "load": 5.079889428960468,
+      "capacity": 128
+    },
+    {
+      "name": "solid-sources",
+      "at": 1342,
+      "rates": {
+        "mana": "0",
+        "fire": "2.3087987471583302e79",
+        "earth": "6.9801694674727734e76",
+        "water": "7.332352061502243e76",
+        "wind": "1.0288223918279074e76",
+        "insight": "3.8848678345312e82",
+        "stardust": "0",
+        "steam": "2.3540289772248086e77",
+        "magma": "2.248374199016009e77",
+        "thunder": "4.6297007632255855e76",
+        "dust": "4.6297007632255855e76",
+        "crown": "0",
+        "aether": "2.1604628321033412e52",
+        "seal": "0",
+        "fireWind": "7.5652402246785995e75",
+        "earthWater": "5.24135217624268e75",
+        "fireEarthWater": "0",
+        "fireEarthWind": "0",
+        "fireWaterWind": "0",
+        "earthWaterWind": "0"
+      },
+      "solidCores": 4,
+      "members": [
+        "gp-source-1"
+      ],
+      "slots": 20,
+      "load": 11.021099363413613,
+      "capacity": 128
+    },
+    {
+      "name": "ternary",
+      "at": 2773,
+      "rates": {
+        "mana": "0",
+        "fire": "1.8806273161423912e80",
+        "earth": "2.1523850041645436e78",
+        "water": "1.6859933170517494e78",
+        "wind": "3.0444404302570502e78",
+        "insight": "8.862050515479543e81",
+        "stardust": "0",
+        "steam": "7.586969926732877e78",
+        "magma": "9.685732518740453e78",
+        "thunder": "7.586969926732877e78",
+        "dust": "9.685732518740453e78",
+        "crown": "0",
+        "aether": "4.1615038789812475e52",
+        "seal": "0",
+        "fireWind": "1.4550702330620746e79",
+        "earthWater": "1.0081022288978077e79",
+        "fireEarthWater": "6.448049501334399e76",
+        "fireEarthWind": "7.645008032772436e76",
+        "fireWaterWind": "6.94595076435896e76",
+        "earthWaterWind": "6.448049501334399e76"
+      },
+      "solidCores": 13,
+      "members": [
+        "gp-source-1",
+        "gp-source-3",
+        "gp-source-5",
+        "gp-source-7",
+        "gp-source-9"
+      ],
+      "slots": 20,
+      "load": 19.852980623286985,
+      "capacity": 128
+    },
+    {
+      "name": "compound",
+      "at": 4842,
+      "rates": {
+        "mana": "0",
+        "fire": "4.4438400982888195e80",
+        "earth": "3.3463592761810763e79",
+        "water": "2.5249213930676313e79",
+        "wind": "5.342070977437487e79",
+        "insight": "0",
+        "stardust": "0",
+        "steam": "1.1362146268804347e80",
+        "magma": "1.5058616742814852e80",
+        "thunder": "1.1362146268804347e80",
+        "dust": "1.5058616742814852e80",
+        "crown": "0",
+        "aether": "2.3295982168927836e53",
+        "seal": "0",
+        "fireWind": "2.459774356312983e80",
+        "earthWater": "1.7041816641156478e80",
+        "fireEarthWater": "9.897232832441428e77",
+        "fireEarthWind": "1.1734467064896965e78",
+        "fireWaterWind": "1.0661470874767396e78",
+        "earthWaterWind": "9.897232832441428e77"
+      },
+      "solidCores": 13,
+      "members": [
+        "gp-source-1",
+        "gp-source-5",
+        "gp-source-9"
+      ],
+      "slots": 20,
+      "load": 19.85298062328698,
+      "capacity": 128
+    },
+    {
+      "name": "ending",
+      "at": 4940,
+      "rates": {
+        "mana": "0",
+        "fire": "4.4438400982888195e80",
+        "earth": "3.3463592761810763e79",
+        "water": "2.5249213930676313e79",
+        "wind": "5.342070977437487e79",
+        "insight": "0",
+        "stardust": "0",
+        "steam": "1.1362146268804347e80",
+        "magma": "1.5058616742814852e80",
+        "thunder": "1.1362146268804347e80",
+        "dust": "1.5058616742814852e80",
+        "crown": "0",
+        "aether": "3.2959821689278264e52",
+        "seal": "0",
+        "fireWind": "2.459774356312983e80",
+        "earthWater": "1.7041816641156478e80",
+        "fireEarthWater": "7.8972328324414995e77",
+        "fireEarthWind": "9.734467064896995e77",
+        "fireWaterWind": "8.661470874767408e77",
+        "earthWaterWind": "7.8972328324414995e77"
+      },
+      "solidCores": 13,
+      "members": [
+        "gp-source-1",
+        "gp-source-5",
+        "gp-source-9"
+      ],
+      "slots": 20,
+      "load": 19.85298062328698,
+      "capacity": 128
+    }
+  ],
+  "scope": "Fixed ordinary graduation, zero initial wallet; real research payments and production; running binary work retained; native source growth and finite spatial consolidation; construction time excluded.",
+  "waits": [
+    {
+      "research": "entry",
+      "level": 1,
+      "seconds": 0,
+      "bottleneck": "",
+      "cost": {},
+      "rates": {}
+    },
+    {
+      "research": "spheres",
+      "level": 1,
+      "seconds": 191.60990968010205,
+      "bottleneck": "aether",
+      "cost": {
+        "insight": "1e84",
+        "aether": "3.0000000000000013e55"
+      },
+      "rates": {
+        "insight": "6.549718650034447e81",
+        "aether": "1.5555332391144074e53"
+      }
+    },
+    {
+      "research": "binaryGeometry",
+      "level": 1,
+      "seconds": 18.1739187120911,
+      "bottleneck": "aether",
+      "cost": {
+        "insight": "1.2499999999999996e83",
+        "aether": "3.75e54"
+      },
+      "rates": {
+        "insight": "0",
+        "aether": "1.9444165488930083e53"
+      }
+    },
+    {
+      "research": "planeOffset",
+      "level": 1,
+      "seconds": 17.459909680101408,
+      "bottleneck": "aether",
+      "cost": {
+        "insight": "1.2499999999999996e83",
+        "aether": "3.75e54"
+      },
+      "rates": {
+        "insight": "0",
+        "aether": "1.9444165488930083e53"
+      }
+    },
+    {
+      "research": "binary",
+      "level": 1,
+      "seconds": 228.25677871624947,
+      "bottleneck": "aether",
+      "cost": {
+        "insight": "1.2000000000000008e84",
+        "aether": "3.6000000000000036e55"
+      },
+      "rates": {
+        "insight": "7.641338425040061e81",
+        "aether": "1.5555332391144074e53"
+      }
+    },
+    {
+      "research": "solids",
+      "level": 1,
+      "seconds": 850.8846076516968,
+      "bottleneck": "fireWind",
+      "cost": {
+        "fireWind": "3.0000000000000013e61",
+        "earthWater": "3.0000000000000013e61",
+        "insight": "4.999999999999999e84"
+      },
+      "rates": {
+        "fireWind": "3.517474665488573e58",
+        "earthWater": "3.6053336218790406e58",
+        "insight": "8.732958200045928e81"
+      }
+    },
+    {
+      "research": "octahedron",
+      "level": 1,
+      "seconds": 0,
+      "bottleneck": "",
+      "cost": {
+        "fireWind": "7.500000000000001e60",
+        "earthWater": "7.500000000000001e60",
+        "insight": "1.2499999999999996e84"
+      },
+      "rates": {
+        "fireWind": "2.676506241145141e66",
+        "earthWater": "1.031298928456259e66",
+        "insight": "0"
+      }
+    },
+    {
+      "research": "icosahedron",
+      "level": 1,
+      "seconds": 0,
+      "bottleneck": "",
+      "cost": {
+        "fireWind": "7.500000000000001e60",
+        "earthWater": "7.500000000000001e60",
+        "insight": "1.2499999999999996e84"
+      },
+      "rates": {
+        "fireWind": "7.3693934155012055e76",
+        "earthWater": "7.537382456706333e65",
+        "insight": "0"
+      }
+    },
+    {
+      "research": "dodecahedron",
+      "level": 1,
+      "seconds": 18.320229403387817,
+      "bottleneck": "insight",
+      "cost": {
+        "fireWind": "7.500000000000001e60",
+        "earthWater": "7.500000000000001e60",
+        "insight": "1.2499999999999996e84"
+      },
+      "rates": {
+        "fireWind": "7.5652402246785995e75",
+        "earthWater": "5.24135217624268e75",
+        "insight": "3.8848678345312e82"
+      }
+    },
+    {
+      "research": "ternary",
+      "level": 1,
+      "seconds": 1427.1784604066247,
+      "bottleneck": "earthWater",
+      "cost": {
+        "fireWind": "6.000000000000003e79",
+        "earthWater": "6.000000000000003e79",
+        "insight": "6.000000000000003e84"
+      },
+      "rates": {
+        "fireWind": "6.052192179742882e76",
+        "earthWater": "4.193081740994145e76",
+        "insight": "4.856084793163998e81"
+      }
+    },
+    {
+      "research": "compound",
+      "level": 1,
+      "seconds": 2066.0309961117878,
+      "bottleneck": "fireEarthWater",
+      "cost": {
+        "fireEarthWater": "1.5000000000000004e80",
+        "fireEarthWind": "1.5000000000000004e80",
+        "fireWaterWind": "1.5000000000000004e80",
+        "earthWaterWind": "1.5000000000000004e80"
+      },
+      "rates": {
+        "fireEarthWater": "7.254055689001202e76",
+        "fireEarthWind": "8.600634036868994e76",
+        "fireWaterWind": "7.814194609903833e76",
+        "earthWaterWind": "7.254055689001202e76"
+      }
+    },
+    {
+      "research": "worldCore",
+      "level": 1,
+      "seconds": 36.74506267951762,
+      "bottleneck": "fireEarthWater",
+      "cost": {
+        "fireEarthWater": "3.75e79",
+        "fireEarthWind": "3.75e79",
+        "fireWaterWind": "3.75e79",
+        "earthWaterWind": "3.75e79"
+      },
+      "rates": {
+        "fireEarthWater": "9.897232832441428e77",
+        "fireEarthWind": "1.1734467064896965e78",
+        "fireWaterWind": "1.0661470874767396e78",
+        "earthWaterWind": "9.897232832441428e77"
+      }
+    }
+  ],
+  "optional": [],
+  "search": [
+    {
+      "phase": "binary practice",
+      "candidates": 4,
+      "chosen": 0,
+      "load": 1.2785,
+      "rate": "1.9826844819011407e78"
+    },
+    {
+      "phase": "binary supply",
+      "candidates": 3,
+      "chosen": 0,
+      "load": 2.56725,
+      "rate": "3.517474665488573e58"
+    },
+    {
+      "phase": "first solid sources",
+      "candidates": 1,
+      "chosen": 0,
+      "load": 5.079889428960468,
+      "rate": "9.570934701702146e65"
+    }
+  ],
+  "maximumWait": 2066.0309961117878,
+  "maximumOptionalWait": 0,
+  "economicWait": 4854.659873041559,
+  "slots": 20,
+  "slotBudget": 20,
+  "worldLoad": 19.85298062328698,
+  "worldCapacity": 128,
+  "complete": true,
+  "practices": {
+    "orientation": 1,
+    "binary": 233,
+    "supply": 465,
+    "solid": 1320,
+    "ternary": 2772,
+    "world": 4940
+  }
+}

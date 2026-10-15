@@ -162,6 +162,7 @@ export function InstanceBonuses() {
           {eligible && named && named.bonus > 1 && <div><span>{t(named.nameKey)}</span><span className="mono">{fmtMul(named.bonus, nf)}</span></div>}
           {amp && <div><span>{t('studio.amp.m')}</span><span className="mono">{fmtMul(a.m, nf)}</span></div>}
           {amp && <div><span>{t('studio.amp.T')}</span><span className="mono">{fmt(amplifierCapacity(env), nf)}/s</span></div>}
+          {amp && (a.economy?.paint?.amplifier?.follow ?? 0) > 0 && <div><span>{t('coating.ampFollow')}</span><span className="mono">+{((a.economy?.paint?.amplifier?.follow ?? 0)*100).toFixed(2)}%</span></div>}
         </div>
         {!amp && <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.ley.help')}</GlossaryText></p>}
         {layout && eligible && <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.ley.sum')}</GlossaryText></p>}

@@ -59,8 +59,8 @@ describe('optional graduation coloring research', () => {
     expect(g.researchDiscount('r.coating.refine.weave')).toBe(1)
     const ctx = { version: 1 as const, grade: 6, budget: 48, colors: [], laws: [...PAINT_LAWS], levels: Object.fromEntries(PAINT_LAWS.map(l => [l, 12])) }
     const caps = paintCaps(ctx)
-    expect(caps.reduce((n, c) => n * (1 + c), 1)).toBeCloseTo(3.5)
-    expect(paintCoefficient(ctx, 'core')).toBeCloseTo(1.05)
+    expect(caps.reduce((n, c) => n * (1 + c), 1)).toBeCloseTo(9)
+    expect(paintCoefficient(ctx, 'core')).toBeCloseTo(1.95)
   })
   it('preserves purchased palettes, precision and quota through all original resets and save loading', () => {
     const g = graduate(); g.research('r.coating.entry'); g.research('r.coating.color.water'); g.researchN('r.coating.refine.core')

@@ -20,11 +20,15 @@ defineStat({ id: 'dimension.worldCapacity', base: 128, nameKey: 'stat.dimension.
 defineStat({ id: 'dimension.depth', base: 2 })
 defineStat({ id: 'dimension.plane', base: 0 })
 defineStat({ id: 'dimension.fusion.mul', base: 1 })
+defineStat({ id: 'tune.space.solid.mul', base: 1, nameKey: 'stat.dimension.solidGrowth' })
+
+/** Economic growth only; geometric quality and the ordinary campaign keep their own scale. */
+export const SPATIAL_SOLID_GROWTH: Record<string, number> = { solids: 1e24, ternary: 8, compound: 8 }
 
 const costs: Record<string, Record<string, string>> = {
   entry: {}, spheres: { insight: '1e84', aether: '3e55' }, binary: { insight: '1.2e84', aether: '3.6e55' },
-  solids: { fireWind: '5e53', earthWater: '5e53', insight: '5e84' }, ternary: { fireWind: '6e53', earthWater: '6e53', insight: '6e84' },
-  compound: { fireEarthWater: '6.4e60', fireEarthWind: '6.4e60', fireWaterWind: '6.4e60', earthWaterWind: '6.4e60' },
+  solids: { fireWind: '3e61', earthWater: '3e61', insight: '5e84' }, ternary: { fireWind: '6e79', earthWater: '6e79', insight: '6e84' },
+  compound: { fireEarthWater: '1.5e80', fireEarthWind: '1.5e80', fireWaterWind: '1.5e80', earthWaterWind: '1.5e80' },
 }
 const quote = (main: string, fraction = .25) => Object.fromEntries(Object.entries(costs[main]).map(([e, n]) => [e, new Decimal(n).mul(fraction)]))
 const id = (s: string) => `r.dimension.${s}`
@@ -50,7 +54,7 @@ const studies: Study[] = [
   { key: 'compound', chapter: 6, requires: ['ternary'], practice: 'ternary', cost: costs.compound, col: 7, row: 0, icon: 'sub' },
   { key: 'array', chapter: 6, requires: ['compound'], cost: quote('compound'), col: 7, row: 1, icon: 'sub' },
   { key: 'symmetry', chapter: 6, requires: ['compound'], cost: quote('compound'), rules: ['st.space.symmetry'], col: 7, row: 2 },
-  { key: 'depth', chapter: 6, requires: ['compound'], cost: { fireEarthWater: '1.5e44', earthWaterWind: '1.5e44' }, col: 8, row: 1, icon: 'sub', stat: 'dimension.depth' },
+  { key: 'depth', chapter: 6, requires: ['compound'], cost: quote('compound', .125), col: 8, row: 1, icon: 'sub', stat: 'dimension.depth' },
   { key: 'worldCore', chapter: 6, requires: ['compound'], cost: quote('compound'), nodes: ['world-core'], col: 8, row: 0, icon: 'album' },
 ]
 const main = new Set(['entry', 'spheres', 'binary', 'solids', 'ternary', 'compound'])
@@ -59,6 +63,7 @@ for (const s of studies) defineResearch({ id: id(s.key), campaign: 'dimension', 
   nameKey: `rs.dimension.${s.key}`, descKey: `rs.dimension.${s.key}.desc`, icon: s.icon ?? 'circle', cost: s.cost,
   requires: s.requires.map(id), col: s.col, row: s.row, unlocks: { rules: s.rules, nodes: s.nodes },
   mods: [...(main.has(s.key) ? [{ stat: 'dimension.stage', op: 'add' as const, value: 1, source: id(s.key) }] : []),
+    ...(SPATIAL_SOLID_GROWTH[s.key] ? [{ stat: 'tune.space.solid.mul', op: 'mul' as const, value: SPATIAL_SOLID_GROWTH[s.key], source: id(s.key) }] : []),
     ...(s.stat ? [{ stat: s.stat, op: 'add' as const, value: s.value ?? 1, source: id(s.key) }] : [])],
 })
 defineResearch({ id: id('capacity'), campaign: 'dimension', chapter: 4, branch: 'boundary', tier: 6, visibleAfter: 'ending', requiresFlag: 'ending', requires: [id('solids')], col: 4, row: 1,

@@ -1436,7 +1436,7 @@ WIKI_ENTRIES.push({id:'dimension',group:'dimension',title:'wiki.dimension.title'
 WIKI_ENTRIES.push({id:'coating',group:'dimension',title:'wiki.coating.title',intro:'coating.overview',sections:[
  {id:'quota',title:'wiki.coating.quota.title',blocks:[{kind:'text',key:'wiki.coating.quota.0'},{kind:'formula',key:'wiki.coating.quota.1'},{kind:'text',key:'wiki.coating.quota.2'}]},
  {id:'palette',title:'wiki.coating.palette.title',blocks:[{kind:'text',key:'wiki.coating.palette.0'}]},
- {id:'laws',title:'wiki.coating.laws.title',blocks:['core','reference','weave','domain','symmetry','duality','link'].map(law=>({kind:'text' as const,key:'rs.coating.law.'+law+'.desc'}))},
+ {id:'laws',title:'wiki.coating.laws.title',blocks:PAINT_LAWS.map(law=>({kind:'text' as const,key:'rs.coating.law.'+law+'.desc'}))},
  ...PAINT_LAWS.map(law=>({id:'law-'+law,title:'rule.paint.'+law,blocks:[{kind:'text' as const,key:'wiki.coating.law.'+law+'.0'},{kind:'formula' as const,key:'wiki.coating.law.'+law+'.1'},{kind:'text' as const,key:'wiki.coating.law.'+law+'.2'}]})),
  {id:'refine',title:'wiki.coating.refine.title',blocks:[{kind:'text',key:'wiki.coating.refine.0'},{kind:'formula',key:'wiki.coating.refine.1'},{kind:'text',key:'wiki.coating.refine.2'},{kind:'paintProgress'}]},
  {id:'reading',title:'wiki.coating.reading.title',blocks:[{kind:'text',key:'wiki.coating.reading.0'},{kind:'formula',key:'wiki.coating.reading.1'},{kind:'text',key:'wiki.coating.refine.example'}]},

@@ -38,7 +38,7 @@ describe('true spatial coloring and shared economic allocation',()=>{
    paint:o.solid?band(SOLID_ELEMENTS[o.solid]):band('steam')}))}}
   const result=economy(doc)
   expect(result.spatialComplete).toBe(true)
-  expect(result.output.steam.div(raw.output.steam).toNumber()).toBeCloseTo(2.05*1.2)
+  expect(result.output.steam.div(raw.output.steam).toNumber()).toBeCloseTo(2.95*1.5)
   expect(result.paint!.lines.some(l=>l.law==='domain'&&Math.abs(l.score-1)<1e-8)).toBe(true)
   expect(analysis(doc).geometricFour).toBe(analysis(base).geometricFour)
  })
@@ -56,7 +56,7 @@ describe('true spatial coloring and shared economic allocation',()=>{
    o.paint=paintInterval(o.paint,lo,hi,e)
   }
   const doc={...base,spatial:{...base.spatial,objects}},result=economy(doc),raw=economy(base,false)
-  expect(result.output.fireEarthWater.div(raw.output.fireEarthWater).toNumber()).toBeCloseTo(2.05*1.2)
+  expect(result.output.fireEarthWater.div(raw.output.fireEarthWater).toNumber()).toBeCloseTo(2.95*1.5)
   expect(result.paint!.lines.find(l=>l.law==='link'&&l.element==='fireEarthWater')!.score).toBeCloseTo(1)
   const uniform={...doc,spatial:{...doc.spatial,objects:objects.map(o=>o.kind==='circle'?{...o,paint:band(elements[rings.indexOf(o.id)])}:o)}}
   const simple=economy(uniform)
@@ -81,7 +81,7 @@ describe('true spatial coloring and shared economic allocation',()=>{
   raw=addSpatial(raw,'solid',{x:0,y:0,z:0,r:.4/3,rz:Math.PI/2},{solid:'tetrahedron'})
   const colored={...raw,spatial:{...raw.spatial,objects:raw.spatial.objects.map(o=>({...o,paint:band('fire')}))}}
   const result=economy(colored),base=economy(raw,false)
-  expect(result.output.fire.div(base.output.fire).toNumber()).toBeCloseTo(2.5)
+  expect(result.output.fire.div(base.output.fire).toNumber()).toBeCloseTo(4)
   expect(result.paint!.lines.filter(l=>l.law==='duality'&&Math.abs(l.score-1)<1e-8)).toHaveLength(2)
   const wrong={...colored,spatial:{...colored.spatial,objects:colored.spatial.objects.map((o,i)=>i?{...o,paint:band('water')}:o)}}
   expect(economy(wrong).paint!.lines.filter(l=>l.law==='duality').every(l=>l.score===0)).toBe(true)
