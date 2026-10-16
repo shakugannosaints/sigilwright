@@ -1,5 +1,5 @@
 import { dist, TAU, type V2 } from '../math/vec'
-import { v3 } from '../spatial/math'
+import { v3 } from './vector'
 import type { CircleF, Core, Curve, ElementId, SigilAnalysis, SigilDoc } from '../sigil/types'
 import { circleParameter, type PaintGeometry } from './geometry'
 import type { FillEdge, PaintBand } from './types'

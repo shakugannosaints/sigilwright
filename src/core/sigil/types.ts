@@ -35,8 +35,6 @@ export interface SigilDoc {
   /** A painted reference interface; never a geometric primitive or a permission receipt. */
   paint?: import('../paint/types').BoundaryPaint
   /** Missing means the original planar format. Renderer state is never persisted here. */
-  dimension?: 2 | 3
-  spatial?: import('../spatial/types').SpatialBody
   shapes: ShapeDef[]
   nextSeq: number
   /** Intended use for coreless designs; older documents default to amplification. */
@@ -111,20 +109,16 @@ export interface Xf {
 
 export type BaseElementId = 'fire' | 'earth' | 'water' | 'wind'
 export type FusedElementId = 'steam' | 'magma' | 'thunder' | 'dust'
-export type ExtendedFusedElementId = 'fireWind' | 'earthWater'
-export type TernaryElementId = 'fireEarthWater' | 'fireEarthWind' | 'fireWaterWind' | 'earthWaterWind'
-export type SecondaryElementId = FusedElementId | ExtendedFusedElementId
+export type SecondaryElementId = FusedElementId
 /** Aether: the fifth element of chapter III (pentagon cores). Stored, spent on aether upgrades. */
 export type AetherId = 'aether'
-export type ElementId = BaseElementId | SecondaryElementId | TernaryElementId | AetherId
+export type ElementId = BaseElementId | SecondaryElementId | AetherId
 /** The four elements produced by cores. */
 export const BASE_ELEMENTS: BaseElementId[] = ['fire', 'earth', 'water', 'wind']
 /** Fused elements, produced by confluence and the fusion node. */
 export const FUSED_ELEMENTS: FusedElementId[] = ['steam', 'magma', 'thunder', 'dust']
-export const EXTENDED_FUSED_ELEMENTS: ExtendedFusedElementId[] = ['fireWind', 'earthWater']
-export const SECONDARY_ELEMENTS: SecondaryElementId[] = [...FUSED_ELEMENTS, ...EXTENDED_FUSED_ELEMENTS]
-export const TERNARY_ELEMENTS: TernaryElementId[] = ['fireEarthWater', 'fireEarthWind', 'fireWaterWind', 'earthWaterWind']
-export const ELEMENTS: ElementId[] = [...BASE_ELEMENTS, ...SECONDARY_ELEMENTS, ...TERNARY_ELEMENTS, 'aether']
+export const SECONDARY_ELEMENTS: SecondaryElementId[] = [...FUSED_ELEMENTS]
+export const ELEMENTS: ElementId[] = [...BASE_ELEMENTS, ...SECONDARY_ELEMENTS, 'aether']
 /** Fusion recipes: fused element ← two base elements. */
 export const FUSIONS: Record<FusedElementId, [BaseElementId, BaseElementId]> = {
   steam: ['fire', 'water'], magma: ['fire', 'earth'], thunder: ['wind', 'water'], dust: ['earth', 'wind'],
@@ -248,20 +242,13 @@ export interface SubInfo {
 export interface AnalyzeContext {
   /** Economic-only coloring context. It is not part of geometric quality or trial rights. */
   paint?: import('../paint/types').PaintContext
-  spatialCoating?: import('../paint/types').PaintContext
   /** Ephemeral economic callbacks; never serialized, used by geometric proofs or scoring. */
   paintRuntime?: import('../paint/planar').PlanarPaintSession & { inherited?: Partial<Record<ElementId, number>> }
   paintFusionGain?(sources: string[], domains: string[], element: ElementId): number
-  paintSpatial?: import('../paint/spatial').SpatialPaintSession
   paintDocument?(did:number):SigilDoc|undefined
-  paintNodeDocument?(node:string):SigilDoc|undefined
   paintDepth?:number
   /** Economic inputs stay out of the geometry context/cache identity. */
   elementIncome?: Partial<Record<ElementId,string>>
-  planarEconomy?(did:number):Record<ElementId,import('break_eternity.js').default>|undefined
-  planarDetails?(did:number, budget?:{dilution:number;used:number;inherited?:Partial<Record<ElementId,number>>;spatial?:boolean}):import('./economy').SigilEconomy|undefined
-  planarSource?(did:number,source:string,budget?:{dilution:number;used:number;inherited?:Partial<Record<ElementId,number>>;spatial?:boolean}):{element:ElementId;value:string}|undefined
-  dimension?: { level: number; capacity: number; depth: number; planeLevel?:number; abilities?:string[] }
   ink?: InkContext
   capacity: number
   /** Minimum shape size (fraction of ward radius). */
@@ -338,7 +325,6 @@ export interface CoreResult {
 }
 
 export interface SigilAnalysis {
-  spatial?: import('../spatial/types').SpatialResult
   /** Resolved geometry factors, shared with the preview worker and the editor breakdown. */
   factors?: { global: number; amp: number; ampK: number; ampBaseT: number; throughput: number }
   /** Editor-only fixed curve benchmark; populated by preview, including its worker. */

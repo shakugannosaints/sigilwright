@@ -29,19 +29,17 @@ import { Tip, TipBody } from '../kit/Tip'
 import { SigilThumb } from '../sigil/render'
 import { resonate, sfx } from '../audio/sfx'
 import { useDiscoveryReveal } from './reveal'
-import { SpatialStudio } from '../spatial/SpatialStudio'
-import { beginDimensionTransition, getDimensionTransition } from '../spatial/DimensionTransition'
 import { InscriptionMenu } from './InscriptionMenu'
 import { useLibrarySummaries } from '../blueprint/useLibrarySummaries'
 import { summariesFor } from '../blueprint/librarySummaries'
 import type { SigilAnalysis, SigilDoc } from '../../core/sigil/types'
 import { canPaintTool } from '../../core/paint/progression'
-const hasDrawing=(doc:SigilDoc)=>doc.shapes.length>0||!!doc.spatial?.objects.length||!!doc.paint?.bands.length||!!doc.areaPaint?.fills.some(f=>f.color)
+const hasDrawing=(doc:SigilDoc)=>doc.shapes.length>0||!!doc.paint?.bands.length||!!doc.areaPaint?.fills.some(f=>f.color)
 
 function createStudioDesign(name: string, doc: SigilDoc, unresolved = false): string | undefined {
   try { return game.createDesign(name, doc, undefined, unresolved) }
   catch (error) {
-    if (!(error instanceof Error) || !['ink.insufficient','spatial.issue.reference'].includes(error.message)) throw error
+    if (!(error instanceof Error) || !['ink.insufficient'].includes(error.message)) throw error
     useUI.getState().toast({ tone: 'plain', titleKey: error.message })
     return undefined
   }
@@ -372,11 +370,9 @@ function PlanarStudio() {
   return (
     <div className="view studio" data-panel-layout="studio" style={panelStyle}>
       <div className="studio-top">
-        <span className="chip">{t('spatial.dimension2')}</span>
         <DesignMenu onPick={id => useUI.getState().openStudio(id)} />
         <InsertMenu />
         <InscriptionMenu analysis={analysis} />
-        {game.hasResearch('r.dimension.entry')&&<button className="btn ghost sm" onClick={newSpatialDrawing}>{t('spatial.switch3')}</button>}
         <span className="st-sep" />
         <input className="st-name serif" value={st.name} spellCheck={false} maxLength={24}
           onChange={e => st.set({ name: e.target.value })} onKeyDown={e => { e.stopPropagation(); if (e.key === 'Enter') (e.target as HTMLInputElement).blur() }} />
@@ -439,10 +435,9 @@ function PlanarStudio() {
   )
 }
 
-/** Both dimensions share the same saved draft, undo contract and unsaved-work guard. */
+/** Preserve the working draft and unsaved-work guard across editor navigation. */
 export function Studio() {
-  const doc=useStudio(s=>s.doc),nonce=useUI(s=>s.studioNonce),want=useUI(s=>s.studioDesign),resume=useUI(s=>s.studioResume)
-  const modal=useUI(s=>s.modal)
+  const nonce=useUI(s=>s.studioNonce),want=useUI(s=>s.studioDesign),resume=useUI(s=>s.studioResume)
   const loaded=useRef(-1)
   useEffect(()=>{
     if(loaded.current===nonce)return
@@ -456,21 +451,5 @@ export function Studio() {
     }
     cur.load(want,{resume})
   },[nonce,want,resume])
-  useEffect(()=>{
-    if(loaded.current!==nonce||useUI.getState().modal||getDimensionTransition())return
-    const cur=useStudio.getState()
-    if(cur.trial||!game.hasResearch('r.dimension.entry'))return
-    const cross=()=>{if(useStudio.getState().doc.dimension!==3)useStudio.getState().load(undefined,{dimension:3})}
-    if(game.state.flags['dimension.arrivalPending']) {
-      cross();delete game.state.flags['dimension.arrivalPending'];saveNow();return
-    }
-    beginDimensionTransition(cur.doc,cur.planarView,cross)
-  },[nonce,doc,modal])
-  return doc.dimension===3?<SpatialStudio/>:<PlanarStudio/>
+  return <PlanarStudio/>
 }
-export function switchStudioDimension(dimension:2|3):void {
-  if(dimension===3&&!game.hasResearch('r.dimension.entry'))return
-  useStudio.getState().load(undefined,{dimension})
-  useUI.getState().setView('studio')
-}
-export function newSpatialDrawing():void { switchStudioDimension(3) }

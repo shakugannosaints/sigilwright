@@ -11,8 +11,6 @@ import { curvesPath, packNestedPaint, rayFadeRange, shapeGeom, SigilVector, STUD
 import { NestedTileClient } from '../sigil/tile-client'
 import type { PaintPath, PaintPlan } from '../sigil/tile-plan'
 import { coloredPaths } from '../sigil/inkDrawing'
-import { spatialDrawing, spatialProjection } from '../../core/spatial/drawing'
-import { circlePoints, v3 } from '../../core/spatial/math'
 
 export const ALBUM_EXPORT_PIXELS = 2048
 const ART_VERSION = 'album-art-2'
@@ -24,12 +22,6 @@ export function albumArtwork(doc: SigilDoc, lookup: (id: string) => SigilDoc | u
   let extent = doc.ins?.text ? Math.max(INS_VIEW_R, INS_BAND.outer + Math.abs(doc.ins.offset ?? 0) + INS_BAND.h * (doc.ins.size ?? 1) * 1.5) : 1
   const paths: PaintPath[] = [{ d: curvesPath([{ t: 'circle', c: { x: 0, y: 0 }, r: 1 }]), fade: null,
     ink: A.inkToken, opacity: A.thumbWardOpacity, width: A.thumbWardStroke }]
-  if(doc.dimension===3) {
-    const drawing=spatialDrawing(doc,lookup)
-    for(const p of drawing.paths)paths.push({d:p.points.map((q,i)=>{const s=spatialProjection(q);return `${i?'L':'M'}${s.x},${s.y}`}).join(''),fade:null,ink:p.color??A.inkToken,opacity:p.guide?.3:.85,width:1})
-    for(const s of drawing.spheres){const c=spatialProjection(s.c);paths.push({d:curvesPath([{t:'circle',c,r:s.r}]),fade:null,ink:'--ley',opacity:.55,width:1})
-      for(const n of [v3(0,1,0),v3(1,0,0)])paths.push({d:circlePoints({c:s.c,r:s.r,n}).map((q,i)=>{const p=spatialProjection(q);return `${i?'L':'M'}${p.x},${p.y}`}).join(''),fade:null,ink:'--ley',opacity:.3,width:1})}
-  }
   for (const s of doc.shapes) {
     const g = shapeGeom(s.prim, s.p)
     if (!g) continue
@@ -48,8 +40,7 @@ export function albumArtwork(doc: SigilDoc, lookup: (id: string) => SigilDoc | u
     definitions: [{ key: root, depth: 0, paths, extent, children: [] }, ...packed.definitions] }
   const identity = JSON.stringify([ART_VERSION, A.version, bitmapIdentity(doc), ...nested.definitions.map(d => [d.key, bitmapIdentity(d.doc)])])
   const captured=new Map<string,SigilDoc>()
-  if(doc.dimension===3){const pending=[doc];while(pending.length){const d=pending.pop()!;for(const o of d.spatial?.objects??[])if(o.kind==='planar'||o.kind==='reference'){const id=`d${o.p.did}`,child=lookup(id);if(child&&!captured.has(id)){captured.set(id,child);pending.push(child)}}for(const s of d.shapes)if(s.prim==='sub'){const id=`d${s.p.did}`,child=lookup(id);if(child&&!captured.has(id)){captured.set(id,child);pending.push(child)}}}}
-  return { doc, nested, plan, frame, identity:doc.dimension===3?`${identity}|${bitmapIdentity(plan)}`:identity,lookup:(id:string)=>captured.get(id) }
+  return { doc, nested, plan, frame, identity,lookup:(id:string)=>captured.get(id) }
 }
 export type AlbumArtwork = ReturnType<typeof albumArtwork>
 

@@ -11,7 +11,7 @@ it.each(['zh-CN','en-US'] as const)('summarizes hundreds of contributions by law
   setLocale(locale)
   const result:PaintResult={version:1,complete:true,used:0,budget:48,dilution:1,
     source:Object.fromEntries(Array.from({length:200},(_,i)=>['c'+i,1.15])),fusion:{f1:1.1,f2:1.2},
-    lines:Array.from({length:300},(_,i)=>({law:i<200?'core':'symmetry',score:i<100?0:1,gain:i<100?0:.15,active:true,ids:['s'+i],element:'fire'}))}
+    lines:Array.from({length:300},(_,i)=>({law:i<200?'core':'reference',score:i<100?0:1,gain:i<100?0:.15,active:true,ids:['s'+i],element:'fire'}))}
   const html=renderToStaticMarkup(<PaintAnalysis result={result} highlight={()=>{}}/>)
   expect(html.match(/class="paint-law-group"/g)).toHaveLength(2)
   expect(html).toContain(t('coating.relations',{n:200}))

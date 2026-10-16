@@ -1,6 +1,5 @@
 import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode, type SVGProps } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
-import { SpatialThumb } from '../spatial/SpatialThumb'
 import { PreviewPlaceholder, useSigilPreviews } from '../kit/PreviewPolicy'
 import { SIGIL_APPEARANCE as A, SIGIL_COLOR_TOKENS } from './appearance'
 import { coloredPaths, coloredBoundaryPaths, InkOverlay } from './inkDrawing'
@@ -117,9 +116,9 @@ export function setDesignLookup(fn: (id: string) => SigilDoc | undefined, versio
 }
 
 /** Shared nested geometry; cycles and depth retain the original drawing rules. */
-export function NestedContents({ shapes, opacity = A.nestedOpacity, width = 1 }: { shapes: ShapeDef[]; opacity?: number; width?: number }) {
+export function NestedContents({ shapes, opacity = A.nestedOpacity, width = 1, lookup = designLookup }: { shapes: ShapeDef[]; opacity?: number; width?: number; lookup?:(id:string)=>SigilDoc|undefined }) {
   const prefix = `nest${useId().replace(/[^a-zA-Z0-9]/g, '')}`
-  const plan = buildNestedDrawing(shapes, designLookup)
+  const plan = buildNestedDrawing(shapes, lookup)
   const ids = new Map(plan.definitions.map((d, i) => [d.key, `${prefix}-${i}`]))
   const use = (n: NestedUse) => <use key={n.id} href={`#${ids.get(n.ref)}`}
     transform={`translate(${f(n.c.x)},${f(n.c.y)}) rotate(${f((n.rot * 180) / Math.PI)}) scale(${f(n.r)} ${f(n.r * (n.w ?? 1))})`} />
@@ -266,7 +265,7 @@ export interface SigilThumbProps {
 }
 
 /** Vector renderer, also retained for tracing ceremonies and DOM-free exports. */
-export const SigilVector = memo(function SigilVector({ doc, analysis, size = 64, ward = true, glow = false, stroke = 1, className, draw, inscription = true, nestedContent, frame, drawingLookup, drawingVersion }: SigilThumbProps) {
+export const SigilVector = memo(function SigilVector({ doc, analysis, size = 64, ward = true, glow = false, stroke = 1, className, draw, inscription = true, nestedContent, frame, drawingLookup }: SigilThumbProps) {
   const clipId = useMemo(() => `swc${++clipSeq}`, [])
   const byId = useMemo(() => {
     const m = new Map<string, { id: string; active: boolean }>()
@@ -278,7 +277,6 @@ export const SigilVector = memo(function SigilVector({ doc, analysis, size = 64,
     return g ? { id: s.id, curves: g.curves, guide: !!s.guide } : null
   }).filter(Boolean) as { id: string; curves: Curve[]; guide: boolean }[], [doc])
   const cores = analysis?.cores ?? []
-  if(doc.dimension===3)return <SpatialThumb doc={doc} size={size} className={className} lookup={drawingLookup??designLookup} version={drawingVersion??designVersion()}/>
   const ins = inscription && ward && doc.ins?.text ? doc.ins : undefined
   const vr = frame?.radius ?? (ins ? INS_VIEW_R : 1.12)
   // Thumbnails clip just outside the ward, so rays dissolve inside the frame.
@@ -309,7 +307,7 @@ export const SigilVector = memo(function SigilVector({ doc, analysis, size = 64,
           )
         })}
         <InkOverlay doc={doc} stroke={stroke} shapeOpacity={s => !analysis || byId.get(s.id)?.active ? 1 : A.thumbInactiveOpacity} />
-        {nestedContent === undefined ? <NestedContents shapes={doc.shapes} opacity={A.nestedThumbOpacity} width={stroke} /> : nestedContent}
+        {nestedContent === undefined ? <NestedContents shapes={doc.shapes} opacity={A.nestedThumbOpacity} width={stroke} lookup={drawingLookup} /> : nestedContent}
         {ins && <InscriptionRing spec={ins} counted={analysis?.ins?.counted} detail={size >= 120} stroke={stroke * 0.9} />}
       </g>
     </svg>
@@ -336,7 +334,6 @@ function observeThumb(element: Element, change: (visible: boolean) => void) {
 export const SigilThumb = memo(function SigilThumb(props: SigilThumbProps) {
   const enabled = useSigilPreviews()
   if (!enabled) return <PreviewPlaceholder size={props.size} className={props.className}/>
-  if(props.doc.dimension===3)return <SpatialThumb doc={props.doc} size={props.size} className={props.className} lookup={props.drawingLookup??designLookup} version={props.drawingVersion??designVersion()}/>
   if (props.draw || typeof document === 'undefined') return <SigilVector {...props} />
   return <CachedThumb {...props} />
 })

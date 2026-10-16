@@ -1,39 +1,12 @@
 import { R, defineResearch, defineRule, defineStar } from '../../core/registry'
 import Decimal from 'break_eternity.js'
-import { SECONDARY_ELEMENTS, TERNARY_ELEMENTS, type ElementId } from '../../core/sigil/types'
+import { SECONDARY_ELEMENTS, type ElementId } from '../../core/sigil/types'
 import { elementBases } from '../../core/elements'
 import { paintCoefficient, PAINT_COEFFICIENTS, PAINT_LAWS, type PaintLaw } from '../../core/paint/types'
-import { paintColorResearch, paintGrade, paintLawResearch, planarPaintGrade, PLANAR_PAINT_STAGES } from '../../core/paint/progression'
+import { paintColorResearch, paintLawResearch, planarPaintGrade, PLANAR_PAINT_STAGES } from '../../core/paint/progression'
 import type { ResearchDef } from '../../core/economy/types'
 import { PAINT_STARS } from '../../core/paint/stars'
 
-// Spatial and historical bills. Planar studies use PLANAR_COATING_COSTS below.
-// Live production rates never participate in quoting.
-export const COATING_COSTS: Record<string, Record<string, string>[]> = {
-  entry: [{ insight: '1e84' }],
-  earth: [{ insight: '2.4e84' }], water: [{ insight: '2.4e84' }], wind: [{ insight: '2.4e84' }],
-  aether: [{ insight: '3e84', aether: '1e55' }],
-  secondary: [{ insight: '3e84' }], extended: [{ fireWind: '3e60', earthWater: '3e60' }],
-  ternary: [{ fireEarthWater: '8e78', fireEarthWind: '8e78' }],
-  reference: [{ insight: '3e84', aether: '1e55' }], weave: [{ insight: '3e84', aether: '1e55' }],
-  domain: [{ insight: '3e84', aether: '1e55' }], symmetry: [{ fireWind: '3e60', earthWater: '3e60' }],
-  link: [{ fireWind: '3e60', earthWater: '3e60' }], duality: [{ fireWind: '3e78', earthWater: '3e78' }],
-  ampCapacity: [{ insight: '3e84', aether: '1e55' }], ampFollow: [{ insight: '3e84', aether: '1e55' }],
-  capacity: [
-    { insight: '3e84', aether: '1e55' }, { fireWind: '3e60', earthWater: '3e60' },
-    { fireWind: '3e78', earthWater: '3e78' }, { fireEarthWater: '8e78', fireEarthWind: '8e78' },
-    { fireEarthWater: '2e79', fireEarthWind: '2e79', fireWaterWind: '2e79', earthWaterWind: '2e79' },
-  ],
-  refine: [
-    { insight: '2.4e84' }, { insight: '3.84e84', aether: '1.6e55' },
-    { insight: '3e84', steam: '1e46' }, { insight: '4.8e84', aether: '1.6e55', magma: '1.6e46' },
-    { insight: '3e84', fireWind: '3e60' }, { aether: '1.6e55', earthWater: '4.8e60' },
-    { fireWind: '3e60', earthWater: '3e60' }, { fireWind: '4.8e60', earthWater: '4.8e60', aether: '1.6e55' },
-    { fireEarthWater: '8e78' }, { fireEarthWind: '1.28e79' },
-    { fireEarthWater: '1e79', fireEarthWind: '1e79', fireWaterWind: '1e79', earthWaterWind: '1e79' },
-    { fireEarthWater: '1.6e79', fireEarthWind: '1.6e79', fireWaterWind: '1.6e79', earthWaterWind: '1.6e79', aether: '1.6e55' },
-  ],
-}
 /** Historical bills and records remain readable; new purchases use PAINT_STARS. */
 const scaledBill=(research:string,factor:number)=>{
   const r=R.research.must(research)
@@ -70,26 +43,18 @@ const study = (key: string, requires: string[], chapter: number, row: number, bi
   branch: 'boundary', requires,
   nameKey: 'rs.coating.' + key.replace('r.coating.', ''), descKey: 'rs.coating.' + key.replace('r.coating.', '') + '.desc',
   icon: 'inscription', col: planarPositions[key]?.[0]??chapter-1, row:planarPositions[key]?.[1]??row,
-  cost: planarTiers[key]?PLANAR_COATING_COSTS[bill]:COATING_COSTS[bill][0], unlocks: {}, ...extra, retired: true,
+  cost: PLANAR_COATING_COSTS[bill]??(bill==='capacity'?capacityCosts[0]:PLANAR_COATING_REFINEMENT_COSTS[0]), unlocks: {}, ...extra, retired: true,
 })
 study('entry', ['r.sub.curve','r.spiral'], 1, 0, 'entry', { unlocks: { tools: ['paint'], rules: ['paint.core','paint.coreRegion'] } })
 study('law.coreRegion', ['r.coating.entry'], 1, 5, 'entry', {campaign:undefined,chapter:undefined,tier:1,visibleAfter:undefined,requiresFlag:undefined})
 for (const [i, e] of (['earth', 'water', 'wind'] as const).entries()) study('color.' + e, ['r.coating.entry', ['r.square','r.hex','r.segment'][i]], 1, i + 1, e)
 study('color.aether', ['r.coating.entry','r.pent'], 3, 4, 'aether')
-for (const [i, e] of [...SECONDARY_ELEMENTS, ...TERNARY_ELEMENTS].entries()) {
-  const chapter = i >= 6 ? 5 : i >= 4 ? 3 : 2
-  const main = chapter === 5 ? 'ternary' : chapter === 3 ? 'binary' : 'spheres'
-  const requires = ['r.coating.entry', ...(i<4?['r.fusion','r.ley']:['r.dimension.'+main]), ...(elementBases(e) ?? []).map(paintColorResearch)]
-  study('color.' + e, [...new Set(requires)], chapter, i >= 6 ? i - 6 : i >= 4 ? i - 4 : i,
-    chapter === 5 ? 'ternary' : chapter === 3 ? 'extended' : 'secondary')
+for (const [i, e] of SECONDARY_ELEMENTS.entries()) {
+  study('color.' + e, ['r.coating.entry','r.fusion','r.ley',...(elementBases(e) ?? []).map(paintColorResearch)], 2, i, 'secondary')
 }
 export const COATING_LAW_STUDIES: Record<Exclude<PaintLaw, 'core'|'coreRegion'>, { chapter: number; requires: string[] }> = {
   reference: { chapter: 1, requires: ['r.coating.entry', 'r.sub.full'] },
-  weave: { chapter: 2, requires: ['r.coating.entry', 'r.dimension.spheres'] },
-  domain: { chapter: 2, requires: ['r.coating.law.weave', 'r.dimension.binaryGeometry'] },
   symmetry: { chapter: 3, requires: ['r.coating.entry', 'r.sub.follow3', 'r.symcap2'] },
-  link: { chapter: 3, requires: ['r.coating.law.weave', 'r.dimension.link'] },
-  duality: { chapter: 4, requires: ['r.coating.entry', 'r.dimension.duality'] },
   ampCapacity: { chapter: 1, requires: ['r.coating.entry', 'r.sub.full', 'r.amplifier'] },
   ampFollow: { chapter: 5, requires: ['r.coating.law.ampCapacity', 'r.sub.follow4'] },
   fusionRegion: {chapter:2,requires:['r.coating.entry','r.fusion','r.ley']},
@@ -105,8 +70,8 @@ for (const [i, law] of PAINT_LAWS.entries()) {
   study('refine.' + law, [paintLawResearch(law)], law === 'core'||law==='coreRegion' ? 1 : COATING_LAW_STUDIES[law].chapter, i,
     'refine', { branch: 'deepen', levels: 12, gateRule: 'paint.' + law,
       ...(planarLaws.has(law)?{campaign:undefined,chapter:undefined,tier,visibleAfter:undefined,visibleAfterResearch:paintLawResearch(law),requiresFlag:undefined,col:20+(tier??1)-4,row:[...planarLaws].indexOf(law)}:{}),
-      levelCap: s => (planarLaws.has(law)?planarPaintGrade(s):paintGrade(s)) * 2,
-      costAt: level => (planarLaws.has(law)?PLANAR_COATING_REFINEMENT_COSTS:COATING_COSTS.refine)[Math.min(11, level)],
+      levelCap: s => planarPaintGrade(s) * 2,
+      costAt: level => PLANAR_COATING_REFINEMENT_COSTS[Math.min(11, level)],
       show: level => {
         const make = (n: number) => paintCoefficient({ version: 1, mode:planarLaws.has(law)?'planar':undefined, grade: 6, budget: 48, colors: [], laws: [], levels: { [law]: n } }, law)
         const display=(n:number)=>String(Number(make(n).toFixed(4)))

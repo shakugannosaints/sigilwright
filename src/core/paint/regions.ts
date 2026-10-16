@@ -1,6 +1,6 @@
 import { distToCurve } from '../geometry/intersect'
 import { inConvexPolygon, dist, type V2 } from '../math/vec'
-import { v3 } from '../spatial/math'
+import { v3 } from './vector'
 import type { CircleF, Core, ElementId, SigilAnalysis, SigilDoc } from '../sigil/types'
 import type { RegionEdge } from '../geometry/regions'
 import { areaCoverage, type ColorCell } from './area-coverage'

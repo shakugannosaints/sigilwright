@@ -122,11 +122,11 @@ describe('authored planar region colors',()=>{
   expect(bundle.designs[0].doc.areaPaint).toEqual(d.areaPaint)
   expect(sameDoc(d,split())).toBe(false);expect(geometryDoc(d)).toEqual(geometryDoc(split()))
  })
- it('does not accept malformed, excessive or spatial region-paint data',()=>{
+ it('does not accept malformed or excessive region-paint data',()=>{
   const d=bucket(circle(),0,0,'fire')
   expect(validAreaPaint(d.areaPaint)).toBe(true)
   const bad=structuredClone(d.areaPaint!);bad.fills[0].loops[0][0].curve={t:'circle',c:{x:NaN,y:0},r:1}
-  expect(validAreaPaint(bad)).toBe(false);expect(validDocumentPaint({...d,dimension:3})).toBe(false)
+  expect(validAreaPaint(bad)).toBe(false)
   expect(validAreaPaint({...d.areaPaint,fills:Array.from({length:513},(_,i)=>({...d.areaPaint!.fills[0],id:i+1})),nextId:514})).toBe(false)
  })
  it('ignores guides and exposes a reference boundary without expanding its private contents',()=>{

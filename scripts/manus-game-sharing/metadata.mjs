@@ -337,7 +337,7 @@ export function verifyShareSite(root, site) {
 }
 
 /** Shared by the portable Web build hook and the immutable browser snapshot builder. */
-export function assembleThreejsShareSite(projectDir, outputDirectory, preparation) {
+export function assembleGameShareSite(projectDir, outputDirectory, preparation) {
   const root = realpathSync(projectDir), project = readProjectShare(root)
   if (!project) return null
   if (typeof outputDirectory !== 'string' || !/^[\w./-]+$/.test(outputDirectory) ||

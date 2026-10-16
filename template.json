@@ -1,10 +1,10 @@
 {
-  "id": "game-3d",
+  "id": "sigilwright",
   "kind": "game",
-  "engine": "threejs",
+  "engine": "react",
   "status": "draft",
-  "name": "3D Game Template (three.js)",
-  "description": "A three.js + Rapier browser 3D game foundation: fixed-step loop, unified keyboard/gamepad/touch input, physics helpers, quality tiers, audio buses, versioned saves and bilingual HTML/CSS game UI, with a complete third-person sky-islands collection game as the reference.",
+  "name": "Sigilwright",
+  "description": "A two-dimensional sigil-building incremental game with geometric analysis, production blueprints, permanent coloring, a star chart, versioned saves and bilingual React UI.",
   "capabilities": [
     "static"
   ]

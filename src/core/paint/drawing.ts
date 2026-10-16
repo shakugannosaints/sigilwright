@@ -15,7 +15,6 @@ export interface PaintEditor {
 }
 export const defaultPaintEditor=():PaintEditor=>({mode:'fill',target:'fill',color:'fire',strength:1,erase:false,range:'section',rangeFrom:0,rangeTo:1,selectedOnly:false,rotations:1,mirror:false,cx:0,cy:0,axis:90,showAreas:true,sourceSnap:true,fillRange:'region',fusionWidth:.2})
 export function replaceDrawingColor(doc:SigilDoc,from:ElementId,to:ElementId):SigilDoc {
-  if(doc.dimension===3)throw new Error('paint.editor.planarOnly')
   if(!ELEMENTS.includes(from)||!ELEMENTS.includes(to))throw new Error('paint.invalid')
   if(from===to)return doc
   const bands=(xs:PaintBand[]|undefined)=>xs?.map(b=>b.color===from?{...b,color:to}:b)
@@ -27,7 +26,6 @@ export function replaceDrawingColor(doc:SigilDoc,from:ElementId,to:ElementId):Si
  * still consult the game's researched PaintContext. */
 const drawingContext:PaintContext={version:1,grade:1,budget:Infinity,colors:[...ELEMENTS],laws:[],levels:{}}
 export function editStroke(doc:SigilDoc,ids:readonly string[],bands:Pick<PaintBand,'from'|'to'>[],color?:ElementId,strength=1):SigilDoc {
-  if(doc.dimension===3)throw new Error('paint.editor.planarOnly')
   let next=doc
   for(const band of bands){
     if(!Number.isFinite(band.from)||!Number.isFinite(band.to)||band.from<0||band.to>1||band.to<band.from)throw new Error('paint.invalid')

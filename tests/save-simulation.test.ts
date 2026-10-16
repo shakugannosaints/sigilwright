@@ -32,22 +32,16 @@ beforeEach(() => { SimulationWorker.instances = []; vi.stubGlobal('Worker', Simu
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks() })
 
 describe('startup settlement keeps game semantics', () => {
-  it('prepares a migrated old stage as a fresh game without old offline income', () => {
-    const g = deployed(), engine = new SaveSimulationEngine()
-    g.state.flags['ink.0'] = 1; g.state.flags['ink.entryPending'] = 1; g.state.res['ink.raw'] = new Decimal(1)
-    const now = Date.now()
-    const prepared = engine.compute({ id: 1, kind: 'begin', raw: serialize(g.state), now, offline: true, waiting: 3600 })
-    expect(prepared.progress).toBeUndefined(); expect(prepared.report).toBeUndefined()
-    const tick = engine.compute({ id: 2, kind: 'tick', now: now + 500, dt: .5, onlineSeconds: .5, absent: 600 })
-    const state = deserialize(tick.raw)
-    expect(state.life.playTime).toBe(.5)
-    expect(prepared.report).toBeUndefined();expect(tick.report).toBeUndefined()
-    expect(state.res.mana.gt(0)).toBe(true); expect(state.res['ink.raw']).toBeUndefined()
-    expect(state.lastSeen).toBe(deserialize(prepared.raw).lastSeen)
-    expect(state.flags['ink.entryPending']).toBeUndefined()
-    expect(state.flags['dimension.migrated']).toBe(1)
-    expect(state.designs.d2.unresolved).toBe(true)
+  it('preserves an old planar stage and queues its legitimate waiting time without creating a template run',()=>{
+    const g=deployed(),engine=new SaveSimulationEngine(),now=g.state.lastSeen,ids=[...g.state.designOrder],created=g.state.created
+    g.state.flags['ink.0']=1;g.state.flags['ink.entryPending']=1;g.state.res['ink.raw']=new Decimal(1)
+    const prepared=engine.compute({id:1,kind:'begin',raw:serialize(g.state),now,offline:true,waiting:3600}),state=deserialize(prepared.raw)
+    expect(prepared.progress?.total).toBe(3600)
+    expect(prepared.report).toBeUndefined();expect(state.life.playTime).toBe(g.state.life.playTime)
+    expect(state.designOrder).toEqual(ids);expect(state.created).toBe(created)
+    expect(state.res['ink.raw']).toBeUndefined();expect(state.flags['ink.entryPending']).toBeUndefined()
   })
+
   it('preserves exact offline gains, automatic purchases and unlocks, including the offline cap', () => {
     const original = deployed(); original.state.stars = ['s.ink', 's.ring', 's.condense']; original.state.res.mana = new Decimal(1e8)
     const raw = serialize(original.state), now = 1_000_000 + 24 * 3600_000

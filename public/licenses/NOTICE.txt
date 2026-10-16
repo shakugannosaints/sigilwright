@@ -8,4 +8,4 @@ Fonts (SIL Open Font License 1.1, https://openfontlicense.org), subset by tools/
 
 Music: two original loops generated for this project (public/audio).
 Sound effects: synthesized at runtime with WebAudio (src/ui/audio/sfx.ts).
-Libraries: see package.json (React, @xyflow/react, zustand, three, break_eternity.js, fflate).
+Libraries: see package.json (React, @xyflow/react, zustand, break_eternity.js, fflate).

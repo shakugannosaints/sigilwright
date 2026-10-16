@@ -42,7 +42,6 @@ describe('editor design management and reforge shortcut', () => {
     const doc=triangle();doc.shapes[0].paint=[{from:0,to:1,color:'fire',strength:1}]
     const draft={name:'Existing colors',doc,editor:{tool:'paint'}}
     runtime.game.state.studioDraft=draft
-    runtime.game.state.studioDrafts={'2':draft}
     canvas().load(undefined,{resume:true})
     expect(canvas().tool).toBe('select')
     expect(canvas().doc.shapes[0].paint).toEqual(doc.shapes[0].paint)
@@ -457,33 +456,5 @@ describe('draft save compatibility', () => {
     const back = deserialize(JSON.stringify(raw))
     expect(back.studioDraft).toBeUndefined()
     expect(back.flags['test.saved']).toBe(1)
-  })
-})
-
-describe('independent dimension drafts', () => {
-  it('keeps both unsaved drawings, selections and undo through switches', () => {
-    runtime.game.state.research.push('r.dimension.entry');runtime.game.invalidate()
-    canvas().commit(triangle(),['s1']);canvas().set({name:'平面未保存',solveEnabled:false})
-    const planar=canvas().doc, history=canvas().undo
-    actions.switchStudioDimension(3)
-    expect(canvas().doc.dimension).toBe(3)
-    const spatial={...canvas().doc,spatial:{...canvas().doc.spatial!,objects:[{id:'o1',seq:1,kind:'point' as const,p:{x:0,y:0,z:0}}],nextSeq:2}}
-    canvas().commit(spatial,['o1']);canvas().set({name:'空间未保存'})
-    actions.switchStudioDimension(2)
-    expect(canvas().doc).toBe(planar);expect(canvas().undo).toBe(history);expect(canvas().selection).toEqual(['s1'])
-    expect(canvas().name).toBe('平面未保存');expect(canvas().solveEnabled).toBe(false)
-    actions.switchStudioDimension(3)
-    expect(canvas().doc).toBe(spatial);expect(canvas().name).toBe('空间未保存')
-    const restored=deserialize(serialize(runtime.game.state))
-    expect(restored.studioDrafts?.['2']?.doc.shapes).toHaveLength(1)
-    expect(restored.studioDrafts?.['3']?.doc.spatial?.objects).toHaveLength(1)
-    runtime.replaceGame(new Game(restored));actions.switchStudioDimension(2)
-    expect(canvas().doc.shapes).toHaveLength(1);expect(canvas().name).toBe('平面未保存')
-  })
-  it('starts a new drawing in the current dimension and clears buffers on save replacement', () => {
-    runtime.game.state.research.push('r.dimension.entry');runtime.game.invalidate()
-    actions.switchStudioDimension(3);canvas().load(undefined)
-    expect(canvas().doc.dimension).toBe(3)
-    runtime.replaceGame(new Game());expect(canvas().doc.dimension??2).toBe(2)
   })
 })

@@ -34,15 +34,11 @@ const placementPosition = (x: number, y: number) => useUI.getState().settings.bl
 const toggleSnap = () => useUI.getState().setSettings({ blueprintSnap: !useUI.getState().settings.blueprintSnap })
 
 // ── Undo stack for blueprint edits ─────────────────────────────
-type EditState=Pick<GameState,'blueprint'|'ley'|'spatialWorld'|'worldPlans'>
-// Saved world plans are immutable; keep their list by reference rather than cloning
-// every archived blueprint for every mouse gesture.
-const captureEdit=():EditState=>({...clone({blueprint:game.state.blueprint,ley:game.state.ley,spatialWorld:game.state.spatialWorld}),worldPlans:game.state.worldPlans})
+type EditState=Pick<GameState,'blueprint'|'ley'>
+const captureEdit=():EditState=>clone({blueprint:game.state.blueprint,ley:game.state.ley})
 function restoreEdit(s:EditState) {
   game.state.ley=clone(s.ley)
-  game.state.spatialWorld={...clone(s.spatialWorld),revision:game.state.spatialWorld.revision+1,run:{key:'',seconds:0}}
-  game.state.worldPlans=s.worldPlans
-  game.setBlueprint(s.blueprint,false)
+  game.setBlueprint(s.blueprint)
 }
 const undoStack: EditState[] = []
 const redoStack: EditState[] = []
@@ -100,7 +96,7 @@ function Palette({ state, onClose }: { state: PaletteState; onClose: () => void 
   const room = !!display && display.slotsUsed-released < display.slotsMax
   const canAddSigil = game.isUnlocked('node', 'sigil') && room
   const canAddType = (type: string) => game.isUnlocked('node', type) && (!R.nodes.get(type)?.usesSlot || room)
-    && (!['ink-source','world-source','world-core'].includes(type) || !game.state.blueprint.nodes.some(n => n.id!==target?.id&&n.type === type))
+    && (type!=='ink-source' || !game.state.blueprint.nodes.some(n => n.id!==target?.id&&n.type === type))
   const snap = useUI(s => s.settings.blueprintSnap)
   const [q, setQ] = useState('')
   const [idx, setIdx] = useState(0)

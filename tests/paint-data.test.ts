@@ -1,9 +1,7 @@
-import { describe, expect, it } from 'vitest'
+import { describe,expect,it } from 'vitest'
 import '../src/content'
 import { ELEMENTS, emptyDoc, type SigilDoc } from '../src/core/sigil/types'
 import { addShape, geometryDoc, sameDoc } from '../src/core/sigil/ops'
-import { addSpatial } from '../src/core/spatial/ops'
-import { emptySpatialDoc } from '../src/core/spatial/types'
 import { paintInterval, paintCoverage, correspondingCoverage, validPaintBands } from '../src/core/paint/profile'
 import { localPaintGeometry, measurePaint } from '../src/core/paint/geometry'
 import { exportDesign, importDesign } from '../src/core/save/save'
@@ -39,12 +37,6 @@ describe('permanent semantic coloring data and physical quota', () => {
     expect(measurePaint(parent, () => leaf).used).toBeCloseTo((1 + 2 * Math.PI) * .5)
     expect(measurePaint({ ...leaf, shapes: leaf.shapes.map(s => ({ ...s, guide: true })) }).used).toBeCloseTo(1 + 2 * Math.PI)
     expect(measurePaint(parent).complete).toBe(false)
-  })
-  it('charges sphere area independently of tessellation and rejects surface fragments', () => {
-    const doc = addSpatial(emptySpatialDoc(), 'sphere', { x: 0, y: 0, z: 0, r: .5 })
-    doc.spatial.objects[0].paint = full
-    expect(measurePaint(doc).used).toBeCloseTo(Math.PI / 2)
-    expect(localPaintGeometry(doc).surface).toBeCloseTo(Math.PI / 2)
   })
   it('terminates finite cyclic references and does not grant each layer a new budget', () => {
     const cyclic = addShape(stroke(), 'sub', { cx: 0, cy: 0, r: .5, rot: 0, did: 1 }).doc
@@ -93,7 +85,7 @@ describe('permanent semantic coloring data and physical quota', () => {
     const doc: SigilDoc = { nextSeq: 100002, shapes: Array.from({ length: 100001 }, (_, i) => ({
       id: 's' + (i + 1), seq: i + 1, prim: 'sub', p: { cx: 0, cy: 0, r: .3, rot: 0, did: 1 },
     })) }
-    expect(measurePaint(doc, () => undefined, 0, 0)).toEqual({ line: 0, surface: 0, used: 0, complete: true })
-    expect(measurePaint(doc, () => undefined, 1, 0).complete).toBe(false)
+    expect(measurePaint(doc, () => undefined, 0)).toEqual({ line: 0, surface: 0, used: 0, complete: true })
+    expect(measurePaint(doc, () => undefined, 1).complete).toBe(false)
   })
 })

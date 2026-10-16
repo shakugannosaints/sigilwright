@@ -1,6 +1,6 @@
 import { R } from '../../core/registry'
 import { BAL } from '../../content/economy/balance'
-import { t, listSeparator } from '../../i18n'
+import { t } from '../../i18n'
 import { MAX_LOOP_COMMANDS, MAX_LOOP_ITERATIONS, MAX_LOOP_SHAPES } from '../../core/commands/script'
 import { OVERLAP_FREE, OVERLAP_RETAIN } from '../../core/sigil/overlap'
 import { INK_FEED_REFERENCE } from '../../core/ink/production'
@@ -16,8 +16,6 @@ import { WIKI_ENTRIES, WIKI_GROUPS, type WikiBlock, type WikiEntry } from './wik
 import { game } from '../runtime'
 import { commandAvailable, glossaryAvailable } from '../kit/contentVisibility'
 import { mechanismReferences, fusionRecipeRows, paintProgressRows } from './mechanismReference'
-import { WORLD_CORE_DEMAND, WORLD_BIRTH_SECONDS, WORLD_SURPLUS } from '../../core/spatial/worldBalance'
-import { SPATIAL_SOLID_GROWTH } from '../../content/economy/dimension'
 import { PAINT_COEFFICIENTS, paintCoefficient } from '../../core/paint/types'
 import { exampleForRule, referenceExamples } from './referenceExamples'
 
@@ -37,13 +35,9 @@ export function wikiText(key: string): string {
   const lawKey = /^wiki\.processing\.(?:method\.[\w-]+|spatial\.(?:rooms|weave|hole|compound))$/.test(key)
     ? key.slice('wiki.'.length) : undefined
   return t(key, { iterations: MAX_LOOP_ITERATIONS, commands: MAX_LOOP_COMMANDS, shapes: MAX_LOOP_SHAPES,
-    worldSeconds:WORLD_BIRTH_SECONDS,worldSurplus:WORLD_SURPLUS*100,
-    solidGrowth:String(SPATIAL_SOLID_GROWTH.solids).replace('e+','e'),ternaryGrowth:SPATIAL_SOLID_GROWTH.ternary,compoundGrowth:SPATIAL_SOLID_GROWTH.compound,
-    growthExampleMiddle:10*SPATIAL_SOLID_GROWTH.ternary,growthExampleFinal:10*SPATIAL_SOLID_GROWTH.ternary*SPATIAL_SOLID_GROWTH.compound,
     coreNext:paintCoefficient({version:1,mode:'planar',grade:1,budget:8,colors:[],laws:[],levels:{core:1}},'core'),
     coreNextRate:Number((100*(1+paintCoefficient({version:1,mode:'planar',grade:1,budget:8,colors:[],laws:[],levels:{core:1}},'core'))).toFixed(3)),
     coreNextDelta:Number(((paintCoefficient({version:1,mode:'planar',grade:1,budget:8,colors:[],laws:[],levels:{core:1}},'core')-.15)/1.15*100).toFixed(2)),
-    worldDemand:Object.entries(WORLD_CORE_DEMAND).map(([e,value])=>`${t('res.'+e)} ${value} / s`).join(listSeparator()),
     ...(lawKey ? { name: lawKey, description: `${lawKey}.desc` } : {}),
     free: OVERLAP_FREE, retain: OVERLAP_RETAIN, length: inkCoverage(game).toFixed(3), feedReference: INK_FEED_REFERENCE, amplifierInkGain: AMPLIFIER_INK_GAIN,
     leyLine: BAL.ch5.rules.line * 100, leyCross: (BAL.ch5.rules.cross - 1) * 100,

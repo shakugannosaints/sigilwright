@@ -6,10 +6,10 @@
 
 | 层 | 选择 |
 |---|---|
-| 语言 / 构建 | TypeScript strict · Vite（平台 Three.js 游戏项目，静态产物 `dist/`） |
+| 语言 / 构建 | TypeScript strict · Vite（浏览器游戏项目，静态产物 `dist/`） |
 | 界面 | React 19 + SVG；全局 UI 状态用 Zustand |
 | 蓝图 | @xyflow/react，自定义节点、连线与交互映射 |
-| 光效层 | Three.js：全屏背景着色器 + 重铸演出 |
+| 光效层 | Canvas 2D：全屏墨尘背景 |
 | 大数 | break_eternity.js（资源、成本、累计量） |
 | 存档 | localStorage；导出串与分享码使用 fflate + Base64 |
 | 音频 | WebAudio 合成音效与几何发声；两首 AI 生成背景音乐（流式加载） |
@@ -44,7 +44,7 @@ src/
     shell/                 应用外壳：导航栏、资源栏、重铸入口、低语通知
     sigil/                 SigilView：法阵 SVG 渲染（工坊、节点缩略图、标题、图谱共用）+ 阵文铭环
     title/ blueprint/ studio/ codex/ starmap/ archive/
-    fx/                    Three.js 背景与重铸演出
+    bg/                    Canvas 2D 墨尘背景
   audio/                   合成音效、几何发声、背景音乐
   i18n/zh-CN.json          全部界面文案
 tools/simulator/           无头节奏模拟与参考设计

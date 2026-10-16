@@ -1,19 +1,17 @@
 import { R } from '../../core/registry'
 import { runCommand, splitCommands } from '../../core/commands/parse'
 import { tryEvaluate } from '../../core/math/expr'
-import { runSpatialCommands } from '../../core/spatial/commands'
-import { emptySpatialDoc, type SolidKind } from '../../core/spatial/types'
 import { ELEMENTS, emptyDoc, type SigilDoc } from '../../core/sigil/types'
 import { PAINT_LAWS, type PaintContext } from '../../core/paint/types'
 import { binduY } from '../../content/testing/yantra'
 import { lineCross,type LeyPoint,type LeyLine,type LeyVec } from '../../core/ley/ley'
 
 export interface ReferenceExample {
-  id:string; dimension:2|3; rules:string[]; script:string; note:string
+  id:string; dimension:2; rules:string[]; script:string; note:string
   counter?:string; dependency?:string; setup?:string
   named?:string;ley?:{points:LeyPoint[];lines:LeyLine[]};leyRules?:string[];leyNamed?:string
 }
-export const EXAMPLE_PAINT:PaintContext={version:1,grade:6,budget:48,colors:[...ELEMENTS],laws:[...PAINT_LAWS],levels:{}}
+export const EXAMPLE_PAINT:PaintContext={version:1,grade:1,budget:8,colors:[...ELEMENTS],laws:[...PAINT_LAWS],levels:{}}
 const n=(v:number)=>String(Number(v.toPrecision(14)))
 /** Ordinary console syntax, shared by the sample drawing and the copyable instructions. */
 export function drawingCommands(doc:SigilDoc):string {
@@ -69,19 +67,6 @@ add('coaxis',['st.coaxis'],concur.split('\n').slice(0,2).join('\n'))
 add('concur',['st.concur'],concur,{counter:concur.replace('h=0.45','h=0.5')})
 add('bindu',['st.bindu'],'',{dependency:child})
 for(const [id,text]of [['word','ABC'],['period','ABABAB'],['mirror','ABBA'],['close','ABCABC']])add('ins-'+id,['ins.'+id],tri+'\nins text='+text)
-for(const kind of ['tetrahedron','cube','octahedron','icosahedron','dodecahedron'] as SolidKind[])add(kind,['core.space.'+kind],`solid kind=${kind} r=0.4`,{dimension:3})
-add('circumsphere',['st.space.circumsphere'],'solid kind=tetrahedron r=0.4\nsphere r=0.4',{dimension:3,counter:'solid kind=tetrahedron r=0.4\nsphere r=0.35'})
-add('insphere',['st.space.insphere'],'solid kind=tetrahedron r=0.4\nsphere r=0.4/3',{dimension:3,counter:'solid kind=tetrahedron r=0.4\nsphere r=0.17'})
-const pair='sphere x=-0.21 r=0.3\nsolid kind=tetrahedron x=-0.21 r=0.03\nsphere x=0.21 r=0.3\nsolid kind=icosahedron x=0.21 r=0.03'
-add('binary',['st.space.binary'],pair,{dimension:3,counter:pair.replaceAll('0.21','0.3')})
-add('binary-complete',['st.space.binaryComplete'],pair.replace('icosahedron','octahedron'),{dimension:3})
-const triple='sphere x=0.3 r=0.3\nsolid kind=tetrahedron x=0.3 r=0.03\nsphere y=0.3 r=0.3\nsolid kind=cube y=0.3 r=0.03\nsphere z=0.3 r=0.3\nsolid kind=icosahedron z=0.3 r=0.03'
-add('ternary',['st.space.ternary'],triple,{dimension:3})
-const duality='solid kind=tetrahedron r=0.4\nsolid kind=tetrahedron r=0.4/3 rz=90'
-add('duality',['st.space.duality'],duality,{dimension:3,counter:duality.replace('rz=90','rz=0')})
-const linked=['tetrahedron','cube','icosahedron'].flatMap((kind,i)=>[`sphere x=${n((i-1)*.3)} r=0.25`,`circle x=${n((i-1)*.3)} r=0.25 rx=${i===1?90:0}`,`solid kind=${kind} x=${n((i-1)*.3)} r=0.03`]).join('\n')
-add('linked',['st.space.link'],linked,{dimension:3,counter:linked.replace('rx=90','rx=0')})
-add('space-symmetry',['st.space.symmetry'],'solid kind=cube r=0.4',{dimension:3})
 add('paint-core',['paint.core'],tri+'\npaint #1 color=fire',{counter:tri+'\npaint #1 color=water'})
 add('paint-coreRegion',['paint.coreRegion'],tri+'\nfill x=0 y=0 color=fire',{counter:tri+'\nfill x=0 y=0 color=water'})
 add('paint-core-choice',[],tri+'\npaint #1 color=fire\nfill x=0 y=0 color=fire')
@@ -94,8 +79,6 @@ const boundaryRegions=fusion+'\nfill x=-0.65 y=0 color=fire\nfill x=0.65 y=0 col
 add('paint-boundary',['paint.boundary'],boundaryRegions+'\npaint #1 color=earth from=0 to=1/6\npaint #1 color=earth from=5/6 to=1\npaint #2 color=fire from=1/3 to=2/3',
   {counter:boundaryRegions+'\npaint #1 color=water\npaint #2 color=wind'})
 add('paint-boundary-band',[],fusion+'\nfill x=-0.65 y=0 color=fire\nfill x=0.65 y=0 color=earth\nfill x=0 y=0 color=magma range=confluence width=0.2\npaint #1 color=earth from=0 to=1/6\npaint #1 color=earth from=5/6 to=1\npaint #2 color=fire from=1/3 to=2/3')
-add('paint-weave',['paint.weave'],fusion+'\npaint #1 color=fire\npaint #2 color=earth')
-add('paint-domain',['paint.domain'],fusion+'\npaint #1 color=magma\npaint #2 color=magma')
 add('paint-symmetry',['paint.symmetry'],'circle x=-0.35 r=0.25\ntri x=-0.35 r=0.13 rot=90\ncircle x=0.35 r=0.25\ntri x=0.35 r=0.13 rot=270\npaint #1 color=fire\npaint #2 color=fire\npaint #3 color=fire\npaint #4 color=fire')
 const colorOrbit=['circle r=0.8',...Array.from({length:4},(_,i)=>{
   const a=i*Math.PI/2,x=n(.48*Math.cos(a)),y=n(.48*Math.sin(a))
@@ -120,23 +103,8 @@ add('paint-reference',['paint.reference'],'sub did=1 r=0.5 rot=0\npaint #1 color
 add('paint-ampCapacity',['paint.ampCapacity'],'circle r=0.2\ncircle r=0.4\npaint #1 color=fire\npaint #2 color=fire',{counter:'circle r=0.2\ncircle r=0.4\npaint #1 color=fire'})
 add('paint-ampFollow',['paint.ampFollow'],'circle r=0.2\ncircle r=0.4\npaint #1 color=fire\npaint #2 color=water',{counter:'circle r=0.2\ncircle r=0.4\npaint #1 color=fire\npaint #2 color=fire'})
 add('paint-amplifier',['paint.ampCapacity','paint.ampFollow'],'circle r=0.2\ncircle r=0.4\ncircle r=0.6\npaint #1 color=fire\npaint #2 color=fire\npaint #3 color=water')
-add('paint-duality',['paint.duality'],duality+'\npaint #1 color=fire\npaint #2 color=fire',{dimension:3})
-add('paint-link',['paint.link'],linked+'\npaint #2 color=fire\npaint #5 color=earth\npaint #8 color=water\npaint #2 color=earth from=0 to=0.125\npaint #2 color=earth from=0.875 to=1\npaint #5 color=fire from=0.375 to=0.625\npaint #5 color=water from=0 to=0.125\npaint #5 color=water from=0.875 to=1\npaint #8 color=earth from=0.375 to=0.625',{dimension:3})
 // Construction-only relations also have a reference, independent of production eligibility.
-add('section',[],'sphere r=0.5\nplane z=0.3\nderive spherePlane #1 #2',{dimension:3})
-add('intersection',[],'sphere x=-0.2 r=0.4\nsphere x=0.2 r=0.4\nderive sphereSphere #1 #2',{dimension:3})
-add('triple-point',[],triple+'\nderive triplePoint #1 #3 #5',{dimension:3})
-add('plane-points',[],'point x=-0.2\npoint x=0.2\npoint y=0.2 z=0.2\nderive planePoints #1 #2 #3',{dimension:3})
-add('skew',[],'segment ax=-0.5 ay=0 az=0 bx=0.5 by=0 bz=0\nsegment ax=0 ay=-0.5 az=0.2 bx=0 by=0.5 bz=0.2',{dimension:3})
 add('overlap',[],tri+'\n'+tri)
-add('support-shell',[],'sphere r=0.6\nsolid kind=tetrahedron r=0.08',{dimension:3,setup:'wiki.example.supportSetup'})
-add('support-solid',[],'solid kind=cube r=0.6\nsolid kind=tetrahedron r=0.08',{dimension:3,setup:'wiki.example.supportSetup'})
-add('support-dual',[],'solid kind=tetrahedron r=0.6\nsolid kind=tetrahedron r=0.2 rz=90\nsolid kind=tetrahedron r=0.04',{dimension:3,setup:'wiki.example.dualSupportSetup'})
-add('noncoplanar',[],'solid kind=tetrahedron x=0.3 y=0.3 z=0.3 r=0.05\nsolid kind=tetrahedron x=0.3 y=-0.3 z=-0.3 r=0.05\nsolid kind=tetrahedron x=-0.3 y=0.3 z=-0.3 r=0.05\nsolid kind=tetrahedron x=-0.3 y=-0.3 z=0.3 r=0.05',{dimension:3,setup:'wiki.example.nonCoplanarSetup'})
-add('plane-circle',[],'sphere r=0.5\nplane z=0.3\nderive spherePlane #1 #2\nderive planeCircle #3',{dimension:3})
-add('plane-center',[],'sphere x=0.2 z=0.1 r=0.3\nderive planeCenter #1',{dimension:3})
-add('segment-points',[],'point x=-0.2\npoint x=0.2 z=0.2\nderive segmentPoints #1 #2',{dimension:3})
-add('orthogonal',[],'planar did=1 scale=0.5 rz=0\nplanar did=1 scale=0.5 rx=90',{dimension:3,dependency:child})
 add('amplifier',[],'circle r=0.4\ncircle r=0.7')
 function leyExample(id:string,points:LeyVec[],pairs:[number,number][],leyRules:string[]=[],leyNamed?:string){
   const ps=points.map((p,i)=>({...p,id:String(i+1),gen:true})),lines=pairs.map(([a,b],i)=>({id:'l'+i,a:ps[a],b:ps[b]}))
@@ -180,16 +148,11 @@ export function referenceExamples():readonly ReferenceExample[]{
   return examples
 }
 export const exampleForRule=(id:string)=>referenceExamples().find(e=>e.rules.includes(id))
-export const exampleForTool=(key:string)=>({
-  'spatial.construct.spherePlane':'section','spatial.construct.sphereSphere':'intersection','spatial.construct.triplePoint':'triple-point',
-  'spatial.construct.circumsphere':'circumsphere','spatial.construct.insphere':'insphere','spatial.construct.planePoints':'plane-points',
-  'spatial.construct.planeCircle':'plane-circle','spatial.construct.planeCenter':'plane-center','spatial.construct.segmentPoints':'segment-points',
-}[key])
+export const exampleForTool=(_key:string):string|undefined=>undefined
 const docs=new Map<string,{doc:SigilDoc;dependency?:SigilDoc}>()
 export function exampleDrawing(example:ReferenceExample,counter=false):{doc:SigilDoc;dependency?:SigilDoc}{
   const key=example.id+(counter?':counter':'');const cached=docs.get(key);if(cached)return cached
-  const build=(script:string,dimension:2|3,dependency?:SigilDoc)=>{
-    if(dimension===3)return runSpatialCommands(script,emptySpatialDoc(),{cap:{level:6,planeLevel:3},paint:EXAMPLE_PAINT,lookup:()=>dependency}).doc
+  const build=(script:string)=>{
     let doc=emptyDoc(),selection:string[]=[]
     for(const source of splitCommands(script)){
       const result=runCommand(source,{doc,selection,unlocked:()=>true,num:tryEvaluate,canEmbed:()=>true,paint:EXAMPLE_PAINT,inscription:true})
@@ -198,7 +161,7 @@ export function exampleDrawing(example:ReferenceExample,counter=false):{doc:Sigi
     }
     return doc
   }
-  const dependency=example.dependency?build(example.dependency,2):undefined
-  const result={doc:build(counter?example.counter!:example.script,example.dimension,dependency),dependency}
+  const dependency=example.dependency?build(example.dependency):undefined
+  const result={doc:build(counter?example.counter!:example.script),dependency}
   docs.set(key,result);return result
 }

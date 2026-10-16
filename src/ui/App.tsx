@@ -19,7 +19,6 @@ import { TipLayer, useTipStore } from './kit/Tip'
 import { Guide } from './guide/Guide'
 import { Title } from './title/Title'
 import { Blueprint } from './blueprint/Blueprint'
-import { SpatialWorld } from './spatial/SpatialWorld'
 import { Studio } from './studio/Studio'
 import { Codex } from './codex/Codex'
 import { Stars } from './stars/Stars'
@@ -37,7 +36,6 @@ import { t } from '../i18n'
 import { PageSearch } from './kit/PageSearch'
 import { Calculations } from './codex/Calculations'
 import { useReadingWheel } from './kit/readingZoom'
-import { DimensionTransition, getDimensionTransition, subscribeDimensionTransition } from './spatial/DimensionTransition'
 
 if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__sw = runtime
 
@@ -45,7 +43,7 @@ let bg: Background | null = null
 let pendingReport: OfflineReport | null = null
 
 function showReport(r: OfflineReport): void {
-  if (useUI.getState().view === 'title'||getDimensionTransition()) { pendingReport = r; return }
+  if (useUI.getState().view === 'title') { pendingReport = r; return }
   setOfflineReport(r)
   useUI.getState().setModal({ kind: 'offline' })
 }
@@ -56,7 +54,6 @@ const INTENSITY: Record<string, number> = { title: 0.9, blueprint: 0.42, studio:
 function useShellEffects() {
   const view = useUI(s => s.view)
   const settings = useUI(s => s.settings)
-  const arrival=useSyncExternalStore(subscribeDimensionTransition,getDimensionTransition)
 
   useLayoutEffect(() => {
     document.documentElement.dataset.cursor = settings.cursorStyle
@@ -80,8 +77,8 @@ function useShellEffects() {
   }, [])
 
   useEffect(() => {
-    if (view !== 'title' && !arrival && pendingReport) { const r = pendingReport; pendingReport = null; showReport(r) }
-  }, [view,arrival])
+    if (view !== 'title' && pendingReport) { const r = pendingReport; pendingReport = null; showReport(r) }
+  }, [view])
 
   useEffect(() => { bg?.setIntensity(INTENSITY[view] ?? 0.4) }, [view])
   useEffect(() => { if (view === 'stars') playTrack('stars'); else if (view !== 'title') playTrack('workshop') }, [view])
@@ -97,7 +94,7 @@ function useShellEffects() {
   useEffect(() => installDeviceWatch(), [])
   const mobile = useDevice(s => s.mobile)
   useEffect(() => {
-    const saver = !!arrival || settings.perf === 'saver' || (settings.perf === 'auto' && (mobile || detectLowPower()))
+    const saver = settings.perf === 'saver' || (settings.perf === 'auto' && (mobile || detectLowPower()))
     document.documentElement.classList.toggle('power-saver', saver)
     bg?.setStatic(saver)
     if (saver) return
@@ -109,7 +106,7 @@ function useShellEffects() {
     for (const e of evs) window.addEventListener(e, wake, { passive: true })
     wake()
     return () => { for (const e of evs) window.removeEventListener(e, wake); window.clearTimeout(timer); if (idle) quiet(false) }
-  }, [settings.perf, mobile,arrival])
+  }, [settings.perf, mobile])
 }
 
 export function App() {
@@ -125,8 +122,7 @@ export function App() {
   const mobile = useDevice(d => d.mobile)
   const modal = useUI(s => s.modal)
   const inkTransition = useUI(s => s.inkTransition)
-  const dimensionTransition=useSyncExternalStore(subscribeDimensionTransition,getDimensionTransition)
-  const cinematic=inkTransition||!!dimensionTransition
+  const cinematic=inkTransition
   const progress=useSyncExternalStore(onEntryProgress,getEntryProgress)
   useShellBounds(`${view}:${!!progress}:${mobile}`)
   return (
@@ -138,7 +134,6 @@ export function App() {
         {view === 'title' && <Title />}
         {view === 'blueprint' && <Blueprint />}
         {view === 'studio' && <Studio />}
-         {view === 'world' && <SpatialWorld />}
         {view === 'ley' && <LeyMap />}
         {view === 'album' && <Album />}
         {view === 'codex' && <Codex />}
@@ -155,6 +150,6 @@ export function App() {
       {progress?<EntryProgress progress={progress}/>:<Modals />}
       {!progress&&<PageSearch />}
       <TipLayer />
-    </div><DimensionTransition/></ShellDisplayProvider>
+    </div></ShellDisplayProvider>
   )
 }

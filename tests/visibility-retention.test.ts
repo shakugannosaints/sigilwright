@@ -10,25 +10,6 @@ import { deserialize, serialize } from '../src/core/save/save'
 
 afterAll(() => vi.unstubAllGlobals())
 
-const unlocked = () => {
-  const g = new Game()
-  g.state.ward = 6
-  g.state.life.reforges = 10; g.state.life.ascensions = 10; g.state.life.unities = 10
-  g.state.flags.altar = 1
-  for (const r of R.research.all()) {
-    g.state.research.push(r.id)
-    g.state.researchLv[r.id] = r.levels ?? 1
-    if (r.requiresFlag) g.state.flags[r.requiresFlag] = 1
-    if(r.requiresPractice)g.state.dimensionProgress.practices[r.requiresPractice]=0
-  }
-  g.state.rules = Object.fromEntries(R.rules.all().map(r => [r.id, 'mastered']))
-  g.state.stars = R.stars.all().map(s => s.id)
-  for (const r of Object.keys(g.state.res)) g.state.res[r] = new Decimal('1e1000000')
-  g.createDesign('显示条件检查', emptyDoc())
-  g.invalidate()
-  return g
-}
-
 describe('purchase visibility audit', () => {
   it.each(R.upgrades.all())('$id remains visible after purchasing', u => {
     const g = unlocked()
@@ -121,3 +102,21 @@ describe('purchase visibility audit', () => {
     expect(g.automationProtected('ascend')).toBe(false)
   })
 })
+
+const unlocked = () => {
+  const g = new Game()
+  g.state.ward = 6
+  g.state.life.reforges = 10; g.state.life.ascensions = 10; g.state.life.unities = 10
+  g.state.flags.altar = 1
+  for (const r of R.research.all()) {
+    g.state.research.push(r.id)
+    g.state.researchLv[r.id] = r.levels ?? 1
+    if (r.requiresFlag) g.state.flags[r.requiresFlag] = 1
+  }
+  g.state.rules = Object.fromEntries(R.rules.all().map(r => [r.id, 'mastered']))
+  g.state.stars = R.stars.all().map(s => s.id)
+  for (const r of Object.keys(g.state.res)) g.state.res[r] = new Decimal('1e1000000')
+  g.createDesign('显示条件检查', emptyDoc())
+  g.invalidate()
+  return g
+}

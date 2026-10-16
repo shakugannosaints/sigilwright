@@ -3,7 +3,6 @@ import { describe,expect,it } from 'vitest'
 import '../src/content'
 import { R } from '../src/core/registry'
 import { Game } from '../src/core/economy/game'
-import template from '../src/content/migrations/graduation-v1.json'
 import { cloneSaveState,deserialize,serialize,importSave,exportSave,unpack,pack } from '../src/core/save/save'
 import { addShape } from '../src/core/sigil/ops'
 import { emptyDoc } from '../src/core/sigil/types'
@@ -18,11 +17,13 @@ describe('retired post-infinity compatibility',()=>{
     expect(R.trials.all().filter(r=>r.id.startsWith('t.ink.'))).toEqual([])
     expect(R.primitives.has('limit')).toBe(false);expect(R.primitives.has('sequence')).toBe(false)
   })
-  it.each(['n0-before-fractal','n1-completed'])('recovers demonstrated %s artwork into a fresh state',name=>{
+  it.each(['n0-before-fractal','n1-completed'])('preserves demonstrated %s works and collections without a graduation reset',name=>{
     const code=readFileSync(`docs/reviews/2026-10-07/n0-playthrough/${name}.txt`,'utf8').trim(),old=JSON.parse(unpack('SW1.',code)),s=importSave(code)
-    for(const [id,d]of Object.entries(old.designs) as [string,any][]){expect(s.designs[id].name).toBe(d.name);expect(s.designs[id].doc).toEqual(d.doc);expect(s.designs[id].history).toEqual(d.history);expect(s.designs[id].unresolved).toBe(true)}
-    expect(s.research).toEqual(template.state.research);expect(s.researchHistory).toEqual(template.state.researchHistory);expect(s.upgrades).toEqual(template.state.upgrades);expect(s.album).toHaveLength(7);expect(s.ward).toBe(6)
-    expect(s.flags.ending).toBe(1);expect(s.res.mana.eq(0)).toBe(true);expect(s.blueprint.nodes).toHaveLength(template.state.blueprint.nodes.length)
+    expect(s.designOrder).toEqual(old.designOrder)
+    for(const [id,d]of Object.entries(old.designs) as [string,any][]){expect(s.designs[id].name).toBe(d.name);expect(s.designs[id].doc.shapes).toEqual(d.doc.shapes);expect(s.designs[id].history.map(h=>h.doc.shapes)).toEqual(d.history.map((h:any)=>h.doc.shapes))}
+    expect(s.album.map(e=>e.name)).toEqual(old.album.map((e:any)=>e.name))
+    expect(s.ward).toBe(old.ward);expect(s.res.mana.eq(old.res.mana)).toBe(true)
+    expect(s.research.every(id=>!/^r\.(ink|boundary|infinity)\./.test(id))).toBe(true)
     const image={...new SavePartsBuilder().capture(s),seq:1}
     for(const again of [importSave(exportSave(s)),deserialize(joinSave(image)!)] )expect(again.designs).toEqual(s.designs)
   })
@@ -31,7 +32,7 @@ describe('retired post-infinity compatibility',()=>{
     const d=g.state.designs[root];d.doc.shapes[0].prim=prim;Object.assign(d.doc.shapes[0].p,{seed:1,anchor:2,all:1});d.history=[{rev:0,at:1,doc:structuredClone(d.doc)}]
     g.state.studioDraft={designId:root,name:'draft',doc:structuredClone(d.doc)};g.state.flags['infinity.rank']=2
     const old=JSON.parse(serialize(g.state))
-    for(const s of [new Game(cloneSaveState(g.state)).state,deserialize(JSON.stringify(old))]){expect(s.designs[root].doc.shapes[0].prim).toBe('sub');expect(s.designs[root].doc.shapes[0].p).toEqual({cx:.1,cy:.2,r:.25,rot:.3,did:Number(child.slice(1))});expect(s.designs[root].history[0].doc.shapes[0].prim).toBe('sub');expect(s.designOrder).toHaveLength(3+template.state.designOrder.length);expect(s.researchHistory).toEqual(template.state.researchHistory);expect(s.flags['infinity.rank']).toBeUndefined()}
+    for(const s of [new Game(cloneSaveState(g.state)).state,deserialize(JSON.stringify(old))]){expect(s.designs[root].doc.shapes[0].prim).toBe('sub');expect(s.designs[root].doc.shapes[0].p).toEqual({cx:.1,cy:.2,r:.25,rot:.3,did:Number(child.slice(1))});expect(s.designs[root].history[0].doc.shapes[0].prim).toBe('sub');expect(s.designOrder).toEqual([child,root]);expect(s.researchHistory).toEqual([]);expect(s.flags['infinity.rank']).toBeUndefined()}
     const bundle=importDesignPackage(pack('SWDP1.',JSON.stringify({version:1,name:'legacy',kind:'design',roots:[2],designs:[{id:1,name:'child',doc:old.designs[child].doc},{id:2,name:'root',doc:{...old.designs[root].doc,shapes:old.designs[root].doc.shapes.map((s:any)=>({...s,p:{...s.p,did:1}}))}}]})))
     expect(bundle.designs[1].doc.shapes[0].prim).toBe('sub');expect(bundle.designs[1].doc.shapes[0].p.did).toBe(1)
   })

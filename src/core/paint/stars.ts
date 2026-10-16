@@ -43,21 +43,11 @@ const f3 = refine(crown, 3, ['s.paintDust.refine2', q2]); refine(crown, 4, [f3, 
 
 const ring = add(seal, 'ring', [region], { 'r.coating.tool.band': 1, 'r.coating.law.boundary': 1 }, [], { tool: 'band' })
 add(seal, 'aether', [entry], { 'r.coating.color.aether': 1 }, ['r.pent'])
-for (const color of ['fireWind', 'earthWater', 'fireEarthWater', 'fireEarthWind', 'fireWaterWind', 'earthWaterWind'] as const) {
-  const research = ['r.dimension.' + (color === 'fireWind' || color === 'earthWater' ? 'binary' : 'ternary')]
-  add(seal, color, [ring, ...(elementBases(color) ?? []).map(e => e === 'fire' ? entry : 's.paintDust.' + e)], { [colorReceipt(color)]: 1 }, research)
-}
+
 const amp = add(seal, 'ampCapacity', [ring], { 'r.coating.law.ampCapacity': 1 }, ['r.amplifier'])
 add(seal, 'ampFollow', [amp], { 'r.coating.law.ampFollow': 1 })
 const q4 = quota(seal, 4, [q3, ring]), q5 = quota(seal, 5, [q4])
 const f5 = refine(seal, 5, ['s.paintCrown.refine4', q4]); refine(seal, 6, [f5, q5])
-// These optional spatial relations still require their actual spatial geometry.
-for (const [law, requires, research] of [
-  ['weave', [ring], ['r.dimension.spheres']],
-  ['domain', ['s.paintSeal.weave'], ['r.dimension.binaryGeometry']],
-  ['link', ['s.paintSeal.weave'], ['r.dimension.link']],
-  ['duality', [ring], ['r.dimension.duality']],
-] as const) add(seal, law, [...requires], { ['r.coating.law.' + law]: 1 }, [...research])
 
 export const paintStar = (id: string) => PAINT_STARS.find(s => s.id === id)
 export const isPaintSky = (sky: StarSky): sky is PaintSky => sky === dust || sky === crown || sky === seal
@@ -78,10 +68,8 @@ export function migratePaintStars(s: GameState): void {
     if (s.research.includes('r.coating.entry')) {
       s.flags['coating.legacyTools'] = 1
       const oldStages = ['r.spiral', 'r.ley', 'r.ley2', 'r.sub.full', 'r.sub.follow3', 'r.sub.follow4']
-      const oldSpace = ['r.dimension.spheres', 'r.dimension.binary', 'r.dimension.solids', 'r.dimension.ternary', 'r.dimension.compound']
       s.flags['coating.legacyGrade'] = Math.max(s.flags['coating.legacyGrade'] ?? 1,
-        oldStages.reduce((n, id, i) => s.research.includes(id) ? i + 1 : n, 1),
-        oldSpace.reduce((n, id, i) => s.research.includes(id) ? i + 2 : n, 1))
+        oldStages.reduce((n, id, i) => s.research.includes(id) ? i + 1 : n, 1))
       if (!s.research.includes('r.coating.law.coreRegion')) s.research.push('r.coating.law.coreRegion')
       for (const tool of ['section', 'fill', 'band', 'confluence'])
         if (!s.research.includes('r.coating.tool.' + tool)) s.research.push('r.coating.tool.' + tool)

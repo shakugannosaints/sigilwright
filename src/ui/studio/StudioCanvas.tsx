@@ -90,7 +90,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     return()=>observer.disconnect()
   },[tool,mobile])
   const [view, setView] = useState(st.planarView??{ zoom: 1, px: 0, py: 0 })
-  useEffect(()=>{const current=useStudio.getState();if(current.doc.dimension!==3&&current.planarView!==view)current.set({planarView:view})},[view])
+  useEffect(()=>{const current=useStudio.getState();if(current.planarView!==view)current.set({planarView:view})},[view])
   const [coreViewport, setCoreViewport] = useState<number>()
   const locatedCore = useRef('')
   useLayoutEffect(() => {

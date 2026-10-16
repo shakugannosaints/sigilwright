@@ -58,8 +58,8 @@ it('keeps geometric studies together while coloring purchases move to the star c
   game.state.ward = 6
   game.state.research.push('r.sub.curve')
   game.invalidate()
-  const html = tree('r.dimension.entry')
-  for (const id of ['r.square', 'r.dimension.entry']) expect(html).toContain(`data-guide="res-${id}"`)
+  const html = tree('r.sub.curve')
+  for (const id of ['r.square', 'r.sub.curve']) expect(html).toContain(`data-guide="res-${id}"`)
   expect(html).not.toContain('data-guide="res-r.coating.entry"')
   expect(html).not.toContain('cx-campaigns')
 })

@@ -1,59 +1,32 @@
-# game-3d starter (three.js + Rapier)
+# 法阵工学 · Sigilwright
 
-A complete, small 3D game — **Sky Cores**: run, jump and dash across floating islands to collect
-every energy core before the clock runs out, avoiding patrol drones. It exists to be *changed*:
-the engine layer is fixed scaffolding, the game layer is the part you rewrite.
+用二维几何构筑法阵、安排元素生产，并通过研究、星图和染色完善作品的浏览器增量游戏。界面支持简体中文与英文。
 
-```bash
-pnpm install
-pnpm dev      # http://localhost:5173
-pnpm build    # typecheck + production build + bundle budget
-pnpm test     # unit tests (rules, save, i18n, level)
-pnpm smoke    # after build: headless browser playthrough + screenshots in shots/
+当前主线保留二维六章、交融与熔合炉、有限子阵、增幅阵、阵位图、作品图录及大书库。染色能力由星图购买，配色额度最高 48，精研最高十二级。
+
+## 开发
+
+使用 Node.js 20.19+ 或 22.12+ 与 pnpm 10.18.0。Windows 请在 NTFS 目录安装依赖和构建。
+
+```powershell
+pnpm install --frozen-lockfile
+pnpm dev
+pnpm typecheck
+pnpm test
+pnpm build
 ```
 
-## Layout
+开发服务默认使用 3000 端口，可通过 HOST／PORT 环境变量调整。生产构建输出到 dist；本地构建不执行部署。
 
-| Path | Role | Change it? |
-| --- | --- | --- |
-| `src/engine/loop.ts` | Fixed 60 Hz simulation + interpolated rendering | Rarely |
-| `src/engine/input.ts` | Keyboard/mouse, gamepad, touch → one action state | Add actions here |
-| `src/engine/physics.ts` | Rapier world, collider helpers, render interpolation | Rarely |
-| `src/engine/renderer.ts` | WebGL renderer, quality presets, bloom | Rarely |
-| `src/engine/audio.ts` | Music/SFX buses, synthesized SFX, `load()` for files | Add sounds |
-| `src/engine/save.ts` | Versioned localStorage save + leaderboard | Add fields + parsing |
-| `src/engine/i18n.ts` | en / zh-CN, browser detection, saved choice wins | Rarely |
-| `src/engine/assets.ts` | Cached GLTF/texture loading with progress | Use it for models |
-| `src/game/config.ts` | **All tuning numbers** | Yes |
-| `src/game/rules.ts` | Pure score/lives/clock/win rules (unit tested) | Yes |
-| `src/game/world.ts` | Level layout, sky, lights, islands, stones, lifts | Yes |
-| `src/game/player.ts` | Character controller + game feel + procedural model | Yes |
-| `src/game/*.ts` | Camera, cores, drones, particles, scene orchestration | Yes |
-| `src/ui/`, `src/styles/main.css` | HTML/CSS title, HUD, pause, settings, results | Yes |
-| `src/i18n/*.json` | All player-facing text (both files, same keys) | Yes |
+## 代码入口
 
-## Rules for changes
+- src/core：几何分析、生产结算、蓝图、配色与存档。
+- src/content：图元、阵律、研究、星图与经济配置。
+- src/ui：React／SVG 界面、工坊、蓝图、大书库与 Canvas 2D 背景。
+- tests、tools：回归测试、模拟器与诊断工具。
 
-- **Simulation in `step()`, visuals in `render()`/`animate()`.** Gameplay state only changes in
-  fixed steps; read presses there with `input.consume(action)`, never `pressed()`.
-- **Rules stay pure.** Scoring, win/lose and progression go in `rules.ts` with tests; scene code
-  reports events and reads state.
-- **Every visible string is an i18n key** in both `en.json` and `zh-CN.json` (a test enforces
-  matching keys and placeholders). Chinese glyphs come from the subset font in `public/fonts/`;
-  if you add new Chinese text, check it renders (missing glyphs fall back to system fonts).
-- **UI is HTML/CSS**, not canvas. Keep the game look: display font, outlined text, hard offset
-  shadows, skewed buttons, notched panels. Menus must stay keyboard/gamepad navigable
-  (`data-nav` on focusable controls).
-- **Colliders come from the helpers** in `physics.ts` with the same sizes as the meshes.
-- Keep `npm run build` within budget (`scripts/check-size.mjs`) and `npm run smoke` green.
+完整构建和源码打包说明见 [SOURCE_PACKAGE.md](SOURCE_PACKAGE.md)，技术约定与重要边界见 [技术交接](docs/agent-handoff.md)，更新内容见 [CHANGELOG.md](CHANGELOG.md)。
 
-## Controls
+含三维进度或作品的旧存档须使用支持相应内容的版本打开；本版本会明确拒绝载入，保留原始数据。二维存档与 SWDP1／SWD1 阵图分享继续兼容。
 
-Keyboard/mouse: WASD move, mouse look (click to capture), Space jump (hold = higher), Shift
-sprint, F or left click dash, Esc pause. Gamepad: left stick, right stick, A jump, X/RB dash,
-LB sprint, Start pause. Touch: left-side stick, right-side drag to look, JUMP / DASH buttons.
-
-## Credits
-
-Fonts: Sora, Figtree, Noto Sans SC — SIL Open Font License 1.1 (see `public/fonts/*-OFL.txt`).
-Libraries: three.js (MIT), Rapier (Apache-2.0).
+字体与音频说明见 [第三方资源说明](public/licenses/NOTICE.txt)。

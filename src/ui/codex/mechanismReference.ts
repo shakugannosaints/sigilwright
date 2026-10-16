@@ -8,15 +8,12 @@ import { FUSION_RECIPES } from '../../core/elements'
 import { PLANAR_PAINT_CAPS } from '../../core/paint/types'
 import type { PaintLaw } from '../../core/paint/types'
 import { paintLawStar } from '../../core/paint/stars'
-import { spatialAbilityResearch } from '../../core/spatial/capabilities'
 import { researchFlagText,researchDescription } from '../kit/researchRequirements'
 import { referenceTargetForRule, useWikiReference, type WikiTarget } from './wikiReference'
 
-export type ReferenceSource = 'rules' | 'research' | 'named' | 'ley' | 'nodes' | 'spatialTools' | 'solids' | 'editorFunctions'
+export type ReferenceSource = 'rules' | 'research' | 'named' | 'ley' | 'nodes' | 'editorFunctions'
 export interface MechanismReference { id: string; name: string; description: string; facts: string[]; related?: WikiTarget[]; available?:boolean }
-export const SPATIAL_TOOL_KEYS = ['select','point','segment','plane','circle','sphere','solid','planar','reference'].map(id=>'spatial.kind.'+id)
-  .concat(['spherePlane','sphereSphere','triplePoint','circumsphere','insphere','planePoints','planeCircle','planeCenter','segmentPoints'].map(id=>'spatial.construct.'+id))
-export const EDITOR_FUNCTION_KEYS = [['spatial.workPlane','spatial.workPlane.help'],['spatial.construct','spatial.construct.help'],['spatial.createGuide','spatial.guide.help'],['spatial.hideSelected','spatial.visibility.help'],['spatial.lockObject','spatial.editLocked.help'],['spatial.array','spatial.array.help'],['spatial.clip','spatial.clip.help'],['settings.sigilPreviews','settings.sigilPreviews.help'],['studio.solve','studio.solve.help']]
+export const EDITOR_FUNCTION_KEYS = [['settings.sigilPreviews','settings.sigilPreviews.help'],['studio.solve','studio.solve.help']]
 
 /** Definitions and search use the same registry data as the live controls. Never solve drawings here. */
 export function mechanismReferences(source: ReferenceSource): MechanismReference[] {
@@ -31,11 +28,10 @@ export function mechanismReferences(source: ReferenceSource): MechanismReference
   }:({
     id:'research-'+r.id,name:t(r.nameKey),description:researchExplanationAvailable(game,r.id)?researchDescription(r.id):t('codex.description.locked'),
     facts:[t('wiki.catalog.researchRequires',{names:r.requires.map(id=>t(R.research.must(id).nameKey)).join(listSeparator())||t('codex.relation.none')}),
-      ...(r.requiresPractice?[t('dimension.practice.required',{name:t('dimension.practice.'+r.requiresPractice)})]:[]),
       ...(r.requiresFlag?[researchFlagText(r.requiresFlag,'scientific')]:[])],
     related:[...new Set([...(r.unlocks.rules??[]),...R.rules.all().filter(rule=>rule.research===r.id).map(rule=>rule.id),...(r.gateRule?[r.gateRule]:[])])].filter(id=>ruleRevealed(game,id)).map(referenceTargetForRule),
   }))
-  if (source === 'rules' || source === 'solids') return R.rules.all().filter(r => (ruleRevealed(game, r.id)||source==='rules'&&requested('law-reference','rule-',r.id)) && (source === 'rules' || r.id.startsWith('core.space.'))).map(r => !ruleRevealed(game,r.id)?{
+  if (source === 'rules') return R.rules.all().filter(r => (ruleRevealed(game, r.id)||source==='rules'&&requested('law-reference','rule-',r.id))).map(r => !ruleRevealed(game,r.id)?{
     id:'rule-'+r.id,name:t('codex.rule.unknown'),description:ruleHintAvailable(game,r.id)?t(r.hintKey??'codex.rule.hint.'+r.phase):t('codex.description.locked'),facts:[],available:false,
   }:({
     id: 'rule-' + r.id, name: t(r.nameKey), description: ruleDesc(r),
@@ -48,16 +44,13 @@ export function mechanismReferences(source: ReferenceSource): MechanismReference
     return {id:'node-'+n.id, name:t(n.nameKey), description:t(n.descKey), facts:[t('wiki.catalog.slots',{n:Number(n.usesSlot)}), ...(calculation?[calculation]:[])]}
   })
   if(source==='editorFunctions')return EDITOR_FUNCTION_KEYS.map(([name,body])=>({id:'tool-'+name,name:t(name),description:t(body),facts:[]}))
-  return SPATIAL_TOOL_KEYS.map(key=>{
-    const ability=key.replace('spatial.kind.','').replace('spatial.construct.','construct.'),research=spatialAbilityResearch(ability==='solid'?'solid.tetrahedron':ability)
-    return {id:'tool-'+key,name:t(key),description:t(key+'.help'),facts:ability==='select'?[]:[t('wiki.catalog.research',{name:t(R.research.must(research).nameKey)})]}
-  })
+  return []
 }
 export function fusionRecipeRows(): string[][] {
   return FUSION_RECIPES.map(recipe=>[
     recipe.ingredients.map(i=>`${t('res.'+i.element)} × ${i.amount}`).join(' + '),
     `${t('res.'+recipe.product)} × ${recipe.yield}`,
-    t(recipe.ingredients.length===3?'rs.dimension.ternaryDirect':recipe.ingredients.some(i=>!['fire','earth','water','wind'].includes(i.element))?'rs.dimension.ternaryMixed':recipe.research?'rs.dimension.binary':'node.fusion'),
+    t('node.fusion'),
   ])
 }
 export function paintProgressRows(): string[][] {

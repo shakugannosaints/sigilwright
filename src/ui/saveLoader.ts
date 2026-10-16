@@ -18,7 +18,7 @@ export function readSaveSynchronously(raw: string, backupPrepared=false): GameSt
   if(!backupPrepared&&typeof window!=='undefined'&&needsChapterMigrationBackup(JSON.parse(raw)))throw new Error('legacy stage requires durable backup before migration')
   validateSynchronousMigration(JSON.parse(raw))
   saveHeader(raw)
-  return new Game(deserialize(raw)).state
+  try{return new Game(deserialize(raw)).state}catch(error){if(String(error).includes('save.unsupported3d'))throw new Error(t('save.unsupported3d'));throw error}
 }
 
 /** Owns migration workers independently from database writes; a stuck job is never retried on the UI thread. */
@@ -67,7 +67,7 @@ export function createSaveLoader(externalBackupRaw?:string) {
         if (!job) return
         const epoch=cancelEpoch
         clearTimeout(job.timer); jobs.delete(data.id)
-        if(data.error) {job.reject(new Error(data.error));return}
+        if(data.error) {job.reject(new Error(data.error.includes('save.unsupported3d')?t('save.unsupported3d'):data.error));return}
         if(job.kind==='journal') {if(data.patch&&typeof data.patch==='object')job.resolve(data.patch);else job.reject(new Error('bad journal worker response'));return}
         if (typeof data.raw !== 'string') { job.reject(new Error('bad save worker response')); return }
         try {

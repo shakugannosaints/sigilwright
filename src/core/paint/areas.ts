@@ -32,7 +32,6 @@ export function closedPaintPath(shape:ShapeDef):boolean {
   })
 }
 export function paintFaces(doc: SigilDoc): RegionGeometry {
-  if (doc.dimension === 3) throw new Error('paint.editor.planarOnly')
   return boundedFaces([paintBoundary(), ...doc.shapes].flatMap(paintingPaths))
 }
 export function faceAt(g: RegionGeometry, p: V2): Region | undefined {
@@ -142,7 +141,6 @@ export function regionFill(g:RegionGeometry,r:Region):FillEdge[][] {
 /** One bucket edit replaces colors, including after a previously colored area
  * has split. Erasure is a transparent mask; it cannot resurrect older colors. */
 export function fillArea(doc:SigilDoc,loops:FillEdge[][],color?:ElementId,strength=1):SigilDoc {
-  if(doc.dimension===3)throw new Error('paint.editor.planarOnly')
   if(color&&!ELEMENTS.includes(color)||!Number.isFinite(strength)||strength<=0||strength>1)throw new Error('paint.invalid')
   const before=doc.areaPaint??{version:1 as const,nextId:1,fills:[]},key=JSON.stringify(loops)
   const last=before.fills.at(-1)
@@ -156,7 +154,7 @@ export function fillArea(doc:SigilDoc,loops:FillEdge[][],color?:ElementId,streng
 /** Rebase at geometry edits so subsequently deleted dividers freeze in their
  * latest position. Entirely removed supporting shapes leave no orphan color. */
 export function carryAreaPaint(before:SigilDoc,after:SigilDoc):SigilDoc {
-  if(!after.areaPaint?.fills.length||after.dimension===3)return after
+  if(!after.areaPaint?.fills.length)return after
   const remaining=new Set(after.shapes.filter(s=>!s.guide).map(s=>s.id))
   const fills=after.areaPaint.fills.flatMap(fill=>{
     const ids=fill.loops.flat().map(e=>e.shape).filter(id=>!id.startsWith('$'))

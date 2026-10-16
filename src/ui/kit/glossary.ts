@@ -1,5 +1,4 @@
 import { getLocale, hasKey, t } from '../../i18n'
-import { EXTENDED_FUSED_ELEMENTS, TERNARY_ELEMENTS } from '../../core/sigil/types'
 import { PAINT_LAWS } from '../../core/paint/types'
 import { R } from '../../core/registry'
 import { ruleDesc } from './ruleText'
@@ -19,7 +18,6 @@ export const GLOSSARY: readonly GlossaryEntry[] = [
   entry('paintQuota','glossary.paintQuota.name','glossary.paintQuota.body'),
   ...['color','strength','effective','retention','coverage','score','contribution'].map(id=>entry('paint.'+id,'glossary.paint.'+id+'.name','glossary.paint.'+id+'.body')),
   entry('referencedContent','glossary.reference.name','glossary.reference.body'),
-  ...['source','instance','ring','angle','planeAngle','stability','normal','transverse','mean'].map(id=>entry('space.'+id,'glossary.space.'+id+'.name','glossary.space.'+id+'.body')),
   entry('solve','studio.solve','glossary.solve.body'),
   entry('sigilPreviews','settings.sigilPreviews','settings.sigilPreviews.help'),
   entry('researchUnlock','codex.tab.research','glossary.research.body'),
@@ -32,20 +30,6 @@ export const GLOSSARY: readonly GlossaryEntry[] = [
     get aliases() { return [t(`glossary.curio.${id}.name`)] },
     get body() { return t(`glossary.curio.${id}.body`) },
   })),
-  ...[...EXTENDED_FUSED_ELEMENTS,...TERNARY_ELEMENTS].map(id=>entry(id,`res.${id}`,`res.${id}.desc`)),
-  entry('dimension','dimension.campaign.dimension','wiki.dimension.intro'),
-  entry('worldLayout','nav.world','glossary.worldLayout.body'),
-  entry('worldCore','node.world-core','glossary.worldCore.body'),
-  entry('worldSupport','world.support','glossary.worldSupport.body'),
-  entry('studio','spatial.title','glossary.studio.body'),
-  entry('boundarySphere','spatial.boundary','glossary.space.boundary.body'),
-  entry('sphereDomain','spatial.kind.sphere','glossary.space.domain.body'),
-  entry('workPlane','spatial.workPlane','spatial.workPlane.help'),
-  entry('spatialCircle','spatial.kind.circle','glossary.space.circle.body'),
-  entry('geometricConfluence','spatial.route.geometric','glossary.space.geometric.body'),
-  entry('fusion3','node.fusion3','node.fusion3.desc'),
-  ...['tetrahedron','cube','octahedron','icosahedron','dodecahedron'].map(id=>entry(`core.space.${id}`,`rule.core.space.${id}`,`rule.core.space.${id}.desc`)),
-  ...['circumsphere','insphere','binary','binaryComplete','ternary','duality','link','symmetry'].map(id=>entry(`st.space.${id}`,`rule.st.space.${id}`,['circumsphere','insphere','duality','link'].includes(id)?`glossary.space.${id}.body`:`rule.st.space.${id}.desc`)),
   entry('sigil', 'node.sigil', 'ui.text.23470af7c8'),
   entry('design', 'bp.palette.design', 'ui.text.83894c919f'),
   entry('blueprint', 'nav.blueprint', 'ui.text.f7da1dce23', 'nav.blueprint.short'),
@@ -86,7 +70,6 @@ export const GLOSSARY: readonly GlossaryEntry[] = [
   entry('dust', 'res.dust', 'ui.text.86b7d9a21c'),
   entry('fusion', 'ui.text.302fdbe7a2', 'ui.text.71dc97d730', 'ui.text.e05ec749bb'),
   entry('secondary','ui.text.6f91728b24','glossary.elements.secondary.body'),
-  entry('tertiary','glossary.elements.tertiary.name','glossary.elements.tertiary.body'),
   entry('mana', 'res.mana', 'ui.text.a3635961dd'),
   entry('insight', 'res.insight', 'ui.text.97753f67a9'),
   entry('aether', 'res.aether', 'ui.text.6868625711'),

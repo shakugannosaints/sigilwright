@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import Decimal from 'break_eternity.js'
 import '../src/content'
-import graduation from '../src/content/migrations/graduation-v1.json'
+import graduation from './fixtures/planar-graduation.json'
 import { Game } from '../src/core/economy/game'
 import { deserialize } from '../src/core/save/save'
 import { R } from '../src/core/registry'
@@ -24,7 +24,6 @@ function unlock(g: Game, full = false) {
   expect(g.lightStar('s.paintDust.entry')).toBe(true)
   for (const e of ['earth', 'water', 'wind']) expect(g.lightStar('s.paintDust.' + e)).toBe(true)
   if (full) {
-    g.state.research.push('r.dimension.compound')
     for (const r of R.research.all().filter(r => r.id.startsWith('r.coating.'))) {
       if (!g.state.research.includes(r.id)) g.state.research.push(r.id)
       if (r.levels) g.state.researchLv[r.id] = r.levels
@@ -68,18 +67,6 @@ describe('planar coloring in the authoritative economic pass', () => {
     expect(result.paint!.used).toBeCloseTo(4)
     expect(result.output.fire.gte(base)).toBe(true)
     expect(result.output.fire.div(base).toNumber()).toBeCloseTo(1 + .15 * (.5 * result.paint!.dilution) ** 2)
-  })
-  it('applies compound color to an existing binary confluence and retains real provenance', () => {
-    const g = game(); unlock(g, true); g.state.rules['dv.confluence'] = 'mastered'; g.invalidate()
-    let doc = emptyDoc()
-    for (const [prim, x] of [['tri', -.36], ['hex', .36]] as const) doc = addShape(doc, prim, { cx: x, cy: 0, R: .12, rot: 0 }).doc
-    for (const x of [-.2, .2]) doc = addShape(doc, 'circle', { cx: x, cy: 0, r: .4 }).doc
-    const base = g.economicForDoc(doc)!.output.steam
-    expect(base.gt(0)).toBe(true)
-    const painted = { ...doc, shapes: doc.shapes.map(s => s.prim === 'circle' ? { ...s, paint: color('steam') } : s) }
-    const result = g.economicForDoc(painted)!
-    expect(result.output.steam.div(base).toNumber()).toBeCloseTo(1.5)
-    expect(result.paint!.lines.some(l => l.law === 'domain' && l.score === 1)).toBe(true)
   })
   it('shares one root quota between nested designs and takes reference accord once per path', () => {
     const g = game(); unlock(g, true)

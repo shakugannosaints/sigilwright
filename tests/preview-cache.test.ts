@@ -1,13 +1,11 @@
-import { expect, it } from 'vitest'
+import { expect,it } from 'vitest'
 import '../src/content'
 import { Game } from '../src/core/economy/game'
-import { analyze, defaultContext } from '../src/core/sigil/analyze'
-import { emptyDoc } from '../src/core/sigil/types'
+import { analyze,defaultContext } from '../src/core/sigil/analyze'
 import { addShape } from '../src/core/sigil/ops'
-import { canCachePackedPreview, currentPreviewContext, PreviewCache, previewKey, previewsFor } from '../src/ui/studio/previewCache'
-import { addSpatial } from '../src/core/spatial/ops'
-import { emptySpatialDoc } from '../src/core/spatial/types'
+import { emptyDoc } from '../src/core/sigil/types'
 import { packPreview } from '../src/ui/studio/preview'
+import { canCachePackedPreview,PreviewCache,previewKey,previewsFor } from '../src/ui/studio/previewCache'
 
 const doc = addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: .5, rot: 0 }).doc
 const analysis = analyze(doc, defaultContext())
@@ -39,20 +37,6 @@ it('isolates previews between games and never writes player state', () => {
   expect(previewsFor(first).get('same-key')).toBe(analysis)
   expect(previewsFor(second).get('same-key')).toBeUndefined()
   expect(JSON.stringify(first.state)).toBe(before)
-})
-
-it('rejects late spatial replies immediately after a referenced edit, research change or owner replacement', () => {
-  const g=new Game(),child=g.createDesign('planar',doc)
-  const space=addSpatial(emptySpatialDoc(),'planar',{x:0,y:0,z:0,scale:1,did:Number(child.slice(1))})
-  const context=g.geometryContextKey(),references=g.referencedDesignKey(space)
-  expect(currentPreviewContext(g,g,space,context,references)).toBe(true)
-  expect(currentPreviewContext(g,new Game(),space,context,references)).toBe(false)
-  g.saveDesign(child,addShape(emptyDoc(),'square',{cx:0,cy:0,R:.5,rot:0}).doc)
-  expect(currentPreviewContext(g,g,space,context,references)).toBe(false)
-  const freshRefs=g.referencedDesignKey(space)
-  expect(currentPreviewContext(g,g,space,context,freshRefs)).toBe(true)
-  g.state.research.push('r.dimension.entry');g.invalidate()
-  expect(currentPreviewContext(g,g,space,context,freshRefs)).toBe(false)
 })
 
 it('rejects obsolete oversized packed replies before unpacking, with the same budget as the cache', () => {

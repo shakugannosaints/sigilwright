@@ -98,7 +98,7 @@ export function SaveSlotsPanel() {
   const [backup,setBackup]=useState(false)
   useEffect(()=>{let mounted=true;void readRetiredBackups().then(rows=>{if(mounted)setBackup(rows.length>0)}).catch(()=>{});return()=>{mounted=false}},[])
   return <div className="save-slots">
-    {backup&&<button className="btn ghost sm" onClick={()=>void downloadRetiredBackup().catch(()=>useUI.getState().toast({tone:'plain',titleKey:'settings.slots.storage'}))}>{t('spatial.legacyBackup')}</button>}
+    {backup&&<button className="btn ghost sm" onClick={()=>void downloadRetiredBackup().catch(()=>useUI.getState().toast({tone:'plain',titleKey:'settings.slots.storage'}))}>{t('settings.slots.retiredBackup')}</button>}
     <p className="save-slots-help dim"><GlossaryText>{t('settings.slots.help')}</GlossaryText></p>
     {saveSlotInfos().map(info => <SlotCard key={info.id} info={info} />)}
   </div>

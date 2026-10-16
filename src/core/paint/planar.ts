@@ -1,13 +1,12 @@
 import Decimal from 'break_eternity.js'
-import { dist3, v3 } from '../spatial/math'
-import type { CircleF, Core, ElementId, SigilAnalysis, SigilDoc } from '../sigil/types'
-import { localPaintGeometry, edgeCoverage, circlePaint, circleParameter, shapePaintLength } from './geometry'
-import { correspondingColors, paintCoverage, wrappedCoverage } from './profile'
+import { dist3, v3 } from './vector'
+import type { Core, ElementId, SigilAnalysis, SigilDoc } from '../sigil/types'
+import { localPaintGeometry, edgeCoverage, circlePaint, shapePaintLength } from './geometry'
+import { correspondingColors, paintCoverage } from './profile'
 import { paintCaps, paintCoefficient, trackPaintQuota, type PaintContext, type PaintLaw, type PaintLine, type PaintResult } from './types'
 import { regionPaint } from './regions'
 import { planarColorSymmetry } from './symmetry'
 
-const gm = (xs: number[]) => xs.length ? xs.reduce((n, x) => n * Math.max(0, x), 1) ** (1 / xs.length) : 0
 const point = (p: { x: number; y: number }) => v3(p.x, p.y)
 const edges = (core: Core) => core.kind === 'spokes' ? core.vertices.map(p => [core.center, p] as const) : core.edges
 export interface PlanarPaintSession {
@@ -124,38 +123,20 @@ export function planarPaint(a: SigilAnalysis, doc: SigilDoc, ctx: PaintContext, 
   }
   result.scores=Object.fromEntries(sourceScores)
   const byCore = new Map(cores.map(c => [c.id, c])), byCircle = new Map(circles.map(c => [c.id, c]))
-  const contactWindows = (first: CircleF, second: CircleF, e: ElementId) => {
-    if (!allowed.has(e)) return 0
-    const dx = second.c.x - first.c.x, dy = second.c.y - first.c.y, d = Math.hypot(dx, dy)
-    if (!(d > 0 && d < first.r + second.r && d > Math.abs(first.r - second.r))) return 0
-    const x = (first.r ** 2 - second.r ** 2 + d * d) / (2 * d), y = Math.sqrt(Math.max(0, first.r ** 2 - x * x))
-    const base = { x: first.c.x + dx * x / d, y: first.c.y + dy * x / d }, bands = circlePaint(geometry, point(first.c), first.r)
-    return Math.min(...[-1, 1].map(sign => {
-      const p = v3(base.x - sign * dy * y / d, base.y + sign * dx * y / d)
-      const t = circleParameter(geometry, point(first.c), first.r, v3(0, 0, 1), p)
-      return wrappedCoverage(bands, e, t, .125) * dilution
-    }))
-  }
   return { result, sourceGain: id => result.source[id] ?? 1,
     fusionGain(ids, domains, e, keep = false) {
       const key = e + ':' + domains.join('|') + ':' + ids.join('|'), cs = ids.map(id => byCore.get(id)), ds = domains.map(id => byCircle.get(id))
       if (cs.length !== 2 || cs.some(c => !c) || ds.length !== 2 || ds.some(d => !d)) return 1
-      const weave = gm(cs.map((c, i) => contactWindows(ds[i]!, ds[1 - i]!, c!.element))) ** 2
-      const compound = allowed.has(e) ? gm(ds.map(d => paintCoverage(circlePaint(geometry, point(d!.c), d!.r), e) * dilution)) ** 2 : 0
       const area=regions?.fusion(ids,domains,e),filled=((area?.region??0)*dilution)**2,band=ctx.mode==='planar'?((area?.band??0)*dilution)**2:0
       const region=Math.max(filled,band),boundary=((area?.boundary??0)*dilution)**2
       const regional=(ctx.laws.includes('fusionRegion')?paintCoefficient(ctx,'fusionRegion')*region:0)
         +(ctx.laws.includes('boundary')?paintCoefficient(ctx,'boundary')*boundary:0)
-      const weaveGain=ctx.laws.includes('weave')?paintCoefficient(ctx,'weave')*weave:0,domainGain=ctx.laws.includes('domain')?paintCoefficient(ctx,'domain')*compound:0
-      const best=Math.max(weaveGain,domainGain,regional),useRegion=regional===best,useWeave=!useRegion&&weaveGain===best
-      const gain = 1 + Math.min(caps[1],best)
+      const gain = 1 + Math.min(caps[1],regional)
       if (keep) {
         result.fusion[key] = gain
         const highlight = [...domains, ...cs.flatMap(c => c!.shapeIds)]
-        if(ctx.mode!=='planar'||ctx.laws.includes('weave'))record('weave', weave, highlight, e, 'weave:' + key,ctx.mode!=='planar'||useWeave)
-        if(ctx.mode!=='planar'||ctx.laws.includes('domain'))record('domain', compound, highlight, e, 'domain:' + key,ctx.mode!=='planar'||!useRegion&&!useWeave)
         if(ctx.mode==='planar'||ctx.laws.includes('fusionRegion')){
-          record('fusionRegion',region,highlight,e,'fusionRegion:'+key,useRegion);record('boundary',boundary,highlight,e,'boundary:'+key,useRegion)
+          record('fusionRegion',region,highlight,e,'fusionRegion:'+key);record('boundary',boundary,highlight,e,'boundary:'+key)
           if(ctx.mode==='planar')lineKeys.get('fusionRegion:'+key)!.fusionCoverage={area:filled,band}
         }
       }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import Decimal from 'break_eternity.js'
 import '../src/content'
-import graduation from '../src/content/migrations/graduation-v1.json'
+import graduation from './fixtures/planar-graduation.json'
 import { Game } from '../src/core/economy/game'
 import { R } from '../src/core/registry'
 import { StatSheet } from '../src/core/stats/stats'
@@ -23,7 +23,6 @@ function game(full = true) {
       if (r.levels) g.state.researchLv[r.id] = r.levels
       for (const id of r.unlocks.rules ?? []) g.state.rules[id] = 'mastered'
     }
-    g.state.research.push('r.dimension.compound')
   }
   g.invalidate(); return g
 }
@@ -45,7 +44,7 @@ describe('coating throughput for amplifiers', () => {
     expect(g.analyzeDoc(doc).T).toBe(base.analyzeDoc(doc).T)
     expect(g.analyzeDoc(doc).m).toBe(base.analyzeDoc(doc).m)
     let more = addShape(doc, 'circle', { cx: 0, cy: 0, r: .6 }).doc
-    more.shapes[3].paint = color('water')
+    more.shapes[3].paint = color('water',.1)
     expect(g.economicForDoc(more)?.paint?.amplifier).toEqual(painted.paint?.amplifier)
     const duplicate = addShape(doc, 'circle', { cx: 0, cy: 0, r: .3 }).doc
     duplicate.shapes[3].paint = color('fire')

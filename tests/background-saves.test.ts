@@ -1,11 +1,11 @@
-import { describe, expect, it, vi } from 'vitest'
+import Decimal from 'break_eternity.js'
+import { describe,expect,it,vi } from 'vitest'
 import '../src/content'
 import { Game } from '../src/core/economy/game'
 import { newState } from '../src/core/economy/state'
-import Decimal from 'break_eternity.js'
-import { deserialize, serialize, readStoredSpeedrun } from '../src/core/save/save'
-import { BackgroundSaves, type SaveTransport } from '../src/core/save/background'
-import { journalKey, joinSave, mergeSave, SavePartsBuilder, type SaveImage, type SavePatch } from '../src/core/save/parts'
+import { BackgroundSaves,type SaveTransport } from '../src/core/save/background'
+import { joinSave,journalKey,mergeSave,SavePartsBuilder,type SaveImage,type SavePatch } from '../src/core/save/parts'
+import { deserialize,serialize } from '../src/core/save/save'
 import { saveSlotKey } from '../src/core/save/slots'
 import { addShape } from '../src/core/sigil/ops'
 import { emptyDoc } from '../src/core/sigil/types'
@@ -29,19 +29,6 @@ function transport() {
 const triangle=()=>addShape(emptyDoc(),'tri',{cx:0,cy:0,R:.7,rot:0}).doc
 
 describe('incremental save records',()=>{
-  it('round trips designs, histories, drafts, albums, Decimal resources and raw operation steps',()=>{
-    const g=new Game(newState(Date.now(),'speedrun')),id=g.createDesign('测试',triangle())
-    g.state.res.mana=new Decimal('1e200')
-    g.state.studioDraft={name:'未发布',designId:id,doc:{...triangle(),ins:{text:'ABC'}},solveEnabled:true}
-    g.state.studioDrafts={'2':g.state.studioDraft}
-    g.state.album.push({id:'a1',did:id,name:'作品',doc:triangle(),P:1,sig:[],named:[],at:10})
-    g.recordAction('design-save',{id})
-    const builder=new SavePartsBuilder(),image={...builder.capture(g.state),seq:1}
-    const restored=deserialize(joinSave(image)!)
-    expect(JSON.parse(serialize(restored))).toEqual(JSON.parse(serialize(g.state)))
-    expect(readStoredSpeedrun(JSON.parse(joinSave(image)!).speedrun)?.steps).toEqual(g.state.speedrun?.steps)
-    expect(restored.studioDraft?.doc.ins?.text).toBe('ABC')
-  })
   it('does not rescan immutable designs or old append-only steps when only currency/time changes',()=>{
     const g=new Game(newState(Date.now(),'speedrun')),id=g.createDesign('阵图',triangle())
     const b=new SavePartsBuilder();b.capture(g.state)
@@ -344,18 +331,4 @@ it('allows retry after an inactive migration is cancelled without marking its by
   expect(storage.values.get(saveSlotKey(2))).toBe(raw)
   expect(saves.infos(()=>'' )[1]).toMatchObject({deferred:true,damaged:false})
   expect(await saves.load(2)).not.toBeNull()
-})
-
-it('round trips both dimension drafts and records a solve-only change without resaving drawings',()=>{
-  const s=newState(),b=new SavePartsBuilder()
-  const two={name:'二维草稿',doc:triangle(),solveEnabled:true},three={name:'三维草稿',doc:{dimension:3 as const,shapes:[],nextSeq:1,spatial:{objects:[],nextSeq:1,workPlane:{x:0,y:0,z:0}}},solveEnabled:true}
-  s.studioDrafts={'2':two,'3':three};s.studioDraft=three
-  const base={...b.capture(s),seq:1}
-  s.studioDrafts['2']={...two,solveEnabled:false}
-  const patch={...b.capture(s),seq:2}
-  expect(Object.keys(patch.records)).toEqual(['draft:2'])
-  const restored=deserialize(joinSave(mergeSave(base,patch))!)
-  expect(restored.studioDrafts?.['2']?.solveEnabled).toBe(false)
-  expect(restored.studioDrafts?.['3']?.name).toBe('三维草稿')
-  expect(restored.studioDraft?.doc.dimension).toBe(3)
 })

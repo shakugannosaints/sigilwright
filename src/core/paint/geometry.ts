@@ -1,9 +1,6 @@
+import { add3, basis3, cross3, dist3, dot3, len3, pointKey, scale3, sub3, transform3, unit3, v3, type V3 } from './vector'
 import { shapePaths } from '../ink/paths'
 import { cloneDoc, resolveDoc } from '../sigil/ops'
-import { resolveSpatial } from '../spatial/ops'
-import { solidGeometry } from '../spatial/solids'
-import { isSpatial, type V3 } from '../spatial/types'
-import { add3, basis3, center3, cross3, dist3, dot3, len3, pointKey, rotate3, scale3, sub3, transform3, unit3, v3 } from '../spatial/math'
 import { ELEMENTS, type ElementId, type ShapeDef, type SigilDoc } from '../sigil/types'
 import type { PaintBand } from './types'
 import { areaCoverage } from './area-coverage'
@@ -11,7 +8,7 @@ import { areaCoverage } from './area-coverage'
 const TAU = 2 * Math.PI, EPS = 1e-8, WORK_LIMIT = 100000
 export interface PaintStroke {
   key: string; ids: string[]; from: number; to: number; color: ElementId; strength: number
-  kind: 'line' | 'circle' | 'sphere'; length: number; origin: V3; u: V3; n?: V3; radius?: number
+  kind: 'line' | 'circle'; length: number; origin: V3; u: V3; n?: V3; radius?: number
 }
 export interface PaintGeometry { strokes: PaintStroke[]; line: number; surface: number; complete: boolean }
 const cache = new WeakMap<SigilDoc, PaintGeometry>()
@@ -68,8 +65,7 @@ function merge(strokes: PaintStroke[]): PaintGeometry {
       if (!candidates.length) continue
       const s = { ...candidates[0], from: lo, to: hi, ids: [...new Set(candidates.flatMap(s => s.ids))] }
       out.push(s)
-      if (s.kind === 'sphere') surface += (hi - lo) * s.length * s.strength
-      else line += (hi - lo) * s.length * s.strength
+      line += (hi - lo) * s.length * s.strength
     }
   }
   return { strokes: out, line, surface, complete: true }
@@ -80,28 +76,9 @@ export function localPaintGeometry(doc: SigilDoc): PaintGeometry {
   const strokes: PaintStroke[] = []
   const root = doc.paint?.bands ?? []
   if (root.length) {
-    if (isSpatial(doc)) for (const b of root) strokes.push({ key: 'boundary', ids: ['$boundary'], from: b.from, to: b.to,
-      color: b.color, strength: b.strength, kind: 'sphere', length: TAU, origin: v3(), u: v3(1), radius: 1 })
-    else strokes.push(...circle(v3(), 1, v3(0, 0, 1), v3(1), root, ['$boundary']).map(s=>({...s,key:'boundary:'+s.key})))
+    strokes.push(...circle(v3(), 1, v3(0, 0, 1), v3(1), root, ['$boundary']).map(s=>({...s,key:'boundary:'+s.key})))
   }
-  if (isSpatial(doc)) for (const o of resolveSpatial(doc).objects) {
-    const bands = o.paint ?? [], p = o.p, c = center3(p), r = p.r ?? p.scale ?? 0, ids = [o.id]
-    if (!bands.length) continue
-    if (o.kind === 'sphere' || o.kind === 'reference') for (const b of bands) strokes.push({
-      key: 's:' + pointKey(c) + ':' + Math.round(r / EPS) + ':' + (o.kind === 'reference' ? o.id : ''), ids,
-      from: b.from, to: b.to, color: b.color, strength: b.strength, kind: 'sphere', length: TAU * r * r, origin: c, u: v3(1), radius: r,
-    })
-    else if (o.kind === 'circle' || o.kind === 'planar') strokes.push(...circle(c, r, rotate3(v3(0, 0, 1), p), rotate3(v3(1), p), bands, ids))
-    else if (o.kind === 'segment') strokes.push(...segment(v3(p.ax, p.ay, p.az), v3(p.bx, p.by, p.bz), bands, 0,
-      dist3(v3(p.ax, p.ay, p.az), v3(p.bx, p.by, p.bz)), ids))
-    else if (o.kind === 'solid' && o.solid) {
-      const geometry = solidGeometry(o.solid), vs = geometry.vertices.map(q => add3(c, rotate3(scale3(q, r), p)))
-      const total = geometry.edges.reduce((n, [a, b]) => n + dist3(vs[a], vs[b]), 0)
-      let offset = 0
-      for (const [a, b] of geometry.edges) { strokes.push(...segment(vs[a], vs[b], bands, offset, total, ids)); offset += dist3(vs[a], vs[b]) }
-    }
-  }
-  else for (const s of resolveDoc(cloneDoc(doc)).shapes) {
+  for (const s of resolveDoc(cloneDoc(doc)).shapes) {
     const bands = s.paint ?? []
     if (!bands.length) continue
     if (s.prim === 'sub') { strokes.push(...circle(v3(s.p.cx, s.p.cy), s.p.r, v3(0, 0, 1), v3(1), bands, [s.id])); continue }
@@ -154,7 +131,6 @@ export function transformPaintGeometry(g: PaintGeometry, poses: readonly Record<
     if (s.kind === 'line') strokes.push(...segment(map(add3(s.origin, scale3(s.u, s.from))), map(add3(s.origin, scale3(s.u, s.to))), bands, 0, (s.to - s.from) * scale, ids))
     else if (s.kind === 'circle') strokes.push(...circle(map(s.origin), s.radius! * scale, cross3(direction(s.u),direction(cross3(s.n!,s.u))), direction(s.u),
       [{ ...bands[0], from: s.from, to: s.to }], ids))
-    else strokes.push({ ...s, ids, origin: map(s.origin), radius: s.radius! * scale, length: s.length * scale * scale })
   }
   const result = merge(strokes); result.complete &&= g.complete; return result
 }
@@ -164,24 +140,22 @@ export function shapePaintLength(s: ShapeDef): number {
 export interface PaintMeasure { line: number; surface: number; used: number; complete: boolean; area?: number; regionsComplete?: boolean }
 /** Memoize finite DAG bodies. Parallel references pay their own transformed share, without expanding copies. */
 export function measurePaint(doc: SigilDoc, lookup: (did: number) => SigilDoc | undefined = () => undefined,
-  planarDepth = 10, spatialDepth = 3, includeAreas = false): PaintMeasure {
+  planarDepth = 10, includeAreas = false): PaintMeasure {
   const memo = new WeakMap<SigilDoc, Map<string, PaintMeasure>>()
   let work = 0
-  const visit = (body: SigilDoc, planar: number, spatial: number): PaintMeasure => {
-    const key = planar + ':' + spatial, old = memo.get(body)?.get(key)
+  const visit = (body: SigilDoc, planar: number): PaintMeasure => {
+    const key = String(planar), old = memo.get(body)?.get(key)
     if (old) return old
     const local = localPaintGeometry(body)
     const regions=includeAreas?areaCoverage(body):undefined
     let line = local.line, surface = local.surface, complete = local.complete, area=regions?.used??0, regionsComplete=regions?.complete!==false
-    const refs = isSpatial(body) ? body.spatial.objects.filter(o => o.kind === 'planar' || o.kind === 'reference').map(o => ({
-      did: o.p.did, scale: o.p.scale ?? .25, space: o.kind === 'reference', disabled: false,
-    })) : body.shapes.filter(s => s.prim === 'sub').map(s => ({ did: s.p.did, scale: s.p.r, space: false, disabled: false }))
+    const refs = body.shapes.filter(s => s.prim === 'sub').map(s => ({ did: s.p.did, scale: s.p.r }))
     for (const ref of refs) {
-      if (ref.disabled || (ref.space ? spatial : planar) <= 0) continue
+      if (planar <= 0) continue
       if (++work > WORK_LIMIT) { complete = false; break }
       const child = lookup(ref.did)
       if (!child) { complete = false; continue }
-      const next = visit(child, planar - (ref.space ? 0 : 1), spatial - (ref.space ? 1 : 0))
+      const next = visit(child, planar - 1)
       line += next.line * ref.scale; surface += next.surface * ref.scale ** 2; complete &&= next.complete
       area += (next.area??0)*ref.scale**2;regionsComplete &&= next.regionsComplete!==false
     }
@@ -189,5 +163,5 @@ export function measurePaint(doc: SigilDoc, lookup: (did: number) => SigilDoc | 
     const values = memo.get(body) ?? new Map<string, PaintMeasure>(); values.set(key, value); memo.set(body, values)
     return value
   }
-  return visit(doc, planarDepth, spatialDepth)
+  return visit(doc, planarDepth)
 }

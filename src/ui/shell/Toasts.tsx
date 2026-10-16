@@ -3,7 +3,7 @@ import { R } from '../../core/registry'
 import { fmt, fmtMul, fmtQuality } from '../../core/math/format'
 import { listSeparator, t, useLocale } from '../../i18n'
 import { curioGrantText, curioRewardSummary } from '../curio'
-import { game, onGameReplaced,saveNow } from '../runtime'
+import { game, onGameReplaced } from '../runtime'
 import { useUI } from '../store'
 import { Icon } from '../kit/Icon'
 import { sfx } from '../audio/sfx'
@@ -11,8 +11,6 @@ import { ruleParams } from '../kit/ruleText'
 
 /** Subscribes to game events and turns milestones into quiet notifications. */
 export function useGameToasts(): void {
-  const nonce=useUI(s=>s.gameNonce)
-  useEffect(()=>{if(game.state.flags['dimension.migrated']&&!game.state.flags['dimension.notice']){game.state.flags['dimension.notice']=1;useUI.getState().toast({tone:'plain',titleKey:'dimension.migration.title',bodyKey:'dimension.migration.body'});saveNow()}},[nonce])
   useEffect(() => {
     let offs: (() => void)[] = []
     const bind = () => {
@@ -67,7 +65,6 @@ export function useGameToasts(): void {
           ui().toast({ tone: 'ley', titleKey: `toast.unlock.${what}`, bodyKey: `toast.unlock.${what}.body`, action: { labelKey: 'toast.view', run: () => ui().setView('blueprint') } })
           sfx('discover')
         }),
-        game.bus.on('dimension:ending',()=>{sfx('star');ui().setModal({kind:'world-ending'})}),
         game.bus.on('ending', () => { sfx('star'); ui().setModal({ kind: 'ending' }) }),
         game.bus.on('ley:named', ({ id, reward }) => {
           const n = R.leyNamed.get(id as string)

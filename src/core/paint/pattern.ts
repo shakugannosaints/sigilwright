@@ -13,7 +13,7 @@ const remap=(e:ElementId,first:ElementId,second:ElementId)=>e===second?first:e==
 function pieces(g:PaintGeometry,circle:CircleF,allowed:ReadonlySet<ElementId>,exclude:ReadonlySet<string>,map:(p:V2)=>V2,mirror:boolean,first:ElementId,second:ElementId):Stroke[]{
   const out:Stroke[]=[]
   for(const s of g.strokes){
-    if(s.kind==='sphere'||!allowed.has(s.color)||s.ids.some(id=>exclude.has(id)))continue
+    if(!allowed.has(s.color)||s.ids.some(id=>exclude.has(id)))continue
     const intervals:[number,number][]=[]
     if(s.kind==='line'){
       const dx=circle.c.x-s.origin.x,dy=circle.c.y-s.origin.y,h=dx*s.u.x+dy*s.u.y,d2=dx*dx+dy*dy-h*h

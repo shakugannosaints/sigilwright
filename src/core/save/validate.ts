@@ -3,7 +3,6 @@ import { validInkBands } from '../ink/pigment'
 import { R } from '../registry'
 import { SCHEMA } from '../economy/state'
 import { finitePrimitive } from './retiredInfinity'
-import { validSpatialBody,validDimensionReferences } from '../spatial/validate'
 import type { SigilDoc } from '../sigil/types'
 import { validDocumentPaint } from '../paint/profile'
 
@@ -67,8 +66,8 @@ export function validateSaveData(value: unknown): asserts value is Json {
   if (value.blueprint != null) graph(value.blueprint, 'blueprint')
   const doc = (raw: unknown, field: string) => {
     if (!record(raw) || !Array.isArray(raw.shapes) || !Number.isSafeInteger(raw.nextSeq) || (raw.nextSeq as number) < 1) bad(field)
-    if(raw.dimension!==undefined&&raw.dimension!==2&&raw.dimension!==3)bad(`${field}.dimension`)
-    if(raw.dimension===3&&(!validSpatialBody(raw.spatial)||raw.shapes.length))bad(`${field}.spatial`)
+    if(raw.dimension!==undefined&&raw.dimension!==2)bad(`${field}.dimension`)
+    if(record(raw.spatial)&&Array.isArray(raw.spatial.objects)&&raw.spatial.objects.length)throw new Error('save.unsupported3d')
     if (!validDocumentPaint(raw as unknown as SigilDoc)) bad(`${field}.paint`)
     for (const shape of raw.shapes) {
       if (!record(shape) || typeof shape.id !== 'string' || typeof shape.prim !== 'string' || knownShapes && !R.primitives.has(finitePrimitive(shape.prim)) ||
@@ -88,9 +87,6 @@ export function validateSaveData(value: unknown): asserts value is Json {
       for (const rev of design.history) { if (!record(rev)) bad(`designs.${id}.history`); doc(rev.doc, `designs.${id}.history.doc`) }
     }
   }
-  const library=value.designs as Record<string,{doc:SigilDoc}>??{}
-  // Missing works stay recoverable and inert, but a saved dimension reversal or spatial cycle is invalid.
-  for(const [id,design]of Object.entries(library))if(!validDimensionReferences(design.doc,did=>library[`d${did}`]?.doc,Number(id.slice(1)),true))bad(`designs.${id}.dimensionReferences`)
   if (value.inkWorld != null) {
     const w = value.inkWorld
     if (!record(w) || w.version !== 1 || typeof w.sourceId !== 'string' || typeof w.enteredAt !== 'number' || !Number.isFinite(w.enteredAt) || !record(w.usage)) bad('inkWorld')

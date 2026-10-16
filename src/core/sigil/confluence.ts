@@ -1,6 +1,5 @@
 import { coreGeometryKey } from '../geometry/facts'
 import { dist } from '../math/vec'
-import { secondaryOf } from '../elements'
 import { fusionOf, type AnalyzeContext, type CircleF, type Core, type ElementId, type Features, type RuleHit } from './types'
 
 type Pair = { x: Core; y: Core; e: ElementId; v: number; key: string; lens: Lens; mask?: bigint }
@@ -19,7 +18,7 @@ export function planarConfluences(f: Features, ctx: AnalyzeContext, values: Map<
   const contains = (c: CircleF, p: { x: number; y: number }) => dist(c.c, p) <= c.r + f.tol
   const side = (a: CircleF, b: CircleF) => f.cores.filter(k => (values.get(k.id) ?? 0) > 0
     && k.vertices.every(v => contains(a, v)) && !contains(b, k.center)).sort((x, y) => keys.get(x)! < keys.get(y)! ? -1 : keys.get(x)! > keys.get(y)! ? 1 : 0)
-  const product = (a: ElementId, b: ElementId) => (ctx.dimension?.level ?? 0) >= 3 ? secondaryOf(a, b) : fusionOf(a, b)
+  const product = (a: ElementId, b: ElementId) => fusionOf(a, b)
   const lenses: Lens[] = circles.flatMap(([first, second]) => {
     const [a, b] = circleKey(first) < circleKey(second) ? [first, second] : [second, first]
     const A = side(a, b), B = side(b, a)

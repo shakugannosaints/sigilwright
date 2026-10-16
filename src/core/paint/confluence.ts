@@ -32,7 +32,6 @@ export function confluenceBand(a:CircleF,b:CircleF,width=.2):ConfluenceBand|unde
 /** Pick the smallest real overlap under the bucket, independently of color,
  * fill history and whether its sources are already unlocked. */
 export function confluenceBandAt(doc:SigilDoc,p:V2,width=.2):ConfluenceBand|undefined {
-  if(doc.dimension===3)return
   const circles:(CircleF&{path:number})[]=[]
   for(const shape of [paintBoundary(),...doc.shapes])shapePaths(shape).forEach(({curve},path)=>{
     if(curve.t!=='circle'||dist(curve.c,p)>=curve.r||circles.some(c=>dist(c.c,curve.c)<EPS&&Math.abs(c.r-curve.r)<EPS))return

@@ -96,16 +96,6 @@ it('keeps independent source components independent of each other\'s income', ()
   expect(hits.filter(h => h.sourceIds!.every(id => !id.startsWith('copy:'))).map(h => h.produce)).toEqual(derive(f, values).map(h => h.produce))
 })
 
-it('preserves the dimension-dependent fusion recipes', () => {
-  const { f, ids } = branch(false)
-  const single = { ...f, cores: f.cores.filter(c => c.id === ids[0] || c.id === ids[2]).map(c => ({ ...c, element: c.id === ids[2] ? 'wind' as const : c.element })) }
-  const values = new Map(single.cores.map(c => [c.id, 4]))
-  expect(derive(single, values)).toHaveLength(0)
-  const hits = derive(single, values, { ...ctx, dimension: { level: 3, capacity: 1000, depth: 3 } })
-  expect(hits).toHaveLength(1); legal(hits)
-  expect(hits[0].produce).toEqual({ fireWind: 2 })
-})
-
 function ring(n: number) {
   let d = emptyDoc()
   for (let i = 0; i < n; i++) {

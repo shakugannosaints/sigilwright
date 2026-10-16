@@ -60,7 +60,7 @@ function buildColoredPaths(shape: ShapeDef): PaintPath[] {
 const hexChannels = (hex: string) => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16))
 const boundaryCache = new WeakMap<SigilDoc, ShapeDef>()
 export function coloredBoundaryPaths(doc: SigilDoc, style: InkPaintStyle = {}): PaintPath[] {
-  if (!doc.paint?.bands.length || doc.dimension === 3) return []
+  if (!doc.paint?.bands.length) return []
   let shape = boundaryCache.get(doc)
   if (!shape) { shape = { id: '$boundary', seq: 0, prim: 'circle', p: { cx: 0, cy: 0, r: 1 }, paint: doc.paint.bands }; boundaryCache.set(doc, shape) }
   return coloredPaths(shape, style)

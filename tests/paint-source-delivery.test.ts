@@ -1,7 +1,7 @@
 import {describe,it,expect} from 'vitest'
 import Decimal from 'break_eternity.js'
 import '../src/content'
-import graduation from '../src/content/migrations/graduation-v1.json'
+import graduation from './fixtures/planar-graduation.json'
 import {Game} from '../src/core/economy/game'
 import {deserialize} from '../src/core/save/save'
 import {R} from '../src/core/registry'
@@ -11,11 +11,9 @@ import {EconomicSigils} from '../src/core/sigil/economy'
 import {measurePaint} from '../src/core/paint/geometry'
 import {editPaint} from '../src/core/paint/edit'
 import {paintContext} from '../src/core/paint/progression'
-import {emptySpatialDoc} from '../src/core/spatial/types'
-import {addSpatial} from '../src/core/spatial/ops'
 
 function game(){const g=new Game(deserialize(JSON.stringify(graduation.state)))
- for(const r of R.research.all())if(r.id.startsWith('r.coating.')||r.campaign==='dimension')g.state.research.push(r.id)
+ for(const r of R.research.all())if(r.id.startsWith('r.coating.'))g.state.research.push(r.id)
  for(const r of R.rules.all())g.state.rules[r.id]='mastered';g.invalidate();return g}
 describe('individual painted source delivery across reference paths',()=>{
  it('preserves differing native source gains rather than redistributing the painted module total by geometric size',()=>{
@@ -30,7 +28,7 @@ describe('individual painted source delivery across reference paths',()=>{
   const sum=sources.reduce((n,id)=>n.add(engine.sourceValue(leaf,id,budget)!.value),new Decimal(0))
   expect(sum.div(colored.economy.output.fire).toNumber()).toBeCloseTo(1)
  })
- it('transports exact per-source shares through two differently scaled nested placements and agrees with the spatial module output',()=>{
+ it('transports exact per-source shares through two differently scaled nested placements',()=>{
   const g=game(),d=editPaint(addShape(emptyDoc(),'tri',{cx:0,cy:0,R:.3,rot:0}).doc,['s1'],paintContext(g.state),{color:'fire'})
   const leaf=g.createDesign('Leaf',d),did=Number(leaf.slice(1))
   let root=addShape(emptyDoc(),'sub',{cx:-.4,cy:0,r:.2,rot:0,did}).doc
@@ -39,7 +37,5 @@ describe('individual painted source delivery across reference paths',()=>{
   const used=measurePaint(root,id=>g.state.designs['d'+id]?.doc).used,budget={used,dilution:1}
   const sum=root.shapes.reduce((n,s)=>n.add(engine.sourceValue(parent,s.id+'/'+core,budget)!.value),new Decimal(0))
   expect(sum.div(engine.evaluate(parent)!.economy.output.fire).toNumber()).toBeCloseTo(1)
-  const space=addSpatial(emptySpatialDoc(),'planar',{x:0,y:0,z:0,scale:.5,did:Number(parent.slice(1))})
-  expect(g.economicForDoc(space)!.output.fire.div(g.economicForDesign(parent)!.output.fire).toNumber()).toBeCloseTo(.25)
  })
 })

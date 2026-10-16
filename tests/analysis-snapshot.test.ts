@@ -1,12 +1,11 @@
-import {afterEach,expect,it,vi} from 'vitest'
 import Decimal from 'break_eternity.js'
+import { afterEach,expect,it,vi } from 'vitest'
 import '../src/content'
-import {Game} from '../src/core/economy/game'
-import {serialize,deserialize} from '../src/core/save/save'
-import {analysisSnapshot} from '../src/ui/sigil/analysisSnapshot'
-import {emptyDoc} from '../src/core/sigil/types'
-import {addShape} from '../src/core/sigil/ops'
-import {newSpeedrun} from '../src/core/economy/speedrun'
+import { Game } from '../src/core/economy/game'
+import { serialize } from '../src/core/save/save'
+import { addShape } from '../src/core/sigil/ops'
+import { emptyDoc } from '../src/core/sigil/types'
+import { analysisSnapshot } from '../src/ui/sigil/analysisSnapshot'
 afterEach(()=>vi.restoreAllMocks())
 function setup(){
   const g=new Game(),doc=addShape(emptyDoc(),'circle',{cx:0,cy:0,r:.5}).doc
@@ -14,17 +13,6 @@ function setup(){
   g.state.album.push({id:'entry',did:id,name:'album',doc:structuredClone(doc),P:20,sig:['core.circle'],named:[],at:1,stage:1})
   return {g,id,other}
 }
-function legacy(g:Game){
-  const designs=Object.fromEntries(g.state.designOrder.filter(id=>g.state.designs[id]).map(id=>[id,{...g.state.designs[id],history:[]}]))
-  return JSON.parse(serialize({...g.state,designs,speedrun:undefined,studioDraft:undefined,studioDrafts:undefined}))
-}
-it('preserves the original projection, Decimal wire values and escaped text without mutating state',()=>{
-  const {g}=setup();g.state.extra={nested:{designs:{},album:[]}};g.state.studioDraft={name:'draft',doc:emptyDoc()};g.state.speedrun=newSpeedrun()
-  const before=serialize(g.state),wire=analysisSnapshot(g)
-  expect(JSON.parse(wire)).toEqual(legacy(g));expect(serialize(g.state)).toBe(before)
-  const parsed=deserialize(wire);expect(parsed.res.mana.eq(g.state.res.mana)).toBe(true)
-  expect(parsed.album[0].stage).toBe(1);expect(JSON.parse(wire).studioDraft).toBeUndefined();expect(JSON.parse(wire).studioDrafts).toBeUndefined();expect(JSON.parse(wire).speedrun).toBeUndefined()
-})
 it('reuses unchanged records across channels while reading every dynamic root update',()=>{
   const {g,id}=setup(),spy=vi.spyOn(JSON,'stringify')
   analysisSnapshot(g);spy.mockClear()
@@ -59,3 +47,5 @@ it('rebuilds on state-owner replacement and follows library order and deletions'
   delete g.state.designs[id];expect(JSON.parse(analysisSnapshot(g)).designs[id]).toBeUndefined()
   expect(JSON.parse(analysisSnapshot(g)).designs[other]).toBeDefined()
 })
+
+function legacy(g:Game){const designs=Object.fromEntries(g.state.designOrder.filter(id=>g.state.designs[id]).map(id=>[id,{...g.state.designs[id],history:[]}]));return JSON.parse(serialize({...g.state,designs,speedrun:undefined,studioDraft:undefined}))}

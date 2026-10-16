@@ -37,22 +37,15 @@ export class SavePartsBuilder {
     }
     const draft = state.studioDraft
     record('draft', draft, [draft?.doc,draft?.designId,draft?.name,draft?.trial,draft?.solveEnabled,draft?.editor])
-    const drafts: number[] = []
-    for (const dim of ['2','3'] as const) {
-      const d = state.studioDrafts?.[dim]
-      if (d) drafts.push(Number(dim))
-      record(`draft:${dim}`, d, [d?.doc,d?.designId,d?.name,d?.trial,d?.solveEnabled,d?.editor])
-    }
-    record('world-ending',state.worldEnding,[state.worldEnding])
     state.album.forEach((a,i) => record(`album:${i}`, a, Object.values(a)))
     const run = state.speedrun
     if (run?.steps !== this.steps || (run?.steps.length ?? 0) < this.stepCount) this.stepCount = 0
     if (run) for (let i=this.stepCount;i<run.steps.length;i++) records[`step:${i}`] = JSON.stringify(run.steps[i])
     this.steps = run?.steps; this.stepCount = run?.steps.length ?? 0
     // Decimal conversion remains identical to exports, without library/history traversal.
-    const root = JSON.parse(serialize({ ...state, designs: {}, album: [], studioDraft: undefined, studioDrafts: undefined, worldEnding: undefined, speedrun: undefined }))
+    const root = JSON.parse(serialize({ ...state, designs: {}, album: [], studioDraft: undefined, speedrun: undefined }))
     if (run) root.speedrun = {version:run.version,economyVersion:run.economyVersion,elapsed:run.elapsed,finishedAt:run.finishedAt,steps:[]}
-    return {root:JSON.stringify(root),designs,album:state.album.length,steps:this.stepCount,draft:!!draft,drafts,worldEnding:!!state.worldEnding,records}
+    return {root:JSON.stringify(root),designs,album:state.album.length,steps:this.stepCount,draft:!!draft,records}
   }
 }
 

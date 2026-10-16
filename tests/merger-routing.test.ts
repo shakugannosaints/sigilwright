@@ -1,13 +1,12 @@
-import { describe, expect, it } from 'vitest'
-import Decimal from 'break_eternity.js'
+import { describe,expect,it } from 'vitest'
 import '../src/content'
-import { R } from '../src/core/registry'
 import { Game } from '../src/core/economy/game'
-import { ELEMENTS, emptyDoc } from '../src/core/sigil/types'
-import { addShape } from '../src/core/sigil/ops'
-import { zeroFlow, type BPNode } from '../src/core/graph/types'
-import { deserialize, serialize } from '../src/core/save/save'
 import { solveBlueprint } from '../src/core/graph/solve'
+import { zeroFlow,type BPNode } from '../src/core/graph/types'
+import { R } from '../src/core/registry'
+import { deserialize,serialize } from '../src/core/save/save'
+import { addShape } from '../src/core/sigil/ops'
+import { emptyDoc } from '../src/core/sigil/types'
 
 const unlocked = () => {
   const g = new Game()
@@ -17,21 +16,6 @@ const unlocked = () => {
 const ports = (g: Game, n: BPNode) => R.nodes.must(n.type).ports(n, g.nodeEnv(n))
 
 describe('merger classification and splitter distribution', () => {
-  it('classifies all channels without changing amount, type or Decimal scale', () => {
-    const g = unlocked(); g.state.ward = 6;g.state.research.push('r.dimension.binary','r.dimension.ternary'); g.invalidate()
-    const n: BPNode = { id: 'm', type: 'merger', x: 0, y: 0, cfg: { separate: 1 } }
-    const input = { ...zeroFlow(), fire: 40, water: 20, steam: 8, aether: new Decimal('ee1000') }
-    const separated = R.nodes.must('merger').solve(n, { in: input }, g.nodeEnv(n)).out
-    for (const e of ELEMENTS) for (const other of ELEMENTS)
-      expect(new Decimal(separated[e][other]).eq(other === e ? input[e] : 0)).toBe(true)
-    expect(ports(g, n).filter(p => p.dir === 'out')).toHaveLength(ELEMENTS.length)
-    const combined = R.nodes.must('merger').solve({ ...n, cfg: { separate: 0 } }, { in: input }, g.nodeEnv(n)).out.out
-    for (const e of ELEMENTS) expect(new Decimal(combined[e]).eq(input[e])).toBe(true)
-    const split: BPNode = { ...n, type: 'splitter', cfg: { n: 2 } }
-    const divided = R.nodes.must('splitter').solve(split, { in: input }, g.nodeEnv(split)).out
-    expect(divided.o1.fire).toBe(20); expect(divided.o1.water).toBe(10)
-    expect(divided.o2.fire).toBe(20); expect(divided.o2.water).toBe(10)
-  })
   it('unlocks stable channels by chapter, not current flow or the splitter extension', () => {
     const g = unlocked(), id = g.addNode('merger', 0, 0)!
     const n = g.state.blueprint.nodes.find(n => n.id === id)!

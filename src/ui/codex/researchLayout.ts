@@ -5,7 +5,7 @@ type Node = Pick<ResearchDef, 'id' | 'col' | 'row' | 'requires'>
 export function unifiedResearchNodes<T extends Node & Pick<ResearchDef, 'campaign'>>(nodes: readonly T[]): T[] {
   const offsets = new Map<ResearchDef['campaign'], number>()
   let next = 0
-  for (const campaign of [undefined, 'dimension', 'coating'] as const) {
+  for (const campaign of [undefined, 'coating'] as const) {
     const group = nodes.filter(r => r.campaign === campaign)
     offsets.set(campaign, next)
     if (group.length) next += Math.max(...group.map(r => r.col)) + 1

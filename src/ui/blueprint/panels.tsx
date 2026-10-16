@@ -69,7 +69,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
     return [{ id, design, analysis, rate, rates }]
   }), scope)
   const previews = useUI(s => s.settings.sigilPreviews !== false)
-  const folderName=(f:{id?:string;name:string})=>f.name==='毕业示例'&&Number(f.id?.slice(1))===game.state.flags['dimension.exampleFolder']?t('spatial.examples'):f.name
+  const folderName=(f:{id?:string;name:string})=>f.name
   const rows = queryLibrary(entries, query, !previews)
   const rowsKey = JSON.stringify(rows.map(row => row.id))
   useEffect(() => {

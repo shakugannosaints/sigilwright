@@ -10,14 +10,13 @@ export interface FillEdge { shape: string; path: number; curve: Curve; from: num
 export interface RegionFill { id: number; color?: ElementId; strength: number; loops: FillEdge[][] }
 export interface AreaPaint { version: 1; nextId: number; fills: RegionFill[] }
 export const REGION_PAINT_LAWS = ['coreRegion', 'fusionRegion', 'boundary'] as const
-export const SPATIAL_PAINT_LAWS = ['core', 'symmetry', 'duality', 'weave', 'domain', 'link', 'reference', 'ampCapacity', 'ampFollow'] as const
-export const PAINT_LAWS = [...SPATIAL_PAINT_LAWS, ...REGION_PAINT_LAWS] as const
+export const PAINT_LAWS = ['core', 'symmetry', 'reference', 'ampCapacity', 'ampFollow', ...REGION_PAINT_LAWS] as const
 export type PaintLaw = typeof PAINT_LAWS[number]
 export interface PaintContext {
   version: 1; grade: number; budget: number; colors: ElementId[]
-  /** Planar studies persist through graduation; spatial coating retains its own rights. */
+  /** Distinguishes current planar coloring from older standalone fixture contexts. */
   mode?: 'planar'
-  /** Absent in standalone geometry fixtures and the spatial editor. */
+  /** Absent in standalone geometry fixtures. */
   tools?: import('./stars').PaintTool[]
   laws: PaintLaw[]; levels: Partial<Record<PaintLaw, number>>
 }
@@ -66,8 +65,8 @@ export function appendPaintLines(result: PaintResult, lines: PaintLine[], trunca
   result.lines = kept; result.linesTruncated = true
 }
 export const PAINT_COEFFICIENTS: Record<PaintLaw, readonly [number, number]> = {
-  core: [.15, 1.95], symmetry: [.05, 1.05], duality: [.08, 1.12],
-  weave: [.03, .39], domain: [.04, .50], link: [.04, .50], reference: [.01, .50],
+  core: [.15, 1.95],
+  symmetry: [.05,1.95], reference: [.01, .50],
   ampCapacity: [1, 13], ampFollow: [.1, 1.3],
   coreRegion: [.25, 1.25], fusionRegion: [.15, .40], boundary: [.10, .30],
 }

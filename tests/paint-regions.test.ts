@@ -13,8 +13,6 @@ import { editStroke } from '../src/core/paint/drawing'
 import { areaCoverage } from '../src/core/paint/area-coverage'
 import { paintContext } from '../src/core/paint/progression'
 import { exampleDrawing,referenceExamples } from '../src/ui/codex/referenceExamples'
-import { addSpatial } from '../src/core/spatial/ops'
-import { emptySpatialDoc } from '../src/core/spatial/types'
 import { EconomicSigils } from '../src/core/sigil/economy'
 
 const fill=(doc:SigilDoc,x:number,y:number,color?:ElementId,strength=1)=>{const g=paintFaces(doc),r=faceAt(g,{x,y})!;expect(r).toBeDefined();return fillArea(doc,regionFill(g,r),color,strength)}
@@ -31,12 +29,11 @@ function game(ward=2){
 const example=(id:string)=>exampleDrawing(referenceExamples().find(e=>e.id===id)!).doc
 
 describe('planar area and boundary coloring',()=>{
-  it('retains purchased planar rights through graduation without granting spatial rights',()=>{
-    const g=game(1);expect(paintContext(g.state)?.mode).toBe('planar');expect(paintContext(g.state,3)).toBeUndefined()
+  it('retains purchased planar rights through graduation',()=>{
+    const g=game(1);expect(paintContext(g.state)?.mode).toBe('planar')
     const doc=fill(triangle(),0,0,'fire'),before=g.economicForDoc(doc)!.output.fire
     g.state.flags.ending=1;g.invalidate()
     expect(g.economicForDoc(doc)!.output.fire.toString()).toBe(before.toString())
-    expect(paintContext(g.state,3)?.laws).not.toContain('coreRegion')
   })
   it('strengthens matching actual sources and keeps geometry, quality and unpainted production unchanged',()=>{
     const g=game(),raw=triangle(),red=fill(raw,0,0,'fire'),blue=fill(raw,0,0,'water'),base=g.economicForDoc(raw)!.output.fire
@@ -204,27 +201,5 @@ describe('coloring throughout the planar campaign',()=>{
     const before=loaded.economicForDesign(id)!.output.fire
     loaded.state.flags.ending=1;loaded.invalidate()
     expect(loaded.economicForDesign(id)!.output.fire.eq(before)).toBe(true)
-  })
-  it('retains independent spatial gates, caps and imported-module coloring',()=>{
-    const g=game(6);g.state.flags.ending=1
-    g.state.research.push('r.coating.capacity','r.coating.refine.core','r.coating.law.symmetry','r.coating.law.ampFollow')
-    g.state.researchLv['r.coating.capacity']=5;g.state.researchLv['r.coating.refine.core']=12
-    const first=paintContext(g.state,3)!
-    expect(first.budget).toBe(8);expect(first.levels.core).toBe(2)
-    expect(first.laws).not.toContain('symmetry');expect(first.laws).not.toContain('ampFollow')
-    for(const r of R.research.all())if(r.campaign==='dimension')g.state.research.push(r.id)
-    for(const r of R.rules.all())g.state.rules[r.id]='mastered'
-    g.invalidate()
-    const raw=editStroke(triangle(),['s1'],[{from:0,to:1}],'fire'),filled=fill(raw,0,0,'fire')
-    expect(g.economicForDoc(filled)!.output.fire.div(g.economicForDoc(raw)!.output.fire).toNumber()).toBeCloseTo(1,9)
-    const ids=[raw,filled].map(doc=>g.createDesign('Spatial input',doc))
-    const values=ids.map(id=>{
-      const doc=addSpatial(emptySpatialDoc(),'planar',{did:Number(id.slice(1)),scale:.4})
-      doc.paint={version:1,bands:[{from:0,to:1,color:'fire',strength:1}]}
-      return g.economicForDoc(doc)!
-    })
-    expect(values[0].total.gt(0)).toBe(true)
-    expect(values[1].output.fire.div(values[0].output.fire).toNumber()).toBeCloseTo(1)
-    expect(values[1].paint!.lines.some(l=>l.law==='coreRegion')).toBe(false)
   })
 })

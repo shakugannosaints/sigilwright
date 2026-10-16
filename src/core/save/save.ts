@@ -11,7 +11,6 @@ import { cleanShapeName } from '../sigil/ops'
 import { validInkBands } from '../ink/pigment'
 import { validDocumentPaint } from '../paint/profile'
 import { defaultPaintEditor } from '../paint/drawing'
-import { paintGrade } from '../paint/progression'
 import { ELEMENTS } from '../sigil/types'
 import { INSCRIPTION_MAX_CHARS, type InscriptionSpec } from '../sigil/inscription'
 import { cleanLeyPresets } from '../ley/presets'
@@ -24,9 +23,6 @@ import { modValue } from '../stats/stats'
 import { validateSaveData, validateShapeParameters } from './validate'
 import { finitePrimitive, isRetiredInfinityResearch, retireInfinityDoc, retireInfinityState } from './retiredInfinity'
 import { retirePostInfinity } from './retiredStage'
-import { validSpatialBody } from '../spatial/validate'
-import { cleanDimensionProgress, migrateDimensionResearch } from '../spatial/chapter'
-import { cleanWorldLayout } from '../spatial/worldTypes'
 
 type Json = Record<string, unknown>
 
@@ -60,7 +56,7 @@ export function serialize(s: GameState): string {
   const out: Json = { ...s, res: Object.fromEntries(Object.entries(s.res).map(([k, v]) => [k, v.toString()])),
     starCosts: Object.fromEntries(Object.entries(s.starCosts ?? {}).map(([id, v]) => [id, v.toString()])) }
   // The withdrawn prototype must not survive in legacy state passed by callers.
-  delete out.infinity
+  for(const key of ['infinity','dimensionProgress','spatialWorld','worldPlans','worldEnding','studioDrafts'])delete out[key]
   if (s.speedrun) out.speedrun = storedSpeedrun(s.speedrun)
   for (const a of new Set(DEC_FIELDS.map(f => f[0]))) out[a] = { ...(s[a] as object) }
   for (const [a, b] of DEC_FIELDS) (out[a] as Json)[b] = ((s[a] as unknown as Json)[b] as Decimal).toString()
@@ -313,6 +309,20 @@ const migrations: Record<number, (j: Json) => Json> = {
 export function deserialize(text: string): GameState {
   checkSaveText(text)
   let j = JSON.parse(text) as Json
+  // Refuse unsupported progress before any migration can discard player works.
+  const layout=j?.spatialWorld as {placements?:unknown[]} | undefined
+  const extraElements=['fireWind','earthWater','fireEarthWater','fireEarthWind','fireWaterWind','earthWaterWind']
+  const spatialReceipt=(id:unknown)=>typeof id==='string'&&(id.startsWith('r.dimension.')
+    ||extraElements.some(e=>id==='r.coating.color.'+e||id==='s.paintSeal.'+e)
+    ||/^(?:r\.coating\.(?:law|refine)|s\.paintSeal)\.(?:weave|domain|link|duality)$/.test(id))
+  const spatialProgress=['research','researchHistory','researchDiscoveries','stars','starHistory'].some(key=>Array.isArray(j?.[key])&&(j[key] as unknown[]).some(spatialReceipt))
+  const progress=j?.dimensionProgress as Json|undefined
+  const hasProgress=progress&&(progress.introSeen===true||progress.studioArrivalSeen===true||progress.firstDeployment!=null
+    ||['practices','discoveries','guideDone'].some(key=>progress[key]&&Object.keys(progress[key] as object).length>0))
+  const res=j?.res as Json|undefined
+  const hasResources=extraElements.some(e=>res?.[e]!=null&&!new Decimal(res[e] as string).eq(0))
+  if(/"dimension"\s*:\s*3\b/.test(text)||spatialProgress||hasProgress||hasResources||Object.keys((j?.researchLv as Json)??{}).some(spatialReceipt)
+    ||j?.worldEnding!=null||Array.isArray(j?.worldPlans)&&j.worldPlans.length>0||Array.isArray(layout?.placements)&&layout.placements.length>0)throw new Error('save.unsupported3d')
   validateSaveData(j)
   let v = Number(j.schema ?? 1)
   while (v < SCHEMA) { j = migrations[v]?.(j) ?? j; v++ }
@@ -326,6 +336,10 @@ export function deserialize(text: string): GameState {
   if (!(j.flags as Json | undefined)?.['fix.paintStars']) {
     s.flags = { ...(s.flags ?? base.flags) }; delete s.flags['fix.paintStars']
   }
+  const drafts=j.studioDrafts as Record<string,StudioDraft>|undefined
+  if(!s.studioDraft&&drafts?.['2'])s.studioDraft=drafts['2']
+  const legacy=s as unknown as Json
+  for(const key of ['dimensionProgress','spatialWorld','worldPlans','worldEnding','studioDrafts'])delete legacy[key]
   s.schema = SCHEMA
   s.economyVersion = ECONOMY_VERSION
   s.starHistory = [...new Set([...(Array.isArray(s.starHistory) ? s.starHistory : []), ...(s.stars ?? [])])]
@@ -335,7 +349,7 @@ export function deserialize(text: string): GameState {
   s.automationPhase = Number.isFinite(s.automationPhase) ? Math.max(0, s.automationPhase % 0.5) : 0
   s.speedrun = readStoredSpeedrun(j.speedrun)
   s.res = { ...base.res }
-  for (const [k, val] of Object.entries((j.res as Json) ?? {})) s.res[k] = new Decimal(val as string)
+  for (const [k, val] of Object.entries((j.res as Json) ?? {})) if(!extraElements.includes(k)) s.res[k] = new Decimal(val as string)
   for (const a of new Set(DEC_FIELDS.map(f => f[0]))) (s as unknown as Json)[a] = { ...(base[a] as object), ...(((j[a] as Json) ?? {}) as Json) }
   for (const [a, b] of DEC_FIELDS) {
     const obj = (s as unknown as Json)[a] as Json
@@ -366,24 +380,15 @@ export function deserialize(text: string): GameState {
     for (const revision of d.history ?? []) cleanPurpose(revision.doc, d.doc.purpose)
   }
   s.studioDraft = cleanStudioDraft(s.studioDraft, s.designs)
-  s.studioDrafts = Object.fromEntries(['2','3'].flatMap(dim=> {
-    const draft=cleanStudioDraft(s.studioDrafts?.[dim as '2'|'3'],s.designs)
-    return draft && String(draft.doc.dimension??2)===dim ? [[dim,draft]] : []
-  }))
-  if (s.studioDraft) s.studioDrafts[String(s.studioDraft.doc.dimension??2) as '2'|'3']=s.studioDraft
   s.seen = Array.isArray(s.seen) ? s.seen : []
   s.techniques = Array.isArray(s.techniques) ? s.techniques : []
   s.researchLv = s.researchLv && typeof s.researchLv === 'object' ? s.researchLv : {}
-  s.dimensionProgress = cleanDimensionProgress(j.dimensionProgress)
-  s.spatialWorld = cleanWorldLayout(j.spatialWorld)
-  migrateDimensionResearch(s)
-  s.flags['fix.worldChapter']=1
   // Old RGB bands remain appearance. No palette, level, bill or completion is granted or charged again.
   s.flags['fix.coating1']=1
   // Delaying entry must not reduce the caps already enjoyed by paid saves.
   // Mark every save, including unpainted ones, so a later first purchase is new.
   if (!s.flags['fix.coatingEntry']) {
-    if (s.research.includes('r.coating.entry')) s.flags['coating.legacyGrade'] = Math.min(6, Math.max(s.ward, paintGrade(s)))
+    if (s.research.includes('r.coating.entry')) s.flags['coating.legacyGrade'] = Math.min(6, Math.max(s.ward, 1))
     s.flags['fix.coatingEntry'] = 1
   }
   migratePaintStars(s)
@@ -507,7 +512,6 @@ function cleanStudioDraft(raw: unknown, designs: GameState['designs']): StudioDr
   const draft = raw as StudioDraft, doc = draft.doc
   const params = (p: unknown) => !!p && typeof p === 'object' && !Array.isArray(p) && Object.values(p).every(v => typeof v === 'number' && Number.isFinite(v))
   if (typeof draft.name !== 'string' || !doc || !Array.isArray(doc.shapes) || !Number.isInteger(doc.nextSeq) || doc.nextSeq < 1) return undefined
-  if(doc.dimension===3&&!validSpatialBody(doc.spatial))return undefined
   if(!validDocumentPaint(doc))return undefined
   if (doc.shapes.some(s => !s || typeof s.id !== 'string' || typeof s.prim !== 'string' || !Number.isInteger(s.seq) || s.seq < 1 || !params(s.p) ||
     (s.ink && !validInkBands(s.ink)) ||
@@ -527,13 +531,13 @@ function cleanStudioDraft(raw: unknown, designs: GameState['designs']): StudioDr
 
 
 function cleanDraftEditor(raw:NonNullable<StudioDraft['editor']>,doc:SigilDoc):NonNullable<StudioDraft['editor']> {
-  const out:NonNullable<StudioDraft['editor']>={},ids=new Set([...doc.shapes,...doc.spatial?.objects??[]].map(o=>o.id))
+  const out:NonNullable<StudioDraft['editor']>={},ids=new Set(doc.shapes.map(o=>o.id))
   if(!raw||typeof raw!=='object'||Array.isArray(raw))return out
   if(typeof raw.tool==='string'&&raw.tool.length<=64)out.tool=raw.tool
   if(Array.isArray(raw.selection))out.selection=[...new Set(raw.selection.filter(id=>typeof id==='string'&&ids.has(id)))].slice(0,2048)
   if(typeof raw.snap==='boolean')out.snap=raw.snap
   if(typeof raw.guideMode==='boolean')out.guideMode=raw.guideMode
-  if(raw.planarPaint&&typeof raw.planarPaint==='object'&&doc.dimension!==3){
+  if(raw.planarPaint&&typeof raw.planarPaint==='object'){
     const p=raw.planarPaint,clean=defaultPaintEditor()
     if(['fill','stroke','picker'].includes(p.mode))clean.mode=p.mode
     if(['fill','stroke'].includes(p.target))clean.target=p.target
@@ -550,21 +554,6 @@ function cleanDraftEditor(raw:NonNullable<StudioDraft['editor']>,doc:SigilDoc):N
   }
   const v=raw.planarView
   if(v&&[v.zoom,v.px,v.py].every(Number.isFinite)&&v.zoom>=.35&&v.zoom<=12&&Math.abs(v.px)<1e6&&Math.abs(v.py)<1e6)out.planarView={zoom:v.zoom,px:v.px,py:v.py}
-  const s=raw.spatial
-  if(s&&typeof s==='object'){
-    const p:NonNullable<NonNullable<StudioDraft['editor']>['spatial']>={}
-    const enums={mode:['draw','observe'],gizmo:['translate','rotate','scale'],view:['free','front','back','left','right','top','bottom','plane'],panel:['tools','objects','properties','analysis','canvas'],solid:['tetrahedron','cube','octahedron','icosahedron','dodecahedron']}
-    for(const [key,values]of Object.entries(enums)){const value=s[key as keyof typeof enums];if(typeof value==='string'&&values.includes(value))Object.assign(p,{[key]:value})}
-    if(typeof s.tool==='string'&&s.tool.length<=64)p.tool=s.tool
-    if(Array.isArray(s.hidden))p.hidden=[...new Set(s.hidden.filter(id=>typeof id==='string'&&ids.has(id)))].slice(0,2048)
-    if(typeof s.solo==='string'&&ids.has(s.solo))p.solo=s.solo
-    for(const key of ['isolated','locked'] as const)if(Array.isArray(s[key]))p[key]=[...new Set(s[key]!.filter(id=>typeof id==='string'&&ids.has(id)))].slice(0,2048)
-    for(const key of ['showGrid','showBoundary'] as const)if(typeof s[key]==='boolean')p[key]=s[key]
-    if(typeof s.clip==='number'&&Number.isFinite(s.clip)&&Math.abs(s.clip)<=1)p.clip=s.clip
-    const c=s.camera,vec=(v:unknown):v is number[]=>Array.isArray(v)&&v.length===3&&v.every(n=>typeof n==='number'&&Number.isFinite(n)&&Math.abs(n)<1e4)
-    if(c&&vec(c.position)&&vec(c.target)&&vec(c.up)&&Math.hypot(...c.up)>1e-8&&Math.hypot(...c.position.map((x,i)=>x-c.target[i]))>1e-8&&Number.isFinite(c.zoom)&&c.zoom>=.25&&c.zoom<=30)p.camera={position:[...c.position],target:[...c.target],up:[...c.up],zoom:c.zoom}
-    out.spatial=p
-  }
   return out
 }
 
@@ -610,7 +599,6 @@ export const importSave = (code: string): GameState => deserialize(unpack('SW1.'
 const round = (x: number) => Math.round(x * 1e6) / 1e6
 
 export function exportDesign(name: string, doc: SigilDoc): string {
-  if(doc.dimension===3)throw new Error('Use exportDesignPackage for spatial documents and their dependencies')
   const slim = { n: name, ...(doc.areaPaint ? { a: doc.areaPaint } : {}), ...(doc.paint ? { q: doc.paint } : {}), ...(doc.purpose ? { u: doc.purpose } : {}), s: doc.shapes.map(s => ({ i: s.seq, p: s.prim, v: Object.fromEntries(Object.entries(s.p).map(([k, x]) => [k, round(x)])), ...(s.name ? { n: s.name } : {}), ...(s.guide ? { g: 1 } : {}), ...(s.bind ? { b: s.bind } : {}), ...(s.ink ? { k: s.ink } : {}), ...(s.paint ? { q: s.paint } : {}) })), ...(doc.ins?.text ? { w: doc.ins } : {}) }
   return pack('SWD1.', JSON.stringify(slim))
 }

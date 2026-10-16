@@ -3,8 +3,6 @@ import '../src/content'
 import { Game } from '../src/core/economy/game'
 import { addShape } from '../src/core/sigil/ops'
 import { emptyDoc } from '../src/core/sigil/types'
-import { addSpatial } from '../src/core/spatial/ops'
-import { emptySpatialDoc } from '../src/core/spatial/types'
 import { serialize,deserialize } from '../src/core/save/save'
 
 function fixture(){
@@ -64,27 +62,5 @@ describe('atomic blueprint node replacement',()=>{
     expect(g.replaceNode(target,'sigil',b)).not.toBeNull()
     expect(g.state.blueprint.nodes.find(n=>n.id===target)?.cfg?.disabled).toBe(1)
     expect(g.slotsUsed()).toBe(g.slotsMax())
-  })
-  it('enforces unique world apparatus and updates its identity binding when replaced',()=>{
-    const {g,sink}=fixture();g.state.research.push('r.dimension.entry');g.invalidate()
-    const source=g.addNode('world-source',100,100)!
-    expect(source).toBeTruthy();expect(g.state.spatialWorld.hub).toBe(source)
-    expect(g.replaceNode(sink,'world-source')).toBeNull()
-    expect(g.replaceNode(source,'condenser')).not.toBeNull();expect(g.state.spatialWorld.hub).toBeUndefined()
-    expect(g.replaceNode(sink,'world-source')).not.toBeNull();expect(g.state.spatialWorld.hub).toBe(sink)
-  })
-  it('keeps a compatible spatial placement but archives and detaches it when changed to a planar drawing',()=>{
-    const {g,id,b}=fixture()
-    const doc=addSpatial(emptySpatialDoc(),'solid',{x:0,y:0,z:0,r:.3,rx:0},{solid:'tetrahedron'})
-    const spatial=g.createDesign('spatial',doc)
-    g.replaceNode(id,'sigil',spatial)
-    const placement={node:id,pose:{x:.2,y:.3,z:.4,rx:0,ry:0,rz:0,scale:1},role:'generator' as const}
-    g.state.spatialWorld={...g.state.spatialWorld,placements:[placement]}
-    const second=g.createDesign('spatial2',doc)
-    g.replaceNode(id,'sigil',second)
-    expect(g.state.spatialWorld.placements).toEqual([placement])
-    g.replaceNode(id,'sigil',b)
-    expect(g.state.spatialWorld.placements).toEqual([])
-    expect(g.state.worldPlans?.at(-1)?.placements).toEqual([placement])
   })
 })

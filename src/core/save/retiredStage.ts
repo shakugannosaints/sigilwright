@@ -1,4 +1,3 @@
-import { graduationFromWorks } from './graduationTemplate'
 import type { GameState } from '../economy/types'
 import type { SigilDoc } from '../sigil/types'
 
@@ -6,12 +5,11 @@ type Raw=Record<string,any>
 const copy=<T>(raw:T):T=>typeof structuredClone==='function'?structuredClone(raw):JSON.parse(JSON.stringify(raw))
 export const retiredStageResearch=(id:string)=>id.startsWith('r.boundary.')||id.startsWith('r.ink.')||id.startsWith('r.infinity.')
 export const wasInRetiredStage=(s:Raw)=>!!s.inkWorld||!!s.flags?.['ink.0']||!!s.infinity||(s.flags?.['infinity.rank']??0)>0
-export const needsGraduationMigration=(s:Raw)=>wasInRetiredStage(s)||!s.flags?.['fix.dimensionGraduation']&&!!s.flags?.['dimension.migrated']&&!s.research?.includes('r.dimension.entry')
+export const needsGraduationMigration=(s:Raw)=>wasInRetiredStage(s)
 const preserveAppearance=(doc:SigilDoc)=>{if(doc?.purpose==='processing')delete doc.purpose;return doc}
 /** One-way, idempotent migration. Storage retains original bytes separately before calling this function. */
-export function retirePostInfinity(raw:Raw,now=Date.now()):Raw {
-  if(needsGraduationMigration(raw))return graduationFromWorks(raw,now)
-  if((raw.schema??1)>=15&&raw.flags?.['fix.dimensionGraduation'])return raw
+export function retirePostInfinity(raw:Raw,_now=Date.now()):Raw {
+  if(!wasInRetiredStage(raw)&&(raw.schema??1)>=15&&raw.flags?.['fix.retiredStage'])return raw
   const next=copy(raw)
   for(const key of ['research','researchHistory','researchDiscoveries'])next[key]=(Array.isArray(next[key])?next[key]:[]).filter((id:unknown)=>typeof id==='string'&&!retiredStageResearch(id))
   for(const id of Object.keys(next.researchLv??{}))if(retiredStageResearch(id))delete next.researchLv[id]
@@ -29,10 +27,6 @@ export function retirePostInfinity(raw:Raw,now=Date.now()):Raw {
   for(const draft of Object.values(next.studioDrafts??{}) as any[])if(draft?.doc)preserveAppearance(draft.doc)
   // A retired zero precision record cannot carry an infinite-precision receipt forward.
   if(next.life?.precisionBest===0)next.life.precisionBest=1
-  if((raw.schema??1)<15&&raw.research?.includes('r.dimension.entry')){
-    const planes=['r.dimension.planeOffset','r.dimension.planeConstruct','r.dimension.planeFree']
-    next.research=[...new Set([...next.research,...planes])];next.researchHistory=[...new Set([...next.researchHistory,...planes])]
-  }
-  next.flags={...next.flags,'fix.dimensionMigration':1,'fix.dimensionGraduation':1}
+  next.flags={...next.flags,'fix.retiredStage':1}
   return next
 }

@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest'
 import Decimal from 'break_eternity.js'
+import { describe,expect,it } from 'vitest'
 import '../src/content'
 import { Game } from '../src/core/economy/game'
 import { R } from '../src/core/registry'
@@ -102,7 +102,7 @@ describe('permanent coloring purchases in three star-chart stages', () => {
   expect(middle.laws).toEqual(expect.arrayContaining(['fusionRegion','symmetry','reference']))
   expect(middle.grade).toBe(4);expect(middle.budget).toBe(26)
   stage(g,'paintSeal');const final=paintContext(g.state)!
-  expect(final.colors).toHaveLength(15);expect(final.tools).toContain('band')
+  expect(final.colors).toHaveLength(9);expect(final.tools).toContain('band')
   expect(final.laws).toEqual(expect.arrayContaining(['boundary','ampCapacity','ampFollow']))
   expect(final.grade).toBe(6);expect(final.budget).toBe(48)
   expect(Object.values(final.levels).every(n=>n===12)).toBe(true)

@@ -18,10 +18,8 @@ import { RELEASE_117 } from '../src/ui/title/release117'
 import { RELEASE_2000 } from '../src/ui/title/release2000'
 import { RELEASE_2100 } from '../src/ui/title/release2100'
 import { RELEASE_2101 } from '../src/ui/title/release2101'
-import { RELEASE_3000 } from '../src/ui/title/release3000'
 import { RELEASE_4000 } from '../src/ui/title/release4000'
 import { RELEASE_4001 } from '../src/ui/title/release4001'
-import { RELEASE_3100 } from '../src/ui/title/release3100'
 import { RELEASE_118 } from '../src/ui/title/release118'
 import { setLocale } from '../src/i18n'
 import { localizeReleaseText } from '../src/ui/title/releaseText'
@@ -34,7 +32,7 @@ describe('0.4.0.1 release announcement', () => {
   })
 
   it('uses four-part development versions throughout the release history', () => {
-    for (const release of [RELEASE_4001, RELEASE_4000, RELEASE_3100, RELEASE_3000, RELEASE_2101, RELEASE_2100, RELEASE_2000, RELEASE_118, RELEASE_117, RELEASE_116, RELEASE_115, RELEASE_114, RELEASE_113, RELEASE_112, RELEASE_111, RELEASE_110, RELEASE_104, RELEASE_103, RELEASE_102, RELEASE_101]) {
+    for (const release of [RELEASE_4001, RELEASE_4000, RELEASE_2101, RELEASE_2100, RELEASE_2000, RELEASE_118, RELEASE_117, RELEASE_116, RELEASE_115, RELEASE_114, RELEASE_113, RELEASE_112, RELEASE_111, RELEASE_110, RELEASE_104, RELEASE_103, RELEASE_102, RELEASE_101]) {
       expect(release.version).toMatch(/^0\.\d+\.\d+\.\d+$/)
       expect(release.title).toContain(release.version)
       expect(JSON.stringify(release)).not.toMatch(/(?<![\d.])1\.[01]\.\d+/)
@@ -61,15 +59,15 @@ describe('0.4.0.1 release announcement', () => {
     expect(html.indexOf(RELEASE_4000.notice)).toBeLessThan(html.indexOf('<section class="release-section">'))
     expect(html.match(/role="note"/g)).toHaveLength(1)
     expect(html).toContain('aria-label="玩法探索预览"')
-    expect(html.indexOf('存档读取与恢复')).toBeLessThan(html.indexOf('配色与空间判定'))
+    expect(html.indexOf('存档读取与恢复')).toBeLessThan(html.indexOf('配色判定'))
     expect(html).toContain(RELEASE_4001.title)
-    expect(html).toContain('1 / 20')
+    expect(html).toContain('1 / 18')
     expect(APP_VERSION).toBe(`v${RELEASE_4001.version}`)
     expect(JSON.parse(readFileSync('package.json', 'utf8')).version).toBe(RELEASE_4001.version)
   })
 
   it('keeps the standalone announcement and changelog in sync with the game', () => {
-    for (const release of [RELEASE_4001, RELEASE_4000, RELEASE_3100, RELEASE_3000, RELEASE_2101, RELEASE_2100, RELEASE_2000, RELEASE_118, RELEASE_117, RELEASE_116, RELEASE_115, RELEASE_114, RELEASE_113, RELEASE_112, RELEASE_111, RELEASE_110]) for (const path of [`docs/releases/${release.version}.md`, 'CHANGELOG.md']) {
+    for (const release of [RELEASE_4001, RELEASE_4000, RELEASE_2101, RELEASE_2100, RELEASE_2000, RELEASE_118, RELEASE_117, RELEASE_116, RELEASE_115, RELEASE_114, RELEASE_113, RELEASE_112, RELEASE_111, RELEASE_110]) for (const path of [`docs/releases/${release.version}.md`, 'CHANGELOG.md']) {
       const text = readFileSync(path, 'utf8')
       expect(text).toContain(release.intro)
       expect(text).toContain(release.notice)
@@ -88,7 +86,7 @@ describe('0.4.0.1 release announcement', () => {
     try {
       const strings = (value: unknown): string[] => typeof value === 'string' ? [value]
         : value && typeof value === 'object' ? Object.values(value).flatMap(strings) : []
-      for (const release of [RELEASE_4001, RELEASE_4000, RELEASE_3100, RELEASE_3000, RELEASE_2101, RELEASE_2100, RELEASE_2000, RELEASE_118, RELEASE_117, RELEASE_116, RELEASE_115, RELEASE_114, RELEASE_113, RELEASE_112, RELEASE_111, RELEASE_110, RELEASE_104, RELEASE_103, RELEASE_102, RELEASE_101]) {
+      for (const release of [RELEASE_4001, RELEASE_4000, RELEASE_2101, RELEASE_2100, RELEASE_2000, RELEASE_118, RELEASE_117, RELEASE_116, RELEASE_115, RELEASE_114, RELEASE_113, RELEASE_112, RELEASE_111, RELEASE_110, RELEASE_104, RELEASE_103, RELEASE_102, RELEASE_101]) {
         for (const value of strings(release)) expect(localizeReleaseText(value), value).not.toMatch(/\p{Script=Han}/u)
       }
       const html = renderToStaticMarkup(<ReleaseNotes />)

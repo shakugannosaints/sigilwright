@@ -1,5 +1,5 @@
 import type { SigilAnalysis, SigilDoc } from '../sigil/types'
-import { v3 } from '../spatial/math'
+import { v3 } from './vector'
 import { circlePaint, localPaintGeometry } from './geometry'
 import { paintCoefficient, trackPaintQuota, type PaintBand, type PaintContext, type PaintResult } from './types'
 import { regionPaint } from './regions'

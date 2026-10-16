@@ -14,7 +14,6 @@ import { R } from '../../core/registry'
 import { fmt, fmtMul, fmtQuality, tidyNums } from '../../core/math/format'
 import type { ResearchDef } from '../../core/economy/types'
 import { modValue } from '../../core/stats/stats'
-import { dimensionChapter } from '../../core/spatial/chapter'
 import { Projects } from './Projects'
 import { listSeparator, t, useLocale } from '../../i18n'
 import { statName } from '../kit/ruleText'
@@ -265,7 +264,6 @@ export function ResearchDetail({ id, onRule, onResearch }: { id?: string; onRule
               return <span key={q.id} className={`cx-requirement-ref ${done ? 'done' : 'pending'}`}><Icon name={done ? 'check' : 'goal'} size={13} /><button className="cx-research-ref" data-research-ref={q.id} onClick={() => onResearch(q.id)}>{level ? t('ui.text.4b6aec69f0', { p0: name, p1: level }) : name}</button></span>
             }) : <span>{t('codex.relation.none')}</span>}
           </div>)}
-          {r.requiresPractice && <div className={'cx-requirement '+(game.state.dimensionProgress.practices[r.requiresPractice]!==undefined?'done':'pending')} data-research-practice={r.requiresPractice}>{t('dimension.practice.required',{name:t('dimension.practice.'+r.requiresPractice)})}</div>}
           {r.gateRule && (game.state.rules[r.gateRule] ?? 'unknown') === 'unknown' && <div className="cx-requirement pending">{t('codex.veiled.rule.help')}</div>}
           {r.requiresFlag && <div className={`cx-requirement ${game.state.flags[r.requiresFlag] ? 'done' : 'pending'}`} data-research-application={r.requiresFlag}>
             <div className="cx-requirement-head"><strong>{t('codex.requirements.application')}</strong><span>{t(game.state.flags[r.requiresFlag] ? 'codex.requirements.met' : 'codex.requirements.pending')}</span></div>
@@ -548,7 +546,6 @@ const ROMAN = ['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ', 'Ⅵ', 'Ⅶ']
 function researchTarget(branch?: ResearchDef['branch']) {
   const visible = R.research.all().filter(r => !r.disabled && !r.retired && (branch ? r.branch === branch : r.branch !== 'ink') && (game.researchVisible(r.id) || game.researchDiscovered(r.id)))
   const ready = visible.filter(r => game.researchReady(r.id) && game.researchLevel(r.id) < levelsOf(r))
-  if(game.state.flags.ending===1){const c=Math.max(1,dimensionChapter(game.state)),main=['entry','spheres','binaryGeometry','binary','solids','ternary','compound','worldCore'];return ready.find(r=>r.campaign==='dimension'&&main.includes(r.id.slice('r.dimension.'.length)))??ready.find(r=>r.chapter===c)??ready[0]??visible.find(r=>r.chapter===c&&!game.researchMaxed(r.id))??visible[0]}
   return ready.find(r => (r.tier ?? 1) === game.state.ward) ?? ready[0] ?? visible.find(r => (r.tier ?? 1) === game.state.ward) ?? visible[0]
 }
 

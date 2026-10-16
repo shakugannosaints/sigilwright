@@ -14,8 +14,6 @@ import { serialize,deserialize } from '../src/core/save/save'
 import { runCommand } from '../src/core/commands/parse'
 import { tryEvaluate } from '../src/core/math/expr'
 import { exampleDrawing,referenceExamples,EXAMPLE_PAINT } from '../src/ui/codex/referenceExamples'
-import { addSpatial } from '../src/core/spatial/ops'
-import { emptySpatialDoc } from '../src/core/spatial/types'
 
 const example=(id:string)=>exampleDrawing(referenceExamples().find(e=>e.id===id)!).doc
 const raw=()=>({...example('paint-fusionRegion'),areaPaint:undefined})
@@ -135,21 +133,6 @@ describe('equivalent planar product fills and actual confluence bands',()=>{
       const r=result(g,d)
       expect(r.paint!.used).toBeCloseTo(8);expect(r.paint!.dilution).toBeCloseTo(1)
       expect(r.paint!.usage!.fusionRegion).toBeCloseTo(8)
-    }
-  })
-  it('keeps imported planar modules on the existing spatial coloring rules',()=>{
-    const g=game();g.state.flags.ending=1
-    for(const r of R.research.all())if(r.campaign==='dimension')g.state.research.push(r.id)
-    for(const r of R.rules.all())g.state.rules[r.id]='mastered'
-    g.invalidate()
-    const values=[raw(),example('paint-fusionRegion'),band(raw())].map(d=>{
-      const id=g.createDesign('Planar input',d),space=addSpatial(emptySpatialDoc(),'planar',{did:Number(id.slice(1)),scale:.4})
-      return result(g,space)
-    })
-    expect(values[0].output.magma.gt(0)).toBe(true)
-    for(const value of values.slice(1)){
-      expect(value.output.magma.div(values[0].output.magma).toNumber()).toBeCloseTo(1,7)
-      expect(value.paint!.lines.some(l=>l.fusionCoverage)).toBe(false)
     }
   })
   it('uses ordinary commands in both reproducible examples and keeps new choices through save loading',()=>{

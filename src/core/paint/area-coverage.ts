@@ -18,7 +18,7 @@ const point = (c: Curve, t: number): V2 => c.t === 'circle'
 export function areaCoverage(doc: SigilDoc): AreaCoverage {
   const old=cache.get(doc);if(old)return old
   const empty:AreaCoverage={geometry:{edges:[],regions:[],relations:[],outlines:[],area:0},cells:[],used:0,complete:true}
-  if(doc.dimension===3||!doc.areaPaint?.fills.some(f=>f.color))return empty
+  if(!doc.areaPaint?.fills.some(f=>f.color))return empty
   const paths=[paintBoundary(),...doc.shapes].flatMap(paintingPaths),keys=new Set(paths.map(p=>JSON.stringify(p.curve)))
   const fills=doc.areaPaint.fills.map(fill=>resolveFill(doc,fill))
   let count=0

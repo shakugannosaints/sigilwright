@@ -131,13 +131,6 @@ export function playStarNote(hz: number): void {
   voice({ hz: hz * 2, dur: .65, gain: .012, wet: .35 })
 }
 
-export interface CinematicTone { from:number;to:number;duration:number;gain:number;delay?:number }
-export const DIMENSION_SOUND_CUES:Readonly<Record<string,readonly CinematicTone[]>>={
-  charge:[{from:55,to:165,duration:1.18,gain:.09},{from:293.66,to:440,duration:1.1,gain:.025}],
-  cross:[{from:165,to:34,duration:.7,gain:.15},{from:1174.64,to:293.66,duration:.7,gain:.045}],
-  reveal:[0,2,4].map((n,i)=>({from:noteHz(n,-1),to:noteHz(n),duration:1.9,gain:.025,delay:i*.08})),
-  land:[0,2,4].map((n,i)=>({from:noteHz(n),to:noteHz(n),duration:.85,gain:.033,delay:i*.07})),
-}
 /** Cancellable ritual tones, all routed through the player's effects volume. */
 function cinematicSound(cue:(stage:string,tone:(from:number,to:number,duration:number,gain:number,delay?:number)=>void)=>void) {
   const ac = volume > 0 ? audioContext() : undefined
@@ -163,9 +156,6 @@ function cinematicSound(cue:(stage:string,tone:(from:number,to:number,duration:n
     },
   }
 }
-export const dimensionSound=()=>cinematicSound((stage,tone)=>{
-  for(const n of DIMENSION_SOUND_CUES[stage]??[])tone(n.from,n.to,n.duration,n.gain,n.delay)
-})
 export function infinitySound() {
   return cinematicSound((stage,tone)=>{
       if (stage === 'rise') {

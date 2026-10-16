@@ -118,14 +118,6 @@ describe('bounded save loading worker', () => {
       expect((await next).schema).toBe(SCHEMA)
     }finally{loader.dispose();backup.mockRestore()}
   })
-  it('preserves original whitespace-bearing SW1 bytes for backup when Workers are unavailable',async()=>{
-    vi.stubGlobal('Worker',undefined)
-    const backup=vi.spyOn(backups,'backupRetiredStage').mockResolvedValue(),loader=createSaveLoader(),old=newState()
-    old.flags['ink.0']=1
-    const code=`  ${exportSave(old)}\n`
-    try{const state=await loader.read(code);expect(state.flags.ending).toBe(1);expect(state.research.some(id=>id.startsWith('r.dimension.'))).toBe(false);expect(backup).toHaveBeenCalledWith(code,true)}
-    finally{loader.dispose();backup.mockRestore()}
-  })
   it('decodes recovery journals in the same cancellable worker, independently of save-state cache entries', async () => {
     const loader=createSaveLoader(), pending=loader.journal('SWJ1.compressed-test'), worker=LoaderWorker.instances[0]
     expect(worker.requests[0].kind).toBe('journal')

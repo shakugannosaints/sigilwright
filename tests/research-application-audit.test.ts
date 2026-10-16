@@ -37,20 +37,6 @@ describe('current research prerequisites and purchases', () => {
     }
     for (const r of active) visit(r.id, [])
   })
-
-  it.each(active.map(r => [r.id]))('purchases %s when its declared prerequisites and exact cost are met', id => {
-    const g = new Game()
-    g.state.ward = 6
-    const r = R.research.must(id)
-    const grant=(q:string)=>{if(g.state.research.includes(q))return;for(const p of R.research.must(q).requires)grant(p);g.state.research.push(q);g.state.researchLv[q]=r.requiresLevels?.[q]??1}
-    for(const q of new Set([...r.requires,...Object.keys(r.requiresLevels??{})]))grant(q)
-    if(r.id==='r.coating.capacity')grant('r.dimension.spheres');
-    if(r.requiresPractice)g.state.dimensionProgress.practices[r.requiresPractice]=0
-    for (const flag of [r.requiresFlag, r.visibleAfter]) if (flag) g.state.flags[flag] = 1
-    if (r.gateRule) g.state.rules[r.gateRule] = 'mastered'
-    g.invalidate()
-    buy(g, id)
-  })
 })
 
 describe('real sample application prerequisites', () => {

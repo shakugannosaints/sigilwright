@@ -10,7 +10,7 @@ import { crownGain, manaForCrowns } from '../../core/economy/prestige-ledger'
 import type { WardRequirement } from '../../core/economy/types'
 import { mulPow, type Modifier } from '../../core/stats/stats'
 import { fmtMul, mulText } from '../../core/math/format'
-import { FUSED_ELEMENTS, SECONDARY_ELEMENTS, TERNARY_ELEMENTS, type FusedElementId } from '../../core/sigil/types'
+import { FUSED_ELEMENTS, type FusedElementId } from '../../core/sigil/types'
 import { FUSION_RECIPES } from '../../core/elements'
 import { addFlow, compact, fuseFlow, times, zeroFlow } from '../../core/graph/types'
 import { BAL } from './balance'
@@ -39,7 +39,7 @@ defineStat({ id: 'keep.skyI', base: 0 })
 defineStat({ id: 'start.stardust', base: 0 })
 
 // ── Fusion node: consumes two base elements, emits the fused element; the rest passes through ──
-const RECIPES = FUSION_RECIPES.filter(r=>r.research!=='r.dimension.ternary')
+const RECIPES = FUSION_RECIPES
 defineNodeType({
   id: 'fusion',
   nameKey: 'node.fusion',
@@ -51,7 +51,6 @@ defineNodeType({
   solve(node, input, env) {
     const f = Object.values(input).reduce(addFlow, zeroFlow())
     const index=Math.max(0,Math.min(RECIPES.length-1,Math.floor(node.cfg?.recipe??0))),entry=RECIPES[index],recipe=entry.product
-    if(entry.research&&env.stats.get('dimension.stage')<3)return {out:{out:f},produce:{},info:{in:unitTotal(f,env),made:0,recipe:index}}
     const [a, b] = entry.ingredients.map(i=>i.element)
     const used = Decimal.min(f[a], f[b])
     // Apply the product's element bonus once, only to newly fused material.
@@ -157,7 +156,7 @@ const star = (id: string, cost: number, requires: string[], x: number, y: number
 const sm = (id: string, stat: string, op: Modifier['op'], value: number): Modifier => ({ stat, op, value, source: id })
 star('s2.lens', S2[0], [], 140, 320, [sm('s2.lens', 'fusion.mul', 'mul', 1.5)])
 star('s2.k1', S2[1], ['s2.lens'], 290, 200, [sm('s2.k1', 'k', 'add', 0.05)])
-star('s2.fused', S2[2], ['s2.lens'], 290, 440, [...SECONDARY_ELEMENTS,...TERNARY_ELEMENTS].map(e => sm('s2.fused', `${e}.mul`, 'mul', 2)))
+star('s2.fused', S2[2], ['s2.lens'], 290, 440, FUSED_ELEMENTS.map(e => sm('s2.fused', `${e}.mul`, 'mul', 2)))
 star('s2.clock', S2[3], ['s2.k1'], 440, 110, [], ['familiar.clock'])
 star('s2.cap', S2[4], ['s2.k1'], 440, 260, [sm('s2.cap', 'capacity', 'add', 2)])
 star('s2.scribe', S2[5], ['s2.fused'], 440, 380, [], ['familiar.scribe'])
@@ -182,7 +181,7 @@ crown('c.k', CR[1], ['c.hand'], ...ring(1), [sm('c.k', 'k', 'add', 0.05)])
 crown('c.cap', CR[2], ['c.hand'], ...ring(9), [sm('c.cap', 'capacity', 'add', 3)])
 crown('c.keep', CR[3], ['c.k'], ...ring(2), [sm('c.keep', 'keep.skyI', 'add', 1)])
 crown('c.dust', CR[4], ['c.cap'], ...ring(8), [sm('c.dust', 'stardust.mul', 'mul', 3), sm('c.dust', 'start.stardust', 'add', 20)])
-crown('c.fused', CR[5], ['c.keep'], ...ring(3), [...SECONDARY_ELEMENTS,...TERNARY_ELEMENTS].map(e => sm('c.fused', `${e}.mul`, 'mul', 3)))
+crown('c.fused', CR[5], ['c.keep'], ...ring(3), FUSED_ELEMENTS.map(e => sm('c.fused', `${e}.mul`, 'mul', 3)))
 crown('c.insight', CR[6], ['c.dust'], ...ring(7), [sm('c.insight', 'insight.mul', 'mul', 5)])
 crown('c.slot', CR[7], ['c.fused'], ...ring(4), [sm('c.slot', 'slots', 'add', 1)])
 crown('c.crown', CR[8], ['c.insight'], ...ring(6), [sm('c.crown', 'crown.mul', 'mul', C2.crownGain)])

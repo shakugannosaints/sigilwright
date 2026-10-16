@@ -310,7 +310,7 @@ function subAnalysis(id: string, context = game.geometryContextKey()) {
 export function embeddable(selfId?: string): { id: string; did: number; name: string }[] {
   const context = game.geometryContextKey()
   return game.state.designOrder
-    .filter(id => game.state.designs[id]?.doc.dimension!==3 && (id !== selfId || game.stats.get('sub.cycles') >= 1) && (subAnalysis(id, context)?.kind === 'generator' || useUI.getState().settings.sigilPreviews === false && !subAnalysis(id, context)))
+    .filter(id => game.state.designs[id] && (id !== selfId || game.stats.get('sub.cycles') >= 1) && (subAnalysis(id, context)?.kind === 'generator' || useUI.getState().settings.sigilPreviews === false && !subAnalysis(id, context)))
     .map(id => ({ id, did: Number(id.slice(1)), name: game.state.designs[id].name }))
 }
 

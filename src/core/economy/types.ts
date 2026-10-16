@@ -40,17 +40,10 @@ export interface StudioDraft {
   trial?: string
   editor?: StudioEditorState
 }
-export interface SpatialEditorState {
-  mode?:'draw'|'observe';tool?:string;solid?:import('../spatial/types').SolidKind;gizmo?:'translate'|'rotate'|'scale'
-  view?:'free'|'front'|'back'|'left'|'right'|'top'|'bottom'|'plane';panel?:'tools'|'objects'|'properties'|'analysis'|'canvas'
-  hidden?:string[];solo?:string;isolated?:string[];locked?:string[];clip?:number
-  showGrid?:boolean;showBoundary?:boolean
-  camera?:{position:number[];up:number[];target:number[];zoom:number}
-}
 export interface StudioEditorState {
   tool?:string;selection?:string[];snap?:boolean;guideMode?:boolean
   planarPaint?: import('../paint/drawing').PaintEditor
-  planarView?:{zoom:number;px:number;py:number};spatial?:SpatialEditorState
+  planarView?:{zoom:number;px:number;py:number}
 }
 
 /** One enshrined work. Missing `slot` identifies a preserved pre-0.1.0.3 snapshot. */
@@ -105,10 +98,6 @@ export interface GameState {
   upgrades: Record<string, number>
   research: string[]
   /** Independent second campaign; ordinary ward/reset multipliers never read this progress. */
-  dimensionProgress: import('../spatial/chapter').DimensionProgress
-  spatialWorld: import('../spatial/worldTypes').SpatialWorldLayout
-  worldPlans?: import('../save/worldPackage').WorldPlan[]
-  worldEnding?: import('../spatial/worldTypes').WorldEndingSnapshot
   /** Entries researched at least once, retained through every reset. */
   researchHistory: string[]
   /** One-off research unlocks discovered through geometric evidence, retained through resets. */
@@ -124,8 +113,6 @@ export interface GameState {
   designFolders: { id: string; name: string }[]
   /** Restored when resuming the studio; retained through prestige resets. */
   studioDraft?: StudioDraft
-  /** One retained canvas per dimension; studioDraft remains the active canvas. */
-  studioDrafts?: Partial<Record<'2'|'3', StudioDraft>>
   blueprint: Blueprint
   supplyPlans: Record<string, SupplyPlan>
   /** Ley map (chapter V): node positions and ley lines; kept through every reset. */
@@ -205,9 +192,8 @@ export interface UpgradeDef {
 }
 
 export interface ResearchDef {
-  campaign?: 'dimension' | 'coating'
+  campaign?: 'coating'
   chapter?: number
-  requiresPractice?: import('../spatial/chapter').DimensionPractice
   /** Dormant content: hidden, unavailable to all grants, and without active effects. */
   disabled?: boolean
   /** Kept only to interpret paid historical effects; unavailable for new purchases. */
@@ -353,8 +339,6 @@ export interface WardTierDef {
 }
 
 export interface NodeEnv {
-  worldCore?: { enabled: boolean; eta: number }
-  dimension?: import('../spatial/capabilities').SpatialCapabilities
   /** Unsolved cards expose staging ports but cannot participate in production. */
   unresolved?: boolean
   stats: StatSheet
