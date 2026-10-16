@@ -1459,6 +1459,10 @@ WIKI_ENTRIES.push({id:'dimension',group:'dimension',title:'wiki.dimension.title'
  {id:'furnace',title:'wiki.dimension.furnace.title',blocks:[{kind:'text',key:'wiki.dimension.furnace.0'}]},
  {id:'migration',title:'wiki.dimension.migration.title',blocks:[{kind:'text',key:'wiki.dimension.migration.0'}]},
 ],related:['spatial-tools','node-reference','confluence','sub','research','blueprint']})
+WIKI_ENTRIES.push({id:'painting',group:'geometry',title:'wiki.painting.title',intro:'wiki.painting.intro',sections:[
+ ...['regions','strokes','workflow','preserve','symmetry','children'].map(id=>({id,title:'wiki.painting.'+id+'.title',blocks:[{kind:'text' as const,key:'wiki.painting.'+id+'.0'}]})),
+ {id:'examples',title:'wiki.painting.examples.title',blocks:[{kind:'example',id:'paint-region'}]},
+],related:['geometry','sub-transfer','coating','console-reference']})
 WIKI_ENTRIES.push({id:'coating',group:'dimension',title:'wiki.coating.title',intro:'coating.overview',sections:[
  {id:'quota',title:'wiki.coating.quota.title',blocks:[{kind:'text',key:'wiki.coating.quota.0'},{kind:'formula',key:'wiki.coating.quota.1'},{kind:'text',key:'wiki.coating.quota.2'}]},
  {id:'palette',title:'wiki.coating.palette.title',blocks:[{kind:'text',key:'wiki.coating.palette.0'}]},

@@ -5,7 +5,7 @@ export interface PaintPath {
   /** Pigment layers inherit their host's stroke width and depth opacity. */
   relativeStyle?: boolean
 }
-export interface PaintDefinition { key: string; depth: number; paths: PaintPath[]; extent: number; children: NestedUse[] }
+export interface PaintDefinition { key: string; depth: number; paths: PaintPath[]; areas?: {d:string;color?:string;opacity?:number}[]; extent: number; children: NestedUse[] }
 export interface PaintJunctions { xy: Float64Array; strong: Uint8Array }
 export interface PaintPlan { roots: NestedUse[]; definitions: PaintDefinition[]; junctions?: PaintJunctions }
 export interface PaintView { width: number; height: number; ox: number; oy: number; ppu: number; dpr: number }
@@ -56,7 +56,7 @@ export function expandedPaths(plan: PaintPlan, limit = SMALL_VECTOR_PATHS): numb
     if (hit !== undefined) return hit
     const d = defs.get(key)
     if (!d) return 0
-    let n = d.paths.length
+    let n = d.paths.length + (d.areas?.length ?? 0)
     for (const c of d.children) { n += count(c.ref); if (n > limit) break }
     n = Math.min(limit + 1, n); memo.set(key, n); return n
   }

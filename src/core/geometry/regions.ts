@@ -19,6 +19,8 @@ export interface Region {
   id: number; area: number; perimeter: number; center: V2; probe: V2
   edges: number[]; outerEdges: number[]; holeEdges: number[][]
   outer: V2[]; holes: V2[][]; holeArea: number; slit: boolean
+  /** Directed boundary walks for authored fills. Older cached facts may omit these. */
+  outerWalk?: number[]; holeWalks?: number[][]
 }
 export interface GeometryRelation {
   kind: RelationKind; strength: number; area: number; outlines: string[]
@@ -267,10 +269,15 @@ export function regionRotations(g: RegionGeometry): { relations: GeometryRelatio
 function buildRegions(f: Features, axes: number[]): RegionGeometry {
   const outlineKey = (o: BoundaryEntity) => `${o.geom.family}:${key(o.geom.center ?? { x: 0, y: 0 })}:${quant(o.geom.size)}:` +
     o.contactCurves.map(c => c.t === 'circle' ? `c:${circleKey(c)}` : c.t === 'seg' ? [key(c.a), key(c.b)].sort().join(':') : '').sort().join('|')
-  const base: RegionGeometry = { edges: [], regions: [], relations: [], outlines: [...boundaryIndex(f).outlines].sort((a,b) => outlineKey(a).localeCompare(outlineKey(b))), area: 0 }
   const paths = unique(f.active.flatMap(s => f.aliases?.get(s.id) ?? [s.id])).flatMap(id => {
     const shape = f.paint?.get(id) ?? f.src.get(id); return shape ? shapePaths(shape) : []
   })
+  return buildFaces(paths, [...boundaryIndex(f).outlines].sort((a,b) => outlineKey(a).localeCompare(outlineKey(b))), axes, true)
+}
+/** The editor needs physical faces, without progression, quality, symmetry proofs or rewards. */
+export function boundedFaces(paths: InkPath[]): RegionGeometry { return buildFaces(paths, [], [], false) }
+function buildFaces(paths: InkPath[], outlines: BoundaryEntity[], axes: number[], relations: boolean): RegionGeometry {
+  const base: RegionGeometry = { edges: [], regions: [], relations: [], outlines, area: 0 }
   if (paths.length > REGION_LIMITS.paths) return { ...base, warning: 'limit' }
   const groups = new Map<string, { path: InkPath; sources: InkPath[]; cuts: number[] }>()
   for (const path of paths) {
@@ -361,13 +368,14 @@ function buildRegions(f: Features, axes: number[]): RegionGeometry {
     const perimeter = l.half.reduce((n, h) => n + edges[h >> 1].length, 0)
     const center = { x: l.points.reduce((n, p) => n + p.x, 0) / l.points.length, y: l.points.reduce((n, p) => n + p.y, 0) / l.points.length }
     const outerEdges = unique(l.half.map(h => h >> 1))
-    base.regions.push({ id: l.owner, area: l.area, perimeter, center, probe: l.probe, edges: [...outerEdges], outerEdges, holeEdges: [], outer: l.points, holes: [], holeArea: 0, slit: l.slit })
+    base.regions.push({ id: l.owner, area: l.area, perimeter, center, probe: l.probe, edges: [...outerEdges], outerEdges, holeEdges: [], outer: l.points, holes: [], holeArea: 0, slit: l.slit, outerWalk: l.half, holeWalks: [] })
   }
   for (const l of loops.filter(l => l.area < 0)) {
     const parent = positive.find(p => containsLoop(l.probe, p))
     if (!parent) continue
     l.owner = parent.owner
     const r = base.regions[l.owner!]; r.holes.push(l.points); r.holeEdges.push(unique(l.half.map(h => h >> 1))); r.holeArea -= l.area; r.area += l.area
+    r.holeWalks!.push(l.half)
     r.edges = unique([...r.edges, ...l.half.map(h => h >> 1)]); r.perimeter += l.half.reduce((n, h) => n + edges[h >> 1].length, 0); r.slit ||= l.slit
   }
   for (const l of loops) if (l.owner !== undefined) for (const h of l.half) {
@@ -378,7 +386,7 @@ function buildRegions(f: Features, axes: number[]): RegionGeometry {
     const mid = pathPoint({ ...e.sources[0], curve: e.curve }, (e.from + e.to) / 2)
     e.outlines = base.outlines.filter(o => o.sourceIds.some(id => e.shapeIds.includes(id)) && o.contactCurves.some(c => distToCurve(mid, c) <= INK_EPS)).map(o => o.id)
   }
-  buildRelations(base, axes)
+  if (relations) buildRelations(base, axes)
   return base
 }
 function buildRelations(g: RegionGeometry, axes: number[]): void {

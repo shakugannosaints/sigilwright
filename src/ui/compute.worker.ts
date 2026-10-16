@@ -9,6 +9,7 @@ import { installSaveLoadWorker } from './saveLoad.worker'
 import { installLibraryWorker } from './blueprint/library.worker'
 import { installBlueprintWorker } from './blueprint/blueprint.worker'
 import { installShellWorker } from './shell/shell.worker'
+import { installPaintFacesWorker } from './studio/paintFaces.worker'
 
 // One bundled runtime, separate Worker instances. Select the original handler
 // synchronously so the first queued request needs no extra handshake or replay.
@@ -24,6 +25,7 @@ const installers = {
   library: installLibraryWorker,
   blueprint: installBlueprintWorker,
   shell: installShellWorker,
+  paintFaces: installPaintFacesWorker,
 }
 const role = self.name
 if (!Object.prototype.hasOwnProperty.call(installers, role)) throw new Error(`Unknown compute Worker: ${role}`)

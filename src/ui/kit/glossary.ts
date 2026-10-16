@@ -13,6 +13,8 @@ const entry = (id: string, nameKey: string, bodyKey: string, ...aliases: string[
   return rule ? ruleDesc(rule) : t(bodyKey)
 }, get aliases() { return [...new Set([t(nameKey), ...aliases.map(a => hasKey(a) ? t(a) : a)])] } })
 export const GLOSSARY: readonly GlossaryEntry[] = [
+  entry('regionFill','paint.editor.fill','glossary.regionFill.body'),
+  entry('strokePaint','paint.editor.stroke','glossary.strokePaint.body'),
   entry('coating','coating.title','coating.help'),
   entry('paintQuota','glossary.paintQuota.name','glossary.paintQuota.body'),
   ...['color','strength','effective','retention','coverage','score','contribution'].map(id=>entry('paint.'+id,'glossary.paint.'+id+'.name','glossary.paint.'+id+'.body')),

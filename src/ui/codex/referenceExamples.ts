@@ -29,6 +29,7 @@ const examples:ReferenceExample[]=[]
 const add=(id:string,rules:string[],script:string,options:Partial<ReferenceExample>={})=>examples.push({id,rules,script,dimension:2,note:'wiki.example.'+id,...options})
 const tri='tri r=0.5 rot=90'
 const child='tri r=0.6 rot=90'
+add('paint-region',[], 'circle x=-0.25 r=0.5\ncircle x=0.25 r=0.5\nfill x=-0.5 y=0 color=fire\nfill x=0 y=0 color=water\nfill x=0.5 y=0 color=wind', {note:'wiki.painting.example'})
 const fusion='circle x=-0.25 r=0.5\ncircle x=0.25 r=0.5\ntri x=-0.45 r=0.12 rot=90\nsquare x=0.45 r=0.12 rot=45'
 add('triangle',['core.tri'],tri)
 add('square',['core.square'],'square r=0.5 rot=45')

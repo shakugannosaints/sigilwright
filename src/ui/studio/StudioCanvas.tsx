@@ -31,8 +31,13 @@ import { inkCoverage } from '../../core/ink/progression'
 import { InkOverlay } from '../sigil/inkDrawing'
 import { ProcessingOverlay } from './ProcessingPreview'
 import { wheelGesture } from '../kit/wheelGesture'
+import { AreaOverlay } from '../sigil/AreaOverlay'
+import { usePlanarPaint } from './usePlanarPaint'
+import { ELEMENT_COLORS } from '../../core/elements'
+import { useDevice } from '../kit/device'
 
 type Gesture =
+  | { kind: 'paint'; base: SigilDoc }
   | { kind: 'draw'; a: Snap; b: Snap; moved: boolean }
   | { kind: 'move'; start: V2; ids: string[]; base: SigilDoc; moved: boolean; idx: SnapIndex; keys: V2[]; hit?: { key: number; snap: Snap } }
   | { kind: 'handle'; id: string; handle: string; base: SigilDoc; from: { p: Params; at: V2 }; origin: V2; radial?: { center: V2; tangent: boolean }; idx: SnapIndex; last?: Snap }
@@ -73,6 +78,17 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   const showLabels = st.showLabels || st.labelsPinned
   const wrap = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState({ w: 800, h: 600 })
+  const mobile=useDevice(d=>d.mobile)
+  const [paintInset,setPaintInset]=useState(0)
+  const [paintLeftInset,setPaintLeftInset]=useState(0)
+  useLayoutEffect(()=>{
+    if(tool!=='paint'){setPaintInset(0);setPaintLeftInset(0);return}
+    const canvas=wrap.current,toolbar=canvas?.closest('.studio-stage')?.querySelector('.paint-toolbar')
+    if(!canvas||!toolbar)return
+    const fit=()=>{const a=canvas.getBoundingClientRect(),b=toolbar.getBoundingClientRect();setPaintInset(mobile&&b.height?Math.max(0,Math.min(a.height-1,a.bottom-b.top+8)):0);setPaintLeftInset(!mobile&&b.width?Math.max(0,Math.min(a.width-1,b.right-a.left+8)):0)}
+    fit();const observer=new ResizeObserver(fit);observer.observe(canvas);observer.observe(toolbar)
+    return()=>observer.disconnect()
+  },[tool,mobile])
   const [view, setView] = useState(st.planarView??{ zoom: 1, px: 0, py: 0 })
   useEffect(()=>{const current=useStudio.getState();if(current.doc.dimension!==3&&current.planarView!==view)current.set({planarView:view})},[view])
   const [coreViewport, setCoreViewport] = useState<number>()
@@ -144,6 +160,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
       if (!current || e.key === 'Shift' || e.code === 'Space') return
       e.preventDefault(); e.stopImmediatePropagation()
       if (e.key !== 'Escape') return
+      painting.cancel()
       if ('base' in current) {
         const state = useStudio.getState(); state.live(current.base); state.commit(current.base, state.selection)
       }
@@ -158,9 +175,11 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     return () => { window.removeEventListener('keydown', down, true); window.removeEventListener('keyup', up); window.removeEventListener('blur', blur) }
   }, [])
 
-  const base = Math.min(size.w, size.h) * 0.42 * view.zoom
-  const ox = size.w / 2 + view.px
-  const oy = size.h / 2 + view.py
+  const unit = Math.min(Math.max(1,size.w-paintLeftInset), Math.max(1,size.h-paintInset)) * 0.42
+  const base = unit * view.zoom
+  const painting = usePlanarPaint(doc, base)
+  const ox = (size.w+paintLeftInset) / 2 + view.px
+  const oy = (size.h-paintInset) / 2 + view.py
   const toWorld = (cx: number, cy: number): V2 => {
     const r = wrap.current!.getBoundingClientRect()
     return { x: (cx - r.left - ox) / base, y: -(cy - r.top - oy) / base }
@@ -325,6 +344,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
 
   /** Two fingers: abandon the stroke in progress and pinch-zoom / pan the view instead. */
   const startPinch = () => {
+    painting.cancel()
     const cur = g.current
     if (cur && 'base' in cur) { st.live(cur.base); st.commit(cur.base) }
     g.current = null; setGesture(null); setCursor(null)
@@ -338,11 +358,10 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     const r = wrap.current!.getBoundingClientRect()
     const mx = (a.x + b.x) / 2 - r.left, my = (a.y + b.y) / 2 - r.top
     const zoom = Math.min(12, Math.max(0.35, p.v.zoom * (Math.hypot(a.x - b.x, a.y - b.y) / p.d)))
-    const unit = Math.min(size.w, size.h) * 0.42
     const b0 = unit * p.v.zoom, b1 = unit * zoom
     // The world point under the starting midpoint stays under the fingers.
-    const wx = (p.mx - size.w / 2 - p.v.px) / b0, wy = (p.my - size.h / 2 - p.v.py) / b0
-    setView({ zoom, px: mx - size.w / 2 - wx * b1, py: my - size.h / 2 - wy * b1 })
+    const wx = (p.mx - (size.w+paintLeftInset) / 2 - p.v.px) / b0, wy = (p.my - (size.h-paintInset) / 2 - p.v.py) / b0
+    setView({ zoom, px: mx - (size.w+paintLeftInset) / 2 - wx * b1, py: my - (size.h-paintInset) / 2 - wy * b1 })
   }
 
   const onDown = (e: React.PointerEvent) => {
@@ -364,6 +383,10 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
       g.current = ng; setGesture(ng); return
     }
     if (e.button !== 0) return
+    if (tool === 'paint') {
+      if(painting.down(w,e.altKey)){const ng:Gesture={kind:'paint',base:doc};g.current=ng;setGesture(ng)}
+      setCursor({world:w});return
+    }
     if (tool === 'ink' && st.inkBrush && game.hasResearch('r.ink.foundation')) {
       const brush = st.inkBrush
       const coverage = st.trial ? R.trials.get(st.trial)?.processing?.ink.coverage ?? inkCoverage(game) : inkCoverage(game)
@@ -451,6 +474,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     }
     const w = toWorld(e.clientX, e.clientY)
     const cur = g.current
+    if(tool==='paint'&&(!cur||cur.kind==='paint')){painting.move(w,e.altKey);setCursor({world:w});return}
     if (!cur) {
       if (tool !== 'select' && (tool !== 'rotate' || st.rotationPhase === 'center')) { const sn = snapAt(w, { prev: cursor?.snap }); feel(sn); setCursor({ world: w, snap: sn }) }
       else {
@@ -549,6 +573,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     setGesture(null)
     lastFeel.current = ''
     if (!cur) return
+    if(cur.kind==='paint'){painting.end();return}
     if (cur.kind === 'draw') {
       if (cur.moved && dist(cur.a.p, cur.b.p) > 0.01) createFrom(cur.a.p, cur.b.p, e?.shiftKey ?? shiftGuide)
       else createFrom(cur.a.p, null, e?.shiftKey ?? shiftGuide)
@@ -576,6 +601,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     const cur = g.current
     g.current = null; pointers.current.clear(); touchPts.current.clear(); pinch.current = null
     space.current = false; setGesture(null); setCursor(null); lastFeel.current = ''
+    painting.cancel()
     if (cur && 'base' in cur) {
       const current = useStudio.getState()
       current.live(cur.base); current.commit(cur.base)
@@ -596,7 +622,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
       const zoom = Math.min(12, Math.max(0.35, v.zoom * k))
       if (zoom === v.zoom) return v
       const kk = zoom / v.zoom
-      const cx = size.w / 2 + v.px, cy = size.h / 2 + v.py
+      const cx = (size.w+paintLeftInset) / 2 + v.px, cy = (size.h-paintInset) / 2 + v.py
       return { zoom, px: v.px + (mx - cx) * (1 - kk), py: v.py + (my - cy) * (1 - kk) }
     })
   }
@@ -617,7 +643,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     drawPreview = { curves: geom.curves, label, at: b ?? undefined }
   }
 
-  const hoverDraw = !gesture && tool !== 'select' && (tool !== 'rotate' || st.rotationPhase === 'center') && cursor?.snap
+  const hoverDraw = !gesture && tool !== 'select' && tool !== 'paint' && (tool !== 'rotate' || st.rotationPhase === 'center') && cursor?.snap
   const ghostShapes = preview ? preview.doc.shapes.filter(s => preview.ids.includes(s.id)) : []
   const firstTime = doc.shapes.length === 0 && game.state.designOrder.length === 0
   const handles = handlesFor()
@@ -654,8 +680,9 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   const drawing = useMemo(() => (
       <svg data-studio-layer="geometry" width={size.w} height={size.h} data-longpress="off" onPointerDown={e => drawingEvents.current.onDown(e)} onPointerMove={e => drawingEvents.current.onMove(e)} onPointerUp={e => drawingEvents.current.onUp(e)} onPointerCancel={() => drawingEvents.current.cancelGesture()}
         onLostPointerCapture={e => { if (pointers.current.has(e.pointerId)) drawingEvents.current.cancelGesture() }}
-        onPointerLeave={() => { if (!g.current) { setCursor(null); st.set({ hoverShape: undefined }) } }}>
+        onPointerLeave={() => { if (!g.current) { setCursor(null); painting.hover(); st.set({ hoverShape: undefined }) } }}>
         <g transform={`translate(${ox} ${oy}) scale(${base} ${-base})`} fill="none" strokeLinecap="round" strokeLinejoin="round">
+          {st.planarPaint.showAreas && <AreaOverlay doc={doc} />}
           {/* polar grid */}
           <g stroke="var(--text-0)" strokeOpacity={A.gridOpacity} strokeWidth={sw}>
             {[0.25, 0.5, 0.75].map(r => <circle key={r} r={r} vectorEffect="non-scaling-stroke" />)}
@@ -674,13 +701,13 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
             })}
           </g>
           {/* unlocked snap angles */}
-          {st.snap && (tool !== 'select' || gesture?.kind === 'handle') && (
+          {st.snap && tool !== 'paint' && (tool !== 'select' || gesture?.kind === 'handle') && (
             <g stroke="var(--ley)" strokeOpacity={0.5} strokeWidth={sw}>
               {angles.map(a => <line key={a} x1={0.965 * Math.cos(a)} y1={0.965 * Math.sin(a)} x2={0.992 * Math.cos(a)} y2={0.992 * Math.sin(a)} vectorEffect="non-scaling-stroke" />)}
             </g>
           )}
           {/* symmetry brush guides */}
-          {st.symN > 1 && tool !== 'select' && tool !== 'rotate' && (
+          {st.symN > 1 && tool !== 'select' && tool !== 'rotate' && tool !== 'paint' && (
             <g stroke="var(--ley)" strokeOpacity={0.14} strokeDasharray="4 6" strokeWidth={sw}>
               {Array.from({ length: st.symN }, (_, i) => {
                 const a = Math.PI / 2 + (i * 2 * Math.PI) / st.symN
@@ -747,6 +774,15 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
           <InkOverlay doc={preview?.doc ?? doc} shapeOpacity={s => preview?.ids.includes(s.id) ? 1 : workerPaint && !directPaint.has(s.id) ? 0 :
             selectedIds.has(s.id) || highlight.set.has(s.id) ? 1 : !unscored && !fsById.get(s.id)?.active ? A.inactiveOpacity : highlight.set.size ? .28 : 1} />
           {!st.trial && <ProcessingOverlay kind={analysis.kind} />}
+          {tool==='paint'&&<g data-paint-hover pointerEvents="none" stroke={st.planarPaint.erase?'var(--warn)':ELEMENT_COLORS[st.planarPaint.color]} strokeWidth={1.6}>
+            {painting.mark.areas.map((area,i)=><path key={'a'+i} d={area.d} fill={st.planarPaint.erase?'var(--warn)':ELEMENT_COLORS[st.planarPaint.color]} fillOpacity={.16} fillRule="evenodd" vectorEffect="non-scaling-stroke" strokeDasharray="4 3"/>)}
+            {painting.mark.strokes.map((d,i)=><path key={'s'+i} d={d} vectorEffect="non-scaling-stroke" strokeWidth={4} strokeOpacity={.85}/>)}
+            {painting.mark.pins.map((p,i)=><circle key={'p'+i} cx={p.x} cy={p.y} r={4/base} fill="var(--bg-0)" vectorEffect="non-scaling-stroke"/>)}
+            {(st.planarPaint.rotations>1||st.planarPaint.mirror)&&<g stroke="var(--ley)" strokeOpacity={.3} strokeDasharray="3 6">
+              {Array.from({length:st.planarPaint.rotations},(_,i)=>{const a=i*TAU/st.planarPaint.rotations+st.planarPaint.axis*Math.PI/180;return <line key={i} x1={st.planarPaint.cx-Math.cos(a)} y1={st.planarPaint.cy-Math.sin(a)} x2={st.planarPaint.cx+Math.cos(a)} y2={st.planarPaint.cy+Math.sin(a)} vectorEffect="non-scaling-stroke"/>})}
+              <circle cx={st.planarPaint.cx} cy={st.planarPaint.cy} r={4/base} vectorEffect="non-scaling-stroke"/>
+            </g>}
+          </g>}
         </g>
 
         {/* screen-space overlays */}
@@ -840,7 +876,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
           })()}
         </g>
       </svg>
-  ), [doc.shapes, analysis, unscored, size.w, size.h, view.zoom, view.px, view.py, selection, tool, preview, shiftGuide, st.guideMode,
+  ), [doc.shapes, doc.areaPaint, doc.paint, painting.mark, st.planarPaint, paintInset, paintLeftInset, analysis, unscored, size.w, size.h, view.zoom, view.px, view.py, selection, tool, preview, shiftGuide, st.guideMode,
     focusRule, focusShapes, st.changeFocus, hoverShape, showLabels, st.showGuides, st.snap, st.symN, st.designId,
     st.starVariant, st.curveVariant, st.subDid, st.rotationPhase, st.rotationCenter, st.rotationCandidate, reveal, reduceMotion, cursor, gesture, firstTime, snapKey, locale])
 
@@ -848,6 +884,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     <div className="studio-canvas" ref={wrap} onContextMenu={e => e.preventDefault()} style={{ cursor: `var(--cursor-${cursorStyle}, ${cursorStyle})` }}>
       {pickInfo && wrap.current && (() => { const r = wrap.current!.getBoundingClientRect(); return <div key={pickInfo.n} className="pick-info mono" style={{ left: pickInfo.x - r.left + 14, top: pickInfo.y - r.top - 26 }}>{pickInfo.text}</div> })()}
       {drawing}
+      {tool==='paint'&&painting.notice&&<div className="paint-canvas-notice" role="status">{t(painting.notice)}</div>}
       {tool === 'rotate' && <RotationControls />}
       {doc.ins?.text && <svg className="studio-inscription-layer" data-studio-layer="inscription" width={size.w} height={size.h} aria-hidden="true">
         <g transform={`translate(${ox} ${oy}) scale(${base} ${-base})`}><InscriptionRing spec={doc.ins} counted={inscriptionAnalysis.ins?.counted ?? 0} rite={st.insRite} stroke={1.1} /></g>
@@ -862,7 +899,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
       </svg>}
       {cursor && (
         <div className="coord-readout mono">
-          {tool !== 'select' && tool !== 'rotate' && (st.guideMode || shiftGuide) && <span>{t('studio.tool.guideMode')} · </span>}
+          {tool !== 'select' && tool !== 'rotate' && tool !== 'paint' && (st.guideMode || shiftGuide) && <span>{t('studio.tool.guideMode')} · </span>}
           x {cursor.world.x.toFixed(3)}  y {cursor.world.y.toFixed(3)}  r {Math.hypot(cursor.world.x, cursor.world.y).toFixed(3)}
         </div>
       )}

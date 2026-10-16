@@ -17,6 +17,7 @@ function archivedEditAllowed(before:SigilDoc,after:SigilDoc):boolean {
 }
 import { t } from '../../i18n'
 import { guideFact } from '../guide/facts'
+import { defaultPaintEditor, type PaintEditor } from '../../core/paint/drawing'
 
 export interface Preview {
   doc: SigilDoc
@@ -24,6 +25,11 @@ export interface Preview {
 }
 
 interface StudioState {
+  planarPaint: PaintEditor
+  paintStatus?: 'pending'|'ready'|'limit'|'error'
+  paintRetry: number
+  paintOpenDesign?: string
+  paintReturn?: {id:string;name:string;childId:string}
   canvasEpoch:number
   /** Recipe shown in the processing-purpose preview; not persisted with the drawing. */
   processingRecipe?: import('../../core/ink/types').InkId
@@ -101,11 +107,17 @@ interface StudioState {
 const MAX_UNDO = 120
 // Snapshot arrays still retain one reference per shape; bound those as well.
 const HISTORY_SHAPES = 240_000
+const historySizes=new WeakMap<SigilDoc,number>()
+const historySize=(doc:SigilDoc)=>{
+  let n=historySizes.get(doc)
+  if(n===undefined){n=doc.shapes.length+(doc.spatial?.objects.length??0)+(doc.areaPaint?.fills.reduce((n,f)=>n+f.loops.reduce((n,l)=>n+l.length,0),0)??0);historySizes.set(doc,n)}
+  return n
+}
 const history = (docs: SigilDoc[], latest: SigilDoc): SigilDoc[] => {
   const out: SigilDoc[] = [latest]
-  let shapes = latest.shapes.length + (latest.spatial?.objects.length??0)
+  let shapes = historySize(latest)
   for (let i = docs.length - 1; i >= 0 && out.length < MAX_UNDO; i--) {
-    const count=docs[i].shapes.length+(docs[i].spatial?.objects.length??0)
+    const count=historySize(docs[i])
     if (shapes + count > HISTORY_SHAPES) break
     out.push(docs[i]); shapes += count
   }
@@ -135,7 +147,7 @@ const scheduleLiveSave = (content = false) => {
 const contentChanged = (a: StudioState, b: StudioState) =>
   a.solveEnabled !== b.solveEnabled || a.doc !== b.doc || a.name !== b.name || a.designId !== b.designId || a.trial !== b.trial
 
-const draftChanged=(a:StudioState,b:StudioState)=>contentChanged(a,b)||a.tool!==b.tool||a.snap!==b.snap||a.guideMode!==b.guideMode||a.spatialEditor!==b.spatialEditor||a.planarView!==b.planarView
+const draftChanged=(a:StudioState,b:StudioState)=>contentChanged(a,b)||a.tool!==b.tool||a.snap!==b.snap||a.guideMode!==b.guideMode||a.spatialEditor!==b.spatialEditor||a.planarView!==b.planarView||a.planarPaint!==b.planarPaint
 
 function visibleSelection(doc: SigilDoc, ids: string[], showGuides: boolean): string[] {
   if (showGuides) return ids
@@ -146,6 +158,7 @@ function visibleSelection(doc: SigilDoc, ids: string[], showGuides: boolean): st
 export const nextDesignName = () => t('studio.defaultName', { n: game.state.designOrder.length + 1 })
 
 export const useStudio = create<StudioState>((set, get) => ({
+  planarPaint: defaultPaintEditor(), paintRetry: 0,
   canvasEpoch:0,solveEnabled: true, solveReady: false,
   name: '',
   doc: emptyDoc(),
@@ -176,7 +189,7 @@ export const useStudio = create<StudioState>((set, get) => ({
     dragBase = undefined
     if (draftOwner !== game.state) { dimensionBuffers.clear(); studioLoaded=false; draftOwner=game.state }
     const current = get(), dimension = opts.dimension ?? (designId ? game.state.designs[designId]?.doc.dimension ?? 2 : opts.resume ? game.state.studioDraft?.doc.dimension ?? 2 : current.doc.dimension ?? 2)
-    if (studioLoaded) {dimensionBuffers.set(current.doc.dimension??2,{...current});game.state.studioDrafts={...game.state.studioDrafts,[String(current.doc.dimension??2)]:{designId:current.designId,name:current.name,doc:current.doc,trial:current.trial,solveEnabled:current.solveEnabled,editor:{tool:current.tool,selection:current.selection,snap:current.snap,guideMode:current.guideMode,spatial:current.spatialEditor,planarView:current.planarView}}}}
+    if (studioLoaded) {dimensionBuffers.set(current.doc.dimension??2,{...current});game.state.studioDrafts={...game.state.studioDrafts,[String(current.doc.dimension??2)]:{designId:current.designId,name:current.name,doc:current.doc,trial:current.trial,solveEnabled:current.solveEnabled,editor:{tool:current.tool,selection:current.selection,snap:current.snap,guideMode:current.guideMode,spatial:current.spatialEditor,planarView:current.planarView,planarPaint:current.planarPaint}}}}
     const dim = dimension === 3 && game.hasResearch('r.dimension.entry') ? 3 : dimension
     const stored = opts.dimension !== undefined ? game.state.studioDrafts?.[String(dim) as '2'|'3']
       : designId ? Object.values(game.state.studioDrafts??{}).find(d=>d?.designId===designId) ?? game.state.studioDraft : game.state.studioDraft
@@ -184,17 +197,20 @@ export const useStudio = create<StudioState>((set, get) => ({
     const buffer=opts.dimension!==undefined?dimensionBuffers.get(dim):undefined
     if(buffer){studioLoaded=true;set({...buffer,solveReady:false,canvasEpoch:(current.canvasEpoch??0)+1});saveDraftNow();return}
     const id = draft ? draft.designId : designId
+    const openingPaint = !!id && current.paintOpenDesign===id
     const d = id ? game.state.designs[id] : undefined
     const savedDoc = d ? cloneDoc(d.doc) : dim===3 ? emptySpatialDoc() : emptyDoc()
     const doc = draft ? cloneDoc(draft.doc) : savedDoc
     studioLoaded = true
     set({
       canvasEpoch:(current.canvasEpoch??0)+1,
+      planarPaint: openingPaint?{...defaultPaintEditor(),color:current.planarPaint.color,strength:current.planarPaint.strength}:{...defaultPaintEditor(), ...draft?.editor?.planarPaint}, paintStatus: undefined,
+      paintOpenDesign:undefined,paintReturn:current.paintReturn?.childId===id?current.paintReturn:undefined,
       solveEnabled: draft?.solveEnabled ?? !d?.unresolved, solveReady: false,
       designId: d?.id, name: draft?.name ?? d?.name ?? nextDesignName(), doc, savedDoc, savedJson: JSON.stringify(savedDoc), savedName: d?.name ?? '',
       trial: draft ? draft.trial : opts.resume ? undefined : get().trial,
       undo: [], redo: [], commandMenu: undefined, preview: undefined, focusRule: undefined, focusShapes: undefined, changeFocus: undefined, coreHover: undefined, coreTarget: undefined, hints: [], hoverShape: undefined,
-      tool:draft?.editor?.tool??(d?'select':'tri'),snap:draft?.editor?.snap??true,guideMode:draft?.editor?.guideMode??false,selection:draft?.editor?.selection??[],spatialEditor:draft?.editor?.spatial,planarView:draft?.editor?.planarView, rotationPhase: 'select', rotationCenter: undefined, rotationCandidate: undefined,
+      tool:openingPaint?'paint':draft?.editor?.tool??(d?'select':'tri'),snap:draft?.editor?.snap??true,guideMode:draft?.editor?.guideMode??false,selection:draft?.editor?.selection??[],spatialEditor:draft?.editor?.spatial,planarView:draft?.editor?.planarView, rotationPhase: 'select', rotationCenter: undefined, rotationCandidate: undefined,
     })
     if (!opts.resume) saveDraftNow()
   },
@@ -243,7 +259,7 @@ export const useStudio = create<StudioState>((set, get) => ({
     const s = get()
     set({ tool, preview: undefined, showLabels: false, rotationCandidate: undefined,
       ...(tool === 'rotate' ? { rotationPhase: s.selection.length ? 'turn' : 'select', rotationCenter: s.rotationCenter ?? shapesFrame(s.doc, s.selection, 1e-6)?.c }
-        : tool !== 'select' && tool !== 'ink' ? { selection: [] } : {}) })
+        : tool !== 'select' && tool !== 'ink' && tool !== 'paint' ? { selection: [] } : {}) })
   },
   confirmRotation() {
     const s = get()
@@ -301,7 +317,7 @@ const offDraft = useStudio.subscribe((s, prev) => {
     useStudio.setState({ rotationCenter: undefined, rotationCandidate: undefined, rotationPhase: 'select' })
   }
   if (!studioLoaded || !draftChanged(s, prev)) return
-  game.state.studioDraft = { designId: s.designId, name: s.name, doc: s.doc, trial: s.trial, solveEnabled: s.solveEnabled,editor:{tool:s.tool,selection:s.selection,snap:s.snap,guideMode:s.guideMode,spatial:s.spatialEditor,planarView:s.planarView} }
+  game.state.studioDraft = { designId: s.designId, name: s.name, doc: s.doc, trial: s.trial, solveEnabled: s.solveEnabled,editor:{tool:s.tool,selection:s.selection,snap:s.snap,guideMode:s.guideMode,spatial:s.spatialEditor,planarView:s.planarView,planarPaint:s.planarPaint} }
   game.state.studioDrafts={...game.state.studioDrafts,[String(s.doc.dimension??2)]:game.state.studioDraft}
   if(!contentChanged(s,prev))scheduleLiveSave()
 })

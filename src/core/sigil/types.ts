@@ -30,6 +30,8 @@ export interface ShapeDef {
 }
 
 export interface SigilDoc {
+  /** Authored two-dimensional color areas. Independent of geometry and production. */
+  areaPaint?: import('../paint/types').AreaPaint
   /** A painted reference interface; never a geometric primitive or a permission receipt. */
   paint?: import('../paint/types').BoundaryPaint
   /** Missing means the original planar format. Renderer state is never persisted here. */

@@ -1,9 +1,11 @@
 import { ELEMENTS, type ElementId, type SigilDoc } from '../sigil/types'
 import type { PaintBand } from './types'
+import { validAreaPaint } from './areas'
 
 export const MAX_PAINT_BANDS = 256
 export function validDocumentPaint(doc: SigilDoc): boolean {
   if(!doc||!Array.isArray(doc.shapes)||doc.shapes.some(s=>!s)||doc.spatial&&(!Array.isArray(doc.spatial.objects)||doc.spatial.objects.some(o=>!o)))return false
+  if (doc.areaPaint !== undefined && (doc.dimension === 3 || !validAreaPaint(doc.areaPaint))) return false
   if (doc.paint && (doc.paint.version !== 1 || !validPaintBands(doc.paint.bands)
     || doc.dimension === 3 && doc.paint.bands.some(b => b.from !== 0 || b.to !== 1))) return false
   return doc.shapes.every(s => s.paint === undefined || validPaintBands(s.paint))

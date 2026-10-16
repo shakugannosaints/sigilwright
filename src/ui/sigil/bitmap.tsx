@@ -8,6 +8,7 @@ import { FadedPath, SigilVector, shapeGeom, STUDIO_RAY_FADE, type SigilThumbProp
 import type { SigilDoc } from '../../core/sigil/types'
 import type { ThumbnailAnalysis } from './presentation'
 import { encodePng } from './pngEncoder'
+import { AreaOverlay } from './AreaOverlay'
 
 const f = (x: number) => String(x)
 export interface Bitmap { href: string; span: number; pixels: number }
@@ -243,6 +244,7 @@ export async function nestedBitmaps(plan: ReturnType<typeof buildNestedDrawing>,
       const markup = renderToStaticMarkup(
         <svg xmlns="http://www.w3.org/2000/svg" width={displaySize} height={displaySize} viewBox={`${-span} ${-span} ${2 * span} ${2 * span}`}>
           <g transform="scale(1,-1)" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <AreaOverlay doc={d.doc} opacity={opacity * A.nestedDepthOpacity ** d.depth} />
             {paths.map(p => <FadedPath key={p.id} curves={p.g.curves} stroke={A.ink} strokeOpacity={opacity * A.nestedDepthOpacity ** d.depth}
               strokeWidth={stroke * A.nestedStroke / (scalingStroke ? options.ppu : 1)} vectorEffect={scalingStroke ? undefined : 'non-scaling-stroke'} />)}
             <InkOverlay doc={d.doc} stroke={stroke * A.nestedStroke / (scalingStroke ? options.ppu : 1)} opacity={opacity * A.nestedDepthOpacity ** d.depth} scaling={scalingStroke} />

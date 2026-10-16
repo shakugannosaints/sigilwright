@@ -9,6 +9,7 @@ export interface WikiDetail { title: ReactNode; content: ReactNode; related?: st
 export const referenceTargetForResearch=(id:string):WikiTarget=>({id:'research-reference',section:'research-'+id})
 export const referenceTargetForRule=(id:string):WikiTarget=>({id:'law-reference',section:'rule-'+id})
 const topics: Record<string, string> = {
+  regionFill:'painting',strokePaint:'painting',
   studio:'dimension',worldLayout:'dimension',worldCore:'dimension',worldSupport:'dimension',boundarySphere:'dimension',sphereDomain:'dimension',workPlane:'dimension',spatialCircle:'dimension',geometricConfluence:'dimension',dimension:'dimension',fusion3:'node-reference',fireWind:'dimension',earthWater:'dimension',fireEarthWater:'dimension',fireEarthWind:'dimension',fireWaterWind:'dimension',earthWaterWind:'dimension',
   coating:'coating',paintQuota:'coating',researchUnlock:'research',solve:'solve',sigilPreviews:'dimension',secondary:'node-reference',tertiary:'node-reference',fusion:'node-reference',furnace:'node-reference',
   reforge: 'stardust', ascend: 'crown', unity: 'seal', stardust: 'stardust', crown: 'crown', seal: 'seal',

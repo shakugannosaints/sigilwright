@@ -4,7 +4,7 @@ import { applyConstruct, clearGuides, deleteShapes, moveShapes, placeShape, setG
 import { xfRotate, xfScale } from '../core/sigil/xf'
 import type { CommandEnv, CommandResult, ParsedCommand } from '../core/commands/types'
 import type { Params } from '../core/sigil/types'
-import { commandPaint } from '../core/commands/paint'
+import { commandFill, commandPaint } from '../core/commands/paint'
 import { INSCRIPTION_MAX_CHARS } from '../core/sigil/inscription'
 
 const num = (env: CommandEnv, v: string | undefined, fallback: number): number => {
@@ -13,6 +13,7 @@ const num = (env: CommandEnv, v: string | undefined, fallback: number): number =
   if (n === undefined) throw new Error('bad number')
   return n
 }
+defineCommand({id:'cmd.fill',verbs:['fill'],syntax:'fill x=0 y=0 color=fire',descKey:'cmd.fill',run(cmd,env){try{return {ok:true,doc:commandFill(cmd,env)}}catch(error){return {ok:false,message:{key:error instanceof Error&&error.message.startsWith('paint.editor.')?error.message:'cmd.paint.invalid'}}}}})
 
 /** Resolve target shape ids: explicit #refs, else the selection. */
 const targets = (cmd: ParsedCommand, env: CommandEnv): string[] => {

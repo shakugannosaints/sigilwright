@@ -34,9 +34,9 @@ it('preserves real source bindings and routes segmented paint through the shared
   expect(doc.spatial.objects[2].paint).toEqual([{from:.25,to:.75,color:'fire',strength:.5}])
   expect(()=>runSpatialCommands('paint #1 color=fire from=0.25 to=0.75',doc,{cap,paint:EXAMPLE_PAINT})).toThrow('coating.surface')
 })
-it('keeps 2D color and inscription permissions and leaves geometric identity intact',()=>{
+it('allows basic 2D drawing colors while retaining inscription permissions and geometric identity',()=>{
   const made=runCommand('tri r=0.3',env).doc!,shape=made.shapes[0]
-  expect(runCommand('paint #1 color=fire',{...env,doc:made}).ok).toBe(false)
+  expect(runCommand('paint #1 color=fire',{...env,doc:made}).ok).toBe(true)
   const painted=runCommand('paint #1 color=fire from=0 to=0.5',{...env,doc:made,paint:EXAMPLE_PAINT}).doc!
   expect(painted.shapes[0].id).toBe(shape.id);expect(painted.shapes[0].p).toEqual(shape.p)
   expect(runCommand('ins text=ABC',{...env,doc:made}).ok).toBe(false)

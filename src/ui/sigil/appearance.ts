@@ -1,7 +1,8 @@
 /** One paint contract for the studio, vector export, worker and cached images.
  * Bump version when a stroke, opacity or colour changes. */
 export const SIGIL_APPEARANCE = Object.freeze({
-  version: 'classic-6-gilt',
+  version: 'classic-7-area-color',
+  areaOpacity: .32,
   inkToken: '--gold',
   ink: 'var(--gold)',
   brass: 'var(--gold)',

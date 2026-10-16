@@ -9,6 +9,8 @@ import type { SigilDoc } from '../sigil/types'
 import { cleanShapeName } from '../sigil/ops'
 import { validInkBands } from '../ink/pigment'
 import { validDocumentPaint } from '../paint/profile'
+import { defaultPaintEditor } from '../paint/drawing'
+import { ELEMENTS } from '../sigil/types'
 import { INSCRIPTION_MAX_CHARS, type InscriptionSpec } from '../sigil/inscription'
 import { cleanLeyPresets } from '../ley/presets'
 import { readSpeedrun } from '../economy/speedrun'
@@ -489,6 +491,7 @@ function cleanStudioDraft(raw: unknown, designs: GameState['designs']): StudioDr
   const params = (p: unknown) => !!p && typeof p === 'object' && !Array.isArray(p) && Object.values(p).every(v => typeof v === 'number' && Number.isFinite(v))
   if (typeof draft.name !== 'string' || !doc || !Array.isArray(doc.shapes) || !Number.isInteger(doc.nextSeq) || doc.nextSeq < 1) return undefined
   if(doc.dimension===3&&!validSpatialBody(doc.spatial))return undefined
+  if(!validDocumentPaint(doc))return undefined
   if (doc.shapes.some(s => !s || typeof s.id !== 'string' || typeof s.prim !== 'string' || !Number.isInteger(s.seq) || s.seq < 1 || !params(s.p) ||
     (s.ink && !validInkBands(s.ink)) ||
     (s.bind && (typeof s.bind.source !== 'string' || typeof s.bind.construct !== 'string' || !params(s.bind.args))))) return undefined
@@ -513,6 +516,19 @@ function cleanDraftEditor(raw:NonNullable<StudioDraft['editor']>,doc:SigilDoc):N
   if(Array.isArray(raw.selection))out.selection=[...new Set(raw.selection.filter(id=>typeof id==='string'&&ids.has(id)))].slice(0,2048)
   if(typeof raw.snap==='boolean')out.snap=raw.snap
   if(typeof raw.guideMode==='boolean')out.guideMode=raw.guideMode
+  if(raw.planarPaint&&typeof raw.planarPaint==='object'&&doc.dimension!==3){
+    const p=raw.planarPaint,clean=defaultPaintEditor()
+    if(['fill','stroke','picker'].includes(p.mode))clean.mode=p.mode
+    if(['fill','stroke'].includes(p.target))clean.target=p.target
+    if(ELEMENTS.includes(p.color))clean.color=p.color
+    if(['whole','section','range'].includes(p.range))clean.range=p.range
+    if(Number.isFinite(p.strength)&&p.strength>0&&p.strength<=1)clean.strength=p.strength
+    for(const key of ['rangeFrom','rangeTo'] as const)if(Number.isFinite(p[key])&&p[key]>=0&&p[key]<=1)clean[key]=p[key]
+    if([1,2,3,4,5,6,8,12].includes(p.rotations))clean.rotations=p.rotations
+    for(const key of ['erase','selectedOnly','mirror','showAreas'] as const)if(typeof p[key]==='boolean')clean[key]=p[key]
+    for(const key of ['cx','cy','axis'] as const)if(Number.isFinite(p[key])&&Math.abs(p[key])<1e6)clean[key]=p[key]
+    out.planarPaint=clean
+  }
   const v=raw.planarView
   if(v&&[v.zoom,v.px,v.py].every(Number.isFinite)&&v.zoom>=.35&&v.zoom<=12&&Math.abs(v.px)<1e6&&Math.abs(v.py)<1e6)out.planarView={zoom:v.zoom,px:v.px,py:v.py}
   const s=raw.spatial
@@ -576,17 +592,17 @@ const round = (x: number) => Math.round(x * 1e6) / 1e6
 
 export function exportDesign(name: string, doc: SigilDoc): string {
   if(doc.dimension===3)throw new Error('Use exportDesignPackage for spatial documents and their dependencies')
-  const slim = { n: name, ...(doc.paint ? { q: doc.paint } : {}), ...(doc.purpose ? { u: doc.purpose } : {}), s: doc.shapes.map(s => ({ i: s.seq, p: s.prim, v: Object.fromEntries(Object.entries(s.p).map(([k, x]) => [k, round(x)])), ...(s.name ? { n: s.name } : {}), ...(s.guide ? { g: 1 } : {}), ...(s.bind ? { b: s.bind } : {}), ...(s.ink ? { k: s.ink } : {}), ...(s.paint ? { q: s.paint } : {}) })), ...(doc.ins?.text ? { w: doc.ins } : {}) }
+  const slim = { n: name, ...(doc.areaPaint ? { a: doc.areaPaint } : {}), ...(doc.paint ? { q: doc.paint } : {}), ...(doc.purpose ? { u: doc.purpose } : {}), s: doc.shapes.map(s => ({ i: s.seq, p: s.prim, v: Object.fromEntries(Object.entries(s.p).map(([k, x]) => [k, round(x)])), ...(s.name ? { n: s.name } : {}), ...(s.guide ? { g: 1 } : {}), ...(s.bind ? { b: s.bind } : {}), ...(s.ink ? { k: s.ink } : {}), ...(s.paint ? { q: s.paint } : {}) })), ...(doc.ins?.text ? { w: doc.ins } : {}) }
   return pack('SWD1.', JSON.stringify(slim))
 }
 
 export function importDesign(code: string): { name: string; doc: SigilDoc } {
-  const j = JSON.parse(unpack('SWD1.', code)) as { n: string; u?: unknown; q?: SigilDoc['paint']; s: { i: number; p: string; v: Record<string, number>; n?: unknown; g?: number; b?: SigilDoc['shapes'][number]['bind']; k?: unknown; q?: SigilDoc['shapes'][number]['paint'] }[]; w?: unknown }
+  const j = JSON.parse(unpack('SWD1.', code)) as { n: string; a?: SigilDoc['areaPaint']; u?: unknown; q?: SigilDoc['paint']; s: { i: number; p: string; v: Record<string, number>; n?: unknown; g?: number; b?: SigilDoc['shapes'][number]['bind']; k?: unknown; q?: SigilDoc['shapes'][number]['paint'] }[]; w?: unknown }
   if (j.s.some(x => x.k != null && !validInkBands(x.k))) throw new Error('Invalid pigment data')
   const shapes = j.s.filter(x => R.primitives.has(finitePrimitive(x.p))).map(x => ({ id: `s${x.i}`, seq: x.i, prim: x.p, p: x.v, ...(cleanShapeName(x.n) ? { name: cleanShapeName(x.n) } : {}), ...(x.g ? { guide: true } : {}), ...(x.b ? { bind: x.b } : {}), ...(x.k ? { ink: x.k as NonNullable<SigilDoc['shapes'][number]['ink']> } : {}), ...(x.q ? { paint: x.q } : {}) }))
   const nextSeq = shapes.reduce((a, s) => Math.max(a, s.seq), 0) + 1
   const ins = cleanInscription(j.w)
-  const doc: SigilDoc = { shapes, nextSeq, ...(j.q ? { paint: j.q } : {}), ...(j.u === 'amplifier' || j.u === 'processing' ? { purpose: j.u } : {}), ...(ins ? { ins } : {}) }
+  const doc: SigilDoc = { shapes, nextSeq, ...(j.a !== undefined ? {areaPaint:j.a} : {}), ...(j.q ? { paint: j.q } : {}), ...(j.u === 'amplifier' || j.u === 'processing' ? { purpose: j.u } : {}), ...(ins ? { ins } : {}) }
   if (!validDocumentPaint(doc)) throw new Error('paint.invalid')
   retireInfinityDoc(doc)
   return { name: String(j.n ?? '').slice(0, 24), doc }

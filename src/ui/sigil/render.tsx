@@ -14,6 +14,9 @@ import { RAY_DRAW_LENGTH } from '../../content/primitives/lines'
 import { buildNestedDrawing, type NestedUse } from './nested'
 import { bitmapIdentity, cachedBitmap, sharedBitmap, nestedBitmaps, svgImage, thumbAnalysisKey, thumbBitmap, type Bitmap } from './bitmap'
 import { useDisplayActive } from '../kit/DisplayActivity'
+import { AreaOverlay } from './AreaOverlay'
+import { resolveFill } from '../../core/paint/areas'
+import { ELEMENT_COLORS } from '../../core/elements'
 
 export const ELEMENT_COLOR: Record<string, string> = Object.fromEntries(ELEMENTS.map(e => [e, `var(--${e})`]))
 
@@ -126,6 +129,7 @@ export function NestedContents({ shapes, opacity = A.nestedOpacity, width = 1 }:
       <defs>
         {plan.definitions.map(d => (
           <g key={d.key} id={ids.get(d.key)}>
+            <AreaOverlay doc={d.doc} opacity={opacity * A.nestedDepthOpacity ** d.depth} />
             {d.doc.shapes.filter(s => !s.guide).map(s => {
               const g = shapeGeom(s.prim, s.p)
               return g && <FadedPath key={s.id} curves={g.curves} stroke={A.ink} strokeOpacity={opacity * A.nestedDepthOpacity ** d.depth}
@@ -183,13 +187,18 @@ export const LegacyNestedBitmapContents = memo(function LegacyNestedBitmapConten
 })
 
 /** Pack original curves once per saved document; instance DAGs remain finite. */
-const paintPaths = new WeakMap<SigilDoc, { paths: PaintPath[]; extent: number }>()
+const paintPaths = new WeakMap<SigilDoc, { paths: PaintPath[]; extent: number; areas: NonNullable<PaintDefinition['areas']> }>()
 export function packNestedPaint(plan: ReturnType<typeof buildNestedDrawing>): PaintPlan {
   const defs = new Map<string, PaintDefinition>()
   for (const d of plan.definitions) {
     let own = paintPaths.get(d.doc)
     if (!own) {
-      own = { paths: [], extent: 0 }
+      own = { paths: [], extent: 0, areas: [] }
+      for (const f of d.doc.areaPaint?.fills ?? []) {
+        const area = resolveFill(d.doc, f)
+        own.areas.push({ d: area.d, color: f.color ? ELEMENT_COLORS[f.color] : undefined, opacity:f.strength })
+        for (const loop of area.points) for (const p of loop) own.extent = Math.max(own.extent, Math.hypot(p.x,p.y))
+      }
       for (const s of d.doc.shapes) if (!s.guide) {
         const g = shapeGeom(s.prim, s.p)
         if (!g) continue
@@ -280,6 +289,7 @@ export const SigilVector = memo(function SigilVector({ doc, analysis, size = 64,
         <clipPath id={clipId}><circle cx="0" cy="0" r={vr - 0.02} /></clipPath>
       </defs>
       <g transform="scale(1,-1)" clipPath={frame ? undefined : `url(#${clipId})`} fill="none" strokeLinecap="round" strokeLinejoin="round">
+        <AreaOverlay doc={doc} />
         {cores.map(c => c.core.kind === 'polygon' && (
           <path key={c.core.id} d={polyPath(c.core.vertices)} fill={ELEMENT_COLOR[c.core.element]} fillOpacity={0.07} stroke="none" />
         ))}

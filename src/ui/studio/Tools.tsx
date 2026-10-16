@@ -23,8 +23,7 @@ import { STAR_COMPOUNDS, STAR_PAIRS } from '../../content/primitives/shapes'
 import { actionKey, editingText, runEditAction } from './actions'
 import { toolbarLayout } from './toolbarLayout'
 import { designRate } from './metrics'
-import { PaintControls } from './PaintControls'
-import { paintContext } from '../../core/paint/progression'
+import { PaintToolbar } from './PaintToolbar'
 import type { PaintResult } from '../../core/paint/types'
 import type { ShapeDef } from '../../core/sigil/types'
 
@@ -98,7 +97,11 @@ function toolTip(p: Prim) {
   return <>{t(p.nameKey)} {p.hotkey && <span className="kbd">{p.hotkey}</span>}</>
 }
 
-export function Toolbar() {
+export function Toolbar({paint}:{paint?:PaintResult}={}) {
+  const painting=useStudio(s=>s.tool==='paint')
+  return painting?<PaintToolbar result={paint}/>:<DrawingToolbar/>
+}
+function DrawingToolbar() {
   useLocale()
   const st = useEditorState()
   const [pop, setPop] = useState<null | string>(null)
@@ -121,7 +124,7 @@ export function Toolbar() {
   const groups = GROUPS.map(g => ({ id: g.id, prims: g.members.map(unlocked).filter(Boolean) as Prim[] })).filter(g => g.prims.length)
   for (const g of groups) if (g.prims.some(p => p.id === st.tool)) lastInGroup[g.id] = st.tool
   const symOn = game.isUnlocked('tool', 'symbrush')
-  const { lanes, collapsed } = toolbarLayout(groups.map(g => ({ id: g.id, count: g.prims.length })), 4 + (symOn ? 1 : 0), avail, mobile)
+  const { lanes, collapsed } = toolbarLayout(groups.map(g => ({ id: g.id, count: g.prims.length })), 5 + (symOn ? 1 : 0), avail, mobile)
   // Flyouts open beyond the complete rail, then fit the current canvas bounds.
   useLayoutEffect(() => {
     const rail = ref.current
@@ -230,6 +233,7 @@ export function Toolbar() {
       <Tip content={t('studio.tool.rotate')}>
         <button data-tool="rotate" className={`tool ${st.tool === 'rotate' ? 'on' : ''}`} onClick={() => pick('rotate')}><Icon name="rotate" /></button>
       </Tip>
+      <Tip content={t('paint.editor.enter')}><button data-tool="paint" aria-label={t('paint.editor.enter')} className="tool" onClick={()=>pick('paint')}><Icon name="bucket"/></button></Tip>
       <span className="tool-sep" />
       {groups.map(g => (collapsed.has(g.id) ? groupTool(g) : g.prims.map(flatTool)))}
       <span className="tool-sep" />
@@ -535,10 +539,10 @@ function PropsWindow({children}:{children:ReactNode}) {
   </div>
 }
 
-export function PropsPanel({paint}:{paint?:PaintResult}={}) {
+export function PropsPanel() {
   useLocale()
   const st = useEditorState()
-  if (st.selection.length !== 1) return !st.trial && paintContext(game.state) ? <PropsWindow><PaintControls result={paint} doc={st.doc} selection={st.selection} commit={doc => st.commit(doc, st.selection)} /></PropsWindow> : null
+  if (st.selection.length !== 1) return null
   const s = st.doc.shapes.find(x => x.id === st.selection[0])
   if (!s) return null
   const def = R.primitives.must(s.prim)
@@ -564,7 +568,6 @@ export function PropsPanel({paint}:{paint?:PaintResult}={}) {
           <NumField key={spec.key} spec={spec} value={s.p[spec.key] ?? 0} onCommit={v => st.commit(updateShape(st.doc, s.id, { ...s.p, [spec.key]: v }), st.selection)} />
         )))}
       </div>
-      {!st.trial && <PaintControls result={paint} doc={st.doc} selection={st.selection} commit={doc => st.commit(doc, st.selection)} />}
       <div className="props-row">
         <button className={`btn sm ${s.guide ? 'ley' : ''}`} onClick={() => runEditAction('guideSelection')}><Icon name="guide" size={14} />{t('studio.act.guide')} · {actionKey('guideSelection')}</button>
         {s.bind && (

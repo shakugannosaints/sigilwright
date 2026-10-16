@@ -1,8 +1,14 @@
 import type { ElementId } from '../sigil/types'
+import type { Curve } from '../sigil/types'
 
 /** Element identity is semantic. Display RGB and legacy pigment doses are not inputs. */
 export interface PaintBand { from: number; to: number; color: ElementId; strength: number }
 export interface BoundaryPaint { version: 1; bands: PaintBand[] }
+/** A fill remembers real boundary paths, with snapshots for deleted dividers.
+ * Snapshots are color seams only; they never enter geometric analysis. */
+export interface FillEdge { shape: string; path: number; curve: Curve; from: number; to: number }
+export interface RegionFill { id: number; color?: ElementId; strength: number; loops: FillEdge[][] }
+export interface AreaPaint { version: 1; nextId: number; fills: RegionFill[] }
 export const PAINT_LAWS = ['core', 'symmetry', 'duality', 'weave', 'domain', 'link', 'reference', 'ampCapacity', 'ampFollow'] as const
 export type PaintLaw = typeof PAINT_LAWS[number]
 export interface PaintContext {

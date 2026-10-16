@@ -35,6 +35,7 @@ import { InscriptionMenu } from './InscriptionMenu'
 import { useLibrarySummaries } from '../blueprint/useLibrarySummaries'
 import { summariesFor } from '../blueprint/librarySummaries'
 import type { SigilAnalysis, SigilDoc } from '../../core/sigil/types'
+const hasDrawing=(doc:SigilDoc)=>doc.shapes.length>0||!!doc.spatial?.objects.length||!!doc.paint?.bands.length||!!doc.areaPaint?.fills.some(f=>f.color)
 
 function createStudioDesign(name: string, doc: SigilDoc, unresolved = false): string | undefined {
   try { return game.createDesign(name, doc, undefined, unresolved) }
@@ -48,7 +49,7 @@ function createStudioDesign(name: string, doc: SigilDoc, unresolved = false): st
 export function saveCurrent(opts: { confirmed?: boolean; baseline?: { key: string; analysis: SigilAnalysis } } = {}): void {
   const s = useStudio.getState()
   const ui = useUI.getState()
-  if (!s.doc.shapes.length && !s.doc.spatial?.objects.length && !s.designId) return
+  if (!hasDrawing(s.doc) && !s.designId) return
   const original = s.designId ? game.state.designs[s.designId]?.doc : undefined
   const inkCost = game.inkEditBill(original ?? emptyDoc(), s.doc)
   if (!game.canAfford(inkCost)) { ui.toast({ tone: 'plain', titleKey: 'ink.insufficient', bodyKey: 'ink.preview.help' }); return }
@@ -138,7 +139,7 @@ export function deleteStudioDesign(id: string): void {
 
 export function copyStudioDesign(): void {
   const s = useStudio.getState()
-  if (!s.doc.shapes.length && !s.doc.spatial?.objects.length) return
+  if (!hasDrawing(s.doc)) return
   const name = t('studio.copyDesign.name', { name: s.name.trim() || nextDesignName() })
   if (!game.canAfford(game.inkEditBill(emptyDoc(), s.doc))) { useUI.getState().toast({ tone: 'plain', titleKey: 'ink.insufficient' }); return }
   const id = createStudioDesign(name, s.doc, !s.solveEnabled || !s.solveReady)
@@ -302,6 +303,11 @@ function PlanarStudio() {
       const k = e.key.toLowerCase()
       if (s.tool === 'rotate' && e.key === 'Enter') { e.preventDefault(); finishRepeat(); s.confirmRotation(); return }
       if (s.tool === 'rotate' && e.key === 'Escape') { e.preventDefault(); finishRepeat(); s.backRotation(); return }
+      if(s.tool==='paint'&&!ctrl&&!e.altKey&&!e.shiftKey){
+        const p=s.planarPaint,mode=k==='b'?'stroke':k==='i'?'picker':k==='g'?'fill':undefined
+        if(mode){e.preventDefault();s.set({planarPaint:{...p,mode,...(mode==='picker'?{}:{target:mode,erase:false})}});return}
+        if(e.key==='Delete'||e.key==='Backspace'||k==='e'){e.preventDefault();s.set({planarPaint:{...p,mode:p.target,erase:!p.erase}});return}
+      }
       const edit = editActionFor(e)
       if (edit) {
         e.preventDefault()
@@ -335,6 +341,7 @@ function PlanarStudio() {
       if (e.key === 'Escape') { if (s.preview) s.set({ preview: undefined }); else if (s.selection.length) s.select([]); else s.setTool('select'); return }
       if (e.key === 'Alt') { e.preventDefault(); s.set({ showLabels: s.tool !== 'select' && !(s.tool === 'rotate' && s.rotationPhase === 'select') }); return }
       if (k === 'v') { s.setTool('select'); return }
+      if (k === 'g') { e.preventDefault(); s.setTool('paint'); return }
       if (k === 'f') { e.preventDefault(); if (e.shiftKey) s.set({ fitSelection: s.fitSelection + 1 }); else setFitTick(x => x + 1); return }
       if (k === 'k' || k === 'm') { e.preventDefault(); if (!e.repeat) s.set({ commandMenu: k === 'm' ? 'mirror' : 'all' }); return }
       if (k === ',' || k === '.') { e.preventDefault(); if (!e.repeat) cycleToolVariant(k === ',' ? -1 : 1); return }
@@ -386,19 +393,19 @@ function PlanarStudio() {
               <Icon name="power" size={15} />{t(solveEnabled ? 'studio.solve.on' : 'studio.solve.off')}
             </button>
           </Tip>
-          <Tip content={<>{t('studio.undo')} <span className="kbd">Ctrl Z</span></>}><button data-guide="undo" className="btn ghost icon" disabled={!st.undo.length} onClick={st.undoAct}><Icon name="undo" /></button></Tip>
-          <Tip content={<>{t('studio.redo')} <span className="kbd">Ctrl ⇧ Z</span></>}><button className="btn ghost icon" disabled={!st.redo.length} onClick={st.redoAct}><Icon name="redo" /></button></Tip>
-          <Tip content={<>{t('studio.fit')} <span className="kbd">F</span></>}><button className="btn ghost icon" onClick={() => setFitTick(x => x + 1)}><Icon name="fit" /></button></Tip>
+          <Tip content={<>{t('studio.undo')} <span className="kbd">Ctrl Z</span></>}><button data-guide="undo" data-studio-action="undo" className="btn ghost icon" disabled={!st.undo.length} onClick={st.undoAct}><Icon name="undo" /></button></Tip>
+          <Tip content={<>{t('studio.redo')} <span className="kbd">Ctrl ⇧ Z</span></>}><button data-studio-action="redo" className="btn ghost icon" disabled={!st.redo.length} onClick={st.redoAct}><Icon name="redo" /></button></Tip>
+          <Tip content={<>{t('studio.fit')} <span className="kbd">F</span></>}><button data-studio-action="fit" className="btn ghost icon" onClick={() => setFitTick(x => x + 1)}><Icon name="fit" /></button></Tip>
           <Tip content={<TipBody title={t('studio.cleanup')} body={t('studio.cleanup.help')} />}>
             <button className="btn ghost sm studio-cleanup" aria-label={t('studio.cleanup')} disabled={st.doc.shapes.length < 2} onClick={clean}>
               <Icon name="cleanup" size={15} /><span className="studio-cleanup-label">{t('studio.cleanup')}</span>
             </button>
           </Tip>
           {exists && <Tip content={t('share.title')}><button className="btn ghost icon" onClick={() => setModal({ kind: 'share', designId: st.designId! })}><Icon name="share" /></button></Tip>}
-          <Tip content={<TipBody title={t('studio.copyDesign')} body={t('studio.copyDesign.help')} />}><button aria-label={t('studio.copyDesign')} className="btn ghost icon" disabled={!st.doc.shapes.length} onClick={copyStudioDesign}><Icon name="duplicate" /></button></Tip>
+          <Tip content={<TipBody title={t('studio.copyDesign')} body={t('studio.copyDesign.help')} />}><button aria-label={t('studio.copyDesign')} className="btn ghost icon" disabled={!hasDrawing(st.doc)} onClick={copyStudioDesign}><Icon name="duplicate" /></button></Tip>
           {exists && <Tip content={t('bp.delete.title')}><button aria-label={t('bp.delete.title')} className="btn ghost icon danger" onClick={() => deleteStudioDesign(st.designId!)}><Icon name="trash" /></button></Tip>}
           <Tip content={<>{t(exists ? 'studio.save' : 'studio.saveNew')} <span className="kbd">Ctrl S</span></>}>
-            <button data-guide="save" className="btn primary" disabled={!st.doc.shapes.length || (exists && !dirty)} onClick={() => saveCurrent()}>
+            <button data-guide="save" className="btn primary" disabled={!hasDrawing(st.doc) || (exists && !dirty)} onClick={() => saveCurrent()}>
               <Icon name="save" size={15} />{t(exists ? 'studio.save' : 'studio.saveNew')}
             </button>
           </Tip>
@@ -410,10 +417,10 @@ function PlanarStudio() {
           <div className="studio-stage">
             <StudioCanvas key={`canvas:${st.canvasEpoch}`} analysis={result.geometry} inscriptionAnalysis={analysis} fitTick={fitTick} unscored={!solving || analysis.kind === 'processing' && game.hasResearch('r.ink.processing')} />
             <BackgroundWorkStatus key={`work:${nonce}`} pending={solving && (pending || economic.pending) && !economic.error} />
-            <SidePanel id="studio.left" title={t('layout.tools')}><Toolbar /></SidePanel>
-            {st.tool !== 'rotate' && <ActionBar analysis={analysis} economic={economic} />}
+            <SidePanel id="studio.left" title={t('layout.tools')}><Toolbar paint={economic.economy?.paint}/></SidePanel>
+            {st.tool !== 'rotate' && st.tool !== 'paint' && <ActionBar analysis={analysis} economic={economic} />}
             <ConstructionMenu />
-            {st.tool !== 'rotate' && <PropsPanel paint={economic.economy?.paint}/>}
+            {st.tool !== 'rotate' && st.tool !== 'paint' && <PropsPanel/>}
             <CommandBar onAction={onAction} />
           </div>
         </div>
@@ -442,7 +449,7 @@ export function Studio() {
     const cur=useStudio.getState()
     if(resume&&cur.savedDoc)return
     if(!resume&&want!==undefined&&cur.designId===want&&cur.savedDoc)return
-    if(!resume&&isDirty(cur)&&(cur.doc.shapes.length||cur.doc.spatial?.objects.length)) {
+    if(!resume&&isDirty(cur)&&hasDrawing(cur.doc)) {
       useUI.getState().setModal({kind:'confirm',titleKey:'studio.switch.title',bodyKey:'studio.switch.body',confirmKey:'studio.switch.go',onConfirm:()=>useStudio.getState().load(want)})
       return
     }

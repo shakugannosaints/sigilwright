@@ -80,6 +80,8 @@ describe('i18n', () => {
     const operational = new Set(['named.collection.locked', 'named.collection.reward', 'research.discovery.status', 'studio.solve.help', 'studio.solve.dependencies', 'studio.solve.saved', 'studio.solve.unresolved', 'album.snapshot.failed', 'save.status.error', 'save.status.blocked', 'save.status.pending', 'save.backup.partial', 'save.damaged.cause', 'save.unavailable', 'save.unavailable.help', 'studio.delta.help', 'studio.sub.inactive', 'studio.sub.mergedHelp', 'studio.sub.structureLocked', 'studio.sub.stop.unresolved', 'studio.sub.stop.no-output', 'studio.sub.help', 'stars.needCurrency', 'bp.folder.empty', 'share.error.invalid', 'share.copy.failed', 'share.legacy.sub', 'settings.slots.storage', 'settings.import.file.bad', 'performance.warning.body', 'performance.warning.suppress'])
     for(const key of ['world.empty','world.error','world.plans.help','world.package.invalid','world.routeManual','world.slots','world.imported','world.plan.preview'])operational.add(key)
     operational.add('cmd.msg.loopFailed')
+    // Existing recovery/sharing statuses describe actual failure paths and protective actions.
+    for(const key of ['save.recovery.intro','save.recovery.keep','save.recovery.report','save.recovery.downloadFailed','save.recovery.manual','save.recovery.saveWarning','save.recovery.copy','save.damaged.help','settings.slots.unreadable','bp.replace.unavailable','ley.share.invalid','ley.share.downloadFailed'])operational.add(key)
     operational.add('processing.limit')
     operational.add('processing.warning.empty')
     for(const key of Object.keys(dict))if(key.startsWith('spatial.issue.'))operational.add(key)

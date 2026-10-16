@@ -27,6 +27,7 @@ host.onmessage = ({ data }) => {
         const old = previousPaths.get(p.d)
         if (old) reusable.set(p.d, old)
       }
+      for (const d of data.plan.definitions) for (const p of d.areas ?? []) { const old=previousPaths.get(p.d);if(old)reusable.set(p.d,old) }
       // Drop unused strings even if this upload is cancelled before painting.
       // Never mutate the map still held by an in-flight scene.
       previousPaths = reusable
@@ -63,6 +64,7 @@ async function render({ request: job, scene }: Job) {
       if (!path) { path = new Path2D(p.d); compiledPaths++ }
       paths.set(p.d, path)
     }
+    for (const d of plan.definitions) for (const p of d.areas ?? []) if(!paths.has(p.d)){paths.set(p.d,previousPaths.get(p.d)??new Path2D(p.d));compiledPaths++}
     // A replacement retains only its own strings. An in-flight job owns its
     // original scene until it observes cancellation; no scene history grows.
     scene.paths = paths; previousPaths = paths
@@ -78,6 +80,7 @@ async function render({ request: job, scene }: Job) {
   const padding = Math.max(3, maxWidth / 2 + 1)
   const ss = 2, gutter = Math.ceil(padding * layout.ratio * ss)
   const canvas = new OffscreenCanvas(1, 1), out = new OffscreenCanvas(1, 1)
+  const colorLayer = plan.definitions.some(d=>d.areas?.length)?new OffscreenCanvas(1,1):undefined, colorCtx=colorLayer?.getContext('2d')
   const ctx = canvas.getContext('2d')!, output = out.getContext('2d')!
   ctx.strokeStyle = job.ink
   const normalized = String(ctx.strokeStyle)
@@ -115,6 +118,15 @@ async function render({ request: job, scene }: Job) {
         const t = compose(f.t, n)
         if (!intersectsTile(t, d.extent, job.view, tile, padding)) { stats.culled++; continue }
         paint(d, t, tile)
+        if(d.areas?.length&&colorLayer&&colorCtx) {
+          colorLayer.width=canvas.width;colorLayer.height=canvas.height
+          colorCtx.setTransform(ctx.getTransform())
+          for(const area of d.areas){
+            if(!area.color||(area.opacity??1)<1){colorCtx.globalCompositeOperation='destination-out';colorCtx.globalAlpha=1;colorCtx.fillStyle='#000';colorCtx.fill(paths.get(area.d)!,'evenodd');stats.paths++}
+            if(area.color){colorCtx.globalCompositeOperation='source-over';colorCtx.globalAlpha=area.opacity??1;colorCtx.fillStyle=area.color;colorCtx.fill(paths.get(area.d)!,'evenodd');stats.paths++}
+          }
+          ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=A.areaOpacity*job.opacity*A.nestedDepthOpacity**d.depth;ctx.drawImage(colorLayer,0,0);ctx.restore()
+        }
         for (const path of d.paths) {
           // CSS variables are resolved on the main thread. Pigment's gold
           // edging shares the already resolved frame colour in every worker.
@@ -178,5 +190,5 @@ async function render({ request: job, scene }: Job) {
     }
     stats.ms = performance.now() - began
     if (!stale()) host.postMessage({ kind: 'done', id: job.id, stats })
-  } finally { canvas.width = canvas.height = out.width = out.height = 0 }
+  } finally { canvas.width = canvas.height = out.width = out.height = 0;if(colorLayer)colorLayer.width=colorLayer.height=0 }
 }

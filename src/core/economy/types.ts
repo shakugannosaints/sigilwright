@@ -49,6 +49,7 @@ export interface SpatialEditorState {
 }
 export interface StudioEditorState {
   tool?:string;selection?:string[];snap?:boolean;guideMode?:boolean
+  planarPaint?: import('../paint/drawing').PaintEditor
   planarView?:{zoom:number;px:number;py:number};spatial?:SpatialEditorState
 }
 

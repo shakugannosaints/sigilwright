@@ -1,8 +1,9 @@
 import { R } from '../registry'
 import { transformShapePaint } from '../paint/transform'
+import { carryAreaPaint, copyAreaPaint, transformAreaPaint } from '../paint/areas'
 import { contour, sameContour, INK_EPS } from '../geometry/contour'
 import { TAU, angleNear, type V2 } from '../math/vec'
-import { xfTranslate } from './xf'
+import { xfReflect, xfRotate, xfTranslate } from './xf'
 import type { Params, ShapeDef, SigilDoc, Xf } from './types'
 
 const clone = (d: SigilDoc): SigilDoc => d.dimension === 3 ? structuredClone(d) : ({ ...d, nextSeq: d.nextSeq, ...(d.ins ? { ins: { ...d.ins } } : {}), shapes: d.shapes.map(s => ({ ...s, p: { ...s.p }, bind: s.bind ? { ...s.bind, args: { ...s.bind.args } } : undefined })) })
@@ -23,7 +24,7 @@ const sameIns = (a: SigilDoc, b: SigilDoc) => a.ins === b.ins ||
 
 /** Compare immutable editor snapshots without serialising the whole document. */
 export function sameDoc(a: SigilDoc, b: SigilDoc): boolean {
-  return a === b || (a.dimension === b.dimension && (a.paint === b.paint || JSON.stringify(a.paint) === JSON.stringify(b.paint)) && (a.spatial === b.spatial || JSON.stringify(a.spatial) === JSON.stringify(b.spatial)) && a.nextSeq === b.nextSeq && a.purpose === b.purpose && sameIns(a, b) && a.shapes.length === b.shapes.length &&
+  return a === b || (a.dimension === b.dimension && (a.areaPaint === b.areaPaint || JSON.stringify(a.areaPaint) === JSON.stringify(b.areaPaint)) && (a.paint === b.paint || JSON.stringify(a.paint) === JSON.stringify(b.paint)) && (a.spatial === b.spatial || JSON.stringify(a.spatial) === JSON.stringify(b.spatial)) && a.nextSeq === b.nextSeq && a.purpose === b.purpose && sameIns(a, b) && a.shapes.length === b.shapes.length &&
     a.shapes.every((s, i) => sameShape(s, b.shapes[i])))
 }
 
@@ -149,21 +150,27 @@ export function applyConstruct(doc: SigilDoc, sourceId: string, constructId: str
   const con = R.constructs.get(constructId)
   if (!src || !con) return { doc, ids: [] }
   const ids: string[] = []
+  const coloredCopies:{id:string;xf:Xf}[]=[]
   for (const sp of con.spawn(src, opts)) {
     const seq = next.nextSeq++
     const id = shapeId(seq)
     const d = con.derive(src, sp.args, sp.prim)
-    next.shapes.push({ id, seq, prim: d.prim, p: normalize(d.prim, d.p), ...(src.guide ? { guide: true } : {}), ...(con.group && src.name ? { name: src.name } : {}), bind: { construct: con.id, source: src.id, args: sp.args } })
+    const shape:ShapeDef={ id, seq, prim: d.prim, p: normalize(d.prim, d.p), ...(src.guide ? { guide: true } : {}), ...(con.group && src.name ? { name: src.name } : {}), bind: { construct: con.id, source: src.id, args: sp.args } }
+    const xf=con.id==='rotate'?xfRotate(sp.args.angle,{x:sp.args.px??0,y:sp.args.py??0}):con.id==='mirror'?xfReflect(sp.args.axis):undefined
+    if(xf){shape.paint=transformShapePaint(src,shape,xf);if(src.ink)shape.ink=structuredClone(src.ink);coloredCopies.push({id,xf})}
+    next.shapes.push(shape)
     ids.push(id)
   }
-  return { doc: resolveDoc(next), ids }
+  let settled=resolveDoc(next)
+  for(const copy of coloredCopies)settled=copyAreaPaint(doc,settled,new Map([[sourceId,copy.id]]),copy.xf)
+  return { doc: settled, ids }
 }
 
 /** Set new params on a shape. Bound shapes propagate the edit to their source when the construct supports it. */
 export function updateShape(doc: SigilDoc, id: string, p: Params): SigilDoc {
   const next = clone(doc)
   applyUpdate(next, id, p, 0)
-  return resolveDoc(next)
+  return carryAreaPaint(doc, resolveDoc(next))
 }
 
 function applyUpdate(doc: SigilDoc, id: string, p: Params, depth: number): void {
@@ -205,7 +212,7 @@ export function moveShapes(doc: SigilDoc, ids: string[], d: V2): SigilDoc {
     const def = R.primitives.must(s.prim)
     applyUpdate(next, id, def.transform(s.p, xf), 0)
   }
-  return resolveDoc(next)
+  return transformAreaPaint(doc, carryAreaPaint(doc, resolveDoc(next)), new Set(ids), xf)
 }
 
 /** Root of a symmetry group (rotate / mirror copies share one root). */
@@ -228,7 +235,7 @@ export function clearGuides(doc: SigilDoc): SigilDoc {
   next.shapes = next.shapes.filter(s => !s.guide)
   const retained = new Set(next.shapes.map(s => s.id))
   for (const s of next.shapes) if (s.bind && !retained.has(s.bind.source)) delete s.bind
-  return resolveDoc(next)
+  return carryAreaPaint(doc, resolveDoc(next))
 }
 
 /** Delete shapes. Symmetry-group members are removed together; other derived shapes become independent. */
@@ -238,7 +245,7 @@ export function deleteShapes(doc: SigilDoc, ids: string[]): SigilDoc {
   const next = clone(doc)
   next.shapes = next.shapes.filter(s => !kill.has(s.id))
   for (const s of next.shapes) if (s.bind && kill.has(s.bind.source)) delete s.bind
-  return resolveDoc(next)
+  return carryAreaPaint(doc, resolveDoc(next))
 }
 
 /** Remove coincident copies individually, keeping the first shape and stable ids/sequence numbers. */
@@ -284,7 +291,8 @@ export function cleanOverlaps(doc: SigilDoc): { doc: SigilDoc; replacements: Map
     }
     byId.set(s.id, s)
   }
-  return { doc: next, replacements }
+  if(next.areaPaint)next.areaPaint={...next.areaPaint,fills:next.areaPaint.fills.map(f=>({...f,loops:f.loops.map(loop=>loop.map(e=>({...e,shape:replacements.get(e.shape)??e.shape})))}))}
+  return { doc: carryAreaPaint(doc,next), replacements }
 }
 
 /** Make shapes independent of their bindings. */
@@ -301,7 +309,7 @@ export function setGuide(doc: SigilDoc, ids: string[], guide: boolean): SigilDoc
     if (guide) s.guide = true
     else delete s.guide
   }
-  return next
+  return carryAreaPaint(doc, next)
 }
 
 /** Replace a shape's primitive in place (e.g. extend a segment into a ray). */
@@ -312,13 +320,13 @@ export function replacePrim(doc: SigilDoc, id: string, prim: string, p: Params):
   s.prim = prim
   s.p = normalize(prim, p)
   delete s.bind
-  return resolveDoc(next)
+  return carryAreaPaint(doc, resolveDoc(next))
 }
 
 /** Duplicate shapes with an offset. Construction links among the copies are kept wherever they still hold. */
 export function duplicateShapes(doc: SigilDoc, ids: string[], d: V2): { doc: SigilDoc; ids: string[] } {
   const set = new Set(ids)
-  return insertShapes(doc, doc.shapes.filter(s => set.has(s.id)), xfTranslate(d))
+  return insertShapes(doc, doc.shapes.filter(s => set.has(s.id)), xfTranslate(d), doc)
 }
 export function cloneDoc(doc: SigilDoc): SigilDoc {
   return clone(doc)
@@ -349,7 +357,7 @@ function settle(next: SigilDoc, targets: Map<string, Params>): SigilDoc {
  * shapes are kept; bindings to shapes outside the set become independent shapes at their current place.
  * `xf` optionally transforms the copies (e.g. a paste offset).
  */
-export function insertShapes(doc: SigilDoc, shapes: readonly ShapeDef[], xf?: Xf): { doc: SigilDoc; ids: string[] } {
+export function insertShapes(doc: SigilDoc, shapes: readonly ShapeDef[], xf?: Xf, source?: SigilDoc): { doc: SigilDoc; ids: string[] } {
   const next = clone(doc)
   const map = new Map<string, string>()
   const targets = new Map<string, Params>()
@@ -361,10 +369,12 @@ export function insertShapes(doc: SigilDoc, shapes: readonly ShapeDef[], xf?: Xf
     map.set(src.id, id)
     const p = xf ? def.transform(src.p, xf) : { ...src.p }
     const bind = src.bind && map.has(src.bind.source) ? { construct: src.bind.construct, source: map.get(src.bind.source)!, args: { ...src.bind.args } } : undefined
-    next.shapes.push({ id, seq, prim: src.prim, p: normalize(src.prim, p), ...(src.name ? { name: src.name } : {}), ...(src.guide ? { guide: true } : {}), ...(bind ? { bind } : {}) })
+    next.shapes.push({ id, seq, prim: src.prim, p: normalize(src.prim, p), ...(src.name ? { name: src.name } : {}), ...(src.guide ? { guide: true } : {}),
+      ...(src.ink ? { ink: structuredClone(src.ink) } : {}), ...(src.paint ? { paint: xf ? transformShapePaint(src, { ...src, p }, xf) : structuredClone(src.paint) } : {}), ...(bind ? { bind } : {}) })
     targets.set(id, p)
   }
-  return { doc: settle(next, targets), ids: [...map.values()] }
+  const settled = settle(next, targets)
+  return { doc: source ? copyAreaPaint(source, settled, map, xf ?? xfTranslate({x:0,y:0})) : settled, ids: [...map.values()] }
 }
 
 /** Apply a similarity transform (rotate / scale / reflect / translate) to a set of shapes as a whole. */
@@ -379,7 +389,8 @@ export function transformShapes(doc: SigilDoc, ids: string[], xf: Xf): SigilDoc 
       targets.set(id, p)
     }
   }
-  return settle(next, targets)
+  const settled = settle(next, targets)
+  return transformAreaPaint(doc, carryAreaPaint(doc, settled), new Set(ids), xf)
 }
 
 /**

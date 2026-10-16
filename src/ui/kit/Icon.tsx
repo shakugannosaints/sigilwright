@@ -41,6 +41,10 @@ const reuleaux = (r: number) => {
   return `M${v[0][0].toFixed(2)},${v[0][1].toFixed(2)}A${w.toFixed(2)},${w.toFixed(2)} 0 0,1 ${v[1][0].toFixed(2)},${v[1][1].toFixed(2)}A${w.toFixed(2)},${w.toFixed(2)} 0 0,1 ${v[2][0].toFixed(2)},${v[2][1].toFixed(2)}A${w.toFixed(2)},${w.toFixed(2)} 0 0,1 ${v[0][0].toFixed(2)},${v[0][1].toFixed(2)}Z`
 }
 const P: Record<string, string> = {
+  bucket: 'M5 8l7-5 8 8-8 8-8-8ZM7 6l9 9M3 21h15M20 14c-2 3-2 4 0 5 2-1 2-2 0-5Z',
+  brush: 'M14 4l6 3-8 10-4-3ZM8 14c-4 0-2 6-5 6 5 1 8-2 7-5',
+  eyedropper: 'M14 3l7 7M12 5l7 7M15 8L5 18l-1 3 3-1L17 10M9 15l3 3',
+  eraser: 'M3 14l9-10 9 8-8 9H9ZM7 10l9 8M13 21h8',
   move: 'M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3',
   scale: 'M4 14v6h6M14 4h6v6M4 20l6-6M20 4l-6 6M4 4h5v5H4Z',
   cube: 'M12 3l9 5v9l-9 5-9-5V8ZM3 8l9 5 9-5M12 13v9M12 3v10',

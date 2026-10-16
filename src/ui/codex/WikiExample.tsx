@@ -5,6 +5,7 @@ import { t } from '../../i18n'
 import { PreviewPlaceholder, useSigilPreviews } from '../kit/PreviewPolicy'
 import { GlossaryText } from '../kit/Tip'
 import { exampleDrawing, referenceExamples, type ReferenceExample } from './referenceExamples'
+import { AreaOverlay } from '../sigil/AreaOverlay'
 
 function Drawing({example,counter}:{example:ReferenceExample;counter:boolean}){
   const drawing=useMemo(()=>{
@@ -16,6 +17,7 @@ function Drawing({example,counter}:{example:ReferenceExample;counter:boolean}){
   const paths=[...drawing.paths].sort((a,b)=>Number(!!a.color)-Number(!!b.color))
   const spheres=[...drawing.spheres].sort((a,b)=>Number(!!a.color)-Number(!!b.color))
   return <svg viewBox="-1.15 -1.15 2.3 2.3" role="img" aria-label={t(counter?'wiki.example.counter':'wiki.example.reference')+' · '+t(example.note)} data-wiki-diagram={example.id}>
+    {!isSpatial(drawing.doc)&&<g transform="scale(1,-1)"><AreaOverlay doc={drawing.doc}/></g>}
     <circle r="1" fill="none" stroke="var(--text-2)" strokeWidth=".008" strokeDasharray=".025 .035" opacity=".4"/>
     <g fill="none" stroke={counter?'var(--fire)':'var(--gold)'} strokeWidth=".012" strokeLinecap="round" strokeLinejoin="round">
       {paths.map((path,i)=><polyline key={i} points={path.points.map(p=>{const q=project(p);return q.x+','+-q.y}).join(' ')} stroke={path.color} opacity={path.opacity??(path.guide?.4:.9)} strokeDasharray={path.guide?'.03 .025':undefined}/>)}
