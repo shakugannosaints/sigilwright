@@ -299,13 +299,14 @@ export class Game {
         wardTier: Math.max(this.state.ward, this.state.inkWorld?.usage.ward ?? 1),
         ink: inkContext(this),
         paint: paintContext(this.state),
+        spatialCoating: paintContext(this.state,3),
         paintDocument:did=>this.state.designs[`d${did}`]?.doc,
         paintNodeDocument:node=>{const id=this.state.blueprint.nodes.find(n=>n.id===node)?.design;return id?this.state.designs[id]?.doc:undefined},
         paintDepth:this.economicSubDepth(),
         elementIncome:Object.fromEntries(ELEMENTS.map(e=>[e,st.getD(`${e}.mul`).toString()])),
         planarEconomy:did=>{const d=this.state.designs[`d${did}`];return d&&!isSpatial(d.doc)?this.economicForDesign(d.id)?.output:undefined},
         planarDetails:(did,budget)=>{const d=this.state.designs[`d${did}`];if(!d||isSpatial(d.doc))return undefined
-          const engine=this.economicEngine();return (budget?engine.evaluateInPaintBudget(d.id,budget.dilution,budget.used,budget.inherited):engine.evaluateUnpainted(d.id))?.economy},
+          const engine=this.economicEngine();return (budget?engine.evaluateInPaintBudget(d.id,budget.dilution,budget.used,budget.inherited,budget.spatial):engine.evaluateUnpainted(d.id))?.economy},
         planarSource:(did,source,budget)=>this.economicEngine().sourceValue(`d${did}`,source,budget),
         dimension: {...capabilitiesFromResearch(this.state.research),capacity:st.get('dimension.capacity'),depth:st.get('dimension.depth')},
         ruleState: id => rules[id] ?? 'unknown',
@@ -512,7 +513,7 @@ export class Game {
     return { reference: this.stats.get('sub.reference'), power: this.stats.get('sub.full') >= 1 ? 1 : this.stats.get('sub.power'),
       coupling: modes[Math.min(4, Math.max(0, Math.floor(this.stats.get('sub.coupling'))))] }
   }
-  economicContextKey(): string { const t = this.subTransfer(); return `coating:5:${JSON.stringify(this.ctx().paint)}|spatial-growth:1|spatial-income:${JSON.stringify(this.ctx().elementIncome)}|ink:5|processing:4|${JSON.stringify(inkContext(this))}|regions:2|core-overlap:3|sub-area-load:1|${this.geometryContextKey()}|${this.economicSubDepth()}|${this.stats.get('sub.cycles')}|${t.reference}|${t.power}|${t.coupling}` }
+  economicContextKey(): string { const t = this.subTransfer(); return `coating:6:${JSON.stringify(this.ctx().paint)}|spatial-coating:${JSON.stringify(this.ctx().spatialCoating)}|spatial-growth:1|spatial-income:${JSON.stringify(this.ctx().elementIncome)}|ink:5|processing:4|${JSON.stringify(inkContext(this))}|regions:2|core-overlap:3|sub-area-load:1|${this.geometryContextKey()}|${this.economicSubDepth()}|${this.stats.get('sub.cycles')}|${t.reference}|${t.power}|${t.coupling}` }
   private productionKey(id: string): string { return `${this.savedAnalysisKey(id)}|${this.hasResearch('r.sub')}|${this.economicContextKey()}` }
   private cacheReferences(doc:SigilDoc):Record<string,SigilDoc|undefined> {
     return Object.fromEntries(this.referencedDesignKey(doc).split(',').filter(Boolean).map(ref=>{

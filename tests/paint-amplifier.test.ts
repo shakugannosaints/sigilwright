@@ -18,7 +18,7 @@ const color = (e: ElementId, strength = 1): PaintBand[] => [{ from: 0, to: 1, co
 function game(full = true) {
   const g = new Game(deserialize(JSON.stringify(graduation.state)))
   if (full) {
-    for (const r of R.research.all().filter(r => r.campaign === 'coating')) {
+    for (const r of R.research.all().filter(r => r.id.startsWith('r.coating.'))) {
       g.state.research.push(r.id)
       if (r.levels) g.state.researchLv[r.id] = r.levels
       for (const id of r.unlocks.rules ?? []) g.state.rules[id] = 'mastered'

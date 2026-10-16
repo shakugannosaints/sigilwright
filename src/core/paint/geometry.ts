@@ -6,6 +6,7 @@ import { isSpatial, type V3 } from '../spatial/types'
 import { add3, basis3, center3, cross3, dist3, dot3, len3, pointKey, rotate3, scale3, sub3, transform3, unit3, v3 } from '../spatial/math'
 import { ELEMENTS, type ElementId, type ShapeDef, type SigilDoc } from '../sigil/types'
 import type { PaintBand } from './types'
+import { areaCoverage } from './area-coverage'
 
 const TAU = 2 * Math.PI, EPS = 1e-8, WORK_LIMIT = 100000
 export interface PaintStroke {
@@ -160,17 +161,18 @@ export function transformPaintGeometry(g: PaintGeometry, poses: readonly Record<
 export function shapePaintLength(s: ShapeDef): number {
   return s.prim === 'sub' ? TAU * s.p.r : shapePaths({ ...s, guide: false })[0]?.total ?? 0
 }
-export interface PaintMeasure { line: number; surface: number; used: number; complete: boolean }
+export interface PaintMeasure { line: number; surface: number; used: number; complete: boolean; area?: number; regionsComplete?: boolean }
 /** Memoize finite DAG bodies. Parallel references pay their own transformed share, without expanding copies. */
 export function measurePaint(doc: SigilDoc, lookup: (did: number) => SigilDoc | undefined = () => undefined,
-  planarDepth = 10, spatialDepth = 3): PaintMeasure {
+  planarDepth = 10, spatialDepth = 3, includeAreas = false): PaintMeasure {
   const memo = new WeakMap<SigilDoc, Map<string, PaintMeasure>>()
   let work = 0
   const visit = (body: SigilDoc, planar: number, spatial: number): PaintMeasure => {
     const key = planar + ':' + spatial, old = memo.get(body)?.get(key)
     if (old) return old
     const local = localPaintGeometry(body)
-    let line = local.line, surface = local.surface, complete = local.complete
+    const regions=includeAreas?areaCoverage(body):undefined
+    let line = local.line, surface = local.surface, complete = local.complete, area=regions?.used??0, regionsComplete=regions?.complete!==false
     const refs = isSpatial(body) ? body.spatial.objects.filter(o => o.kind === 'planar' || o.kind === 'reference').map(o => ({
       did: o.p.did, scale: o.p.scale ?? .25, space: o.kind === 'reference', disabled: false,
     })) : body.shapes.filter(s => s.prim === 'sub').map(s => ({ did: s.p.did, scale: s.p.r, space: false, disabled: false }))
@@ -181,8 +183,9 @@ export function measurePaint(doc: SigilDoc, lookup: (did: number) => SigilDoc | 
       if (!child) { complete = false; continue }
       const next = visit(child, planar - (ref.space ? 0 : 1), spatial - (ref.space ? 1 : 0))
       line += next.line * ref.scale; surface += next.surface * ref.scale ** 2; complete &&= next.complete
+      area += (next.area??0)*ref.scale**2;regionsComplete &&= next.regionsComplete!==false
     }
-    const value = { line, surface, used: line + surface, complete }
+    const value = { line, surface, used: line + surface + area, complete, ...(includeAreas?{area,regionsComplete}:{}) }
     const values = memo.get(body) ?? new Map<string, PaintMeasure>(); values.set(key, value); memo.set(body, values)
     return value
   }

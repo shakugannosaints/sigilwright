@@ -51,7 +51,7 @@ export function coatingController(g:Game,optimized:boolean,buy:(id:string)=>void
  const inspectOptional=(chapter:number,practice?:string)=>{
    // Every optional bill is tested at its first legal stage, on a separate paid fork of this checkpoint.
    const main=new Set(['entry','spheres','binary','solids','ternary','compound','worldCore'].map(s=>'r.dimension.'+s))
-   for(const r of R.research.all().filter(r=>(r.campaign==='coating'||r.campaign==='dimension'&&!main.has(r.id))&&(r.chapter??1)<=chapter)){
+   for(const r of R.research.all().filter(r=>(r.id.startsWith('r.coating.')||r.campaign==='dimension'&&!main.has(r.id))&&(r.chapter??1)<=chapter)){
      if((r.levels??1)===1&&seen.has(r.id+':1'))continue
      const q=new Game(deserialize(serialize(g.state)))
      q.reuseAnalysisCaches(g)

@@ -4,6 +4,7 @@ import type { CircleF, Core, ElementId, SigilAnalysis, SigilDoc } from '../sigil
 import { localPaintGeometry, edgeCoverage, circlePaint, circleParameter, shapePaintLength } from './geometry'
 import { correspondingColors, paintCoverage, wrappedCoverage } from './profile'
 import { paintCaps, paintCoefficient, type PaintContext, type PaintLaw, type PaintLine, type PaintResult } from './types'
+import { regionPaint } from './regions'
 
 const gm = (xs: number[]) => xs.length ? xs.reduce((n, x) => n * Math.max(0, x), 1) ** (1 / xs.length) : 0
 const point = (p: { x: number; y: number }) => v3(p.x, p.y)
@@ -15,10 +16,11 @@ export interface PlanarPaintSession {
 }
 /** The same economic pass owns evidence, candidate ordering and displayed results. */
 export function planarPaint(a: SigilAnalysis, doc: SigilDoc, ctx: PaintContext, used: number, dilution: number,
-  income: Partial<Record<ElementId, string>> = {}, supply?:Map<string,{element:ElementId;value:Decimal}>): PlanarPaintSession {
+  income: Partial<Record<ElementId, string>> = {}, supply?:Map<string,{element:ElementId;value:Decimal}>, regionsComplete = true): PlanarPaintSession {
   const geometry = localPaintGeometry(doc), caps = paintCaps(ctx), allowed = new Set(ctx.colors)
+  const regions=regionsComplete&&(ctx.mode==='planar'||ctx.laws.includes('coreRegion'))?regionPaint(a,doc,geometry,ctx.colors):undefined
   const result: PaintResult = { version: 1, complete: geometry.complete, used, budget: ctx.budget, dilution,
-    lines: [], source: {}, fusion: {} }
+    lines: [], source: {}, fusion: {}, regionsComplete:regionsComplete&&regions?.complete!==false }
   const sourceScores = new Map<string, Partial<Record<PaintLaw, number>>>(), lineKeys = new Map<string, PaintLine>()
   const cores = a.cores.filter(c => c.core.kind !== 'sub' && c.value > 0).map(c => c.core)
   const record = (law: PaintLaw, score: number, ids: string[], e: ElementId, key: string) => {
@@ -43,6 +45,12 @@ export function planarPaint(a: SigilAnalysis, doc: SigilDoc, ctx: PaintContext, 
   for (const core of cores) {
     const score = coreScore(core); sourceScores.set(core.id, { core: score })
     record('core', score, core.shapeIds, core.element, 'core:' + core.id)
+    if(ctx.mode==='planar'||ctx.laws.includes('coreRegion')){
+      const area=regions?.source.get(core.id),scores=sourceScores.get(core.id)!
+      scores.coreRegion=((area?.core??0)*dilution)**2;scores.boundary=((area?.boundary??0)*dilution)**2
+      record('coreRegion',scores.coreRegion,core.shapeIds,core.element,'coreRegion:'+core.id)
+      record('boundary',scores.boundary,core.shapeIds,core.element,'boundary:'+core.id)
+    }
   }
   // A two-member orbit is a real half-turn of equal closed source circles.
   // Payload element labels may be permuted, but radius, position and paint phase must correspond.
@@ -100,12 +108,19 @@ export function planarPaint(a: SigilAnalysis, doc: SigilDoc, ctx: PaintContext, 
       if (cs.length !== 2 || cs.some(c => !c) || ds.length !== 2 || ds.some(d => !d)) return 1
       const weave = gm(cs.map((c, i) => contactWindows(ds[i]!, ds[1 - i]!, c!.element))) ** 2
       const compound = allowed.has(e) ? gm(ds.map(d => paintCoverage(circlePaint(geometry, point(d!.c), d!.r), e) * dilution)) ** 2 : 0
+      const area=regions?.fusion(ids,domains,e),region=((area?.region??0)*dilution)**2,boundary=((area?.boundary??0)*dilution)**2
+      const regional=(ctx.laws.includes('fusionRegion')?paintCoefficient(ctx,'fusionRegion')*region:0)
+        +(ctx.laws.includes('boundary')?paintCoefficient(ctx,'boundary')*boundary:0)
       const gain = 1 + Math.min(caps[1], Math.max(ctx.laws.includes('weave') ? paintCoefficient(ctx, 'weave') * weave : 0,
-        ctx.laws.includes('domain') ? paintCoefficient(ctx, 'domain') * compound : 0))
+        ctx.laws.includes('domain') ? paintCoefficient(ctx, 'domain') * compound : 0,regional))
       if (keep) {
         result.fusion[key] = gain
         const highlight = [...domains, ...cs.flatMap(c => c!.shapeIds)]
-        record('weave', weave, highlight, e, 'weave:' + key); record('domain', compound, highlight, e, 'domain:' + key)
+        if(ctx.mode!=='planar'||ctx.laws.includes('weave'))record('weave', weave, highlight, e, 'weave:' + key)
+        if(ctx.mode!=='planar'||ctx.laws.includes('domain'))record('domain', compound, highlight, e, 'domain:' + key)
+        if(ctx.mode==='planar'||ctx.laws.includes('fusionRegion')){
+          record('fusionRegion',region,highlight,e,'fusionRegion:'+key);record('boundary',boundary,highlight,e,'boundary:'+key)
+        }
       }
       return gain
     },

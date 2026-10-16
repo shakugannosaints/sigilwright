@@ -19,7 +19,7 @@ const fire: PaintBand[] = [{ from: 0, to: 1, color: 'fire', strength: 1 }]
 function game() {
   const g = new Game(deserialize(JSON.stringify(graduation.state)))
   g.state.blueprint = { nodes: [], links: [] }
-  for (const r of R.research.all()) if (r.campaign === 'dimension' || r.campaign === 'coating') g.state.research.push(r.id)
+  for (const r of R.research.all()) if (r.campaign === 'dimension' || r.id.startsWith('r.coating.')) g.state.research.push(r.id)
   for (const r of R.rules.all()) g.state.rules[r.id] = 'mastered'
   g.invalidate(); return g
 }

@@ -336,6 +336,8 @@ export function deserialize(text: string): GameState {
   // New rules added by content updates start in their default state; unknown IDs are preserved.
   s.rules = { ...initialRuleStates(), ...(s.rules ?? {}) }
   for (const r of R.rules.all()) if (r.discovery === 'start') s.rules[r.id] = 'mastered'
+  // The entry receipt now also teaches the new area law; paid saves keep it.
+  if(s.research.includes('r.coating.entry'))s.rules['paint.coreRegion']='mastered'
   s.blueprint = s.blueprint ?? base.blueprint
   normalizeMergerInputs(s.blueprint)
   s.designs = s.designs ?? {}

@@ -1,0 +1,82 @@
+import { distToCurve } from '../geometry/intersect'
+import { inConvexPolygon, dist, type V2 } from '../math/vec'
+import { v3 } from '../spatial/math'
+import type { CircleF, Core, ElementId, SigilAnalysis, SigilDoc } from '../sigil/types'
+import type { RegionEdge } from '../geometry/regions'
+import { areaCoverage, type ColorCell } from './area-coverage'
+import { circlePaint, circleParameter, edgeCoverage, type PaintGeometry } from './geometry'
+
+export interface RegionScores { core: number; boundary: number }
+export interface RegionSession {
+  complete: boolean
+  source: Map<string, RegionScores>
+  fusion(sources: string[], domains: string[], element: ElementId): { region: number; boundary: number }
+}
+const zeroFusion=()=>({region:0,boundary:0})
+const contains=(c:CircleF,p:V2)=>dist(c.c,p)<c.r
+/** Exact overlap of already canonicalized physical paint intervals. */
+function strokeCoverage(g:PaintGeometry,e:RegionEdge,color:ElementId):number {
+  if(e.curve.t==='seg')return edgeCoverage(g,v3(e.a.x,e.a.y),v3(e.b.x,e.b.y),color)
+  if(e.curve.t!=='circle')return 0
+  const c=v3(e.curve.c.x,e.curve.c.y),r=e.curve.r,span=e.to-e.from
+  if(span<=0)return 0
+  const start=circleParameter(g,c,r,v3(0,0,1),v3(e.a.x,e.a.y)),bands=circlePaint(g,c,r)
+  let mass=0
+  for(const b of bands)if(b.color===color)for(const turn of [0,1])mass+=Math.max(0,Math.min(start+span,b.to+turn)-Math.max(start,b.from+turn))*b.strength
+  return Math.min(1,mass/span)
+}
+const onCore=(e:RegionEdge,c:Core)=>e.curve.t==='seg'&&(c.kind==='spokes'?c.vertices.map(p=>[c.center,p] as const):c.edges)
+  .some(([a,b])=>distToCurve(e.a,{t:'seg',a,b})<1e-8&&distToCurve(e.b,{t:'seg',a,b})<1e-8)
+
+/** Frozen color seams partition integration cells, but cannot prove a real
+ * boundary. Every source and every fusion still comes from the normal solver. */
+export function regionPaint(a:SigilAnalysis,doc:SigilDoc,paint:PaintGeometry,colors:readonly ElementId[]):RegionSession {
+  const source=new Map<string,RegionScores>(),empty:RegionSession={complete:true,source,fusion:zeroFusion}
+  if(!doc.areaPaint?.fills.some(f=>f.color))return empty
+  const coverage=areaCoverage(doc)
+  if(!coverage.complete)return {...empty,complete:false}
+  const {geometry:g,cells}=coverage,allowed=new Set(colors)
+  const cores=a.cores.filter(c=>c.core.kind!=='sub'&&c.value>0).map(c=>c.core)
+  if(cores.length*(cells.length+g.edges.length)>500_000)return {...empty,complete:false}
+  const physical=new Set(a.features.active.map(s=>s.id));physical.add('$boundary')
+  const edges=g.edges.filter(e=>e.sources.some(p=>physical.has(p.shape.id)))
+  const color=(cell:ColorCell|undefined,e:ElementId)=>cell?.color===e&&allowed.has(e)?cell.strength:0
+  const sides=(e:RegionEdge)=>[e.left===undefined?undefined:cells[e.left],e.right===undefined?undefined:cells[e.right]] as const
+  for(const core of cores){
+    const boundary=edges.filter(e=>e.shapeIds.some(id=>core.shapeIds.includes(id))&&onCore(e,core))
+    const segments=core.kind==='spokes'?core.vertices.map(p=>[core.center,p] as const):core.edges
+    const length=segments.reduce((n,[a,b])=>n+dist(a,b),0)
+    let covered=0,total=0
+    if(core.kind==='spokes'){total=length;for(const e of boundary){const [x,y]=sides(e);covered+=e.length*(color(x,core.element)+color(y,core.element))/2}}
+    else for(const cell of cells)if(inConvexPolygon(cell.region.probe,core.vertices,0)){total+=cell.region.area;covered+=cell.region.area*color(cell,core.element)}
+    let linked=0
+    for(const e of boundary){const [x,y]=sides(e)
+      linked+=e.length*Math.min(color(x,core.element),color(y,core.element))*strokeCoverage(paint,e,core.element)
+    }
+    source.set(core.id,{core:total>0?Math.min(1,covered/total):0,boundary:length>0?Math.min(1,linked/length):0})
+  }
+  const byCore=new Map(cores.map(c=>[c.id,c])),byCircle=new Map(a.features.circles.map(c=>[c.id,c]))
+  const memo=new Map<string,ReturnType<RegionSession['fusion']>>()
+  return {complete:true,source,fusion(ids,domains,element){
+    const key=JSON.stringify([ids,domains,element]),old=memo.get(key);if(old)return old
+    const cs=ids.map(id=>byCore.get(id)),ds=domains.map(id=>byCircle.get(id))
+    if(ids.length!==2||domains.length!==2||cs.some(c=>!c)||ds.some(d=>!d)||!allowed.has(element))return zeroFusion()
+    const [x,y]=ds as [CircleF,CircleF]
+    const boundaryIds=domains.map(id=>id===a.features.ward.id?'$boundary':id)
+    const lens=new Set(cells.filter(c=>contains(x,c.region.probe)&&contains(y,c.region.probe)).map(c=>c.region.id))
+    let total=0,filled=0,length=0,matched=0
+    for(const id of lens){const cell=cells[id];total+=cell.region.area;filled+=cell.region.area*color(cell,element)}
+    for(const e of edges){
+      const [left,right]=sides(e),li=left&&lens.has(left.region.id),ri=right&&lens.has(right.region.id)
+      if(!left||!right||!!li===!!ri||!e.shapeIds.some(id=>boundaryIds.includes(id)))continue
+      length+=e.length
+      const inner=li?left:right,outer=li?right:left,p=outer.region.probe
+      const index=contains(x,p)&&!contains(y,p)?0:contains(y,p)&&!contains(x,p)?1:-1
+      if(index<0)continue
+      const input=cs[index]!.element
+      matched+=e.length*Math.min(color(inner,element),color(outer,input))*strokeCoverage(paint,e,input)
+    }
+    const result={region:total>0?Math.min(1,filled/total):0,boundary:length>0?Math.min(1,matched/length):0}
+    memo.set(key,result);return result
+  }}
+}

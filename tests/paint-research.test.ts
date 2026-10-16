@@ -10,44 +10,51 @@ import { serialize, deserialize } from '../src/core/save/save'
 
 function graduate() {
   const g = new Game(); g.state.ward = 6; g.state.flags.ending = 1
+  g.state.research.push('r.square','r.hex','r.segment')
   for (const resource of R.resources.all()) g.state.res[resource.id] = new Decimal('1e100000')
   g.invalidate(); return g
 }
-describe('optional graduation coloring research', () => {
-  it('keeps all coloring unavailable before graduation and entry is paid, not gifted', () => {
-    const g = new Game(); g.state.ward = 6
-    expect(g.researchVisible('r.coating.entry')).toBe(false)
+describe('coloring studies across planar and spatial progression', () => {
+  it('offers the paid planar entry after its first geometry prerequisite', () => {
+    const g = new Game()
+    expect(g.researchVisible('r.coating.entry')).toBe(true)
     expect(g.researchReady('r.coating.entry')).toBe(false)
     expect(paintContext(g.state)).toBeUndefined()
-    g.state.flags.ending = 1; g.invalidate()
+    g.state.research.push('r.square');g.invalidate()
     expect(g.researchReady('r.coating.entry')).toBe(true)
     expect(g.research('r.coating.entry')).toBe(false)
     expect(g.hasResearch('r.dimension.entry')).toBe(false)
   })
-  it('opens three basic colors independently and aether after the four basics', () => {
+  it('opens basic colors with their own geometry and aether after pentagons', () => {
     const g = graduate(); expect(g.research('r.coating.entry')).toBe(true)
     expect(paintContext(g.state)?.colors).toEqual(['fire'])
     expect(g.researchReady('r.coating.color.aether')).toBe(false)
-    for (const e of ['wind', 'water', 'earth']) expect(g.research('r.coating.color.' + e)).toBe(true)
+    g.state.research.push('r.pent');g.invalidate()
     expect(g.research('r.coating.color.aether')).toBe(true)
+    for (const e of ['wind', 'water', 'earth']) expect(g.research('r.coating.color.' + e)).toBe(true)
     expect(paintContext(g.state)?.colors).toHaveLength(5)
     expect(g.researchReady('r.dimension.entry')).toBe(true)
   })
-  it('caps single, bulk and automated purchases at the explicit mainline stage', () => {
-    const g = graduate(); g.research('r.coating.entry')
+  it('caps purchases by ward while preserving independent spatial stage limits', () => {
+    const g = graduate();g.state.ward=1;g.state.flags.ending=0;g.invalidate();g.research('r.coating.entry')
     expect(g.researchN('r.coating.refine.core')).toBe(2)
     expect(g.research('r.coating.refine.core')).toBe(false)
     expect(g.researchReady('r.coating.capacity')).toBe(false)
-    g.state.research.push('r.dimension.spheres'); g.invalidate()
+    g.state.ward=2;g.invalidate()
     expect(g.researchLimit('r.coating.refine.core')).toBe(4)
     expect(g.researchN('r.coating.refine.core')).toBe(2)
     expect(g.researchN('r.coating.capacity')).toBe(1)
     expect(paintContext(g.state)?.budget).toBe(12)
-    g.state.research.push('r.dimension.compound'); g.invalidate()
-    expect(paintGrade(g.state)).toBe(6)
+    g.state.ward=6;g.invalidate()
     expect(g.researchN('r.coating.refine.core')).toBe(8)
     expect(g.researchN('r.coating.capacity')).toBe(4)
     expect(paintContext(g.state)?.budget).toBe(48)
+    g.state.flags.ending=1;g.invalidate()
+    expect(paintContext(g.state,3)?.budget).toBe(8)
+    expect(paintContext(g.state,3)?.levels.core).toBe(2)
+    g.state.research.push('r.dimension.compound');g.invalidate()
+    expect(paintGrade(g.state)).toBe(6)
+    expect(paintContext(g.state,3)?.budget).toBe(48)
   })
   it('applies first-study discount once, never to refinement, and keeps the final bound', () => {
     const g = graduate(); g.research('r.coating.entry'); g.state.research.push('r.dimension.spheres')

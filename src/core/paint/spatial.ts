@@ -45,8 +45,9 @@ function ringRemainder(bands: ReturnType<typeof circlePaint>, e: ElementId, wind
 /** One preparation serves member outputs, local/cross fusion allocation and diagnosis. */
 export function spatialPaint(a: SigilAnalysis, context: AnalyzeContext, deployments: Deployment[],
   lookup:(did:number)=>SigilDoc|undefined, planarDepth=10): SpatialPaintSession | undefined {
-  const ctx=context.paint,spatial=a.spatial
+  const ctx=context.paint?.mode==='planar'?context.spatialCoating:context.paint,spatial=a.spatial
   if(!ctx||!spatial)return
+  context={...context,paint:ctx}
   const caps=paintCaps(ctx),allowed=new Set(ctx.colors),scenes=new Map<string,PaintScene>()
   for(const d of deployments)scenes.set(d.owner,paintScene(d.doc,ctx,lookup,planarDepth,context.dimension?.depth??2,d.pose,d.owner))
   const sceneFor=(id:string)=>[...scenes].filter(([owner])=>!owner||id.startsWith(owner+'/')).sort((a,b)=>b[0].length-a[0].length)[0]?.[1]
@@ -56,7 +57,7 @@ export function spatialPaint(a: SigilAnalysis, context: AnalyzeContext, deployme
   const modules=new Map<string,SigilEconomy|undefined>(),local=new Map<string,number>(),references=new Map<string,number>()
   for(const module of spatial.planarModules??[]) {
     const scene=sceneFor(module.owner),inherited=scene?inheritedPaint(scene,module.owner+'/'):{}
-    const detail=context.planarDetails?.(module.did,scene?{dilution:scene.dilution,used:scene.used,inherited}:undefined)
+    const detail=context.planarDetails?.(module.did,scene?{dilution:scene.dilution,used:scene.used,inherited,spatial:true}:undefined)
     modules.set(module.owner,detail)
     result.complete&&=detail?.paint?.complete!==false
     if(detail?.paint?.linesTruncated)result.linesTruncated=true
@@ -65,7 +66,7 @@ export function spatialPaint(a: SigilAnalysis, context: AnalyzeContext, deployme
   const moduleFor=(id:string)=>[...(spatial.planarModules??[])].filter(m=>id.startsWith(m.owner+'/')).sort((a,b)=>b.owner.length-a.owner.length)[0]
   const sourceValue=(id:string,painted=true)=>{
     const module=moduleFor(id),scene=sceneFor(id)
-    return module&&context.planarSource?.(module.did,id.slice(module.owner.length+1),painted&&scene?{dilution:scene.dilution,used:scene.used,inherited:inheritedPaint(scene,module.owner+'/')}:undefined)
+    return module&&context.planarSource?.(module.did,id.slice(module.owner.length+1),painted&&scene?{dilution:scene.dilution,used:scene.used,inherited:inheritedPaint(scene,module.owner+'/'),spatial:true}:undefined)
   }
   const unpainted=new Map<string,Decimal>()
   const geometries=(c:SpatialCore):{geometry:PaintGeometry;dilution:number;id:string;scene:PaintScene}[]=>{

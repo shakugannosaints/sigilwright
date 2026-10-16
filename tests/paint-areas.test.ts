@@ -102,8 +102,8 @@ describe('authored planar region colors',()=>{
   arcs=addShape(arcs,'arc',{x1:.5,y1:0,x2:-.5,y2:0,h:.5}).doc
   const colored=bucket(arcs,0,0,'water');expect(color(colored,0,0)).toBe('water');expect(color(colored,.8,0)).toBeUndefined()
  })
- it('leaves actual production and quality unchanged when only area fill changes',()=>{
-  const g=new Game();g.state.ward=4;g.state.flags.ending=1;g.state.research.push('r.coating.entry');g.invalidate()
+ it('keeps unresearched fills cosmetic and always preserves geometric quality',()=>{
+  const g=new Game();g.state.ward=4;g.state.flags.ending=1;g.invalidate()
   const raw=addShape(emptyDoc(),'tri',{cx:0,cy:0,R:.4,rot:0}).doc,filled=bucket(raw,0,0,'fire')
   expect(designP(g.analyzeDoc(filled))).toBe(designP(g.analyzeDoc(raw)))
   expect(g.economicForDoc(filled)!.output.fire.toString()).toBe(g.economicForDoc(raw)!.output.fire.toString())

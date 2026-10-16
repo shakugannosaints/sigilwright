@@ -149,7 +149,7 @@ export function SpatialStudio() {
   const usePlane=(id:string)=>apply({...doc,spatial:{...doc.spatial,workPlaneId:id}})
   const commandRun=()=>{
     try {
-      const next=runSpatialCommands(command,doc,{cap,solid,paint:game.ctx().paint,lookup:did=>game.state.designs[`d${did}`]?.doc});if(apply(next.doc,next.selection))setCommand('')
+      const next=runSpatialCommands(command,doc,{cap,solid,paint:game.ctx().spatialCoating,lookup:did=>game.state.designs[`d${did}`]?.doc});if(apply(next.doc,next.selection))setCommand('')
     }catch(e){const key=e instanceof Error?e.message:String(e);setError(R.research.has(key)?t('spatial.permission',{research:t(R.research.must(key).nameKey)}):t(key))}
   }
   useEffect(()=>{
@@ -266,7 +266,7 @@ export function SpatialStudio() {
         <footer className="spatial-status"><span><Icon name={objectIcon(tool)} size={14}/>{t('spatial.kind.'+tool)}</span><span>{t('spatial.selectedCount',{n:st.selection.length})}</span><span className="spatial-status-solve" role="status">{!st.solveEnabled?t('studio.solve.off'):result.pending||economic.pending?t('spatial.pending'):t(ready?'spatial.ready':'spatial.unfinished')}</span></footer>
       </div>
       <aside className={'spatial-inspector panel inspector-'+(mobile&&panel==='analysis'&&inspector==='properties'?'analysis':inspector)}>
-        <nav className="spatial-inspector-tabs">{(['properties','analysis',...(game.ctx().paint?['coating' as const]:[])] as const).map(p=><button key={p} className={'btn ghost sm '+((mobile&&panel==='analysis'&&inspector==='properties'?'analysis':inspector)===p?'active':'')} onClick={()=>setInspector(p)}>{t(p==='analysis'?'studio.analysis':p==='coating'?'coating.title':'spatial.properties')}</button>)}</nav>
+        <nav className="spatial-inspector-tabs">{(['properties','analysis',...(game.ctx().spatialCoating?['coating' as const]:[])] as const).map(p=><button key={p} className={'btn ghost sm '+((mobile&&panel==='analysis'&&inspector==='properties'?'analysis':inspector)===p?'active':'')} onClick={()=>setInspector(p)}>{t(p==='analysis'?'studio.analysis':p==='coating'?'coating.title':'spatial.properties')}</button>)}</nav>
         <div className="spatial-property-panel spatial-panel-scroll">
           {!selected?<div className="spatial-empty"><Icon name="select" size={30}/><h3>{t('spatial.noSelection')}</h3><p>{t('spatial.selectionHelp')}</p></div>:<>
             <div className="spatial-selection-heading"><Icon name={objectIcon(selected.kind)} size={22}/><div><strong>{selection.length>1?t('spatial.selectedCount',{n:selection.length}):objectLabel(selected)}</strong><small>{selection.length>1?t('spatial.multiEdit'):t('spatial.kind.'+selected.kind)+' · #'+selected.seq}</small></div><IconButton label={t('spatial.fitSelected')+' · F'} icon="goal" onClick={()=>fit('selected')}/></div>

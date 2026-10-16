@@ -11,6 +11,8 @@ import { packPreview, unpackPreview } from '../src/ui/studio/preview'
 import { deserialize, serialize } from '../src/core/save/save'
 import { PHI } from '../src/content/primitives/curves'
 import { processingExamples } from './fixtures/processingExamples'
+import { exampleDrawing,exampleForRule } from '../src/ui/codex/referenceExamples'
+import Decimal from 'break_eternity.js'
 
 const put = (doc: SigilDoc, prim: string, p: Record<string, number>) => addShape(doc, prim, p).doc
 const polygon = (prim: string, R = .4) => put(emptyDoc(), prim, { cx: 0, cy: 0, R, rot: Math.PI / 2 })
@@ -64,8 +66,8 @@ const samples: Record<string, () => SigilDoc> = {
   'st.region.opposition': () => processingExamples().parallel,
 }
 
-describe('complete current one-off research discovery coverage', () => {
-  const research = R.research.all().filter(r => !r.campaign&&discoverableResearch(r.id))
+describe('complete current one-off geometric research discovery coverage', () => {
+  const research = R.research.all().filter(r => !r.campaign&&!r.id.startsWith('r.coating.')&&discoverableResearch(r.id))
   const pairs = research.flatMap(r => researchDiscoveryRuleIds(r.id).map(rule => [r.id, rule] as const))
   it('covers every current eligible rule rather than only the early polygon cases', () => {
     expect([...new Set(pairs.map(([, rule]) => rule))].sort()).toEqual(Object.keys(samples).filter(id=>R.rules.has(id)).sort())
@@ -121,5 +123,27 @@ describe('complete current one-off research discovery coverage', () => {
     const doc = samples[rule]()
     const bare = { ...doc, shapes: doc.shapes.filter(s => s.prim !== 'tri') }
     expect(analyze(bare, baseline).observations?.some(hit => hit.rule === rule)).toBe(false)
+  })
+})
+
+describe('ordinary coloring research uses economic discovery evidence',()=>{
+  const studies=R.research.all().filter(r=>!r.campaign&&r.id.startsWith('r.coating.')&&discoverableResearch(r.id))
+  it.each(studies)('$id discovers once through its real coloring example without prematurely applying its effect',r=>{
+    const g=new Game();g.state.ward=6;g.state.flags.ending=1
+    g.state.research=R.research.all().filter(other=>!other.disabled&&!other.retired&&other.id!==r.id).map(r=>r.id)
+    for(const resource of R.resources.all())g.state.res[resource.id]=new Decimal('1e500')
+    for(const rule of R.rules.all())if(rule.research!==r.id)g.state.rules[rule.id]='mastered'
+    g.invalidate()
+    const rule=r.unlocks.rules![0],sample=exampleForRule(rule)!,drawing=exampleDrawing(sample)
+    let doc=drawing.doc
+    if(drawing.dependency){const id=g.createDesign('Example source',drawing.dependency);doc={...doc,shapes:doc.shapes.map(s=>s.prim==='sub'?{...s,p:{...s.p,did:Number(id.slice(1))}}:s)}}
+    const geometry=g.analyzeDoc(doc),economy=g.economicForDoc(doc)!,cost=g.researchCost(r.id)
+    expect(geometry.lines.some(l=>l.rule===rule&&l.active)).toBe(false)
+    expect(economy.paint!.lines.some(l=>'paint.'+l.law===rule&&l.score>.8&&!l.active)).toBe(true)
+    g.noticePaint(economy.paint);g.noticePaint(economy.paint)
+    expect(g.state.researchDiscoveries.filter(id=>id===r.id)).toHaveLength(1)
+    expect(g.hasResearch(r.id)).toBe(false)
+    for(const [e,amount]of Object.entries(cost))expect(g.researchCost(r.id)[e].eq(amount.mul(.5))).toBe(true)
+    expect(g.economicForDoc(doc)!.total.eq(economy.total)).toBe(true)
   })
 })

@@ -6,7 +6,7 @@ import { paintContext } from '../../core/paint/progression'
 import { isSpatial } from '../../core/spatial/types'
 import { game } from '../runtime'
 import { t, useLocale } from '../../i18n'
-import { Help } from '../kit/Tip'
+import { GlossaryText, Help } from '../kit/Tip'
 import { ELEMENT_COLORS } from '../../core/elements'
 import './paint.css'
 
@@ -14,7 +14,7 @@ export function PaintControls({ doc, selection, commit, disabled = false, result
   doc: SigilDoc; selection: string[]; commit: (doc: SigilDoc) => void; disabled?: boolean; result?:PaintResult
 }) {
   useLocale()
-  const ctx = paintContext(game.state)
+  const ctx = paintContext(game.state,doc.dimension===3?3:2)
   const [color, setColor] = useState<ElementId>('fire'), [strength, setStrength] = useState(100)
   const [from, setFrom] = useState(0), [to, setTo] = useState(100), [boundary, setBoundary] = useState(false), [error, setError] = useState('')
   if (!ctx) return null
@@ -53,7 +53,7 @@ function PaintLawGroup({lines,highlight}:{lines:PaintLine[];highlight?:(ids:stri
   const last=Math.max(0,Math.ceil(lines.length/PAGE_SIZE)-1),current=Math.min(page,last)
   const reasons=new Set(lines.map(l=>l.reason)),reason=reasons.size===1?lines[0].reason:undefined
   return <details className="paint-law-group" onToggle={e=>setOpen(e.currentTarget.open)}>
-    <summary><span className="paint-law-heading"><strong>{t('rule.paint.'+lines[0].law)}</strong><span className="dim">{t('coating.relations',{n:lines.length})}</span></span>
+    <summary><span className="paint-law-heading"><strong><GlossaryText>{t('rule.paint.'+lines[0].law)}</GlossaryText></strong><span className="dim">{t('coating.relations',{n:lines.length})}</span></span>
       <small>{t('coating.score',{n:range(lines.map(l=>l.score),n=>String(pct(n)))})} · {t('coating.potential',{n:range(lines.map(l=>l.gain),n=>String(pct(n)))})}</small>
       {reason&&<small className="dim">{t('coating.reason.'+reason)}</small>}
     </summary>
@@ -82,10 +82,11 @@ export function PaintAnalysis({ result, highlight }: { result?: PaintResult; hig
   const source=Object.values(result.source).filter(n=>n>1),fusion=Object.values(result.fusion).filter(n=>n>1)
   return <section className="paint-analysis" data-paint-analysis>
     <h4>{t('coating.title')}<Help article="coating">{t('coating.help')}</Help></h4>
-    <p className="mono">{t('coating.quota', { used: result.used.toFixed(2), budget: result.budget })}</p>
+    <p className="mono">{result.regionsComplete===false?t('coating.unresolved'):t('coating.quota', { used: result.used.toFixed(2), budget: result.budget })}</p>
     {result.dilution < 1 && <p>{t('coating.dilution', { n: pct(result.dilution) })}</p>}
     {!result.complete ? <p role="alert">{t('coating.unfinished')}</p> : <>
       {result.linesTruncated && <p className="dim">{t('coating.detailsLimited')}</p>}
+      {result.regionsComplete===false&&<p role="status" className="dim">{t('coating.regionsPending')}</p>}
       <div className="paint-applied-summary">
         {!!source.length&&<p>{t('coating.sourceSummary',{n:source.length,range:range(source,n=>'×'+n.toFixed(3))})}</p>}
         {!!fusion.length&&<p>{t('coating.fusionSummary',{n:fusion.length,range:range(fusion,n=>'×'+n.toFixed(3))})}</p>}

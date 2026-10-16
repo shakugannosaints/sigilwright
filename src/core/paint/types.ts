@@ -9,10 +9,14 @@ export interface BoundaryPaint { version: 1; bands: PaintBand[] }
 export interface FillEdge { shape: string; path: number; curve: Curve; from: number; to: number }
 export interface RegionFill { id: number; color?: ElementId; strength: number; loops: FillEdge[][] }
 export interface AreaPaint { version: 1; nextId: number; fills: RegionFill[] }
-export const PAINT_LAWS = ['core', 'symmetry', 'duality', 'weave', 'domain', 'link', 'reference', 'ampCapacity', 'ampFollow'] as const
+export const REGION_PAINT_LAWS = ['coreRegion', 'fusionRegion', 'boundary'] as const
+export const SPATIAL_PAINT_LAWS = ['core', 'symmetry', 'duality', 'weave', 'domain', 'link', 'reference', 'ampCapacity', 'ampFollow'] as const
+export const PAINT_LAWS = [...SPATIAL_PAINT_LAWS, ...REGION_PAINT_LAWS] as const
 export type PaintLaw = typeof PAINT_LAWS[number]
 export interface PaintContext {
   version: 1; grade: number; budget: number; colors: ElementId[]
+  /** Planar studies persist through graduation; spatial coating retains its own rights. */
+  mode?: 'planar'
   laws: PaintLaw[]; levels: Partial<Record<PaintLaw, number>>
 }
 export interface PaintLine {
@@ -27,6 +31,8 @@ export interface PaintResult {
   scores?:Record<string,Partial<Record<PaintLaw,number>>>
   /** Fixed throughput multiplier and maximum added output / eligible input. */
   amplifier?: { capacity: number; follow: number }
+  /** Region work may defer only coloring, without stopping ordinary production. */
+  regionsComplete?: boolean
 }
 const PAINT_LINE_LIMIT = 16384
 /** Keep bounded diagnostics and every law's strongest discovery evidence.
@@ -47,13 +53,18 @@ export const PAINT_COEFFICIENTS: Record<PaintLaw, readonly [number, number]> = {
   core: [.15, 1.95], symmetry: [.05, 1.05], duality: [.08, 1.12],
   weave: [.03, .39], domain: [.04, .50], link: [.04, .50], reference: [.01, .50],
   ampCapacity: [1, 13], ampFollow: [.1, 1.3],
+  coreRegion: [.25, 1.25], fusionRegion: [.15, .40], boundary: [.10, .30],
 }
 export const PAINT_CAPS = [
   [.60, .10, .10], [1.10, .18, .18], [1.60, .26, .26],
   [2.10, .34, .34], [2.60, .42, .42], [3.00, .50, .50],
 ] as const
+export const PLANAR_PAINT_CAPS = PAINT_CAPS.map((caps,i)=>[caps[0],[.4,.5,.6,.7,.85,1][i],caps[2]] as const)
 export const paintCoefficient = (ctx: PaintContext, law: PaintLaw) => {
   const [base, maximum] = PAINT_COEFFICIENTS[law]
   return base + (maximum - base) * Math.min(12, Math.max(0, ctx.levels[law] ?? 0)) / 12
 }
-export const paintCaps = (ctx: PaintContext) => PAINT_CAPS[Math.max(0, Math.min(5, ctx.grade - 1))]
+export const paintCaps = (ctx: PaintContext) => {
+  const i = Math.max(0, Math.min(5, ctx.grade - 1)), caps = PAINT_CAPS[i]
+  return ctx.mode === 'planar' ? PLANAR_PAINT_CAPS[i] : caps
+}

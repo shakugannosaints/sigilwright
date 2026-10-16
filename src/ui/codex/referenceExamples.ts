@@ -83,6 +83,11 @@ const linked=['tetrahedron','cube','icosahedron'].flatMap((kind,i)=>[`sphere x=$
 add('linked',['st.space.link'],linked,{dimension:3,counter:linked.replace('rx=90','rx=0')})
 add('space-symmetry',['st.space.symmetry'],'solid kind=cube r=0.4',{dimension:3})
 add('paint-core',['paint.core'],tri+'\npaint #1 color=fire',{counter:tri+'\npaint #1 color=water'})
+add('paint-coreRegion',['paint.coreRegion'],tri+'\nfill x=0 y=0 color=fire',{counter:tri+'\nfill x=0 y=0 color=water'})
+add('paint-fusionRegion',['paint.fusionRegion'],fusion+'\nfill x=0 y=0 color=magma',{counter:fusion+'\nfill x=0 y=0 color=steam'})
+const boundaryRegions=fusion+'\nfill x=-0.65 y=0 color=fire\nfill x=0.65 y=0 color=earth\nfill x=0 y=0 color=magma'
+add('paint-boundary',['paint.boundary'],boundaryRegions+'\npaint #1 color=earth from=0 to=1/6\npaint #1 color=earth from=5/6 to=1\npaint #2 color=fire from=1/3 to=2/3',
+  {counter:boundaryRegions+'\npaint #1 color=water\npaint #2 color=wind'})
 add('paint-weave',['paint.weave'],fusion+'\npaint #1 color=fire\npaint #2 color=earth')
 add('paint-domain',['paint.domain'],fusion+'\npaint #1 color=magma\npaint #2 color=magma')
 add('paint-symmetry',['paint.symmetry'],'circle x=-0.35 r=0.25\ntri x=-0.35 r=0.1 rot=90\ncircle x=0.35 r=0.25\ntri x=0.35 r=0.1 rot=270\npaint #1 color=fire\npaint #3 color=fire')

@@ -5,7 +5,7 @@ import { ruleRevealed,ruleHintAvailable,researchExplanationAvailable } from '../
 import { ruleDesc } from '../kit/ruleText'
 import { calculationText } from '../kit/calculations'
 import { FUSION_RECIPES } from '../../core/elements'
-import { PAINT_CAPS } from '../../core/paint/types'
+import { PLANAR_PAINT_CAPS } from '../../core/paint/types'
 import { spatialAbilityResearch } from '../../core/spatial/capabilities'
 import { researchFlagText,researchDescription } from '../kit/researchRequirements'
 import { referenceTargetForRule, useWikiReference, type WikiTarget } from './wikiReference'
@@ -57,8 +57,8 @@ export function fusionRecipeRows(): string[][] {
   ])
 }
 export function paintProgressRows(): string[][] {
-  return PAINT_CAPS.map((caps,i)=>[
-    t(i===0?'wiki.coating.grade.entry':'rs.dimension.'+['entry','spheres','binary','solids','ternary','compound'][i]),
+  return PLANAR_PAINT_CAPS.map((caps,i)=>[
+    t('wiki.coating.progression.stage.'+(i+1)),
     String((i+1)*2), ...caps.map(v=>`${Number((v*100).toFixed(2))}%`),
   ])
 }

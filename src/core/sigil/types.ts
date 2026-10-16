@@ -248,6 +248,7 @@ export interface SubInfo {
 export interface AnalyzeContext {
   /** Economic-only coloring context. It is not part of geometric quality or trial rights. */
   paint?: import('../paint/types').PaintContext
+  spatialCoating?: import('../paint/types').PaintContext
   /** Ephemeral economic callbacks; never serialized, used by geometric proofs or scoring. */
   paintRuntime?: import('../paint/planar').PlanarPaintSession & { inherited?: Partial<Record<ElementId, number>> }
   paintFusionGain?(sources: string[], domains: string[], element: ElementId): number
@@ -258,8 +259,8 @@ export interface AnalyzeContext {
   /** Economic inputs stay out of the geometry context/cache identity. */
   elementIncome?: Partial<Record<ElementId,string>>
   planarEconomy?(did:number):Record<ElementId,import('break_eternity.js').default>|undefined
-  planarDetails?(did:number, budget?:{dilution:number;used:number;inherited?:Partial<Record<ElementId,number>>}):import('./economy').SigilEconomy|undefined
-  planarSource?(did:number,source:string,budget?:{dilution:number;used:number;inherited?:Partial<Record<ElementId,number>>}):{element:ElementId;value:string}|undefined
+  planarDetails?(did:number, budget?:{dilution:number;used:number;inherited?:Partial<Record<ElementId,number>>;spatial?:boolean}):import('./economy').SigilEconomy|undefined
+  planarSource?(did:number,source:string,budget?:{dilution:number;used:number;inherited?:Partial<Record<ElementId,number>>;spatial?:boolean}):{element:ElementId;value:string}|undefined
   dimension?: { level: number; capacity: number; depth: number; planeLevel?:number; abilities?:string[] }
   ink?: InkContext
   capacity: number

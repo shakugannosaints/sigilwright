@@ -1463,11 +1463,17 @@ WIKI_ENTRIES.push({id:'painting',group:'geometry',title:'wiki.painting.title',in
  ...['regions','strokes','workflow','preserve','symmetry','children'].map(id=>({id,title:'wiki.painting.'+id+'.title',blocks:[{kind:'text' as const,key:'wiki.painting.'+id+'.0'}]})),
  {id:'examples',title:'wiki.painting.examples.title',blocks:[{kind:'example',id:'paint-region'}]},
 ],related:['geometry','sub-transfer','coating','console-reference']})
-WIKI_ENTRIES.push({id:'coating',group:'dimension',title:'wiki.coating.title',intro:'coating.overview',sections:[
+const planarWikiLaws=['coreRegion','core','fusionRegion','boundary','ampCapacity','reference','symmetry','ampFollow'] as const
+const spatialWikiLaws=['weave','domain','link','duality'] as const
+const paintWikiSections=(laws:readonly string[])=>laws.map(law=>({id:'law-'+law,title:'rule.paint.'+law,blocks:[{kind:'text' as const,key:'wiki.coating.law.'+law+'.0'},{kind:'formula' as const,key:'wiki.coating.law.'+law+'.1'},{kind:'text' as const,key:'wiki.coating.law.'+law+'.2'}]}))
+WIKI_ENTRIES.push({id:'coating',group:'geometry',title:'wiki.coating.title',intro:'coating.overview',sections:[
+ {id:'progression',title:'wiki.coating.progression.title',blocks:[{kind:'text',key:'wiki.coating.progression.0'},{kind:'table',headers:['wiki.coating.progression.stage','wiki.coating.progression.study','wiki.coating.progression.use'],rows:[1,2,3,4,5,6].map(i=>['wiki.coating.progression.stage.'+i,'wiki.coating.progression.study.'+i,'wiki.coating.progression.use.'+i])},{kind:'text',key:'wiki.coating.progression.1'}]},
  {id:'quota',title:'wiki.coating.quota.title',blocks:[{kind:'text',key:'wiki.coating.quota.0'},{kind:'formula',key:'wiki.coating.quota.1'},{kind:'text',key:'wiki.coating.quota.2'}]},
  {id:'palette',title:'wiki.coating.palette.title',blocks:[{kind:'text',key:'wiki.coating.palette.0'}]},
- {id:'laws',title:'wiki.coating.laws.title',blocks:PAINT_LAWS.map(law=>({kind:'text' as const,key:'rs.coating.law.'+law+'.desc'}))},
- ...PAINT_LAWS.map(law=>({id:'law-'+law,title:'rule.paint.'+law,blocks:[{kind:'text' as const,key:'wiki.coating.law.'+law+'.0'},{kind:'formula' as const,key:'wiki.coating.law.'+law+'.1'},{kind:'text' as const,key:'wiki.coating.law.'+law+'.2'}]})),
+ {id:'laws',title:'wiki.coating.laws.title',blocks:planarWikiLaws.map(law=>({kind:'text' as const,key:'rs.coating.law.'+law+'.desc'}))},
+ ...paintWikiSections(planarWikiLaws),
+ {id:'spatial-extension',title:'wiki.coating.spatial.title',blocks:[{kind:'text',key:'wiki.coating.spatial.0'}]},
+ ...paintWikiSections(spatialWikiLaws),
  {id:'refine',title:'wiki.coating.refine.title',blocks:[{kind:'text',key:'wiki.coating.refine.0'},{kind:'table',headers:['wiki.coating.coefficient.law','wiki.coating.coefficient.base','wiki.coating.coefficient.step','wiki.coating.coefficient.max'],rows:PAINT_LAWS.map(law=>['rule.paint.'+law,...['base','step','max'].map(part=>'wiki.coating.coefficient.'+law+'.'+part)])},{kind:'formula',key:'wiki.coating.refine.1'},{kind:'text',key:'wiki.coating.refine.2'},{kind:'text',key:'wiki.coating.refine.upgradeExample'},{kind:'paintProgress'}]},
  {id:'amplifier',title:'wiki.amplifier.title',blocks:[{kind:'text',key:'wiki.coating.amplifier.0'},{kind:'text',key:'wiki.coating.amplifier.example'}]},
  {id:'reading',title:'wiki.coating.reading.title',blocks:[{kind:'text',key:'wiki.coating.reading.0'},{kind:'formula',key:'wiki.coating.reading.1'},{kind:'text',key:'wiki.coating.refine.example'}]},

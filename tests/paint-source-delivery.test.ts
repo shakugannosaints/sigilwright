@@ -15,7 +15,7 @@ import {emptySpatialDoc} from '../src/core/spatial/types'
 import {addSpatial} from '../src/core/spatial/ops'
 
 function game(){const g=new Game(deserialize(JSON.stringify(graduation.state)))
- for(const r of R.research.all())if(r.campaign==='coating'||r.campaign==='dimension')g.state.research.push(r.id)
+ for(const r of R.research.all())if(r.id.startsWith('r.coating.')||r.campaign==='dimension')g.state.research.push(r.id)
  for(const r of R.rules.all())g.state.rules[r.id]='mastered';g.invalidate();return g}
 describe('individual painted source delivery across reference paths',()=>{
  it('preserves differing native source gains rather than redistributing the painted module total by geometric size',()=>{

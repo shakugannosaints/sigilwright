@@ -25,7 +25,7 @@ function unlock(g: Game, full = false) {
   for (const e of ['earth', 'water', 'wind']) expect(g.research('r.coating.color.' + e)).toBe(true)
   if (full) {
     g.state.research.push('r.dimension.compound')
-    for (const r of R.research.all().filter(r => r.campaign === 'coating')) {
+    for (const r of R.research.all().filter(r => r.id.startsWith('r.coating.'))) {
       if (!g.state.research.includes(r.id)) g.state.research.push(r.id)
       if (r.levels) g.state.researchLv[r.id] = r.levels
       for (const id of r.unlocks.rules ?? []) g.state.rules[id] = 'mastered'
