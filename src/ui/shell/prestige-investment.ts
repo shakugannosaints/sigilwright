@@ -1,5 +1,6 @@
 import { R } from '../../core/registry'
 import type { Game } from '../../core/economy/game'
+import { isPaintSky } from '../../core/paint/stars'
 
 /** Explain purchases available after this reset at the current chapter. */
 export function previewInvestment(g: Game, p: ReturnType<Game['prestigePreview']>) {
@@ -11,7 +12,7 @@ export function previewInvestment(g: Game, p: ReturnType<Game['prestigePreview']
   const targetVisible = !!p.target && p.targets.every(visible)
   const affordable = p.affordable.filter(visible)
   const star = p.layer === 'reforge' && !targetVisible ? R.stars.all()
-    .filter(s => g.starCurrency(s.id) === p.currency && g.starReady(s.id))
+    .filter(s => !isPaintSky(s.sky ?? 'I') && g.starCurrency(s.id) === p.currency && g.starReady(s.id))
     .sort((a, b) => g.starCost(a.id).cmp(g.starCost(b.id)) || a.id.localeCompare(b.id))[0] : undefined
   const starCost = star ? g.starCost(star.id) : undefined
   return { targetVisible, affordable, star, starCost,

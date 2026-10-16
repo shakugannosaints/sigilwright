@@ -12,6 +12,7 @@ import type { FillEdge } from '../../core/paint/types'
 import { useStudio } from './studioStore'
 import { game } from '../runtime'
 import { usePaintFaces } from './usePaintFaces'
+import { assertPaintEdit, paintContext } from '../../core/paint/progression'
 
 interface Mark { areas:ResolvedFill[];strokes:string[];pins:V2[];child?:string;empty?:boolean }
 interface StrokeTravel {hit:StrokeHit;at:number;to:number;index:number}
@@ -122,6 +123,8 @@ export function usePlanarPaint(doc:SigilDoc,ppu:number,analysis:SigilAnalysis) {
     if(!enabled)return false
     setNotice(undefined)
     if(settings.mode==='picker'||alt){pick(p);return false}
+    try { assertPaintEdit(paintContext(game.state),settings.target==='fill'?settings.fillRange==='region'?'fill':settings.fillRange:settings.range==='whole'?'stroke':'section',settings.erase?undefined:settings.color) }
+    catch(error){setNotice(error instanceof Error?error.message:'paint.invalid');return false}
     if(!game.designToolsAvailable(doc)){setNotice('coating.locked');return false}
     if(settings.selectedOnly&&!st.selection.length){setNotice('paint.editor.needSelection');return false}
     if(settings.target==='fill') {

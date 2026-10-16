@@ -154,8 +154,10 @@ describe('coating completion depends on actual economic work', () => {
     expect(result.lines.length).toBeLessThanOrEqual(16384)
     expect(result.lines.some(l => l.ids.includes('late') && l.score === .9)).toBe(true)
     g.state.research = g.state.research.filter(id => id !== 'r.coating.law.domain'); g.invalidate()
+    g.state.rules['paint.domain'] = 'unknown'
     g.noticePaint(result)
-    expect(g.researchDiscovered('r.coating.law.domain')).toBe(true)
+    expect(g.state.rules['paint.domain']).toBe('aware')
+    expect(g.researchDiscovered('r.coating.law.domain')).toBe(false)
   })
   it('retains valid spatial sphere coloring and skips zero-income comparisons', () => {
     const g = game(); let root = emptySpatialDoc()

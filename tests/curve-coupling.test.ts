@@ -36,14 +36,12 @@ it('allows curve coupling after saving the real workbench curve sample and pays 
   for (const id of Object.keys(cost)) expect(g.state.res[id].eq(0)).toBe(true)
   expect(g.research('r.sub.curve')).toBe(false)
   expect(g.state.research.filter(id => id === 'r.sub.curve')).toHaveLength(1)
-  // Curve practice alone reveals the later study; the final curve is still needed.
-  expect(g.researchVisible('r.coating.entry')).toBe(true)
-  expect(g.researchReady('r.coating.entry')).toBe(false)
-  g.state.research.push('r.spiral');g.invalidate()
-  for(const [id,cost]of Object.entries(g.researchCost('r.coating.entry')))g.state.res[id]=new Decimal(cost)
-  expect(g.research('r.coating.entry')).toBe(true)
+  // Curve practice remains independent of the separately purchased coloring branch.
+  expect(g.researchVisible('r.coating.entry')).toBe(false)
+  g.state.res.stardust=g.starCost('s.paintDust.entry')
+  expect(g.lightStar('s.paintDust.entry')).toBe(true)
   expect(g.isUnlocked('tool','paint')).toBe(true)
-  expect(g.researchLimit('r.coating.refine.coreRegion')).toBe(2)
+
 })
 
 it('rejects an extra outer loop with insufficient contribution even though it improves echo', () => {

@@ -92,12 +92,15 @@ describe('coating throughput for amplifiers', () => {
   })
   it('keeps worker, marginal refinement, saved instance and reload throughput in agreement', () => {
     const g = game(), doc = rings(), id = g.createDesign('Colored amplifier', doc)
+    for (const r of R.resources.all()) g.state.res[r.id] = new Decimal('1e300')
+    const buy = (star: string) => { if(g.state.stars.includes(star))return;for(const p of R.stars.must(star).requires)buy(p);expect(g.lightStar(star),star).toBe(true) }
+    for(const p of R.stars.must('s.paintSeal.refine6').requires)buy(p)
     g.state.researchLv['r.coating.refine.ampFollow'] = 10; g.invalidate()
     const worker = new EconomicPreviewEngine(), preview = worker.evaluate({ seq: 1, snapshot: serialize(g.state), doc, id, inspect: true })
     const solved = solvedProduction(g.analysisFor(id)!, preview)
     expect(solved.economy?.paint).toEqual(preview.economy?.paint)
     expect(amplifierCapacity({ stats: g.stats, analysis: solved }).eq(amplifierCapacity({ stats: g.stats, analysis: g.productionShape(id) }))).toBe(true)
-    const marginal = worker.evaluate({ seq: 2, doc, id, refine: 'r.coating.refine.ampFollow' }).marginal!
+    const marginal = worker.evaluate({ seq: 2, doc, id, refine: 's.paintSeal.refine6' }).marginal!
     expect(marginal.kind).toBe('ampFollow'); expect(Number(marginal.after)).toBeGreaterThan(Number(marginal.before))
     const h = new Game(deserialize(serialize(g.state)))
     expect(h.productionShape(id)?.economy?.paint).toEqual(g.productionShape(id)?.economy?.paint)

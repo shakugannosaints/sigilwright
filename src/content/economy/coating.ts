@@ -1,10 +1,11 @@
-import { R, defineResearch, defineRule } from '../../core/registry'
+import { R, defineResearch, defineRule, defineStar } from '../../core/registry'
 import Decimal from 'break_eternity.js'
 import { SECONDARY_ELEMENTS, TERNARY_ELEMENTS, type ElementId } from '../../core/sigil/types'
 import { elementBases } from '../../core/elements'
 import { paintCoefficient, PAINT_COEFFICIENTS, PAINT_LAWS, type PaintLaw } from '../../core/paint/types'
 import { paintColorResearch, paintGrade, paintLawResearch, planarPaintGrade, PLANAR_PAINT_STAGES } from '../../core/paint/progression'
 import type { ResearchDef } from '../../core/economy/types'
+import { PAINT_STARS } from '../../core/paint/stars'
 
 // Spatial and historical bills. Planar studies use PLANAR_COATING_COSTS below.
 // Live production rates never participate in quoting.
@@ -33,8 +34,7 @@ export const COATING_COSTS: Record<string, Record<string, string>[]> = {
     { fireEarthWater: '1.6e79', fireEarthWind: '1.6e79', fireWaterWind: '1.6e79', earthWaterWind: '1.6e79', aether: '1.6e55' },
   ],
 }
-/** Existing IDs and levels are permanent receipts. New planar studies begin
- * after curve practice, then follow ordinary late-campaign capabilities. */
+/** Historical bills and records remain readable; new purchases use PAINT_STARS. */
 const scaledBill=(research:string,factor:number)=>{
   const r=R.research.must(research)
   const base=r.costAt?.(0)??Object.fromEntries([...new Set([...Object.keys(r.cost),...Object.keys(r.costCurves??{})])]
@@ -70,9 +70,10 @@ const study = (key: string, requires: string[], chapter: number, row: number, bi
   branch: 'boundary', requires,
   nameKey: 'rs.coating.' + key.replace('r.coating.', ''), descKey: 'rs.coating.' + key.replace('r.coating.', '') + '.desc',
   icon: 'inscription', col: planarPositions[key]?.[0]??chapter-1, row:planarPositions[key]?.[1]??row,
-  cost: planarTiers[key]?PLANAR_COATING_COSTS[bill]:COATING_COSTS[bill][0], unlocks: {}, ...extra,
+  cost: planarTiers[key]?PLANAR_COATING_COSTS[bill]:COATING_COSTS[bill][0], unlocks: {}, ...extra, retired: true,
 })
 study('entry', ['r.sub.curve','r.spiral'], 1, 0, 'entry', { unlocks: { tools: ['paint'], rules: ['paint.core','paint.coreRegion'] } })
+study('law.coreRegion', ['r.coating.entry'], 1, 5, 'entry', {campaign:undefined,chapter:undefined,tier:1,visibleAfter:undefined,requiresFlag:undefined})
 for (const [i, e] of (['earth', 'water', 'wind'] as const).entries()) study('color.' + e, ['r.coating.entry', ['r.square','r.hex','r.segment'][i]], 1, i + 1, e)
 study('color.aether', ['r.coating.entry','r.pent'], 3, 4, 'aether')
 for (const [i, e] of [...SECONDARY_ELEMENTS, ...TERNARY_ELEMENTS].entries()) {
@@ -112,7 +113,8 @@ for (const [i, law] of PAINT_LAWS.entries()) {
         return { cur: display(level), next: display(Math.min(12, level + 1)) }
       },
     })
-  defineRule({ id: 'paint.' + law, phase: 'structure', order: 500 + i, tier: tier??6,
+  defineRule({ id: 'paint.' + law, phase: 'structure', order: 500 + i,
+    tier: law==='core'||law==='coreRegion'?1:law==='fusionRegion'||law==='symmetry'?2:law==='reference'?3:planarLaws.has(law)?4:6,
     nameKey: 'rule.paint.' + law, descKey: 'rule.paint.' + law + '.desc', hintKey: 'hint.paint.' + law,
     icon: 'inscription', discovery: 'research', research: paintLawResearch(law), evaluate: () => [],
     params: ctx => ({ v: ctx.paint ? paintCoefficient(ctx.paint, law) : PAINT_COEFFICIENTS[law][0] }),
@@ -120,3 +122,10 @@ for (const [i, law] of PAINT_LAWS.entries()) {
 }
 /** Public semantic names use existing elements, not ink inventory IDs. */
 export const coatingElementName = (e: ElementId) => 'res.' + e
+
+// Historical research IDs remain entitlement receipts, with one purchase entry in the star chart.
+for (const s of PAINT_STARS) defineStar({
+  id: s.id, sky: s.sky, nameKey: 'star.' + s.id, descKey: 'star.' + s.id + '.desc', cost: s.cost,
+  tier: Math.max(s.sky==='paintDust'?1:s.sky==='paintCrown'?2:4,...s.research.map(id=>R.research.must(id).tier??1)),
+  requires: s.requires, requiresResearch: s.research, x: s.x, y: s.y, resetOn: 'never',
+})

@@ -52,9 +52,10 @@ import { INK_IDS, type InkId } from '../ink/types'
 import { analyzeProcessing, PROCESSING_CACHE_LIMIT, type ProcessingSummary } from '../ink/processing'
 import { cleanInkDoc, validInkBands } from '../ink/pigment'
 import { paintContext } from '../paint/progression'
+import { SKY_CURRENCY } from './types'
+import { applyPaintStar, isPaintSky, migratePaintStars } from '../paint/stars'
 import { validDocumentPaint } from '../paint/profile'
 import type { PaintResult } from '../paint/types'
-import { paintLawResearch } from '../paint/progression'
 import { checkProcessingTrial, processingTrialContext, type ProcessingTrialResult } from '../ink/trials'
 
 export interface GameEvents extends Record<string, unknown> {
@@ -203,14 +204,15 @@ export class Game {
     this.holdUnsolvedCards()
     this.state.starCosts ??= {}
     this.state.starHistory = [...new Set([...this.state.starHistory, ...this.state.stars])]
+    migratePaintStars(this.state)
     // Old saves may still track a finished, disabled or removed target.
     const pin = this.state.pin
     const def = pin ? R.research.get(pin) : undefined
-    if (pin && (isRetiredInfinityResearch(pin) || def && (def.disabled || this.researchLevel(pin) >= (def.levels ?? 1)))) this.state.pin = undefined
+    if (pin && (isRetiredInfinityResearch(pin) || def && (def.retired || def.disabled || this.researchLevel(pin) >= (def.levels ?? 1)))) this.state.pin = undefined
     const target = R.research.get(this.state.automation.target)
-    if (target?.disabled || isRetiredInfinityResearch(this.state.automation.target)) this.state.automation.target = ''
+    if (target?.retired || target?.disabled || isRetiredInfinityResearch(this.state.automation.target)) this.state.automation.target = ''
     this.state.automation.queue = this.state.automation.queue.filter(goal => goal.kind !== 'research' ||
-      !isRetiredInfinityResearch(goal.id) && !R.research.get(goal.id)?.disabled)
+      !isRetiredInfinityResearch(goal.id) && !R.research.get(goal.id)?.disabled && !R.research.get(goal.id)?.retired)
     this.restoreSeals()
     this.rememberPrecision()
     for (const type of ['reforge', 'ascend', 'unity'] as const) this.bus.on(type, e => this.recordAction(type, { gain: e.gain.toString() }))
@@ -660,6 +662,9 @@ export class Game {
     return !R.research.get(id)?.disabled && this.state.research.includes(id)
   }
 
+  /** Star-purchase compatibility receipts are not player-facing research entries. */
+  researchCount(): number { return this.state.research.filter(id => !id.startsWith('r.coating.')).length }
+
   /** Ever researched, including entries cleared by ascension or unity. */
   hasResearched(id: string): boolean {
     return this.hasResearch(id) || this.state.researchHistory.includes(id)
@@ -734,6 +739,7 @@ export class Game {
   }
 
   isUnlocked(kind: 'prim' | 'construct' | 'node' | 'tool', id: string): boolean {
+    if (kind === 'tool' && id === 'paint') return !!paintContext(this.state)
     // Ordinary campaign tool receipts remain valid; retired-stage migration clears them.
     if (this.state.flags[`tool.${kind}.${id}`] && (kind === 'prim' ? R.primitives.has(id) :
       kind === 'construct' ? R.constructs.has(id) : kind === 'tool' && R.research.all().some(r => !r.disabled && r.unlocks.tools?.includes(id)))) return true
@@ -1173,11 +1179,17 @@ export class Game {
 
   /** Currency used by a star's chart. */
   starCurrency(id: string): string {
-    return R.stars.get(id)?.sky === 'crown' ? 'crown' : 'stardust'
+    return SKY_CURRENCY[R.stars.get(id)?.sky ?? 'I']
   }
 
   /** Whether a chart is open to the player. */
   skyOpen(sky: StarSky): boolean {
+    if (sky === 'paintDust') return true
+    if (isPaintSky(sky)) {
+      if (this.state.stars.some(id => R.stars.get(id)?.sky === sky)) return true
+      const currency = SKY_CURRENCY[sky]
+      return (sky === 'paintCrown' ? this.state.life.ascensions : this.state.life.unities) > 0 || this.state.res[currency]?.gt(0)
+    }
     if (sky === 'I') return true
     if (sky === 'II') return this.state.ward >= 2
     if (sky === 'III') return this.state.ward >= 3
@@ -1200,6 +1212,7 @@ export class Game {
     if (!this.canAfford(cost) || this.automating && !this.canAutomatePurchase(cost, id)) return false
     this.pay(cost)
     this.state.stars.push(id)
+    applyPaintStar(this.state, id)
     if (this.state.starCosts[id] === undefined) this.state.starCosts = { ...this.state.starCosts, [id]: price }
     if (!this.state.starHistory.includes(id)) this.state.starHistory.push(id)
     for (const f of R.familiars.all()) if (s.grants?.includes(f.grant)) this.state.familiars[f.id] ??= true
@@ -1809,7 +1822,7 @@ export class Game {
     }).length
     const recoverySeconds = options.recovery === false ? Infinity : this.forecastRecovery(layer, target, available.gte(targetCost))
     const rebuilding = layer === 'ascend' && this.state.life.unities > 0 && this.crownRebuildCost().gt(0)
-    return { layer, currency, gain, target, targets, targetCost, affordable, multiplier, keptStars: kept, researchKept: this.state.research.length, recoverySeconds, rebuilding }
+    return { layer, currency, gain, target, targets, targetCost, affordable, multiplier, keptStars: kept, researchKept: this.researchCount(), recoverySeconds, rebuilding }
   }
 
   /** Reading geometry limits never writes progression, including on cold UI reads. */
@@ -2998,20 +3011,18 @@ export class Game {
     }
     if (changed) { this.recordAction('discovery', found); this.invalidate('stats') }
   }
-  /** Color discoveries grant only an unpaid first-study discount, never a production practice. */
+  /** Observations reveal descriptions; ownership still requires a star purchase. */
   noticePaint(result: PaintResult | undefined): void {
     if (!result?.complete || !this.ctx().paint) return
     let changed = false
     const found: string[] = []
     for (const line of result.lines) {
       if (line.law === 'core' || line.score < .8) continue
-      const id = paintLawResearch(line.law), rule = 'paint.' + line.law
-      if (this.hasResearched(id) || this.researchDiscovered(id)) continue
-      if ((this.state.rules[rule] ?? 'unknown') === 'unknown') this.state.rules[rule] = 'aware'
-      this.state.researchDiscoveries.push(id); found.push(id); changed = true
-      this.bus.emit('research:discovered', { research: id, rule })
+      const rule = 'paint.' + line.law
+      if ((this.state.rules[rule] ?? 'unknown') !== 'unknown') continue
+      this.state.rules[rule] = 'aware'; found.push(rule); changed = true
     }
-    if (changed) { this.recordAction('discovery', { research: found }); this.invalidate('stats') }
+    if (changed) { this.recordAction('discovery', { rules: found }); this.invalidate('stats'); this.bus.emit('change', undefined) }
   }
 
   // ── Time ────────────────────────────────────────────────────

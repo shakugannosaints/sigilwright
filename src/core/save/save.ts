@@ -1,3 +1,4 @@
+import { migratePaintStars } from '../paint/stars'
 import Decimal from 'break_eternity.js'
 import { strFromU8, strToU8, zlibSync } from 'fflate'
 import { checkSaveText, decodeSaveBytes, SAVE_TEXT_LIMIT } from './limits'
@@ -321,6 +322,10 @@ export function deserialize(text: string): GameState {
   retireInfinityState(j as unknown as GameState)
   const base = newState()
   const s: GameState = { ...base, ...(j as unknown as GameState) }
+  // A default marker must not hide an old paid palette when the optional flags map was absent.
+  if (!(j.flags as Json | undefined)?.['fix.paintStars']) {
+    s.flags = { ...(s.flags ?? base.flags) }; delete s.flags['fix.paintStars']
+  }
   s.schema = SCHEMA
   s.economyVersion = ECONOMY_VERSION
   s.starHistory = [...new Set([...(Array.isArray(s.starHistory) ? s.starHistory : []), ...(s.stars ?? [])])]
@@ -340,7 +345,7 @@ export function deserialize(text: string): GameState {
   s.rules = { ...initialRuleStates(), ...(s.rules ?? {}) }
   for (const r of R.rules.all()) if (r.discovery === 'start') s.rules[r.id] = 'mastered'
   // The entry receipt now also teaches the new area law; paid saves keep it.
-  if(s.research.includes('r.coating.entry'))s.rules['paint.coreRegion']='mastered'
+  if(s.research.includes('r.coating.entry')&&(!s.flags['fix.paintStars']||s.flags['coating.legacyTools']))s.rules['paint.coreRegion']='mastered'
   s.blueprint = s.blueprint ?? base.blueprint
   normalizeMergerInputs(s.blueprint)
   s.designs = s.designs ?? {}
@@ -381,6 +386,7 @@ export function deserialize(text: string): GameState {
     if (s.research.includes('r.coating.entry')) s.flags['coating.legacyGrade'] = Math.min(6, Math.max(s.ward, paintGrade(s)))
     s.flags['fix.coatingEntry'] = 1
   }
+  migratePaintStars(s)
   s.researchDiscoveries = [...new Set((Array.isArray(s.researchDiscoveries) ? s.researchDiscoveries : [])
     .filter(id => typeof id === 'string' && discoverableResearch(id)))]
   const validDiscoveryTime = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value) && value > 0

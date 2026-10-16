@@ -17,6 +17,8 @@ export interface PaintContext {
   version: 1; grade: number; budget: number; colors: ElementId[]
   /** Planar studies persist through graduation; spatial coating retains its own rights. */
   mode?: 'planar'
+  /** Absent in standalone geometry fixtures and the spatial editor. */
+  tools?: import('./stars').PaintTool[]
   laws: PaintLaw[]; levels: Partial<Record<PaintLaw, number>>
 }
 export interface PaintLine {

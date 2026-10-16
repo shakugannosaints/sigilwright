@@ -21,8 +21,8 @@ function denseTriangles(): SigilDoc {
 const game = () => new Game(deserialize(JSON.stringify(graduation.state)))
 function unlock(g: Game, full = false) {
   for (const r of R.resources.all()) g.state.res[r.id] = new Decimal('1e100000')
-  expect(g.research('r.coating.entry')).toBe(true)
-  for (const e of ['earth', 'water', 'wind']) expect(g.research('r.coating.color.' + e)).toBe(true)
+  expect(g.lightStar('s.paintDust.entry')).toBe(true)
+  for (const e of ['earth', 'water', 'wind']) expect(g.lightStar('s.paintDust.' + e)).toBe(true)
   if (full) {
     g.state.research.push('r.dimension.compound')
     for (const r of R.research.all().filter(r => r.id.startsWith('r.coating.'))) {

@@ -1,0 +1,269 @@
+{
+  "excludedEvidence": "Baseline ENOENT failures before document fixtures were supplied are not counted as code defects",
+  "pacing": {
+    "oldCoatingControllerCompatible": false,
+    "freshGameAcceptance": false,
+    "baselineRoutesFailed": [
+      "geometry",
+      "rings",
+      "furnaces"
+    ],
+    "currentAndBaselineTimingsIdentical": false
+  },
+  "testSets": [
+    {
+      "source": "final-results.json",
+      "passed": 747,
+      "files": [
+        "tests/background-saves.test.ts",
+        "tests/bignum.test.ts",
+        "tests/cheats.test.ts",
+        "tests/codex-navigation.test.tsx",
+        "tests/curve-coupling.test.ts",
+        "tests/dimension-save.test.ts",
+        "tests/graduation-migration.test.ts",
+        "tests/graduation-production.test.ts",
+        "tests/guide-performance.test.tsx",
+        "tests/guide-placement.test.ts",
+        "tests/guide-projects.test.ts",
+        "tests/guide-reforge.test.ts",
+        "tests/indexed-save.test.ts",
+        "tests/indexed-world-save.test.ts",
+        "tests/ley-presets.test.ts",
+        "tests/named-discovery-save.test.ts",
+        "tests/paint-amplifier.test.ts",
+        "tests/paint-analysis-ui.test.tsx",
+        "tests/paint-areas.test.ts",
+        "tests/paint-budget-regression.test.ts",
+        "tests/paint-confluence-band.test.ts",
+        "tests/paint-correspondence.test.ts",
+        "tests/paint-data.test.ts",
+        "tests/paint-economy.test.ts",
+        "tests/paint-editor.test.ts",
+        "tests/paint-geometry-cache.test.ts",
+        "tests/paint-regions.test.ts",
+        "tests/paint-research.test.ts",
+        "tests/paint-source-delivery.test.ts",
+        "tests/paint-spatial.test.ts",
+        "tests/paint-world.test.ts",
+        "tests/planar-color-structure.test.ts",
+        "tests/planar-paint-render.test.tsx",
+        "tests/prestige-display-performance.test.ts",
+        "tests/prestige-investment.test.ts",
+        "tests/prestige-progress.test.ts",
+        "tests/reference-examples.test.ts",
+        "tests/research-discovery-analysis.test.ts",
+        "tests/research-discovery-costs.test.ts",
+        "tests/research-discovery-coverage.test.ts",
+        "tests/research-discovery-save.test.ts",
+        "tests/research-discovery-ui.test.tsx",
+        "tests/research-discovery.test.ts",
+        "tests/reset-peak-decimal.test.ts",
+        "tests/save-limits.test.ts",
+        "tests/save-loader.test.ts",
+        "tests/save-recovery-runtime.test.ts",
+        "tests/save-simulation.test.ts",
+        "tests/save-slots.test.ts",
+        "tests/save-transport.test.ts",
+        "tests/save.test.ts",
+        "tests/saved-preview-reuse.test.ts",
+        "tests/saved-reference-keys.test.ts",
+        "tests/sidebar-bonuses.test.ts",
+        "tests/spatial-world.test.ts",
+        "tests/star-camera.test.ts",
+        "tests/star-melody.test.ts",
+        "tests/star-reward-balance.test.ts",
+        "tests/starglow-boundary.test.ts",
+        "tests/stars-ui.test.ts",
+        "tests/star_variants.test.ts",
+        "tests/studio-paint.test.ts",
+        "tests/sub-load-report.test.ts",
+        "tests/terminology.test.ts",
+        "tests/wiki-reference.test.ts"
+      ],
+      "failed": 0,
+      "total": 747
+    },
+    {
+      "source": "final-ui-results.json",
+      "passed": 54,
+      "files": [
+        "tests/paint-research.test.ts",
+        "tests/save-loader.test.ts",
+        "tests/save.test.ts",
+        "tests/star-camera.test.ts",
+        "tests/stars-ui.test.ts",
+        "tests/wiki-reference.test.ts"
+      ],
+      "failed": 0,
+      "total": 54
+    },
+    {
+      "source": "final-marginal-results.json",
+      "passed": 48,
+      "files": [
+        "tests/codex-navigation.test.tsx",
+        "tests/paint-amplifier.test.ts",
+        "tests/paint-editor.test.ts",
+        "tests/paint-research.test.ts",
+        "tests/star-camera.test.ts",
+        "tests/stars-ui.test.ts",
+        "tests/wiki-reference.test.ts"
+      ],
+      "failed": 0,
+      "total": 48
+    }
+  ],
+  "date": "2026-10-17",
+  "numericCalibration": "deferred",
+  "scope": "Coloring purchases in three permanent star charts; functional staging only",
+  "baselineConfirmedAssertionFailures": [
+    "economy-v2: budget 22 vs 14",
+    "economy-v4: legacy multiplier 4e25 vs 4",
+    "economy-v6: amp.follow 0.001 vs 0",
+    "i18n: 12 existing style entries",
+    "mechanism-reference: two locale tables retain old 10% expectation vs actual 40%",
+    "offline-clock: 0.00007706846247755349 vs tolerance 1e-9"
+  ],
+  "browser": {
+    "marginalComparisonRetained": true,
+    "paintDust": {
+      "colors": [
+        "fire",
+        "earth",
+        "water",
+        "wind"
+      ],
+      "tools": [
+        "stroke",
+        "section",
+        "fill"
+      ],
+      "laws": [
+        "core",
+        "coreRegion"
+      ],
+      "budget": 12,
+      "nodeLabels": 9,
+      "overlaps": []
+    },
+    "paintCrown": {
+      "colors": [
+        "fire",
+        "earth",
+        "water",
+        "wind",
+        "steam",
+        "magma",
+        "thunder",
+        "dust"
+      ],
+      "tools": [
+        "stroke",
+        "section",
+        "fill",
+        "confluence"
+      ],
+      "laws": [
+        "core",
+        "symmetry",
+        "reference",
+        "coreRegion",
+        "fusionRegion"
+      ],
+      "budget": 26,
+      "nodeLabels": 11,
+      "overlaps": []
+    },
+    "paintSeal": {
+      "colors": [
+        "fire",
+        "earth",
+        "water",
+        "wind",
+        "steam",
+        "magma",
+        "thunder",
+        "dust",
+        "fireWind",
+        "earthWater",
+        "fireEarthWater",
+        "fireEarthWind",
+        "fireWaterWind",
+        "earthWaterWind",
+        "aether"
+      ],
+      "tools": [
+        "stroke",
+        "section",
+        "fill",
+        "band",
+        "confluence"
+      ],
+      "laws": [
+        "core",
+        "symmetry",
+        "duality",
+        "weave",
+        "domain",
+        "link",
+        "reference",
+        "ampCapacity",
+        "ampFollow",
+        "coreRegion",
+        "fusionRegion",
+        "boundary"
+      ],
+      "budget": 48,
+      "nodeLabels": 18,
+      "overlaps": []
+    },
+    "largeFont": {
+      "paintDust": {
+        "overlaps": []
+      },
+      "paintCrown": {
+        "overlaps": []
+      },
+      "paintSeal": {
+        "overlaps": []
+      }
+    },
+    "mobileLargePurchaseAndPan": true,
+    "retainedAfterAllResets": true,
+    "errors": []
+  },
+  "baselineCommit": "1ee4c59",
+  "initialFullSuiteAttempt": {
+    "files": 300,
+    "total": 4307,
+    "passed": 4257,
+    "skipped": 6,
+    "failed": 44,
+    "finalFullSuiteRerun": false
+  },
+  "fonts": {
+    "requiredGlyphs": 1523,
+    "missingSans": 0,
+    "missingSerif": 0
+  },
+  "finalCopyCheck": {
+    "files": [
+      "tests/glossary.test.tsx",
+      "tests/i18n.test.ts",
+      "tests/wiki-reference.test.ts"
+    ],
+    "total": 27,
+    "failed": 1,
+    "remaining": "Existing i18n style assertion; 12 entries in baseline and current",
+    "passed": 26
+  },
+  "build": {
+    "typescript": true,
+    "command": "pnpm build",
+    "vite": true,
+    "passed": true,
+    "log": "build.txt",
+    "sizeBudget": true
+  }
+}

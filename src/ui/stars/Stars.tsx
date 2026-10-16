@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { SidePanel, usePanelLayout } from '../kit/SidePanel'
 import { useShellDisplay } from '../shell/ShellDisplay'
 import { MobileSheet } from '../kit/MobileSheet'
@@ -13,7 +14,9 @@ import { Icon } from '../kit/Icon'
 import { ResGlyph } from '../shell/TopBar'
 import { sfx } from '../audio/sfx'
 import { BAL } from '../../content/economy/balance'
-import type { StarSky } from '../../core/economy/types'
+import { STAR_SKIES, SKY_CURRENCY, type StarSky } from '../../core/economy/types'
+import { isPaintSky } from '../../core/paint/stars'
+import { useDevice } from '../kit/device'
 import { requestReforge } from '../shell/reforge'
 import { curveRequirementText } from '../kit/calculations'
 import { PrestigeForecast } from '../shell/PrestigeForecast'
@@ -24,7 +27,16 @@ import { MAX_STAR_ZOOM, MIN_STAR_ZOOM, useStarCamera } from './useStarCamera'
 
 type Sky = StarSky
 const FAR = [[880, 70], [925, 110], [905, 160], [955, 150], [940, 60], [870, 130], [980, 95]]
-const SKY_CURRENCY: Record<Sky, 'stardust' | 'crown'> = { I: 'stardust', II: 'stardust', III: 'stardust', IV: 'stardust', V: 'stardust', crown: 'crown' }
+const paintLabelLines = (label: string): string[] => {
+  const lines: string[] = []
+  let current = ''
+  for (const word of label.split(/(?<=-)|\s+/).filter(Boolean)) {
+    const next = current + (current && !current.endsWith('-') ? ' ' : '') + word
+    if (current && next.length > 15) { lines.push(current); current = word }
+    else current = next
+  }
+  return [...lines, current]
+}
 
 /** Stardust per minute now vs. the run's best: the classic prestige-timing cue. */
 function ReforgeTiming({ gain }: { gain: Decimal }) {
@@ -250,13 +262,20 @@ export function Stars() {
   const nf = useUI(s => s.settings.numberFormat)
   const s = game.state
   const curves = useShellDisplay()
-  const skies = (['I', 'II', 'III', 'IV', 'V', 'crown'] as Sky[]).filter(k => game.skyOpen(k))
   const pick = useUI(s => s.starSky)
-  const work = skies.filter(k => k !== 'crown')
+  const skies = STAR_SKIES.filter(k => game.skyOpen(k) || k === pick && isPaintSky(k))
+  const work = skies.filter(k => k !== 'crown' && !isPaintSky(k))
   const sky: Sky = pick && skies.includes(pick) ? pick : work[work.length - 1] ?? 'I'
   const reduced = useUI(s => s.settings.reduceMotion)
   const music = useStarMusic(sky, game, reduced)
-  const camera = useStarCamera(sky)
+  const mobile = useDevice(s => s.mobile)
+  const fontScale = useUI(s => s.settings.fontScale)
+  const tabs = useRef<HTMLDivElement>(null)
+  useEffect(()=>{
+    const nav=tabs.current,active=nav?.querySelector<HTMLElement>('.tab.on')
+    if(nav&&active&&mobile&&isPaintSky(sky))nav.scrollLeft=active.offsetLeft-nav.clientWidth/2+active.clientWidth/2
+  },[sky,mobile,fontScale])
+  const camera = useStarCamera(sky, mobile && isPaintSky(sky) ? {zoom:3,y:100} : undefined)
   const all = R.stars.all().filter(x => (x.sky ?? 'I') === sky)
   const lit = new Set(s.stars)
   const skyILit = R.stars.all().filter(x => (x.sky ?? 'I') === 'I').every(x => lit.has(x.id))
@@ -268,7 +287,7 @@ export function Stars() {
   // The promotion entry follows the player to every sky (the view opens on the newest one).
   const showWard = !!game.nextWardTier() && (s.ward >= 2 || skyILit || s.life.reforges >= 2)
   return (
-    <div className="view stars" data-panel-layout="stars" style={panelStyle}>
+    <div className="view stars" data-paint-chart={isPaintSky(sky) || undefined} data-panel-layout="stars" style={panelStyle}>
       <div className="st-chart">
         <svg ref={camera.svg} viewBox={camera.viewBox} {...camera.events} preserveAspectRatio="xMidYMid meet" className={`st-svg sky-${sky}`}>
           <SkyGrid sky={sky} />
@@ -279,12 +298,13 @@ export function Stars() {
               {[[0, 1], [1, 2], [1, 3], [0, 4], [2, 5], [3, 6]].map(([a, b], i) => <line key={i} x1={FAR[a][0]} y1={FAR[a][1]} x2={FAR[b][0]} y2={FAR[b][1]} />)}
             </g>
           )}
-          {all.flatMap(st => st.requires.map(q => {
+          {all.flatMap(st => st.requires.filter(q => all.some(a => a.id === q)).map(q => {
             const a = R.stars.must(q)
             return <line key={`${q}-${st.id}`} x1={a.x} y1={a.y} x2={st.x} y2={st.y} className={`st-link ${lit.has(q) && lit.has(st.id) ? 'on' : lit.has(q) ? 'half' : ''}`} />
           }))}
           {all.map(st => {
             const on = lit.has(st.id)
+            const labels = isPaintSky(sky) ? paintLabelLines(t(st.nameKey)) : [t(st.nameKey)]
             const degree = starDegree(st.x), note = STAR_NOTES[degree]
             const activate = () => {
               if (on) music.play(st.id, degree)
@@ -314,8 +334,8 @@ export function Stars() {
                   <circle cx={st.x} cy={st.y} r={17} className="st-focus-ring" />
                   {on && <circle cx={st.x} cy={st.y} r={11} className="st-halo" />}
                   <path d={`M${st.x},${st.y - 7} L${st.x + 1.6},${st.y - 1.6} L${st.x + 7},${st.y} L${st.x + 1.6},${st.y + 1.6} L${st.x},${st.y + 7} L${st.x - 1.6},${st.y + 1.6} L${st.x - 7},${st.y} L${st.x - 1.6},${st.y - 1.6}Z`} className="st-core" />
-                  <text x={st.x} y={st.y + 24} className="st-label">{t(st.nameKey)}</text>
-                  {!on && <text x={st.x} y={st.y + 44} className="st-cost">{fmt(cost, nf)}</text>}
+                  <text x={st.x} y={st.y + 24} className="st-label">{labels.map((label,i)=><tspan key={i} x={st.x} dy={i?'1.25em':0}>{label}</tspan>)}</text>
+                  {!on && <text x={st.x} y={st.y + (isPaintSky(sky) ? 56 + (labels.length - 1) * 28 : 44)} className="st-cost">{fmt(cost, nf)}</text>}
                 </g>
               </Tip>
             )
@@ -340,7 +360,7 @@ export function Stars() {
           </Tip>
           {nextTier !== undefined && <div className="st-lock-reason dim">{t('stars.remainingTier', { tier: nextTier })}</div>}
           {skies.length > 1 && (
-            <div className="st-skies">
+            <div className="st-skies" ref={tabs}>
               {skies.map(k => (
                 <button key={k} className={`tab ${k === sky ? 'on' : ''}`} onClick={() => { if (k !== sky) music.reset(); useUI.setState({ starSky: k }); sfx('tap') }}>{t(`stars.sky.${k}.short`)}</button>
               ))}

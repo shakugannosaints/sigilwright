@@ -12,15 +12,15 @@ export function zoomStarCamera(c: StarCamera, factor: number, anchor = { x: c.x,
   return bounded({ zoom, x: anchor.x + (c.x - anchor.x) * c.zoom / zoom, y: anchor.y + (c.y - anchor.y) * c.zoom / zoom })
 }
 
-export function useStarCamera(sky: string) {
+export function useStarCamera(sky: string, start?: Partial<StarCamera>) {
   const svg = useRef<SVGSVGElement>(null)
-  const [camera, setCamera] = useState(initial)
+  const [camera, setCamera] = useState(() => ({...initial(),...start}))
   const current = useRef(camera)
   const pointers = useRef(new Map<number, { x: number; y: number; startX: number; startY: number }>())
   const moved = useRef(false)
   const update = (c: StarCamera) => { current.current = c; setCamera(c) }
-  const reset = () => { pointers.current.clear(); moved.current = false; update(initial()) }
-  useEffect(reset, [sky])
+  const reset = () => { pointers.current.clear(); moved.current = false; update({...initial(),...start}) }
+  useEffect(reset, [sky,start?.x,start?.y,start?.zoom])
   const point = (x: number, y: number) => {
     const matrix = svg.current?.getScreenCTM()
     return matrix ? new DOMPoint(x, y).matrixTransform(matrix.inverse()) : undefined

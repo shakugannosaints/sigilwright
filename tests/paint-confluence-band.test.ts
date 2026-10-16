@@ -21,7 +21,7 @@ const example=(id:string)=>exampleDrawing(referenceExamples().find(e=>e.id===id)
 const raw=()=>({...example('paint-fusionRegion'),areaPaint:undefined})
 function game(){
   const g=new Game();g.state.ward=6;g.state.life.precisionBest=.02
-  for(const r of R.research.all())if(!r.campaign&&!r.retired)g.state.research.push(r.id)
+  for(const r of R.research.all())if(!r.campaign&&(!r.retired||r.id.startsWith('r.coating.')))g.state.research.push(r.id)
   g.state.researchLv['r.coating.capacity']=5
   for(const r of R.rules.all())if((r.tier??1)<=6)g.state.rules[r.id]='mastered'
   g.invalidate();return g

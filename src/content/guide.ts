@@ -50,12 +50,12 @@ defineGuideStep({
 
 defineGuideStep({
   id: 'g.bp', order: next(), stage: 2, view: 'blueprint', goalKey: 'guide.bp',
-  done: c => c.view === 'blueprint' || c.game.state.research.length > 0,
+  done: c => c.view === 'blueprint' || c.game.researchCount() > 0,
 })
 
 defineGuideStep({
   id: 'g.place', order: next(), stage: 2, view: 'blueprint', goalKey: 'guide.place',
-  done: c => c.game.state.blueprint.nodes.some(n => n.type === 'sigil') || c.game.state.research.length > 0,
+  done: c => c.game.state.blueprint.nodes.some(n => n.type === 'sigil') || c.game.researchCount() > 0,
   tip: () => ({ anchor: 'lib-first', key: 'guide.tip.place', placement: 'right' }),
 })
 defineGuideStep({
@@ -87,7 +87,7 @@ defineGuideStep({
 
 defineGuideStep({
   id: 'g.addAltar', order: next(), stage: 3, view: 'blueprint', goalKey: 'guide.addAltar',
-  done: c => c.game.state.blueprint.nodes.some(n => n.type === 'altar') || c.game.state.res.insight.gt(0) || c.game.state.research.length > 0,
+  done: c => c.game.state.blueprint.nodes.some(n => n.type === 'altar') || c.game.state.res.insight.gt(0) || c.game.researchCount() > 0,
   tip: c => c.fact('altar-palette')
     ? { anchor: 'add-altar', key: 'guide.tip.pickAltar', placement: 'right' }
     : { anchor: 'blueprint-canvas', key: 'guide.tip.addAltar', placement: 'bottom' },
@@ -95,7 +95,7 @@ defineGuideStep({
 
 defineGuideStep({
   id: 'g.altar', order: next(), stage: 3, view: 'blueprint', goalKey: 'guide.altar',
-  done: c => c.game.state.res.insight.gt(0) || c.game.state.research.length > 0,
+  done: c => c.game.state.res.insight.gt(0) || c.game.researchCount() > 0,
   tip: () => ({ anchor: 'node-altar', key: 'guide.tip.altar', placement: 'bottom' }),
 })
 
@@ -112,13 +112,13 @@ defineGuideStep({
 
 defineGuideStep({
   id: 'g.projects', order: next(), stage: 3, view: 'codex', goalKey: 'guide.projects',
-  done: c => c.fact('projects-open') || c.game.state.research.length > 0,
+  done: c => c.fact('projects-open') || c.game.researchCount() > 0,
   tip: () => ({ anchor: 'stage-projects', key: 'guide.tip.projects', placement: 'bottom' }),
 })
 
 defineGuideStep({
   id: 'g.research', order: next(), stage: 3, milestone: true, view: 'codex', goalKey: 'guide.research',
-  done: c => c.game.state.research.length > 0,
+  done: c => c.game.researchCount() > 0,
   tip: () => ({ anchor: 'res-r.square', key: 'guide.tip.research', placement: 'right' }),
   progress: c => ({ cur: num(c.game.state.res.insight), max: BAL.research['r.square'].insight }),
 })

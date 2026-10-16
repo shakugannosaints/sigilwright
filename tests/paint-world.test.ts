@@ -39,13 +39,13 @@ describe('local planar and outer spatial fusion have one source ledger',()=>{
   expect(fusions[0].product).toBe('steam')
   expect(new Set(fusions.flatMap(f=>f.sources)).size).toBe(fusions.flatMap(f=>f.sources).length)
  })
- it('records verified color discoveries once, separately from stage practices and refinement discounts',()=>{
+ it('records verified color descriptions without granting purchases, discounts or stage practices',()=>{
   const g=game();g.state.research.push('r.coating.entry');g.invalidate()
   const before={...g.state.dimensionProgress.practices},evidence:PaintResult={version:1,complete:true,used:1,budget:8,dilution:1,
    source:{},fusion:{},lines:[{law:'weave',score:.8,gain:0,active:false,ids:['v1','v2'],element:'steam'}]}
   g.noticePaint(evidence);g.noticePaint(evidence)
-  expect(g.state.researchDiscoveries.filter(id=>id==='r.coating.law.weave')).toHaveLength(1)
-  expect(g.researchDiscount('r.coating.law.weave')).toBe(.5)
+  expect(g.state.rules['paint.weave']).toBe('aware');expect(g.state.researchDiscoveries.filter(id=>id==='r.coating.law.weave')).toHaveLength(0)
+  expect(g.researchDiscount('r.coating.law.weave')).toBe(1)
   expect(g.researchDiscount('r.coating.refine.weave')).toBe(1)
   expect(g.state.dimensionProgress.practices).toEqual(before)
  })

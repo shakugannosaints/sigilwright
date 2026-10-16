@@ -11,7 +11,7 @@ import { xfRotate,xfReflect } from '../src/core/sigil/xf'
 import { faceAt,fillArea,paintFaces,regionFill } from '../src/core/paint/areas'
 import { editStroke } from '../src/core/paint/drawing'
 import { areaCoverage } from '../src/core/paint/area-coverage'
-import { paintContext, PLANAR_PAINT_STAGES } from '../src/core/paint/progression'
+import { paintContext } from '../src/core/paint/progression'
 import { exampleDrawing,referenceExamples } from '../src/ui/codex/referenceExamples'
 import { addSpatial } from '../src/core/spatial/ops'
 import { emptySpatialDoc } from '../src/core/spatial/types'
@@ -21,7 +21,7 @@ const fill=(doc:SigilDoc,x:number,y:number,color?:ElementId,strength=1)=>{const 
 const triangle=()=>addShape(emptyDoc(),'tri',{cx:0,cy:0,R:.3,rot:0}).doc
 function game(ward=2){
   const g=new Game();g.state.ward=ward
-  g.state.research=['r.square','r.hex','r.segment','r.fusion','r.coating.entry','r.coating.color.earth','r.coating.color.water','r.coating.color.wind','r.coating.color.magma','r.coating.law.fusionRegion','r.coating.law.boundary','r.coating.capacity']
+  g.state.research=['r.square','r.hex','r.segment','r.fusion','r.coating.entry','r.coating.law.coreRegion','r.coating.color.earth','r.coating.color.water','r.coating.color.wind','r.coating.color.magma','r.coating.law.fusionRegion','r.coating.law.boundary','r.coating.capacity']
   // Isolate geometric coverage from quota dilution. The campaign test below
   // pays actual staged budgets and checks their independent growth.
   g.state.researchLv['r.coating.capacity']=5
@@ -169,36 +169,30 @@ describe('coloring throughout the planar campaign',()=>{
       expect(overlapping.map(r=>r.id),r.id).toEqual([])
     }
   })
-  it('pays fixed bills at every legal stage and verifies the resulting source, confluence and throughput gains',()=>{
-    const g=new Game(),sources:number[]=[],products:number[]=[],throughput:number[]=[]
-    for(let stage=1;stage<=6;stage++){
-      const ward=[4,5,5,5,6,6][stage-1]
-      g.state.ward=ward
-      const future=new Set<string>(PLANAR_PAINT_STAGES.slice(stage))
-      for(const r of R.research.all())if(!r.id.startsWith('r.coating.')&&!r.campaign&&!r.retired&&(r.tier??1)<=ward&&!future.has(r.id)&&!g.state.research.includes(r.id))g.state.research.push(r.id)
-      for(const r of R.rules.all())if(!r.id.startsWith('paint.')&&(r.tier??1)<=ward)g.state.rules[r.id]='mastered'
-      for(const r of R.resources.all())g.state.res[r.id]=new Decimal('1e500')
-      g.invalidate()
-      for(let pass=0;pass<14;pass++)for(const r of R.research.all())if(r.id.startsWith('r.coating.')&&!r.campaign&&g.researchReady(r.id))expect(g.research(r.id),r.id).toBe(true)
-      expect(g.researchLevel('r.coating.capacity')).toBe(stage-1)
-      expect(g.researchLevel('r.coating.refine.coreRegion')).toBe(stage*2)
+  it('pays star-chart bills at each quota grade and keeps source gains functional',()=>{
+    const g=new Game(),sources:number[]=[]
+    g.state.ward=6
+    g.state.research=R.research.all().filter(r=>!r.retired&&!r.disabled).map(r=>r.id)
+    for(const r of R.rules.all())if(!r.id.startsWith('paint.'))g.state.rules[r.id]='mastered'
+    for(const r of R.resources.all())g.state.res[r.id]=new Decimal('1e500')
+    const buy=(id:string)=>{if(g.state.stars.includes(id))return;for(const p of R.stars.must(id).requires)buy(p);expect(g.lightStar(id),id).toBe(true)}
+    buy('s.paintDust.region')
+    for(let grade=1;grade<=6;grade++){
+      if(grade>1)buy('s.'+(grade===2?'paintDust':grade<=4?'paintCrown':'paintSeal')+'.quota'+(grade-1))
+      buy('s.'+(grade<=2?'paintDust':grade<=4?'paintCrown':'paintSeal')+'.refine'+grade)
       const raw=triangle(),filled=fill(raw,0,0,'fire')
+      expect(g.ctx().paint?.grade).toBe(grade)
+      expect(g.ctx().paint?.budget).toBe([8,12,18,26,36,48][grade-1])
       sources.push(g.economicForDoc(filled)!.output.fire.div(g.economicForDoc(raw)!.output.fire).toNumber())
-      if(stage>=2){
-        const doc=example('paint-boundary'),plain={...doc,areaPaint:undefined,shapes:doc.shapes.map(s=>({...s,paint:undefined}))}
-        products.push(g.economicForDoc(doc)!.output.magma.div(g.economicForDoc(plain)!.output.magma).toNumber())
-        if(stage>=4)throughput.push(g.economicForDoc(example('paint-ampCapacity'))!.paint!.amplifier!.capacity)
-      }
-      expect(g.state.flags.ending).not.toBe(1)
     }
     expect(sources.map(n=>Number(n.toFixed(4)))).toEqual([1.3,1.45,1.6,1.75,1.9,2.05])
-    expect(products.map(n=>Number(n.toFixed(4)))).toEqual([1.2333,1.475,1.55,1.625,1.7])
-    expect(throughput).toEqual([10,12,14])
+    buy('s.paintDust.water');buy('s.paintSeal.ampFollow')
+    expect(g.economicForDoc(example('paint-ampCapacity'))!.paint!.amplifier!.capacity).toBe(14)
     expect(g.economicForDoc(example('paint-ampFollow'))!.paint!.amplifier!.follow).toBeCloseTo(1.3)
   })
   it('preserves paid levels and colored works through saves, all resets, and graduation',()=>{
     const g=game(3);g.state.research.push('r.coating.refine.coreRegion');g.state.researchLv['r.coating.refine.coreRegion']=12
-    g.state.rules['paint.coreRegion']='unknown';g.invalidate()
+    g.state.rules['paint.coreRegion']='unknown';delete g.state.flags['fix.paintStars'];g.invalidate()
     const id=g.createDesign('Retained color',fill(triangle(),0,0,'fire')),loaded=new Game(importSave(exportSave(g.state)))
     expect(loaded.state.rules['paint.coreRegion']).toBe('mastered');expect(loaded.researchLevel('r.coating.refine.coreRegion')).toBe(12)
     for(const layer of ['reforge','ascend','unity'] as const){

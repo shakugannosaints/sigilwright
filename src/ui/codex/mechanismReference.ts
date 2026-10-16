@@ -6,6 +6,8 @@ import { ruleDesc } from '../kit/ruleText'
 import { calculationText } from '../kit/calculations'
 import { FUSION_RECIPES } from '../../core/elements'
 import { PLANAR_PAINT_CAPS } from '../../core/paint/types'
+import type { PaintLaw } from '../../core/paint/types'
+import { paintLawStar } from '../../core/paint/stars'
 import { spatialAbilityResearch } from '../../core/spatial/capabilities'
 import { researchFlagText,researchDescription } from '../kit/researchRequirements'
 import { referenceTargetForRule, useWikiReference, type WikiTarget } from './wikiReference'
@@ -37,7 +39,9 @@ export function mechanismReferences(source: ReferenceSource): MechanismReference
     id:'rule-'+r.id,name:t('codex.rule.unknown'),description:ruleHintAvailable(game,r.id)?t(r.hintKey??'codex.rule.hint.'+r.phase):t('codex.description.locked'),facts:[],available:false,
   }:({
     id: 'rule-' + r.id, name: t(r.nameKey), description: ruleDesc(r),
-    facts: [r.id.startsWith('paint.')?t('wiki.catalog.paintSettlement'):t('wiki.catalog.phase', {phase:t('studio.phase.'+r.phase)}),t('wiki.catalog.discovery.'+r.discovery), ...(r.research&&R.research.has(r.research)?[t('wiki.catalog.research',{name:t(R.research.must(r.research).nameKey)})]:[])],
+    facts: [r.id.startsWith('paint.')?t('wiki.catalog.paintSettlement'):t('wiki.catalog.phase', {phase:t('studio.phase.'+r.phase)}),
+      ...(r.id.startsWith('paint.')?[t('wiki.catalog.star',{name:t(R.stars.must(paintLawStar(r.id.slice(6) as PaintLaw)!).nameKey)})]
+        :[t('wiki.catalog.discovery.'+r.discovery),...(r.research&&R.research.has(r.research)?[t('wiki.catalog.research',{name:t(R.research.must(r.research).nameKey)})]:[])])],
   }))
   if (source === 'nodes') return R.nodes.all().filter(n => game.isUnlocked('node', n.id)).map(n => {
     const calculation=calculationText(n.id==='sigil'?'generator':['splitter','merger'].includes(n.id)?'routing':n.id)

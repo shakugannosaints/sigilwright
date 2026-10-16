@@ -26,7 +26,7 @@ function evaluate(id:string,counter=false){
   const a=isSpatial(doc)?analyzeSpatial(doc,ctx,{key:id,document:()=>dependency,planar:()=>child}):analyze(doc,ctx)
   let economy=settleEconomy(a,ctx,undefined,true,undefined,doc).economy
   if(dependency){
-    const g=new Game();g.state.ward=6;g.state.flags.ending=1;g.state.research=R.research.all().filter(r=>!r.disabled&&!r.retired).map(r=>r.id)
+    const g=new Game();g.state.ward=6;g.state.flags.ending=1;g.state.research=R.research.all().filter(r=>!r.disabled&&(!r.retired||r.id.startsWith('r.coating.'))).map(r=>r.id)
     for(const r of R.rules.all())g.state.rules[r.id]='mastered'
     g.invalidate();const childId=g.createDesign('Reference',dependency)
     const placed={...doc,shapes:doc.shapes.map(s=>s.prim==='sub'?{...s,p:{...s.p,did:Number(childId.slice(1))}}:s)}

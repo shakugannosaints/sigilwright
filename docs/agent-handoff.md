@@ -361,9 +361,9 @@ Shell 首次启动现在通过 `shellCacheSeed` 将入场已准备的缓存交�
 
 三维篇章状态独立保存在 `dimensionProgress`，研究使用 `campaign/chapter/requiresPractice`；`spatial/capabilities.ts` 从具体已购研究生成能力集合，不能用主研究数量推断权限。schema 16 的旧权益拆分由 `migrateDimensionResearch` 幂等执行，不授予实践或终局；加载器先通过现有完整字节备份流程保护旧档。新增六元素库存跨普通三层重置保留。
 
-二维染色在第四章后段完成曲线耦合与黄金螺线后入门，第五至六章继续深入。`paint/progression.ts::PLANAR_PAINT_STAGES` 按黄金螺线、地脉之术、地脉延展、完整传递、作品联调、终阶调谐计算阶段，额度与精研从 8／2 级起步，不读阵环编号。研究继续使用原 `r.coating.*` 权益 ID；详见 [染色成长与结算](design/graduation-coating.md)。区域填色与线条共用额度，`area-coverage.ts` 只拆分颜色积分，`regions.ts` 必须以当前有效来源和真实边界结算。`geometryDoc` 仍去色，品质、试炼和图录不读染色收益。子阵按有限经济程序共享根额度；区域超过计算预算时保留基础生产并报告 `regionsComplete=false`。二维已购能力跨毕业保留；`AnalyzeContext.spatialCoating` 与模块预算的 `spatial` 标记保持三维原有阶段及判据，不能将二维区域加成带入三维。
+染色的新购买入口在星图的 paintDust／paintCrown／paintSeal 三分支，对应星尘／冕晶／律印；阶段数据集中于 core/paint/stars.ts。基础描线、区域填色在星尘阶段，交融／对称／母子配色在冕晶阶段，环带／边界／增幅配色在律印阶段。旧 r.coating.* 研究全部 retired，仅作权益凭据；Game.lightStar 扣款后 applyPaintStar 写入凭据和阵律，不能恢复研究页的重复购买。六次共同精研与五次扩容沿用原有等级、额度及系数。新价格尚未校准，旧研究购买模拟器与历史耗时不能作为新流程结论。详见 [染色成长与结算](design/graduation-coating.md)。
 
-二维基础染色工具与经济入门共用染色原理权限，见 [二维染色工具](design/planar-coloring.md)。`areaPaint` 保存可跟随边界的颜色环与清除覆盖，不进入几何品质或试炼评分；区域与 `PaintBand` 的经济效果由共同配色结算入口处理。`boundedFaces` 只构造物理封闭面，编辑器使用独立 `paintFaces` Worker，按真实几何正文拒绝过期结果。改图保色由 `carryAreaPaint`、复制与变换操作维护，不得把冻结的颜色分界加进真实图元。各种预览及分块 Worker 都需显示自己的颜色层，弱色和擦除只能覆盖当前层。二维 `paint`／`fill` 命令与工具、快捷键、草稿恢复均先检查入门权限；已入门后其他墨色仍可作外观，三维编辑权限和经济结算权限仍各自检查。
+二维工具权限由 PaintContext.tools／paintTools／assertPaintEdit 统一检查，工具栏、快捷键、属性面板、批量操作、控制台都要遵守。导入和显示保留作品外观，实际收益按已购墨色与阵律；新购买不自动附送其他颜色。migratePaintStars 以 fix.paintStars 幂等迁移；旧档的工具、部分精研、额度与既有阶段上限保留，新档创建即标记，避免首次购买后重载误获旧档全工具。星位 resetOn: never；重置不自动解锁，也不新增购买提示，原有重置投资预测排除染色星位。三维继续使用独立空间阶段及判据。见 [二维染色工具](design/planar-coloring.md)。
 
 经济 DAG 保留每个原生阵核的实际来源收益与每个引用实例的传递比例。`planarSource` 以来源路径查询单个贡献，不按子阵总产出再次分配，整条引用取最强色契；局部与世界同律取最高评分。几何缓存排除语义配色，经济缓存包含正文、引用变换、研究、额度与 owner。空间几何新增最多四份、有界的纯内容缓存，引用正文与可用状态必须参与签名，不能只缓存根文件。正文遵守不可变编辑契约。
 

@@ -1,5 +1,6 @@
 import { R } from '../../core/registry'
 import type { Game } from '../../core/economy/game'
+import { canPaintTool } from '../../core/paint/progression'
 
 /** A real observation reveals a law even when its paid unlock is still pending. */
 export function ruleRevealed(g: Game, id: string): boolean {
@@ -35,7 +36,7 @@ export function glossaryAvailable(g: Game, entry: { nameKey: string }): boolean 
 }
 
 export function commandAvailable(g: Game, id: string): boolean {
-  if(id==='cmd.paint'||id==='cmd.fill')return g.hasResearch('r.coating.entry')
+  if(id==='cmd.paint'||id==='cmd.fill')return canPaintTool(g.ctx().paint,id==='cmd.fill'?'fill':'stroke')
   if(id==='cmd.ins')return g.hasResearch('r.ins')
   const tool = id.replace(/^cmd\./, '')
   if (R.primitives.has(tool)) return g.isUnlocked('prim', tool)

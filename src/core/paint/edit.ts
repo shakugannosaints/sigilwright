@@ -3,12 +3,14 @@ import { isSpatial } from '../spatial/types'
 import { paintInterval } from './profile'
 import type { PaintContext } from './types'
 import { overpaintIntervals } from './overpaint'
+import { assertPaintEdit } from './progression'
 
 export const BOUNDARY_PAINT_ID = '$boundary'
 /** Both editors and automation use this transaction. Importing a future work never grants editing rights. */
 export function editPaint(doc: SigilDoc, ids: readonly string[], ctx: PaintContext | undefined,
   change: { color?: ElementId; strength?: number; from?: number; to?: number }): SigilDoc {
   if (!ctx || change.color && !ctx.colors.includes(change.color)) throw new Error('coating.locked')
+  if (ctx.tools) assertPaintEdit(ctx, (change.from ?? 0) === 0 && (change.to ?? 1) === 1 ? 'stroke' : 'section', change.color)
   const from = change.from ?? 0, to = change.to ?? 1, strength = change.strength ?? 1
   const selection = new Set(ids)
   const surface = isSpatial(doc) && (selection.has(BOUNDARY_PAINT_ID)

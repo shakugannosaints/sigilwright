@@ -1,3 +1,4 @@
+import Decimal from 'break_eternity.js'
 import { describe,it,expect } from 'vitest'
 import '../src/content'
 import { emptyDoc } from '../src/core/sigil/types'
@@ -65,10 +66,13 @@ describe('shared coloring transactions and versioned compatibility',()=>{
   expect(twice.designs[id]).toEqual(once.designs[id]);expect(twice.flags['dimension.ending']).toBe(1);expect(needsChapterMigrationBackup(twice)).toBe(false)
  })
  it('reports a real next-level economic delta from the existing worker without changing the live wallet or geometric score',()=>{
-  const g=new Game();g.state.ward=6;g.state.flags.ending=1;g.state.research.push('r.coating.entry');g.state.rules['paint.core']='mastered';g.invalidate()
-  const doc=editPaint(addShape(emptyDoc(),'tri',{cx:0,cy:0,R:.3,rot:0}).doc,['s1'],ctx,{color:'fire'}),snapshot=serialize(g.state)
-  const result=new EconomicPreviewEngine().evaluate({seq:1,snapshot,doc,refine:'r.coating.refine.core'})
-  expect(result.marginal).toBeDefined();expect(Number(result.marginal!.after)/Number(result.marginal!.before)).toBeCloseTo(1.225/1.15)
+  const g=new Game();g.state.ward=6;g.state.flags.ending=1;g.state.res.stardust=new Decimal(1000);g.lightStar('s.paintDust.entry');g.invalidate()
+  g.state.res.stardust=new Decimal(0)
+  const doc=editPaint(addShape(emptyDoc(),'tri',{cx:0,cy:0,R:.3,rot:0}).doc,['s1'],ctx,{color:'fire'}),snapshot=serialize(g.state),worker=new EconomicPreviewEngine()
+  const before=worker.evaluate({seq:1,snapshot,doc}).economy
+  const result=worker.evaluate({seq:2,doc,refine:'s.paintDust.refine1'})
+  expect(result.marginal).toBeDefined();expect(Number(result.marginal!.after)/Number(result.marginal!.before)).toBeCloseTo(1.3/1.15)
   expect(serialize(g.state)).toBe(snapshot)
+  expect(worker.evaluate({seq:3,doc}).economy).toEqual(before)
  })
 })

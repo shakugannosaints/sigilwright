@@ -4,6 +4,7 @@ import { deserialize, serialize } from '../../core/save/save'
 import { BAL } from '../economy/balance'
 import { fillTestAlbum } from './albumPresets'
 import { fillGraduationProduction } from './productionPresets'
+import { applyPaintStar, PAINT_STARS } from '../../core/paint/stars'
 
 function discoverAll(g: Game): void {
   for (const r of R.rules.all()) if (r.discovery === 'explore') g.state.rules[r.id] = 'mastered'
@@ -45,6 +46,7 @@ function unlockAll(g: Game): void {
   g.state.life.sealTotal = g.state.life.sealTotal.max(Math.max(...BAL.ch6.album.slotSeals))
   g.state.guide.done = [...new Set([...g.state.guide.done, ...R.guide.all().map(step => step.id)])]
   g.state.stars = [...new Set([...g.state.stars, ...R.stars.all().map(s => s.id)])]
+  for (const s of PAINT_STARS) applyPaintStar(g.state, s.id)
   for (const f of R.familiars.all()) g.state.familiars[f.id] = true
   for (const u of R.upgrades.all()) {
     // Compatibility-only upgrades cap at their already purchased level.

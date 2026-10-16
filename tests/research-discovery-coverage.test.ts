@@ -11,8 +11,10 @@ import { packPreview, unpackPreview } from '../src/ui/studio/preview'
 import { deserialize, serialize } from '../src/core/save/save'
 import { PHI } from '../src/content/primitives/curves'
 import { processingExamples } from './fixtures/processingExamples'
-import { exampleDrawing,exampleForRule } from '../src/ui/codex/referenceExamples'
+import { exampleDrawing,exampleForRule,referenceExamples } from '../src/ui/codex/referenceExamples'
 import Decimal from 'break_eternity.js'
+import { paintLawStar } from '../src/core/paint/stars'
+import { paintLawResearch } from '../src/core/paint/progression'
 
 const put = (doc: SigilDoc, prim: string, p: Record<string, number>) => addShape(doc, prim, p).doc
 const polygon = (prim: string, R = .4) => put(emptyDoc(), prim, { cx: 0, cy: 0, R, rot: Math.PI / 2 })
@@ -126,24 +128,30 @@ describe('complete current one-off geometric research discovery coverage', () =>
   })
 })
 
-describe('ordinary coloring research uses economic discovery evidence',()=>{
-  const studies=R.research.all().filter(r=>!r.campaign&&r.id.startsWith('r.coating.')&&discoverableResearch(r.id))
-  it.each(studies)('$id discovers once through its real coloring example without prematurely applying its effect',r=>{
-    const g=new Game();g.state.ward=6;g.state.flags.ending=1
-    g.state.research=R.research.all().filter(other=>!other.disabled&&!other.retired&&other.id!==r.id).map(r=>r.id)
-    for(const resource of R.resources.all())g.state.res[resource.id]=new Decimal('1e500')
-    for(const rule of R.rules.all())if(rule.research!==r.id)g.state.rules[rule.id]='mastered'
+describe('coloring observations remain separate from star purchases',()=>{
+  it.each(['coreRegion','fusionRegion','boundary','symmetry','reference','ampCapacity','ampFollow'] as const)('%s observations keep ownership and star prices unchanged',law=>{
+    const g=new Game(),id=paintLawResearch(law),rule='paint.'+law,star=paintLawStar(law)!
+    g.state.ward=6;g.state.flags.ending=1
+    g.state.research=R.research.all().filter(r=>(!r.retired&&!r.disabled||r.id.startsWith('r.coating.'))&&r.id!==id).map(r=>r.id)
+    g.state.researchLv['r.coating.capacity']=5
+    for(const r of R.rules.all())if(r.id!==rule)g.state.rules[r.id]='mastered'
+    for(const r of R.resources.all())g.state.res[r.id]=new Decimal('1e500')
     g.invalidate()
-    const rule=r.unlocks.rules![0],sample=exampleForRule(rule)!,drawing=exampleDrawing(sample)
+    const drawing=exampleDrawing(law==='symmetry'?referenceExamples().find(e=>e.id==='paint-ring')!:exampleForRule(rule)!),price=g.starCost(star)
     let doc=drawing.doc
-    if(drawing.dependency){const id=g.createDesign('Example source',drawing.dependency);doc={...doc,shapes:doc.shapes.map(s=>s.prim==='sub'?{...s,p:{...s.p,did:Number(id.slice(1))}}:s)}}
-    const geometry=g.analyzeDoc(doc),economy=g.economicForDoc(doc)!,cost=g.researchCost(r.id)
-    expect(geometry.lines.some(l=>l.rule===rule&&l.active)).toBe(false)
-    expect(economy.paint!.lines.some(l=>'paint.'+l.law===rule&&l.score>.8&&!l.active)).toBe(true)
+    if(drawing.dependency){const child=g.createDesign('Example source',drawing.dependency);doc={...doc,shapes:doc.shapes.map(s=>s.prim==='sub'?{...s,p:{...s.p,did:Number(child.slice(1))}}:s)}}
+    const economy=g.economicForDoc(doc)!
+    if(law==='symmetry'){
+      // Expensive correspondence is evaluated only after purchase.
+      expect(g.ctx().paint!.laws).not.toContain(law)
+      g.noticePaint(economy.paint)
+      expect(g.state.rules[rule]).toBe('unknown');expect(g.hasResearch(id)).toBe(false)
+      expect(g.starCost(star).eq(price)).toBe(true);return
+    }
+    expect(economy.paint!.lines.some(l=>l.law===law&&l.score>.8&&!l.active),JSON.stringify(economy.paint!.lines.filter(l=>l.law===law))).toBe(true)
     g.noticePaint(economy.paint);g.noticePaint(economy.paint)
-    expect(g.state.researchDiscoveries.filter(id=>id===r.id)).toHaveLength(1)
-    expect(g.hasResearch(r.id)).toBe(false)
-    for(const [e,amount]of Object.entries(cost))expect(g.researchCost(r.id)[e].eq(amount.mul(.5))).toBe(true)
+    expect(g.state.rules[rule]).toBe('aware');expect(g.hasResearch(id)).toBe(false)
+    expect(g.researchDiscovered(id)).toBe(false);expect(g.starCost(star).eq(price)).toBe(true)
     expect(g.economicForDoc(doc)!.total.eq(economy.total)).toBe(true)
   })
 })

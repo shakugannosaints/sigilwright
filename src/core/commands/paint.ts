@@ -7,6 +7,7 @@ import { faceAt, fillArea, paintFaces, paintingPaths, regionFill } from '../pain
 import { R } from '../registry'
 import { dist } from '../math/vec'
 import { confluenceBandAt } from '../paint/confluence'
+import { assertPaintEdit } from '../paint/progression'
 
 /** The command and properties panel use the same permission and interval transaction. */
 export function commandPaint(cmd: ParsedCommand, env: CommandEnv) {
@@ -19,6 +20,7 @@ export function commandPaint(cmd: ParsedCommand, env: CommandEnv) {
   const number=(key:string,otherwise:number)=>{const n=cmd.named[key]===undefined?otherwise:env.num(cmd.named[key]);if(n===undefined)throw new Error('cmd.paint.invalid');return n}
   const change={color:color==='clear'?undefined:color as ElementId,strength:number('strength',1),from:number('from',0),to:number('to',1)}
   if(change.to<=change.from)throw new Error('cmd.paint.invalid')
+  if(!isSpatial(env.doc))assertPaintEdit(env.paint,change.from===0&&change.to===1?'stroke':'section',change.color)
   return isSpatial(env.doc)?editPaint(env.doc,ids,env.paint,change):editStroke(env.doc,ids,[change],change.color,change.strength)
 }
 export function commandFill(cmd:ParsedCommand,env:CommandEnv) {
@@ -27,6 +29,7 @@ export function commandFill(cmd:ParsedCommand,env:CommandEnv) {
   const x=env.num(cmd.named.x??'0'),y=env.num(cmd.named.y??'0'),color=cmd.named.color??cmd.positional[0],strength=env.num(cmd.named.strength??'1')
   if(x===undefined||y===undefined||strength===undefined||!color||color!=='clear'&&!ELEMENTS.includes(color as ElementId))throw new Error('cmd.paint.invalid')
   const p={x,y}
+  assertPaintEdit(env.paint,cmd.named.range==='confluence'?'confluence':'fill',color==='clear'?undefined:color as ElementId)
   if(env.doc.shapes.some(s=>{const n=!s.guide&&R.primitives.get(s.prim)?.nested?.(s.p);return n&&dist(p,n.c)<n.r-1e-8}))throw new Error('paint.editor.childHint')
   // Console statements are synchronous; dense drawings use the editor's Worker.
   if(env.doc.shapes.reduce((n,s)=>n+paintingPaths(s).length,0)>192)throw new Error('paint.editor.limit')

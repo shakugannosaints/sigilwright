@@ -21,7 +21,7 @@ const stroke=(d:SigilDoc,id:string,e:ElementId)=>editStroke(d,[id],[{from:0,to:1
 const triangle=()=>addShape(emptyDoc(),'tri',{cx:0,cy:0,R:.3,rot:0}).doc
 function game(){
   const g=new Game();g.state.ward=6
-  for(const r of R.research.all())if(!r.campaign&&!r.retired){g.state.research.push(r.id);if(r.id.startsWith('r.coating.')&&r.levels)g.state.researchLv[r.id]=r.levels}
+  for(const r of R.research.all())if(!r.campaign&&(!r.retired||r.id.startsWith('r.coating.'))){g.state.research.push(r.id);if(r.id.startsWith('r.coating.')&&r.levels)g.state.researchLv[r.id]=r.levels}
   for(const r of R.rules.all())if((r.tier??1)<=6)g.state.rules[r.id]='mastered'
   g.invalidate();return g
 }

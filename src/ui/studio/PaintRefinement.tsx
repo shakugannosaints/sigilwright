@@ -8,10 +8,12 @@ import type { EconomicPreviewReply } from './economicPreviewEngine'
 import { fmt } from '../../core/math/format'
 import { t, useLocale } from '../../i18n'
 import { useUI } from '../store'
+import { paintStar } from '../../core/paint/stars'
 
 /** Explicit comparison runs on the existing economy Worker, never a hidden thumbnail task. */
 export function PaintRefinement({ id }: { id: string }) {
   useLocale()
+  const star=paintStar(id)
   const doc=useStudio(s=>s.doc),design=useStudio(s=>s.designId),nf=useUI(s=>s.settings.numberFormat)
   const level=game.researchLevel(id),context=economicVersion(game,doc),key=id+'|'+level+'|'+context+'|'+JSON.stringify(doc)
   const current=useRef(key);current.current=key
@@ -28,7 +30,7 @@ export function PaintRefinement({ id }: { id: string }) {
     w.postMessage({seq:1,snapshot:analysisSnapshot(game),doc,id:design,refine:id})
   }
   const delta=result&&new Decimal(result.before).gt(0)?new Decimal(result.after).div(result.before).sub(1).mul(100).toNumber():0
-  return <div className="paint-refinement"><p className="dim">{t('coating.marginal')}</p><button className="btn sm" disabled={busy||!game.researchReady(id)} onClick={compare}>{t(busy?'studio.analyzing':'coating.marginal.button')}</button>
+  return <div className="paint-refinement" data-paint-refinement={id}><p className="dim">{star?t('coating.marginal.star',{name:t('star.'+id)}):t('coating.marginal')}</p><button className="btn sm" disabled={busy||!(star?game.starReady(id):game.researchReady(id))} onClick={compare}>{t(busy?'studio.analyzing':'coating.marginal.button')}</button>
     {result?.key===key&&<p className="mono">{t(result.kind ? 'coating.marginal.'+result.kind : 'coating.marginal.result',{before:fmt(result.before,nf,true),after:fmt(result.after,nf,true),delta:Math.max(0,delta).toFixed(2)})}</p>}{error&&<p role="alert">{t('coating.unfinished')}</p>}
   </div>
 }

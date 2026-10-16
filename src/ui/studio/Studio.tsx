@@ -35,6 +35,7 @@ import { InscriptionMenu } from './InscriptionMenu'
 import { useLibrarySummaries } from '../blueprint/useLibrarySummaries'
 import { summariesFor } from '../blueprint/librarySummaries'
 import type { SigilAnalysis, SigilDoc } from '../../core/sigil/types'
+import { canPaintTool } from '../../core/paint/progression'
 const hasDrawing=(doc:SigilDoc)=>doc.shapes.length>0||!!doc.spatial?.objects.length||!!doc.paint?.bands.length||!!doc.areaPaint?.fills.some(f=>f.color)
 
 function createStudioDesign(name: string, doc: SigilDoc, unresolved = false): string | undefined {
@@ -305,7 +306,7 @@ function PlanarStudio() {
       if (s.tool === 'rotate' && e.key === 'Escape') { e.preventDefault(); finishRepeat(); s.backRotation(); return }
       if(s.tool==='paint'&&!ctrl&&!e.altKey&&!e.shiftKey){
         const p=s.planarPaint,mode=k==='b'?'stroke':k==='i'?'picker':k==='g'?'fill':undefined
-        if(mode){e.preventDefault();s.set({planarPaint:{...p,mode,...(mode==='picker'?{}:{target:mode,erase:false})}});return}
+        if(mode){e.preventDefault();if(mode==='fill'&&!canPaintTool(game.ctx().paint,'fill')){useUI.getState().toast({tone:'plain',titleKey:'paint.editor.toolLocked'});return}s.set({planarPaint:{...p,mode,...(mode==='picker'?{}:{target:mode,erase:false}),...(mode==='fill'&&!canPaintTool(game.ctx().paint,p.fillRange==='region'?'fill':p.fillRange)?{fillRange:'region' as const}:{})}});return}
         if(e.key==='Delete'||e.key==='Backspace'||k==='e'){e.preventDefault();s.set({planarPaint:{...p,mode:p.target,erase:!p.erase}});return}
       }
       const edit = editActionFor(e)

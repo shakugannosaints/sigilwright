@@ -13,7 +13,7 @@ import { defaultPaintEditor } from '../src/core/paint/drawing'
 import * as fields from '../src/core/paint/field'
 import { ringSectionAt,sourceWindow,windowRanges } from '../src/core/paint/ring'
 
-function game(){const g=new Game();g.state.ward=6;g.state.life.precisionBest=.02;for(const r of R.research.all())if(!r.campaign&&!r.retired){g.state.research.push(r.id);if(r.id.startsWith('r.coating.')&&r.levels)g.state.researchLv[r.id]=r.levels}for(const r of R.rules.all())if((r.tier??1)<=6)g.state.rules[r.id]='mastered';g.invalidate();return g}
+function game(){const g=new Game();g.state.ward=6;g.state.life.precisionBest=.02;for(const r of R.research.all())if(!r.campaign&&(!r.retired||r.id.startsWith('r.coating.'))){g.state.research.push(r.id);if(r.id.startsWith('r.coating.')&&r.levels)g.state.researchLv[r.id]=r.levels}for(const r of R.rules.all())if((r.tier??1)<=6)g.state.rules[r.id]='mastered';g.invalidate();return g}
 function orbit(n=4,elements?:ElementId[]){
   let d=emptyDoc()
   for(const r of [.72,.82])d=addShape(d,'circle',{cx:0,cy:0,r}).doc

@@ -252,8 +252,13 @@ export interface ResearchDef {
   row: number
 }
 
-/** Star-chart skies: stardust constellations I–III and the crown ring (crowns). */
-export type StarSky = 'I' | 'II' | 'III' | 'IV' | 'V' | 'crown'
+/** Ordinary constellations, the crown ring, and three permanent coloring branches. */
+export const STAR_SKIES = ['I', 'II', 'III', 'IV', 'V', 'crown', 'paintDust', 'paintCrown', 'paintSeal'] as const
+export type StarSky = typeof STAR_SKIES[number]
+export const SKY_CURRENCY: Record<StarSky, 'stardust' | 'crown' | 'seal'> = {
+  I: 'stardust', II: 'stardust', III: 'stardust', IV: 'stardust', V: 'stardust', crown: 'crown',
+  paintDust: 'stardust', paintCrown: 'crown', paintSeal: 'seal',
+}
 
 export interface StarDef {
   tier?: number
