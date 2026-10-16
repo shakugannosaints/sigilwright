@@ -6,8 +6,13 @@ export const TWINKLE = [0, 0, 4, 4, 5, 5, 4, 3, 3, 2, 2, 1, 1, 0] as const
 export function starDegree(x: number): number {
   return Math.max(0, Math.min(6, Math.floor((x - 160) / 100)))
 }
-export function starFrequency(degree: number): number {
-  return 523.2511306011972 * 2 ** (SEMITONES[degree] / 12)
+export function starFrequency(degree: number,octave=0): number {
+  return 523.2511306011972 * 2 ** (SEMITONES[degree] / 12+octave)
+}
+/** Continue the same fixed left-to-right keyboard into the surrounding sky. */
+export function starPitch(x:number){
+  const step=Math.floor((x-160)/100),degree=((step%7)+7)%7,octave=Math.floor(step/7)
+  return {degree,octave,hz:starFrequency(degree,octave),note:STAR_NOTES[degree]+(5+octave)}
 }
 
 /** Match the suffix so a mistaken opening never prevents starting the tune again. */

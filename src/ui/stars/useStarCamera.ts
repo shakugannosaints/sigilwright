@@ -4,15 +4,17 @@ import { wheelGesture } from '../kit/wheelGesture'
 export const STAR_WIDTH = 1000, STAR_HEIGHT = 600
 export const MIN_STAR_ZOOM = .5, MAX_STAR_ZOOM = 3
 export type StarCamera = { x: number; y: number; zoom: number }
+export type StarCameraBounds = {minX:number;maxX:number;minY:number;maxY:number}
+const defaultBounds:StarCameraBounds={minX:0,maxX:STAR_WIDTH,minY:0,maxY:STAR_HEIGHT}
 const initial = (): StarCamera => ({ x: STAR_WIDTH / 2, y: STAR_HEIGHT / 2, zoom: 1 })
-const bounded = (c: StarCamera): StarCamera => ({ ...c, x: Math.max(0, Math.min(STAR_WIDTH, c.x)), y: Math.max(0, Math.min(STAR_HEIGHT, c.y)) })
+const bounded = (c: StarCamera,b=defaultBounds): StarCamera => ({ ...c, x: Math.max(b.minX, Math.min(b.maxX, c.x)), y: Math.max(b.minY, Math.min(b.maxY, c.y)) })
 /** Keep the world point under the cursor stationary when the scale changes. */
-export function zoomStarCamera(c: StarCamera, factor: number, anchor = { x: c.x, y: c.y }): StarCamera {
+export function zoomStarCamera(c: StarCamera, factor: number, anchor = { x: c.x, y: c.y },bounds=defaultBounds): StarCamera {
   const zoom = Math.max(MIN_STAR_ZOOM, Math.min(MAX_STAR_ZOOM, c.zoom * factor))
-  return bounded({ zoom, x: anchor.x + (c.x - anchor.x) * c.zoom / zoom, y: anchor.y + (c.y - anchor.y) * c.zoom / zoom })
+  return bounded({ zoom, x: anchor.x + (c.x - anchor.x) * c.zoom / zoom, y: anchor.y + (c.y - anchor.y) * c.zoom / zoom },bounds)
 }
 
-export function useStarCamera(sky: string, start?: Partial<StarCamera>) {
+export function useStarCamera(sky: string, start?: Partial<StarCamera>, bounds=defaultBounds) {
   const svg = useRef<SVGSVGElement>(null)
   const [camera, setCamera] = useState(() => ({...initial(),...start}))
   const current = useRef(camera)
@@ -36,14 +38,14 @@ export function useStarCamera(sky: string, start?: Partial<StarCamera>) {
         if (matrix) {
           const from = new DOMPoint(0, 0).matrixTransform(matrix.inverse())
           const to = new DOMPoint(gesture.dx, gesture.dy).matrixTransform(matrix.inverse())
-          update(bounded({ ...current.current, x: current.current.x + to.x - from.x, y: current.current.y + to.y - from.y }))
+          update(bounded({ ...current.current, x: current.current.x + to.x - from.x, y: current.current.y + to.y - from.y },bounds))
         }
         return
       }
       const anchor = point(e.clientX, e.clientY)
       if (anchor) {
         const delta = gesture.delta
-        update(zoomStarCamera(current.current, Math.exp(-Math.max(-500, Math.min(500, delta)) * .002), anchor))
+        update(zoomStarCamera(current.current, Math.exp(-Math.max(-500, Math.min(500, delta)) * .002), anchor,bounds))
       }
     }
     el.addEventListener('wheel', wheel, { passive: false })
@@ -69,12 +71,12 @@ export function useStarCamera(sky: string, start?: Partial<StarCamera>) {
       const a = midpoint(prev), b = midpoint(next), from = point(a.x, a.y), to = point(b.x, b.y)
       const distance = (p: typeof prev) => Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y)
       if (from && to) {
-        const c = bounded({ ...current.current, x: current.current.x + from.x - to.x, y: current.current.y + from.y - to.y })
-        update(zoomStarCamera(c, distance(next) / Math.max(1, distance(prev)), from))
+        const c = bounded({ ...current.current, x: current.current.x + from.x - to.x, y: current.current.y + from.y - to.y },bounds)
+        update(zoomStarCamera(c, distance(next) / Math.max(1, distance(prev)), from,bounds))
       }
     } else if (prev.length === 1) {
       const from = point(old.x, old.y), to = point(e.clientX, e.clientY)
-      if (from && to) update(bounded({ ...current.current, x: current.current.x + from.x - to.x, y: current.current.y + from.y - to.y }))
+      if (from && to) update(bounded({ ...current.current, x: current.current.x + from.x - to.x, y: current.current.y + from.y - to.y },bounds))
     }
   }
   const up = (e: PointerEvent<SVGSVGElement>) => {
@@ -82,7 +84,7 @@ export function useStarCamera(sky: string, start?: Partial<StarCamera>) {
     if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId)
   }
   return {
-    svg, camera, reset, zoom: (factor: number) => update(zoomStarCamera(current.current, factor)),
+    svg, camera, reset, focus:(x:number,y:number,zoom:number)=>update(bounded({x,y,zoom},bounds)),zoom: (factor: number) => update(zoomStarCamera(current.current, factor,undefined,bounds)),
     viewBox: `${camera.x - STAR_WIDTH / camera.zoom / 2} ${camera.y - STAR_HEIGHT / camera.zoom / 2} ${STAR_WIDTH / camera.zoom} ${STAR_HEIGHT / camera.zoom}`,
     events: {
       onPointerDown: down, onPointerMove: move, onPointerUp: up, onPointerCancel: up,

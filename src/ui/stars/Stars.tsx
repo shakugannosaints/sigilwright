@@ -14,23 +14,23 @@ import { Icon } from '../kit/Icon'
 import { ResGlyph } from '../shell/TopBar'
 import { sfx } from '../audio/sfx'
 import { BAL } from '../../content/economy/balance'
-import { STAR_SKIES, SKY_CURRENCY, type StarSky } from '../../core/economy/types'
-import { isPaintSky } from '../../core/paint/stars'
+import type { StarSky } from '../../core/economy/types'
 import { useDevice } from '../kit/device'
 import { requestReforge } from '../shell/reforge'
 import { curveRequirementText } from '../kit/calculations'
 import { PrestigeForecast } from '../shell/PrestigeForecast'
 import { logProgress } from './progress'
-import { starDegree, STAR_NOTES } from './melody'
+import { starPitch, STAR_NOTES } from './melody'
 import { StarDust, useStarMusic } from './StarMusic'
 import { MAX_STAR_ZOOM, MIN_STAR_ZOOM, useStarCamera } from './useStarCamera'
+import { CHART_PAINT, DUST_CONSTELLATIONS, STAR_CHARTS, STAR_FIELD_BOUNDS, STAR_FIELD_OVERVIEW, chartForSky, fieldLabels, fieldLink, starField, type StarChart } from './field'
 
 type Sky = StarSky
 const FAR = [[880, 70], [925, 110], [905, 160], [955, 150], [940, 60], [870, 130], [980, 95]]
 const paintLabelLines = (label: string): string[] => {
   const lines: string[] = []
   let current = ''
-  for (const word of label.split(/(?<=-)|\s+/).filter(Boolean)) {
+  for (const word of label.match(/[^\s-]+-?|-/g)??[]) {
     const next = current + (current && !current.endsWith('-') ? ' ' : '') + word
     if (current && next.length > 15) { lines.push(current); current = word }
     else current = next
@@ -263,9 +263,11 @@ export function Stars() {
   const s = game.state
   const curves = useShellDisplay()
   const pick = useUI(s => s.starSky)
-  const skies = STAR_SKIES.filter(k => game.skyOpen(k) || k === pick && isPaintSky(k))
-  const work = skies.filter(k => k !== 'crown' && !isPaintSky(k))
-  const sky: Sky = pick && skies.includes(pick) ? pick : work[work.length - 1] ?? 'I'
+  const focus = useUI(s => s.starFocus)
+  const work = DUST_CONSTELLATIONS.filter(k=>game.skyOpen(k))
+  const chart = pick ? chartForSky(pick) : 'stardust'
+  const sky:Sky=chart==='stardust'?(work.find(k=>k===pick)??work[work.length-1]??'I'):chart==='crown'?'crown':'paintSeal'
+  const paintSky=CHART_PAINT[chart]
   const reduced = useUI(s => s.settings.reduceMotion)
   const music = useStarMusic(sky, game, reduced)
   const mobile = useDevice(s => s.mobile)
@@ -273,25 +275,40 @@ export function Stars() {
   const tabs = useRef<HTMLDivElement>(null)
   useEffect(()=>{
     const nav=tabs.current,active=nav?.querySelector<HTMLElement>('.tab.on')
-    if(nav&&active&&mobile&&isPaintSky(sky))nav.scrollLeft=active.offsetLeft-nav.clientWidth/2+active.clientWidth/2
+    if(nav&&active&&mobile)nav.scrollLeft=active.offsetLeft-nav.clientWidth/2+active.clientWidth/2
   },[sky,mobile,fontScale])
-  const camera = useStarCamera(sky, mobile && isPaintSky(sky) ? {zoom:3,y:100} : undefined)
-  const all = R.stars.all().filter(x => (x.sky ?? 'I') === sky)
+  const camera = useStarCamera(sky,mobile?{x:500,y:300,zoom:1.6}:STAR_FIELD_OVERVIEW,STAR_FIELD_BOUNDS)
+  const all = starField(R.stars.all(),sky)
+  useEffect(()=>{
+    const target=focus&&all.find(s=>s.id===focus)
+    if(target)camera.focus(target.x,target.y,mobile?2.5:1.3)
+  },[focus,sky,mobile])
   const lit = new Set(s.stars)
+  const captions=new Map(all.map(st=>[st.id,paintLabelLines(t(st.nameKey))]))
+  const labelsById=fieldLabels(all.map(st=>({id:st.id,x:st.x,y:st.y,lines:captions.get(st.id)!,cost:lit.has(st.id)?undefined:fmt(game.starCost(st.id),nf)})),fontScale)
   const skyILit = R.stars.all().filter(x => (x.sky ?? 'I') === 'I').every(x => lit.has(x.id))
-  const cur = SKY_CURRENCY[sky]
-  const canLightAll = game.starsReady(sky).length > 0
-  const unlit = all.filter(st => !lit.has(st.id))
+  const cur = chart
+  const primary=all.filter(s=>!s.paint)
+  const canLightAll = primary.length>0&&game.starsReady(sky).length > 0
+  const unlit = primary.filter(st => !lit.has(st.id))
   const nextTier = unlit.length > 0 && unlit.every(st => (st.tier ?? 1) > s.ward)
     ? Math.min(...unlit.map(st => st.tier ?? 1)) : undefined
   // The promotion entry follows the player to every sky (the view opens on the newest one).
   const showWard = !!game.nextWardTier() && (s.ward >= 2 || skyILit || s.life.reforges >= 2)
+  const selectChart=(next:StarChart)=>{music.reset();useUI.setState({starSky:next==='stardust'?work[work.length-1]??'I':next==='crown'?'crown':'paintSeal',starFocus:undefined});sfx('tap')}
   return (
-    <div className="view stars" data-paint-chart={isPaintSky(sky) || undefined} data-panel-layout="stars" style={panelStyle}>
+    <div className="view stars" data-star-field={chart} data-panel-layout="stars" style={panelStyle}>
       <div className="st-chart">
+        <div className="st-field-viewport">
         <svg ref={camera.svg} viewBox={camera.viewBox} {...camera.events} preserveAspectRatio="xMidYMid meet" className={`st-svg sky-${sky}`}>
+          <g className="st-sky-dots" aria-hidden="true">
+            {Array.from({length:160},(_,i)=><circle key={i} cx={-400+((i*137.507)%1800)} cy={-260+((i*i*73.19)%1180)} r={i%11===0?1.7:.8} opacity={.15+(i%5)*.09}/>)}
+            <ellipse cx={500} cy={320} rx={780} ry={480}/>
+            <ellipse cx={500} cy={320} rx={808} ry={500}/>
+          </g>
           <SkyGrid sky={sky} />
-          <StarDust burst={music.burst} reduced={reduced} />
+          <StarDust burst={music.burst} reduced={reduced} field />
+          {chart==='seal'&&<g className="st-seal-centre" aria-hidden="true"><circle cx={500} cy={320} r={165}/><circle cx={500} cy={320} r={190}/>{Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return <line key={i} x1={500+165*Math.cos(a)} y1={320+165*Math.sin(a)} x2={500+190*Math.cos(a)} y2={320+190*Math.sin(a)}/>})}<text x={500} y={325}>{t('res.seal')}</text></g>}
           {sky === 'I' && !showWard && (
             <g className="st-far">
               {FAR.map(([x, y], i) => <circle key={i} cx={x} cy={y} r={1.6} />)}
@@ -299,15 +316,15 @@ export function Stars() {
             </g>
           )}
           {all.flatMap(st => st.requires.filter(q => all.some(a => a.id === q)).map(q => {
-            const a = R.stars.must(q)
-            return <line key={`${q}-${st.id}`} x1={a.x} y1={a.y} x2={st.x} y2={st.y} className={`st-link ${lit.has(q) && lit.has(st.id) ? 'on' : lit.has(q) ? 'half' : ''}`} />
+            const a = all.find(a=>a.id===q)!
+            return <path key={`${q}-${st.id}`} d={fieldLink(a,st)} className={`st-link ${st.paint?'peripheral ':''}${lit.has(q) && lit.has(st.id) ? 'on' : lit.has(q) ? 'half' : ''}`} />
           }))}
           {all.map(st => {
             const on = lit.has(st.id)
-            const labels = isPaintSky(sky) ? paintLabelLines(t(st.nameKey)) : [t(st.nameKey)]
-            const degree = starDegree(st.x), note = STAR_NOTES[degree]
+            const labels = captions.get(st.id)!,label=labelsById.get(st.id)!
+            const {degree,octave,note}=starPitch(st.x)
             const activate = () => {
-              if (on) music.play(st.id, degree)
+              if (on) music.play(st.id, degree,octave)
               else { music.reset(); if (game.lightStar(st.id)) sfx('star') }
             }
             const ready = game.starReady(st.id)
@@ -327,15 +344,16 @@ export function Stars() {
                   {conditions.map(text => <div key={text} className="dim">{text}</div>)}
                 </div> : <div className="mono">{t('stars.note', { note })}</div>} />}>
                 <g role="button" tabIndex={0} aria-label={on ? `${t(st.nameKey)} · ${note}` : t(st.nameKey)} aria-disabled={!on && !afford}
-                  data-note={on ? note : undefined} data-search-title={t(st.nameKey)} data-search-text={t(st.descKey)} data-guide={`star-${st.id}`} className={`st-star ${on ? 'on' : ready ? (afford ? 'ready afford' : 'ready') : 'locked'}${music.playing === st.id ? ' playing' : ''}`}
+                  data-note={on ? STAR_NOTES[degree] : undefined} data-octave={on?5+octave:undefined} data-paint-star={st.paint||undefined} data-search-title={t(st.nameKey)} data-search-text={t(st.descKey)} data-guide={`star-${st.id}`} className={`st-star ${on ? 'on' : ready ? (afford ? 'ready afford' : 'ready') : 'locked'}${music.playing === st.id ? ' playing' : ''}`}
                   onClick={activate} onKeyDown={e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); activate() } }}>
                   <title>{[t(st.nameKey), ...conditions].join(' · ')}</title>
-                  <circle cx={st.x} cy={st.y} r={22} className="st-hit" />
+                  <circle cx={st.x} cy={st.y} r={30} className="st-hit" />
                   <circle cx={st.x} cy={st.y} r={17} className="st-focus-ring" />
                   {on && <circle cx={st.x} cy={st.y} r={11} className="st-halo" />}
                   <path d={`M${st.x},${st.y - 7} L${st.x + 1.6},${st.y - 1.6} L${st.x + 7},${st.y} L${st.x + 1.6},${st.y + 1.6} L${st.x},${st.y + 7} L${st.x - 1.6},${st.y + 1.6} L${st.x - 7},${st.y} L${st.x - 1.6},${st.y - 1.6}Z`} className="st-core" />
-                  <text x={st.x} y={st.y + 24} className="st-label">{labels.map((label,i)=><tspan key={i} x={st.x} dy={i?'1.25em':0}>{label}</tspan>)}</text>
-                  {!on && <text x={st.x} y={st.y + (isPaintSky(sky) ? 56 + (labels.length - 1) * 28 : 44)} className="st-cost">{fmt(cost, nf)}</text>}
+                  {label.leader&&<line x1={st.x} y1={st.y+10} x2={label.x} y2={label.y-12*fontScale} className="st-label-leader"/>}
+                  <text x={label.x} y={label.y} className="st-label">{labels.map((text,i)=><tspan key={i} x={label.x} dy={i?'1.25em':0}>{text}</tspan>)}</text>
+                  {!on && <text x={label.x} y={label.costY} className="st-cost">{fmt(cost, nf)}</text>}
                 </g>
               </Tip>
             )
@@ -345,27 +363,35 @@ export function Stars() {
           <button type="button" className="btn ghost icon" aria-label={t('stars.zoom.out')} title={t('stars.zoom.out')} disabled={camera.camera.zoom <= MIN_STAR_ZOOM} onClick={() => camera.zoom(1 / 1.25)}>−</button>
           <button type="button" className="btn ghost st-camera-reset mono" aria-label={t('stars.zoom.reset')} title={t('stars.zoom.help')} onClick={camera.reset}>{Math.round(camera.camera.zoom * 100)}%</button>
           <button type="button" className="btn ghost icon" aria-label={t('stars.zoom.in')} title={t('stars.zoom.in')} disabled={camera.camera.zoom >= MAX_STAR_ZOOM} onClick={() => camera.zoom(1.25)}><Icon name="plus" size={16} /></button>
+          <button type="button" className="btn ghost small" data-star-overview onClick={()=>camera.focus(STAR_FIELD_OVERVIEW.x,STAR_FIELD_OVERVIEW.y,STAR_FIELD_OVERVIEW.zoom)}>{t('stars.overview')}</button>
+          <button type="button" className="btn ghost small" data-star-focus-paint onClick={()=>{const p=all.find(s=>s.paint)!;camera.focus(p.x,p.y,mobile?2.5:1.3)}}>{t('coating.starLink')}</button>
         </div>
         {showWard ? <WardPanel /> : sky === 'I' && (
           <Tip content={<TipBody title={t('stars.far')} body={t(game.nextWardTier() ? 'stars.far.help' : 'stars.far.next')} />}>
             <div className="st-far-label"><span className="eyebrow">{t('stars.far')}</span></div>
           </Tip>
         )}
+        </div>
         <div className="st-header">
-          <div className="eyebrow">{t(`stars.sky.${sky}.eyebrow`)}</div>
-          <div className="st-title serif">{t(`stars.sky.${sky}`)}</div>
+          <div className="st-heading"><div><div className="eyebrow">{t('stars.chart.eyebrow')}</div>
+          <div className="st-title serif">{t(`stars.chart.${chart}`)}</div></div>
           <div className={`st-dust mono ${cur}`}><ResGlyph id={cur} size={16} /> {fmt(s.res[cur] ?? new Decimal(0), nf)}</div>
-          <Tip content={<TipBody title={t('stars.lightAll')} body={t('stars.lightAll.help')} />}>
-            <button className="btn small st-lightall" disabled={!canLightAll} onClick={() => { if (game.lightAll(sky)) sfx('buy') }}><Icon name="check" size={13} />{t('stars.lightAll')}</button>
-          </Tip>
+          </div>
+          <div className="st-primary-skies" role="group" aria-label={t('stars.chart.choose')}>
+            {STAR_CHARTS.map(k=><button key={k} className={`tab ${k===chart?'on':''}`} data-star-chart={k} onClick={()=>selectChart(k)}>{t(`stars.chart.${k}`)}</button>)}
+          </div>
+          {chart==='stardust'&&<div className="st-skies" ref={tabs} role="group" aria-label={t('stars.constellation.choose')}>
+            {work.map(k=><button key={k} className={`tab ${k===sky?'on':''}`} data-star-constellation={k} onClick={()=>{music.reset();useUI.setState({starSky:k,starFocus:undefined});sfx('tap')}}>{t(`stars.sky.${k}.short`)}</button>)}
+          </div>}
+          <div className="st-purchase-actions">
+          {primary.length>0&&
+          <Tip content={<TipBody title={t('stars.lightMain')} body={t('stars.lightAll.help')} />}>
+            <button className="btn small st-lightall" disabled={!canLightAll} onClick={() => { if (game.lightAll(sky)) sfx('buy') }}><Icon name="check" size={13} />{t('stars.lightMain')}</button>
+          </Tip>}
+          <button className="btn ghost small st-paint-lightall" title={t('stars.lightPaint.help')} disabled={!game.starsReady(paintSky).length} onClick={()=>{if(game.lightAll(paintSky))sfx('buy')}}>{t('stars.lightPaint')}</button>
+          <span className="st-music-hint dim">{t('stars.musicHint')}</span>
+          </div>
           {nextTier !== undefined && <div className="st-lock-reason dim">{t('stars.remainingTier', { tier: nextTier })}</div>}
-          {skies.length > 1 && (
-            <div className="st-skies" ref={tabs}>
-              {skies.map(k => (
-                <button key={k} className={`tab ${k === sky ? 'on' : ''}`} onClick={() => { if (k !== sky) music.reset(); useUI.setState({ starSky: k }); sfx('tap') }}>{t(`stars.sky.${k}.short`)}</button>
-              ))}
-            </div>
-          )}
         </div>
       </div>
       <div className="st-panels" {...reading}>

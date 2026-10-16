@@ -377,7 +377,7 @@ export function RuleDetail({ id, onResearch }: { id?: string; onResearch: (id: s
       </div>
       <div className="cx-d-foot">
         <span className={`chip ${st === 'mastered' ? 'gold' : ''}`}>{t(st === 'aware' && research && game.researchDiscount(research.id) < 1 ? 'codex.discovery.rule' : ruleStateKey(game, r.id))}</span>
-        {paintPurchase && <button className="btn sm" onClick={() => { useUI.setState({starSky:R.stars.must(paintPurchase).sky}); useUI.getState().setView('stars') }}>{t('coating.starLink')}</button>}
+        {paintPurchase && <button className="btn sm" onClick={() => { useUI.setState({starSky:R.stars.must(paintPurchase).sky,starFocus:paintPurchase}); useUI.getState().setView('stars') }}>{t('coating.starLink')}</button>}
         {st !== 'mastered' && research && (game.researchVisible(research.id) || game.researchDiscovered(research.id)) && <button className="cx-research-ref" onClick={() => onResearch(research.id)}>{t(game.researchDiscount(research.id) < 1 ? 'codex.discovery.research' : 'codex.via', { name: research.nameKey })}</button>}
         {st === 'mastered' && deep && (
           <button className="btn sm" onClick={() => onResearch(deep.id)}>

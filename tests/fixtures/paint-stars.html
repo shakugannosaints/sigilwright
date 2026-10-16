@@ -1,3 +1,4 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Color star purchases</title></head><body><div id="root"></div><script>
 const ownedStorage=new Map();Object.defineProperty(window,'localStorage',{value:{getItem:k=>ownedStorage.get(k)??null,setItem:(k,v)=>ownedStorage.set(k,String(v)),removeItem:k=>ownedStorage.delete(k)}});
+window.starMusicTones=[];const scheduled=new WeakMap(),nativeSet=AudioParam.prototype.setValueAtTime,nativeStart=OscillatorNode.prototype.start;AudioParam.prototype.setValueAtTime=function(v,t){scheduled.set(this,v);return nativeSet.call(this,v,t)};OscillatorNode.prototype.start=function(t){window.starMusicTones.push(scheduled.get(this.frequency)??this.frequency.value);return nativeStart.call(this,t)};
 </script><script type="module" src="./paint-stars.tsx"></script></body></html>

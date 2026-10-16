@@ -12,8 +12,8 @@ export function useStarMusic(sky: string, owner: object, reduced: boolean) {
     matcher.current.reset(); setPlaying(undefined); setBurst(0)
     return () => { matcher.current.reset(); clearTimeout(noteTimer.current); clearTimeout(dustTimer.current) }
   }, [sky, owner])
-  const play = (id: string, degree: number) => {
-    playStarNote(starFrequency(degree))
+  const play = (id: string, degree: number,octave=0) => {
+    playStarNote(starFrequency(degree,octave))
     setPlaying(id); clearTimeout(noteTimer.current)
     noteTimer.current = window.setTimeout(() => setPlaying(undefined), 650)
     if (matcher.current.feed(degree, performance.now())) {
@@ -24,22 +24,22 @@ export function useStarMusic(sky: string, owner: object, reduced: boolean) {
   return { play, reset, playing, burst }
 }
 
-export function StarDust({ burst, reduced }: { burst: number; reduced: boolean }) {
+export function StarDust({ burst, reduced,field=false }: { burst: number; reduced: boolean;field?:boolean }) {
   const ink = `st-music-${useId().replaceAll(':', '')}`
   const particles = useMemo(() => !burst ? [] : Array.from({ length: 72 }, () => ({
-    x: 45 + Math.random() * 910, y: 45 + Math.random() * 510,
+    x: (field?-350:45) + Math.random() * (field?1700:910), y: (field?-200:45) + Math.random() * (field?1100:510),
     scale: .65 + Math.random() * .95, delay: Math.random() * 2.6,
     dx: Math.random() * 50 - 25, dy: -25 - Math.random() * 55,
     turn: Math.random() * 60 - 30, duration: 3.8 + Math.random() * 1.5,
-  })), [burst])
+  })), [burst,field])
   const meteors = useMemo(() => !burst ? [] : Array.from({ length: 6 }, (_, i) => ({
-    x: 70 + Math.random() * 600, y: 60 + Math.random() * 280,
+    x: (field?-250:70) + Math.random() * (field?1300:600), y: (field?-180:60) + Math.random() * (field?800:280),
     delay: .35 + i * .72, duration: 1.7 + Math.random() * .7,
-  })), [burst])
+  })), [burst,field])
   if (!burst) return null
   return <g key={burst} className={`st-music-dust${reduced ? ' reduced' : ''}`} aria-hidden="true" data-star-burst={burst} clipPath={`url(#${ink}-bounds)`}>
     <defs>
-      <clipPath id={`${ink}-bounds`}><rect x="12" y="12" width="976" height="576" /></clipPath>
+      <clipPath id={`${ink}-bounds`}><rect x={field?-420:12} y={field?-280:12} width={field?1840:976} height={field?1240:576} /></clipPath>
       <radialGradient id={`${ink}-glow`}>
         <stop stopColor="var(--gold)" stopOpacity=".7" />
         <stop offset=".45" stopColor="var(--gold)" stopOpacity=".2" />

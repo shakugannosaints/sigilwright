@@ -93,6 +93,7 @@ function loadSettings(): Settings {
 interface UIState {
   /** Retain the chosen sky across views, and reset it when another save is loaded. */
   starSky?: StarSky
+  starFocus?: string
   view: View
   prevView: View
   modal: Modal
@@ -215,7 +216,7 @@ onGameReplaced(() => {
   clearGuideFacts()
   useUI.setState(s => ({
     view: 'title', prevView: 'blueprint', modal: null, inkTransition: false, toasts: [],
-    studioDesign: undefined, studioResume: true, studioNonce: s.studioNonce + 1, starSky: undefined,
+    studioDesign: undefined, studioResume: true, studioNonce: s.studioNonce + 1, starSky: undefined,starFocus:undefined,
     gameNonce: s.gameNonce + 1, codexFocus: undefined, codexFocusPassive: false, libraryQuery: defaultLibraryQuery(),
   }))
 })

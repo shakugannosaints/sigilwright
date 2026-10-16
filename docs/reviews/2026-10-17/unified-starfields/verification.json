@@ -1,0 +1,337 @@
+{
+  "baselineCommit": "fb8b10d",
+  "build": {
+    "passed": true,
+    "log": "build.txt",
+    "command": "pnpm build"
+  },
+  "tests": {
+    "failed": 0,
+    "files": [
+      "tests/codex-navigation.test.tsx",
+      "tests/glossary.test.tsx",
+      "tests/investment-production-cache.test.ts",
+      "tests/paint-amplifier.test.ts",
+      "tests/paint-editor.test.ts",
+      "tests/paint-research.test.ts",
+      "tests/prestige-display-performance.test.ts",
+      "tests/prestige-investment.test.ts",
+      "tests/prestige-progress.test.ts",
+      "tests/star-camera.test.ts",
+      "tests/star-field.test.ts",
+      "tests/star-melody.test.ts",
+      "tests/star-reward-balance.test.ts",
+      "tests/starglow-boundary.test.ts",
+      "tests/stars-ui.test.ts",
+      "tests/star_variants.test.ts",
+      "tests/wiki-reference.test.ts"
+    ],
+    "passed": 107,
+    "total": 107
+  },
+  "fonts": {
+    "missingSerif": 0,
+    "glyphs": 1522,
+    "missingSans": 0
+  },
+  "browser": {
+    "layout": [
+      {
+        "locale": "zh-CN",
+        "scale": 1,
+        "chart": "stardust",
+        "constellation": "I",
+        "overlaps": []
+      },
+      {
+        "locale": "zh-CN",
+        "scale": 1,
+        "chart": "stardust",
+        "constellation": "II",
+        "overlaps": []
+      },
+      {
+        "locale": "zh-CN",
+        "scale": 1,
+        "chart": "stardust",
+        "constellation": "III",
+        "overlaps": []
+      },
+      {
+        "locale": "zh-CN",
+        "scale": 1,
+        "chart": "stardust",
+        "constellation": "IV",
+        "overlaps": []
+      },
+      {
+        "locale": "zh-CN",
+        "scale": 1,
+        "chart": "stardust",
+        "constellation": "V",
+        "overlaps": []
+      },
+      {
+        "locale": "zh-CN",
+        "scale": 1,
+        "chart": "crown",
+        "overlaps": []
+      },
+      {
+        "locale": "zh-CN",
+        "scale": 1,
+        "chart": "seal",
+        "overlaps": []
+      },
+      {
+        "locale": "zh-CN",
+        "scale": 1.5,
+        "chart": "stardust",
+        "constellation": "I",
+        "overlaps": []
+      },
+      {
+        "locale": "zh-CN",
+        "scale": 1.5,
+        "chart": "stardust",
+        "constellation": "II",
+        "overlaps": []
+      },
+      {
+        "locale": "zh-CN",
+        "scale": 1.5,
+        "chart": "stardust",
+        "constellation": "III",
+        "overlaps": []
+      },
+      {
+        "locale": "zh-CN",
+        "scale": 1.5,
+        "chart": "stardust",
+        "constellation": "IV",
+        "overlaps": []
+      },
+      {
+        "locale": "zh-CN",
+        "scale": 1.5,
+        "chart": "stardust",
+        "constellation": "V",
+        "overlaps": []
+      },
+      {
+        "locale": "zh-CN",
+        "scale": 1.5,
+        "chart": "crown",
+        "overlaps": []
+      },
+      {
+        "locale": "zh-CN",
+        "scale": 1.5,
+        "chart": "seal",
+        "overlaps": []
+      },
+      {
+        "locale": "en-US",
+        "scale": 1,
+        "chart": "stardust",
+        "constellation": "I",
+        "overlaps": []
+      },
+      {
+        "locale": "en-US",
+        "scale": 1,
+        "chart": "stardust",
+        "constellation": "II",
+        "overlaps": []
+      },
+      {
+        "locale": "en-US",
+        "scale": 1,
+        "chart": "stardust",
+        "constellation": "III",
+        "overlaps": []
+      },
+      {
+        "locale": "en-US",
+        "scale": 1,
+        "chart": "stardust",
+        "constellation": "IV",
+        "overlaps": []
+      },
+      {
+        "locale": "en-US",
+        "scale": 1,
+        "chart": "stardust",
+        "constellation": "V",
+        "overlaps": []
+      },
+      {
+        "locale": "en-US",
+        "scale": 1,
+        "chart": "crown",
+        "overlaps": []
+      },
+      {
+        "locale": "en-US",
+        "scale": 1,
+        "chart": "seal",
+        "overlaps": []
+      },
+      {
+        "locale": "en-US",
+        "scale": 1.5,
+        "chart": "stardust",
+        "constellation": "I",
+        "overlaps": []
+      },
+      {
+        "locale": "en-US",
+        "scale": 1.5,
+        "chart": "stardust",
+        "constellation": "II",
+        "overlaps": []
+      },
+      {
+        "locale": "en-US",
+        "scale": 1.5,
+        "chart": "stardust",
+        "constellation": "III",
+        "overlaps": []
+      },
+      {
+        "locale": "en-US",
+        "scale": 1.5,
+        "chart": "stardust",
+        "constellation": "IV",
+        "overlaps": []
+      },
+      {
+        "locale": "en-US",
+        "scale": 1.5,
+        "chart": "stardust",
+        "constellation": "V",
+        "overlaps": []
+      },
+      {
+        "locale": "en-US",
+        "scale": 1.5,
+        "chart": "crown",
+        "overlaps": []
+      },
+      {
+        "locale": "en-US",
+        "scale": 1.5,
+        "chart": "seal",
+        "overlaps": []
+      }
+    ],
+    "nativePurchasedNote": true,
+    "marginalComparisonRetained": true,
+    "toolbarFocusUsesSameCanvas": true,
+    "stardust": {
+      "colors": [
+        "fire",
+        "earth",
+        "water",
+        "wind"
+      ],
+      "tools": [
+        "stroke",
+        "section",
+        "fill"
+      ],
+      "laws": [
+        "core",
+        "coreRegion"
+      ],
+      "budget": 12,
+      "primaryNodes": 12,
+      "paintNodes": 9
+    },
+    "crown": {
+      "colors": [
+        "fire",
+        "earth",
+        "water",
+        "wind",
+        "steam",
+        "magma",
+        "thunder",
+        "dust"
+      ],
+      "tools": [
+        "stroke",
+        "section",
+        "fill",
+        "confluence"
+      ],
+      "laws": [
+        "core",
+        "symmetry",
+        "reference",
+        "coreRegion",
+        "fusionRegion"
+      ],
+      "budget": 26,
+      "primaryNodes": 18,
+      "paintNodes": 11
+    },
+    "seal": {
+      "colors": [
+        "fire",
+        "earth",
+        "water",
+        "wind",
+        "steam",
+        "magma",
+        "thunder",
+        "dust",
+        "fireWind",
+        "earthWater",
+        "fireEarthWater",
+        "fireEarthWind",
+        "fireWaterWind",
+        "earthWaterWind",
+        "aether"
+      ],
+      "tools": [
+        "stroke",
+        "section",
+        "fill",
+        "band",
+        "confluence"
+      ],
+      "laws": [
+        "core",
+        "symmetry",
+        "duality",
+        "weave",
+        "domain",
+        "link",
+        "reference",
+        "ampCapacity",
+        "ampFollow",
+        "coreRegion",
+        "fusionRegion",
+        "boundary"
+      ],
+      "budget": 48,
+      "primaryNodes": 0,
+      "paintNodes": 18
+    },
+    "retainedAfterAllResets": true,
+    "bulkMainLeavesOptionalPaintUnpurchased": true,
+    "themeKeyboardAndCosmeticOnly": true,
+    "mobilePurchaseFocusPan": true,
+    "errors": []
+  },
+  "limits": {
+    "fullSuite": false,
+    "numericCalibration": false,
+    "audioEvidence": "Native Web Audio frequency scheduling",
+    "audioListeningReview": false,
+    "physicalMobile": false,
+    "snapshot": "lastSeen is normalized; all other GameState fields compared"
+  },
+  "date": "2026-10-17"
+}

@@ -47,7 +47,7 @@ export function PaintToolbar({result}:{result?:PaintResult}) {
     <header className="paint-mode-head">
       <button className="btn ghost sm" data-paint-draw onClick={()=>st.setTool('select')}><Icon name="select" size={14}/>{t('paint.editor.draw')}</button>
       <strong>{t('paint.editor.title')}</strong><span className="paint-mobile-current" style={{color}}>{t('res.'+p.color)}</span><Help article="painting">{t('paint.editor.help')}</Help>
-      <button className="btn ghost sm" data-paint-stars onClick={()=>{useUI.setState({starSky:'paintDust'});useUI.getState().setView('stars')}}>{t('coating.starLink')}</button>
+      <button className="btn ghost sm" data-paint-stars onClick={()=>{useUI.setState({starSky:'paintDust',starFocus:'s.paintDust.entry'});useUI.getState().setView('stars')}}>{t('coating.starLink')}</button>
     </header>
     <div className="paint-owner" title={st.name}><span>{t('paint.editor.editing')}</span><strong>{st.name}</strong>{st.designId&&<span className="mono">#{st.designId.slice(1)}</span>}</div>
     {st.paintReturn&&<button className="btn ghost sm paint-return" onClick={()=>{st.set({paintOpenDesign:st.paintReturn!.id});useUI.getState().openStudio(st.paintReturn!.id)}}>{t('paint.editor.returnParent',{name:st.paintReturn.name})}</button>}
