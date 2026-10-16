@@ -1,0 +1,959 @@
+{
+  "revision": "59918675c5e6e182fae84a6ff0d2585022249f22",
+  "boundary": "Synthetic geometric reconstructions, not the missing player save; no pairing rule or player state is modified.",
+  "context": {
+    "wardTier": 6,
+    "capacity": 1000,
+    "precision": 0.00001,
+    "symCap": 30,
+    "junctionCap": 1000,
+    "paint": false,
+    "coefficient": 0.5
+  },
+  "rows": [
+    {
+      "name": "starflower-76",
+      "shapes": 76,
+      "active": 75,
+      "symmetry": 8,
+      "nativeCores": 32,
+      "derivedCores": 112,
+      "lenses": 8,
+      "eligible": 16,
+      "greedy": {
+        "count": 7,
+        "value": 0.07712953644680083,
+        "pairs": [
+          {
+            "sources": [
+              "core:int:25",
+              "core:int:2"
+            ],
+            "domains": [
+              "s1",
+              "s26"
+            ]
+          },
+          {
+            "sources": [
+              "core:int:31",
+              "core:int:4"
+            ],
+            "domains": [
+              "s1",
+              "s54"
+            ]
+          },
+          {
+            "sources": [
+              "core:int:33",
+              "core:int:5"
+            ],
+            "domains": [
+              "s1",
+              "s47"
+            ]
+          },
+          {
+            "sources": [
+              "core:int:54",
+              "core:int:1"
+            ],
+            "domains": [
+              "s1",
+              "s5"
+            ]
+          },
+          {
+            "sources": [
+              "core:int:83",
+              "core:int:7"
+            ],
+            "domains": [
+              "s1",
+              "s19"
+            ]
+          },
+          {
+            "sources": [
+              "core:int:81",
+              "core:int:12"
+            ],
+            "domains": [
+              "s1",
+              "s40"
+            ]
+          },
+          {
+            "sources": [
+              "core:int:88",
+              "core:int:13"
+            ],
+            "domains": [
+              "s1",
+              "s12"
+            ]
+          }
+        ]
+      },
+      "economicCount": 7,
+      "unused": [
+        {
+          "id": "core:int:15",
+          "element": "water",
+          "center": {
+            "x": -0.8581871203528267,
+            "y": -0.17070403176411234
+          },
+          "baseOutput": 0.003840296085826812
+        },
+        {
+          "id": "core:int:103",
+          "element": "fire",
+          "center": {
+            "x": -0.408660533501346,
+            "y": -0.08128763417338689
+          },
+          "baseOutput": 2.5797541283958004e-14
+        }
+      ],
+      "oracle": {
+        "complete": true,
+        "states": 176482,
+        "maxCount": {
+          "count": 8,
+          "value": 0.07712918359507309,
+          "pairs": [
+            {
+              "sources": [
+                "core:int:54",
+                "core:int:1"
+              ],
+              "domains": [
+                "s1",
+                "s5"
+              ],
+              "product": "steam",
+              "value": 0.0003770103359333636
+            },
+            {
+              "sources": [
+                "core:int:103",
+                "core:int:13"
+              ],
+              "domains": [
+                "s1",
+                "s12"
+              ],
+              "product": "steam",
+              "value": 7.109572334820905e-9
+            },
+            {
+              "sources": [
+                "core:int:88",
+                "core:int:7"
+              ],
+              "domains": [
+                "s1",
+                "s19"
+              ],
+              "product": "steam",
+              "value": 3.008250912174707e-7
+            },
+            {
+              "sources": [
+                "core:int:25",
+                "core:int:2"
+              ],
+              "domains": [
+                "s1",
+                "s26"
+              ],
+              "product": "steam",
+              "value": 0.055587954911304194
+            },
+            {
+              "sources": [
+                "core:int:83",
+                "core:int:15"
+              ],
+              "domains": [
+                "s1",
+                "s33"
+              ],
+              "product": "steam",
+              "value": 1.7618183016008727e-7
+            },
+            {
+              "sources": [
+                "core:int:81",
+                "core:int:12"
+              ],
+              "domains": [
+                "s1",
+                "s40"
+              ],
+              "product": "steam",
+              "value": 4.2975013031067235e-7
+            },
+            {
+              "sources": [
+                "core:int:33",
+                "core:int:5"
+              ],
+              "domains": [
+                "s1",
+                "s47"
+              ],
+              "product": "steam",
+              "value": 0.007816636507007386
+            },
+            {
+              "sources": [
+                "core:int:31",
+                "core:int:4"
+              ],
+              "domains": [
+                "s1",
+                "s54"
+              ],
+              "product": "steam",
+              "value": 0.013346667974204132
+            }
+          ]
+        },
+        "maxValue": {
+          "count": 7,
+          "value": 0.07712953644680083,
+          "pairs": [
+            {
+              "sources": [
+                "core:int:54",
+                "core:int:1"
+              ],
+              "domains": [
+                "s1",
+                "s5"
+              ],
+              "product": "steam",
+              "value": 0.0003770103359333636
+            },
+            {
+              "sources": [
+                "core:int:88",
+                "core:int:13"
+              ],
+              "domains": [
+                "s1",
+                "s12"
+              ],
+              "product": "steam",
+              "value": 1.0318300628759241e-7
+            },
+            {
+              "sources": [
+                "core:int:83",
+                "core:int:7"
+              ],
+              "domains": [
+                "s1",
+                "s19"
+              ],
+              "product": "steam",
+              "value": 7.337852151607135e-7
+            },
+            {
+              "sources": [
+                "core:int:25",
+                "core:int:2"
+              ],
+              "domains": [
+                "s1",
+                "s26"
+              ],
+              "product": "steam",
+              "value": 0.055587954911304194
+            },
+            {
+              "sources": [
+                "core:int:81",
+                "core:int:12"
+              ],
+              "domains": [
+                "s1",
+                "s40"
+              ],
+              "product": "steam",
+              "value": 4.2975013031067235e-7
+            },
+            {
+              "sources": [
+                "core:int:33",
+                "core:int:5"
+              ],
+              "domains": [
+                "s1",
+                "s47"
+              ],
+              "product": "steam",
+              "value": 0.007816636507007386
+            },
+            {
+              "sources": [
+                "core:int:31",
+                "core:int:4"
+              ],
+              "domains": [
+                "s1",
+                "s54"
+              ],
+              "product": "steam",
+              "value": 0.013346667974204132
+            }
+          ]
+        }
+      },
+      "share": "SWDP1.eNq1md1y20YMhd-F1w5nsQD2x4_RXnZy4bHVVtPEciVPm4zH7x5QMrErkQRJRbmxLIqLQx4AH3eXb81_m_1hu3tu7uGu-Wf7_NTcN0-bw_av5-aueX74upHvh9eH_Z9fdv9v9p9ikMP73e710Nz_AZ_vPs7tvr01WxksUSZGPe0em_u35vD3w8umnN8cQH47bP49Dn3Zb7_Kscft_vHLRo6_dCMevzX37q55_H782Mvflt_f7_rxvh_vl4_3dQDsA-DyANFFcCEmgBSYYqjCUR-OloaDajT3o9ka3VJ2mH0g5x0EYLn1Y7jW5cjEcsi55AKB_DAwrEvGUSKoxOt-e3X837rj4OV697vX4_85IGUmlyhj8C5W2rHXjr9CG1pPKOlw2TvizLmWTr10uqmzol6J5F4kT99f4gQpgnfIPvkgWTgpgBSVI4cQJTx4v9ZbcNpJUle3VzfdhdLGZh-v0R_xF7TbuwQYMj7GmBggsMvJAUgznnQIOCJJCoHBRy_6gwYBJQIUJAyMXKEwSGNOECnK_XoKCRzW4sqPLuLtxX3rfMrEnpkIpZBqbaUP2PhZ6-5FEpVAYCEoBfCYGVP2VR9GHxk5g5M6kf-l2Fa5qwACi0BXSpveKn9gBkBLxcecVf5AAdBQ5NMQZ5rAAf6GD1zljJ_kzCqFAWdiiECcgtwqefmsxZUzvnDmhuK-TSCpQ4KUJIEc6urxZa5h0We9vedZ9MofP8kf0bggZlfQJ5EhYlc5rADykwD6KXXbYkVQd75l8YoLGPNYGdRBytK5QJrKXDJwrFOUNt2wSSuXKwycZGENdSY46vyotZU3vvDmhtrYcs5RhifvMaHMCGpx5ZCf4dBKd8-TiEoitEh0gU5F6jlpO2Ku8BcVRGiB6Gpt019UEOEMiJbrj_lblkbW2qhL4-iseQSEUouDNkElDlrEWaMxMBMxZvKQ5bmcQR7PtbwiBwtybipPLUoto6RTYMeSkFpdQYRzIFrr8UUyFUZowWh8fj7krRTEKpMVR2jh6Hp102PFEc7gaIX-iMWkPKLCo1GdId4-dBYsT0jJ080rJq1cITGwUm5Qpq9iY8IQXJ1HUvJQIc8txbmzmqWQnJQ7SqnX4sojmuHRWn8v8lj2cEwgDRj6ITK7UDAdVhyRiaOrxU2HlUY0R6Pl-mMOK4yowGhsNXTJNrmJPpPzKxVS6NAkdNZJDPKYXYoCHi9ekGNfiyt0yNgM-glxbjOz7AK5KPsyMjbX24hKIrZIdIW_53lkZRFPsmi4t1NEZhcLlsOsLOqu7heImw4ri9jcN16lP-awsojNDeURsn3ILFiocNl2nmTOKoWBkSETCOkSBYQzZQUOW3tBVyuHVubQglqPMpFOclKtrRBiG0Jrrb3IoFKIDQoNsdn34dxKwTBXEcQGgq5XtswNSqBgE2iF_Ii5QQEUCoD2D997jdO7ltOrloe5HfSgQAkFKFYwTtnJZUpTS3XIZx1L-RAKH6xYxq5lUAaEwoDpWNBiJCJ5PcWyGcl4tnQM2uqhtLoVy9gqCuVVUmne6Vi-Bc6JKIvz5HM6T6Q2YyjNaMWaXpoHbbhQGs4K1W3ZEgqcIzn5rENpB4XSQdOhzCVQ1I6IpSOsWLF75shFBcCYYv3wiVr1Xb_MhrKmm1FrvtscWBBKJgsyMZDbk65Ff_ZyT0s-Lil569EeteLjkornFp3sKcbgfJZriqGurKgVH5dU_DROj6-xT4GWlHtoBQlJPA8B0XkvrssL8-fNt9ffjzHEus_vPwC4Vr5C"
+    },
+    {
+      "name": "starflower-60",
+      "shapes": 60,
+      "active": 59,
+      "symmetry": 8,
+      "nativeCores": 32,
+      "derivedCores": 112,
+      "lenses": 8,
+      "eligible": 16,
+      "greedy": {
+        "count": 7,
+        "value": 0.0008627994320285356,
+        "pairs": [
+          {
+            "sources": [
+              "core:int:47",
+              "core:int:2"
+            ],
+            "domains": [
+              "s1",
+              "s26"
+            ]
+          },
+          {
+            "sources": [
+              "core:int:51",
+              "core:int:1"
+            ],
+            "domains": [
+              "s1",
+              "s5"
+            ]
+          },
+          {
+            "sources": [
+              "core:int:49",
+              "core:int:7"
+            ],
+            "domains": [
+              "s1",
+              "s19"
+            ]
+          },
+          {
+            "sources": [
+              "core:int:64",
+              "core:int:5"
+            ],
+            "domains": [
+              "s1",
+              "s47"
+            ]
+          },
+          {
+            "sources": [
+              "core:int:81",
+              "core:int:4"
+            ],
+            "domains": [
+              "s1",
+              "s54"
+            ]
+          },
+          {
+            "sources": [
+              "core:int:83",
+              "core:int:13"
+            ],
+            "domains": [
+              "s1",
+              "s12"
+            ]
+          },
+          {
+            "sources": [
+              "core:int:88",
+              "core:int:15"
+            ],
+            "domains": [
+              "s1",
+              "s33"
+            ]
+          }
+        ]
+      },
+      "economicCount": 7,
+      "unused": [
+        {
+          "id": "core:int:12",
+          "element": "water",
+          "center": {
+            "x": -0.48612395389215185,
+            "y": -0.7275359107647271
+          },
+          "baseOutput": 0.004618772309084139
+        },
+        {
+          "id": "core:int:90",
+          "element": "fire",
+          "center": {
+            "x": -0.2314875970915009,
+            "y": -0.3464456717927272
+          },
+          "baseOutput": 1.098398066546324e-12
+        }
+      ],
+      "oracle": {
+        "complete": true,
+        "states": 176482,
+        "maxCount": {
+          "count": 8,
+          "value": 0.0009137167881783017,
+          "pairs": [
+            {
+              "sources": [
+                "core:int:51",
+                "core:int:1"
+              ],
+              "domains": [
+                "s1",
+                "s5"
+              ],
+              "product": "steam",
+              "value": 0.00026555969462913113
+            },
+            {
+              "sources": [
+                "core:int:90",
+                "core:int:13"
+              ],
+              "domains": [
+                "s1",
+                "s12"
+              ],
+              "product": "steam",
+              "value": 2.9796289206380227e-8
+            },
+            {
+              "sources": [
+                "core:int:83",
+                "core:int:7"
+              ],
+              "domains": [
+                "s1",
+                "s19"
+              ],
+              "product": "steam",
+              "value": 3.027087124537162e-7
+            },
+            {
+              "sources": [
+                "core:int:49",
+                "core:int:2"
+              ],
+              "domains": [
+                "s1",
+                "s26"
+              ],
+              "product": "steam",
+              "value": 0.0003174045445068427
+            },
+            {
+              "sources": [
+                "core:int:88",
+                "core:int:15"
+              ],
+              "domains": [
+                "s1",
+                "s33"
+              ],
+              "product": "steam",
+              "value": 2.9796289206380223e-8
+            },
+            {
+              "sources": [
+                "core:int:81",
+                "core:int:12"
+              ],
+              "domains": [
+                "s1",
+                "s40"
+              ],
+              "product": "steam",
+              "value": 1.7728499557553538e-7
+            },
+            {
+              "sources": [
+                "core:int:64",
+                "core:int:5"
+              ],
+              "domains": [
+                "s1",
+                "s47"
+              ],
+              "product": "steam",
+              "value": 0.00001280841824904313
+            },
+            {
+              "sources": [
+                "core:int:47",
+                "core:int:4"
+              ],
+              "domains": [
+                "s1",
+                "s54"
+              ],
+              "product": "steam",
+              "value": 0.00031740454450684274
+            }
+          ]
+        },
+        "maxValue": {
+          "count": 8,
+          "value": 0.0009137167881783017,
+          "pairs": [
+            {
+              "sources": [
+                "core:int:51",
+                "core:int:1"
+              ],
+              "domains": [
+                "s1",
+                "s5"
+              ],
+              "product": "steam",
+              "value": 0.00026555969462913113
+            },
+            {
+              "sources": [
+                "core:int:90",
+                "core:int:13"
+              ],
+              "domains": [
+                "s1",
+                "s12"
+              ],
+              "product": "steam",
+              "value": 2.9796289206380227e-8
+            },
+            {
+              "sources": [
+                "core:int:83",
+                "core:int:7"
+              ],
+              "domains": [
+                "s1",
+                "s19"
+              ],
+              "product": "steam",
+              "value": 3.027087124537162e-7
+            },
+            {
+              "sources": [
+                "core:int:49",
+                "core:int:2"
+              ],
+              "domains": [
+                "s1",
+                "s26"
+              ],
+              "product": "steam",
+              "value": 0.0003174045445068427
+            },
+            {
+              "sources": [
+                "core:int:88",
+                "core:int:15"
+              ],
+              "domains": [
+                "s1",
+                "s33"
+              ],
+              "product": "steam",
+              "value": 2.9796289206380223e-8
+            },
+            {
+              "sources": [
+                "core:int:81",
+                "core:int:12"
+              ],
+              "domains": [
+                "s1",
+                "s40"
+              ],
+              "product": "steam",
+              "value": 1.7728499557553538e-7
+            },
+            {
+              "sources": [
+                "core:int:64",
+                "core:int:5"
+              ],
+              "domains": [
+                "s1",
+                "s47"
+              ],
+              "product": "steam",
+              "value": 0.00001280841824904313
+            },
+            {
+              "sources": [
+                "core:int:47",
+                "core:int:4"
+              ],
+              "domains": [
+                "s1",
+                "s54"
+              ],
+              "product": "steam",
+              "value": 0.00031740454450684274
+            }
+          ]
+        }
+      },
+      "share": "SWDP1.eNq1mduS2jgQht_F18SlbnXrwGPsXm7lYophd6kkMAEqh5qad08bxm2BbBkRcjMDxtKH_5Y-W-K1-bbeHza7bbOERfNps31uls3z-rD5b9ssmu3Tl7W8Pxyf9v9-3n1f7z84I4f3u93x0Cz_gY-L93O7d6_NRhpLLxOtnnerZvnaHP5_elkP5zcHkM8O66-npi_7zRc5ttrsV5_Xcvyla7H60SzNoln9PP3by9-W394WfXvs2-Pt7THtwPYd2Ns78MaDcT4ABMfkXdId9d3Rrd1B0pr71lxq3VI0NqIjgwYcsFz6qbvWRM_EcsiYYByBfJAF5nqEU8Rxv7m7_7-644Dyffe74-l1dJYikwkUrUPjE7bv2f5PsKFFslIOE9EQR44pOvTo8NBkhZ5AYg-J09cXOEDwgMYyBnRShTMBZFAZMha8dA-ItdlCN8vOM0nG1ePpxXRhmMbFeVzDH8kXdLZ3BShg0HsfGMCxicEAyGQ8cwjYW5ISAgN6FH42QUCNAIMSsiArCFkZYwBPXq4XyQUwNoWrP7oeHw_H1mCIxMhMZGUgpWy1D5T1U5vuVRHVQFBSUHCANrINEZN56NGz5QhGxom8lsFWla4KCEoGuhNdzFb9AzMCuhU-lqz6BwYB5ZAPuc60gJn-8huuegYnPVNFyDzjnQfi4ORSCeV_ClfP4OCZB8KxDSClswQhSAHZpaMHh2eNkn3q472sIqp_cNI_wrgyZjegz5BcsVUJq4BwUkC_RS9HrArqzi9FXPEFxjJWB3WSKnGulKaYaweOzRS1TddsMsrbCVmSLK6hLgRDXR4pW32Dg28eyLYtx-ileUC0wcoTQQpXD-GMhyrTvSyiVRPZkomu1KlKvTRtZ8yKfK2KyJZEdDe7mK9VEdkZEd3OH8t3WBqV1kZdGUefmkdEKGMxmyZWjWNLxqlhZGFa6yMhRLkvR5Dbc4pX5dhBOQ_FU2tlLFspp8iOpSApXUVk50RUm_FVMVVGtiSj8efz3LcyIKpCVh3Zko7upxczVh3ZGR1V8EciJvURDT4a5eR6e-fcsDwhNU_3XDEZZQUii1IuUB5fJcZgnTNpHUnNQ4N5HgnnLmqWgWRkuFsZ6ilcfUQzPqrN96qOwx5OUUiZQ98hswuFYsKqIyrq6G54MWG1Ec3Z6Hb-WMIqIxpkNLYaunabXERfyfmVCql0aFI6dYisjtEEL-JByYIMYwpX6VBhM-g34NxGZtkFMl72ZaRtTLcR1URcMtEd-V7WkdVFPOmifG9ngMwuFkoJs7qo-3Z_AF5MWF3ExX3jKv5YwuoiLm4oj5jtHXPDQoWHbedJ51QRsiBdJBDTBXIWLsgqHC7tBd1Ndq08Q4tq0cqDdJCTUrZKiMsSqo32qoJqIS5YKNdmPw_nVgqFcFVBXFDQ_eRSuKfffM4_M5QNVIEfwpVfnrbrH8e_T_3LDezj2y9En44c"
+    },
+    {
+      "name": "two-element-ring-24",
+      "shapes": 24,
+      "active": 24,
+      "symmetry": 8,
+      "nativeCores": 16,
+      "derivedCores": 0,
+      "lenses": 8,
+      "eligible": 16,
+      "greedy": {
+        "count": 6,
+        "value": 3.700952961424986,
+        "pairs": [
+          {
+            "sources": [
+              "core:s9",
+              "core:s11"
+            ],
+            "domains": [
+              "s7",
+              "s10"
+            ]
+          },
+          {
+            "sources": [
+              "core:s6",
+              "core:s8"
+            ],
+            "domains": [
+              "s4",
+              "s7"
+            ]
+          },
+          {
+            "sources": [
+              "core:s14",
+              "core:s18"
+            ],
+            "domains": [
+              "s13",
+              "s16"
+            ]
+          },
+          {
+            "sources": [
+              "core:s17",
+              "core:s21"
+            ],
+            "domains": [
+              "s16",
+              "s19"
+            ]
+          },
+          {
+            "sources": [
+              "core:s20",
+              "core:s24"
+            ],
+            "domains": [
+              "s19",
+              "s22"
+            ]
+          },
+          {
+            "sources": [
+              "core:s3",
+              "core:s5"
+            ],
+            "domains": [
+              "s1",
+              "s4"
+            ]
+          }
+        ]
+      },
+      "economicCount": 6,
+      "unused": [
+        {
+          "id": "core:s2",
+          "element": "fire",
+          "center": {
+            "x": 0.5688554626338737,
+            "y": 0.11315238676935437
+          },
+          "baseOutput": 2.6649907200000005
+        },
+        {
+          "id": "core:s23",
+          "element": "fire",
+          "center": {
+            "x": 0.4822523751354762,
+            "y": -0.32223073515136924
+          },
+          "baseOutput": 2.6649907200000005
+        },
+        {
+          "id": "core:s12",
+          "element": "water",
+          "center": {
+            "x": -0.4822523751354763,
+            "y": 0.32223073515136924
+          },
+          "baseOutput": 0.5710694400000002
+        },
+        {
+          "id": "core:s15",
+          "element": "water",
+          "center": {
+            "x": -0.5688554626338737,
+            "y": -0.11315238676935449
+          },
+          "baseOutput": 0.5710694400000002
+        }
+      ],
+      "oracle": {
+        "complete": true,
+        "states": 2139,
+        "maxCount": {
+          "count": 8,
+          "value": 4.9346039485666475,
+          "pairs": [
+            {
+              "sources": [
+                "core:s2",
+                "core:s6"
+              ],
+              "domains": [
+                "s1",
+                "s4"
+              ],
+              "product": "steam",
+              "value": 0.616825493570831
+            },
+            {
+              "sources": [
+                "core:s3",
+                "core:s23"
+              ],
+              "domains": [
+                "s1",
+                "s22"
+              ],
+              "product": "steam",
+              "value": 0.616825493570831
+            },
+            {
+              "sources": [
+                "core:s5",
+                "core:s9"
+              ],
+              "domains": [
+                "s4",
+                "s7"
+              ],
+              "product": "steam",
+              "value": 0.616825493570831
+            },
+            {
+              "sources": [
+                "core:s8",
+                "core:s12"
+              ],
+              "domains": [
+                "s7",
+                "s10"
+              ],
+              "product": "steam",
+              "value": 0.616825493570831
+            },
+            {
+              "sources": [
+                "core:s11",
+                "core:s15"
+              ],
+              "domains": [
+                "s10",
+                "s13"
+              ],
+              "product": "steam",
+              "value": 0.616825493570831
+            },
+            {
+              "sources": [
+                "core:s14",
+                "core:s18"
+              ],
+              "domains": [
+                "s13",
+                "s16"
+              ],
+              "product": "steam",
+              "value": 0.616825493570831
+            },
+            {
+              "sources": [
+                "core:s17",
+                "core:s21"
+              ],
+              "domains": [
+                "s16",
+                "s19"
+              ],
+              "product": "steam",
+              "value": 0.616825493570831
+            },
+            {
+              "sources": [
+                "core:s20",
+                "core:s24"
+              ],
+              "domains": [
+                "s19",
+                "s22"
+              ],
+              "product": "steam",
+              "value": 0.616825493570831
+            }
+          ]
+        },
+        "maxValue": {
+          "count": 8,
+          "value": 4.9346039485666475,
+          "pairs": [
+            {
+              "sources": [
+                "core:s2",
+                "core:s6"
+              ],
+              "domains": [
+                "s1",
+                "s4"
+              ],
+              "product": "steam",
+              "value": 0.616825493570831
+            },
+            {
+              "sources": [
+                "core:s3",
+                "core:s23"
+              ],
+              "domains": [
+                "s1",
+                "s22"
+              ],
+              "product": "steam",
+              "value": 0.616825493570831
+            },
+            {
+              "sources": [
+                "core:s5",
+                "core:s9"
+              ],
+              "domains": [
+                "s4",
+                "s7"
+              ],
+              "product": "steam",
+              "value": 0.616825493570831
+            },
+            {
+              "sources": [
+                "core:s8",
+                "core:s12"
+              ],
+              "domains": [
+                "s7",
+                "s10"
+              ],
+              "product": "steam",
+              "value": 0.616825493570831
+            },
+            {
+              "sources": [
+                "core:s11",
+                "core:s15"
+              ],
+              "domains": [
+                "s10",
+                "s13"
+              ],
+              "product": "steam",
+              "value": 0.616825493570831
+            },
+            {
+              "sources": [
+                "core:s14",
+                "core:s18"
+              ],
+              "domains": [
+                "s13",
+                "s16"
+              ],
+              "product": "steam",
+              "value": 0.616825493570831
+            },
+            {
+              "sources": [
+                "core:s17",
+                "core:s21"
+              ],
+              "domains": [
+                "s16",
+                "s19"
+              ],
+              "product": "steam",
+              "value": 0.616825493570831
+            },
+            {
+              "sources": [
+                "core:s20",
+                "core:s24"
+              ],
+              "domains": [
+                "s19",
+                "s22"
+              ],
+              "product": "steam",
+              "value": 0.616825493570831
+            }
+          ]
+        }
+      },
+      "share": "SWDP1.eNq9ls2O2jAUhd_Fa4h8f_zHY7TLqosRRDNRh0ADaqkQ794bhtgQJ0QjNV1FsWN_vscnxz6rX2VzqHa1WsFC_ajqjVqpTXmoXmu1UPXLtpT34-_dsnwvt2V9XDZV_bpEls5mtzse1OobfF_cRrRvZ1XJFDLX07Gb3Vqtzurw9rIv0yh1AOk7lD-vE-ybaitt66pZv5fSvm9HrE9qpQsOmgJa1qjBgsGFWv9p23Vwho00ae21ZZCOpm0nj9YTE5I12gd_uSw6InZE-fZGPDbVI85Y741hi5bIO3IdDoAETt46G8gw-YX6cl0Gmlae4_WbYImDYe05kEXt7tjUsSmy38rT_2G3u3Bl81Ol0TnnDYDoFrwGkK8_-AzGEYvKYAAd2mmlTUeUBY4pTYhI2pGRWUkKizSPKNU6aTXsrOxVVmzw4Ng5zcjWg6Y7su3Issoxnechu44s-zaq8jI3bqRnRp9S2XdEMcSwyoLrmyfuau62XrVQOOuATTuUGeV5xw4dO4zpPB8bdIwO_VzrnnPjH9W3-rTWkOIq5VWudt9CUs8Hsec5FCl6JWNhDBpmTaAZ3MMfDDG62pwb1XsuegwvSOk1rPdgWA-YXhw7qXiMrTaJRhUfDs3cfCxL79VMBZELjBCkN4DMco-PGQYpxHLJZ8PHIIOUZIOa516-reDzsQ0xwyCFWC75gJs65FSCcgFIJC4zzpO1-qHkmGetPUYVn4seEw1SpA0dk30r336yQfdP3khikmFKsuyk7FspbfFkjnIRtHR4g1I5a4P38BhpmCItOyzngqfLWEq0wftf5uIb_vMZjjHHMOVYpnbuohtwOkRNYQNLn_VsRbV7dAyzdtiY1v8SLTf1ujwdv16Z7fvlL0rB7bg"
+    }
+  ]
+}
