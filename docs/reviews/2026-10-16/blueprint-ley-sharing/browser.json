@@ -1,0 +1,21 @@
+{
+  "replacement": {
+    "menu": true,
+    "libraryDrop": true,
+    "capacityReuse": true,
+    "validLinksKept": true,
+    "invalidLinksRemoved": true,
+    "undoRedo": true
+  },
+  "ley": {
+    "fileExport": true,
+    "shareCode": true,
+    "fileImport": true,
+    "confirmationCancel": true,
+    "nodePositionsKept": true,
+    "undo": true,
+    "invalidRejected": true
+  },
+  "mobileEnglishPanel": true,
+  "errors": []
+}

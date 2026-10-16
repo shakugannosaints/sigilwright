@@ -1,0 +1,3 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blueprint replacement and ley sharing</title></head><body><div id="root"></div><script>
+const ownedStorage=new Map();Object.defineProperty(window,'localStorage',{value:{getItem:k=>ownedStorage.get(k)??null,setItem:(k,v)=>ownedStorage.set(k,String(v)),removeItem:k=>ownedStorage.delete(k)}});
+</script><script type="module" src="./blueprint-ley-sharing.tsx"></script></body></html>

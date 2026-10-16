@@ -10,11 +10,12 @@ import {
 } from '@xyflow/react'
 import '@xyflow/react/dist/base.css'
 import { R } from '../../core/registry'
-import type { Blueprint as BP, BPNode } from '../../core/graph/types'
+import type { BPNode } from '../../core/graph/types'
+import type { GameState } from '../../core/economy/types'
 import { inkRecipe } from '../../core/ink/production'
 import { useStudio } from '../studio/studioStore'
 import { t, useLocale } from '../../i18n'
-import { game } from '../runtime'
+import { game, saveNow } from '../runtime'
 import { useGameChange, useUI } from '../store'
 import { DEPLOY_FLAG, deployFx, edgeActions, edgeHover, edgeTypes, nodeActions, nodeTypes, type BPData } from './nodes'
 import { DND_TYPE, Library, Upgrades } from './panels'
@@ -33,24 +34,49 @@ const placementPosition = (x: number, y: number) => useUI.getState().settings.bl
 const toggleSnap = () => useUI.getState().setSettings({ blueprintSnap: !useUI.getState().settings.blueprintSnap })
 
 // ── Undo stack for blueprint edits ─────────────────────────────
-const undoStack: BP[] = []
-const redoStack: BP[] = []
+type EditState=Pick<GameState,'blueprint'|'ley'|'spatialWorld'|'worldPlans'>
+// Saved world plans are immutable; keep their list by reference rather than cloning
+// every archived blueprint for every mouse gesture.
+const captureEdit=():EditState=>({...clone({blueprint:game.state.blueprint,ley:game.state.ley,spatialWorld:game.state.spatialWorld}),worldPlans:game.state.worldPlans})
+function restoreEdit(s:EditState) {
+  game.state.ley=clone(s.ley)
+  game.state.spatialWorld={...clone(s.spatialWorld),revision:game.state.spatialWorld.revision+1,run:{key:'',seconds:0}}
+  game.state.worldPlans=s.worldPlans
+  game.setBlueprint(s.blueprint,false)
+}
+const undoStack: EditState[] = []
+const redoStack: EditState[] = []
+let historyOwner=game
+function checkHistoryOwner(){if(historyOwner!==game){undoStack.length=0;redoStack.length=0;historyOwner=game}}
 function record() {
-  undoStack.push(clone(game.state.blueprint))
+  checkHistoryOwner()
+  undoStack.push(captureEdit())
   if (undoStack.length > 80) undoStack.shift()
   redoStack.length = 0
 }
 function undo() {
+  checkHistoryOwner()
   const prev = undoStack.pop()
   if (!prev) return
-  redoStack.push(clone(game.state.blueprint))
-  game.setBlueprint(prev)
+  redoStack.push(captureEdit())
+  restoreEdit(prev)
 }
 function redo() {
+  checkHistoryOwner()
   const nx = redoStack.pop()
   if (!nx) return
-  undoStack.push(clone(game.state.blueprint))
-  game.setBlueprint(nx)
+  undoStack.push(captureEdit())
+  restoreEdit(nx)
+}
+
+function replaceNode(id:string,type:string,design?:string):boolean {
+  if(!game.canReplaceNode(id,type,design))return false
+  record()
+  const result=game.replaceNode(id,type,design)
+  if(!result)return false
+  saveNow();sfx('place',{tone:3})
+  useUI.getState().toast({tone:'gold',titleKey:'bp.replace.done',params:result})
+  return true
 }
 
 function toNodes(selected: Set<string>): Node[] {
@@ -62,17 +88,19 @@ function toEdges(selected: Set<string>): Edge[] {
   return game.state.blueprint.links.map(l => ({ id: l.id, source: l.from, sourceHandle: l.fromPort, target: l.to, targetHandle: l.toPort, type: 'flow', selected: selected.has(l.id) }))
 }
 
-interface PaletteState { x: number; y: number; flow: { x: number; y: number }; from?: { node: string; port: string } }
+interface PaletteState { x: number; y: number; flow: { x: number; y: number }; from?: { node: string; port: string }; replace?:string }
 
 function Palette({ state, onClose }: { state: PaletteState; onClose: () => void }) {
   const locale = useLocale()
   const summaries = summariesFor(game)
   const summaryRevision = useSyncExternalStore(summaries.subscribe, summaries.snapshot)
   const display = useBlueprintDisplay()
-  const room = !!display && display.slotsUsed < display.slotsMax
+  const target=state.replace?game.state.blueprint.nodes.find(n=>n.id===state.replace):undefined
+  const released=target&&R.nodes.get(target.type)?.usesSlot&&game.generatorEnabled(target)?1:0
+  const room = !!display && display.slotsUsed-released < display.slotsMax
   const canAddSigil = game.isUnlocked('node', 'sigil') && room
   const canAddType = (type: string) => game.isUnlocked('node', type) && (!R.nodes.get(type)?.usesSlot || room)
-    && (type !== 'ink-source' || !game.state.blueprint.nodes.some(n => n.type === type))
+    && (!['ink-source','world-source','world-core'].includes(type) || !game.state.blueprint.nodes.some(n => n.id!==target?.id&&n.type === type))
   const snap = useUI(s => s.settings.blueprintSnap)
   const [q, setQ] = useState('')
   const [idx, setIdx] = useState(0)
@@ -94,15 +122,18 @@ function Palette({ state, onClose }: { state: PaletteState; onClose: () => void 
       const a = summaries.current(game, id)
       if (state.from && a?.kind !== 'amplifier') continue
       const type=a?.kind==='processing'?'ink-dyer':'sigil'
-      out.push({ key: `d:${id}`, label: d.name, design: id, type, enabled:type==='sigil'?(a?.kind === 'generator' || canAddSigil):game.hasResearch('r.ink.processing')&&canAddType(type) })
+      // As with the library, never solve every drawing while rendering a picker.
+      // The one chosen replacement is validated exactly by Game.replaceNode.
+      const available=type==='sigil'?(a?.kind==='generator'||canAddSigil||!!state.replace&&!a):game.hasResearch('r.ink.processing')&&canAddType(type)
+      out.push({ key: `d:${id}`, label: d.name, design: id, type, enabled:available&&!(target?.type===type&&target.design===id) })
     }
     for (const nt of R.nodes.all()) {
       if (nt.id === 'sigil' || !game.isUnlocked('node', nt.id)) continue
-      out.push({ key: `n:${nt.id}`, label: t(nt.nameKey), icon: nt.icon, type: nt.id, enabled: canAddType(nt.id) })
+      out.push({ key: `n:${nt.id}`, label: t(nt.nameKey), icon: nt.icon, type: nt.id, enabled:canAddType(nt.id)&&!(target?.type===nt.id&&!target.design) })
     }
     const qq = q.trim().toLowerCase()
     return qq ? out.filter(i => i.label.toLowerCase().includes(qq)) : out
-  }, [q, state.from, summaryRevision, canAddSigil, room, locale, display])
+  }, [q, state.from, state.replace, summaryRevision, canAddSigil, room, locale, display])
   const hasAltar = items.some(i => i.type === 'altar')
   useEffect(() => {
     if (hasAltar) guideFact('altar-palette')
@@ -110,6 +141,7 @@ function Palette({ state, onClose }: { state: PaletteState; onClose: () => void 
   }, [hasAltar])
   const pick = (i: (typeof items)[number]) => {
     if (!i.enabled) return
+    if(state.replace){if(replaceNode(state.replace,i.design?game.designNodeType(i.design):i.type,i.design))onClose();else useUI.getState().toast({tone:'plain',titleKey:'bp.replace.unavailable'});return}
     record()
     const p = placementPosition(state.flow.x, state.flow.y - 40)
     const id = game.addNode(i.design?game.designNodeType(i.design):i.type, p.x, p.y, i.design)
@@ -122,7 +154,8 @@ function Palette({ state, onClose }: { state: PaletteState; onClose: () => void 
     onClose()
   }
   return (
-    <div ref={box} className="palette panel" style={{ left: pos.x, top: pos.y }} onPointerDown={e => e.stopPropagation()}>
+    <div ref={box} className="palette panel" role="dialog" aria-label={t(state.replace?'bp.replace':'bp.palette.search')} style={{ left: pos.x, top: pos.y }} onPointerDown={e => e.stopPropagation()}>
+      {state.replace&&<div className="pal-replace-head"><strong>{t('bp.replace')}</strong><button className="btn ghost sm" onClick={onClose}>{t('common.close')}</button><p>{t('bp.replace.help')}</p></div>}
       <button className="pal-row" aria-pressed={snap} onClick={toggleSnap}><Icon name="snap" size={16} /><span>{t('bp.snap')}</span><span className="pal-tag">{t(snap ? 'bp.snap.on' : 'bp.snap.off')}</span></button>
       <div className="pal-search"><Icon name="search" size={14} />
         <input autoFocus className="pal-input" value={q} placeholder={t('bp.palette.search')}
@@ -165,6 +198,8 @@ function Canvas() {
   const [sel, setSel] = useState<Set<string>>(new Set())
   const [nodes, setNodes] = useState<Node[]>(() => toNodes(new Set()))
   const [palette, setPalette] = useState<PaletteState | null>(null)
+  const [dropTarget,setDropTarget]=useState<string>()
+  const shownNodes=useMemo(()=>nodes.map(n=>({...n,className:n.id===dropTarget?'bp-replace-target':undefined})),[nodes,dropTarget])
   const wrap = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const root = wrap.current
@@ -295,7 +330,7 @@ function Canvas() {
   // Right-click on a node: the node's actions, each with its shortcut. When the
   // node is part of a multi-selection, the actions apply to the whole selection.
   const nodeMenu = (id: string, x: number, y: number) => {
-    const group = selRef.current.has(id) && selRef.current.size > 1 ? [...selRef.current] : [id]
+    const group = selRef.current.has(id) && selRef.current.size > 1 ? [...selRef.current].filter(key=>game.state.blueprint.nodes.some(n=>n.id===key)) : [id]
     if (group.length === 1 && !selRef.current.has(id)) { setSel(new Set([id])); setNodes(toNodes(new Set([id]))) }
     const bn = game.state.blueprint.nodes.find(n => n.id === id)
     const links = game.state.blueprint.links.filter(l => group.includes(l.from) || group.includes(l.to))
@@ -304,6 +339,10 @@ function Canvas() {
     const items: MenuEntry[] = []
     items.push({ label: t('bp.snap'), icon: 'snap', hint: t(snap ? 'bp.snap.on' : 'bp.snap.off'), onSelect: toggleSnap }, 'sep')
     if (!many && bn?.design) items.push({ label: t('ctx.edit'), icon: 'studio', hint: t('ctx.dbl'), onSelect: () => editNode(bn) })
+    if(!many&&bn)items.push({label:t('bp.replace'),icon:'duplicate',onSelect:()=>{
+      const r=wrap.current!.getBoundingClientRect()
+      setPalette({x:x-r.left,y:y-r.top,flow:{x:bn.x,y:bn.y},replace:id})
+    }})
     items.push({ label: t('ctx.dup'), icon: 'duplicate', hint: 'Ctrl D', disabled: !game.canDuplicateNodes(group), onSelect: () => dupNodes(group) })
     items.push({ label: t('ctx.unlink'), icon: 'cut', disabled: !links.length, onSelect: () => { record(); game.disconnect(links.map(l => l.id)); sfx('delete') } })
     items.push('sep')
@@ -374,17 +413,21 @@ function Canvas() {
         const r = rbtn.current
         if (r?.down && !r.moved && Math.hypot(e.clientX - r.x, e.clientY - r.y) > 5) r.moved = true
       }}
-      onDragOver={e => { if (e.dataTransfer.types.includes(DND_TYPE)) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy' } }}
+      onDragOver={e => { if (e.dataTransfer.types.includes(DND_TYPE)) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy';setDropTarget((e.target as Element).closest<HTMLElement>('.react-flow__node')?.dataset.id) } }}
+      onDragLeave={e=>{if(!(e.relatedTarget instanceof window.Node)||!e.currentTarget.contains(e.relatedTarget))setDropTarget(undefined)}}
       onDrop={e => {
         const id = e.dataTransfer.getData(DND_TYPE)
-        if (!id) return
+        if (!id||!game.state.designs[id]) return
         e.preventDefault()
+        const target=(e.target as Element).closest<HTMLElement>('.react-flow__node')?.dataset.id
+        setDropTarget(undefined)
+        if(target){if(!replaceNode(target,game.designNodeType(id),id))useUI.getState().toast({tone:'plain',titleKey:'bp.replace.unavailable'});return}
         place(id, rf.screenToFlowPosition({ x: e.clientX, y: e.clientY }, { snapToGrid: false }))
       }}>
       <ReactFlow
         snapToGrid={snap} snapGrid={GRID}
         nodeDragThreshold={3}
-        nodes={nodes} edges={edges} nodeTypes={nodeTypes} edgeTypes={edgeTypes}
+        nodes={shownNodes} edges={edges} nodeTypes={nodeTypes} edgeTypes={edgeTypes}
         onNodesChange={onNodesChange} onEdgesChange={onEdgesChange as never}
         onConnect={onConnect} onConnectStart={(_, p) => { connectFrom.current = p }} onConnectEnd={onConnectEnd}
         isValidConnection={isValidConnection} onDelete={({ nodes: ns, edges: es }) => onDelete(ns, es)}

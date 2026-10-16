@@ -2545,6 +2545,69 @@ export class Game {
   /** Place a processing drawing in an apparatus, using its geometric kind. */
   designNodeType(id:string):string { return this.productionShape(id)?.kind==='processing'?'ink-dyer':'sigil' }
 
+  /** Validate against the graph with the old node's slot and uniqueness claim released. */
+  private replacementNode(id:string,type:string,design?:string):BPNode|undefined {
+    const old=this.state.blueprint.nodes.find(n=>n.id===id),def=R.nodes.get(type)
+    if(!old||!def||!this.isUnlocked('node',type)||old.type===type&&old.design===design)return
+    if(design&&(!this.state.designs[design]||!['sigil','ink-dyer','ink-mixer'].includes(type)))return
+    if(type==='sigil'&&!design)return
+    const shape=design?this.productionShape(design):undefined
+    if(design&&(type==='sigil'?shape?.kind==='processing':shape?.kind!=='processing'||!this.hasResearch('r.ink.processing')||!this.designReady(design)))return
+    if(['ink-source','world-source','world-core'].includes(type)&&this.state.blueprint.nodes.some(n=>n.id!==id&&n.type===type))return
+    let cfg=old.type===type?{...old.cfg}:{}
+    if(old.design!==design) {
+      delete cfg.solveHeld;delete cfg.resumeAfterSolve
+      if(['ink-dyer','ink-mixer'].includes(type))cfg.queued=0
+    }
+    if(type==='merger')cfg={separate:1,...cfg}
+    if(type==='world-core')cfg={externalOpen:1,...cfg}
+    if(type==='sigil'&&shape?.kind==='amplifier')cfg={separate:1,...cfg}
+    if(type==='sigil'&&design&&!this.designReady(design))cfg={...cfg,disabled:1,solveHeld:1}
+    let next:BPNode={id,type,x:old.x,y:old.y,...(design?{design}:{}),...(Object.keys(cfg).length?{cfg}:{})}
+    const used=this.slotsUsed({nodes:this.state.blueprint.nodes.filter(n=>n.id!==id),links:[]})
+    if(this.nodeUsesSlot(next)&&used>=this.slotsMax()) {
+      // As with ordinary placement, a generator may be staged while switched off.
+      if(!this.isGeneratorNode(next))return
+      next={...next,cfg:{...next.cfg,disabled:1}}
+    }
+    return next
+  }
+
+  canReplaceNode(id:string,type:string,design?:string):boolean {return !!this.replacementNode(id,type,design)}
+
+  /** Replace atomically, preserving identity/positions and only wires with valid endpoint ports. */
+  replaceNode(id:string,type:string,design?:string):{kept:number;removed:number}|null {
+    const next=this.replacementNode(id,type,design)
+    if(!next)return null
+    const old=this.state.blueprint,w=this.state.spatialWorld
+    const affected=old.links.filter(l=>l.from===id||l.to===id).length
+    const points=old.nodes.filter(n=>R.nodes.get(n.type)?.usesSlot)
+    this.state.ley={...this.state.ley,pos:{...this.state.ley.pos,...Object.fromEntries(points.map((n,i)=>[n.id,this.state.ley.pos[n.id]??defaultLeyPos(i,points.length)]))}}
+    const spatial=next.type==='sigil'&&!!next.design&&isSpatial(this.state.designs[next.design]?.doc)
+    if(w.placements.some(p=>p.node===id)&&!spatial)
+      this.state.worldPlans=[...(this.state.worldPlans??[]),{name:'原空间布局',blueprint:clone(old),placements:clone(w.placements),hub:w.hub,core:w.core}]
+    this.state.blueprint={nodes:old.nodes.map(n=>n.id===id?next:n),links:old.links.map(l=>({...l}))}
+    this.state.spatialWorld={...w,placements:w.placements.filter(p=>p.node!==id||spatial),
+      hub:type==='world-source'?id:w.hub===id?undefined:w.hub,
+      core:type==='world-core'?id:w.core===id?undefined:w.core,revision:w.revision+1,run:{key:'',seconds:0}}
+    this._ley=undefined;this._flow=undefined
+    const ports=new Map<string,Set<string>>()
+    const hasPort=(nodeId:string,port:string,dir:'in'|'out')=>{
+      if(!ports.has(nodeId)) {
+        const node=this.state.blueprint.nodes.find(n=>n.id===nodeId)
+        ports.set(nodeId,new Set(node?(R.nodes.get(node.type)?.ports(node,this.nodeEnv(node))??[]).map(p=>`${p.dir}:${p.id}`):[]))
+      }
+      return ports.get(nodeId)!.has(`${dir}:${port}`)
+    }
+    // Identity is unchanged, so no new graph path/cycle is introduced. Leave
+    // unrelated wires alone, including dormant wires from other edited drawings.
+    this.state.blueprint.links=this.state.blueprint.links.filter(l=>l.from!==id&&l.to!==id||hasPort(l.from,l.fromPort,'out')&&hasPort(l.to,l.toPort,'in'))
+    const kept=this.state.blueprint.links.filter(l=>l.from===id||l.to===id).length
+    this.recordAction('blueprint',{blueprint:this.state.blueprint})
+    this.blueprintChanged()
+    return {kept,removed:affected-kept}
+  }
+
   addNode(type: string, x: number, y: number, design?: string, cfg?: Record<string, number>): string | null {
     if (!this.canAddNode(type, design)) return null
     const id = this.uid('n')

@@ -19,6 +19,7 @@ import { sfx } from '../audio/sfx'
 import { buildLeySnapIndex, LEY_DISK_LIMIT as LIMIT, snap } from './snap'
 import { leyRuleDesc } from '../kit/ruleText'
 import { wheelGesture } from '../kit/wheelGesture'
+import { LeyLineSharing } from './LeyLineSharing'
 
 type Tool = 'move' | 'line'
 const clone = (s: LeyState): LeyState => JSON.parse(JSON.stringify(s))
@@ -428,6 +429,7 @@ export function LeyMap() {
           <div className="ley-count mono">{t('ley.active', { n: an.model.active.length })}</div>
         </div>
         <div className="an-lines scroll">
+          <LeyLineSharing onApply={lines=>{commit({...game.state.ley,lines});setSel([]);setDrag(null)}}/>
           <div className="an-group ley-presets">
             <div className="an-eyebrow eyebrow">{t('ley.presets')}</div>
             <select className="field" aria-label={t('ley.presets')} value={presetId} onChange={e => {

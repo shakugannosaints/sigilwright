@@ -1,5 +1,7 @@
 # 技术交接
 
+- 阵位图线条分享使用 `core/ley/share.ts` 的 `SWL1.`：只存有序端点坐标，不导出线 ID、节点位置、作品或进度。一次最多 512 条、解码文本 128 KiB，拒绝非有限／盘外／退化线。`LeyLineSharing` 的导入须确认，替换整组线，保留 `ley.pos`；超出当前生效数量的线沿用休眠规则，走 `LeyMap.commit` 的保存与撤销。`Game.replaceNode` 原位保留节点 ID 和蓝图位置，先扣除旧节点再核算阵位与唯一设施；同类保留配置、加工稿变化清空排队量，跨类型用默认配置，仅核验相邻连线的端口。空间作品替换继续保留兼容的世界位置；不兼容时归档原布局并移出。蓝图撤销快照包含阵位／空间布局，保存布局列表按不可变引用保留，不回退资源或生产时钟；切换 Game 后清空旧历史。UI 复用搜索选择器，图库拖到节点上替换，拖到空白处仍新增；节点间普通拖动仍只移动。不要在选择器渲染中同步解算整个图库，只有实际选中的目标执行精确检查。浏览器回归：`tools/audits/blueprint-ley-sharing.mjs`。
+
 - 启动阻塞会自动显示“存档恢复与反馈”，QQ 群号统一取 `ui/about.ts` 的 `COMMUNITY_QQ`。失败后可从状态栏再次打开，或从入场失败页转入；弹窗内保留错误、导出／复制排障数据及处理步骤。只有 `MigrationBackupError` 携带的当前原始字节可走“下载旧档后继续”，玩家须先发起下载并确认实际找到文件。runtime 的确认只对当前存档位、本次重试、完全相同的原始字符串有效；不写持久化跳过标记，不绕过解压／解析／迁移校验，不代表自动保存恢复。详见 `SaveRecovery.tsx` 与 `retrySaveAfterExternalBackup`。
 
 - 旧档迁移必须先保存原始字节。`save/retiredBackup.ts` 优先写独立 IndexedDB 备份库；库不可访问／写入失败或 Web Crypto 不可用时，退回既有 `sigilwright.retired-stage-backup.v1` 压缩本地备份，并回读确认成功，不能只留内存副本后放行迁移。两路都失败仍阻止覆盖；旧备份代际保留并去重。即使备份库不可读，`readRetiredBackups` 仍可提供本地备份。`runtime.rawSaveBackup` 的可选 `diagnostics` 保存导出前的状态、失败原因及存档位信息，元数据读取失败不得阻断原始字节导出。`damaged` 标记含加载／环境失败，不能直接据此断言数据损坏。隔离启动复核：`tools/audits/raw-save-startup-browser.mjs`。

@@ -295,6 +295,8 @@ html:lang(en) .ts-name { font-size: min(var(--title-name-size, 2.75rem), 8cqi); 
 .ley-count { margin-top: 6px; font-size: var(--fs-func); color: var(--text-2); }
 .ley-foot { padding: 10px 14px; border-top: 1px solid var(--line-soft); display: flex; justify-content: flex-end; }
 .ley-presets .field { margin-bottom: 7px; }
+.ley-line-sharing textarea { width: 100%; min-height: 4.5rem; resize: vertical; margin: 8px 0; font-size: .75rem; }
+.ley-line-sharing .an-sub { line-height: 1.6; }
 .ley-presets option { background: var(--bg-1); }
 .ley-preset-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 7px; }
 .ley-presets .an-sub { line-height: 1.6; }

@@ -5087,5 +5087,22 @@
  "coating.relation": "Relation {n}",
  "coating.details": "Coloring details",
  "coating.sourceSummary": "Source multiplier {range} · {n} sources",
- "coating.fusionSummary": "Confluence multiplier {range} · {n} confluences"
+ "coating.fusionSummary": "Confluence multiplier {range} · {n} confluences",
+ "bp.replace": "Replace node",
+ "bp.replace.help": "Keeps blueprint and ley positions. Settings are kept for the same type; other types use defaults. Only valid connections are retained. You can also drop a library drawing onto a node.",
+ "bp.replace.done": "Node replaced: {kept} connections kept, {removed} disconnected",
+ "bp.replace.unavailable": "Cannot replace: check node permissions, available slots, or drawing type.",
+ "ley.share.title": "Share lines",
+ "ley.share.help": "Exports drawn lines only, without drawings or node positions. Import replaces the current lines; lines beyond your allowance remain dormant. Up to {max} lines per package.",
+ "ley.share.code": "Line share code (SWL1.)",
+ "ley.share.export": "Generate code",
+ "ley.share.file": "Download lines TXT",
+ "ley.share.openFile": "Import file",
+ "ley.share.import": "Import lines",
+ "ley.share.apply": "Replace current lines",
+ "ley.share.confirm": "Replace the current lines with {n} shared lines, keeping all drawings and node positions. Up to {max} lines can be active; excess lines remain dormant. Undo is available.",
+ "ley.share.imported": "Lines imported. Node positions are unchanged.",
+ "ley.share.invalid": "Invalid line data, file too large, or too many lines. Check the share code.",
+ "ley.share.copyManual": "Copy the code manually from the text box.",
+ "ley.share.downloadFailed": "Download failed. The code remains in the text box for manual copying."
 }

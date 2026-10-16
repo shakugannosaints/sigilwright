@@ -5087,5 +5087,22 @@
  "coating.relation": "第 {n} 项",
  "coating.details": "配色明细",
  "coating.sourceSummary": "来源倍率 {range} · {n} 处",
- "coating.fusionSummary": "汇流倍率 {range} · {n} 处"
+ "coating.fusionSummary": "汇流倍率 {range} · {n} 处",
+ "bp.replace": "替换节点",
+ "bp.replace.help": "保持节点位置与阵位位置；同类保留配置，跨类型使用默认配置。仅保留替换后仍有效的连线。也可从图库拖到节点上替换。",
+ "bp.replace.done": "节点已替换：保留 {kept} 条连线，断开 {removed} 条",
+ "bp.replace.unavailable": "无法替换：请检查节点权限、可用阵位或阵图类型。",
+ "ley.share.title": "线条分享",
+ "ley.share.help": "只导出已画好的线，不含阵图或节点位置。导入会替换当前线条，超出可用数量的线保留为休眠。每份最多 {max} 条。",
+ "ley.share.code": "线条分享码（SWL1.）",
+ "ley.share.export": "生成分享码",
+ "ley.share.file": "下载线条 TXT",
+ "ley.share.openFile": "从文件导入",
+ "ley.share.import": "导入线条",
+ "ley.share.apply": "替换当前线条",
+ "ley.share.confirm": "将当前线条替换为分享码中的 {n} 条线，保留所有阵图和节点位置。当前最多生效 {max} 条，超出部分休眠；可通过撤销恢复。",
+ "ley.share.imported": "线条已导入，节点位置保持不变。",
+ "ley.share.invalid": "线条数据无效、文件过大或线条过多，请检查分享码。",
+ "ley.share.copyManual": "请在文本框中手动复制分享码。",
+ "ley.share.downloadFailed": "未能下载。分享码保留在文本框中，可手动复制。"
 }
