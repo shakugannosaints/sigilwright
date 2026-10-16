@@ -1,0 +1,858 @@
+{
+  "details": {
+    "simple": {
+      "raw": {
+        "total": "2.2894311221359698e32",
+        "rates": {
+          "fire": "9.797894144000015e31",
+          "earth": "7.838315315200015e31",
+          "magma": "5.258101762159479e31"
+        },
+        "used": 0,
+        "dilution": 1,
+        "source": {
+          "core:s3": 1,
+          "core:s4": 1
+        },
+        "fusion": {
+          "magma:s1|s2:core:s3|core:s4": 1
+        },
+        "lines": [
+          {
+            "law": "fusionRegion",
+            "score": 0,
+            "gain": 0,
+            "active": true,
+            "ids": [
+              "s1",
+              "s2",
+              "s3",
+              "s4"
+            ],
+            "element": "magma",
+            "reason": "color",
+            "fusionCoverage": {
+              "area": 0,
+              "band": 0
+            }
+          },
+          {
+            "law": "boundary",
+            "score": 0,
+            "gain": 0,
+            "active": true,
+            "ids": [
+              "s1",
+              "s2",
+              "s3",
+              "s4"
+            ],
+            "element": "magma",
+            "reason": "color"
+          }
+        ]
+      },
+      "full": {
+        "total": "2.499755192622316e32",
+        "rates": {
+          "fire": "9.797894144000015e31",
+          "earth": "7.838315315200015e31",
+          "magma": "7.361342467023273e31"
+        },
+        "used": 8,
+        "dilution": 1,
+        "source": {
+          "core:s3": 1,
+          "core:s4": 1
+        },
+        "fusion": {
+          "magma:s1|s2:core:s3|core:s4": 1.4
+        },
+        "lines": [
+          {
+            "law": "fusionRegion",
+            "score": 1,
+            "gain": 0.4,
+            "active": true,
+            "ids": [
+              "s1",
+              "s2",
+              "s3",
+              "s4"
+            ],
+            "element": "magma",
+            "fusionCoverage": {
+              "area": 1,
+              "band": 1
+            }
+          },
+          {
+            "law": "boundary",
+            "score": 0,
+            "gain": 0,
+            "active": true,
+            "ids": [
+              "s1",
+              "s2",
+              "s3",
+              "s4"
+            ],
+            "element": "magma",
+            "reason": "color"
+          }
+        ]
+      },
+      "band": {
+        "total": "2.499755192622316e32",
+        "rates": {
+          "fire": "9.797894144000015e31",
+          "earth": "7.838315315200015e31",
+          "magma": "7.361342467023273e31"
+        },
+        "used": 8,
+        "dilution": 1,
+        "source": {
+          "core:s3": 1,
+          "core:s4": 1
+        },
+        "fusion": {
+          "magma:s1|s2:core:s3|core:s4": 1.4
+        },
+        "lines": [
+          {
+            "law": "fusionRegion",
+            "score": 1,
+            "gain": 0.4,
+            "active": true,
+            "ids": [
+              "s1",
+              "s2",
+              "s3",
+              "s4"
+            ],
+            "element": "magma",
+            "fusionCoverage": {
+              "area": 0.09886879175541909,
+              "band": 1
+            }
+          },
+          {
+            "law": "boundary",
+            "score": 0,
+            "gain": 0,
+            "active": true,
+            "ids": [
+              "s1",
+              "s2",
+              "s3",
+              "s4"
+            ],
+            "element": "magma",
+            "reason": "color"
+          }
+        ]
+      },
+      "boundaryFull": {
+        "total": "2.657498245424017e32",
+        "rates": {
+          "fire": "9.797894144000015e31",
+          "earth": "7.838315315200015e31",
+          "magma": "8.938772995040177e31"
+        },
+        "used": 15.999999998400003,
+        "dilution": 1,
+        "source": {
+          "core:s3": 1,
+          "core:s4": 1
+        },
+        "fusion": {
+          "magma:s1|s2:core:s3|core:s4": 1.6999999998800002
+        },
+        "lines": [
+          {
+            "law": "fusionRegion",
+            "score": 1,
+            "gain": 0.4,
+            "active": true,
+            "ids": [
+              "s1",
+              "s2",
+              "s3",
+              "s4"
+            ],
+            "element": "magma",
+            "fusionCoverage": {
+              "area": 1,
+              "band": 1
+            }
+          },
+          {
+            "law": "boundary",
+            "score": 0.9999999996000006,
+            "gain": 0.2999999998800002,
+            "active": true,
+            "ids": [
+              "s1",
+              "s2",
+              "s3",
+              "s4"
+            ],
+            "element": "magma"
+          }
+        ]
+      },
+      "boundaryBand": {
+        "total": "2.657498245424017e32",
+        "rates": {
+          "fire": "9.797894144000015e31",
+          "earth": "7.838315315200015e31",
+          "magma": "8.938772995040177e31"
+        },
+        "used": 15.999999998400003,
+        "dilution": 1,
+        "source": {
+          "core:s3": 1,
+          "core:s4": 1
+        },
+        "fusion": {
+          "magma:s1|s2:core:s3|core:s4": 1.6999999998800002
+        },
+        "lines": [
+          {
+            "law": "fusionRegion",
+            "score": 1,
+            "gain": 0.4,
+            "active": true,
+            "ids": [
+              "s1",
+              "s2",
+              "s3",
+              "s4"
+            ],
+            "element": "magma",
+            "fusionCoverage": {
+              "area": 0.09886879175541909,
+              "band": 1
+            }
+          },
+          {
+            "law": "boundary",
+            "score": 0.9999999996000006,
+            "gain": 0.2999999998800002,
+            "active": true,
+            "ids": [
+              "s1",
+              "s2",
+              "s3",
+              "s4"
+            ],
+            "element": "magma"
+          }
+        ]
+      }
+    },
+    "multiple": {
+      "raw": {
+        "total": "1.8050889665551726e33",
+        "rates": {
+          "fire": "8.720378855544467e32",
+          "earth": "5.399031589109797e32",
+          "water": "3.096987271220034e31",
+          "magma": "3.6217804937754674e32"
+        },
+        "used": 0,
+        "dilution": 1,
+        "source": {
+          "core:s3": 1,
+          "core:s4": 1,
+          "core:s7": 1,
+          "core:s11": 1,
+          "core:s15": 1,
+          "core:s19": 1,
+          "core:s8": 1,
+          "core:s12": 1,
+          "core:s16": 1,
+          "core:s20": 1,
+          "core:int:0": 1,
+          "core:int:1": 1,
+          "core:int:2": 1,
+          "core:int:3": 1,
+          "core:int:4": 1,
+          "core:int:5": 1,
+          "core:int:6": 1
+        },
+        "fusion": {
+          "magma:s9|s10:core:s11|core:s12": 1,
+          "magma:s17|s18:core:s19|core:s20": 1,
+          "magma:s13|s14:core:s15|core:s16": 1,
+          "magma:s5|s6:core:s7|core:s8": 1
+        },
+        "lines": [
+          {
+            "law": "fusionRegion",
+            "score": 0,
+            "gain": 0,
+            "active": true,
+            "ids": [
+              "s9",
+              "s10",
+              "s11",
+              "s12"
+            ],
+            "element": "magma",
+            "reason": "color",
+            "fusionCoverage": {
+              "area": 0,
+              "band": 0
+            }
+          },
+          {
+            "law": "boundary",
+            "score": 0,
+            "gain": 0,
+            "active": true,
+            "ids": [
+              "s9",
+              "s10",
+              "s11",
+              "s12"
+            ],
+            "element": "magma",
+            "reason": "color"
+          },
+          {
+            "law": "fusionRegion",
+            "score": 0,
+            "gain": 0,
+            "active": true,
+            "ids": [
+              "s17",
+              "s18",
+              "s19",
+              "s20"
+            ],
+            "element": "magma",
+            "reason": "color",
+            "fusionCoverage": {
+              "area": 0,
+              "band": 0
+            }
+          },
+          {
+            "law": "boundary",
+            "score": 0,
+            "gain": 0,
+            "active": true,
+            "ids": [
+              "s17",
+              "s18",
+              "s19",
+              "s20"
+            ],
+            "element": "magma",
+            "reason": "color"
+          },
+          {
+            "law": "fusionRegion",
+            "score": 0,
+            "gain": 0,
+            "active": true,
+            "ids": [
+              "s13",
+              "s14",
+              "s15",
+              "s16"
+            ],
+            "element": "magma",
+            "reason": "color",
+            "fusionCoverage": {
+              "area": 0,
+              "band": 0
+            }
+          },
+          {
+            "law": "boundary",
+            "score": 0,
+            "gain": 0,
+            "active": true,
+            "ids": [
+              "s13",
+              "s14",
+              "s15",
+              "s16"
+            ],
+            "element": "magma",
+            "reason": "color"
+          },
+          {
+            "law": "fusionRegion",
+            "score": 0,
+            "gain": 0,
+            "active": true,
+            "ids": [
+              "s5",
+              "s6",
+              "s7",
+              "s8"
+            ],
+            "element": "magma",
+            "reason": "color",
+            "fusionCoverage": {
+              "area": 0,
+              "band": 0
+            }
+          },
+          {
+            "law": "boundary",
+            "score": 0,
+            "gain": 0,
+            "active": true,
+            "ids": [
+              "s5",
+              "s6",
+              "s7",
+              "s8"
+            ],
+            "element": "magma",
+            "reason": "color"
+          }
+        ]
+      },
+      "full": {
+        "total": "4.187639515857999e33",
+        "rates": {
+          "fire": "1.7876776653866229e33",
+          "earth": "1.1068014757675129e33",
+          "water": "3.096987271220034e31",
+          "magma": "1.262190501991654e33"
+        },
+        "used": 23.9999999984,
+        "dilution": 1,
+        "source": {
+          "core:s3": 2.05,
+          "core:s4": 2.05,
+          "core:s7": 2.05,
+          "core:s11": 2.05,
+          "core:s15": 2.049999999999999,
+          "core:s19": 2.049999999999999,
+          "core:s8": 2.05,
+          "core:s12": 2.05,
+          "core:s16": 2.05,
+          "core:s20": 2.05,
+          "core:int:0": 1,
+          "core:int:1": 2.05,
+          "core:int:2": 2.049999999999999,
+          "core:int:3": 2.05,
+          "core:int:4": 2.05,
+          "core:int:5": 2.05,
+          "core:int:6": 2.05
+        },
+        "fusion": {
+          "magma:s9|s10:core:s11|core:s12": 1.69999999988,
+          "magma:s5|s6:core:s7|core:s8": 1.6999999998799997,
+          "magma:s17|s18:core:s19|core:s20": 1.69999999988,
+          "magma:s13|s14:core:s15|core:s16": 1.6999999998799997
+        },
+        "lines": [
+          {
+            "law": "fusionRegion",
+            "score": 1,
+            "gain": 0.4,
+            "active": true,
+            "ids": [
+              "s9",
+              "s10",
+              "s11",
+              "s12"
+            ],
+            "element": "magma",
+            "fusionCoverage": {
+              "area": 1,
+              "band": 1
+            }
+          },
+          {
+            "law": "boundary",
+            "score": 0.9999999996,
+            "gain": 0.29999999988,
+            "active": true,
+            "ids": [
+              "s9",
+              "s10",
+              "s11",
+              "s12"
+            ],
+            "element": "magma"
+          },
+          {
+            "law": "fusionRegion",
+            "score": 1,
+            "gain": 0.4,
+            "active": true,
+            "ids": [
+              "s5",
+              "s6",
+              "s7",
+              "s8"
+            ],
+            "element": "magma",
+            "fusionCoverage": {
+              "area": 1,
+              "band": 1
+            }
+          },
+          {
+            "law": "boundary",
+            "score": 0.9999999995999991,
+            "gain": 0.2999999998799997,
+            "active": true,
+            "ids": [
+              "s5",
+              "s6",
+              "s7",
+              "s8"
+            ],
+            "element": "magma"
+          },
+          {
+            "law": "fusionRegion",
+            "score": 1,
+            "gain": 0.4,
+            "active": true,
+            "ids": [
+              "s17",
+              "s18",
+              "s19",
+              "s20"
+            ],
+            "element": "magma",
+            "fusionCoverage": {
+              "area": 1,
+              "band": 1
+            }
+          },
+          {
+            "law": "boundary",
+            "score": 0.9999999996,
+            "gain": 0.29999999988,
+            "active": true,
+            "ids": [
+              "s17",
+              "s18",
+              "s19",
+              "s20"
+            ],
+            "element": "magma"
+          },
+          {
+            "law": "fusionRegion",
+            "score": 1,
+            "gain": 0.4,
+            "active": true,
+            "ids": [
+              "s13",
+              "s14",
+              "s15",
+              "s16"
+            ],
+            "element": "magma",
+            "fusionCoverage": {
+              "area": 1,
+              "band": 1
+            }
+          },
+          {
+            "law": "boundary",
+            "score": 0.9999999995999991,
+            "gain": 0.2999999998799997,
+            "active": true,
+            "ids": [
+              "s13",
+              "s14",
+              "s15",
+              "s16"
+            ],
+            "element": "magma"
+          }
+        ]
+      },
+      "band": {
+        "total": "4.187639515857999e33",
+        "rates": {
+          "fire": "1.7876776653866229e33",
+          "earth": "1.1068014757675129e33",
+          "water": "3.096987271220034e31",
+          "magma": "1.262190501991654e33"
+        },
+        "used": 23.9999999984,
+        "dilution": 1,
+        "source": {
+          "core:s3": 2.05,
+          "core:s4": 2.05,
+          "core:s7": 2.05,
+          "core:s11": 2.05,
+          "core:s15": 2.049999999999999,
+          "core:s19": 2.049999999999999,
+          "core:s8": 2.05,
+          "core:s12": 2.05,
+          "core:s16": 2.05,
+          "core:s20": 2.05,
+          "core:int:0": 1,
+          "core:int:1": 2.05,
+          "core:int:2": 2.049999999999999,
+          "core:int:3": 2.05,
+          "core:int:4": 2.05,
+          "core:int:5": 2.05,
+          "core:int:6": 2.05
+        },
+        "fusion": {
+          "magma:s9|s10:core:s11|core:s12": 1.69999999988,
+          "magma:s5|s6:core:s7|core:s8": 1.6999999998799997,
+          "magma:s17|s18:core:s19|core:s20": 1.69999999988,
+          "magma:s13|s14:core:s15|core:s16": 1.6999999998799997
+        },
+        "lines": [
+          {
+            "law": "fusionRegion",
+            "score": 1,
+            "gain": 0.4,
+            "active": true,
+            "ids": [
+              "s9",
+              "s10",
+              "s11",
+              "s12"
+            ],
+            "element": "magma",
+            "fusionCoverage": {
+              "area": 0.09886879175541946,
+              "band": 1
+            }
+          },
+          {
+            "law": "boundary",
+            "score": 0.9999999996,
+            "gain": 0.29999999988,
+            "active": true,
+            "ids": [
+              "s9",
+              "s10",
+              "s11",
+              "s12"
+            ],
+            "element": "magma"
+          },
+          {
+            "law": "fusionRegion",
+            "score": 1,
+            "gain": 0.4,
+            "active": true,
+            "ids": [
+              "s5",
+              "s6",
+              "s7",
+              "s8"
+            ],
+            "element": "magma",
+            "fusionCoverage": {
+              "area": 0.09886879175541897,
+              "band": 1
+            }
+          },
+          {
+            "law": "boundary",
+            "score": 0.9999999995999986,
+            "gain": 0.2999999998799996,
+            "active": true,
+            "ids": [
+              "s5",
+              "s6",
+              "s7",
+              "s8"
+            ],
+            "element": "magma"
+          },
+          {
+            "law": "fusionRegion",
+            "score": 1,
+            "gain": 0.4,
+            "active": true,
+            "ids": [
+              "s17",
+              "s18",
+              "s19",
+              "s20"
+            ],
+            "element": "magma",
+            "fusionCoverage": {
+              "area": 0.0988687917554188,
+              "band": 1
+            }
+          },
+          {
+            "law": "boundary",
+            "score": 0.9999999996,
+            "gain": 0.29999999988,
+            "active": true,
+            "ids": [
+              "s17",
+              "s18",
+              "s19",
+              "s20"
+            ],
+            "element": "magma"
+          },
+          {
+            "law": "fusionRegion",
+            "score": 1,
+            "gain": 0.4,
+            "active": true,
+            "ids": [
+              "s13",
+              "s14",
+              "s15",
+              "s16"
+            ],
+            "element": "magma",
+            "fusionCoverage": {
+              "area": 0.09886879175541918,
+              "band": 1
+            }
+          },
+          {
+            "law": "boundary",
+            "score": 0.9999999995999986,
+            "gain": 0.2999999998799996,
+            "active": true,
+            "ids": [
+              "s13",
+              "s14",
+              "s15",
+              "s16"
+            ],
+            "element": "magma"
+          }
+        ]
+      }
+    }
+  },
+  "native": {
+    "before": {
+      "total": "2.2894311221359698e32",
+      "rates": {
+        "fire": "9.797894144000015e31",
+        "earth": "7.838315315200015e31",
+        "magma": "5.258101762159479e31"
+      },
+      "used": 0,
+      "dilution": 1,
+      "source": {
+        "core:s3": 1,
+        "core:s4": 1
+      },
+      "fusion": {
+        "magma:s1|s2:core:s3|core:s4": 1
+      },
+      "lines": [
+        {
+          "law": "fusionRegion",
+          "score": 0,
+          "gain": 0,
+          "active": true,
+          "ids": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ],
+          "element": "magma",
+          "reason": "color",
+          "fusionCoverage": {
+            "area": 0,
+            "band": 0
+          }
+        },
+        {
+          "law": "boundary",
+          "score": 0,
+          "gain": 0,
+          "active": true,
+          "ids": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ],
+          "element": "magma",
+          "reason": "color"
+        }
+      ]
+    },
+    "after": {
+      "total": "2.499755192622316e32",
+      "rates": {
+        "fire": "9.797894144000015e31",
+        "earth": "7.838315315200015e31",
+        "magma": "7.361342467023273e31"
+      },
+      "used": 8,
+      "dilution": 1,
+      "source": {
+        "core:s3": 1,
+        "core:s4": 1
+      },
+      "fusion": {
+        "magma:s1|s2:core:s3|core:s4": 1.4
+      },
+      "lines": [
+        {
+          "law": "fusionRegion",
+          "score": 1,
+          "gain": 0.4,
+          "active": true,
+          "ids": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ],
+          "element": "magma",
+          "fusionCoverage": {
+            "area": 0.09886879175541909,
+            "band": 1
+          }
+        },
+        {
+          "law": "boundary",
+          "score": 0,
+          "gain": 0,
+          "active": true,
+          "ids": [
+            "s1",
+            "s2",
+            "s3",
+            "s4"
+          ],
+          "element": "magma",
+          "reason": "color"
+        }
+      ]
+    },
+    "saved": {
+      "id": "d2",
+      "node": "n3",
+      "total": "2.499755192622316e32",
+      "rates": {
+        "fire": "9.797894144000015e31",
+        "earth": "7.838315315200015e31",
+        "magma": "7.361342467023273e31"
+      },
+      "blueprint": {
+        "fire": "9.797894144000015e31",
+        "earth": "7.838315315200015e31",
+        "magma": "7.361342467023273e31"
+      }
+    }
+  },
+  "errors": []
+}

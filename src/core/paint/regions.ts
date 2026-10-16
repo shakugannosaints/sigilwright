@@ -12,9 +12,9 @@ export interface RegionSession {
   complete: boolean
   source: Map<string, RegionScores>
   circleBands(circle:CircleF):PaintBand[]
-  fusion(sources: string[], domains: string[], element: ElementId): { region: number; boundary: number }
+  fusion(sources: string[], domains: string[], element: ElementId): { region: number; band: number; boundary: number }
 }
-const zeroFusion=()=>({region:0,boundary:0})
+const zeroFusion=()=>({region:0,band:0,boundary:0})
 const contains=(c:CircleF,p:V2)=>dist(c.c,p)<c.r
 /** Exact overlap of already canonicalized physical paint intervals. */
 function strokeCoverage(g:PaintGeometry,e:RegionEdge,color:ElementId):number {
@@ -84,19 +84,25 @@ export function regionPaint(a:SigilAnalysis,doc:SigilDoc,paint:PaintGeometry,col
     const [x,y]=ds as [CircleF,CircleF]
     const boundaryIds=domains.map(id=>id===a.features.ward.id?'$boundary':id)
     const lens=new Set(cells.filter(c=>contains(x,c.region.probe)&&contains(y,c.region.probe)).map(c=>c.region.id))
-    let total=0,filled=0,length=0,matched=0
+    let total=0,filled=0,perimeter=0,length=0,band=0,matched=0
     for(const id of lens){const cell=cells[id];total+=cell.region.area;filled+=cell.region.area*color(cell,element)}
     for(const e of edges){
       const [left,right]=sides(e),li=left&&lens.has(left.region.id),ri=right&&lens.has(right.region.id)
-      if(!left||!right||!!li===!!ri||!e.shapeIds.some(id=>boundaryIds.includes(id)))continue
+      if(!!li===!!ri||!e.shapeIds.some(id=>boundaryIds.includes(id)))continue
+      perimeter+=e.length
+      const inner=li?left:right,outer=li?right:left
+      // Final visible area immediately INSIDE the real lens perimeter. Width,
+      // extra loops and frozen dividers cannot add boundary length or rewards.
+      band+=e.length*color(inner,element)
+      if(!outer)continue
       length+=e.length
-      const inner=li?left:right,outer=li?right:left,p=outer.region.probe
+      const p=outer.region.probe
       const index=contains(x,p)&&!contains(y,p)?0:contains(y,p)&&!contains(x,p)?1:-1
       if(index<0)continue
       const input=cs[index]!.element
       matched+=e.length*Math.min(color(inner,element),color(outer,input))*strokeCoverage(paint,e,input)
     }
-    const result={region:total>0?Math.min(1,filled/total):0,boundary:length>0?Math.min(1,matched/length):0}
+    const result={region:total>0?Math.min(1,filled/total):0,band:perimeter>0?Math.min(1,band/perimeter):0,boundary:length>0?Math.min(1,matched/length):0}
     memo.set(key,result);return result
   }}
 }

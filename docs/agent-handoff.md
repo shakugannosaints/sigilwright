@@ -1,6 +1,7 @@
 # 技术交接
 
-- 二维染色经济语义为 `coating:9`。来源仍取 `max(同色成核, 阵核区域) + 分色对称`；二维基本配色系数为 0.15～1.05，分色对称为 0.05～1.95，最高来源倍率仍为 ×4。分色对称各用一半评分比较完整单元的线条／区域配色和外环与实际来源的角度对应，只增强参与来源；空白、复制、数量、环宽均不增加倍率。`paint/pattern.ts` 比较物理线条及解析颜色公共细分，`paint/ring.ts` 用实际阵核顶点的角度范围比较描弧段或相邻环带填色，`paint/field.ts` 只做颜色积分，不证明几何。对应工作超限标记 `regionsComplete:false` 并保留未染色基础产出。额度、稀释和三维隔离沿用原合同。工具的来源位置吸附、环带分段和旋转涂色必须共用几何角度范围；环带两条径向颜色分界不生成图元。见 [成长与结算](design/graduation-coating.md) 及 `tests/paint-correspondence.test.ts`。
+- 二维交融区域取产物色面积覆盖与真实交融边界内侧覆盖中的较高评分，完整填色与产物色环带等效；不随宽度、分层或细分增加。`paint/confluence.ts` 是工具与 `fill range=confluence width=0.2` 的共用几何，内圈为颜色分界，不创建图元。边界分段沿同一真实边界工作，中央可留空。空间规则不采用新评分。参见 `tests/paint-confluence-band.test.ts`。
+- 二维染色经济语义为 `coating:10`。来源仍取 `max(同色成核, 阵核区域) + 分色对称`；二维基本配色系数为 0.15～1.05，分色对称为 0.05～1.95，最高来源倍率仍为 ×4。分色对称各用一半评分比较完整单元的线条／区域配色和外环与实际来源的角度对应，只增强参与来源；空白、复制、数量、环宽均不增加倍率。`paint/pattern.ts` 比较物理线条及解析颜色公共细分，`paint/ring.ts` 用实际阵核顶点的角度范围比较描弧段或相邻环带填色，`paint/field.ts` 只做颜色积分，不证明几何。对应工作超限标记 `regionsComplete:false` 并保留未染色基础产出。额度、稀释和三维隔离沿用原合同。工具的来源位置吸附、环带分段和旋转涂色必须共用几何角度范围；环带两条径向颜色分界不生成图元。见 [成长与结算](design/graduation-coating.md) 及 `tests/paint-correspondence.test.ts`。
 
 - `Game.precision()` 与 `ctx()` 是只读查询，不能在说明渲染时更新永久精度。`rememberPrecision()` 仅在 Game 初始化和 `invalidate('stats')` 能力提交时更新 `life.precisionBest`，先于 `change` 通知；`invalidate('flow')` 不写纪录。旧精研自动迁移仅处理历史 `r.d.*`，不要按共享的 UI 分支把染色精研补满。固定基准曲线贡献仍是移除本层圆弧／曲线前后的全部几何品质差：不同半径的外圆弧可经回响贡献正差值，真正重合的圆弧贡献为零；是否合格还要检查占比与门槛。核查与回归见 [曲线及只读核查](reviews/2026-10-16/curve-codex-readonly/README.md)。
 

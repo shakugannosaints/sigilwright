@@ -63,6 +63,7 @@ function PaintLawGroup({lines,highlight}:{lines:PaintLine[];highlight?:(ids:stri
         <span>{t('coating.relation',{n:current*PAGE_SIZE+i+1})}{line.element?' · '+t('res.'+line.element):''}</span>
         <small>{t('coating.score',{n:pct(line.score)})} · {t('coating.potential',{n:pct(line.gain)})}</small>
         {line.correspondence&&<small>{t('coating.correspondence',{units:pct(line.correspondence.units),ring:pct(line.correspondence.ring)})}</small>}
+        {line.fusionCoverage&&<small>{t('coating.fusionCoverage',{area:pct(line.fusionCoverage.area),band:pct(line.fusionCoverage.band)})}</small>}
         {line.reason&&<small className="dim">{t('coating.reason.'+line.reason)}</small>}
       </button>)}
       {last>0&&<nav className="paint-pages" aria-label={t('coating.details')}>

@@ -11,9 +11,9 @@ export type PaintRange = 'whole' | 'section' | 'range'
 export interface PaintEditor {
   mode:'fill'|'stroke'|'picker'; target:'fill'|'stroke'; color:ElementId; strength:number; erase:boolean
   range:PaintRange; rangeFrom:number; rangeTo:number; selectedOnly:boolean; rotations:number; mirror:boolean; cx:number; cy:number; axis:number; showAreas:boolean
-  sourceSnap:boolean;fillRange:'region'|'band'
+  sourceSnap:boolean;fillRange:'region'|'band'|'confluence';fusionWidth:number
 }
-export const defaultPaintEditor=():PaintEditor=>({mode:'fill',target:'fill',color:'fire',strength:1,erase:false,range:'section',rangeFrom:0,rangeTo:1,selectedOnly:false,rotations:1,mirror:false,cx:0,cy:0,axis:90,showAreas:true,sourceSnap:true,fillRange:'region'})
+export const defaultPaintEditor=():PaintEditor=>({mode:'fill',target:'fill',color:'fire',strength:1,erase:false,range:'section',rangeFrom:0,rangeTo:1,selectedOnly:false,rotations:1,mirror:false,cx:0,cy:0,axis:90,showAreas:true,sourceSnap:true,fillRange:'region',fusionWidth:.2})
 export function replaceDrawingColor(doc:SigilDoc,from:ElementId,to:ElementId):SigilDoc {
   if(doc.dimension===3)throw new Error('paint.editor.planarOnly')
   if(!ELEMENTS.includes(from)||!ELEMENTS.includes(to))throw new Error('paint.invalid')

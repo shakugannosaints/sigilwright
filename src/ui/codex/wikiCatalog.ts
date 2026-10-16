@@ -1504,4 +1504,6 @@ addExamples('coating','refine',['paint-core'])
 addExamples('coating','amplifier',['paint-amplifier'])
 addExamples('dimension','world',['support-shell','support-solid','support-dual','noncoplanar'])
 for(const law of PAINT_LAWS)addExamples('coating','law-'+law,['paint-'+law])
+addExamples('coating','law-fusionRegion',['paint-fusion-band'])
+addExamples('coating','law-boundary',['paint-boundary-band'])
 for(const entry of WIKI_ENTRIES){entry.related=entry.related.filter(id=>currentWikiIds.has(id));for(const section of entry.sections)section.blocks=section.blocks.filter(b=>!('key' in b)||!b.key.startsWith('wiki.ink-'));entry.sections=entry.sections.filter(s=>s.blocks.length)}

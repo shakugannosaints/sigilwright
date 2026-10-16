@@ -142,7 +142,8 @@ export function planarPaint(a: SigilAnalysis, doc: SigilDoc, ctx: PaintContext, 
       if (cs.length !== 2 || cs.some(c => !c) || ds.length !== 2 || ds.some(d => !d)) return 1
       const weave = gm(cs.map((c, i) => contactWindows(ds[i]!, ds[1 - i]!, c!.element))) ** 2
       const compound = allowed.has(e) ? gm(ds.map(d => paintCoverage(circlePaint(geometry, point(d!.c), d!.r), e) * dilution)) ** 2 : 0
-      const area=regions?.fusion(ids,domains,e),region=((area?.region??0)*dilution)**2,boundary=((area?.boundary??0)*dilution)**2
+      const area=regions?.fusion(ids,domains,e),filled=((area?.region??0)*dilution)**2,band=ctx.mode==='planar'?((area?.band??0)*dilution)**2:0
+      const region=Math.max(filled,band),boundary=((area?.boundary??0)*dilution)**2
       const regional=(ctx.laws.includes('fusionRegion')?paintCoefficient(ctx,'fusionRegion')*region:0)
         +(ctx.laws.includes('boundary')?paintCoefficient(ctx,'boundary')*boundary:0)
       const weaveGain=ctx.laws.includes('weave')?paintCoefficient(ctx,'weave')*weave:0,domainGain=ctx.laws.includes('domain')?paintCoefficient(ctx,'domain')*compound:0
@@ -155,6 +156,7 @@ export function planarPaint(a: SigilAnalysis, doc: SigilDoc, ctx: PaintContext, 
         if(ctx.mode!=='planar'||ctx.laws.includes('domain'))record('domain', compound, highlight, e, 'domain:' + key,ctx.mode!=='planar'||!useRegion&&!useWeave)
         if(ctx.mode==='planar'||ctx.laws.includes('fusionRegion')){
           record('fusionRegion',region,highlight,e,'fusionRegion:'+key,useRegion);record('boundary',boundary,highlight,e,'boundary:'+key,useRegion)
+          if(ctx.mode==='planar')lineKeys.get('fusionRegion:'+key)!.fusionCoverage={area:filled,band}
         }
       }
       return gain

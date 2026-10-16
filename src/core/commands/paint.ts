@@ -6,6 +6,7 @@ import { editStroke } from '../paint/drawing'
 import { faceAt, fillArea, paintFaces, paintingPaths, regionFill } from '../paint/areas'
 import { R } from '../registry'
 import { dist } from '../math/vec'
+import { confluenceBandAt } from '../paint/confluence'
 
 /** The command and properties panel use the same permission and interval transaction. */
 export function commandPaint(cmd: ParsedCommand, env: CommandEnv) {
@@ -29,6 +30,14 @@ export function commandFill(cmd:ParsedCommand,env:CommandEnv) {
   if(env.doc.shapes.some(s=>{const n=!s.guide&&R.primitives.get(s.prim)?.nested?.(s.p);return n&&dist(p,n.c)<n.r-1e-8}))throw new Error('paint.editor.childHint')
   // Console statements are synchronous; dense drawings use the editor's Worker.
   if(env.doc.shapes.reduce((n,s)=>n+paintingPaths(s).length,0)>192)throw new Error('paint.editor.limit')
+  if(cmd.named.range!==undefined&&cmd.named.range!=='region'&&cmd.named.range!=='confluence')throw new Error('cmd.paint.invalid')
+  if(cmd.named.range==='confluence'){
+    const width=env.num(cmd.named.width??'.2')
+    if(width===undefined||width<.01||width>.8)throw new Error('cmd.paint.invalid')
+    const band=confluenceBandAt(env.doc,p,width)
+    if(!band)throw new Error('paint.editor.noConfluence')
+    return fillArea(env.doc,band.loops,color==='clear'?undefined:color as ElementId,strength)
+  }
   const g=paintFaces(env.doc),r=faceAt(g,p)
   if(g.warning)throw new Error('paint.editor.limit')
   if(!r)throw new Error('paint.editor.open')

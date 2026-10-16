@@ -24,6 +24,8 @@ export interface PaintLine {
   element?: ElementId; reason?: 'color' | 'geometry' | 'supply' | 'budget' | 'research' | 'alternative'
   /** Two transparent parts of the existing planar Color Symmetry law. */
   correspondence?:{units:number;ring:number}
+  /** Equivalent area and true-perimeter scores of planar Confluence Regions. */
+  fusionCoverage?:{area:number;band:number}
 }
 export interface PaintResult {
   version: 1; complete: boolean; used: number; budget: number; dilution: number
