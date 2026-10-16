@@ -103,10 +103,11 @@ export function useGameToasts(): void {
 export function Toasts() {
   useLocale()
   const toasts = useUI(s => s.toasts)
+  const recovering = useUI(s => s.modal?.kind === 'save-recovery')
   const dismiss = useUI(s => s.dismiss)
   return (
     <div className="toasts">
-      {toasts.map(x => (
+      {toasts.filter(x => !recovering || x.titleKey !== 'settings.slots.storage').map(x => (
         <div key={x.id} className={`toast panel ${x.tone}`}>
           <div className="toast-main">
             <div className="toast-title serif">{t(x.titleKey, x.params)}</div>

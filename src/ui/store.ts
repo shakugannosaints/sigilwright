@@ -16,7 +16,7 @@ import { normalizeReadingZoom, type ReadingZoom } from './kit/wheelGesture'
 
 export type View = 'title' | 'blueprint' | 'studio' | 'ley' | 'album' | 'codex' | 'library' | 'stars' | 'world'
 export type SettingsTab = 'general' | 'save' | 'stats' | 'about' | 'speedrun'
-export type Modal = null | { kind: 'settings'; tab?: SettingsTab } | { kind: 'speedrun' } | { kind: 'offline' } | { kind: 'confirm'; titleKey: string; bodyKey: string; params?: Record<string, string | number>; confirmKey: string; danger?: boolean; prestige?: ResetLayer; onConfirm: () => void; suppress?: 'promptKindChange' } | { kind: 'share'; designId: string } | { kind: 'share-album'; albumId: string } | { kind: 'share-folder'; folderId: string } | { kind: 'import-design' } | { kind: 'ending' } | {kind:'world-ending'} | { kind: 'ink-entry' } | { kind: 'keys' }
+export type Modal = null | { kind: 'save-recovery' } | { kind: 'settings'; tab?: SettingsTab } | { kind: 'speedrun' } | { kind: 'offline' } | { kind: 'confirm'; titleKey: string; bodyKey: string; params?: Record<string, string | number>; confirmKey: string; danger?: boolean; prestige?: ResetLayer; onConfirm: () => void; suppress?: 'promptKindChange' } | { kind: 'share'; designId: string } | { kind: 'share-album'; albumId: string } | { kind: 'share-folder'; folderId: string } | { kind: 'import-design' } | { kind: 'ending' } | {kind:'world-ending'} | { kind: 'ink-entry' } | { kind: 'keys' }
 
 export interface Settings {
   locale: Locale

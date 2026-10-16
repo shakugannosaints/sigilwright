@@ -22,9 +22,10 @@ export function readSaveSynchronously(raw: string, backupPrepared=false): GameSt
 }
 
 /** Owns migration workers independently from database writes; a stuck job is never retried on the UI thread. */
-export function createSaveLoader() {
+export function createSaveLoader(externalBackupRaw?:string) {
   let worker: Worker | undefined, sequence = 0, stopped = false, unavailable = false, cancelEpoch=0
   type Kind='save'|'journal'
+  const ensureBackup=(raw:string,required:boolean)=>raw===externalBackupRaw?Promise.resolve():backupRetiredStage(raw,required)
   const compatibilityRead=(raw:string,kind:Kind):GameState|SavePatch=>{
     if(kind==='save')return readSaveSynchronously(raw,true)
     checkSaveText(raw,SYNCHRONOUS_SAVE_LIMIT)
@@ -32,7 +33,7 @@ export function createSaveLoader() {
   }
   const preparedCompatibilityRead=async(raw:string,kind:Kind)=>{
     const epoch=cancelEpoch
-    if(kind==='save'){checkSaveText(raw,SYNCHRONOUS_SAVE_LIMIT);const text=raw.trim().startsWith('SW1.')?unpack('SW1.',raw,SYNCHRONOUS_SAVE_LIMIT):raw;await backupRetiredStage(raw,needsChapterMigrationBackup(JSON.parse(text)))}
+    if(kind==='save'){checkSaveText(raw,SYNCHRONOUS_SAVE_LIMIT);const text=raw.trim().startsWith('SW1.')?unpack('SW1.',raw,SYNCHRONOUS_SAVE_LIMIT):raw;await ensureBackup(raw,needsChapterMigrationBackup(JSON.parse(text)))}
     if(stopped||epoch!==cancelEpoch)throw new Error(t('save.load.cancelled'))
     return compatibilityRead(raw,kind)
   }
@@ -70,7 +71,7 @@ export function createSaveLoader() {
         if(job.kind==='journal') {if(data.patch&&typeof data.patch==='object')job.resolve(data.patch);else job.reject(new Error('bad journal worker response'));return}
         if (typeof data.raw !== 'string') { job.reject(new Error('bad save worker response')); return }
         try {
-          await backupRetiredStage(job.raw,data.retiredStage===true)
+          await ensureBackup(job.raw,data.retiredStage===true)
           if(stopped||epoch!==cancelEpoch)throw new Error(t('save.load.cancelled'))
           const state = deserialize(data.raw)
           cache.set(job.raw, cloneSaveState(state))

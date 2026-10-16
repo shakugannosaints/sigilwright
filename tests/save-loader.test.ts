@@ -88,6 +88,20 @@ describe('legacy save compatibility', () => {
 })
 
 describe('bounded save loading worker', () => {
+  it('accepts an external migration backup only for the exact original bytes and still validates the save',async()=>{
+    vi.stubGlobal('Worker',undefined)
+    const raw=JSON.stringify({...rawSave(),schema:13,flags:{started:1}})
+    const backup=vi.spyOn(backups,'backupRetiredStage').mockRejectedValue(new Error('backup unavailable'))
+    const loader=createSaveLoader(raw)
+    try {
+      expect((await loader.read(raw)).schema).toBe(SCHEMA)
+      expect(backup).not.toHaveBeenCalled()
+      await expect(loader.read(raw+' ')).rejects.toThrow('backup unavailable')
+      const malformed=JSON.stringify({...rawSave(),schema:13,designs:{broken:null}}),invalid=createSaveLoader(malformed)
+      try {await expect(invalid.read(malformed)).rejects.toThrow('incompatible save')}
+      finally {invalid.dispose()}
+    } finally {loader.dispose();backup.mockRestore()}
+  })
   it('rejects an interrupted migration while its durable backup is still committing, and retries without a cached reset',async()=>{
     let release:()=>void=()=>{}
     const backup=vi.spyOn(backups,'backupRetiredStage').mockImplementation(()=>new Promise<void>(resolve=>{release=resolve}))

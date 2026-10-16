@@ -1,4 +1,4 @@
-import { useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { t, useLocale } from '../../i18n'
 import { exportSave } from '../../core/save/save'
 import type { SaveSlotId } from '../../core/save/slots'
@@ -19,6 +19,13 @@ export function SaveStatusBar() {
   const status=useSyncExternalStore(onSaveStatusChanged,saveStatus)
   const [busy,setBusy]=useState(false)
   const manage=useUI(s=>s.setModal)
+  const modal=useUI(s=>s.modal),shown=useRef(''),slot=activeSaveSlot()
+  useEffect(()=>{
+    if(status.phase!=='blocked'){shown.current='';return}
+    const key=`${slot}:${status.detail}`
+    if(modal?.kind==='save-recovery'){shown.current=key;return}
+    if(!modal&&shown.current!==key){shown.current=key;manage({kind:'save-recovery'})}
+  },[status.phase,status.detail,slot,modal,manage])
   const warn=status.phase==='error'||status.phase==='blocked'
   const pending=status.phase==='saving'
   return <div className={`save-health ${warn?'warn':''}`} role={warn?'alert':'status'}>
@@ -29,6 +36,7 @@ export function SaveStatusBar() {
     {(status.phase==='loading'||status.phase==='preparing')&&<button className="btn ghost sm" onClick={cancelSaveLoading}>{t('save.load.cancel')}</button>}
     {(warn||pending)&&canPlaySave()&&<button className="btn ghost sm" onClick={()=>downloadText(exportSave(game.state),`sigilwright-save-${activeSaveSlot()}-${Date.now()}.txt`)}>{t('save.backup.current')}</button>}
     {warn&&<button className="btn ghost sm" disabled={busy} onClick={async()=>{setBusy(true);try {await retrySave()} finally {setBusy(false)}}}>{t('save.retry')}</button>}
+    {warn&&<button className="btn ghost sm" onClick={()=>manage({kind:'save-recovery'})}>{t('save.recovery.title')}</button>}
     <button className="btn ghost sm" onClick={()=>manage({kind:'settings',tab:'save'})}>{t('settings.slots.title')}</button>
   </div>
 }

@@ -12,6 +12,7 @@ import { prepareOnlineCaches, releaseOnlineCaches } from './shell/shellPreviewCl
 import { BackgroundSaves, type SaveUpdate } from '../core/save/background'
 import { openSaveDatabase, readRawSaveSlot } from '../core/save/indexed'
 import { BACKEND_KEY, journalKey } from '../core/save/parts'
+import { MigrationBackupError } from '../core/save/retiredBackup'
 import { SAVE_SLOT_IDS } from '../core/save/slots'
 import { directSaveTransport, saveTransport } from './saveTransport'
 import { createSaveLoader, readSaveSynchronously } from './saveLoader'
@@ -34,6 +35,8 @@ let entryCancelled = false
 export const saveIsBusy = () => saveTransition || saveMaintenance || saveLoading
 export interface SaveStatus { phase:'loading'|'preparing'|'saving'|'journal'|'saved'|'error'|'blocked'; lastSaved:number; detail?:string }
 const statuses=new Map<SaveSlotId,SaveStatus>()
+const migrationBackupFailures=new Map<SaveSlotId,string>()
+let externalMigrationBackup:{slot:SaveSlotId;raw:string}|undefined
 const statusListeners=new Set<()=>void>()
 const emptyStatus:SaveStatus={phase:'saved',lastSaved:0}
 export const saveStatus=()=>statuses.get(slots.active)??emptyStatus
@@ -48,6 +51,7 @@ function saveUpdated(update:SaveUpdate):void {
 const saveFailures = new Set<() => void>()
 export const onSaveFailure = (fn:()=>void) => {saveFailures.add(fn);return()=>{saveFailures.delete(fn)}}
 const saveFailed = (error:unknown,id=slots.active) => {
+  if(error instanceof MigrationBackupError)migrationBackupFailures.set(id,error.raw)
   console.error('[save]',error)
   setSaveStatus(id,{phase:'error',lastSaved:statuses.get(id)?.lastSaved??0,detail:String(error)})
   if(id===slots.active)for(const fn of saveFailures)fn()
@@ -134,7 +138,8 @@ async function initializeSavesOnce(): Promise<void> {
   if(backgroundSaves)return
   saveLoading=true
   loadingCancelled=false
-  const loader=createSaveLoader()
+  migrationBackupFailures.delete(slots.active)
+  const loader=createSaveLoader(externalMigrationBackup?.slot===slots.active?externalMigrationBackup.raw:undefined)
   loadingSession=loader
   setSaveStatus(slots.active,{phase:'loading',lastSaved:saveStatus().lastSaved})
   const storage={getItem:(key:string)=>localStorage.getItem(key),setItem:(key:string,value:string)=>localStorage.setItem(key,value),removeItem:(key:string)=>localStorage.removeItem(key)}
@@ -203,6 +208,15 @@ export async function retrySave():Promise<boolean> {
   } catch(error){saveFailed(error);return false}
 }
 
+/** Only a failed migration backup, never a parse/database-read error, may use this exit. */
+export const migrationBackupToDownload=():string|undefined=>loadBlocked&&!saveStorageBlocked?migrationBackupFailures.get(slots.active):undefined
+export async function retrySaveAfterExternalBackup(raw:string):Promise<boolean> {
+  const expected=migrationBackupToDownload()
+  if(saveIsBusy()||expected===undefined||raw!==expected)return false
+  externalMigrationBackup={slot:slots.active,raw}
+  try {return await retrySave()} finally {externalMigrationBackup=undefined}
+}
+
 /** Original local bytes and compressed database records, including damaged data. */
 export async function rawSaveBackup(id:SaveSlotId) {
   // Capture the failure before backup I/O; storage reads alone cannot explain a
@@ -258,6 +272,7 @@ function installGame(next: Game, prepared=false, deferred=false): void {
   game = next
   if (!awaitingEntry&&!titleActive && typeof Worker !== 'undefined') curveScoresFor(game).watch(true)
   loadBlocked = false
+  migrationBackupFailures.delete(slots.active)
   pendingGames.delete(slots.active)
   if(!statuses.has(slots.active))setSaveStatus(slots.active,{phase:'saved',lastSaved:next.state.lastSeen})
   last = performance.now()

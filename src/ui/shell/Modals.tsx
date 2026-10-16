@@ -19,6 +19,7 @@ import { Help } from '../kit/Tip'
 import { ResGlyph } from './TopBar'
 import { sfx } from '../audio/sfx'
 import { SaveSlotsPanel } from './SaveSlots'
+import { SaveRecoveryPanel } from './SaveRecovery'
 import { SpeedrunPanel } from './Speedrun'
 import { PrestigeForecast } from './PrestigeForecast'
 import { useShellDisplay } from './ShellDisplay'
@@ -518,6 +519,7 @@ export function Modals() {
   if (!m) return performanceWarning ? <PerformanceWarningModal /> : null
   if (m.kind === 'keys') return <KeysModal onClose={close} />
   if (m.kind === 'settings') return <SettingsModal onClose={close} initialTab={m.tab} />
+  if (m.kind === 'save-recovery') return <Shell title={t('save.recovery.title')} onClose={close}><SaveRecoveryPanel key={activeSaveSlot()} onClose={close}/></Shell>
   if (m.kind === 'speedrun') return <Shell title={t('speedrun.name')} onClose={close} wide><SpeedrunPanel /></Shell>
   if (m.kind === 'offline') return <OfflineModal onClose={close} />
   if (m.kind === 'share') return <Shell title={t('share.title')} onClose={close} wide className="share-modal"><DesignShare key={m.designId} target={{ designId: m.designId }} /></Shell>

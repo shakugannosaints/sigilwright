@@ -25,3 +25,11 @@
 .save-slot-cause code { display: block; overflow-wrap: anywhere; margin-top: 4px; }
 .is-mobile .save-health { padding: 4px 8px; gap: 4px; }
 .is-mobile .save-health .btn { min-height: 44px; }
+.save-recovery { font-size: .875rem; line-height: 1.8; overflow-wrap: anywhere; }
+.save-recovery :is(p, li, code, textarea) { -webkit-user-select: text; user-select: text; }
+.save-recovery-actions { display: flex; gap: 8px; flex-wrap: wrap; margin: 12px 0; }
+.save-recovery-manual { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 4px; }
+.save-recovery-check { display: flex; align-items: flex-start; gap: 8px; margin: 12px 0; }
+.save-recovery-check input { flex-shrink: 0; margin-top: .5em; }
+.save-recovery-copy { display: block; margin-top: 12px; }
+.save-recovery-copy textarea { display: block; width: 100%; min-height: 90px; margin-top: 6px; font-size: .75rem; }

@@ -2,6 +2,10 @@ import { pack } from './save'
 
 const DB='sigilwright.retired-stage-backups.v1',LOCAL='sigilwright.retired-stage-backup.v1'
 interface Backup { id:string;raw:string;created:number }
+/** Only this failure permits an explicitly confirmed external backup of these exact bytes. */
+export class MigrationBackupError extends Error {
+  constructor(readonly raw:string,detail:string) {super(`migration backup failed; ${detail}`);this.name='MigrationBackupError'}
+}
 function localRecords():Backup[] {
   const raw=localStorage.getItem(LOCAL);if(!raw)return []
   if(raw.trim().startsWith('SW1.'))return [{id:'local',raw,created:0}]
@@ -31,7 +35,9 @@ function backupLocally(text:string):void {
 export async function backupRetiredStage(raw:string,required=false):Promise<void> {
   if(!required)return
   const text=raw
-  if(typeof indexedDB==='undefined') {backupLocally(text);return}
+  if(typeof indexedDB==='undefined') {
+    try {backupLocally(text);return} catch(error) {throw new MigrationBackupError(raw,`localStorage: ${String(error)}`)}
+  }
   try {
     const bytes=new TextEncoder().encode(text),hash=await crypto.subtle.digest('SHA-256',bytes)
     const id=Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,'0')).join(''),db=await database()
@@ -44,7 +50,7 @@ export async function backupRetiredStage(raw:string,required=false):Promise<void
     // A denied backup database or unavailable Web Crypto must not block a readable
     // save when the existing compressed local backup format can still be persisted.
     try {backupLocally(text)} catch(localError) {
-      throw new Error(`migration backup failed; IndexedDB: ${String(databaseError)}; localStorage: ${String(localError)}`)
+      throw new MigrationBackupError(raw,`IndexedDB: ${String(databaseError)}; localStorage: ${String(localError)}`)
     }
   }
 }

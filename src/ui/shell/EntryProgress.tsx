@@ -22,6 +22,7 @@ export function EntryProgress({ progress }: { progress:Progress }) {
     {progress.detail&&<details><summary>{t('save.damaged.cause')}</summary><code>{progress.detail}</code></details>}
     <div className="entry-actions">
       {progress.phase==='error'&&<button className="btn primary" onClick={()=>void enterPreparedGame()}>{t('save.retry')}</button>}
+      {progress.phase==='error'&&<button className="btn ghost" onClick={()=>{cancelSaveLoading();useUI.getState().setModal({kind:'save-recovery'})}}>{t('save.recovery.title')}</button>}
       {(progress.phase==='analysis'||progress.phase==='offline')&&<button className="btn primary" disabled={progress.skipRequested} onClick={skipOfflineSettlement}>{t(progress.skipRequested?'save.entry.skipping':'save.entry.skip')}</button>}
       <button className="btn ghost" onClick={back}>{t('save.entry.back')}</button>
     </div>

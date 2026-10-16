@@ -28,6 +28,25 @@ beforeEach(async()=>{
 })
 afterEach(()=>{vi.restoreAllMocks();vi.unstubAllGlobals()})
 describe('runtime save recovery and durable transitions',()=>{
+  it('retries a migration after a matching external file backup without waiving later saves or other errors',async()=>{
+    const backups=await import('../src/core/save/retiredBackup')
+    const old=JSON.parse(serialize(newState()));old.schema=13;old.flags={started:1};old.res.mana='321'
+    delete images[1]
+    const raw=JSON.stringify(old);values.set('sigilwright.save.v1',raw)
+    const backup=vi.spyOn(backups,'backupRetiredStage').mockImplementation(async(raw,required)=>{if(required)throw new backups.MigrationBackupError(raw,'fixture denied')})
+    await runtime.initializeSaves()
+    expect(runtime.canPlaySave()).toBe(false)
+    expect(runtime.migrationBackupToDownload()).toBe(raw)
+    expect(values.get('sigilwright.save.v1')).toBe(raw)
+    expect(await runtime.retrySaveAfterExternalBackup(raw+' ')).toBe(false)
+    expect(await runtime.retrySaveAfterExternalBackup(raw)).toBe(true)
+    expect(runtime.canPlaySave()).toBe(true);expect(runtime.game.state.res.mana.toNumber()).toBe(321)
+    expect(runtime.migrationBackupToDownload()).toBeUndefined()
+    // A later, unrelated load still requires its own backup.
+    const {createSaveLoader}=await import('../src/ui/saveLoader'),loader=createSaveLoader()
+    await expect(loader.read(raw)).rejects.toThrow('fixture denied');loader.dispose()
+    expect(backup).toHaveBeenCalled()
+  })
   it('protects local-only slot switches from synchronous offline geometry when workers are unavailable',async()=>{
     vi.stubGlobal('indexedDB',undefined);vi.stubGlobal('Worker',undefined)
     const {Game}=await import('../src/core/economy/game')
@@ -211,6 +230,8 @@ describe('runtime save recovery and durable transitions',()=>{
   it('protects an unreadable database and makes retry available after startup',async()=>{
     readFailed=true;await runtime.initializeSaves()
     expect(runtime.canPlaySave()).toBe(false);expect(runtime.saveStatus().phase).toBe('blocked')
+    expect(runtime.migrationBackupToDownload()).toBeUndefined()
+    expect(await runtime.retrySaveAfterExternalBackup('unreadable database')).toBe(false)
     expect(runtime.saveSlotInfos().every(s=>s.damaged&&s.exists&&s.unavailable)).toBe(true)
     const backup=await runtime.rawSaveBackup(1)
     expect(backup.diagnostics.activeSlot).toBe(1)
