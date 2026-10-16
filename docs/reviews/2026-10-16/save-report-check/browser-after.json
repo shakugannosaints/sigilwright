@@ -1,0 +1,420 @@
+[
+  {
+    "status": {
+      "phase": "saved",
+      "lastSaved": 1792054079742
+    },
+    "canPlay": true,
+    "ward": 3,
+    "designs": 35,
+    "infos": [
+      {
+        "id": 1,
+        "name": "",
+        "exists": true,
+        "damaged": false,
+        "ward": 3,
+        "playTime": 221433.74570005992,
+        "designs": 35,
+        "lastSeen": 1792054079742,
+        "deferred": false
+      },
+      {
+        "id": 2,
+        "name": "",
+        "exists": false,
+        "damaged": false,
+        "ward": 1,
+        "playTime": 0,
+        "designs": 0,
+        "lastSeen": 0,
+        "deferred": false
+      },
+      {
+        "id": 3,
+        "name": "",
+        "exists": false,
+        "damaged": false,
+        "ward": 1,
+        "playTime": 0,
+        "designs": 0,
+        "lastSeen": 0,
+        "deferred": false
+      }
+    ],
+    "button": "继续",
+    "disabled": false,
+    "localBackupMatchesOriginal": false,
+    "databaseUnchanged": true,
+    "diagnostics": {
+      "activeSlot": 1,
+      "status": {
+        "phase": "saved",
+        "lastSaved": 1792054079742
+      },
+      "slot": {
+        "id": 1,
+        "name": "",
+        "exists": true,
+        "damaged": false,
+        "ward": 3,
+        "playTime": 221433.74570005992,
+        "designs": 35,
+        "lastSeen": 1792054079742,
+        "deferred": false
+      }
+    },
+    "mode": "normal",
+    "ms": 3473.2115000000003,
+    "errors": []
+  },
+  {
+    "status": {
+      "phase": "saved",
+      "lastSaved": 1792054079742
+    },
+    "canPlay": true,
+    "ward": 3,
+    "designs": 35,
+    "infos": [
+      {
+        "id": 1,
+        "name": "",
+        "exists": true,
+        "damaged": false,
+        "ward": 3,
+        "playTime": 221433.74570005992,
+        "designs": 35,
+        "lastSeen": 1792054079742,
+        "deferred": false
+      },
+      {
+        "id": 2,
+        "name": "",
+        "exists": false,
+        "damaged": false,
+        "ward": 1,
+        "playTime": 0,
+        "designs": 0,
+        "lastSeen": 0,
+        "deferred": false
+      },
+      {
+        "id": 3,
+        "name": "",
+        "exists": false,
+        "damaged": false,
+        "ward": 1,
+        "playTime": 0,
+        "designs": 0,
+        "lastSeen": 0,
+        "deferred": false
+      }
+    ],
+    "button": "继续",
+    "disabled": false,
+    "localBackupMatchesOriginal": false,
+    "databaseUnchanged": true,
+    "diagnostics": {
+      "activeSlot": 1,
+      "status": {
+        "phase": "saved",
+        "lastSaved": 1792054079742
+      },
+      "slot": {
+        "id": 1,
+        "name": "",
+        "exists": true,
+        "damaged": false,
+        "ward": 3,
+        "playTime": 221433.74570005992,
+        "designs": 35,
+        "lastSeen": 1792054079742,
+        "deferred": false
+      }
+    },
+    "mode": "worker-denied",
+    "ms": 1361.3304000000007,
+    "errors": []
+  },
+  {
+    "status": {
+      "phase": "saved",
+      "lastSaved": 1792054079742
+    },
+    "canPlay": true,
+    "ward": 3,
+    "designs": 35,
+    "infos": [
+      {
+        "id": 1,
+        "name": "",
+        "exists": true,
+        "damaged": false,
+        "ward": 3,
+        "playTime": 221433.74570005992,
+        "designs": 35,
+        "lastSeen": 1792054079742,
+        "deferred": false
+      },
+      {
+        "id": 2,
+        "name": "",
+        "exists": false,
+        "damaged": false,
+        "ward": 1,
+        "playTime": 0,
+        "designs": 0,
+        "lastSeen": 0,
+        "deferred": false
+      },
+      {
+        "id": 3,
+        "name": "",
+        "exists": false,
+        "damaged": false,
+        "ward": 1,
+        "playTime": 0,
+        "designs": 0,
+        "lastSeen": 0,
+        "deferred": false
+      }
+    ],
+    "button": "继续",
+    "disabled": false,
+    "localBackupMatchesOriginal": true,
+    "databaseUnchanged": true,
+    "diagnostics": {
+      "activeSlot": 1,
+      "status": {
+        "phase": "saved",
+        "lastSaved": 1792054079742
+      },
+      "slot": {
+        "id": 1,
+        "name": "",
+        "exists": true,
+        "damaged": false,
+        "ward": 3,
+        "playTime": 221433.74570005992,
+        "designs": 35,
+        "lastSeen": 1792054079742,
+        "deferred": false
+      }
+    },
+    "mode": "backup-denied",
+    "ms": 1681.9435000000012,
+    "errors": []
+  },
+  {
+    "status": {
+      "phase": "saved",
+      "lastSaved": 1792054079742
+    },
+    "canPlay": true,
+    "ward": 3,
+    "designs": 35,
+    "infos": [
+      {
+        "id": 1,
+        "name": "",
+        "exists": true,
+        "damaged": false,
+        "ward": 3,
+        "playTime": 221433.74570005992,
+        "designs": 35,
+        "lastSeen": 1792054079742,
+        "deferred": false
+      },
+      {
+        "id": 2,
+        "name": "",
+        "exists": false,
+        "damaged": false,
+        "ward": 1,
+        "playTime": 0,
+        "designs": 0,
+        "lastSeen": 0,
+        "deferred": false
+      },
+      {
+        "id": 3,
+        "name": "",
+        "exists": false,
+        "damaged": false,
+        "ward": 1,
+        "playTime": 0,
+        "designs": 0,
+        "lastSeen": 0,
+        "deferred": false
+      }
+    ],
+    "button": "继续",
+    "disabled": false,
+    "localBackupMatchesOriginal": true,
+    "databaseUnchanged": true,
+    "diagnostics": {
+      "activeSlot": 1,
+      "status": {
+        "phase": "saved",
+        "lastSaved": 1792054079742
+      },
+      "slot": {
+        "id": 1,
+        "name": "",
+        "exists": true,
+        "damaged": false,
+        "ward": 3,
+        "playTime": 221433.74570005992,
+        "designs": 35,
+        "lastSeen": 1792054079742,
+        "deferred": false
+      }
+    },
+    "mode": "backup-write-denied",
+    "ms": 1680.6391000000003,
+    "errors": []
+  },
+  {
+    "status": {
+      "phase": "saved",
+      "lastSaved": 1792054079742
+    },
+    "canPlay": true,
+    "ward": 3,
+    "designs": 35,
+    "infos": [
+      {
+        "id": 1,
+        "name": "",
+        "exists": true,
+        "damaged": false,
+        "ward": 3,
+        "playTime": 221433.74570005992,
+        "designs": 35,
+        "lastSeen": 1792054079742,
+        "deferred": false
+      },
+      {
+        "id": 2,
+        "name": "",
+        "exists": false,
+        "damaged": false,
+        "ward": 1,
+        "playTime": 0,
+        "designs": 0,
+        "lastSeen": 0,
+        "deferred": false
+      },
+      {
+        "id": 3,
+        "name": "",
+        "exists": false,
+        "damaged": false,
+        "ward": 1,
+        "playTime": 0,
+        "designs": 0,
+        "lastSeen": 0,
+        "deferred": false
+      }
+    ],
+    "button": "继续",
+    "disabled": false,
+    "localBackupMatchesOriginal": true,
+    "databaseUnchanged": true,
+    "diagnostics": {
+      "activeSlot": 1,
+      "status": {
+        "phase": "saved",
+        "lastSaved": 1792054079742
+      },
+      "slot": {
+        "id": 1,
+        "name": "",
+        "exists": true,
+        "damaged": false,
+        "ward": 3,
+        "playTime": 221433.74570005992,
+        "designs": 35,
+        "lastSeen": 1792054079742,
+        "deferred": false
+      }
+    },
+    "mode": "crypto-unavailable",
+    "ms": 1747.3329000000012,
+    "errors": []
+  },
+  {
+    "status": {
+      "phase": "blocked",
+      "lastSaved": 0,
+      "detail": "Error: Error: migration backup failed; IndexedDB: UnknownError: diagnostic migration backup denied; localStorage: QuotaExceededError: diagnostic local backup quota"
+    },
+    "canPlay": false,
+    "ward": 1,
+    "designs": 0,
+    "infos": [
+      {
+        "id": 1,
+        "name": "",
+        "exists": true,
+        "damaged": true,
+        "damage": "Error: migration backup failed; IndexedDB: UnknownError: diagnostic migration backup denied; localStorage: QuotaExceededError: diagnostic local backup quota",
+        "ward": 3,
+        "playTime": 221433.74570005992,
+        "designs": 35,
+        "lastSeen": 1792054079742,
+        "deferred": false
+      },
+      {
+        "id": 2,
+        "name": "",
+        "exists": false,
+        "damaged": false,
+        "ward": 1,
+        "playTime": 0,
+        "designs": 0,
+        "lastSeen": 0,
+        "deferred": false
+      },
+      {
+        "id": 3,
+        "name": "",
+        "exists": false,
+        "damaged": false,
+        "ward": 1,
+        "playTime": 0,
+        "designs": 0,
+        "lastSeen": 0,
+        "deferred": false
+      }
+    ],
+    "button": "开始",
+    "disabled": true,
+    "localBackupMatchesOriginal": false,
+    "databaseUnchanged": true,
+    "diagnostics": {
+      "activeSlot": 1,
+      "status": {
+        "phase": "blocked",
+        "lastSaved": 0,
+        "detail": "Error: Error: migration backup failed; IndexedDB: UnknownError: diagnostic migration backup denied; localStorage: QuotaExceededError: diagnostic local backup quota"
+      },
+      "slot": {
+        "id": 1,
+        "name": "",
+        "exists": true,
+        "damaged": true,
+        "damage": "Error: migration backup failed; IndexedDB: UnknownError: diagnostic migration backup denied; localStorage: QuotaExceededError: diagnostic local backup quota",
+        "ward": 3,
+        "playTime": 221433.74570005992,
+        "designs": 35,
+        "lastSeen": 1792054079742,
+        "deferred": false
+      }
+    },
+    "mode": "all-backups-denied",
+    "ms": 1768.5015999999996,
+    "errors": []
+  }
+]

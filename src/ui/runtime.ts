@@ -205,6 +205,12 @@ export async function retrySave():Promise<boolean> {
 
 /** Original local bytes and compressed database records, including damaged data. */
 export async function rawSaveBackup(id:SaveSlotId) {
+  // Capture the failure before backup I/O; storage reads alone cannot explain a
+  // failed migration, worker timeout or the blocked title screen.
+  const status={...(statuses.get(id)??emptyStatus)}
+  let slot:SaveSlotInfo|undefined,slotReadError:string|undefined
+  try {slot=saveSlotInfos().find(info=>info.id===id)} catch(error) {slotReadError=String(error)}
+  const diagnostics={activeSlot:slots.active,status,slot,...(slotReadError?{slotReadError}:{})}
   const storage:Record<string,string|null>={},errors:Record<string,string>={}
   for(const key of [saveSlotKey(id),journalKey(id),guideSlotKey(id),BACKEND_KEY,'sigilwright.save.active.v1','sigilwright.save.names.v1']) {
     try {storage[key]=localStorage.getItem(key)} catch(error){errors[key]=String(error)}
@@ -214,7 +220,7 @@ export async function rawSaveBackup(id:SaveSlotId) {
     const db=await openSaveDatabase()
     try {database={available:true,...await readRawSaveSlot(db,id)}} finally {db.close()}
   } catch(error) {database={available:false,error:String(error)}}
-  return {format:'sigilwright-raw-save-v1',slot:id,at:new Date().toISOString(),storage,errors,database}
+  return {format:'sigilwright-raw-save-v1',slot:id,at:new Date().toISOString(),diagnostics,storage,errors,database}
 }
 
 export async function exportSlotSavePersisted(id:SaveSlotId):Promise<string> {

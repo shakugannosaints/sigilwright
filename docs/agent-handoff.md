@@ -1,5 +1,7 @@
 # 技术交接
 
+- 旧档迁移必须先保存原始字节。`save/retiredBackup.ts` 优先写独立 IndexedDB 备份库；库不可访问／写入失败或 Web Crypto 不可用时，退回既有 `sigilwright.retired-stage-backup.v1` 压缩本地备份，并回读确认成功，不能只留内存副本后放行迁移。两路都失败仍阻止覆盖；旧备份代际保留并去重。即使备份库不可读，`readRetiredBackups` 仍可提供本地备份。`runtime.rawSaveBackup` 的可选 `diagnostics` 保存导出前的状态、失败原因及存档位信息，元数据读取失败不得阻断原始字节导出。`damaged` 标记含加载／环境失败，不能直接据此断言数据损坏。隔离启动复核：`tools/audits/raw-save-startup-browser.mjs`。
+
 当前持续开发分支为 `main`，包含二维与三维玩法；后续二维机制、染色及三维内容均在此维护。纯二维版本冻结在本地 `2D` 分支（`ac7533d`），仅作参考，除非用户明确要求，不在该分支提交、合并或移动其指向。原 `3D` 分支（`d2dd86c`）保留为本次恢复的基线。`2D` 中限定的配色额度、精研上限及存档拒绝规则不代表当前 `main` 的行为。
 
 - 元素中文正式名称为炎、磐、潮、岚、玄；汽、熔、霆、砂、燎、泽；陶、烬、雾、壤。`aether/fireWind/earthWater/fireEarthWater/fireEarthWind/fireWaterWind/earthWaterWind` 等内部 ID、配方、存档字段和控制台参数不随命名更改。界面读取 `res.*`，徽标读取资源注册表；中文读音为 `res.*.reading`，大书库“节点与配方”中的名称表与配方表共享这些资源名。固化毕业夹具和历史验证记录保持原样，生成迁移供给预设时只更新系统标签，不批量替换玩家作品名称。

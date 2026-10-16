@@ -85,6 +85,33 @@ describe('fixed ordinary graduation migration',()=>{
 })
 
 describe('durable full backups without IndexedDB',()=>{
+  it('falls back to verified compressed local storage when the backup database is denied',async()=>{
+    const data=new Map<string,string>()
+    vi.stubGlobal('indexedDB',{open:()=>{throw new DOMException('backup database denied','UnknownError')}})
+    vi.stubGlobal('localStorage',{getItem:(k:string)=>data.get(k)??null,setItem:(k:string,v:string)=>data.set(k,v)})
+    const original=' {"schema":13,"flags":{}}\n',next='{"schema":14}'
+    await backupRetiredStage(original,true);await backupRetiredStage(next,true);await backupRetiredStage(next,true)
+    expect((await readRetiredBackups()).map(r=>unpack('SW1.',r.raw))).toEqual([original,next])
+    const before=new Map(data)
+    vi.stubGlobal('localStorage',{getItem:(k:string)=>data.get(k)??null,setItem:()=>{throw new Error('local quota')}})
+    await expect(backupRetiredStage('third',true)).rejects.toThrow(/migration backup failed; IndexedDB: .*backup database denied; localStorage: .*local quota/)
+    expect(data).toEqual(before)
+  })
+  it('does not require Web Crypto when a durable local backup can be made',async()=>{
+    const data=new Map<string,string>(),open=vi.fn()
+    vi.stubGlobal('crypto',{})
+    vi.stubGlobal('indexedDB',{open})
+    vi.stubGlobal('localStorage',{getItem:(k:string)=>data.get(k)??null,setItem:(k:string,v:string)=>data.set(k,v)})
+    const raw='{"schema":13}'
+    await backupRetiredStage(raw,true)
+    expect(open).not.toHaveBeenCalled()
+    expect(unpack('SW1.',data.get('sigilwright.retired-stage-backup.v1')!)).toBe(raw)
+  })
+  it('refuses migration when a fallback write silently fails',async()=>{
+    vi.stubGlobal('indexedDB',{open:()=>{throw new Error('database denied')}})
+    vi.stubGlobal('localStorage',{getItem:()=>null,setItem:()=>{}})
+    await expect(backupRetiredStage('{"schema":13}',true)).rejects.toThrow('legacy backup was not persisted')
+  })
   it('retains both migration generations, deduplicates repeated input and refuses adoption after a storage error',async()=>{
     const data=new Map<string,string>();vi.stubGlobal('indexedDB',undefined)
     vi.stubGlobal('localStorage',{getItem:(k:string)=>data.get(k)??null,setItem:(k:string,v:string)=>data.set(k,v)})
