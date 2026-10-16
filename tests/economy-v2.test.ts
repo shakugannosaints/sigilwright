@@ -67,6 +67,7 @@ describe('economy version 2', () => {
   })
   it('expands learned drawing budgets without changing fixed trial scoring', () => {
     const g = production(); g.state.ward = 3; g.state.research.push('r.sub', 'r.sub.bandwidth'); g.state.flags['ability.subSource'] = 1
+    g.invalidate()
     const doc = g.state.designs[g.state.designOrder[0]].doc
     const capacity = g.stats.get('capacity'), trial = g.trialCheck('t.light', doc)?.score
     g.state.res.insight = new Decimal('1e400'); g.state.res.aether = new Decimal('1e100')

@@ -25,6 +25,8 @@ function clockGame() {
 
 function compareWithPulses(g: Game, seconds: number) {
   vi.spyOn(Date, 'now').mockReturnValue(1_000_000)
+  // Direct fixture edits must reach the live caches before comparing a reloaded copy.
+  g.invalidate()
   const reference = new Game(deserialize(serialize(g.state)))
   const resets: number[] = [], expectedResets: number[] = []
   g.bus.on('reforge', () => resets.push(g.state.life.playTime))

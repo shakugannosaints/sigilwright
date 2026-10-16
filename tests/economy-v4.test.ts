@@ -32,6 +32,7 @@ function sourceGame() {
 describe('subarray capability progression', () => {
   it('retires chapter III–VI receipts while retaining their paid effects and removing active prerequisites', () => {
     const g = new Game(); g.state.ward = 6; g.state.res.insight = new Decimal('ee20'); g.state.res.aether = new Decimal('ee20')
+    g.invalidate()
     const retired = R.research.all().filter(r => r.retired)
     expect(retired.length).toBeGreaterThan(50)
     for (const r of retired) { expect(g.researchVisible(r.id)).toBe(false); expect(g.research(r.id)).toBe(false) }

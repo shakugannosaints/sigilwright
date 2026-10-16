@@ -61,6 +61,7 @@ describe('staged economic coupling', () => {
 
   it('separates depth and amplifier-follow rewards and retains affordable permanent steps', () => {
     const g = new Game(); g.state.ward = 6; g.state.research.push('r.sub', 'r.sub.follow')
+    g.invalidate()
     const follow = g.stats.get('amp.follow')
     for (const slot of [0, 1, 2, 3, 4, 5]) g.state.flags[`album.${slot}.3`] = 1
     g.invalidate()
