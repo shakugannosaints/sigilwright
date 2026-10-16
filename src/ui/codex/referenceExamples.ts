@@ -84,6 +84,8 @@ add('linked',['st.space.link'],linked,{dimension:3,counter:linked.replace('rx=90
 add('space-symmetry',['st.space.symmetry'],'solid kind=cube r=0.4',{dimension:3})
 add('paint-core',['paint.core'],tri+'\npaint #1 color=fire',{counter:tri+'\npaint #1 color=water'})
 add('paint-coreRegion',['paint.coreRegion'],tri+'\nfill x=0 y=0 color=fire',{counter:tri+'\nfill x=0 y=0 color=water'})
+add('paint-core-choice',[],tri+'\npaint #1 color=fire\nfill x=0 y=0 color=fire')
+add('paint-decoration',[],'tri r=0.3 rot=90\npaint #1 color=fire\ncircle r=0.8\npaint #2 color=water\nfill x=0.9 y=0 color=water')
 add('paint-fusionRegion',['paint.fusionRegion'],fusion+'\nfill x=0 y=0 color=magma',{counter:fusion+'\nfill x=0 y=0 color=steam'})
 const boundaryRegions=fusion+'\nfill x=-0.65 y=0 color=fire\nfill x=0.65 y=0 color=earth\nfill x=0 y=0 color=magma'
 add('paint-boundary',['paint.boundary'],boundaryRegions+'\npaint #1 color=earth from=0 to=1/6\npaint #1 color=earth from=5/6 to=1\npaint #2 color=fire from=1/3 to=2/3',
@@ -91,6 +93,11 @@ add('paint-boundary',['paint.boundary'],boundaryRegions+'\npaint #1 color=earth 
 add('paint-weave',['paint.weave'],fusion+'\npaint #1 color=fire\npaint #2 color=earth')
 add('paint-domain',['paint.domain'],fusion+'\npaint #1 color=magma\npaint #2 color=magma')
 add('paint-symmetry',['paint.symmetry'],'circle x=-0.35 r=0.25\ntri x=-0.35 r=0.1 rot=90\ncircle x=0.35 r=0.25\ntri x=0.35 r=0.1 rot=270\npaint #1 color=fire\npaint #3 color=fire')
+const colorOrbit=['circle r=0.8',...Array.from({length:4},(_,i)=>{
+  const a=i*Math.PI/2,x=n(.48*Math.cos(a)),y=n(.48*Math.sin(a))
+  return `circle x=${x} y=${y} r=0.16\ntri x=${x} y=${y} r=0.13 rot=${i*90}\npaint #${2+i*2} color=fire\npaint #${3+i*2} color=fire`
+})].join('\n')
+add('paint-symmetry-orbit',[],colorOrbit,{counter:colorOrbit+'\npaint #8 color=water'})
 add('paint-reference',['paint.reference'],'sub did=1 r=0.5 rot=0\npaint #1 color=fire',{dependency:child+'\npaint boundary color=fire'})
 add('paint-ampCapacity',['paint.ampCapacity'],'circle r=0.2\ncircle r=0.4\npaint #1 color=fire\npaint #2 color=fire',{counter:'circle r=0.2\ncircle r=0.4\npaint #1 color=fire'})
 add('paint-ampFollow',['paint.ampFollow'],'circle r=0.2\ncircle r=0.4\npaint #1 color=fire\npaint #2 color=water',{counter:'circle r=0.2\ncircle r=0.4\npaint #1 color=fire\npaint #2 color=fire'})

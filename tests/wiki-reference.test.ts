@@ -45,7 +45,9 @@ it('documents growth, every coating coefficient and illustrated upgrade examples
     expect(t('rs.coating.capacity.desc').toLowerCase()).toContain(t('glossary.paintQuota.name').toLowerCase())
     expect(t('coating.quota',{used:1,budget:8}).toLowerCase()).toContain(t('glossary.paintQuota.name').toLowerCase())
     if(table.kind==='table')for(const [i,law]of PAINT_LAWS.entries()){
-      const [base,max]=PAINT_COEFFICIENTS[law]
+      // The planar Core Regions alternative must match Elemental Coloring;
+      // the spatial coefficients remain unchanged in the shared constants.
+      const [base,max]=PAINT_COEFFICIENTS[law==='coreRegion'?'core':law]
       expect(table.rows[i].map(wikiText)).toEqual([t('rule.paint.'+law),... [base,(max-base)/12,max].map(n=>String(Number(n.toFixed(4))))])
       expect(t('rs.coating.law.'+law)).toBe(t('rule.paint.'+law))
       expect(t('rs.coating.refine.'+law)).toBe(t('rule.paint.'+law)+(lang==='zh-CN'?'精研':' Advanced Research'))

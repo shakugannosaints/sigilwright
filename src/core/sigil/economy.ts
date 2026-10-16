@@ -19,7 +19,8 @@ import { planarPaint } from '../paint/planar'
 import { amplifierPaint } from '../paint/amplifier'
 import { measurePaint } from '../paint/geometry'
 import { correspondingCoverage } from '../paint/profile'
-import { appendPaintLines, paintCaps, paintCoefficient, type PaintContext, type PaintResult } from '../paint/types'
+import { appendPaintLines, paintCaps, paintCoefficient, trackPaintQuota, type PaintContext, type PaintResult } from '../paint/types'
+import { planarPaintQuota } from '../paint/quota'
 
 /** Separate from numeric geometry and its fixed quality/certification benchmarks. */
 export interface SigilEconomy {
@@ -114,6 +115,19 @@ export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
       overlap:coreOverlap([]),transfers:new Map<string,Map<ElementId,Decimal>>(),sourceValues:new Map<string,{element:ElementId;value:Decimal}>(),ink:undefined as CoreInkBonus[]|undefined }
   }
   const coatingDoc = paintDoc ?? { shapes: [...a.features.src.values()], nextSeq: 1 }
+  if(context.paint?.mode==='planar'&&!context.paintRuntime){
+    const ctx=context.paint,measure=measurePaint(coatingDoc,undefined,10,3,true)
+    const plain=settleEconomy(a,{...context,paint:undefined},transfer,outer,child,paintDoc)
+    const session=(used:number,dilution:number)=>planarPaint(a,coatingDoc,ctx,used,dilution,context.elementIncome,plain.sourceValues,measure.regionsComplete!==false)
+    const raw=settleEconomy(a,{...context,paintRuntime:session(0,1)},transfer,outer,child,paintDoc)
+    if(measure.regionsComplete===false||raw.economy.paint?.regionsComplete===false)
+      return {...plain,economy:{...plain.economy,paint:{...raw.economy.paint!,regionsComplete:false}}}
+    const quota=planarPaintQuota(raw.economy.paint!),dilution=quota.used>0?Math.min(1,ctx.budget/quota.used):1
+    const result=dilution<1?settleEconomy(a,{...context,paintRuntime:session(quota.used,dilution)},transfer,outer,child,paintDoc):raw
+    result.economy.paint={...result.economy.paint!,...quota,quotaScores:raw.economy.paint!.quotaScores,dilution,complete:measure.complete&&result.economy.paint!.complete}
+    if(!result.economy.paint.complete){result.economy.output=empty();result.economy.total=new Decimal(0)}
+    return result
+  }
   const measure = context.paint && !context.paintRuntime ? measurePaint(coatingDoc,undefined,10,3,context.paint.mode==='planar'||context.paint.laws.includes('coreRegion')) : undefined
   const coating = context.paintRuntime ?? (context.paint && measure ? planarPaint(a, coatingDoc, context.paint,
     measure.used, measure.regionsComplete===false?0:measure.used > 0 ? Math.min(1, context.paint.budget / measure.used) : 1, context.elementIncome,
@@ -255,6 +269,17 @@ export class EconomicSigils {
       const plain=this.uncoloredBody(body)
       return {...plain,economy:{...plain.economy,paint:{...plain.economy.paint!,regionsComplete:false}}}
     }
+    if(this.ctx.paint.mode==='planar'){
+      const raw=this.paintBody(body,1,0,{})
+      if(raw.economy.paint?.regionsComplete===false){
+        const plain=this.uncoloredBody(body)
+        return {...plain,economy:{...plain.economy,paint:{...plain.economy.paint!,regionsComplete:false}}}
+      }
+      const quota=planarPaintQuota(raw.economy.paint!),dilution=quota.used>0?Math.min(1,this.ctx.paint.budget/quota.used):1
+      const painted=dilution<1?this.paintBody(body,dilution,quota.used,{}):raw
+      return {...painted,economy:{...painted.economy,...(!measure.complete?{output:empty(),total:new Decimal(0)}:{}),
+        paint:{...painted.economy.paint!,...quota,quotaScores:raw.economy.paint!.quotaScores,dilution,complete:measure.complete&&painted.economy.paint!.complete}}}
+    }
     const dilution = measure.used > 0 ? Math.min(1, this.ctx.paint.budget / measure.used) : 1
     const painted = this.paintBody(body, dilution, measure.used, {})
     if (measure.complete) return painted
@@ -322,15 +347,23 @@ export class EconomicSigils {
       if (!s || !child || placed.has(id)) continue
       const next = { ...inherited }
       for (const e of ctx.colors) {
+        if(ctx.mode==='planar'&&!child.economy.output[e].gt(0))continue
         const score = (correspondingCoverage(s.paint, child.doc.paint?.bands, e, s.p.rot ?? 0, s.p.w===-1) * dilution) ** 2
         const gain = ctx.laws.includes('reference') ? Math.min(paintCaps(ctx)[2], paintCoefficient(ctx, 'reference') * score) : 0
-        if (score > 0) coating.result.lines.push({ law: 'reference', score, gain, active: ctx.laws.includes('reference'), ids: [id], element: e })
+        if (score > 0) {
+          const line={ law: 'reference' as const, score, gain, active: ctx.laws.includes('reference'), ids: [id], element: e }
+          coating.result.lines.push(line);trackPaintQuota(coating.result,[line])
+        }
         next[e] = Math.max(next[e] ?? 0, gain)
       }
       const result = this.paintBody(child, dilution, used, next,ctx)
       placed.set(id, result); if (!children.has(s.p.did)) children.set(s.p.did, result)
       const childLines = result.economy.paint?.lines ?? []
       appendPaintLines(coating.result, childLines.map(l => ({ ...l, ids: [id, ...l.ids.map(x => id + '/' + x)] })), result.economy.paint?.linesTruncated)
+      if(coating.result.quotaScores)for(const [law,score]of Object.entries(result.economy.paint?.quotaScores??{})){
+        const key=law as keyof typeof coating.result.quotaScores
+        coating.result.quotaScores[key]=Math.max(coating.result.quotaScores[key]??0,score!)
+      }
       for (const [source, gain] of Object.entries(result.economy.paint?.source ?? {})) coating.result.source[id + '/' + source] = gain
       for (const [fusion, gain] of Object.entries(result.economy.paint?.fusion ?? {})) coating.result.fusion[id + '/' + fusion] = gain
       for(const [source,scores]of Object.entries(result.economy.paint?.scores??{}))coating.result.scores![id+'/'+source]=scores

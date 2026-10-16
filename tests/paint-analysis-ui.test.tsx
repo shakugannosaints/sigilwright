@@ -28,6 +28,16 @@ it('keeps incomplete and unresolved results explicit rather than rendering parti
   expect(html).toContain(t('coating.unfinished'))
   expect(html).not.toContain('paint-law-group')
 })
+it.each(['zh-CN','en-US'] as const)('explains shared functional costs and the unused alternative in %s',locale=>{
+  setLocale(locale)
+  const result:PaintResult={version:1,complete:true,used:8,budget:8,dilution:1,source:{c:1.15},fusion:{},usage:{core:8},
+    lines:[{law:'coreRegion',score:1,gain:0,active:true,reason:'alternative',ids:['s1']}]}
+  const html=renderToStaticMarkup(<PaintAnalysis result={result}/>)
+  expect(html).toContain('data-paint-usage')
+  expect(html).toContain(t('coating.usage.note'))
+  expect(html).toContain(t('coating.reason.alternative'))
+  expect(html).not.toContain('coating.reason.alternative<')
+})
 it.each(['zh-CN','en-US'] as const)('distinguishes shortened evidence from incomplete settlement in %s',locale=>{
   setLocale(locale)
   const result:PaintResult={version:1,complete:true,linesTruncated:true,used:1,budget:48,dilution:1,source:{c1:1.15},fusion:{},lines:[]}

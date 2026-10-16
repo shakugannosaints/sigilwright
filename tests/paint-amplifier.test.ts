@@ -62,7 +62,8 @@ describe('coating throughput for amplifiers', () => {
     const h = game(); let doc = addShape(rings(), 'segment', { x1: -100, y1: 3, x2: 100, y2: 3 }, { guide: true }).doc
     doc = { ...doc, shapes: doc.shapes.map((s, i) => i === 3 ? { ...s, paint: color('fire') } : s) }
     const result = h.economicForDoc(doc)!.paint!
-    expect(result.dilution).toBeLessThan(.25)
+    expect(result.dilution).toBe(1)
+    expect(result.used).toBe(16)
     expect(result.amplifier?.follow).toBeCloseTo(1.3 * result.dilution ** 2)
   })
   it.each([0, .25])('spends the new budget once across all elements, preserving legacy following %s', follow => {

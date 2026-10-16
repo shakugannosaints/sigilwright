@@ -21,7 +21,10 @@ const fill=(doc:SigilDoc,x:number,y:number,color?:ElementId,strength=1)=>{const 
 const triangle=()=>addShape(emptyDoc(),'tri',{cx:0,cy:0,R:.3,rot:0}).doc
 function game(ward=2){
   const g=new Game();g.state.ward=ward
-  g.state.research=['r.square','r.hex','r.segment','r.fusion','r.coating.entry','r.coating.color.earth','r.coating.color.water','r.coating.color.wind','r.coating.color.magma','r.coating.law.fusionRegion','r.coating.law.boundary']
+  g.state.research=['r.square','r.hex','r.segment','r.fusion','r.coating.entry','r.coating.color.earth','r.coating.color.water','r.coating.color.wind','r.coating.color.magma','r.coating.law.fusionRegion','r.coating.law.boundary','r.coating.capacity']
+  // Isolate geometric coverage from quota dilution. The campaign test below
+  // pays actual staged budgets and checks their independent growth.
+  g.state.researchLv['r.coating.capacity']=5
   for(const id of ['core.square','core.hex','core.spokes','dv.confluence'])g.state.rules[id]='mastered'
   g.invalidate();return g
 }
@@ -37,7 +40,7 @@ describe('planar area and boundary coloring',()=>{
   })
   it('strengthens matching actual sources and keeps geometry, quality and unpainted production unchanged',()=>{
     const g=game(),raw=triangle(),red=fill(raw,0,0,'fire'),blue=fill(raw,0,0,'water'),base=g.economicForDoc(raw)!.output.fire
-    expect(g.economicForDoc(red)!.output.fire.div(base).toNumber()).toBeCloseTo(1.25)
+    expect(g.economicForDoc(red)!.output.fire.div(base).toNumber()).toBeCloseTo(1.15)
     expect(g.economicForDoc(blue)!.output.fire.eq(base)).toBe(true)
     expect(g.economicForDoc(blue)!.output.water.eq(0)).toBe(true)
     expect(designP(g.analyzeDoc(red))).toBe(designP(g.analyzeDoc(raw)))
@@ -73,12 +76,15 @@ describe('planar area and boundary coloring',()=>{
     const half=editStroke(doc,[doc.shapes[1].id],[{from:0,to:1}],undefined)
     expect(g.economicForDoc(half)!.paint!.lines.find(l=>l.law==='boundary'&&l.element==='magma')!.score).toBeCloseTo(.25)
   })
-  it('requires two same-color adjacent areas for source-boundary support',()=>{
+  it('withdraws source coloring when both sides of a closed core lose color separation',()=>{
     const g=game();let doc=addShape(triangle(),'circle',{cx:0,cy:0,r:.45}).doc
     doc=fill(doc,0,0,'fire');doc=editStroke(doc,[doc.shapes[0].id],[{from:0,to:1}],'fire')
-    expect(g.economicForDoc(doc)!.paint!.lines.find(l=>l.law==='boundary')!.score).toBe(0)
+    const before=g.economicForDoc(doc)!
     doc=fill(doc,.4,0,'fire')
-    expect(g.economicForDoc(doc)!.paint!.lines.find(l=>l.law==='boundary')!.score).toBeCloseTo(1)
+    const after=g.economicForDoc(doc)!
+    expect(after.paint!.lines.some(l=>l.law==='boundary'&&l.gain>0)).toBe(false)
+    expect(after.output.fire.lt(before.output.fire)).toBe(true)
+    expect(after.paint!.used).toBeCloseTo(0)
   })
   it('preserves colors after deleting a divider but never treats the frozen seam as a boundary',()=>{
     const g=game();let doc=addShape(triangle(),'segment',{x1:-.4,y1:0,x2:.4,y2:0}).doc
@@ -95,12 +101,13 @@ describe('planar area and boundary coloring',()=>{
       expect(g.economicForDoc(moved)!.output.magma.div(base).toNumber()).toBeCloseTo(1,7)
     }
   })
-  it('charges visible area once, ignores erased layers, and dilutes rather than withdrawing base output',()=>{
+  it('measures visible appearance separately from effective law cost and ignores erased layers',()=>{
     const g=game(),raw=triangle();let doc=fill(raw,0,0,'fire');doc=fill(doc,.8,0,'fire')
     expect(areaCoverage(doc).used).toBeCloseTo(8)
     doc=editStroke(doc,[doc.shapes[0].id],[{from:0,to:1}],'fire')
     const result=g.economicForDoc(doc)!
-    expect(result.paint!.dilution).toBeLessThan(1);expect(result.output.fire.gt(g.economicForDoc(raw)!.output.fire)).toBe(true)
+    expect(result.paint!.used).toBeCloseTo(0);expect(result.paint!.dilution).toBe(1)
+    expect(result.output.fire.eq(g.economicForDoc(raw)!.output.fire)).toBe(true)
     const cleared=fill(fill(doc,0,0),.8,0)
     expect(areaCoverage(cleared).used).toBeCloseTo(0)
   })
@@ -109,7 +116,7 @@ describe('planar area and boundary coloring',()=>{
     for(const angle of [0,2*Math.PI/3,4*Math.PI/3])doc=addShape(doc,'segment',{x1:0,y1:0,x2:.5*Math.cos(angle),y2:.5*Math.sin(angle)}).doc
     const base=g.economicForDoc(doc)!.output.wind
     for(const [x,y]of [[.2,.2],[-.3,0],[.2,-.2]])doc=fill(doc,x,y,'wind')
-    expect(base.gt(0)).toBe(true);expect(g.economicForDoc(doc)!.output.wind.div(base).toNumber()).toBeCloseTo(1.25)
+    expect(base.gt(0)).toBe(true);expect(g.economicForDoc(doc)!.output.wind.div(base).toNumber()).toBeCloseTo(1.15)
   })
   it('shares one quota across parallel children and paints each source only once',()=>{
     const g=game(3);g.state.research.push('r.sub');g.state.rules['core.sub']='mastered';g.invalidate()
@@ -117,8 +124,8 @@ describe('planar area and boundary coloring',()=>{
     let parent=emptyDoc()
     for(const x of [-.4,.4])parent=addShape(parent,'sub',{cx:x,cy:0,r:.3,rot:0,did:Number(id.slice(1))}).doc
     const plain=g.economicForDoc(parent)!,colored=editStroke(fill(parent,0,.7,'water'),['$boundary'],[{from:0,to:1}],'water'),result=g.economicForDoc(colored)!
-    expect(result.paint!.used).toBeGreaterThan(8);expect(result.paint!.dilution).toBeLessThan(1)
-    expect(result.output.fire.lt(plain.output.fire)).toBe(true)
+    expect(result.paint!.used).toBe(8);expect(result.paint!.dilution).toBe(1)
+    expect(result.output.fire.eq(plain.output.fire)).toBe(true)
     expect(Object.keys(result.paint!.source).filter(id=>id.includes('/'))).toHaveLength(2)
   })
   it('includes transported child confluence bonuses in the parent analysis summary',()=>{
@@ -131,15 +138,14 @@ describe('planar area and boundary coloring',()=>{
     expect(Object.values(result.paint!.fusion)[0]).toBeCloseTo(1.25)
     expect(result.paint!.lines).toHaveLength(g.economicForDoc(child)!.paint!.lines.length)
   })
-  it('bounds self-reference area by its finite geometric series without repeatedly multiplying the same source',()=>{
+  it('shares one functional charge through finite self-reference without multiplying the same dye bonus',()=>{
     const g=game(4);g.state.research.push('r.sub','r.sub.cycle');g.state.rules['core.sub']='mastered';g.invalidate()
     const local=fill(triangle(),0,0,'fire'),doc=addShape(local,'sub',{cx:.55,cy:0,r:.25,rot:0,did:1}).doc
     const depth=4,docs={d1:{doc}},painted=new EconomicSigils(docs,g.ctx(),depth,true,g.subTransfer()).evaluate('d1')!
     const plain=new EconomicSigils(docs,{...g.ctx(),paint:undefined},depth,true,g.subTransfer()).evaluate('d1')!
-    const expected=areaCoverage(local).used*(1-.25**(2*(depth+1)))/(1-.25**2)
-    expect(painted.economy.paint!.used).toBeCloseTo(expected)
+    expect(painted.economy.paint!.used).toBe(8)
     expect(Object.keys(painted.economy.paint!.source)).toHaveLength(depth+1)
-    expect(painted.economy.output.fire.div(plain.economy.output.fire).toNumber()).toBeCloseTo(1.25)
+    expect(painted.economy.output.fire.div(plain.economy.output.fire).toNumber()).toBeCloseTo(1.15)
   })
   it('retains base production when area integration exceeds its bounded geometry budget',()=>{
     const g=game(),raw=triangle();let doc=fill(raw,0,0,'fire')
@@ -185,7 +191,7 @@ describe('coloring throughout the planar campaign',()=>{
       }
       expect(g.state.flags.ending).not.toBe(1)
     }
-    expect(sources.map(n=>Number(n.toFixed(4)))).toEqual([1.4167,1.5833,1.75,1.9167,2.0833,2.25])
+    expect(sources.map(n=>Number(n.toFixed(4)))).toEqual([1.45,1.75,2.05,2.35,2.65,2.95])
     expect(products.map(n=>Number(n.toFixed(4)))).toEqual([1.2333,1.475,1.55,1.625,1.7])
     expect(throughput).toEqual([10,12,14])
     expect(g.economicForDoc(example('paint-ampFollow'))!.paint!.amplifier!.follow).toBeCloseTo(1.3)
@@ -216,7 +222,7 @@ describe('coloring throughout the planar campaign',()=>{
     for(const r of R.rules.all())g.state.rules[r.id]='mastered'
     g.invalidate()
     const raw=editStroke(triangle(),['s1'],[{from:0,to:1}],'fire'),filled=fill(raw,0,0,'fire')
-    expect(g.economicForDoc(filled)!.output.fire.gt(g.economicForDoc(raw)!.output.fire)).toBe(true)
+    expect(g.economicForDoc(filled)!.output.fire.div(g.economicForDoc(raw)!.output.fire).toNumber()).toBeCloseTo(1,9)
     const ids=[raw,filled].map(doc=>g.createDesign('Spatial input',doc))
     const values=ids.map(id=>{
       const doc=addSpatial(emptySpatialDoc(),'planar',{did:Number(id.slice(1)),scale:.4})

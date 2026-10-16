@@ -56,7 +56,7 @@ describe('planar coloring in the authoritative economic pass', () => {
     expect(g.economicForDoc(wrong)!.output.fire.eq(base)).toBe(true)
     expect(g.economicForDoc(wrong)!.output.steam.eq(0)).toBe(true)
   })
-  it('scores partial coverage quadratically and dilutes excess coating without stopping base output', () => {
+  it('scores partial coverage quadratically without charging unrelated decoration', () => {
     const g = game(); unlock(g)
     const doc = triangle(); doc.shapes[0].paint = color('fire', .5)
     const base = g.economicForDoc(clear(doc))!.output.fire
@@ -64,7 +64,8 @@ describe('planar coloring in the authoritative economic pass', () => {
     const large = addShape(doc, 'segment', { x1: -10, y1: -2, x2: 10, y2: -2 }, { guide: true }).doc
     large.shapes[1].paint = color('fire')
     const result = g.economicForDoc(large)!
-    expect(result.paint!.dilution).toBeLessThan(.5)
+    expect(result.paint!.dilution).toBe(1)
+    expect(result.paint!.used).toBeCloseTo(4)
     expect(result.output.fire.gte(base)).toBe(true)
     expect(result.output.fire.div(base).toNumber()).toBeCloseTo(1 + .15 * (.5 * result.paint!.dilution) ** 2)
   })
@@ -115,7 +116,7 @@ describe('planar coloring in the authoritative economic pass', () => {
     const painted = { ...doc, shapes: doc.shapes.map(s => s.prim === 'circle' ? { ...s, paint: color('fire') } : s) }
     const result = g.economicForDoc(painted)!
     expect(result.paint!.complete).toBe(true)
-    expect(result.paint!.used).toBeGreaterThan(0)
+    expect(result.paint!.used).toBe(0)
     expect(result.paint!.lines.some(l => l.law === 'symmetry' && l.gain > 0)).toBe(false)
     expect(result.total.div(base.total).toNumber()).toBeCloseTo(1)
   })
@@ -123,14 +124,16 @@ describe('planar coloring in the authoritative economic pass', () => {
     const g = game(); unlock(g, true)
     let doc = emptyDoc()
     for (const x of [-.35, .35]) {
-      doc = addShape(doc, 'tri', { cx: x, cy: 0, R: .1, rot: 0 }).doc
+      doc = addShape(doc, 'tri', { cx: x, cy: 0, R: .1, rot: x<0?0:Math.PI }).doc
       doc = addShape(doc, 'circle', { cx: x, cy: 0, r: .2 }).doc
     }
     const base = g.economicForDoc(doc)!
     const painted = { ...doc, shapes: doc.shapes.map(s => s.prim === 'circle' ? { ...s, paint: color('fire') } : s) }
     const result = g.economicForDoc(painted)!
     expect(result.paint!.complete).toBe(true)
-    expect(result.paint!.lines.some(l => l.law === 'symmetry' && l.score === 1)).toBe(true)
+    const symmetry=result.paint!.lines.filter(l=>l.law==='symmetry')
+    expect(symmetry).toHaveLength(2)
+    for(const line of symmetry)expect(line.score).toBeCloseTo(1,9)
     expect(result.total.div(base.total).toNumber()).toBeCloseTo(2.05)
   })
   it('continues withholding incomplete physical coating instead of awarding partial production', () => {
@@ -144,7 +147,7 @@ describe('planar coloring in the authoritative economic pass', () => {
     expect(result.paint!.complete).toBe(false)
     expect(result.total.eq(0)).toBe(true)
   })
-  it('still bounds genuine cross-circle source pair searches', () => {
+  it('rejects dense non-corresponding circle groups before expanding cross-source pairs', () => {
     const g = game(); unlock(g, true)
     let doc = denseTriangles()
     for (const [cx, cy] of [[-.04, 0], [.04, 0], [0, .04]]) {
@@ -154,8 +157,9 @@ describe('planar coloring in the authoritative economic pass', () => {
       }))
     }
     const result = g.economicForDoc(doc)!
-    expect(result.paint!.used).toBeGreaterThan(0)
-    expect(result.paint!.complete).toBe(false)
-    expect(result.total.eq(0)).toBe(true)
+    expect(result.paint!.used).toBe(0)
+    expect(result.paint!.complete).toBe(true)
+    expect(result.total.gt(0)).toBe(true)
+    expect(result.total.eq(g.economicForDoc(clear(doc))!.total)).toBe(true)
   })
 })

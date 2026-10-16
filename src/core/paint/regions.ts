@@ -5,11 +5,13 @@ import type { CircleF, Core, ElementId, SigilAnalysis, SigilDoc } from '../sigil
 import type { RegionEdge } from '../geometry/regions'
 import { areaCoverage, type ColorCell } from './area-coverage'
 import { circlePaint, circleParameter, edgeCoverage, type PaintGeometry } from './geometry'
+import type { PaintBand } from './types'
 
-export interface RegionScores { core: number; boundary: number }
+export interface RegionScores { core: number; boundary: number; separation?:number; outline?:number }
 export interface RegionSession {
   complete: boolean
   source: Map<string, RegionScores>
+  circleBands(circle:CircleF):PaintBand[]
   fusion(sources: string[], domains: string[], element: ElementId): { region: number; boundary: number }
 }
 const zeroFusion=()=>({region:0,boundary:0})
@@ -31,7 +33,8 @@ const onCore=(e:RegionEdge,c:Core)=>e.curve.t==='seg'&&(c.kind==='spokes'?c.vert
 /** Frozen color seams partition integration cells, but cannot prove a real
  * boundary. Every source and every fusion still comes from the normal solver. */
 export function regionPaint(a:SigilAnalysis,doc:SigilDoc,paint:PaintGeometry,colors:readonly ElementId[]):RegionSession {
-  const source=new Map<string,RegionScores>(),empty:RegionSession={complete:true,source,fusion:zeroFusion}
+  const rawCircle=(c:CircleF)=>circlePaint(paint,v3(c.c.x,c.c.y),c.r)
+  const source=new Map<string,RegionScores>(),empty:RegionSession={complete:true,source,fusion:zeroFusion,circleBands:rawCircle}
   if(!doc.areaPaint?.fills.some(f=>f.color))return empty
   const coverage=areaCoverage(doc)
   if(!coverage.complete)return {...empty,complete:false}
@@ -49,15 +52,32 @@ export function regionPaint(a:SigilAnalysis,doc:SigilDoc,paint:PaintGeometry,col
     let covered=0,total=0
     if(core.kind==='spokes'){total=length;for(const e of boundary){const [x,y]=sides(e);covered+=e.length*(color(x,core.element)+color(y,core.element))/2}}
     else for(const cell of cells)if(inConvexPolygon(cell.region.probe,core.vertices,0)){total+=cell.region.area;covered+=cell.region.area*color(cell,core.element)}
-    let linked=0
+    let linked=0,flooded=0,outlined=0
     for(const e of boundary){const [x,y]=sides(e)
-      linked+=e.length*Math.min(color(x,core.element),color(y,core.element))*strokeCoverage(paint,e,core.element)
+      const both=Math.min(color(x,core.element),color(y,core.element)),line=strokeCoverage(paint,e,core.element)
+      linked+=e.length*both*line
+      flooded+=e.length*both;outlined+=e.length*line*(1-both)
     }
-    source.set(core.id,{core:total>0?Math.min(1,covered/total):0,boundary:length>0?Math.min(1,linked/length):0})
+    source.set(core.id,{core:total>0?Math.min(1,covered/total):0,boundary:length>0?Math.min(1,linked/length):0,
+      ...(core.kind!=='spokes'&&length>0?{separation:Math.max(0,1-flooded/length),outline:Math.min(1,outlined/length)}:{})})
   }
   const byCore=new Map(cores.map(c=>[c.id,c])),byCircle=new Map(a.features.circles.map(c=>[c.id,c]))
   const memo=new Map<string,ReturnType<RegionSession['fusion']>>()
-  return {complete:true,source,fusion(ids,domains,element){
+  const circleMemo=new Map<string,PaintBand[]>()
+  return {complete:true,source,circleBands(circle){
+    const old=circleMemo.get(circle.id);if(old)return old
+    const bands=rawCircle(circle),out:PaintBand[]=[]
+    for(const e of edges)if(e.curve.t==='circle'&&dist(e.curve.c,circle.c)<1e-8&&Math.abs(e.curve.r-circle.r)<1e-8){
+      const [x,y]=sides(e),start=circleParameter(paint,v3(circle.c.x,circle.c.y),circle.r,v3(0,0,1),v3(e.a.x,e.a.y)),span=e.to-e.from
+      for(const b of bands)for(const turn of [-1,0,1]){
+        const from=Math.max(b.from,start+turn),to=Math.min(b.to,start+span+turn)
+        if(to<=from)continue
+        const strength=b.strength*(1-Math.min(color(x,b.color),color(y,b.color)))
+        if(strength>0)out.push({...b,from,to,strength})
+      }
+    }
+    circleMemo.set(circle.id,out);return out
+  },fusion(ids,domains,element){
     const key=JSON.stringify([ids,domains,element]),old=memo.get(key);if(old)return old
     const cs=ids.map(id=>byCore.get(id)),ds=domains.map(id=>byCircle.get(id))
     if(ids.length!==2||domains.length!==2||cs.some(c=>!c)||ds.some(d=>!d)||!allowed.has(element))return zeroFusion()

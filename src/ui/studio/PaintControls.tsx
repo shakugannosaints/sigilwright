@@ -87,6 +87,11 @@ export function PaintAnalysis({ result, highlight }: { result?: PaintResult; hig
     {!result.complete ? <p role="alert">{t('coating.unfinished')}</p> : <>
       {result.linesTruncated && <p className="dim">{t('coating.detailsLimited')}</p>}
       {result.regionsComplete===false&&<p role="status" className="dim">{t('coating.regionsPending')}</p>}
+      {result.usage&&<details className="paint-usage" data-paint-usage>
+        <summary>{t('coating.usage')}</summary>
+        {Object.entries(result.usage).map(([law,used])=><p key={law}><span>{t('rule.paint.'+law)}</span><span className="mono">{used.toFixed(2)}</span></p>)}
+        <small className="dim">{t('coating.usage.note')}</small>
+      </details>}
       <div className="paint-applied-summary">
         {!!source.length&&<p>{t('coating.sourceSummary',{n:source.length,range:range(source,n=>'×'+n.toFixed(3))})}</p>}
         {!!fusion.length&&<p>{t('coating.fusionSummary',{n:fusion.length,range:range(fusion,n=>'×'+n.toFixed(3))})}</p>}

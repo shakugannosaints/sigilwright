@@ -1468,10 +1468,11 @@ const spatialWikiLaws=['weave','domain','link','duality'] as const
 const paintWikiSections=(laws:readonly string[])=>laws.map(law=>({id:'law-'+law,title:'rule.paint.'+law,blocks:[{kind:'text' as const,key:'wiki.coating.law.'+law+'.0'},{kind:'formula' as const,key:'wiki.coating.law.'+law+'.1'},{kind:'text' as const,key:'wiki.coating.law.'+law+'.2'}]}))
 WIKI_ENTRIES.push({id:'coating',group:'geometry',title:'wiki.coating.title',intro:'coating.overview',sections:[
  {id:'progression',title:'wiki.coating.progression.title',blocks:[{kind:'text',key:'wiki.coating.progression.0'},{kind:'table',headers:['wiki.coating.progression.stage','wiki.coating.progression.study','wiki.coating.progression.use'],rows:[1,2,3,4,5,6].map(i=>['wiki.coating.progression.stage.'+i,'wiki.coating.progression.study.'+i,'wiki.coating.progression.use.'+i])},{kind:'text',key:'wiki.coating.progression.1'}]},
- {id:'quota',title:'wiki.coating.quota.title',blocks:[{kind:'text',key:'wiki.coating.quota.0'},{kind:'formula',key:'wiki.coating.quota.1'},{kind:'text',key:'wiki.coating.quota.2'}]},
+ {id:'quota',title:'wiki.coating.quota.title',blocks:[{kind:'text',key:'wiki.coating.quota.0'},{kind:'formula',key:'wiki.coating.quota.1'},{kind:'text',key:'wiki.coating.quota.2'},{kind:'example',id:'paint-decoration'}]},
  {id:'palette',title:'wiki.coating.palette.title',blocks:[{kind:'text',key:'wiki.coating.palette.0'}]},
  {id:'laws',title:'wiki.coating.laws.title',blocks:planarWikiLaws.map(law=>({kind:'text' as const,key:'rs.coating.law.'+law+'.desc'}))},
  ...paintWikiSections(planarWikiLaws),
+ {id:'structure',title:'wiki.coating.structure.title',blocks:[{kind:'text',key:'wiki.coating.structure.0'},{kind:'example',id:'paint-core-choice'},{kind:'text',key:'wiki.coating.structure.1'},{kind:'example',id:'paint-symmetry-orbit'}]},
  {id:'spatial-extension',title:'wiki.coating.spatial.title',blocks:[{kind:'text',key:'wiki.coating.spatial.0'}]},
  ...paintWikiSections(spatialWikiLaws),
  {id:'refine',title:'wiki.coating.refine.title',blocks:[{kind:'text',key:'wiki.coating.refine.0'},{kind:'table',headers:['wiki.coating.coefficient.law','wiki.coating.coefficient.base','wiki.coating.coefficient.step','wiki.coating.coefficient.max'],rows:PAINT_LAWS.map(law=>['rule.paint.'+law,...['base','step','max'].map(part=>'wiki.coating.coefficient.'+law+'.'+part)])},{kind:'formula',key:'wiki.coating.refine.1'},{kind:'text',key:'wiki.coating.refine.2'},{kind:'text',key:'wiki.coating.refine.upgradeExample'},{kind:'paintProgress'}]},

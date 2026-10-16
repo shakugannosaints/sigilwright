@@ -28,7 +28,9 @@ export const wikiCommands = () => R.commands.all().filter(command => commandAvai
 export function wikiText(key: string): string {
   const coefficient = /^wiki\.coating\.coefficient\.(\w+)\.(base|step|max)$/.exec(key)
   if(coefficient&&coefficient[1] in PAINT_COEFFICIENTS){
-    const [base,max]=PAINT_COEFFICIENTS[coefficient[1] as keyof typeof PAINT_COEFFICIENTS]
+    const law=coefficient[1] as keyof typeof PAINT_COEFFICIENTS
+    const context={version:1 as const,mode:'planar' as const,grade:1,budget:8,colors:[],laws:[],levels:{}}
+    const base=paintCoefficient(context,law),max=paintCoefficient({...context,levels:{[law]:12}},law)
     return t(key,{value:Number((coefficient[2]==='base'?base:coefficient[2]==='max'?max:(max-base)/12).toFixed(4))})
   }
   // Construction-law articles reuse the analysis name and definition.

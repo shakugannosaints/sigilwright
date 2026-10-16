@@ -21,7 +21,7 @@ export interface PaintContext {
 }
 export interface PaintLine {
   law: PaintLaw; score: number; gain: number; active: boolean; ids: string[]
-  element?: ElementId; reason?: 'color' | 'geometry' | 'supply' | 'budget' | 'research'
+  element?: ElementId; reason?: 'color' | 'geometry' | 'supply' | 'budget' | 'research' | 'alternative'
 }
 export interface PaintResult {
   version: 1; complete: boolean; used: number; budget: number; dilution: number
@@ -29,15 +29,25 @@ export interface PaintResult {
   /** Only presentation evidence was shortened; numeric settlement is complete independently. */
   linesTruncated?: boolean
   scores?:Record<string,Partial<Record<PaintLaw,number>>>
+  /** Planar quota spent by effective laws; repeated structures share one charge. */
+  usage?:Partial<Record<PaintLaw,number>>
+  /** Undiluted/effective law evidence, retained even when detailed rows are capped. */
+  quotaScores?:Partial<Record<PaintLaw,number>>
   /** Fixed throughput multiplier and maximum added output / eligible input. */
   amplifier?: { capacity: number; follow: number }
   /** Region work may defer only coloring, without stopping ordinary production. */
   regionsComplete?: boolean
 }
 const PAINT_LINE_LIMIT = 16384
+export function trackPaintQuota(result:PaintResult,lines:PaintLine[]):void {
+  if(!result.quotaScores)return
+  for(const line of lines)if(line.active&&line.gain>0)
+    result.quotaScores[line.law]=Math.max(result.quotaScores[line.law]??0,Math.min(1,Math.max(0,line.score)))
+}
 /** Keep bounded diagnostics and every law's strongest discovery evidence.
  * A presentation limit must never invalidate already settled source income. */
 export function appendPaintLines(result: PaintResult, lines: PaintLine[], truncated = false): void {
+  trackPaintQuota(result,lines)
   if (truncated) result.linesTruncated = true
   if (result.lines.length + lines.length <= PAINT_LINE_LIMIT) { result.lines.push(...lines); return }
   const all = [...result.lines, ...lines], best = new Map<PaintLaw, PaintLine>()
@@ -61,7 +71,7 @@ export const PAINT_CAPS = [
 ] as const
 export const PLANAR_PAINT_CAPS = PAINT_CAPS.map((caps,i)=>[caps[0],[.4,.5,.6,.7,.85,1][i],caps[2]] as const)
 export const paintCoefficient = (ctx: PaintContext, law: PaintLaw) => {
-  const [base, maximum] = PAINT_COEFFICIENTS[law]
+  const [base, maximum] = ctx.mode === 'planar' && law === 'coreRegion' ? PAINT_COEFFICIENTS.core : PAINT_COEFFICIENTS[law]
   return base + (maximum - base) * Math.min(12, Math.max(0, ctx.levels[law] ?? 0)) / 12
 }
 export const paintCaps = (ctx: PaintContext) => {

@@ -1,0 +1,223 @@
+{
+  "evaluations": 1577,
+  "results": {
+    "orbit": {
+      "unpainted": {
+        "total": "1.5038985560704208e33",
+        "output": {
+          "fire": "1.5038985560704208e33"
+        },
+        "economyTotal": "8.96393392128",
+        "quota": 0,
+        "dilution": 1,
+        "source": {
+          "core:s3": 1,
+          "core:s5": 1,
+          "core:s7": 1,
+          "core:s9": 1
+        },
+        "fusion": {}
+      },
+      "random": {
+        "total": "2.9701996482390585e33",
+        "output": {
+          "fire": "2.9701996482390585e33"
+        },
+        "economyTotal": "17.703769494528",
+        "quota": 8,
+        "dilution": 1,
+        "source": {
+          "core:s3": 1,
+          "core:s5": 2.95,
+          "core:s7": 1,
+          "core:s9": 2.9499999999999993
+        },
+        "fusion": {}
+      },
+      "wash": {
+        "total": "1.5038985560704208e33",
+        "output": {
+          "fire": "1.5038985560704208e33"
+        },
+        "economyTotal": "8.96393392128",
+        "quota": 0,
+        "dilution": 1,
+        "source": {
+          "core:s3": 1,
+          "core:s5": 1,
+          "core:s7": 1,
+          "core:s9": 1
+        },
+        "fusion": {}
+      },
+      "optimized": {
+        "total": "6.015594224281684e33",
+        "output": {
+          "fire": "6.015594224281684e33"
+        },
+        "economyTotal": "35.855735685119996",
+        "quota": 16,
+        "dilution": 1,
+        "source": {
+          "core:s3": 3.9999999999999996,
+          "core:s5": 4,
+          "core:s7": 4,
+          "core:s9": 3.9999999999999996
+        },
+        "fusion": {}
+      },
+      "search": [
+        {
+          "start": 0,
+          "changes": 4,
+          "total": 4.436500740407709e+33
+        },
+        {
+          "start": 1,
+          "changes": 2,
+          "total": 4.436500740407709e+33
+        },
+        {
+          "start": 2,
+          "changes": 5,
+          "total": 6.015594224281684e+33
+        },
+        {
+          "start": 3,
+          "changes": 0,
+          "total": 6.015594224281684e+33
+        }
+      ],
+      "actions": 19
+    },
+    "confluence": {
+      "unpainted": {
+        "total": "2.2894311221359698e32",
+        "output": {
+          "fire": "9.797894144000015e31",
+          "earth": "7.838315315200015e31",
+          "magma": "5.258101762159479e31"
+        },
+        "economyTotal": "1.3646072877263706",
+        "quota": 0,
+        "dilution": 1,
+        "source": {
+          "core:s3": 1,
+          "core:s4": 1
+        },
+        "fusion": {
+          "magma:s1|s2:core:s3|core:s4": 1
+        }
+      },
+      "random": {
+        "total": "4.195201067691036e32",
+        "output": {
+          "fire": "9.797894144000015e31",
+          "earth": "2.312303017983988e32",
+          "magma": "9.031086353070343e31"
+        },
+        "economyTotal": "2.500534694010631",
+        "quota": 7.999999999999997,
+        "dilution": 1,
+        "source": {
+          "core:s3": 1,
+          "core:s4": 2.9499999999999984
+        },
+        "fusion": {
+          "magma:s1|s2:core:s3|core:s4": 1
+        }
+      },
+      "wash": {
+        "total": "2.2894311221359698e32",
+        "output": {
+          "fire": "9.797894144000015e31",
+          "earth": "7.838315315200015e31",
+          "magma": "5.258101762159479e31"
+        },
+        "economyTotal": "1.3646072877263706",
+        "quota": 0,
+        "dilution": 1,
+        "source": {
+          "core:s3": 1,
+          "core:s4": 1
+        },
+        "fusion": {
+          "magma:s1|s2:core:s3|core:s4": 1
+        }
+      },
+      "optimized": {
+        "total": "9.474072180038613e32",
+        "output": {
+          "fire": "3.7134018805760194e32",
+          "earth": "2.970721504460817e32",
+          "magma": "2.789948795001831e32"
+        },
+        "economyTotal": "5.64698706867612",
+        "quota": 23.155417527999326,
+        "dilution": 1,
+        "source": {
+          "core:s3": 3.7899999999999987,
+          "core:s4": 3.7899999999999987
+        },
+        "fusion": {
+          "magma:s1|s2:core:s3|core:s4": 1.4
+        }
+      },
+      "search": [
+        {
+          "start": 0,
+          "changes": 3,
+          "total": 7.3742778182359e+32
+        },
+        {
+          "start": 1,
+          "changes": 5,
+          "total": 7.899226408686593e+32
+        },
+        {
+          "start": 2,
+          "changes": 4,
+          "total": 7.60758830288055e+32
+        },
+        {
+          "start": 3,
+          "changes": 2,
+          "total": 7.839619824000921e+32
+        },
+        {
+          "start": 4,
+          "changes": 0,
+          "total": 9.474072180038612e+32
+        },
+        {
+          "start": 5,
+          "changes": 0,
+          "total": 8.831752502292464e+32
+        }
+      ],
+      "actions": 18
+    },
+    "amplifier": {
+      "total": "0",
+      "output": {},
+      "economyTotal": "0",
+      "quota": 16,
+      "dilution": 1,
+      "source": {},
+      "fusion": {},
+      "amplifier": {
+        "capacity": 14,
+        "follow": 1.3
+      }
+    }
+  },
+  "saved": {
+    "id": "d2",
+    "total": "9.474072180038613e32"
+  },
+  "eraseUndo": {
+    "before": "9.474072180038613e32",
+    "erased": "8.676943952895357e32"
+  },
+  "errors": []
+}
