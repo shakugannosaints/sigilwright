@@ -5,7 +5,7 @@ import { join } from 'node:path'
 
 // Fresh contexts and an in-memory game; no player profile or save is imported.
 const base=process.argv[2]??'http://127.0.0.1:5190'
-const output=process.argv[3]??'F:/temp/codex/sigilwright-coloring-economy-20261016'
+const output=process.argv[3]??'F:/temp/codex/sigilwright-coloring-entry-20261016'
 mkdirSync(output,{recursive:true});const scratch=join(output,'browser-temp');mkdirSync(scratch,{recursive:true})
 process.env.TMP=scratch;process.env.TEMP=scratch
 const edge='C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'
@@ -29,24 +29,35 @@ async function exercise(name,viewport,mobile=false){
   await page.goto(base,{waitUntil:'domcontentloaded'});await page.waitForSelector('button')
   await page.getByRole('button',{name:'开始',exact:true}).click()
   await page.locator('[data-studio-layer="geometry"]').waitFor()
+  assert.equal(await page.locator('[data-tool="paint"]').count(),0)
+  await page.keyboard.press('g')
+  assert.equal(await page.locator('[data-paint-toolbar]').count(),0)
+  await capture('early-geometry')
   const expected=await page.evaluate(async()=>{
    const [{Game},{R},runtime,{useUI},{useStudio},examples,areas,drawing,wiki,i18n]=await Promise.all([
     import('/src/core/economy/game.ts'),import('/src/core/registry/index.ts'),import('/src/ui/runtime.ts'),import('/src/ui/store.ts'),import('/src/ui/studio/studioStore.ts'),
     import('/src/ui/codex/referenceExamples.ts'),import('/src/core/paint/areas.ts'),import('/src/core/paint/drawing.ts'),
     import('/src/ui/codex/wikiReference.ts'),import('/src/i18n/index.ts'),
    ])
-   await runtime.initializeSaves();await runtime.enterPreparedGame();runtime.stopLoop();const g=new Game();g.state.ward=2;g.state.flags.started=1
-   for(const r of R.resources.all())g.state.res[r.id]=g.state.res.insight.mul(0).add('1e200')
-   for(const r of R.research.all())if(!r.campaign&&!r.retired&&!r.id.startsWith('r.coating.')&&(r.tier??1)<=2)g.state.research.push(r.id)
-   for(const r of R.rules.all())if(!r.id.startsWith('paint.')&&(r.tier??1)<=2)g.state.rules[r.id]='mastered'
+   await runtime.initializeSaves();await runtime.enterPreparedGame();runtime.stopLoop();const g=new Game();g.state.ward=4;g.state.flags.started=1
+   for(const r of R.resources.all())g.state.res[r.id]=g.state.res.insight.mul(0).add('1e500')
+   for(const r of R.research.all())if(!r.campaign&&!r.retired&&!r.id.startsWith('r.coating.')&&(r.tier??1)<=4)g.state.research.push(r.id)
+   for(const r of R.rules.all())if(!r.id.startsWith('paint.')&&(r.tier??1)<=4)g.state.rules[r.id]='mastered'
+   g.invalidate()
+   for(let pass=0;pass<12;pass++)for(const r of R.research.all())if(r.id.startsWith('r.coating.')&&!r.campaign&&g.researchReady(r.id))g.research(r.id)
+   const entry={budget:g.ctx().paint.budget,refinement:g.researchLevel('r.coating.refine.core'),laws:g.ctx().paint.laws}
+   if(entry.budget!==8||entry.refinement!==2||entry.laws.length!==2)throw new Error('First entry skipped the basic coloring stage')
+   g.state.ward=5
+   for(const r of R.research.all())if(!r.campaign&&!r.retired&&!r.id.startsWith('r.coating.')&&r.id!=='r.sub.full'&&(r.tier??1)<=5&&!g.state.research.includes(r.id))g.state.research.push(r.id)
+   for(const r of R.rules.all())if(!r.id.startsWith('paint.')&&(r.tier??1)<=5)g.state.rules[r.id]='mastered'
    g.invalidate()
    for(let pass=0;pass<12;pass++)for(const r of R.research.all())if(r.id.startsWith('r.coating.')&&!r.campaign&&g.researchReady(r.id))g.research(r.id)
    if(!runtime.replaceGame(g))throw new Error('Audit fixture import was rejected while save preparation was active')
    useUI.setState(s=>({view:'studio',modal:null,studioDesign:undefined,studioResume:false,studioNonce:s.studioNonce+1,settings:{...s.settings,music:0,sfx:0,guide:false,reduceMotion:true,performanceWarnings:false}}))
    useStudio.getState().load(undefined)
-   const entry=examples.referenceExamples().find(e=>e.id==='paint-boundary'),doc=examples.exampleDrawing(entry).doc
+   const sample=examples.referenceExamples().find(e=>e.id==='paint-boundary'),doc=examples.exampleDrawing(sample).doc
    window.colorAudit={g,useUI,useStudio,doc,...areas,...drawing,...wiki,...i18n,...examples}
-   return {rate:g.economicForDoc(doc).output.magma.toString(),score:g.economicForDoc(doc).paint.lines.find(l=>l.law==='boundary'&&l.element==='magma').score}
+   return {entry,rate:g.economicForDoc(doc).output.magma.toString(),score:g.economicForDoc(doc).paint.lines.find(l=>l.law==='boundary'&&l.element==='magma').score}
   })
   assert.ok(expected.score>.9999)
   await page.locator('[data-studio-layer="geometry"]').waitFor()
@@ -94,9 +105,10 @@ async function exercise(name,viewport,mobile=false){
   await page.locator('#wiki-coating-progression').waitFor()
   const text=await page.locator('.wiki-article').innerText()
   assert.ok(text.includes('Core Regions')&&text.includes('Confluence Regions')&&text.includes('Boundary Segments'))
+  assert.ok(text.includes('Late Chapter IV')&&text.includes('refinement limit 2'))
   assert.ok(!text.includes('wiki.coating.')&&!text.includes('rs.coating.'))
   await capture('wiki-english')
-  results.push({name,viewport,expected,saved,checks:['paid chapter-II studies','economic Worker analysis','collapsed law groups','source highlight','region erase and undo','saved actual output','visible area diagrams','copy-handler script','English terminology','bounded paint toolbar']})
+  results.push({name,viewport,expected,saved,checks:['hidden early toolbar and shortcut','paid chapter-IV entry at budget 8 and refinement 2','chapter-V region and boundary studies','economic Worker analysis','collapsed law groups','source highlight','region erase and undo','saved actual output','visible area diagrams','copy-handler script','English terminology and new timeline','bounded paint toolbar']})
  }catch(error){
   await capture('failure')
   const state=await page.evaluate(async()=>{const r=await import('/src/ui/runtime.ts'),a=window.colorAudit;return {sameGame:a?.g===r.game,liveStudies:r.game.state.research.filter(id=>id.startsWith('r.coating.')),auditStudies:a?.g.state.research.filter(id=>id.startsWith('r.coating.')),view:a?.useUI.getState().view,shapes:a?.useStudio.getState().doc.shapes.length,save:r.saveStatus(),analysis:document.querySelector('[data-guide="analysis"]')?.textContent}}).catch(()=>undefined)

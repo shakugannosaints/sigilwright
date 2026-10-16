@@ -201,6 +201,8 @@ export const useStudio = create<StudioState>((set, get) => ({
     const d = id ? game.state.designs[id] : undefined
     const savedDoc = d ? cloneDoc(d.doc) : dim===3 ? emptySpatialDoc() : emptyDoc()
     const doc = draft ? cloneDoc(draft.doc) : savedDoc
+    const requestedTool = openingPaint ? 'paint' : draft?.editor?.tool ?? (d ? 'select' : 'tri')
+    const tool = requestedTool === 'paint' && !game.isUnlocked('tool', 'paint') ? 'select' : requestedTool
     studioLoaded = true
     set({
       canvasEpoch:(current.canvasEpoch??0)+1,
@@ -210,7 +212,7 @@ export const useStudio = create<StudioState>((set, get) => ({
       designId: d?.id, name: draft?.name ?? d?.name ?? nextDesignName(), doc, savedDoc, savedJson: JSON.stringify(savedDoc), savedName: d?.name ?? '',
       trial: draft ? draft.trial : opts.resume ? undefined : get().trial,
       undo: [], redo: [], commandMenu: undefined, preview: undefined, focusRule: undefined, focusShapes: undefined, changeFocus: undefined, coreHover: undefined, coreTarget: undefined, hints: [], hoverShape: undefined,
-      tool:openingPaint?'paint':draft?.editor?.tool??(d?'select':'tri'),snap:draft?.editor?.snap??true,guideMode:draft?.editor?.guideMode??false,selection:draft?.editor?.selection??[],spatialEditor:draft?.editor?.spatial,planarView:draft?.editor?.planarView, rotationPhase: 'select', rotationCenter: undefined, rotationCandidate: undefined,
+      tool,snap:draft?.editor?.snap??true,guideMode:draft?.editor?.guideMode??false,selection:draft?.editor?.selection??[],spatialEditor:draft?.editor?.spatial,planarView:draft?.editor?.planarView, rotationPhase: 'select', rotationCenter: undefined, rotationCandidate: undefined,
     })
     if (!opts.resume) saveDraftNow()
   },
@@ -256,6 +258,7 @@ export const useStudio = create<StudioState>((set, get) => ({
   },
   select(ids) { set(s => ({ selection: visibleSelection(s.doc, ids, s.showGuides), coreTarget: undefined })) },
   setTool(tool) {
+    if (tool === 'paint' && !game.isUnlocked('tool', 'paint')) return
     const s = get()
     set({ tool, preview: undefined, showLabels: false, rotationCandidate: undefined,
       ...(tool === 'rotate' ? { rotationPhase: s.selection.length ? 'turn' : 'select', rotationCenter: s.rotationCenter ?? shapesFrame(s.doc, s.selection, 1e-6)?.c }

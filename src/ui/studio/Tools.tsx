@@ -2,6 +2,7 @@ import { useDevice } from '../kit/device'
 import { useDismiss } from '../kit/useDismiss'
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { R } from '../../core/registry'
+import { commandAvailable } from '../kit/contentVisibility'
 import { deg, rad } from '../../core/math/vec'
 import { tryEvaluate } from '../../core/math/expr'
 import { renameShape, updateShape } from '../../core/sigil/ops'
@@ -124,7 +125,8 @@ function DrawingToolbar() {
   const groups = GROUPS.map(g => ({ id: g.id, prims: g.members.map(unlocked).filter(Boolean) as Prim[] })).filter(g => g.prims.length)
   for (const g of groups) if (g.prims.some(p => p.id === st.tool)) lastInGroup[g.id] = st.tool
   const symOn = game.isUnlocked('tool', 'symbrush')
-  const { lanes, collapsed } = toolbarLayout(groups.map(g => ({ id: g.id, count: g.prims.length })), 5 + (symOn ? 1 : 0), avail, mobile)
+  const paintOn = game.isUnlocked('tool', 'paint')
+  const { lanes, collapsed } = toolbarLayout(groups.map(g => ({ id: g.id, count: g.prims.length })), 4 + Number(paintOn) + Number(symOn), avail, mobile)
   // Flyouts open beyond the complete rail, then fit the current canvas bounds.
   useLayoutEffect(() => {
     const rail = ref.current
@@ -233,7 +235,7 @@ function DrawingToolbar() {
       <Tip content={t('studio.tool.rotate')}>
         <button data-tool="rotate" className={`tool ${st.tool === 'rotate' ? 'on' : ''}`} onClick={() => pick('rotate')}><Icon name="rotate" /></button>
       </Tip>
-      <Tip content={t('paint.editor.enter')}><button data-tool="paint" aria-label={t('paint.editor.enter')} className="tool" onClick={()=>pick('paint')}><Icon name="bucket"/></button></Tip>
+      {paintOn && <Tip content={t('paint.editor.enter')}><button data-tool="paint" aria-label={t('paint.editor.enter')} className="tool" onClick={()=>pick('paint')}><Icon name="bucket"/></button></Tip>}
       <span className="tool-sep" />
       {groups.map(g => (collapsed.has(g.id) ? groupTool(g) : g.prims.map(flatTool)))}
       <span className="tool-sep" />
@@ -601,7 +603,7 @@ export function CommandBar({ onAction }: { onAction: (a: 'save' | 'undo' | 'redo
     return () => window.removeEventListener('keydown', onKey)
   }, [])
   const active = commandAt(text, caret)
-  const sug = focus && active.text.trim() && !running ? suggest(active.text).slice(0, 6) : []
+  const sug = focus && active.text.trim() && !running ? suggest(active.text).filter(c => commandAvailable(game, c.descKey)).slice(0, 6) : []
   const complete = (value: string) => {
     const next = text.slice(0, active.start) + value + text.slice(active.end)
     const pos = active.start + value.length

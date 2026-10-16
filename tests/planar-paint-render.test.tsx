@@ -9,6 +9,7 @@ import { addShape } from '../src/core/sigil/ops'
 import { emptyDoc, type SigilDoc } from '../src/core/sigil/types'
 import { runCommand } from '../src/core/commands/parse'
 import { tryEvaluate } from '../src/core/math/expr'
+import { EXAMPLE_PAINT } from '../src/ui/codex/referenceExamples'
 const fill=(doc:SigilDoc,x:number,y:number,color?:'fire'|'water',strength=1)=>{const g=paintFaces(doc);return fillArea(doc,regionFill(g,faceAt(g,{x,y})!),color,strength)}
 
 describe('region color presentation and console',()=>{
@@ -44,11 +45,19 @@ describe('region color presentation and console',()=>{
   }finally{setDesignLookup(()=>undefined)}
  })
  it('allows pre-graduation console fills and stroke edits while retaining explicit failure reasons',()=>{
-  const env={doc:addShape(emptyDoc(),'circle',{cx:0,cy:0,r:.5}).doc,selection:['s1'],unlocked:()=>true,num:tryEvaluate}
+  const env={doc:addShape(emptyDoc(),'circle',{cx:0,cy:0,r:.5}).doc,selection:['s1'],unlocked:()=>true,num:tryEvaluate,paint:EXAMPLE_PAINT}
   const fill=runCommand('fill x=0 y=0 color=water',env)
   expect(fill.ok).toBe(true);expect(areaColorAt(fill.doc!,{x:0,y:0})?.color).toBe('water')
   expect(runCommand('paint #1 fire from=0 to=0.25',env).ok).toBe(true)
   const outside=runCommand('fill x=2 y=2 color=fire',env);expect(outside.ok).toBe(false);expect(outside.message?.key).toBe('paint.editor.open')
   expect(runCommand('paint #1 fire from=0.5 to=0.2',env).ok).toBe(false)
+ })
+ it('keeps both drawing commands locked before Coloring Principles',()=>{
+  const env={doc:addShape(emptyDoc(),'circle',{cx:0,cy:0,r:.5}).doc,selection:['s1'],unlocked:()=>true,num:tryEvaluate}
+  for(const script of ['fill x=0 y=0 color=fire','paint #1 fire']){
+   const result=runCommand(script,env)
+   expect(result.ok).toBe(false);expect(result.doc).toBeUndefined()
+   expect(result.message?.key).toBe('paint.editor.studyRequired')
+  }
  })
 })

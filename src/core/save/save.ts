@@ -10,6 +10,7 @@ import { cleanShapeName } from '../sigil/ops'
 import { validInkBands } from '../ink/pigment'
 import { validDocumentPaint } from '../paint/profile'
 import { defaultPaintEditor } from '../paint/drawing'
+import { paintGrade } from '../paint/progression'
 import { ELEMENTS } from '../sigil/types'
 import { INSCRIPTION_MAX_CHARS, type InscriptionSpec } from '../sigil/inscription'
 import { cleanLeyPresets } from '../ley/presets'
@@ -372,6 +373,12 @@ export function deserialize(text: string): GameState {
   s.flags['fix.worldChapter']=1
   // Old RGB bands remain appearance. No palette, level, bill or completion is granted or charged again.
   s.flags['fix.coating1']=1
+  // Delaying entry must not reduce the caps already enjoyed by paid saves.
+  // Mark every save, including unpainted ones, so a later first purchase is new.
+  if (!s.flags['fix.coatingEntry']) {
+    if (s.research.includes('r.coating.entry')) s.flags['coating.legacyGrade'] = Math.min(6, Math.max(s.ward, paintGrade(s)))
+    s.flags['fix.coatingEntry'] = 1
+  }
   s.researchDiscoveries = [...new Set((Array.isArray(s.researchDiscoveries) ? s.researchDiscoveries : [])
     .filter(id => typeof id === 'string' && discoverableResearch(id)))]
   const validDiscoveryTime = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value) && value > 0

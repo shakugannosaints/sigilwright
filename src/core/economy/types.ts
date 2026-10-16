@@ -229,6 +229,8 @@ export interface ResearchDef {
   branch: 'form' | 'system' | 'drafting' | 'deepen' | 'boundary' | 'ink'
   /** Keep later research out of the tree until this milestone is reached. */
   visibleAfter?: string
+  /** Hide until this research is owned; previously paid entries remain visible. */
+  visibleAfterResearch?: string
   /** Shown once the player has discovered this rule. */
   gateRule?: string
   requiresFlag?: string

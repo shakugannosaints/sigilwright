@@ -36,6 +36,22 @@ beforeEach(() => {
 afterAll(() => { vi.unstubAllGlobals() })
 
 describe('editor design management and reforge shortcut', () => {
+  it('checks coloring permission for tool entry and restored drafts while retaining saved colors', () => {
+    canvas().setTool('paint')
+    expect(canvas().tool).not.toBe('paint')
+    const doc=triangle();doc.shapes[0].paint=[{from:0,to:1,color:'fire',strength:1}]
+    const draft={name:'Existing colors',doc,editor:{tool:'paint'}}
+    runtime.game.state.studioDraft=draft
+    runtime.game.state.studioDrafts={'2':draft}
+    canvas().load(undefined,{resume:true})
+    expect(canvas().tool).toBe('select')
+    expect(canvas().doc.shapes[0].paint).toEqual(doc.shapes[0].paint)
+    runtime.game.state.research.push('r.coating.entry');runtime.game.invalidate()
+    canvas().setTool('paint')
+    expect(canvas().tool).toBe('paint')
+    expect(canvas().doc.shapes[0].paint).toEqual(doc.shapes[0].paint)
+  })
+
   it('persists the solve switch and saves paused drawings without invoking analysis', () => {
     canvas().set({ solveEnabled: false })
     canvas().commit(triangle())

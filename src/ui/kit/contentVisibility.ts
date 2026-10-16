@@ -35,7 +35,7 @@ export function glossaryAvailable(g: Game, entry: { nameKey: string }): boolean 
 }
 
 export function commandAvailable(g: Game, id: string): boolean {
-  if(id==='cmd.paint')return g.hasResearch('r.coating.entry')
+  if(id==='cmd.paint'||id==='cmd.fill')return g.hasResearch('r.coating.entry')
   if(id==='cmd.ins')return g.hasResearch('r.ins')
   const tool = id.replace(/^cmd\./, '')
   if (R.primitives.has(tool)) return g.isUnlocked('prim', tool)

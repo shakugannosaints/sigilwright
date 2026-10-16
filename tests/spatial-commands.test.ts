@@ -36,7 +36,8 @@ it('preserves real source bindings and routes segmented paint through the shared
 })
 it('allows basic 2D drawing colors while retaining inscription permissions and geometric identity',()=>{
   const made=runCommand('tri r=0.3',env).doc!,shape=made.shapes[0]
-  expect(runCommand('paint #1 color=fire',{...env,doc:made}).ok).toBe(true)
+  expect(runCommand('paint #1 color=fire',{...env,doc:made}).ok).toBe(false)
+  expect(runCommand('paint #1 color=fire',{...env,doc:made,paint:EXAMPLE_PAINT}).ok).toBe(true)
   const painted=runCommand('paint #1 color=fire from=0 to=0.5',{...env,doc:made,paint:EXAMPLE_PAINT}).doc!
   expect(painted.shapes[0].id).toBe(shape.id);expect(painted.shapes[0].p).toEqual(shape.p)
   expect(runCommand('ins text=ABC',{...env,doc:made}).ok).toBe(false)

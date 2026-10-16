@@ -11,7 +11,7 @@ import { xfRotate,xfReflect } from '../src/core/sigil/xf'
 import { faceAt,fillArea,paintFaces,regionFill } from '../src/core/paint/areas'
 import { editStroke } from '../src/core/paint/drawing'
 import { areaCoverage } from '../src/core/paint/area-coverage'
-import { paintContext } from '../src/core/paint/progression'
+import { paintContext, PLANAR_PAINT_STAGES } from '../src/core/paint/progression'
 import { exampleDrawing,referenceExamples } from '../src/ui/codex/referenceExamples'
 import { addSpatial } from '../src/core/spatial/ops'
 import { emptySpatialDoc } from '../src/core/spatial/types'
@@ -28,7 +28,7 @@ function game(ward=2){
 const example=(id:string)=>exampleDrawing(referenceExamples().find(e=>e.id===id)!).doc
 
 describe('planar area and boundary coloring',()=>{
-  it('starts alongside chapter I geometry and survives graduation without granting spatial rights',()=>{
+  it('retains purchased planar rights through graduation without granting spatial rights',()=>{
     const g=game(1);expect(paintContext(g.state)?.mode).toBe('planar');expect(paintContext(g.state,3)).toBeUndefined()
     const doc=fill(triangle(),0,0,'fire'),before=g.economicForDoc(doc)!.output.fire
     g.state.flags.ending=1;g.invalidate()
@@ -153,8 +153,8 @@ describe('planar area and boundary coloring',()=>{
 
 describe('coloring throughout the planar campaign',()=>{
   it('prices the entry from the current undiscounted geometry bill rather than a historic base',()=>{
-    const g=new Game(),square=g.researchCost('r.square'),entry=g.researchCost('r.coating.entry')
-    for(const [e,amount]of Object.entries(square))expect(entry[e].eq(amount.mul(.5))).toBe(true)
+    const g=new Game(),spiral=g.researchCost('r.spiral'),entry=g.researchCost('r.coating.entry')
+    for(const [e,amount]of Object.entries(spiral))expect(entry[e].eq(amount.mul(.5))).toBe(true)
   })
   it('keeps planar studies in distinct cells of the ordinary research tree',()=>{
     const studies=R.research.all().filter(r=>!r.retired&&!r.campaign)
@@ -165,27 +165,29 @@ describe('coloring throughout the planar campaign',()=>{
   })
   it('pays fixed bills at every legal stage and verifies the resulting source, confluence and throughput gains',()=>{
     const g=new Game(),sources:number[]=[],products:number[]=[],throughput:number[]=[]
-    for(let ward=1;ward<=6;ward++){
+    for(let stage=1;stage<=6;stage++){
+      const ward=[4,5,5,5,6,6][stage-1]
       g.state.ward=ward
-      for(const r of R.research.all())if(!r.id.startsWith('r.coating.')&&!r.campaign&&!r.retired&&(r.tier??1)<=ward&&!g.state.research.includes(r.id))g.state.research.push(r.id)
+      const future=new Set<string>(PLANAR_PAINT_STAGES.slice(stage))
+      for(const r of R.research.all())if(!r.id.startsWith('r.coating.')&&!r.campaign&&!r.retired&&(r.tier??1)<=ward&&!future.has(r.id)&&!g.state.research.includes(r.id))g.state.research.push(r.id)
       for(const r of R.rules.all())if(!r.id.startsWith('paint.')&&(r.tier??1)<=ward)g.state.rules[r.id]='mastered'
       for(const r of R.resources.all())g.state.res[r.id]=new Decimal('1e500')
       g.invalidate()
       for(let pass=0;pass<14;pass++)for(const r of R.research.all())if(r.id.startsWith('r.coating.')&&!r.campaign&&g.researchReady(r.id))expect(g.research(r.id),r.id).toBe(true)
-      expect(g.researchLevel('r.coating.capacity')).toBe(ward-1)
-      expect(g.researchLevel('r.coating.refine.coreRegion')).toBe(ward*2)
+      expect(g.researchLevel('r.coating.capacity')).toBe(stage-1)
+      expect(g.researchLevel('r.coating.refine.coreRegion')).toBe(stage*2)
       const raw=triangle(),filled=fill(raw,0,0,'fire')
       sources.push(g.economicForDoc(filled)!.output.fire.div(g.economicForDoc(raw)!.output.fire).toNumber())
-      if(ward>=2){
+      if(stage>=2){
         const doc=example('paint-boundary'),plain={...doc,areaPaint:undefined,shapes:doc.shapes.map(s=>({...s,paint:undefined}))}
         products.push(g.economicForDoc(doc)!.output.magma.div(g.economicForDoc(plain)!.output.magma).toNumber())
-        throughput.push(g.economicForDoc(example('paint-ampCapacity'))!.paint!.amplifier!.capacity)
+        if(stage>=4)throughput.push(g.economicForDoc(example('paint-ampCapacity'))!.paint!.amplifier!.capacity)
       }
       expect(g.state.flags.ending).not.toBe(1)
     }
     expect(sources.map(n=>Number(n.toFixed(4)))).toEqual([1.4167,1.5833,1.75,1.9167,2.0833,2.25])
-    expect(products.map(n=>Number(n.toFixed(4)))).toEqual([1.4,1.475,1.55,1.625,1.7])
-    expect(throughput).toEqual([6,8,10,12,14])
+    expect(products.map(n=>Number(n.toFixed(4)))).toEqual([1.2333,1.475,1.55,1.625,1.7])
+    expect(throughput).toEqual([10,12,14])
     expect(g.economicForDoc(example('paint-ampFollow'))!.paint!.amplifier!.follow).toBeCloseTo(1.3)
   })
   it('preserves paid levels and colored works through saves, all resets, and graduation',()=>{

@@ -56,6 +56,7 @@ it('shows planar, spatial and coloring studies together after graduation', () =>
   game.state.flags.altar = 1
   game.state.flags.ending = 1
   game.state.ward = 6
+  game.state.research.push('r.sub.curve')
   game.invalidate()
   const html = tree('r.coating.entry')
   for (const id of ['r.square', 'r.dimension.entry', 'r.coating.entry']) expect(html).toContain(`data-guide="res-${id}"`)
