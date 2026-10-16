@@ -48,25 +48,32 @@ export function planarPaint(a: SigilAnalysis, doc: SigilDoc, ctx: PaintContext, 
   // Payload element labels may be permuted, but radius, position and paint phase must correspond.
   const circles = a.features.circles
   const carriers = circles.flatMap(circle => {
+    const bands = circlePaint(geometry, point(circle.c), circle.r)
+    if (!bands.some(b => allowed.has(b.color))) return []
     const members = cores.filter(c => c.vertices.every(p => Math.hypot(p.x - circle.c.x, p.y - circle.c.y) <= circle.r + a.features.tol))
-    return members.map(core => ({ circle, core }))
+    return members.length ? [{ circle, members, bands }] : []
   })
-  let work = 0
-  for (let i = 0; i < carriers.length; i++) for (let j = i + 1; j < carriers.length; j++) {
-    if (++work > 100000) { result.complete = false; break }
+  let circleWork = 0, work = 0
+  // Empty paint and one-circle core pairs prove no correspondence. Check the
+  // host circles before expanding their sources, while keeping real work bounded.
+  symmetry: for (let i = 0; i < carriers.length; i++) for (let j = i + 1; j < carriers.length; j++) {
+    if (++circleWork > 100000) { result.complete = false; break symmetry }
     const x = carriers[i], y = carriers[j]
-    if (x.core.id === y.core.id || Math.abs(x.circle.r - y.circle.r) > a.features.tol
+    if (Math.abs(x.circle.r - y.circle.r) > a.features.tol
       || Math.hypot(x.circle.c.x - y.circle.c.x, x.circle.c.y - y.circle.c.y) <= a.features.tol) continue
-    const rates = [x.core, y.core].map(c => (supply?.get(c.id)?.value??new Decimal(a.cores.find(k => k.core.id === c.id)!.value)).mul(income[c.element] ?? 1))
-    const balance = Decimal.min(rates[0], rates[1]).div(Decimal.max(rates[0], rates[1])).toNumber()
-    const bx = circlePaint(geometry, point(x.circle.c), x.circle.r), by = circlePaint(geometry, point(y.circle.c), y.circle.r)
-    const correspondence = allowed.has(x.core.element) && allowed.has(y.core.element)
-      ? correspondingColors(bx, by, x.core.element, y.core.element, Math.PI) * dilution : 0
-    const score = correspondence ** 2 * balance
-    for (const member of [x, y]) {
-      const scores = sourceScores.get(member.core.id)!
-      scores.symmetry = Math.max(scores.symmetry ?? 0, score)
-      record('symmetry', score, [x.circle.id, y.circle.id, ...x.core.shapeIds, ...y.core.shapeIds], member.core.element, 'symmetry:' + member.core.id)
+    for (const first of x.members) for (const second of y.members) {
+      if (++work > 100000) { result.complete = false; break symmetry }
+      if (first.id === second.id) continue
+      const rates = [first, second].map(c => (supply?.get(c.id)?.value??new Decimal(a.cores.find(k => k.core.id === c.id)!.value)).mul(income[c.element] ?? 1))
+      const balance = Decimal.min(rates[0], rates[1]).div(Decimal.max(rates[0], rates[1])).toNumber()
+      const correspondence = allowed.has(first.element) && allowed.has(second.element)
+        ? correspondingColors(x.bands, y.bands, first.element, second.element, Math.PI) * dilution : 0
+      const score = correspondence ** 2 * balance
+      for (const core of [first, second]) {
+        const scores = sourceScores.get(core.id)!
+        scores.symmetry = Math.max(scores.symmetry ?? 0, score)
+        record('symmetry', score, [x.circle.id, y.circle.id, ...first.shapeIds, ...second.shapeIds], core.element, 'symmetry:' + core.id)
+      }
     }
   }
   for (const core of cores) result.source[core.id] = 1 + Math.min(caps[0], Object.entries(sourceScores.get(core.id)!)

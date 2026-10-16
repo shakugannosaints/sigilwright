@@ -11,6 +11,13 @@ import type { PaintBand } from '../src/core/paint/types'
 
 const color = (e: ElementId, strength = 1): PaintBand[] => [{ from: 0, to: 1, color: e, strength }]
 const triangle = () => addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: .3, rot: 0 }).doc
+function denseTriangles(): SigilDoc {
+  let doc = emptyDoc()
+  for (let i = 0; i < 24; i++) doc = addShape(doc, 'tri', {
+    cx: 0, cy: 0, R: .4 + Math.floor(i / 6) * .08, rot: i * Math.PI / 18,
+  }).doc
+  return addShape(doc, 'circle', { cx: 0, cy: 0, r: .95 }).doc
+}
 const game = () => new Game(deserialize(JSON.stringify(graduation.state)))
 function unlock(g: Game, full = false) {
   for (const r of R.resources.all()) g.state.res[r.id] = new Decimal('1e100000')
@@ -90,5 +97,63 @@ describe('planar coloring in the authoritative economic pass', () => {
     g.state.research = original; g.invalidate()
     expect(g.economicForDoc(root)!.paint!.budget).toBe(48)
     expect(g.economicForDoc(root)!.paint!.used).toBeGreaterThan(without.paint!.used - 1e-8)
+  })
+  it('keeps dense unpainted works productive after coloring is unlocked', () => {
+    const g = game(), doc = denseTriangles()
+    expect(g.analyzeDoc(doc).cores.length).toBeGreaterThan(230)
+    const base = g.economicForDoc(doc)!
+    expect(base.total.gt(0)).toBe(true)
+    unlock(g, true)
+    const result = g.economicForDoc(doc)!
+    expect(result.paint!.used).toBe(0)
+    expect(result.paint!.complete).toBe(true)
+    expect(result.total.div(base.total).toNumber()).toBeCloseTo(1)
+  })
+  it('does not spend symmetry work on the cores of a single painted circle', () => {
+    const g = game(), doc = denseTriangles(); unlock(g, true)
+    const base = g.economicForDoc(doc)!
+    const painted = { ...doc, shapes: doc.shapes.map(s => s.prim === 'circle' ? { ...s, paint: color('fire') } : s) }
+    const result = g.economicForDoc(painted)!
+    expect(result.paint!.complete).toBe(true)
+    expect(result.paint!.used).toBeGreaterThan(0)
+    expect(result.paint!.lines.some(l => l.law === 'symmetry' && l.gain > 0)).toBe(false)
+    expect(result.total.div(base.total).toNumber()).toBeCloseTo(1)
+  })
+  it('still rewards matching painted circles with distinct centers', () => {
+    const g = game(); unlock(g, true)
+    let doc = emptyDoc()
+    for (const x of [-.35, .35]) {
+      doc = addShape(doc, 'tri', { cx: x, cy: 0, R: .1, rot: 0 }).doc
+      doc = addShape(doc, 'circle', { cx: x, cy: 0, r: .2 }).doc
+    }
+    const base = g.economicForDoc(doc)!
+    const painted = { ...doc, shapes: doc.shapes.map(s => s.prim === 'circle' ? { ...s, paint: color('fire') } : s) }
+    const result = g.economicForDoc(painted)!
+    expect(result.paint!.complete).toBe(true)
+    expect(result.paint!.lines.some(l => l.law === 'symmetry' && l.score === 1)).toBe(true)
+    expect(result.total.div(base.total).toNumber()).toBeCloseTo(2.05)
+  })
+  it('continues withholding incomplete physical coating instead of awarding partial production', () => {
+    const g = game(); unlock(g, true)
+    let doc = triangle()
+    for (let i = 0; i < 230; i++) {
+      doc = addShape(doc, 'segment', { x1: -.8, y1: -.8, x2: .8, y2: -.8 }, { guide: true }).doc
+      doc.shapes.at(-1)!.paint = [{ from: i / 1000, to: .6 + i / 1000, color: 'fire', strength: 1 }]
+    }
+    const result = g.economicForDoc(doc)!
+    expect(result.paint!.complete).toBe(false)
+    expect(result.total.eq(0)).toBe(true)
+  })
+  it('still bounds genuine cross-circle source pair searches', () => {
+    const g = game(); unlock(g, true)
+    let doc = denseTriangles()
+    for (const [cx, cy] of [[-.04, 0], [.04, 0], [0, .04]]) {
+      doc = addShape(doc, 'circle', { cx, cy, r: .9 }).doc
+      doc.shapes.at(-1)!.paint = color('fire')
+    }
+    const result = g.economicForDoc(doc)!
+    expect(result.paint!.used).toBeGreaterThan(0)
+    expect(result.paint!.complete).toBe(false)
+    expect(result.total.eq(0)).toBe(true)
   })
 })
