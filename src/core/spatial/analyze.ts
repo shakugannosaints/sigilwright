@@ -33,7 +33,8 @@ function localPlanarGeometry(did:number,root:SigilDoc,resolver:SpatialResolver):
   if(old?.key===key){cache.delete(root);cache.set(root,old);return old.geometry}
   const paths:SpatialPath[]=[],circles:PlanarGeometry['circles']=[],cores:SpatialCore[]=[]
   let complete=true,points=0
-  const path=(p:SpatialPath)=>{points+=p.points.length;if(points>MAX_PATH_POINTS){complete=false;return}paths.push(p)}
+  const pathSeen=new Set<string>()
+  const path=(p:SpatialPath)=>{const key=geometryKey(p.points);if(pathSeen.has(key))return;points+=p.points.length;if(points>MAX_PATH_POINTS){complete=false;return}pathSeen.add(key);paths.push(p)}
   const expand=(id:number,place:(p:V3)=>V3,size:number,depth:number,prefix:string)=>{
     const analysis=resolver.planar(id)
     if(!analysis)return
@@ -70,15 +71,20 @@ const geometryKey=(ps:V3[])=>ps.map(pointKey).sort().join(';')
 const sphereKey=(c:V3,r:number)=>`${pointKey(c)}:${Math.round(r/CONTACT_EPS)}`
 const stageOf=(o:SpatialObject)=>o.kind==='sphere'||o.kind==='circle'?2:o.kind==='solid'?4:o.kind==='reference'?6:1
 
-/** World-space bounds only reject candidates; contact is always revalidated on double precision geometry. */
+/** Bounds and line-plane invariants only reject candidates; exact contacts still use double precision geometry. */
 function pathPairs(paths:SpatialPath[]):[number,number][] {
   const rows=paths.map((p,i)=>({i,min:v3(Math.min(...p.points.map(q=>q.x)),Math.min(...p.points.map(q=>q.y)),Math.min(...p.points.map(q=>q.z))),
-    max:v3(Math.max(...p.points.map(q=>q.x)),Math.max(...p.points.map(q=>q.y)),Math.max(...p.points.map(q=>q.z)))})).sort((a,b)=>a.min.x-b.min.x)
+    max:v3(Math.max(...p.points.map(q=>q.x)),Math.max(...p.points.map(q=>q.y)),Math.max(...p.points.map(q=>q.z))),direction:p.points.length===2?sub3(p.points[1],p.points[0]):undefined})).sort((a,b)=>a.min.x-b.min.x)
   const out:[number,number][]=[]
   for(let i=0;i<rows.length;i++)for(let j=i+1;j<rows.length&&rows[j].min.x<=rows[i].max.x+CONTACT_EPS;j++) {
     const a=rows[i],b=rows[j]
     if(paths[a.i].ids.some(id=>paths[b.i].ids.includes(id)))continue
-    if(a.min.y<=b.max.y+CONTACT_EPS&&b.min.y<=a.max.y+CONTACT_EPS&&a.min.z<=b.max.z+CONTACT_EPS&&b.min.z<=a.max.z+CONTACT_EPS)out.push([a.i,b.i])
+    if(!(a.min.y<=b.max.y+CONTACT_EPS&&b.min.y<=a.max.y+CONTACT_EPS&&a.min.z<=b.max.z+CONTACT_EPS&&b.min.z<=a.max.z+CONTACT_EPS))continue
+    if(a.direction&&b.direction){const aa=dot3(a.direction,a.direction),bb=dot3(a.direction,b.direction),cc=dot3(b.direction,b.direction)
+      if(aa<=CONTACT_EPS**2||cc<=CONTACT_EPS**2||Math.abs(aa*cc-bb*bb)<=CONTACT_EPS**2*aa*cc)continue
+      const normal=cross3(a.direction,b.direction)
+      if(Math.abs(dot3(sub3(paths[a.i].points[0],paths[b.i].points[0]),normal))>2*CONTACT_EPS*len3(normal))continue}
+    out.push([a.i,b.i])
     if(out.length>MAX_CANDIDATES)return out
   }
   return out
@@ -102,16 +108,19 @@ export function analyzeSpatial(doc:SpatialSigilDoc,ctx:AnalyzeContext,resolver:S
   }
   const path=(p:SpatialPath)=>{
     if(!p.points.length)return
-    pointCount+=p.points.length;if(pointCount>MAX_PATH_POINTS){complete=false;return}
     const k=`${p.guide?'g':'p'}:${geometryKey(p.points)}`
     const index=pathSeen.get(k)
     if(index!==undefined){paths[index].ids=[...new Set([...paths[index].ids,...p.ids])];return}
+    // Native guides are bounded by MAX_OBJECTS and remain available to the
+    // editor. They never participate in production contacts or symmetry.
+    if(!p.guide){pointCount+=p.points.length;if(pointCount>MAX_PATH_POINTS){complete=false;return}}
     pathSeen.set(k,paths.length);paths.push(p)
   }
   const contact=(ids:string[],point:V3,kind:'point'|'circle'='point',radius?:number)=>{
-    if(contacts.length>=MAX_CANDIDATES){complete=false;if(!contactOverflow)issue('budget',[]);contactOverflow=true;return}
     const k=`${[...ids].sort().join('|')}:${pointKey(point)}:${kind}`
-    if(!contactSeen.has(k)){contactSeen.add(k);contacts.push({ids,point,kind,radius})}
+    if(contactSeen.has(k))return
+    if(contacts.length>=MAX_CANDIDATES){complete=false;if(!contactOverflow)issue('budget',[]);contactOverflow=true;return}
+    contactSeen.add(k);contacts.push({ids,point,kind,radius})
   }
   const extraSources=new Map<string,{did:number;scale:number;elements:ElementId[];value:number;owner?:string}>()
   const planarModules:NonNullable<SpatialResult['planarModules']>=[]
@@ -153,7 +162,7 @@ export function analyzeSpatial(doc:SpatialSigilDoc,ctx:AnalyzeContext,resolver:S
       if(o.guide&&(o.kind==='planar'||o.kind==='reference'))continue
       if(o.kind==='point'){path({id,ids:[id],points:[c],guide:o.guide});continue}
       if(o.kind==='plane') {
-        const n=unit3(sub3(world(add3(center3(p),rotate3(v3(0,0,1),p))),c));planes.push({id,o:c,n});continue
+        const n=unit3(sub3(world(add3(center3(p),rotate3(v3(0,0,1),p))),c));if(!o.guide)planes.push({id,o:c,n});continue
       }
       if(o.kind==='planar') {
         // Flatten just the reference transform, never its serialized document.
@@ -218,7 +227,9 @@ export function analyzeSpatial(doc:SpatialSigilDoc,ctx:AnalyzeContext,resolver:S
   }
   const neighbors=spheres.map(()=>new Set<number>())
   circlePairs:for(let i=0;i<circles.length;i++)for(let j=i+1;j<circles.length;j++) {
-    if(circles[i].owner&&circles[i].owner===circles[j].owner||dist3(circles[i].c,circles[j].c)>circles[i].r+circles[j].r+CONTACT_EPS)continue
+    const a=circles[i],b=circles[j],d=dist3(a.c,b.c)
+    if(a.owner&&a.owner===b.owner||d>a.r+b.r+CONTACT_EPS||d<Math.abs(a.r-b.r)-CONTACT_EPS)continue
+    if(len3(cross3(unit3(a.n),unit3(b.n)))<=CONTACT_EPS&&(d<=CONTACT_EPS||Math.abs(dot3(sub3(b.c,a.c),unit3(a.n)))>CONTACT_EPS))continue
     if(++candidateCount>MAX_CANDIDATES){complete=false;break circlePairs}
     for(const p of circleContacts(circles[i],circles[j]))contact([circles[i].id,circles[j].id],p)
   }
@@ -226,26 +237,31 @@ export function analyzeSpatial(doc:SpatialSigilDoc,ctx:AnalyzeContext,resolver:S
     if(circle.owner&&line.ids.includes(circle.owner))continue
     const a=line.points[i-1],b=line.points[i]
     if(['x','y','z'].some(axis=>{const k=axis as keyof V3;return Math.min(a[k],b[k])>circle.c[k]+circle.r+CONTACT_EPS||Math.max(a[k],b[k])<circle.c[k]-circle.r-CONTACT_EPS}))continue
+    const normal=unit3(circle.n)
+    if(Math.abs(dot3(sub3(b,a),normal))<=CONTACT_EPS&&Math.abs(dot3(sub3(a,circle.c),normal))>CONTACT_EPS)continue
+    if(Math.max(dist3(a,circle.c),dist3(b,circle.c))<circle.r-CONTACT_EPS)continue
     if(++candidateCount>MAX_CANDIDATES){complete=false;break circleLines}
     for(const p of segmentCircle(a,b,circle))contact([...line.ids,circle.id],p)
   }
   const sphereOrder=spheres.map((s,i)=>({s,i})).sort((a,b)=>a.s.c.x-a.s.r-(b.s.c.x-b.s.r))
   spherePairs:for(let x=0;x<sphereOrder.length;x++)for(let y=x+1;y<sphereOrder.length&&sphereOrder[y].s.c.x-sphereOrder[y].s.r<=sphereOrder[x].s.c.x+sphereOrder[x].s.r;y++) {
     const i=sphereOrder[x].i,j=sphereOrder[y].i
+    const a=spheres[i],b=spheres[j],circle=sphereSphere(a.c,a.r,b.c,b.r);if(!circle)continue
     if(++candidateCount>MAX_CANDIDATES){complete=false;break spherePairs}
-    const a=spheres[i],b=spheres[j],circle=sphereSphere(a.c,a.r,b.c,b.r)
-    if(circle){neighbors[i].add(j);neighbors[j].add(i);contact([a.id,b.id],circle.c,'circle',circle.r)}
+    neighbors[i].add(j);neighbors[j].add(i);contact([a.id,b.id],circle.c,'circle',circle.r)
   }
-  spherePlanes:for(const s of spheres)for(const p of planes){if(++candidateCount>MAX_CANDIDATES){complete=false;break spherePlanes}const c=spherePlane(s.c,s.r,p.o,p.n);if(c)contact([s.id,p.id],c.c,'circle',c.r)}
+  spherePlanes:for(const s of spheres)for(const p of planes){const c=spherePlane(s.c,s.r,p.o,p.n);if(!c)continue;if(++candidateCount>MAX_CANDIDATES){complete=false;break spherePlanes}contact([s.id,p.id],c.c,'circle',c.r)}
   sphereCircles:for(const s of spheres)for(const c of circles) {
     // A coincident sphere/plane section is centered at the projection of the
     // sphere center and cannot be larger than that sphere. Reject distant
     // circles before spending the exact-relation budget.
     if(c.r>s.r+CONTACT_EPS||dist3(s.c,c.c)>s.r+CONTACT_EPS)continue
-    if(++candidateCount>MAX_CANDIDATES){complete=false;break sphereCircles}
     const d=Math.abs(dot3(sub3(s.c,c.c),c.n))
     const radius=Math.sqrt(Math.max(0,s.r*s.r-d*d))
-    if(d<s.r&&dist3(sub3(s.c,scale3(c.n,dot3(sub3(s.c,c.c),c.n))),c.c)<=CONTACT_EPS&&Math.abs(radius-c.r)<=CONTACT_EPS)contact([s.id,c.id],c.c,'circle',c.r)
+    if(d<s.r&&dist3(sub3(s.c,scale3(c.n,dot3(sub3(s.c,c.c),c.n))),c.c)<=CONTACT_EPS&&Math.abs(radius-c.r)<=CONTACT_EPS){
+      if(++candidateCount>MAX_CANDIDATES){complete=false;break sphereCircles}
+      contact([s.id,c.id],c.c,'circle',c.r)
+    }
   }
   const owns=(s:SpatialResult['spheres'][number],c:SpatialCore)=>c.vertices.length?c.vertices.every(p=>dist3(p,s.c)<=s.r+CONTACT_EPS):dist3(c.center,s.c)+c.radius<=s.r+CONTACT_EPS
   const eligible=spheres.map(s=>cores.filter(c=>c.value>0&&Math.abs(c.center.x-s.c.x)<=s.r&&owns(s,c)))
@@ -289,18 +305,26 @@ export function analyzeSpatial(doc:SpatialSigilDoc,ctx:AnalyzeContext,resolver:S
     if(!matched)issue(sourceSets.some(xs=>!xs.length)?'sources':'elements',ss.map(s=>s.id))
   }
   const sourcesFor=(indices:number[])=>indices.map(i=>eligible[i].filter(c=>indices.every(j=>i===j||dist3(c.center,spheres[j].c)>spheres[j].r+CONTACT_EPS)))
+  // No geometric or linked reaction can use an empty class, repeated element,
+  // or source whose center belongs to another participating domain.
+  const canFuse=(sets:SpatialCore[][])=>{
+    const es=sets.map(xs=>[...new Set(xs.map(c=>c.element))])
+    return es[0].some(a=>es[1].some(b=>es.length===2?secondaryOf(a,b):es[2].some(c=>ternaryOf([a,b,c]))))
+  }
   sphereConfluences:for(let i=0;i<spheres.length;i++)for(const j of neighbors[i])if(j>i) {
     const a=spheres[i],b=spheres[j],circle=sphereSphere(a.c,a.r,b.c,b.r)!
     const q=circlePoints(circle,4)[0],angle=Math.min(1,len3(cross3(unit3(sub3(q,a.c)),unit3(sub3(q,b.c)))))
-    if(angle>CONTACT_EPS)addGroups([a,b],sourcesFor([i,j]),[circle.c],angle)
+    const pairSources=sourcesFor([i,j])
+    if(angle>CONTACT_EPS)addGroups([a,b],pairSources,[circle.c],angle)
+    if(!canFuse(pairSources))continue
     for(const k of neighbors[j])if(k>j&&neighbors[i].has(k)) {
+      const sourceSets=sourcesFor([i,j,k]);if(!canFuse(sourceSets))continue
       if(++candidateCount>MAX_CANDIDATES){complete=false;break sphereConfluences}
       const c=spheres[k],ps=threeSpheres(a.c,a.r,b.c,b.r,c.c,c.r)
       if(!ps.length){issue('degenerate',[a.id,b.id,c.id]);continue}
       const q=ps[0],angle=Math.min(1,Math.abs(dot3(unit3(sub3(q,a.c)),cross3(unit3(sub3(q,b.c)),unit3(sub3(q,c.c))))))
       if(angle<=CONTACT_EPS){issue('degenerate',[a.id,b.id,c.id]);continue}
-      const sourceSets=sourcesFor([i,j,k]);addGroups([a,b,c],sourceSets,ps,angle)
-      if(sourceSets.some(xs=>!xs.length))issue('sources',[a.id,b.id,c.id])
+      addGroups([a,b,c],sourceSets,ps,angle)
       if(!complete)break sphereConfluences
     }
   }
@@ -330,8 +354,10 @@ export function analyzeSpatial(doc:SpatialSigilDoc,ctx:AnalyzeContext,resolver:S
   ringTriples:for(let center=0;center<ringGraph.length;center++){
     const ns=[...ringGraph[center]]
     for(let a=0;a<ns.length;a++)for(let b=a+1;b<ns.length;b++){
+      const ids=[center,ns[a],ns[b]].sort((a,b)=>a-b),key=ids.join(',')
+      if(triples.has(key)||!canFuse(sourcesFor(ids)))continue
       if(++candidateCount>MAX_CANDIDATES){complete=false;break ringTriples}
-      const ids=[center,ns[a],ns[b]].sort((a,b)=>a-b);triples.set(ids.join(','),ids)
+      triples.set(key,ids)
     }
   }
   ringTripleProofs:for(const indices of triples.values()){
@@ -382,20 +408,28 @@ function spaceSymmetry(cores:SpatialCore[],spheres:SpatialResult['spheres'],path
   const u=unit3(a.p),v=unit3(sub3(b.p,scale3(u,dot3(u,b.p)))),w=cross3(u,v)
   const aCandidates=nonzero.filter(q=>q.tag===a.tag&&Math.abs(len3(q.p)-len3(a.p))<=CONTACT_EPS)
   const bCandidates=nonzero.filter(q=>q.tag===b.tag&&Math.abs(len3(q.p)-len3(b.p))<=CONTACT_EPS)
-  const byTag=new Map<string,Map<string,V3[]>>(),byEdge=new Map<string,{a:V3;b:V3}[]>()
+  const byTag=new Map<string,Map<string,V3[]>>(),byEdge=new Map<string,{a:V3;b:V3}[]>(),byCircle=new Map<number,Map<string,typeof circles>>()
   for(const q of points){const cells=byTag.get(q.tag)??new Map<string,V3[]>(),key=pointKey(q.p),xs=cells.get(key)??[];xs.push(q.p);cells.set(key,xs);byTag.set(q.tag,cells)}
   const edges=paths.flatMap(path=>path.points.slice(1).map((b,i)=>({a:path.points[i],b})))
   for(const edge of edges)for(const [a,b]of [[edge.a,edge.b],[edge.b,edge.a]]){const key=pointKey(a),xs=byEdge.get(key)??[];xs.push({a,b});byEdge.set(key,xs)}
-  const nearby=(p:V3,check:(key:string)=>boolean)=>{const q=[p.x,p.y,p.z].map(x=>Math.round(x/CONTACT_EPS));for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++){if(!charge())return false;if(check(`${q[0]+x},${q[1]+y},${q[2]+z}`))return true}return false}
+  for(const c of circles){const radius=Math.round(c.r/CONTACT_EPS),cells=byCircle.get(radius)??new Map<string,typeof circles>(),key=pointKey(c.c),xs=cells.get(key)??[];xs.push(c);cells.set(key,xs);byCircle.set(radius,cells)}
+  // Empty cells are search overhead, not an exact geometric witness. Charge
+  // the actual point/edge/orientation checks and retain their original tests.
+  const nearby=(p:V3,check:(key:string)=>boolean)=>{const q=[p.x,p.y,p.z].map(x=>Math.round(x/CONTACT_EPS));for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++){if(check(`${q[0]+x},${q[1]+y},${q[2]+z}`))return true}return false}
+  const circleMatches=(c:typeof circles[number],turn:(p:V3)=>V3)=>{
+    const center=turn(c.c),normal=turn(c.n),radius=Math.round(c.r/CONTACT_EPS)
+    for(let r=-1;r<=1;r++)if(nearby(center,key=>(byCircle.get(radius+r)?.get(key)??[]).some(o=>Math.abs(o.r-c.r)<=CONTACT_EPS&&dist3(o.c,center)<=CONTACT_EPS&&charge()&&Math.abs(dot3(o.n,normal))>=1-CONTACT_EPS)))return true
+    return false
+  }
   let count=0
   for(const aa of aCandidates)for(const bb of bCandidates) {
-    if(!charge())return {n:1,complete:false}
     if(Math.abs(dot3(aa.p,bb.p)-dot3(a.p,b.p))>CONTACT_EPS)continue
+    if(!charge())return {n:1,complete:false}
     const uu=unit3(aa.p),vv=unit3(sub3(bb.p,scale3(uu,dot3(uu,bb.p)))),ww=cross3(uu,vv)
     const turn=(p:V3)=>add3(scale3(uu,dot3(u,p)),add3(scale3(vv,dot3(v,p)),scale3(ww,dot3(w,p))))
-    const matches=points.every(q=>{const p=turn(q.p);return nearby(p,key=>(byTag.get(q.tag)?.get(key)??[]).some(o=>dist3(o,p)<=CONTACT_EPS))})
-      &&edges.every(edge=>{const a=turn(edge.a),b=turn(edge.b);return nearby(a,key=>(byEdge.get(key)??[]).some(o=>dist3(o.a,a)<=CONTACT_EPS&&dist3(o.b,b)<=CONTACT_EPS))})
-      &&circles.every(c=>circles.some(o=>charge()&&Math.abs(o.r-c.r)<=CONTACT_EPS&&dist3(o.c,turn(c.c))<=CONTACT_EPS&&Math.abs(dot3(o.n,turn(c.n)))>=1-CONTACT_EPS))
+    const matches=points.every(q=>{const p=turn(q.p);return nearby(p,key=>(byTag.get(q.tag)?.get(key)??[]).some(o=>charge()&&dist3(o,p)<=CONTACT_EPS))})
+      &&edges.every(edge=>{const a=turn(edge.a),b=turn(edge.b);return nearby(a,key=>(byEdge.get(key)??[]).some(o=>charge()&&dist3(o.a,a)<=CONTACT_EPS&&dist3(o.b,b)<=CONTACT_EPS))})
+      &&circles.every(c=>circleMatches(c,turn))
     if(work>2_000_000)return {n:1,complete:false}
     if(matches){count++;const ex=turn(v3(1,0,0)),ey=turn(v3(0,1,0)),ez=turn(v3(0,0,1)),trace=ex.x+ey.y+ez.z
       if(trace<3-CONTACT_EPS){let axis=v3(ey.z-ez.y,ez.x-ex.z,ex.y-ey.x);if(len3(axis)<=CONTACT_EPS)axis=[add3(ex,v3(1,0,0)),add3(ey,v3(0,1,0)),add3(ez,v3(0,0,1))].sort((a,b)=>len3(b)-len3(a))[0];axis=unit3(axis);if(!axes.some(n=>Math.abs(dot3(n,axis))>=1-CONTACT_EPS))axes.push(axis)}

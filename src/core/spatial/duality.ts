@@ -12,12 +12,11 @@ export function spatialDualities(cores:SpatialCore[],budget:number) {
   for(const outer of solids){
     const p=[outer.center.x,outer.center.y,outer.center.z].map(x=>Math.round(x/CONTACT_EPS)),radius=Math.round(outer.radius*solidGeometry(outer.solid!).inradius/CONTACT_EPS),candidates:SpatialCore[]=[]
     for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++)for(let r=-1;r<=1;r++){
-      if(++work>budget)return {pairs:[] as SpatialDuality[],complete:false,work}
       candidates.push(...index.get(`${DUAL_SOLIDS[outer.solid!]}:${p[0]+x},${p[1]+y},${p[2]+z}:${radius+r}`)??[])
     }
     for(const inner of candidates) {
-    if(++work>budget)return {pairs:[] as SpatialDuality[],complete:false,work}
     if(outer===inner||DUAL_SOLIDS[outer.solid!]!==inner.solid||dist3(outer.center,inner.center)>CONTACT_EPS||Math.abs(outer.radius*solidGeometry(outer.solid!).inradius-inner.radius)>CONTACT_EPS)continue
+    if(++work>budget)return {pairs:[] as SpatialDuality[],complete:false,work}
     const centers=faces.get(outer.id)??coreFaceCenters(outer);faces.set(outer.id,centers)
     const used=new Set<number>()
     if(inner.vertices.length!==centers.length||!inner.vertices.every(v=>{const i=centers.findIndex((p,i)=>!used.has(i)&&dist3(p,v)<=CONTACT_EPS);if(i<0)return false;used.add(i);return true}))continue

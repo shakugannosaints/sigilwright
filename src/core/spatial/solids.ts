@@ -11,16 +11,19 @@ export function edgeSolids(vertices:V3[],edges:[number,number][],budget=100000) 
   const find=(p:V3)=>{const q=[p.x,p.y,p.z].map(x=>Math.round(x/CONTACT_EPS));for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++){const i=byPoint.get(`${q[0]+x},${q[1]+y},${q[2]+z}`);if(i!==undefined&&dist3(vertices[i],p)<=CONTACT_EPS)return i}}
   const found=new Map<string,{kind:SolidKind;vertices:number[];edges:[number,number][]}>();let work=0,complete=true
   outer:for(let i=0;i<vertices.length;i++) {
-    const ns=[...adj[i]];if(ns.length<3)continue
+    // Every vertex of a regular cage has at least three incident cage edges.
+    // Open leads cannot supply a frame, however many meet at their hub.
+    const ns=[...adj[i]].filter(n=>adj[n].size>=3);if(ns.length<3)continue
     const a=sub3(vertices[ns[0]],vertices[i]),b=ns.map(n=>sub3(vertices[n],vertices[i])).find(b=>len3(cross3(a,b))>CONTACT_EPS)
     if(!b||!ns.some(n=>Math.abs(dot3(unit3(cross3(a,b)),sub3(vertices[n],vertices[i])))>CONTACT_EPS))continue
     for(const kind of Object.keys(SOLID_ELEMENTS) as SolidKind[]) {
       const g=solidGeometry(kind),neighbors=g.edges.flatMap(([a,b])=>a===0?[b]:b===0?[a]:[]),p=g.vertices[0],u0=sub3(g.vertices[neighbors[0]],p),v0=sub3(g.vertices[neighbors[1]],p),edge=len3(u0),cos=dot3(u0,v0)/(edge*edge)
+      const candidates=ns.filter(n=>adj[n].size>=neighbors.length);if(candidates.length<neighbors.length)continue
       const u=unit3(u0),v=unit3(sub3(v0,scale3(u,dot3(v0,u)))),w=cross3(u,v)
-      for(const n of ns)for(const m of ns)if(n!==m) {
-        if(++work>budget){complete=false;break outer}
+      for(const n of candidates)for(const m of candidates)if(n!==m) {
         const aa=sub3(vertices[n],vertices[i]),bb=sub3(vertices[m],vertices[i]),r=len3(aa)
         if(Math.abs(len3(bb)-r)>CONTACT_EPS||Math.abs(dot3(aa,bb)/(r*r)-cos)>CONTACT_EPS)continue
+        if(++work>budget){complete=false;break outer}
         const uu=unit3(aa),vv=unit3(sub3(bb,scale3(uu,dot3(bb,uu)))),ww=cross3(uu,vv),scale=r/edge
         const place=(q:V3)=>{const s=sub3(q,p);return add3(vertices[i],scale3(add3(scale3(uu,dot3(s,u)),add3(scale3(vv,dot3(s,v)),scale3(ww,dot3(s,w)))),scale))}
         const ids=g.vertices.map(q=>find(place(q)));if(ids.some(n=>n===undefined))continue
