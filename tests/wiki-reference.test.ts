@@ -18,7 +18,7 @@ import { SPATIAL_EXPLORATIONS } from '../src/core/spatial/exploration'
 import { runSpatialCommands } from '../src/core/spatial/commands'
 import { emptySpatialDoc } from '../src/core/spatial/types'
 import { EXAMPLE_PAINT } from '../src/ui/codex/referenceExamples'
-import { PAINT_COEFFICIENTS, PAINT_LAWS } from '../src/core/paint/types'
+import { PAINT_COEFFICIENTS, PLANAR_PAINT_COEFFICIENTS, PAINT_LAWS } from '../src/core/paint/types'
 import { SPATIAL_SOLID_GROWTH } from '../src/content/economy/dimension'
 
 const locale = getLocale()
@@ -47,7 +47,7 @@ it('documents growth, every coating coefficient and illustrated upgrade examples
     if(table.kind==='table')for(const [i,law]of PAINT_LAWS.entries()){
       // The planar Core Regions alternative must match Elemental Coloring;
       // the spatial coefficients remain unchanged in the shared constants.
-      const [base,max]=PAINT_COEFFICIENTS[law==='coreRegion'?'core':law]
+      const [base,max]=PLANAR_PAINT_COEFFICIENTS[law]??PAINT_COEFFICIENTS[law]
       expect(table.rows[i].map(wikiText)).toEqual([t('rule.paint.'+law),... [base,(max-base)/12,max].map(n=>String(Number(n.toFixed(4))))])
       expect(t('rs.coating.law.'+law)).toBe(t('rule.paint.'+law))
       expect(t('rs.coating.refine.'+law)).toBe(t('rule.paint.'+law)+(lang==='zh-CN'?'精研':' Advanced Research'))

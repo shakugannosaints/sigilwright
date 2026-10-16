@@ -52,9 +52,9 @@ describe('structural planar coloring without quantity bonuses',()=>{
     for(const [core,coreRegion]of [[0,0],[12,12],[12,0],[0,12],[4,9]]){
       g.state.researchLv['r.coating.refine.core']=core;g.state.researchLv['r.coating.refine.coreRegion']=coreRegion;g.invalidate()
       const values=[line,area,both].map(doc=>g.economicForDoc(doc)!)
-      expect(values[0].output.fire.div(base).toNumber()).toBeCloseTo(1+.15+.15*core)
-      expect(values[1].output.fire.div(base).toNumber()).toBeCloseTo(1+.15+.15*coreRegion)
-      expect(values[2].output.fire.div(base).toNumber()).toBeCloseTo(1+.15+.15*Math.max(core,coreRegion))
+      expect(values[0].output.fire.div(base).toNumber()).toBeCloseTo(1+.15+.075*core)
+      expect(values[1].output.fire.div(base).toNumber()).toBeCloseTo(1+.15+.075*coreRegion)
+      expect(values[2].output.fire.div(base).toNumber()).toBeCloseTo(1+.15+.075*Math.max(core,coreRegion))
       for(const v of values)expect(v.paint!.used).toBeCloseTo(8,9)
       expect(values[2].paint!.lines.filter(l=>l.gain>0)).toHaveLength(1)
     }
@@ -78,12 +78,12 @@ describe('structural planar coloring without quantity bonuses',()=>{
   it('withdraws closed-core coverage when a monochrome wash erases its boundary distinction',()=>{
     const g=game(),d=stroke(fill(triangle(),0,0,'fire'),'s1','fire'),wash=fill(d,.8,0,'fire')
     const before=g.economicForDoc(d)!,after=g.economicForDoc(wash)!
-    expect(before.paint!.source['core:s1']).toBeCloseTo(2.95)
+    expect(before.paint!.source['core:s1']).toBeCloseTo(2.05)
     expect(after.paint!.source['core:s1']).toBeCloseTo(1)
     expect(after.paint!.used).toBeCloseTo(0)
     expect(g.economicForDoc(wash)!.paint!.lines.some(l=>l.law==='boundary'&&l.gain>0)).toBe(false)
     const distinct=fill(d,.8,0,'water')
-    expect(g.economicForDoc(distinct)!.paint!.source['core:s1']).toBeCloseTo(2.95)
+    expect(g.economicForDoc(distinct)!.paint!.source['core:s1']).toBeCloseTo(2.05)
   })
   it('requires the circles used for symmetry and amplifier bands to remain distinguishable from their surroundings',()=>{
     const g=game(),wash=(doc:SigilDoc)=>{
@@ -108,13 +108,14 @@ describe('structural planar coloring without quantity bonuses',()=>{
     expect(score(b)).toBeCloseTo(score(a),8)
     expect(b.paint!.used).toBeCloseTo(a.paint!.used)
     // Additional genuine geometry may change base production; its dye factor cannot grow.
-    for(const gain of Object.values(b.paint!.source))expect(gain).toBeLessThanOrEqual(2.95+1e-9)
+    for(const gain of Object.values(b.paint!.source))expect(gain).toBeLessThanOrEqual(2.05+1e-9)
   })
   it.each([2,3,4,5,6,8,12])('gives a complete %s-member orbit the same bounded coloring score',n=>{
     const g=game(),d=flower(n),scores=sourceScores(g,d)
     expect(scores).toHaveLength(n)
-    for(const score of scores)expect(score).toBeCloseTo(1,7)
-    expect(g.economicForDoc(d)!.paint!.used).toBeCloseTo(16)
+    // Complete local patterns alone occupy half the law; these rings have no position marks.
+    for(const score of scores)expect(score).toBeCloseTo(.5,7)
+    expect(g.economicForDoc(d)!.paint!.used).toBeCloseTo(8+8*Math.SQRT1_2)
     for(const gain of Object.values(g.economicForDoc(d)!.paint!.source))expect(gain).toBeLessThanOrEqual(4)
   })
   it('accepts local centers and preserves the score through whole-drawing rotations and reflections',()=>{
@@ -123,13 +124,14 @@ describe('structural planar coloring without quantity bonuses',()=>{
     for(const transform of [xfRotate(.57),xfReflect(.31)]){
       const moved=transformShapes(d,d.shapes.map(s=>s.id),transform)
       expect(sourceScores(g,moved)).toHaveLength(5)
-      for(const score of sourceScores(g,moved))expect(score).toBeCloseTo(1,7)
+      for(const score of sourceScores(g,moved))expect(score).toBeCloseTo(.5,7)
     }
   })
   it('does not skip an unpainted, misoriented or missing member to collect convenient pair rewards',()=>{
     const g=game(),d=flower(4),ring=d.shapes[3].id
     const unpainted=editStroke(d,[ring],[{from:0,to:1}],undefined)
-    expect(sourceScores(g,unpainted).every(n=>n===0)).toBe(true)
+    expect(sourceScores(g,unpainted)).toHaveLength(4)
+    expect(sourceScores(g,unpainted).every(n=>n<.5)).toBe(true)
     const turned={...d,shapes:d.shapes.map((s,i)=>i===4?{...s,p:{...s.p,rot:s.p.rot+.2}}:s)}
     expect(sourceScores(g,turned).every(n=>n===0)).toBe(true)
     const missing=deleteShapes(d,[d.shapes[3].id,d.shapes[4].id])
@@ -144,10 +146,11 @@ describe('structural planar coloring without quantity bonuses',()=>{
     }
     const scores=sourceScores(g,d)
     expect(scores).toHaveLength(4)
-    for(const score of scores)expect(score).toBeCloseTo(.25)
+    // A consistently repeated semicircle is a complete pattern, not 50% of a uniform circle.
+    for(const score of scores)expect(score).toBeCloseTo(.5)
     const id=d.shapes[3].id
     const broken=editStroke(editStroke(d,[id],[{from:0,to:1}],undefined),[id],[{from:0,to:.25},{from:.75,to:1}],'fire')
-    expect(sourceScores(g,broken).every(n=>n===0)).toBe(true)
+    expect(sourceScores(g,broken).every(n=>n<.5)).toBe(true)
   })
   it('accepts alternating elemental units but rejects an irregular repeated color sequence',()=>{
     const g=game(),make=(elements:ElementId[])=>{
@@ -157,6 +160,7 @@ describe('structural planar coloring without quantity bonuses',()=>{
         d=addShape(d,'circle',{cx,cy,r:.17}).doc
         d=addShape(d,e==='fire'?'tri':'square',{cx,cy,R:.13,rot:angle}).doc
         d=stroke(d,d.shapes.at(-2)!.id,e)
+        d=stroke(d,d.shapes.at(-1)!.id,e)
       }
       return d
     }
@@ -184,7 +188,8 @@ describe('structural planar coloring without quantity bonuses',()=>{
     let copies={...d,shapes:[...d.shapes,...d.shapes.slice(1).map((s,i)=>({...s,id:'copy'+i}))],nextSeq:100}
     copies={...copies,shapes:copies.shapes.map(s=>s.paint?{...s,paint:Array.from({length:32},(_,i)=>({from:i/32,to:(i+1)/32,color:'fire' as const,strength:1}))}:s)}
     const result=g.economicForDoc(copies)!.paint!
-    expect(Object.values(result.source).sort()).toEqual(Object.values(before.source).sort())
+    expect(Object.keys(result.source)).toHaveLength(Object.keys(before.source).length)
+    for(const [id,value]of Object.entries(result.source))expect(value).toBeCloseTo(before.source[id],9)
     expect(result.used).toBeCloseTo(before.used)
     const sample=exampleDrawing(referenceExamples().find(e=>e.id==='paint-amplifier')!).doc,base=g.economicForDoc(sample)!.paint!
     let rings=sample
@@ -198,21 +203,21 @@ describe('structural planar coloring without quantity bonuses',()=>{
     for(const x of [-.4,0,.4])d=addShape(d,'sub',{cx:x,cy:0,r:.2,rot:0,did:Number(id.slice(1))}).doc
     expect(g.economicForDoc(d)!.paint!.used).toBeCloseTo(8)
     const baseline=new EconomicSigils(g.state.designs,{...g.ctx(),paint:undefined},6,true,g.subTransfer()).evaluate('draft',d)!
-    expect(g.economicForDoc(d)!.output.fire.div(baseline.economy.output.fire).toNumber()).toBeCloseTo(2.95)
+    expect(g.economicForDoc(d)!.output.fire.div(baseline.economy.output.fire).toNumber()).toBeCloseTo(2.05)
     const self=addShape(leaf,'sub',{cx:.55,cy:0,r:.2,rot:0,did:1}).doc
     for(const depth of [1,3,6]){
       const docs={d1:{doc:self}},a=new EconomicSigils(docs,g.ctx(),depth,true,g.subTransfer()).evaluate('d1')!,b=new EconomicSigils(docs,{...g.ctx(),paint:undefined},depth,true,g.subTransfer()).evaluate('d1')!
       expect(a.economy.paint!.used).toBeCloseTo(8)
-      expect(a.economy.output.fire.div(b.economy.output.fire).toNumber()).toBeCloseTo(2.95)
+      expect(a.economy.output.fire.div(b.economy.output.fire).toNumber()).toBeCloseTo(2.05)
     }
   })
   it('dilutes simultaneous functional laws once and keeps direct, saved and worker settlement consistent',()=>{
     const g=game(),d=flower(4),context={...g.ctx(),paint:{...g.ctx().paint!,budget:8}}
     const a=g.analyzeDoc(d),direct=settleEconomy(a,context,undefined,true,undefined,d).economy
     const engine=new EconomicSigils({d1:{doc:d}},context,6,true,g.subTransfer()),saved=engine.evaluate('d1')!.economy
-    expect(saved.paint!.used).toBeCloseTo(16);expect(saved.paint!.dilution).toBeCloseTo(.5)
+    expect(saved.paint!.used).toBeCloseTo(8+8*Math.SQRT1_2);expect(saved.paint!.dilution).toBeCloseTo(2-Math.SQRT2)
     expect(direct.total.div(saved.total).toNumber()).toBeCloseTo(1)
     expect(direct.paint!.usage).toEqual(saved.paint!.usage)
-    expect(Object.values(saved.paint!.source).every(n=>Math.abs(n-1.75)<1e-7)).toBe(true)
+    expect(Object.values(saved.paint!.source).every(n=>Math.abs(n-1.694870144)<1e-7)).toBe(true)
   })
 })

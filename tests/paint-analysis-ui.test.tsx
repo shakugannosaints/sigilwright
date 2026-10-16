@@ -28,6 +28,20 @@ it('keeps incomplete and unresolved results explicit rather than rendering parti
   expect(html).toContain(t('coating.unfinished'))
   expect(html).not.toContain('paint-law-group')
 })
+it('collapses correspondence ranges that round to the same displayed value',()=>{
+  const result:PaintResult={version:1,complete:true,used:16,budget:48,dilution:1,source:{a:4,b:4-1e-10},fusion:{},
+    lines:[1,1-1e-10].map(score=>({law:'symmetry',score,gain:1.95*score,active:true,ids:['a']}))}
+  const html=renderToStaticMarkup(<PaintAnalysis result={result}/>)
+  expect(html).toContain(t('coating.sourceSummary',{n:2,range:'×4.000'}))
+  expect(html).not.toContain('100–100');expect(html).not.toContain('195–195')
+})
+it('withholds provisional applied multipliers while coloring is deferred',()=>{
+  const result:PaintResult={version:1,complete:true,regionsComplete:false,used:16,budget:48,dilution:1,source:{a:4},fusion:{},
+    lines:[{law:'symmetry',score:1,gain:1.95,active:true,ids:['a']}]}
+  const html=renderToStaticMarkup(<PaintAnalysis result={result}/>)
+  expect(html).toContain(t('coating.regionsPending'))
+  expect(html).not.toContain('paint-law-group');expect(html).not.toContain('×4.000')
+})
 it.each(['zh-CN','en-US'] as const)('explains shared functional costs and the unused alternative in %s',locale=>{
   setLocale(locale)
   const result:PaintResult={version:1,complete:true,used:8,budget:8,dilution:1,source:{c:1.15},fusion:{},usage:{core:8},

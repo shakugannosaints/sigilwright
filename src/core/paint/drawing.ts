@@ -2,16 +2,18 @@ import { distToCurve, intersect } from '../geometry/intersect'
 import { pathNearest, pathParameter, pathPoint, type InkPath } from '../ink/paths'
 import { paintBoundary, paintingPaths, PAINT_BOUNDARY } from './areas'
 import { editPaint } from './edit'
-import { ELEMENTS, type ElementId, type SigilDoc } from '../sigil/types'
+import { ELEMENTS, type ElementId, type SigilDoc, type SigilAnalysis } from '../sigil/types'
 import { dist, type V2 } from '../math/vec'
 import type { PaintBand, PaintContext } from './types'
+import { sourceWindow,windowRanges } from './ring'
 
 export type PaintRange = 'whole' | 'section' | 'range'
 export interface PaintEditor {
   mode:'fill'|'stroke'|'picker'; target:'fill'|'stroke'; color:ElementId; strength:number; erase:boolean
   range:PaintRange; rangeFrom:number; rangeTo:number; selectedOnly:boolean; rotations:number; mirror:boolean; cx:number; cy:number; axis:number; showAreas:boolean
+  sourceSnap:boolean;fillRange:'region'|'band'
 }
-export const defaultPaintEditor=():PaintEditor=>({mode:'fill',target:'fill',color:'fire',strength:1,erase:false,range:'section',rangeFrom:0,rangeTo:1,selectedOnly:false,rotations:1,mirror:false,cx:0,cy:0,axis:90,showAreas:true})
+export const defaultPaintEditor=():PaintEditor=>({mode:'fill',target:'fill',color:'fire',strength:1,erase:false,range:'section',rangeFrom:0,rangeTo:1,selectedOnly:false,rotations:1,mirror:false,cx:0,cy:0,axis:90,showAreas:true,sourceSnap:true,fillRange:'region'})
 export function replaceDrawingColor(doc:SigilDoc,from:ElementId,to:ElementId):SigilDoc {
   if(doc.dimension===3)throw new Error('paint.editor.planarOnly')
   if(!ELEMENTS.includes(from)||!ELEMENTS.includes(to))throw new Error('paint.invalid')
@@ -22,7 +24,7 @@ export function replaceDrawingColor(doc:SigilDoc,from:ElementId,to:ElementId):Si
     shapes:doc.shapes.map(s=>s.paint?.some(b=>b.color===from)?{...s,paint:bands(s.paint)}:s)}
 }
 /** Drawing colors are available independently of economic rights. Actual gains
- * still consult the game's researched PaintContext; area fills have no gains. */
+ * still consult the game's researched PaintContext. */
 const drawingContext:PaintContext={version:1,grade:1,budget:Infinity,colors:[...ELEMENTS],laws:[],levels:{}}
 export function editStroke(doc:SigilDoc,ids:readonly string[],bands:Pick<PaintBand,'from'|'to'>[],color?:ElementId,strength=1):SigilDoc {
   if(doc.dimension===3)throw new Error('paint.editor.planarOnly')
@@ -49,8 +51,8 @@ export function strokeAt(doc:SigilDoc,p:V2,radius:number,ids?:ReadonlySet<string
   }
   return hit
 }
-export function strokeSection(doc:SigilDoc,hit:StrokeHit):[number,number] {
-  const cuts=[0,1],path=hit.path
+export function strokeSection(doc:SigilDoc,hit:StrokeHit,extraCuts:readonly number[]=[]):[number,number] {
+  const cuts=[0,1,...extraCuts],path=hit.path
   for(const s of [paintBoundary(),...doc.shapes])for(const q of paintingPaths(s)) {
     if(s.id===hit.id&&q.offset===path.offset)continue
     for(const p of intersect(path.curve,q.curve,1e-8))cuts.push(pathParameter(path,p))
@@ -60,6 +62,38 @@ export function strokeSection(doc:SigilDoc,hit:StrokeHit):[number,number] {
   if(hit.t>=1-1e-10)lo=sorted.at(-2)??0
   else for(const t of sorted){if(t<=hit.t+1e-10)lo=t;else {hi=t;break}}
   return [(path.offset+path.length*lo)/path.total,(path.offset+path.length*hi)/path.total]
+}
+export function sourceStrokeCuts(a:SigilAnalysis,hit:StrokeHit):number[]{
+  const c=hit.path.curve
+  if(c.t!=='circle')return []
+  return a.cores.filter(x=>x.value>0&&x.core.kind!=='sub'&&x.core.vertices.every(p=>dist(p,c.c)<c.r-1e-8))
+    .flatMap(x=>{const w=sourceWindow(x.core,c.c),mod=(n:number)=>((n%1)+1)%1;return w?[mod(w.from),mod(w.to)]:[]})
+}
+/** A section crossing the arbitrary +x seam remains one paint operation. */
+export function strokeSections(doc:SigilDoc,hit:StrokeHit,extraCuts:readonly number[]=[]):[number,number][] {
+  if(hit.path.curve.t!=='circle')return [strokeSection(doc,hit,extraCuts)]
+  const cuts=[...extraCuts]
+  for(const s of [paintBoundary(),...doc.shapes])for(const path of paintingPaths(s)){
+    if(s.id===hit.id&&path.offset===hit.path.offset)continue
+    for(const p of intersect(hit.path.curve,path.curve,1e-8))cuts.push(pathParameter(hit.path,p))
+  }
+  const sorted=[...new Set(cuts.map(t=>Math.round(t*1e10)/1e10))].sort((a,b)=>a-b)
+  if(!sorted.length)return [[0,1]]
+  const index=sorted.findIndex(t=>t>hit.t+1e-10),lo=index===0?sorted.at(-1)!-1:sorted[index<0?sorted.length-1:index-1],hi=index<0?sorted[0]+1:sorted[index]
+  return travelRanges(lo,hi)
+}
+export function sourceStrokeIds(a:SigilAnalysis,hit:StrokeHit):string[]{
+  const c=hit.path.curve
+  if(c.t!=='circle')return []
+  return a.cores.filter(x=>x.value>0&&x.core.kind!=='sub'&&x.core.vertices.every(p=>dist(p,c.c)<c.r-1e-8))
+    .flatMap(x=>{const w=sourceWindow(x.core,c.c);return w&&windowRanges(w).some(([lo,hi])=>hit.t>=lo&&hit.t<=hi)?x.core.shapeIds:[]})
+}
+export function snapStrokeSource(a:SigilAnalysis,hit:StrokeHit,ppu:number):StrokeHit {
+  const c=hit.path.curve
+  if(c.t!=='circle')return hit
+  let t=hit.t,gap=Infinity
+  for(const cut of sourceStrokeCuts(a,hit)){const distance=Math.abs(((cut-hit.t+.5)%1+1)%1-.5)*Math.PI*2*c.r*ppu;if(distance<gap&&distance<=12){gap=distance;t=cut}}
+  return t===hit.t?hit:{...hit,t,at:(hit.path.offset+hit.path.length*t)/hit.path.total}
 }
 export function strokeColorAt(doc:SigilDoc,hit:StrokeHit):PaintBand|undefined {
   const bands=hit.id===PAINT_BOUNDARY?doc.paint?.bands:doc.shapes.find(s=>s.id===hit.id)?.paint

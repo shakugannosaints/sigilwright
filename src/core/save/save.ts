@@ -536,7 +536,8 @@ function cleanDraftEditor(raw:NonNullable<StudioDraft['editor']>,doc:SigilDoc):N
     if(Number.isFinite(p.strength)&&p.strength>0&&p.strength<=1)clean.strength=p.strength
     for(const key of ['rangeFrom','rangeTo'] as const)if(Number.isFinite(p[key])&&p[key]>=0&&p[key]<=1)clean[key]=p[key]
     if([1,2,3,4,5,6,8,12].includes(p.rotations))clean.rotations=p.rotations
-    for(const key of ['erase','selectedOnly','mirror','showAreas'] as const)if(typeof p[key]==='boolean')clean[key]=p[key]
+    for(const key of ['erase','selectedOnly','mirror','showAreas','sourceSnap'] as const)if(typeof p[key]==='boolean')clean[key]=p[key]
+    if(['region','band'].includes(p.fillRange))clean.fillRange=p.fillRange
     for(const key of ['cx','cy','axis'] as const)if(Number.isFinite(p[key])&&Math.abs(p[key])<1e6)clean[key]=p[key]
     out.planarPaint=clean
   }

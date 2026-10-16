@@ -63,15 +63,19 @@ export function planarPaint(a: SigilAnalysis, doc: SigilDoc, ctx: PaintContext, 
   // Payload element labels may be permuted, but radius, position and paint phase must correspond.
   const circles = a.features.circles
   const rates = new Map(a.cores.map(c => [c.core.id, (supply?.get(c.core.id)?.value ?? new Decimal(c.value)).mul(income[c.core.element] ?? 1)]))
-  if(ctx.mode==='planar'){
-    const symmetry=planarColorSymmetry(a,geometry,cores,rates,allowed,regions?.circleBands)
-    result.complete&&=symmetry.complete
+  if(ctx.mode==='planar'&&ctx.laws.includes('symmetry')){
+    const anchors=new Map(cores.map(c=>{const s=sourceScores.get(c.id)!;return [c.id,{outline:Math.sqrt(s.core??0)/Math.max(dilution,1e-12),fill:Math.sqrt(s.coreRegion??0)/Math.max(dilution,1e-12)}]}))
+    const symmetry=planarColorSymmetry(a,doc,geometry,cores,rates,allowed,anchors,regions?.circleBands)
+    // Pattern overlays are optional coloring work. Defer their rewards rather
+    // than turning otherwise valid base production into an unfinished sigil.
+    if(!symmetry.complete)result.regionsComplete=false
     for(const core of cores){
       const hit=symmetry.sources.get(core.id)
       if(!hit)continue
       const score=hit.score*dilution**2
       sourceScores.get(core.id)!.symmetry=score
       record('symmetry',score,hit.ids,core.element,'symmetry:'+core.id)
+      lineKeys.get('symmetry:'+core.id)!.correspondence={units:hit.units*dilution**2,ring:hit.ring*dilution**2}
     }
   }
   const carriers = circles.flatMap(circle => {

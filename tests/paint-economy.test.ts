@@ -41,7 +41,7 @@ describe('planar coloring in the authoritative economic pass', () => {
     const unpainted = g.economicForDoc(clear(doc))!.output.fire
     for (let level = 0; level <= 12; level++) {
       g.state.researchLv['r.coating.refine.core'] = level; g.invalidate()
-      expect(g.economicForDoc(doc)!.output.fire.div(unpainted).toNumber()).toBeCloseTo(1.15 + .15 * level)
+      expect(g.economicForDoc(doc)!.output.fire.div(unpainted).toNumber()).toBeCloseTo(1.15 + .075 * level)
     }
   })
   it('has no effect before purchase, boosts the matched source after purchase, and leaves P untouched', () => {
@@ -120,7 +120,7 @@ describe('planar coloring in the authoritative economic pass', () => {
     expect(result.paint!.lines.some(l => l.law === 'symmetry' && l.gain > 0)).toBe(false)
     expect(result.total.div(base.total).toNumber()).toBeCloseTo(1)
   })
-  it('still rewards matching painted circles with distinct centers', () => {
+  it('requires colored actual cores and rewards matching complete units at distinct centers', () => {
     const g = game(); unlock(g, true)
     let doc = emptyDoc()
     for (const x of [-.35, .35]) {
@@ -128,13 +128,15 @@ describe('planar coloring in the authoritative economic pass', () => {
       doc = addShape(doc, 'circle', { cx: x, cy: 0, r: .2 }).doc
     }
     const base = g.economicForDoc(doc)!
-    const painted = { ...doc, shapes: doc.shapes.map(s => s.prim === 'circle' ? { ...s, paint: color('fire') } : s) }
+    const emptyCores = { ...doc, shapes: doc.shapes.map(s => s.prim === 'circle' ? { ...s, paint: color('fire') } : s) }
+    expect(g.economicForDoc(emptyCores)!.paint!.lines.some(l=>l.law==='symmetry'&&l.gain>0)).toBe(false)
+    const painted = { ...doc, shapes: doc.shapes.map(s => ({ ...s, paint: color('fire') })) }
     const result = g.economicForDoc(painted)!
     expect(result.paint!.complete).toBe(true)
     const symmetry=result.paint!.lines.filter(l=>l.law==='symmetry')
     expect(symmetry).toHaveLength(2)
-    for(const line of symmetry)expect(line.score).toBeCloseTo(1,9)
-    expect(result.total.div(base.total).toNumber()).toBeCloseTo(2.05)
+    for(const line of symmetry)expect(line.score).toBeCloseTo(.5,9)
+    expect(result.total.div(base.total).toNumber()).toBeCloseTo(3.025)
   })
   it('continues withholding incomplete physical coating instead of awarding partial production', () => {
     const g = game(); unlock(g, true)

@@ -107,7 +107,7 @@ for (const [i, law] of PAINT_LAWS.entries()) {
       levelCap: s => (planarLaws.has(law)?planarPaintGrade(s):paintGrade(s)) * 2,
       costAt: level => (planarLaws.has(law)?PLANAR_COATING_REFINEMENT_COSTS:COATING_COSTS.refine)[Math.min(11, level)],
       show: level => {
-        const make = (n: number) => paintCoefficient({ version: 1, grade: 6, budget: 48, colors: [], laws: [], levels: { [law]: n } }, law)
+        const make = (n: number) => paintCoefficient({ version: 1, mode:planarLaws.has(law)?'planar':undefined, grade: 6, budget: 48, colors: [], laws: [], levels: { [law]: n } }, law)
         const display=(n:number)=>String(Number(make(n).toFixed(4)))
         return { cur: display(level), next: display(Math.min(12, level + 1)) }
       },

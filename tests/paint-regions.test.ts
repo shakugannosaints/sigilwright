@@ -191,7 +191,7 @@ describe('coloring throughout the planar campaign',()=>{
       }
       expect(g.state.flags.ending).not.toBe(1)
     }
-    expect(sources.map(n=>Number(n.toFixed(4)))).toEqual([1.45,1.75,2.05,2.35,2.65,2.95])
+    expect(sources.map(n=>Number(n.toFixed(4)))).toEqual([1.3,1.45,1.6,1.75,1.9,2.05])
     expect(products.map(n=>Number(n.toFixed(4)))).toEqual([1.2333,1.475,1.55,1.625,1.7])
     expect(throughput).toEqual([10,12,14])
     expect(g.economicForDoc(example('paint-ampFollow'))!.paint!.amplifier!.follow).toBeCloseTo(1.3)

@@ -22,6 +22,8 @@ export interface PaintContext {
 export interface PaintLine {
   law: PaintLaw; score: number; gain: number; active: boolean; ids: string[]
   element?: ElementId; reason?: 'color' | 'geometry' | 'supply' | 'budget' | 'research' | 'alternative'
+  /** Two transparent parts of the existing planar Color Symmetry law. */
+  correspondence?:{units:number;ring:number}
 }
 export interface PaintResult {
   version: 1; complete: boolean; used: number; budget: number; dilution: number
@@ -65,13 +67,14 @@ export const PAINT_COEFFICIENTS: Record<PaintLaw, readonly [number, number]> = {
   ampCapacity: [1, 13], ampFollow: [.1, 1.3],
   coreRegion: [.25, 1.25], fusionRegion: [.15, .40], boundary: [.10, .30],
 }
+export const PLANAR_PAINT_COEFFICIENTS:Partial<Record<PaintLaw,readonly[number,number]>>={core:[.15,1.05],coreRegion:[.15,1.05],symmetry:[.05,1.95]}
 export const PAINT_CAPS = [
   [.60, .10, .10], [1.10, .18, .18], [1.60, .26, .26],
   [2.10, .34, .34], [2.60, .42, .42], [3.00, .50, .50],
 ] as const
 export const PLANAR_PAINT_CAPS = PAINT_CAPS.map((caps,i)=>[caps[0],[.4,.5,.6,.7,.85,1][i],caps[2]] as const)
 export const paintCoefficient = (ctx: PaintContext, law: PaintLaw) => {
-  const [base, maximum] = ctx.mode === 'planar' && law === 'coreRegion' ? PAINT_COEFFICIENTS.core : PAINT_COEFFICIENTS[law]
+  const [base, maximum] = (ctx.mode === 'planar' ? PLANAR_PAINT_COEFFICIENTS[law] : undefined) ?? PAINT_COEFFICIENTS[law]
   return base + (maximum - base) * Math.min(12, Math.max(0, ctx.levels[law] ?? 0)) / 12
 }
 export const paintCaps = (ctx: PaintContext) => {

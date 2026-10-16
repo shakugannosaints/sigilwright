@@ -53,11 +53,15 @@ export function PaintToolbar({result}:{result?:PaintResult}) {
       {(['whole','section','range'] as const).map(range=><button key={range} className={range===p.range?'on':''} data-paint-range={range} aria-pressed={range===p.range} onClick={()=>set({range})}>{t('paint.editor.range.'+range)}</button>)}
     </div>}
     <button className="paint-mobile-options" aria-expanded={options} onClick={()=>setOptions(!options)}>{t('paint.editor.options')} {options?'⌃':'⌄'}</button>
+    {p.target==='fill'&&p.mode!=='picker'&&<div className="paint-range-buttons" role="group" aria-label={t('paint.editor.fillRange')}>
+      {(['region','band'] as const).map(range=><button key={range} className={range===(p.fillRange??'region')?'on':''} data-paint-fill-range={range} aria-pressed={range===(p.fillRange??'region')} onClick={()=>set({fillRange:range})}>{t('paint.editor.fillRange.'+range)}</button>)}
+    </div>}
     <div className="paint-options-body" data-open={options}>
-    <p className="paint-operation-hint">{t(p.mode==='picker'?'paint.editor.hint.picker':p.target==='fill'?'paint.editor.hint.fill':'paint.editor.hint.'+p.range)}</p>
+    <p className="paint-operation-hint">{t(p.mode==='picker'?'paint.editor.hint.picker':p.target==='fill'?p.fillRange==='band'?'paint.editor.hint.band':'paint.editor.hint.fill':'paint.editor.hint.'+p.range)}</p>
     <div className="paint-quick-options">
       <label><input type="checkbox" checked={p.selectedOnly} onChange={e=>set({selectedOnly:e.target.checked})}/>{t('paint.editor.selectedOnly')}</label>
       <label><input type="checkbox" checked={p.showAreas} onChange={e=>set({showAreas:e.target.checked})}/>{t('paint.editor.showAreas')}</label>
+      {p.target==='stroke'&&<label><input type="checkbox" checked={p.sourceSnap??true} onChange={e=>set({sourceSnap:e.target.checked})}/>{t('paint.editor.sourceSnap')}</label>}
     </div>
     <div className="paint-symmetry">
       <label>{t('paint.editor.rotations')}<select className="field" aria-label={t('paint.editor.rotations')} value={p.rotations} onChange={e=>set({rotations:Number(e.target.value)})}>{[1,2,3,4,5,6,8,12].map(n=><option key={n} value={n}>{n===1?t('paint.editor.off'):'×'+n}</option>)}</select></label>
@@ -88,6 +92,6 @@ export function PaintToolbar({result}:{result?:PaintResult}) {
     </details>
     </div>
     {sub&&<div className="paint-child-edit"><span>{t('paint.editor.childTarget',{name:child?.name??'#'+sub.p.did})}</span><small>{t(child?.id===st.designId?'paint.editor.selfHint':'paint.editor.childShared')}</small>{child?.id!==st.designId&&<button className="btn sm" disabled={!child} onClick={()=>{if(!child)return;st.set({paintOpenDesign:child.id,paintReturn:st.designId?{id:st.designId,name:st.name,childId:child.id}:undefined});useUI.getState().openStudio(child.id)}}>{t('paint.editor.openChild')}</button>}</div>}
-    {p.target==='fill'&&p.mode!=='picker'&&status!=='ready'&&<div className="paint-status" role="status">{t('paint.editor.'+status)}{status==='error'&&<button className="btn ghost sm" onClick={()=>st.set({paintRetry:st.paintRetry+1})}>{t('paint.editor.retry')}</button>}</div>}
+    {p.target==='fill'&&p.fillRange!=='band'&&p.mode!=='picker'&&status!=='ready'&&<div className="paint-status" role="status">{t('paint.editor.'+status)}{status==='error'&&<button className="btn ghost sm" onClick={()=>st.set({paintRetry:st.paintRetry+1})}>{t('paint.editor.retry')}</button>}</div>}
   </section>
 }

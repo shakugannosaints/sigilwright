@@ -177,7 +177,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
 
   const unit = Math.min(Math.max(1,size.w-paintLeftInset), Math.max(1,size.h-paintInset)) * 0.42
   const base = unit * view.zoom
-  const painting = usePlanarPaint(doc, base)
+  const painting = usePlanarPaint(doc, base, analysis)
   const ox = (size.w+paintLeftInset) / 2 + view.px
   const oy = (size.h-paintInset) / 2 + view.py
   const toWorld = (cx: number, cy: number): V2 => {

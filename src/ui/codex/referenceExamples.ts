@@ -92,12 +92,26 @@ add('paint-boundary',['paint.boundary'],boundaryRegions+'\npaint #1 color=earth 
   {counter:boundaryRegions+'\npaint #1 color=water\npaint #2 color=wind'})
 add('paint-weave',['paint.weave'],fusion+'\npaint #1 color=fire\npaint #2 color=earth')
 add('paint-domain',['paint.domain'],fusion+'\npaint #1 color=magma\npaint #2 color=magma')
-add('paint-symmetry',['paint.symmetry'],'circle x=-0.35 r=0.25\ntri x=-0.35 r=0.1 rot=90\ncircle x=0.35 r=0.25\ntri x=0.35 r=0.1 rot=270\npaint #1 color=fire\npaint #3 color=fire')
+add('paint-symmetry',['paint.symmetry'],'circle x=-0.35 r=0.25\ntri x=-0.35 r=0.13 rot=90\ncircle x=0.35 r=0.25\ntri x=0.35 r=0.13 rot=270\npaint #1 color=fire\npaint #2 color=fire\npaint #3 color=fire\npaint #4 color=fire')
 const colorOrbit=['circle r=0.8',...Array.from({length:4},(_,i)=>{
   const a=i*Math.PI/2,x=n(.48*Math.cos(a)),y=n(.48*Math.sin(a))
   return `circle x=${x} y=${y} r=0.16\ntri x=${x} y=${y} r=0.13 rot=${i*90}\npaint #${2+i*2} color=fire\npaint #${3+i*2} color=fire`
 })].join('\n')
 add('paint-symmetry-orbit',[],colorOrbit,{counter:colorOrbit+'\npaint #8 color=water'})
+const projectionHalf=Math.atan2(.13*Math.sin(2*Math.PI/3),.48+.13*Math.cos(2*Math.PI/3))/(Math.PI*2)
+const ringArcs=Array.from({length:4},(_,i)=>{
+  const lo=((i/4-projectionHalf)%1+1)%1,hi=lo+2*projectionHalf
+  return (hi<=1?[[lo,hi]]:[[lo,1],[0,hi-1]]).map(([from,to])=>`paint #1 color=fire from=${n(from)} to=${n(to)}`).join('\n')
+}).join('\n')
+add('paint-ring',[],colorOrbit+'\n'+ringArcs,{counter:colorOrbit+'\npaint #1 color=fire'})
+const ringFillDividers=Array.from({length:4},(_,i)=>[-1,1].map(sign=>{
+  const a=(i/4+sign*projectionHalf)*Math.PI*2
+  return `line x1=0 y1=0 x2=${n(.8*Math.cos(a))} y2=${n(.8*Math.sin(a))}`
+}).join('\n')).join('\n')
+const ringFillBuckets=Array.from({length:4},(_,i)=>`fill x=${n(.76*Math.cos(i*Math.PI/2))} y=${n(.76*Math.sin(i*Math.PI/2))} color=fire`).join('\n')
+add('paint-ring-fill',[],colorOrbit+'\ncircle r=0.72\n'+ringFillDividers+'\n'+ringFillBuckets+'\nrm #11 #12 #13 #14 #15 #16 #17 #18')
+const pattern='circle x=-0.35 r=0.25\ntri x=-0.35 r=0.13 rot=90\ncircle x=0.35 r=0.25\ntri x=0.35 r=0.13 rot=270\npaint #2 color=fire\npaint #4 color=fire\nfill x=-0.55 y=0 color=water\nfill x=0.55 y=0 color=water'
+add('paint-pattern',[],pattern,{counter:pattern+'\nfill x=0.55 y=0 color=earth'})
 add('paint-reference',['paint.reference'],'sub did=1 r=0.5 rot=0\npaint #1 color=fire',{dependency:child+'\npaint boundary color=fire'})
 add('paint-ampCapacity',['paint.ampCapacity'],'circle r=0.2\ncircle r=0.4\npaint #1 color=fire\npaint #2 color=fire',{counter:'circle r=0.2\ncircle r=0.4\npaint #1 color=fire'})
 add('paint-ampFollow',['paint.ampFollow'],'circle r=0.2\ncircle r=0.4\npaint #1 color=fire\npaint #2 color=water',{counter:'circle r=0.2\ncircle r=0.4\npaint #1 color=fire\npaint #2 color=fire'})

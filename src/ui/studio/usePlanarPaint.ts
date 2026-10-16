@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { R } from '../../core/registry'
 import { areaColorAt, closedPaintPath, faceAt, fillArea, regionFill, resolveFill, type ResolvedFill } from '../../core/paint/areas'
-import { editStroke, nearestTravel, paintPoints, strokeAt, strokeColorAt, strokeRangePath, strokeSection, travelRanges, type PaintEditor, type StrokeHit } from '../../core/paint/drawing'
-import { shapePaths, pathNearest } from '../../core/ink/paths'
+import { editStroke, nearestTravel, paintPoints, strokeAt, strokeColorAt, strokeRangePath, strokeSections, sourceStrokeCuts, sourceStrokeIds, snapStrokeSource, travelRanges, type PaintEditor, type StrokeHit } from '../../core/paint/drawing'
+import { shapePaths } from '../../core/ink/paths'
 import { dist, type V2 } from '../../core/math/vec'
-import type { SigilDoc } from '../../core/sigil/types'
+import type { SigilDoc,SigilAnalysis } from '../../core/sigil/types'
+import { ringSectionAt } from '../../core/paint/ring'
 import type { Region, RegionGeometry } from '../../core/geometry/regions'
 import type { FillEdge } from '../../core/paint/types'
 import { useStudio } from './studioStore'
@@ -15,9 +16,9 @@ interface Mark { areas:ResolvedFill[];strokes:string[];pins:V2[];child?:string;e
 interface StrokeTravel {hit:StrokeHit;at:number;to:number;index:number}
 interface PaintDrag {base:SigilDoc;settings:PaintEditor;visited:Set<string>;start:V2;last:V2;travel?:StrokeTravel[];moved:boolean}
 const blank=():Mark=>({areas:[],strokes:[],pins:[]})
-export function usePlanarPaint(doc:SigilDoc,ppu:number) {
+export function usePlanarPaint(doc:SigilDoc,ppu:number,analysis:SigilAnalysis) {
   const st=useStudio(),enabled=st.tool==='paint',settings=st.planarPaint
-  const geometry=usePaintFaces(doc,enabled&&settings.target==='fill'&&settings.mode!=='picker')
+  const geometry=usePaintFaces(doc,enabled&&settings.target==='fill'&&settings.fillRange!=='band'&&settings.mode!=='picker')
   const areaCache=useRef(new WeakMap<Region,FillEdge[][]>())
   const drag=useRef<PaintDrag | undefined>(undefined)
   const [mark,setMark]=useState<Mark>(blank)
@@ -46,6 +47,7 @@ export function usePlanarPaint(doc:SigilDoc,ppu:number) {
     })
   }
   const hitStroke=(p:V2,s:PaintEditor,source=doc)=>strokeAt(source,p,radius,s.selectedOnly?new Set(useStudio.getState().selection):undefined)
+  const sections=(source:SigilDoc,hit:StrokeHit,s:PaintEditor)=>s.range==='whole'?[[0,1] as [number,number]]:strokeSections(source,hit,s.sourceSnap?sourceStrokeCuts(analysis,hit):[])
   const hover=(p?:V2,alt=false)=>{
     if(!p||!enabled){setMark(blank());return}
     if(settings.mode==='picker'||alt){const hit=strokeAt(doc,p,settings.target==='fill'?3/ppu:radius);setMark({areas:[],strokes:hit?[strokeRangePath(doc,hit.id)]:[],pins:[]});return}
@@ -54,11 +56,15 @@ export function usePlanarPaint(doc:SigilDoc,ppu:number) {
       if(settings.target==='fill') {
         const child=childAt(q)
         if(child){out.child=child.id;continue}
-        const face=geometry&&faceAt(geometry,q)
-        if(face&&allowed(q,settings))out.areas.push(resolveFill(doc,{id:0,strength:1,loops:loops(geometry!,face)}))
+        const band=settings.fillRange==='band'?ringSectionAt(analysis,doc,q):undefined
+        const face=settings.fillRange!=='band'&&geometry&&faceAt(geometry,q)
+        if(allowed(q,settings)){
+          if(band){out.areas.push(resolveFill(doc,{id:0,strength:1,loops:band.loops}));out.strokes.push(...band.window.core.shapeIds.map(id=>strokeRangePath(doc,id)))}
+          else if(face)out.areas.push(resolveFill(doc,{id:0,strength:1,loops:loops(geometry!,face)}))
+        }
       }else{
         const hit=hitStroke(q,settings)
-        if(hit){const [from,to]=settings.range==='whole'?[0,1]:strokeSection(doc,hit);out.strokes.push(strokeRangePath(doc,hit.id,from,to))}
+        if(hit){for(const [from,to]of sections(doc,hit,settings))out.strokes.push(strokeRangePath(doc,hit.id,from,to));if(settings.sourceSnap)out.strokes.push(...sourceStrokeIds(analysis,hit).map(id=>strokeRangePath(doc,id)))}
       }
     }
     out.empty=!out.areas.length&&!out.strokes.length&&!out.child
@@ -75,7 +81,16 @@ export function usePlanarPaint(doc:SigilDoc,ppu:number) {
     const out=blank()
     for(const q of paintPoints(p,s)) {
       if(s.target==='fill') {
-        if(childAt(q)||!allowed(q,s)||!geometry)continue
+        if(childAt(q)||!allowed(q,s))continue
+        if(s.fillRange==='band'){
+          const band=ringSectionAt(analysis,current.base,q)
+          if(!band)continue
+          const key='band:'+band.ids.join('|')
+          if(current.visited.has(key))continue
+          current.visited.add(key);next=fillArea(next,band.loops,s.erase?undefined:s.color,s.strength)
+          out.areas.push(resolveFill(next,{id:0,strength:1,loops:band.loops}));continue
+        }
+        if(!geometry)continue
         const face=faceAt(geometry,q)
         if(!face)continue
         const key='area:'+face.id
@@ -87,11 +102,11 @@ export function usePlanarPaint(doc:SigilDoc,ppu:number) {
       }else{
         const hit=hitStroke(q,s,next)
         if(!hit)continue
-        const [from,to]=s.range==='whole'?[0,1]:strokeSection(current.base,hit),key=hit.id+':'+from+':'+to
+        const ranges=sections(current.base,hit,s),key=hit.id+':'+JSON.stringify(ranges)
         if(current.visited.has(key))continue
         current.visited.add(key)
-        next=editStroke(next,[hit.id],[{from,to}],s.erase?undefined:s.color,s.strength)
-        out.strokes.push(strokeRangePath(next,hit.id,from,to))
+        next=editStroke(next,[hit.id],ranges.map(([from,to])=>({from,to})),s.erase?undefined:s.color,s.strength)
+        out.strokes.push(...ranges.map(([from,to])=>strokeRangePath(next,hit.id,from,to)))
       }
     }
     useStudio.getState().live(next)
@@ -106,13 +121,17 @@ export function usePlanarPaint(doc:SigilDoc,ppu:number) {
     if(settings.target==='fill') {
       const child=childAt(p)
       if(child){st.select([child.id]);setMark({...blank(),child:child.id});setNotice('paint.editor.childHint');return false}
-      if(!geometry){setNotice(st.paintStatus==='pending'?'paint.editor.pending':st.paintStatus==='limit'?'paint.editor.limit':'paint.editor.error');return false}
-      if(!faceAt(geometry,p)||!allowed(p,settings)){setNotice('paint.editor.open');return false}
+      if(settings.fillRange==='band'){
+        if(!ringSectionAt(analysis,doc,p)||!allowed(p,settings)){setNotice('paint.editor.noBand');return false}
+      }else{
+        if(!geometry){setNotice(st.paintStatus==='pending'?'paint.editor.pending':st.paintStatus==='limit'?'paint.editor.limit':'paint.editor.error');return false}
+        if(!faceAt(geometry,p)||!allowed(p,settings)){setNotice('paint.editor.open');return false}
+      }
     }else if(!hitStroke(p,settings)){setNotice('paint.editor.noStroke');return false}
     const current:PaintDrag={base:doc,settings:{...settings},visited:new Set(),start:p,last:p,moved:false}
     if(settings.target==='stroke'&&settings.range==='range') {
       current.travel=paintPoints(p,settings,false).flatMap((q,index)=>{
-        const hit=hitStroke(q,settings);return hit?[{hit,at:hit.at,to:hit.at,index}]:[]
+        const raw=hitStroke(q,settings),hit=raw&&settings.sourceSnap?snapStrokeSource(analysis,raw,ppu):raw;return hit?[{hit,at:hit.at,to:hit.at,index}]:[]
       })
     }
     drag.current=current;st.snapshot()
@@ -129,14 +148,14 @@ export function usePlanarPaint(doc:SigilDoc,ppu:number) {
         let next=current.base
         const out=blank(),points=paintPoints(p,current.settings,false)
         current.travel.forEach(travel=>{
-          const q=points[travel.index]??p,hit=strokeAt(current.base,q,Infinity,new Set([travel.hit.id]))
+          const q=points[travel.index]??p,raw=strokeAt(current.base,q,Infinity,new Set([travel.hit.id])),hit=raw&&current.settings.sourceSnap?snapStrokeSource(analysis,raw,ppu):raw
           if(!hit)return
           const closed=closedPaintPath(travel.hit.path.shape)
           travel.to=nearestTravel(travel.to,hit.at,closed)
           const ranges=travelRanges(travel.at,travel.to)
           next=editStroke(next,[travel.hit.id],ranges.map(([from,to])=>({from,to})),current.settings.erase?undefined:current.settings.color,current.settings.strength)
           out.strokes.push(...ranges.map(([from,to])=>strokeRangePath(next,travel.hit.id,from,to)))
-          out.pins.push(pathNearest(travel.hit.path,pointForHit(travel.hit)),pathNearest(hit.path,q))
+          out.pins.push(pointForHit(travel.hit),pointForHit(hit))
         })
         useStudio.getState().live(next);setMark(out)
       }else{

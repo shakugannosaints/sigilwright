@@ -46,7 +46,8 @@ const PAGE_SIZE=6
 const pct=(n:number)=>Math.round(n*1000)/10
 const range=(values:number[],format:(n:number)=>string)=>{
   const [low,high]=values.reduce(([lo,hi],n)=>[Math.min(lo,n),Math.max(hi,n)],[Infinity,-Infinity])
-  return low===high?format(low):format(low)+'–'+format(high)
+  const from=format(low),to=format(high)
+  return from===to?from:from+'–'+to
 }
 function PaintLawGroup({lines,highlight}:{lines:PaintLine[];highlight?:(ids:string[])=>void}){
   const [open,setOpen]=useState(false),[page,setPage]=useState(0)
@@ -61,6 +62,7 @@ function PaintLawGroup({lines,highlight}:{lines:PaintLine[];highlight?:(ids:stri
       {lines.slice(current*PAGE_SIZE,(current+1)*PAGE_SIZE).map((line,i)=><button className="paint-evidence" key={current*PAGE_SIZE+i} disabled={!highlight||!line.ids.length} onClick={()=>highlight?.(line.ids)} title={t('coating.select')}>
         <span>{t('coating.relation',{n:current*PAGE_SIZE+i+1})}{line.element?' · '+t('res.'+line.element):''}</span>
         <small>{t('coating.score',{n:pct(line.score)})} · {t('coating.potential',{n:pct(line.gain)})}</small>
+        {line.correspondence&&<small>{t('coating.correspondence',{units:pct(line.correspondence.units),ring:pct(line.correspondence.ring)})}</small>}
         {line.reason&&<small className="dim">{t('coating.reason.'+line.reason)}</small>}
       </button>)}
       {last>0&&<nav className="paint-pages" aria-label={t('coating.details')}>
@@ -84,9 +86,8 @@ export function PaintAnalysis({ result, highlight }: { result?: PaintResult; hig
     <h4>{t('coating.title')}<Help article="coating">{t('coating.help')}</Help></h4>
     <p className="mono">{result.regionsComplete===false?t('coating.unresolved'):t('coating.quota', { used: result.used.toFixed(2), budget: result.budget })}</p>
     {result.dilution < 1 && <p>{t('coating.dilution', { n: pct(result.dilution) })}</p>}
-    {!result.complete ? <p role="alert">{t('coating.unfinished')}</p> : <>
+    {!result.complete ? <p role="alert">{t('coating.unfinished')}</p> : result.regionsComplete===false ? <p role="status" className="dim">{t('coating.regionsPending')}</p> : <>
       {result.linesTruncated && <p className="dim">{t('coating.detailsLimited')}</p>}
-      {result.regionsComplete===false&&<p role="status" className="dim">{t('coating.regionsPending')}</p>}
       {result.usage&&<details className="paint-usage" data-paint-usage>
         <summary>{t('coating.usage')}</summary>
         {Object.entries(result.usage).map(([law,used])=><p key={law}><span>{t('rule.paint.'+law)}</span><span className="mono">{used.toFixed(2)}</span></p>)}
