@@ -1,6 +1,6 @@
 import { defineCommand, R } from '../core/registry'
 import { rad } from '../core/math/vec'
-import { applyConstruct, clearGuides, deleteShapes, moveShapes, placeShape, setGuide, shapesFrame, transformShapes } from '../core/sigil/ops'
+import { applyConstruct, cleanOverlaps, clearGuides, deleteShapes, moveShapes, placeShape, setGuide, shapesFrame, transformShapes } from '../core/sigil/ops'
 import { xfRotate, xfScale } from '../core/sigil/xf'
 import type { CommandEnv, CommandResult, ParsedCommand } from '../core/commands/types'
 import type { Params } from '../core/sigil/types'
@@ -83,6 +83,16 @@ for (const [prim, syntax] of [
     return p
   })
 }
+
+defineCommand({
+  id: 'cmd.cleanup', verbs: ['cleanup'], syntax: 'cleanup', descKey: 'cmd.cleanup',
+  run(cmd, env) {
+    if (cmd.refs.length || cmd.positional.length || Object.keys(cmd.named).length) throw new Error('unexpected cleanup arguments')
+    const { doc, replacements } = cleanOverlaps(env.doc)
+    const select = [...new Set(env.selection.map(id => replacements.get(id) ?? id))]
+    return { ok: true, doc, select, message: { key: replacements.size ? 'studio.cleanup.done' : 'studio.cleanup.none', params: { n: replacements.size } } }
+  },
+})
 
 defineCommand({
   id: 'cmd.clearGuides', verbs: ['clear-guides'], syntax: 'clear-guides', descKey: 'cmd.clearGuides',

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import '../src/content'
-import { runCommands } from '../src/core/commands/parse'
+import { runCommand, runCommands, suggest } from '../src/core/commands/parse'
 import { tryEvaluate } from '../src/core/math/expr'
 import { emptyDoc } from '../src/core/sigil/types'
 import type { CommandEnv, CommandResult } from '../src/core/commands/types'
@@ -17,6 +17,46 @@ function consoleState() {
 }
 
 describe('console selection with coincident geometry', () => {
+  it('cleans the whole document and maps selected copies to their retained shapes', async () => {
+    const state = consoleState()
+    await state.run('circle r=0.3; circle r=0.3; line; line')
+    const before = state.getEnv()
+    const result = runCommand('cleanup', { ...before, selection: before.doc.shapes.map(s => s.id) })
+    expect(result.ok).toBe(true)
+    expect(result.doc!.shapes.map(s => s.id)).toEqual(['s1', 's3'])
+    expect(result.doc!.nextSeq).toBe(5)
+    expect(result.select).toEqual(['s1', 's3'])
+    expect(result.message).toEqual({ key: 'studio.cleanup.done', params: { n: 2 } })
+    expect(before.doc.shapes).toHaveLength(4)
+    await state.run('cleanup; move dx=0.2')
+    expect(state.getEnv().selection).toEqual(['s3'])
+    expect(state.getEnv().doc.shapes[0].p.cx).toBe(0)
+    expect(state.getEnv().doc.shapes[1].p.x1).toBeCloseTo(.2)
+    expect(suggest('cleanu').some(s => s.verb === 'cleanup')).toBe(true)
+  })
+
+  it('keeps partial overlaps and separates guides, reporting a no-op when clean', async () => {
+    const state = consoleState()
+    await state.run('line; line x1=0.2 x2=0.7; line guide=1')
+    const before = state.getEnv()
+    const result = runCommand('cleanup', before)
+    expect(result.doc).toBe(before.doc)
+    expect(result.select).toEqual(before.selection)
+    expect(result.message?.key).toBe('studio.cleanup.none')
+  })
+
+  it('rejects arguments rather than silently treating shape references as a global cleanup', async () => {
+    const state = consoleState()
+    await state.run('circle; circle')
+    for (const command of ['cleanup #2', 'cleanup selected', 'cleanup selected=1']) {
+      const result = runCommand(command, state.getEnv())
+      expect(result.ok).toBe(false)
+      expect(result.message?.key).toBe('cmd.msg.syntax')
+      expect(result.doc).toBeUndefined()
+    }
+    expect(state.getEnv().doc.shapes).toHaveLength(2)
+  })
+
   it('selects the latest added primitive rather than every coincident primitive', async () => {
     const state = consoleState()
     expect((await state.run('line; line')).completed).toBe(2)

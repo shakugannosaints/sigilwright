@@ -20,6 +20,17 @@ function consoleState() {
 }
 
 describe('console scripts', () => {
+  it('undoes and redoes cleanup as a single document edit', async () => {
+    const state = consoleState()
+    await runCommands('circle; circle; cleanup', state.getEnv, state.apply)
+    expect(state.getEnv().doc.shapes.map(s => s.id)).toEqual(['s1'])
+    expect(state.getEnv().selection).toEqual(['s1'])
+    await runCommands('undo', state.getEnv, state.apply)
+    expect(state.getEnv().doc.shapes.map(s => s.id)).toEqual(['s1', 's2'])
+    await runCommands('redo', state.getEnv, state.apply)
+    expect(state.getEnv().doc.shapes.map(s => s.id)).toEqual(['s1'])
+  })
+
   it('splits pasted CRLF, blank lines and both semicolons without breaking expressions or refs', () => {
     expect(splitCommands(' \r\n circle r=sqrt(3)/2;\n； tri r=1/3 \r\nmove #1 x=0.2;; ')).toEqual([
       'circle r=sqrt(3)/2', 'tri r=1/3', 'move #1 x=0.2',

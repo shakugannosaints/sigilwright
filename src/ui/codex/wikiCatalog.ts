@@ -1050,6 +1050,14 @@ export const WIKI_ENTRIES: WikiEntry[] = [
         ]
       },
       {
+        "id": "cleanup",
+        "title": "wiki.console-transform.cleanup.title",
+        "blocks": [
+          { "kind": "text", "key": "wiki.console-transform.cleanup.0" },
+          { "kind": "code", "value": "circle r=0.3\ncircle r=0.3\ncleanup" }
+        ]
+      },
+      {
         "id": "pivot",
         "title": "wiki.console-transform.pivot.title",
         "blocks": [
