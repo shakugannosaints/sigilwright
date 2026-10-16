@@ -212,6 +212,7 @@ export class Game {
     this.state.automation.queue = this.state.automation.queue.filter(goal => goal.kind !== 'research' ||
       !isRetiredInfinityResearch(goal.id) && !R.research.get(goal.id)?.disabled)
     this.restoreSeals()
+    this.rememberPrecision()
     for (const type of ['reforge', 'ascend', 'unity'] as const) this.bus.on(type, e => this.recordAction(type, { gain: e.gain.toString() }))
     this.bus.on('ward:advance', e => this.recordAction('ward', e))
     this.bus.on('ley:named', e => this.actionBatch(() => this.recordAction('discovery', { ley: [e.id] }), 'system'))
@@ -331,9 +332,12 @@ export class Game {
 
   invalidate(what: 'stats' | 'flow' = 'stats'): void {
     this.designKeyCache = undefined
-    if (what === 'stats') { this._stats = undefined; this._ctx = undefined }
+    if (what === 'stats') {
+      this._stats = undefined; this._ctx = undefined
+    }
     this._flow = undefined
     this._ley = undefined
+    if (what === 'stats') this.rememberPrecision()
     this.bus.emit('change', undefined)
   }
 
@@ -1808,14 +1812,19 @@ export class Game {
     return { layer, currency, gain, target, targets, targetCost, affordable, multiplier, keptStars: kept, researchKept: this.state.research.length, recoverySeconds, rebuilding }
   }
 
-  /** Learned drawing precision is permanent across every reset layer. */
+  /** Reading geometry limits never writes progression, including on cold UI reads. */
   precision(): number {
     if (this.hasResearch('r.boundary.precision')) return 0
     if (this.state.inkWorld) return Math.min(this.stats.get('precision'), this.state.inkWorld.usage.precision)
     const raw = this.stats.get('precision')
     // Withdrawn boundary studies could leave a zero historical record.
-    this.state.life.precisionBest = Math.max(R.stats.must('precision').min ?? 0, Math.min(raw, this.state.life.precisionBest))
-    return this.state.life.precisionBest
+    return Math.max(R.stats.must('precision').min ?? 0, Math.min(raw, this.state.life.precisionBest))
+  }
+  /** Commit permanent precision at initialization and capability changes, before
+   * notifying readers. Temporary ink-world / boundary limits are not receipts. */
+  private rememberPrecision(): void {
+    if (!R.stats.has('precision') || this.hasResearch('r.boundary.precision') || this.state.inkWorld) return
+    this.state.life.precisionBest = this.precision()
   }
   ascendGain(): Decimal {
     return R.prestige.get('ascend')?.gain(this.state, this.stats, this.crystallizationFactor()) ?? new Dec(0)

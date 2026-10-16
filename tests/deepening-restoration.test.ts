@@ -8,7 +8,9 @@ import { applyReset } from '../src/core/economy/reset'
 import { deserialize, serialize } from '../src/core/save/save'
 import { modValue } from '../src/core/stats/stats'
 
-const restored = R.research.all().filter(r => !r.campaign && r.branch === 'deepen' && (r.tier ?? 1) >= 2)
+// These historical mastery directions predate coloring. The shared UI branch
+// alone does not imply the same modifier or migration contract.
+const restored = R.research.all().filter(r => r.id.startsWith('r.d.') && !r.campaign && r.branch === 'deepen' && (r.tier ?? 1) >= 2)
 const inventory = (g: Game) => Object.fromEntries(Object.entries(g.state.res).map(([id, n]) => [id, n.toString()]))
 
 describe('optional finite deepening research', () => {
@@ -74,6 +76,17 @@ describe('optional finite deepening research', () => {
 })
 
 describe('earned automatic mastery migration', () => {
+  it('preserves partial paid coloring without treating it as an old automatic mastery reward', () => {
+    const old = new Game(); old.state.schema = 11; old.state.ward = 6
+    old.state.research.push('r.coating.entry', 'r.coating.refine.core')
+    old.state.researchLv['r.coating.refine.core'] = 1
+    for (const law of ['core', 'coreRegion', 'boundary', 'symmetry']) old.state.rules['paint.' + law] = 'mastered'
+    const loaded = new Game(deserialize(serialize(old.state)))
+    expect(loaded.researchLevel('r.coating.refine.core')).toBe(1)
+    for (const law of ['coreRegion', 'boundary', 'symmetry']) expect(loaded.researchLevel('r.coating.refine.' + law)).toBe(0)
+    expect(loaded.state.res).toEqual(old.state.res)
+  })
+
   it.each([10, 11])('converts schema %s earned rewards without charging or duplicating effects', schema => {
     const old = new Game(); old.state.schema = schema; old.state.economyVersion = schema === 10 ? 8 : 9
     old.state.ward = 5

@@ -83,7 +83,9 @@ const migrations: Record<number, (j: Json) => Json> = {
     const ward = Number(j.ward ?? 1)
     // v7-v9 awarded the remaining deepening effect on mastery. Convert only
     // earned rewards to completed research; no charge or second bonus applies.
-    for (const r of R.research.all()) if (r.branch === 'deepen' && (r.tier ?? 1) >= 2 && (r.tier ?? 1) <= ward) {
+    // Only r.d.* existed in these versions; later coloring refinements share
+    // the UI branch but were never automatically earned mastery rewards.
+    for (const r of R.research.all()) if (r.id.startsWith('r.d.') && r.branch === 'deepen' && (r.tier ?? 1) >= 2 && (r.tier ?? 1) <= ward) {
       const mastered = r.gateRule ? rules[r.gateRule] === 'mastered' : r.requires.every(id => research.includes(id))
       if (!mastered) continue
       if (!research.includes(r.id)) research.push(r.id)

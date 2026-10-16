@@ -164,9 +164,14 @@ it('browsing research and calculations leaves game progression untouched', () =>
   game.state = new Game().state
   game.state.flags.altar = 1
   game.invalidate()
+  // Do not let initialization hide the regression: a cold read used to write
+  // this legacy sentinel via ruleDesc -> game.ctx() -> game.precision().
+  game.state.life.precisionBest = 1
   const before = JSON.stringify(game.state)
   tree()
+  expect(JSON.stringify(game.state)).toBe(before)
   renderToStaticMarkup(<ResearchDetail id="r.splitter" onRule={() => undefined} onResearch={() => undefined} />)
+  expect(JSON.stringify(game.state)).toBe(before)
   renderToStaticMarkup(<Calculations />)
   expect(JSON.stringify(game.state)).toBe(before)
 })

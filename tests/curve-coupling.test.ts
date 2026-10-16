@@ -6,6 +6,8 @@ import { R } from '../src/core/registry'
 import { createSubarraySample } from '../src/content/economy/subarray-samples'
 import { addShape } from '../src/core/sigil/ops'
 import { emptyDoc } from '../src/core/sigil/types'
+import { analyze } from '../src/core/sigil/analyze'
+import type { TrialDef } from '../src/core/economy/types'
 
 function readyGame() {
   const g = new Game()
@@ -44,14 +46,47 @@ it('allows curve coupling after saving the real workbench curve sample and pays 
   expect(g.researchLimit('r.coating.refine.coreRegion')).toBe(2)
 })
 
-it('requires actual curve contribution, not redundant arcs around an existing circular loop', () => {
+it('rejects an extra outer loop with insufficient contribution even though it improves echo', () => {
   const g = readyGame()
-  let redundant = addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: .7, rot: Math.PI / 2 }).doc
-  redundant = addShape(redundant, 'circle', { cx: 0, cy: 0, r: .7 }).doc
-  redundant = addShape(redundant, 'arc', { x1: -.9, y1: 0, x2: .9, y2: 0, h: .9 }).doc
-  redundant = addShape(redundant, 'arc', { x1: .9, y1: 0, x2: -.9, y2: 0, h: .9 }).doc
-  g.createDesign('旧闭合流线样机', redundant)
-  expect(g.curveQuality(redundant).contribution).toBe(0)
+  const base = addShape(addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: .7, rot: Math.PI / 2 }).doc,
+    'circle', { cx: 0, cy: 0, r: .7 }).doc
+  let arcs = addShape(base, 'arc', { x1: -.9, y1: 0, x2: .9, y2: 0, h: .9 }).doc
+  arcs = addShape(arcs, 'arc', { x1: .9, y1: 0, x2: -.9, y2: 0, h: .9 }).doc
+  const circle = addShape(base, 'circle', { cx: 0, cy: 0, r: .9 }).doc
+  const ctx = g.trialCtx({ capacity: 80 } as TrialDef), options = { namedFilter: () => false }
+  const before = analyze(base, ctx, options), after = analyze(arcs, ctx, options), equivalent = analyze(circle, ctx, options)
+  const multiplier = (a: typeof after, rule: string) => a.cores[0].muls.find(m => m.rule === rule)!.mul
+  // The outer boundary is new geometry, irrespective of its drawing tool.
+  expect(after.features.circles).toHaveLength(before.features.circles.length + 1)
+  expect(after.total).toBeCloseTo(equivalent.total, 12)
+  expect(multiplier(after, 'st.stream')).toBe(multiplier(before, 'st.stream'))
+  expect(multiplier(after, 'st.echo')).toBeGreaterThan(multiplier(before, 'st.echo'))
+  const q = g.curveQuality(arcs)
+  expect(q.contribution).toBeCloseTo(equivalent.total - before.total, 12)
+  expect(q.contribution).toBeGreaterThan(0)
+  expect(q.share).toBeCloseTo(q.contribution / after.total, 12)
+  expect(q.contribution).toBeLessThan(g.stats.get('unity.designP'))
+  expect(q.share).toBeLessThan(.2)
+  expect(q.eligible).toBe(false)
+  g.createDesign('旧闭合流线样机', arcs)
+  expect(g.bestCurveP()).toBe(0)
+  g.checkUnlocks()
+  expect(g.state.flags['ability.subCurve']).toBeUndefined()
+  expect(g.research('r.sub.curve')).toBe(false)
+})
+
+it('gives truly coincident arc fragments zero contribution and no application proof', () => {
+  const g = readyGame()
+  const base = addShape(addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: .7, rot: Math.PI / 2 }).doc,
+    'circle', { cx: 0, cy: 0, r: .7 }).doc
+  let duplicate = addShape(base, 'arc', { x1: -.7, y1: 0, x2: .7, y2: 0, h: .7 }).doc
+  duplicate = addShape(duplicate, 'arc', { x1: .7, y1: 0, x2: -.7, y2: 0, h: .7 }).doc
+  const ctx = g.trialCtx({ capacity: 80 } as TrialDef), before = analyze(base, ctx), after = analyze(duplicate, ctx)
+  expect(after.total).toBeCloseTo(before.total, 12)
+  expect(after.features.circles).toHaveLength(before.features.circles.length)
+  expect(g.curveQuality(duplicate)).toMatchObject({ contribution: 0, share: 0, eligible: false })
+  g.createDesign('重合圆弧', duplicate)
+  expect(g.bestCurveP()).toBe(0)
   g.checkUnlocks()
   expect(g.state.flags['ability.subCurve']).toBeUndefined()
   expect(g.research('r.sub.curve')).toBe(false)

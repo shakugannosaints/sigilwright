@@ -56,8 +56,9 @@ export function createSubarraySample(g: Game, kind: SubarraySample, references =
     return d
   }
   if (kind === 'curve') {
-    // Full circumcircles already supply streamline, so extra arcs around them
-    // contribute nothing. These loops provide real curve gains above the gate.
+    // A circumcircle already supplies streamline. An extra outer arc loop can
+    // improve echo, but the former sample falls short of the curve gate.
+    // These independent loops provide enough contribution and share to qualify.
     return [save('样机 · 闭合流线', curveSampleDocument())]
   }
   if (leaf.shapes.some(s => !g.isUnlocked('prim', s.prim))) return []

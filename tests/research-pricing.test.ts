@@ -23,7 +23,9 @@ describe('current research and chart price consistency', () => {
         if (level) { g.state.research = [id]; g.state.researchLv[id] = level }
         const predecessor = g.researchCost(id)
         g.state.research = []; g.state.researchLv = {}
-        for (const [currency, cost] of Object.entries(g.researchCost(r.id))) if (!r.campaign && !branches[r.id] && predecessor[currency]?.gt(0))
+        // Optional coloring is priced as a fraction of its construction gate,
+        // with a separate fixed-bill contract checked below.
+        for (const [currency, cost] of Object.entries(g.researchCost(r.id))) if (!r.campaign && !branches[r.id] && !r.id.startsWith('r.coating.') && predecessor[currency]?.gt(0))
           expect(cost.gte(predecessor[currency].mul(1 - 1e-12)), `${r.id} ${currency} < ${id}`).toBe(true)
       }
     }
@@ -31,6 +33,25 @@ describe('current research and chart price consistency', () => {
     for (const star of R.stars.all()) for (const id of star.requires)
       if (g.starCurrency(star.id) === g.starCurrency(id))
         expect(g.starCost(star.id).gte(g.starCost(id).mul(1 - 1e-12)), `${star.id} < ${id}`).toBe(true)
+  })
+
+  it('checks fixed coloring fractions and every budget and refinement grade independently', () => {
+    const g = new Game()
+    const check = (id: string, main: string, factor: number, level = 0) => {
+      g.state.research = level ? [id] : []; g.state.researchLv = { [id]: level }
+      const actual = g.researchCost(id), base = g.researchCost(main)
+      expect(Object.keys(actual).sort(), id).toEqual(Object.keys(base).sort())
+      for (const [currency, value] of Object.entries(base)) expect(actual[currency].div(value).toNumber(), `${id} ${level} ${currency}`).toBeCloseTo(factor, 12)
+    }
+    check('r.coating.entry', 'r.spiral', .5)
+    for (const color of ['earth', 'water', 'wind', 'aether']) check('r.coating.color.' + color, 'r.spiral', .1)
+    for (const color of ['steam', 'magma', 'thunder', 'dust']) check('r.coating.color.' + color, 'r.ley', .25)
+    for (const [law, main] of [['fusionRegion', 'r.ley'], ['boundary', 'r.ley2'], ['reference', 'r.sub.full'],
+      ['ampCapacity', 'r.sub.full'], ['symmetry', 'r.sub.follow3'], ['ampFollow', 'r.sub.follow4']]) check('r.coating.law.' + law, main, .5)
+    const stages = ['r.spiral', 'r.ley', 'r.ley2', 'r.sub.full', 'r.sub.follow3', 'r.sub.follow4']
+    for (let level = 0; level < 5; level++) check('r.coating.capacity', stages[level + 1], .5, level)
+    for (const law of ['core', 'coreRegion', 'fusionRegion', 'boundary', 'reference', 'symmetry', 'ampCapacity', 'ampFollow'])
+      for (let level = 0; level < 12; level++) check('r.coating.refine.' + law, stages[Math.floor(level / 2)], level % 2 ? .5 : .25, level)
   })
 
   it('charges the current junction quote once, matching the goal preview and keeping the workshop gate', () => {
