@@ -1388,7 +1388,7 @@
  "rule.core.tri": "Triangular Core",
  "rule.core.tri.desc": "An equilateral triangle forms a core drawing Fire at 0.10/s.",
  "rule.dv.confluence": "Confluence",
- "rule.dv.confluence.desc": "Place compatible element cores on opposite sides of a vesica pair: extra fusion output = {v} × √(their output product). Highest-yield valid pairs take priority. Each core participates once and each circle pair supports one core pair; ties use a fixed order.",
+ "rule.dv.confluence.desc": "Place compatible element cores on opposite sides of a vesica pair: extra fusion output = {v} × √(their output product). Prioritize completing more circle pairs, reassigning cores when needed; prefer higher output when counts are equal. Each core participates once and each circle pair supports one core pair; ties use a fixed geometric order.",
  "rule.gl.concord": "Concord",
  "rule.gl.concord.desc": "With at least three active structural law types, each type starting from the third gives all production +{v}%.",
  "rule.gl.junction.desc": "At least three shapes meet at one point. Each junction grants production +{v}%, up to {cap} junctions.",

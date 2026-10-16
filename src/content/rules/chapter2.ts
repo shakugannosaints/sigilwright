@@ -1,10 +1,9 @@
 import { R, defineRule } from '../../core/registry'
-import { coreGeometryKey, corePolygonFacts, isPolygonIncircle } from '../../core/geometry/facts'
+import { corePolygonFacts, isPolygonIncircle } from '../../core/geometry/facts'
 import { closedRegularPolygons, closedRegularPolygonsUncached } from '../../core/geometry/polygons'
 import { dist, type V2 } from '../../core/math/vec'
 import type { CircleF, Core, ElementId, Features, RuleHit } from '../../core/sigil/types'
-import { fusionOf } from '../../core/sigil/types'
-import { secondaryOf } from '../../core/elements'
+import { planarConfluences } from '../../core/sigil/confluence'
 import { BAL } from '../economy/balance'
 
 // Chapter II rules. All are discovered by drawing and take part in analysis from ward tier II.
@@ -141,48 +140,6 @@ defineRule({
   params: ctx => ({ v: ctx.tune('dv.confluence.coef', BAL.rules.confluence.base) }),
   evaluate: () => [],
   derive(f, ctx, values) {
-    const coef = ctx.tune('dv.confluence.coef', BAL.rules.confluence.base)
-    const used = new Set<string>()
-    const hits: RuleHit[] = []
-    const side = (a: CircleF, b: CircleF) =>
-      f.cores.filter(k => k.vertices.every(v => contains(a, v, f.tol)) && !contains(b, k.center, f.tol))
-    type Pair = { x: Core; y: Core; e: ElementId; v: number; key: string }
-    const keys = new Map(f.cores.map(k => [k, coreGeometryKey(k)]))
-    const circleKey = (c: CircleF) => JSON.stringify([c.c.x, c.c.y, c.r])
-    const better = (a: Pair, b: Pair) => a.v > b.v || a.v === b.v && a.key < b.key
-    const bestPair = (A: Core[], B: Core[], key: string, domains: [string, string]): Pair | undefined => {
-      let best: Pair | undefined
-      for (const x of A) for (const y of B) {
-        if (used.has(x.id) || used.has(y.id)) continue
-        const e = (ctx.dimension?.level??0)>=3 ? secondaryOf(x.element,y.element) : fusionOf(x.element, y.element)
-        if (!e) continue
-        const v = coef * Math.sqrt((values.get(x.id) ?? 0) * (values.get(y.id) ?? 0))
-          * (ctx.paintFusionGain?.([x.id, y.id], domains, e) ?? 1)
-        if (!(v > 0) || best && v < best.v) continue
-        const pair = { x, y, e, v, key: JSON.stringify([[keys.get(x), keys.get(y)].sort(), key]) }
-        if (!best || better(pair, best)) best = pair
-      }
-      return best
-    }
-    // Cache only the best available pair per lens, rather than materializing a
-    // potentially quadratic list of every pair of cores. Availability only falls.
-    const lenses = findLenses(f).map(([a, b]) => {
-      const A = side(a, b), B = side(b, a)
-      const key = JSON.stringify([circleKey(a), circleKey(b)].sort())
-      return { a, b, A, B, key, best: bestPair(A, B, key, [a.id, b.id]) }
-    }).filter(l => l.best)
-    while (lenses.length) {
-      let selected = -1, best: Pair | undefined
-      for (let i = 0; i < lenses.length; i++) {
-        const l = lenses[i]
-        if (l.best && (used.has(l.best.x.id) || used.has(l.best.y.id))) l.best = bestPair(l.A, l.B, l.key, [l.a.id, l.b.id])
-        if (l.best && (!best || better(l.best, best))) { best = l.best; selected = i }
-      }
-      if (!best) break
-      const { a, b } = lenses.splice(selected, 1)[0]
-      used.add(best.x.id); used.add(best.y.id)
-      hits.push({ produce: { [best.e]: best.v }, value: best.v, sourceIds: [best.x.id, best.y.id], domainIds: [a.id, b.id], highlight: [...best.x.shapeIds, ...best.y.shapeIds, a.id, b.id] })
-    }
-    return hits
+    return planarConfluences(f, ctx, values, ctx.tune('dv.confluence.coef', BAL.rules.confluence.base), findLenses(f))
   },
 })

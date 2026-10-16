@@ -1,4 +1,4 @@
-/** Read-only characterization: greedy confluence versus all legal small assignments. */
+/** Read-only verification: count-first confluence versus all legal small assignments. */
 import { createServer } from 'vite'
 import { execFileSync } from 'node:child_process'
 import { readFileSync, writeFileSync } from 'node:fs'
@@ -75,9 +75,9 @@ try {
   }
   const rows = []
   let fixtures = [
-    { name: 'starflower-76', doc: starflower(true), interstices: true, count: 7 },
-    { name: 'starflower-60', doc: starflower(false), interstices: true, count: 7 },
-    { name: 'two-element-ring-24', doc: twoElementRing(), interstices: false, count: 6 },
+    { name: 'starflower-76', doc: starflower(true), interstices: true, count: 8 },
+    { name: 'starflower-60', doc: starflower(false), interstices: true, count: 8 },
+    { name: 'two-element-ring-24', doc: twoElementRing(), interstices: false, count: 8 },
   ]
   let input
   if (inputPath) {
@@ -114,6 +114,7 @@ try {
     if ([...eligible].some(id => !close(values.get(id), settlement.sourceValues.get(id)?.value.toNumber() ?? 0))
       || !close(hits.reduce((n, h) => n + h.value, 0), economicValue)) throw new Error('Economic inputs differ from the geometric oracle')
     if (fixture.count !== undefined && (hits.length !== fixture.count || oracle.maxCount.count !== 8)
+      || hits.length !== oracle.maxCount.count || !close(economicValue, oracle.maxCount.value)
       || a.lines.find(l => l.rule === 'dv.confluence')?.count !== hits.length
       || economy.planarConfluences?.length !== hits.length || unused.some(c => !(c.baseOutput > 0))) throw new Error('Characterization changed')
     const share = exportDesignPackage(buildDesignPackage({ designs: { d1: { name: fixture.name, doc: fixture.doc } } }, ['d1'], fixture.name, 'design'))
@@ -127,15 +128,15 @@ try {
       lenses: groups.length, eligible: eligible.size,
       domains: f.circles.filter(c => participatingDomains.has(c.id)).map(c => ({ id: c.id, center: c.c, radius: c.r })),
       unfilled: groups.filter(g => !allocated.has(domainKey(g.domains))).map(g => g.domains),
-      greedy: { count: hits.length, value: hits.reduce((n, h) => n + h.value, 0), pairs: hits.map(h => ({ sources: h.sourceIds, domains: h.domainIds, value: h.value })) },
+      allocation: { count: hits.length, value: hits.reduce((n, h) => n + h.value, 0), pairs: hits.map(h => ({ sources: h.sourceIds, domains: h.domainIds, value: h.value })) },
       economicCount: economy.planarConfluences.length, economicValue, unused, oracle, ...(!input ? { share } : {}) })
   }
   const report = { revision: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
     boundary: input ? 'Original player geometry, explicit audit context; the share contains no player research, tuning or inventory. No game state is modified.'
-      : 'Synthetic geometric reconstructions, not the missing player save; no pairing rule or player state is modified.', input,
+      : 'Synthetic geometric reconstructions, not the player save; this audit does not modify game state.', policy: 'count-first', input,
     context: { wardTier: 6, capacity: 1000, precision, symCap: 30, junctionCap: 1000, paint: false, coefficient }, rows }
   if (outputPath) writeFileSync(outputPath, JSON.stringify(report, null, 2) + '\n')
-  console.log(JSON.stringify({ ...report, rows: rows.map(({ share: _share, domains: _domains, oracle, greedy, ...row }) => ({ ...row,
-    greedy: { count: greedy.count, value: greedy.value }, oracle: { complete: oracle.complete, states: oracle.states,
+  console.log(JSON.stringify({ ...report, rows: rows.map(({ share: _share, domains: _domains, oracle, allocation, ...row }) => ({ ...row,
+    allocation: { count: allocation.count, value: allocation.value }, oracle: { complete: oracle.complete, states: oracle.states,
       maxCount: oracle.maxCount.count, maxCountValue: oracle.maxCount.value, maxValueCount: oracle.maxValue.count, maxValue: oracle.maxValue.value } })) }, null, 2))
 } finally { await server.close() }

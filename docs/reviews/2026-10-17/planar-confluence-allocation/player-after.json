@@ -1,0 +1,412 @@
+{
+  "revision": "b2b3c9b195b56232e758c2c47d5ac220b310821a",
+  "boundary": "Original player geometry, explicit audit context; the share contains no player research, tuning or inventory. No game state is modified.",
+  "policy": "count-first",
+  "input": {
+    "sha256": "bd35256c82dd13d838f0670921b0e1e0374c885ad1aa96d2d944df222f2ce0a5",
+    "designs": 1,
+    "root": 1
+  },
+  "context": {
+    "wardTier": 6,
+    "capacity": 1000,
+    "precision": 0.02,
+    "symCap": 30,
+    "junctionCap": 1000,
+    "paint": false,
+    "coefficient": 1.3
+  },
+  "rows": [
+    {
+      "name": "交融花",
+      "shapes": 76,
+      "primitives": {
+        "circle": 28,
+        "ray": 16,
+        "tri": 32
+      },
+      "authoredPaint": {
+        "strokes": 0,
+        "areas": 0,
+        "boundaryBands": 0
+      },
+      "inscribed": false,
+      "active": 76,
+      "symmetry": 8,
+      "load": 88.21,
+      "total": 764.5128306956317,
+      "nativeCores": 32,
+      "derivedCores": 112,
+      "lenses": 8,
+      "eligible": 16,
+      "domains": [
+        {
+          "id": "s679",
+          "center": {
+            "x": 0,
+            "y": 0
+          },
+          "radius": 0.5000000000000001
+        },
+        {
+          "id": "s688",
+          "center": {
+            "x": 3.0616169978683836e-17,
+            "y": 0.5000000000000001
+          },
+          "radius": 0.5000000000000001
+        },
+        {
+          "id": "s689",
+          "center": {
+            "x": -0.35355339059327384,
+            "y": 0.35355339059327384
+          },
+          "radius": 0.5000000000000001
+        },
+        {
+          "id": "s690",
+          "center": {
+            "x": -0.5000000000000001,
+            "y": 6.123233995736767e-17
+          },
+          "radius": 0.5000000000000001
+        },
+        {
+          "id": "s691",
+          "center": {
+            "x": -0.35355339059327384,
+            "y": -0.3535533905932738
+          },
+          "radius": 0.5000000000000001
+        },
+        {
+          "id": "s692",
+          "center": {
+            "x": -9.184850993605151e-17,
+            "y": -0.5000000000000001
+          },
+          "radius": 0.5000000000000001
+        },
+        {
+          "id": "s693",
+          "center": {
+            "x": 0.3535533905932738,
+            "y": -0.3535533905932739
+          },
+          "radius": 0.5000000000000001
+        },
+        {
+          "id": "s694",
+          "center": {
+            "x": 0.5000000000000001,
+            "y": -1.2246467991473535e-16
+          },
+          "radius": 0.5000000000000001
+        },
+        {
+          "id": "s695",
+          "center": {
+            "x": 0.3535533905932739,
+            "y": 0.35355339059327373
+          },
+          "radius": 0.5000000000000001
+        }
+      ],
+      "unfilled": [],
+      "allocation": {
+        "count": 8,
+        "value": 0.0003351851358868839,
+        "pairs": [
+          {
+            "sources": [
+              "core:int:0",
+              "core:int:64"
+            ],
+            "domains": [
+              "s689",
+              "s679"
+            ],
+            "value": 0.00019691000572754532
+          },
+          {
+            "sources": [
+              "core:int:69",
+              "core:int:1"
+            ],
+            "domains": [
+              "s679",
+              "s694"
+            ],
+            "value": 0.00006754013196454802
+          },
+          {
+            "sources": [
+              "core:int:67",
+              "core:int:3"
+            ],
+            "domains": [
+              "s679",
+              "s693"
+            ],
+            "value": 0.00006754013196454802
+          },
+          {
+            "sources": [
+              "core:int:4",
+              "core:int:85"
+            ],
+            "domains": [
+              "s692",
+              "s679"
+            ],
+            "value": 0.000002280306813893364
+          },
+          {
+            "sources": [
+              "core:int:94",
+              "core:int:2"
+            ],
+            "domains": [
+              "s679",
+              "s688"
+            ],
+            "value": 6.543896548803243e-7
+          },
+          {
+            "sources": [
+              "core:int:6",
+              "core:int:97"
+            ],
+            "domains": [
+              "s690",
+              "s679"
+            ],
+            "value": 1.877930714434182e-7
+          },
+          {
+            "sources": [
+              "core:int:5",
+              "core:int:105"
+            ],
+            "domains": [
+              "s691",
+              "s679"
+            ],
+            "value": 5.389180195491066e-8
+          },
+          {
+            "sources": [
+              "core:int:109",
+              "core:int:7"
+            ],
+            "domains": [
+              "s679",
+              "s695"
+            ],
+            "value": 1.8484888070534353e-8
+          }
+        ]
+      },
+      "economicCount": 8,
+      "economicValue": 0.0003351851358868839,
+      "unused": [],
+      "oracle": {
+        "complete": true,
+        "states": 176482,
+        "maxCount": {
+          "count": 8,
+          "value": 0.0003351851358868839,
+          "pairs": [
+            {
+              "sources": [
+                "core:int:94",
+                "core:int:2"
+              ],
+              "domains": [
+                "s679",
+                "s688"
+              ],
+              "product": "steam",
+              "value": 6.543896548803243e-7
+            },
+            {
+              "sources": [
+                "core:int:64",
+                "core:int:0"
+              ],
+              "domains": [
+                "s679",
+                "s689"
+              ],
+              "product": "steam",
+              "value": 0.00019691000572754532
+            },
+            {
+              "sources": [
+                "core:int:97",
+                "core:int:6"
+              ],
+              "domains": [
+                "s679",
+                "s690"
+              ],
+              "product": "steam",
+              "value": 1.877930714434182e-7
+            },
+            {
+              "sources": [
+                "core:int:105",
+                "core:int:5"
+              ],
+              "domains": [
+                "s679",
+                "s691"
+              ],
+              "product": "steam",
+              "value": 5.389180195491066e-8
+            },
+            {
+              "sources": [
+                "core:int:85",
+                "core:int:4"
+              ],
+              "domains": [
+                "s679",
+                "s692"
+              ],
+              "product": "steam",
+              "value": 0.000002280306813893364
+            },
+            {
+              "sources": [
+                "core:int:67",
+                "core:int:3"
+              ],
+              "domains": [
+                "s679",
+                "s693"
+              ],
+              "product": "steam",
+              "value": 0.00006754013196454802
+            },
+            {
+              "sources": [
+                "core:int:69",
+                "core:int:1"
+              ],
+              "domains": [
+                "s679",
+                "s694"
+              ],
+              "product": "steam",
+              "value": 0.00006754013196454802
+            },
+            {
+              "sources": [
+                "core:int:109",
+                "core:int:7"
+              ],
+              "domains": [
+                "s679",
+                "s695"
+              ],
+              "product": "steam",
+              "value": 1.8484888070534353e-8
+            }
+          ]
+        },
+        "maxValue": {
+          "count": 7,
+          "value": 0.0003351871460384074,
+          "pairs": [
+            {
+              "sources": [
+                "core:int:94",
+                "core:int:2"
+              ],
+              "domains": [
+                "s679",
+                "s688"
+              ],
+              "product": "steam",
+              "value": 6.543896548803243e-7
+            },
+            {
+              "sources": [
+                "core:int:64",
+                "core:int:0"
+              ],
+              "domains": [
+                "s679",
+                "s689"
+              ],
+              "product": "steam",
+              "value": 0.00019691000572754532
+            },
+            {
+              "sources": [
+                "core:int:97",
+                "core:int:5"
+              ],
+              "domains": [
+                "s679",
+                "s691"
+              ],
+              "product": "steam",
+              "value": 2.2445565162395114e-7
+            },
+            {
+              "sources": [
+                "core:int:85",
+                "core:int:4"
+              ],
+              "domains": [
+                "s679",
+                "s692"
+              ],
+              "product": "steam",
+              "value": 0.000002280306813893364
+            },
+            {
+              "sources": [
+                "core:int:67",
+                "core:int:3"
+              ],
+              "domains": [
+                "s679",
+                "s693"
+              ],
+              "product": "steam",
+              "value": 0.00006754013196454802
+            },
+            {
+              "sources": [
+                "core:int:69",
+                "core:int:1"
+              ],
+              "domains": [
+                "s679",
+                "s694"
+              ],
+              "product": "steam",
+              "value": 0.00006754013196454802
+            },
+            {
+              "sources": [
+                "core:int:105",
+                "core:int:7"
+              ],
+              "domains": [
+                "s679",
+                "s695"
+              ],
+              "product": "steam",
+              "value": 3.772426136843746e-8
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
