@@ -4643,6 +4643,7 @@
  "coating.help": "染色将已解锁的墨色和着色强度应用到图元。每个独立运行的法阵实例与其引用内容共用配色额度，阵律按真实几何关系和有效覆盖率提供加成。改色与保存免费。",
  "coating.noSelection": "选择路径、空间圆、球域、立体阵核或引用边界后染色。",
  "coating.unfinished": "配色核算未完成，不能采用截断收益。",
+ "coating.detailsLimited": "仅展示部分配色关系，产出已按全部关系结算。",
  "coating.score": "配色评分 {n}%",
  "coating.multiplier": "实际配色倍率 ×{n}",
  "coating.unmastered": "尚未研究；有效构筑可获得首次研究半价。",

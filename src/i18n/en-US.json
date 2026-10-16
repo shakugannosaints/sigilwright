@@ -4643,6 +4643,7 @@
  "coating.help": "Coloring applies unlocked element colors and strengths to objects. Each independently running sigil instance and its referenced content share a color budget. Laws grant bonuses through actual geometry and effective coverage. Recoloring and saving are free.",
  "coating.noSelection": "Select a path, circle, sphere, solid or reference interface to color.",
  "coating.unfinished": "Color analysis is incomplete; partial income is not used.",
+ "coating.detailsLimited": "Only some coloring relationships are shown. Output includes all settled relationships.",
  "coating.score": "Color score {n}%",
  "coating.multiplier": "Actual color multiplier ×{n}",
  "coating.unmastered": "Not researched. A valid design can earn the first-study discount.",

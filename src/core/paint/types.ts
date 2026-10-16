@@ -16,9 +16,26 @@ export interface PaintLine {
 export interface PaintResult {
   version: 1; complete: boolean; used: number; budget: number; dilution: number
   lines: PaintLine[]; source: Record<string, number>; fusion: Record<string, number>
+  /** Only presentation evidence was shortened; numeric settlement is complete independently. */
+  linesTruncated?: boolean
   scores?:Record<string,Partial<Record<PaintLaw,number>>>
   /** Fixed throughput multiplier and maximum added output / eligible input. */
   amplifier?: { capacity: number; follow: number }
+}
+const PAINT_LINE_LIMIT = 16384
+/** Keep bounded diagnostics and every law's strongest discovery evidence.
+ * A presentation limit must never invalidate already settled source income. */
+export function appendPaintLines(result: PaintResult, lines: PaintLine[], truncated = false): void {
+  if (truncated) result.linesTruncated = true
+  if (result.lines.length + lines.length <= PAINT_LINE_LIMIT) { result.lines.push(...lines); return }
+  const all = [...result.lines, ...lines], best = new Map<PaintLaw, PaintLine>()
+  for (const line of all) {
+    const old = best.get(line.law)
+    if (!old || line.score > old.score || line.score === old.score && line.gain > old.gain) best.set(line.law, line)
+  }
+  const kept = all.slice(0, PAINT_LINE_LIMIT - PAINT_LAWS.length)
+  for (const line of best.values()) if (!kept.includes(line)) kept.push(line)
+  result.lines = kept; result.linesTruncated = true
 }
 export const PAINT_COEFFICIENTS: Record<PaintLaw, readonly [number, number]> = {
   core: [.15, 1.95], symmetry: [.05, 1.05], duality: [.08, 1.12],

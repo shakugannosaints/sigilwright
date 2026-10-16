@@ -19,7 +19,7 @@ import { planarPaint } from '../paint/planar'
 import { amplifierPaint } from '../paint/amplifier'
 import { measurePaint } from '../paint/geometry'
 import { correspondingCoverage } from '../paint/profile'
-import { paintCaps, paintCoefficient, type PaintResult } from '../paint/types'
+import { appendPaintLines, paintCaps, paintCoefficient, type PaintResult } from '../paint/types'
 
 /** Separate from numeric geometry and its fixed quality/certification benchmarks. */
 export interface SigilEconomy {
@@ -109,6 +109,7 @@ export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
       if(spatialComplete)for(const f of allocation.fusions)output[f.product]=output[f.product].add(allocation.amount(f))
       else for(const e of ELEMENTS)output[e]=new Decimal(0)
     }
+    if(coating)appendPaintLines(coating.result,[])
     return { economy: {spatialFusions,spatialComplete,...(coating?{paint:coating.result}:{}),output,total:ELEMENTS.reduce((n,e)=>n.add(output[e]),new Decimal(0)),geometricFour:new Decimal(a.geometricFour)},
       overlap:coreOverlap([]),transfers:new Map<string,Map<ElementId,Decimal>>(),sourceValues:new Map<string,{element:ElementId;value:Decimal}>(),ink:undefined as CoreInkBonus[]|undefined }
   }
@@ -227,6 +228,7 @@ export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
     ...(delivered.confluences.length ? { planarConfluences: delivered.confluences } : {}),
     geometricFour: coating ? new Decimal(a.geometricFour) : ELEMENTS.filter(e => e !== 'aether').reduce((v, e) => v.add(raw.output[e]).add(raw.imported[e]), new Decimal(0)) }
   if (economy.paint?.complete === false) { for (const e of ELEMENTS) economy.output[e] = new Decimal(0); economy.total = new Decimal(0) }
+  if (economy.paint) appendPaintLines(economy.paint, [])
   return { economy, overlap, transfers: delivered.transfers,sourceValues:delivered.sourceValues, ...(delivered.ink.length ? { ink: delivered.ink } : {}) }
 }
 
@@ -321,8 +323,7 @@ export class EconomicSigils {
       const result = this.paintBody(child, dilution, used, next)
       placed.set(id, result); if (!children.has(s.p.did)) children.set(s.p.did, result)
       const childLines = result.economy.paint?.lines ?? []
-      if (childLines.length + coating.result.lines.length > 16384) coating.result.complete = false
-      else coating.result.lines.push(...childLines.map(l => ({ ...l, ids: [id, ...l.ids.map(x => id + '/' + x)] })))
+      appendPaintLines(coating.result, childLines.map(l => ({ ...l, ids: [id, ...l.ids.map(x => id + '/' + x)] })), result.economy.paint?.linesTruncated)
       for (const [source, gain] of Object.entries(result.economy.paint?.source ?? {})) coating.result.source[id + '/' + source] = gain
       for(const [source,scores]of Object.entries(result.economy.paint?.scores??{}))coating.result.scores![id+'/'+source]=scores
       coating.result.complete &&= result.economy.paint?.complete !== false

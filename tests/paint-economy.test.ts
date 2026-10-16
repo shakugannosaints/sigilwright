@@ -136,9 +136,9 @@ describe('planar coloring in the authoritative economic pass', () => {
   it('continues withholding incomplete physical coating instead of awarding partial production', () => {
     const g = game(); unlock(g, true)
     let doc = triangle()
-    for (let i = 0; i < 230; i++) {
+    for (let i = 0; i < 500; i++) {
       doc = addShape(doc, 'segment', { x1: -.8, y1: -.8, x2: .8, y2: -.8 }, { guide: true }).doc
-      doc.shapes.at(-1)!.paint = [{ from: i / 1000, to: .6 + i / 1000, color: 'fire', strength: 1 }]
+      doc.shapes.at(-1)!.paint = [{ from: i / 2000, to: .6 + i / 2000, color: 'fire', strength: 1 }]
     }
     const result = g.economicForDoc(doc)!
     expect(result.paint!.complete).toBe(false)
@@ -149,7 +149,9 @@ describe('planar coloring in the authoritative economic pass', () => {
     let doc = denseTriangles()
     for (const [cx, cy] of [[-.04, 0], [.04, 0], [0, .04]]) {
       doc = addShape(doc, 'circle', { cx, cy, r: .9 }).doc
-      doc.shapes.at(-1)!.paint = color('fire')
+      doc.shapes.at(-1)!.paint = (['fire', 'earth', 'water', 'wind', 'aether'] as const).map((e, i) => ({
+        from: i / 5, to: (i + 1) / 5, color: e, strength: 1,
+      }))
     }
     const result = g.economicForDoc(doc)!
     expect(result.paint!.used).toBeGreaterThan(0)

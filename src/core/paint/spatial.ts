@@ -59,6 +59,7 @@ export function spatialPaint(a: SigilAnalysis, context: AnalyzeContext, deployme
     const detail=context.planarDetails?.(module.did,scene?{dilution:scene.dilution,used:scene.used,inherited}:undefined)
     modules.set(module.owner,detail)
     result.complete&&=detail?.paint?.complete!==false
+    if(detail?.paint?.linesTruncated)result.linesTruncated=true
     for(const line of detail?.paint?.lines??[])result.lines.push({...line,ids:line.ids.map(id=>module.owner+'/'+id)})
   }
   const moduleFor=(id:string)=>[...(spatial.planarModules??[])].filter(m=>id.startsWith(m.owner+'/')).sort((a,b)=>b.owner.length-a.owner.length)[0]
@@ -117,17 +118,26 @@ export function spatialPaint(a: SigilAnalysis, context: AnalyzeContext, deployme
     const value=carrierValue(id,color);carrierMemo.set(key,value);return value
   }
   // Equal real spheres form a half-turn orbit; only enclosed, distinct production sources participate.
-  const candidates=spatial.spheres.flatMap(s=>spatial.cores.filter(c=>c.value>0&&(c.vertices.length?c.vertices.every(p=>dist3(p,s.c)<=s.r+1e-8):dist3(c.center,s.c)+c.radius<=s.r+1e-8)).map(c=>({s,c})))
-  let work=0
+  const rates=new Map(spatial.cores.map(c=>[c.id,unpainted.get(c.id)!.mul(context.elementIncome?.[c.element]??1)]))
+  const candidates=spatial.spheres.flatMap(s=>{
+    const members=spatial.cores.filter(c=>c.value>0&&rates.get(c.id)!.gt(0)&&carrierCoverage(s.id,c.element)>0
+      &&(c.vertices.length?c.vertices.every(p=>dist3(p,s.c)<=s.r+1e-8):dist3(c.center,s.c)+c.radius<=s.r+1e-8))
+    return members.length?[{s,members}]:[]
+  })
+  let sphereWork=0,work=0
   orbit:for(let i=0;i<candidates.length;i++)for(let j=i+1;j<candidates.length;j++){
-    if(++work>100000){result.complete=false;break orbit}
+    if(++sphereWork>100000){result.complete=false;break orbit}
     const x=candidates[i],y=candidates[j]
-    if(x.c.id===y.c.id||Math.abs(x.s.r-y.s.r)>1e-8||dist3(x.s.c,y.s.c)<=1e-8)continue
-    const rx=unpainted.get(x.c.id)!.mul(context.elementIncome?.[x.c.element]??1),ry=unpainted.get(y.c.id)!.mul(context.elementIncome?.[y.c.element]??1)
-    const balance=Decimal.min(rx,ry).div(Decimal.max(rx,ry)).toNumber()
-    const score=Math.min(carrierCoverage(x.s.id,x.c.element),carrierCoverage(y.s.id,y.c.element))**2*balance
-    for(const member of [x,y]){const existing=scores.get(member.c.id)!;existing.symmetry=Math.max(existing.symmetry??0,score)
-      record('symmetry',score,[x.s.id,y.s.id,...x.c.objectIds,...y.c.objectIds],member.c.element,'symmetry:'+member.c.id)}
+    if(Math.abs(x.s.r-y.s.r)>1e-8||dist3(x.s.c,y.s.c)<=1e-8)continue
+    for(const first of x.members)for(const second of y.members){
+      if(++work>100000){result.complete=false;break orbit}
+      if(first.id===second.id)continue
+      const rx=rates.get(first.id)!,ry=rates.get(second.id)!
+      const balance=Decimal.min(rx,ry).div(Decimal.max(rx,ry)).toNumber()
+      const score=Math.min(carrierCoverage(x.s.id,first.element),carrierCoverage(y.s.id,second.element))**2*balance
+      for(const c of [first,second]){const existing=scores.get(c.id)!;existing.symmetry=Math.max(existing.symmetry??0,score)
+        record('symmetry',score,[x.s.id,y.s.id,...first.objectIds,...second.objectIds],c.element,'symmetry:'+c.id)}
+    }
   }
   for(const c of spatial.cores){
     const own=scores.get(c.id)!,coreGain=ctx.laws.includes('core')?paintCoefficient(ctx,'core')*(own.core??0):0

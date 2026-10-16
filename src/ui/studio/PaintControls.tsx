@@ -85,6 +85,7 @@ export function PaintAnalysis({ result, highlight }: { result?: PaintResult; hig
     <p className="mono">{t('coating.quota', { used: result.used.toFixed(2), budget: result.budget })}</p>
     {result.dilution < 1 && <p>{t('coating.dilution', { n: pct(result.dilution) })}</p>}
     {!result.complete ? <p role="alert">{t('coating.unfinished')}</p> : <>
+      {result.linesTruncated && <p className="dim">{t('coating.detailsLimited')}</p>}
       <div className="paint-applied-summary">
         {!!source.length&&<p>{t('coating.sourceSummary',{n:source.length,range:range(source,n=>'×'+n.toFixed(3))})}</p>}
         {!!fusion.length&&<p>{t('coating.fusionSummary',{n:fusion.length,range:range(fusion,n=>'×'+n.toFixed(3))})}</p>}

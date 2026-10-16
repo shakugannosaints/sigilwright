@@ -68,7 +68,7 @@ describe('shared coloring transactions and versioned compatibility',()=>{
   const g=new Game();g.state.ward=6;g.state.flags.ending=1;g.state.research.push('r.coating.entry');g.state.rules['paint.core']='mastered';g.invalidate()
   const doc=editPaint(addShape(emptyDoc(),'tri',{cx:0,cy:0,R:.3,rot:0}).doc,['s1'],ctx,{color:'fire'}),snapshot=serialize(g.state)
   const result=new EconomicPreviewEngine().evaluate({seq:1,snapshot,doc,refine:'r.coating.refine.core'})
-  expect(result.marginal).toBeDefined();expect(Number(result.marginal!.after)/Number(result.marginal!.before)).toBeCloseTo(1.225/1.15)
+  expect(result.marginal).toBeDefined();expect(Number(result.marginal!.after)/Number(result.marginal!.before)).toBeCloseTo(1.3/1.15)
   expect(serialize(g.state)).toBe(snapshot)
  })
 })

@@ -45,16 +45,25 @@ function circle(c: V3, r: number, normal: V3, nativeU: V3, bands: readonly Paint
 }
 /** A physical interval has one color. Coincident tools and stroke subdivisions do not add density. */
 function merge(strokes: PaintStroke[]): PaintGeometry {
+  if (strokes.length > WORK_LIMIT) return { strokes: [], line: 0, surface: 0, complete: false }
   const groups = new Map<string, PaintStroke[]>(), out: PaintStroke[] = []
   let work = 0, line = 0, surface = 0
   for (const s of strokes) { const xs = groups.get(s.key) ?? []; xs.push(s); groups.set(s.key, xs) }
   for (const xs of groups.values()) {
     const cuts = [...new Set(xs.flatMap(s => [s.from, s.to]))].sort((a, b) => a - b)
+    const starts = xs.map((s, index) => ({ at: s.from, index })).sort((a, b) => a.at - b.at)
+    const ends = xs.map((s, index) => ({ at: s.to, index })).sort((a, b) => a.at - b.at)
+    const active = new Set<number>()
+    let first = 0, last = 0
     for (let i = 1; i < cuts.length; i++) {
-      work += xs.length
-      if (work > WORK_LIMIT) return { strokes: [], line: 0, surface: 0, complete: false }
       const lo = cuts[i - 1], hi = cuts[i], mid = (lo + hi) / 2
-      const candidates = xs.filter(s => s.from <= mid && s.to > mid).sort((a, b) => b.strength - a.strength || colorOrder(a.color) - colorOrder(b.color))
+      while (first < starts.length && starts[first].at <= mid) active.add(starts[first++].index)
+      while (last < ends.length && ends[last].at <= mid) active.delete(ends[last++].index)
+      // Charge actual overlapping evidence, rather than every inactive stroke
+      // for each interval. Original indices preserve equal-strength tie order.
+      work += active.size
+      if (work > WORK_LIMIT) return { strokes: [], line: 0, surface: 0, complete: false }
+      const candidates = [...active].sort((a, b) => xs[b].strength - xs[a].strength || colorOrder(xs[a].color) - colorOrder(xs[b].color) || a - b).map(index => xs[index])
       if (!candidates.length) continue
       const s = { ...candidates[0], from: lo, to: hi, ids: [...new Set(candidates.flatMap(s => s.ids))] }
       out.push(s)
@@ -166,8 +175,8 @@ export function measurePaint(doc: SigilDoc, lookup: (did: number) => SigilDoc | 
       did: o.p.did, scale: o.p.scale ?? .25, space: o.kind === 'reference', disabled: false,
     })) : body.shapes.filter(s => s.prim === 'sub').map(s => ({ did: s.p.did, scale: s.p.r, space: false, disabled: false }))
     for (const ref of refs) {
-      if (++work > WORK_LIMIT) { complete = false; break }
       if (ref.disabled || (ref.space ? spatial : planar) <= 0) continue
+      if (++work > WORK_LIMIT) { complete = false; break }
       const child = lookup(ref.did)
       if (!child) { complete = false; continue }
       const next = visit(child, planar - (ref.space ? 0 : 1), spatial - (ref.space ? 1 : 0))

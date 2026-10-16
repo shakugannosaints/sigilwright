@@ -1,7 +1,7 @@
 import type { SigilDoc, ElementId, Params } from '../sigil/types'
 import { isSpatial } from '../spatial/types'
 import { resolveSpatial } from '../spatial/ops'
-import { localPaintGeometry, measurePaint, transformPaintGeometry, type PaintGeometry } from './geometry'
+import { localPaintGeometry, measurePaint, transformPaintGeometry, type PaintGeometry, type PaintMeasure } from './geometry'
 import { correspondingCoverage, paintCoverage } from './profile'
 import { paintCaps, paintCoefficient, type PaintContext } from './types'
 
@@ -13,11 +13,24 @@ export interface PaintScene {
 /** Geometry is compiled from finite document references; meshes and camera state are irrelevant. */
 export function paintScene(root: SigilDoc, ctx: PaintContext, lookup: (did:number)=>SigilDoc|undefined,
   planarDepth = 10, spatialDepth = 3, pose: Params = {}, owner = ''): PaintScene {
-  const measure = measurePaint(root, lookup, planarDepth, spatialDepth), dilution = measure.used > 0 ? Math.min(1, ctx.budget / measure.used) : 1
+  const measures = new WeakMap<SigilDoc, Map<string, PaintMeasure>>()
+  const measureFor = (doc: SigilDoc, planar: number, spatial: number): PaintMeasure => {
+    const key = planar + ':' + spatial, rows = measures.get(doc) ?? new Map<string, PaintMeasure>(), old = rows.get(key)
+    if (old) return old
+    const value = measurePaint(doc, lookup, planar, spatial); rows.set(key, value); measures.set(doc, rows); return value
+  }
+  const measure = measureFor(root, planarDepth, spatialDepth), dilution = measure.used > 0 ? Math.min(1, ctx.budget / measure.used) : 1
   const scene: PaintScene = { layers: new Map(), references: [], used: measure.used, dilution, complete: measure.complete }
+  const empty: PaintGeometry = { strokes: [], line: 0, surface: 0, complete: true }
   let work = 0
   const visit = (doc: SigilDoc, poses: Params[], prefix: string, planar: number, spatial: number) => {
-    if (++work > 4096 || !scene.complete) { scene.complete = false; return }
+    if (!scene.complete) return
+    const measured = measureFor(doc, planar, spatial)
+    if (!measured.complete) { scene.complete = false; return }
+    // An empty layer blocks parent paint from leaking into an unpainted child.
+    // Its whole finite subtree has already been proven empty by the DAG measure.
+    if (measured.used === 0) { scene.layers.set(prefix, empty); return }
+    if (++work > 4096) { scene.complete = false; return }
     const layer = transformPaintGeometry(localPaintGeometry(doc), poses, prefix)
     scene.layers.set(prefix, layer); scene.complete &&= layer.complete
     const refs = isSpatial(doc) ? resolveSpatial(doc).objects.filter(o => o.kind === 'planar' || o.kind === 'reference').map(o => ({

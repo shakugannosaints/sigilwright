@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import '../src/content'
-import { emptyDoc } from '../src/core/sigil/types'
+import { ELEMENTS, emptyDoc, type SigilDoc } from '../src/core/sigil/types'
 import { addShape, geometryDoc, sameDoc } from '../src/core/sigil/ops'
 import { addSpatial } from '../src/core/spatial/ops'
 import { emptySpatialDoc } from '../src/core/spatial/types'
@@ -65,5 +65,35 @@ describe('permanent semantic coloring data and physical quota', () => {
     const imported = importDesign(exportDesign('Color', original)).doc
     expect(imported.paint).toEqual(original.paint); expect(imported.shapes[0].paint).toEqual(full)
     expect(geometryDoc(original)).toEqual(geometryDoc(unpainted))
+  })
+  it('preserves interval winners, source evidence and quota against a direct coverage oracle', () => {
+    let doc = emptyDoc()
+    for (let i = 0; i < 32; i++) {
+      doc = addShape(doc, 'segment', { x1: -.5, y1: 0, x2: .5, y2: 0 }).doc
+      const from = (i * 13 % 48) / 64, to = Math.min(1, from + (i % 15 + 1) / 64)
+      doc.shapes.at(-1)!.paint = [{ from, to, color: ELEMENTS[i % 4], strength: (i % 3 + 1) / 4 }]
+    }
+    const geometry = localPaintGeometry(doc), cuts = [...new Set(doc.shapes.flatMap(s => [s.paint![0].from, s.paint![0].to]))].sort((a, b) => a - b)
+    let expectedLength = 0
+    expect(geometry.complete).toBe(true)
+    for (let i = 1; i < cuts.length; i++) {
+      const t = (cuts[i - 1] + cuts[i]) / 2
+      const covering = doc.shapes.filter(s => s.paint![0].from <= t && s.paint![0].to > t).sort((a, b) =>
+        b.paint![0].strength - a.paint![0].strength || ELEMENTS.indexOf(a.paint![0].color) - ELEMENTS.indexOf(b.paint![0].color))
+      const actual = geometry.strokes.find(s => s.from <= t - .5 && s.to > t - .5)
+      if (!covering.length) { expect(actual).toBeUndefined(); continue }
+      expect(actual!.color).toBe(covering[0].paint![0].color)
+      expect(actual!.strength).toBe(covering[0].paint![0].strength)
+      expect(actual!.ids).toEqual(covering.map(s => s.id))
+      expectedLength += (cuts[i] - cuts[i - 1]) * covering[0].paint![0].strength
+    }
+    expect(geometry.line).toBeCloseTo(expectedLength, 12)
+  })
+  it('does not charge references beyond the finite depth to the traversal work budget', () => {
+    const doc: SigilDoc = { nextSeq: 100002, shapes: Array.from({ length: 100001 }, (_, i) => ({
+      id: 's' + (i + 1), seq: i + 1, prim: 'sub', p: { cx: 0, cy: 0, r: .3, rot: 0, did: 1 },
+    })) }
+    expect(measurePaint(doc, () => undefined, 0, 0)).toEqual({ line: 0, surface: 0, used: 0, complete: true })
+    expect(measurePaint(doc, () => undefined, 1, 0).complete).toBe(false)
   })
 })

@@ -47,10 +47,12 @@ export function planarPaint(a: SigilAnalysis, doc: SigilDoc, ctx: PaintContext, 
   // A two-member orbit is a real half-turn of equal closed source circles.
   // Payload element labels may be permuted, but radius, position and paint phase must correspond.
   const circles = a.features.circles
+  const rates = new Map(a.cores.map(c => [c.core.id, (supply?.get(c.core.id)?.value ?? new Decimal(c.value)).mul(income[c.core.element] ?? 1)]))
   const carriers = circles.flatMap(circle => {
     const bands = circlePaint(geometry, point(circle.c), circle.r)
     if (!bands.some(b => allowed.has(b.color))) return []
-    const members = cores.filter(c => c.vertices.every(p => Math.hypot(p.x - circle.c.x, p.y - circle.c.y) <= circle.r + a.features.tol))
+    const members = cores.filter(c => allowed.has(c.element) && bands.some(b => b.color === c.element) && rates.get(c.id)!.gt(0)
+      && c.vertices.every(p => Math.hypot(p.x - circle.c.x, p.y - circle.c.y) <= circle.r + a.features.tol))
     return members.length ? [{ circle, members, bands }] : []
   })
   let circleWork = 0, work = 0
@@ -64,8 +66,8 @@ export function planarPaint(a: SigilAnalysis, doc: SigilDoc, ctx: PaintContext, 
     for (const first of x.members) for (const second of y.members) {
       if (++work > 100000) { result.complete = false; break symmetry }
       if (first.id === second.id) continue
-      const rates = [first, second].map(c => (supply?.get(c.id)?.value??new Decimal(a.cores.find(k => k.core.id === c.id)!.value)).mul(income[c.element] ?? 1))
-      const balance = Decimal.min(rates[0], rates[1]).div(Decimal.max(rates[0], rates[1])).toNumber()
+      const rx = rates.get(first.id)!, ry = rates.get(second.id)!
+      const balance = Decimal.min(rx, ry).div(Decimal.max(rx, ry)).toNumber()
       const correspondence = allowed.has(first.element) && allowed.has(second.element)
         ? correspondingColors(x.bands, y.bands, first.element, second.element, Math.PI) * dilution : 0
       const score = correspondence ** 2 * balance
