@@ -13,6 +13,16 @@ try{
  const snapshot=()=>page.evaluate(()=>window.paintStarsFixture.snapshot())
  const hit=id=>page.locator('[data-guide="star-'+id+'"] .st-hit')
  const top=()=>page.locator('.view.stars').evaluate(e=>e.scrollTop=0)
+ report.floatingControls=await page.evaluate(()=>{
+  const header=document.querySelector('.st-header'),chart=document.querySelector('.st-chart'),canvas=document.querySelector('.st-field-viewport'),camera=document.querySelector('.st-camera'),a=document.querySelector('.st-primary-skies').getBoundingClientRect(),b=document.querySelector('.st-skies').getBoundingClientRect()
+  return {position:getComputedStyle(header).position,background:getComputedStyle(header).backgroundColor,shadow:getComputedStyle(header).boxShadow,headerHeight:header.getBoundingClientRect().height,reservedHeight:canvas.getBoundingClientRect().top-chart.getBoundingClientRect().top,cameraBackground:getComputedStyle(camera).backgroundColor,gapPassThrough:!document.elementFromPoint((a.right+b.left)/2,(a.top+a.bottom)/2)?.closest('.st-header')}
+ })
+ assert.equal(report.floatingControls.position,'absolute')
+ assert.equal(report.floatingControls.background,'rgba(0, 0, 0, 0)')
+ assert.equal(report.floatingControls.cameraBackground,'rgba(0, 0, 0, 0)')
+ assert.equal(report.floatingControls.shadow,'none')
+ assert.equal(report.floatingControls.reservedHeight,0)
+ assert.equal(report.floatingControls.gapPassThrough,true)
  assert.equal(await page.locator('[data-star-chart]').count(),3)
  assert.equal(await page.locator('[data-star-constellation]').count(),5)
  assert.equal(await page.locator('.st-star:not([data-paint-star])').count(),15)
@@ -110,6 +120,17 @@ try{
  report.themeKeyboardAndCosmeticOnly=true
  await fresh.setViewportSize({width:390,height:844})
  await fresh.locator('[data-star-chart="stardust"]').click();await fresh.waitForSelector('.is-mobile')
+ report.mobileFloatingControls=await fresh.locator('.st-header').evaluate(header=>{
+  const boxes=[...header.querySelectorAll('button,.st-dust')].map(el=>({el,r:el.getBoundingClientRect()})),overlaps=[],overflow=[]
+  for(let i=0;i<boxes.length;i++){
+   const a=boxes[i],range=document.createRange();range.selectNodeContents(a.el);const text=range.getBoundingClientRect()
+   if(text.bottom>a.r.bottom+2||text.top<a.r.top-2)overflow.push(a.el.textContent)
+   for(let j=i+1;j<boxes.length;j++){const b=boxes[j].r;if(a.r.left<b.right&&a.r.right>b.left&&a.r.top<b.bottom&&a.r.bottom>b.top)overlaps.push([a.el.textContent,boxes[j].el.textContent])}
+  }
+  return {overlaps,overflow,height:header.getBoundingClientRect().height}
+ })
+ assert.deepEqual(report.mobileFloatingControls.overlaps,[])
+ assert.deepEqual(report.mobileFloatingControls.overflow,[])
  await fresh.locator('[data-star-focus-paint]').click()
  await fresh.locator('[data-guide="star-s.paintDust.entry"] .st-hit').click()
  assert.ok(await fresh.evaluate(()=>window.paintStarsFixture.state().stars.includes('s.paintDust.entry')))

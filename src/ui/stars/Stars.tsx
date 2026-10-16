@@ -359,12 +359,16 @@ export function Stars() {
             )
           })}
         </svg>
-        <div className="st-camera panel" role="group" aria-label={t('stars.zoom')}>
+        <div className="st-camera" role="group" aria-label={t('stars.zoom')}>
           <button type="button" className="btn ghost icon" aria-label={t('stars.zoom.out')} title={t('stars.zoom.out')} disabled={camera.camera.zoom <= MIN_STAR_ZOOM} onClick={() => camera.zoom(1 / 1.25)}>−</button>
           <button type="button" className="btn ghost st-camera-reset mono" aria-label={t('stars.zoom.reset')} title={t('stars.zoom.help')} onClick={camera.reset}>{Math.round(camera.camera.zoom * 100)}%</button>
           <button type="button" className="btn ghost icon" aria-label={t('stars.zoom.in')} title={t('stars.zoom.in')} disabled={camera.camera.zoom >= MAX_STAR_ZOOM} onClick={() => camera.zoom(1.25)}><Icon name="plus" size={16} /></button>
           <button type="button" className="btn ghost small" data-star-overview onClick={()=>camera.focus(STAR_FIELD_OVERVIEW.x,STAR_FIELD_OVERVIEW.y,STAR_FIELD_OVERVIEW.zoom)}>{t('stars.overview')}</button>
           <button type="button" className="btn ghost small" data-star-focus-paint onClick={()=>{const p=all.find(s=>s.paint)!;camera.focus(p.x,p.y,mobile?2.5:1.3)}}>{t('coating.starLink')}</button>
+          {primary.length>0&&<Tip content={<TipBody title={t('stars.lightMain')} body={t('stars.lightAll.help')} />}>
+            <button className="btn ghost small st-lightall" disabled={!canLightAll} onClick={() => { if (game.lightAll(sky)) sfx('buy') }}><Icon name="check" size={13} />{t('stars.lightMain')}</button>
+          </Tip>}
+          <button className="btn ghost small st-paint-lightall" title={t('stars.lightPaint.help')} disabled={!game.starsReady(paintSky).length} onClick={()=>{if(game.lightAll(paintSky))sfx('buy')}}>{t('stars.lightPaint')}</button>
         </div>
         {showWard ? <WardPanel /> : sky === 'I' && (
           <Tip content={<TipBody title={t('stars.far')} body={t(game.nextWardTier() ? 'stars.far.help' : 'stars.far.next')} />}>
@@ -373,24 +377,13 @@ export function Stars() {
         )}
         </div>
         <div className="st-header">
-          <div className="st-heading"><div><div className="eyebrow">{t('stars.chart.eyebrow')}</div>
-          <div className="st-title serif">{t(`stars.chart.${chart}`)}</div></div>
-          <div className={`st-dust mono ${cur}`}><ResGlyph id={cur} size={16} /> {fmt(s.res[cur] ?? new Decimal(0), nf)}</div>
-          </div>
           <div className="st-primary-skies" role="group" aria-label={t('stars.chart.choose')}>
-            {STAR_CHARTS.map(k=><button key={k} className={`tab ${k===chart?'on':''}`} data-star-chart={k} onClick={()=>selectChart(k)}>{t(`stars.chart.${k}`)}</button>)}
+            {STAR_CHARTS.map(k=><button key={k} className={`tab ${k===chart?'on':''}`} title={t(`stars.chart.${k}`)} data-star-chart={k} onClick={()=>selectChart(k)}>{t(`res.${k}`)}</button>)}
           </div>
           {chart==='stardust'&&<div className="st-skies" ref={tabs} role="group" aria-label={t('stars.constellation.choose')}>
-            {work.map(k=><button key={k} className={`tab ${k===sky?'on':''}`} data-star-constellation={k} onClick={()=>{music.reset();useUI.setState({starSky:k,starFocus:undefined});sfx('tap')}}>{t(`stars.sky.${k}.short`)}</button>)}
+            {work.map(k=><button key={k} className={`tab ${k===sky?'on':''}`} title={t(`stars.sky.${k}`)} aria-label={t(`stars.sky.${k}`)} data-star-constellation={k} onClick={()=>{music.reset();useUI.setState({starSky:k,starFocus:undefined});sfx('tap')}}>{k}</button>)}
           </div>}
-          <div className="st-purchase-actions">
-          {primary.length>0&&
-          <Tip content={<TipBody title={t('stars.lightMain')} body={t('stars.lightAll.help')} />}>
-            <button className="btn small st-lightall" disabled={!canLightAll} onClick={() => { if (game.lightAll(sky)) sfx('buy') }}><Icon name="check" size={13} />{t('stars.lightMain')}</button>
-          </Tip>}
-          <button className="btn ghost small st-paint-lightall" title={t('stars.lightPaint.help')} disabled={!game.starsReady(paintSky).length} onClick={()=>{if(game.lightAll(paintSky))sfx('buy')}}>{t('stars.lightPaint')}</button>
-          <span className="st-music-hint dim">{t('stars.musicHint')}</span>
-          </div>
+          <div className={`st-dust mono ${cur}`} title={t(`res.${cur}`)}><ResGlyph id={cur} size={14} /> {fmt(s.res[cur] ?? new Decimal(0), nf)}</div>
           {nextTier !== undefined && <div className="st-lock-reason dim">{t('stars.remainingTier', { tier: nextTier })}</div>}
         </div>
       </div>

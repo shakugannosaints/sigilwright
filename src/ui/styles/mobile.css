@@ -197,13 +197,11 @@
 .is-mobile .st-skies { flex-wrap: wrap; }
 .is-mobile .stars[data-star-field] .st-skies { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
 .is-mobile .stars[data-star-field] .st-skies .tab { flex: none; white-space: nowrap; }
-.is-mobile .stars[data-star-field] .st-header { margin: .75rem 1rem .5rem; }
-.is-mobile .stars[data-star-field] .st-primary-skies { gap: 2px; }
-.is-mobile .stars[data-star-field] .st-primary-skies .tab { flex: 1; padding-inline: 4px; min-width: 0; white-space: normal; }
-.is-mobile .stars[data-star-field] .st-heading { flex-wrap: wrap; }
+.is-mobile .stars[data-star-field] .st-header { left: 12px; right: auto; top: 8px; max-width: calc(100% - 24px); margin: 0; gap: 2px 10px; }
+.is-mobile .stars[data-star-field] .st-primary-skies { gap: 2px; flex: none; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+.is-mobile .stars[data-star-field] .st-primary-skies .tab { flex: none; padding-inline: 4px; white-space: nowrap; }
 .is-mobile .stars[data-star-field] .st-field-viewport { min-height: 34rem; }
 .is-mobile .stars[data-star-field] .st-svg { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
-.is-mobile .st-music-hint { flex: 1 0 100%; margin-left: 0; }
 .is-mobile .st-panels { justify-content: flex-start; gap: 10px; padding: 0 12px 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .is-mobile .st-panels > * { flex: none !important; width: calc(100vw - 40px) !important; max-width: 360px; scroll-snap-align: center; }
 .is-mobile .view.stars { overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }
