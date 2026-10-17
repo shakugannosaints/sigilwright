@@ -13,7 +13,7 @@ it('has only planar content with complete research prerequisites and no spatial 
   expect(R.research.all().some(r=>r.id.startsWith('r.dimension.'))).toBe(false)
   expect(R.rules.all().some(r=>r.id.includes('.space.'))).toBe(false)
   expect(R.nodes.all().some(n=>['fusion3','world-source','world-core'].includes(n.id))).toBe(false)
-  expect(ELEMENTS).toHaveLength(9)
+  expect(ELEMENTS).toHaveLength(15)
   for(const r of R.research.all())for(const id of r.requires)expect(R.research.has(id),`${r.id} requires ${id}`).toBe(true)
   expect(WIKI_ENTRIES.some(e=>['dimension','spatial-tools','spatial-console'].includes(e.id))).toBe(false)
   for(const law of PAINT_LAWS)expect(R.rules.has('paint.'+law)).toBe(true)
@@ -35,8 +35,8 @@ it('preserves planar works and collections through a save round trip',()=>{
 it('rejects spatial saves and share packages before silently losing any player content',()=>{
   const g=new Game(),before=serialize(g.state),raw=JSON.parse(before)
   for(const progress of [{researchHistory:['r.dimension.entry']},{worldPlans:[{name:'Saved world'}]},{worldEnding:{at:1}},{spatialWorld:{placements:[{node:'n2'}]}},
-    {dimensionProgress:{practices:{binary:1}}},{dimensionProgress:{introSeen:true}},{res:{fireWind:'1e99'}},
-    {stars:['s.paintSeal.fireWind']},{researchHistory:['r.coating.law.domain']}]){
+    {dimensionProgress:{practices:{binary:1}}},{dimensionProgress:{introSeen:true}},
+    {researchHistory:['r.coating.law.domain']}]){
     expect(()=>deserialize(JSON.stringify({...raw,...progress}))).toThrow('save.unsupported3d')
   }
   raw.research.push('r.dimension.entry')
@@ -56,5 +56,5 @@ it('recovers a retained planar draft from old split-save metadata',()=>{
   expect(back.studioDraft?.doc).toEqual(doc)
   expect(back.studioDraft?.name).toBe('Unsaved planar work')
   expect(serialize(back)).not.toMatch(/dimensionProgress|spatialWorld|worldPlans|studioDrafts/)
-  expect(back.res).not.toHaveProperty('fireWind')
+  expect(back.res.fireWind.eq(0)).toBe(true)
 })

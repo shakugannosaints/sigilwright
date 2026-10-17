@@ -1477,3 +1477,8 @@ for(const law of PAINT_LAWS)addExamples('coating','law-'+law,['paint-'+law])
 addExamples('coating','law-fusionRegion',['paint-fusion-band'])
 addExamples('coating','law-boundary',['paint-boundary-band'])
 for(const entry of WIKI_ENTRIES){entry.related=entry.related.filter(id=>currentWikiIds.has(id));for(const section of entry.sections)section.blocks=section.blocks.filter(b=>!('key' in b)||!b.key.startsWith('wiki.ink-'));entry.sections=entry.sections.filter(s=>s.blocks.length)}
+
+WIKI_ENTRIES.push({id:'post-elements',group:'geometry',title:'wiki.postElements.title',intro:'wiki.postElements.intro',sections:[
+ {id:'geometry',title:'wiki.postElements.geometry.title',blocks:[{kind:'text',key:'wiki.postElements.geometry.0'},{kind:'formula',key:'wiki.postElements.formula'},{kind:'example',id:'threefold'}]},
+ {id:'paint',title:'wiki.postElements.paint.title',blocks:[{kind:'text',key:'wiki.postElements.paint.0'},{kind:'example',id:'paint-threefold'}]},
+],related:['phases','coating','node-reference']})

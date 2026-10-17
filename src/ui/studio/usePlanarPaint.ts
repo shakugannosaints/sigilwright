@@ -50,7 +50,7 @@ export function usePlanarPaint(doc:SigilDoc,ppu:number,analysis:SigilAnalysis) {
   }
   const hitStroke=(p:V2,s:PaintEditor,source=doc)=>strokeAt(source,p,radius,s.selectedOnly?new Set(useStudio.getState().selection):undefined)
   const shapedFill=(p:V2,s:PaintEditor,source=doc):{loops:FillEdge[][];ids:string[];sourceIds?:string[]}|undefined=>{
-    if(s.fillRange==='confluence')return confluenceBandAt(source,p,s.fusionWidth)
+    if(s.fillRange==='confluence')return confluenceBandAt(source,p,s.fusionWidth,paintContext(game.state)?.colors.some(e=>['fireEarthWater','fireEarthWind','fireWaterWind','earthWaterWind'].includes(e))?3:2)
     const band=ringSectionAt(analysis,source,p)
     return band&&{...band,sourceIds:band.window.core.shapeIds}
   }

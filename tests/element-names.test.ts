@@ -12,7 +12,7 @@ import { GLOSSARY,glossaryParts } from '../src/ui/kit/glossary'
 
 const locale=getLocale()
 afterEach(()=>setLocale(locale))
-const approved={fire:'炎',earth:'磐',water:'潮',wind:'岚',aether:'玄',steam:'汽',magma:'熔',thunder:'霆',dust:'砂'}
+const approved={fire:'炎',earth:'磐',water:'潮',wind:'岚',aether:'玄',steam:'汽',magma:'熔',thunder:'霆',dust:'砂',fireWind:'燎',earthWater:'泽',fireEarthWater:'陶',fireEarthWind:'烬',fireWaterWind:'雾',earthWaterWind:'壤'}
 it('uses the approved single-character names and matching resource badges with distinct spoken syllables',()=>{
   setLocale('zh-CN')
   expect([...ELEMENTS].sort()).toEqual(Object.keys(approved).sort())

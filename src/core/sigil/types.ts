@@ -109,16 +109,20 @@ export interface Xf {
 
 export type BaseElementId = 'fire' | 'earth' | 'water' | 'wind'
 export type FusedElementId = 'steam' | 'magma' | 'thunder' | 'dust'
-export type SecondaryElementId = FusedElementId
+export type ExtendedFusedElementId = 'fireWind' | 'earthWater'
+export type TernaryElementId = 'fireEarthWater' | 'fireEarthWind' | 'fireWaterWind' | 'earthWaterWind'
+export type SecondaryElementId = FusedElementId | ExtendedFusedElementId
 /** Aether: the fifth element of chapter III (pentagon cores). Stored, spent on aether upgrades. */
 export type AetherId = 'aether'
-export type ElementId = BaseElementId | SecondaryElementId | AetherId
+export type ElementId = BaseElementId | SecondaryElementId | TernaryElementId | AetherId
 /** The four elements produced by cores. */
 export const BASE_ELEMENTS: BaseElementId[] = ['fire', 'earth', 'water', 'wind']
 /** Fused elements, produced by confluence and the fusion node. */
 export const FUSED_ELEMENTS: FusedElementId[] = ['steam', 'magma', 'thunder', 'dust']
-export const SECONDARY_ELEMENTS: SecondaryElementId[] = [...FUSED_ELEMENTS]
-export const ELEMENTS: ElementId[] = [...BASE_ELEMENTS, ...SECONDARY_ELEMENTS, 'aether']
+export const EXTENDED_FUSED_ELEMENTS: ExtendedFusedElementId[] = ['fireWind', 'earthWater']
+export const TERNARY_ELEMENTS: TernaryElementId[] = ['fireEarthWater', 'fireEarthWind', 'fireWaterWind', 'earthWaterWind']
+export const SECONDARY_ELEMENTS: SecondaryElementId[] = [...FUSED_ELEMENTS, ...EXTENDED_FUSED_ELEMENTS]
+export const ELEMENTS: ElementId[] = [...BASE_ELEMENTS, ...SECONDARY_ELEMENTS, 'aether', ...TERNARY_ELEMENTS]
 /** Fusion recipes: fused element ← two base elements. */
 export const FUSIONS: Record<FusedElementId, [BaseElementId, BaseElementId]> = {
   steam: ['fire', 'water'], magma: ['fire', 'earth'], thunder: ['wind', 'water'], dust: ['earth', 'wind'],
@@ -280,6 +284,9 @@ export interface RuleHit {
   /** Economic provenance for shared source allocation and color diagnosis. */
   sourceIds?: string[]
   domainIds?: string[]
+  /** Post-graduation direct recipes include primary income once, in Decimal
+   * settlement. Geometric scores and historical binary recipes stay nominal. */
+  incomeSources?: ElementId[]
   core?: string
   /** A new core created by a core-phase rule. */
   newCore?: Core

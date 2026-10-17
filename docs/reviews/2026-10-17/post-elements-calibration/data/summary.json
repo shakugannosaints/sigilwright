@@ -1,0 +1,33 @@
+{
+  "input": "docs/reviews/2026-10-17/planar-color-calibration/data/optimized-post-final.txt.gz",
+  "inputSHA256": "6e8a5fbbc15109b12caf61aee24e60ffd2b732abf9d3078b0687581db844c99e",
+  "economyVersion": 16,
+  "sameInput": true,
+  "frontParity": {
+    "baseline": "81c4572e",
+    "researchCount": 197,
+    "starCount": 110,
+    "checkpoints": 2,
+    "unchangedResearch": true,
+    "unchangedStars": true,
+    "identicalCheckpoints": true
+  },
+  "routes": {
+    "ordinary": {
+      "complete": false,
+      "economicHours": 48.0,
+      "newColors": 4,
+      "target": "r.elements.sample.fireWaterWind",
+      "resetRecoveries": 5,
+      "maxConfigurationRelativeError": 1.3078427230082605e-13
+    },
+    "optimized": {
+      "complete": true,
+      "economicHours": 5.4117176658455195,
+      "newColors": 6,
+      "target": "s.paintSeal.earthWaterWind",
+      "resetRecoveries": 8,
+      "maxConfigurationRelativeError": 1.3078427230082605e-13
+    }
+  }
+}

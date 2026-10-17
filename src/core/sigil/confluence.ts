@@ -1,4 +1,5 @@
 import { coreGeometryKey } from '../geometry/facts'
+import { secondaryOf, elementResearch } from '../elements'
 import { dist } from '../math/vec'
 import { fusionOf, type AnalyzeContext, type CircleF, type Core, type ElementId, type Features, type RuleHit } from './types'
 
@@ -18,7 +19,12 @@ export function planarConfluences(f: Features, ctx: AnalyzeContext, values: Map<
   const contains = (c: CircleF, p: { x: number; y: number }) => dist(c.c, p) <= c.r + f.tol
   const side = (a: CircleF, b: CircleF) => f.cores.filter(k => (values.get(k.id) ?? 0) > 0
     && k.vertices.every(v => contains(a, v)) && !contains(b, k.center)).sort((x, y) => keys.get(x)! < keys.get(y)! ? -1 : keys.get(x)! > keys.get(y)! ? 1 : 0)
-  const product = (a: ElementId, b: ElementId) => fusionOf(a, b)
+  const product = (a: ElementId, b: ElementId) => {
+    const original = fusionOf(a, b)
+    if (original) return original
+    const extra = secondaryOf(a, b), research = extra && elementResearch(extra)
+    return extra && research && ctx.tune('elements.'+extra,0)>0 ? extra : undefined
+  }
   const lenses: Lens[] = circles.flatMap(([first, second]) => {
     const [a, b] = circleKey(first) < circleKey(second) ? [first, second] : [second, first]
     const A = side(a, b), B = side(b, a)
@@ -170,6 +176,7 @@ export function planarConfluences(f: Features, ctx: AnalyzeContext, values: Map<
   return selected.sort(compare).map(p => {
     const lens = p.lens
     return { produce: { [p.e]: p.v }, value: p.v, sourceIds: [p.x.id, p.y.id], domainIds: [lens.a.id, lens.b.id],
+      ...(elementResearch(p.e)?{incomeSources:[p.x.element,p.y.element]}:{}),
       highlight: [...p.x.shapeIds, ...p.y.shapeIds, lens.a.id, lens.b.id] }
   })
 }

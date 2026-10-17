@@ -1,0 +1,86 @@
+{
+  "after-final.json.gz": {
+    "bytes": 20170,
+    "sha256": "aa845b55fcaed1b4d0dc2e96ace788ec6bc8be7e7f1fbe03989ba4ea468263d7"
+  },
+  "before.json.gz": {
+    "bytes": 19719,
+    "sha256": "b14a7b65bb605c50eafca1e4a2f34c7354265dfe9357d61c35606e230f7ab71b"
+  },
+  "build-final.log.gz": {
+    "bytes": 1144,
+    "sha256": "7c5b235b12a119629c5bb36aa679e2b72b25b33c9825fa0f1321446cf88872e1"
+  },
+  "font-final.log.gz": {
+    "bytes": 86,
+    "sha256": "0da3bede2da089bd77052e7cc1e0a940234f67685b3e6cd04ad927e6dfcb4cc8"
+  },
+  "front-parity.json": {
+    "bytes": 189,
+    "sha256": "0ae8c5594972ce4e08c14b1d933aedf60ea521e64eb0e2e9198de6b77761d88a"
+  },
+  "full-final.log.gz": {
+    "bytes": 306,
+    "sha256": "ac3a428725a7b57fbabf5fd04411df09da5d62f73d5ad410c567baef190713c6"
+  },
+  "inspection-saves.zip": {
+    "bytes": 615944,
+    "sha256": "d9ea69c6f62c7fd8e967660d79949916a52a09f7630e95415e7e03d3d7dd8b19"
+  },
+  "milestones.csv": {
+    "bytes": 3941,
+    "sha256": "2f31629c1f614b2d2dfb5d92d1b804ba66545cecb9202826e921514260b3059f"
+  },
+  "optimized-native.json": {
+    "bytes": 492,
+    "sha256": "90ccc020fa7a01521dc1b2ec3d0ddc16af1db0b7a0ff91f0a7467577d24fa045"
+  },
+  "optimized-run.json": {
+    "bytes": 168,
+    "sha256": "315c2b6fc6ad1c986e9535997c704f1308d1089384d30ad167b3d75c382caba9"
+  },
+  "optimized.json.gz": {
+    "bytes": 38002,
+    "sha256": "e9fa53de46f7e83c8e9d32773b773f79e0f2a374d5e426b613a236f0877d6a61"
+  },
+  "ordinary-native.json": {
+    "bytes": 456,
+    "sha256": "6856bd487745cf3f13777e8630e571d2661e0c7386db28def314de19c955465b"
+  },
+  "ordinary-run.json": {
+    "bytes": 171,
+    "sha256": "d00f622aa4bf60161d9545055455fac9872887e13e9abfccb140c7bd3fd3dec7"
+  },
+  "ordinary.json.gz": {
+    "bytes": 31898,
+    "sha256": "03b5f138656c221c4abf791dfe00459ce4615d3a5c323ce4d366a2eaae20533d"
+  },
+  "post-budget.txt.gz": {
+    "bytes": 310630,
+    "sha256": "af135b75654b584789ed68856fc05eea42f552556face78af67684da5ace875a"
+  },
+  "post-elements-final.log.gz": {
+    "bytes": 167,
+    "sha256": "f339328b7e864d1baf09864bf63a4bc4d18ae37769a7f4929b32ce6d38176e66"
+  },
+  "post-final.txt.gz": {
+    "bytes": 359802,
+    "sha256": "89b91caae1db430655b6841177283f5b2c15b33b165282b0aeb6f4b403147748"
+  },
+  "routes.csv": {
+    "bytes": 2647,
+    "sha256": "83a8c67592e6b9c5c20a55c58bef182bfe76d333587f9b9caf9dda97477701bc"
+  },
+  "summary.json": {
+    "bytes": 987,
+    "sha256": "e2be6886ee22e29cc936fe5c11f3aee827aef1687726c096ddb2e5e94098734a"
+  },
+  "typecheck-final.log.gz": {
+    "bytes": 83,
+    "sha256": "0f9773b5e143dcbb56ac360c01a59179429c92c472bbceb8ab6bbc2c6cd523f7"
+  },
+  "validation.json": {
+    "bytes": 604,
+    "sha256": "e639c5dcae7581e7cbca96faac26504544890a488400cfbba2b3c9897f432240"
+  }
+}

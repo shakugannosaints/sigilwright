@@ -35,7 +35,7 @@ export function commandFill(cmd:ParsedCommand,env:CommandEnv) {
   if(cmd.named.range==='confluence'){
     const width=env.num(cmd.named.width??'.2')
     if(width===undefined||width<.01||width>.8)throw new Error('cmd.paint.invalid')
-    const band=confluenceBandAt(env.doc,p,width)
+    const band=confluenceBandAt(env.doc,p,width,env.paint?.colors.some(e=>['fireEarthWater','fireEarthWind','fireWaterWind','earthWaterWind'].includes(e))?3:2)
     if(!band)throw new Error('paint.editor.noConfluence')
     return fillArea(env.doc,band.loops,color==='clear'?undefined:color as ElementId,strength)
   }

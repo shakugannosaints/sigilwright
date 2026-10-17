@@ -3,7 +3,7 @@ import { shapePaths, pathPoint } from './paths'
 import { dist, TAU, type V2 } from '../math/vec'
 import type { Core, ShapeDef, SigilDoc, ElementId } from '../sigil/types'
 import { ELEMENTS, type SigilAnalysis } from '../sigil/types'
-import { ELEMENT_COLORS } from '../elements'
+import { ELEMENT_COLORS, elementBases } from '../elements'
 
 // A shared colored design may serve many stages; logarithmic growth bounds its
 // marginal gain without removing the existing chain's attenuation or capacity.
@@ -24,12 +24,15 @@ export function amplifierInkBonus(doc: SigilDoc, a: SigilAnalysis, power: number
 }
 
 const BASE: Record<string, number[]> = { fire: [228, 139, 98], earth: [188, 194, 126], water: [114, 169, 228], wind: [159, 217, 200] }
-const RECIPES: Record<string, string[]> = { steam: ['fire', 'water'], magma: ['fire', 'earth'], thunder: ['water', 'wind'], dust: ['earth', 'wind'] }
 const blend = (colors: number[][], weights: number[]) => [0, 1, 2].map(i => Math.exp(colors.reduce((n, c, j) => n + Math.log(Math.max(1, c[i]) / 255) * weights[j], 0)) * 255)
 /** A bounded subtractive reflectance approximation, rather than screen addition. */
-export const inkRGB = (id: InkId): number[] => BASE[id] ?? blend(RECIPES[id].map(x => BASE[x]), [.5, .5])
+export const inkRGB = (id: ElementId): number[] => {
+  if(BASE[id])return BASE[id]
+  const bases=elementBases(id)
+  return bases?blend(bases.map(x=>BASE[x]),bases.map(()=>1/bases.length)):ELEMENT_COLORS[id].slice(1).match(/../g)!.map(x=>parseInt(x,16))
+}
 /** Element labels and ink stocks share the pigment's actual mixed color. */
-export const inkColor = (id: InkId) => `rgb(${inkRGB(id).map(Math.round).join(',')})`
+export const inkColor = (id: ElementId) => `rgb(${inkRGB(id).map(Math.round).join(',')})`
 export function pigmentRGB(amounts: InkAmounts): number[] {
   const total = inkTotal(amounts)
   return total > 0 ? blend(INK_IDS.map(inkRGB), INK_IDS.map(id => (amounts[id] ?? 0) / total)) : [232, 196, 122]

@@ -18,11 +18,18 @@ import { appendPaintLines, paintCaps, paintCoefficient, trackPaintQuota, type Pa
 import { appendInheritedPaint } from '../paint/details'
 import { planarPaintQuota } from '../paint/quota'
 
+export const CONFLUENCE_DETAIL_LIMIT = 512
+export type ConfluenceSummary = Partial<Record<ElementId, { count: string; value: string }>>
+
 /** Separate from numeric geometry and its fixed quality/certification benchmarks. */
 export interface SigilEconomy {
   paint?: PaintResult
   /** Actual local fusion contributions, transported with their source provenance. */
   planarConfluences?: { product: ElementId; sources: string[]; domains: string[]; value: string; paintGain?: number }[]
+  /** Complete logical counts and transported values, independent of UI samples. */
+  planarConfluenceSummary?: ConfluenceSummary
+  confluencesTruncated?: boolean
+  sourceIncomeApplied?: boolean
   amplifierInk?: AmplifierInkBonus
   output: Record<ElementId, Decimal>
   geometricFour: Decimal
@@ -100,12 +107,19 @@ export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
     const transfers = new Map<string, Map<ElementId, Decimal>>()
     const ink: CoreInkBonus[] = []
     const confluences: NonNullable<SigilEconomy['planarConfluences']> = []
+    const confluenceTotals = new Map<ElementId,{count:bigint;local:Decimal;imported:Decimal}>()
+    const tally=(e:ElementId,count:string,value:Decimal,imported:boolean)=>{
+      const row=confluenceTotals.get(e)??{count:0n,local:new Decimal(0),imported:new Decimal(0)}
+      row.count+=BigInt(count);const kind=imported?'imported':'local';row[kind]=row[kind].add(value);confluenceTotals.set(e,row)
+    }
     const sourceValues=new Map<string,{element:ElementId;value:Decimal}>()
+    let sourceIncomeApplied=false
     const eta = a.load > capacity && a.load > 0 ? (capacity / a.load) ** 2 : 1
     for (const [index, c] of a.cores.entries()) {
       if (c.core.kind === 'sub' && context.localSubLoad) {
         const info = child(c.core.sub!.did, c.core.shapeIds[0])
         if (!info) continue
+        sourceIncomeApplied ||= !!info.economy.sourceIncomeApplied
         const structure = coupling === 'source' ? 1 : c.muls.reduce((v, m) => v * m.mul, 1)
         const shape = a.features.src.get(c.core.shapeIds[0]), phase = shape?.p.inkPhase ?? 0
         const relation = context.ink && info.doc && (phase ? context.ink.opposite : context.ink.similar)
@@ -116,7 +130,11 @@ export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
         if (relation > 1 && value.gt(0)) ink.push({ coreId: c.core.id, index: index + 1, element: c.core.element,
           shapeIds: c.core.shapeIds, kind: phase ? 'opposite' : 'similar', multiplier: relation })
         imported[c.core.element] = imported[c.core.element].add(value)
-        for (const f of info.economy.planarConfluences ?? []) if (f.product === c.core.element) confluences.push({
+        const legacy=info.economy.planarConfluences?.filter(f=>f.product===c.core.element)??[]
+        const inherited=info.economy.planarConfluenceSummary?.[c.core.element]
+          ??(legacy.length?{count:String(legacy.length),value:legacy.reduce((n,f)=>n.add(f.value),new Decimal(0)).toString()}:undefined)
+        if(inherited)tally(c.core.element,inherited.count,new Decimal(inherited.value).mul(scale).mul(factor).mul(taxes.get(c.core.id)??1),true)
+        for (const f of legacy) if(confluences.length<CONFLUENCE_DETAIL_LIMIT) confluences.push({
           ...f, sources: f.sources.map(source => c.core.shapeIds[0] + '/' + source), domains: f.domains.map(source => c.core.shapeIds[0] + '/' + source),
           value: new Decimal(f.value).mul(scale).mul(factor).mul(taxes.get(c.core.id) ?? 1).toString(),
         })
@@ -151,14 +169,19 @@ export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
           const harmony = geometry && context.ink && matching.length
             ? regionColorBonus(geometry, e as ElementId, context.ink, [...new Set(matching.flatMap(r => r.edges))], matching).harmony : 0
           const mul = 1 + REGION_COLOR.harmony * (context.ink?.power ?? 0) * harmony
-          output[e as ElementId] = output[e as ElementId].add((value ?? 0) * mul * (1 + (context.paintRuntime?.inherited?.[e as ElementId] ?? 0)))
-          if (hit.sourceIds && hit.domainIds) confluences.push({ product: e as ElementId, sources: hit.sourceIds, domains: hit.domainIds,
-            value: new Decimal(value ?? 0).mul(mul).mul(1 + (context.paintRuntime?.inherited?.[e as ElementId] ?? 0)).toString(), paintGain })
+          const income=hit.incomeSources?.length?hit.incomeSources.reduce((n,id)=>n.mul(context.elementIncome?.[id]??1),new Decimal(1)).pow(1/hit.incomeSources.length):new Decimal(1)
+          sourceIncomeApplied ||= !!hit.incomeSources?.length
+          const contribution=new Decimal(value??0).mul(mul).mul(1+(context.paintRuntime?.inherited?.[e as ElementId]??0)).mul(income)
+          output[e as ElementId] = output[e as ElementId].add(hit.incomeSources?.length?contribution:(value ?? 0) * mul * (1 + (context.paintRuntime?.inherited?.[e as ElementId] ?? 0)))
+          if (hit.sourceIds && hit.domainIds) {
+            tally(e as ElementId,'1',contribution,false)
+            if(confluences.length<CONFLUENCE_DETAIL_LIMIT)confluences.push({product:e as ElementId,sources:hit.sourceIds,domains:hit.domainIds,value:contribution.toString(),paintGain})
+          }
           if (mul > 1) ink.push({ coreId: `derive:${rule.id}:${e}`, index: 0, element: e as ElementId,
             shapeIds: hit.highlight, kind: 'harmonization', multiplier: mul })
         }
     }
-    return { output, imported, transfers, ink, confluences,sourceValues }
+    return { output, imported, transfers, ink, confluences,confluenceTotals,sourceValues,sourceIncomeApplied }
   }
   const raw = settle(context.capacity), delivered = a.ins ? settle(a.capacity) : raw
   const output = { ...delivered.output }, imported = { ...delivered.imported }
@@ -172,6 +195,8 @@ export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
         for (const channels of delivered.transfers.values()) if (channels.has(e)) channels.set(e, channels.get(e)!.mul(house.eff))
       }
       for (const f of delivered.confluences) if (f.product === e && (!f.sources[0].includes('/') || inscribed)) f.value = new Decimal(f.value).mul(house.eff).toString()
+      const totals=delivered.confluenceTotals.get(e)
+      if(totals){totals.local=totals.local.mul(house.eff);if(inscribed)totals.imported=totals.imported.mul(house.eff)}
     }
   }
   for (const e of ELEMENTS) output[e] = output[e].add(imported[e])
@@ -189,7 +214,12 @@ export function settleEconomy(a: SigilAnalysis, context: AnalyzeContext,
     ...(coating ? { paint: context.paint ? amplifierPaint(a, coatingDoc, context.paint,
       { ...coating.result, complete: coating.result.complete && measure?.complete !== false }) : coating.result } : {}),
     ...(delivered.confluences.length ? { planarConfluences: delivered.confluences } : {}),
-    geometricFour: coating ? new Decimal(a.geometricFour) : ELEMENTS.filter(e => e !== 'aether').reduce((v, e) => v.add(raw.output[e]).add(raw.imported[e]), new Decimal(0)) }
+    ...(delivered.confluenceTotals.size?{
+      planarConfluenceSummary:Object.fromEntries([...delivered.confluenceTotals].map(([e,row])=>[e,{count:String(row.count),value:row.local.add(row.imported).toString()}])),
+      confluencesTruncated:[...delivered.confluenceTotals.values()].reduce((n,row)=>n+row.count,0n)>BigInt(delivered.confluences.length),
+    }:{}),
+    ...(raw.sourceIncomeApplied||delivered.sourceIncomeApplied?{sourceIncomeApplied:true}:{}),
+    geometricFour: coating||raw.sourceIncomeApplied ? new Decimal(a.geometricFour) : ELEMENTS.filter(e => e !== 'aether').reduce((v, e) => v.add(raw.output[e]).add(raw.imported[e]), new Decimal(0)) }
   if (economy.paint?.complete === false) { for (const e of ELEMENTS) economy.output[e] = new Decimal(0); economy.total = new Decimal(0) }
   if (economy.paint) appendPaintLines(economy.paint, [])
   return { economy, overlap, transfers: delivered.transfers,sourceValues:delivered.sourceValues, ...(delivered.ink.length ? { ink: delivered.ink } : {}) }

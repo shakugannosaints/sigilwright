@@ -81,6 +81,26 @@ export function fuseFlow(input: Flow, a: ElementId, b: ElementId, product: Eleme
   return layeredFlow(out)
 }
 
+/** Stoichiometric batches retain the deepest consumed ingredient's history. */
+export function fuseRecipeFlow(input: Flow, ingredients: { element: ElementId; amount: number }[], product: ElementId, multiplier: Decimal): Flow {
+  const batches = ingredients.reduce((n, x) => Decimal.min(n, new Decimal(input[x.element]).div(x.amount)), new Decimal(Infinity))
+  if (!batches.gt(0)) return input
+  const cumulative = ingredients.map(() => new Decimal(0)), out = new Map<number, Flow>()
+  let paired = new Decimal(0)
+  for (const [depth, flow] of [...flowDepths(input)].sort(([x], [y]) => x - y)) {
+    const next = { ...flow }
+    ingredients.forEach((x, i) => {
+      const used = new Decimal(flow[x.element]).mul(batches.mul(x.amount).div(input[x.element]))
+      cumulative[i] = cumulative[i].add(used.div(x.amount))
+      next[x.element] = compact(new Decimal(flow[x.element]).sub(used).max(0))
+    })
+    const total = cumulative.reduce((n, x) => Decimal.min(n, x), new Decimal(Infinity))
+    next[product] = plus(flow[product], compact(total.sub(paired).max(0).mul(multiplier)))
+    paired = total; out.set(depth, next)
+  }
+  return layeredFlow(out)
+}
+
 export interface BPNode {
   id: string
   type: string

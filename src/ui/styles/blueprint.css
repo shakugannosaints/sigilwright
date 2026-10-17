@@ -177,7 +177,7 @@
 .up-fam-option { width: 100%; display: flex; align-items: center; gap: 6px; font-size: .75rem; color: var(--text-2); cursor: var(--cursor-pointer, pointer); }
 .up-fam-option input { flex: none; margin: 0; accent-color: var(--ley); }
 
-.bpn-recipes { display: flex; gap: 4px; padding: 8px 12px 4px; }
+.bpn-recipes { display: flex; flex-wrap: wrap; gap: 4px; padding: 8px 12px 4px; }
 .bpn-recipe { width: 28px; height: 24px; display: grid; place-items: center; border-radius: var(--r-1); border: 1px solid var(--line-soft); opacity: 0.55; transition: opacity var(--t-fast), border-color var(--t-fast); }
 .bpn-recipe:hover { opacity: 0.9; }
 .bpn-recipe.on { opacity: 1; border-color: var(--gold-a3); background: var(--gold-a1); }

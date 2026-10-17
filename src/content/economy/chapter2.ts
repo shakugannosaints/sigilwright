@@ -12,7 +12,7 @@ import { mulPow, type Modifier } from '../../core/stats/stats'
 import { fmtMul, mulText } from '../../core/math/format'
 import { FUSED_ELEMENTS, type FusedElementId } from '../../core/sigil/types'
 import { FUSION_RECIPES } from '../../core/elements'
-import { addFlow, compact, fuseFlow, times, zeroFlow } from '../../core/graph/types'
+import { addFlow, compact, fuseFlow, fuseRecipeFlow, times, zeroFlow } from '../../core/graph/types'
 import { BAL } from './balance'
 import { unitTotal } from './nodes'
 import { FMT, deepen } from './research'
@@ -51,6 +51,14 @@ defineNodeType({
   solve(node, input, env) {
     const f = Object.values(input).reduce(addFlow, zeroFlow())
     const index=Math.max(0,Math.min(RECIPES.length-1,Math.floor(node.cfg?.recipe??0))),entry=RECIPES[index],recipe=entry.product
+    if (entry.research && env.stats.get('tune.elements.' + recipe) < 1)
+      return { out: { out: f }, produce: {}, info: { in: unitTotal(f, env), made: 0, recipe: index } }
+    if (entry.ingredients.length === 3) {
+      const multiplier = env.stats.getD('fusion.mul').mul(env.stats.getD(`${recipe}.mul`)).mul(entry.yield)
+      const used = entry.ingredients.reduce((n, x) => Decimal.min(n, new Decimal(f[x.element]).div(x.amount)), new Decimal(Infinity))
+      return { out: { out: fuseRecipeFlow(f, entry.ingredients, recipe, multiplier) }, produce: {},
+        info: { in: unitTotal(f, env), made: compact(used.mul(multiplier)), recipe: index } }
+    }
     const [a, b] = entry.ingredients.map(i=>i.element)
     const used = Decimal.min(f[a], f[b])
     // Apply the product's element bonus once, only to newly fused material.

@@ -1,5 +1,5 @@
 import { defineGlyph, defineHouse, defineResearch, defineRule, defineStat, defineUpgrade } from '../../core/registry'
-import { FUSED_ELEMENTS, type RuleHit } from '../../core/sigil/types'
+import { SECONDARY_ELEMENTS, TERNARY_ELEMENTS, type RuleHit } from '../../core/sigil/types'
 import type { GlyphMode, HouseDef, InscriptionInput } from '../../core/sigil/inscription'
 import type { Modifier } from '../../core/stats/stats'
 import { BAL } from '../economy/balance'
@@ -27,7 +27,7 @@ const HOUSES: HouseSpec[] = [
   { id: 'water', mark: '潮', color: '#72A9E4', target: { kind: 'element', elements: ['water'] }, art: DOWN, latin: ['D', 'E', 'F'], digits: [[2], [], []] },
   { id: 'earth', mark: '磐', color: '#BCC27E', target: { kind: 'element', elements: ['earth'] }, art: `${DOWN}M2.6 5.2H9.4`, latin: ['G', 'H', 'IJ'], digits: [[3], [], []] },
   { id: 'wind', mark: '岚', color: '#9FD9C8', target: { kind: 'element', elements: ['wind'] }, art: `${UP}M2.6 6.8H9.4`, latin: ['K', 'L', 'M'], digits: [[4], [], []] },
-  { id: 'fused', mark: '熔', color: '#E7A27C', target: { kind: 'element', elements: [...FUSED_ELEMENTS] }, art: 'M6 2.8L9.2 6L6 9.2L2.8 6Z', latin: ['N', 'O', 'P'], digits: [[5], [], []] },
+  { id: 'fused', mark: '熔', color: '#E7A27C', target: { kind: 'element', elements: [...SECONDARY_ELEMENTS,...TERNARY_ELEMENTS] }, art: 'M6 2.8L9.2 6L6 9.2L2.8 6Z', latin: ['N', 'O', 'P'], digits: [[5], [], []] },
   { id: 'aether', mark: '玄', color: '#CFC6F2', target: { kind: 'element', elements: ['aether'] }, art: C(6, 6, 3), latin: ['Q', 'R', 'S'], digits: [[6], [0], []] },
   { id: 'amp', mark: '增', color: '#E8C47A', target: { kind: 'amp' }, art: 'M3 6.4L6 3.4L9 6.4M3 9.4L6 6.4L9 9.4', latin: ['T', 'UV', 'W'], digits: [[7], [], []] },
   { id: 'bal', mark: '衡', color: '#B9C4D6', target: { kind: 'capacity' }, art: `M3.7 6H8.3${C(2.7, 6, 1)}${C(9.3, 6, 1)}`, latin: ['X', 'Y', 'Z'], digits: [[8], [], [9]] },

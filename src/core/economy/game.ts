@@ -1,3 +1,4 @@
+import { elementResearch } from '../elements'
 import { analyzeLey, type LeyAnalysis, type LeyCtx, type LeyPoint, type LeyState } from '../ley/ley'
 import { captureLey, LEY_PRESET_LIMIT } from '../ley/presets'
 import Decimal from 'break_eternity.js'
@@ -302,7 +303,7 @@ export class Game {
         this._ctx.ins = { slots, cap: st.get('ins.cap'), a: st.get('ins.a'), p: st.get('ins.p'), capRatio: st.get('ins.capRatio') }
       }
       // Versioned physical proofs also invalidate persisted incomplete previews.
-      this._ctxKey = JSON.stringify([14, this._ctx.ink?.geometry, this._ctx.ins, this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, this._ctx.wardTier, this.economicSubDepth(), st.get('sub.cycles'), Object.fromEntries(Object.entries(rules).filter(([id])=>!id.startsWith('paint.'))), paidResearch.filter(id=>!id.startsWith('r.coating.')), [...tunes].sort(), [...tuneAdds].sort()])
+      this._ctxKey = JSON.stringify([15, this._ctx.ink?.geometry, this._ctx.ins, this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, this._ctx.wardTier, this.economicSubDepth(), st.get('sub.cycles'), Object.fromEntries(Object.entries(rules).filter(([id])=>!id.startsWith('paint.'))), paidResearch.filter(id=>!id.startsWith('r.coating.')), [...tunes].sort(), [...tuneAdds].sort()])
     }
     return this._ctx
   }
@@ -472,7 +473,7 @@ export class Game {
     return { reference: this.stats.get('sub.reference'), power: this.stats.get('sub.full') >= 1 ? 1 : this.stats.get('sub.power'),
       coupling: modes[Math.min(4, Math.max(0, Math.floor(this.stats.get('sub.coupling'))))] }
   }
-  economicContextKey(): string { const t = this.subTransfer(); return `planar-only:1|coating:12:${JSON.stringify(this.ctx().paint)}|income:${JSON.stringify(this.ctx().elementIncome)}|ink:5|processing:4|${JSON.stringify(inkContext(this))}|regions:2|core-overlap:3|sub-area-load:1|${this.geometryContextKey()}|${this.economicSubDepth()}|${this.stats.get('sub.cycles')}|${t.reference}|${t.power}|${t.coupling}` }
+  economicContextKey(): string { const t = this.subTransfer(); return `planar-only:1|post-elements:2|coating:13:${JSON.stringify(this.ctx().paint)}|income:${JSON.stringify(this.ctx().elementIncome)}|ink:5|processing:4|${JSON.stringify(inkContext(this))}|regions:2|core-overlap:3|sub-area-load:1|${this.geometryContextKey()}|${this.economicSubDepth()}|${this.stats.get('sub.cycles')}|${t.reference}|${t.power}|${t.coupling}` }
   private productionKey(id: string): string { return `${this.savedAnalysisKey(id)}|${this.hasResearch('r.sub')}|${this.economicContextKey()}` }
   private cacheReferences(doc:SigilDoc):Record<string,SigilDoc|undefined> {
     return Object.fromEntries(this.referencedDesignKey(doc).split(',').filter(Boolean).map(ref=>{
@@ -810,7 +811,7 @@ export class Game {
     const env: NodeEnv = { stats: this.stats, k: this.stats.get('k'), unit: u.unit, aetherUnit: u.aetherUnit, inv: u.inv }
     if (node.type === 'merger') env.routingElements = ELEMENTS.filter(e =>
       ['fire', 'earth', 'water', 'wind'].includes(e)
-      || (e === 'aether' ? this.state.ward >= 3 || this.hasResearch('r.pent') : this.state.ward >= 2 || this.hasResearch('r.fusion'))
+      || (elementResearch(e) ? this.hasResearch(elementResearch(e)!) : e === 'aether' ? this.state.ward >= 3 || this.hasResearch('r.pent') : this.state.ward >= 2 || this.hasResearch('r.fusion'))
       || this.state.blueprint.links.some(l => l.from === node.id && l.fromPort === e))
     if (node.type === 'sigil' && node.design) {
       if (!this.designReady(node.design)) { env.unresolved = true; return env }

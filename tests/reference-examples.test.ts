@@ -11,7 +11,7 @@ import Decimal from 'break_eternity.js'
 import { zeroFlow } from '../src/core/graph/types'
 
 const context=()=>defaultContext({wardTier:6,capacity:10000,precision:.0001,symCap:60,junctionCap:1000,
-  paint:EXAMPLE_PAINT,
+  paint:EXAMPLE_PAINT,tune:(id,f)=>id.startsWith('elements.')?1:f,
   ins:{slots:72,cap:3,a:.05,p:.7,capRatio:.5}})
 function evaluate(id:string,counter=false){
   const example=referenceExamples().find(e=>e.id===id)!,{doc,dependency}=exampleDrawing(example,counter),ctx=context()

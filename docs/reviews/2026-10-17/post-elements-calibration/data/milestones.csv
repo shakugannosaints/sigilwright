@@ -1,0 +1,34 @@
+﻿strategy,id,cost,stage_minutes,hours_since_original_28_complete
+ordinary,r.elements.fireWind,"{""seal"": ""8.47999999999999e71""}",34.04954868514736,0.5674924780857893
+ordinary,r.elements.sample.fireWind,"{""fireWind"": ""3.8900000000000516e173""}",29.9994760314381,1.0674837452764243
+ordinary,s.paintSeal.fireWind,"""7.6199999999999175e71""",34.68487021883581,1.6455649155903544
+ordinary,r.elements.earthWater,"{""fireWind"": ""9.969999999999821e173""}",51.24450603257865,2.499640016133332
+ordinary,r.elements.sample.earthWater,"{""earthWater"": ""1.0300000000000185e174""}",45.12959319211514,3.251799902668584
+ordinary,s.paintSeal.earthWater,"""8.449999999999868e71""",34.68487021883581,3.829881072982514
+ordinary,r.elements.threefold,"{""fireWind"": ""9.969999999999821e173"", ""earthWater"": ""1.0300000000000185e174""}",96.36576589136045,5.435977171171855
+ordinary,r.elements.fireEarthWater,"{""earthWater"": ""1.3699999999999857e174""}",60.0156563125056,6.436238109713615
+ordinary,r.elements.sample.fireEarthWater,"{""fireEarthWater"": ""1.5699999999999656e173""}",60.08425357694844,7.437642335996089
+ordinary,s.paintSeal.fireEarthWater,"""9.119999999999932e71""",34.68487021883581,8.01572350631002
+ordinary,r.elements.fireEarthWind,"{""fireEarthWater"": ""2.349999999999964e173""}",89.93502923938213,9.51464066029972
+ordinary,r.elements.sample.fireEarthWind,"{""fireEarthWind"": ""1.1600000000000132e173""}",114.15342446356857,11.41719773469253
+ordinary,s.paintSeal.fireEarthWind,"""9.630000000000049e71""",34.68487021883581,11.995278905006462
+ordinary,r.elements.fireWaterWind,"{""fireEarthWind"": ""2.530000000000024e173""}",118.5583595619178,13.971251564371757
+optimized,r.elements.fireWind,"{""seal"": ""8.47999999999999e71""}",1.2925997622982928,0.021543329371638213
+optimized,r.elements.sample.fireWind,"{""fireWind"": ""3.8900000000000516e173""}",0.008333333333333333,0.021682218260527103
+optimized,s.paintSeal.fireWind,"""7.6199999999999175e71""",1.2919302879025054,0.04321438972556886
+optimized,r.elements.earthWater,"{""fireWind"": ""9.969999999999821e173""}",0.008333333333333333,0.04335327861445775
+optimized,r.elements.sample.earthWater,"{""earthWater"": ""1.0300000000000185e174""}",0.008333333333333333,0.04349216750334664
+optimized,s.paintSeal.earthWater,"""8.449999999999868e71""",1.2919302879025054,0.0650243389683884
+optimized,r.elements.threefold,"{""fireWind"": ""9.969999999999821e173"", ""earthWater"": ""1.0300000000000185e174""}",0.016666666666666666,0.06530211674616618
+optimized,r.elements.fireEarthWater,"{""earthWater"": ""1.3699999999999857e174""}",0.0,0.06530211674616618
+optimized,r.elements.sample.fireEarthWater,"{""fireEarthWater"": ""1.5699999999999656e173""}",0.008333333333333333,0.06544100563505506
+optimized,s.paintSeal.fireEarthWater,"""9.119999999999932e71""",1.2919302879025054,0.08697317710009682
+optimized,r.elements.fireEarthWind,"{""fireEarthWater"": ""2.349999999999964e173""}",0.008333333333333333,0.0871120659889857
+optimized,r.elements.sample.fireEarthWind,"{""fireEarthWind"": ""1.1600000000000132e173""}",0.008333333333333333,0.0872509548778746
+optimized,s.paintSeal.fireEarthWind,"""9.630000000000049e71""",1.1771214331429898,0.10686964543025776
+optimized,r.elements.fireWaterWind,"{""fireEarthWind"": ""2.530000000000024e173""}",0.008333333333333333,0.10700853431914664
+optimized,r.elements.sample.fireWaterWind,"{""fireWaterWind"": ""1e178""}",13.564566598732684,0.3330846442980247
+optimized,s.paintSeal.fireWaterWind,"""1.1000000000000099e72""",2.3542428662859796,0.372322025402791
+optimized,r.elements.earthWaterWind,"{""fireWaterWind"": ""2.269999999999971e173""}",0.008333333333333333,0.37246091429167993
+optimized,r.elements.sample.earthWaterWind,"{""earthWaterWind"": ""4.000000000000001e178""}",300.47814002600063,5.380429914725023
+optimized,s.paintSeal.earthWaterWind,"""1.6000000000000008e72""",1.877265067229746,5.4117176658455195

@@ -34,4 +34,6 @@ export const PAINT_BALANCE: Record<string, PaintBalance> = {
   's.paintSeal.quota5': beyond(),
   's.paintSeal.refine5': beyond(),
   's.paintSeal.refine6': beyond(),
+  ...Object.fromEntries(['fireWind','earthWater','fireEarthWater','fireEarthWind','fireWaterWind','earthWaterWind']
+    .map(e=>['s.paintSeal.'+e,{tier:6,research:['r.elements.sample.'+e],requiresFlag:'ending'}])),
 }

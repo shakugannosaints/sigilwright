@@ -1,6 +1,6 @@
 import { R, defineResearch, defineRule, defineStar } from '../../core/registry'
 import Decimal from 'break_eternity.js'
-import { SECONDARY_ELEMENTS, type ElementId } from '../../core/sigil/types'
+import { SECONDARY_ELEMENTS, TERNARY_ELEMENTS, type ElementId } from '../../core/sigil/types'
 import { elementBases } from '../../core/elements'
 import { paintCoefficient, PAINT_COEFFICIENTS, PAINT_LAWS, type PaintLaw } from '../../core/paint/types'
 import { paintColorResearch, paintLawResearch, planarPaintGrade, PLANAR_PAINT_STAGES } from '../../core/paint/progression'
@@ -51,7 +51,7 @@ study('entry', ['r.sub.curve','r.spiral'], 1, 0, 'entry', { unlocks: { tools: ['
 study('law.coreRegion', ['r.coating.entry'], 1, 5, 'entry', {campaign:undefined,chapter:undefined,tier:1,visibleAfter:undefined,requiresFlag:undefined})
 for (const [i, e] of (['earth', 'water', 'wind'] as const).entries()) study('color.' + e, ['r.coating.entry', ['r.square','r.hex','r.segment'][i]], 1, i + 1, e)
 study('color.aether', ['r.coating.entry','r.pent'], 3, 4, 'aether')
-for (const [i, e] of SECONDARY_ELEMENTS.entries()) {
+for (const [i, e] of [...SECONDARY_ELEMENTS,...TERNARY_ELEMENTS].entries()) {
   study('color.' + e, ['r.coating.entry','r.fusion','r.ley',...(elementBases(e) ?? []).map(paintColorResearch)], 2, i, 'secondary')
 }
 export const COATING_LAW_STUDIES: Record<Exclude<PaintLaw, 'core'|'coreRegion'>, { chapter: number; requires: string[] }> = {

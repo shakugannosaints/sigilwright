@@ -10,6 +10,7 @@ import { emptyDoc, type SigilDoc } from '../src/core/sigil/types'
 import { packPreview, unpackPreview } from '../src/ui/studio/preview'
 import { deserialize, serialize } from '../src/core/save/save'
 import { PHI } from '../src/content/primitives/curves'
+import { postElementDoc } from '../src/content/testing/postElementPresets'
 import { processingExamples } from './fixtures/processingExamples'
 import { exampleDrawing,exampleForRule,referenceExamples } from '../src/ui/codex/referenceExamples'
 import Decimal from 'break_eternity.js'
@@ -49,6 +50,7 @@ function spokes() {
   return doc
 }
 const samples: Record<string, () => SigilDoc> = {
+  'dv.triconfluence':()=>postElementDoc('fireEarthWater'),
   'core.square': () => polygon('square'),
   'core.hex': () => polygon('hex'),
   'core.spokes': spokes,
@@ -76,10 +78,15 @@ describe('complete current one-off geometric research discovery coverage', () =>
   })
   it.each(pairs)('recognizes %s through %s with no premature effect or repeated discovery', (id, rule) => {
     const g = new Game(), doc = samples[rule]()
+    if(rule==='dv.triconfluence'){
+      g.state.ward=6;g.state.flags.ending=1
+      g.state.research.push('r.elements.fireWind','r.elements.earthWater');g.invalidate()
+    }
     // This unit test isolates registered recognition; native ink access is tested separately below.
     const context = { ...baseline, ink: rule.startsWith('st.region.')
       ? { coverage: .1, power: 1, similar: true, opposite: true, geometry: true } : undefined,
       researchPending: (research: string) => !g.hasResearched(research), sub: (did: number) => did === 7 ? child : null }
+    if(rule==='dv.triconfluence')context.tune=(id,f)=>id==='elements.fireWind'||id==='elements.earthWater'?1:f
     const before = g.researchCost(id), result = analyze(doc, context)
     expect(result.observations?.some(hit => hit.rule === rule)).toBe(true)
     expect(result.features.applied.has(rule)).toBe(false)

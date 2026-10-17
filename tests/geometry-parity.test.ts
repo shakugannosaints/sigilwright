@@ -10,9 +10,10 @@ import { contour, sameContour } from '../src/core/geometry/contour'
 import { Game } from '../src/core/economy/game'
 import { newState } from '../src/core/economy/state'
 import { detectCurioUncached } from '../src/content/named/curios'
+import { postElementDoc } from '../src/content/testing/postElementPresets'
 import { processingExamples } from './fixtures/processingExamples'
 
-const CTX = defaultContext({ wardTier: 6, capacity: 10000, precision: .0001, symCap: 60, junctionCap: 1000 })
+const CTX = defaultContext({ wardTier: 6, capacity: 10000, precision: .0001, symCap: 60, junctionCap: 1000, tune:(id,f)=>id.startsWith('elements.')?1:f })
 type Variant = 'edges' | 'split' | 'uneven' | 'mixed' | 'reordered'
 
 /** Change only the editing factorization; leave sampled curves and child references intact. */
@@ -148,6 +149,7 @@ const child = Number(game.createDesign('parity child', circ(poly(emptyDoc(), 'tr
 const sub = (d: SigilDoc, cy = 0, r = .2) => add(d, 'sub', { did: child, cx: 0, cy, r, rot: 0 })
 const specimens: [string, SigilDoc][] = R.named.all().map(n => [n.id, n.sample!()])
 specimens.push(
+  ['threefold',postElementDoc('fireEarthWater')],
   ['circle-chain', poly(circ(poly(emptyDoc(), 'tri', .5), .5), 'hex', .5 / Math.cos(Math.PI / 6), 0, 0, 0)],
   ['echo', circ(circ(circ(poly(emptyDoc(), 'tri', .35), .4), .6), .8)],
   ['vesica-fusion', poly(poly(circ(circ(emptyDoc(), .5, -.25), .5, .25), 'tri', .18, -.45), 'square', .18, .45)],

@@ -1,0 +1,27 @@
+{
+  "testFiles": {
+    "passed": 271,
+    "skipped": 5,
+    "total": 276
+  },
+  "tests": {
+    "passed": 3978,
+    "skipped": 6,
+    "total": 3984
+  },
+  "typecheck": true,
+  "productionBuild": true,
+  "gzipJSKiB": 1223.6,
+  "jsBudgetKiB": 2073.5,
+  "fontCoverage": {
+    "requiredCharacters": 1499,
+    "sansMissingChinese": 0,
+    "serifMissingChinese": 0
+  },
+  "nativeColdReplay": true,
+  "inspectionSaveRoundTrips": 2,
+  "samplePackageRoundTrips": 6,
+  "browserVisualQA": false,
+  "backupBranch": "3d-color",
+  "backupCommit": "19f433dab8d144d689e85ae4388eb21c89c86d7e"
+}

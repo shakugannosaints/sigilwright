@@ -80,10 +80,10 @@ export function regionPaint(a:SigilAnalysis,doc:SigilDoc,paint:PaintGeometry,col
   },fusion(ids,domains,element){
     const key=JSON.stringify([ids,domains,element]),old=memo.get(key);if(old)return old
     const cs=ids.map(id=>byCore.get(id)),ds=domains.map(id=>byCircle.get(id))
-    if(ids.length!==2||domains.length!==2||cs.some(c=>!c)||ds.some(d=>!d)||!allowed.has(element))return zeroFusion()
-    const [x,y]=ds as [CircleF,CircleF]
+    if(![2,3].includes(ids.length)||domains.length!==ids.length||cs.some(c=>!c)||ds.some(d=>!d)||!allowed.has(element))return zeroFusion()
+    const discs=ds as CircleF[],[x,y]=discs
     const boundaryIds=domains.map(id=>id===a.features.ward.id?'$boundary':id)
-    const lens=new Set(cells.filter(c=>contains(x,c.region.probe)&&contains(y,c.region.probe)).map(c=>c.region.id))
+    const lens=new Set(cells.filter(c=>discs.every(d=>contains(d,c.region.probe))).map(c=>c.region.id))
     let total=0,filled=0,perimeter=0,length=0,band=0,matched=0
     for(const id of lens){const cell=cells[id];total+=cell.region.area;filled+=cell.region.area*color(cell,element)}
     for(const e of edges){
@@ -97,7 +97,8 @@ export function regionPaint(a:SigilAnalysis,doc:SigilDoc,paint:PaintGeometry,col
       if(!outer)continue
       length+=e.length
       const p=outer.region.probe
-      const index=contains(x,p)&&!contains(y,p)?0:contains(y,p)&&!contains(x,p)?1:-1
+      const index=discs.length===2?(contains(x,p)&&!contains(y,p)?0:contains(y,p)&&!contains(x,p)?1:-1)
+        :discs.findIndex(d=>!contains(d,p))
       if(index<0)continue
       const input=cs[index]!.element
       matched+=e.length*Math.min(color(inner,element),color(outer,input))*strokeCoverage(paint,e,input)

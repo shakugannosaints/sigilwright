@@ -2,8 +2,8 @@ import { memo, useEffect } from 'react'
 import { create } from 'zustand'
 import { BaseEdge, EdgeLabelRenderer, Handle, Position, getBezierPath, useUpdateNodeInternals, type EdgeProps, type NodeProps } from '@xyflow/react'
 import { R } from '../../core/registry'
-import { ELEMENTS, SECONDARY_ELEMENTS, type ElementId } from '../../core/sigil/types'
-import { SECONDARY_FUSIONS } from '../../core/elements'
+import { ELEMENTS, type ElementId } from '../../core/sigil/types'
+import { ELEMENT_COLORS, FUSION_RECIPES } from '../../core/elements'
 import { type Flow, type PortDef } from '../../core/graph/types'
 import Decimal from 'break_eternity.js'
 import { fmt, fmtMul, fmtPct } from '../../core/math/format'
@@ -22,7 +22,7 @@ export interface BPData extends Record<string, unknown> { nodeId: string }
 /** Canvas owns the edit history; node controls record before changing the graph. */
 export const nodeActions = { beforeEdit: () => {} }
 
-const EL_VAR: Record<string, string> = Object.fromEntries(ELEMENTS.map(e => [e, `var(--${e})`]))
+const EL_VAR: Record<string, string> = Object.fromEntries(ELEMENTS.map(e => [e, `var(--${e}, ${ELEMENT_COLORS[e]})`]))
 
 export function dominant(f?: Flow): ElementId | undefined {
   if (!f) return undefined
@@ -290,24 +290,32 @@ export const FusionNode = memo(function FusionNode({ data, selected }: NodeProps
   const nf = useUI(s => s.settings.numberFormat)
   if (!node) return null
   const def = R.nodes.must('fusion')
-  const recipes=SECONDARY_ELEMENTS
-  const idx = Math.max(0, Math.min(recipes.length - 1, node.cfg?.recipe ?? 0))
-  const recipe = recipes[idx]
-  const [a, b] = SECONDARY_FUSIONS[recipe]
+  const recipes=FUSION_RECIPES.map((entry,index)=>({...entry,index})).filter(r=>!r.research||game.hasResearch(r.research))
+  const configured=Math.max(0,Math.min(FUSION_RECIPES.length-1,Math.floor(node.cfg?.recipe??0)))
+  const selectedRecipe={...FUSION_RECIPES[configured],index:configured}
+  const locked=selectedRecipe.research&&!game.hasResearch(selectedRecipe.research)
+  const idx=selectedRecipe.index,recipe=selectedRecipe.product
+  const products=[...new Set(recipes.map(r=>r.product))]
+  const variants=recipes.filter(r=>r.product===recipe)
+  const recipeText=(r:typeof selectedRecipe)=>r.ingredients.map(x=>t('res.'+x.element)).join(' + ')+' → '+t('res.'+r.product)
   return (
     <Frame kind="system fusion" selected={selected}>
       <Tip content={<TipBody title={t(def.nameKey)} body={t(def.descKey)} />}>
         <div className="bpn-head"><Icon name="fusion" size={15} /><span className="bpn-title serif">{t(def.nameKey)}</span></div>
       </Tip>
       <div className="bpn-recipes nodrag">
-        {recipes.map((e, i) => (
-          <Tip key={e} content={<TipBody title={t(`res.${e}`)} body={t('bp.fusion.recipe', { a: t(`res.${SECONDARY_FUSIONS[e][0]}`), b: t(`res.${SECONDARY_FUSIONS[e][1]}`), c: t(`res.${e}`) })} />}>
-            <button className={`bpn-recipe ${i === idx ? 'on' : ''}`} onClick={() => { game.setNodeCfg(node.id, { recipe: i }); sfx('tap') }}><ResGlyph id={e} size={14} /></button>
+        {products.map(e => (
+          <Tip key={e} content={<TipBody title={t(`res.${e}`)} body={recipeText(recipes.find(r=>r.product===e)!)} />}>
+            <button className={`bpn-recipe ${e === recipe ? 'on' : ''}`} onClick={() => { game.setNodeCfg(node.id, { recipe: recipes.find(r=>r.product===e)!.index }); sfx('tap') }}><ResGlyph id={e} size={14} /></button>
           </Tip>
         ))}
       </div>
+      {locked&&<small className="dim">{t('bp.fusion.licence',{research:t(R.research.must(selectedRecipe.research!).nameKey)})}</small>}
+      {variants.length>1&&<select className="nodrag" aria-label={t('node.fusion')} value={idx} onChange={e=>game.setNodeCfg(node.id,{recipe:Number(e.target.value)})}>
+        {variants.map(r=><option key={r.id} value={r.index}>{recipeText(r)}</option>)}
+      </select>}
       <div className="bpn-fuse mono">
-        <ResGlyph id={a} size={14} /><span className="dim">+</span><ResGlyph id={b} size={14} /><span className="dim">→</span><ResGlyph id={recipe} size={15} />
+        {selectedRecipe.ingredients.map((x,i)=><span key={x.element}>{i>0&&<span className="dim">+</span>}<ResGlyph id={x.element} size={14}/></span>)}<span className="dim">→</span><ResGlyph id={recipe} size={15} />
         <span>{fmt(game.unitD(flow?.info.made ?? 0), nf, true)}</span><span className="dim">/s</span>
       </div>
       <Handle id="in" type="target" position={Position.Left} className="bp-handle in" />

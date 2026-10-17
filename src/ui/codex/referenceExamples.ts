@@ -28,6 +28,9 @@ const add=(id:string,rules:string[],script:string,options:Partial<ReferenceExamp
 const tri='tri r=0.5 rot=90'
 const child='tri r=0.6 rot=90'
 add('paint-region',[], 'circle x=-0.25 r=0.5\ncircle x=0.25 r=0.5\nfill x=-0.5 y=0 color=fire\nfill x=0 y=0 color=water\nfill x=0.5 y=0 color=wind', {note:'wiki.painting.example'})
+const threefold='circle x=0 y=0.38/sqrt(3) r=0.38\ncircle x=-0.19 y=-0.19/sqrt(3) r=0.38\ncircle x=0.19 y=-0.19/sqrt(3) r=0.38\ntri x=0 y=0.703/sqrt(3) r=0.075 rot=90\nsquare x=-0.3515 y=-0.3515/sqrt(3) r=0.075 rot=210\nhex x=0.3515 y=-0.3515/sqrt(3) r=0.075 rot=330'
+add('threefold',['dv.triconfluence'],threefold,{counter:threefold.replace('circle x=0 y=0.38/sqrt(3)','circle x=0 y=0.46/sqrt(3)')})
+add('paint-threefold',[],threefold+'\nfill x=0 y=0 color=fireEarthWater range=confluence width=0.2')
 const fusion='circle x=-0.25 r=0.5\ncircle x=0.25 r=0.5\ntri x=-0.45 r=0.12 rot=90\nsquare x=0.45 r=0.12 rot=45'
 add('triangle',['core.tri'],tri)
 add('square',['core.square'],'square r=0.5 rot=45')

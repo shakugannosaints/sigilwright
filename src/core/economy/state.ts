@@ -5,7 +5,7 @@ import { newSpeedrun, type SaveMode } from './speedrun'
 import { newPrestigeLedger } from './prestige-ledger'
 
 export const SCHEMA = 18
-export const ECONOMY_VERSION = 15
+export const ECONOMY_VERSION = 16
 
 /** All prestige layers start a fresh run, including automation's per-run observations. */
 export function newRun(now = Date.now()): GameState['run'] {

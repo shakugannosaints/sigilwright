@@ -311,17 +311,13 @@ export function deserialize(text: string): GameState {
   let j = JSON.parse(text) as Json
   // Refuse unsupported progress before any migration can discard player works.
   const layout=j?.spatialWorld as {placements?:unknown[]} | undefined
-  const extraElements=['fireWind','earthWater','fireEarthWater','fireEarthWind','fireWaterWind','earthWaterWind']
   const spatialReceipt=(id:unknown)=>typeof id==='string'&&(id.startsWith('r.dimension.')
-    ||extraElements.some(e=>id==='r.coating.color.'+e||id==='s.paintSeal.'+e)
     ||/^(?:r\.coating\.(?:law|refine)|s\.paintSeal)\.(?:weave|domain|link|duality)$/.test(id))
   const spatialProgress=['research','researchHistory','researchDiscoveries','stars','starHistory'].some(key=>Array.isArray(j?.[key])&&(j[key] as unknown[]).some(spatialReceipt))
   const progress=j?.dimensionProgress as Json|undefined
   const hasProgress=progress&&(progress.introSeen===true||progress.studioArrivalSeen===true||progress.firstDeployment!=null
     ||['practices','discoveries','guideDone'].some(key=>progress[key]&&Object.keys(progress[key] as object).length>0))
-  const res=j?.res as Json|undefined
-  const hasResources=extraElements.some(e=>res?.[e]!=null&&!new Decimal(res[e] as string).eq(0))
-  if(/"dimension"\s*:\s*3\b/.test(text)||spatialProgress||hasProgress||hasResources||Object.keys((j?.researchLv as Json)??{}).some(spatialReceipt)
+  if(/"dimension"\s*:\s*3\b/.test(text)||spatialProgress||hasProgress||Object.keys((j?.researchLv as Json)??{}).some(spatialReceipt)
     ||j?.worldEnding!=null||Array.isArray(j?.worldPlans)&&j.worldPlans.length>0||Array.isArray(layout?.placements)&&layout.placements.length>0)throw new Error('save.unsupported3d')
   validateSaveData(j)
   let v = Number(j.schema ?? 1)
@@ -349,7 +345,7 @@ export function deserialize(text: string): GameState {
   s.automationPhase = Number.isFinite(s.automationPhase) ? Math.max(0, s.automationPhase % 0.5) : 0
   s.speedrun = readStoredSpeedrun(j.speedrun)
   s.res = { ...base.res }
-  for (const [k, val] of Object.entries((j.res as Json) ?? {})) if(!extraElements.includes(k)) s.res[k] = new Decimal(val as string)
+  for (const [k, val] of Object.entries((j.res as Json) ?? {})) s.res[k] = new Decimal(val as string)
   for (const a of new Set(DEC_FIELDS.map(f => f[0]))) (s as unknown as Json)[a] = { ...(base[a] as object), ...(((j[a] as Json) ?? {}) as Json) }
   for (const [a, b] of DEC_FIELDS) {
     const obj = (s as unknown as Json)[a] as Json

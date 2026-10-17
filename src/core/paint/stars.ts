@@ -2,6 +2,7 @@ import type { GameState, StarSky } from '../economy/types'
 import { PAINT_LAWS, type PaintLaw } from './types'
 import type { ElementId } from '../sigil/types'
 import { elementBases } from '../elements'
+import { EXTENDED_FUSED_ELEMENTS, TERNARY_ELEMENTS } from '../sigil/types'
 
 export type PaintSky = 'paintDust' | 'paintCrown' | 'paintSeal'
 export type PaintTool = 'stroke' | 'section' | 'fill' | 'band' | 'confluence'
@@ -46,6 +47,11 @@ const amp = add(seal, 'ampCapacity', [ring], { 'r.coating.law.ampCapacity': 1 },
 add(seal, 'ampFollow', [amp], { 'r.coating.law.ampFollow': 1 })
 const q4 = quota(seal, 4, [q3, ring]), q5 = quota(seal, 5, [q4])
 const f5 = refine(seal, 5, ['s.paintCrown.refine4', q4]); refine(seal, 6, [f5, q5])
+
+// Appended after all original positions; no earlier chart is moved.
+for (const color of [...EXTENDED_FUSED_ELEMENTS, ...TERNARY_ELEMENTS])
+  add(seal, color, [fusion, ...(elementBases(color) ?? []).map(e=>e==='fire'?entry:'s.paintDust.'+e)],
+    { [colorReceipt(color)]:1 }, ['r.elements.sample.'+color])
 
 export const paintStar = (id: string) => PAINT_STARS.find(s => s.id === id)
 export const isPaintSky = (sky: StarSky): sky is PaintSky => sky === dust || sky === crown || sky === seal

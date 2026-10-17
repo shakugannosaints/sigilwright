@@ -197,6 +197,12 @@ export const PLANAR_PRICES: { research:Record<string,Record<string,string>>; com
     "s.paintSeal.quota4": "8.68e71",
     "s.paintSeal.quota5": "1.8e72",
     "s.paintSeal.refine5": "8.68e71",
-    "s.paintSeal.refine6": "2e72"
+    "s.paintSeal.refine6": "2e72",
+    "s.paintSeal.fireWind": "7.62e71",
+    "s.paintSeal.earthWater": "8.45e71",
+    "s.paintSeal.fireEarthWater": "9.12e71",
+    "s.paintSeal.fireEarthWind": "9.63e71",
+    "s.paintSeal.fireWaterWind": "1.1e72",
+    "s.paintSeal.earthWaterWind": "1.6e72"
   }
 }

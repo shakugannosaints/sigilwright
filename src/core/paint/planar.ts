@@ -126,7 +126,7 @@ export function planarPaint(a: SigilAnalysis, doc: SigilDoc, ctx: PaintContext, 
   return { result, sourceGain: id => result.source[id] ?? 1,
     fusionGain(ids, domains, e, keep = false) {
       const key = e + ':' + domains.join('|') + ':' + ids.join('|'), cs = ids.map(id => byCore.get(id)), ds = domains.map(id => byCircle.get(id))
-      if (cs.length !== 2 || cs.some(c => !c) || ds.length !== 2 || ds.some(d => !d)) return 1
+      if (![2,3].includes(cs.length) || cs.some(c => !c) || ds.length !== cs.length || ds.some(d => !d)) return 1
       const area=regions?.fusion(ids,domains,e),filled=((area?.region??0)*dilution)**2,band=ctx.mode==='planar'?((area?.band??0)*dilution)**2:0
       const region=Math.max(filled,band),boundary=((area?.boundary??0)*dilution)**2
       const regional=(ctx.laws.includes('fusionRegion')?paintCoefficient(ctx,'fusionRegion')*region:0)

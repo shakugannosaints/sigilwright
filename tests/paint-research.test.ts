@@ -83,7 +83,7 @@ describe('permanent coloring purchases in three star-chart stages', () => {
   for(const s of PAINT_STARS.filter(s=>R.stars.must(s.id).requiresFlag))expect(g.lightStar(s.id),s.id).toBe(false)
   g.state.flags.ending=1;g.invalidate()
   for(const s of PAINT_STARS)buy(g,s.id)
-  expect(g.ctx().paint?.colors).toHaveLength(9);expect(g.ctx().paint?.budget).toBe(48)
+  expect(g.ctx().paint?.colors).toHaveLength(15);expect(g.ctx().paint?.budget).toBe(48)
   expect(g.ctx().paint?.levels.core).toBe(12)
  })
 
@@ -123,7 +123,7 @@ describe('permanent coloring purchases in three star-chart stages', () => {
   expect(middle.laws).toEqual(expect.arrayContaining(['fusionRegion','symmetry','reference']))
   expect(middle.grade).toBe(4);expect(middle.budget).toBe(26)
   stage(g,'paintSeal');const final=paintContext(g.state)!
-  expect(final.colors).toHaveLength(9);expect(final.tools).toContain('band')
+  expect(final.colors).toHaveLength(15);expect(final.tools).toContain('band')
   expect(final.laws).toEqual(expect.arrayContaining(['boundary','ampCapacity','ampFollow']))
   expect(final.grade).toBe(6);expect(final.budget).toBe(48)
   expect(Object.values(final.levels).every(n=>n===12)).toBe(true)

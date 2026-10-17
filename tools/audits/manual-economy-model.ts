@@ -7,6 +7,7 @@ import { R } from '../../src/core/registry'
 import { emptyDoc, ELEMENTS, type SigilDoc, type SigilAnalysis } from '../../src/core/sigil/types'
 import { addShape } from '../../src/core/sigil/ops'
 import { BAL } from '../../src/content/economy/balance'
+import { FUSION_RECIPES } from '../../src/core/elements'
 import type { Blueprint, BPNode } from '../../src/core/graph/types'
 import type { LeyState } from '../../src/core/ley/ley'
 import type { ProductionShape, SigilEconomy } from '../../src/core/sigil/economy'
@@ -258,6 +259,28 @@ function condenser(g: Game, f: DFlow) {
   return ELEMENTS.reduce((r, e) => r.add(f[e].mul(R.resources.must(e).condense ?? 1)), new Decimal(0)).mul(g.stats.getD('condense.mul'))
 }
 
+/** Independent stoichiometry, keeping each product at the deepest consumed
+ * ingredient. Used to compare all legal raw and secondary fusion routes. */
+export function recipeFlow(g:Game,f:DFlow,entry:typeof FUSION_RECIPES[number]):DFlow {
+  const batches=entry.ingredients.reduce((n,x)=>Decimal.min(n,f[x.element].div(x.amount)),new Decimal(Infinity))
+  if(!batches.gt(0))return f
+  const consumed=entry.ingredients.map(()=>new Decimal(0)),layers=new Map<number,DFlow>()
+  const multiplier=new Decimal(entry.yield*(entry.ingredients.length===2?2*BAL.ch2.fusionRatio:1))
+    .mul(g.stats.getD('fusion.mul')).mul(g.stats.getD(entry.product+'.mul'))
+  let already=new Decimal(0)
+  for(const [depth,part]of [...history(f)].sort(([a],[b])=>a-b)){
+    const out={...part}
+    entry.ingredients.forEach((x,i)=>{
+      const amount=part[x.element].mul(batches.mul(x.amount).div(f[x.element]))
+      consumed[i]=consumed[i].add(amount.div(x.amount));out[x.element]=part[x.element].sub(amount).max(0)
+    })
+    const total=consumed.reduce((n,x)=>Decimal.min(n,x),new Decimal(Infinity))
+    out[entry.product]=part[entry.product].add(total.sub(already).max(0).mul(multiplier))
+    already=total;layers.set(depth,out)
+  }
+  return assembled(layers)
+}
+
 /** A separate DAG evaluation is also used on the untouched simulator checkpoint. */
 export function independentProduction(g: Game): Record<string, Decimal> {
   const bp = g.state.blueprint, incoming = new Map<string, DFlow>(), result: Record<string, Decimal> = {}
@@ -290,8 +313,12 @@ export function independentProduction(g: Game): Record<string, Decimal> {
       else output.out = f
     } else if (n.type === 'fusion') {
       const names = ['steam', 'magma', 'thunder', 'dust'], pairs = [['fire', 'water'], ['fire', 'earth'], ['wind', 'water'], ['earth', 'wind']]
-      const i = Math.max(0, Math.min(3, n.cfg?.recipe ?? 0)), [a, b] = pairs[i]
-      output.out = fused(f, a, b, names[i], new Decimal(2 * BAL.ch2.fusionRatio).mul(g.stats.getD('fusion.mul')).mul(g.stats.getD(`${names[i]}.mul`)))
+      const i = Math.max(0, Math.min(FUSION_RECIPES.length-1, n.cfg?.recipe ?? 0)),entry=FUSION_RECIPES[i]
+      if(i<4){
+        const [a,b]=pairs[i]
+        output.out = fused(f, a, b, names[i], new Decimal(2 * BAL.ch2.fusionRatio).mul(g.stats.getD('fusion.mul')).mul(g.stats.getD(`${names[i]}.mul`)))
+      }else if(entry.research&&!g.hasResearch(entry.research))output.out=f
+      else output.out=recipeFlow(g,f,entry)
     } else if (n.type === 'condenser') { add('mana', condenser(g, f)); add('aether', f.aether) }
     else if (n.type === 'altar') add('insight', altar(g, f))
     else throw new Error(`Independent formula missing node ${n.type}`)
