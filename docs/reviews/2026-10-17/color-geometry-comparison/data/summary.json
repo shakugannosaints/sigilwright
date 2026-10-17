@@ -1,0 +1,2193 @@
+{
+  "boundary": "Frozen legitimately paid state. Counterparts retain identical geometry, reference programs, inscriptions, blueprint allocation and investments; only physical paint is removed. The no-paint state retains paid paint rights. Times normalize an identical amount of work to 60 dry minutes and exclude dye purchases, reinvestment and resets. Material sample bills are equivalent repeat-funding benchmarks under the final paid state, not first-unlock times.",
+  "formulas": {
+    "colorFactor": "painted rate / dry rate",
+    "sameWorkTime": "dry time / colorFactor",
+    "geometryFactor": "current dry rate / previous drawing replayed under current paid state",
+    "learningAndDrawingFactor": "current dry rate / previous research and drawing replayed under current ordinary upgrades and stars"
+  },
+  "stages": [
+    {
+      "label": "just-sub",
+      "currency": "mana",
+      "atHours": 1.932095841088006,
+      "geometrySHA256": "2fdaecb9e179a24142ea20e989ea6fe1548e695a3b619d0a0d8e312c28ebc983",
+      "paidStateSHA256": "b5b443e87d0b80f17db1d1baea253c3ce202092b3dee7406cf5b902f397ac997",
+      "rates": {
+        "none": "1.7120946101776415e75",
+        "source": "1.7120946101776415e75",
+        "amplifier": "1.7120946101776415e75",
+        "both": "1.7120946101776415e75"
+      },
+      "colorFactor": "1",
+      "colorIncrementPercent": "0",
+      "sameWorkDryMinutes": 60,
+      "sameWorkPaintMinutes": "60",
+      "sourceColorFactor": "1",
+      "amplifierColorFactor": "1",
+      "savedMinutes": "0",
+      "savedPercent": "0"
+    },
+    {
+      "label": "just-sub",
+      "currency": "insight",
+      "atHours": 1.932095841088006,
+      "geometrySHA256": "a154dfaff43309f5c2143034dc0271ddcf280b2ccaf2367a9cc2e85234fbb671",
+      "paidStateSHA256": "b5b443e87d0b80f17db1d1baea253c3ce202092b3dee7406cf5b902f397ac997",
+      "rates": {
+        "none": "2.265452856931328e77",
+        "source": "2.265452856931328e77",
+        "amplifier": "2.265452856931328e77",
+        "both": "2.265452856931328e77"
+      },
+      "colorFactor": "1",
+      "colorIncrementPercent": "0",
+      "sameWorkDryMinutes": 60,
+      "sameWorkPaintMinutes": "60",
+      "sourceColorFactor": "1",
+      "amplifierColorFactor": "1",
+      "savedMinutes": "0",
+      "savedPercent": "0"
+    },
+    {
+      "label": "just-sub",
+      "currency": "aether",
+      "atHours": 1.932095841088006,
+      "geometrySHA256": "5f43815fed0c7e87fddc163d6700157f09114785260eb34ccb0f25450d902a0c",
+      "paidStateSHA256": "b5b443e87d0b80f17db1d1baea253c3ce202092b3dee7406cf5b902f397ac997",
+      "rates": {
+        "none": "25967143333099.445",
+        "source": "25967143333099.445",
+        "amplifier": "25967143333099.445",
+        "both": "25967143333099.445"
+      },
+      "colorFactor": "1",
+      "colorIncrementPercent": "0",
+      "sameWorkDryMinutes": 60,
+      "sameWorkPaintMinutes": "60",
+      "sourceColorFactor": "1",
+      "amplifierColorFactor": "1",
+      "savedMinutes": "0",
+      "savedPercent": "0"
+    },
+    {
+      "label": "chapter3-end",
+      "currency": "mana",
+      "atHours": 4.067907106165243,
+      "geometrySHA256": "94b03605195de698e1c752302a58cb8b37dffd197fafb8c87b136cbc70596a3f",
+      "paidStateSHA256": "ece40a312ed314d736080b37f5cdbde3c8e725ebf0bc953b09228f07cc52226c",
+      "rates": {
+        "none": "9.82371303265617e88",
+        "source": "9.82371303265617e88",
+        "amplifier": "9.82371303265617e88",
+        "both": "9.82371303265617e88"
+      },
+      "colorFactor": "1",
+      "colorIncrementPercent": "0",
+      "sameWorkDryMinutes": 60,
+      "sameWorkPaintMinutes": "60",
+      "oldGeometryRate": "5.3021411735129576e86",
+      "geometryFactor": "185.2782246110476",
+      "geometryIncrementPercent": "18427.82246110476",
+      "oldResearchAndGeometryRate": "9.499584701790305e84",
+      "learningAndDrawingFactor": "10341.202632579065",
+      "sourceColorFactor": "1",
+      "amplifierColorFactor": "1",
+      "savedMinutes": "0",
+      "savedPercent": "0"
+    },
+    {
+      "label": "chapter3-end",
+      "currency": "insight",
+      "atHours": 4.067907106165243,
+      "geometrySHA256": "80e85aff422d0495d4889d653cc0bc7d057aa9b8e3ed281cdaa8d929cef5803d",
+      "paidStateSHA256": "ece40a312ed314d736080b37f5cdbde3c8e725ebf0bc953b09228f07cc52226c",
+      "rates": {
+        "none": "4.014795170652987e92",
+        "source": "4.014795170652987e92",
+        "amplifier": "4.014795170652987e92",
+        "both": "4.014795170652987e92"
+      },
+      "colorFactor": "1",
+      "colorIncrementPercent": "0",
+      "sameWorkDryMinutes": 60,
+      "sameWorkPaintMinutes": "60",
+      "oldGeometryRate": "2.1601151592298233e90",
+      "geometryFactor": "185.8602377516039",
+      "geometryIncrementPercent": "18486.02377516039",
+      "oldResearchAndGeometryRate": "3.8691844756476197e88",
+      "learningAndDrawingFactor": "10376.334330714473",
+      "sourceColorFactor": "1",
+      "amplifierColorFactor": "1",
+      "savedMinutes": "0",
+      "savedPercent": "0"
+    },
+    {
+      "label": "chapter3-end",
+      "currency": "aether",
+      "atHours": 4.067907106165243,
+      "geometrySHA256": "b4f5bb4391ac50198128cd731934afd8953ac8f032380bcb433cd78257038fad",
+      "paidStateSHA256": "ece40a312ed314d736080b37f5cdbde3c8e725ebf0bc953b09228f07cc52226c",
+      "rates": {
+        "none": "3.932875799646269e18",
+        "source": "3.932875799646269e18",
+        "amplifier": "3.932875799646269e18",
+        "both": "3.932875799646269e18"
+      },
+      "colorFactor": "1",
+      "colorIncrementPercent": "0",
+      "sameWorkDryMinutes": 60,
+      "sameWorkPaintMinutes": "60",
+      "oldGeometryRate": "2.8786134357429667e16",
+      "geometryFactor": "136.62396453837152",
+      "geometryIncrementPercent": "13562.396453837153",
+      "oldResearchAndGeometryRate": "897822811538256.8",
+      "learningAndDrawingFactor": "4380.458759906082",
+      "sourceColorFactor": "1",
+      "amplifierColorFactor": "1",
+      "savedMinutes": "0",
+      "savedPercent": "0"
+    },
+    {
+      "label": "first-unity-funding",
+      "currency": "mana",
+      "atHours": 4.317467126919962,
+      "coloring": {
+        "version": 1,
+        "mode": "planar",
+        "tools": [
+          "stroke"
+        ],
+        "grade": 1,
+        "budget": 8,
+        "colors": [
+          "fire"
+        ],
+        "laws": [
+          "core"
+        ],
+        "levels": {
+          "core": 0,
+          "symmetry": 0,
+          "reference": 0,
+          "ampCapacity": 0,
+          "ampFollow": 0,
+          "coreRegion": 0,
+          "fusionRegion": 0,
+          "boundary": 0
+        }
+      },
+      "geometrySHA256": "6248af2eb4805ad9408d1a99487c00c7c642fe61162a1a70bc6ab7c19647e631",
+      "paidStateSHA256": "c85e65074d90f7eabedeb4d25edd601f72bf58d55dd60c43a694e7bdc8acde46",
+      "rates": {
+        "none": "1.0371022564121835e108",
+        "source": "1.0776273864975614e108",
+        "amplifier": "1.0371022564121835e108",
+        "both": "1.0776273864975614e108"
+      },
+      "colorFactor": "1.0390753465579887",
+      "colorIncrementPercent": "3.907534655798872",
+      "sameWorkDryMinutes": 60,
+      "sameWorkPaintMinutes": "57.74364698263151",
+      "oldGeometryRate": "3.6709106121981403e107",
+      "geometryFactor": "2.825190711443575",
+      "geometryIncrementPercent": "182.51907114435747",
+      "oldResearchAndGeometryRate": "6.435603768617481e99",
+      "learningAndDrawingFactor": "161150731.72613567",
+      "sourceColorFactor": "1.0390753465579887",
+      "amplifierColorFactor": "1",
+      "savedMinutes": "2.2563530173684896",
+      "savedPercent": "3.7605883622808145"
+    },
+    {
+      "label": "first-unity-funding",
+      "currency": "insight",
+      "atHours": 4.317467126919962,
+      "coloring": {
+        "version": 1,
+        "mode": "planar",
+        "tools": [
+          "stroke"
+        ],
+        "grade": 1,
+        "budget": 8,
+        "colors": [
+          "fire"
+        ],
+        "laws": [
+          "core"
+        ],
+        "levels": {
+          "core": 0,
+          "symmetry": 0,
+          "reference": 0,
+          "ampCapacity": 0,
+          "ampFollow": 0,
+          "coreRegion": 0,
+          "fusionRegion": 0,
+          "boundary": 0
+        }
+      },
+      "geometrySHA256": "87a8bbb163f64b072b5029c124a28ff13722e9667262c6088e87ef077839c75c",
+      "paidStateSHA256": "c85e65074d90f7eabedeb4d25edd601f72bf58d55dd60c43a694e7bdc8acde46",
+      "rates": {
+        "none": "2.3018843866738483e109",
+        "source": "2.3944654807713963e109",
+        "amplifier": "2.3018843866738483e109",
+        "both": "2.3944654807713963e109"
+      },
+      "colorFactor": "1.0402196976674942",
+      "colorIncrementPercent": "4.0219697667494225",
+      "sameWorkDryMinutes": 60,
+      "sameWorkPaintMinutes": "57.68012289571061",
+      "oldGeometryRate": "8.137785560593597e108",
+      "geometryFactor": "2.8286373111384138",
+      "geometryIncrementPercent": "182.86373111384137",
+      "oldResearchAndGeometryRate": "1.4241671719564264e101",
+      "learningAndDrawingFactor": "161630209.71138328",
+      "sourceColorFactor": "1.0402196976674942",
+      "amplifierColorFactor": "1",
+      "savedMinutes": "2.3198771042893895",
+      "savedPercent": "3.866461840482316"
+    },
+    {
+      "label": "first-unity-funding",
+      "currency": "aether",
+      "atHours": 4.317467126919962,
+      "coloring": {
+        "version": 1,
+        "mode": "planar",
+        "tools": [
+          "stroke"
+        ],
+        "grade": 1,
+        "budget": 8,
+        "colors": [
+          "fire"
+        ],
+        "laws": [
+          "core"
+        ],
+        "levels": {
+          "core": 0,
+          "symmetry": 0,
+          "reference": 0,
+          "ampCapacity": 0,
+          "ampFollow": 0,
+          "coreRegion": 0,
+          "fusionRegion": 0,
+          "boundary": 0
+        }
+      },
+      "geometrySHA256": "3220aa050808b2470451cc1a915997a88eafdb3c505a4a2ad3fa053c79af634e",
+      "paidStateSHA256": "c85e65074d90f7eabedeb4d25edd601f72bf58d55dd60c43a694e7bdc8acde46",
+      "rates": {
+        "none": "7.68606758669647e23",
+        "source": "7.68606758669647e23",
+        "amplifier": "7.68606758669647e23",
+        "both": "7.68606758669647e23"
+      },
+      "colorFactor": "1",
+      "colorIncrementPercent": "0",
+      "sameWorkDryMinutes": 60,
+      "sameWorkPaintMinutes": "60",
+      "oldGeometryRate": "1.49943042331534e23",
+      "geometryFactor": "5.12599148795585",
+      "geometryIncrementPercent": "412.599148795585",
+      "oldResearchAndGeometryRate": "3.4047958591595484e19",
+      "learningAndDrawingFactor": "22574.239116332",
+      "sourceColorFactor": "1",
+      "amplifierColorFactor": "1",
+      "savedMinutes": "0",
+      "savedPercent": "0"
+    },
+    {
+      "label": "ward5",
+      "currency": "mana",
+      "atHours": 5.517931168737314,
+      "coloring": {
+        "version": 1,
+        "mode": "planar",
+        "tools": [
+          "stroke",
+          "section",
+          "fill"
+        ],
+        "grade": 2,
+        "budget": 12,
+        "colors": [
+          "fire",
+          "earth",
+          "water",
+          "wind"
+        ],
+        "laws": [
+          "core",
+          "coreRegion"
+        ],
+        "levels": {
+          "core": 2,
+          "symmetry": 2,
+          "reference": 2,
+          "ampCapacity": 2,
+          "ampFollow": 2,
+          "coreRegion": 2,
+          "fusionRegion": 2,
+          "boundary": 2
+        }
+      },
+      "geometrySHA256": "5add0aa7e1df053c550d70e936c2409bbdb0964ff39bb20df46f6996dde3acb8",
+      "paidStateSHA256": "55a7050a95addd2235f993a60efccc87cf3325ba51cb1deea77a6eaf37ec0766",
+      "rates": {
+        "none": "1.2629981280803784e122",
+        "source": "1.2751820908652054e122",
+        "amplifier": "1.2629981280803784e122",
+        "both": "1.2751820908652054e122"
+      },
+      "colorFactor": "1.0096468573578532",
+      "colorIncrementPercent": "0.96468573578532",
+      "sameWorkDryMinutes": 60,
+      "sameWorkPaintMinutes": "59.42671891933989",
+      "oldGeometryRate": "4.741621890021146e121",
+      "geometryFactor": "2.6636415922121235",
+      "geometryIncrementPercent": "166.36415922121236",
+      "oldResearchAndGeometryRate": "2.506450705546685e114",
+      "learningAndDrawingFactor": "50389904.94747848",
+      "sourceColorFactor": "1.0096468573578532",
+      "amplifierColorFactor": "1",
+      "savedMinutes": "0.5732810806601094",
+      "savedPercent": "0.9554684677668512"
+    },
+    {
+      "label": "ward5",
+      "currency": "insight",
+      "atHours": 5.517931168737314,
+      "coloring": {
+        "version": 1,
+        "mode": "planar",
+        "tools": [
+          "stroke",
+          "section",
+          "fill"
+        ],
+        "grade": 2,
+        "budget": 12,
+        "colors": [
+          "fire",
+          "earth",
+          "water",
+          "wind"
+        ],
+        "laws": [
+          "core",
+          "coreRegion"
+        ],
+        "levels": {
+          "core": 2,
+          "symmetry": 2,
+          "reference": 2,
+          "ampCapacity": 2,
+          "ampFollow": 2,
+          "coreRegion": 2,
+          "fusionRegion": 2,
+          "boundary": 2
+        }
+      },
+      "geometrySHA256": "acb3864876e48eedd1743799fad1ecea24e1a1ae48f5e8163d14645068cd07a1",
+      "paidStateSHA256": "55a7050a95addd2235f993a60efccc87cf3325ba51cb1deea77a6eaf37ec0766",
+      "rates": {
+        "none": "3.00801009991505e124",
+        "source": "3.0738957848384962e124",
+        "amplifier": "3.00801009991505e124",
+        "both": "3.0738957848384962e124"
+      },
+      "colorFactor": "1.0219034121345891",
+      "colorIncrementPercent": "2.190341213458913",
+      "sameWorkDryMinutes": 60,
+      "sameWorkPaintMinutes": "58.713963851700825",
+      "oldGeometryRate": "1.155781831202867e124",
+      "geometryFactor": "2.60257603875335",
+      "geometryIncrementPercent": "160.25760387533498",
+      "oldResearchAndGeometryRate": "6.499475420847324e116",
+      "learningAndDrawingFactor": "46280813.52945407",
+      "sourceColorFactor": "1.0219034121345891",
+      "amplifierColorFactor": "1",
+      "savedMinutes": "1.286036148299175",
+      "savedPercent": "2.1433935804986204"
+    },
+    {
+      "label": "ward5",
+      "currency": "aether",
+      "atHours": 5.517931168737314,
+      "coloring": {
+        "version": 1,
+        "mode": "planar",
+        "tools": [
+          "stroke",
+          "section",
+          "fill"
+        ],
+        "grade": 2,
+        "budget": 12,
+        "colors": [
+          "fire",
+          "earth",
+          "water",
+          "wind"
+        ],
+        "laws": [
+          "core",
+          "coreRegion"
+        ],
+        "levels": {
+          "core": 2,
+          "symmetry": 2,
+          "reference": 2,
+          "ampCapacity": 2,
+          "ampFollow": 2,
+          "coreRegion": 2,
+          "fusionRegion": 2,
+          "boundary": 2
+        }
+      },
+      "geometrySHA256": "f9ae97bf6853ebec006cf18bc1bf3d9a48827575f673c5769ea392194221a82f",
+      "paidStateSHA256": "55a7050a95addd2235f993a60efccc87cf3325ba51cb1deea77a6eaf37ec0766",
+      "rates": {
+        "none": "4.682402143702102e28",
+        "source": "4.682402143702102e28",
+        "amplifier": "4.682402143702102e28",
+        "both": "4.682402143702102e28"
+      },
+      "colorFactor": "1",
+      "colorIncrementPercent": "0",
+      "sameWorkDryMinutes": 60,
+      "sameWorkPaintMinutes": "60",
+      "oldGeometryRate": "8.66003367084096e27",
+      "geometryFactor": "5.406909859332456",
+      "geometryIncrementPercent": "440.69098593324554",
+      "oldResearchAndGeometryRate": "7.9182409681874955e24",
+      "learningAndDrawingFactor": "5913.43729309859",
+      "sourceColorFactor": "1",
+      "amplifierColorFactor": "1",
+      "savedMinutes": "0",
+      "savedPercent": "0"
+    },
+    {
+      "label": "ward6",
+      "currency": "mana",
+      "atHours": 8.103176924321543,
+      "coloring": {
+        "version": 1,
+        "mode": "planar",
+        "tools": [
+          "stroke",
+          "section",
+          "fill",
+          "band",
+          "confluence"
+        ],
+        "grade": 3,
+        "budget": 18,
+        "colors": [
+          "fire",
+          "earth",
+          "water",
+          "wind",
+          "steam",
+          "magma",
+          "thunder",
+          "dust"
+        ],
+        "laws": [
+          "core",
+          "reference",
+          "ampCapacity",
+          "coreRegion",
+          "fusionRegion",
+          "boundary"
+        ],
+        "levels": {
+          "core": 6,
+          "symmetry": 6,
+          "reference": 6,
+          "ampCapacity": 6,
+          "ampFollow": 6,
+          "coreRegion": 6,
+          "fusionRegion": 6,
+          "boundary": 6
+        }
+      },
+      "geometrySHA256": "c14821fb1f7b3fd74b76e886a401934ce8f8dc3f5ff699832e674fb630bac7f6",
+      "paidStateSHA256": "48f25ed5d54e58c69f2f614005d30daca6e542fe7a428417453e21c427176c39",
+      "rates": {
+        "none": "1.6107405035150688e143",
+        "source": "1.6147083800827033e143",
+        "amplifier": "4.213771087179575e143",
+        "both": "6.987763027436926e143"
+      },
+      "colorFactor": "4.338230156991612",
+      "colorIncrementPercent": "333.8230156991612",
+      "sameWorkDryMinutes": 60,
+      "sameWorkPaintMinutes": "13.830524852007295",
+      "oldGeometryRate": "4.246259062861375e141",
+      "geometryFactor": "37.93316610385186",
+      "geometryIncrementPercent": "3693.316610385186",
+      "oldResearchAndGeometryRate": "1.2354288126220188e133",
+      "learningAndDrawingFactor": "13037906248.086489",
+      "sourceColorFactor": "1.002463386597019",
+      "amplifierColorFactor": "2.6160458981344252",
+      "savedMinutes": "46.169475147992706",
+      "savedPercent": "76.9491252466545"
+    },
+    {
+      "label": "ward6",
+      "currency": "insight",
+      "atHours": 8.103176924321543,
+      "coloring": {
+        "version": 1,
+        "mode": "planar",
+        "tools": [
+          "stroke",
+          "section",
+          "fill",
+          "band",
+          "confluence"
+        ],
+        "grade": 3,
+        "budget": 18,
+        "colors": [
+          "fire",
+          "earth",
+          "water",
+          "wind",
+          "steam",
+          "magma",
+          "thunder",
+          "dust"
+        ],
+        "laws": [
+          "core",
+          "reference",
+          "ampCapacity",
+          "coreRegion",
+          "fusionRegion",
+          "boundary"
+        ],
+        "levels": {
+          "core": 6,
+          "symmetry": 6,
+          "reference": 6,
+          "ampCapacity": 6,
+          "ampFollow": 6,
+          "coreRegion": 6,
+          "fusionRegion": 6,
+          "boundary": 6
+        }
+      },
+      "geometrySHA256": "11bbaf8d4480a0124e5aea3f0519facde3b23eea1d36d1a5399edef0498bdf02",
+      "paidStateSHA256": "48f25ed5d54e58c69f2f614005d30daca6e542fe7a428417453e21c427176c39",
+      "rates": {
+        "none": "2.277287804287184e146",
+        "source": "2.283202658505027e146",
+        "amplifier": "6.1525908857123985e146",
+        "both": "1.028986140525958e147"
+      },
+      "colorFactor": "4.5184720990856135",
+      "colorIncrementPercent": "351.84720990856135",
+      "sameWorkDryMinutes": 60,
+      "sameWorkPaintMinutes": "13.278824939992875",
+      "oldGeometryRate": "5.730559298044947e144",
+      "geometryFactor": "39.73936374873757",
+      "geometryIncrementPercent": "3873.936374873757",
+      "oldResearchAndGeometryRate": "1.7670943628788816e136",
+      "learningAndDrawingFactor": "12887188438.409792",
+      "sourceColorFactor": "1.0025973239775439",
+      "amplifierColorFactor": "2.7017186295599678",
+      "savedMinutes": "46.72117506000713",
+      "savedPercent": "77.86862510001188"
+    },
+    {
+      "label": "ward6",
+      "currency": "aether",
+      "atHours": 8.103176924321543,
+      "coloring": {
+        "version": 1,
+        "mode": "planar",
+        "tools": [
+          "stroke",
+          "section",
+          "fill",
+          "band",
+          "confluence"
+        ],
+        "grade": 3,
+        "budget": 18,
+        "colors": [
+          "fire",
+          "earth",
+          "water",
+          "wind",
+          "steam",
+          "magma",
+          "thunder",
+          "dust"
+        ],
+        "laws": [
+          "core",
+          "reference",
+          "ampCapacity",
+          "coreRegion",
+          "fusionRegion",
+          "boundary"
+        ],
+        "levels": {
+          "core": 6,
+          "symmetry": 6,
+          "reference": 6,
+          "ampCapacity": 6,
+          "ampFollow": 6,
+          "coreRegion": 6,
+          "fusionRegion": 6,
+          "boundary": 6
+        }
+      },
+      "geometrySHA256": "b7b654cd93e0e16ae853f574bc7bd8e0ecc8d402ffddfddbf7738ef8a804e8ee",
+      "paidStateSHA256": "48f25ed5d54e58c69f2f614005d30daca6e542fe7a428417453e21c427176c39",
+      "rates": {
+        "none": "1.5812652823710616e38",
+        "source": "1.5812652823710616e38",
+        "amplifier": "1.5812652823710616e38",
+        "both": "1.5812652823710616e38"
+      },
+      "colorFactor": "1",
+      "colorIncrementPercent": "0",
+      "sameWorkDryMinutes": 60,
+      "sameWorkPaintMinutes": "60",
+      "oldGeometryRate": "6.613527200770422e33",
+      "geometryFactor": "23909.560426195225",
+      "geometryIncrementPercent": "2390856.0426195227",
+      "oldResearchAndGeometryRate": "3.8173603115551726e30",
+      "learningAndDrawingFactor": "41423003.157039225",
+      "sourceColorFactor": "1",
+      "amplifierColorFactor": "1",
+      "savedMinutes": "0",
+      "savedPercent": "0"
+    },
+    {
+      "label": "work2",
+      "currency": "mana",
+      "atHours": 17.830956770280384,
+      "coloring": {
+        "version": 1,
+        "mode": "planar",
+        "tools": [
+          "stroke",
+          "section",
+          "fill",
+          "band",
+          "confluence"
+        ],
+        "grade": 4,
+        "budget": 26,
+        "colors": [
+          "fire",
+          "earth",
+          "water",
+          "wind",
+          "steam",
+          "magma",
+          "thunder",
+          "dust"
+        ],
+        "laws": [
+          "core",
+          "symmetry",
+          "reference",
+          "ampCapacity",
+          "coreRegion",
+          "fusionRegion",
+          "boundary"
+        ],
+        "levels": {
+          "core": 6,
+          "symmetry": 6,
+          "reference": 6,
+          "ampCapacity": 6,
+          "ampFollow": 6,
+          "coreRegion": 6,
+          "fusionRegion": 6,
+          "boundary": 6
+        }
+      },
+      "geometrySHA256": "726cf80c2b1047c4824ca00135abc1737f48d767ef4e75048d58323b4d8a4e9d",
+      "paidStateSHA256": "a19d5a560733f314d191ffadf9b5e49586bb085be7e83fdd70575843c1277be2",
+      "rates": {
+        "none": "1.307602321732894e169",
+        "source": "1.5417806330271189e169",
+        "amplifier": "6.185034527168974e169",
+        "both": "7.141982483218622e169"
+      },
+      "colorFactor": "5.461891864610443",
+      "colorIncrementPercent": "446.1891864610443",
+      "sameWorkDryMinutes": 60,
+      "sameWorkPaintMinutes": "10.985204666676308",
+      "oldGeometryRate": "7.728885755709885e168",
+      "geometryFactor": "1.691838077392817",
+      "geometryIncrementPercent": "69.1838077392817",
+      "oldResearchAndGeometryRate": "1.3002081782505195e162",
+      "learningAndDrawingFactor": "10056868.919962676",
+      "sourceColorFactor": "1.1790898558392593",
+      "amplifierColorFactor": "4.7300577739662355",
+      "savedMinutes": "49.01479533332369",
+      "savedPercent": "81.69132555553948"
+    },
+    {
+      "label": "work2",
+      "currency": "insight",
+      "atHours": 17.830956770280384,
+      "coloring": {
+        "version": 1,
+        "mode": "planar",
+        "tools": [
+          "stroke",
+          "section",
+          "fill",
+          "band",
+          "confluence"
+        ],
+        "grade": 4,
+        "budget": 26,
+        "colors": [
+          "fire",
+          "earth",
+          "water",
+          "wind",
+          "steam",
+          "magma",
+          "thunder",
+          "dust"
+        ],
+        "laws": [
+          "core",
+          "symmetry",
+          "reference",
+          "ampCapacity",
+          "coreRegion",
+          "fusionRegion",
+          "boundary"
+        ],
+        "levels": {
+          "core": 6,
+          "symmetry": 6,
+          "reference": 6,
+          "ampCapacity": 6,
+          "ampFollow": 6,
+          "coreRegion": 6,
+          "fusionRegion": 6,
+          "boundary": 6
+        }
+      },
+      "geometrySHA256": "41128f4b8b81ea7c9f79141403d8cf55968e02ff419891bc151f04f5f0721990",
+      "paidStateSHA256": "a19d5a560733f314d191ffadf9b5e49586bb085be7e83fdd70575843c1277be2",
+      "rates": {
+        "none": "6.330927030546642e171",
+        "source": "7.50931652567117e171",
+        "amplifier": "3.087036539312231e172",
+        "both": "3.568629286082744e172"
+      },
+      "colorFactor": "5.636819487674007",
+      "colorIncrementPercent": "463.6819487674007",
+      "sameWorkDryMinutes": 60,
+      "sameWorkPaintMinutes": "10.64430041288382",
+      "oldGeometryRate": "3.7500702195615068e171",
+      "geometryFactor": "1.6882155959434042",
+      "geometryIncrementPercent": "68.82155959434041",
+      "oldResearchAndGeometryRate": "6.3438868428974615e164",
+      "learningAndDrawingFactor": "9979571.179827506",
+      "sourceColorFactor": "1.1861322187791479",
+      "amplifierColorFactor": "4.87612086573944",
+      "savedMinutes": "49.35569958711618",
+      "savedPercent": "82.2594993118603"
+    },
+    {
+      "label": "work2",
+      "currency": "aether",
+      "atHours": 17.830956770280384,
+      "coloring": {
+        "version": 1,
+        "mode": "planar",
+        "tools": [
+          "stroke",
+          "section",
+          "fill",
+          "band",
+          "confluence"
+        ],
+        "grade": 4,
+        "budget": 26,
+        "colors": [
+          "fire",
+          "earth",
+          "water",
+          "wind",
+          "steam",
+          "magma",
+          "thunder",
+          "dust"
+        ],
+        "laws": [
+          "core",
+          "symmetry",
+          "reference",
+          "ampCapacity",
+          "coreRegion",
+          "fusionRegion",
+          "boundary"
+        ],
+        "levels": {
+          "core": 6,
+          "symmetry": 6,
+          "reference": 6,
+          "ampCapacity": 6,
+          "ampFollow": 6,
+          "coreRegion": 6,
+          "fusionRegion": 6,
+          "boundary": 6
+        }
+      },
+      "geometrySHA256": "5918f4cb2834b175839d6b51cf7f28d1f7fbf47fd8a5948a902f3f1a337078ab",
+      "paidStateSHA256": "a19d5a560733f314d191ffadf9b5e49586bb085be7e83fdd70575843c1277be2",
+      "rates": {
+        "none": "1.697450714366106e44",
+        "source": "1.697450714366106e44",
+        "amplifier": "1.697450714366106e44",
+        "both": "1.697450714366106e44"
+      },
+      "colorFactor": "1",
+      "colorIncrementPercent": "0",
+      "sameWorkDryMinutes": 60,
+      "sameWorkPaintMinutes": "60",
+      "oldGeometryRate": "6.117180896491521e43",
+      "geometryFactor": "2.774890497908392",
+      "geometryIncrementPercent": "177.4890497908392",
+      "oldResearchAndGeometryRate": "1.2650122258968497e39",
+      "learningAndDrawingFactor": "134184.53036393956",
+      "sourceColorFactor": "1",
+      "amplifierColorFactor": "1",
+      "savedMinutes": "0",
+      "savedPercent": "0"
+    },
+    {
+      "label": "work4",
+      "currency": "mana",
+      "atHours": 20.5611894193677,
+      "coloring": {
+        "version": 1,
+        "mode": "planar",
+        "tools": [
+          "stroke",
+          "section",
+          "fill",
+          "band",
+          "confluence"
+        ],
+        "grade": 4,
+        "budget": 26,
+        "colors": [
+          "fire",
+          "earth",
+          "water",
+          "wind",
+          "steam",
+          "magma",
+          "thunder",
+          "dust"
+        ],
+        "laws": [
+          "core",
+          "symmetry",
+          "reference",
+          "ampCapacity",
+          "coreRegion",
+          "fusionRegion",
+          "boundary"
+        ],
+        "levels": {
+          "core": 6,
+          "symmetry": 6,
+          "reference": 6,
+          "ampCapacity": 6,
+          "ampFollow": 6,
+          "coreRegion": 6,
+          "fusionRegion": 6,
+          "boundary": 6
+        }
+      },
+      "geometrySHA256": "d3f018fa4e2113a9f0eea812f5107c72c01800fc91812877c7dfd3f25f5cf27b",
+      "paidStateSHA256": "66e3a4457efcd73a276a577a4d158760830e1d143ed728250ce46d2aee86787f",
+      "rates": {
+        "none": "2.108928098339394e180",
+        "source": "2.441802733177834e180",
+        "amplifier": "6.482231744232648e180",
+        "both": "9.028232405296302e180"
+      },
+      "colorFactor": "4.280957901032892",
+      "colorIncrementPercent": "328.0957901032892",
+      "sameWorkDryMinutes": 60,
+      "sameWorkPaintMinutes": "14.015554786353645",
+      "oldGeometryRate": "1.3657653184489993e180",
+      "geometryFactor": "1.5441365144154862",
+      "geometryIncrementPercent": "54.413651441548616",
+      "oldResearchAndGeometryRate": "2.2040928963146675e176",
+      "learningAndDrawingFactor": "9568.2359934357",
+      "sourceColorFactor": "1.1578406751280665",
+      "amplifierColorFactor": "3.073709221920305",
+      "savedMinutes": "45.98444521364635",
+      "savedPercent": "76.64074202274392"
+    },
+    {
+      "label": "work4",
+      "currency": "insight",
+      "atHours": 20.5611894193677,
+      "coloring": {
+        "version": 1,
+        "mode": "planar",
+        "tools": [
+          "stroke",
+          "section",
+          "fill",
+          "band",
+          "confluence"
+        ],
+        "grade": 4,
+        "budget": 26,
+        "colors": [
+          "fire",
+          "earth",
+          "water",
+          "wind",
+          "steam",
+          "magma",
+          "thunder",
+          "dust"
+        ],
+        "laws": [
+          "core",
+          "symmetry",
+          "reference",
+          "ampCapacity",
+          "coreRegion",
+          "fusionRegion",
+          "boundary"
+        ],
+        "levels": {
+          "core": 6,
+          "symmetry": 6,
+          "reference": 6,
+          "ampCapacity": 6,
+          "ampFollow": 6,
+          "coreRegion": 6,
+          "fusionRegion": 6,
+          "boundary": 6
+        }
+      },
+      "geometrySHA256": "9ce23e44bbc439b1a83afe27ea70cd2836c871c40bfdf3c43c080211252bc011",
+      "paidStateSHA256": "66e3a4457efcd73a276a577a4d158760830e1d143ed728250ce46d2aee86787f",
+      "rates": {
+        "none": "6.792811716746202e183",
+        "source": "7.8897766714166435e183",
+        "amplifier": "2.1202770015660524e184",
+        "both": "2.9593516094429213e184"
+      },
+      "colorFactor": "4.356593017508909",
+      "colorIncrementPercent": "335.6593017508909",
+      "sameWorkDryMinutes": 60,
+      "sameWorkPaintMinutes": "13.772229758176465",
+      "oldGeometryRate": "4.386079818388033e183",
+      "geometryFactor": "1.5487204971209776",
+      "geometryIncrementPercent": "54.87204971209776",
+      "oldResearchAndGeometryRate": "7.074003894697193e179",
+      "learningAndDrawingFactor": "9602.49926047994",
+      "sourceColorFactor": "1.1614890858767823",
+      "amplifierColorFactor": "3.1213539988735004",
+      "savedMinutes": "46.227770241823535",
+      "savedPercent": "77.04628373637256"
+    },
+    {
+      "label": "work4",
+      "currency": "aether",
+      "atHours": 20.5611894193677,
+      "coloring": {
+        "version": 1,
+        "mode": "planar",
+        "tools": [
+          "stroke",
+          "section",
+          "fill",
+          "band",
+          "confluence"
+        ],
+        "grade": 4,
+        "budget": 26,
+        "colors": [
+          "fire",
+          "earth",
+          "water",
+          "wind",
+          "steam",
+          "magma",
+          "thunder",
+          "dust"
+        ],
+        "laws": [
+          "core",
+          "symmetry",
+          "reference",
+          "ampCapacity",
+          "coreRegion",
+          "fusionRegion",
+          "boundary"
+        ],
+        "levels": {
+          "core": 6,
+          "symmetry": 6,
+          "reference": 6,
+          "ampCapacity": 6,
+          "ampFollow": 6,
+          "coreRegion": 6,
+          "fusionRegion": 6,
+          "boundary": 6
+        }
+      },
+      "geometrySHA256": "1c473799e5dc9ecccf76daebb01b3ad067392d680ae8879bf94ecac3eb17315f",
+      "paidStateSHA256": "66e3a4457efcd73a276a577a4d158760830e1d143ed728250ce46d2aee86787f",
+      "rates": {
+        "none": "2.851962566145699e47",
+        "source": "2.851962566145699e47",
+        "amplifier": "2.851962566145699e47",
+        "both": "2.851962566145699e47"
+      },
+      "colorFactor": "1",
+      "colorIncrementPercent": "0",
+      "sameWorkDryMinutes": 60,
+      "sameWorkPaintMinutes": "60",
+      "oldGeometryRate": "1.161894115254436e47",
+      "geometryFactor": "2.4545804378406424",
+      "geometryIncrementPercent": "145.45804378406424",
+      "oldResearchAndGeometryRate": "1.3579605714928853e45",
+      "learningAndDrawingFactor": "210.0180687139075",
+      "sourceColorFactor": "1",
+      "amplifierColorFactor": "1",
+      "savedMinutes": "0",
+      "savedPercent": "0"
+    },
+    {
+      "label": "graduated",
+      "currency": "mana",
+      "atHours": 29.207864777484744,
+      "coloring": {
+        "version": 1,
+        "mode": "planar",
+        "tools": [
+          "stroke",
+          "section",
+          "fill",
+          "band",
+          "confluence"
+        ],
+        "grade": 4,
+        "budget": 26,
+        "colors": [
+          "fire",
+          "earth",
+          "water",
+          "wind",
+          "steam",
+          "magma",
+          "thunder",
+          "dust"
+        ],
+        "laws": [
+          "core",
+          "symmetry",
+          "reference",
+          "ampCapacity",
+          "ampFollow",
+          "coreRegion",
+          "fusionRegion",
+          "boundary"
+        ],
+        "levels": {
+          "core": 8,
+          "symmetry": 8,
+          "reference": 8,
+          "ampCapacity": 8,
+          "ampFollow": 8,
+          "coreRegion": 8,
+          "fusionRegion": 8,
+          "boundary": 8
+        }
+      },
+      "geometrySHA256": "3a4375b49c58e67ae8c64f304415df15ef47e60d3f4217fed6b4c3a5a1ee7c1a",
+      "paidStateSHA256": "d380c4e08a30a8139552e3e4e19a24b81f3b8c8629eb6b6a8e8f4096c3e91af3",
+      "rates": {
+        "none": "7.096760452097378e192",
+        "source": "1.025522680921547e193",
+        "amplifier": "3.0651420630805073e193",
+        "both": "4.092249626487181e193"
+      },
+      "colorFactor": "5.766362911795559",
+      "colorIncrementPercent": "476.6362911795559",
+      "sameWorkDryMinutes": 60,
+      "sameWorkPaintMinutes": "10.405172362160068",
+      "oldGeometryRate": "6.067651705184997e192",
+      "geometryFactor": "1.1696057712134293",
+      "geometryIncrementPercent": "16.960577121342936",
+      "oldResearchAndGeometryRate": "1.065849138073547e189",
+      "learningAndDrawingFactor": "6658.316077380623",
+      "sourceColorFactor": "1.4450574848112054",
+      "amplifierColorFactor": "4.319072179158358",
+      "savedMinutes": "49.594827637839934",
+      "savedPercent": "82.65804606306655"
+    },
+    {
+      "label": "graduated",
+      "currency": "insight",
+      "atHours": 29.207864777484744,
+      "coloring": {
+        "version": 1,
+        "mode": "planar",
+        "tools": [
+          "stroke",
+          "section",
+          "fill",
+          "band",
+          "confluence"
+        ],
+        "grade": 4,
+        "budget": 26,
+        "colors": [
+          "fire",
+          "earth",
+          "water",
+          "wind",
+          "steam",
+          "magma",
+          "thunder",
+          "dust"
+        ],
+        "laws": [
+          "core",
+          "symmetry",
+          "reference",
+          "ampCapacity",
+          "ampFollow",
+          "coreRegion",
+          "fusionRegion",
+          "boundary"
+        ],
+        "levels": {
+          "core": 8,
+          "symmetry": 8,
+          "reference": 8,
+          "ampCapacity": 8,
+          "ampFollow": 8,
+          "coreRegion": 8,
+          "fusionRegion": 8,
+          "boundary": 8
+        }
+      },
+      "geometrySHA256": "aea0740e0f54376615aea1cbb9d1b9ad042f7ce146fac407ff50b1316934d076",
+      "paidStateSHA256": "d380c4e08a30a8139552e3e4e19a24b81f3b8c8629eb6b6a8e8f4096c3e91af3",
+      "rates": {
+        "none": "2.4375870156866255e195",
+        "source": "3.5393408281595886e195",
+        "amplifier": "1.065377954806206e196",
+        "both": "1.4236653025692378e196"
+      },
+      "colorFactor": "5.840469666959628",
+      "colorIncrementPercent": "484.04696669596274",
+      "sameWorkDryMinutes": 60,
+      "sameWorkPaintMinutes": "10.273146411397114",
+      "oldGeometryRate": "2.086669329400991e195",
+      "geometryFactor": "1.168171200554508",
+      "geometryIncrementPercent": "16.817120055450797",
+      "oldResearchAndGeometryRate": "3.662487667204332e191",
+      "learningAndDrawingFactor": "6655.550099223396",
+      "sourceColorFactor": "1.4519854287797058",
+      "amplifierColorFactor": "4.370625327219786",
+      "savedMinutes": "49.726853588602886",
+      "savedPercent": "82.87808931433814"
+    },
+    {
+      "label": "graduated",
+      "currency": "aether",
+      "atHours": 29.207864777484744,
+      "coloring": {
+        "version": 1,
+        "mode": "planar",
+        "tools": [
+          "stroke",
+          "section",
+          "fill",
+          "band",
+          "confluence"
+        ],
+        "grade": 4,
+        "budget": 26,
+        "colors": [
+          "fire",
+          "earth",
+          "water",
+          "wind",
+          "steam",
+          "magma",
+          "thunder",
+          "dust"
+        ],
+        "laws": [
+          "core",
+          "symmetry",
+          "reference",
+          "ampCapacity",
+          "ampFollow",
+          "coreRegion",
+          "fusionRegion",
+          "boundary"
+        ],
+        "levels": {
+          "core": 8,
+          "symmetry": 8,
+          "reference": 8,
+          "ampCapacity": 8,
+          "ampFollow": 8,
+          "coreRegion": 8,
+          "fusionRegion": 8,
+          "boundary": 8
+        }
+      },
+      "geometrySHA256": "77f412a1309579dad804e5b9d156e4da2f0fc13e29d5a4d4a58f512feaa1f0e1",
+      "paidStateSHA256": "d380c4e08a30a8139552e3e4e19a24b81f3b8c8629eb6b6a8e8f4096c3e91af3",
+      "rates": {
+        "none": "1.3199683262035249e50",
+        "source": "1.3199683262035249e50",
+        "amplifier": "1.3199683262035249e50",
+        "both": "1.3199683262035249e50"
+      },
+      "colorFactor": "1",
+      "colorIncrementPercent": "0",
+      "sameWorkDryMinutes": 60,
+      "sameWorkPaintMinutes": "60",
+      "oldGeometryRate": "9.529444531452631e49",
+      "geometryFactor": "1.3851471844417296",
+      "geometryIncrementPercent": "38.514718444172956",
+      "oldResearchAndGeometryRate": "1.14078502645828e48",
+      "learningAndDrawingFactor": "115.70701714954514",
+      "sourceColorFactor": "1",
+      "amplifierColorFactor": "1",
+      "savedMinutes": "0",
+      "savedPercent": "0"
+    },
+    {
+      "label": "refine5",
+      "currency": "mana",
+      "atHours": 29.463872371736333,
+      "coloring": {
+        "version": 1,
+        "mode": "planar",
+        "tools": [
+          "stroke",
+          "section",
+          "fill",
+          "band",
+          "confluence"
+        ],
+        "grade": 5,
+        "budget": 36,
+        "colors": [
+          "fire",
+          "earth",
+          "water",
+          "wind",
+          "steam",
+          "magma",
+          "thunder",
+          "dust",
+          "aether"
+        ],
+        "laws": [
+          "core",
+          "symmetry",
+          "reference",
+          "ampCapacity",
+          "ampFollow",
+          "coreRegion",
+          "fusionRegion",
+          "boundary"
+        ],
+        "levels": {
+          "core": 10,
+          "symmetry": 10,
+          "reference": 10,
+          "ampCapacity": 10,
+          "ampFollow": 10,
+          "coreRegion": 10,
+          "fusionRegion": 10,
+          "boundary": 10
+        }
+      },
+      "geometrySHA256": "37e42c740d868d9e7dbceabe86f52a0a5328da000e15bea5cf562fb9f1fd55b9",
+      "paidStateSHA256": "01c21b63e51cf6c2e73b2c8be0569ef2be9cc32244179f7b6321065a376a2b69",
+      "rates": {
+        "none": "3.663577175412114e198",
+        "source": "5.7154009965393335e198",
+        "amplifier": "2.053682833518873e199",
+        "both": "2.7181411992534095e199"
+      },
+      "colorFactor": "7.419363832420554",
+      "colorIncrementPercent": "641.9363832420554",
+      "sameWorkDryMinutes": 60,
+      "sameWorkPaintMinutes": "8.08694671877617",
+      "oldGeometryRate": "1.455000483458832e197",
+      "geometryFactor": "25.179216206877445",
+      "geometryIncrementPercent": "2417.9216206877445",
+      "oldResearchAndGeometryRate": "1.455000483458832e197",
+      "learningAndDrawingFactor": "25.179216206877445",
+      "sourceColorFactor": "1.560060215162906",
+      "amplifierColorFactor": "5.605676460979303",
+      "savedMinutes": "51.91305328122383",
+      "savedPercent": "86.52175546870639"
+    },
+    {
+      "label": "refine5",
+      "currency": "insight",
+      "atHours": 29.463872371736333,
+      "coloring": {
+        "version": 1,
+        "mode": "planar",
+        "tools": [
+          "stroke",
+          "section",
+          "fill",
+          "band",
+          "confluence"
+        ],
+        "grade": 5,
+        "budget": 36,
+        "colors": [
+          "fire",
+          "earth",
+          "water",
+          "wind",
+          "steam",
+          "magma",
+          "thunder",
+          "dust",
+          "aether"
+        ],
+        "laws": [
+          "core",
+          "symmetry",
+          "reference",
+          "ampCapacity",
+          "ampFollow",
+          "coreRegion",
+          "fusionRegion",
+          "boundary"
+        ],
+        "levels": {
+          "core": 10,
+          "symmetry": 10,
+          "reference": 10,
+          "ampCapacity": 10,
+          "ampFollow": 10,
+          "coreRegion": 10,
+          "fusionRegion": 10,
+          "boundary": 10
+        }
+      },
+      "geometrySHA256": "535f52bcef7b5bbedc685dab229fcc94c754bd729443beb7db2c6af17242ba94",
+      "paidStateSHA256": "01c21b63e51cf6c2e73b2c8be0569ef2be9cc32244179f7b6321065a376a2b69",
+      "rates": {
+        "none": "3.045668623040413e200",
+        "source": "4.811423542498343e200",
+        "amplifier": "1.7560721617444488e201",
+        "both": "2.327945349491965e201"
+      },
+      "colorFactor": "7.643462364490713",
+      "colorIncrementPercent": "664.3462364490713",
+      "sameWorkDryMinutes": 60,
+      "sameWorkPaintMinutes": "7.849845677103406",
+      "oldGeometryRate": "1.2362748731745563e199",
+      "geometryFactor": "24.63585315148906",
+      "geometryIncrementPercent": "2363.585315148906",
+      "oldResearchAndGeometryRate": "1.2362748731745563e199",
+      "learningAndDrawingFactor": "24.63585315148906",
+      "sourceColorFactor": "1.5797593691250695",
+      "amplifierColorFactor": "5.765801796228924",
+      "savedMinutes": "52.1501543228966",
+      "savedPercent": "86.91692387149432"
+    },
+    {
+      "label": "refine5",
+      "currency": "aether",
+      "atHours": 29.463872371736333,
+      "coloring": {
+        "version": 1,
+        "mode": "planar",
+        "tools": [
+          "stroke",
+          "section",
+          "fill",
+          "band",
+          "confluence"
+        ],
+        "grade": 5,
+        "budget": 36,
+        "colors": [
+          "fire",
+          "earth",
+          "water",
+          "wind",
+          "steam",
+          "magma",
+          "thunder",
+          "dust",
+          "aether"
+        ],
+        "laws": [
+          "core",
+          "symmetry",
+          "reference",
+          "ampCapacity",
+          "ampFollow",
+          "coreRegion",
+          "fusionRegion",
+          "boundary"
+        ],
+        "levels": {
+          "core": 10,
+          "symmetry": 10,
+          "reference": 10,
+          "ampCapacity": 10,
+          "ampFollow": 10,
+          "coreRegion": 10,
+          "fusionRegion": 10,
+          "boundary": 10
+        }
+      },
+      "geometrySHA256": "77e818c5431fdfba1022109700f18fd99a2e5f5ddce630a5ddf212fb4b4d7043",
+      "paidStateSHA256": "01c21b63e51cf6c2e73b2c8be0569ef2be9cc32244179f7b6321065a376a2b69",
+      "rates": {
+        "none": "5.075817974617958e56",
+        "source": "1.3678483471932843e57",
+        "amplifier": "5.075817974617958e56",
+        "both": "1.3678483471932843e57"
+      },
+      "colorFactor": "2.6948333333333103",
+      "colorIncrementPercent": "169.48333333333102",
+      "sameWorkDryMinutes": 60,
+      "sameWorkPaintMinutes": "22.264827756818796",
+      "oldGeometryRate": "2.63993665240705e50",
+      "geometryFactor": "1922704.4595899342",
+      "geometryIncrementPercent": "192270345.95899343",
+      "oldResearchAndGeometryRate": "2.63993665240705e50",
+      "learningAndDrawingFactor": "1922704.4595899342",
+      "sourceColorFactor": "2.6948333333333103",
+      "amplifierColorFactor": "1",
+      "savedMinutes": "37.735172243181204",
+      "savedPercent": "62.891953738635344"
+    },
+    {
+      "label": "post-final",
+      "currency": "mana",
+      "atHours": 33.83105507046212,
+      "coloring": {
+        "version": 1,
+        "mode": "planar",
+        "tools": [
+          "stroke",
+          "section",
+          "fill",
+          "band",
+          "confluence"
+        ],
+        "grade": 6,
+        "budget": 48,
+        "colors": [
+          "fire",
+          "earth",
+          "water",
+          "wind",
+          "steam",
+          "magma",
+          "thunder",
+          "dust",
+          "aether"
+        ],
+        "laws": [
+          "core",
+          "symmetry",
+          "reference",
+          "ampCapacity",
+          "ampFollow",
+          "coreRegion",
+          "fusionRegion",
+          "boundary"
+        ],
+        "levels": {
+          "core": 12,
+          "symmetry": 12,
+          "reference": 12,
+          "ampCapacity": 12,
+          "ampFollow": 12,
+          "coreRegion": 12,
+          "fusionRegion": 12,
+          "boundary": 12
+        }
+      },
+      "geometrySHA256": "37e42c740d868d9e7dbceabe86f52a0a5328da000e15bea5cf562fb9f1fd55b9",
+      "paidStateSHA256": "5c83f13c2ae2985c832e37066f323c0c23dd88a01af6c8a682ba134f435d0b44",
+      "rates": {
+        "none": "9.536458168311684e198",
+        "source": "1.412575100704579e199",
+        "amplifier": "6.695033213814039e199",
+        "both": "8.921964021628433e199"
+      },
+      "colorFactor": "9.355636929520513",
+      "colorIncrementPercent": "835.5636929520513",
+      "sameWorkDryMinutes": 60,
+      "sameWorkPaintMinutes": "6.413245880745723",
+      "oldGeometryRate": "9.536458168311684e198",
+      "geometryFactor": "1",
+      "geometryIncrementPercent": "0",
+      "oldResearchAndGeometryRate": "9.536458168311684e198",
+      "learningAndDrawingFactor": "1",
+      "sourceColorFactor": "1.4812366140275939",
+      "amplifierColorFactor": "7.020460946455674",
+      "savedMinutes": "53.58675411925428",
+      "savedPercent": "89.3112568654238"
+    },
+    {
+      "label": "post-final",
+      "currency": "insight",
+      "atHours": 33.83105507046212,
+      "coloring": {
+        "version": 1,
+        "mode": "planar",
+        "tools": [
+          "stroke",
+          "section",
+          "fill",
+          "band",
+          "confluence"
+        ],
+        "grade": 6,
+        "budget": 48,
+        "colors": [
+          "fire",
+          "earth",
+          "water",
+          "wind",
+          "steam",
+          "magma",
+          "thunder",
+          "dust",
+          "aether"
+        ],
+        "laws": [
+          "core",
+          "symmetry",
+          "reference",
+          "ampCapacity",
+          "ampFollow",
+          "coreRegion",
+          "fusionRegion",
+          "boundary"
+        ],
+        "levels": {
+          "core": 12,
+          "symmetry": 12,
+          "reference": 12,
+          "ampCapacity": 12,
+          "ampFollow": 12,
+          "coreRegion": 12,
+          "fusionRegion": 12,
+          "boundary": 12
+        }
+      },
+      "geometrySHA256": "535f52bcef7b5bbedc685dab229fcc94c754bd729443beb7db2c6af17242ba94",
+      "paidStateSHA256": "5c83f13c2ae2985c832e37066f323c0c23dd88a01af6c8a682ba134f435d0b44",
+      "rates": {
+        "none": "6.1474825749092705e200",
+        "source": "9.213822267622573e200",
+        "amplifier": "4.449696750095786e201",
+        "both": "5.937735166783501e201"
+      },
+      "colorFactor": "9.658807641062952",
+      "colorIncrementPercent": "865.8807641062951",
+      "sameWorkDryMinutes": 60,
+      "sameWorkPaintMinutes": "6.211946880991721",
+      "oldGeometryRate": "6.1474825749092705e200",
+      "geometryFactor": "1",
+      "geometryIncrementPercent": "0",
+      "oldResearchAndGeometryRate": "6.1474825749092705e200",
+      "learningAndDrawingFactor": "1",
+      "sourceColorFactor": "1.4987959958159878",
+      "amplifierColorFactor": "7.23824215176642",
+      "savedMinutes": "53.78805311900828",
+      "savedPercent": "89.64675519834712"
+    },
+    {
+      "label": "post-final",
+      "currency": "aether",
+      "atHours": 33.83105507046212,
+      "coloring": {
+        "version": 1,
+        "mode": "planar",
+        "tools": [
+          "stroke",
+          "section",
+          "fill",
+          "band",
+          "confluence"
+        ],
+        "grade": 6,
+        "budget": 48,
+        "colors": [
+          "fire",
+          "earth",
+          "water",
+          "wind",
+          "steam",
+          "magma",
+          "thunder",
+          "dust",
+          "aether"
+        ],
+        "laws": [
+          "core",
+          "symmetry",
+          "reference",
+          "ampCapacity",
+          "ampFollow",
+          "coreRegion",
+          "fusionRegion",
+          "boundary"
+        ],
+        "levels": {
+          "core": 12,
+          "symmetry": 12,
+          "reference": 12,
+          "ampCapacity": 12,
+          "ampFollow": 12,
+          "coreRegion": 12,
+          "fusionRegion": 12,
+          "boundary": 12
+        }
+      },
+      "geometrySHA256": "77e818c5431fdfba1022109700f18fd99a2e5f5ddce630a5ddf212fb4b4d7043",
+      "paidStateSHA256": "5c83f13c2ae2985c832e37066f323c0c23dd88a01af6c8a682ba134f435d0b44",
+      "rates": {
+        "none": "5.075817974617958e56",
+        "source": "1.5608140271950028e57",
+        "amplifier": "5.075817974617958e56",
+        "both": "1.5608140271950028e57"
+      },
+      "colorFactor": "3.0749999999999624",
+      "colorIncrementPercent": "207.49999999999625",
+      "sameWorkDryMinutes": 60,
+      "sameWorkPaintMinutes": "19.512195121951457",
+      "oldGeometryRate": "5.075817974617958e56",
+      "geometryFactor": "1",
+      "geometryIncrementPercent": "0",
+      "oldResearchAndGeometryRate": "5.075817974617958e56",
+      "learningAndDrawingFactor": "1",
+      "sourceColorFactor": "3.0749999999999624",
+      "amplifierColorFactor": "1",
+      "savedMinutes": "40.48780487804854",
+      "savedPercent": "67.47967479674757"
+    }
+  ],
+  "materials": [
+    {
+      "element": "fireWind",
+      "path": "direct",
+      "colorFactorOrdinary": "4.020169318500705",
+      "colorFactorOptimized": "3.2356339471964946",
+      "geometryFactorDry": "67626.9337123303",
+      "geometryFactorPainted": "54429.54888925646",
+      "ownColorFactor": "1.5000000000000004",
+      "rates": {
+        "ordinary:none": "5.65088423163811e169",
+        "ordinary:source": "2.271751141043096e170",
+        "ordinary:amplifier": "5.65088423163811e169",
+        "ordinary:both": "2.271751141043096e170",
+        "ordinary:withoutOwnColor": "1.514500760695397e170",
+        "optimized:none": "3.82151973349043e174",
+        "optimized:source": "1.002391383024258e175",
+        "optimized:amplifier": "4.021150887662924e174",
+        "optimized:both": "1.2365038979562935e175",
+        "optimized:withoutOwnColor": "8.24335931970862e174"
+      },
+      "geometrySHA256": {
+        "ordinary:none": "384a90f5508e350fbf668481674352898bcc9b1a0ce979c24b085f7d07c9f812",
+        "ordinary:source": "384a90f5508e350fbf668481674352898bcc9b1a0ce979c24b085f7d07c9f812",
+        "ordinary:amplifier": "384a90f5508e350fbf668481674352898bcc9b1a0ce979c24b085f7d07c9f812",
+        "ordinary:both": "384a90f5508e350fbf668481674352898bcc9b1a0ce979c24b085f7d07c9f812",
+        "ordinary:withoutOwnColor": "384a90f5508e350fbf668481674352898bcc9b1a0ce979c24b085f7d07c9f812",
+        "optimized:none": "98c2020f7afe97d4b300413611ec04f6454e95cbdc9b20f0b9b941bbaba22e5a",
+        "optimized:source": "98c2020f7afe97d4b300413611ec04f6454e95cbdc9b20f0b9b941bbaba22e5a",
+        "optimized:amplifier": "98c2020f7afe97d4b300413611ec04f6454e95cbdc9b20f0b9b941bbaba22e5a",
+        "optimized:both": "98c2020f7afe97d4b300413611ec04f6454e95cbdc9b20f0b9b941bbaba22e5a",
+        "optimized:withoutOwnColor": "98c2020f7afe97d4b300413611ec04f6454e95cbdc9b20f0b9b941bbaba22e5a"
+      },
+      "sampleBill": "3.89e173",
+      "equivalentBillDryHours": "0.000028275545618303843",
+      "equivalentBillPaintedHours": "0.000008738796192567798",
+      "equivalentBillBeforeOwnInkHours": "0.0000131081942888517",
+      "savedPercent": "69.09415538595005"
+    },
+    {
+      "element": "fireWind",
+      "path": "factory",
+      "recipe": 4,
+      "colorFactorOrdinary": "2.0500000000000416",
+      "colorFactorOptimized": "2.1860134697921723",
+      "geometryFactorDry": "1637835.5101343587",
+      "geometryFactorPainted": "1746502.6763207656",
+      "ownColorFactor": "1",
+      "rates": {
+        "ordinary:none": "5.986112120209137e168",
+        "ordinary:source": "1.227152984642898e169",
+        "ordinary:amplifier": "5.986112120209137e168",
+        "ordinary:both": "1.227152984642898e169",
+        "ordinary:withoutOwnColor": "1.227152984642898e169",
+        "optimized:none": "9.8042669981242e174",
+        "optimized:source": "1.768518061366661e175",
+        "optimized:amplifier": "1.1100137947794924e175",
+        "optimized:both": "2.1432259719338367e175",
+        "optimized:withoutOwnColor": "2.1432259719338367e175"
+      },
+      "geometrySHA256": {
+        "ordinary:none": "9d20fbf888a1a6349a9799ed4090bc9d14488ce699c8bf9fa4a746e8180e8821",
+        "ordinary:source": "9d20fbf888a1a6349a9799ed4090bc9d14488ce699c8bf9fa4a746e8180e8821",
+        "ordinary:amplifier": "9d20fbf888a1a6349a9799ed4090bc9d14488ce699c8bf9fa4a746e8180e8821",
+        "ordinary:both": "9d20fbf888a1a6349a9799ed4090bc9d14488ce699c8bf9fa4a746e8180e8821",
+        "ordinary:withoutOwnColor": "9d20fbf888a1a6349a9799ed4090bc9d14488ce699c8bf9fa4a746e8180e8821",
+        "optimized:none": "12b8128208d8c38305bdea2b1c455e5aab3e658e627f42288c156fd87917fb90",
+        "optimized:source": "12b8128208d8c38305bdea2b1c455e5aab3e658e627f42288c156fd87917fb90",
+        "optimized:amplifier": "12b8128208d8c38305bdea2b1c455e5aab3e658e627f42288c156fd87917fb90",
+        "optimized:both": "12b8128208d8c38305bdea2b1c455e5aab3e658e627f42288c156fd87917fb90",
+        "optimized:withoutOwnColor": "12b8128208d8c38305bdea2b1c455e5aab3e658e627f42288c156fd87917fb90"
+      },
+      "sampleBill": "3.89e173",
+      "equivalentBillDryHours": "0.000011021278345054321",
+      "equivalentBillPaintedHours": "0.000005041724809729618",
+      "equivalentBillBeforeOwnInkHours": "0.000005041724809729618",
+      "savedPercent": "54.2546277130181"
+    },
+    {
+      "element": "earthWater",
+      "path": "direct",
+      "colorFactorOrdinary": "3.962573964497258",
+      "colorFactorOptimized": "3.075000000000063",
+      "geometryFactorDry": "9482.119521654764",
+      "geometryFactorPainted": "7358.226695659493",
+      "ownColorFactor": "1.5000000000000986",
+      "rates": {
+        "ordinary:none": "1.6139683740200959e169",
+        "ordinary:source": "6.395469058414005e169",
+        "ordinary:amplifier": "1.6139683740200959e169",
+        "ordinary:both": "6.395469058414005e169",
+        "ordinary:withoutOwnColor": "4.263646038942669e169",
+        "optimized:none": "1.530384102662935e173",
+        "optimized:source": "4.705931115688622e173",
+        "optimized:amplifier": "1.530384102662935e173",
+        "optimized:both": "4.705931115688622e173",
+        "optimized:withoutOwnColor": "3.137287410458875e173"
+      },
+      "geometrySHA256": {
+        "ordinary:none": "ce74eadd57dbea753ba41637acb9d88fda6e33ee9410bdd527cfa6245f835f5f",
+        "ordinary:source": "ce74eadd57dbea753ba41637acb9d88fda6e33ee9410bdd527cfa6245f835f5f",
+        "ordinary:amplifier": "ce74eadd57dbea753ba41637acb9d88fda6e33ee9410bdd527cfa6245f835f5f",
+        "ordinary:both": "ce74eadd57dbea753ba41637acb9d88fda6e33ee9410bdd527cfa6245f835f5f",
+        "ordinary:withoutOwnColor": "ce74eadd57dbea753ba41637acb9d88fda6e33ee9410bdd527cfa6245f835f5f",
+        "optimized:none": "eef83c4320128b9abea5e3e3a877cec4e9b3ecb5e9178f862667f0ef7198d7f6",
+        "optimized:source": "eef83c4320128b9abea5e3e3a877cec4e9b3ecb5e9178f862667f0ef7198d7f6",
+        "optimized:amplifier": "eef83c4320128b9abea5e3e3a877cec4e9b3ecb5e9178f862667f0ef7198d7f6",
+        "optimized:both": "eef83c4320128b9abea5e3e3a877cec4e9b3ecb5e9178f862667f0ef7198d7f6",
+        "optimized:withoutOwnColor": "eef83c4320128b9abea5e3e3a877cec4e9b3ecb5e9178f862667f0ef7198d7f6"
+      },
+      "sampleBill": "1.03e174",
+      "equivalentBillDryHours": "0.001869537919358091",
+      "equivalentBillPaintedHours": "0.0006079798111733504",
+      "equivalentBillBeforeOwnInkHours": "0.0009119697167600856",
+      "savedPercent": "67.47967479674864"
+    },
+    {
+      "element": "earthWater",
+      "path": "factory",
+      "recipe": 5,
+      "colorFactorOrdinary": "3.9169476245417783",
+      "colorFactorOptimized": "2.998353905843766",
+      "geometryFactorDry": "21125.651132309686",
+      "geometryFactorPainted": "16171.311096727666",
+      "ownColorFactor": "1",
+      "rates": {
+        "ordinary:none": "8.830752170927886e169",
+        "ordinary:source": "3.4589593738833133e170",
+        "ordinary:amplifier": "8.830752170927886e169",
+        "ordinary:both": "3.4589593738833133e170",
+        "ordinary:withoutOwnColor": "3.4589593738833133e170",
+        "optimized:none": "1.865553895989089e174",
+        "optimized:source": "5.349449290973098e174",
+        "optimized:amplifier": "1.865553895989089e174",
+        "optimized:both": "5.59359081060094e174",
+        "optimized:withoutOwnColor": "5.59359081060094e174"
+      },
+      "geometrySHA256": {
+        "ordinary:none": "b6b5d2bfaa23bbcc6120a931d588a54f786a513e1b5e6c5fee63130396ef095c",
+        "ordinary:source": "b6b5d2bfaa23bbcc6120a931d588a54f786a513e1b5e6c5fee63130396ef095c",
+        "ordinary:amplifier": "b6b5d2bfaa23bbcc6120a931d588a54f786a513e1b5e6c5fee63130396ef095c",
+        "ordinary:both": "b6b5d2bfaa23bbcc6120a931d588a54f786a513e1b5e6c5fee63130396ef095c",
+        "ordinary:withoutOwnColor": "b6b5d2bfaa23bbcc6120a931d588a54f786a513e1b5e6c5fee63130396ef095c",
+        "optimized:none": "0069fee3287c6781495494b5cf3a638864a816e8035b266e5e34b41b3cd4ecc0",
+        "optimized:source": "0069fee3287c6781495494b5cf3a638864a816e8035b266e5e34b41b3cd4ecc0",
+        "optimized:amplifier": "0069fee3287c6781495494b5cf3a638864a816e8035b266e5e34b41b3cd4ecc0",
+        "optimized:both": "0069fee3287c6781495494b5cf3a638864a816e8035b266e5e34b41b3cd4ecc0",
+        "optimized:withoutOwnColor": "0069fee3287c6781495494b5cf3a638864a816e8035b266e5e34b41b3cd4ecc0"
+      },
+      "sampleBill": "1.03e174",
+      "equivalentBillDryHours": "0.00015336523470388635",
+      "equivalentBillPaintedHours": "0.00005114981070279223",
+      "equivalentBillBeforeOwnInkHours": "0.00005114981070279223",
+      "savedPercent": "66.64836669043609"
+    },
+    {
+      "element": "fireEarthWater",
+      "path": "direct",
+      "colorFactorOrdinary": "4.64435463367203",
+      "colorFactorOptimized": "4.305000000000019",
+      "geometryFactorDry": "22079.601901440346",
+      "geometryFactorPainted": "20466.285131751083",
+      "ownColorFactor": "2.099999999999967",
+      "rates": {
+        "ordinary:none": "3.897259770414544e168",
+        "ordinary:source": "1.8100256473348382e169",
+        "ordinary:amplifier": "3.897259770414544e168",
+        "ordinary:both": "1.8100256473348382e169",
+        "ordinary:withoutOwnColor": "8.61916974921365e168",
+        "optimized:none": "8.604994423725193e172",
+        "optimized:source": "3.7044500994137124e173",
+        "optimized:amplifier": "8.604994423725193e172",
+        "optimized:both": "3.7044500994137124e173",
+        "optimized:withoutOwnColor": "1.7640238568637003e173"
+      },
+      "geometrySHA256": {
+        "ordinary:none": "bc8ab4241d6ee1ca710e5ad267f0e6385c33f49cf4bf45b80cf48cbba7948804",
+        "ordinary:source": "bc8ab4241d6ee1ca710e5ad267f0e6385c33f49cf4bf45b80cf48cbba7948804",
+        "ordinary:amplifier": "bc8ab4241d6ee1ca710e5ad267f0e6385c33f49cf4bf45b80cf48cbba7948804",
+        "ordinary:both": "bc8ab4241d6ee1ca710e5ad267f0e6385c33f49cf4bf45b80cf48cbba7948804",
+        "ordinary:withoutOwnColor": "bc8ab4241d6ee1ca710e5ad267f0e6385c33f49cf4bf45b80cf48cbba7948804",
+        "optimized:none": "c62fc3a2ee06ece0e113101a29ee7ec4b9d7db3fdf358653b4a5c6ef83a4a3bb",
+        "optimized:source": "c62fc3a2ee06ece0e113101a29ee7ec4b9d7db3fdf358653b4a5c6ef83a4a3bb",
+        "optimized:amplifier": "c62fc3a2ee06ece0e113101a29ee7ec4b9d7db3fdf358653b4a5c6ef83a4a3bb",
+        "optimized:both": "c62fc3a2ee06ece0e113101a29ee7ec4b9d7db3fdf358653b4a5c6ef83a4a3bb",
+        "optimized:withoutOwnColor": "c62fc3a2ee06ece0e113101a29ee7ec4b9d7db3fdf358653b4a5c6ef83a4a3bb"
+      },
+      "sampleBill": "1.57e173",
+      "equivalentBillDryHours": "0.0005068116138561127",
+      "equivalentBillPaintedHours": "0.00011772627499561218",
+      "equivalentBillBeforeOwnInkHours": "0.0002472251774907817",
+      "savedPercent": "76.7711962833915"
+    },
+    {
+      "element": "fireEarthWater",
+      "path": "factory",
+      "recipe": 7,
+      "colorFactorOrdinary": "2.220711533951557",
+      "colorFactorOptimized": "2.0499999999999075",
+      "geometryFactorDry": "40611.11696144864",
+      "geometryFactorPainted": "37489.2409473936",
+      "ownColorFactor": "1",
+      "rates": {
+        "ordinary:none": "1.5720797785848635e169",
+        "ordinary:source": "3.491135696595416e169",
+        "ordinary:amplifier": "1.5720797785848635e169",
+        "ordinary:both": "3.491135696595416e169",
+        "ordinary:withoutOwnColor": "3.491135696595416e169",
+        "optimized:none": "6.384391576083817e173",
+        "optimized:source": "1.3088002730971233e174",
+        "optimized:amplifier": "6.384391576083817e173",
+        "optimized:both": "1.3088002730971233e174",
+        "optimized:withoutOwnColor": "1.3088002730971233e174"
+      },
+      "geometrySHA256": {
+        "ordinary:none": "f23690fbb06b87ffb4287a76a057af4f54f9f21927086d8e1dcfacec740974d0",
+        "ordinary:source": "f23690fbb06b87ffb4287a76a057af4f54f9f21927086d8e1dcfacec740974d0",
+        "ordinary:amplifier": "f23690fbb06b87ffb4287a76a057af4f54f9f21927086d8e1dcfacec740974d0",
+        "ordinary:both": "f23690fbb06b87ffb4287a76a057af4f54f9f21927086d8e1dcfacec740974d0",
+        "ordinary:withoutOwnColor": "f23690fbb06b87ffb4287a76a057af4f54f9f21927086d8e1dcfacec740974d0",
+        "optimized:none": "4a083195b054fc5878edd5ea7721ac6c9385f8afbf12a7fde504e434beaf9cd3",
+        "optimized:source": "4a083195b054fc5878edd5ea7721ac6c9385f8afbf12a7fde504e434beaf9cd3",
+        "optimized:amplifier": "4a083195b054fc5878edd5ea7721ac6c9385f8afbf12a7fde504e434beaf9cd3",
+        "optimized:both": "4a083195b054fc5878edd5ea7721ac6c9385f8afbf12a7fde504e434beaf9cd3",
+        "optimized:withoutOwnColor": "4a083195b054fc5878edd5ea7721ac6c9385f8afbf12a7fde504e434beaf9cd3"
+      },
+      "sampleBill": "1.57e173",
+      "equivalentBillDryHours": "0.00006830895409748848",
+      "equivalentBillPaintedHours": "0.00003332144102316662",
+      "equivalentBillBeforeOwnInkHours": "0.00003332144102316662",
+      "savedPercent": "51.219512195119755"
+    },
+    {
+      "element": "fireEarthWind",
+      "path": "direct",
+      "colorFactorOrdinary": "4.64435463367203",
+      "colorFactorOptimized": "4.305000000000019",
+      "geometryFactorDry": "78086.34655252467",
+      "geometryFactorPainted": "72380.71775816052",
+      "ownColorFactor": "2.099999999999967",
+      "rates": {
+        "ordinary:none": "4.053040951850665e168",
+        "ordinary:source": "1.8823759525190134e169",
+        "ordinary:amplifier": "4.053040951850665e168",
+        "ordinary:both": "1.8823759525190134e169",
+        "ordinary:withoutOwnColor": "8.963695011995444e168",
+        "optimized:none": "3.1648716035778555e173",
+        "optimized:source": "1.3624772253402728e174",
+        "optimized:amplifier": "3.1648716035778555e173",
+        "optimized:both": "1.3624772253402728e174",
+        "optimized:withoutOwnColor": "6.4879867873347346e173"
+      },
+      "geometrySHA256": {
+        "ordinary:none": "5cb803c826ca39398100be96a45a4b7d687e1b7f7b14dd388fca9acda2c9d061",
+        "ordinary:source": "5cb803c826ca39398100be96a45a4b7d687e1b7f7b14dd388fca9acda2c9d061",
+        "ordinary:amplifier": "5cb803c826ca39398100be96a45a4b7d687e1b7f7b14dd388fca9acda2c9d061",
+        "ordinary:both": "5cb803c826ca39398100be96a45a4b7d687e1b7f7b14dd388fca9acda2c9d061",
+        "ordinary:withoutOwnColor": "5cb803c826ca39398100be96a45a4b7d687e1b7f7b14dd388fca9acda2c9d061",
+        "optimized:none": "578a0f29bccc1438d286272eb7003ecfe62805f44cf283f59b741d682fc11b15",
+        "optimized:source": "578a0f29bccc1438d286272eb7003ecfe62805f44cf283f59b741d682fc11b15",
+        "optimized:amplifier": "578a0f29bccc1438d286272eb7003ecfe62805f44cf283f59b741d682fc11b15",
+        "optimized:both": "578a0f29bccc1438d286272eb7003ecfe62805f44cf283f59b741d682fc11b15",
+        "optimized:withoutOwnColor": "578a0f29bccc1438d286272eb7003ecfe62805f44cf283f59b741d682fc11b15"
+      },
+      "sampleBill": "1.16e173",
+      "equivalentBillDryHours": "0.00010181209937804648",
+      "equivalentBillPaintedHours": "0.000023649732724284787",
+      "equivalentBillBeforeOwnInkHours": "0.00004966443872099727",
+      "savedPercent": "76.7711962833915"
+    },
+    {
+      "element": "fireEarthWind",
+      "path": "factory",
+      "recipe": 11,
+      "colorFactorOrdinary": "2.0500000000000416",
+      "colorFactorOptimized": "3.4268945163615063",
+      "geometryFactorDry": "1205823.1510473066",
+      "geometryFactorPainted": "2015721.338549114",
+      "ownColorFactor": "1",
+      "rates": {
+        "ordinary:none": "3.678612018662037e168",
+        "ordinary:source": "7.5411546382573285e168",
+        "ordinary:amplifier": "3.678612018662037e168",
+        "ordinary:both": "7.5411546382573285e168",
+        "ordinary:withoutOwnColor": "7.5411546382573285e168",
+        "optimized:none": "4.435755535823551e174",
+        "optimized:source": "1.109606066970099e175",
+        "optimized:amplifier": "4.954315058421823e174",
+        "optimized:both": "1.5200866321633921e175",
+        "optimized:withoutOwnColor": "1.5200866321633921e175"
+      },
+      "geometrySHA256": {
+        "ordinary:none": "44447da0ef12ec64d16d9649957d375642cf046cb4b2f4552a3c7597e0b28555",
+        "ordinary:source": "44447da0ef12ec64d16d9649957d375642cf046cb4b2f4552a3c7597e0b28555",
+        "ordinary:amplifier": "44447da0ef12ec64d16d9649957d375642cf046cb4b2f4552a3c7597e0b28555",
+        "ordinary:both": "44447da0ef12ec64d16d9649957d375642cf046cb4b2f4552a3c7597e0b28555",
+        "ordinary:withoutOwnColor": "44447da0ef12ec64d16d9649957d375642cf046cb4b2f4552a3c7597e0b28555",
+        "optimized:none": "f49d4ee7ed6cee027e6a0fdba3a0a7c007f0ecdd60540eef4a378ae8a71feea6",
+        "optimized:source": "f49d4ee7ed6cee027e6a0fdba3a0a7c007f0ecdd60540eef4a378ae8a71feea6",
+        "optimized:amplifier": "f49d4ee7ed6cee027e6a0fdba3a0a7c007f0ecdd60540eef4a378ae8a71feea6",
+        "optimized:both": "f49d4ee7ed6cee027e6a0fdba3a0a7c007f0ecdd60540eef4a378ae8a71feea6",
+        "optimized:withoutOwnColor": "f49d4ee7ed6cee027e6a0fdba3a0a7c007f0ecdd60540eef4a378ae8a71feea6"
+      },
+      "sampleBill": "1.16e173",
+      "equivalentBillDryHours": "0.0000072642015462739315",
+      "equivalentBillPaintedHours": "0.0000021197622254176276",
+      "equivalentBillBeforeOwnInkHours": "0.0000021197622254176276",
+      "savedPercent": "70.81906095371309"
+    },
+    {
+      "element": "fireWaterWind",
+      "path": "direct",
+      "colorFactorOrdinary": "4.8641715976329385",
+      "colorFactorOptimized": "4.305000000000019",
+      "geometryFactorDry": "74131.99093399572",
+      "geometryFactorPainted": "65609.98405692675",
+      "ownColorFactor": "2.099999999999967",
+      "rates": {
+        "ordinary:none": "4.208590312110928e168",
+        "ordinary:source": "2.047130546224312e169",
+        "ordinary:amplifier": "4.208590312110928e168",
+        "ordinary:both": "2.047130546224312e169",
+        "ordinary:withoutOwnColor": "9.748240696306402e168",
+        "optimized:none": "3.119911788623096e173",
+        "optimized:source": "1.3431220250022489e174",
+        "optimized:amplifier": "3.119911788623096e173",
+        "optimized:both": "1.3431220250022489e174",
+        "optimized:withoutOwnColor": "6.395819166677476e173"
+      },
+      "geometrySHA256": {
+        "ordinary:none": "810714f5a9bab1f29f0676a30b3372e941b625d0ee381cc228b540de7c43347b",
+        "ordinary:source": "810714f5a9bab1f29f0676a30b3372e941b625d0ee381cc228b540de7c43347b",
+        "ordinary:amplifier": "810714f5a9bab1f29f0676a30b3372e941b625d0ee381cc228b540de7c43347b",
+        "ordinary:both": "810714f5a9bab1f29f0676a30b3372e941b625d0ee381cc228b540de7c43347b",
+        "ordinary:withoutOwnColor": "810714f5a9bab1f29f0676a30b3372e941b625d0ee381cc228b540de7c43347b",
+        "optimized:none": "883989f374a78c9a4492f62f2c3f2640c6203d592db9c2a94a142d7bc43ecbf0",
+        "optimized:source": "883989f374a78c9a4492f62f2c3f2640c6203d592db9c2a94a142d7bc43ecbf0",
+        "optimized:amplifier": "883989f374a78c9a4492f62f2c3f2640c6203d592db9c2a94a142d7bc43ecbf0",
+        "optimized:both": "883989f374a78c9a4492f62f2c3f2640c6203d592db9c2a94a142d7bc43ecbf0",
+        "optimized:withoutOwnColor": "883989f374a78c9a4492f62f2c3f2640c6203d592db9c2a94a142d7bc43ecbf0"
+      },
+      "sampleBill": "1e178",
+      "equivalentBillDryHours": "8.903385627462526",
+      "equivalentBillPaintedHours": "2.0681499715360014",
+      "equivalentBillBeforeOwnInkHours": "4.343114940225535",
+      "savedPercent": "76.7711962833915"
+    },
+    {
+      "element": "fireWaterWind",
+      "path": "factory",
+      "recipe": 15,
+      "colorFactorOrdinary": "2.0500000000000416",
+      "colorFactorOptimized": "3.33354674276857",
+      "geometryFactorDry": "1182114.646815386",
+      "geometryFactorPainted": "1922260.6977904236",
+      "ownColorFactor": "1",
+      "rates": {
+        "ordinary:none": "3.118004085435006e168",
+        "ordinary:source": "6.391908375141893e168",
+        "ordinary:amplifier": "3.118004085435006e168",
+        "ordinary:both": "6.391908375141893e168",
+        "ordinary:withoutOwnColor": "6.391908375141893e168",
+        "optimized:none": "3.6858382982229325e174",
+        "optimized:source": "9.373708145470905e174",
+        "optimized:amplifier": "3.995744472673546e174",
+        "optimized:both": "1.2286914253412706e175",
+        "optimized:withoutOwnColor": "1.2286914253412706e175"
+      },
+      "geometrySHA256": {
+        "ordinary:none": "58491604bd824878761ad4b84ea2877570d9e54df9239386b7f8c44fae89bccf",
+        "ordinary:source": "58491604bd824878761ad4b84ea2877570d9e54df9239386b7f8c44fae89bccf",
+        "ordinary:amplifier": "58491604bd824878761ad4b84ea2877570d9e54df9239386b7f8c44fae89bccf",
+        "ordinary:both": "58491604bd824878761ad4b84ea2877570d9e54df9239386b7f8c44fae89bccf",
+        "ordinary:withoutOwnColor": "58491604bd824878761ad4b84ea2877570d9e54df9239386b7f8c44fae89bccf",
+        "optimized:none": "f5c3ea72948778b352a9c0b538201ec9007c18623e2ce5784a787b1a8dce9a4c",
+        "optimized:source": "f5c3ea72948778b352a9c0b538201ec9007c18623e2ce5784a787b1a8dce9a4c",
+        "optimized:amplifier": "f5c3ea72948778b352a9c0b538201ec9007c18623e2ce5784a787b1a8dce9a4c",
+        "optimized:both": "f5c3ea72948778b352a9c0b538201ec9007c18623e2ce5784a787b1a8dce9a4c",
+        "optimized:withoutOwnColor": "f5c3ea72948778b352a9c0b538201ec9007c18623e2ce5784a787b1a8dce9a4c"
+      },
+      "sampleBill": "1e178",
+      "equivalentBillDryHours": "0.7536352799625091",
+      "equivalentBillPaintedHours": "0.2260761099562688",
+      "equivalentBillBeforeOwnInkHours": "0.2260761099562688",
+      "savedPercent": "70.0019205619573"
+    },
+    {
+      "element": "earthWaterWind",
+      "path": "direct",
+      "colorFactorOrdinary": "4.8300976116456775",
+      "colorFactorOptimized": "4.305000000000019",
+      "geometryFactorDry": "49358.302726640424",
+      "geometryFactorPainted": "43992.38075973183",
+      "ownColorFactor": "2.099999999999967",
+      "rates": {
+        "ordinary:none": "2.0391855158857335e168",
+        "ordinary:source": "9.849465089982141e168",
+        "ordinary:amplifier": "2.0391855158857335e168",
+        "ordinary:both": "9.849465089982141e168",
+        "ordinary:withoutOwnColor": "4.690221471419834e168",
+        "optimized:none": "1.0065073600886847e173",
+        "optimized:source": "4.333014185181806e173",
+        "optimized:amplifier": "1.0065073600886847e173",
+        "optimized:both": "4.333014185181806e173",
+        "optimized:withoutOwnColor": "2.063340088181845e173"
+      },
+      "geometrySHA256": {
+        "ordinary:none": "6fb9fa38bd1ce4b203b3b5fc6324cf7c34a4743f6dd721003f3ffccae399e546",
+        "ordinary:source": "6fb9fa38bd1ce4b203b3b5fc6324cf7c34a4743f6dd721003f3ffccae399e546",
+        "ordinary:amplifier": "6fb9fa38bd1ce4b203b3b5fc6324cf7c34a4743f6dd721003f3ffccae399e546",
+        "ordinary:both": "6fb9fa38bd1ce4b203b3b5fc6324cf7c34a4743f6dd721003f3ffccae399e546",
+        "ordinary:withoutOwnColor": "6fb9fa38bd1ce4b203b3b5fc6324cf7c34a4743f6dd721003f3ffccae399e546",
+        "optimized:none": "750724ca6f501fee872234450c09a71778e1b3cce0ec4742837778c2555b635e",
+        "optimized:source": "750724ca6f501fee872234450c09a71778e1b3cce0ec4742837778c2555b635e",
+        "optimized:amplifier": "750724ca6f501fee872234450c09a71778e1b3cce0ec4742837778c2555b635e",
+        "optimized:both": "750724ca6f501fee872234450c09a71778e1b3cce0ec4742837778c2555b635e",
+        "optimized:withoutOwnColor": "750724ca6f501fee872234450c09a71778e1b3cce0ec4742837778c2555b635e"
+      },
+      "sampleBill": "4e178",
+      "equivalentBillDryHours": "110.39274576325106",
+      "equivalentBillPaintedHours": "25.642914230720223",
+      "equivalentBillBeforeOwnInkHours": "53.85011988451162",
+      "savedPercent": "76.7711962833915"
+    },
+    {
+      "element": "earthWaterWind",
+      "path": "factory",
+      "recipe": 21,
+      "colorFactorOrdinary": "2.0500000000000416",
+      "colorFactorOptimized": "3.0749999999998616",
+      "geometryFactorDry": "2364120.8707754016",
+      "geometryFactorPainted": "3546181.3061628714",
+      "ownColorFactor": "1",
+      "rates": {
+        "ordinary:none": "3.051975630761001e167",
+        "ordinary:source": "6.256550043060178e167",
+        "ordinary:amplifier": "3.051975630761001e167",
+        "ordinary:both": "6.256550043060178e167",
+        "ordinary:withoutOwnColor": "6.256550043060178e167",
+        "optimized:none": "7.215239285780003e173",
+        "optimized:source": "2.179506207328695e174",
+        "optimized:amplifier": "7.215239285780003e173",
+        "optimized:both": "2.218686080377251e174",
+        "optimized:withoutOwnColor": "2.218686080377251e174"
+      },
+      "geometrySHA256": {
+        "ordinary:none": "e6de45efca6bd40116746efe8f318927769bbeae57ecb4e6d8594086905f13f1",
+        "ordinary:source": "e6de45efca6bd40116746efe8f318927769bbeae57ecb4e6d8594086905f13f1",
+        "ordinary:amplifier": "e6de45efca6bd40116746efe8f318927769bbeae57ecb4e6d8594086905f13f1",
+        "ordinary:both": "e6de45efca6bd40116746efe8f318927769bbeae57ecb4e6d8594086905f13f1",
+        "ordinary:withoutOwnColor": "e6de45efca6bd40116746efe8f318927769bbeae57ecb4e6d8594086905f13f1",
+        "optimized:none": "ac91932f2ace733b3f38798e29e88dcccc922f991320a18198a39f02a0becb4f",
+        "optimized:source": "ac91932f2ace733b3f38798e29e88dcccc922f991320a18198a39f02a0becb4f",
+        "optimized:amplifier": "ac91932f2ace733b3f38798e29e88dcccc922f991320a18198a39f02a0becb4f",
+        "optimized:both": "ac91932f2ace733b3f38798e29e88dcccc922f991320a18198a39f02a0becb4f",
+        "optimized:withoutOwnColor": "ac91932f2ace733b3f38798e29e88dcccc922f991320a18198a39f02a0becb4f"
+      },
+      "sampleBill": "4e178",
+      "equivalentBillDryHours": "15.399504674791874",
+      "equivalentBillPaintedHours": "5.007968999932543",
+      "equivalentBillBeforeOwnInkHours": "5.007968999932543",
+      "savedPercent": "67.47967479674651"
+    }
+  ],
+  "historicalPaintFunding": [
+    {
+      "ward": 4,
+      "stars": 8,
+      "seconds": 84.4980369924051
+    },
+    {
+      "ward": 5,
+      "stars": 11,
+      "seconds": 71.27983404106635
+    },
+    {
+      "ward": 6,
+      "stars": 4,
+      "seconds": 19759.371931389767
+    }
+  ]
+}

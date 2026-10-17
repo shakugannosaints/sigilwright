@@ -1,0 +1,74 @@
+[
+  {
+    "name": "ward5-dry.txt",
+    "label": "ward5",
+    "variant": "none",
+    "currency": "insight",
+    "rate": "3.00801009991505e124",
+    "geometrySHA256": "acb3864876e48eedd1743799fad1ecea24e1a1ae48f5e8163d14645068cd07a1",
+    "sha256": "ac552bd6bb1d0852303f7373ad11419f2002526765945e427542088d0db79ea4"
+  },
+  {
+    "name": "ward5-painted.txt",
+    "label": "ward5",
+    "variant": "both",
+    "currency": "insight",
+    "rate": "3.0738957848384962e124",
+    "geometrySHA256": "acb3864876e48eedd1743799fad1ecea24e1a1ae48f5e8163d14645068cd07a1",
+    "sha256": "5034059cd9b075ef3e3c71c2e23900e1e2116beb5a04a1e1e296d46afcf4e75f"
+  },
+  {
+    "name": "ward6-dry.txt",
+    "label": "ward6",
+    "variant": "none",
+    "currency": "insight",
+    "rate": "2.277287804287184e146",
+    "geometrySHA256": "11bbaf8d4480a0124e5aea3f0519facde3b23eea1d36d1a5399edef0498bdf02",
+    "sha256": "fa1b0d6e540ff4fb1dd4ae064c233174465c16abd3f0112b0503f5603da82ada"
+  },
+  {
+    "name": "ward6-painted.txt",
+    "label": "ward6",
+    "variant": "both",
+    "currency": "insight",
+    "rate": "1.028986140525958e147",
+    "geometrySHA256": "11bbaf8d4480a0124e5aea3f0519facde3b23eea1d36d1a5399edef0498bdf02",
+    "sha256": "dcf140dc14df5b5eb9aebbb7eed232a857632a95bd6b21a2282665cd4a5e11de"
+  },
+  {
+    "name": "graduated-dry.txt",
+    "label": "graduated",
+    "variant": "none",
+    "currency": "insight",
+    "rate": "2.4375870156866255e195",
+    "geometrySHA256": "aea0740e0f54376615aea1cbb9d1b9ad042f7ce146fac407ff50b1316934d076",
+    "sha256": "7533338e3bc2b5134018000859149172442bc06cbbdac3aa2c4bd001de7d505f"
+  },
+  {
+    "name": "graduated-painted.txt",
+    "label": "graduated",
+    "variant": "both",
+    "currency": "insight",
+    "rate": "1.4236653025692378e196",
+    "geometrySHA256": "aea0740e0f54376615aea1cbb9d1b9ad042f7ce146fac407ff50b1316934d076",
+    "sha256": "76d54ea3a772a70eb37b6af762431b76f589138f5e1419743711ccb53045f1f2"
+  },
+  {
+    "name": "post-final-dry.txt",
+    "label": "post-final",
+    "variant": "none",
+    "currency": "insight",
+    "rate": "6.1474825749092705e200",
+    "geometrySHA256": "535f52bcef7b5bbedc685dab229fcc94c754bd729443beb7db2c6af17242ba94",
+    "sha256": "f1eb2df15a089cd3f3d019a566eb34bd0a36e46714e4dc6ef5a9e2b8a5a5ecd2"
+  },
+  {
+    "name": "post-final-painted.txt",
+    "label": "post-final",
+    "variant": "both",
+    "currency": "insight",
+    "rate": "5.937735166783501e201",
+    "geometrySHA256": "535f52bcef7b5bbedc685dab229fcc94c754bd729443beb7db2c6af17242ba94",
+    "sha256": "4e01acc2a13c648eb5dd4ada0e17f8cc948ee8d17303fa8f0e54bd006dc7a0ae"
+  }
+]

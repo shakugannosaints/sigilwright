@@ -1,0 +1,36 @@
+{
+  "baseCommit": "6dd0e89a437a9d8ed9e56b4b8a4672283aa75ed5",
+  "productionCodeChanged": false,
+  "nativeIndependentDelivery": {
+    "main": 120,
+    "post": 120,
+    "total": 240,
+    "maxAllowedRelativeError": 1e-09,
+    "result": "passed"
+  },
+  "counterpartChecks": {
+    "mainCheckpointCount": 10,
+    "mainResourceRows": 30,
+    "postRouteRows": 12,
+    "identicalGeometryAndPaidNumericState": true,
+    "positiveDelivery": true
+  },
+  "inspectionSaves": {
+    "count": 8,
+    "nativeExportImportRoundTrip": true,
+    "restoredGeometryAndIncome": "passed"
+  },
+  "tests": {
+    "command": "pnpm exec vitest run tests/color-geometry-pair.test.ts tests/planar-color-calibration.test.ts",
+    "passed": 8,
+    "failed": 0
+  },
+  "typecheck": {
+    "command": "pnpm typecheck",
+    "exitCode": 0
+  },
+  "arithmeticAndCsv": "passed",
+  "fullCampaignPairRun": false,
+  "browserOrVisualAcceptance": false,
+  "scope": "Fixed-state production attribution and equal-work waiting times. Historical color purchases are reported separately; no complete campaign timing comparison is claimed."
+}
