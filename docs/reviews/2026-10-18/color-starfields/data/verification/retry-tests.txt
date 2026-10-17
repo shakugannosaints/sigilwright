@@ -1,0 +1,13 @@
+
+> sigilwright@0.4.0.1 test D:\games\sigilwright
+> vitest run "tests/source-package.test.mjs" "tests/sub-load-report.test.ts" "tests/paint-branches.test.ts" "tests/wiki-reference.test.ts" "--maxWorkers=1"
+
+
+ RUN  v5.0.2 D:/games/sigilwright
+
+
+ Test Files  4 passed (4)
+      Tests  30 passed (30)
+   Start at  02:26:45
+   Duration  39.17s (tests 90%, transform 7%, import 3%)
+

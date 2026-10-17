@@ -22,11 +22,11 @@ export class EconomicPreviewEngine {
     if (!this.game) throw new Error('Economic preview requires an initial snapshot')
     if(request.refine){
       const g=this.game,id=request.refine,level=g.researchLevel(id),star=paintStar(id)
-      if(star ? !id.includes('.refine')||!g.starReady(id) : !id.startsWith('r.coating.refine.')||!g.researchReady(id)||level>=g.researchLimit(id))throw new Error('paint.invalid')
+      if(star ? !Object.keys(star.targets).length||!g.starReady(id) : !id.startsWith('r.coating.refine.')||!g.researchReady(id)||level>=g.researchLimit(id))throw new Error('paint.invalid')
       const snapshot=star?serialize(g.state):undefined
       const before=economicPreview(g,request.doc,request.id)
       const geometry=g.analyzeDoc(request.doc,request.id)
-      const follows = id.endsWith('.ampFollow') || !!star && g.researchLevel('r.coating.refine.ampFollow') < (star.receipts['r.coating.refine.ampFollow'] ?? 0)
+      const follows = id.endsWith('.ampFollow') || star?.targets.ampFollow !== undefined
       const kind = geometry.kind === 'amplifier' ? follows ? 'ampFollow' : 'ampCapacity' : undefined
       const rate=(economy:NonNullable<typeof before>)=> kind === 'ampFollow' ? String(100 * (economy.paint?.amplifier?.follow ?? 0))
         : kind === 'ampCapacity' ? amplifierCapacity({ stats:g.stats,analysis:{...geometry,economy} }).toString()

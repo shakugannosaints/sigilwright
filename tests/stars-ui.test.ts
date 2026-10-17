@@ -30,16 +30,16 @@ const html = () => renderToStaticMarkup(createElement(stars.Stars))
 const button = () => html().match(/<button[^>]*class="[^"]*st-lightall[^"]*"[^>]*>/)?.[0]
 
 describe('persistent star bulk action', () => {
-  it('shows three currency skies and surrounds the main constellation with its coloring branch',()=>{
+  it('shows three currency skies and shares the natural field of the main constellation with its coloring branch',()=>{
     const markup=html()
     expect(markup.match(/data-star-chart=/g)).toHaveLength(3)
     expect(markup).toContain('data-guide="star-s.dawn"')
     expect(markup).toContain('data-guide="star-s.paintDust.entry"')
     expect(markup).not.toContain('data-paint-chart')
-    ui.useUI.setState({starSky:'paintCrown',starFocus:'s.paintCrown.fusion'})
+    ui.useUI.setState({starSky:'paintCrown',starFocus:'s.paintCrown.fusion1'})
     expect(html()).toContain('data-star-field="crown"')
     expect(html()).toContain('data-guide="star-c.hand"')
-    expect(html()).toContain('data-guide="star-s.paintCrown.fusion"')
+    expect(html()).toContain('data-guide="star-s.paintCrown.fusion1"')
     runtime.replaceGame(new Game())
     expect(ui.useUI.getState().starFocus).toBeUndefined()
   })

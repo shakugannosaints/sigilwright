@@ -1,3 +1,4 @@
+import { paintStarParams } from '../../core/paint/stars'
 import { useEffect, useRef } from 'react'
 import { SidePanel, usePanelLayout } from '../kit/SidePanel'
 import { useShellDisplay } from '../shell/ShellDisplay'
@@ -304,8 +305,6 @@ export function Stars() {
         <svg ref={camera.svg} viewBox={camera.viewBox} {...camera.events} preserveAspectRatio="xMidYMid meet" className={`st-svg sky-${sky}`}>
           <g className="st-sky-dots" aria-hidden="true">
             {Array.from({length:160},(_,i)=><circle key={i} cx={-400+((i*137.507)%1800)} cy={-260+((i*i*73.19)%1180)} r={i%11===0?1.7:.8} opacity={.15+(i%5)*.09}/>)}
-            <ellipse cx={500} cy={320} rx={780} ry={480}/>
-            <ellipse cx={500} cy={320} rx={808} ry={500}/>
           </g>
           <SkyGrid sky={sky} />
           <StarDust burst={music.burst} reduced={reduced} field />
@@ -333,21 +332,21 @@ export function Stars() {
             const afford = ready && (s.res[cur]?.gte(cost) ?? false)
             const missing = st.requires.filter(id => !lit.has(id))
             const missingResearch = s.starHistory.includes(st.id) ? [] : (st.requiresResearch ?? []).filter(id => !game.hasResearch(id))
-            const missingFlag = !s.starHistory.includes(st.id) && st.requiresFlag && !s.flags[st.requiresFlag] ? st.requiresFlag : undefined
+            const missingFlags = s.starHistory.includes(st.id) ? [] : [...(st.requiresFlag ? [st.requiresFlag] : []),...(st.requiresFlags ?? [])].filter(flag => !s.flags[flag])
             const conditions = !on ? [
               ...((st.tier ?? 1) > s.ward && !(st.paint && s.starHistory.includes(st.id)) ? [t('stars.needTier', { tier: st.tier ?? 1 })] : []),
               ...(missing.length ? [t('stars.needStars', { names: missing.map(id => t(R.stars.must(id).nameKey)).join(listSeparator()) })] : []),
               ...(missingResearch.length ? [t('stars.needResearch', { names: missingResearch.map(id => t(R.research.must(id).nameKey)).join(listSeparator()) })] : []),
-              ...(missingFlag ? [researchFlagText(missingFlag, nf)] : []),
+              ...missingFlags.map(flag => researchFlagText(flag, nf)),
               ...(!(s.res[cur]?.gte(cost) ?? false) ? [t('stars.needCurrency', { name: t(`res.${cur}`) })] : []),
             ] : []
             return (
-              <Tip key={st.id} content={() => <TipBody title={t(st.nameKey)} body={t(st.descKey)}
+              <Tip key={st.id} content={() => <TipBody title={t(st.nameKey)} body={t(st.descKey,paintStarParams(st.id))}
                 extra={!on ? <div style={{ marginTop: 6 }}><div className="mono"><ResGlyph id={cur} size={12} /> {fmt(cost, nf)}</div>
                   {conditions.map(text => <div key={text} className="dim">{text}</div>)}
                 </div> : <div className="mono">{t('stars.note', { note })}</div>} />}>
                 <g role="button" tabIndex={0} aria-label={on ? `${t(st.nameKey)} · ${note}` : t(st.nameKey)} aria-disabled={!on && !afford}
-                  data-note={on ? STAR_NOTES[degree] : undefined} data-octave={on?5+octave:undefined} data-paint-star={st.paint||undefined} data-search-title={t(st.nameKey)} data-search-text={t(st.descKey)} data-guide={`star-${st.id}`} className={`st-star ${on ? 'on' : ready ? (afford ? 'ready afford' : 'ready') : 'locked'}${music.playing === st.id ? ' playing' : ''}`}
+                  data-note={on ? STAR_NOTES[degree] : undefined} data-octave={on?5+octave:undefined} data-paint-star={st.paint||undefined} data-search-title={t(st.nameKey)} data-search-text={t(st.descKey,paintStarParams(st.id))} data-guide={`star-${st.id}`} className={`st-star ${on ? 'on' : ready ? (afford ? 'ready afford' : 'ready') : 'locked'}${music.playing === st.id ? ' playing' : ''}`}
                   onClick={activate} onKeyDown={e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); activate() } }}>
                   <title>{[t(st.nameKey), ...conditions].join(' · ')}</title>
                   <circle cx={st.x} cy={st.y} r={30} className="st-hit" />

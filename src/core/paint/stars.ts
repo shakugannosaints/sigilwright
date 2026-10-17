@@ -1,100 +1,82 @@
 import type { GameState, StarSky } from '../economy/types'
-import { PAINT_LAWS, type PaintLaw } from './types'
-import type { ElementId } from '../sigil/types'
-import { elementBases } from '../elements'
-import { EXTENDED_FUSED_ELEMENTS, TERNARY_ELEMENTS } from '../sigil/types'
+import { PAINT_LAWS, paintCoefficient, type PaintLaw } from './types'
+import { LEGACY_PAINT_STARS } from './legacy-stars'
+import { PAINT_STARS } from './star-definitions'
+export { PAINT_STARS } from './star-definitions'
 
 export type PaintSky = 'paintDust' | 'paintCrown' | 'paintSeal'
 export type PaintTool = 'stroke' | 'section' | 'fill' | 'band' | 'confluence'
+export type PaintStage = 'iv0' | 'iv1' | 'iv2' | 'v0' | 'v1' | 'vi0' | 'vi1' | 'vi2' | 'post' | 'extreme'
 export interface PaintStar {
-  id: string; sky: PaintSky; requires: string[]; research: string[]
-  receipts: Record<string, number>; tool?: PaintTool; grade?: number
-  x: number; y: number
+  id: string; sky: PaintSky; branch: 'source' | 'structure' | 'reference' | 'amplifier' | 'quota'
+  stage: PaintStage; tier: number; requires: string[]; research: string[]; flags: string[]
+  receipts: Record<string, number>; targets: Partial<Record<PaintLaw, number>>
+  tool?: PaintTool; grade?: number; x: number; y: number
 }
-const colorReceipt = (e: ElementId) => e === 'fire' ? 'r.coating.entry' : 'r.coating.color.' + e
-export const PAINT_STARS: PaintStar[] = []
-const add = (sky: PaintSky, key: string, requires: string[], receipts: Record<string, number>,
-  research: string[] = [], extra: Partial<Pick<PaintStar, 'tool' | 'grade'>> = {}) => {
-  const i = PAINT_STARS.filter(s => s.sky === sky).length
-  const s: PaintStar = { id: 's.' + sky + '.' + key, sky, requires, receipts, research,
-    x: i === 0 ? 500 : 100 + ((i - 1) % 5) * 200, y: i === 0 ? 65 : 190 + Math.floor((i - 1) / 5) * 105, ...extra }
-  PAINT_STARS.push(s); return s.id
-}
-const dust = 'paintDust', crown = 'paintCrown', seal = 'paintSeal'
-const entry = add(dust, 'entry', [], { 'r.coating.entry': 1 }, [], { tool: 'stroke', grade: 1 })
-for (const [color, geometry] of [['earth', 'r.square'], ['water', 'r.hex'], ['wind', 'r.segment']] as const)
-  add(dust, color, [entry], { [colorReceipt(color)]: 1 }, [geometry])
-add(dust, 'section', [entry], { 'r.coating.tool.section': 1 }, [], { tool: 'section' })
-const region = add(dust, 'region', [entry], { 'r.coating.tool.fill': 1, 'r.coating.law.coreRegion': 1 }, [], { tool: 'fill' })
-const quota = (sky: PaintSky, n: number, requires: string[]) => add(sky, 'quota' + n, requires, { 'r.coating.capacity': n }, [], { grade: n + 1 })
-const refine = (sky: PaintSky, n: number, requires: string[]) => add(sky, 'refine' + n, requires,
-  Object.fromEntries(PAINT_LAWS.map(law => ['r.coating.refine.' + law, n * 2])))
-const q1 = quota(dust, 1, [entry])
-const f1 = refine(dust, 1, [entry]); refine(dust, 2, [f1, q1])
-
-const fusion = add(crown, 'fusion', [region], { 'r.coating.law.fusionRegion': 1, 'r.coating.tool.confluence': 1 }, ['r.fusion'], { tool: 'confluence' })
-for (const color of ['steam', 'magma', 'thunder', 'dust'] as const)
-  add(crown, color, [fusion, ...(elementBases(color) ?? []).map(e => e === 'fire' ? entry : 's.paintDust.' + e)], { [colorReceipt(color)]: 1 })
-add(crown, 'symmetry', [entry], { 'r.coating.law.symmetry': 1 }, ['r.symcap2'])
-add(crown, 'reference', [entry], { 'r.coating.law.reference': 1 }, ['r.sub'])
-const q2 = quota(crown, 2, [q1, fusion]), q3 = quota(crown, 3, [q2])
-const f3 = refine(crown, 3, ['s.paintDust.refine2', q2]); refine(crown, 4, [f3, q3])
-
-const ring = add(seal, 'ring', [region], { 'r.coating.tool.band': 1, 'r.coating.law.boundary': 1 }, [], { tool: 'band' })
-add(seal, 'aether', [entry], { 'r.coating.color.aether': 1 }, ['r.pent'])
-
-const amp = add(seal, 'ampCapacity', [ring], { 'r.coating.law.ampCapacity': 1 }, ['r.amplifier'])
-add(seal, 'ampFollow', [amp], { 'r.coating.law.ampFollow': 1 })
-const q4 = quota(seal, 4, [q3, ring]), q5 = quota(seal, 5, [q4])
-const f5 = refine(seal, 5, ['s.paintCrown.refine4', q4]); refine(seal, 6, [f5, q5])
-
-// Appended after all original positions; no earlier chart is moved.
-for (const color of [...EXTENDED_FUSED_ELEMENTS, ...TERNARY_ELEMENTS])
-  add(seal, color, [fusion, ...(elementBases(color) ?? []).map(e=>e==='fire'?entry:'s.paintDust.'+e)],
-    { [colorReceipt(color)]:1 }, ['r.elements.sample.'+color])
-
 export const paintStar = (id: string) => PAINT_STARS.find(s => s.id === id)
-export const isPaintSky = (sky: StarSky): sky is PaintSky => sky === dust || sky === crown || sky === seal
+export const paintStarParams = (id: string) => {
+  const star = paintStar(id), value = star && Object.values(star.targets)[0]
+  return {v:value === undefined ? '' : String(Number(value.toFixed(4))), budget:star?.grade ? [8,12,18,26,36,48][star.grade-1] : ''}
+}
+export const isPaintSky = (sky: StarSky): sky is PaintSky => ['paintDust','paintCrown','paintSeal'].includes(sky)
+const lawReceipt = (law: PaintLaw) => law === 'core' ? 'r.coating.entry' : 'r.coating.law.' + law
+const putReceipts = (s: GameState, receipts: Record<string, number>) => {
+  for (const [id, level] of Object.entries(receipts)) {
+    if (!s.research.includes(id)) s.research.push(id)
+    s.researchLv[id] = Math.max(s.researchLv[id] ?? 0, level)
+    if (!s.researchHistory.includes(id)) s.researchHistory.push(id)
+  }
+}
 export function applyPaintStar(s: GameState, id: string): void {
   const star = paintStar(id)
   if (!star) return
-  for (const [receipt, level] of Object.entries(star.receipts)) {
-    if (!s.research.includes(receipt)) s.research.push(receipt)
-    s.researchLv[receipt] = Math.max(s.researchLv[receipt] ?? 0, level)
-    if (!s.researchHistory.includes(receipt)) s.researchHistory.push(receipt)
-  }
-  for (const law of PAINT_LAWS) if (s.research.includes(law === 'core' ? 'r.coating.entry' : 'r.coating.law.' + law))
-    s.rules['paint.' + law] = 'mastered'
+  putReceipts(s, star.receipts)
+  for (const [law, target] of Object.entries(star.targets))
+    s.flags['coating.target.' + law] = Math.max(s.flags['coating.target.' + law] ?? 0, target)
+  for (const law of PAINT_LAWS) if (s.research.includes(lawReceipt(law))) s.rules['paint.' + law] = 'mastered'
 }
-/** Old purchases remain receipts; no balance, artwork or progress is consumed. */
+/** Preserve paid per-law floors, including future-law prepayment, without granting its license. */
 export function migratePaintStars(s: GameState): void {
-  if (!s.flags['fix.paintStars']) {
-    if (s.research.includes('r.coating.entry')) {
-      s.flags['coating.legacyTools'] = 1
-      const oldStages = ['r.spiral', 'r.ley', 'r.ley2', 'r.sub.full', 'r.sub.follow3', 'r.sub.follow4']
-      s.flags['coating.legacyGrade'] = Math.max(s.flags['coating.legacyGrade'] ?? 1,
-        oldStages.reduce((n, id, i) => s.research.includes(id) ? i + 1 : n, 1))
-      if (!s.research.includes('r.coating.law.coreRegion')) s.research.push('r.coating.law.coreRegion')
-      for (const tool of ['section', 'fill', 'band', 'confluence'])
-        if (!s.research.includes('r.coating.tool.' + tool)) s.research.push('r.coating.tool.' + tool)
+  if (!s.flags['fix.paintBranches']) {
+    // Replay the former common-refinement receipts before converting the entitlement.
+    for (const id of s.stars) {
+      const old = LEGACY_PAINT_STARS.find(star => star.id === id)
+      if (old) putReceipts(s, old.receipts)
     }
+    if (!s.flags['fix.paintStars'] && s.research.includes('r.coating.entry')) {
+      s.flags['coating.legacyTools'] = 1
+      const stages = ['r.spiral','r.ley','r.ley2','r.sub.full','r.sub.follow3','r.sub.follow4']
+      s.flags['coating.legacyGrade'] = Math.max(s.flags['coating.legacyGrade'] ?? 1,
+        stages.reduce((n,id,i) => s.research.includes(id) ? i + 1 : n, 1))
+      putReceipts(s, Object.fromEntries(['section','fill','band','confluence'].map(t => ['r.coating.tool.' + t,1])))
+      putReceipts(s, {'r.coating.law.coreRegion':1})
+    }
+    for (const law of PAINT_LAWS) {
+      const level = s.researchLv['r.coating.refine.' + law] ?? 0
+      if (level > 0 || s.research.includes(lawReceipt(law))) {
+        const floor = paintCoefficient({version:1,mode:'planar',grade:6,budget:48,colors:[],laws:[],levels:{[law]:level}},law)
+        s.flags['coating.legacy.' + law] = Math.max(s.flags['coating.legacy.' + law] ?? 0, floor)
+      }
+    }
+    // Only equivalent paid rights light new nodes. Unpurchased colors/laws stay locked.
     for (const star of PAINT_STARS) {
-      const owned = Object.entries(star.receipts).every(([id, level]) =>
+      const license = Object.keys(star.receipts).some(id => id === 'r.coating.entry' || id.startsWith('r.coating.law.'))
+      const owned = Object.entries(star.receipts).every(([id,level]) =>
         (s.research.includes(id) ? s.researchLv[id] ?? 1 : 0) >= level)
-      const oldTool = s.flags['coating.legacyTools'] && star.tool && ['stroke', 'section', 'fill', 'band', 'confluence'].includes(star.tool)
-      // Tool-only history does not grant an unpurchased economic law.
-      if (owned || oldTool && star.tool === 'section') {
+        && (license || Object.entries(star.targets).every(([law,target]) => (s.flags['coating.legacy.' + law] ?? 0) + 1e-12 >= target))
+      if (owned) {
         if (!s.stars.includes(star.id)) s.stars.push(star.id)
         if (!s.starHistory.includes(star.id)) s.starHistory.push(star.id)
       }
     }
+    s.flags['fix.paintBranches'] = 1
     s.flags['fix.paintStars'] = 1
   }
-  for (const id of s.stars) applyPaintStar(s, id)
+  for (const id of s.stars) applyPaintStar(s,id)
 }
 export function paintTools(s: Pick<GameState, 'research' | 'flags'>): PaintTool[] {
   if (!s.research.includes('r.coating.entry')) return []
-  if (s.flags['coating.legacyTools']) return ['stroke', 'section', 'fill', 'band', 'confluence']
-  return ['stroke' as const, ...(['section', 'fill', 'band', 'confluence'] as const).filter(tool => s.research.includes('r.coating.tool.' + tool))]
+  if (s.flags['coating.legacyTools']) return ['stroke','section','fill','band','confluence']
+  return ['stroke' as const,...(['section','fill','band','confluence'] as const).filter(tool => s.research.includes('r.coating.tool.' + tool))]
 }
-export const paintLawStar = (law: PaintLaw) => PAINT_STARS.find(s => s.receipts[law === 'core' ? 'r.coating.entry' : 'r.coating.law.' + law])?.id
+export const paintLawStar = (law: PaintLaw) => PAINT_STARS.find(s => s.receipts[lawReceipt(law)])?.id

@@ -5,7 +5,7 @@ import { newSpeedrun, type SaveMode } from './speedrun'
 import { newPrestigeLedger } from './prestige-ledger'
 
 export const SCHEMA = 18
-export const ECONOMY_VERSION = 16
+export const ECONOMY_VERSION = 17
 
 /** All prestige layers start a fresh run, including automation's per-run observations. */
 export function newRun(now = Date.now()): GameState['run'] {
@@ -56,7 +56,7 @@ export function newState(now = Date.now(), mode: SaveMode = 'normal'): GameState
     familiars: {},
     automation: { clockProtectAscend: true, scribeOnlyKnown: false, target: '', ascendTarget: '', unityTarget: '', ascendGain: '1', unityGain: '1', queue: [], supply: false, supplyCurrency: '', supplyMode: 'goal', supplyWeights: {} },
     // Stage counts accompany paid fractions when balance divides an existing course.
-    flags: { 'fix.paintStars':1, 'fix.coatingEntry':1, 'fix.coating1':1, 'fix.retiredStage':1, 'fix.crownRebuild': 1, 'fix.investmentRebuild': 1, 'fix.courseStages': 1, 'fix.courseGranularity': 1,
+    flags: { 'fix.paintBranches':1, 'fix.paintStars':1, 'fix.coatingEntry':1, 'fix.coating1':1, 'fix.retiredStage':1, 'fix.crownRebuild': 1, 'fix.investmentRebuild': 1, 'fix.courseStages': 1, 'fix.courseGranularity': 1,
       'fix.courseSteps.2': R.research.get('r.course.2.1')?.levels ?? 16,
       'fix.courseSteps.3': R.research.get('r.course.3.1')?.levels ?? 24,
       'fix.courseSteps.4': R.research.get('r.course.4.1')?.levels ?? 24,

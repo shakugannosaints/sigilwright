@@ -1,7 +1,7 @@
 # 技术交接
 
 - 二维交融区域取产物色面积覆盖与真实交融边界内侧覆盖中的较高评分，完整填色与产物色环带等效；不随宽度、分层或细分增加。`paint/confluence.ts` 是工具与 `fill range=confluence width=0.2` 的共用几何，内圈为颜色分界，不创建图元。边界分段沿同一真实边界工作，中央可留空。参见 `tests/paint-confluence-band.test.ts`。
-- 二维染色经济语义为 `coating:13`。来源仍取 `max(同色成核, 阵核区域) + 分色对称`；二维基本配色系数为 0.15～1.05，分色对称为 0.05～1.95，最高来源倍率仍为 ×4。分色对称各用一半评分比较完整单元的线条／区域配色和外环与实际来源的角度对应，只增强参与来源；空白、复制、数量、环宽均不增加倍率。`paint/pattern.ts` 比较物理线条及解析颜色公共细分，`paint/ring.ts` 用实际阵核顶点的角度范围比较描弧段或相邻环带填色，`paint/field.ts` 只做颜色积分，不证明几何。对应工作超限标记 `regionsComplete:false` 并保留未染色基础产出。额度与稀释沿用原合同。工具的来源位置吸附、环带分段和旋转涂色必须共用几何角度范围；环带两条径向颜色分界不生成图元。见 [成长与结算](design/graduation-coating.md) 及 `tests/paint-correspondence.test.ts`。
+- 二维染色经济语义为 `coating:14`。来源仍取 `max(同色成核, 阵核区域) + 分色对称`；二维基本配色系数为 0.15～1.05，分色对称为 0.05～1.95，最高来源倍率仍为 ×4。分色对称各用一半评分比较完整单元的线条／区域配色和外环与实际来源的角度对应，只增强参与来源；空白、复制、数量、环宽均不增加倍率。`paint/pattern.ts` 比较物理线条及解析颜色公共细分，`paint/ring.ts` 用实际阵核顶点的角度范围比较描弧段或相邻环带填色，`paint/field.ts` 只做颜色积分，不证明几何。对应工作超限标记 `regionsComplete:false` 并保留未染色基础产出。额度与稀释沿用原合同。工具的来源位置吸附、环带分段和旋转涂色必须共用几何角度范围；环带两条径向颜色分界不生成图元。见 [成长与结算](design/graduation-coating.md) 及 `tests/paint-correspondence.test.ts`。
 
 - `Game.precision()` 与 `ctx()` 是只读查询，不能在说明渲染时更新永久精度。`rememberPrecision()` 仅在 Game 初始化和 `invalidate('stats')` 能力提交时更新 `life.precisionBest`，先于 `change` 通知；`invalidate('flow')` 不写纪录。旧精研自动迁移仅处理历史 `r.d.*`，不要按共享的 UI 分支把染色精研补满。固定基准曲线贡献仍是移除本层圆弧／曲线前后的全部几何品质差：不同半径的外圆弧可经回响贡献正差值，真正重合的圆弧贡献为零；是否合格还要检查占比与门槛。核查与回归见 [曲线及只读核查](reviews/2026-10-16/curve-codex-readonly/README.md)。
 
@@ -354,13 +354,13 @@ Shell 首次启动现在通过 `shellCacheSeed` 将入场已准备的缓存交�
 固定曲线证明的跨启动复用见 [曲线证明缓存](reviews/2026-10-13/curve-proofs/README.md)。`CurveProofStorage` 与物理事实同数据库，但用独立 `curves` 记录、256 条／2MiB 文本预算和 SHA／Worker URL 版本校验；二者并行读写、独立失效。证明包含实际正文、全部引用正文、经济／几何上下文、分数及完整 quality，不能按原 revision-only `curveScoreKey` 持久接纳。Game 的导出还检查计算时上下文与不可变正文身份签名（弱身份池，不持有旧 state／正文）；同 rev 替换来源引用正文不能把旧证明重新标成新正文。保存正文的原地修改仍须推进 rev／invalidate。`SaveSimulationEngine` 在模拟前通过 `rememberCurveProof` 接纳、消费种子，然后沿用原 tick／bestCurveP；失败仍完整计算。最终 handoff 前保存，只减少重开成本，不改变固定容量 80／精度 0.03 的评分或资源／事件。不要把并行 restoreMs 相加，曲线读写 wall time 会包含物理包的同步编解码调度。
 
 
-染色在星尘／冕晶／律印三片主星空的外围购买，星尘Ⅰ～Ⅴ保留为内部星座；UI 不再增加独立染色页签。`ui/stars/field.ts` 只负责组合展示、外围弧线和标签避让；内部 paintDust／paintCrown／paintSeal 继续作为货币／权益分组。`starFocus` 仅定位同一画布，换存档清除；主星座与染色批量购买分开。`core/paint/stars.ts` 存权益和星位依赖，`content/economy/paint-balance.ts` 存 IV～VI／毕业后的里程碑，`content/economy/planar-prices.ts` 存固定首购费用。新增染色首购至少第四章 `r.sub.curve`，各工具和颜色跟随具体研究，最后五个星位还要求 `ending`；`StarDef.requiresFlag` 与研究前置均在 `starReady` 和星图条件提示中处理。付费历史免除新增染色的阶段／研究／毕业门槛，保留原支付价格，不追回旧权益。旧 r.coating.* 全部 retired，只作凭据；`lightStar` 真实扣款后 `applyPaintStar` 写权益。六次共同精研与五次扩容沿用原系数。详见 [染色成长与结算](design/graduation-coating.md)及其校准报告。
+染色已采用 56 个自然星位（星尘 13／冕晶 18／律印 25），坐标、依赖、章节／研究／作品条件、许可与累计强度统一位于 `core/paint/star-definitions.ts`；`paint-balance.ts` 仅为旧工具兼容导出。固定账单仍在 `planar-prices.ts`。新档按分支购买；强化节点只写 `coating.target.<law>`，首个节点才写许可，来源描线／填色共用强度但仍择优。`PaintContext.coefficients` 由 `paintCoefficient` 统一读取；第四章同色环带可实际取得 0.20／0.30，不能再被旧零级基数 1 顶高。新购买至少第四章 `r.sub.curve`；作品二／四／六分段开放，毕业后才开放玄墨与扩展墨色，额度 48 另需雾／壤材料研究。旧共同精研和逐法则等级由 `fix.paintBranches` 幂等保存为 `coating.legacy.<law>` 系数下限。未来预付可映射强化，绝不能因此授予未购许可；`legacy-stars.ts` 是旧 34 星位的只读凭据快照。旧支付价、工具和作品保留。schema 18／经济版本 17。见[染色成长与结算](design/graduation-coating.md)及[接入校准](reviews/2026-10-18/color-starfields/README.md)。
 
-深层染色诊断不可展开为整棵实例树。`paint/details.ts` 在本地数值结算完毕后投影有限子阵明细（512 项继承明细／2048 条证据），完整数量／倍率范围和 quotaScores 独立累计；超限只截详情，不改变 complete、额度或 Decimal 输出。经济缓存 coating epoch 为 13。整批描线的 `overpaintIntervals` 只对真正重合的曲线区间计工作预算，不按不同圆半径／不共线线段的笛卡尔积扣预算。`paint-nested-details.test.ts` 核对约 240 万逻辑来源的完整结算、计数及明细体积；`paint-budget-regression` 保留无截断诊断参考，防止出现诊断导致的假零。校准加载器使用 paintDetails: summary，完整贡献数量、额度及物理预算不变，`simulator-planar-diagnostics.test.mjs` 核对其数值和原生配送与正式模式一致。
+深层染色诊断不可展开为整棵实例树。`paint/details.ts` 在本地数值结算完毕后投影有限子阵明细（512 项继承明细／2048 条证据），完整数量／倍率范围和 quotaScores 独立累计；超限只截详情，不改变 complete、额度或 Decimal 输出。经济缓存 coating epoch 为 14。整批描线的 `overpaintIntervals` 只对真正重合的曲线区间计工作预算，不按不同圆半径／不共线线段的笛卡尔积扣预算。`paint-nested-details.test.ts` 核对约 240 万逻辑来源的完整结算、计数及明细体积；`paint-budget-regression` 保留无截断诊断参考，防止出现诊断导致的假零。校准加载器使用 paintDetails: summary，完整贡献数量、额度及物理预算不变，`simulator-planar-diagnostics.test.mjs` 核对其数值和原生配送与正式模式一致。
 
-当前 III～VI 固定研究费用及七项毕业委托取 `content/economy/planar-prices.ts`，覆盖旧 BAL.v9/v11 对应币种，保留有限研究的成长曲线；原有主星座价格和 I～II 课程不变。`compile-planar-prices.mjs` 只接受完整离线报价；与训练共用 `research-price-floors.ts`，在付款前执行同币种前置约束，保留有限成长。阶段内固定语义购买次序、保护目标资金，训练与固定验收均抑制其他新染色自动购买；不能按被训练的费用重排策略。最终三位有效数字的固定表由真实新档重跑验证。`subarray-route-v5.mjs --designs=adaptive --colors=on --color-purchases=staged` 在各阶段比较合法引用数量，实际使用染色并主动支付已开放能力；`--post-hours` 单独限制毕业后的筹资，优化方案额外比较半径／包络与负载。配置搜索按独立配送公式排序，选定后回到 Game.rate 并逐次核对误差；原生付款、结算、重置和恢复始终由 Game 执行。`--compile/--training-prices` 是报价训练，不能作为固定价格验收；默认无 --start 的旧 III 入口仍是反事实样本。前两章用 calibrate.mjs 从未注资新档推进，保留输入校验值再续跑。绘图和决策即时，支持投资只在目标还需至少 30 秒时考虑，报告的经济时间不等于真人操作时间。 归档中的 `*.txt.gz` 是供 CLI `--start` 读取的原生 JSON；UI 检查使用校准报告提供的 SW1 存档包，编码需经正式 pack/unpack/importSave 往返。固定价新档、同档毕业后对照及完整明细冷算的可复现数据见 [二维染色校准](reviews/2026-10-17/planar-color-calibration/README.md)。
+当前 III～VI 固定研究费用及七项毕业委托取 `content/economy/planar-prices.ts`，覆盖旧 BAL.v9/v11 对应币种，保留有限研究的成长曲线；原有主星座价格和 I～II 课程不变。`compile-planar-prices.mjs` 只接受完整离线报价；与训练共用 `research-price-floors.ts`，在付款前执行同币种前置约束，保留有限成长。阶段内固定语义购买次序、保护目标资金，训练与固定验收均抑制其他新染色自动购买；不能按被训练的费用重排策略。最终三位有效数字的固定表由真实新档重跑验证。`subarray-route-v5.mjs --designs=adaptive --colors=on --color-purchases=staged` 在各阶段比较合法引用数量，实际使用染色并主动支付已开放能力；`--post-hours` 单独限制毕业后的筹资，优化方案额外比较半径／包络与负载。配置搜索按独立配送公式排序，选定后回到 Game.rate 并逐次核对误差；原生付款、结算、重置和恢复始终由 Game 执行。`--compile/--training-prices` 是报价训练，不能作为固定价格验收；默认无 --start 的旧 III 入口仍是反事实样本。前两章用 calibrate.mjs 从未注资新档推进，保留输入校验值再续跑。绘图和决策即时，支持投资只在目标还需至少 30 秒时考虑，报告的经济时间不等于真人操作时间。 为染色预留的本币须同时保护普通升级与主星座购买，已购恢复可以先消费并由真实资金补足。报价训练会改变重置与投资轨迹，不能把其目标时间当作冻结价格后的实际时间。 归档中的 `*.txt.gz` 是供 CLI `--start` 读取的原生 JSON；UI 检查使用校准报告提供的 SW1 存档包，编码需经正式 pack/unpack/importSave 往返。历史新档前缀见[旧二维染色校准](reviews/2026-10-17/planar-color-calibration/README.md)，当前分支接入、共享毕业入口及原生完整明细验算见[自然星群接入校准](reviews/2026-10-18/color-starfields/README.md)。
 
-二维工具权限由 PaintContext.tools／paintTools／assertPaintEdit 统一检查，工具栏、快捷键、属性面板、批量操作、控制台都要遵守。导入和显示保留作品外观，实际收益按已购墨色与阵律；新购买不自动附送其他颜色。migratePaintStars 以 fix.paintStars 幂等迁移；旧档的工具、部分精研、额度与既有阶段上限保留，新档创建即标记，避免首次购买后重载误获旧档全工具。星位 resetOn: never；重置不自动解锁，也不新增购买提示，原有重置投资预测排除染色星位。见 [二维染色工具](design/planar-coloring.md)。
+二维工具权限由 PaintContext.tools／paintTools／assertPaintEdit 统一检查，工具栏、快捷键、属性面板、批量操作、控制台都要遵守。导入和显示保留作品外观，实际收益按已购墨色与阵律；新购买不自动附送其他颜色。migratePaintStars 以 fix.paintStars／fix.paintBranches 幂等迁移；旧档的工具、部分精研、额度与既有阶段上限保留，新档创建即标记，避免首次购买后重载误获旧档全工具。星位 resetOn: never；重置不自动解锁，也不新增购买提示，原有重置投资预测排除染色星位。见 [二维染色工具](design/planar-coloring.md)。
 
 染色与几何的归因使用 [同图阶段对照](reviews/2026-10-17/color-geometry-comparison/README.md)：冻结真实付费检查点、构图／引用／铭文／蓝图和普通投资，只删物理配色，保留已付权益；分别测生产阵、增幅阵与联合效果，并核对独立配送。构图证明按内容重标引用 ID，须支持有限回环，不能直接递归展开。标准化同额筹资时间和借用当前投资的旧研究反事实都不能当作完整新档通关时间。毕业后自身墨色对直接生产与基础供给后熔合的边际价值不同，不能只看有色总倍率判断新颜色的回报。
 
@@ -368,7 +368,7 @@ Shell 首次启动现在通过 `shellCacheSeed` 将入场已准备的缓存交�
 
 经济 DAG 保留每个原生阵核的实际来源收益与每个引用实例的传递比例。`planarSource` 以来源路径查询单个贡献，不按子阵总产出再次分配，整条引用取最强色契；几何缓存排除语义配色，经济缓存包含正文、引用变换、研究、额度与 owner。引用正文与可用状态必须参与签名，不能只缓存根文件。正文遵守不可变编辑契约。
 
-二维色对先过滤无匹配颜色或正收益的来源，再校验等半径、异心的宿主圆，最后枚举其中的阵核配对；不能把同一宿主内的无效组合计入配对预算。物理配色合并按实际覆盖当前区间的证据计费，保持颜色、强度、稳定优先级与来源身份；引用深度耗尽后不再遍历子体。真实搜索、配色证据和带色场景展开仍有工作上限，未完成结果仍不发放部分产出。经济缓存语义为 `coating:13`，原始存档对照见 [阵图 99 修复](reviews/2026-10-16/design99-zero-output/README.md)，其他路径见 [配色结算检查](reviews/2026-10-16/coating-settlement-audit/README.md)。
+二维色对先过滤无匹配颜色或正收益的来源，再校验等半径、异心的宿主圆，最后枚举其中的阵核配对；不能把同一宿主内的无效组合计入配对预算。物理配色合并按实际覆盖当前区间的证据计费，保持颜色、强度、稳定优先级与来源身份；引用深度耗尽后不再遍历子体。真实搜索、配色证据和带色场景展开仍有工作上限，未完成结果仍不发放部分产出。经济缓存语义为 `coating:14`，原始存档对照见 [阵图 99 修复](reviews/2026-10-16/design99-zero-output/README.md)，其他路径见 [配色结算检查](reviews/2026-10-16/coating-settlement-audit/README.md)。
 
 `PaintResult.complete` 表示数值／物理核算完整性，子阵明细超过 16,384 条只能设置 `linesTruncated`，不能使产出归零。压缩明细保留每条阵律最强的发现证据，界面明确只展示部分关系。`paintScene` 对已完整证明无色的子树直接复用空层；必须保留该子树的空层前缀，防止父级配色沿最长前缀查询泄漏到未染色子体。
 
@@ -388,6 +388,6 @@ Shell 首次启动现在通过 `shellCacheSeed` 将入场已准备的缓存交�
 
 - 工坊 `solveEnabled` 是持久草稿开关；关闭时停几何、经济、提示和图库 Worker，保存不启动补算。`Design.unresolved` 是持久使用门禁，`designReady` 按引用图检查子阵且有限访问循环；未解算不参与生产、阵位和进度作品评分。蓝图卡片用 `cfg.solveHeld` 保留强制关闭，几何与经济预览都匹配后 `completeDesignSolve` 接受精确保存文档并复用 Worker 标量结果，完成后仍需手动开卡片。引用图的使用门禁与手动解算分开，互相引用的未解算作品可逐个解算，全部完成后才可启用。构建使用 Vite 8 原生 Oxc 与独立依赖 chunk，移除 Terser；仅 Worker 使用 ASCII 字面量转义来降低 gzip 体积，浏览器目标与体积预算保持原值。旧存档缺字段沿用已解算与默认开启。
 
-## 待实施的染色星群设计
+## 自然星群与弹奏
 
-[自然星群与成长分配](design/color-starfields-v2/README.md)是设计稿，未接入游戏。候选采用按 ID 固定的自由星群、跨货币分段强度和分支专精；56 个候选节点覆盖 34 项旧星位，毕业与最终系数对齐当前基线。第四章同色吞吐 0.20／0.30 低于现公式零级系数，实施需分离许可与强度目标，并保护旧共同精研的预付等级。候选额度 48 新增雾／壤样本门槛，仍待路线校准；不要把草图、目标系数或阶段明亮状态当作已实现规则或真实购买。
+`ui/stars/field.ts` 组合同一货币的主星座和染色星位，直接使用固定坐标及真实分支连线；已移除统一外围椭圆。Ⅰ～Ⅴ作为星尘内部星座，`starFocus` 仅移动同一画布。标签与价格可避让，星位坐标和 `starPitch(x)` 不能随语言、字号、数组顺序或已购集合移动。主星座与染色批量购买仍分开；弹奏仅限已购星位，鼠标与 Enter／空格共用动作，不能修改经济状态。Wiki 的 `paintBranches` 表直接读取生产星位配置及同一名称／参数；正式星名使用既有阵律加序号，避免重新引入设计稿的临时称谓。

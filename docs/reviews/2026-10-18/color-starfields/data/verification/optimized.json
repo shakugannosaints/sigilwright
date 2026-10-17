@@ -1,0 +1,163 @@
+{
+  "native": true,
+  "shortenedDetails": false,
+  "legacy": [
+    {
+      "label": "first-unity-funding",
+      "inputSHA256": "75ff269324075797da01491f78569e4f945677068dba92969aa46a54250cb0ac",
+      "rates": {
+        "mana": "1.0776273864975614e108",
+        "insight": "0",
+        "aether": "0"
+      },
+      "errors": {
+        "mana": 0,
+        "insight": 0,
+        "aether": 0
+      },
+      "colors": 1,
+      "laws": 1,
+      "budget": 8
+    },
+    {
+      "label": "ward5",
+      "inputSHA256": "8eb73aad1fb2c86caef395fa934d41980500bdfec6a80ff1543a8eea5f37f3ff",
+      "rates": {
+        "mana": "1.2751820908652054e122",
+        "insight": "0",
+        "aether": "0"
+      },
+      "errors": {
+        "mana": 0,
+        "insight": 0,
+        "aether": 0
+      },
+      "colors": 4,
+      "laws": 2,
+      "budget": 12
+    },
+    {
+      "label": "graduated",
+      "inputSHA256": "494b5ec8b8823a788cfca0f0c3ca11fa544b962e2cceffe6ebede237d4330b61",
+      "rates": {
+        "mana": "4.092249626487181e193",
+        "insight": "0",
+        "aether": "0"
+      },
+      "errors": {
+        "mana": 0,
+        "insight": 0,
+        "aether": 0
+      },
+      "colors": 8,
+      "laws": 8,
+      "budget": 26
+    },
+    {
+      "label": "post-final",
+      "inputSHA256": "6e8a5fbbc15109b12caf61aee24e60ffd2b732abf9d3078b0687581db844c99e",
+      "rates": {
+        "mana": "8.921964021628433e199",
+        "insight": "0",
+        "aether": "0"
+      },
+      "errors": {
+        "mana": 0,
+        "insight": 0,
+        "aether": 0
+      },
+      "colors": 9,
+      "laws": 8,
+      "budget": 48
+    }
+  ],
+  "checkpoints": [
+    {
+      "label": "post-final",
+      "rates": {
+        "mana": "1.739105645901471e200",
+        "aether": "0"
+      },
+      "errors": {
+        "mana": 1.3089529460330596e-13,
+        "aether": 0
+      },
+      "paint": {
+        "version": 1,
+        "mode": "planar",
+        "tools": [
+          "stroke",
+          "section",
+          "fill",
+          "band",
+          "confluence"
+        ],
+        "grade": 6,
+        "budget": 48,
+        "colors": [
+          "fire",
+          "earth",
+          "water",
+          "wind",
+          "steam",
+          "magma",
+          "thunder",
+          "dust",
+          "fireWind",
+          "earthWater",
+          "aether",
+          "fireEarthWater",
+          "fireEarthWind",
+          "fireWaterWind",
+          "earthWaterWind"
+        ],
+        "laws": [
+          "core",
+          "symmetry",
+          "reference",
+          "ampCapacity",
+          "ampFollow",
+          "coreRegion",
+          "fusionRegion",
+          "boundary"
+        ],
+        "levels": {
+          "core": 0,
+          "symmetry": 0,
+          "reference": 0,
+          "ampCapacity": 0,
+          "ampFollow": 0,
+          "coreRegion": 0,
+          "fusionRegion": 0,
+          "boundary": 0
+        },
+        "coefficients": {
+          "core": 1.05,
+          "symmetry": 1.95,
+          "reference": 0.5,
+          "ampCapacity": 13,
+          "ampFollow": 1.3,
+          "coreRegion": 1.05,
+          "fusionRegion": 0.4,
+          "boundary": 0.3
+        }
+      },
+      "saveSHA256": "6b4db544525c7cddeebfe9964ed2d0d09f3f463164ba5287d8bc3b08ac36712c"
+    }
+  ],
+  "reportSHA256": "6d62911641a1deffba1f7ab7bc6aea1bf4f82b12bad5c7ee80bb7827ba39ae88",
+  "futureBillChange": {
+    "research": "r.elements.sample.earthWaterWind",
+    "before": "4e178",
+    "after": "4e179",
+    "snapshotSHA256": "9277ef18d94356941e06107c845f63c61c74cfff235b5b21a50373b199429715"
+  },
+  "sharedGraduationSHA256": "11fe0cee3d4a18c780c6f18c5317b53700f0ba888e8ba9c402aae91d900f6608",
+  "expertPrefix": {
+    "reportSHA256": "ec25962114c2ad3b592c23e1061d3d996edf21134076afe327a843510e61d433",
+    "inputSHA256": "7e9ad5dffe41330cfe764751b5f83c96cab57968e6f8f109e4c61fa57719efee",
+    "at": 89771.95781621661
+  },
+  "finalMaterialPaid": "4.000000000000001e179",
+  "totalPostHours": 2.4173290604510678
+}

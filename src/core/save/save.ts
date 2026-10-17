@@ -332,6 +332,9 @@ export function deserialize(text: string): GameState {
   if (!(j.flags as Json | undefined)?.['fix.paintStars']) {
     s.flags = { ...(s.flags ?? base.flags) }; delete s.flags['fix.paintStars']
   }
+  if (!(j.flags as Json | undefined)?.['fix.paintBranches']) {
+    s.flags = { ...(s.flags ?? base.flags) }; delete s.flags['fix.paintBranches']
+  }
   const drafts=j.studioDrafts as Record<string,StudioDraft>|undefined
   if(!s.studioDraft&&drafts?.['2'])s.studioDraft=drafts['2']
   const legacy=s as unknown as Json

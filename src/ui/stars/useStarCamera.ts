@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from 
 import { wheelGesture } from '../kit/wheelGesture'
 
 export const STAR_WIDTH = 1000, STAR_HEIGHT = 600
-export const MIN_STAR_ZOOM = .5, MAX_STAR_ZOOM = 3
+export const MIN_STAR_ZOOM = .3, MAX_STAR_ZOOM = 3
 export type StarCamera = { x: number; y: number; zoom: number }
 export type StarCameraBounds = {minX:number;maxX:number;minY:number;maxY:number}
 const defaultBounds:StarCameraBounds={minX:0,maxX:STAR_WIDTH,minY:0,maxY:STAR_HEIGHT}

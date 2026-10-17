@@ -73,7 +73,7 @@ const report = { source: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 
   boundary: (startFile ? 'Continuation of the complete supplied chapter entry, retaining wallets, ledgers, investments, drawings and history. Fresh-campaign provenance must be verified against its prefix report. ' : 'III entrance counterfactual: preserves paid chapter I–II investments, charts and discoveries from the archived ordinary fixture; clears wallets and old cycle counters, uses v5 chapter multipliers, no v4 grandfather rights. Not a fresh-save campaign. ') +
     'Drawing and decisions are instant. No resource grants. Familiars and supply automation are disabled for the explicit strategy controller. Funding ticks have a recorded minimum duration; raw ETAs are separate. Prices compile offline only in --compile mode; final verification uses fixed BAL values.' }
 const sources = execFileSync('git', ['ls-files', 'src/core', 'src/content', 'tools/audits/manual-economy-model.ts', 'tools/simulator/growth-designs.ts', 'tools/simulator/ley_layouts.ts'], { encoding: 'utf8' }).trim().split(/\r?\n/)
-sources.push('src/content/economy/amplifier-progression.ts', 'src/content/economy/paint-balance.ts',
+sources.push('src/core/paint/star-definitions.ts','src/core/paint/legacy-stars.ts','src/content/economy/amplifier-progression.ts', 'src/content/economy/paint-balance.ts',
   'src/content/economy/planar-prices.ts',
   'tools/simulator/loader.mjs', 'tools/simulator/geometry-cache.ts', 'tools/simulator/fast-cluster.ts')
 report.sourceSHA256 = Object.fromEntries([...new Set([...sources, 'src/content/economy/subarray-samples.ts', 'src/core/economy/prestige-ledger.ts', 'tools/audits/subarray-route-v5.mjs'])]
@@ -408,6 +408,8 @@ try {
       report.post.stars=s.stars.filter(id=>id.startsWith('s.paint'))
       report.post.wallet={ ...s.res };report.post.lastFunding={ label,currency,rate,seconds }
       report.post.availableSeals=s.res.seal.add(g.unityGain()).toString()
+      report.post.budgetRates=Object.fromEntries([...new Set(['mana','insight','aether',currency])].map(id=>[id,g.rate(id).toString()]))
+      writeFileSync(join(out,'post-budget.txt.gz'),gzipSync(serialize(s)))
       writeFileSync(join(out,'post-budget.txt.gz'),gzipSync(serialize(s)))
       throw postStop
     }
@@ -562,7 +564,7 @@ try {
     // Bank an already familiar post-graduation bill. Very small resets can
     // destroy enough paid production power to make a one-step ETA misleading.
     // Each tranche actually pays out and rebuys the native recovery path.
-    const chunk=g.starCost('s.paintSeal.refine5')
+    const chunk=g.starCost('s.paintSeal.source5')
     for(let pass=0;s.res.seal.lt(wanted);pass++){
       if(pass>=128)throw Error('Banked reset decision budget '+label)
       const need=wanted.sub(s.res.seal),rate=configure('mana'),factor=g.crystallizationFactor(),layer=R.prestige.must('unity')
@@ -582,7 +584,7 @@ try {
     emit({kind:'banked-funding',label,currency:'seal',cost:wanted,startingWallet:before,seconds:now()-started,...summary()})
   }
   function fund(cost, label) {
-    for (const currency of ['seal', 'crown', 'stardust']) if (cost[currency]) {if(postElements&&currency==='seal')bankSeals(cost[currency],label);else reset(currency,cost[currency])}
+    for (const currency of ['seal', 'crown', 'stardust']) if (cost[currency]) {if(postElements&&optimizingPost&&currency==='seal')bankSeals(cost[currency],label);else reset(currency,cost[currency])}
     for (const [currency, amount] of Object.entries(cost)) if (!['seal', 'crown', 'stardust'].includes(currency)) wait(currency, amount, label)
   }
   function quoteColor(id, minutes) {
@@ -612,8 +614,14 @@ try {
     const currency=g.starCurrency(id),cost=g.starCost(id),previous=colorQuote
     colorQuote={id,currency,cost}
     try{
-      if(postElements&&currency==='seal')bankSeals(cost,id);else reset(currency,cost)
-      if(!s.stars.includes(id)&&!g.lightStar(id))throw Error(`Color payment ${id}`)
+      for(let pass=0;pass<8&&!s.stars.includes(id);pass++){
+        if(postElements&&optimizingPost&&currency==='seal')bankSeals(cost,id);else reset(currency,cost.mul(pass?1.000001:1))
+        if(g.lightStar(id))break
+      }
+      if(!s.stars.includes(id)){
+        writeFileSync(join(out,'failed-color.txt.gz'),gzipSync(serialize(s)))
+        throw Error(`Color payment ${id}: ${JSON.stringify({cost,wallet:s.res[currency],ready:g.starReady(id)})}`)
+      }
       invest()
     }finally{colorQuote=previous}
     sources()
@@ -623,11 +631,11 @@ try {
     fundingColors = true
     try {
       for (let pass = 0; pass < R.stars.all().length; pass++) {
-        const next = R.stars.all().filter(st => st.id.startsWith('s.paint') && !st.requiresFlag && g.starReady(st.id))
+        const next = R.stars.all().filter(st => st.id.startsWith('s.paint') && st.requiresFlag!=='ending' && g.starReady(st.id))
           .sort((a,b) => (a.tier ?? 1) - (b.tier ?? 1))[0]
         if (!next) break
         const started = now(), currency = g.starCurrency(next.id), cost = g.starCost(next.id)
-        if(quoteColors){quoteColor(next.id,/\.(entry|earth|water|wind|steam|magma|thunder|dust|section|region)$/.test(next.id)?10:15);continue}
+        if(quoteColors){quoteColor(next.id,next.id.endsWith('.entry')?2:/\.(earth|water|wind|steam|magma|thunder|dust)$/.test(next.id)?2:next.tier===4?3:next.tier===5?5:8);continue}
         payColor(next.id)
         emit({ kind:'color-goal', id:next.id, cost, seconds:now()-started, ...summary() })
       }
@@ -693,7 +701,8 @@ try {
     }
     for (let p = 0; p < 3; p++) for (const star of R.stars.all()) if ((!restoreOnly || s.starHistory.includes(star.id))
       && ((!quoteColors&&colorPurchases!=='staged')||!star.id.startsWith('s.paint')||s.starHistory.includes(star.id))
-      && (!probeSeals||!['s.paintSeal.quota5','s.paintSeal.refine6'].includes(star.id)||s.starHistory.includes(star.id))
+      && (!probeSeals||!['s.paintSeal.quota5','s.paintSeal.source6','s.paintSeal.fusion3','s.paintSeal.boundary2','s.paintSeal.reference4','s.paintSeal.ampCapacity8','s.paintSeal.ampFollow3','s.paintSeal.symmetry3'].includes(star.id)||s.starHistory.includes(star.id))
+      && (!colorQuote||g.starCurrency(star.id)!==colorQuote.currency||s.starHistory.includes(star.id)||s.res[colorQuote.currency].sub(g.starCost(star.id)).gte(colorQuote.cost))
       && g.lightStar(star.id)) bought.push([star.id, 1])
     if (!restoreOnly) affordableDeepening()
     if (bought.length) emit({ kind: 'invest', bought, ...summary() })
@@ -790,7 +799,7 @@ try {
   if (!strategy || !(s.upgrades['u.law.force'] > 0)) {
     reset('seal', g.upgradeCost('u.law.force'))
     fund({ seal: g.upgradeCost('u.law.force') }, 'permanent-growth')
-    if (!g.buyUpgrade('u.law.force')) throw Error('First permanent growth')
+    if (!(s.upgrades['u.law.force'] > 0) && !g.buyUpgrade('u.law.force')) throw Error('First permanent growth')
   }
   research('r.sub.follow', 30); sources()
   // Recover already learned material recipes through real one-time funding.
@@ -828,7 +837,7 @@ try {
     }
     report.costs[`work.${slot}`] = albumCommission(g, slot)
     if (!enshrine(g, work.did, slot, 3)) throw Error(`Commission ${slot}`)
-    emit({ kind: 'commission', slot, ...summary() }); sources(); checkpoint(`work${slot}`)
+    emit({ kind: 'commission', slot, ...summary() }); sources(); learnColors(); checkpoint(`work${slot}`)
     }
     if (slot === 1) { research('r.sub.follow3', 60); sources(); research('r.amp.14', 20); efficiency(5) }
     if (slot === 3) research('r.amp.15', 20)
@@ -842,7 +851,7 @@ try {
     if (compile&&!quoteColors) throw Error('Post-graduation acceptance requires fixed prices')
     report.post={ start:now(),budgetHours:postHours,goals:[] };until=now()+postHours*3600
     optimizingPost=true;sources();checkpoint('post-entry')
-    for (const id of ['s.paintSeal.aether','s.paintSeal.quota4','s.paintSeal.refine5',...(quoteColors||probeSeals||postElements)?[]:['s.paintSeal.quota5','s.paintSeal.refine6']]) {
+    for (const id of ['s.paintSeal.aether','s.paintSeal.quota4','s.paintSeal.source5','s.paintSeal.ampCapacity7']) {
       report.post.target=id
       const started=now(),cost=g.starCost(id),currency=g.starCurrency(id)
       if(quoteColors){quoteColor(id,id.endsWith('aether')?15:id.endsWith('quota4')?30:60);checkpoint(id.split('.').at(-1));continue}
@@ -906,7 +915,7 @@ try {
         const row={id,cost:g.starCost(id),seconds:now()-started,t:now()};report.post.elementGoals.push(row);emit({kind:'post-element-color',...row});refreshPost()
         checkpoint('element-'+e)
       }
-      for(const id of ['s.paintSeal.quota5','s.paintSeal.refine6'])if(!s.stars.includes(id)){
+      for(const id of ['s.paintSeal.quota5','s.paintSeal.source6','s.paintSeal.fusion3','s.paintSeal.boundary2','s.paintSeal.reference4','s.paintSeal.ampCapacity8','s.paintSeal.ampFollow3','s.paintSeal.symmetry3'])if(!s.stars.includes(id)){
         report.post.target=id;const started=now(),cost=g.starCost(id);payColor(id)
         report.post.goals.push({id,cost,seconds:now()-started,t:now()})
       }

@@ -44,7 +44,7 @@ export const POST_ELEMENT_PRICES: Record<string, Record<string, string>> = {
     "fireWaterWind": "1e178"
   },
   "sample.earthWaterWind": {
-    "earthWaterWind": "4e178"
+    "earthWaterWind": "4e179"
   }
 }
 

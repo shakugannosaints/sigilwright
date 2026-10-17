@@ -1,3 +1,4 @@
+import { PAINT_STARS, paintStarParams } from '../src/core/paint/stars'
 import { afterEach,expect,it } from 'vitest'
 import '../src/content'
 import { BAL } from '../src/content/economy/balance'
@@ -6,10 +7,10 @@ import { getLocale,setLocale,t } from '../src/i18n'
 import en from '../src/i18n/en-US.json'
 import zh from '../src/i18n/zh-CN.json'
 import { WIKI_ENTRIES,WIKI_GROUPS,type WikiBlock } from '../src/ui/codex/wikiCatalog'
-import { searchWiki,wikiBlockText,wikiEntryText,wikiText } from '../src/ui/codex/wikiText'
+import { searchWiki,wikiBlockText,wikiEntryText } from '../src/ui/codex/wikiText'
 import { CALCULATION_TERMS,calculationText } from '../src/ui/kit/calculations'
 import { commandAvailable } from '../src/ui/kit/contentVisibility'
-import { PAINT_COEFFICIENTS, PLANAR_PAINT_COEFFICIENTS, PAINT_LAWS } from '../src/core/paint/types'
+import { PAINT_LAWS } from '../src/core/paint/types'
 import { game } from '../src/ui/runtime'
 
 const locale = getLocale()
@@ -25,20 +26,18 @@ const keys = (block: WikiBlock): string[] => {
 it('documents every coating coefficient and illustrated upgrade examples using the established terms',()=>{
   const coating=WIKI_ENTRIES.find(e=>e.id==='coating')!
   const refine=coating.sections.find(s=>s.id==='refine')!
-  const table=refine.blocks.find(b=>b.kind==='table')!
-  expect(table.kind).toBe('table')
+  expect(coating.sections.find(s=>s.id==='progression')!.blocks.some(b=>b.kind==='paintBranches')).toBe(true)
   for(const section of [refine,coating.sections.find(s=>s.id==='amplifier')!])expect(section.blocks.some(b=>b.kind==='example')).toBe(true)
   for(const lang of ['zh-CN','en-US'] as const){
     setLocale(lang)
     expect(t('rs.coating.capacity.desc').toLowerCase()).toContain(t('glossary.paintQuota.name').toLowerCase())
     expect(t('coating.quota',{used:1,budget:8}).toLowerCase()).toContain(t('glossary.paintQuota.name').toLowerCase())
-    if(table.kind==='table')for(const [i,law]of PAINT_LAWS.entries()){
-      // Core Regions uses the same coefficient as Elemental Coloring.
-      const [base,max]=PLANAR_PAINT_COEFFICIENTS[law]??PAINT_COEFFICIENTS[law]
-      expect(table.rows[i].map(wikiText)).toEqual([t('rule.paint.'+law),... [base,(max-base)/12,max].map(n=>String(Number(n.toFixed(4))))])
+    for(const law of PAINT_LAWS){
       expect(t('rs.coating.law.'+law)).toBe(t('rule.paint.'+law))
-      expect(t('rs.coating.refine.'+law)).toBe(t('rule.paint.'+law)+(lang==='zh-CN'?'精研':' Advanced Research'))
+      const max=Math.max(...PAINT_STARS.map(s=>s.targets[law]??0))
+      expect(wikiEntryText(coating)).toContain(String(Number(max.toFixed(4))))
     }
+    for(const star of PAINT_STARS)expect(wikiEntryText(coating)).toContain(t('star.'+star.id+'.desc',paintStarParams(star.id)))
     expect(WIKI_ENTRIES.find(e=>e.id==='amplifier')!.related).toContain('coating')
   }
 })

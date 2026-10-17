@@ -1,6 +1,6 @@
 import type { GameState } from '../economy/types'
 import { ELEMENTS, type ElementId } from '../sigil/types'
-import { PAINT_LAWS, type PaintContext, type PaintLaw } from './types'
+import { PAINT_LAWS, paintCoefficient, type PaintContext, type PaintLaw } from './types'
 import { paintTools, type PaintTool } from './stars'
 
 export const canPaintTool = (ctx: PaintContext | undefined, tool: PaintTool): boolean => !!ctx && (!ctx.tools || ctx.tools.includes(tool))
@@ -25,5 +25,12 @@ export function paintContext(s: Pick<GameState, 'research' | 'researchLv' | 'fla
     colors: ELEMENTS.filter(e => s.research.includes(paintColorResearch(e))),
     laws: PAINT_LAWS.filter(law => s.research.includes(paintLawResearch(law))||law==='coreRegion'&&s.flags['coating.legacyTools']),
     levels: Object.fromEntries(PAINT_LAWS.map(law => [law, Math.min(12,s.researchLv['r.coating.refine.' + law] ?? 0)])),
+    ...(s.flags['fix.paintBranches'] ? {coefficients:Object.fromEntries(PAINT_LAWS.map(law => [law, Math.max(
+      // Receipt-only historical / standalone callers retain the original base.
+      // A new branch always writes its explicit target, including values below that base.
+      s.flags['coating.target.' + law] ?? paintCoefficient({version:1,mode:'planar',grade,budget:48,colors:[],laws:[],levels:{}},law),
+      s.flags['coating.legacy.' + law] ?? 0,
+      (s.researchLv['r.coating.refine.' + law] ?? 0) > 0 ? paintCoefficient({version:1,mode:'planar',grade,budget:48,colors:[],laws:[],levels:{[law]:s.researchLv['r.coating.refine.' + law]}},law) : 0,
+    )]))} : {}),
   }
 }

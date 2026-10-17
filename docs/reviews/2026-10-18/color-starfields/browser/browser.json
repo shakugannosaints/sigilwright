@@ -1,0 +1,308 @@
+{
+  "layout": [
+    {
+      "locale": "zh-CN",
+      "scale": 1,
+      "chart": "stardust",
+      "constellation": "I",
+      "overlaps": []
+    },
+    {
+      "locale": "zh-CN",
+      "scale": 1,
+      "chart": "stardust",
+      "constellation": "II",
+      "overlaps": []
+    },
+    {
+      "locale": "zh-CN",
+      "scale": 1,
+      "chart": "stardust",
+      "constellation": "III",
+      "overlaps": []
+    },
+    {
+      "locale": "zh-CN",
+      "scale": 1,
+      "chart": "stardust",
+      "constellation": "IV",
+      "overlaps": []
+    },
+    {
+      "locale": "zh-CN",
+      "scale": 1,
+      "chart": "stardust",
+      "constellation": "V",
+      "overlaps": []
+    },
+    {
+      "locale": "zh-CN",
+      "scale": 1,
+      "chart": "crown",
+      "overlaps": []
+    },
+    {
+      "locale": "zh-CN",
+      "scale": 1,
+      "chart": "seal",
+      "overlaps": []
+    },
+    {
+      "locale": "zh-CN",
+      "scale": 1.5,
+      "chart": "stardust",
+      "constellation": "I",
+      "overlaps": []
+    },
+    {
+      "locale": "zh-CN",
+      "scale": 1.5,
+      "chart": "stardust",
+      "constellation": "II",
+      "overlaps": []
+    },
+    {
+      "locale": "zh-CN",
+      "scale": 1.5,
+      "chart": "stardust",
+      "constellation": "III",
+      "overlaps": []
+    },
+    {
+      "locale": "zh-CN",
+      "scale": 1.5,
+      "chart": "stardust",
+      "constellation": "IV",
+      "overlaps": []
+    },
+    {
+      "locale": "zh-CN",
+      "scale": 1.5,
+      "chart": "stardust",
+      "constellation": "V",
+      "overlaps": []
+    },
+    {
+      "locale": "zh-CN",
+      "scale": 1.5,
+      "chart": "crown",
+      "overlaps": []
+    },
+    {
+      "locale": "zh-CN",
+      "scale": 1.5,
+      "chart": "seal",
+      "overlaps": []
+    },
+    {
+      "locale": "en-US",
+      "scale": 1,
+      "chart": "stardust",
+      "constellation": "I",
+      "overlaps": []
+    },
+    {
+      "locale": "en-US",
+      "scale": 1,
+      "chart": "stardust",
+      "constellation": "II",
+      "overlaps": []
+    },
+    {
+      "locale": "en-US",
+      "scale": 1,
+      "chart": "stardust",
+      "constellation": "III",
+      "overlaps": []
+    },
+    {
+      "locale": "en-US",
+      "scale": 1,
+      "chart": "stardust",
+      "constellation": "IV",
+      "overlaps": []
+    },
+    {
+      "locale": "en-US",
+      "scale": 1,
+      "chart": "stardust",
+      "constellation": "V",
+      "overlaps": []
+    },
+    {
+      "locale": "en-US",
+      "scale": 1,
+      "chart": "crown",
+      "overlaps": []
+    },
+    {
+      "locale": "en-US",
+      "scale": 1,
+      "chart": "seal",
+      "overlaps": []
+    },
+    {
+      "locale": "en-US",
+      "scale": 1.5,
+      "chart": "stardust",
+      "constellation": "I",
+      "overlaps": []
+    },
+    {
+      "locale": "en-US",
+      "scale": 1.5,
+      "chart": "stardust",
+      "constellation": "II",
+      "overlaps": []
+    },
+    {
+      "locale": "en-US",
+      "scale": 1.5,
+      "chart": "stardust",
+      "constellation": "III",
+      "overlaps": []
+    },
+    {
+      "locale": "en-US",
+      "scale": 1.5,
+      "chart": "stardust",
+      "constellation": "IV",
+      "overlaps": []
+    },
+    {
+      "locale": "en-US",
+      "scale": 1.5,
+      "chart": "stardust",
+      "constellation": "V",
+      "overlaps": []
+    },
+    {
+      "locale": "en-US",
+      "scale": 1.5,
+      "chart": "crown",
+      "overlaps": []
+    },
+    {
+      "locale": "en-US",
+      "scale": 1.5,
+      "chart": "seal",
+      "overlaps": []
+    }
+  ],
+  "floatingControls": {
+    "position": "absolute",
+    "background": "rgba(0, 0, 0, 0)",
+    "shadow": "none",
+    "headerHeight": 28,
+    "reservedHeight": 0,
+    "cameraBackground": "rgba(0, 0, 0, 0)",
+    "gapPassThrough": true
+  },
+  "nativePurchasedNote": true,
+  "marginalComparisonRetained": true,
+  "toolbarFocusUsesSameCanvas": true,
+  "stardust": {
+    "colors": [
+      "fire",
+      "earth",
+      "water",
+      "wind"
+    ],
+    "tools": [
+      "stroke",
+      "section",
+      "fill",
+      "confluence"
+    ],
+    "laws": [
+      "core",
+      "reference",
+      "ampCapacity",
+      "coreRegion",
+      "fusionRegion"
+    ],
+    "budget": 12,
+    "primaryNodes": 12,
+    "paintNodes": 13
+  },
+  "crown": {
+    "colors": [
+      "fire",
+      "earth",
+      "water",
+      "wind",
+      "steam",
+      "magma",
+      "thunder",
+      "dust"
+    ],
+    "tools": [
+      "stroke",
+      "section",
+      "fill",
+      "band",
+      "confluence"
+    ],
+    "laws": [
+      "core",
+      "symmetry",
+      "reference",
+      "ampCapacity",
+      "coreRegion",
+      "fusionRegion",
+      "boundary"
+    ],
+    "budget": 26,
+    "primaryNodes": 18,
+    "paintNodes": 18
+  },
+  "seal": {
+    "colors": [
+      "fire",
+      "earth",
+      "water",
+      "wind",
+      "steam",
+      "magma",
+      "thunder",
+      "dust",
+      "fireWind",
+      "earthWater",
+      "aether",
+      "fireEarthWater",
+      "fireEarthWind",
+      "fireWaterWind",
+      "earthWaterWind"
+    ],
+    "tools": [
+      "stroke",
+      "section",
+      "fill",
+      "band",
+      "confluence"
+    ],
+    "laws": [
+      "core",
+      "symmetry",
+      "reference",
+      "ampCapacity",
+      "ampFollow",
+      "coreRegion",
+      "fusionRegion",
+      "boundary"
+    ],
+    "budget": 48,
+    "primaryNodes": 0,
+    "paintNodes": 25
+  },
+  "retainedAfterAllResets": true,
+  "bulkMainLeavesOptionalPaintUnpurchased": true,
+  "themeKeyboardAndCosmeticOnly": true,
+  "mobileFloatingControls": {
+    "overlaps": [],
+    "overflow": [],
+    "height": 76.5
+  },
+  "mobilePurchaseFocusPan": true,
+  "errors": []
+}

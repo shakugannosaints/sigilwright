@@ -6,18 +6,17 @@ export const STAR_CHARTS = ['stardust', 'crown', 'seal'] as const
 export type StarChart = typeof STAR_CHARTS[number]
 export const DUST_CONSTELLATIONS = ['I', 'II', 'III', 'IV', 'V'] as const
 export const CHART_PAINT: Record<StarChart, PaintSky> = {stardust:'paintDust',crown:'paintCrown',seal:'paintSeal'}
-export const STAR_FIELD_BOUNDS = {minX:-440,maxX:1440,minY:-230,maxY:910}
-export const STAR_FIELD_OVERVIEW = {x:500,y:335,zoom:.5}
+export const STAR_FIELD_BOUNDS = {minX:-650,maxX:1650,minY:-460,maxY:1380}
+export const STAR_FIELD_OVERVIEW = {x:500,y:460,zoom:.32}
 export const chartForSky = (sky: StarSky): StarChart => SKY_CURRENCY[sky]
 export type FieldStar = StarDef & {paint:boolean;angle?:number}
 
 /** Layout is presentation only: IDs, prices and economic chart membership stay intact. */
 export function starField(defs: readonly StarDef[], sky: StarSky): FieldStar[] {
-  const paintSky=CHART_PAINT[chartForSky(sky)],paint=defs.filter(s=>s.sky===paintSky)
+  const paintSky=CHART_PAINT[chartForSky(sky)]
   return defs.filter(s=>(s.sky??'I')===sky&&!isPaintSky(sky)||s.sky===paintSky).map(s=>{
     if(s.sky===paintSky){
-      const angle=-Math.PI/2+paint.indexOf(s)*Math.PI*2/paint.length
-      return {...s,paint:true,angle,x:500+780*Math.cos(angle),y:320+480*Math.sin(angle)}
+      return {...s,paint:true}
     }
     if(s.sky==='crown'){
       const scale=s.id.startsWith('c2.')?1.2:1.65
@@ -26,11 +25,9 @@ export function starField(defs: readonly StarDef[], sky: StarSky): FieldStar[] {
     return {...s,paint:false}
   })
 }
-/** Peripheral dependencies follow the sky's rim instead of crossing the main constellation. */
+/** Real branch edges connect stable star positions. */
 export function fieldLink(a:FieldStar,b:FieldStar):string {
-  if(a.angle===undefined||b.angle===undefined)return `M${a.x} ${a.y}L${b.x} ${b.y}`
-  const turn=Math.atan2(Math.sin(b.angle-a.angle),Math.cos(b.angle-a.angle))
-  return `M${a.x} ${a.y}A780 480 0 0 ${turn>0?1:0} ${b.x} ${b.y}`
+  return `M${a.x} ${a.y}L${b.x} ${b.y}`
 }
 
 /** Keep labels readable across locale and font preferences without moving musical keys. */
@@ -56,7 +53,7 @@ export function fieldLabels(items:{id:string;x:number;y:number;lines:string[];co
       if(!best||score<best.score)best={x,y,score,box}
     }
     for(const dx of [0,-width*.6,width*.6,-width,width])for(const dy of [22,-height-22,80,-height-80,160,-height-160])consider(item.x+dx,item.y+dy)
-    if(!best)for(let y=-220;y<900;y+=25)for(let x=-350;x<1400;x+=35)consider(x,y)
+    if(!best)for(let y=STAR_FIELD_BOUNDS.minY+20;y<STAR_FIELD_BOUNDS.maxY-20;y+=25)for(let x=STAR_FIELD_BOUNDS.minX+50;x<STAR_FIELD_BOUNDS.maxX-50;x+=35)consider(x,y)
     const selected=best??{x:item.x,y:item.y+22,box:{left:item.x-width/2,top:item.y+22,right:item.x+width/2,bottom:item.y+22+height}}
     placed.push(selected.box)
     result.set(item.id,{x:selected.x,y:selected.y+font*.9,costY:selected.y+item.lines.length*line+22*scale+10,leader:Math.abs(selected.x-item.x)>1||Math.abs(selected.y-item.y-22)>1})

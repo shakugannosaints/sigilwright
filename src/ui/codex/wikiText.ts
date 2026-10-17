@@ -1,3 +1,4 @@
+import { PAINT_STARS } from '../../core/paint/stars'
 import { R } from '../../core/registry'
 import { BAL } from '../../content/economy/balance'
 import { t } from '../../i18n'
@@ -15,7 +16,7 @@ import { GLOSSARY } from '../kit/glossary'
 import { WIKI_ENTRIES, WIKI_GROUPS, type WikiBlock, type WikiEntry } from './wikiCatalog'
 import { game } from '../runtime'
 import { commandAvailable, glossaryAvailable } from '../kit/contentVisibility'
-import { mechanismReferences, fusionRecipeRows, paintProgressRows } from './mechanismReference'
+import { mechanismReferences, fusionRecipeRows, paintProgressRows, paintBranchRows } from './mechanismReference'
 import { PAINT_COEFFICIENTS, paintCoefficient } from '../../core/paint/types'
 import { exampleForRule, referenceExamples } from './referenceExamples'
 
@@ -27,9 +28,9 @@ export function wikiText(key: string): string {
   const coefficient = /^wiki\.coating\.coefficient\.(\w+)\.(base|step|max)$/.exec(key)
   if(coefficient&&coefficient[1] in PAINT_COEFFICIENTS){
     const law=coefficient[1] as keyof typeof PAINT_COEFFICIENTS
-    const context={version:1 as const,mode:'planar' as const,grade:1,budget:8,colors:[],laws:[],levels:{}}
-    const base=paintCoefficient(context,law),max=paintCoefficient({...context,levels:{[law]:12}},law)
-    return t(key,{value:Number((coefficient[2]==='base'?base:coefficient[2]==='max'?max:(max-base)/12).toFixed(4))})
+    const targets=[...new Set(PAINT_STARS.flatMap(star=>star.targets[law]===undefined?[]:[star.targets[law]!]))].sort((a,b)=>a-b)
+    const display=(v:number)=>Number(v.toFixed(4))
+    return t(key,{value:coefficient[2]==='step'?targets.map(display).join(' → '):display(coefficient[2]==='base'?targets[0]:targets.at(-1)!)})
   }
   // Construction-law articles reuse the analysis name and definition.
   const lawKey = /^wiki\.processing\.(?:method\.[\w-]+|spatial\.(?:rooms|weave|hole|compound))$/.test(key)
@@ -68,6 +69,7 @@ export function wikiBlockText(block: WikiBlock): string {
     case 'reference': return mechanismReferences(block.source).map(entry=>[entry.name,entry.description,...entry.facts,entry.id.startsWith('rule-')?t(exampleForRule(entry.id.slice(5))?.note??'wiki.example.method'):''].join(' ')).join(' ')
     case 'example': {const example=referenceExamples().find(e=>e.id===block.id);return example?[t(example.note),example.script,example.counter??''].join(' '):''}
     case 'recipes': return fusionRecipeRows().flat().join(' ')
+    case 'paintBranches': return paintBranchRows().flat().join(' ')
     case 'paintProgress': return paintProgressRows().flat().join(' ')
   }
 }

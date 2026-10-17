@@ -169,7 +169,7 @@ describe('coloring throughout the planar campaign',()=>{
   it('pays star-chart bills at each quota grade and keeps source gains functional',()=>{
     const g=new Game(),sources:number[]=[]
     g.state.ward=6
-    g.state.flags.ending=1 // This fixture checks all grades, including the post-graduation ones.
+    g.state.flags.ending=1;for(const f of ['ability.subWorks2','album.3.3','album.5.3'])g.state.flags[f]=1 // This fixture checks all grades, including the post-graduation ones.
     g.state.research=R.research.all().filter(r=>!r.retired&&!r.disabled).map(r=>r.id)
     for(const r of R.rules.all())if(!r.id.startsWith('paint.'))g.state.rules[r.id]='mastered'
     for(const r of R.resources.all())g.state.res[r.id]=new Decimal('1e500')
@@ -177,14 +177,14 @@ describe('coloring throughout the planar campaign',()=>{
     buy('s.paintDust.region')
     for(let grade=1;grade<=6;grade++){
       if(grade>1)buy('s.'+(grade===2?'paintDust':grade<=4?'paintCrown':'paintSeal')+'.quota'+(grade-1))
-      buy('s.'+(grade<=2?'paintDust':grade<=4?'paintCrown':'paintSeal')+'.refine'+grade)
+      buy(['s.paintDust.source1','s.paintDust.source2','s.paintCrown.source3','s.paintCrown.source4','s.paintSeal.source5','s.paintSeal.source6'][grade-1])
       const raw=triangle(),filled=fill(raw,0,0,'fire')
       expect(g.ctx().paint?.grade).toBe(grade)
       expect(g.ctx().paint?.budget).toBe([8,12,18,26,36,48][grade-1])
       sources.push(g.economicForDoc(filled)!.output.fire.div(g.economicForDoc(raw)!.output.fire).toNumber())
     }
     expect(sources.map(n=>Number(n.toFixed(4)))).toEqual([1.3,1.45,1.6,1.75,1.9,2.05])
-    buy('s.paintDust.water');buy('s.paintSeal.ampFollow')
+    buy('s.paintDust.water');buy('s.paintSeal.ampCapacity8');buy('s.paintSeal.ampFollow3')
     expect(g.economicForDoc(example('paint-ampCapacity'))!.paint!.amplifier!.capacity).toBe(14)
     expect(g.economicForDoc(example('paint-ampFollow'))!.paint!.amplifier!.follow).toBeCloseTo(1.3)
   })

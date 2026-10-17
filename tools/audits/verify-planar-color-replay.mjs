@@ -36,10 +36,10 @@ try{
   const purchases=report.events.filter(e=>e.kind==='paint-purchase')
   assert(purchases.every(e=>e.ward>=4),'New coloring bought before chapter IV')
   for(const e of purchases)assert.equal(e.cost,g.starCost(e.id).toString(),`Paid receipt differs: ${e.id}`)
-  const preGraduation=R.stars.all().filter(s=>s.id.startsWith('s.paint')&&!s.requiresFlag)
+  const preGraduation=R.stars.all().filter(s=>s.id.startsWith('s.paint')&&s.requiresFlag!=='ending')
   assert(preGraduation.every(s=>g.state.starHistory.includes(s.id)),'Missing paid pre-graduation coloring')
   const last=report.checkpoints.find(c=>c.label==='graduated')
-  assert(!last.stars.some(id=>R.stars.must(id).requiresFlag),'Graduation contains post-graduation first purchases')
+  assert(!last.stars.some(id=>R.stars.must(id).requiresFlag==='ending'),'Graduation contains post-graduation first purchases')
   console.log(JSON.stringify({report:path,checkpoint:label,canonicalMana:actual.toString(),maxIndependentError:maxError,
     colorPurchases:purchases.length,preGraduationColors:preGraduation.length,ending:report.ending,post:report.post?.completed??null}))
 }finally{await server.close()}

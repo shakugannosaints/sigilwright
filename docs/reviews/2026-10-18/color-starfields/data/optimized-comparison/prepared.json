@@ -1,0 +1,1664 @@
+{
+  "origin": "F:\\temp\\codex\\star-branches-optimized-final\\result.json",
+  "originSHA256": "f369cce02f46ab16ccccbb3f293da0b93a6891edd4c93da400fb6789c2eaaf0f",
+  "source": "Legitimately paid ordinary campaign checkpoints; no state or future rights granted. A single configuration is selected on the colored state, then frozen for both counterparts.",
+  "checkpoints": [
+    {
+      "label": "post-final",
+      "t": 98009.58079166176,
+      "ward": 6,
+      "depth": 10,
+      "amplifierDepth": 16,
+      "amplifierEfficiency": 0.67,
+      "amplifierFullDepth": 3,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1,
+        "coupling": "inscription"
+      },
+      "follow": 0.0018,
+      "slots": 20,
+      "capacity": 355,
+      "rates": {
+        "mana": "1.7391056459012435e200",
+        "insight": "4.1830387609164275e202",
+        "aether": "1.5608140271950028e57"
+      },
+      "errors": {
+        "mana": 1.3078427230082605e-13,
+        "insight": 6.55031584528801e-14,
+        "aether": 0
+      },
+      "forecast30m": {
+        "reforge": "4.826341558089096e222",
+        "ascend": "2.1968936155601835e108",
+        "unity": "1.8044995166215534e72"
+      },
+      "nextPermanent": {
+        "u.law.force": {
+          "level": 14,
+          "cost": "1.2589254117941506e73"
+        },
+        "u.law.crown": {
+          "level": 14,
+          "cost": "2.5178508235883017e73"
+        },
+        "u.law.aether": {
+          "level": 14,
+          "cost": "1.2589254117941506e73"
+        },
+        "u.crown.force": {
+          "level": 79,
+          "cost": "1.5231382162375964e109"
+        }
+      },
+      "coloring": {
+        "version": 1,
+        "mode": "planar",
+        "tools": [
+          "stroke",
+          "section",
+          "fill",
+          "band",
+          "confluence"
+        ],
+        "grade": 6,
+        "budget": 48,
+        "colors": [
+          "fire",
+          "earth",
+          "water",
+          "wind",
+          "steam",
+          "magma",
+          "thunder",
+          "dust",
+          "fireWind",
+          "earthWater",
+          "aether",
+          "fireEarthWater",
+          "fireEarthWind",
+          "fireWaterWind",
+          "earthWaterWind"
+        ],
+        "laws": [
+          "core",
+          "symmetry",
+          "reference",
+          "ampCapacity",
+          "ampFollow",
+          "coreRegion",
+          "fusionRegion",
+          "boundary"
+        ],
+        "levels": {
+          "core": 0,
+          "symmetry": 0,
+          "reference": 0,
+          "ampCapacity": 0,
+          "ampFollow": 0,
+          "coreRegion": 0,
+          "fusionRegion": 0,
+          "boundary": 0
+        },
+        "coefficients": {
+          "core": 1.05,
+          "symmetry": 1.95,
+          "reference": 0.5,
+          "ampCapacity": 13,
+          "ampFollow": 1.3,
+          "coreRegion": 1.05,
+          "fusionRegion": 0.4,
+          "boundary": 0.3
+        }
+      },
+      "stars": [
+        "s.paintDust.entry",
+        "s.paintDust.earth",
+        "s.paintDust.water",
+        "s.paintDust.ampCapacity1",
+        "s.paintDust.section",
+        "s.paintDust.quota1",
+        "s.paintDust.region",
+        "s.paintDust.source1",
+        "s.paintDust.ampCapacity2",
+        "s.paintDust.wind",
+        "s.paintDust.fusion",
+        "s.paintCrown.steam",
+        "s.paintDust.source2",
+        "s.paintCrown.ampCapacity3",
+        "s.paintDust.reference",
+        "s.paintCrown.magma",
+        "s.paintCrown.thunder",
+        "s.paintCrown.fusion1",
+        "s.paintCrown.quota2",
+        "s.paintCrown.boundary",
+        "s.paintCrown.reference1",
+        "s.paintCrown.ampCapacity4",
+        "s.paintCrown.dust",
+        "s.paintCrown.ampCapacity5",
+        "s.paintCrown.source3",
+        "s.paintCrown.fusion2",
+        "s.paintCrown.reference2",
+        "s.paintCrown.source4",
+        "s.paintSeal.ampFollow",
+        "s.paintCrown.quota3",
+        "s.paintCrown.symmetry",
+        "s.paintCrown.symmetry1",
+        "s.paintSeal.ampFollow1",
+        "s.paintSeal.boundary1",
+        "s.paintSeal.reference3",
+        "s.paintSeal.symmetry2",
+        "s.paintSeal.ampCapacity6",
+        "s.paintSeal.ampFollow2",
+        "s.paintSeal.aether",
+        "s.paintSeal.quota4",
+        "s.paintSeal.source5",
+        "s.paintSeal.ampCapacity7",
+        "s.paintSeal.fireWind",
+        "s.paintSeal.earthWater",
+        "s.paintSeal.fireEarthWater",
+        "s.paintSeal.fireEarthWind",
+        "s.paintSeal.fireWaterWind",
+        "s.paintSeal.earthWaterWind",
+        "s.paintSeal.quota5",
+        "s.paintSeal.source6",
+        "s.paintSeal.fusion3",
+        "s.paintSeal.boundary2",
+        "s.paintSeal.reference4",
+        "s.paintSeal.ampCapacity8",
+        "s.paintSeal.ampFollow3",
+        "s.paintSeal.symmetry3"
+      ],
+      "wallet": {
+        "stardust": "4.723505774123549e208",
+        "crown": "8.777821328715927e52",
+        "seal": "2.373621299511797e61"
+      },
+      "referenceRates": {
+        "mana": "1.7391056459012435e200",
+        "insight": "4.1830387609164275e202",
+        "aether": "1.5608140271950028e57"
+      },
+      "pairedProofs": {
+        "mana": {
+          "hash": "37e42c740d868d9e7dbceabe86f52a0a5328da000e15bea5cf562fb9f1fd55b9",
+          "blueprint": {
+            "nodes": [
+              {
+                "id": "s0",
+                "type": "sigil",
+                "design": "602c4a555c9e994f8ce3dda9f07bab231b0d01ecc2e96134791e35ac63b283fc",
+                "x": 0,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "s1",
+                "type": "sigil",
+                "design": "602c4a555c9e994f8ce3dda9f07bab231b0d01ecc2e96134791e35ac63b283fc",
+                "x": 160,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "s2",
+                "type": "sigil",
+                "design": "602c4a555c9e994f8ce3dda9f07bab231b0d01ecc2e96134791e35ac63b283fc",
+                "x": 320,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "s3",
+                "type": "sigil",
+                "design": "602c4a555c9e994f8ce3dda9f07bab231b0d01ecc2e96134791e35ac63b283fc",
+                "x": 480,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "s4",
+                "type": "sigil",
+                "design": "602c4a555c9e994f8ce3dda9f07bab231b0d01ecc2e96134791e35ac63b283fc",
+                "x": 640,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "s5",
+                "type": "sigil",
+                "design": "602c4a555c9e994f8ce3dda9f07bab231b0d01ecc2e96134791e35ac63b283fc",
+                "x": 800,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "s6",
+                "type": "sigil",
+                "design": "602c4a555c9e994f8ce3dda9f07bab231b0d01ecc2e96134791e35ac63b283fc",
+                "x": 960,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "merge",
+                "type": "merger",
+                "x": 1120,
+                "y": 0
+              },
+              {
+                "id": "amp7",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 1280,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp8",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 1440,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp9",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 1600,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp10",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 1760,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp11",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 1920,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp12",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 2080,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp13",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 2240,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp14",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 2400,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp15",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 2560,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp16",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 2720,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp17",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 2880,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp18",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 3040,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp19",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 3200,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "sink",
+                "type": "condenser",
+                "x": 3360,
+                "y": 0
+              }
+            ],
+            "links": [
+              {
+                "id": "l0",
+                "from": "s0",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l1",
+                "from": "s1",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l2",
+                "from": "s2",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l3",
+                "from": "s3",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l4",
+                "from": "s4",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l5",
+                "from": "s5",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l6",
+                "from": "s6",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l7",
+                "from": "merge",
+                "fromPort": "out",
+                "to": "amp7",
+                "toPort": "in"
+              },
+              {
+                "id": "l8",
+                "from": "amp7",
+                "fromPort": "out",
+                "to": "amp8",
+                "toPort": "in"
+              },
+              {
+                "id": "l9",
+                "from": "amp8",
+                "fromPort": "out",
+                "to": "amp9",
+                "toPort": "in"
+              },
+              {
+                "id": "l10",
+                "from": "amp9",
+                "fromPort": "out",
+                "to": "amp10",
+                "toPort": "in"
+              },
+              {
+                "id": "l11",
+                "from": "amp10",
+                "fromPort": "out",
+                "to": "amp11",
+                "toPort": "in"
+              },
+              {
+                "id": "l12",
+                "from": "amp11",
+                "fromPort": "out",
+                "to": "amp12",
+                "toPort": "in"
+              },
+              {
+                "id": "l13",
+                "from": "amp12",
+                "fromPort": "out",
+                "to": "amp13",
+                "toPort": "in"
+              },
+              {
+                "id": "l14",
+                "from": "amp13",
+                "fromPort": "out",
+                "to": "amp14",
+                "toPort": "in"
+              },
+              {
+                "id": "l15",
+                "from": "amp14",
+                "fromPort": "out",
+                "to": "amp15",
+                "toPort": "in"
+              },
+              {
+                "id": "l16",
+                "from": "amp15",
+                "fromPort": "out",
+                "to": "amp16",
+                "toPort": "in"
+              },
+              {
+                "id": "l17",
+                "from": "amp16",
+                "fromPort": "out",
+                "to": "amp17",
+                "toPort": "in"
+              },
+              {
+                "id": "l18",
+                "from": "amp17",
+                "fromPort": "out",
+                "to": "amp18",
+                "toPort": "in"
+              },
+              {
+                "id": "l19",
+                "from": "amp18",
+                "fromPort": "out",
+                "to": "amp19",
+                "toPort": "in"
+              },
+              {
+                "id": "l20",
+                "from": "amp19",
+                "fromPort": "out",
+                "to": "sink",
+                "toPort": "in"
+              }
+            ],
+            "ley": {
+              "pos": {
+                "s0": {
+                  "x": -0.6,
+                  "y": 0
+                },
+                "s1": {
+                  "x": 0,
+                  "y": 0
+                },
+                "s2": {
+                  "x": 0.6,
+                  "y": 0
+                },
+                "s3": {
+                  "x": -0.6,
+                  "y": 0
+                },
+                "s4": {
+                  "x": 0,
+                  "y": 0
+                },
+                "s5": {
+                  "x": 0.6,
+                  "y": 0
+                },
+                "s6": {
+                  "x": -0.6,
+                  "y": 0
+                },
+                "amp7": {
+                  "x": 0,
+                  "y": 0
+                },
+                "amp8": {
+                  "x": 0.6,
+                  "y": 0
+                },
+                "amp9": {
+                  "x": -0.6,
+                  "y": 0
+                },
+                "amp10": {
+                  "x": 0,
+                  "y": 0
+                },
+                "amp11": {
+                  "x": 0.6,
+                  "y": 0
+                },
+                "amp12": {
+                  "x": -0.6,
+                  "y": 0
+                },
+                "amp13": {
+                  "x": 0,
+                  "y": 0
+                },
+                "amp14": {
+                  "x": 0.6,
+                  "y": 0
+                },
+                "amp15": {
+                  "x": -0.6,
+                  "y": 0
+                },
+                "amp16": {
+                  "x": 0,
+                  "y": 0
+                },
+                "amp17": {
+                  "x": 0.6,
+                  "y": 0
+                },
+                "amp18": {
+                  "x": -0.6,
+                  "y": 0
+                },
+                "amp19": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "lines": [
+                {
+                  "id": "line",
+                  "a": {
+                    "x": -0.6,
+                    "y": 0
+                  },
+                  "b": {
+                    "x": 0.6,
+                    "y": 0
+                  }
+                }
+              ]
+            }
+          },
+          "documents": 12,
+          "designIds": {
+            "602c4a555c9e994f8ce3dda9f07bab231b0d01ecc2e96134791e35ac63b283fc": "d1666",
+            "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46": "d1586"
+          }
+        },
+        "insight": {
+          "hash": "535f52bcef7b5bbedc685dab229fcc94c754bd729443beb7db2c6af17242ba94",
+          "blueprint": {
+            "nodes": [
+              {
+                "id": "s0",
+                "type": "sigil",
+                "design": "602c4a555c9e994f8ce3dda9f07bab231b0d01ecc2e96134791e35ac63b283fc",
+                "x": 0,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "s1",
+                "type": "sigil",
+                "design": "602c4a555c9e994f8ce3dda9f07bab231b0d01ecc2e96134791e35ac63b283fc",
+                "x": 160,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "s2",
+                "type": "sigil",
+                "design": "602c4a555c9e994f8ce3dda9f07bab231b0d01ecc2e96134791e35ac63b283fc",
+                "x": 320,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "s3",
+                "type": "sigil",
+                "design": "602c4a555c9e994f8ce3dda9f07bab231b0d01ecc2e96134791e35ac63b283fc",
+                "x": 480,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "s4",
+                "type": "sigil",
+                "design": "602c4a555c9e994f8ce3dda9f07bab231b0d01ecc2e96134791e35ac63b283fc",
+                "x": 640,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "s5",
+                "type": "sigil",
+                "design": "602c4a555c9e994f8ce3dda9f07bab231b0d01ecc2e96134791e35ac63b283fc",
+                "x": 800,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "s6",
+                "type": "sigil",
+                "design": "602c4a555c9e994f8ce3dda9f07bab231b0d01ecc2e96134791e35ac63b283fc",
+                "x": 960,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "merge",
+                "type": "merger",
+                "x": 1120,
+                "y": 0
+              },
+              {
+                "id": "amp7",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 1280,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp8",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 1440,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp9",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 1600,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp10",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 1760,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp11",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 1920,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp12",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 2080,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp13",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 2240,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp14",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 2400,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp15",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 2560,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp16",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 2720,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp17",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 2880,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp18",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 3040,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp19",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 3200,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "sink",
+                "type": "altar",
+                "x": 3360,
+                "y": 0
+              }
+            ],
+            "links": [
+              {
+                "id": "l0",
+                "from": "s0",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l1",
+                "from": "s1",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l2",
+                "from": "s2",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l3",
+                "from": "s3",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l4",
+                "from": "s4",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l5",
+                "from": "s5",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l6",
+                "from": "s6",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l7",
+                "from": "merge",
+                "fromPort": "out",
+                "to": "amp7",
+                "toPort": "in"
+              },
+              {
+                "id": "l8",
+                "from": "amp7",
+                "fromPort": "out",
+                "to": "amp8",
+                "toPort": "in"
+              },
+              {
+                "id": "l9",
+                "from": "amp8",
+                "fromPort": "out",
+                "to": "amp9",
+                "toPort": "in"
+              },
+              {
+                "id": "l10",
+                "from": "amp9",
+                "fromPort": "out",
+                "to": "amp10",
+                "toPort": "in"
+              },
+              {
+                "id": "l11",
+                "from": "amp10",
+                "fromPort": "out",
+                "to": "amp11",
+                "toPort": "in"
+              },
+              {
+                "id": "l12",
+                "from": "amp11",
+                "fromPort": "out",
+                "to": "amp12",
+                "toPort": "in"
+              },
+              {
+                "id": "l13",
+                "from": "amp12",
+                "fromPort": "out",
+                "to": "amp13",
+                "toPort": "in"
+              },
+              {
+                "id": "l14",
+                "from": "amp13",
+                "fromPort": "out",
+                "to": "amp14",
+                "toPort": "in"
+              },
+              {
+                "id": "l15",
+                "from": "amp14",
+                "fromPort": "out",
+                "to": "amp15",
+                "toPort": "in"
+              },
+              {
+                "id": "l16",
+                "from": "amp15",
+                "fromPort": "out",
+                "to": "amp16",
+                "toPort": "in"
+              },
+              {
+                "id": "l17",
+                "from": "amp16",
+                "fromPort": "out",
+                "to": "amp17",
+                "toPort": "in"
+              },
+              {
+                "id": "l18",
+                "from": "amp17",
+                "fromPort": "out",
+                "to": "amp18",
+                "toPort": "in"
+              },
+              {
+                "id": "l19",
+                "from": "amp18",
+                "fromPort": "out",
+                "to": "amp19",
+                "toPort": "in"
+              },
+              {
+                "id": "l20",
+                "from": "amp19",
+                "fromPort": "out",
+                "to": "sink",
+                "toPort": "in"
+              }
+            ],
+            "ley": {
+              "pos": {
+                "s0": {
+                  "x": -0.6,
+                  "y": 0
+                },
+                "s1": {
+                  "x": 0,
+                  "y": 0
+                },
+                "s2": {
+                  "x": 0.6,
+                  "y": 0
+                },
+                "s3": {
+                  "x": -0.6,
+                  "y": 0
+                },
+                "s4": {
+                  "x": 0,
+                  "y": 0
+                },
+                "s5": {
+                  "x": 0.6,
+                  "y": 0
+                },
+                "s6": {
+                  "x": -0.6,
+                  "y": 0
+                },
+                "amp7": {
+                  "x": 0,
+                  "y": 0
+                },
+                "amp8": {
+                  "x": 0.6,
+                  "y": 0
+                },
+                "amp9": {
+                  "x": -0.6,
+                  "y": 0
+                },
+                "amp10": {
+                  "x": 0,
+                  "y": 0
+                },
+                "amp11": {
+                  "x": 0.6,
+                  "y": 0
+                },
+                "amp12": {
+                  "x": -0.6,
+                  "y": 0
+                },
+                "amp13": {
+                  "x": 0,
+                  "y": 0
+                },
+                "amp14": {
+                  "x": 0.6,
+                  "y": 0
+                },
+                "amp15": {
+                  "x": -0.6,
+                  "y": 0
+                },
+                "amp16": {
+                  "x": 0,
+                  "y": 0
+                },
+                "amp17": {
+                  "x": 0.6,
+                  "y": 0
+                },
+                "amp18": {
+                  "x": -0.6,
+                  "y": 0
+                },
+                "amp19": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "lines": [
+                {
+                  "id": "line",
+                  "a": {
+                    "x": -0.6,
+                    "y": 0
+                  },
+                  "b": {
+                    "x": 0.6,
+                    "y": 0
+                  }
+                }
+              ]
+            }
+          },
+          "documents": 12,
+          "designIds": {
+            "602c4a555c9e994f8ce3dda9f07bab231b0d01ecc2e96134791e35ac63b283fc": "d1666",
+            "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46": "d1586"
+          }
+        },
+        "aether": {
+          "hash": "77e818c5431fdfba1022109700f18fd99a2e5f5ddce630a5ddf212fb4b4d7043",
+          "blueprint": {
+            "nodes": [
+              {
+                "id": "s0",
+                "type": "sigil",
+                "design": "c40b6da852660757ab868e8035edba9e8202620e011dc3bd00d7e67cbfe639f6",
+                "x": 0,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "s1",
+                "type": "sigil",
+                "design": "c40b6da852660757ab868e8035edba9e8202620e011dc3bd00d7e67cbfe639f6",
+                "x": 160,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "s2",
+                "type": "sigil",
+                "design": "c40b6da852660757ab868e8035edba9e8202620e011dc3bd00d7e67cbfe639f6",
+                "x": 320,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "s3",
+                "type": "sigil",
+                "design": "c40b6da852660757ab868e8035edba9e8202620e011dc3bd00d7e67cbfe639f6",
+                "x": 480,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "s4",
+                "type": "sigil",
+                "design": "c40b6da852660757ab868e8035edba9e8202620e011dc3bd00d7e67cbfe639f6",
+                "x": 640,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "s5",
+                "type": "sigil",
+                "design": "c40b6da852660757ab868e8035edba9e8202620e011dc3bd00d7e67cbfe639f6",
+                "x": 800,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "s6",
+                "type": "sigil",
+                "design": "c40b6da852660757ab868e8035edba9e8202620e011dc3bd00d7e67cbfe639f6",
+                "x": 960,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "merge",
+                "type": "merger",
+                "x": 1120,
+                "y": 0
+              },
+              {
+                "id": "amp7",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 1280,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp8",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 1440,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp9",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 1600,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp10",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 1760,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp11",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 1920,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp12",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 2080,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp13",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 2240,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp14",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 2400,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp15",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 2560,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp16",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 2720,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp17",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 2880,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp18",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 3040,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              },
+              {
+                "id": "amp19",
+                "type": "sigil",
+                "design": "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46",
+                "x": 3200,
+                "y": 0,
+                "cfg": {
+                  "combined": 1
+                }
+              }
+            ],
+            "links": [
+              {
+                "id": "l0",
+                "from": "s0",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l1",
+                "from": "s1",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l2",
+                "from": "s2",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l3",
+                "from": "s3",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l4",
+                "from": "s4",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l5",
+                "from": "s5",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l6",
+                "from": "s6",
+                "fromPort": "out",
+                "to": "merge",
+                "toPort": "in"
+              },
+              {
+                "id": "l7",
+                "from": "merge",
+                "fromPort": "out",
+                "to": "amp7",
+                "toPort": "in"
+              },
+              {
+                "id": "l8",
+                "from": "amp7",
+                "fromPort": "out",
+                "to": "amp8",
+                "toPort": "in"
+              },
+              {
+                "id": "l9",
+                "from": "amp8",
+                "fromPort": "out",
+                "to": "amp9",
+                "toPort": "in"
+              },
+              {
+                "id": "l10",
+                "from": "amp9",
+                "fromPort": "out",
+                "to": "amp10",
+                "toPort": "in"
+              },
+              {
+                "id": "l11",
+                "from": "amp10",
+                "fromPort": "out",
+                "to": "amp11",
+                "toPort": "in"
+              },
+              {
+                "id": "l12",
+                "from": "amp11",
+                "fromPort": "out",
+                "to": "amp12",
+                "toPort": "in"
+              },
+              {
+                "id": "l13",
+                "from": "amp12",
+                "fromPort": "out",
+                "to": "amp13",
+                "toPort": "in"
+              },
+              {
+                "id": "l14",
+                "from": "amp13",
+                "fromPort": "out",
+                "to": "amp14",
+                "toPort": "in"
+              },
+              {
+                "id": "l15",
+                "from": "amp14",
+                "fromPort": "out",
+                "to": "amp15",
+                "toPort": "in"
+              },
+              {
+                "id": "l16",
+                "from": "amp15",
+                "fromPort": "out",
+                "to": "amp16",
+                "toPort": "in"
+              },
+              {
+                "id": "l17",
+                "from": "amp16",
+                "fromPort": "out",
+                "to": "amp17",
+                "toPort": "in"
+              },
+              {
+                "id": "l18",
+                "from": "amp17",
+                "fromPort": "out",
+                "to": "amp18",
+                "toPort": "in"
+              },
+              {
+                "id": "l19",
+                "from": "amp18",
+                "fromPort": "out",
+                "to": "amp19",
+                "toPort": "in"
+              }
+            ],
+            "ley": {
+              "pos": {
+                "s0": {
+                  "x": -0.6,
+                  "y": 0
+                },
+                "s1": {
+                  "x": 0,
+                  "y": 0
+                },
+                "s2": {
+                  "x": 0.6,
+                  "y": 0
+                },
+                "s3": {
+                  "x": -0.6,
+                  "y": 0
+                },
+                "s4": {
+                  "x": 0,
+                  "y": 0
+                },
+                "s5": {
+                  "x": 0.6,
+                  "y": 0
+                },
+                "s6": {
+                  "x": -0.6,
+                  "y": 0
+                },
+                "amp7": {
+                  "x": 0,
+                  "y": 0
+                },
+                "amp8": {
+                  "x": 0.6,
+                  "y": 0
+                },
+                "amp9": {
+                  "x": -0.6,
+                  "y": 0
+                },
+                "amp10": {
+                  "x": 0,
+                  "y": 0
+                },
+                "amp11": {
+                  "x": 0.6,
+                  "y": 0
+                },
+                "amp12": {
+                  "x": -0.6,
+                  "y": 0
+                },
+                "amp13": {
+                  "x": 0,
+                  "y": 0
+                },
+                "amp14": {
+                  "x": 0.6,
+                  "y": 0
+                },
+                "amp15": {
+                  "x": -0.6,
+                  "y": 0
+                },
+                "amp16": {
+                  "x": 0,
+                  "y": 0
+                },
+                "amp17": {
+                  "x": 0.6,
+                  "y": 0
+                },
+                "amp18": {
+                  "x": -0.6,
+                  "y": 0
+                },
+                "amp19": {
+                  "x": 0,
+                  "y": 0
+                }
+              },
+              "lines": [
+                {
+                  "id": "line",
+                  "a": {
+                    "x": -0.6,
+                    "y": 0
+                  },
+                  "b": {
+                    "x": 0.6,
+                    "y": 0
+                  }
+                }
+              ]
+            }
+          },
+          "documents": 12,
+          "designIds": {
+            "c40b6da852660757ab868e8035edba9e8202620e011dc3bd00d7e67cbfe639f6": "d1767",
+            "644143779a4ea8f1db5cd9ac4db325d5dc739f794084c1a9a8fc40756c4a4c46": "d1586"
+          }
+        }
+      },
+      "allocation": {
+        "mana": 7,
+        "insight": 7,
+        "aether": 7
+      }
+    }
+  ],
+  "costs": {},
+  "events": [
+    {
+      "kind": "paint-purchase",
+      "id": "s.paintSeal.earthWaterWind",
+      "currency": "seal",
+      "cost": "1.6000000000000008e72",
+      "t": 97709.01091395822,
+      "ward": 6
+    },
+    {
+      "kind": "paint-purchase",
+      "id": "s.paintSeal.quota5",
+      "currency": "seal",
+      "cost": "1.8000000000000016e72",
+      "t": 97748.15507692937,
+      "ward": 6
+    },
+    {
+      "kind": "paint-purchase",
+      "id": "s.paintSeal.source6",
+      "currency": "seal",
+      "cost": "1.8000000000000016e72",
+      "t": 97787.29923990037,
+      "ward": 6
+    },
+    {
+      "kind": "paint-purchase",
+      "id": "s.paintSeal.fusion3",
+      "currency": "seal",
+      "cost": "1.8000000000000016e72",
+      "t": 97825.79137128885,
+      "ward": 6
+    },
+    {
+      "kind": "paint-purchase",
+      "id": "s.paintSeal.boundary2",
+      "currency": "seal",
+      "cost": "1.8000000000000016e72",
+      "t": 97864.28295182448,
+      "ward": 6
+    },
+    {
+      "kind": "paint-purchase",
+      "id": "s.paintSeal.reference4",
+      "currency": "seal",
+      "cost": "1.8000000000000016e72",
+      "t": 97902.7745323601,
+      "ward": 6
+    },
+    {
+      "kind": "paint-purchase",
+      "id": "s.paintSeal.ampCapacity8",
+      "currency": "seal",
+      "cost": "1.8000000000000016e72",
+      "t": 97940.32722655276,
+      "ward": 6
+    },
+    {
+      "kind": "paint-purchase",
+      "id": "s.paintSeal.ampFollow3",
+      "currency": "seal",
+      "cost": "1.8000000000000016e72",
+      "t": 97975.27640620797,
+      "ward": 6
+    },
+    {
+      "kind": "paint-purchase",
+      "id": "s.paintSeal.symmetry3",
+      "currency": "seal",
+      "cost": "1.8000000000000016e72",
+      "t": 98009.58079166176,
+      "ward": 6
+    }
+  ]
+}

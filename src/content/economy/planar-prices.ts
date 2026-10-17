@@ -1,3 +1,5 @@
+/** Branch coloring uses fixed currency bills validated by the paid branch route.
+ * Geometry research and commissions retain the existing baseline below. */
 /** Fixed planar campaign quotes; validated by fresh paid replays.
  * Training SHA256: 0012671d719a0094abe9559e77f2a09b33bab96bcc9309d2716bf40a1fa46c17
  * See docs/reviews/2026-10-17/planar-color-calibration/README.md.
@@ -193,7 +195,7 @@ export const PLANAR_PRICES: { research:Record<string,Record<string,string>>; com
     "s.paintSeal.ring": "1.6e34",
     "s.paintSeal.aether": "1.15e72",
     "s.paintSeal.ampCapacity": "4.45e34",
-    "s.paintSeal.ampFollow": "5.16e67",
+    "s.paintSeal.ampFollow": "3e48",
     "s.paintSeal.quota4": "8.68e71",
     "s.paintSeal.quota5": "1.8e72",
     "s.paintSeal.refine5": "8.68e71",
@@ -203,6 +205,38 @@ export const PLANAR_PRICES: { research:Record<string,Record<string,string>>; com
     "s.paintSeal.fireEarthWater": "9.12e71",
     "s.paintSeal.fireEarthWind": "9.63e71",
     "s.paintSeal.fireWaterWind": "1.1e72",
-    "s.paintSeal.earthWaterWind": "1.6e72"
+    "s.paintSeal.earthWaterWind": "1.6e72",
+    "s.paintDust.source1": "9.29e102",
+    "s.paintDust.source2": "1.07e120",
+    "s.paintDust.ampCapacity1": "1e100",
+    "s.paintDust.ampCapacity2": "1e103",
+    "s.paintDust.fusion": "1e114",
+    "s.paintDust.reference": "1.2e120",
+    "s.paintCrown.fusion1": "2.4e57",
+    "s.paintCrown.fusion2": "7.5e76",
+    "s.paintCrown.boundary": "3e57",
+    "s.paintCrown.reference1": "5.63e57",
+    "s.paintCrown.reference2": "7.5e76",
+    "s.paintCrown.ampCapacity3": "1.4e57",
+    "s.paintCrown.ampCapacity4": "5.6e57",
+    "s.paintCrown.ampCapacity5": "6e57",
+    "s.paintCrown.source3": "5e57",
+    "s.paintCrown.source4": "7.5e76",
+    "s.paintCrown.symmetry1": "1e85",
+    "s.paintSeal.source5": "2e71",
+    "s.paintSeal.source6": "1.8e72",
+    "s.paintSeal.fusion3": "1.8e72",
+    "s.paintSeal.boundary1": "1e64",
+    "s.paintSeal.boundary2": "1.8e72",
+    "s.paintSeal.reference3": "1e64",
+    "s.paintSeal.reference4": "1.8e72",
+    "s.paintSeal.ampCapacity6": "1e64",
+    "s.paintSeal.ampCapacity7": "8.68e71",
+    "s.paintSeal.ampCapacity8": "1.8e72",
+    "s.paintSeal.ampFollow1": "3e54",
+    "s.paintSeal.ampFollow2": "1e64",
+    "s.paintSeal.ampFollow3": "1.8e72",
+    "s.paintSeal.symmetry2": "1e64",
+    "s.paintSeal.symmetry3": "1.8e72"
   }
 }

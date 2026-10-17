@@ -1,0 +1,49 @@
+{
+  "tests": {
+    "total": 4027,
+    "fullRun": {
+      "passed": 4018,
+      "skipped": 6,
+      "timeouts": 3,
+      "maxWorkers": 2,
+      "seconds": 276.32
+    },
+    "isolatedRetry": {
+      "files": [
+        "source-package.test.mjs",
+        "sub-load-report.test.ts",
+        "paint-branches.test.ts",
+        "wiki-reference.test.ts"
+      ],
+      "passed": 30,
+      "failed": 0,
+      "maxWorkers": 1,
+      "seconds": 39.17,
+      "originalTimeoutsUnchanged": true
+    }
+  },
+  "typecheck": "passed via pnpm build: tsc --noEmit",
+  "build": "passed",
+  "fonts": {
+    "glyphs": 1500,
+    "sansMissingChineseGlyphs": 0,
+    "serifMissingChineseGlyphs": 0
+  },
+  "browser": {
+    "layoutCombinations": 28,
+    "errors": 0
+  },
+  "terms": {
+    "keys": 4894,
+    "matchingKeysAndPlaceholders": true,
+    "starNamesUseExistingLaws": true
+  },
+  "native": {
+    "legacyRealSaves": 4,
+    "legacyRateError": 0,
+    "maximumRelativeError": 1.3089529460330596e-13,
+    "tolerance": 1e-09,
+    "allFinalStars": 56,
+    "officialSW1RoundTrip": true
+  }
+}

@@ -7,7 +7,7 @@ import { calculationText } from '../kit/calculations'
 import { FUSION_RECIPES } from '../../core/elements'
 import { PLANAR_PAINT_CAPS } from '../../core/paint/types'
 import type { PaintLaw } from '../../core/paint/types'
-import { paintLawStar } from '../../core/paint/stars'
+import { PAINT_STARS, paintLawStar, paintStarParams } from '../../core/paint/stars'
 import { researchFlagText,researchDescription } from '../kit/researchRequirements'
 import { referenceTargetForRule, useWikiReference, type WikiTarget } from './wikiReference'
 
@@ -56,6 +56,13 @@ export function fusionRecipeRows(): string[][] {
 export function paintProgressRows(): string[][] {
   return PLANAR_PAINT_CAPS.map((caps,i)=>[
     t('wiki.coating.progression.stage.'+(i+1)),
-    String((i+1)*2), ...caps.map(v=>`${Number((v*100).toFixed(2))}%`),
+    String([8,12,18,26,36,48][i]), ...caps.map(v=>`${Number((v*100).toFixed(2))}%`),
   ])
+}
+
+/** Same names, targets and prerequisites as the live chart. */
+export function paintBranchRows(): string[][] {
+  return PAINT_STARS.map(s => [t('star.'+s.id),t('coating.stage.'+s.stage),
+    t('star.'+s.id+'.desc',paintStarParams(s.id)),
+    [...s.requires.map(id=>t(R.stars.must(id).nameKey)),...s.research.map(id=>t(R.research.must(id).nameKey)),...s.flags.map(flag=>researchFlagText(flag,'scientific'))].join(listSeparator())])
 }

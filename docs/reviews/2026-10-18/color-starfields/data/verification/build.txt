@@ -1,0 +1,52 @@
+
+> sigilwright@0.4.0.1 build D:\games\sigilwright
+> node scripts/manus-game-sharing/build.mjs
+
+
+> sigilwright@0.4.0.1 manus:build-source D:\games\sigilwright
+> tsc --noEmit && vite build && node scripts/check-size.mjs
+
+vite v8.3.1 building client environment for production...
+transforming...
+✓ 555 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/assets/draw-DOha9FAe.svg                        0.40 kB │ gzip:   0.21 kB
+dist/assets/text-DJ2nluX2.svg                        0.41 kB │ gzip:   0.22 kB
+dist/assets/resize-diagonal-CDpVVIpV.svg             0.44 kB │ gzip:   0.22 kB
+dist/assets/resize-horizontal-Cn07PV5I.svg           0.45 kB │ gzip:   0.21 kB
+dist/assets/move-HLmOukjZ.svg                        0.51 kB │ gzip:   0.24 kB
+dist/assets/activate-CSA_ghBz.svg                    0.55 kB │ gzip:   0.25 kB
+dist/assets/read-DGdk1Pfo.svg                        0.55 kB │ gzip:   0.24 kB
+dist/assets/needle-BiU9Xa0L.svg                      0.59 kB │ gzip:   0.25 kB
+dist/assets/help-DlcQ32hX.svg                        0.61 kB │ gzip:   0.26 kB
+dist/assets/grabbing-CrTAXa6f.svg                    0.63 kB │ gzip:   0.29 kB
+dist/assets/grab-rnrbdIHO.svg                        0.63 kB │ gzip:   0.28 kB
+dist/assets/png.worker-CriDyY7G.js                   0.74 kB
+dist/assets/pressed-KWlThWG-.svg                     0.74 kB │ gzip:   0.27 kB
+dist/index.html                                      1.38 kB │ gzip:   0.70 kB
+dist/assets/nested.worker-GFtXf-U8.js                7.48 kB
+dist/assets/JetBrainsMono.subset-Dp18aKBt.woff2     13.72 kB
+dist/assets/Cormorant.subset-B6sKmZAL.woff2         19.50 kB
+dist/assets/code.worker-B-HizV1t.js                 68.44 kB
+dist/assets/save.worker-R319dd6J.js                 76.93 kB
+dist/assets/NotoSansSC.subset-BmEwpnQH.woff2       374.89 kB
+dist/assets/NotoSerifSC.subset-wIz9dzcD.woff2      487.75 kB
+dist/assets/compute.worker-B9BD-q0z.js             792.51 kB
+dist/assets/vendor-BYFogzPE.css                     11.60 kB │ gzip:   2.04 kB
+dist/assets/index-Cb4kt3GR.css                     168.30 kB │ gzip:  33.83 kB
+dist/assets/rolldown-runtime-CbXtAM7H.js             0.58 kB │ gzip:   0.36 kB
+dist/assets/releases-GNfk-0RC.js                   147.56 kB │ gzip:  57.32 kB
+dist/assets/vendor-DEZXoyij.js                     672.62 kB │ gzip: 207.94 kB
+dist/assets/index-Bu7EhsdT.js                    2,361.38 kB │ gzip: 721.82 kB
+
+✓ built in 2.08s
+bundle (gzip): js 1.20 MiB / fonts 0.85 MiB / initial transfer 2.09 MiB / streamed audio 4.02 MiB
+JS budget: 1228.9 KiB / 2073.5 KiB (59.3%); 844.6 KiB remaining
+Worker JS: 272.0 KiB
+     699.8 KiB gzip /   2306.0 KiB raw  assets/index-Bu7EhsdT.js
+     226.0 KiB gzip /    773.9 KiB raw  assets/compute.worker-B9BD-q0z.js
+     201.1 KiB gzip /    656.9 KiB raw  assets/vendor-DEZXoyij.js
+      55.7 KiB gzip /    144.1 KiB raw  assets/releases-GNfk-0RC.js
+      22.9 KiB gzip /     75.1 KiB raw  assets/save.worker-R319dd6J.js
+[sharing] OG image included in the game build

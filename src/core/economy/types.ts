@@ -259,6 +259,7 @@ export interface StarDef {
   requiresResearch?: string[]
   /** Application milestone required for a first purchase, such as graduation. */
   requiresFlag?: string
+  requiresFlags?: string[]
   x: number
   y: number
   mods?: Modifier[]

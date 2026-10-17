@@ -31,19 +31,21 @@ import '../../src/ui/styles/views.css'
 import '../../src/ui/styles/mobile.css'
 
 const g=new Game();g.state.ward=6;g.state.life.reforges=1;g.state.life.ascensions=1;g.state.life.unities=1
+for(const f of ['ending','ability.subWorks2','album.3.3','album.5.3'])g.state.flags[f]=1
 g.state.research=R.research.all().filter(r=>!r.retired&&!r.disabled&&!r.id.startsWith('r.coating.')).map(r=>r.id)
 for(const r of R.resources.all())g.state.res[r.id]=new Decimal(10000)
+g.state.res.stardust=g.starCost('s.paintDust.entry').mul(2)
 for(const r of R.rules.all())if(!r.id.startsWith('paint.'))g.state.rules[r.id]='mastered'
 const design=g.createDesign('Color practice',addShape(emptyDoc(),'tri',{cx:0,cy:0,R:.5,rot:0}).doc)
 replaceGame(g);useStudio.getState().load(design)
 useUI.setState(s=>({view:'stars',starSky:'I',settings:{...s.settings,guide:false,reduceMotion:true,music:0,sfx:0}}))
 setSfxVolume(.4)
 Object.assign(window,{paintStarsFixture:{
-  state:()=>({paint:paintContext(game.state),stars:game.state.stars,res:Object.fromEntries(['stardust','crown','seal'].map(k=>[k,String(game.state.res[k])]))}),
+  state:()=>({entryCost:String(game.starCost('s.paintDust.entry')),paint:paintContext(game.state),stars:game.state.stars,res:Object.fromEntries(['stardust','crown','seal'].map(k=>[k,String(game.state.res[k])]))}),
   // Runtime autosave timestamps are independent of chart, sound and Worker actions.
   snapshot:()=>serialize({...game.state,lastSeen:0}),
   clearToasts:()=>useUI.setState({toasts:[]}),
-  stage:(sky:PaintSky)=>{for(let pass=0;pass<20;pass++)for(const s of PAINT_STARS.filter(s=>s.sky===sky))if(game.starReady(s.id))game.lightStar(s.id);game.bus.emit('change',undefined)},
+  stage:(sky:PaintSky)=>{for(const cur of ['stardust','crown','seal'])game.state.res[cur]=R.stars.all().filter(st=>game.starCurrency(st.id)===cur).reduce((n,st)=>n.add(game.starCost(st.id)),new Decimal(0)).mul(2);for(let pass=0;pass<20;pass++)for(const s of PAINT_STARS.filter(s=>s.sky===sky))if(game.starReady(s.id))game.lightStar(s.id);game.bus.emit('change',undefined)},
   chart:(sky:PaintSky)=>useUI.setState({view:'stars',starSky:sky,starFocus:undefined}),
   studio:()=>{useUI.getState().setView('studio');useStudio.getState().setTool('paint')},
   wiki:()=>{useUI.getState().setView('codex');openWiki({id:'coating'})},

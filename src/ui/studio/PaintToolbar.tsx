@@ -29,7 +29,7 @@ export function PaintToolbar({result}:{result?:PaintResult}) {
   const child=sub?game.state.designs['d'+sub.p.did]:undefined
   const color=ELEMENT_COLORS[p.color]
   const context=paintContext(game.state)
-  const nextRefinement=PAINT_STARS.find(s=>s.id.includes('.refine')&&game.starReady(s.id))
+  const nextRefinement=PAINT_STARS.find(s=>Object.keys(s.targets).length>0&&game.starReady(s.id))
   const rights=JSON.stringify([context?.tools,context?.colors])
   useEffect(()=>{
     if(!context)return

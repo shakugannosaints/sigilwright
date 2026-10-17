@@ -38,7 +38,7 @@ describe('shared coloring transactions and versioned compatibility',()=>{
   g.state.res.stardust=new Decimal(0)
   const doc=editPaint(addShape(emptyDoc(),'tri',{cx:0,cy:0,R:.3,rot:0}).doc,['s1'],ctx,{color:'fire'}),snapshot=serialize(g.state),worker=new EconomicPreviewEngine()
   const before=worker.evaluate({seq:1,snapshot,doc}).economy
-  const result=worker.evaluate({seq:2,doc,refine:'s.paintDust.refine1'})
+  const result=worker.evaluate({seq:2,doc,refine:'s.paintDust.source1'})
   expect(result.marginal).toBeDefined();expect(Number(result.marginal!.after)/Number(result.marginal!.before)).toBeCloseTo(1.3/1.15)
   expect(serialize(g.state)).toBe(snapshot)
   expect(worker.evaluate({seq:3,doc}).economy).toEqual(before)

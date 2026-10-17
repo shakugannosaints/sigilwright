@@ -473,7 +473,7 @@ export class Game {
     return { reference: this.stats.get('sub.reference'), power: this.stats.get('sub.full') >= 1 ? 1 : this.stats.get('sub.power'),
       coupling: modes[Math.min(4, Math.max(0, Math.floor(this.stats.get('sub.coupling'))))] }
   }
-  economicContextKey(): string { const t = this.subTransfer(); return `planar-only:1|post-elements:2|coating:13:${JSON.stringify(this.ctx().paint)}|income:${JSON.stringify(this.ctx().elementIncome)}|ink:5|processing:4|${JSON.stringify(inkContext(this))}|regions:2|core-overlap:3|sub-area-load:1|${this.geometryContextKey()}|${this.economicSubDepth()}|${this.stats.get('sub.cycles')}|${t.reference}|${t.power}|${t.coupling}` }
+  economicContextKey(): string { const t = this.subTransfer(); return `planar-only:1|post-elements:2|coating:14:${JSON.stringify(this.ctx().paint)}|income:${JSON.stringify(this.ctx().elementIncome)}|ink:5|processing:4|${JSON.stringify(inkContext(this))}|regions:2|core-overlap:3|sub-area-load:1|${this.geometryContextKey()}|${this.economicSubDepth()}|${this.stats.get('sub.cycles')}|${t.reference}|${t.power}|${t.coupling}` }
   private productionKey(id: string): string { return `${this.savedAnalysisKey(id)}|${this.hasResearch('r.sub')}|${this.economicContextKey()}` }
   private cacheReferences(doc:SigilDoc):Record<string,SigilDoc|undefined> {
     return Object.fromEntries(this.referencedDesignKey(doc).split(',').filter(Boolean).map(ref=>{
@@ -1047,7 +1047,7 @@ export class Game {
     const learned = this.state.starHistory.includes(id)
     return !!s && (this.state.ward >= (s.tier ?? 1) || learned && isPaintSky(s.sky ?? 'I'))
       && this.skyOpen(s.sky ?? 'I') && !this.state.stars.includes(id) && s.requires.every(q => this.state.stars.includes(q))
-      && (learned || (s.requiresResearch ?? []).every(q => this.hasResearch(q)) && (!s.requiresFlag || !!this.state.flags[s.requiresFlag]))
+      && (learned || (s.requiresResearch ?? []).every(q => this.hasResearch(q)) && (!s.requiresFlag || !!this.state.flags[s.requiresFlag]) && (s.requiresFlags ?? []).every(flag => !!this.state.flags[flag]))
   }
 
   lightStar(id: string): boolean {
@@ -1582,7 +1582,9 @@ export class Game {
       else g.buyUpgrade(id)
     }
     const upgrades = Object.entries(this.state.upgrades).filter(([id, level]) => level > (g.state.upgrades[id] ?? 0))
-    const stars = [...new Set([...this.state.stars, ...this.rebuildStars()])].sort((a, b) => this.starCost(a).cmp(this.starCost(b)))
+    // Retired color IDs remain paid history, but are no longer purchasable keys.
+    const stars = [...new Set([...this.state.stars, ...this.rebuildStars()])].filter(id => R.stars.has(id))
+      .sort((a, b) => this.starCost(a).cmp(this.starCost(b)))
     let seconds = 0
     for (let step = 0; step < 256 && seconds <= 900; step++) {
       for (const [id, level] of upgrades) g.buyUpgradeN(id, Math.max(0, level - (g.state.upgrades[id] ?? 0)))

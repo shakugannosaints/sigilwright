@@ -1,0 +1,3 @@
+glyphs: 1500
+NotoSansSC.subset.woff2 missing Chinese glyphs: 0
+NotoSerifSC.subset.woff2 missing Chinese glyphs: 0

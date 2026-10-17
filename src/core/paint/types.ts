@@ -19,6 +19,8 @@ export interface PaintContext {
   /** Absent in standalone geometry fixtures. */
   tools?: import('./stars').PaintTool[]
   laws: PaintLaw[]; levels: Partial<Record<PaintLaw, number>>
+  /** Purchased cumulative branch targets, including protected historical floors. */
+  coefficients?: Partial<Record<PaintLaw, number>>
 }
 export interface PaintLine {
   law: PaintLaw; score: number; gain: number; active: boolean; ids: string[]
@@ -80,6 +82,7 @@ export const PAINT_CAPS = [
 ] as const
 export const PLANAR_PAINT_CAPS = PAINT_CAPS.map((caps,i)=>[caps[0],[.4,.5,.6,.7,.85,1][i],caps[2]] as const)
 export const paintCoefficient = (ctx: PaintContext, law: PaintLaw) => {
+  if (ctx.coefficients?.[law] !== undefined) return ctx.coefficients[law]!
   const [base, maximum] = (ctx.mode === 'planar' ? PLANAR_PAINT_COEFFICIENTS[law] : undefined) ?? PAINT_COEFFICIENTS[law]
   return base + (maximum - base) * Math.min(12, Math.max(0, ctx.levels[law] ?? 0)) / 12
 }

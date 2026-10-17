@@ -1,0 +1,497 @@
+{
+  "native": true,
+  "shortenedDetails": false,
+  "legacy": [
+    {
+      "label": "first-unity-funding",
+      "inputSHA256": "75ff269324075797da01491f78569e4f945677068dba92969aa46a54250cb0ac",
+      "rates": {
+        "mana": "1.0776273864975614e108",
+        "insight": "0",
+        "aether": "0"
+      },
+      "errors": {
+        "mana": 0,
+        "insight": 0,
+        "aether": 0
+      },
+      "colors": 1,
+      "laws": 1,
+      "budget": 8
+    },
+    {
+      "label": "ward5",
+      "inputSHA256": "8eb73aad1fb2c86caef395fa934d41980500bdfec6a80ff1543a8eea5f37f3ff",
+      "rates": {
+        "mana": "1.2751820908652054e122",
+        "insight": "0",
+        "aether": "0"
+      },
+      "errors": {
+        "mana": 0,
+        "insight": 0,
+        "aether": 0
+      },
+      "colors": 4,
+      "laws": 2,
+      "budget": 12
+    },
+    {
+      "label": "graduated",
+      "inputSHA256": "494b5ec8b8823a788cfca0f0c3ca11fa544b962e2cceffe6ebede237d4330b61",
+      "rates": {
+        "mana": "4.092249626487181e193",
+        "insight": "0",
+        "aether": "0"
+      },
+      "errors": {
+        "mana": 0,
+        "insight": 0,
+        "aether": 0
+      },
+      "colors": 8,
+      "laws": 8,
+      "budget": 26
+    },
+    {
+      "label": "post-final",
+      "inputSHA256": "6e8a5fbbc15109b12caf61aee24e60ffd2b732abf9d3078b0687581db844c99e",
+      "rates": {
+        "mana": "8.921964021628433e199",
+        "insight": "0",
+        "aether": "0"
+      },
+      "errors": {
+        "mana": 0,
+        "insight": 0,
+        "aether": 0
+      },
+      "colors": 9,
+      "laws": 8,
+      "budget": 48
+    }
+  ],
+  "checkpoints": [
+    {
+      "label": "ward5",
+      "rates": {
+        "mana": "2.9636452482148825e121",
+        "aether": "0"
+      },
+      "errors": {
+        "mana": 0,
+        "aether": 0
+      },
+      "paint": {
+        "version": 1,
+        "mode": "planar",
+        "tools": [
+          "stroke",
+          "section",
+          "fill"
+        ],
+        "grade": 2,
+        "budget": 12,
+        "colors": [
+          "fire",
+          "earth",
+          "water",
+          "wind"
+        ],
+        "laws": [
+          "core",
+          "ampCapacity",
+          "coreRegion"
+        ],
+        "levels": {
+          "core": 0,
+          "symmetry": 0,
+          "reference": 0,
+          "ampCapacity": 0,
+          "ampFollow": 0,
+          "coreRegion": 0,
+          "fusionRegion": 0,
+          "boundary": 0
+        },
+        "coefficients": {
+          "core": 0.3,
+          "symmetry": 0.05,
+          "reference": 0.01,
+          "ampCapacity": 0.3,
+          "ampFollow": 0.1,
+          "coreRegion": 0.3,
+          "fusionRegion": 0.15,
+          "boundary": 0.1
+        }
+      },
+      "saveSHA256": "5b30bfdaa32bd18963502dca410f8eef85e4a1684b1677a84475c2ea11a560a2"
+    },
+    {
+      "label": "ward6",
+      "rates": {
+        "mana": "4.31434757557765e143",
+        "aether": "0"
+      },
+      "errors": {
+        "mana": 6.539213615042172e-14,
+        "aether": 0
+      },
+      "paint": {
+        "version": 1,
+        "mode": "planar",
+        "tools": [
+          "stroke",
+          "section",
+          "fill",
+          "band",
+          "confluence"
+        ],
+        "grade": 3,
+        "budget": 18,
+        "colors": [
+          "fire",
+          "earth",
+          "water",
+          "wind",
+          "steam",
+          "magma",
+          "thunder",
+          "dust"
+        ],
+        "laws": [
+          "core",
+          "reference",
+          "ampCapacity",
+          "coreRegion",
+          "fusionRegion",
+          "boundary"
+        ],
+        "levels": {
+          "core": 0,
+          "symmetry": 0,
+          "reference": 0,
+          "ampCapacity": 0,
+          "ampFollow": 0,
+          "coreRegion": 0,
+          "fusionRegion": 0,
+          "boundary": 0
+        },
+        "coefficients": {
+          "core": 0.6,
+          "symmetry": 0.05,
+          "reference": 0.15,
+          "ampCapacity": 5,
+          "ampFollow": 0.1,
+          "coreRegion": 0.6,
+          "fusionRegion": 0.23333333333333334,
+          "boundary": 0.1
+        }
+      },
+      "saveSHA256": "ebf6dcc61233eb59b9bea58daf58f2e09ae89c9bd2283682674a98068af7bc7e"
+    },
+    {
+      "label": "work2",
+      "rates": {
+        "mana": "2.9866525875308447e169",
+        "aether": "0"
+      },
+      "errors": {
+        "mana": 6.550315845288424e-14,
+        "aether": 0
+      },
+      "paint": {
+        "version": 1,
+        "mode": "planar",
+        "tools": [
+          "stroke",
+          "section",
+          "fill",
+          "band",
+          "confluence"
+        ],
+        "grade": 4,
+        "budget": 26,
+        "colors": [
+          "fire",
+          "earth",
+          "water",
+          "wind",
+          "steam",
+          "magma",
+          "thunder",
+          "dust"
+        ],
+        "laws": [
+          "core",
+          "symmetry",
+          "reference",
+          "ampCapacity",
+          "ampFollow",
+          "coreRegion",
+          "fusionRegion",
+          "boundary"
+        ],
+        "levels": {
+          "core": 0,
+          "symmetry": 0,
+          "reference": 0,
+          "ampCapacity": 0,
+          "ampFollow": 0,
+          "coreRegion": 0,
+          "fusionRegion": 0,
+          "boundary": 0
+        },
+        "coefficients": {
+          "core": 0.75,
+          "symmetry": 0.35,
+          "reference": 0.255,
+          "ampCapacity": 5,
+          "ampFollow": 0.1,
+          "coreRegion": 0.75,
+          "fusionRegion": 0.31666666666666665,
+          "boundary": 0.1
+        }
+      },
+      "saveSHA256": "7f3969545088d681261e0658cf5ad846c32d1766d5ca7ecf652656141f242d63"
+    },
+    {
+      "label": "work4",
+      "rates": {
+        "mana": "8.796287634195979e180",
+        "aether": "0"
+      },
+      "errors": {
+        "mana": 6.550315845288424e-14,
+        "aether": 0
+      },
+      "paint": {
+        "version": 1,
+        "mode": "planar",
+        "tools": [
+          "stroke",
+          "section",
+          "fill",
+          "band",
+          "confluence"
+        ],
+        "grade": 4,
+        "budget": 26,
+        "colors": [
+          "fire",
+          "earth",
+          "water",
+          "wind",
+          "steam",
+          "magma",
+          "thunder",
+          "dust"
+        ],
+        "laws": [
+          "core",
+          "symmetry",
+          "reference",
+          "ampCapacity",
+          "ampFollow",
+          "coreRegion",
+          "fusionRegion",
+          "boundary"
+        ],
+        "levels": {
+          "core": 0,
+          "symmetry": 0,
+          "reference": 0,
+          "ampCapacity": 0,
+          "ampFollow": 0,
+          "coreRegion": 0,
+          "fusionRegion": 0,
+          "boundary": 0
+        },
+        "coefficients": {
+          "core": 0.75,
+          "symmetry": 0.6833333333333333,
+          "reference": 0.255,
+          "ampCapacity": 5,
+          "ampFollow": 0.5,
+          "coreRegion": 0.75,
+          "fusionRegion": 0.31666666666666665,
+          "boundary": 0.1
+        }
+      },
+      "saveSHA256": "508074800d1221c94b087796bfcce279cab7f794a31180ebbe6c207548fa8cd0"
+    },
+    {
+      "label": "graduated",
+      "rates": {
+        "mana": "7.176924000543835e193",
+        "aether": "0"
+      },
+      "errors": {
+        "mana": 6.550315845288424e-14,
+        "aether": 0
+      },
+      "paint": {
+        "version": 1,
+        "mode": "planar",
+        "tools": [
+          "stroke",
+          "section",
+          "fill",
+          "band",
+          "confluence"
+        ],
+        "grade": 4,
+        "budget": 26,
+        "colors": [
+          "fire",
+          "earth",
+          "water",
+          "wind",
+          "steam",
+          "magma",
+          "thunder",
+          "dust"
+        ],
+        "laws": [
+          "core",
+          "symmetry",
+          "reference",
+          "ampCapacity",
+          "ampFollow",
+          "coreRegion",
+          "fusionRegion",
+          "boundary"
+        ],
+        "levels": {
+          "core": 0,
+          "symmetry": 0,
+          "reference": 0,
+          "ampCapacity": 0,
+          "ampFollow": 0,
+          "coreRegion": 0,
+          "fusionRegion": 0,
+          "boundary": 0
+        },
+        "coefficients": {
+          "core": 0.75,
+          "symmetry": 1.3166666666666667,
+          "reference": 0.33666666666666667,
+          "ampCapacity": 9,
+          "ampFollow": 0.9,
+          "coreRegion": 0.75,
+          "fusionRegion": 0.31666666666666665,
+          "boundary": 0.23333333333333334
+        }
+      },
+      "saveSHA256": "9859b047b62a63f81f36d67321b97aff18d5abafd6f15d628fe71d70ec2250f3"
+    },
+    {
+      "label": "post-budget",
+      "rates": {
+        "fire": "3.211720840932392e171",
+        "earth": "0",
+        "water": "7.246642793125361e170",
+        "wind": "0",
+        "steam": "0",
+        "magma": "0",
+        "thunder": "0",
+        "dust": "0",
+        "fireWind": "0",
+        "earthWater": "0",
+        "aether": "0",
+        "fireEarthWater": "0",
+        "fireEarthWind": "0",
+        "fireWaterWind": "1.763146585870228e170",
+        "earthWaterWind": "0"
+      },
+      "errors": {
+        "fire": 6.539213615042172e-14,
+        "earth": 0,
+        "water": 0,
+        "wind": 0,
+        "steam": 0,
+        "magma": 0,
+        "thunder": 0,
+        "dust": 0,
+        "fireWind": 0,
+        "earthWater": 0,
+        "aether": 0,
+        "fireEarthWater": 0,
+        "fireEarthWind": 0,
+        "fireWaterWind": 0,
+        "earthWaterWind": 0
+      },
+      "paint": {
+        "version": 1,
+        "mode": "planar",
+        "tools": [
+          "stroke",
+          "section",
+          "fill",
+          "band",
+          "confluence"
+        ],
+        "grade": 5,
+        "budget": 36,
+        "colors": [
+          "fire",
+          "earth",
+          "water",
+          "wind",
+          "steam",
+          "magma",
+          "thunder",
+          "dust",
+          "fireWind",
+          "earthWater",
+          "aether",
+          "fireEarthWater",
+          "fireEarthWind"
+        ],
+        "laws": [
+          "core",
+          "symmetry",
+          "reference",
+          "ampCapacity",
+          "ampFollow",
+          "coreRegion",
+          "fusionRegion",
+          "boundary"
+        ],
+        "levels": {
+          "core": 0,
+          "symmetry": 0,
+          "reference": 0,
+          "ampCapacity": 0,
+          "ampFollow": 0,
+          "coreRegion": 0,
+          "fusionRegion": 0,
+          "boundary": 0
+        },
+        "coefficients": {
+          "core": 0.9,
+          "symmetry": 1.3166666666666667,
+          "reference": 0.33666666666666667,
+          "ampCapacity": 11,
+          "ampFollow": 0.9,
+          "coreRegion": 0.9,
+          "fusionRegion": 0.31666666666666665,
+          "boundary": 0.23333333333333334
+        }
+      },
+      "saveSHA256": "c97aeb19b413920078b778074b66471c88b877cfd16d80515b41c11f0f9df999"
+    }
+  ],
+  "futureBillChange": {
+    "research": "r.elements.sample.earthWaterWind",
+    "before": "4e178",
+    "after": "4e179",
+    "snapshotSHA256": "9277ef18d94356941e06107c845f63c61c74cfff235b5b21a50373b199429715"
+  },
+  "reportSHA256": "ad0ba079d4f9ac359783cc95336add0c42048dbdec368161d95dd850393c5d2a",
+  "prefix": {
+    "reportSHA256": "3c4664f13c8827b33643289bf76b26e8c9f5bce00fc95c36ab379b107683a92e",
+    "inputSHA256": "dd1ed7a89f9bc645ad77537fd6c529c0166184e2d2b1fe211cbff1cfe420608d",
+    "paidColors": 25,
+    "unchanged": "All research and commissions, paid abilities and bills, every gate and position, and native prefix output. Only future targets and bills changed."
+  }
+}

@@ -1,0 +1,53 @@
+
+> sigilwright@0.4.0.1 test D:\games\sigilwright
+> vitest run "--maxWorkers=2"
+
+
+ RUN  v5.0.2 D:/games/sigilwright
+
+ ❯ tests/source-package.test.mjs (4 tests | 2 failed) 57023ms
+   ❯ committed source packages (4)
+     × syncs all source assets while reusing the separately installed runtime resources 18387ms
+     × retains the review inputs and development tools in the explicitly requested full package 26256ms
+ ❯ tests/sub-load-report.test.ts (1 test | 1 failed) 26627ms
+   × reports recursive area-inherited production load separately from raw quality complexity 26625ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/source-package.test.mjs > committed source packages > syncs all source assets while reusing the separately installed runtime resources
+ FAIL  tests/source-package.test.mjs > committed source packages > retains the review inputs and development tools in the explicitly requested full package
+Error: Hook timed out in 10000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+ ❯ tests/source-package.test.mjs:18:1
+     16| }
+     17|
+     18| beforeEach(() => {
+       | ^
+     19|   mkdirSync(base, { recursive: true })
+     20|   directory = mkdtempSync(join(base, 'sigilwright-source-package-test-…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/sub-load-report.test.ts > reports recursive area-inherited production load separately from raw quality complexity
+Error: Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/sub-load-report.test.ts:10:1
+      8| import { ReferenceGeometry } from '../src/core/sigil/reference-geometr…
+      9|
+     10| it('reports recursive area-inherited production load separately from r…
+       | ^
+     11|   const bundle = importDesignPackage(readFileSync(new URL('./fixtures/…
+     12|   const g = new Game(); g.state.ward = 6
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+
+ Test Files  2 failed | 271 passed | 5 skipped (278)
+      Tests  3 failed | 4018 passed | 6 skipped (4027)
+   Start at  02:21:48
+   Duration  276.32s (tests 84%, import 13%, transform 2%)
+
+    Isolate  278 workers spawned · ~284ms startup each (spawn + environment, per file)
+             at least ~39.15s faster with isolate: false — reuses workers across files instead of one per file
+
+ ELIFECYCLE  Test failed. See above for more details.
