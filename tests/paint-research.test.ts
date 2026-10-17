@@ -17,7 +17,7 @@ function prepared() {
  for (const r of R.resources.all()) g.state.res[r.id] = new Decimal('1e300')
  // Geometry is supplied independently; color purchases never grant geometry.
  g.state.research = R.research.all().filter(r => !r.retired && !r.disabled && !r.id.startsWith('r.coating.')).map(r => r.id)
- g.state.ward = 6; g.invalidate(); return g
+ g.state.ward = 6; g.state.flags.ending = 1; g.invalidate(); return g
 }
 function buy(g: Game, id: string): void {
  if (g.state.stars.includes(id)) return
@@ -29,6 +29,17 @@ function buy(g: Game, id: string): void {
 const stage = (g: Game, sky: PaintSky) => PAINT_STARS.filter(s => s.sky === sky).forEach(s => buy(g, s.id))
 
 describe('permanent coloring purchases in three star-chart stages', () => {
+ it.each([
+  ['s.paintDust.section','r.sub.depth3'],['s.paintDust.region','r.rose'],
+  ['s.paintCrown.magma','r.sub.inscription'],['s.paintCrown.dust','r.sub.depth5'],
+  ['s.paintCrown.symmetry','r.amp.eff.5'],['s.paintSeal.ampFollow','r.amp.16'],
+ ])('keeps %s behind its own construction milestone even with surplus reset money', (id,milestone)=>{
+  const g=prepared();g.state.research=g.state.research.filter(r=>r!==milestone);g.invalidate()
+  for(const parent of R.stars.must(id).requires)buy(g,parent)
+  expect(g.lightStar(id)).toBe(false)
+  g.state.research.push(milestone);g.invalidate()
+  expect(g.lightStar(id)).toBe(true)
+ })
  it('adds working fusion, correspondence and amplifier choices at successive purchase stages',()=>{
   const g=prepared()
   for(const r of R.rules.all())if(!r.id.startsWith('paint.'))g.state.rules[r.id]='mastered'
@@ -47,25 +58,33 @@ describe('permanent coloring purchases in three star-chart stages', () => {
   expect(g.economicForDoc(amplifier)!.paint!.amplifier!.capacity).toBeGreaterThan(base)
  })
 
- it('keeps the first two stages usable before late-campaign construction studies',()=>{
+ it('opens coloring across IV, V, VI and graduation rather than buying a whole branch in early resets',()=>{
   const g=new Game()
-  g.state.life.reforges=1;g.state.res.stardust=new Decimal(10000)
-  g.state.research=R.research.all().filter(r=>!r.retired&&!r.disabled&&!r.campaign&&(r.tier??1)<=1).map(r=>r.id)
-  g.invalidate();stage(g,'paintDust')
+  for(const r of R.resources.all())g.state.res[r.id]=new Decimal('1e300')
+  g.state.life.reforges=10;g.state.life.ascensions=10;g.state.life.unities=10
+  const geometry=(tier:number)=>{g.state.ward=tier;g.state.research=[...g.state.research.filter(id=>id.startsWith('r.coating.')),...R.research.all().filter(r=>!r.retired&&!r.disabled&&!r.campaign&&(r.tier??1)<=tier).map(r=>r.id)];g.invalidate()}
+  geometry(3)
+  for(const star of PAINT_STARS)expect(g.lightStar(star.id),star.id).toBe(false)
+  expect(g.ctx().paint).toBeUndefined()
+  geometry(4)
+  for(const s of PAINT_STARS.filter(s=>(R.stars.must(s.id).tier??1)===4))buy(g,s.id)
   expect(g.ctx().paint?.colors).toHaveLength(4);expect(g.ctx().paint?.tools).toContain('fill')
-  g.state.ward=3;g.state.life.ascensions=1;g.state.res.crown=new Decimal(10000)
-  g.state.research.push(...R.research.all().filter(r=>!r.retired&&!r.disabled&&!r.campaign&&(r.tier??1)<=3).map(r=>r.id))
-  g.invalidate();stage(g,'paintCrown')
-  expect(g.ctx().paint?.laws).toEqual(expect.arrayContaining(['symmetry','reference','fusionRegion']))
-  expect(g.state.research).not.toContain('r.ley');expect(g.state.research).not.toContain('r.sub.follow4')
-  expect(g.state.life.unities).toBe(0)
-  g.state.ward=4;g.state.life.unities=1;g.state.res.seal=new Decimal(10000)
-  g.state.research.push(...R.research.all().filter(r=>!r.retired&&!r.disabled&&!r.campaign&&(r.tier??1)<=4).map(r=>r.id))
-  g.invalidate();buy(g,'s.paintSeal.ampFollow')
+  expect(g.ctx().paint?.budget).toBe(12);expect(g.ctx().paint?.levels.core).toBe(2)
+  expect(g.lightStar('s.paintDust.refine2')).toBe(false)
+  geometry(5)
+  for(const s of PAINT_STARS.filter(s=>(R.stars.must(s.id).tier??1)===5))buy(g,s.id)
+  expect(g.ctx().paint?.laws).toEqual(expect.arrayContaining(['reference','fusionRegion','ampCapacity']))
   expect(g.ctx().paint?.tools).toContain('band')
-  expect(g.ctx().paint?.laws).toEqual(expect.arrayContaining(['boundary','ampCapacity','ampFollow']))
-  expect(g.starReady('s.paintSeal.fireEarthWater')).toBe(false)
-  expect(g.state.flags.ending).not.toBe(1)
+  expect(g.ctx().paint?.colors).toHaveLength(8);expect(g.ctx().paint?.budget).toBe(18)
+  geometry(6)
+  for(const s of PAINT_STARS.filter(s=>!R.stars.must(s.id).requiresFlag))buy(g,s.id)
+  expect(g.ctx().paint?.laws).toEqual(expect.arrayContaining(['symmetry','ampFollow']))
+  expect(g.ctx().paint?.budget).toBe(26);expect(g.ctx().paint?.levels.core).toBe(8)
+  for(const s of PAINT_STARS.filter(s=>R.stars.must(s.id).requiresFlag))expect(g.lightStar(s.id),s.id).toBe(false)
+  g.state.flags.ending=1;g.invalidate()
+  for(const s of PAINT_STARS)buy(g,s.id)
+  expect(g.ctx().paint?.colors).toHaveLength(9);expect(g.ctx().paint?.budget).toBe(48)
+  expect(g.ctx().paint?.levels.core).toBe(12)
  })
 
  it('requires a player purchase, with no palette or tool granted by any reset', () => {
@@ -75,12 +94,14 @@ describe('permanent coloring purchases in three star-chart stages', () => {
    expect(paintContext(g.state)).toBeUndefined(); expect(g.isUnlocked('tool', 'paint')).toBe(false)
   }
   g.state.life.reforges = 1
-  expect(g.skyOpen('paintDust')).toBe(true); expect(g.starReady('s.paintDust.entry')).toBe(true)
+  expect(g.skyOpen('paintDust')).toBe(true); expect(g.starReady('s.paintDust.entry')).toBe(false)
+  g.state.ward=4;g.state.research.push('r.sub.curve');g.invalidate()
+  expect(g.starReady('s.paintDust.entry')).toBe(true)
   expect(g.lightStar('s.paintDust.entry')).toBe(false)
   g.state.res.stardust = g.starCost('s.paintDust.entry')
   expect(g.lightStar('s.paintDust.entry')).toBe(true); expect(g.state.res.stardust.eq(0)).toBe(true)
   expect(paintContext(g.state)).toMatchObject({grade:1,budget:8,colors:['fire'],laws:['core'],tools:['stroke']})
-  expect(g.researchCount()).toBe(0)
+  expect(g.researchCount()).toBe(1) // Only the supplied geometry study counts, never color receipts.
   expect(g.lightStar('s.paintDust.entry')).toBe(false); expect(g.research('r.coating.entry')).toBe(false)
  })
  it('uses separate currencies and retains all purchases through every reset and reload', () => {
@@ -112,16 +133,25 @@ describe('permanent coloring purchases in three star-chart stages', () => {
   const g=prepared(),visited=new Set<string>(),path=new Set<string>()
   const walk=(id:string)=>{expect(path.has(id),id).toBe(false);if(visited.has(id))return;path.add(id);const s=R.stars.must(id);for(const r of s.requiresResearch??[])expect(R.research.get(r),r).toBeDefined();for(const p of s.requires)walk(p);path.delete(id);visited.add(id)}
   for(const s of PAINT_STARS)walk(s.id)
-  g.state.research=[];g.invalidate();buy(g,'s.paintDust.entry')
+  g.state.research=['r.sub.curve'];g.invalidate();buy(g,'s.paintDust.entry')
   expect(g.starReady('s.paintDust.earth')).toBe(false);expect(g.lightStar('s.paintDust.earth')).toBe(false)
   expect(g.isUnlocked('prim','square')).toBe(false)
-  g.state.research.push('r.square');g.invalidate();buy(g,'s.paintDust.earth')
+  g.state.research.push('r.square','r.sub.follow');g.invalidate();buy(g,'s.paintDust.earth')
   expect(paintContext(g.state)?.colors).toContain('earth')
   g.state.research.push('r.fusion');g.invalidate()
   expect(g.starReady('s.paintCrown.fusion')).toBe(false)
-  buy(g,'s.paintDust.region')
+  g.state.research.push('r.sub.resonance','r.rose','r.ley');g.invalidate();buy(g,'s.paintDust.region')
   expect(g.starReady('s.paintCrown.fusion')).toBe(true)
   expect(paintContext(g.state)?.tools).toContain('fill')
+ })
+ it('retains old paid prices and restores paid color rights without the new chapter or graduation gates',()=>{
+  const g=prepared();stage(g,'paintDust');stage(g,'paintCrown');stage(g,'paintSeal')
+  g.state.starCosts['s.paintSeal.aether']=new Decimal(16)
+  g.state.stars=g.state.stars.filter(id=>id!=='s.paintSeal.aether')
+  g.state.ward=2;delete g.state.flags.ending;g.state.research=g.state.research.filter(id=>id.startsWith('r.coating.'));g.invalidate()
+  expect(g.starCost('s.paintSeal.aether').eq(16)).toBe(true)
+  expect(g.lightStar('s.paintSeal.aether')).toBe(true)
+  expect(g.ctx().paint?.colors).toContain('aether')
  })
  it('enforces editor and console rights without changing imported artwork or P', () => {
   const g=prepared();buy(g,'s.paintDust.entry')

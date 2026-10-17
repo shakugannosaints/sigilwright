@@ -1,0 +1,41 @@
+{
+  "tests": {
+    "numPassedTests": 3909,
+    "numFailedTests": 0,
+    "numPendingTests": 6,
+    "success": true
+  },
+  "canonicalChecks": [
+    {
+      "report": "F:\\temp\\codex\\sigilwright-color-calibration-20261017\\accept-final-ordinary\\result.json",
+      "checkpoint": "graduated",
+      "canonicalMana": "4.092249626487181e193",
+      "maxIndependentError": 6.55031584528801e-14,
+      "colorPurchases": 26,
+      "preGraduationColors": 23,
+      "ending": true,
+      "post": false
+    },
+    {
+      "report": "F:\\temp\\codex\\sigilwright-color-calibration-20261017\\final-post-dense\\result.json",
+      "checkpoint": "post-final",
+      "canonicalMana": "8.921964021628433e199",
+      "maxIndependentError": 6.55031584528801e-14,
+      "colorPurchases": 5,
+      "preGraduationColors": 23,
+      "ending": true,
+      "post": true
+    }
+  ],
+  "fonts": {
+    "chineseGlyphs": 1496,
+    "sansMissing": 0,
+    "serifMissing": 0
+  },
+  "build": {
+    "passed": true,
+    "command": "pnpm manus:build-source"
+  },
+  "priceCompilerIdempotence": true,
+  "scope": "Native economy, payment, reset/recovery, fixed-price campaign and paired post-graduation replay. No browser or final visual acceptance. Instant drawing/decisions are not human playtime."
+}

@@ -38,12 +38,15 @@ export interface PaintResult {
   usage?:Partial<Record<PaintLaw,number>>
   /** Undiluted/effective law evidence, retained even when detailed rows are capped. */
   quotaScores?:Partial<Record<PaintLaw,number>>
+  /** Full logical counts/ranges, independent of bounded per-instance details. */
+  contributionSummary?: { source: PaintContributionSummary; fusion: PaintContributionSummary }
   /** Fixed throughput multiplier and maximum added output / eligible input. */
   amplifier?: { capacity: number; follow: number }
   /** Region work may defer only coloring, without stopping ordinary production. */
   regionsComplete?: boolean
 }
-const PAINT_LINE_LIMIT = 16384
+export interface PaintContributionSummary { count: string; min: number; max: number }
+export const PAINT_LINE_LIMIT = 2048
 export function trackPaintQuota(result:PaintResult,lines:PaintLine[]):void {
   if(!result.quotaScores)return
   for(const line of lines)if(line.active&&line.gain>0)

@@ -1,0 +1,202 @@
+/** Fixed planar campaign quotes; validated by fresh paid replays.
+ * Training SHA256: 0012671d719a0094abe9559e77f2a09b33bab96bcc9309d2716bf40a1fa46c17
+ * See docs/reviews/2026-10-17/planar-color-calibration/README.md.
+ * No live-income pricing, timers, or changes to already purchased rights. */
+export const PLANAR_PRICES: { research:Record<string,Record<string,string>>; commissions:Record<string,string>[]; coloring:Record<string,string> } = {
+  "research": {
+    "r.sub.structure": {
+      "aether": "4.85e17"
+    },
+    "r.amp.6": {
+      "aether": "6.29e17"
+    },
+    "r.amp.eff.2": {
+      "aether": "6.29e17"
+    },
+    "r.sub.bandwidth": {
+      "aether": "3.44e18"
+    },
+    "r.ins": {
+      "insight": "6.04e92"
+    },
+    "r.ins.layout": {
+      "insight": "1.6e94"
+    },
+    "r.sub.depth2": {
+      "aether": "6.24e21"
+    },
+    "r.ins2": {
+      "insight": "6.37e102"
+    },
+    "r.ins.free": {
+      "insight": "2.29e103"
+    },
+    "r.ins3": {
+      "insight": "2.39e103"
+    },
+    "r.symcap3": {
+      "insight": "3.36e103"
+    },
+    "r.arc": {
+      "insight": "3.05e103"
+    },
+    "r.sub.curve": {
+      "aether": "5.4e23"
+    },
+    "r.amp.7": {
+      "insight": "4.33e111"
+    },
+    "r.sub.follow": {
+      "insight": "3.99e117"
+    },
+    "r.sub.resonance": {
+      "insight": "8.79e117"
+    },
+    "r.amp.8": {
+      "insight": "4e119"
+    },
+    "r.amp.eff.3": {
+      "insight": "4.01e119"
+    },
+    "r.sub.depth3": {
+      "aether": "3.72e30"
+    },
+    "r.ins4": {
+      "insight": "8.05e119"
+    },
+    "r.rose": {
+      "insight": "1.02e120"
+    },
+    "r.cycloid": {
+      "insight": "1.27e120"
+    },
+    "r.spiral": {
+      "insight": "1.42e120"
+    },
+    "r.sub.cycle": {
+      "insight": "4.22e120"
+    },
+    "r.ley": {
+      "insight": "2.3e130"
+    },
+    "r.amp.9": {
+      "insight": "5.52e136"
+    },
+    "r.ley2": {
+      "insight": "5.31e136"
+    },
+    "r.amp.10": {
+      "insight": "2.19e137"
+    },
+    "r.amp.eff.4": {
+      "insight": "2.19e137"
+    },
+    "r.sub.inscription": {
+      "aether": "5.38e36"
+    },
+    "r.sub.flux": {
+      "insight": "3.62e138"
+    },
+    "r.amp.11": {
+      "aether": "3.49e38"
+    },
+    "r.sub.follow2": {
+      "insight": "8.36e139"
+    },
+    "r.sub.full": {
+      "aether": "2.1e39"
+    },
+    "r.amp.12": {
+      "aether": "2.11e39"
+    },
+    "r.sub.depth5": {
+      "aether": "3.32e39"
+    },
+    "r.itri": {
+      "insight": "2.8e151"
+    },
+    "r.amp.13": {
+      "insight": "1.18e153"
+    },
+    "r.sub.follow3": {
+      "insight": "4.13e171"
+    },
+    "r.amp.14": {
+      "insight": "7.7e172"
+    },
+    "r.amp.eff.5": {
+      "insight": "7.7e172"
+    },
+    "r.amp.15": {
+      "aether": "1.45e49"
+    },
+    "r.sub.follow4": {
+      "insight": "1.7e197"
+    },
+    "r.amp.16": {
+      "insight": "1.37e197"
+    },
+    "r.d.petal": {
+      "insight": "1.02e120"
+    },
+    "r.d.lock": {
+      "insight": "1.27e120"
+    },
+    "r.d.growth": {
+      "insight": "1.42e120"
+    }
+  },
+  "commissions": [
+    {
+      "insight": "8.02e153"
+    },
+    {
+      "aether": "6.39e43"
+    },
+    {
+      "insight": "1.08e174"
+    },
+    {
+      "aether": "2.43e48"
+    },
+    {
+      "insight": "9.88e185"
+    },
+    {
+      "aether": "2.05e51"
+    },
+    {
+      "insight": "5.12e197"
+    }
+  ],
+  "coloring": {
+    "s.paintDust.entry": "2.17e95",
+    "s.paintDust.earth": "7.49e101",
+    "s.paintDust.water": "2.85e102",
+    "s.paintDust.wind": "1.5e103",
+    "s.paintDust.section": "6.77e101",
+    "s.paintDust.region": "8.19e102",
+    "s.paintDust.quota1": "1.66e103",
+    "s.paintDust.refine1": "9.29e102",
+    "s.paintDust.refine2": "1.07e120",
+    "s.paintCrown.fusion": "7.68e56",
+    "s.paintCrown.steam": "7.68e56",
+    "s.paintCrown.magma": "1.37e57",
+    "s.paintCrown.thunder": "2.22e57",
+    "s.paintCrown.dust": "5.61e57",
+    "s.paintCrown.symmetry": "3e78",
+    "s.paintCrown.reference": "5.63e57",
+    "s.paintCrown.quota2": "3.23e57",
+    "s.paintCrown.quota3": "4e78",
+    "s.paintCrown.refine3": "5e57",
+    "s.paintCrown.refine4": "3e101",
+    "s.paintSeal.ring": "1.6e34",
+    "s.paintSeal.aether": "1.15e72",
+    "s.paintSeal.ampCapacity": "4.45e34",
+    "s.paintSeal.ampFollow": "5.16e67",
+    "s.paintSeal.quota4": "8.68e71",
+    "s.paintSeal.quota5": "1.8e72",
+    "s.paintSeal.refine5": "8.68e71",
+    "s.paintSeal.refine6": "2e72"
+  }
+}

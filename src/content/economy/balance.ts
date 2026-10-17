@@ -1,6 +1,7 @@
 /**
- * Single source of truth for economy numbers. Tuning passes edit this file only;
- * the simulator (tools/simulator) reports the resulting pacing into docs/BALANCE.md.
+ * Economy coefficients and historical campaign tables. Current planar campaign
+ * bills (including coloring) live in planar-prices.ts; coloring milestones in paint-balance.ts.
+ * pricing.ts applies the current tables after the historical compatibility data.
  */
 export const BAL = {
   // Optional atlas completion: insight quotes at the following chapter's

@@ -169,6 +169,7 @@ describe('coloring throughout the planar campaign',()=>{
   it('pays star-chart bills at each quota grade and keeps source gains functional',()=>{
     const g=new Game(),sources:number[]=[]
     g.state.ward=6
+    g.state.flags.ending=1 // This fixture checks all grades, including the post-graduation ones.
     g.state.research=R.research.all().filter(r=>!r.retired&&!r.disabled).map(r=>r.id)
     for(const r of R.rules.all())if(!r.id.startsWith('paint.'))g.state.rules[r.id]='mastered'
     for(const r of R.resources.all())g.state.res[r.id]=new Decimal('1e500')

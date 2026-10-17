@@ -257,6 +257,8 @@ export interface StarDef {
   requires: string[]
   /** Tool research required for a first purchase; paid restoration keeps its rights. */
   requiresResearch?: string[]
+  /** Application milestone required for a first purchase, such as graduation. */
+  requiresFlag?: string
   x: number
   y: number
   mods?: Modifier[]

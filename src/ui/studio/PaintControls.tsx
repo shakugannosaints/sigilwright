@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import type { SigilDoc, ElementId } from '../../core/sigil/types'
 import type { PaintLine, PaintResult } from '../../core/paint/types'
+import { paintContributionSummary } from '../../core/paint/details'
 import { BOUNDARY_PAINT_ID, editPaint } from '../../core/paint/edit'
 import { paintContext } from '../../core/paint/progression'
 import { game } from '../runtime'
@@ -76,7 +77,7 @@ export function PaintAnalysis({ result, highlight }: { result?: PaintResult; hig
     return [...grouped.values()]
   },[result?.lines])
   if (!result) return <p className="dim">{t('coating.unresolved')}</p>
-  const source=Object.values(result.source).filter(n=>n>1),fusion=Object.values(result.fusion).filter(n=>n>1)
+  const source=paintContributionSummary(result,'source'),fusion=paintContributionSummary(result,'fusion')
   return <section className="paint-analysis" data-paint-analysis>
     <h4>{t('coating.title')}<Help article="coating">{t('coating.help')}</Help></h4>
     <p className="mono">{result.regionsComplete===false?t('coating.unresolved'):t('coating.quota', { used: result.used.toFixed(2), budget: result.budget })}</p>
@@ -89,8 +90,8 @@ export function PaintAnalysis({ result, highlight }: { result?: PaintResult; hig
         <small className="dim">{t('coating.usage.note')}</small>
       </details>}
       <div className="paint-applied-summary">
-        {!!source.length&&<p>{t('coating.sourceSummary',{n:source.length,range:range(source,n=>'×'+n.toFixed(3))})}</p>}
-        {!!fusion.length&&<p>{t('coating.fusionSummary',{n:fusion.length,range:range(fusion,n=>'×'+n.toFixed(3))})}</p>}
+        {source.count!=='0'&&<p>{t('coating.sourceSummary',{n:source.count,range:range([source.min,source.max],n=>'×'+n.toFixed(3))})}</p>}
+        {fusion.count!=='0'&&<p>{t('coating.fusionSummary',{n:fusion.count,range:range([fusion.min,fusion.max],n=>'×'+n.toFixed(3))})}</p>}
         {result.amplifier&&<p>{t('coating.amplifierApplied',{n:result.amplifier.capacity.toFixed(3),p:pct(result.amplifier.follow)})}</p>}
       </div>
       <div className="paint-law-groups">{groups.map(lines=><PaintLawGroup key={lines[0].law} lines={lines} highlight={highlight}/>)}</div>

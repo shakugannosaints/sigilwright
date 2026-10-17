@@ -218,17 +218,28 @@ export function physicalGenerator(g: Game, a: SigilAnalysis | ProductionShape, l
   return out
 }
 
-export function amplify(g: Game, f: DFlow, a: Pick<SigilAnalysis, 'T' | 'm'>, ley = 1) {
-  const K = g.stats.getD('output.mul').mul(g.stats.getD('ampT.mul')).mul(a.T)
+export function amplify(g: Game, f: DFlow, a: Pick<SigilAnalysis, 'T' | 'm'> & { economy?: Pick<SigilEconomy, 'paint'> }, ley = 1) {
+  const baseCapacity = g.stats.getD('output.mul').mul(g.stats.getD('ampT.mul')).mul(a.T)
+  const coating = a.economy?.paint?.amplifier
+  const K = baseCapacity.mul(coating?.capacity ?? 1)
   const limit = Math.max(1, Math.floor(g.stats.get('amp.chain')))
   const eligible = [...history(f)].filter(([depth]) => depth < limit)
   const pool = eligible.reduce((total, [, part]) => rawMerge(total, part), zero()), input = sum(pool)
-  const factor = new Decimal(1).add(input.gt(0) ? K.div(input).min(1).mul(a.m * ley - 1) : 0)
+  const multiplier = a.m * ley - 1
+  const extraFollow = (coating?.follow ?? 0) / Math.max(1, multiplier)
   const follow = g.stats.get('amp.follow')
   const fullDepth = R.stats.has('amp.fullDepth') ? g.stats.get('amp.fullDepth') : limit
   const efficiency = R.stats.has('amp.efficiency') ? g.stats.get('amp.efficiency') : 1
-  const gains = Object.fromEntries(ELEMENTS.map(e => [e, follow > 0 && pool[e].gt(0)
-    ? pool[e].add(pool[e].min(K.add(pool[e].mul(follow))).mul(a.m * ley - 1)).div(pool[e]) : factor]))
+  const fraction = input.gt(0) ? baseCapacity.div(input).min(1) : new Decimal(0)
+  const channels = ELEMENTS.map(e => {
+    const base = follow > 0 ? pool[e].min(baseCapacity.add(pool[e].mul(follow))) : pool[e].mul(fraction)
+    return { e, base, remaining: pool[e].sub(base).max(0) }
+  })
+  const remaining = channels.reduce((n, c) => n.add(c.remaining), new Decimal(0))
+  const extra = K.sub(baseCapacity).add(input.mul(extraFollow))
+  const extraFraction = remaining.gt(0) ? extra.div(remaining).clamp(0, 1) : new Decimal(0)
+  const gains = Object.fromEntries(channels.map(({ e, base, remaining }) => [e, pool[e].gt(0)
+    ? pool[e].add(base.add(remaining.mul(extraFraction)).mul(multiplier)).div(pool[e]) : new Decimal(1)]))
   const layers = new Map([...history(f)].filter(([depth]) => depth >= limit))
   for (const [depth, part] of eligible) {
     const retained = Math.pow(efficiency, Math.max(0, depth + 1 - fullDepth))

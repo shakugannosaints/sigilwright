@@ -9,6 +9,7 @@ import { emptyDoc } from '../src/core/sigil/types'
 import { localPaintGeometry } from '../src/core/paint/geometry'
 import { appendPaintLines, type PaintBand, type PaintLine, type PaintResult } from '../src/core/paint/types'
 import * as paintTypes from '../src/core/paint/types'
+import * as paintDetails from '../src/core/paint/details'
 import { editPaint } from '../src/core/paint/edit'
 
 const fire: PaintBand[] = [{ from: 0, to: 1, color: 'fire', strength: 1 }]
@@ -53,14 +54,17 @@ describe('coating completion depends on actual economic work', () => {
     expect(plain.total.gt(0)).toBe(true)
     expect(result.paint!.complete).toBe(true)
     expect(result.total.gte(plain.total)).toBe(true)
-    expect(result.paint!.lines.length).toBeLessThanOrEqual(16384)
+    expect(result.paint!.lines.length).toBeLessThanOrEqual(paintTypes.PAINT_LINE_LIMIT)
     expect(result.paint!.linesTruncated).toBe(true)
     // Compare the same canonical snapshot with every diagnostic retained. Only
     // presentation is replaced in this oracle; the real economic pass is shared.
     const snapshot = serialize(g.state), capped = new Game(deserialize(snapshot)).economicForDesign(id)!
     const append = vi.spyOn(paintTypes, 'appendPaintLines').mockImplementation((target, lines) => { target.lines.push(...lines) })
+    const project = vi.spyOn(paintDetails, 'appendInheritedPaint').mockImplementation((target, child, prefix) => {
+      paintTypes.appendPaintLines(target,child.lines.map(line=>({ ...line,ids:[prefix,...line.ids.map(id=>prefix+'/'+id)] })))
+    })
     const full = (() => {
-      try { return new Game(deserialize(snapshot)).economicForDesign(id)! } finally { append.mockRestore() }
+      try { return new Game(deserialize(snapshot)).economicForDesign(id)! } finally { project.mockRestore();append.mockRestore() }
     })()
     expect(full.paint!.lines.length).toBeGreaterThan(16384)
     expect(capped.total.eq(full.total)).toBe(true)
@@ -95,7 +99,7 @@ describe('coating completion depends on actual economic work', () => {
   })
   it('keeps an existing productive work intact when a bulk paint edit exceeds its transaction budget', () => {
     const g = game(); let doc = addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: .3, rot: 0 }).doc
-    for (let i = 0; i < 350; i++) doc = addShape(doc, 'segment', { x1: -.8, y1: -.7 + i / 250, x2: .8, y2: -.7 + i / 250 }, { guide: true }).doc
+    for (let i = 0; i < 350; i++) doc = addShape(doc, 'segment', { x1: -.8, y1: -.7, x2: .8, y2: -.7 }, { guide: true }).doc
     const before = JSON.stringify(doc), rate = g.economicForDoc(doc)!.total
     expect(() => editPaint(doc, doc.shapes.map(s => s.id), g.ctx().paint, { color: 'fire' })).toThrow('paint.budget')
     expect(JSON.stringify(doc)).toBe(before)

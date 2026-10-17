@@ -5,6 +5,7 @@ import type { AlbumEntry, WardRequirement } from '../../core/economy/types'
 import { Game, designP } from '../../core/economy/game'
 import type { SigilAnalysis, SigilDoc } from '../../core/sigil/types'
 import { BAL } from './balance'
+import { PLANAR_PRICES } from './planar-prices'
 import { FMT } from './research'
 import { designIdentities } from '../../core/sigil/sub-contract'
 import { mulPow } from '../../core/stats/stats'
@@ -187,7 +188,7 @@ export function albumSlotsOpen(g: Game): number {
 
 export function albumCommission(g: Game, slot: number, stage = 3): Record<string, Decimal> {
   if (stage < 3 || slot >= 7 || g.state.flags[`album.${slot}.3`]) return {}
-  return Object.fromEntries(Object.entries(BAL.v9.commissions[slot] ?? {}).map(([id, n]) => [id, new Decimal(n)]))
+  return Object.fromEntries(Object.entries(PLANAR_PRICES.commissions[slot] ?? {}).map(([id, n]) => [id, new Decimal(n)]))
 }
 
 interface AlbumGeometry {

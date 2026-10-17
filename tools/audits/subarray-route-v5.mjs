@@ -4,10 +4,13 @@
  *   [--start=PAID_WARD3_OR_4_SAVE] [--stop-ward=5] [--funding-step=0.5]
  *   [--progression=required|completion] [--game-root=EXPORTED_SOURCE_TREE]
  *   [--deepening=none|affordable] (explicit current-save optional research policy)
+ *   [--designs=fixed|adaptive] [--colors=off|on] [--color-purchases=affordable|staged]
+ *   [--post-hours=24] (bounded paid pursuit of post-graduation color goals)
+ *   [--training-prices=PARTIAL_TRAINING_REPORT] (compile-only continuation)
  * Default entry is counterfactual. --start retains an actual III or IV checkpoint.
  * Compilation designs fixed bills offline; it is not campaign acceptance.
  * --price-design=baseline uses the required route with --compile only. */
-import { createServer } from 'vite'
+import { simulationLoader } from '../simulator/loader.mjs'
 import BaseDecimal from 'break_eternity.js'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { gunzipSync, gzipSync } from 'node:zlib'
@@ -15,19 +18,31 @@ import { createHash } from 'node:crypto'
 import { execFileSync, spawnSync } from 'node:child_process'
 import { openSync, closeSync } from 'node:fs'
 import { resolve, join } from 'node:path'
-import { fileURLToPath } from 'node:url'
 const out = resolve(process.argv[2]), compile = process.argv.includes('--compile'), extreme = process.argv.includes('--extreme')
 const option = (key, fallback) => process.argv.find(a => a.startsWith(`--${key}=`))?.slice(key.length + 3) ?? fallback
 const strategyName = option('strategy', 'legacy'), purchases = option('purchases', 'growth')
 const priceDesign = option('price-design', 'historical')
 const progression = option('progression', 'completion'), gameRoot = resolve(option('game-root', '.'))
 const deepening = option('deepening', 'none')
+const designs = option('designs', 'fixed'), colors = option('colors', 'off')
+const colorPurchases = option('color-purchases', 'affordable')
+const postHours = Number(option('post-hours', 0)), postStop = Symbol('post-graduation time budget reached')
+const trainingPrices = option('training-prices','')
+const quoteColors = process.argv.includes('--quote-colors')
+const probeSeals = process.argv.includes('--probe-seals')
 const startFile = option('start', ''), fundingStep = Number(option('funding-step', .5))
+const minInvestmentETA = Number(option('min-investment-eta',designs==='adaptive'?'30':String(fundingStep)))
 const stopWard = Number(option('stop-ward', 0)), stageStop = Symbol('chapter checkpoint reached')
 const quoteScale = Number(option('quote-scale', 1))
 if (!['legacy', 'ordinary', 'skilled', 'dense'].includes(strategyName) || !['adaptive', 'growth', 'target'].includes(purchases)) throw Error('Unknown strategy or purchase policy')
 if (!['required', 'completion'].includes(progression)) throw Error('Unknown progression policy')
 if (!['none', 'affordable'].includes(deepening)) throw Error('Unknown deepening policy')
+if (!['fixed', 'adaptive'].includes(designs) || !['off', 'on'].includes(colors)) throw Error('Unknown drawing policy')
+if (!['affordable', 'staged'].includes(colorPurchases)) throw Error('Unknown color purchase policy')
+if (!Number.isFinite(postHours) || postHours < 0) throw Error('Invalid post-graduation time budget')
+if (!Number.isFinite(minInvestmentETA) || minInvestmentETA < 0) throw Error('Invalid investment lookahead')
+if (trainingPrices && !compile) throw Error('Price overrides are forbidden in fixed-price acceptance')
+if (quoteColors && (colors!=='on'||colorPurchases!=='staged')) throw Error('Color quotation needs the staged coloring policy')
 if (!['historical', 'baseline'].includes(priceDesign)) throw Error('Unknown offline price design')
 if (compile && progression !== 'completion' && priceDesign !== 'baseline') throw Error('Historical price compilation requires the completion route')
 if (compile && strategyName !== 'ordinary') throw Error('Offline price compilation requires the public ordinary construction policy')
@@ -44,19 +59,20 @@ if (!process.argv.includes('--child')) {
   writeFileSync(join(out, 'run.json'), JSON.stringify(run, null, 2) + '\n'); console.log(JSON.stringify(run))
   process.exit(child.status === 0 ? 0 : 1)
 }
-const server = await createServer({ root: gameRoot, configFile: false, cacheDir: join(out, '.vite'), optimizeDeps: { noDiscovery: true, include: [] },
-  resolve: { alias: { 'break_eternity.js': fileURLToPath(import.meta.resolve('break_eternity.js')).replace(/break_eternity\.js$/, 'break_eternity.esm.js'), fflate: fileURLToPath(import.meta.resolve('fflate')) } },
-  server: { middlewareMode: true, ws: false, hmr: false, watch: null }, appType: 'custom' })
+const server = await simulationLoader({ root:gameRoot, cacheDir:join(out,'.vite'),paintDetails:'summary',planarResearch:!compile })
 const Decimal = (await server.ssrLoadModule('break_eternity.js')).default ?? BaseDecimal
 const input = startFile || 'docs/reviews/2026-10-04/economy-v3/j-fixed-ii-check/data/v3-j-fixed-ii-check-ward3.txt.gz'
 const report = { source: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(), input,
-  inputSHA256: createHash('sha256').update(readFileSync(input)).digest('hex'), compile, priceDesign, extreme, strategyName, purchases, progression, deepening, gameRoot, fundingStep, stopWard, costs: {}, events: [], checkpoints: [],
+  diagnosticDetails:'law summaries; full economic output, quota evidence and contribution counts',
+  inputSHA256: createHash('sha256').update(readFileSync(input)).digest('hex'), compile, quoteColors, probeSeals, priceDesign, extreme, strategyName, purchases, progression, deepening, designs, colors, colorPurchases, postHours, minInvestmentETA, gameRoot, fundingStep, stopWard, costs: {}, colorCosts:{}, colorQuotes:[], events: [], checkpoints: [],
   boundary: (startFile ? 'Continuation of the complete supplied chapter entry, retaining wallets, ledgers, investments, drawings and history. Fresh-campaign provenance must be verified against its prefix report. ' : 'III entrance counterfactual: preserves paid chapter I–II investments, charts and discoveries from the archived ordinary fixture; clears wallets and old cycle counters, uses v5 chapter multipliers, no v4 grandfather rights. Not a fresh-save campaign. ') +
     'Drawing and decisions are instant. No resource grants. Familiars and supply automation are disabled for the explicit strategy controller. Funding ticks have a recorded minimum duration; raw ETAs are separate. Prices compile offline only in --compile mode; final verification uses fixed BAL values.' }
 const sources = execFileSync('git', ['ls-files', 'src/core', 'src/content', 'tools/audits/manual-economy-model.ts', 'tools/simulator/growth-designs.ts', 'tools/simulator/ley_layouts.ts'], { encoding: 'utf8' }).trim().split(/\r?\n/)
-sources.push('src/content/economy/amplifier-progression.ts')
+sources.push('src/content/economy/amplifier-progression.ts', 'src/content/economy/paint-balance.ts',
+  'src/content/economy/planar-prices.ts',
+  'tools/simulator/loader.mjs', 'tools/simulator/geometry-cache.ts', 'tools/simulator/fast-cluster.ts')
 report.sourceSHA256 = Object.fromEntries([...new Set([...sources, 'src/content/economy/subarray-samples.ts', 'src/core/economy/prestige-ledger.ts', 'tools/audits/subarray-route-v5.mjs'])]
-  .concat('tools/audits/subarray-calibration-policy.ts').map(path => [path, createHash('sha256').update(readFileSync(resolve(gameRoot, path))).digest('hex')]))
+  .concat('tools/audits/subarray-calibration-policy.ts', 'tools/audits/planar-color-policy.ts','tools/audits/research-price-floors.ts').map(path => [path, createHash('sha256').update(readFileSync(resolve(gameRoot, path))).digest('hex')]))
 report.controllerSHA256 = createHash('sha256').update(readFileSync(import.meta.filename)).digest('hex')
 let lastFlush = 0
 const flush = (force = false) => {
@@ -79,9 +95,24 @@ try {
   const { desarguesLayout } = await server.ssrLoadModule('/tools/simulator/ley_layouts.ts')
   const { albumCommission, albumCheck, enshrine, endingReached } = await server.ssrLoadModule('/src/content/economy/chapter6.ts')
   const { BAL } = await server.ssrLoadModule('/src/content/economy/balance.ts')
-  const commissions = BAL.v9?.commissions ?? BAL.v8?.commissions ?? BAL.v7.commissions
+  const { PLANAR_PRICES } = await server.ssrLoadModule('/src/content/economy/planar-prices.ts')
+  const commissions = PLANAR_PRICES.commissions
+  if (trainingPrices) {
+    const bytes=readFileSync(trainingPrices), previous=JSON.parse(bytes)
+    report.trainingPrices={ path:resolve(trainingPrices),sha256:createHash('sha256').update(bytes).digest('hex') }
+    Object.assign(report.costs,previous.costs)
+    Object.assign(report.colorCosts,previous.colorCosts??{})
+    report.colorQuotes.push(...previous.colorQuotes??[])
+    for(const [id,cost] of Object.entries(previous.colorCosts??{}))if(R.stars.has(id))R.stars.must(id).cost=cost
+    for (const [id,cost] of Object.entries(previous.costs)) {
+      if (id.startsWith('work.')) Object.assign(commissions[Number(id.slice(5))],cost)
+      else if (R.research.has(id)) { const r=R.research.must(id);r.cost=cost;r.costCurves=Object.fromEntries(Object.entries(cost).map(([currency,base])=>[currency,{base,linear:0}])) }
+    }
+  }
   report.prestigeRules = BAL.v5.prestige
   const { SUBARRAY_STRATEGIES, investmentCompletionSeconds, calibrationRelativeError, calibrationPrestigeLayer, calibrationInvestmentScore } = await server.ssrLoadModule('/tools/audits/subarray-calibration-policy.ts')
+  const { colorCalibrationDoc, colorOrbit, optimizedColorSample, REFERENCE_BUDGETS } = await server.ssrLoadModule('/tools/audits/planar-color-policy.ts')
+  const {researchPriceFloors}=await server.ssrLoadModule('/tools/audits/research-price-floors.ts')
   const strategy = SUBARRAY_STRATEGIES[strategyName]
   report.strategy = strategy ?? { legacy: true, extreme }
   const bytes = readFileSync(input), old = deserialize((input.endsWith('.gz') ? gunzipSync(bytes) : bytes).toString()), s = startFile ? old : newState()
@@ -94,7 +125,7 @@ try {
     for (const [id, value] of Object.entries(old.named)) if ((R.named.get(id)?.tier ?? 1) <= 2) s.named[id] = value
     for (const [id, value] of Object.entries(old.flags)) if (id.startsWith('curio.') || id === 'altar') s.flags[id] = value
   }
-  if (![3, 4].includes(s.ward) || s.economyVersion !== ECONOMY_VERSION) throw Error('Expected a current chapter III or IV entry')
+  if (![3,4,5,6].includes(s.ward) || s.economyVersion !== ECONOMY_VERSION) throw Error('Expected a current chapter III–VI entry')
   if (stopWard && stopWard <= s.ward) throw Error('Stop ward must follow the supplied entry')
   report.economyVersion = ECONOMY_VERSION
   report.entryWard = s.ward
@@ -104,17 +135,35 @@ try {
   for (const f of R.familiars.all()) s.familiars[f.id] = false
   s.automation.supply = false
   const g = new Game(s), ids = {}, sampleIds = new Set()
+  const colorQuotes = new Set()
+  g.bus.on('star:lit', ({ id }) => {
+    if (id.startsWith('s.paint')) emit({ kind:'paint-purchase', id, currency:g.starCurrency(id), cost:s.starCosts[id], t:s.life.playTime, ward:s.ward })
+  })
   // Real fresh entries contain paid investments in every element and fusion.
   // Reuse their saved drawings to restore these currencies after upper resets.
   const baseIds = {}
-  for (const element of BASE_ELEMENTS) {
-    let best = new Decimal(0)
-    for (const id of s.designOrder) {
-      const shape = g.productionShape(id), value = new Decimal(shape?.economy?.output[element] ?? shape?.output[element] ?? 0)
-      if (value.gt(best)) { best = value; baseIds[element] = id }
+  const baseValues=Object.fromEntries(BASE_ELEMENTS.map(e=>[e,new Decimal(0)]))
+  for (const id of s.designOrder) {
+    if (s.designs[id].doc.shapes.some(sh=>sh.prim==='sub') || g.analysisFor(id)?.kind!=='generator') continue
+    const shape=g.productionShape(id)
+    for (const element of BASE_ELEMENTS) {
+      const value=new Decimal(shape?.economy?.output[element]??shape?.output[element]??0)
+      if (value.gt(baseValues[element])) { baseValues[element]=value;baseIds[element]=id }
     }
   }
-  let amp, leyMode = false, restoring = false, selectedPlan, ampKey = '', preparing = false, sourceKey = ''
+  const originalMaterials={...baseIds}, coloredMaterials=new Set()
+  const drawingTrees=new Map(), drawingBodies=new Map(), postRoots=new Map()
+  const tree=(key,build)=>{
+    if(!drawingTrees.has(key)){
+      const made=build();drawingTrees.set(key,made)
+      for(const id of made)drawingBodies.set(id,s.designs[id].doc)
+    }
+    return drawingTrees.get(key)
+  }
+  const updateDrawing=(id,doc)=>{
+    if(JSON.stringify(s.designs[id].doc)!==JSON.stringify(doc))g.saveDesign(id,doc)
+  }
+  let amp, leyMode = g.hasResearch('r.ley'), restoring = false, selectedPlan, ampKey = '', preparing = false, sourceKey = '', fundingColors = false, until = Infinity, optimizingPost = false, colorQuote
   const now = () => g.state.life.playTime
   const summary = () => ({ t: now(), ward: s.ward, depth: g.economicSubDepth(), amplifierDepth: g.stats.get('amp.chain'),
     amplifierEfficiency: R.stats.has('amp.efficiency') ? g.stats.get('amp.efficiency') : 1,
@@ -133,25 +182,73 @@ try {
   }
   function amplifier() {
     const capacity = Math.max(1, Math.floor(g.stats.get('capacity'))), length = Math.min(36, Math.floor(g.stats.get('ins.slots')))
-    const key = `${capacity}:${length}`
+    const key = JSON.stringify([capacity, length, colors === 'on' && g.ctx().paint])
     if (amp && key === ampKey) return
-    const doc = circleAmp(capacity)
+    let doc = circleAmp(capacity)
     if (length >= 3) doc.ins = { text: `T${'U'.repeat(length - 2)}W` }
+    if (colors === 'on') doc = colorCalibrationDoc(g, doc, 'fire', true)
     if (amp) g.saveDesign(amp, doc); else amp = save('审计：满承载放大器', doc)
     ampKey = key
   }
   function sources() {
     affordableDeepening()
+    if (colors==='on') for(const element of ['earth','water','wind']) {
+      if (!originalMaterials[element] || coloredMaterials.has(element) || !g.ctx().paint?.colors.includes(element)) continue
+      const raw=s.designs[originalMaterials[element]].doc,doc=colorCalibrationDoc(g,raw,element)
+      baseIds[element]=save('配色材料源 · '+element,doc);coloredMaterials.add(element)
+    }
     // Entry research now has a real bill: support resets can occur before the
     // first subarray is learned. Restore the purchased non-nested sources.
     if (!g.hasResearch('r.sub')) { amplifier(); g.checkUnlocks(); return }
-    const key = `${g.economicSubDepth()}:${g.stats.get('ins.slots')}:${g.stats.get('sub.cycles')}`
+    // Post-graduation drawings are reconsidered at construction milestones.
+    // A reset's temporary stats do not justify redrawing every tested family.
+    const postKey=optimizingPost&&JSON.stringify([g.economicSubDepth(),g.stats.get('ins.slots'),g.subTransfer(),
+      g.modifiers().filter(m=>m.stat.startsWith('tune.')),colors==='on'&&g.ctx().paint])
+    if(postKey&&postRoots.has(postKey)){
+      Object.assign(ids,postRoots.get(postKey));amplifier();g.checkUnlocks();return
+    }
+    const key = JSON.stringify([g.economicSubDepth(), g.stats.get('ins.slots'), g.stats.get('sub.cycles'),
+      g.subTransfer(), g.ctx().precision, g.ctx().capacity, g.state.rules,
+      g.modifiers().filter(m => m.stat.startsWith('tune.')), colors === 'on' && g.ctx().paint, optimizingPost])
     if (strategy && key === sourceKey) { amplifier(); g.checkUnlocks(); return }
+    amplifier()
     for (const kind of ['fire', 'aether']) {
-      const refs = strategy?.references[kind] ?? (extreme ? (kind === 'fire' ? 96 : 144) : 12)
-      const made = createSubarraySample(g, kind, refs)
-      if (!made.length) throw Error(`Missing sample ${kind}`)
-      made.forEach(id => sampleIds.add(id)); ids[kind] = made.at(-1)
+      const budget = designs === 'adaptive' && strategy ? optimizingPost ? [4,8,12] : REFERENCE_BUDGETS[strategyName]
+        : [strategy?.references[kind] ?? (extreme ? (kind === 'fire' ? 96 : 144) : 12)]
+      let selected
+      for (const refs of budget) {
+        const made = tree(JSON.stringify(['ordinary',kind,refs,g.economicSubDepth(),g.stats.get('ins.slots')]),()=>createSubarraySample(g, kind, refs))
+        if (!made.length) throw Error(`Missing sample ${kind}`)
+        if (colors === 'on') {
+          const leaf = made[0], orbit = colorOrbit(g, kind, strategyName === 'ordinary' ? 4 : 8)
+          const painted = colorCalibrationDoc(g, drawingBodies.get(leaf), kind)
+          const alternative = orbit && { ...orbit, ins: painted.ins }
+          updateDrawing(leaf, alternative && g.economicForDoc(alternative).output[kind].gt(g.economicForDoc(painted).output[kind]) ? alternative : painted)
+          for (const id of made.slice(1)) updateDrawing(id, colorCalibrationDoc(g, drawingBodies.get(id), kind))
+        }
+        made.forEach(id => sampleIds.add(id))
+        const roots=designs==='adaptive'?made:[made.at(-1)]
+        for(const root of roots){
+          const value=g.productionShape(root).economy.output[kind]
+          if (!selected || value.gt(selected.value)) selected={made,refs,value,root}
+        }
+      }
+      if (optimizingPost && colors==='on' && strategyName!=='ordinary') {
+        const delivered=root=>{ids[kind]=root;return configure(kind==='fire'?'mana':'aether')}
+        let delivery=delivered(selected.root)
+        for (const refs of strategyName==='dense'?[1,2,4]:[2,4]) for (const radius of [.4,.6]) {
+          const made=tree(JSON.stringify(['optimized',kind,refs,radius,g.economicSubDepth(),g.stats.get('ins.slots')]),()=>optimizedColorSample(g,kind,refs,radius))
+          for(const id of made)updateDrawing(id,colorCalibrationDoc(g,drawingBodies.get(id),kind))
+          made.forEach(id=>sampleIds.add(id))
+          for(const root of made){
+            const value=g.productionShape(root).economy.output[kind]
+            const rate=delivered(root)
+            if (rate.gt(delivery)) {delivery=rate;selected={made,refs,value,radius,root}}
+          }
+        }
+      }
+      const { made, refs } = selected
+      ids[kind] = selected.root
       if (strategy?.compareCycles && g.stats.get('sub.cycles') > 0) {
         // Reuse an ordinary frame at two saved IDs and close A -> B -> A.
         // This is a player edit with the currently purchased finite depth.
@@ -159,22 +256,42 @@ try {
         const b = save(`回环对照 ${kind} B`, { ...s.designs[made[1]].doc, shapes: s.designs[made[1]].doc.shapes.map(sh => sh.prim === 'sub' ? { ...sh, p: { ...sh.p, did: +a.slice(1) } } : sh) })
         g.saveDesign(a, { ...s.designs[a].doc, shapes: s.designs[a].doc.shapes.map(sh => sh.prim === 'sub' ? { ...sh, p: { ...sh.p, did: +b.slice(1) } } : sh) })
         const chain = g.productionShape(ids[kind]).economy.output[kind], cycle = g.productionShape(a).economy.output[kind]
-        const useCycle = cycle.gt(chain)
+        let useCycle=cycle.gt(chain)
+        if(optimizingPost){
+          const original=ids[kind],currency=kind==='fire'?'mana':'aether',before=configure(currency)
+          ids[kind]=a;useCycle=configure(currency).gt(before);ids[kind]=original
+        }
         emit({ kind: 'topology-choice', element: kind, chain, cycle, selected: useCycle ? 'cycle' : 'chain', ...summary() })
         if (useCycle) ids[kind] = a
       }
+      if (designs === 'adaptive') emit({ kind: 'reference-choice', element: kind, references: refs, budget,
+        radius:selected.radius??.95,selectedDepth:made.indexOf(ids[kind]), output: g.productionShape(ids[kind]).economy.output[kind], ...summary() })
     }
     affordableDeepening()
     amplifier()
     sourceKey = key
+    if(postKey)postRoots.set(postKey,{...ids})
     if (strategy) emit({ kind: 'drawing-change', sources: { ...ids }, references: strategy.references,
       output: Object.fromEntries(['fire', 'aether'].map(e => [e, g.productionShape(ids[e]).economy.output[e]])), ...summary() })
     g.checkUnlocks()
+    const opened = R.stars.all().filter(st => st.id.startsWith('s.paint') && !colorQuotes.has(st.id)
+      && s.ward >= (st.tier ?? 1) && (st.requiresResearch ?? []).every(id => g.hasResearch(id))
+      && (!st.requiresFlag || s.flags[st.requiresFlag]))
+    if (opened.length) {
+      configure('mana')
+      const forecast = Object.fromEntries(['reforge', 'ascend', 'unity'].map(layer => [layer,
+        R.prestige.must(layer).gain({ ...s, run:{ ...s.run, manaTotal:s.run.manaTotal.add(g.rate('mana').mul(1800)) } }, g.stats, g.crystallizationFactor())]))
+      for (const st of opened) {
+        colorQuotes.add(st.id)
+        emit({ kind:'paint-budget', id:st.id, forecast30m:forecast,
+          wallet:{ stardust:s.res.stardust,crown:s.res.crown,seal:s.res.seal }, ...summary() })
+      }
+    }
   }
   function efficiency(grade) {
     for (let n = 1; n <= grade; n++) if (R.research.has(`r.amp.eff.${n}`) && !g.hasResearch(`r.amp.eff.${n}`)) research(`r.amp.eff.${n}`, compile && priceDesign === 'baseline' ? 5 : 0)
   }
-  function fixedConfiguration(currency, named = false, count = named ? 3 : 1) {
+  function fixedConfiguration(currency, named = false, count = named ? 3 : 1, native = true) {
     const nodes = [], links = [], active = []
     const add = (id, type, design) => { nodes.push({ id, type, design, x: nodes.length * 160, y: 0, ...(type === 'sigil' ? { cfg: { combined: 1 } } : {}) }); if (type === 'sigil') active.push(id) }
     const wire = (a, b) => links.push({ id: `l${links.length}`, from: a, fromPort: 'out', to: b, toPort: 'in' })
@@ -196,40 +313,81 @@ try {
       const layout = desarguesLayout()
       g.setLey({ pos: Object.fromEntries(active.map((id, i) => [id, layout.pts[i % layout.pts.length]])), lines: layout.lines.slice(0, g.stats.get('ley.lines')) })
     } else if (leyMode) g.setLey({ pos: Object.fromEntries(active.map((id, i) => [id, { x: (i % 3 - 1) * .6, y: 0 }])), lines: [{ id: 'line', a: { x: -.6, y: 0 }, b: { x: .6, y: 0 } }] })
-    return g.rate(currency)
+    return native ? g.rate(currency) : independentProduction(g)[currency]??new Decimal(0)
   }
-  function configure(currency, named = false) {
+  let planStats, planCounts = new Map()
+  report.configurationSearch={ searches:0,hits:0,maxDecisionError:0 }
+  function configure(currency, named = false, retry = 0) {
     if (!strategy || named || !amp) { selectedPlan = { currency, generators: named ? 3 : 1 }; return fixedConfiguration(currency, named) }
+    const stats=g.stats
+    if (planStats!==stats) { planStats=stats;planCounts=new Map() }
+    const signature=JSON.stringify([currency,leyMode,ids.fire,ids.aether,amp,s.designs[amp]?.rev])
+    const install=count=>{
+      selectedPlan = { currency,generators:count,amplifiers:Math.min(g.slotsMax()-count,Math.floor(g.stats.get('amp.chain'))) }
+      return fixedConfiguration(currency,false,count)
+    }
+    if (planCounts.has(signature)) { report.configurationSearch.hits++;return install(planCounts.get(signature)) }
+    report.configurationSearch.searches++
     let best = { count: 1, rate: new Decimal(-1) }
     for (let count = FUSIONS[currency] ? 2 : 1; count <= g.slotsMax(); count++) {
-      const rate = fixedConfiguration(currency, false, count)
+      const rate = fixedConfiguration(currency, false, count, false)
       if (rate.gt(best.rate)) best = { count, rate }
     }
-    selectedPlan = { currency, generators: best.count, amplifiers: Math.min(g.slotsMax() - best.count, Math.floor(g.stats.get('amp.chain'))) }
-    return fixedConfiguration(currency, false, best.count)
+    const actual=install(best.count)
+    if (g.stats!==stats && retry<2) return configure(currency,named,retry+1)
+    const error=calibrationRelativeError(best.rate,actual)
+    report.configurationSearch.maxDecisionError=Math.max(report.configurationSearch.maxDecisionError,error)
+    if (error>1e-9) throw Error(`Independent configuration prediction ${currency}: ${error}`)
+    if (g.stats===stats) planCounts.set(signature,best.count)
+    return actual
   }
-  function wait(currency, amount, label) {
-    if (strategy && purchases !== 'target' && !restoring && !preparing && amp) prepare(currency, new Decimal(amount), label)
+  function wait(currency, requested, label) {
+    // Prestige multipliers and paid ledgers can change during support buying.
+    // Recompute their material demand instead of waiting for a stale Mana bill.
+    const demand=()=>new Decimal(typeof requested==='function'?requested():requested)
+    if (strategy && purchases !== 'target' && !restoring && !preparing && amp) prepare(currency, demand, label)
+    const amount=demand()
     const need = new Decimal(amount).sub(s.res[currency]).max(0)
     if (need.eq(0)) return
     const rate = configure(currency)
     if (!rate.gt(0)) throw Error(`Missing delivery ${label}/${currency}`)
     const seconds = need.div(rate).toNumber()
-    if (!Number.isFinite(seconds) || seconds > 7 * 86400) throw Error(`Funding horizon ${label}/${currency}: ${need.div(rate)}`)
+    if (!Number.isFinite(until) && (!Number.isFinite(seconds) || seconds > 7 * 86400)) throw Error(`Funding horizon ${label}/${currency}: ${need.div(rate)}`)
     const advanced = Math.max(fundingStep, seconds * (1 + 1e-10))
+    if (now()+advanced > until) {
+      if (until > now()) g.tick(until-now())
+      report.post.stars=s.stars.filter(id=>id.startsWith('s.paint'))
+      report.post.wallet={ ...s.res };report.post.lastFunding={ label,currency,rate,seconds }
+      report.post.availableSeals=s.res.seal.add(g.unityGain()).toString()
+      writeFileSync(join(out,'post-budget.txt.gz'),gzipSync(serialize(s)))
+      throw postStop
+    }
     g.tick(advanced)
     emit({ kind: 'fund', label, currency, rate, seconds, advanced, configuration: selectedPlan, ...summary() })
   }
-  function prepare(currency, amount, label) {
+  function prepare(currency, demand, label) {
     preparing = true
     try {
       for (let pass = 0; pass < 1000; pass++) {
         amplifier()
-        const rate = configure(currency), base = amount.sub(s.res[currency]).max(0).div(rate).toNumber()
-        if (!(base > fundingStep) || !Number.isFinite(base)) return
+        const rate = configure(currency)
+        const requested=demand()
+        const amount=Number.isFinite(until)?requested.min(s.res[currency].add(rate.mul(Math.max(0,until-now())))):requested
+        const base = amount.sub(s.res[currency]).max(0).div(rate).toNumber()
+        if (!(base > Math.max(fundingStep,minInvestmentETA)) || !Number.isFinite(base)) return
         const payRates = { [currency]: rate }
         for (const c of ['mana', 'insight', 'aether']) if (c !== currency && (c !== 'aether' || ids.aether)) payRates[c] = configure(c)
         configure(currency)
+        const activeElements=new Set(),sourceIds=new Set(s.blueprint.nodes.filter(n=>n.type==='sigil').map(n=>n.design))
+        let mayReallocate=false
+        for(const id of sourceIds){const shape=id&&g.productionShape(id);if(!shape||shape.kind!=='generator')continue
+          for(const e of BASE_ELEMENTS.concat(FUSED_ELEMENTS))if(new Decimal(shape.economy?.output[e]??shape.output[e]).gt(0))activeElements.add(e)
+          mayReallocate ||= !!shape.economy?.planarConfluences?.length
+        }
+        for(const node of s.blueprint.nodes)if(node.type==='fusion')activeElements.add(FUSED_ELEMENTS[node.cfg?.recipe??0])
+        const unrelated=stat=>['stardust.mul','crown.mul','seal.mul'].includes(stat)
+          || stat==='insight.mul'&&currency!=='insight' || stat==='condense.mul'&&currency!=='mana'
+          || !mayReallocate && BASE_ELEMENTS.concat(FUSED_ELEMENTS).some(e=>stat===e+'.mul'&&!activeElements.has(e))
         let best
         const consider = (candidate, improved, funding, recovery = 0) => {
           const score = calibrationInvestmentScore(rate, improved, funding, recovery, fundingStep)
@@ -241,6 +399,8 @@ try {
           const material = !calibrationPrestigeLayer(u.currency)
           if (u.currency === 'aether' && !ids.aether) continue
           if ((!material && purchases !== 'adaptive') || !g.upgradeReady(u.id) || g.upgradeMaxed(u.id) || ['rw.lines', 'rw.lens'].includes(u.id)) continue
+          const modifiers=u.mods?.((s.upgrades[u.id]??0)+1)??[]
+          if(modifiers.length&&modifiers.every(m=>unrelated(m.stat)))continue
           const improved = g.investmentRates(u.id)[currency] ?? new Decimal(0)
           if (improved.lte(rate)) continue
           if (material && payRates[u.currency] === undefined) { payRates[u.currency] = configure(u.currency); configure(currency) }
@@ -294,8 +454,11 @@ try {
       for (let pass = 0; pass < needed.length; pass++) for (const st of needed) g.lightStar(st.id)
       if (!s.stars.includes('s2.gate')) throw Error('Second chart gate recovery failed')
     }
-    const mana = R.prestige.must(layer).amountForGain(s, g.stats, missing, g.crystallizationFactor())
-    wait('mana', s.res.mana.add(mana.sub(s.run.manaTotal).max(0)).mul(1 + 1e-10), layer)
+    wait('mana', () => {
+      const need=new Decimal(target).sub(s.res[currency]).max(0)
+      const mana=R.prestige.must(layer).amountForGain(s,g.stats,need,g.crystallizationFactor())
+      return s.res.mana.add(mana.sub(s.run.manaTotal).max(0)).mul(1+1e-10)
+    }, layer)
     if (layer !== 'reforge' && !restoring) {
       // An upper reset clears the stardust wallet. Buy useful new stars with
       // already earned lower production first; their effects survive ascension.
@@ -349,6 +512,54 @@ try {
     for (const currency of ['seal', 'crown', 'stardust']) if (cost[currency]) reset(currency, cost[currency])
     for (const [currency, amount] of Object.entries(cost)) if (!['seal', 'crown', 'stardust'].includes(currency)) wait(currency, amount, label)
   }
+  function quoteColor(id, minutes) {
+    const star=R.stars.must(id),currency=g.starCurrency(id),layer=calibrationPrestigeLayer(currency),started=now(),span=minutes*60
+    const floor=star.requires.filter(parent=>g.starCurrency(parent)===currency).reduce((v,parent)=>v.max(g.starCost(parent)),new Decimal(1))
+    let passes=0
+    try {
+      do {
+        const remaining=Math.max(1,span-(now()-started)),rate=configure('mana')
+        const forecast=R.prestige.must(layer).gain({ ...s,run:{...s.run,manaTotal:s.run.manaTotal.add(rate.mul(remaining))} },g.stats,g.crystallizationFactor())
+        const cost=s.res[currency].add(forecast).max(floor).max(s.res[currency].mul(1.001)).toPrecision(6)
+        star.cost=cost;colorQuote={ id,currency,cost:new Decimal(cost) }
+        for(let p=0;p<100&&s.res[currency].lt(cost);p++)reset(currency,cost)
+        if(s.res[currency].lt(cost))throw Error(`Unfunded color quote ${id}`)
+        passes++
+      } while(now()-started<span*.95&&passes<32)
+      if(now()-started<span*.95)throw Error(`Color quotation did not converge ${id}`)
+      if(!g.lightStar(id))throw Error(`Quoted color payment ${id}`)
+      invest()
+      report.colorCosts[id]=g.starCost(id).toPrecision(6)
+      const row={id,currency,cost:report.colorCosts[id],target:span,seconds:now()-started,passes,t:now()}
+      report.colorQuotes.push(row);emit({kind:'color-quote',...row})
+    }finally{colorQuote=undefined}
+    sources()
+  }
+  function payColor(id) {
+    const currency=g.starCurrency(id),cost=g.starCost(id),previous=colorQuote
+    colorQuote={id,currency,cost}
+    try{
+      reset(currency,cost)
+      if(!s.stars.includes(id)&&!g.lightStar(id))throw Error(`Color payment ${id}`)
+      invest()
+    }finally{colorQuote=previous}
+    sources()
+  }
+  function learnColors() {
+    if (colors !== 'on' || colorPurchases !== 'staged' || fundingColors) return
+    fundingColors = true
+    try {
+      for (let pass = 0; pass < R.stars.all().length; pass++) {
+        const next = R.stars.all().filter(st => st.id.startsWith('s.paint') && !st.requiresFlag && g.starReady(st.id))
+          .sort((a,b) => (a.tier ?? 1) - (b.tier ?? 1))[0]
+        if (!next) break
+        const started = now(), currency = g.starCurrency(next.id), cost = g.starCost(next.id)
+        if(quoteColors){quoteColor(next.id,/\.(entry|earth|water|wind|steam|magma|thunder|dust|section|region)$/.test(next.id)?10:15);continue}
+        payColor(next.id)
+        emit({ kind:'color-goal', id:next.id, cost, seconds:now()-started, ...summary() })
+      }
+    } finally { fundingColors = false }
+  }
   function price(id, minutes) {
     const r = R.research.must(id)
     if (compile) for (const [currency, amount] of Object.entries(r.cost)) if (!['seal', 'crown', 'stardust'].includes(currency)) {
@@ -356,6 +567,7 @@ try {
       const fixed = new Decimal(cost.toPrecision(3))
       r.cost[currency] = fixed; r.costCurves[currency] = { base: fixed, linear: 0 }
     }
+    if(compile)researchPriceFloors()
     report.costs[id] = Object.fromEntries(Object.entries(g.researchCost(id)).map(([k, n]) => [k, n.toString()]))
   }
   function sealReserve() {
@@ -378,6 +590,7 @@ try {
         if (!currency) break
         const cost = s.res[currency].add(configure(currency).mul(goal - (now() - started)))
         r.cost[currency] = cost.toPrecision(6); r.costCurves[currency] = { base: r.cost[currency], linear: 0 }
+        researchPriceFloors()
         fund(g.researchCost(id), id)
       }
       report.costs[id] = Object.fromEntries(Object.entries(g.researchCost(id)).map(([k, n]) => [k, n.toString()]))
@@ -387,6 +600,7 @@ try {
     if (!g.research(id)) throw Error(`Research payment failed ${id}`)
     const fixedAfter = Object.fromEntries(['fire', 'aether'].map(e => [e, g.productionShape(ids[e])?.economy?.output[e] ?? new Decimal(0)]))
     emit({ kind: 'research', id, cost: report.costs[id], fixedBefore, fixedAfter, ...summary() })
+    sources(); learnColors()
   }
   function invest(restoreOnly = false) {
     const bought = []
@@ -394,10 +608,20 @@ try {
       let count = restoreOnly ? Math.max(0, (s.flags[`rebuild.${u.id}`] ?? 0) - (s.upgrades[u.id] ?? 0)) : Infinity
       // Keep the imminent one-time permanent abilities funded; remaining seals
       // participate in normal permanent growth instead of understating it.
-      if (!restoreOnly && u.currency === 'seal') count = affordableCount(l => g.upgradeCost(u.id, l), s.upgrades[u.id] ?? 0, s.res.seal.sub(sealReserve()).max(0)).k
+      if (!restoreOnly && (u.currency === 'seal'||colorQuote?.currency===u.currency)) {
+        // Below the saving goal, partial funds can buy productive stepping
+        // stones, including prestige-yield laws. Protect the actual bill once
+        // it is affordable; reserving it while unfunded suppresses that growth.
+        const colorReserve=colorQuote?.currency===u.currency&&!s.stars.includes(colorQuote.id)&&s.res[u.currency].gte(colorQuote.cost)?colorQuote.cost:0
+        const reserve=(u.currency==='seal'?sealReserve():new Decimal(0)).add(colorReserve)
+        count=affordableCount(l=>g.upgradeCost(u.id,l),s.upgrades[u.id]??0,s.res[u.currency].sub(reserve).max(0)).k
+      }
       const n = g.buyUpgradeN(u.id, count); if (n) bought.push([u.id, n])
     }
-    for (let p = 0; p < 3; p++) for (const star of R.stars.all()) if ((!restoreOnly || s.starHistory.includes(star.id)) && g.lightStar(star.id)) bought.push([star.id, 1])
+    for (let p = 0; p < 3; p++) for (const star of R.stars.all()) if ((!restoreOnly || s.starHistory.includes(star.id))
+      && ((!quoteColors&&colorPurchases!=='staged')||!star.id.startsWith('s.paint')||s.starHistory.includes(star.id))
+      && (!probeSeals||!['s.paintSeal.quota5','s.paintSeal.refine6'].includes(star.id)||s.starHistory.includes(star.id))
+      && g.lightStar(star.id)) bought.push([star.id, 1])
     if (!restoreOnly) affordableDeepening()
     if (bought.length) emit({ kind: 'invest', bought, ...summary() })
   }
@@ -428,7 +652,12 @@ try {
         if (error > 1e-9) throw Error(`Delivery mismatch ${currency}/${id}`)
       }
     }
-    report.checkpoints.push({ label, ...summary(), rates, errors })
+    configure('mana')
+    const forecast = Object.fromEntries(['reforge', 'ascend', 'unity'].map(layer => [layer,
+      R.prestige.must(layer).gain({ ...s, run: { ...s.run, manaTotal: s.run.manaTotal.add(g.rate('mana').mul(1800)) } }, g.stats, g.crystallizationFactor())]))
+    report.checkpoints.push({ label, ...summary(), rates, errors, forecast30m: forecast,
+      nextPermanent:Object.fromEntries(['u.law.force','u.law.crown','u.law.aether','u.crown.force'].map(id=>[id,{level:s.upgrades[id]??0,cost:g.upgradeCost(id)}])),
+      coloring: g.ctx().paint, stars: s.stars.filter(id => id.startsWith('s.paint')), wallet: { stardust:s.res.stardust, crown:s.res.crown, seal:s.res.seal } })
     writeFileSync(join(out, `${label}.txt.gz`), gzipSync(serialize(s))); flush(true)
   }
   function advance() {
@@ -444,6 +673,7 @@ try {
     emit({ kind: 'chapter-entry', resources: { ...s.res }, ready: R.research.all().filter(r => !r.retired && g.researchReady(r.id))
       .map(r => ({ id: r.id, cost: g.researchCost(r.id), affordable: g.canAfford(g.researchCost(r.id)) })), ...summary() })
     sources(); checkpoint(`ward${s.ward}`)
+    learnColors()
     if (s.ward === stopWard) {
       report.termination = 'stage_stop'; report.completed = false
       report.elapsed = now() - report.startTime; report.totalPlayTime = now()
@@ -475,12 +705,13 @@ try {
     }
     checkpoint('chapter3-end')
     reset('crown', 500); invest(); sources(); advance()
-  } else { sources(); checkpoint('ward4') }
-  if (progression === 'required') {
+  } else { sources(); checkpoint(`ward${s.ward}`) }
+  if (s.ward===4 && progression === 'required') {
     // These drafting tools are useful support, not conditions for leaving III.
     // Buy after the chapter jump rather than forcing the old completion bill.
     for (const id of ['r.ins2', 'r.ins.free', 'r.ins3', 'r.symcap3']) { research(id, compile && priceDesign === 'baseline' ? 6 : 0); sources() }
   }
+  if (s.ward===4) {
   research('r.arc', 5); createSubarraySample(g, 'curve'); g.checkUnlocks(); research('r.sub.curve', 20); research('r.amp.7', 20)
   sources(); checkpoint('first-unity-funding')
   reset('seal', g.upgradeCost('u.law.force'))
@@ -496,15 +727,19 @@ try {
   research('r.ins4', 15); sources()
   for (const id of ['r.rose', 'r.cycloid', 'r.spiral']) { research(id, 15); sources() }
   research('r.sub.cycle', 20); sources(); advance()
+  }
+  if (s.ward===5) {
   research('r.ley', 12); leyMode = true; research('r.amp.9', 20); research('r.ley2', 15); sources(); research('r.amp.10', 20); efficiency(4)
   for (const id of ['rw.lines', 'rw.lens']) { fund({ seal: g.upgradeCost(id) }, id); if (!g.buyUpgrade(id)) throw Error(`Upgrade ${id}`) }
   sources(); configure('mana'); g.checkUnlocks(); research('r.sub.inscription', 45); sources(); research('r.sub.flux', 20); research('r.amp.11', 20)
   research('r.sub.follow2', 45); sources()
   research('r.sub.full', 60); sources(); research('r.amp.12', 20); research('r.sub.depth5', 35); sources()
   configure('mana', true); g.wardRequirements(); g.checkUnlocks(); advance()
+  }
   research('r.itri', 5); research('r.amp.13', 20)
   const works = manualWorks(g).map(w => ({ ...w, did: save(w.name, w.doc) }))
   for (const [slot, work] of works.entries()) {
+    if (!s.flags[`album.${slot}.3`]) {
     const check = albumCheck(g, work.did, slot, 3)
     if (!check?.geometryOk) throw Error(`Work ${slot}: ${JSON.stringify(check?.reqs.filter(r => !r.ok))}`)
     if (compile) {
@@ -521,12 +756,39 @@ try {
     report.costs[`work.${slot}`] = albumCommission(g, slot)
     if (!enshrine(g, work.did, slot, 3)) throw Error(`Commission ${slot}`)
     emit({ kind: 'commission', slot, ...summary() }); sources(); checkpoint(`work${slot}`)
+    }
     if (slot === 1) { research('r.sub.follow3', 60); sources(); research('r.amp.14', 20); efficiency(5) }
     if (slot === 3) research('r.amp.15', 20)
     if (slot === 5) { research('r.sub.follow4', 60); sources(); research('r.amp.16', 20) }
   }
+  checkpoint('graduated')
   report.ending = endingReached(s.album); report.elapsed = now() - report.startTime; report.totalPlayTime = now(); report.completed = true
-  report.final = { album: s.album, resources: s.res, prestige: s.prestige, upgrades: s.upgrades, life: s.life }
+  report.final = JSON.parse(JSON.stringify({ album:s.album,resources:s.res,prestige:s.prestige,upgrades:s.upgrades,life:s.life }))
   flush(true)
-} catch (e) { if (e !== stageStop) { report.error = String(e?.stack ?? e); flush(true); console.error(report.error); process.exitCode = 1 } }
+  if (postHours) {
+    if (compile&&!quoteColors) throw Error('Post-graduation acceptance requires fixed prices')
+    report.post={ start:now(),budgetHours:postHours,goals:[] };until=now()+postHours*3600
+    optimizingPost=true;sources();checkpoint('post-entry')
+    for (const id of ['s.paintSeal.aether','s.paintSeal.quota4','s.paintSeal.refine5',...(quoteColors||probeSeals)?[]:['s.paintSeal.quota5','s.paintSeal.refine6']]) {
+      report.post.target=id
+      const started=now(),cost=g.starCost(id),currency=g.starCurrency(id)
+      if(quoteColors){quoteColor(id,id.endsWith('aether')?15:id.endsWith('quota4')?30:60);checkpoint(id.split('.').at(-1));continue}
+      if (!s.stars.includes(id)) {
+        if (!g.starReady(id)) throw Error(`Post-graduation prerequisite ${id}`)
+        payColor(id)
+      }
+      report.post.goals.push({ id,cost,seconds:now()-started,t:now() })
+      checkpoint(id.split('.').at(-1))
+    }
+    if(quoteColors||probeSeals){report.post.target='seal-growth-probe';reset('seal',new Decimal('1e1000'));throw Error('Remote growth probe unexpectedly reached its bill')}
+    report.post.completed=true;report.post.elapsed=now()-report.post.start
+    report.post.stars=s.stars.filter(id=>id.startsWith('s.paint'));checkpoint('post-final');flush(true)
+  }
+} catch (e) {
+  if (e === postStop) {
+    report.post.completed=false;report.post.elapsed=postHours*3600
+    report.post.finalTime=report.post.start+postHours*3600
+    report.termination='post_budget';flush(true)
+  } else if (e !== stageStop) { report.error = String(e?.stack ?? e); flush(true); console.error(report.error); process.exitCode = 1 }
+}
 finally { await server.close() }

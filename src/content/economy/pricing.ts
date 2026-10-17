@@ -2,6 +2,7 @@ import Decimal from 'break_eternity.js'
 import { R } from '../../core/registry'
 import { PROJECT_PRICES } from './project-prices'
 import { BAL } from './balance'
+import { PLANAR_PRICES } from './planar-prices'
 import { curveCost, type CostCurve } from '../../core/economy/cost'
 
 for (const [sky, prices] of [['II', BAL.v7.sky2], ['III', BAL.v7.sky3], ['IV', BAL.v7.sky4], ['V', BAL.v7.sky5]] as const)
@@ -73,7 +74,7 @@ for (const [id, cost] of Object.entries({ ...BAL.v7.researchCosts, ...BAL.v8.wor
 }
 // Replace only stale currency bases. Finite optional research keeps its full
 // original growth curve; the shared purchase/queue/UI bill reads this same data.
-for (const [id, currencies] of Object.entries(BAL.v11.researchCosts)) {
+for (const [id, currencies] of Object.entries({ ...BAL.v11.researchCosts,...PLANAR_PRICES.research })) {
   const r = R.research.must(id)
   r.cost = { ...r.cost, ...currencies }
   for (const [currency, base] of Object.entries(currencies))

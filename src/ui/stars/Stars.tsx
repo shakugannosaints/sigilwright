@@ -22,6 +22,7 @@ import { PrestigeForecast } from '../shell/PrestigeForecast'
 import { logProgress } from './progress'
 import { starPitch, STAR_NOTES } from './melody'
 import { StarDust, useStarMusic } from './StarMusic'
+import { researchFlagText } from '../kit/researchRequirements'
 import { MAX_STAR_ZOOM, MIN_STAR_ZOOM, useStarCamera } from './useStarCamera'
 import { CHART_PAINT, DUST_CONSTELLATIONS, STAR_CHARTS, STAR_FIELD_BOUNDS, STAR_FIELD_OVERVIEW, chartForSky, fieldLabels, fieldLink, starField, type StarChart } from './field'
 
@@ -332,10 +333,12 @@ export function Stars() {
             const afford = ready && (s.res[cur]?.gte(cost) ?? false)
             const missing = st.requires.filter(id => !lit.has(id))
             const missingResearch = s.starHistory.includes(st.id) ? [] : (st.requiresResearch ?? []).filter(id => !game.hasResearch(id))
+            const missingFlag = !s.starHistory.includes(st.id) && st.requiresFlag && !s.flags[st.requiresFlag] ? st.requiresFlag : undefined
             const conditions = !on ? [
-              ...((st.tier ?? 1) > s.ward ? [t('stars.needTier', { tier: st.tier ?? 1 })] : []),
+              ...((st.tier ?? 1) > s.ward && !(st.paint && s.starHistory.includes(st.id)) ? [t('stars.needTier', { tier: st.tier ?? 1 })] : []),
               ...(missing.length ? [t('stars.needStars', { names: missing.map(id => t(R.stars.must(id).nameKey)).join(listSeparator()) })] : []),
               ...(missingResearch.length ? [t('stars.needResearch', { names: missingResearch.map(id => t(R.research.must(id).nameKey)).join(listSeparator()) })] : []),
+              ...(missingFlag ? [researchFlagText(missingFlag, nf)] : []),
               ...(!(s.res[cur]?.gte(cost) ?? false) ? [t('stars.needCurrency', { name: t(`res.${cur}`) })] : []),
             ] : []
             return (

@@ -1,0 +1,370 @@
+{
+  "economyVersion": 15,
+  "baseline": {
+    "hours": 200,
+    "durationPolicy": "reference",
+    "instantKnownDrawings": true
+  },
+  "freshPrefixHours": 1.925,
+  "graduationHours": 29.207864777484744,
+  "preGraduationStars": 23,
+  "campaignMaxIndependentError": 1.3078427230082605e-13,
+  "sharedInputSHA256": "d178768d3492cfbb1100d0a2ac71a92b4032f3b1282e3a9ab8d2b76b23cbcbba",
+  "freshAndSharedGraduationFinancialEquality": {
+    "res": true,
+    "upgrades": true,
+    "prestige": true,
+    "research": true,
+    "researchLv": true,
+    "stars": true,
+    "starHistory": true,
+    "starCosts": true,
+    "flags": true
+  },
+  "ordinaryPost": {
+    "start": 105148.31319894508,
+    "budgetHours": 24,
+    "goals": [
+      {
+        "id": "s.paintSeal.aether",
+        "cost": "1.1500000000000004e72",
+        "seconds": 7918.941652042748,
+        "t": 113067.25485098783
+      },
+      {
+        "id": "s.paintSeal.quota4",
+        "cost": "8.679999999999977e71",
+        "seconds": 7278.503705384632,
+        "t": 120345.75855637246
+      },
+      {
+        "id": "s.paintSeal.refine5",
+        "cost": "8.679999999999977e71",
+        "seconds": 7278.503705034367,
+        "t": 127624.26226140682
+      }
+    ],
+    "target": "s.paintSeal.quota5",
+    "stars": [
+      "s.paintDust.entry",
+      "s.paintDust.earth",
+      "s.paintDust.water",
+      "s.paintDust.section",
+      "s.paintDust.quota1",
+      "s.paintDust.region",
+      "s.paintDust.refine1",
+      "s.paintDust.wind",
+      "s.paintCrown.fusion",
+      "s.paintCrown.steam",
+      "s.paintDust.refine2",
+      "s.paintCrown.magma",
+      "s.paintCrown.thunder",
+      "s.paintCrown.quota2",
+      "s.paintSeal.ring",
+      "s.paintCrown.reference",
+      "s.paintSeal.ampCapacity",
+      "s.paintCrown.dust",
+      "s.paintCrown.refine3",
+      "s.paintCrown.symmetry",
+      "s.paintCrown.quota3",
+      "s.paintCrown.refine4",
+      "s.paintSeal.ampFollow",
+      "s.paintSeal.aether",
+      "s.paintSeal.quota4",
+      "s.paintSeal.refine5"
+    ],
+    "wallet": {
+      "mana": "1.0021018660186343e203",
+      "fire": "3.333626163371185e181",
+      "earth": "3.8658510557099612e168",
+      "water": "3.348558631663479e178",
+      "wind": "9.2228539457548e150",
+      "insight": "0",
+      "stardust": "2.0131208981368327e207",
+      "steam": "8.571874400833694e164",
+      "magma": "1.5439171046509848e160",
+      "thunder": "4.743182029245407e151",
+      "dust": "2.897251343204655e155",
+      "crown": "1.7679367478585402e52",
+      "aether": "3.0876259097021097e50",
+      "seal": "3.2549231754330963e61"
+    },
+    "lastFunding": {
+      "label": "unity",
+      "currency": "mana",
+      "rate": "1.9318976690964003e198",
+      "seconds": 158271.95721164005
+    },
+    "availableSeals": "1.4791718970471393e72",
+    "completed": false,
+    "elapsed": 86400,
+    "finalTime": 191548.31319894508
+  },
+  "optimizedPost": {
+    "start": 105148.31319894508,
+    "budgetHours": 24,
+    "goals": [
+      {
+        "id": "s.paintSeal.aether",
+        "cost": "1.1500000000000004e72",
+        "seconds": 260.62219092214946,
+        "t": 105408.93538986723
+      },
+      {
+        "id": "s.paintSeal.quota4",
+        "cost": "8.679999999999977e71",
+        "seconds": 372.9511224110611,
+        "t": 105781.88651227829
+      },
+      {
+        "id": "s.paintSeal.refine5",
+        "cost": "8.679999999999977e71",
+        "seconds": 288.0540259725094,
+        "t": 106069.9405382508
+      },
+      {
+        "id": "s.paintSeal.quota5",
+        "cost": "1.8000000000000016e72",
+        "seconds": 6949.937525147878,
+        "t": 113019.87806339868
+      },
+      {
+        "id": "s.paintSeal.refine6",
+        "cost": "2.0000000000000004e72",
+        "seconds": 8771.920190264951,
+        "t": 121791.79825366363
+      }
+    ],
+    "target": "s.paintSeal.refine6",
+    "completed": true,
+    "elapsed": 16643.48505471855,
+    "stars": [
+      "s.paintDust.entry",
+      "s.paintDust.earth",
+      "s.paintDust.water",
+      "s.paintDust.section",
+      "s.paintDust.quota1",
+      "s.paintDust.region",
+      "s.paintDust.refine1",
+      "s.paintDust.wind",
+      "s.paintCrown.fusion",
+      "s.paintCrown.steam",
+      "s.paintDust.refine2",
+      "s.paintCrown.magma",
+      "s.paintCrown.thunder",
+      "s.paintCrown.quota2",
+      "s.paintSeal.ring",
+      "s.paintCrown.reference",
+      "s.paintSeal.ampCapacity",
+      "s.paintCrown.dust",
+      "s.paintCrown.refine3",
+      "s.paintCrown.symmetry",
+      "s.paintCrown.quota3",
+      "s.paintCrown.refine4",
+      "s.paintSeal.ampFollow",
+      "s.paintSeal.aether",
+      "s.paintSeal.quota4",
+      "s.paintSeal.refine5",
+      "s.paintSeal.quota5",
+      "s.paintSeal.refine6"
+    ]
+  },
+  "fixedPrices": {
+    "research": {
+      "r.sub.structure": {
+        "aether": "4.85e17"
+      },
+      "r.amp.6": {
+        "aether": "6.29e17"
+      },
+      "r.amp.eff.2": {
+        "aether": "6.29e17"
+      },
+      "r.sub.bandwidth": {
+        "aether": "3.44e18"
+      },
+      "r.ins": {
+        "insight": "6.04e92"
+      },
+      "r.ins.layout": {
+        "insight": "1.6e94"
+      },
+      "r.sub.depth2": {
+        "aether": "6.24e21"
+      },
+      "r.ins2": {
+        "insight": "6.37e102"
+      },
+      "r.ins.free": {
+        "insight": "2.29e103"
+      },
+      "r.ins3": {
+        "insight": "2.39e103"
+      },
+      "r.symcap3": {
+        "insight": "3.36e103"
+      },
+      "r.arc": {
+        "insight": "3.05e103"
+      },
+      "r.sub.curve": {
+        "aether": "5.4e23"
+      },
+      "r.amp.7": {
+        "insight": "4.33e111"
+      },
+      "r.sub.follow": {
+        "insight": "3.99e117"
+      },
+      "r.sub.resonance": {
+        "insight": "8.79e117"
+      },
+      "r.amp.8": {
+        "insight": "4e119"
+      },
+      "r.amp.eff.3": {
+        "insight": "4.01e119"
+      },
+      "r.sub.depth3": {
+        "aether": "3.72e30"
+      },
+      "r.ins4": {
+        "insight": "8.05e119"
+      },
+      "r.rose": {
+        "insight": "1.02e120"
+      },
+      "r.cycloid": {
+        "insight": "1.27e120"
+      },
+      "r.spiral": {
+        "insight": "1.42e120"
+      },
+      "r.sub.cycle": {
+        "insight": "4.22e120"
+      },
+      "r.ley": {
+        "insight": "2.3e130"
+      },
+      "r.amp.9": {
+        "insight": "5.52e136"
+      },
+      "r.ley2": {
+        "insight": "5.31e136"
+      },
+      "r.amp.10": {
+        "insight": "2.19e137"
+      },
+      "r.amp.eff.4": {
+        "insight": "2.19e137"
+      },
+      "r.sub.inscription": {
+        "aether": "5.38e36"
+      },
+      "r.sub.flux": {
+        "insight": "3.62e138"
+      },
+      "r.amp.11": {
+        "aether": "3.49e38"
+      },
+      "r.sub.follow2": {
+        "insight": "8.36e139"
+      },
+      "r.sub.full": {
+        "aether": "2.1e39"
+      },
+      "r.amp.12": {
+        "aether": "2.11e39"
+      },
+      "r.sub.depth5": {
+        "aether": "3.32e39"
+      },
+      "r.itri": {
+        "insight": "2.8e151"
+      },
+      "r.amp.13": {
+        "insight": "1.18e153"
+      },
+      "r.sub.follow3": {
+        "insight": "4.13e171"
+      },
+      "r.amp.14": {
+        "insight": "7.7e172"
+      },
+      "r.amp.eff.5": {
+        "insight": "7.7e172"
+      },
+      "r.amp.15": {
+        "aether": "1.45e49"
+      },
+      "r.sub.follow4": {
+        "insight": "1.7e197"
+      },
+      "r.amp.16": {
+        "insight": "1.37e197"
+      },
+      "r.d.petal": {
+        "insight": "1.02e120"
+      },
+      "r.d.lock": {
+        "insight": "1.27e120"
+      },
+      "r.d.growth": {
+        "insight": "1.42e120"
+      }
+    },
+    "commissions": [
+      {
+        "insight": "8.02e153"
+      },
+      {
+        "aether": "6.39e43"
+      },
+      {
+        "insight": "1.08e174"
+      },
+      {
+        "aether": "2.43e48"
+      },
+      {
+        "insight": "9.88e185"
+      },
+      {
+        "aether": "2.05e51"
+      },
+      {
+        "insight": "5.12e197"
+      }
+    ],
+    "coloring": {
+      "s.paintDust.entry": "2.17e95",
+      "s.paintDust.earth": "7.49e101",
+      "s.paintDust.water": "2.85e102",
+      "s.paintDust.wind": "1.5e103",
+      "s.paintDust.section": "6.77e101",
+      "s.paintDust.region": "8.19e102",
+      "s.paintDust.quota1": "1.66e103",
+      "s.paintDust.refine1": "9.29e102",
+      "s.paintDust.refine2": "1.07e120",
+      "s.paintCrown.fusion": "7.68e56",
+      "s.paintCrown.steam": "7.68e56",
+      "s.paintCrown.magma": "1.37e57",
+      "s.paintCrown.thunder": "2.22e57",
+      "s.paintCrown.dust": "5.61e57",
+      "s.paintCrown.symmetry": "3e78",
+      "s.paintCrown.reference": "5.63e57",
+      "s.paintCrown.quota2": "3.23e57",
+      "s.paintCrown.quota3": "4e78",
+      "s.paintCrown.refine3": "5e57",
+      "s.paintCrown.refine4": "3e101",
+      "s.paintSeal.ring": "1.6e34",
+      "s.paintSeal.aether": "1.15e72",
+      "s.paintSeal.ampCapacity": "4.45e34",
+      "s.paintSeal.ampFollow": "5.16e67",
+      "s.paintSeal.quota4": "8.68e71",
+      "s.paintSeal.quota5": "1.8e72",
+      "s.paintSeal.refine5": "8.68e71",
+      "s.paintSeal.refine6": "2e72"
+    }
+  }
+}

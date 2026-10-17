@@ -33,7 +33,8 @@ describe('shared coloring transactions and versioned compatibility',()=>{
   expect(measurePaint(red).used).toBeCloseTo(1)
  })
  it('reports a real next-level economic delta from the existing worker without changing the live wallet or geometric score',()=>{
-  const g=new Game();g.state.ward=6;g.state.flags.ending=1;g.state.res.stardust=new Decimal(1000);g.lightStar('s.paintDust.entry');g.invalidate()
+  const g=new Game();g.state.ward=6;g.state.flags.ending=1;g.state.research.push('r.sub.curve','r.sub.resonance','r.cycloid');g.invalidate()
+  g.state.res.stardust=g.starCost('s.paintDust.entry');expect(g.lightStar('s.paintDust.entry')).toBe(true);g.invalidate()
   g.state.res.stardust=new Decimal(0)
   const doc=editPaint(addShape(emptyDoc(),'tri',{cx:0,cy:0,R:.3,rot:0}).doc,['s1'],ctx,{color:'fire'}),snapshot=serialize(g.state),worker=new EconomicPreviewEngine()
   const before=worker.evaluate({seq:1,snapshot,doc}).economy

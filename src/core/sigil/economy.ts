@@ -15,6 +15,7 @@ import { amplifierPaint } from '../paint/amplifier'
 import { measurePaint } from '../paint/geometry'
 import { correspondingCoverage } from '../paint/profile'
 import { appendPaintLines, paintCaps, paintCoefficient, trackPaintQuota, type PaintContext, type PaintResult } from '../paint/types'
+import { appendInheritedPaint } from '../paint/details'
 import { planarPaintQuota } from '../paint/quota'
 
 /** Separate from numeric geometry and its fixed quality/certification benchmarks. */
@@ -288,6 +289,7 @@ export class EconomicSigils {
     if (old) return old
     const coating = planarPaint(body.analysis, body.doc, ctx, used, dilution, this.ctx.elementIncome,body.sourceValues)
     const placed = new Map<string, Body>(), children = new Map<number, Body | undefined>()
+    const inheritedDetails: { id:string; paint:PaintResult }[] = []
     for (const core of body.analysis.cores) if (core.core.kind === 'sub') {
       const id = core.core.shapeIds[0], s = body.doc.shapes.find(s => s.id === id), child = body.children.get(core.core.sub!.did)
       // One reference can contribute several element cores. Settle and expose
@@ -306,15 +308,11 @@ export class EconomicSigils {
       }
       const result = this.paintBody(child, dilution, used, next,ctx)
       placed.set(id, result); if (!children.has(s.p.did)) children.set(s.p.did, result)
-      const childLines = result.economy.paint?.lines ?? []
-      appendPaintLines(coating.result, childLines.map(l => ({ ...l, ids: [id, ...l.ids.map(x => id + '/' + x)] })), result.economy.paint?.linesTruncated)
+      if (result.economy.paint) inheritedDetails.push({ id,paint:result.economy.paint })
       if(coating.result.quotaScores)for(const [law,score]of Object.entries(result.economy.paint?.quotaScores??{})){
         const key=law as keyof typeof coating.result.quotaScores
         coating.result.quotaScores[key]=Math.max(coating.result.quotaScores[key]??0,score!)
       }
-      for (const [source, gain] of Object.entries(result.economy.paint?.source ?? {})) coating.result.source[id + '/' + source] = gain
-      for (const [fusion, gain] of Object.entries(result.economy.paint?.fusion ?? {})) coating.result.fusion[id + '/' + fusion] = gain
-      for(const [source,scores]of Object.entries(result.economy.paint?.scores??{}))coating.result.scores![id+'/'+source]=scores
       coating.result.complete &&= result.economy.paint?.complete !== false
       if(result.economy.paint?.regionsComplete===false)coating.result.regionsComplete=false
     }
@@ -322,6 +320,7 @@ export class EconomicSigils {
     const context: AnalyzeContext = { ...this.ctx, paint:ctx, paintRuntime: { ...coating, inherited }, localSubLoad: true,
       subLoad: did => body.children.get(did)?.analysis.load ?? 0 }
     const settled = settleEconomy(body.analysis, context, this.transfer, body.step.remaining === this.depth, child, body.doc)
+    for (const { id,paint } of inheritedDetails) appendInheritedPaint(settled.economy.paint!,paint,id)
     settled.economy.geometricFour = body.economy.geometricFour
     const result = { ...body, ...settled, children,placed }
     rows.set(key, result); this.colored.set(body, rows)

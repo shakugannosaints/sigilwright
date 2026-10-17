@@ -8,8 +8,7 @@ export type PaintTool = 'stroke' | 'section' | 'fill' | 'band' | 'confluence'
 export interface PaintStar {
   id: string; sky: PaintSky; requires: string[]; research: string[]
   receipts: Record<string, number>; tool?: PaintTool; grade?: number
-  /** Provisional fixed bill: functional staging only, not calibrated pacing. */
-  cost: number; x: number; y: number
+  x: number; y: number
 }
 const colorReceipt = (e: ElementId) => e === 'fire' ? 'r.coating.entry' : 'r.coating.color.' + e
 export const PAINT_STARS: PaintStar[] = []
@@ -17,7 +16,6 @@ const add = (sky: PaintSky, key: string, requires: string[], receipts: Record<st
   research: string[] = [], extra: Partial<Pick<PaintStar, 'tool' | 'grade'>> = {}) => {
   const i = PAINT_STARS.filter(s => s.sky === sky).length
   const s: PaintStar = { id: 's.' + sky + '.' + key, sky, requires, receipts, research,
-    cost: (sky === 'paintDust' ? 8 : sky === 'paintCrown' ? 4 : 8) * (i + 1),
     x: i === 0 ? 500 : 100 + ((i - 1) % 5) * 200, y: i === 0 ? 65 : 190 + Math.floor((i - 1) / 5) * 105, ...extra }
   PAINT_STARS.push(s); return s.id
 }

@@ -115,6 +115,7 @@ const unlocked = () => {
   }
   g.state.rules = Object.fromEntries(R.rules.all().map(r => [r.id, 'mastered']))
   g.state.stars = R.stars.all().map(s => s.id)
+  for(const star of R.stars.all())if(star.requiresFlag)g.state.flags[star.requiresFlag]=1
   for (const r of Object.keys(g.state.res)) g.state.res[r] = new Decimal('1e1000000')
   g.createDesign('显示条件检查', emptyDoc())
   g.invalidate()

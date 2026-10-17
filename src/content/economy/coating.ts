@@ -6,6 +6,8 @@ import { paintCoefficient, PAINT_COEFFICIENTS, PAINT_LAWS, type PaintLaw } from 
 import { paintColorResearch, paintLawResearch, planarPaintGrade, PLANAR_PAINT_STAGES } from '../../core/paint/progression'
 import type { ResearchDef } from '../../core/economy/types'
 import { PAINT_STARS } from '../../core/paint/stars'
+import { PAINT_BALANCE } from './paint-balance'
+import { PLANAR_PRICES } from './planar-prices'
 
 /** Historical bills and records remain readable; new purchases use PAINT_STARS. */
 const scaledBill=(research:string,factor:number)=>{
@@ -89,8 +91,13 @@ for (const [i, law] of PAINT_LAWS.entries()) {
 export const coatingElementName = (e: ElementId) => 'res.' + e
 
 // Historical research IDs remain entitlement receipts, with one purchase entry in the star chart.
-for (const s of PAINT_STARS) defineStar({
-  id: s.id, sky: s.sky, nameKey: 'star.' + s.id, descKey: 'star.' + s.id + '.desc', cost: s.cost,
-  tier: Math.max(s.sky==='paintDust'?1:s.sky==='paintCrown'?2:4,...s.research.map(id=>R.research.must(id).tier??1)),
-  requires: s.requires, requiresResearch: s.research, x: s.x, y: s.y, resetOn: 'never',
-})
+for (const s of PAINT_STARS) {
+  const balance = PAINT_BALANCE[s.id]
+  const cost = PLANAR_PRICES.coloring[s.id]
+  if (!balance || !cost) throw new Error(`Missing paint balance: ${s.id}`)
+  defineStar({
+    id: s.id, sky: s.sky, nameKey: 'star.' + s.id, descKey: 'star.' + s.id + '.desc', cost,
+    tier: balance.tier, requiresFlag: balance.requiresFlag,
+    requires: s.requires, requiresResearch: [...new Set([...s.research, ...balance.research])], x: s.x, y: s.y, resetOn: 'never',
+  })
+}

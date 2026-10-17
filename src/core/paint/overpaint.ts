@@ -27,16 +27,19 @@ export function overpaintIntervals(doc:SigilDoc,selection:Set<string>,from:numbe
     const lo=Math.max(0,(from*a.total-a.offset)/a.length),hi=Math.min(1,(to*a.total-a.offset)/a.length)
     if(!(hi>lo))continue
     for(const b of all){
-      if(++work>100000)throw new Error('paint.budget')
       if(a.kind==='line'&&b.kind==='line'){
         const d=sub3(b.b,b.a),length=dot3(d,d)
         if(length<EPS*EPS||dist3(cross3(sub3(a.a,b.a),d),v3())>EPS*Math.sqrt(length)
           ||dist3(cross3(sub3(a.b,b.a),d),v3())>EPS*Math.sqrt(length))continue
         const first=add3(a.a,scale3(sub3(a.b,a.a),lo)),last=add3(a.a,scale3(sub3(a.b,a.a),hi))
         const x=dot3(sub3(first,b.a),d)/length,y=dot3(sub3(last,b.a),d)/length
-        add(b,Math.max(0,Math.min(x,y)),Math.min(1,Math.max(x,y)))
+        const start=Math.max(0,Math.min(x,y)),end=Math.min(1,Math.max(x,y))
+        if(end-start<=EPS)continue
+        if(++work>100000)throw new Error('paint.budget')
+        add(b,start,end)
       }else if(a.kind==='circle'&&b.kind==='circle'&&dist3(a.c,b.c)<EPS&&Math.abs(a.r-b.r)<EPS
         &&dist3(cross3(a.n,b.n),v3())<EPS){
+        if(++work>100000)throw new Error('paint.budget')
         const phase=Math.atan2(dot3(a.u,cross3(b.n,b.u)),dot3(a.u,b.u))/TAU,sign=dot3(a.n,b.n)<0?-1:1
         let x=sign>0?phase+lo:phase-hi,y=x+hi-lo;const turn=Math.floor(x);x-=turn;y-=turn
         add(b,x,Math.min(1,y));if(y>1)add(b,0,y-1)
