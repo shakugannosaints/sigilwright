@@ -1,0 +1,333 @@
+{
+  "priceDecision": {
+    "changed": false,
+    "target": "r.sub.depth3",
+    "cost": "3.72e30",
+    "reason": "Current Chapter IV constructions remove the long funding wait without a price cut."
+  },
+  "maxRelativeError": 8.2156503822261e-15,
+  "stages": [
+    {
+      "label": "depth3",
+      "target": "r.sub.depth3",
+      "inputSHA256": "8fae404a49a7e29d4497be9b7c8243e404b981022648991d1c9f1fcdba17529e",
+      "bill": "3.719999999999991e30",
+      "stock": "3.428927196638522e24",
+      "constraints": {
+        "ward": 4,
+        "depthBefore": 2,
+        "slots": 12,
+        "chain": 8,
+        "capacity": 173,
+        "inscriptionSlots": 18,
+        "ley": false,
+        "fullTransfer": false,
+        "paidStateSHA256": "0af470f5c239d7b166f22ed9e3dc5f6ea07ceffa9e0e3718116a9540edf92714"
+      },
+      "search": {
+        "sourceCandidates": 2072,
+        "amplifierCandidates": 158,
+        "sourceBeam": 6,
+        "harmonicBeam": 4,
+        "sourceDepthLimit": 2,
+        "leafRays": [
+          0,
+          5,
+          10,
+          20
+        ],
+        "references": [
+          1,
+          2,
+          4,
+          6,
+          8,
+          12,
+          16,
+          24
+        ],
+        "radii": [
+          0.3,
+          0.45,
+          0.6,
+          0.8,
+          0.95
+        ],
+        "matchedHarmonicPartners": [
+          1,
+          4
+        ],
+        "frameRays": [
+          10,
+          20,
+          40
+        ],
+        "frameInscriptions": [
+          "aether",
+          "balance"
+        ],
+        "amplifierFamilies": [
+          "concentric",
+          "anchored-rosette"
+        ]
+      },
+      "bestSource": {
+        "id": "d2080",
+        "parameters": {
+          "depth": 2,
+          "refs": 4,
+          "radius": 0.95,
+          "partners": 4,
+          "rays": 40,
+          "inscription": "balance",
+          "child": "d1561",
+          "frame": "matched-harmony"
+        },
+        "output": "28222186841.181694",
+        "load": 398.722,
+        "capacity": 211.65637942138656,
+        "eta": 0.2817878915653228
+      },
+      "bestAmp": {
+        "id": "d2411",
+        "parameters": {
+          "family": "anchored-rosette",
+          "symmetry": 48,
+          "layers": 4,
+          "minimum": 0.02,
+          "maximum": 0.03924187753808584,
+          "balance": 0
+        },
+        "m": 1582.5972256929301,
+        "T": 2,
+        "load": 169.96,
+        "capacity": 173,
+        "eta": 1
+      },
+      "drawings": [
+        {
+          "id": 1,
+          "name": "三层共振前 · 玄生产阵",
+          "shapes": 56
+        },
+        {
+          "id": 2,
+          "name": "玄子阵 · 中层框架",
+          "shapes": 33
+        },
+        {
+          "id": 3,
+          "name": "玄子阵 · 黄金内核",
+          "shapes": 49
+        },
+        {
+          "id": 4,
+          "name": "三层共振前 · 锚定增幅阵",
+          "shapes": 193
+        }
+      ],
+      "comparisons": [
+        {
+          "name": "baseline",
+          "rate": "1.2388577577176727e27",
+          "seconds": 3002.763269550887,
+          "generators": 4,
+          "amplifiers": 8,
+          "relativeError": 0
+        },
+        {
+          "name": "source-only",
+          "rate": "2.127726071162197e28",
+          "seconds": 174.8343746636934,
+          "generators": 4,
+          "amplifiers": 8,
+          "relativeError": 0
+        },
+        {
+          "name": "amplifier-only",
+          "rate": "2.0005117582266227e27",
+          "seconds": 1859.5224725749345,
+          "generators": 4,
+          "amplifiers": 8,
+          "relativeError": 0
+        },
+        {
+          "name": "both",
+          "rate": "3.4358593608737347e28",
+          "seconds": 108.26975671457079,
+          "generators": 4,
+          "amplifiers": 8,
+          "relativeError": 0
+        }
+      ],
+      "nativePayment": {
+        "seconds": 108.26975682284137,
+        "purchased": true,
+        "resourceAfter": "3.7199994817882622e21",
+        "depthAfter": 3
+      },
+      "verification": "Cold native Vite modules with no simulation transforms, full paint details, independent delivery, native package import and SW1 round trips."
+    },
+    {
+      "label": "curve",
+      "target": "r.sub.curve",
+      "inputSHA256": "d4285bd4c27307f446c1ee18c6f11ecf3c71bab1a4c323a841329e3170f12c57",
+      "bill": "5.400000000000007e23",
+      "stock": "3.023358959484848e20",
+      "constraints": {
+        "ward": 4,
+        "depthBefore": 2,
+        "slots": 12,
+        "chain": 6,
+        "capacity": 161,
+        "inscriptionSlots": 18,
+        "ley": false,
+        "fullTransfer": false,
+        "paidStateSHA256": "b36cf5c9558257715aef2626d77bdff5333be9a3d678162260c841478b4a7833"
+      },
+      "search": {
+        "sourceCandidates": 2072,
+        "amplifierCandidates": 158,
+        "sourceBeam": 6,
+        "harmonicBeam": 4,
+        "sourceDepthLimit": 2,
+        "leafRays": [
+          0,
+          5,
+          10,
+          20
+        ],
+        "references": [
+          1,
+          2,
+          4,
+          6,
+          8,
+          12,
+          16,
+          24
+        ],
+        "radii": [
+          0.3,
+          0.45,
+          0.6,
+          0.8,
+          0.95
+        ],
+        "matchedHarmonicPartners": [
+          1,
+          4
+        ],
+        "frameRays": [
+          10,
+          20,
+          40
+        ],
+        "frameInscriptions": [
+          "aether",
+          "balance"
+        ],
+        "amplifierFamilies": [
+          "concentric",
+          "anchored-rosette"
+        ]
+      },
+      "bestSource": {
+        "id": "d1966",
+        "parameters": {
+          "depth": 2,
+          "refs": 6,
+          "radius": 0.95,
+          "partners": 4,
+          "rays": 10,
+          "inscription": "balance",
+          "child": "d1203",
+          "frame": "matched-harmony"
+        },
+        "output": "1407822.493915",
+        "load": 276.607,
+        "capacity": 187.16250000000002,
+        "eta": 0.45783747977270867
+      },
+      "bestAmp": {
+        "id": "d2410",
+        "parameters": {
+          "family": "anchored-rosette",
+          "symmetry": 48,
+          "layers": 4,
+          "minimum": 0.02,
+          "maximum": 0.03924187753808584,
+          "balance": 6
+        },
+        "m": 1341.4446199904478,
+        "T": 2,
+        "load": 169.96,
+        "capacity": 175.99082824402237,
+        "eta": 1
+      },
+      "drawings": [
+        {
+          "id": 1,
+          "name": "曲线耦合前 · 玄生产阵",
+          "shapes": 28
+        },
+        {
+          "id": 2,
+          "name": "玄子阵 · 中层框架",
+          "shapes": 17
+        },
+        {
+          "id": 3,
+          "name": "玄子阵 · 黄金内核",
+          "shapes": 7
+        },
+        {
+          "id": 4,
+          "name": "曲线耦合前 · 锚定增幅阵",
+          "shapes": 193
+        }
+      ],
+      "comparisons": [
+        {
+          "name": "baseline",
+          "rate": "2.5168719708547016e21",
+          "seconds": 214.431910066834,
+          "generators": 6,
+          "amplifiers": 6,
+          "relativeError": 0
+        },
+        {
+          "name": "source-only",
+          "rate": "7.537448338800221e21",
+          "seconds": 71.60217089991458,
+          "generators": 6,
+          "amplifiers": 6,
+          "relativeError": 0
+        },
+        {
+          "name": "amplifier-only",
+          "rate": "4.686580048672631e21",
+          "seconds": 115.15810217664114,
+          "generators": 6,
+          "amplifiers": 6,
+          "relativeError": 0
+        },
+        {
+          "name": "both",
+          "rate": "1.403522126337076e22",
+          "seconds": 38.453092685653495,
+          "generators": 6,
+          "amplifiers": 6,
+          "relativeError": 0
+        }
+      ],
+      "nativePayment": {
+        "seconds": 38.45309272410668,
+        "purchased": true,
+        "resourceAfter": "539695128587425.5",
+        "depthAfter": 2
+      },
+      "verification": "Cold native Vite modules with no simulation transforms, full paint details, independent delivery, native package import and SW1 round trips."
+    }
+  ]
+}

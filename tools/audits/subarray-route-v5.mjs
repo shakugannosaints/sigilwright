@@ -6,6 +6,7 @@
  *   [--deepening=none|affordable] (explicit current-save optional research policy)
  *   [--designs=fixed|adaptive] [--colors=off|on] [--color-purchases=affordable|staged]
  *   [--post-hours=24] (bounded paid pursuit of post-graduation color goals)
+ *   [--capture-funding=r.sub.curve,r.sub.depth3] (save paid states before funding ticks)
  *   [--training-prices=PARTIAL_TRAINING_REPORT] (compile-only continuation)
  * Default entry is counterfactual. --start retains an actual III or IV checkpoint.
  * Compilation designs fixed bills offline; it is not campaign acceptance.
@@ -33,6 +34,8 @@ const probeSeals = process.argv.includes('--probe-seals')
 const postElements=process.argv.includes('--post-elements'),quoteElements=process.argv.includes('--quote-elements')
 if(quoteElements&&(!postElements||strategyName!=='ordinary'))throw Error('Element quotation requires the ordinary post-element route')
 const startFile = option('start', ''), fundingStep = Number(option('funding-step', .5))
+const captureFunding=new Set(option('capture-funding','').split(',').filter(Boolean))
+if([...captureFunding].some(id=>!/^r\.[\w.]+$/.test(id))||captureFunding.size&&compile)throw Error('Funding captures require fixed-price research IDs')
 const minInvestmentETA = Number(option('min-investment-eta',designs==='adaptive'?'30':String(fundingStep)))
 const stopWard = Number(option('stop-ward', 0)), stageStop = Symbol('chapter checkpoint reached')
 const quoteScale = Number(option('quote-scale', 1))
@@ -395,6 +398,11 @@ try {
     const seconds = need.div(rate).toNumber()
     if (!Number.isFinite(until) && (!Number.isFinite(seconds) || seconds > 7 * 86400)) throw Error(`Funding horizon ${label}/${currency}: ${need.div(rate)}`)
     const advanced = Math.max(fundingStep, seconds * (1 + 1e-10))
+    if(captureFunding.has(label)&&!report.events.some(e=>e.kind==='funding-entry'&&e.label===label)){
+      const file=join(out,'funding-'+label+'.txt.gz'),bytes=gzipSync(serialize(s))
+      writeFileSync(file,bytes)
+      emit({kind:'funding-entry',label,file,sha256:createHash('sha256').update(bytes).digest('hex'),currency,rate,seconds,...summary()})
+    }
     if (now()+advanced > until) {
       if (until > now()) g.tick(until-now())
       report.post.stars=s.stars.filter(id=>id.startsWith('s.paint'))
@@ -779,8 +787,8 @@ try {
   if (s.ward===4) {
   research('r.arc', 5); createSubarraySample(g, 'curve'); g.checkUnlocks(); research('r.sub.curve', 20); research('r.amp.7', 20)
   sources(); checkpoint('first-unity-funding')
-  reset('seal', g.upgradeCost('u.law.force'))
   if (!strategy || !(s.upgrades['u.law.force'] > 0)) {
+    reset('seal', g.upgradeCost('u.law.force'))
     fund({ seal: g.upgradeCost('u.law.force') }, 'permanent-growth')
     if (!g.buyUpgrade('u.law.force')) throw Error('First permanent growth')
   }

@@ -1,0 +1,34 @@
+{
+  "scope": "Same actual Chapter IV entry and prefix. Replace drawings only at the depth3 funding checkpoint, pay natively, then resume ordinary paid progression to Chapter V. The curve-only static optimization is not used in this route.",
+  "chapter4EntrySHA256": "49f3578a6d80c8cd0d4fac9a81cd11bd9cdc371d31bc607c86df762405e620d1",
+  "forkSHA256": "8fae404a49a7e29d4497be9b7c8243e404b981022648991d1c9f1fcdba17529e",
+  "optimizedPaidSHA256": "6afbbf864f097789d316b998211e517858fd06a78ec09b58e9447e574b1e54b1",
+  "startTime": 14644.465582194873,
+  "forkTime": 16051.002764905199,
+  "optimizedResearchPaidTime": 16159.27252172804,
+  "endTime": 16716.631042903955,
+  "baselineChapterMinutes": 82.75386974860842,
+  "optimizedChapterMinutes": 34.53609101181804,
+  "savedMinutes": 48.217778736790386,
+  "savedPercent": 58.266494223493645,
+  "sharedPrefixMinutes": 23.44228637850544,
+  "researchMinutes": 1.8044959470473563,
+  "tailMinutes": 9.289308686265242,
+  "tailMaxDeliveryRelativeError": 3.2640556923978334e-14,
+  "tailResearch": [
+    "r.ins4",
+    "r.rose",
+    "r.cycloid",
+    "r.spiral",
+    "r.sub.cycle"
+  ],
+  "tailNewResets": [
+    "reforge"
+  ],
+  "referenceControllerSHA256": "4b3a12607a80c53acd5a8a02561febdf5d1953abc53b4d8bb8192d0ed6e32194",
+  "currentControllerSHA256": "cd9d8bce3db9a4f0ea0304f8a7ca3695cc3f3eab4f543c5a3cef54054919e43c",
+  "controllerChange": "Resume guard skips funding an already-owned first law-force investment. The reference entry has level 0, so its original branch is unchanged.",
+  "nativePayments": true,
+  "resourcesOrRightsGranted": false,
+  "freshCampaign": false
+}

@@ -1,0 +1,44 @@
+{
+  "productionAndPricesChanged": false,
+  "searchStages": 2,
+  "candidatesPerStage": {
+    "source": 2072,
+    "amplifier": 158
+  },
+  "coldNative": {
+    "simulationTransforms": false,
+    "paintDetails": "full",
+    "independentDeliveryCases": 8,
+    "maxRelativeError": 8.2156503822261e-15,
+    "roundTrippedSW1Saves": 4,
+    "importedSWDPBundles": 2,
+    "nativeResearchPayments": 2,
+    "paidStateInvariant": "passed; only drawing save count may increase during construction"
+  },
+  "chapter4Continuation": {
+    "completed": true,
+    "entryWard": 4,
+    "endingWard": 5,
+    "onlyDepth3ConstructionReplaced": true,
+    "sharedPrefixAndForkHashes": "passed",
+    "actualOptimizedPaymentAndTail": "passed",
+    "chapterMinutes": 34.53609101181804,
+    "tailMaxDeliveryRelativeError": 3.2640556923978334e-14,
+    "automaticExtraFirstInvestmentReset": "skipped because already paid"
+  },
+  "earlierCurvePolicyContinuation": {
+    "accepted": false,
+    "reason": "An adaptive investment path exceeded the funding horizon; it is excluded from chapter timing."
+  },
+  "tests": {
+    "command": "pnpm exec vitest run tests/chapter4_economy.test.ts tests/subarray-calibration-policy.test.ts tests/curve-coupling.test.ts tests/color-geometry-pair.test.ts",
+    "passed": 22,
+    "failed": 0
+  },
+  "typecheck": {
+    "command": "pnpm typecheck",
+    "exitCode": 0
+  },
+  "freshFullCampaign": false,
+  "browserOrVisualAcceptance": false
+}
