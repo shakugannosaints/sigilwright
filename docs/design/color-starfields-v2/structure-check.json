@@ -1,0 +1,58 @@
+{
+  "status": "design-only",
+  "nodes": 56,
+  "counts": {
+    "stardust": 13,
+    "crown": 18,
+    "seal": 25
+  },
+  "migratedOriginalStars": 34,
+  "acyclic": true,
+  "allResearchExists": true,
+  "postGraduationGates": true,
+  "endpointsPreserved": true,
+  "endpoints": {
+    "source": {
+      "graduation": 0.75,
+      "final": 1.05
+    },
+    "symmetry": {
+      "graduation": 1.3166666666666667,
+      "final": 1.95
+    },
+    "reference": {
+      "graduation": 0.33666666666666667,
+      "final": 0.5
+    },
+    "ampCapacity": {
+      "graduation": 9,
+      "final": 13
+    },
+    "ampFollow": {
+      "graduation": 0.9,
+      "final": 1.3
+    },
+    "fusionRegion": {
+      "graduation": 0.31666666666666665,
+      "final": 0.4
+    },
+    "boundary": {
+      "graduation": 0.23333333333333334,
+      "final": 0.3
+    }
+  },
+  "rules": [
+    "No src/ import of proposal data",
+    "No real save reads or purchases",
+    "Cumulative targets use max; no duplicate stacking",
+    "Advanced colors require graduation",
+    "Fixed quotes still pending"
+  ],
+  "inputs": {
+    "src/core/paint/stars.ts": "45897237ec813ea7bc5e1297af99a88359672ac8384c5cb950c0201d53402e8a",
+    "src/content/economy/paint-balance.ts": "89b5b49b238cb06b69c00e63d8db62988f80be84e45895859d5c45a94d8dc39a",
+    "src/core/paint/types.ts": "08141069065d43fb76f2f4d47ac54a3f02e0286ae2bc3b1385dc009c335e9c26",
+    "src/ui/stars/field.ts": "5a16ce42d7e0d4f34e4ef76e19147c03ef900b90ea89270d2ced691e095a350a",
+    "docs/design/color-starfields-v2/proposal.mjs": "f435e74ca27c79c36362e61fe21929006cf656b683fec5e417fdff70a47630c9"
+  }
+}

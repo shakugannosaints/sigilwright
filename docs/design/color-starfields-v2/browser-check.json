@@ -1,0 +1,43 @@
+{
+  "scope": "standalone design artifact only",
+  "browser": "Codex in-app browser",
+  "cases": [
+    "three currency charts render",
+    "SVG node pointer selection",
+    "Enter key selection",
+    "stage selection",
+    "cross-chart successor jump",
+    "full table opens",
+    "table row locates star",
+    "zoom in and fit overview"
+  ],
+  "observedConsoleErrors": 0,
+  "mobileVerified": false,
+  "economyReplayVerified": false,
+  "artifacts": {
+    "stardust": {
+      "file": "previews/stardust.png",
+      "pixels": [
+        1037,
+        871
+      ],
+      "sha256": "2829405fce04db5040d60a521cd9a4c2ebceac955eba554272877fba948c00a7"
+    },
+    "crown": {
+      "file": "previews/crown.png",
+      "pixels": [
+        1037,
+        871
+      ],
+      "sha256": "651c57a4c47b9622b90587864286fce5602dbcdcf3a2df479052a53c5e794909"
+    },
+    "seal": {
+      "file": "previews/seal.png",
+      "pixels": [
+        1037,
+        871
+      ],
+      "sha256": "fd19e56aa39096975a5fc3452dbbbcf086da15ebcea895c6266ac4fbc74040ab"
+    }
+  }
+}

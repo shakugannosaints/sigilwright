@@ -387,3 +387,7 @@ Shell 首次启动现在通过 `shellCacheSeed` 将入场已准备的缓存交�
 检查 `tests/localization.test.ts`、`tests/i18n.test.ts`、`tests/glossary.test.tsx`、`tests/terminology.test.ts`；字体子集读取两份词库。浏览器验收入口 `tests/fixtures/localization.html` 使用内存游戏存档，仅将测试设置存于专用 sessionStorage 键，可验证刷新记忆而不接触玩家存档。
 
 - 工坊 `solveEnabled` 是持久草稿开关；关闭时停几何、经济、提示和图库 Worker，保存不启动补算。`Design.unresolved` 是持久使用门禁，`designReady` 按引用图检查子阵且有限访问循环；未解算不参与生产、阵位和进度作品评分。蓝图卡片用 `cfg.solveHeld` 保留强制关闭，几何与经济预览都匹配后 `completeDesignSolve` 接受精确保存文档并复用 Worker 标量结果，完成后仍需手动开卡片。引用图的使用门禁与手动解算分开，互相引用的未解算作品可逐个解算，全部完成后才可启用。构建使用 Vite 8 原生 Oxc 与独立依赖 chunk，移除 Terser；仅 Worker 使用 ASCII 字面量转义来降低 gzip 体积，浏览器目标与体积预算保持原值。旧存档缺字段沿用已解算与默认开启。
+
+## 待实施的染色星群设计
+
+[自然星群与成长分配](design/color-starfields-v2/README.md)是设计稿，未接入游戏。候选采用按 ID 固定的自由星群、跨货币分段强度和分支专精；56 个候选节点覆盖 34 项旧星位，毕业与最终系数对齐当前基线。第四章同色吞吐 0.20／0.30 低于现公式零级系数，实施需分离许可与强度目标，并保护旧共同精研的预付等级。候选额度 48 新增雾／壤样本门槛，仍待路线校准；不要把草图、目标系数或阶段明亮状态当作已实现规则或真实购买。
