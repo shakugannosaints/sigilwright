@@ -9,6 +9,7 @@ import { SaveSlots, guideSlotKey, isSaveSlotId, saveHeader, saveSlotKey, type Sa
 import { setDesignLookup } from './sigil/render'
 import { curveScoresFor } from './stars/curveScores'
 import { prepareOnlineCaches, releaseOnlineCaches } from './shell/shellPreviewClient'
+import { onlinePreparationFor } from './onlinePreparationClient'
 import { BackgroundSaves, type SaveUpdate } from '../core/save/background'
 import { openSaveDatabase, readRawSaveSlot } from '../core/save/indexed'
 import { BACKEND_KEY, journalKey } from '../core/save/parts'
@@ -277,6 +278,8 @@ export const onGameReplaced = (fn: Listener) => { replaceListeners.add(fn); retu
 
 function installGame(next: Game, prepared=false, deferred=false): void {
   releaseOnlineCaches(game)
+  onlinePreparationFor(game).dispose()
+  clockHolds.clear()
   onlinePreparing = false
   if(!prepared){stopTitleSimulation();awaitingEntry=deferred;waitingSince=Date.now();setEntryProgress(null)}
   curveScoresFor(game).dispose()
@@ -498,12 +501,21 @@ export const onOfflineReport = (fn: ReportListener) => { reportListeners.add(fn)
 
 let last = performance.now()
 let onlinePreparing = false
+const clockHolds = new Set<symbol>()
+/** Stage a game change without racing the ordinary timer. Other real actions
+ * remain available; the caller must reject its result if that input changed. */
+export function holdOnlineClock(): () => void {
+  const token = Symbol()
+  clockHolds.add(token); onlinePreparing = true
+  return () => { clockHolds.delete(token) }
+}
 let hiddenAt = 0
 let clockHidden = false
 let speedrunPaused = true
 let cinematicPaused = false
 /** Presentation time is outside both the production and the speedrun clock. */
 export function setCinematicPaused(paused: boolean): void {
+  onlinePreparationFor(game).dispose(); onlinePreparing = false
   cinematicPaused = paused
   last = performance.now(); hiddenAt = 0; clockHidden = document.hidden
 }
@@ -667,7 +679,10 @@ export async function enterPreparedGame():Promise<boolean> {
 export const needsPreparedGame=()=>awaitingEntry||!!simulation||!!simulationWork
 export function setTitleActive(active:boolean):void {
   if(active===titleActive)return
-  titleActive=active;last=performance.now();simulationPaused=false
+  // The title Worker must receive any ordinary interval still being prepared.
+  const carry = active && onlinePreparing
+  onlinePreparationFor(game).dispose(); onlinePreparing=false
+  titleActive=active;if(!carry)last=performance.now();simulationPaused=false
   if(active)curveScoresFor(game).dispose()
   else {if(!awaitingEntry&&typeof Worker!=='undefined')curveScoresFor(game).watch(true)}
 }
@@ -682,6 +697,7 @@ export function setSpeedrunPaused(paused: boolean): void {
       if (elapsed > 0) game.tick(Math.min(5, elapsed), elapsed)
     }
     last = now
+    onlinePreparationFor(game).dispose(); onlinePreparing = false
   }
   speedrunPaused = paused
 }
@@ -694,6 +710,7 @@ export function startLoop(): void {
   loopId = window.setInterval(() => {
     const now = performance.now()
     if (cinematicPaused || game.state.flags['ink.entryPending'] || awaitingEntry || loadBlocked || saveStorageBlocked || saveLoading || saveTransition || document.hidden || (game.state.speedrun && speedrunPaused)) { last = now; return }
+    if (clockHolds.size) { onlinePreparing = true; return }
     if(titleActive&&typeof Worker!=='undefined') {
       if(simulationWork||simulationPaused)return
       const elapsed=Math.max(0,(now-last)/1000)
@@ -702,11 +719,19 @@ export function startLoop(): void {
     // Preserve last until background drawing caches are ready. Game.tick still
     // owns all income and actions, with the existing elapsed/catch-up policy.
     if (!prepareOnlineCaches(game)) { onlinePreparing = true; return }
+    const accumulated = Math.max(0, (now - last) / 1000)
+    if (!(accumulated > 0)) return
+    if (accumulated >= .5 || game.state.automationPhase + accumulated >= .5 - 1e-7) {
+      onlinePreparing = true
+      onlinePreparationFor(game).settle(Math.min(5, accumulated), accumulated, now, settledAt => { last = settledAt })
+      return
+    }
+    if (!onlinePreparationFor(game).prepare((now - last) / 1000 + .5)) { onlinePreparing = true; return }
     onlinePreparing = false
     const elapsed = Math.max(0, (now - last) / 1000)
     const dt = Math.min(5, elapsed)
     last = now
-    game.tick(dt, elapsed)
+    onlinePreparationFor(game).tick(dt, elapsed)
   }, TICK_MS)
   saveId = window.setInterval(saveNow, 15000)
   window.addEventListener('beforeunload', saveNow)
@@ -720,6 +745,8 @@ function onVisibilityChange(): void {
       const elapsed = Math.max(0, (performance.now() - last) / 1000)
       if(titleActive&&typeof Worker!=='undefined')queueTitleInterval(Math.min(5,elapsed),elapsed)
       else game.tick(Math.min(5, elapsed), elapsed)
+      onlinePreparationFor(game).dispose()
+      onlinePreparing = false
     }
     clockHidden = true
     hiddenAt = Date.now()
@@ -743,6 +770,7 @@ function onVisibilityChange(): void {
 
 export function stopLoop(): void {
   releaseOnlineCaches(game)
+  onlinePreparationFor(game).dispose()
   onlinePreparing = false
   stopTitleSimulation()
   if (loopId !== undefined) window.clearInterval(loopId)

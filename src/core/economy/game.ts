@@ -96,6 +96,7 @@ export interface ProcessingCacheEntry extends ProcessingSummary {
 }
 
 const clone = <T>(x: T): T => JSON.parse(JSON.stringify(x))
+export const PREPARED_PRODUCTION_LIMIT = 128, PREPARED_PRODUCTION_BYTES = 8 * 1024 * 1024
 
 export class Game {
   state: GameState
@@ -120,9 +121,24 @@ export class Game {
   private supplyValidity = new WeakMap<SupplyPlan, { stats: StatSheet; designs: string; valid: boolean }>()
   private designKeyCache?: { library: GameState['designs']; order: string[]; length: number; value: string }
   private readonly speedrunRecorder = new SpeedrunRecorder(() => this.state)
+  private replayedEvent?: { type: string; payload: unknown }
+  private preparationRevision = 0
+  private productionCapture?: { rows: Map<string, ProductionCacheEntry>; bytes: number }
+  private preparedProduction?: Map<string, ProductionCacheEntry>
+  private preparedProductionMaps = new WeakMap<ProductionCacheEntry[], Map<string, ProductionCacheEntry>>()
+  /** Invalidations identify a new preparation input, never certify a cached result. */
+  get revision(): number { return this.preparationRevision }
 
   recordAction(type: SpeedrunActionType, data: Record<string, unknown> = {}): void { this.speedrunRecorder.record(type, data) }
   actionBatch<T>(fn: () => T, source?: SpeedrunSource): T { return this.speedrunRecorder.batch(fn, source) }
+  /** A prepared authoritative tick already recorded its core actions. External
+   * UI observers still receive every event, once, in the original order. */
+  replayEvents(events: { type: string; payload: unknown }[]): void {
+    const previous = this.replayedEvent
+    try { for (const event of events) { this.replayedEvent = event; this.bus.emit(event.type, event.payload) } }
+    finally { this.replayedEvent = previous }
+  }
+  private isReplayed(type: string, payload: unknown): boolean { return this.replayedEvent?.type === type && this.replayedEvent.payload === payload }
 
   private dropAnalysis(id: string): void {
     const old = this.cache.get(id)
@@ -203,10 +219,11 @@ export class Game {
       !isRetiredInfinityResearch(goal.id) && !R.research.get(goal.id)?.disabled && !R.research.get(goal.id)?.retired)
     this.restoreSeals()
     this.rememberPrecision()
-    for (const type of ['reforge', 'ascend', 'unity'] as const) this.bus.on(type, e => this.recordAction(type, { gain: e.gain.toString() }))
-    this.bus.on('ward:advance', e => this.recordAction('ward', e))
-    this.bus.on('ley:named', e => this.actionBatch(() => this.recordAction('discovery', { ley: [e.id] }), 'system'))
-    this.bus.on('ending', () => {
+    for (const type of ['reforge', 'ascend', 'unity'] as const) this.bus.on(type, e => { if (!this.isReplayed(type, e)) this.recordAction(type, { gain: e.gain.toString() }) })
+    this.bus.on('ward:advance', e => { if (!this.isReplayed('ward:advance', e)) this.recordAction('ward', e) })
+    this.bus.on('ley:named', e => { if (!this.isReplayed('ley:named', e)) this.actionBatch(() => this.recordAction('discovery', { ley: [e.id] }), 'system') })
+    this.bus.on('ending', event => {
+      if (this.isReplayed('ending', event)) return
       const run = this.state.speedrun
       if (run && run.finishedAt === undefined) { run.finishedAt = run.elapsed; this.recordAction('ending') }
     })
@@ -313,7 +330,8 @@ export class Game {
   /** Exact semantic geometry key, shared by independent search and cached checks. */
   geometryContextKey(): string { this.ctx(); return this._ctxKey }
 
-  invalidate(what: 'stats' | 'flow' = 'stats'): void {
+  invalidate(what: 'stats' | 'flow' = 'stats', notify = true): void {
+    this.preparationRevision++
     this.designKeyCache = undefined
     if (what === 'stats') {
       this._stats = undefined; this._ctx = undefined
@@ -321,7 +339,7 @@ export class Game {
     this._flow = undefined
     this._ley = undefined
     if (what === 'stats') this.rememberPrecision()
-    this.bus.emit('change', undefined)
+    if (notify) this.bus.emit('change', undefined)
   }
 
   /** Reference closure is already cached per library revision; no geometry is expanded. */
@@ -528,6 +546,40 @@ export class Game {
     this.keepProductionShape(row.id, row.key, row.shape)
     return true
   }
+  /** Trace scalar reads in an isolated speculative Game. Its state/events are never adopted. */
+  collectProductionCaches(run: () => void): ProductionCacheEntry[] {
+    const previous = this.productionCapture, capture = { rows: new Map<string, ProductionCacheEntry>(), bytes: 0 }
+    this.productionCapture = capture
+    try { run(); return [...capture.rows.values()] }
+    finally { this.productionCapture = previous }
+  }
+  /** Future contexts are checked lazily at the exact original read. No future state is installed. */
+  withPreparedProductionCaches<T>(rows: ProductionCacheEntry[], run: () => T): T {
+    const previous = this.preparedProduction
+    let prepared = this.preparedProductionMaps.get(rows)
+    if (!prepared) {
+      prepared = new Map<string, ProductionCacheEntry>()
+      let bytes = 0
+      for (const row of rows.slice(0, PREPARED_PRODUCTION_LIMIT)) {
+        const weight = this.preparedProductionBytes(row)
+        if (bytes + weight > PREPARED_PRODUCTION_BYTES) break
+        bytes += weight; prepared.set(`${row.id}|${row.key}`, row)
+      }
+      this.preparedProductionMaps.set(rows, prepared)
+    }
+    this.preparedProduction = prepared
+    try { return run() } finally { this.preparedProduction = previous }
+  }
+  private preparedProductionBytes(row: ProductionCacheEntry): number {
+    return 2048 + 2 * (row.key.length + JSON.stringify(row.doc).length + JSON.stringify(row.references).length)
+      + 512 * Object.keys(row.shape.economy?.output ?? {}).length
+  }
+  private captureProduction(id: string, key: string, shape: ProductionShape): void {
+    const capture = this.productionCapture, doc = this.state.designs[id]?.doc, slot = `${id}|${key}`
+    if (!capture || !doc || capture.rows.has(slot) || capture.rows.size >= PREPARED_PRODUCTION_LIMIT) return
+    const row = { id, key, shape, doc, references: this.cacheReferences(doc) }, bytes = this.preparedProductionBytes(row)
+    if (capture.bytes + bytes <= PREPARED_PRODUCTION_BYTES) { capture.rows.set(slot, row); capture.bytes += bytes }
+  }
   rememberGeometryCache(row: GeometryCacheEntry): boolean {
     const d = this.state.designs[row.id]
     if (!d || row.key !== this.savedAnalysisKey(row.id) || !this.cacheBodyMatches(row)) return false
@@ -632,7 +684,12 @@ export class Game {
     const active = (this.hasResearch('r.sub') || !!this.state.flags['tool.prim.sub']) && d.doc.shapes.some(s => !s.guide && s.prim === 'sub')
     const key = this.productionKey(designId), cached = this.productionShapes.get(designId)
     if (cached?.key === key) {
+      this.captureProduction(designId, key, cached.shape)
       this.productionShapes.delete(designId); this.productionShapes.set(designId, cached); return cached.shape
+    }
+    const prepared = this.preparedProduction?.get(`${designId}|${key}`)
+    if (prepared && this.cacheBodyMatches(prepared)) {
+      this.keepProductionShape(designId, key, prepared.shape); return prepared.shape
     }
     if (cached) { this.productionShapes.delete(designId); this.productionShapeBytes -= cached.bytes }
     const geometric = this.cache.get(designId)
@@ -650,6 +707,7 @@ export class Game {
   /** Caller has validated the saved body and both solver contexts. */
   rememberSolvedProduction(id: string, shape: ProductionShape): void { this.keepProductionShape(id, this.productionKey(id), shape) }
   private keepProductionShape(designId: string, key: string, shape: ProductionShape): void {
+    this.captureProduction(designId, key, shape)
     const previous = this.productionShapes.get(designId)
     if (previous) { this.productionShapeBytes -= previous.bytes; this.productionShapes.delete(designId) }
     const bytes = key.length * 2 + 1024

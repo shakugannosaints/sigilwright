@@ -85,7 +85,12 @@ export async function runCommands(src: string, getEnv: () => CommandEnv, apply: 
       if (last.ok && getEnv().doc !== base.doc) last = { ok: false, message: { key: 'cmd.msg.loopChanged' } }
       if (last.ok) { last = { ok: true, doc, select: selection, message: { key: 'cmd.msg.loopDone', params: { count: Math.abs(loop.end - loop.start) + 1 } } }; apply(last) }
     } else {
-      last = runCommand(statement.source, getEnv())
+      const env = getEnv()
+      try {
+        last = await env.runTestCodeAsync?.(statement.source) ? { ok: true } : runCommand(statement.source, env)
+      } catch {
+        last = { ok: false, message: { key: options.cancelled?.() ? 'cmd.msg.cancelled' : 'cmd.msg.failed' } }
+      }
       if (last.ok) apply(last)
     }
     if (!last.ok) break

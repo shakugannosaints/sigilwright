@@ -14,6 +14,7 @@ export function fillTestAlbum(g: Game): void {
       g.state.designs[previous].name = name
       g.state.designs[previous].rev++
       g.state.designs[previous].updated = Date.now()
+      delete g.state.designs[previous].unresolved
       g.invalidate()
       return previous
     }

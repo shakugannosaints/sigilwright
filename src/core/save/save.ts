@@ -73,6 +73,22 @@ export function cloneSaveState(state:GameState):GameState {
   return copy
 }
 
+/** Internal current-state wire, already validated by the sender. Unlike loading
+ * a save, crossing a Worker boundary must not migrate or normalize progression. */
+export function restoreSaveSnapshot(text: string): GameState {
+  checkSaveText(text)
+  const state = JSON.parse(text) as GameState
+  if (state.schema !== SCHEMA || state.economyVersion !== ECONOMY_VERSION) throw new Error('Snapshot version mismatch')
+  for (const key of ['res', 'starCosts'] as const)
+    state[key] = Object.fromEntries(Object.entries(state[key] ?? {}).map(([id, value]) => [id, new Decimal(value)]))
+  for (const [group, key] of DEC_FIELDS) {
+    const row = state[group] as unknown as Json
+    row[key] = new Decimal(row[key] as string)
+  }
+  state.speedrun = readStoredSpeedrun(state.speedrun)
+  return state
+}
+
 /** Ordered migrations: migrations[n] upgrades schema n → n+1. */
 const migrations: Record<number, (j: Json) => Json> = {
   11: j => {

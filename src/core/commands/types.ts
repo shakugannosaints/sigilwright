@@ -19,6 +19,7 @@ export interface CommandEnv {
   canEmbed?(did: number): boolean
   /** Optional test input handler; deliberately absent from the command registry. */
   runTestCode?(src: string): boolean
+  runTestCodeAsync?(src: string): Promise<boolean>
 }
 
 export interface CommandResult {

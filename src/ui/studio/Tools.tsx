@@ -9,7 +9,8 @@ import { renameShape, updateShape } from '../../core/sigil/ops'
 import { commandAt, runCommands, suggest } from '../../core/commands/parse'
 import type { ParamSpec } from '../../core/sigil/defs'
 import { t, useLocale } from '../../i18n'
-import { game, saveNow } from '../runtime'
+import { game, saveNow, holdOnlineClock } from '../runtime'
+import { prepareTestCode } from './testCode'
 import { executeTestCode } from '../../content/testing/cheats'
 import { useEditorState, useStudio } from './studioStore'
 import { Icon } from '../kit/Icon'
@@ -594,6 +595,26 @@ export function runStudioTestCode(code: string): boolean {
   saveNow()
   return true
 }
+export async function runStudioTestCodeAsync(code: string, signal?: AbortSignal): Promise<boolean> {
+  if (code.trim().toLowerCase() !== 'whosyourdaddy') return false
+  if (typeof Worker === 'undefined') return runStudioTestCode(code)
+  const owner = game, view = useUI.getState().view, release = holdOnlineClock()
+  try {
+    let prepared = false
+    // A finishing editor analysis can legitimately discover a rule while the
+    // first snapshot is in flight. Rebase once; never overwrite those changes.
+    for (let attempt = 0; attempt < 2 && !prepared; attempt++) {
+      prepared = await prepareTestCode(owner, signal, () => game === owner && useUI.getState().view === view)
+      if (game !== owner || useUI.getState().view !== view || signal?.aborted) break
+    }
+    if (!prepared) throw new Error('Test preparation input changed')
+    useUI.getState().setSettings({ sigilPreviews: false })
+    const current = useStudio.getState()
+    if (!current.designId || !owner.designReady(current.designId)) current.set({ solveEnabled: false })
+    saveNow()
+    return true
+  } finally { release() }
+}
 
 export function CommandBar({ onAction }: { onAction: (a: 'save' | 'undo' | 'redo' | 'fit' | 'clear') => void }) {
   useLocale()
@@ -607,6 +628,8 @@ export function CommandBar({ onAction }: { onAction: (a: 'save' | 'undo' | 'redo
   const [running, setRunning] = useState(false)
   const busy = useRef(false)
   const cancelled = useRef(false)
+  const testAbort = useRef<AbortController | undefined>(undefined)
+  useEffect(() => () => testAbort.current?.abort(), [])
   const ref = useRef<HTMLTextAreaElement>(null)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -627,6 +650,7 @@ export function CommandBar({ onAction }: { onAction: (a: 'save' | 'undo' | 'redo
     const src = text.trim()
     if (!src || busy.current) return
     busy.current = true; cancelled.current = false; setRunning(true)
+    testAbort.current = new AbortController()
     let changed = false
     try {
       const result = await runCommands(src, () => {
@@ -640,6 +664,7 @@ export function CommandBar({ onAction }: { onAction: (a: 'save' | 'undo' | 'redo
           inscription: game.hasResearch('r.ins'),
           canEmbed: did => (`d${did}` !== current.designId || game.stats.get('sub.cycles') >= 1) && game.productionShape(`d${did}`)?.kind === 'generator',
           runTestCode: runStudioTestCode,
+          runTestCodeAsync: code => runStudioTestCodeAsync(code, testAbort.current?.signal),
         }
       }, r => {
         const current = useStudio.getState()
@@ -656,7 +681,7 @@ export function CommandBar({ onAction }: { onAction: (a: 'save' | 'undo' | 'redo
       setHist(h => [src, ...h.filter(x => x !== src)].slice(0, 40))
       setHi(-1)
       setText(result.remaining); setCaret(0)
-    } finally { busy.current = false; setRunning(false) }
+    } finally { busy.current = false; testAbort.current = undefined; setRunning(false) }
   }
   return (
     <div className={`cmdbar ${focus ? 'focus' : ''}`}>
@@ -687,7 +712,7 @@ export function CommandBar({ onAction }: { onAction: (a: 'save' | 'undo' | 'redo
           else if (e.key === 'ArrowDown' && (singleLine || e.ctrlKey)) { e.preventDefault(); const n = hi - 1; setHi(Math.max(-1, n)); const value = n >= 0 ? hist[n] : ''; setText(value); setCaret(value.length) }
         }} />
       <button className="btn sm" disabled={running || !text.trim()} onClick={() => void run()}>{t('studio.cmd.run')}</button>
-      {running && <button className="btn sm" onClick={() => { cancelled.current = true }}>{t('studio.cmd.cancel')}</button>}
+      {running && <button className="btn sm" onClick={() => { cancelled.current = true; testAbort.current?.abort() }}>{t('studio.cmd.cancel')}</button>}
       {msg && <span title={msg.text} className={`cmd-msg ${msg.ok ? '' : 'bad'}`} role="status">{msg.text}</span>}
       <Help title={t('studio.cmd.title')} article="console-start">{t('studio.cmd.help')}</Help>
     </div>

@@ -36,6 +36,7 @@ import { t } from '../i18n'
 import { PageSearch } from './kit/PageSearch'
 import { Calculations } from './codex/Calculations'
 import { useReadingWheel } from './kit/readingZoom'
+import { onlinePreparationFor } from './onlinePreparationClient'
 
 if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__sw = runtime
 
@@ -124,11 +125,14 @@ export function App() {
   const inkTransition = useUI(s => s.inkTransition)
   const cinematic=inkTransition
   const progress=useSyncExternalStore(onEntryProgress,getEntryProgress)
+  const online=onlinePreparationFor(runtime.game)
+  const onlineError=useSyncExternalStore(online.subscribe,online.error)
   useShellBounds(`${view}:${!!progress}:${mobile}`)
   return (
     <ShellDisplayProvider enabled={view !== 'title' && !progress && !cinematic}><div className={`app-root view-${view}`} inert={cinematic} aria-hidden={cinematic || undefined}>
       {view !== 'title'&&!progress && <><TopBar /><ResourceBar /></>}
       <SaveStatusBar />
+      {onlineError && <div className="save-health warn" role="alert"><span>{t('game.prepare.failed')}</span><button className="btn ghost sm" onClick={online.retry}>{t('save.retry')}</button></div>}
       <main className="app-main" key={`view-${gameNonce}`}>
         {progress?<div className="entry-placeholder"><span className="serif">{t('game.title')}</span><span>{t('save.entry.title')}</span></div>:<DisplayActivity active={!modal && !cinematic}>
         {view === 'title' && <Title />}

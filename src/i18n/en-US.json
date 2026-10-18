@@ -254,6 +254,7 @@
  "save.status.loading": "Loading save…",
  "save.status.preparing": "Calculating sigils and offline gains…",
  "save.prepare.failed": "Background calculation failed. Original save retained. Back it up in the save manager or choose another slot.",
+ "game.prepare.failed": "Production preparation failed. Game time has not been settled. Please retry.",
  "save.prepare.timeout": "Sigil calculation timed out. Original save retained. Retry, or back it up and switch slots in the save manager.",
  "save.load.cancel": "Cancel loading",
  "save.load.cancelled": "Loading cancelled. Original save retained.",

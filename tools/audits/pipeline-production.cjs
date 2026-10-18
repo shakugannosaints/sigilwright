@@ -4,7 +4,8 @@ async page => {
     await page.goto(target);
     const command = page.getByRole('textbox', { name: '指令栏', exact: true });
     await command.fill('whosyourdaddy'); await command.press('Enter');
-    await page.waitForFunction(() => window.pipelineStress.useUI.getState().settings.sigilPreviews === false);
+    await page.waitForFunction(() => window.pipelineStress.useUI.getState().settings.sigilPreviews === false &&
+      !document.querySelector('.cmdbar textarea')?.readOnly && Object.values(window.pipelineStress.game.state.designs).some(d => d.name === '毕业·炎生成阵'));
     if (await page.getByRole('button', { name: '继续打磨', exact: true }).count()) await page.getByRole('button', { name: '继续打磨', exact: true }).click();
     await page.evaluate(kind => window.pipelineStress.prepare(kind), kind);
     await page.waitForFunction(() => window.pipelineStress.useStudio.getState().solveReady, undefined, { timeout: 45000 });

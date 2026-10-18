@@ -90,6 +90,7 @@ describe('i18n', () => {
     // Deletion consequences and missing references are operational states.
     for(const key of ['bp.delete.body','bp.delete.dependencies.help','studio.delete.body','studio.sub.missing.help','studio.sub.missing.summary'])operational.add(key)
     operational.add('processing.limit')
+    operational.add('game.prepare.failed') // A real Worker failure status includes the retry action.
     operational.add('processing.warning.empty')
     for(const key of Object.keys(dict))if(key.startsWith('spatial.issue.'))operational.add(key)
     for(const key of ['spatial.command.invalid','spatial.webglError','spatial.incomplete','studio.save.invalid'])operational.add(key)

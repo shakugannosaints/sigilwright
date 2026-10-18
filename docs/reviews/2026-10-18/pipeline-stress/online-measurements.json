@@ -1,0 +1,5127 @@
+{
+  "previousRevision": "26364b65",
+  "environment": {
+    "browser": "155.0.4283.45",
+    "viewport": {
+      "width": 1600,
+      "height": 1000
+    },
+    "devices": [
+      {
+        "vendorId": 4318,
+        "deviceId": 9346,
+        "subSysId": 2282950723,
+        "revision": 161,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 3070 Ti",
+        "driverVendor": "NVIDIA",
+        "driverVersion": "32.0.16.1742"
+      },
+      {
+        "vendorId": 4318,
+        "deviceId": 9346,
+        "subSysId": 2282950723,
+        "revision": 161,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 3070 Ti",
+        "driverVendor": "",
+        "driverVersion": "32.0.16.1742"
+      },
+      {
+        "vendorId": 4318,
+        "deviceId": 9346,
+        "subSysId": 2282950723,
+        "revision": 161,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 3070 Ti",
+        "driverVendor": "",
+        "driverVersion": "32.0.16.1742"
+      },
+      {
+        "vendorId": 5140,
+        "deviceId": 140,
+        "subSysId": 0,
+        "revision": 0,
+        "vendorString": "",
+        "deviceString": "Microsoft Basic Render Driver",
+        "driverVendor": "",
+        "driverVersion": "10.0.26100.9587"
+      }
+    ],
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Ti (0x00002482) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1742)",
+    "features": {
+      "2d_canvas": "enabled",
+      "direct_rendering_display_compositor": "disabled_off_ok",
+      "gpu_compositing": "enabled",
+      "multiple_raster_threads": "enabled_on",
+      "opengl": "enabled_on",
+      "rasterization": "enabled",
+      "raw_draw": "disabled_off_ok",
+      "skia_graphite": "disabled_off",
+      "trees_in_viz": "disabled_off",
+      "video_decode": "enabled",
+      "video_encode": "enabled",
+      "webgl": "enabled",
+      "webgpu": "enabled",
+      "webnn": "disabled_off"
+    }
+  },
+  "timedBuildSourceSHA256": {
+    "baseline": {
+      "src/core/economy/cost.ts": "842cce5d1b4aef27bc8b63796098c848f09a8765123e28b83af98ecd3341f4aa",
+      "src/core/economy/game.ts": "d7458bdef5369a065101b14c1297236954e6fc5e59c1d8f4bcc6b861d3396e3e",
+      "src/ui/sigil/gpu-painter.ts": "244d1d25e12e3395df5121c6f72b0d5a8f51a60757442b3a6f14bd113f4398b4",
+      "src/ui/sigil/gpu-schedule.ts": "02c8645ce3b1167a938299464633a89ab5024bd6c947ce01882d7d27d9cf79c3",
+      "src/ui/sigil/gpu-path.ts": "e94c613047c74225b6097aced0097dc736e65743eff6bc9b657141357fc3943c",
+      "src/ui/sigil/nested.worker.ts": "ce4356d4ff10bd600287a78ebf6efa9c43e82f6e0bd4287c6905b1e494c0b290",
+      "src/ui/sigil/tile-cache.ts": "9bb2bef61f6c82804fda78574304db69f06d123d9b848dd46071c009397c99a3",
+      "src/ui/sigil/tile-client.ts": "d7528fd18c45c1c7dd5fcde9d6c7352a061ecd844511bf76d65d7fd3ccada6b7",
+      "src/ui/sigil/tile-plan.ts": "d1bbb7e11172366071d5b2490fbb9e8dc6876c8041349526461fefaae214fe07",
+      "src/ui/sigil/render.tsx": "f7da9ce5f314c86bbfa1f74f43a38612d75e2524e45a5da20fb9cd7de31922e7",
+      "src/ui/sigil/TiledNested.tsx": "a5cd10b6e1b983edec98531cc3e7dcf0ce51be40060e4f3b6c3b1d8a7b9ccb8f",
+      "tests/fixtures/pipeline-stress.tsx": "1d3d40b226ac3d8d509a6ac2813508e52742968617d1ea88ab8397b02dde3e61"
+    },
+    "candidate": {
+      "src/core/economy/cost.ts": "842cce5d1b4aef27bc8b63796098c848f09a8765123e28b83af98ecd3341f4aa",
+      "src/core/economy/game.ts": "6dddec4c917dc1772dbce565bb1253712f13e98a5d56c9df7e33aeab6b899f91",
+      "src/ui/sigil/gpu-painter.ts": "244d1d25e12e3395df5121c6f72b0d5a8f51a60757442b3a6f14bd113f4398b4",
+      "src/ui/sigil/gpu-schedule.ts": "02c8645ce3b1167a938299464633a89ab5024bd6c947ce01882d7d27d9cf79c3",
+      "src/ui/sigil/gpu-path.ts": "e94c613047c74225b6097aced0097dc736e65743eff6bc9b657141357fc3943c",
+      "src/ui/sigil/nested.worker.ts": "ce4356d4ff10bd600287a78ebf6efa9c43e82f6e0bd4287c6905b1e494c0b290",
+      "src/ui/sigil/tile-cache.ts": "9bb2bef61f6c82804fda78574304db69f06d123d9b848dd46071c009397c99a3",
+      "src/ui/sigil/tile-client.ts": "d7528fd18c45c1c7dd5fcde9d6c7352a061ecd844511bf76d65d7fd3ccada6b7",
+      "src/ui/sigil/tile-plan.ts": "d1bbb7e11172366071d5b2490fbb9e8dc6876c8041349526461fefaae214fe07",
+      "src/ui/sigil/render.tsx": "f7da9ce5f314c86bbfa1f74f43a38612d75e2524e45a5da20fb9cd7de31922e7",
+      "src/ui/sigil/TiledNested.tsx": "a5cd10b6e1b983edec98531cc3e7dcf0ce51be40060e4f3b6c3b1d8a7b9ccb8f",
+      "tests/fixtures/pipeline-stress.tsx": "e9bc3d6c0f7828794e7f8f8a0f78897ca6f0cb6bed6131a20bfcd3371ba66f3a",
+      "src/core/save/save.ts": "e9065a5f1c518605d92d038fad275c7a4dc43689613a40f8f8ff9fde19e828dc",
+      "src/ui/runtime.ts": "33a1cb071f27279e627aa1d29e843b3c6c63d3828ffeba1b1b6edc74a699a44c",
+      "src/ui/onlinePreparation.ts": "27beab6bafea0d56590d2ed452aa964266970dd5149c54d62cf017b6fa3dc740",
+      "src/ui/onlinePreparationClient.ts": "6c037a5a116165707fb69fdbee6572e6c15db0a6eb41be26bc883fe554097c8a",
+      "src/ui/onlinePreparation.worker.ts": "81e7a79c3b97be07fc285cd98eae29759d26ca32d0fb6cc813dbc29618bef20c",
+      "src/ui/studio/testCode.ts": "ac2f0ab046834f6cdfa6dfc6f5e1777a3e20cb8c0158b0957294e892b945cef0",
+      "src/ui/studio/testCode.worker.ts": "2fcdbabfa9f16c6e593fe60db7b416425e77e88a14b261df1db4d69285cbcefd",
+      "src/ui/studio/Tools.tsx": "f6e186a5e8a80534e9bfc6a0353b689a42b4261b2b6d15568546b5fc977bb2cc",
+      "src/ui/compute.worker.ts": "54e5424bacc40bb0b840c0e08ca0c8445f62e3608e185d880cb70055723a7d8b",
+      "src/content/testing/albumPresets.ts": "65498825d75d84b47a2079a4c42b9776c5fe44f50691088679b9a5cdb1b2401e"
+    }
+  },
+  "normalizedSourceSHA256": {
+    "src/core/economy/cost.ts": "842cce5d1b4aef27bc8b63796098c848f09a8765123e28b83af98ecd3341f4aa",
+    "src/core/economy/game.ts": "6dddec4c917dc1772dbce565bb1253712f13e98a5d56c9df7e33aeab6b899f91",
+    "src/ui/sigil/gpu-painter.ts": "244d1d25e12e3395df5121c6f72b0d5a8f51a60757442b3a6f14bd113f4398b4",
+    "src/ui/sigil/gpu-schedule.ts": "02c8645ce3b1167a938299464633a89ab5024bd6c947ce01882d7d27d9cf79c3",
+    "src/ui/sigil/gpu-path.ts": "e94c613047c74225b6097aced0097dc736e65743eff6bc9b657141357fc3943c",
+    "src/ui/sigil/nested.worker.ts": "ce4356d4ff10bd600287a78ebf6efa9c43e82f6e0bd4287c6905b1e494c0b290",
+    "src/ui/sigil/tile-cache.ts": "9bb2bef61f6c82804fda78574304db69f06d123d9b848dd46071c009397c99a3",
+    "src/ui/sigil/tile-client.ts": "d7528fd18c45c1c7dd5fcde9d6c7352a061ecd844511bf76d65d7fd3ccada6b7",
+    "src/ui/sigil/tile-plan.ts": "d1bbb7e11172366071d5b2490fbb9e8dc6876c8041349526461fefaae214fe07",
+    "src/ui/sigil/render.tsx": "f7da9ce5f314c86bbfa1f74f43a38612d75e2524e45a5da20fb9cd7de31922e7",
+    "src/ui/sigil/TiledNested.tsx": "a5cd10b6e1b983edec98531cc3e7dcf0ce51be40060e4f3b6c3b1d8a7b9ccb8f",
+    "tests/fixtures/pipeline-stress.tsx": "e9bc3d6c0f7828794e7f8f8a0f78897ca6f0cb6bed6131a20bfcd3371ba66f3a",
+    "src/core/save/save.ts": "e9065a5f1c518605d92d038fad275c7a4dc43689613a40f8f8ff9fde19e828dc",
+    "src/ui/runtime.ts": "33a1cb071f27279e627aa1d29e843b3c6c63d3828ffeba1b1b6edc74a699a44c",
+    "src/ui/onlinePreparation.ts": "27beab6bafea0d56590d2ed452aa964266970dd5149c54d62cf017b6fa3dc740",
+    "src/ui/onlinePreparationClient.ts": "6c037a5a116165707fb69fdbee6572e6c15db0a6eb41be26bc883fe554097c8a",
+    "src/ui/onlinePreparation.worker.ts": "81e7a79c3b97be07fc285cd98eae29759d26ca32d0fb6cc813dbc29618bef20c",
+    "src/ui/studio/testCode.ts": "ac2f0ab046834f6cdfa6dfc6f5e1777a3e20cb8c0158b0957294e892b945cef0",
+    "src/ui/studio/testCode.worker.ts": "2fcdbabfa9f16c6e593fe60db7b416425e77e88a14b261df1db4d69285cbcefd",
+    "src/ui/studio/Tools.tsx": "f6e186a5e8a80534e9bfc6a0353b689a42b4261b2b6d15568546b5fc977bb2cc",
+    "src/ui/compute.worker.ts": "54e5424bacc40bb0b840c0e08ca0c8445f62e3608e185d880cb70055723a7d8b",
+    "src/content/testing/albumPresets.ts": "65498825d75d84b47a2079a4c42b9776c5fe44f50691088679b9a5cdb1b2401e"
+  },
+  "validationSourceSHA256": {
+    "tests/online-preparation.test.ts": "26d5b4521661b5fc9e1364493e6eb70bb57901b446f45aa4670c9c620953e04b",
+    "tests/test-code-preparation.test.ts": "3e31ad092460324f5cd52ec2dbfc76c82ea61c9f2e71a1a826e46cac35f89da1",
+    "tests/i18n.test.ts": "292d6162265d66a79cc79439cbf7ce0f47971381729b7f4b1d2047ccb37d40cc"
+  },
+  "timingNote": "Three sequential alternating baseline/candidate runs per scene on one local machine, full App and live economy. No builds or tests ran during the timing matrix. The fixed-time diagnostic is in-process and is not a browser frame benchmark. All candidate timings and native checks use the same frozen production sources.",
+  "rawSHA256": {
+    "final-baseline-nested-1.txt": "31f817f3efeced56cfa160ec85fdd414b2c0b4fe760ab85dd9c2ad6499798b7f",
+    "final-baseline-nested-1.json": "e5dcce744f5b5d110a3aa61a9b70cd33cf8b41e380b1e6e6d8c43383af799c5c",
+    "final-candidate-nested-1.txt": "6602acad1e0069feb7404adc8a8ba757c15eeb7d90a7426eedbd1c12805c60ac",
+    "final-candidate-nested-1.json": "bbd5b514be032c24a0a4302d7db64a5a625387da07b242fd01f3d80845918eb3",
+    "final-baseline-pan-1.txt": "7a96117c0dc8e7fcdf0eef24462641c905d375bb51825b01e3e605257913b878",
+    "final-baseline-pan-1.json": "d98028ce94ce1708b6b638cc8bb97a9f339a8aa96240c685351761c92e298c89",
+    "final-candidate-pan-1.txt": "09d381a5633cfe177926ecf7bf937c8d585dcc20577d0a0fe21fa93d08646b5b",
+    "final-candidate-pan-1.json": "f97f584eb89db06037a6b75b80ed110927dd506c4c498484690d18308089d171",
+    "final-baseline-nested-2.txt": "e100285f267acbe7627d6c2f1ea850d862fb3ed87d0190f519f61f500abc9d67",
+    "final-baseline-nested-2.json": "f4b3ddb085f695d3f34414943fe8a1f562aa2779397c8fa57565fca28df737d3",
+    "final-candidate-nested-2.txt": "30f46e9afd3123b10a6974229207da65ffc44929a5fec9d6fcc1d6056bb317ec",
+    "final-candidate-nested-2.json": "e0dd762e82116172b50f9880119c13d60bf9327d706e055e2ab36814863296d2",
+    "final-baseline-pan-2.txt": "8c7e55e4b07b75daed3fab1f94725ab5fcff12ea139217e0d24f2c68b31f6cfe",
+    "final-baseline-pan-2.json": "e8c63af121694bac43067fb02d220b5222200da1908d3ddf208f16158a9ddc2b",
+    "final-candidate-pan-2.txt": "df8bcd0e3e820afb70c74310c143e700fcd6b3d8cf6fdf6b469ef186b5d5272e",
+    "final-candidate-pan-2.json": "b08e09441e5df17ca8a541a17efd03f40270abf0db801360858d7bc87822d3d7",
+    "final-baseline-nested-3.txt": "799027e8844de5520ff6d2492015e51d2f0db210f6254c4b220fa09a69016ff5",
+    "final-baseline-nested-3.json": "dab430c1d43d855b3e29ed087f018c9e55bca56e13cd2c9fb3bf59a97db8b847",
+    "final-candidate-nested-3.txt": "0e337e16089a8aee8613e809fa4d4eec5a11df10614423dc4f3858e80a0630d3",
+    "final-candidate-nested-3.json": "7314e0d926a3ad8fe2825490c4624ab50f5aa24dd12d284985a5aa5e6d684fda",
+    "final-baseline-pan-3.txt": "174694c836a515393c03ca6136d81299619ea69e0702d0b2c7ce60f9c4a42958",
+    "final-baseline-pan-3.json": "976c2a06f66807341920e3e7000fd28e4a252db4cec951d2f1ccd26af2be906b",
+    "final-candidate-pan-3.txt": "7749b298e2197eecc36cf334510c93de3e81dfb90553202a8f60a50ba2acdea8",
+    "final-candidate-pan-3.json": "4af204e14f34728f665d15631a61c30692555f14a602cc7c9a5f11568d30a17c",
+    "recompute-final.json": "e82c96ea5efb045797a2cc65c26f3dc31953e806f01770854d6996a1bd35a175",
+    "production-final.txt": "4d51bba3f69826e92213942f180950d218f1920584abe2a1a91e965eab627b58",
+    "lifecycle-final.txt": "6304cdc52e3f19f36ca9652bcac1be39f0d647d9aecffbd4639d6f58b588687f",
+    "visual-final.txt": "ef85de957bcc23936779716824e8543c174bb9eac7dea246afaaf41d4c36b245",
+    "environment-final.txt": "e6f0d6d06ee6c1f211c2dc60eb785c23a74adad23b71d42df95d78e6e39a79ea",
+    "validation.json": "c16a754ad172c3f5a99071b4ee929ab8d85871f48c1364eedf21356968a6d47c",
+    "focused-release.txt": "31ecd743924de4f80b235b9b3304abef97bd6301ffa7b704ddfe75173a62dd56",
+    "typecheck-release.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "main-build.txt": "69e1139eb42480bdb8befa906a52855f510c8664f07e6403e8a429b0053819de",
+    "bundle-budget.txt": "4e908fbf9a551138688f5b6d8ded9e568ee4c69c0e5f5e5090fc72c61489c854",
+    "full-suite.txt": "ee8620fe50109d3ba0937e9d6e46b7c1b24a8f75a20642ddbfed7f26c66927d9",
+    "i18n-final.txt": "d7187002891d50b5892ef05d13c8c5f10f30f8e6301e722795779d04e9e5bffb"
+  },
+  "runs": [
+    {
+      "name": "final-baseline-nested-1",
+      "scene": "nested",
+      "variant": "baseline",
+      "sample": 1,
+      "settled": true,
+      "errors": [],
+      "browser": "155.0.4283.45",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "firstOverviewMs": 962.6000000014901,
+      "paintAtOpen": {
+        "paths": 3112200,
+        "culled": 0,
+        "tiles": 1,
+        "pixels": 1011080,
+        "ms": 843.3000000007451,
+        "backend": "webgl2",
+        "drawCalls": 48,
+        "gpuMs": 102.677504,
+        "overviewPaths": 0,
+        "firstContentMs": 843.3000000007451,
+        "batchWaitMs": 636.9999999888241,
+        "batchSubmitMs": 23.00000001117587,
+        "frameWaits": 49,
+        "taskWaits": 93
+      },
+      "stages": [
+        {
+          "name": "cheat",
+          "wallMs": 2364.7,
+          "ticks": 3,
+          "gameSeconds": 0.6,
+          "frames": {
+            "count": 20,
+            "p50": 16.7,
+            "p95": 1584.7,
+            "max": 1584.7,
+            "total": 2368.7
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 1573,
+            "p95": 1573,
+            "max": 1573,
+            "total": 1640
+          },
+          "hot": [
+            {
+              "name": "runStudioTestCode src/ui/studio/Tools.tsx:587",
+              "ms": 1468.1
+            },
+            {
+              "name": "runCommand src/core/commands/parse.ts:23",
+              "ms": 1468.1
+            },
+            {
+              "name": "runCommands src/core/commands/parse.ts:46",
+              "ms": 1468.1
+            },
+            {
+              "name": "S src/ui/studio/Tools.tsx:626",
+              "ms": 1468.1
+            },
+            {
+              "name": "onKeyDown src/ui/studio/Tools.tsx:678",
+              "ms": 1468.1
+            },
+            {
+              "name": "executeTestCode src/content/testing/cheats.ts:79",
+              "ms": 1464.8
+            },
+            {
+              "name": "unlockAll src/content/testing/cheats.ts:38",
+              "ms": 1459.7
+            },
+            {
+              "name": "fillGraduationProduction src/content/testing/productionPresets.ts:178",
+              "ms": 1247.1
+            }
+          ]
+        },
+        {
+          "name": "open",
+          "wallMs": 3073.3,
+          "ticks": 13,
+          "gameSeconds": 4.8,
+          "frames": {
+            "count": 89,
+            "p50": 16.7,
+            "p95": 50.1,
+            "max": 800.6,
+            "total": 3070.1
+          },
+          "longtasks": {
+            "count": 1,
+            "p50": 719,
+            "p95": 719,
+            "max": 719,
+            "total": 719
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 843.4
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 779.6
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 776.3
+            },
+            {
+              "name": "batch src/core/economy/speedrun.ts:35",
+              "ms": 464.7
+            },
+            {
+              "name": "actionBatch src/core/economy/game.ts:125",
+              "ms": 464.7
+            },
+            {
+              "name": " src/core/economy/game.ts:3087",
+              "ms": 384
+            },
+            {
+              "name": "runFamiliars src/core/economy/game.ts:3084",
+              "ms": 384
+            },
+            {
+              "name": "productionShape src/core/economy/game.ts:628",
+              "ms": 333.7
+            }
+          ]
+        },
+        {
+          "name": "idle",
+          "wallMs": 3976.8,
+          "ticks": 36,
+          "gameSeconds": 4,
+          "frames": {
+            "count": 198,
+            "p50": 16.7,
+            "p95": 33.3,
+            "max": 400.3,
+            "total": 3970.1
+          },
+          "longtasks": {
+            "count": 4,
+            "p50": 55,
+            "p95": 63,
+            "max": 63,
+            "total": 222
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 386
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 374.7
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 374.7
+            },
+            {
+              "name": "automationWake src/core/economy/game.ts:1526",
+              "ms": 261.2
+            },
+            {
+              "name": "productionFor src/core/economy/game.ts:844",
+              "ms": 252.9
+            },
+            {
+              "name": "get produce src/core/economy/game.ts:857",
+              "ms": 252.9
+            },
+            {
+              "name": "rate src/core/economy/game.ts:900",
+              "ms": 252.9
+            },
+            {
+              "name": "affordability src/core/economy/game.ts:1204",
+              "ms": 252.9
+            }
+          ]
+        },
+        {
+          "name": "camera",
+          "wallMs": 2951.9,
+          "ticks": 25,
+          "gameSeconds": 2.9,
+          "frames": {
+            "count": 133,
+            "p50": 16.7,
+            "p95": 33.5,
+            "max": 467,
+            "total": 2953
+          },
+          "longtasks": {
+            "count": 1,
+            "p50": 59,
+            "p95": 59,
+            "max": 59,
+            "total": 59
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 189.1
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 178.3
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 178.3
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "wallMs": 2437.9,
+          "ticks": 21,
+          "gameSeconds": 2.5,
+          "frames": {
+            "count": 108,
+            "p50": 16.7,
+            "p95": 33.4,
+            "max": 483.8,
+            "total": 2437.4
+          },
+          "longtasks": {
+            "count": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 92.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "final-candidate-nested-1",
+      "scene": "nested",
+      "variant": "candidate",
+      "sample": 1,
+      "settled": true,
+      "errors": [],
+      "browser": "155.0.4283.45",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "firstOverviewMs": 836.6999999992549,
+      "paintAtOpen": {
+        "paths": 3112200,
+        "culled": 0,
+        "tiles": 1,
+        "pixels": 1011080,
+        "ms": 1059.6000000014901,
+        "backend": "webgl2",
+        "drawCalls": 56,
+        "gpuMs": 94.34214399999999,
+        "overviewPaths": 9576,
+        "firstContentMs": 215.70000000298023,
+        "batchWaitMs": 639.900000013411,
+        "batchSubmitMs": 30.19999999180436,
+        "frameWaits": 54,
+        "taskWaits": 97
+      },
+      "stages": [
+        {
+          "name": "cheat",
+          "wallMs": 2763.9,
+          "ticks": 1,
+          "gameSeconds": 0.4,
+          "frames": {
+            "count": 136,
+            "p50": 16.7,
+            "p95": 17.1,
+            "max": 350.2,
+            "total": 2769.1
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 93,
+            "p95": 93,
+            "max": 93,
+            "total": 156
+          },
+          "hot": [
+            {
+              "name": "notice src/core/economy/game.ts:2923",
+              "ms": 50.8
+            },
+            {
+              "name": " src/ui/studio/Studio.tsx:256",
+              "ms": 50.8
+            },
+            {
+              "name": "emit src/core/events/bus.ts:14",
+              "ms": 49.6
+            },
+            {
+              "name": "audioContext src/ui/audio/sfx.ts:29",
+              "ms": 49.1
+            }
+          ]
+        },
+        {
+          "name": "open",
+          "wallMs": 1781.4,
+          "ticks": 2,
+          "gameSeconds": 3.8,
+          "frames": {
+            "count": 69,
+            "p50": 16.7,
+            "p95": 33.4,
+            "max": 483.8,
+            "total": 1784.8
+          },
+          "longtasks": {
+            "count": 1,
+            "p50": 65,
+            "p95": 65,
+            "max": 65,
+            "total": 65
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:710",
+              "ms": 74.8
+            },
+            {
+              "name": "settle src/ui/onlinePreparationClient.ts:34",
+              "ms": 66.9
+            }
+          ]
+        },
+        {
+          "name": "idle",
+          "wallMs": 4018.4,
+          "ticks": 21,
+          "gameSeconds": 4.2,
+          "frames": {
+            "count": 215,
+            "p50": 16.7,
+            "p95": 16.9,
+            "max": 433.8,
+            "total": 4020.4
+          },
+          "longtasks": {
+            "count": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:710",
+              "ms": 342.5
+            },
+            {
+              "name": "settle src/ui/onlinePreparationClient.ts:34",
+              "ms": 289.6
+            },
+            {
+              "name": "start src/ui/onlinePreparationClient.ts:55",
+              "ms": 182.3
+            }
+          ]
+        },
+        {
+          "name": "camera",
+          "wallMs": 2968,
+          "ticks": 17,
+          "gameSeconds": 3,
+          "frames": {
+            "count": 141,
+            "p50": 16.7,
+            "p95": 33.3,
+            "max": 400.4,
+            "total": 2952.8
+          },
+          "longtasks": {
+            "count": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:710",
+              "ms": 246.9
+            },
+            {
+              "name": "settle src/ui/onlinePreparationClient.ts:34",
+              "ms": 208
+            },
+            {
+              "name": "start src/ui/onlinePreparationClient.ts:55",
+              "ms": 132.1
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "wallMs": 2455,
+          "ticks": 14,
+          "gameSeconds": 2.5,
+          "frames": {
+            "count": 115,
+            "p50": 16.7,
+            "p95": 33.2,
+            "max": 433.6,
+            "total": 2443.1
+          },
+          "longtasks": {
+            "count": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:710",
+              "ms": 168.8
+            },
+            {
+              "name": "settle src/ui/onlinePreparationClient.ts:34",
+              "ms": 135.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "final-baseline-pan-1",
+      "scene": "pan",
+      "variant": "baseline",
+      "sample": 1,
+      "settled": true,
+      "errors": [],
+      "browser": "155.0.4283.45",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "stages": [
+        {
+          "name": "cheat",
+          "wallMs": 2216.2,
+          "ticks": 3,
+          "gameSeconds": 0.5,
+          "frames": {
+            "count": 18,
+            "p50": 16.7,
+            "p95": 1501.3,
+            "max": 1501.3,
+            "total": 2218.6
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 1497,
+            "p95": 1497,
+            "max": 1497,
+            "total": 1566
+          },
+          "hot": [
+            {
+              "name": "runStudioTestCode src/ui/studio/Tools.tsx:587",
+              "ms": 1393.9
+            },
+            {
+              "name": "runCommand src/core/commands/parse.ts:23",
+              "ms": 1393.9
+            },
+            {
+              "name": "runCommands src/core/commands/parse.ts:46",
+              "ms": 1393.9
+            },
+            {
+              "name": "S src/ui/studio/Tools.tsx:626",
+              "ms": 1393.9
+            },
+            {
+              "name": "onKeyDown src/ui/studio/Tools.tsx:678",
+              "ms": 1393.9
+            },
+            {
+              "name": "executeTestCode src/content/testing/cheats.ts:79",
+              "ms": 1388.9
+            },
+            {
+              "name": "unlockAll src/content/testing/cheats.ts:38",
+              "ms": 1387.2
+            },
+            {
+              "name": "fillGraduationProduction src/content/testing/productionPresets.ts:178",
+              "ms": 1191.3
+            }
+          ]
+        },
+        {
+          "name": "open",
+          "wallMs": 2215,
+          "ticks": 8,
+          "gameSeconds": 4,
+          "frames": {
+            "count": 59,
+            "p50": 16.7,
+            "p95": 167,
+            "max": 618,
+            "total": 2221.6
+          },
+          "longtasks": {
+            "count": 4,
+            "p50": 67,
+            "p95": 576,
+            "max": 576,
+            "total": 765
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 713.6
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 676.6
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 676.6
+            },
+            {
+              "name": "batch src/core/economy/speedrun.ts:35",
+              "ms": 410.9
+            },
+            {
+              "name": "actionBatch src/core/economy/game.ts:125",
+              "ms": 410.9
+            },
+            {
+              "name": " src/core/economy/game.ts:3087",
+              "ms": 340
+            },
+            {
+              "name": "runFamiliars src/core/economy/game.ts:3084",
+              "ms": 340
+            },
+            {
+              "name": "productionShape src/core/economy/game.ts:628",
+              "ms": 272.3
+            }
+          ]
+        },
+        {
+          "name": "idle",
+          "wallMs": 3982,
+          "ticks": 37,
+          "gameSeconds": 4,
+          "frames": {
+            "count": 207,
+            "p50": 16.7,
+            "p95": 16.9,
+            "max": 400.1,
+            "total": 3972.5
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 64,
+            "p95": 64,
+            "max": 64,
+            "total": 125
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 238.1
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 232.7
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 232.7
+            },
+            {
+              "name": "batch src/core/economy/speedrun.ts:35",
+              "ms": 142
+            }
+          ]
+        },
+        {
+          "name": "camera",
+          "wallMs": 2938.2,
+          "ticks": 26,
+          "gameSeconds": 2.9,
+          "frames": {
+            "count": 136,
+            "p50": 16.7,
+            "p95": 33.4,
+            "max": 367,
+            "total": 2936.7
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 80,
+            "p95": 80,
+            "max": 80,
+            "total": 142
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 226.7
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 220.1
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 220.1
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "wallMs": 2775.9,
+          "ticks": 25,
+          "gameSeconds": 2.8,
+          "frames": {
+            "count": 115,
+            "p50": 16.7,
+            "p95": 66.6,
+            "max": 316.9,
+            "total": 2785.7
+          },
+          "longtasks": {
+            "count": 4,
+            "p50": 75,
+            "p95": 100,
+            "max": 100,
+            "total": 310
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 357.4
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 349.3
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 347.7
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "final-candidate-pan-1",
+      "scene": "pan",
+      "variant": "candidate",
+      "sample": 1,
+      "settled": true,
+      "errors": [],
+      "browser": "155.0.4283.45",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "stages": [
+        {
+          "name": "cheat",
+          "wallMs": 2793.9,
+          "ticks": 1,
+          "gameSeconds": 0.4,
+          "frames": {
+            "count": 136,
+            "p50": 16.7,
+            "p95": 17.1,
+            "max": 383.7,
+            "total": 2785.7
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 90,
+            "p95": 90,
+            "max": 90,
+            "total": 153
+          },
+          "hot": [
+            {
+              "name": "emit src/core/events/bus.ts:14",
+              "ms": 51.3
+            },
+            {
+              "name": "audioContext src/ui/audio/sfx.ts:29",
+              "ms": 49.9
+            },
+            {
+              "name": "voice src/ui/audio/sfx.ts:58",
+              "ms": 49.9
+            },
+            {
+              "name": " src/ui/audio/sfx.ts:112",
+              "ms": 49.9
+            }
+          ]
+        },
+        {
+          "name": "open",
+          "wallMs": 1929.7,
+          "ticks": 0,
+          "gameSeconds": 0,
+          "frames": {
+            "count": 72,
+            "p50": 16.7,
+            "p95": 66.8,
+            "max": 467.2,
+            "total": 1935.1
+          },
+          "longtasks": {
+            "count": 1,
+            "p50": 82,
+            "p95": 82,
+            "max": 82,
+            "total": 82
+          },
+          "hot": []
+        },
+        {
+          "name": "idle",
+          "wallMs": 4090.4,
+          "ticks": 23,
+          "gameSeconds": 8.4,
+          "frames": {
+            "count": 212,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 517.1,
+            "total": 4086.8
+          },
+          "longtasks": {
+            "count": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:710",
+              "ms": 358.1
+            },
+            {
+              "name": "settle src/ui/onlinePreparationClient.ts:34",
+              "ms": 334.5
+            },
+            {
+              "name": "start src/ui/onlinePreparationClient.ts:55",
+              "ms": 198.9
+            },
+            {
+              "name": "serialize src/core/save/save.ts:56",
+              "ms": 151.4
+            }
+          ]
+        },
+        {
+          "name": "camera",
+          "wallMs": 2945.3,
+          "ticks": 15,
+          "gameSeconds": 2.7,
+          "frames": {
+            "count": 143,
+            "p50": 16.7,
+            "p95": 33.4,
+            "max": 317,
+            "total": 2952.5
+          },
+          "longtasks": {
+            "count": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:710",
+              "ms": 231.7
+            },
+            {
+              "name": "settle src/ui/onlinePreparationClient.ts:34",
+              "ms": 212.8
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "wallMs": 2642,
+          "ticks": 13,
+          "gameSeconds": 2.9,
+          "frames": {
+            "count": 120,
+            "p50": 16.7,
+            "p95": 33.5,
+            "max": 350.4,
+            "total": 2620.5
+          },
+          "longtasks": {
+            "count": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:710",
+              "ms": 252
+            },
+            {
+              "name": "settle src/ui/onlinePreparationClient.ts:34",
+              "ms": 229.7
+            },
+            {
+              "name": "start src/ui/onlinePreparationClient.ts:55",
+              "ms": 141.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "final-baseline-nested-2",
+      "scene": "nested",
+      "variant": "baseline",
+      "sample": 2,
+      "settled": true,
+      "errors": [],
+      "browser": "155.0.4283.45",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "firstOverviewMs": 1084,
+      "paintAtOpen": {
+        "paths": 3112200,
+        "culled": 0,
+        "tiles": 1,
+        "pixels": 1011080,
+        "ms": 871.1999999992549,
+        "backend": "webgl2",
+        "drawCalls": 48,
+        "gpuMs": 100.88960000000002,
+        "overviewPaths": 0,
+        "firstContentMs": 871.1000000014901,
+        "batchWaitMs": 644.7999999970198,
+        "batchSubmitMs": 23.799999997019768,
+        "frameWaits": 50,
+        "taskWaits": 86
+      },
+      "stages": [
+        {
+          "name": "cheat",
+          "wallMs": 2376.2,
+          "ticks": 2,
+          "gameSeconds": 0.5,
+          "frames": {
+            "count": 15,
+            "p50": 33.3,
+            "p95": 1651.4,
+            "max": 1651.4,
+            "total": 2402.1
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 1630,
+            "p95": 1630,
+            "max": 1630,
+            "total": 1693
+          },
+          "hot": [
+            {
+              "name": "runStudioTestCode src/ui/studio/Tools.tsx:587",
+              "ms": 1525.8
+            },
+            {
+              "name": "runCommand src/core/commands/parse.ts:23",
+              "ms": 1525.8
+            },
+            {
+              "name": "runCommands src/core/commands/parse.ts:46",
+              "ms": 1525.8
+            },
+            {
+              "name": "S src/ui/studio/Tools.tsx:626",
+              "ms": 1525.8
+            },
+            {
+              "name": "onKeyDown src/ui/studio/Tools.tsx:678",
+              "ms": 1525.8
+            },
+            {
+              "name": "executeTestCode src/content/testing/cheats.ts:79",
+              "ms": 1521.1
+            },
+            {
+              "name": "unlockAll src/content/testing/cheats.ts:38",
+              "ms": 1519
+            },
+            {
+              "name": "fillGraduationProduction src/content/testing/productionPresets.ts:178",
+              "ms": 1290.6
+            }
+          ]
+        },
+        {
+          "name": "open",
+          "wallMs": 2879,
+          "ticks": 12,
+          "gameSeconds": 4.7,
+          "frames": {
+            "count": 73,
+            "p50": 16.7,
+            "p95": 116.7,
+            "max": 717.2,
+            "total": 2871.3
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 700,
+            "p95": 700,
+            "max": 700,
+            "total": 769
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 801.7
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 757.1
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 757.1
+            },
+            {
+              "name": "batch src/core/economy/speedrun.ts:35",
+              "ms": 475.1
+            },
+            {
+              "name": "actionBatch src/core/economy/game.ts:125",
+              "ms": 475.1
+            },
+            {
+              "name": " src/core/economy/game.ts:3087",
+              "ms": 378.2
+            },
+            {
+              "name": "runFamiliars src/core/economy/game.ts:3084",
+              "ms": 378.2
+            },
+            {
+              "name": "productionShape src/core/economy/game.ts:628",
+              "ms": 318.9
+            }
+          ]
+        },
+        {
+          "name": "idle",
+          "wallMs": 4085.3,
+          "ticks": 35,
+          "gameSeconds": 4.1,
+          "frames": {
+            "count": 201,
+            "p50": 16.7,
+            "p95": 16.9,
+            "max": 517.1,
+            "total": 4087
+          },
+          "longtasks": {
+            "count": 3,
+            "p50": 51,
+            "p95": 66,
+            "max": 66,
+            "total": 167
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 329.8
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 320.2
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 320.2
+            }
+          ]
+        },
+        {
+          "name": "camera",
+          "wallMs": 3060.7,
+          "ticks": 26,
+          "gameSeconds": 3.1,
+          "frames": {
+            "count": 138,
+            "p50": 16.7,
+            "p95": 33.4,
+            "max": 550.5,
+            "total": 3054.9
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 55,
+            "p95": 55,
+            "max": 55,
+            "total": 106
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 190.3
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 180.4
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 180.4
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "wallMs": 2437.9,
+          "ticks": 20,
+          "gameSeconds": 2.4,
+          "frames": {
+            "count": 107,
+            "p50": 16.7,
+            "p95": 33.4,
+            "max": 500.6,
+            "total": 2447.2
+          },
+          "longtasks": {
+            "count": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 84.9
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 80.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "final-candidate-nested-2",
+      "scene": "nested",
+      "variant": "candidate",
+      "sample": 2,
+      "settled": true,
+      "errors": [],
+      "browser": "155.0.4283.45",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "firstOverviewMs": 918,
+      "paintAtOpen": {
+        "paths": 3112200,
+        "culled": 0,
+        "tiles": 1,
+        "pixels": 1011080,
+        "ms": 1111,
+        "backend": "webgl2",
+        "drawCalls": 56,
+        "gpuMs": 107.89478399999999,
+        "overviewPaths": 9576,
+        "firstContentMs": 257.70000000298023,
+        "batchWaitMs": 672.0000000149012,
+        "batchSubmitMs": 32.19999999552965,
+        "frameWaits": 56,
+        "taskWaits": 104
+      },
+      "stages": [
+        {
+          "name": "cheat",
+          "wallMs": 3067.7,
+          "ticks": 0,
+          "gameSeconds": 0,
+          "frames": {
+            "count": 137,
+            "p50": 16.7,
+            "p95": 16.9,
+            "max": 550.4,
+            "total": 3036
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 105,
+            "p95": 105,
+            "max": 105,
+            "total": 202
+          },
+          "hot": [
+            {
+              "name": "notice src/core/economy/game.ts:2923",
+              "ms": 60
+            },
+            {
+              "name": " src/ui/studio/Studio.tsx:256",
+              "ms": 60
+            },
+            {
+              "name": "emit src/core/events/bus.ts:14",
+              "ms": 59.8
+            },
+            {
+              "name": "audioContext src/ui/audio/sfx.ts:29",
+              "ms": 58.3
+            }
+          ]
+        },
+        {
+          "name": "open",
+          "wallMs": 1849.9,
+          "ticks": 3,
+          "gameSeconds": 5,
+          "frames": {
+            "count": 71,
+            "p50": 16.7,
+            "p95": 50.1,
+            "max": 517.2,
+            "total": 1886.5
+          },
+          "longtasks": {
+            "count": 1,
+            "p50": 60,
+            "p95": 60,
+            "max": 60,
+            "total": 60
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:710",
+              "ms": 84.2
+            },
+            {
+              "name": "settle src/ui/onlinePreparationClient.ts:34",
+              "ms": 74.7
+            }
+          ]
+        },
+        {
+          "name": "idle",
+          "wallMs": 4094.7,
+          "ticks": 19,
+          "gameSeconds": 3.9,
+          "frames": {
+            "count": 212,
+            "p50": 16.7,
+            "p95": 16.9,
+            "max": 483.8,
+            "total": 4086.8
+          },
+          "longtasks": {
+            "count": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:710",
+              "ms": 326.5
+            },
+            {
+              "name": "settle src/ui/onlinePreparationClient.ts:34",
+              "ms": 293.2
+            },
+            {
+              "name": "start src/ui/onlinePreparationClient.ts:55",
+              "ms": 174.6
+            }
+          ]
+        },
+        {
+          "name": "camera",
+          "wallMs": 2870.4,
+          "ticks": 18,
+          "gameSeconds": 3,
+          "frames": {
+            "count": 141,
+            "p50": 16.7,
+            "p95": 33.4,
+            "max": 333.7,
+            "total": 2870.6
+          },
+          "longtasks": {
+            "count": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:710",
+              "ms": 256.1
+            },
+            {
+              "name": "settle src/ui/onlinePreparationClient.ts:34",
+              "ms": 205.6
+            },
+            {
+              "name": "serialize src/core/save/save.ts:56",
+              "ms": 116
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "wallMs": 2368.2,
+          "ticks": 12,
+          "gameSeconds": 2.1,
+          "frames": {
+            "count": 107,
+            "p50": 16.7,
+            "p95": 33.4,
+            "max": 383.5,
+            "total": 2377.9
+          },
+          "longtasks": {
+            "count": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:710",
+              "ms": 214.2
+            },
+            {
+              "name": "settle src/ui/onlinePreparationClient.ts:34",
+              "ms": 190.3
+            },
+            {
+              "name": "start src/ui/onlinePreparationClient.ts:55",
+              "ms": 125.9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "final-baseline-pan-2",
+      "scene": "pan",
+      "variant": "baseline",
+      "sample": 2,
+      "settled": true,
+      "errors": [],
+      "browser": "155.0.4283.45",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "stages": [
+        {
+          "name": "cheat",
+          "wallMs": 2356.1,
+          "ticks": 2,
+          "gameSeconds": 0.7,
+          "frames": {
+            "count": 17,
+            "p50": 16.7,
+            "p95": 1518.2,
+            "max": 1518.2,
+            "total": 2352.1
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 1516,
+            "p95": 1516,
+            "max": 1516,
+            "total": 1583
+          },
+          "hot": [
+            {
+              "name": "runStudioTestCode src/ui/studio/Tools.tsx:587",
+              "ms": 1423
+            },
+            {
+              "name": "runCommand src/core/commands/parse.ts:23",
+              "ms": 1423
+            },
+            {
+              "name": "runCommands src/core/commands/parse.ts:46",
+              "ms": 1423
+            },
+            {
+              "name": "S src/ui/studio/Tools.tsx:626",
+              "ms": 1423
+            },
+            {
+              "name": "onKeyDown src/ui/studio/Tools.tsx:678",
+              "ms": 1423
+            },
+            {
+              "name": "executeTestCode src/content/testing/cheats.ts:79",
+              "ms": 1418.4
+            },
+            {
+              "name": "unlockAll src/content/testing/cheats.ts:38",
+              "ms": 1415.3
+            },
+            {
+              "name": "fillGraduationProduction src/content/testing/productionPresets.ts:178",
+              "ms": 1206.5
+            }
+          ]
+        },
+        {
+          "name": "open",
+          "wallMs": 2348.3,
+          "ticks": 9,
+          "gameSeconds": 4.1,
+          "frames": {
+            "count": 44,
+            "p50": 16.7,
+            "p95": 100,
+            "max": 667.2,
+            "total": 2352
+          },
+          "longtasks": {
+            "count": 3,
+            "p50": 97,
+            "p95": 599,
+            "max": 599,
+            "total": 760
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 729.8
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 702.2
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 702.2
+            },
+            {
+              "name": "batch src/core/economy/speedrun.ts:35",
+              "ms": 417.7
+            },
+            {
+              "name": "actionBatch src/core/economy/game.ts:125",
+              "ms": 417.7
+            },
+            {
+              "name": "runFamiliars src/core/economy/game.ts:3084",
+              "ms": 344.7
+            },
+            {
+              "name": " src/core/economy/game.ts:3087",
+              "ms": 343
+            },
+            {
+              "name": "productionShape src/core/economy/game.ts:628",
+              "ms": 295
+            }
+          ]
+        },
+        {
+          "name": "idle",
+          "wallMs": 3981.5,
+          "ticks": 37,
+          "gameSeconds": 4,
+          "frames": {
+            "count": 205,
+            "p50": 16.7,
+            "p95": 16.9,
+            "max": 383.7,
+            "total": 3970.1
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 68,
+            "p95": 68,
+            "max": 68,
+            "total": 130
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 255.6
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 250.9
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 250.9
+            }
+          ]
+        },
+        {
+          "name": "camera",
+          "wallMs": 3139.7,
+          "ticks": 27,
+          "gameSeconds": 3.1,
+          "frames": {
+            "count": 140,
+            "p50": 16.7,
+            "p95": 33.4,
+            "max": 483.8,
+            "total": 3136
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 56,
+            "p95": 56,
+            "max": 56,
+            "total": 110
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 193.4
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 187
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 187
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "wallMs": 2783.2,
+          "ticks": 23,
+          "gameSeconds": 2.8,
+          "frames": {
+            "count": 115,
+            "p50": 16.7,
+            "p95": 50,
+            "max": 450.4,
+            "total": 2785.7
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 88,
+            "p95": 88,
+            "max": 88,
+            "total": 143
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 285.8
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 279.6
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 279.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "final-candidate-pan-2",
+      "scene": "pan",
+      "variant": "candidate",
+      "sample": 2,
+      "settled": true,
+      "errors": [],
+      "browser": "155.0.4283.45",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "stages": [
+        {
+          "name": "cheat",
+          "wallMs": 3039,
+          "ticks": 0,
+          "gameSeconds": 0,
+          "frames": {
+            "count": 137,
+            "p50": 16.7,
+            "p95": 17,
+            "max": 550.5,
+            "total": 3035.9
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 88,
+            "p95": 88,
+            "max": 88,
+            "total": 152
+          },
+          "hot": [
+            {
+              "name": " src/ui/studio/Studio.tsx:256",
+              "ms": 52.3
+            },
+            {
+              "name": "audioContext src/ui/audio/sfx.ts:29",
+              "ms": 50.7
+            },
+            {
+              "name": "voice src/ui/audio/sfx.ts:58",
+              "ms": 50.7
+            }
+          ]
+        },
+        {
+          "name": "open",
+          "wallMs": 1709.9,
+          "ticks": 0,
+          "gameSeconds": 0,
+          "frames": {
+            "count": 72,
+            "p50": 16.7,
+            "p95": 50.1,
+            "max": 350.3,
+            "total": 1718.3
+          },
+          "longtasks": {
+            "count": 1,
+            "p50": 70,
+            "p95": 70,
+            "max": 70,
+            "total": 70
+          },
+          "hot": []
+        },
+        {
+          "name": "idle",
+          "wallMs": 3960.1,
+          "ticks": 25,
+          "gameSeconds": 8.5,
+          "frames": {
+            "count": 211,
+            "p50": 16.7,
+            "p95": 16.9,
+            "max": 350.3,
+            "total": 3953.3
+          },
+          "longtasks": {
+            "count": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:710",
+              "ms": 320.9
+            },
+            {
+              "name": "settle src/ui/onlinePreparationClient.ts:34",
+              "ms": 286.2
+            },
+            {
+              "name": "start src/ui/onlinePreparationClient.ts:55",
+              "ms": 181.3
+            }
+          ]
+        },
+        {
+          "name": "camera",
+          "wallMs": 2974.3,
+          "ticks": 17,
+          "gameSeconds": 3,
+          "frames": {
+            "count": 145,
+            "p50": 16.7,
+            "p95": 33.4,
+            "max": 333.5,
+            "total": 2985.9
+          },
+          "longtasks": {
+            "count": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:710",
+              "ms": 223.5
+            },
+            {
+              "name": "settle src/ui/onlinePreparationClient.ts:34",
+              "ms": 197.7
+            },
+            {
+              "name": "start src/ui/onlinePreparationClient.ts:55",
+              "ms": 135.2
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "wallMs": 2637.6,
+          "ticks": 13,
+          "gameSeconds": 2.8,
+          "frames": {
+            "count": 118,
+            "p50": 16.7,
+            "p95": 33.7,
+            "max": 333.6,
+            "total": 2609.3
+          },
+          "longtasks": {
+            "count": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:710",
+              "ms": 253.1
+            },
+            {
+              "name": "settle src/ui/onlinePreparationClient.ts:34",
+              "ms": 225.8
+            },
+            {
+              "name": "start src/ui/onlinePreparationClient.ts:55",
+              "ms": 138
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "final-baseline-nested-3",
+      "scene": "nested",
+      "variant": "baseline",
+      "sample": 3,
+      "settled": true,
+      "errors": [],
+      "browser": "155.0.4283.45",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "firstOverviewMs": 1140.800000000745,
+      "paintAtOpen": {
+        "paths": 3112200,
+        "culled": 0,
+        "tiles": 1,
+        "pixels": 1011080,
+        "ms": 1076.5,
+        "backend": "webgl2",
+        "drawCalls": 54,
+        "gpuMs": 56.299520000000015,
+        "overviewPaths": 9576,
+        "firstContentMs": 88.39999999850988,
+        "batchWaitMs": 827.899999987334,
+        "batchSubmitMs": 29.400000020861626,
+        "frameWaits": 60,
+        "taskWaits": 87
+      },
+      "stages": [
+        {
+          "name": "cheat",
+          "wallMs": 2473.2,
+          "ticks": 3,
+          "gameSeconds": 0.6,
+          "frames": {
+            "count": 17,
+            "p50": 16.7,
+            "p95": 1683.3,
+            "max": 1683.3,
+            "total": 2467
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 1675,
+            "p95": 1675,
+            "max": 1675,
+            "total": 1752
+          },
+          "hot": [
+            {
+              "name": "S src/ui/studio/Tools.tsx:626",
+              "ms": 1560.9
+            },
+            {
+              "name": "onKeyDown src/ui/studio/Tools.tsx:678",
+              "ms": 1560.9
+            },
+            {
+              "name": "runStudioTestCode src/ui/studio/Tools.tsx:587",
+              "ms": 1559.4
+            },
+            {
+              "name": "runCommand src/core/commands/parse.ts:23",
+              "ms": 1559.4
+            },
+            {
+              "name": "runCommands src/core/commands/parse.ts:46",
+              "ms": 1559.4
+            },
+            {
+              "name": "unlockAll src/content/testing/cheats.ts:38",
+              "ms": 1554.6
+            },
+            {
+              "name": "executeTestCode src/content/testing/cheats.ts:79",
+              "ms": 1554.6
+            },
+            {
+              "name": "fillGraduationProduction src/content/testing/productionPresets.ts:178",
+              "ms": 1341.5
+            }
+          ]
+        },
+        {
+          "name": "open",
+          "wallMs": 3281.8,
+          "ticks": 15,
+          "gameSeconds": 5.1,
+          "frames": {
+            "count": 89,
+            "p50": 16.8,
+            "p95": 116.7,
+            "max": 683.7,
+            "total": 3294.6
+          },
+          "longtasks": {
+            "count": 4,
+            "p50": 62,
+            "p95": 685,
+            "max": 685,
+            "total": 860
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 826.8
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 779.1
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 779.1
+            },
+            {
+              "name": "batch src/core/economy/speedrun.ts:35",
+              "ms": 452
+            },
+            {
+              "name": "actionBatch src/core/economy/game.ts:125",
+              "ms": 452
+            },
+            {
+              "name": " src/core/economy/game.ts:3087",
+              "ms": 382.5
+            },
+            {
+              "name": "runFamiliars src/core/economy/game.ts:3084",
+              "ms": 382.5
+            },
+            {
+              "name": "productionShape src/core/economy/game.ts:628",
+              "ms": 333.2
+            }
+          ]
+        },
+        {
+          "name": "idle",
+          "wallMs": 4076.1,
+          "ticks": 37,
+          "gameSeconds": 4.1,
+          "frames": {
+            "count": 194,
+            "p50": 16.7,
+            "p95": 33.4,
+            "max": 486.3,
+            "total": 4069.8
+          },
+          "longtasks": {
+            "count": 3,
+            "p50": 56,
+            "p95": 60,
+            "max": 60,
+            "total": 168
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 379.7
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 370.4
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 368.8
+            },
+            {
+              "name": "automationWake src/core/economy/game.ts:1526",
+              "ms": 253.6
+            },
+            {
+              "name": "solveBlueprint src/core/graph/solve.ts:67",
+              "ms": 241.6
+            }
+          ]
+        },
+        {
+          "name": "camera",
+          "wallMs": 3065.2,
+          "ticks": 26,
+          "gameSeconds": 3.1,
+          "frames": {
+            "count": 137,
+            "p50": 16.7,
+            "p95": 33.4,
+            "max": 549.9,
+            "total": 3066.6
+          },
+          "longtasks": {
+            "count": 1,
+            "p50": 64,
+            "p95": 64,
+            "max": 64,
+            "total": 64
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 148.1
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 136.1
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "wallMs": 2669.8,
+          "ticks": 22,
+          "gameSeconds": 2.7,
+          "frames": {
+            "count": 109,
+            "p50": 16.7,
+            "p95": 33.4,
+            "max": 599.9,
+            "total": 2666.5
+          },
+          "longtasks": {
+            "count": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 127.1
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 123.1
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 123.1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "final-candidate-nested-3",
+      "scene": "nested",
+      "variant": "candidate",
+      "sample": 3,
+      "settled": true,
+      "errors": [],
+      "browser": "155.0.4283.45",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "firstOverviewMs": 898.6000000014901,
+      "paintAtOpen": {
+        "paths": 3112200,
+        "culled": 0,
+        "tiles": 1,
+        "pixels": 1011080,
+        "ms": 1071.199999999255,
+        "backend": "webgl2",
+        "drawCalls": 56,
+        "gpuMs": 98.46374399999999,
+        "overviewPaths": 9576,
+        "firstContentMs": 252.9999999962747,
+        "batchWaitMs": 707.5999999791384,
+        "batchSubmitMs": 28.5,
+        "frameWaits": 57,
+        "taskWaits": 111
+      },
+      "stages": [
+        {
+          "name": "cheat",
+          "wallMs": 2715.6,
+          "ticks": 1,
+          "gameSeconds": 0.5,
+          "frames": {
+            "count": 133,
+            "p50": 16.7,
+            "p95": 16.9,
+            "max": 366.5,
+            "total": 2716.5
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 81,
+            "p95": 81,
+            "max": 81,
+            "total": 143
+          },
+          "hot": [
+            {
+              "name": "emit src/core/events/bus.ts:14",
+              "ms": 48.7
+            },
+            {
+              "name": "audioContext src/ui/audio/sfx.ts:29",
+              "ms": 48.4
+            },
+            {
+              "name": "voice src/ui/audio/sfx.ts:58",
+              "ms": 48.4
+            },
+            {
+              "name": " src/ui/audio/sfx.ts:112",
+              "ms": 48.4
+            }
+          ]
+        },
+        {
+          "name": "open",
+          "wallMs": 1847.9,
+          "ticks": 2,
+          "gameSeconds": 3.6,
+          "frames": {
+            "count": 73,
+            "p50": 16.7,
+            "p95": 33.7,
+            "max": 520.6,
+            "total": 1838.4
+          },
+          "longtasks": {
+            "count": 1,
+            "p50": 54,
+            "p95": 54,
+            "max": 54,
+            "total": 54
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:710",
+              "ms": 90.3
+            },
+            {
+              "name": "settle src/ui/onlinePreparationClient.ts:34",
+              "ms": 82.5
+            }
+          ]
+        },
+        {
+          "name": "idle",
+          "wallMs": 3952,
+          "ticks": 22,
+          "gameSeconds": 4.3,
+          "frames": {
+            "count": 209,
+            "p50": 16.7,
+            "p95": 20.3,
+            "max": 316.9,
+            "total": 3962.3
+          },
+          "longtasks": {
+            "count": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:710",
+              "ms": 333.8
+            },
+            {
+              "name": "settle src/ui/onlinePreparationClient.ts:34",
+              "ms": 282.7
+            }
+          ]
+        },
+        {
+          "name": "camera",
+          "wallMs": 3244.8,
+          "ticks": 17,
+          "gameSeconds": 3.4,
+          "frames": {
+            "count": 139,
+            "p50": 16.7,
+            "p95": 33.5,
+            "max": 450,
+            "total": 3250
+          },
+          "longtasks": {
+            "count": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:710",
+              "ms": 351.5
+            },
+            {
+              "name": "settle src/ui/onlinePreparationClient.ts:34",
+              "ms": 311.2
+            },
+            {
+              "name": "start src/ui/onlinePreparationClient.ts:55",
+              "ms": 189.5
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "wallMs": 2664.9,
+          "ticks": 12,
+          "gameSeconds": 2.6,
+          "frames": {
+            "count": 111,
+            "p50": 16.7,
+            "p95": 33.9,
+            "max": 467,
+            "total": 2649.7
+          },
+          "longtasks": {
+            "count": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:710",
+              "ms": 289.5
+            },
+            {
+              "name": "settle src/ui/onlinePreparationClient.ts:34",
+              "ms": 253.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "final-baseline-pan-3",
+      "scene": "pan",
+      "variant": "baseline",
+      "sample": 3,
+      "settled": true,
+      "errors": [],
+      "browser": "155.0.4283.45",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "stages": [
+        {
+          "name": "cheat",
+          "wallMs": 2893.5,
+          "ticks": 3,
+          "gameSeconds": 0.8,
+          "frames": {
+            "count": 20,
+            "p50": 16.7,
+            "p95": 1866.5,
+            "max": 1866.5,
+            "total": 2883.3
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 1834,
+            "p95": 1834,
+            "max": 1834,
+            "total": 1913
+          },
+          "hot": [
+            {
+              "name": "runCommands src/core/commands/parse.ts:46",
+              "ms": 1716.5
+            },
+            {
+              "name": "S src/ui/studio/Tools.tsx:626",
+              "ms": 1716.5
+            },
+            {
+              "name": "onKeyDown src/ui/studio/Tools.tsx:678",
+              "ms": 1716.5
+            },
+            {
+              "name": "runStudioTestCode src/ui/studio/Tools.tsx:587",
+              "ms": 1715
+            },
+            {
+              "name": "runCommand src/core/commands/parse.ts:23",
+              "ms": 1715
+            },
+            {
+              "name": "executeTestCode src/content/testing/cheats.ts:79",
+              "ms": 1709.8
+            },
+            {
+              "name": "unlockAll src/content/testing/cheats.ts:38",
+              "ms": 1707.3
+            },
+            {
+              "name": "fillGraduationProduction src/content/testing/productionPresets.ts:178",
+              "ms": 1464.5
+            }
+          ]
+        },
+        {
+          "name": "open",
+          "wallMs": 2903.8,
+          "ticks": 12,
+          "gameSeconds": 5,
+          "frames": {
+            "count": 63,
+            "p50": 16.7,
+            "p95": 116.7,
+            "max": 800.1,
+            "total": 2916.7
+          },
+          "longtasks": {
+            "count": 4,
+            "p50": 93,
+            "p95": 776,
+            "max": 776,
+            "total": 1027
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 972.9
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 932.6
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 931
+            },
+            {
+              "name": "batch src/core/economy/speedrun.ts:35",
+              "ms": 554.9
+            },
+            {
+              "name": "actionBatch src/core/economy/game.ts:125",
+              "ms": 554.9
+            },
+            {
+              "name": "runFamiliars src/core/economy/game.ts:3084",
+              "ms": 458.9
+            },
+            {
+              "name": " src/core/economy/game.ts:3087",
+              "ms": 457.5
+            },
+            {
+              "name": "productionShape src/core/economy/game.ts:628",
+              "ms": 384.9
+            }
+          ]
+        },
+        {
+          "name": "idle",
+          "wallMs": 4104.9,
+          "ticks": 37,
+          "gameSeconds": 4.1,
+          "frames": {
+            "count": 207,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 516.7,
+            "total": 4099.8
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 72,
+            "p95": 72,
+            "max": 72,
+            "total": 129
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 251.7
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 242.3
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 242.3
+            }
+          ]
+        },
+        {
+          "name": "camera",
+          "wallMs": 3217.5,
+          "ticks": 28,
+          "gameSeconds": 3.2,
+          "frames": {
+            "count": 136,
+            "p50": 16.7,
+            "p95": 50,
+            "max": 516.7,
+            "total": 3216.6
+          },
+          "longtasks": {
+            "count": 3,
+            "p50": 63,
+            "p95": 66,
+            "max": 66,
+            "total": 184
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 279.8
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 271.9
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 270.4
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "wallMs": 2669.4,
+          "ticks": 22,
+          "gameSeconds": 2.7,
+          "frames": {
+            "count": 100,
+            "p50": 16.7,
+            "p95": 66.7,
+            "max": 533.3,
+            "total": 2666.6
+          },
+          "longtasks": {
+            "count": 4,
+            "p50": 61,
+            "p95": 79,
+            "max": 79,
+            "total": 259
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 281.7
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 274
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 274
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "final-candidate-pan-3",
+      "scene": "pan",
+      "variant": "candidate",
+      "sample": 3,
+      "settled": true,
+      "errors": [],
+      "browser": "155.0.4283.45",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "stages": [
+        {
+          "name": "cheat",
+          "wallMs": 3096.6,
+          "ticks": 0,
+          "gameSeconds": 0,
+          "frames": {
+            "count": 140,
+            "p50": 16.7,
+            "p95": 16.9,
+            "max": 566.7,
+            "total": 3049.9
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 94,
+            "p95": 94,
+            "max": 94,
+            "total": 163
+          },
+          "hot": [
+            {
+              "name": "notice src/core/economy/game.ts:2923",
+              "ms": 57.5
+            },
+            {
+              "name": " src/ui/studio/Studio.tsx:256",
+              "ms": 57.5
+            },
+            {
+              "name": "sfx src/ui/audio/sfx.ts:92",
+              "ms": 55.9
+            },
+            {
+              "name": " src/ui/shell/Toasts.tsx:41",
+              "ms": 55.9
+            }
+          ]
+        },
+        {
+          "name": "open",
+          "wallMs": 2237.7,
+          "ticks": 2,
+          "gameSeconds": 4.8,
+          "frames": {
+            "count": 71,
+            "p50": 16.7,
+            "p95": 66.7,
+            "max": 783.3,
+            "total": 2283.3
+          },
+          "longtasks": {
+            "count": 1,
+            "p50": 88,
+            "p95": 88,
+            "max": 88,
+            "total": 88
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:710",
+              "ms": 123.6
+            },
+            {
+              "name": "settle src/ui/onlinePreparationClient.ts:34",
+              "ms": 115
+            }
+          ]
+        },
+        {
+          "name": "idle",
+          "wallMs": 4082.7,
+          "ticks": 24,
+          "gameSeconds": 4.6,
+          "frames": {
+            "count": 210,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 483.5,
+            "total": 4083.2
+          },
+          "longtasks": {
+            "count": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:710",
+              "ms": 338.7
+            },
+            {
+              "name": "settle src/ui/onlinePreparationClient.ts:34",
+              "ms": 310
+            },
+            {
+              "name": "start src/ui/onlinePreparationClient.ts:55",
+              "ms": 191.4
+            },
+            {
+              "name": "serialize src/core/save/save.ts:56",
+              "ms": 149
+            }
+          ]
+        },
+        {
+          "name": "camera",
+          "wallMs": 3079.6,
+          "ticks": 15,
+          "gameSeconds": 3,
+          "frames": {
+            "count": 141,
+            "p50": 16.7,
+            "p95": 33.3,
+            "max": 450.1,
+            "total": 3083.3
+          },
+          "longtasks": {
+            "count": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:710",
+              "ms": 248.3
+            },
+            {
+              "name": "settle src/ui/onlinePreparationClient.ts:34",
+              "ms": 221.5
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "wallMs": 2762.8,
+          "ticks": 12,
+          "gameSeconds": 2.6,
+          "frames": {
+            "count": 112,
+            "p50": 16.7,
+            "p95": 39.2,
+            "max": 453.8,
+            "total": 2701.9
+          },
+          "longtasks": {
+            "count": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:710",
+              "ms": 265.9
+            },
+            {
+              "name": "settle src/ui/onlinePreparationClient.ts:34",
+              "ms": 240.7
+            },
+            {
+              "name": "start src/ui/onlinePreparationClient.ts:55",
+              "ms": 142.5
+            },
+            {
+              "name": "serialize src/core/save/save.ts:56",
+              "ms": 130.7
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "recompute": {
+    "inputSHA256": "dbaa02e6dec827a44d1387360bedab2d1bb1f6b6230d8c6c4c02d6fe5f69764b",
+    "timingNote": "Sequential in-process diagnostic replay with invalidation tracing. Not a browser-frame or independent cold-process benchmark.",
+    "modes": [
+      {
+        "mode": "normal",
+        "stateEqual": true,
+        "eventsEqual": true,
+        "results": [
+          {
+            "preflight": false,
+            "ticks": [
+              {
+                "ms": 2654.8037000000004,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 9,
+                "seeded": 0
+              },
+              {
+                "ms": 12.084899999999834,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.17250000000058208,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.09749999999985448,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 135.64080000000104,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 8.177700000000186,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.14729999999872234,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.1401000000005297,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.129400000001624,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 130.40980000000127,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 95.1312999999991,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 6,
+                "seeded": 0
+              },
+              {
+                "ms": 0.22949999999946158,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.17000000000007276,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.1412000000000262,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 154.32420000000093,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 79.49779999999919,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 6,
+                "seeded": 0
+              },
+              {
+                "ms": 0.12600000000020373,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.0886000000009517,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.09659999999894353,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 117.13040000000001,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 5.331700000000637,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.09409999999843421,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.1485000000011496,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.10640000000057626,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 181.6237999999994,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 7.612500000001091,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.12669999999889114,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.10969999999906577,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.08699999999953434,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 101.55919999999969,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 8.119400000001406,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.09979999999995925,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.11070000000108848,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.08020000000033178,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 85.03820000000087,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 8.01679999999942,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.10269999999945867,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.07370000000082655,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.13729999999850406,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 56.768200000000434,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              }
+            ],
+            "stateSHA256": "bd7f0f85e5f73f76d87358bd2d4818af095f244887a38566bf39b105b9b5dc93",
+            "eventsSHA256": "b11301510ca42d4d107d935fea3543d7aa27513c21bf2eedc129be21158dd345",
+            "shapes": [
+              {
+                "id": "d22",
+                "key": "c9eb86eee141db9c20d7147810ecac5828596e962d58ba276164a70a15ea1a83",
+                "keyBytes": 10792,
+                "source": "cold",
+                "seeded": false
+              },
+              {
+                "id": "d33",
+                "key": "188bcccd167a6d7e37097c71479bf49b4cd8a7d46476c531016a8eb6d69a98a9",
+                "keyBytes": 10792,
+                "source": "cold",
+                "seeded": false
+              },
+              {
+                "id": "d44",
+                "key": "e87bfa01aeadb0606ce4fa072cafc7ef1e363f85e9ac2be8d318b1ea7eb5f56a",
+                "keyBytes": 10792,
+                "source": "cold",
+                "seeded": false
+              },
+              {
+                "id": "d55",
+                "key": "ace960bb942ec157c65704aa7713a7dafe0f9ce106c31e438411635591756bc4",
+                "keyBytes": 10792,
+                "source": "cold",
+                "seeded": false
+              },
+              {
+                "id": "d66",
+                "key": "2995ba80c5df3caaa9b7e9b7764fa3166f9e50ca4122e1ae97bde986997ede0f",
+                "keyBytes": 10792,
+                "source": "cold",
+                "seeded": false
+              },
+              {
+                "id": "d67",
+                "key": "2dffd211c8ca9d015d4061ad73335778b525cd4666f0884c4022f4d92566e4e2",
+                "keyBytes": 10674,
+                "source": "cold",
+                "seeded": false
+              },
+              {
+                "id": "d12",
+                "key": "2dffd211c8ca9d015d4061ad73335778b525cd4666f0884c4022f4d92566e4e2",
+                "keyBytes": 10674,
+                "source": "cold",
+                "seeded": false
+              },
+              {
+                "id": "d13",
+                "key": "b52b981b273a88a0127c1e4303f5506d74e4822545520e89ca51e9b12bc507a3",
+                "keyBytes": 10684,
+                "source": "cold",
+                "seeded": false
+              },
+              {
+                "id": "d15",
+                "key": "87042c419b6c6e30e2af5d55c2890a018b4efa34a4ef408a0d1cbe42873f72e4",
+                "keyBytes": 10708,
+                "source": "cold",
+                "seeded": false
+              },
+              {
+                "id": "d22",
+                "key": "9621e726ed186b1700d19674e7e251219568b53791dc1c2de4686f5737499adc",
+                "keyBytes": 10894,
+                "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:180:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                "seeded": false
+              },
+              {
+                "id": "d33",
+                "key": "5c66d1a5932fde1527661a0a7dc326299cdf218d1232bbd75a8928b2e64e4c14",
+                "keyBytes": 10894,
+                "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:180:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                "seeded": false
+              },
+              {
+                "id": "d44",
+                "key": "2c4a15095dd42adfdccac2685826c5f93dc2f1cb2d676dbc6d7ca1a826b82177",
+                "keyBytes": 10894,
+                "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:180:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                "seeded": false
+              },
+              {
+                "id": "d55",
+                "key": "bf48e5f937cbb4ab34d7b16ebc314056f83983327388dc8d73547be4e22a80da",
+                "keyBytes": 10894,
+                "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:180:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                "seeded": false
+              },
+              {
+                "id": "d66",
+                "key": "b47107f1145e16d3d433d512d1af5b1ff94df2d8dc418dbffb3115752e61b070",
+                "keyBytes": 10894,
+                "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:180:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                "seeded": false
+              },
+              {
+                "id": "d67",
+                "key": "26e06962a4e08ba962379ebfa9992b319586bb4f5285e8713119736500da7e1c",
+                "keyBytes": 10776,
+                "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:180:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                "seeded": false
+              },
+              {
+                "id": "d22",
+                "key": "c9eb86eee141db9c20d7147810ecac5828596e962d58ba276164a70a15ea1a83",
+                "keyBytes": 10792,
+                "source": "at eval (D:/games/sigilwright/src/core/economy/game.ts:1269:9) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:54:54) / at Game.actionBatch (D:/games/sigilwright/src/core/economy/game.ts:137:32)",
+                "seeded": false
+              },
+              {
+                "id": "d33",
+                "key": "188bcccd167a6d7e37097c71479bf49b4cd8a7d46476c531016a8eb6d69a98a9",
+                "keyBytes": 10792,
+                "source": "at eval (D:/games/sigilwright/src/core/economy/game.ts:1269:9) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:54:54) / at Game.actionBatch (D:/games/sigilwright/src/core/economy/game.ts:137:32)",
+                "seeded": false
+              },
+              {
+                "id": "d44",
+                "key": "e87bfa01aeadb0606ce4fa072cafc7ef1e363f85e9ac2be8d318b1ea7eb5f56a",
+                "keyBytes": 10792,
+                "source": "at eval (D:/games/sigilwright/src/core/economy/game.ts:1269:9) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:54:54) / at Game.actionBatch (D:/games/sigilwright/src/core/economy/game.ts:137:32)",
+                "seeded": false
+              },
+              {
+                "id": "d55",
+                "key": "ace960bb942ec157c65704aa7713a7dafe0f9ce106c31e438411635591756bc4",
+                "keyBytes": 10792,
+                "source": "at eval (D:/games/sigilwright/src/core/economy/game.ts:1269:9) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:54:54) / at Game.actionBatch (D:/games/sigilwright/src/core/economy/game.ts:137:32)",
+                "seeded": false
+              },
+              {
+                "id": "d66",
+                "key": "2995ba80c5df3caaa9b7e9b7764fa3166f9e50ca4122e1ae97bde986997ede0f",
+                "keyBytes": 10792,
+                "source": "at eval (D:/games/sigilwright/src/core/economy/game.ts:1269:9) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:54:54) / at Game.actionBatch (D:/games/sigilwright/src/core/economy/game.ts:137:32)",
+                "seeded": false
+              },
+              {
+                "id": "d67",
+                "key": "2dffd211c8ca9d015d4061ad73335778b525cd4666f0884c4022f4d92566e4e2",
+                "keyBytes": 10674,
+                "source": "at eval (D:/games/sigilwright/src/core/economy/game.ts:1269:9) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:54:54) / at Game.actionBatch (D:/games/sigilwright/src/core/economy/game.ts:137:32)",
+                "seeded": false
+              }
+            ],
+            "invalidations": {
+              "total": 1380,
+              "grouped": [
+                {
+                  "what": "stats",
+                  "source": "at eval (D:/games/sigilwright/src/content/economy/sub-progression.ts:156:17) / at eval (D:/games/sigilwright/src/core/economy/game.ts:4069:40) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:54:54)",
+                  "count": 1
+                },
+                {
+                  "what": "stats",
+                  "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3872:34) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:54:54)",
+                  "count": 408
+                },
+                {
+                  "what": "stats",
+                  "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/chapter2.ts:508:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                  "count": 274
+                },
+                {
+                  "what": "stats",
+                  "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/chapter2.ts:527:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                  "count": 405
+                },
+                {
+                  "what": "stats",
+                  "source": "at Game.applyCurioFloors (D:/games/sigilwright/src/core/economy/game.ts:3700:21) / at Game.ascend (D:/games/sigilwright/src/core/economy/game.ts:2108:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:192:42)",
+                  "count": 7
+                },
+                {
+                  "what": "stats",
+                  "source": "at Game.ascend (D:/games/sigilwright/src/core/economy/game.ts:2109:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:192:42) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                  "count": 7
+                },
+                {
+                  "what": "stats",
+                  "source": "at eval (D:/games/sigilwright/src/core/economy/game.ts:1269:9) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:54:54) / at Game.actionBatch (D:/games/sigilwright/src/core/economy/game.ts:137:32)",
+                  "count": 91
+                },
+                {
+                  "what": "stats",
+                  "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:180:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                  "count": 187
+                }
+              ]
+            }
+          },
+          {
+            "preflight": true,
+            "ticks": [
+              {
+                "ms": 48.60950000000048,
+                "preparationMs": 1701.408300000001,
+                "rows": 15,
+                "stores": 9,
+                "seeded": 9
+              },
+              {
+                "ms": 12.046100000001388,
+                "preparationMs": 464.0802999999996,
+                "rows": 12,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.17360000000007858,
+                "preparationMs": 0,
+                "rows": 12,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.1087999999999738,
+                "preparationMs": 0,
+                "rows": 12,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 85.55749999999898,
+                "preparationMs": 0,
+                "rows": 12,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 7.5666999999994005,
+                "preparationMs": 462.52629999999954,
+                "rows": 12,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.10380000000077416,
+                "preparationMs": 0,
+                "rows": 12,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.0885999999991327,
+                "preparationMs": 0,
+                "rows": 12,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.09159999999974389,
+                "preparationMs": 0,
+                "rows": 12,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 93.78120000000126,
+                "preparationMs": 0,
+                "rows": 12,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 10.653999999998632,
+                "preparationMs": 352.4529000000002,
+                "rows": 12,
+                "stores": 6,
+                "seeded": 6
+              },
+              {
+                "ms": 0.12529999999969732,
+                "preparationMs": 0,
+                "rows": 12,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.07379999999830034,
+                "preparationMs": 0,
+                "rows": 12,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.07640000000174041,
+                "preparationMs": 0,
+                "rows": 12,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 79.20579999999973,
+                "preparationMs": 0,
+                "rows": 12,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 7.926899999998568,
+                "preparationMs": 253.95980000000054,
+                "rows": 6,
+                "stores": 6,
+                "seeded": 6
+              },
+              {
+                "ms": 0.08870000000024447,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.07520000000295113,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.07200000000011642,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 80.28910000000178,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 7.198899999999412,
+                "preparationMs": 199.64170000000013,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.12099999999918509,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.09159999999974389,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.09089999999923748,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 68.34490000000005,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 8.385000000002037,
+                "preparationMs": 213.84579999999914,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.08719999999811989,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.07219999999870197,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.06970000000001164,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 80.40790000000197,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 5.162999999996828,
+                "preparationMs": 145.9439999999995,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.05370000000038999,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.04019999999945867,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.04019999999945867,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 59.39349999999831,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 7.6085000000020955,
+                "preparationMs": 113.2536,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.08499999999912689,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.11040000000139116,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.07450000000244472,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 22.592499999998836,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              }
+            ],
+            "stateSHA256": "bd7f0f85e5f73f76d87358bd2d4818af095f244887a38566bf39b105b9b5dc93",
+            "eventsSHA256": "b11301510ca42d4d107d935fea3543d7aa27513c21bf2eedc129be21158dd345",
+            "shapes": [
+              {
+                "id": "d22",
+                "key": "c9eb86eee141db9c20d7147810ecac5828596e962d58ba276164a70a15ea1a83",
+                "keyBytes": 10792,
+                "source": "cold",
+                "seeded": true
+              },
+              {
+                "id": "d33",
+                "key": "188bcccd167a6d7e37097c71479bf49b4cd8a7d46476c531016a8eb6d69a98a9",
+                "keyBytes": 10792,
+                "source": "cold",
+                "seeded": true
+              },
+              {
+                "id": "d44",
+                "key": "e87bfa01aeadb0606ce4fa072cafc7ef1e363f85e9ac2be8d318b1ea7eb5f56a",
+                "keyBytes": 10792,
+                "source": "cold",
+                "seeded": true
+              },
+              {
+                "id": "d55",
+                "key": "ace960bb942ec157c65704aa7713a7dafe0f9ce106c31e438411635591756bc4",
+                "keyBytes": 10792,
+                "source": "cold",
+                "seeded": true
+              },
+              {
+                "id": "d66",
+                "key": "2995ba80c5df3caaa9b7e9b7764fa3166f9e50ca4122e1ae97bde986997ede0f",
+                "keyBytes": 10792,
+                "source": "cold",
+                "seeded": true
+              },
+              {
+                "id": "d67",
+                "key": "2dffd211c8ca9d015d4061ad73335778b525cd4666f0884c4022f4d92566e4e2",
+                "keyBytes": 10674,
+                "source": "cold",
+                "seeded": true
+              },
+              {
+                "id": "d12",
+                "key": "2dffd211c8ca9d015d4061ad73335778b525cd4666f0884c4022f4d92566e4e2",
+                "keyBytes": 10674,
+                "source": "cold",
+                "seeded": true
+              },
+              {
+                "id": "d13",
+                "key": "b52b981b273a88a0127c1e4303f5506d74e4822545520e89ca51e9b12bc507a3",
+                "keyBytes": 10684,
+                "source": "cold",
+                "seeded": true
+              },
+              {
+                "id": "d15",
+                "key": "87042c419b6c6e30e2af5d55c2890a018b4efa34a4ef408a0d1cbe42873f72e4",
+                "keyBytes": 10708,
+                "source": "cold",
+                "seeded": true
+              },
+              {
+                "id": "d22",
+                "key": "9621e726ed186b1700d19674e7e251219568b53791dc1c2de4686f5737499adc",
+                "keyBytes": 10894,
+                "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:180:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                "seeded": true
+              },
+              {
+                "id": "d33",
+                "key": "5c66d1a5932fde1527661a0a7dc326299cdf218d1232bbd75a8928b2e64e4c14",
+                "keyBytes": 10894,
+                "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:180:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                "seeded": true
+              },
+              {
+                "id": "d44",
+                "key": "2c4a15095dd42adfdccac2685826c5f93dc2f1cb2d676dbc6d7ca1a826b82177",
+                "keyBytes": 10894,
+                "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:180:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                "seeded": true
+              },
+              {
+                "id": "d55",
+                "key": "bf48e5f937cbb4ab34d7b16ebc314056f83983327388dc8d73547be4e22a80da",
+                "keyBytes": 10894,
+                "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:180:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                "seeded": true
+              },
+              {
+                "id": "d66",
+                "key": "b47107f1145e16d3d433d512d1af5b1ff94df2d8dc418dbffb3115752e61b070",
+                "keyBytes": 10894,
+                "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:180:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                "seeded": true
+              },
+              {
+                "id": "d67",
+                "key": "26e06962a4e08ba962379ebfa9992b319586bb4f5285e8713119736500da7e1c",
+                "keyBytes": 10776,
+                "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:180:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                "seeded": true
+              },
+              {
+                "id": "d22",
+                "key": "c9eb86eee141db9c20d7147810ecac5828596e962d58ba276164a70a15ea1a83",
+                "keyBytes": 10792,
+                "source": "at eval (D:/games/sigilwright/src/core/economy/game.ts:1269:9) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:54:54) / at Game.actionBatch (D:/games/sigilwright/src/core/economy/game.ts:137:32)",
+                "seeded": true
+              },
+              {
+                "id": "d33",
+                "key": "188bcccd167a6d7e37097c71479bf49b4cd8a7d46476c531016a8eb6d69a98a9",
+                "keyBytes": 10792,
+                "source": "at eval (D:/games/sigilwright/src/core/economy/game.ts:1269:9) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:54:54) / at Game.actionBatch (D:/games/sigilwright/src/core/economy/game.ts:137:32)",
+                "seeded": true
+              },
+              {
+                "id": "d44",
+                "key": "e87bfa01aeadb0606ce4fa072cafc7ef1e363f85e9ac2be8d318b1ea7eb5f56a",
+                "keyBytes": 10792,
+                "source": "at eval (D:/games/sigilwright/src/core/economy/game.ts:1269:9) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:54:54) / at Game.actionBatch (D:/games/sigilwright/src/core/economy/game.ts:137:32)",
+                "seeded": true
+              },
+              {
+                "id": "d55",
+                "key": "ace960bb942ec157c65704aa7713a7dafe0f9ce106c31e438411635591756bc4",
+                "keyBytes": 10792,
+                "source": "at eval (D:/games/sigilwright/src/core/economy/game.ts:1269:9) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:54:54) / at Game.actionBatch (D:/games/sigilwright/src/core/economy/game.ts:137:32)",
+                "seeded": true
+              },
+              {
+                "id": "d66",
+                "key": "2995ba80c5df3caaa9b7e9b7764fa3166f9e50ca4122e1ae97bde986997ede0f",
+                "keyBytes": 10792,
+                "source": "at eval (D:/games/sigilwright/src/core/economy/game.ts:1269:9) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:54:54) / at Game.actionBatch (D:/games/sigilwright/src/core/economy/game.ts:137:32)",
+                "seeded": true
+              },
+              {
+                "id": "d67",
+                "key": "2dffd211c8ca9d015d4061ad73335778b525cd4666f0884c4022f4d92566e4e2",
+                "keyBytes": 10674,
+                "source": "at eval (D:/games/sigilwright/src/core/economy/game.ts:1269:9) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:54:54) / at Game.actionBatch (D:/games/sigilwright/src/core/economy/game.ts:137:32)",
+                "seeded": true
+              }
+            ],
+            "invalidations": {
+              "total": 1380,
+              "grouped": [
+                {
+                  "what": "stats",
+                  "source": "at eval (D:/games/sigilwright/src/content/economy/sub-progression.ts:156:17) / at eval (D:/games/sigilwright/src/core/economy/game.ts:4069:40) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:54:54)",
+                  "count": 1
+                },
+                {
+                  "what": "stats",
+                  "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3872:34) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:54:54)",
+                  "count": 408
+                },
+                {
+                  "what": "stats",
+                  "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/chapter2.ts:508:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                  "count": 274
+                },
+                {
+                  "what": "stats",
+                  "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/chapter2.ts:527:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                  "count": 405
+                },
+                {
+                  "what": "stats",
+                  "source": "at Game.applyCurioFloors (D:/games/sigilwright/src/core/economy/game.ts:3700:21) / at Game.ascend (D:/games/sigilwright/src/core/economy/game.ts:2108:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:192:42)",
+                  "count": 7
+                },
+                {
+                  "what": "stats",
+                  "source": "at Game.ascend (D:/games/sigilwright/src/core/economy/game.ts:2109:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:192:42) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                  "count": 7
+                },
+                {
+                  "what": "stats",
+                  "source": "at eval (D:/games/sigilwright/src/core/economy/game.ts:1269:9) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:54:54) / at Game.actionBatch (D:/games/sigilwright/src/core/economy/game.ts:137:32)",
+                  "count": 91
+                },
+                {
+                  "what": "stats",
+                  "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:180:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                  "count": 187
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "mode": "speedrun",
+        "stateEqual": true,
+        "eventsEqual": true,
+        "results": [
+          {
+            "preflight": false,
+            "ticks": [
+              {
+                "ms": 869.7310999999972,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 9,
+                "seeded": 0
+              },
+              {
+                "ms": 3.153999999998632,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.09280000000217115,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.14219999999841093,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 63.79249999999956,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 3.9642000000021653,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.107399999997142,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.0738999999994121,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.0944999999992433,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 79.36390000000029,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 64.00959999999759,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 6,
+                "seeded": 0
+              },
+              {
+                "ms": 0.0750000000007276,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.0419000000001688,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.03649999999834108,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 80.29609999999957,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 55.99409999999989,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 6,
+                "seeded": 0
+              },
+              {
+                "ms": 0.08369999999922584,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.07449999999880674,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.06899999999950523,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 90.38600000000224,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 4.303799999997864,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.08799999999973807,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.07860000000073342,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.07379999999830034,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 71.96710000000166,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 3.7286999999996624,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.08829999999943539,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.07569999999759602,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.06779999999707798,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 76.65509999999995,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 2.4192000000002736,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.07070000000021537,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.08880000000135624,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.08539999999993597,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 65.1948999999986,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 4.290400000001682,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.12480000000141445,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.08520000000135042,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.3676999999988766,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 27.163399999997637,
+                "preparationMs": 0,
+                "rows": 0,
+                "stores": 0,
+                "seeded": 0
+              }
+            ],
+            "stateSHA256": "5da8b925b58f92cfc1ce3fd81430f3fca8eee602340979dbccce12c01334b250",
+            "eventsSHA256": "b11301510ca42d4d107d935fea3543d7aa27513c21bf2eedc129be21158dd345",
+            "shapes": [
+              {
+                "id": "d22",
+                "key": "c9eb86eee141db9c20d7147810ecac5828596e962d58ba276164a70a15ea1a83",
+                "keyBytes": 10792,
+                "source": "cold",
+                "seeded": false
+              },
+              {
+                "id": "d33",
+                "key": "188bcccd167a6d7e37097c71479bf49b4cd8a7d46476c531016a8eb6d69a98a9",
+                "keyBytes": 10792,
+                "source": "cold",
+                "seeded": false
+              },
+              {
+                "id": "d44",
+                "key": "e87bfa01aeadb0606ce4fa072cafc7ef1e363f85e9ac2be8d318b1ea7eb5f56a",
+                "keyBytes": 10792,
+                "source": "cold",
+                "seeded": false
+              },
+              {
+                "id": "d55",
+                "key": "ace960bb942ec157c65704aa7713a7dafe0f9ce106c31e438411635591756bc4",
+                "keyBytes": 10792,
+                "source": "cold",
+                "seeded": false
+              },
+              {
+                "id": "d66",
+                "key": "2995ba80c5df3caaa9b7e9b7764fa3166f9e50ca4122e1ae97bde986997ede0f",
+                "keyBytes": 10792,
+                "source": "cold",
+                "seeded": false
+              },
+              {
+                "id": "d67",
+                "key": "2dffd211c8ca9d015d4061ad73335778b525cd4666f0884c4022f4d92566e4e2",
+                "keyBytes": 10674,
+                "source": "cold",
+                "seeded": false
+              },
+              {
+                "id": "d12",
+                "key": "2dffd211c8ca9d015d4061ad73335778b525cd4666f0884c4022f4d92566e4e2",
+                "keyBytes": 10674,
+                "source": "cold",
+                "seeded": false
+              },
+              {
+                "id": "d13",
+                "key": "b52b981b273a88a0127c1e4303f5506d74e4822545520e89ca51e9b12bc507a3",
+                "keyBytes": 10684,
+                "source": "cold",
+                "seeded": false
+              },
+              {
+                "id": "d15",
+                "key": "87042c419b6c6e30e2af5d55c2890a018b4efa34a4ef408a0d1cbe42873f72e4",
+                "keyBytes": 10708,
+                "source": "cold",
+                "seeded": false
+              },
+              {
+                "id": "d22",
+                "key": "9621e726ed186b1700d19674e7e251219568b53791dc1c2de4686f5737499adc",
+                "keyBytes": 10894,
+                "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:180:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                "seeded": false
+              },
+              {
+                "id": "d33",
+                "key": "5c66d1a5932fde1527661a0a7dc326299cdf218d1232bbd75a8928b2e64e4c14",
+                "keyBytes": 10894,
+                "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:180:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                "seeded": false
+              },
+              {
+                "id": "d44",
+                "key": "2c4a15095dd42adfdccac2685826c5f93dc2f1cb2d676dbc6d7ca1a826b82177",
+                "keyBytes": 10894,
+                "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:180:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                "seeded": false
+              },
+              {
+                "id": "d55",
+                "key": "bf48e5f937cbb4ab34d7b16ebc314056f83983327388dc8d73547be4e22a80da",
+                "keyBytes": 10894,
+                "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:180:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                "seeded": false
+              },
+              {
+                "id": "d66",
+                "key": "b47107f1145e16d3d433d512d1af5b1ff94df2d8dc418dbffb3115752e61b070",
+                "keyBytes": 10894,
+                "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:180:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                "seeded": false
+              },
+              {
+                "id": "d67",
+                "key": "26e06962a4e08ba962379ebfa9992b319586bb4f5285e8713119736500da7e1c",
+                "keyBytes": 10776,
+                "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:180:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                "seeded": false
+              },
+              {
+                "id": "d22",
+                "key": "c9eb86eee141db9c20d7147810ecac5828596e962d58ba276164a70a15ea1a83",
+                "keyBytes": 10792,
+                "source": "at eval (D:/games/sigilwright/src/core/economy/game.ts:1269:9) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:54:54) / at Game.actionBatch (D:/games/sigilwright/src/core/economy/game.ts:137:32)",
+                "seeded": false
+              },
+              {
+                "id": "d33",
+                "key": "188bcccd167a6d7e37097c71479bf49b4cd8a7d46476c531016a8eb6d69a98a9",
+                "keyBytes": 10792,
+                "source": "at eval (D:/games/sigilwright/src/core/economy/game.ts:1269:9) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:54:54) / at Game.actionBatch (D:/games/sigilwright/src/core/economy/game.ts:137:32)",
+                "seeded": false
+              },
+              {
+                "id": "d44",
+                "key": "e87bfa01aeadb0606ce4fa072cafc7ef1e363f85e9ac2be8d318b1ea7eb5f56a",
+                "keyBytes": 10792,
+                "source": "at eval (D:/games/sigilwright/src/core/economy/game.ts:1269:9) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:54:54) / at Game.actionBatch (D:/games/sigilwright/src/core/economy/game.ts:137:32)",
+                "seeded": false
+              },
+              {
+                "id": "d55",
+                "key": "ace960bb942ec157c65704aa7713a7dafe0f9ce106c31e438411635591756bc4",
+                "keyBytes": 10792,
+                "source": "at eval (D:/games/sigilwright/src/core/economy/game.ts:1269:9) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:54:54) / at Game.actionBatch (D:/games/sigilwright/src/core/economy/game.ts:137:32)",
+                "seeded": false
+              },
+              {
+                "id": "d66",
+                "key": "2995ba80c5df3caaa9b7e9b7764fa3166f9e50ca4122e1ae97bde986997ede0f",
+                "keyBytes": 10792,
+                "source": "at eval (D:/games/sigilwright/src/core/economy/game.ts:1269:9) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:54:54) / at Game.actionBatch (D:/games/sigilwright/src/core/economy/game.ts:137:32)",
+                "seeded": false
+              },
+              {
+                "id": "d67",
+                "key": "2dffd211c8ca9d015d4061ad73335778b525cd4666f0884c4022f4d92566e4e2",
+                "keyBytes": 10674,
+                "source": "at eval (D:/games/sigilwright/src/core/economy/game.ts:1269:9) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:54:54) / at Game.actionBatch (D:/games/sigilwright/src/core/economy/game.ts:137:32)",
+                "seeded": false
+              }
+            ],
+            "invalidations": {
+              "total": 1380,
+              "grouped": [
+                {
+                  "what": "stats",
+                  "source": "at eval (D:/games/sigilwright/src/content/economy/sub-progression.ts:156:17) / at eval (D:/games/sigilwright/src/core/economy/game.ts:4069:40) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:59:11)",
+                  "count": 1
+                },
+                {
+                  "what": "stats",
+                  "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3872:34) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:59:11)",
+                  "count": 408
+                },
+                {
+                  "what": "stats",
+                  "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/chapter2.ts:508:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                  "count": 274
+                },
+                {
+                  "what": "stats",
+                  "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/chapter2.ts:527:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                  "count": 405
+                },
+                {
+                  "what": "stats",
+                  "source": "at Game.applyCurioFloors (D:/games/sigilwright/src/core/economy/game.ts:3700:21) / at Game.ascend (D:/games/sigilwright/src/core/economy/game.ts:2108:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:192:42)",
+                  "count": 7
+                },
+                {
+                  "what": "stats",
+                  "source": "at Game.ascend (D:/games/sigilwright/src/core/economy/game.ts:2109:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:192:42) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                  "count": 7
+                },
+                {
+                  "what": "stats",
+                  "source": "at eval (D:/games/sigilwright/src/core/economy/game.ts:1269:9) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:54:54) / at Game.actionBatch (D:/games/sigilwright/src/core/economy/game.ts:137:32)",
+                  "count": 91
+                },
+                {
+                  "what": "stats",
+                  "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:180:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                  "count": 187
+                }
+              ]
+            }
+          },
+          {
+            "preflight": true,
+            "ticks": [
+              {
+                "ms": 47.99010000000271,
+                "preparationMs": 1182.8122000000003,
+                "rows": 15,
+                "stores": 9,
+                "seeded": 9
+              },
+              {
+                "ms": 9.427999999999884,
+                "preparationMs": 401.34340000000157,
+                "rows": 12,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.14459999999962747,
+                "preparationMs": 0,
+                "rows": 12,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.10130000000208383,
+                "preparationMs": 0,
+                "rows": 12,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 71.73380000000179,
+                "preparationMs": 0,
+                "rows": 12,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 7.453799999999319,
+                "preparationMs": 413.8096000000005,
+                "rows": 12,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.060199999999895226,
+                "preparationMs": 0,
+                "rows": 12,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.04400000000168802,
+                "preparationMs": 0,
+                "rows": 12,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.04139999999824795,
+                "preparationMs": 0,
+                "rows": 12,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 86.16389999999956,
+                "preparationMs": 0,
+                "rows": 12,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 9.073499999998603,
+                "preparationMs": 399.2107999999971,
+                "rows": 12,
+                "stores": 6,
+                "seeded": 6
+              },
+              {
+                "ms": 0.1268000000018219,
+                "preparationMs": 0,
+                "rows": 12,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.13589999999749125,
+                "preparationMs": 0,
+                "rows": 12,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.09289999999964493,
+                "preparationMs": 0,
+                "rows": 12,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 81.78450000000157,
+                "preparationMs": 0,
+                "rows": 12,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 8.189800000000105,
+                "preparationMs": 225.22550000000047,
+                "rows": 6,
+                "stores": 6,
+                "seeded": 6
+              },
+              {
+                "ms": 0.10379999999713618,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.07920000000012806,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.07330000000001746,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 90.82159999999931,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 5.436099999998987,
+                "preparationMs": 188.3722999999991,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.08720000000175787,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.07600000000093132,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.05010000000038417,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 70.32180000000153,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 6.674300000002404,
+                "preparationMs": 183.8615000000027,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.08810000000084983,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.06899999999950523,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.09310000000186847,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 76.56559999999808,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 6.890299999999115,
+                "preparationMs": 140.82060000000274,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.09419999999954598,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.051500000001396984,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.06470000000263099,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 56.121500000001106,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 5.244700000002922,
+                "preparationMs": 109.94300000000294,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.07740000000194414,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.10850000000209548,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 0.05069999999977881,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              },
+              {
+                "ms": 16.619399999999587,
+                "preparationMs": 0,
+                "rows": 6,
+                "stores": 0,
+                "seeded": 0
+              }
+            ],
+            "stateSHA256": "5da8b925b58f92cfc1ce3fd81430f3fca8eee602340979dbccce12c01334b250",
+            "eventsSHA256": "b11301510ca42d4d107d935fea3543d7aa27513c21bf2eedc129be21158dd345",
+            "shapes": [
+              {
+                "id": "d22",
+                "key": "c9eb86eee141db9c20d7147810ecac5828596e962d58ba276164a70a15ea1a83",
+                "keyBytes": 10792,
+                "source": "cold",
+                "seeded": true
+              },
+              {
+                "id": "d33",
+                "key": "188bcccd167a6d7e37097c71479bf49b4cd8a7d46476c531016a8eb6d69a98a9",
+                "keyBytes": 10792,
+                "source": "cold",
+                "seeded": true
+              },
+              {
+                "id": "d44",
+                "key": "e87bfa01aeadb0606ce4fa072cafc7ef1e363f85e9ac2be8d318b1ea7eb5f56a",
+                "keyBytes": 10792,
+                "source": "cold",
+                "seeded": true
+              },
+              {
+                "id": "d55",
+                "key": "ace960bb942ec157c65704aa7713a7dafe0f9ce106c31e438411635591756bc4",
+                "keyBytes": 10792,
+                "source": "cold",
+                "seeded": true
+              },
+              {
+                "id": "d66",
+                "key": "2995ba80c5df3caaa9b7e9b7764fa3166f9e50ca4122e1ae97bde986997ede0f",
+                "keyBytes": 10792,
+                "source": "cold",
+                "seeded": true
+              },
+              {
+                "id": "d67",
+                "key": "2dffd211c8ca9d015d4061ad73335778b525cd4666f0884c4022f4d92566e4e2",
+                "keyBytes": 10674,
+                "source": "cold",
+                "seeded": true
+              },
+              {
+                "id": "d12",
+                "key": "2dffd211c8ca9d015d4061ad73335778b525cd4666f0884c4022f4d92566e4e2",
+                "keyBytes": 10674,
+                "source": "cold",
+                "seeded": true
+              },
+              {
+                "id": "d13",
+                "key": "b52b981b273a88a0127c1e4303f5506d74e4822545520e89ca51e9b12bc507a3",
+                "keyBytes": 10684,
+                "source": "cold",
+                "seeded": true
+              },
+              {
+                "id": "d15",
+                "key": "87042c419b6c6e30e2af5d55c2890a018b4efa34a4ef408a0d1cbe42873f72e4",
+                "keyBytes": 10708,
+                "source": "cold",
+                "seeded": true
+              },
+              {
+                "id": "d22",
+                "key": "9621e726ed186b1700d19674e7e251219568b53791dc1c2de4686f5737499adc",
+                "keyBytes": 10894,
+                "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:180:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                "seeded": true
+              },
+              {
+                "id": "d33",
+                "key": "5c66d1a5932fde1527661a0a7dc326299cdf218d1232bbd75a8928b2e64e4c14",
+                "keyBytes": 10894,
+                "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:180:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                "seeded": true
+              },
+              {
+                "id": "d44",
+                "key": "2c4a15095dd42adfdccac2685826c5f93dc2f1cb2d676dbc6d7ca1a826b82177",
+                "keyBytes": 10894,
+                "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:180:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                "seeded": true
+              },
+              {
+                "id": "d55",
+                "key": "bf48e5f937cbb4ab34d7b16ebc314056f83983327388dc8d73547be4e22a80da",
+                "keyBytes": 10894,
+                "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:180:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                "seeded": true
+              },
+              {
+                "id": "d66",
+                "key": "b47107f1145e16d3d433d512d1af5b1ff94df2d8dc418dbffb3115752e61b070",
+                "keyBytes": 10894,
+                "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:180:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                "seeded": true
+              },
+              {
+                "id": "d67",
+                "key": "26e06962a4e08ba962379ebfa9992b319586bb4f5285e8713119736500da7e1c",
+                "keyBytes": 10776,
+                "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:180:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                "seeded": true
+              },
+              {
+                "id": "d22",
+                "key": "c9eb86eee141db9c20d7147810ecac5828596e962d58ba276164a70a15ea1a83",
+                "keyBytes": 10792,
+                "source": "at eval (D:/games/sigilwright/src/core/economy/game.ts:1269:9) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:54:54) / at Game.actionBatch (D:/games/sigilwright/src/core/economy/game.ts:137:32)",
+                "seeded": true
+              },
+              {
+                "id": "d33",
+                "key": "188bcccd167a6d7e37097c71479bf49b4cd8a7d46476c531016a8eb6d69a98a9",
+                "keyBytes": 10792,
+                "source": "at eval (D:/games/sigilwright/src/core/economy/game.ts:1269:9) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:54:54) / at Game.actionBatch (D:/games/sigilwright/src/core/economy/game.ts:137:32)",
+                "seeded": true
+              },
+              {
+                "id": "d44",
+                "key": "e87bfa01aeadb0606ce4fa072cafc7ef1e363f85e9ac2be8d318b1ea7eb5f56a",
+                "keyBytes": 10792,
+                "source": "at eval (D:/games/sigilwright/src/core/economy/game.ts:1269:9) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:54:54) / at Game.actionBatch (D:/games/sigilwright/src/core/economy/game.ts:137:32)",
+                "seeded": true
+              },
+              {
+                "id": "d55",
+                "key": "ace960bb942ec157c65704aa7713a7dafe0f9ce106c31e438411635591756bc4",
+                "keyBytes": 10792,
+                "source": "at eval (D:/games/sigilwright/src/core/economy/game.ts:1269:9) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:54:54) / at Game.actionBatch (D:/games/sigilwright/src/core/economy/game.ts:137:32)",
+                "seeded": true
+              },
+              {
+                "id": "d66",
+                "key": "2995ba80c5df3caaa9b7e9b7764fa3166f9e50ca4122e1ae97bde986997ede0f",
+                "keyBytes": 10792,
+                "source": "at eval (D:/games/sigilwright/src/core/economy/game.ts:1269:9) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:54:54) / at Game.actionBatch (D:/games/sigilwright/src/core/economy/game.ts:137:32)",
+                "seeded": true
+              },
+              {
+                "id": "d67",
+                "key": "2dffd211c8ca9d015d4061ad73335778b525cd4666f0884c4022f4d92566e4e2",
+                "keyBytes": 10674,
+                "source": "at eval (D:/games/sigilwright/src/core/economy/game.ts:1269:9) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:54:54) / at Game.actionBatch (D:/games/sigilwright/src/core/economy/game.ts:137:32)",
+                "seeded": true
+              }
+            ],
+            "invalidations": {
+              "total": 1380,
+              "grouped": [
+                {
+                  "what": "stats",
+                  "source": "at eval (D:/games/sigilwright/src/content/economy/sub-progression.ts:156:17) / at eval (D:/games/sigilwright/src/core/economy/game.ts:4069:40) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:59:11)",
+                  "count": 1
+                },
+                {
+                  "what": "stats",
+                  "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3872:34) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:59:11)",
+                  "count": 408
+                },
+                {
+                  "what": "stats",
+                  "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/chapter2.ts:508:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                  "count": 274
+                },
+                {
+                  "what": "stats",
+                  "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/chapter2.ts:527:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                  "count": 405
+                },
+                {
+                  "what": "stats",
+                  "source": "at Game.applyCurioFloors (D:/games/sigilwright/src/core/economy/game.ts:3700:21) / at Game.ascend (D:/games/sigilwright/src/core/economy/game.ts:2108:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:192:42)",
+                  "count": 7
+                },
+                {
+                  "what": "stats",
+                  "source": "at Game.ascend (D:/games/sigilwright/src/core/economy/game.ts:2109:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:192:42) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                  "count": 7
+                },
+                {
+                  "what": "stats",
+                  "source": "at eval (D:/games/sigilwright/src/core/economy/game.ts:1269:9) / at SpeedrunRecorder.batch (D:/games/sigilwright/src/core/economy/speedrun.ts:54:54) / at Game.actionBatch (D:/games/sigilwright/src/core/economy/game.ts:137:32)",
+                  "count": 91
+                },
+                {
+                  "what": "stats",
+                  "source": "at Game.buyUpgrade (D:/games/sigilwright/src/core/economy/game.ts:1227:8) / at Object.act (D:/games/sigilwright/src/content/economy/progression.ts:180:28) / at eval (D:/games/sigilwright/src/core/economy/game.ts:3868:19)",
+                  "count": 187
+                }
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "production": [
+    {
+      "kind": "pan",
+      "before": {
+        "at": 6986.20000000298,
+        "playTime": 0,
+        "ticks": 0,
+        "id": "d69"
+      },
+      "after": {
+        "playTime": 5.700400000002236,
+        "ticks": 3,
+        "manaRate": "8.693086700012199e76",
+        "positive": true,
+        "ready": true,
+        "node": {
+          "id": "stress-source",
+          "type": "sigil",
+          "x": 0,
+          "y": 0,
+          "design": "d69",
+          "cfg": {
+            "combined": 1
+          }
+        },
+        "longtasks": [
+          {
+            "at": 7269.300000000745,
+            "ms": 70,
+            "phase": "production"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "kind": "nested",
+      "before": {
+        "at": 6635.89999999851,
+        "playTime": 0,
+        "ticks": 0,
+        "id": "d23"
+      },
+      "after": {
+        "playTime": 5.299199999999255,
+        "ticks": 2,
+        "manaRate": "3.9423376521971467e93",
+        "positive": true,
+        "ready": true,
+        "node": {
+          "id": "stress-source",
+          "type": "sigil",
+          "x": 0,
+          "y": 0,
+          "design": "d23",
+          "cfg": {
+            "combined": 1
+          }
+        },
+        "longtasks": [
+          {
+            "at": 7208.699999999255,
+            "ms": 87,
+            "phase": "production"
+          }
+        ],
+        "errors": []
+      }
+    }
+  ],
+  "lifecycle": {
+    "cancelled": {
+      "designs": 1,
+      "playTime": 0,
+      "previews": true,
+      "workers": [
+        {
+          "name": "shell",
+          "posts": 1,
+          "stopped": false
+        },
+        {
+          "name": "economy",
+          "posts": 1,
+          "stopped": false
+        },
+        {
+          "name": "testCode",
+          "posts": 1,
+          "stopped": true
+        }
+      ],
+      "errors": []
+    },
+    "failed": {
+      "designs": 1,
+      "playTime": 0.10119999999925494,
+      "previews": true,
+      "workers": [
+        {
+          "name": "shell",
+          "posts": 1,
+          "stopped": false
+        },
+        {
+          "name": "economy",
+          "posts": 1,
+          "stopped": false
+        },
+        {
+          "name": "testCode",
+          "posts": 1,
+          "stopped": true
+        }
+      ],
+      "errors": [
+        "testCode: Uncaught Error: injected preparation failure",
+        "Uncaught Error: injected preparation failure"
+      ]
+    },
+    "edited": {
+      "designs": 65,
+      "playTime": 0,
+      "previews": false,
+      "flag": 1,
+      "workers": [
+        {
+          "name": "shell",
+          "posts": 4,
+          "stopped": false
+        },
+        {
+          "name": "economy",
+          "posts": 1,
+          "stopped": true
+        },
+        {
+          "name": "testCode",
+          "posts": 1,
+          "stopped": true
+        },
+        {
+          "name": "library",
+          "posts": 2,
+          "stopped": true
+        },
+        {
+          "name": "economy",
+          "posts": 1,
+          "stopped": true
+        },
+        {
+          "name": "testCode",
+          "posts": 1,
+          "stopped": true
+        },
+        {
+          "name": "curve",
+          "posts": 1,
+          "stopped": false
+        }
+      ],
+      "errors": []
+    },
+    "paused": {
+      "designs": 65,
+      "playTime": 0,
+      "previews": false,
+      "workers": [
+        {
+          "name": "shell",
+          "posts": 3,
+          "stopped": false
+        },
+        {
+          "name": "testCode",
+          "posts": 1,
+          "stopped": true
+        },
+        {
+          "name": "economy",
+          "posts": 1,
+          "stopped": true
+        },
+        {
+          "name": "library",
+          "posts": 1,
+          "stopped": true
+        },
+        {
+          "name": "economy",
+          "posts": 1,
+          "stopped": true
+        },
+        {
+          "name": "library",
+          "posts": 1,
+          "stopped": true
+        },
+        {
+          "name": "testCode",
+          "posts": 1,
+          "stopped": true
+        },
+        {
+          "name": "curve",
+          "posts": 1,
+          "stopped": true
+        },
+        {
+          "name": "online",
+          "posts": 1,
+          "stopped": true
+        }
+      ],
+      "errors": [
+        "online: Uncaught Error: injected preparation failure",
+        "Uncaught Error: injected preparation failure"
+      ]
+    },
+    "resumed": {
+      "designs": 65,
+      "playTime": 5,
+      "previews": false,
+      "workers": [
+        {
+          "name": "shell",
+          "posts": 3,
+          "stopped": false
+        },
+        {
+          "name": "testCode",
+          "posts": 1,
+          "stopped": true
+        },
+        {
+          "name": "economy",
+          "posts": 1,
+          "stopped": true
+        },
+        {
+          "name": "library",
+          "posts": 1,
+          "stopped": true
+        },
+        {
+          "name": "economy",
+          "posts": 1,
+          "stopped": true
+        },
+        {
+          "name": "library",
+          "posts": 1,
+          "stopped": true
+        },
+        {
+          "name": "testCode",
+          "posts": 1,
+          "stopped": true
+        },
+        {
+          "name": "curve",
+          "posts": 1,
+          "stopped": true
+        },
+        {
+          "name": "online",
+          "posts": 1,
+          "stopped": true
+        },
+        {
+          "name": "online",
+          "posts": 1,
+          "stopped": false
+        }
+      ],
+      "errors": [
+        "online: Uncaught Error: injected preparation failure",
+        "Uncaught Error: injected preparation failure"
+      ]
+    }
+  },
+  "visual": [
+    {
+      "name": "controls-dpr1",
+      "gpuStats": {
+        "paths": 6,
+        "culled": 0,
+        "tiles": 1,
+        "pixels": 285200,
+        "ms": 42.70000000298023,
+        "backend": "webgl2",
+        "drawCalls": 2,
+        "gpuMs": 0.498688,
+        "overviewPaths": 4,
+        "firstContentMs": 25.800000000745058,
+        "batchWaitMs": 31.899999998509884,
+        "batchSubmitMs": 0.20000000298023224,
+        "frameWaits": 3,
+        "taskWaits": 6
+      },
+      "mae": 0.02548815187599081,
+      "rms": 0.300211095515935,
+      "max": 11.050980392156852,
+      "changedPixels": 44,
+      "pixels": 285200,
+      "inkA": 3129,
+      "inkB": 3134
+    },
+    {
+      "name": "controls-dpr2",
+      "gpuStats": {
+        "paths": 6,
+        "culled": 0,
+        "tiles": 1,
+        "pixels": 1140800,
+        "ms": 49.100000001490116,
+        "backend": "webgl2",
+        "drawCalls": 4,
+        "gpuMs": 0.955392,
+        "overviewPaths": 4,
+        "firstContentMs": 35.19999999925494,
+        "batchWaitMs": 38.20000000298023,
+        "batchSubmitMs": 0.3999999985098839,
+        "frameWaits": 3,
+        "taskWaits": 12
+      },
+      "mae": 0.011671844778116678,
+      "rms": 0.18015405132124504,
+      "max": 16.709803921568632,
+      "changedPixels": 27,
+      "pixels": 1140800,
+      "inkA": 10672,
+      "inkB": 10679
+    },
+    {
+      "name": "wide-stroke-halo",
+      "gpuStats": {
+        "paths": 1,
+        "culled": 0,
+        "tiles": 1,
+        "pixels": 285200,
+        "ms": 25.200000002980232,
+        "backend": "webgl2",
+        "drawCalls": 2,
+        "gpuMs": 0.156672,
+        "overviewPaths": 1,
+        "firstContentMs": 18.900000002235174,
+        "batchWaitMs": 10.50000000372529,
+        "batchSubmitMs": 0.19999999925494194,
+        "frameWaits": 2,
+        "taskWaits": 6
+      },
+      "mae": 0.0023443197755960736,
+      "rms": 0.11258010786620759,
+      "max": 13.21176470588236,
+      "changedPixels": 34,
+      "pixels": 285200,
+      "inkA": 4539,
+      "inkB": 4542
+    },
+    {
+      "name": "degenerate-fallback",
+      "gpuStats": {
+        "paths": 12,
+        "culled": 1,
+        "tiles": 2,
+        "pixels": 285200,
+        "ms": 3.800000000745058,
+        "backend": "canvas",
+        "compiledPaths": 5,
+        "deliveryMs": 0.19999999925494194,
+        "yieldMs": 0.5,
+        "firstTileMs": 3.199999999254942
+      },
+      "mae": 0,
+      "rms": 0,
+      "max": 0,
+      "changedPixels": 0,
+      "pixels": 285200,
+      "inkA": 3129,
+      "inkB": 3129
+    },
+    {
+      "name": "deep",
+      "gpuStats": {
+        "paths": 3112200,
+        "culled": 0,
+        "tiles": 1,
+        "pixels": 695600,
+        "ms": 2172.400000002235,
+        "backend": "webgl2",
+        "drawCalls": 114,
+        "gpuMs": 262.923264,
+        "overviewPaths": 9576,
+        "firstContentMs": 72.30000000074506,
+        "batchWaitMs": 1904.2000000327826,
+        "batchSubmitMs": 39.099999979138374,
+        "frameWaits": 130,
+        "taskWaits": 260
+      },
+      "mae": 0.3924111652328721,
+      "rms": 1.4815019733043784,
+      "max": 56.09803921568627,
+      "changedPixels": 7678,
+      "pixels": 695600,
+      "inkA": 153534,
+      "inkB": 153544
+    }
+  ],
+  "validation": {
+    "typecheck": true,
+    "build": true,
+    "bundleBudget": true,
+    "gzipJSKiB": 1261.9,
+    "gzipJSBudgetKiB": 2073.5,
+    "newTests": 19,
+    "focused": {
+      "files": 3,
+      "passed": 31,
+      "seconds": 39.15,
+      "output": "focused-release.txt"
+    },
+    "fullSuite": {
+      "files": 293,
+      "tests": 4134,
+      "passed": 4126,
+      "skipped": 6,
+      "failed": 2,
+      "seconds": 264.92,
+      "output": "full-suite.txt",
+      "failures": [
+        {
+          "file": "tests/paint-branches.test.ts:148",
+          "cause": "Existing D4/C4 pitch expectation, unchanged from baseline",
+          "status": "pre-existing"
+        },
+        {
+          "file": "tests/i18n.test.ts:101",
+          "cause": "New failure-status copy required the existing operational-status whitelist",
+          "status": "resolved by focused rerun"
+        }
+      ],
+      "unexpectedFailures": [],
+      "followup": {
+        "file": "tests/i18n.test.ts",
+        "passed": 4,
+        "output": "i18n-final.txt",
+        "change": "Only register game.prepare.failed as a real operational failure status; production code unchanged"
+      },
+      "note": "The complete suite was not repeated after the isolated test-classification correction. These are the original full-suite counts, not an all-green full-suite claim."
+    },
+    "nativeTiming": "Twelve sequential alternating baseline/candidate full App runs without concurrent builds, tests or browser scenarios",
+    "nativeCorrectness": "Production, visual and lifecycle checks ran concurrently with the full suite. Injected Worker errors are expected only in the isolated lifecycle context.",
+    "recomputeTiming": "In-process diagnostic, concurrently with correctness checks; state/event hashes and invalidation sources are evidence, timings are not independent performance comparisons."
+  }
+}

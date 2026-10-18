@@ -43,7 +43,6 @@ for (const name of ['tick', 'analyzeDoc', 'analysisFor', 'productionShape', 'ley
     finally {
       const ms = performance.now() - at
       telemetry.counts[name] = (telemetry.counts[name] ?? 0) + 1
-      if (name === 'tick') telemetry.ticks++
       if (ms >= 8) telemetry.calls.push({ name, at, ms, phase: telemetry.phase })
     }
   } })
@@ -123,6 +122,7 @@ async function start() {
   await initializeSaves()
   const g = new Game(), id = g.createDesign('压力测试起点', addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: .5, rot: 0 }).doc)
   replaceGame(g)
+  g.bus.on('tick', () => { telemetry.ticks++ })
   useUI.setState(s => ({ view: 'studio', studioDesign: id, settings: { ...s.settings, guide: false, music: 0, sfx: 0, reduceMotion: true, performanceWarnings: false } }))
   useStudio.getState().load(id); installDeviceWatch()
   createRoot(document.getElementById('root')!).render(<App />)

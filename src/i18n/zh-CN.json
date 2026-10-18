@@ -1337,6 +1337,7 @@
  "save.status.loading": "正在读取存档…",
  "save.status.preparing": "正在结算法阵与离线收益…",
  "save.prepare.failed": "后台结算失败，原始存档已保留。请在存档管理中备份或选择其他存档位。",
+ "game.prepare.failed": "生产准备失败，游戏时间尚未结算。请重试。",
  "save.prepare.timeout": "法阵结算超时，原始存档已保留。可以重试，或先在存档管理中备份、切换存档位。",
  "save.load.cancel": "取消读取",
  "save.load.cancelled": "已取消本次读取，原始存档保留。",
