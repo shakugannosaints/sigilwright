@@ -124,3 +124,27 @@ it('retains one Worker Game until a replacement snapshot and agrees with fresh e
   expect(overlay.mock.contexts[index]).not.toBe(overlay.mock.contexts[0])
   expect(result3).toEqual({ seq: 3, economy: packEconomy(g.economicForDoc(second, left)) })
 })
+
+it('carries ordinary draft geometry across income snapshots without re-solving or certifying the work', () => {
+  const { g, leaf } = setup(), engine = new EconomicPreviewEngine(), doc = frame()
+  g.state.designs[leaf].unresolved = true; g.invalidate()
+  const request = { seq: 1, snapshot: analysisSnapshot(g), doc, id: leaf, inspect: true }
+  engine.evaluate(request)
+  const rule = vi.spyOn(R.rules.all().find(r => r.phase === 'core')!, 'evaluate')
+  g.state.upgrades['u.aff.fire'] = 1; g.invalidate()
+  const result = engine.evaluate({ ...request, seq: 2, snapshot: analysisSnapshot(g) })
+  expect(rule).not.toHaveBeenCalled()
+  expect(result).toEqual(new EconomicPreviewEngine().evaluate({ ...request, seq: 2, snapshot: analysisSnapshot(g) }))
+  expect(g.state.designs[leaf].unresolved).toBe(true)
+})
+
+it('still recognizes names lazily after an economic-only geometry cache hit', () => {
+  const { g, leaf } = setup(), doc = frame()
+  g.inspectEconomicDoc(doc, leaf)
+  const detect = vi.spyOn(R.named.all()[0], 'detect')
+  const a = g.analyzeDoc(doc, leaf)
+  expect(detect).toHaveBeenCalled()
+  expect(a.named).toEqual(new Game().analyzeDoc(doc).named)
+  detect.mockClear(); g.analyzeDoc(doc, leaf)
+  expect(detect).not.toHaveBeenCalled()
+})

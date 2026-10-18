@@ -87,6 +87,18 @@ async function render({ request: job, scene }: Job) {
   const hex = /^#([\da-f]{6})$/i.exec(normalized)
   const rgb = hex ? [0, 2, 4].map(i => parseInt(hex[1].slice(i, i + 2), 16)) : normalized.match(/[\d.]+/g)?.slice(0, 3).map(Number) ?? [232, 196, 122]
   const fadeColors = fadeStops.map(([at, alpha]) => [at, `rgba(${rgb.join(',')},${alpha})`] as const)
+  // A scene repeats the same inks through many placements. Resolve their
+  // constant stops once, rather than allocating RGB arrays per stroked path.
+  const inkFades = new Map<string, typeof fadeColors>([[job.ink, fadeColors]])
+  const inkFade = (ink: string) => {
+    let colors = inkFades.get(ink)
+    if (!colors) {
+      const channels = /^#([\da-f]{6})$/i.exec(ink)
+      colors = channels ? fadeStops.map(([at, alpha]) => [at, `rgba(${[0, 2, 4].map(i => parseInt(channels[1].slice(i, i + 2), 16)).join(',')},${alpha})`] as const) : fadeColors
+      inkFades.set(ink, colors)
+    }
+    return colors
+  }
   let slice = performance.now()
   const pause = async () => {
     const at = performance.now(); await yieldTask()
@@ -127,6 +139,9 @@ async function render({ request: job, scene }: Job) {
           }
           ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=A.areaOpacity*job.opacity*A.nestedDepthOpacity**d.depth;ctx.drawImage(colorLayer,0,0);ctx.restore()
         }
+        // Gradient coordinates capture the current transform. Share only
+        // within this placement; children and other tiles get their own brush.
+        let lastFade: { ink: string; from: number; to: number; gradient: CanvasGradient } | undefined
         for (const path of d.paths) {
           // CSS variables are resolved on the main thread. Pigment's gold
           // edging shares the already resolved frame colour in every worker.
@@ -138,14 +153,12 @@ async function render({ request: job, scene }: Job) {
           ctx.lineWidth = width / (job.view.ppu * (path.scalingStroke ? 1 : Math.hypot(t.a, t.b)))
           ctx.setLineDash((path.dash ?? []).map(x => x / (job.view.ppu * Math.hypot(t.a, t.b))))
           if (path.fade) {
-            const g = ctx.createRadialGradient(0, 0, path.fade.from, 0, 0, path.fade.to)
-            // Canvas understands CSS colour tokens only after resolution on the
-            // main thread. A solid path / gradient share exactly the same ink.
-            // Studio paths can carry their own resolved ink.
-            const channels = /^#([\da-f]{6})$/i.exec(ink)
-            const colors = channels ? fadeStops.map(([at, alpha]) => [at, `rgba(${[0,2,4].map(i=>parseInt(channels[1].slice(i,i+2),16)).join(',')},${alpha})`] as const) : fadeColors
-            for (const [at, color] of colors) g.addColorStop(at, color)
-            ctx.strokeStyle = g
+            if (!lastFade || lastFade.ink !== ink || lastFade.from !== path.fade.from || lastFade.to !== path.fade.to) {
+              const gradient = ctx.createRadialGradient(0, 0, path.fade.from, 0, 0, path.fade.to)
+              for (const [at, color] of inkFade(ink)) gradient.addColorStop(at, color)
+              lastFade = { ink, from: path.fade.from, to: path.fade.to, gradient }
+            }
+            ctx.strokeStyle = lastFade.gradient
           }
           if (path.fill) { ctx.fillStyle = path.fill; ctx.fill(paths.get(path.d)!) }
           else ctx.stroke(paths.get(path.d)!)

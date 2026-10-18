@@ -41,9 +41,11 @@ export class EconomicPreviewClient {
 
   request(desired?: EconomicPreviewDesired) {
     if (desired?.key === this.desired?.key) return
-    const semantics = desired ? this.game.economicContextKey() : undefined
+    const semantics = desired ? this.game.geometryContextKey() : undefined
     // Refresh changed references on the same Worker after its current job.
-    // Only a changed economic context or disabled preview starts clean.
+    // Income changes queue one fresh snapshot after the current job. Killing
+    // that job on every familiar purchase starves expensive drawings forever.
+    // Changed geometry semantics or a disabled preview still start clean.
     if (!desired || semantics !== this.semantics) this.cancel()
     this.semantics = semantics
     this.desired = desired; this.quiet = Date.now(); this.changed(); this.schedule()

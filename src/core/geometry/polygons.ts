@@ -153,27 +153,63 @@ export function closedRegularPolygonsUncached(f: BoundaryInput, sides: number[])
       neighborhoods = undefined
     }
   }
-  // Points on each straight curve → which point pairs share a line.
-  const share = new Map<number, string[]>()
+  // Store point/line incidence, not every pair on each line. Dense drawings
+  // can have tens of millions of pairs but only a few incidences per corner.
+  // First-common-line order preserves the original pair owner and enumeration.
   const N = pts.length
-  const addLine = (c: Curve, owners: (a: V2, b: V2) => string[], bounds?: number[]) => {
+  const pointLines: number[][] = Array.from({ length: N }, () => [])
+  const sharedLines: { on: number[]; owners: (a: V2, b: V2) => string[]; origin: V2; nx: number; ny: number }[] = []
+  const addLine = (c: Exclude<Curve, { t: 'circle' }>, owners: (a: V2, b: V2) => string[], bounds?: number[]) => {
     const on: number[] = []
     for (let i = 0; i < N; i++) {
       const p = pts[i]
       if (bounds && (p.x < bounds[0] - INK_EPS || p.y < bounds[1] - INK_EPS || p.x > bounds[2] + INK_EPS || p.y > bounds[3] + INK_EPS)) continue
       if (distToCurve(p, c) <= INK_EPS) on.push(i)
     }
-    for (let a = 0; a < on.length; a++) for (let b = a + 1; b < on.length; b++) {
-      const k = on[a] * N + on[b]
-      if (!share.has(k)) share.set(k, owners(pts[on[a]], pts[on[b]]))
-    }
+    const index = sharedLines.length
+    const origin = c.t === 'seg' ? c.a : c.o
+    const dx = c.t === 'seg' ? c.b.x - c.a.x : c.d.x, dy = c.t === 'seg' ? c.b.y - c.a.y : c.d.y
+    const length = Math.hypot(dx, dy)
+    sharedLines.push({ on, owners, origin, nx: length ? -dy / length : 0, ny: length ? dx / length : 0 })
+    for (const i of on) pointLines[i].push(index)
   }
   lines.forEach((l, i) => addLine(l.c, () => [l.id], boxes[i]))
   // Keep the original matching order; only supply pairs that require multiple
   // contiguous pieces. Gaps remain gaps under the strict ink identity tolerance.
   for (const span of straightSpans(straight)) if (span.fragments.length > 1)
     addLine({ t: 'seg', a: span.a, b: span.b }, (a, b) => spanSources(span, a, b))
-  const lineOf = (i: number, j: number) => share.get(Math.min(i, j) * N + Math.max(i, j))
+  const firstLine = (i: number, j: number): number => {
+    const a = pointLines[i], b = pointLines[j]
+    let x = 0, y = 0
+    while (x < a.length && y < b.length) {
+      if (a[x] === b[y]) return a[x]
+      if (a[x] < b[y]) x++; else y++
+    }
+    return -1
+  }
+  const lineOf = (i: number, j: number) => {
+    const line = firstLine(i, j)
+    return line < 0 ? undefined : sharedLines[line].owners(pts[Math.min(i, j)], pts[Math.max(i, j)])
+  }
+  const nearIncidentLine = (i: number, x: number, y: number): boolean => {
+    for (const index of pointLines[i]) {
+      const line = sharedLines[index]
+      // Any acquired next corner is within tol of this prediction and INK_EPS
+      // of one of the current corner's straight curves. Test its infinite line
+      // conservatively before the grid lookup; finite coverage is still proved
+      // below. Generous roundoff padding also preserves widely spaced inputs.
+      const slack = tol + INK_EPS + 1e-9 * (1 + Math.abs(x) + Math.abs(y) + Math.abs(line.origin.x) + Math.abs(line.origin.y))
+      if (Math.abs(line.nx * (x - line.origin.x) + line.ny * (y - line.origin.y)) <= slack) return true
+    }
+    return false
+  }
+  function* pairs() {
+    for (let line = 0; line < sharedLines.length; line++) {
+      const on = sharedLines[line].on
+      for (let a = 0; a < on.length; a++) for (let b = a + 1; b < on.length; b++)
+        if (firstLine(on[a], on[b]) === line) yield on[a] * N + on[b]
+    }
+  }
   const inkIndex = new ContourIndex()
   for (const s of f.active) if (polygonFacts(s.geom, f.tol)) inkIndex.add(contour(s.geom.curves))
   const out: { sides: number; vertices: V2[]; center: V2; r: number; lines: string[] }[] = []
@@ -197,7 +233,7 @@ export function closedRegularPolygonsUncached(f: BoundaryInput, sides: number[])
   // Candidate indices are scratch storage. Accepted vertices are copied below;
   // retaining the array avoids allocating it for every rejected edge/turn.
   const idx: number[] = []
-  for (const key of share.keys()) {
+  for (const key of pairs()) {
     const i = Math.floor(key / N), j = key % N
     const edgeLength = dist(pts[i], pts[j])
     for (const { k, rotations } of turns) {
@@ -208,8 +244,10 @@ export function closedRegularPolygonsUncached(f: BoundaryInput, sides: number[])
         for (let n = 2; n < k && ok; n++) {
           const a = pts[idx[n - 2]], b = pts[idx[n - 1]]
           const dx = b.x - a.x, dy = b.y - a.y
-          const next = findXY(b.x + (0 + dx * c - dy * s), b.y + (0 + dx * s + dy * c))
-          if (next < 0 || idx.includes(next) || !lineOf(idx[n-1],next)) ok = false
+          const x = b.x + (0 + dx * c - dy * s), y = b.y + (0 + dx * s + dy * c)
+          if (!nearIncidentLine(idx[n - 1], x, y)) { ok = false; continue }
+          const next = findXY(x, y)
+          if (next < 0 || idx.includes(next) || firstLine(idx[n-1],next) < 0) ok = false
           else idx.push(next)
         }
         if (!ok) continue

@@ -111,16 +111,16 @@ function guideRunning(): boolean {
 }
 
 /** Waiting is normal; this status never blocks input or changes solve state. */
-function BackgroundWorkStatus({ pending }: { pending: boolean }) {
+function BackgroundWorkStatus({ pending, failed = false }: { pending: boolean; failed?: boolean }) {
   const [slow, setSlow] = useState(false)
   useEffect(() => {
     setSlow(false)
-    if (!pending) return
+    if (!pending || failed) return
     const timer = window.setTimeout(() => setSlow(true), 1500)
     return () => window.clearTimeout(timer)
-  }, [pending])
-  if (!pending) return null
-  return <div className="studio-work-status" role="status">{t(slow ? 'studio.work.slow' : 'studio.work.preparing')}</div>
+  }, [pending, failed])
+  if (!pending && !failed) return null
+  return <div className="studio-work-status" role="status">{t(failed ? 'analysis.failed' : slow ? 'studio.work.slow' : 'studio.work.preparing')}</div>
 }
 
 export function deleteStudioDesign(id: string): void {
@@ -240,12 +240,12 @@ function PlanarStudio() {
   const economic = useEconomicPreview(game, st.doc, st.designId, solving && !st.trial, compare, true)
   const solveContext = game.geometryContextKey(), solveVersion = game.designsKey()
   useEffect(() => {
-    const ready = solving && !pending && !economic.pending && !economic.error
+    const ready = solving && !pending && !result.error && !economic.pending && !economic.error
     const current = useStudio.getState()
     if (current.doc !== st.doc || current.designId !== st.designId || current.solveEnabled !== solveEnabled) return
     if (current.solveReady !== ready) useStudio.setState({ solveReady: ready })
     if (ready && !st.trial && st.designId && completeDesignSolve(game, st.designId, st.doc, analysis, solveContext, solveVersion, solvedProduction(analysis, economic))) saveNow()
-  }, [solving, solveEnabled, pending, st.doc, st.designId, st.trial, analysis, economic.pending, economic.error, economic.economy, economic.inspection, solveContext, solveVersion])
+  }, [solving, solveEnabled, pending, result.error, st.doc, st.designId, st.trial, analysis, economic.pending, economic.error, economic.economy, economic.inspection, solveContext, solveVersion])
   const namedProgress = game.namedProgressKey()
   const cachedHints = useCachedHints(st.doc, st.designId, result.geometry, solving && background && !pending && workerHints === undefined)
 
@@ -420,7 +420,7 @@ function PlanarStudio() {
           {st.trial && <TrialBar id={st.trial} res={solving ? trialRes : undefined} pending={pending || !solving} />}
           <div className="studio-stage">
             <StudioCanvas key={`canvas:${st.canvasEpoch}`} analysis={result.geometry} inscriptionAnalysis={analysis} fitTick={fitTick} unscored={!solving || analysis.kind === 'processing' && game.hasResearch('r.ink.processing')} />
-            <BackgroundWorkStatus key={`work:${nonce}`} pending={solving && (pending || economic.pending) && !economic.error} />
+            <BackgroundWorkStatus key={`work:${nonce}`} pending={solving && (pending || economic.pending) && !economic.error} failed={solving && !!(result.error || economic.error)} />
             <SidePanel id="studio.left" title={t('layout.tools')}><Toolbar paint={economic.economy?.paint}/></SidePanel>
             {st.tool !== 'rotate' && st.tool !== 'paint' && <ActionBar analysis={analysis} economic={economic} />}
             <ConstructionMenu />

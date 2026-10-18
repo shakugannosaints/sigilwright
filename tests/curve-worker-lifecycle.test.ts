@@ -21,6 +21,32 @@ const setup = () => {
   return { g, id, cache: new CurveScores(g) }
 }
 
+it('does not traverse tool permissions again for completed curve scores', () => {
+  const { g, cache } = setup()
+  for (const request of g.pendingCurveScores()) expect(g.rememberCurveScore({ ...request, q: 0 })).toBe(true)
+  const permissions = vi.spyOn(g, 'isUnlocked')
+  for (let i = 0; i < 20; i++) expect(g.pendingCurveScores()).toEqual([])
+  expect(permissions).not.toHaveBeenCalled()
+  cache.dispose()
+})
+
+it('keeps scored works excluded while a required tool is revoked and rechecks edited bodies', () => {
+  const g = new Game(); g.state.ward = 4; g.state.research.push('r.rose'); g.invalidate()
+  const id = g.createDesign('rose', { nextSeq: 2, shapes: [{ id: 's1', seq: 1, prim: 'rose', p: { cx: 0, cy: 0, R: .4, rot: 0, n: 6 } }] })
+  const request = g.pendingCurveScores().find(row => row.id === id)!
+  expect(request).toBeDefined()
+  g.rememberCurveScore({ ...request, q: 17 })
+  expect(g.bestCurveP()).toBe(17)
+  g.state.research = []; g.invalidate()
+  expect(g.pendingCurveScores()).toEqual([])
+  expect(g.bestCurveP()).toBe(0)
+  g.state.research.push('r.rose'); g.invalidate()
+  expect(g.bestCurveP()).toBe(17)
+  const edited = { ...g.state.designs[id].doc, shapes: [{ ...g.state.designs[id].doc.shapes[0], p: { cx: 0, cy: 0, R: .5, rot: 0, n: 6 } }] }
+  g.saveDesign(id, edited)
+  expect(g.pendingCurveScores().map(row => row.id)).toContain(id)
+})
+
 it('shares a single in-flight job and adopts only current design revisions', () => {
   const { g, id, cache } = setup()
   cache.start(); cache.start()

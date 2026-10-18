@@ -110,7 +110,7 @@ export class Game {
   private cache = new Map<string, { key: string; a: SigilAnalysis; weight: number; recognized: boolean }>()
   private cacheWeight = 0
   private processingShapes = new Map<string, { key: string; value: ProcessingSummary }>()
-  private draftPreview?: { doc: string; id?: string; context: string; version: string; analysis: SigilAnalysis }
+  private draftPreview?: { doc: string; id?: string; context: string; version: string; analysis: SigilAnalysis; recognized: boolean }
   private automating = false
   private recoveryForecasts = new Map<ResetLayer, { stats: StatSheet; flow: FlowSolution; key: string; seconds: number; missing?: string[] }>()
   private investmentForecasts = new Map<string, { flow: FlowSolution; rates: Record<string, Decimal> }>()
@@ -169,10 +169,10 @@ export class Game {
   }
 
   /** A single editor result, never a queue. Trial previews must not be registered here. */
-  rememberDraftAnalysis(doc: SigilDoc, id: string | undefined, analysis: SigilAnalysis, context: string, version: string): boolean {
+  rememberDraftAnalysis(doc: SigilDoc, id: string | undefined, analysis: SigilAnalysis, context: string, version: string, recognized = true): boolean {
     if (this.geometryContextKey() !== context || this.designsKey() !== version) return false
     analysis.features.ctx = this.analysisContext(doc, id)
-    this.draftPreview = { doc: JSON.stringify(doc), id, analysis, context, version }
+    this.draftPreview = { doc: JSON.stringify(doc), id, analysis, context, version, recognized }
     return true
   }
   draftAnalysis(doc: SigilDoc, id?: string): SigilAnalysis | undefined {
@@ -341,7 +341,10 @@ export class Game {
   /** Analysis uses the same finite reference policy as economic settlement. */
   analyzeDoc(doc: SigilDoc, selfId?: string): SigilAnalysis {
     const preview = this.draftAnalysis(doc, selfId)
-    if (preview) return preview
+    if (preview) {
+      if (this.draftPreview?.recognized === false) { preview.named = recognizeNamed(preview.features); this.draftPreview.recognized = true }
+      return preview
+    }
     const a = this.geometryAnalysis(doc, selfId)
     a.named = recognizeNamed(a.features)
     return a
@@ -414,6 +417,14 @@ export class Game {
         const a = { ...row.a, features: { ...row.a.features, ctx: this.analysisContext(this.state.designs[id].doc, id) } }
         this.keepAnalysis(id, row.key, a, row.recognized)
       }
+      const draft = previous.draftPreview
+      if (draft && draft.context === this.geometryContextKey() && draft.version === this.designsKey()) {
+        const doc = JSON.parse(draft.doc) as SigilDoc
+        if (Object.keys(previous.cacheReferences(doc)).every(unchanged)) {
+          const a = { ...draft.analysis, features: { ...draft.analysis.features, ctx: this.analysisContext(doc, draft.id) } }
+          this.draftPreview = { ...draft, analysis: a }
+        }
+      }
     }
     for (const row of previous.curveScoreSnapshot()) if (unchanged(row.id)) this.rememberCurveScore(row)
     for (const row of previous.processingCacheEntries()) if (unchanged(row.id)) this.rememberProcessingCache(row)
@@ -421,7 +432,7 @@ export class Game {
     if (previous.economicSigils?.key === this.economicContextKey() && previous.economicSigils.key === previous.economicContextKey()) {
       this.economicSigils = { ...previous.economicSigils, state: this.state, designs: this.state.designs }
       this.economicSigils.engine.updateDocuments(this.state.designs)
-    }
+    } else this.reuseEconomicGeometry(previous)
   }
   private identityKey = ''
   private identityIndex?: ReturnType<typeof designIdentities>
@@ -467,7 +478,7 @@ export class Game {
    * after production is settled; discovery and work checks use full analysis. */
   private productionShapes = new Map<string, { key: string; shape: NonNullable<ReturnType<Game['productionShape']>>; bytes: number }>()
   private productionShapeBytes = 0
-  private economicSigils?: { key: string; engine: EconomicSigils; state: GameState; designs: GameState['designs'] }
+  private economicSigils?: { key: string; geometry: string; engine: EconomicSigils; state: GameState; designs: GameState['designs'] }
   economicSubDepth(): number { return Math.max(this.state.flags['legacy.subDepth'] ?? 1, this.stats.get('sub.economicDepth'), this.state.inkWorld?.usage.subDepth ?? 0) }
   subTransfer() {
     const modes = ['source', 'structure', 'field', 'inscription', 'legacy'] as const
@@ -555,10 +566,15 @@ export class Game {
   private economicEngine(): EconomicSigils {
     const key = this.economicContextKey(), cached = this.economicSigils
     if (!cached || cached.key !== key || cached.state !== this.state || cached.designs !== this.state.designs) {
-      this.economicSigils = { key, state: this.state, designs: this.state.designs,
-        engine: new EconomicSigils(this.state.designs, this.ctx(), this.economicSubDepth(), this.stats.get('sub.cycles') >= 1, this.subTransfer()) }
+      const geometry = this.geometryContextKey()
+      const engine = new EconomicSigils(this.state.designs, this.ctx(), this.economicSubDepth(), this.stats.get('sub.cycles') >= 1, this.subTransfer())
+      if (cached?.geometry === geometry) engine.reuseGeometry(cached.engine)
+      this.economicSigils = { key, geometry, state: this.state, designs: this.state.designs, engine }
     } else cached.engine.updateDocuments(this.state.designs)
     return this.economicSigils!.engine
+  }
+  private reuseEconomicGeometry(previous: Game): void {
+    if (previous.economicSigils?.geometry === this.geometryContextKey()) this.economicEngine().reuseGeometry(previous.economicSigils.engine)
   }
   economicForDesign(id: string) { return this.productionShape(id)?.economy }
   /** Read-only draft evaluation, also used by background UI workers. A draft
@@ -571,7 +587,9 @@ export class Game {
     const saved = this.state.designs[selfId]
     if ((this.hasResearch('r.sub') || this.state.flags['tool.prim.sub']) && doc.shapes.some(s => !s.guide && s.prim === 'sub'))
       return this.economicEngine().inspect(selfId, saved && sameDoc(saved.doc, doc) ? undefined : doc)
-    const a = saved && sameDoc(saved.doc, doc) ? this.peekGeometryAnalysis(selfId) ?? this.geometryAnalysis(doc, selfId) : this.geometryAnalysis(doc, selfId)
+    const known = this.draftAnalysis(doc, selfId)
+    const a = known ?? (saved && sameDoc(saved.doc, doc) ? this.peekGeometryAnalysis(selfId) ?? this.geometryAnalysis(doc, selfId) : this.geometryAnalysis(doc, selfId))
+    if (!known) this.rememberDraftAnalysis(doc, selfId, a, this.geometryContextKey(), this.designsKey(), false)
     const settled = settleEconomy(a, this.ctx(), undefined, true, undefined, doc)
     return { economy: settled.economy, inspection: inspectSubarray({ analysis: a, ...settled,
       step: { id: selfId, remaining: this.economicSubDepth(), source: doc }, children: new Map(), structure: true }, this.economicSubDepth(), false) }
@@ -1228,6 +1246,7 @@ export class Game {
       // or rules; economic levels reuse the existing exact geometric analyses.
       probe.cache = new Map(this.cache); probe.cacheWeight = this.cacheWeight
       if (this.geometrySigils?.key === probe.geometryContextKey()) probe.geometryEngine().reuse(this.geometrySigils.engine)
+      probe.reuseEconomicGeometry(this)
       probe.productionShapes = new Map(this.productionShapes)
       probe.productionShapeBytes = this.productionShapeBytes
       // Forecasts change economic levels, not necessarily the processing drawing.
@@ -1824,9 +1843,11 @@ export class Game {
   pendingCurveScores(): CurveScoreRequest[] {
     const live = new Set(this.state.designOrder)
     for (const id of this.curveScores.keys()) if (!live.has(id)) this.curveScores.delete(id)
-    return this.state.designOrder.filter(id => this.designReady(id) && this.documentAvailable(this.state.designs[id].doc)).flatMap(id => {
+    return this.state.designOrder.filter(id => this.designReady(id)).flatMap(id => {
       const key = this.curveScoreKey(id)
-      return this.curveScores.get(id)?.key === key ? [] : [{ id, key }]
+      // Completed scores need no permission traversal. A revoked tool already
+      // excludes this work from bestCurveP; pending requests only find new work.
+      return this.curveScores.get(id)?.key === key || !this.documentAvailable(this.state.designs[id].doc) ? [] : [{ id, key }]
     })
   }
   rememberCurveScore(result: CurveScoreResult): boolean {

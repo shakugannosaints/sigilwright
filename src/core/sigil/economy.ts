@@ -16,6 +16,7 @@ import { measurePaint } from '../paint/geometry'
 import { correspondingCoverage } from '../paint/profile'
 import { appendPaintLines, paintCaps, paintCoefficient, trackPaintQuota, type PaintContext, type PaintResult } from '../paint/types'
 import { appendInheritedPaint } from '../paint/details'
+import { analysisBytes } from './cache-weight'
 import { planarPaintQuota } from '../paint/quota'
 
 export const CONFLUENCE_DETAIL_LIMIT = 512
@@ -232,10 +233,17 @@ export class EconomicSigils {
   private inspections = new WeakMap<Body, SubInspection>()
   private documents: ReferenceDocuments
   private colored = new WeakMap<Body, Map<string, Body>>()
+  private geometry = { entries: new Map<string, { analysis: SigilAnalysis; bytes: number }>(), bytes: 0 }
   constructor(docs: ReferenceDocuments, private ctx: AnalyzeContext,
     readonly depth: number, private cycles: boolean, private transfer: SubTransfer = { reference: 100, power: 1 }) {
     this.documents = docs
-    this.program = new ReferenceProgram(docs, depth, cycles, (doc, child, children, outer, step) => this.build(doc, child, children, outer, step))
+    this.program = new ReferenceProgram(docs, depth, cycles, (doc, child, children, outer, step, key) => this.build(doc, child, children, outer, step, key))
+  }
+  /** Caller verifies equal geometric contexts. Exact program keys include the
+   * actual root/reference bodies, finite depth and reachable cycle ancestors.
+   * Economic ledgers and callbacks are always rebuilt under the new context. */
+  reuseGeometry(previous: EconomicSigils): void {
+    if (this.depth === previous.depth && this.cycles === previous.cycles) this.geometry = previous.geometry
   }
   updateDocuments(docs: ReferenceDocuments): void { this.documents = docs; this.program.updateDocuments(docs) }
   evaluate(id: string, draft?: SigilDoc): Body | undefined {
@@ -291,7 +299,7 @@ export class EconomicSigils {
     if (!inspection) { inspection = inspectSubarray(body, this.depth, this.cycles); this.inspections.set(body, inspection) }
     return { economy: body.economy, inspection }
   }
-  private build(doc: SigilDoc, child: (did: number) => Body | undefined, children: Map<number, Body | undefined>, outer: boolean, step: ReferenceStep): Body {
+  private build(doc: SigilDoc, child: (did: number) => Body | undefined, children: Map<number, Body | undefined>, outer: boolean, step: ReferenceStep, key: string): Body {
     const sub = (did: number): SubInfo | null => {
       const body = child(did)
       return body ? subInfoFromAnalysis(body.analysis) : null
@@ -300,7 +308,26 @@ export class EconomicSigils {
       subLoad: did => child(did)?.analysis.load ?? 0,
       subIdentity: did => child(did)?.identity ?? `missing:${did}`,
       subSymmetry: did => child(did)?.analysis.features.geometry?.order ?? 1 }
-    const a = analyze(doc, context, { namedFilter: () => false })
+    const cached = this.geometry.entries.get(key)
+    let a: SigilAnalysis
+    if (cached) {
+      this.geometry.entries.delete(key); this.geometry.entries.set(key, cached)
+      a = { ...cached.analysis, features: { ...cached.analysis.features } }
+    } else {
+      a = analyze(doc, context, { namedFilter: () => false })
+      // Retain no old context callbacks or mutable economic body. Budgets bound
+      // retention only; an oversized valid drawing still settles completely.
+      const analysis = { ...a, features: { ...a.features } }
+      delete analysis.features.ctx
+      const bytes = key.length * 2 + analysisBytes(analysis)
+      if (bytes <= 16 * 1024 * 1024) {
+        this.geometry.entries.set(key, { analysis, bytes }); this.geometry.bytes += bytes
+        while (this.geometry.entries.size > 1024 || this.geometry.bytes > 16 * 1024 * 1024) {
+          const first = this.geometry.entries.keys().next().value!
+          this.geometry.bytes -= this.geometry.entries.get(first)!.bytes; this.geometry.entries.delete(first)
+        }
+      }
+    }
     const settled = settleEconomy(a, { ...context, paint: undefined }, this.transfer, outer, child, doc)
     const signature = contentKey(doc, did => child(did)?.identity ?? `missing:${did}`,
       did => child(did)?.analysis.features.geometry?.order ?? 1)

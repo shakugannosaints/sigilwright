@@ -142,6 +142,25 @@ it('cancels changed economic contexts while keeping the saved library unchanged'
   expect(typeof FakeWorker.instances[1].postMessage.mock.calls[0][0].snapshot).toBe('string')
 })
 
+it('finishes one geometry job across income changes, then delivers only the latest economic snapshot', () => {
+  const { g, client, want, worker, request } = setup()
+  g.state.upgrades['u.aff.fire'] = 1; g.invalidate()
+  const context = economicVersion(g, want.doc), next = { ...want, context, key: `${context}|d1|${JSON.stringify(want.doc)}` }
+  expect(context).not.toBe(want.context)
+  client.request(next); vi.advanceTimersByTime(80)
+  expect(FakeWorker.instances).toHaveLength(1)
+  expect(worker.terminate).not.toHaveBeenCalled()
+  expect(worker.postMessage).toHaveBeenCalledOnce()
+  worker.emit({ seq: request.seq, economy: undefined })
+  expect(client.current(want.key)).toBeUndefined()
+  vi.advanceTimersByTime(1)
+  const latest = worker.postMessage.mock.calls[1][0]
+  expect(typeof latest.snapshot).toBe('string')
+  worker.emit({ seq: latest.seq, economy: undefined })
+  expect(client.current(next.key)).toBeDefined()
+  expect(FakeWorker.instances).toHaveLength(1)
+})
+
 it('times out a stuck job and lets a subsequent edit create a fresh Worker', () => {
   const { g, client, want, worker } = setup()
   vi.advanceTimersByTime(ANALYSIS_IDLE_TIMEOUT)
