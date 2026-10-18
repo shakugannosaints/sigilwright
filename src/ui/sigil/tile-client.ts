@@ -1,5 +1,6 @@
 import type { PaintPlan, PaintRequest, PaintTile, TileMessage, TileRequest, TileResponse, PaintStats } from './tile-plan'
 import { reportBackgroundPerformance } from '../../core/performance'
+import { completedFrames, frameKey } from './tile-cache'
 
 export interface PaintedTile { tile: PaintTile; blob: Blob }
 /** A client owns one Worker. New requests replace both active and queued work. */
@@ -34,6 +35,7 @@ export class NestedTileClient {
     if (this.stopped) return Promise.reject(new Error('Drawing worker unavailable'))
     this.cancel()
     const id = ++this.id
+    const cacheKey = surface ? frameKey(request) : undefined
     return new Promise((resolve, reject) => {
       const tiles: PaintedTile[] = []
       let watchdog: ReturnType<typeof setTimeout> | undefined
@@ -45,6 +47,11 @@ export class NestedTileClient {
       signal?.addEventListener('abort', abort, { once: true })
       this.worker.onmessage = ({ data }: MessageEvent<TileResponse>) => {
         if (data.kind === 'disposed') return
+        if (data.kind === 'cache') {
+          if (!settled && data.id === id && id === this.id && cacheKey === data.key) completedFrames.set(data.key, { bitmap: data.bitmap, stats: data.stats })
+          else data.bitmap.close()
+          return
+        }
         if (settled || data.id !== id || id !== this.id) { if (data.kind === 'tile' && 'bitmap' in data) data.bitmap.close(); return }
         if (data.kind === 'tile') {
           if ('bitmap' in data) {
@@ -70,11 +77,18 @@ export class NestedTileClient {
       }, timeoutMs)
       const { plan, ...settings } = request
       const changed = plan !== this.uploadedPlan, sceneId = changed ? this.sceneId + 1 : this.sceneId
-      try {
-        this.worker.postMessage({ ...settings, kind: 'render', id, sceneId,
-          ...(surface ? { transport: 'surface' as const, surface: surface.id, previousSurface: surface.previous } : consume ? { transport: 'bitmap' as const } : {}), ...(changed ? { plan } : {}) } satisfies TileRequest)
-        this.uploadedPlan = plan; this.sceneId = sceneId
-      } catch (error) { this.uploadedPlan = undefined; cleanup(); reject(error) }
+      const post = (cached?: { bitmap: ImageBitmap; stats: PaintStats }) => {
+        if (settled || this.stopped || id !== this.id) { cached?.bitmap.close(); return }
+        try {
+          this.worker.postMessage({ ...settings, kind: 'render', id, sceneId, cacheKey, cached,
+            ...(surface ? { transport: 'surface' as const, surface: surface.id, previousSurface: surface.previous } : consume ? { transport: 'bitmap' as const } : {}), ...(changed ? { plan } : {}) } satisfies TileRequest, cached ? [cached.bitmap] : [])
+          this.uploadedPlan = plan; this.sceneId = sceneId
+        } catch (error) { cached?.bitmap.close(); this.uploadedPlan = undefined; cleanup(); reject(error) }
+      }
+      const cached = cacheKey && completedFrames.get(cacheKey)
+      if (cached && typeof createImageBitmap === 'function') {
+        void createImageBitmap(cached.bitmap).then(bitmap => post({ bitmap, stats: cached.stats }), () => post())
+      } else post()
     })
   }
   cancel() { this.reject?.(new DOMException('Drawing superseded', 'AbortError')); if (!this.stopped) this.worker.postMessage({ kind: 'cancel', id: ++this.id }) }
@@ -86,7 +100,7 @@ export class NestedTileClient {
     const stop = () => { clearTimeout(timer); this.worker.terminate() }
     const timer = setTimeout(stop, 1000)
     this.worker.onmessage = ({ data }: MessageEvent<TileResponse>) => {
-      if (data.kind === 'tile' && 'bitmap' in data) data.bitmap.close()
+      if ('bitmap' in data) data.bitmap.close()
       if (data.kind === 'disposed') stop()
     }
     this.worker.onerror = stop

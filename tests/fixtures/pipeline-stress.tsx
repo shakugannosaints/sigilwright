@@ -23,7 +23,7 @@ import '../../src/ui/styles/views.css'
 import '../../src/ui/styles/mobile.css'
 import panCode from './player-pan.swdp.txt?raw'
 
-type Row = { name: string; at: number; ms: number; phase: string }
+type Row = { name: string; at: number; ms: number; phase: string; kind?: string; id?: number }
 const economicClients = new Set<EconomicPreviewClient>(), economicRequest = EconomicPreviewClient.prototype.request
 EconomicPreviewClient.prototype.request = function(desired) { economicClients.add(this); return economicRequest.call(this, desired) }
 const economicStatus = () => [...economicClients].map(client => {
@@ -56,13 +56,15 @@ window.Worker = class extends NativeWorker {
     this.record = { name: options?.name ?? String(url).split('/').at(-1)!, posts: [], replies: [] }
     telemetry.workers.push(this.record)
     this.addEventListener('message', ({ data }) => this.record.replies.push({ at: performance.now(), phase: telemetry.phase,
-      type: data?.type, ms: data?.ms, stats: data?.stats, error: data?.message ?? data?.error }))
+      type: data?.type, kind: data?.kind, stage: data?.stage, ms: data?.ms, stats: data?.stats, error: data?.message ?? data?.error }))
     this.addEventListener('error', e => telemetry.errors.push(`${this.record.name}: ${e.message}`))
   }
   postMessage(message: unknown, options?: Transferable[] | StructuredSerializeOptions) {
     const at = performance.now()
+    const renderer = new URLSearchParams(location.search).get('renderer')
+    if (renderer && (message as { kind?: string }).kind === 'render') message = { ...message as object, backend: renderer }
     super.postMessage(message, options as Transferable[])
-    this.record.posts.push({ name: this.record.name, at, ms: performance.now() - at, phase: telemetry.phase })
+    this.record.posts.push({ name: this.record.name, at, ms: performance.now() - at, phase: telemetry.phase, kind: (message as { kind?: string })?.kind, id: (message as { id?: number })?.id })
   }
   terminate() { this.record.stopped = performance.now(); super.terminate() }
 }

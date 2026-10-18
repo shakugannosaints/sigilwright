@@ -187,6 +187,8 @@ export const LegacyNestedBitmapContents = memo(function LegacyNestedBitmapConten
 
 /** Pack original curves once per saved document; instance DAGs remain finite. */
 const paintPaths = new WeakMap<SigilDoc, { paths: PaintPath[]; extent: number; areas: NonNullable<PaintDefinition['areas']> }>()
+const paintDocuments = new WeakMap<SigilDoc, number>()
+let paintDocumentSequence = 0
 export function packNestedPaint(plan: ReturnType<typeof buildNestedDrawing>): PaintPlan {
   const defs = new Map<string, PaintDefinition>()
   for (const d of plan.definitions) {
@@ -221,7 +223,18 @@ export function packNestedPaint(plan: ReturnType<typeof buildNestedDrawing>): Pa
     return d.extent
   }
   plan.roots.forEach(n => extent(n.ref))
-  return { roots: plan.roots, definitions: [...defs.values()] }
+  // Saved bodies are immutable. Identity tokens invalidate edited/deleted/reused
+  // IDs without retaining the documents in the bounded completed-frame pool.
+  let cacheKey: string | undefined
+  if (plan.roots.length + plan.definitions.reduce((n, d) => n + d.children.length, 0) <= 512) {
+    cacheKey = JSON.stringify([plan.roots, plan.definitions.map(d => {
+      let token = paintDocuments.get(d.doc)
+      if (token === undefined) { token = ++paintDocumentSequence; paintDocuments.set(d.doc, token) }
+      return [d.key, token, d.depth, d.children]
+    })])
+    if (cacheKey.length > 65536) cacheKey = undefined
+  }
+  return { roots: plan.roots, definitions: [...defs.values()], cacheKey }
 }
 
 /** Small drawings remain exact SVG. Large drawings raster original vectors

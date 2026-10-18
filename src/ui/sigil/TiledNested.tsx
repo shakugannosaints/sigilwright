@@ -120,6 +120,8 @@ export function TiledNested({ plan, view, ink, onError, renderer = 'worker', tim
     data-paint-ms={frame.stats.ms.toFixed(2)} data-paint-paths={frame.stats.paths} data-pixels={frame.stats.pixels}
     data-compiled-paths={frame.stats.compiledPaths} data-first-tile-ms={frame.stats.firstTileMs}
     data-delivery-ms={frame.stats.deliveryMs} data-yield-ms={frame.stats.yieldMs}
+    data-paint-backend={frame.stats.backend} data-draw-calls={frame.stats.drawCalls} data-gpu-ms={frame.stats.gpuMs}
+    data-first-content-ms={frame.stats.firstContentMs}
     transform={`translate(${-v.ox / v.ppu} ${v.oy / v.ppu}) scale(${1 / v.ppu} ${-1 / v.ppu})`} pointerEvents="none">
     <CanvasFrame frame={frame} />
   </g>

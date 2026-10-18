@@ -31,7 +31,7 @@ export async function comparePainter(referenceSource: string) {
         worker.onmessage = ({ data }: MessageEvent<TileResponse>) => {
           if (data.kind === 'done') resolve(data.stats)
           else if (data.kind === 'error') reject(new Error(data.message))
-          else if ('bitmap' in data) { before.drawImage(data.bitmap, Math.round(data.tile.x * layout.ratio), Math.round(data.tile.y * layout.ratio)); data.bitmap.close() }
+          else if (data.kind === 'tile' && 'bitmap' in data) { before.drawImage(data.bitmap, Math.round(data.tile.x * layout.ratio), Math.round(data.tile.y * layout.ratio)); data.bitmap.close() }
         }
         worker.onerror = e => reject(new Error(e.message))
         worker.postMessage({ kind: 'render', id: variant + 1, sceneId: variant + 1, plan, view, ink: '#e8c47a', opacity: .55, stroke: 1, transport: 'bitmap' })

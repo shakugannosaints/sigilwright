@@ -1,12 +1,15 @@
 import { SIGIL_APPEARANCE as A } from './appearance'
-import { compose, IDENTITY, intersectsTile, junctionPaths, tileLayout, type PaintDefinition, type PaintPlan, type PaintTile, type TileMessage, type TileRequest, type TileResponse, type Transform } from './tile-plan'
+import { compose, expandedPaths, IDENTITY, intersectsTile, junctionPaths, tileLayout, type PaintDefinition, type PaintPlan, type PaintTile, type TileMessage, type TileRequest, type TileResponse, type Transform } from './tile-plan'
+import { GpuFrameUnsupported, GpuPainter } from './gpu-painter'
 
 const host = self as unknown as { onmessage: ((e: MessageEvent<TileMessage>) => void) | null; postMessage: (m: TileResponse, transfer?: Transferable[]) => void }
 interface Scene { id: number; plan: PaintPlan; definitions: Map<string, PaintDefinition>; paths?: Map<string, Path2D> }
 interface Job { request: TileRequest; scene: Scene }
 let latest = 0, pending: Job | undefined, running = false, resident: Scene | undefined
 let previousPaths = new Map<string, Path2D>()
-const surfaces = new Map<number, { canvas: OffscreenCanvas; view?: TileRequest['view']; ratio?: number }>()
+const surfaces = new Map<number, { canvas: OffscreenCanvas; view?: TileRequest['view']; ratio?: number; painted?: boolean }>()
+let gpu: GpuPainter | undefined, gpuUnavailable = false, gpuFailure: string | undefined
+const discardPending = () => { pending?.request.cached?.bitmap.close(); pending = undefined }
 // A task boundary admits newer render/cancel messages without nested timers'
 // minimum delay. Keep the timer fallback for hosts without MessageChannel.
 const channel = typeof self.MessageChannel === 'function' ? new self.MessageChannel() : undefined
@@ -20,9 +23,9 @@ const fadeStops = [[0, 1], [.25, .8], [.5, .45], [.75, .15], [1, 0]] as const
 
 host.onmessage = ({ data }) => {
   if (data.kind === 'dispose') {
-    latest = Infinity; pending = undefined
+    latest = Infinity; discardPending()
     for (const surface of surfaces.values()) surface.canvas.width = surface.canvas.height = 0
-    surfaces.clear(); host.postMessage({ kind: 'disposed', id: data.id }); return
+    surfaces.clear(); gpu?.dispose(); gpu = undefined; host.postMessage({ kind: 'disposed', id: data.id }); return
   }
   if (data.kind === 'surface') { surfaces.set(data.id, { canvas: data.canvas }); return }
   if (data.kind === 'release') {
@@ -31,9 +34,10 @@ host.onmessage = ({ data }) => {
     return
   }
   latest = data.id
-  pending = undefined
+  discardPending()
   if (data.kind === 'render') {
     if (data.plan) {
+      gpu?.forgetScene()
       const reusable = new Map<string, Path2D>()
       for (const d of data.plan.definitions) for (const p of d.paths) {
         const old = previousPaths.get(p.d)
@@ -46,6 +50,7 @@ host.onmessage = ({ data }) => {
       resident = { id: data.sceneId, plan: data.plan, definitions: new Map(data.plan.definitions.map(d => [d.key, d])) }
     }
     if (!resident || resident.id !== data.sceneId) {
+      data.cached?.bitmap.close()
       host.postMessage({ kind: 'error', id: data.id, message: 'Missing drawing scene' }); return
     }
     pending = { request: data, scene: resident }
@@ -59,7 +64,7 @@ async function drain() {
     const job = pending; pending = undefined
     try { await render(job) } catch (error) {
       if (latest === job.request.id) host.postMessage({ kind: 'error', id: job.request.id, message: String(error) })
-    }
+    } finally { job.request.cached?.bitmap.close() }
   }
   running = false
 }
@@ -79,8 +84,58 @@ async function render({ request: job, scene }: Job) {
       display!.setTransform(layout.ratio * scale / old.ratio!, 0, 0, layout.ratio * scale / old.ratio!,
         (job.view.ox - old.view.ox * scale) * layout.ratio, (job.view.oy - old.view.oy * scale) * layout.ratio)
       display!.drawImage(old.canvas, 0, 0); display!.resetTransform()
+      surface.painted = old.painted
     }
     surface.view = job.view; surface.ratio = layout.ratio
+  }
+  if (job.cached && surface && display) {
+    display.clearRect(0, 0, surface.canvas.width, surface.canvas.height); display.drawImage(job.cached.bitmap, 0, 0)
+    surface.painted = true
+    const ms = performance.now() - began
+    host.postMessage({ kind: 'presented', id: job.id, stage: 'complete', tile: { x: 0, y: 0, width: job.view.width, height: job.view.height, pixelsW: surface.canvas.width, pixelsH: surface.canvas.height } })
+    host.postMessage({ kind: 'done', id: job.id, stats: { ...job.cached.stats, backend: 'cache', paths: 0, drawCalls: 0, gpuMs: 0, overviewPaths: 0, ms, firstContentMs: ms } })
+    return
+  }
+  const cacheFrame = async (stats: import('./tile-plan').PaintStats) => {
+    if (!surface || !job.cacheKey || latest !== job.id || typeof createImageBitmap !== 'function' || expandedPaths(scene.plan, 50000) <= 50000) return
+    try {
+      const bitmap = await createImageBitmap(surface.canvas)
+      if (latest !== job.id) { bitmap.close(); return }
+      // A successful transfer detaches this handle; close is then a no-op.
+      // A failed transfer leaves ownership here and must release the pixels.
+      try { host.postMessage({ kind: 'cache', id: job.id, key: job.cacheKey, bitmap, stats }, [bitmap]) }
+      finally { bitmap.close() }
+    } catch { /* Frame reuse is optional; a completed display remains valid. */ }
+  }
+  if (surface && display && job.backend !== 'canvas' && !scene.plan.junctions && !gpuUnavailable
+    && (job.backend === 'webgl2' || expandedPaths(scene.plan, 50000) > 50000)) {
+    const geometry = GpuPainter.geometry(scene.plan, job.ink)
+    if (geometry) {
+      try {
+        gpu ??= new GpuPainter()
+        const paintingBegan = performance.now()
+        const stats = await gpu.paint({ ...job, plan: scene.plan }, geometry, () => latest === job.id, (canvas, overview) => {
+          if (overview && surface.painted) return
+          display.clearRect(0, 0, surface.canvas.width, surface.canvas.height)
+          display.imageSmoothingEnabled = true; display.imageSmoothingQuality = 'high'
+          display.drawImage(canvas, 0, 0, surface.canvas.width, surface.canvas.height)
+          host.postMessage({ kind: 'presented', id: job.id, stage: overview ? 'overview' : 'complete', tile: { x: 0, y: 0, width: job.view.width, height: job.view.height, pixelsW: surface.canvas.width, pixelsH: surface.canvas.height } })
+        }, !surface.painted)
+        if (stats && latest === job.id) {
+          stats.firstContentMs = (stats.firstContentMs ?? 0) + paintingBegan - began
+          stats.ms = performance.now() - began
+          surface.painted = true
+          await cacheFrame(stats)
+          if (latest === job.id) host.postMessage({ kind: 'done', id: job.id, stats })
+        }
+        return
+      } catch (error) {
+        // Retain the exact Canvas implementation on unsupported/lost devices.
+        gpuFailure = String(error)
+        if (!(error instanceof GpuFrameUnsupported)) { gpu?.dispose(); gpu = undefined; gpuUnavailable = true }
+        if (latest !== job.id) return
+      }
+    }
   }
   const defs = scene.definitions, plan = scene.plan
   let compiledPaths = 0
@@ -99,7 +154,7 @@ async function render({ request: job, scene }: Job) {
   }
   const paths = scene.paths
   const junctions = plan.junctions ? junctionPaths(plan.junctions, job.view).map(d => new Path2D(d)) : undefined
-  const stats = { paths: 0, culled: 0, tiles: 0, pixels: layout.pixels, ms: 0, compiledPaths, deliveryMs: 0, yieldMs: 0, firstTileMs: 0 }
+  const stats = { paths: 0, culled: 0, tiles: 0, pixels: layout.pixels, ms: 0, backend: 'canvas' as const, fallbackReason: gpuFailure, compiledPaths, deliveryMs: 0, yieldMs: 0, firstTileMs: 0 }
   // Canvas supersampling occurs once, directly from the original paths. The
   // Include the whole stroke halo at every DPR and export stroke width.
   let maxWidth = job.stroke * A.nestedStroke
@@ -235,6 +290,7 @@ async function render({ request: job, scene }: Job) {
       await pause()
     }
     stats.ms = performance.now() - began
-    if (!stale()) host.postMessage({ kind: 'done', id: job.id, stats })
+    if (surface) surface.painted = true
+    if (!stale()) { await cacheFrame(stats); if (!stale()) host.postMessage({ kind: 'done', id: job.id, stats }) }
   } finally { canvas.width = canvas.height = out.width = out.height = 0;if(colorLayer)colorLayer.width=colorLayer.height=0 }
 }

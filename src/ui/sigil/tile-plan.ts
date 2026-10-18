@@ -7,7 +7,7 @@ export interface PaintPath {
 }
 export interface PaintDefinition { key: string; depth: number; paths: PaintPath[]; areas?: {d:string;color?:string;opacity?:number}[]; extent: number; children: NestedUse[] }
 export interface PaintJunctions { xy: Float64Array; strong: Uint8Array }
-export interface PaintPlan { roots: NestedUse[]; definitions: PaintDefinition[]; junctions?: PaintJunctions }
+export interface PaintPlan { roots: NestedUse[]; definitions: PaintDefinition[]; junctions?: PaintJunctions; cacheKey?: string }
 export interface PaintView { width: number; height: number; ox: number; oy: number; ppu: number; dpr: number }
 
 /** Screen-space markers share the SVG fallback's exact locations and cell policy. */
@@ -93,17 +93,20 @@ export interface PaintStats {
   /** Newly compiled scene paths; screen-space junction markers are view dependent. */
   compiledPaths?: number
   deliveryMs?: number; yieldMs?: number; firstTileMs?: number
+  backend?: 'canvas' | 'webgl2' | 'cache'; drawCalls?: number; gpuMs?: number; overviewPaths?: number; firstContentMs?: number
+  fallbackReason?: string
 }
-export interface PaintRequest { plan: PaintPlan; view: PaintView; ink: string; opacity: number; stroke: number }
+export interface PaintRequest { plan: PaintPlan; view: PaintView; ink: string; opacity: number; stroke: number; backend?: 'canvas' | 'webgl2' }
 /** Plans are immutable scenes. Camera-only jobs refer to the last uploaded scene. */
-export interface TileRequest extends Omit<PaintRequest, 'plan'> { kind: 'render'; id: number; sceneId: number; plan?: PaintPlan; transport?: 'bitmap' | 'surface'; surface?: number; previousSurface?: number }
+export interface TileRequest extends Omit<PaintRequest, 'plan'> { kind: 'render'; id: number; sceneId: number; plan?: PaintPlan; transport?: 'bitmap' | 'surface'; surface?: number; previousSurface?: number; cacheKey?: string; cached?: { bitmap: ImageBitmap; stats: PaintStats } }
 export type TileMessage = TileRequest | { kind: 'cancel'; id: number }
   | { kind: 'surface'; id: number; canvas: OffscreenCanvas }
   | { kind: 'release'; id: number }
   | { kind: 'dispose'; id: number }
 export type TileResponse = { kind: 'tile'; id: number; tile: PaintTile; blob: Blob }
   | { kind: 'tile'; id: number; tile: PaintTile; bitmap: ImageBitmap }
-  | { kind: 'presented'; id: number; tile: PaintTile }
+  | { kind: 'presented'; id: number; tile: PaintTile; stage?: 'overview' | 'complete' }
   | { kind: 'disposed'; id: number }
+  | { kind: 'cache'; id: number; key: string; bitmap: ImageBitmap; stats: PaintStats }
   | { kind: 'done'; id: number; stats: PaintStats }
   | { kind: 'error'; id: number; message: string }

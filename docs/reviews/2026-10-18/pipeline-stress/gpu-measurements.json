@@ -1,0 +1,2026 @@
+{
+  "previousRevision": "dbc628b7",
+  "baseline": "Forced Canvas renderer in the same final build",
+  "environment": {
+    "browser": "155.0.4283.45",
+    "viewport": {
+      "width": 1600,
+      "height": 1000
+    },
+    "devices": [
+      {
+        "vendorId": 4318,
+        "deviceId": 9346,
+        "subSysId": 2282950723,
+        "revision": 161,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 3070 Ti",
+        "driverVendor": "NVIDIA",
+        "driverVersion": "32.0.16.1742"
+      },
+      {
+        "vendorId": 4318,
+        "deviceId": 9346,
+        "subSysId": 2282950723,
+        "revision": 161,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 3070 Ti",
+        "driverVendor": "",
+        "driverVersion": "32.0.16.1742"
+      },
+      {
+        "vendorId": 4318,
+        "deviceId": 9346,
+        "subSysId": 2282950723,
+        "revision": 161,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 3070 Ti",
+        "driverVendor": "",
+        "driverVersion": "32.0.16.1742"
+      },
+      {
+        "vendorId": 5140,
+        "deviceId": 140,
+        "subSysId": 0,
+        "revision": 0,
+        "vendorString": "",
+        "deviceString": "Microsoft Basic Render Driver",
+        "driverVendor": "",
+        "driverVersion": "10.0.26100.9587"
+      }
+    ],
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Ti (0x00002482) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1742)",
+    "features": {
+      "2d_canvas": "enabled",
+      "direct_rendering_display_compositor": "disabled_off_ok",
+      "gpu_compositing": "enabled",
+      "multiple_raster_threads": "enabled_on",
+      "opengl": "enabled_on",
+      "rasterization": "enabled",
+      "raw_draw": "disabled_off_ok",
+      "skia_graphite": "disabled_off",
+      "trees_in_viz": "disabled_off",
+      "video_decode": "enabled",
+      "video_encode": "enabled",
+      "webgl": "enabled",
+      "webgpu": "enabled",
+      "webnn": "disabled_off"
+    }
+  },
+  "timingNote": "Sequential production-mode complete App runs with live progression on one local machine. Canvas is forced in the same final build; GPU is automatic. Stage durations include scripted interaction and waits. Worker raster time, first overview, first full frame, and App readiness are separate measurements.",
+  "normalizedSourceSHA256": {
+    "src/ui/sigil/gpu-painter.ts": "0a3587f11cdd48264eafadec4582934cf4770a12749f9de49a8559d9fb6279ca",
+    "src/ui/sigil/gpu-path.ts": "e94c613047c74225b6097aced0097dc736e65743eff6bc9b657141357fc3943c",
+    "src/ui/sigil/tile-cache.ts": "9bb2bef61f6c82804fda78574304db69f06d123d9b848dd46071c009397c99a3",
+    "src/ui/sigil/nested.worker.ts": "d55a30517f0ed8983aab247fdc084af58e6aaf01b5131f08b8f17b509509981c",
+    "src/ui/sigil/tile-client.ts": "d7528fd18c45c1c7dd5fcde9d6c7352a061ecd844511bf76d65d7fd3ccada6b7",
+    "src/ui/sigil/tile-plan.ts": "bed5ee07b62c53d298f251464cdd5307fb3fc4b8e778bce093f797b01197d1a0",
+    "src/ui/sigil/render.tsx": "f7da9ce5f314c86bbfa1f74f43a38612d75e2524e45a5da20fb9cd7de31922e7",
+    "src/ui/sigil/TiledNested.tsx": "a5cd10b6e1b983edec98531cc3e7dcf0ce51be40060e4f3b6c3b1d8a7b9ccb8f",
+    "tests/fixtures/gpu-compare.ts": "140f1bf1811d0c6a37132b04ca1d93703a9d36ce3a233270dcf2aba3657c6e53",
+    "tests/fixtures/pipeline-stress.tsx": "1d3d40b226ac3d8d509a6ac2813508e52742968617d1ea88ab8397b02dde3e61",
+    "tests/fixtures/tiled-repaint.tsx": "2449f537bd5e12b46057dac40cfaf99bf9e909ebd3e48f8527e3948c9104b039",
+    "tests/gpu-path.test.ts": "eda69ad56efce34d11d26bd2c13ead9a2f77ba0814b6b0c066d7039fc94513a7",
+    "tests/tile-cache.test.ts": "6e6710351cc50e27ec343d919a9fa09ae1f8829c369bbed213a572e51aedc529",
+    "tests/nested-scene-cache.test.ts": "706aa9a8777e64488dc79aaa6aeb49c249849e6a229dbd01f2a07d28bc92ba7f"
+  },
+  "timingSourceSHA256": {
+    "src/ui/sigil/gpu-painter.ts": "0a3587f11cdd48264eafadec4582934cf4770a12749f9de49a8559d9fb6279ca",
+    "src/ui/sigil/gpu-path.ts": "e94c613047c74225b6097aced0097dc736e65743eff6bc9b657141357fc3943c",
+    "src/ui/sigil/tile-cache.ts": "9bb2bef61f6c82804fda78574304db69f06d123d9b848dd46071c009397c99a3",
+    "src/ui/sigil/nested.worker.ts": "84cf3d1e6815d342b37fc2815b2a38ba713c5de5379f536f8938dcc09f1c431d",
+    "src/ui/sigil/tile-client.ts": "d7528fd18c45c1c7dd5fcde9d6c7352a061ecd844511bf76d65d7fd3ccada6b7",
+    "src/ui/sigil/tile-plan.ts": "bed5ee07b62c53d298f251464cdd5307fb3fc4b8e778bce093f797b01197d1a0",
+    "src/ui/sigil/render.tsx": "f7da9ce5f314c86bbfa1f74f43a38612d75e2524e45a5da20fb9cd7de31922e7",
+    "src/ui/sigil/TiledNested.tsx": "a5cd10b6e1b983edec98531cc3e7dcf0ce51be40060e4f3b6c3b1d8a7b9ccb8f",
+    "tests/fixtures/gpu-compare.ts": "140f1bf1811d0c6a37132b04ca1d93703a9d36ce3a233270dcf2aba3657c6e53",
+    "tests/fixtures/pipeline-stress.tsx": "1d3d40b226ac3d8d509a6ac2813508e52742968617d1ea88ab8397b02dde3e61",
+    "tests/fixtures/tiled-repaint.tsx": "2449f537bd5e12b46057dac40cfaf99bf9e909ebd3e48f8527e3948c9104b039",
+    "tests/gpu-path.test.ts": "eda69ad56efce34d11d26bd2c13ead9a2f77ba0814b6b0c066d7039fc94513a7",
+    "tests/tile-cache.test.ts": "6e6710351cc50e27ec343d919a9fa09ae1f8829c369bbed213a572e51aedc529",
+    "tests/nested-scene-cache.test.ts": "c903889bb20ffaf7714e5924886074d729c517d966ddb8c23205ce977e6b3237"
+  },
+  "runs": [
+    {
+      "name": "final-canvas-deep",
+      "kind": "nested",
+      "browser": "155.0.4283.45",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "settled": true,
+      "errors": [],
+      "firstContentAfterOpenMs": 7120.3,
+      "paintAtOpen": {
+        "paths": 3221540,
+        "culled": 5365,
+        "tiles": 6,
+        "pixels": 1011080,
+        "ms": 12616.199999999255,
+        "backend": "canvas",
+        "compiledPaths": 0,
+        "deliveryMs": 0.3999999947845936,
+        "yieldMs": 125.09999996423721,
+        "firstTileMs": 5679.300000000745
+      },
+      "stages": [
+        {
+          "name": "cheat",
+          "wallMs": 1515.2,
+          "ticks": 1,
+          "gameSeconds": 0.2,
+          "frames": {
+            "count": 12,
+            "p50": 16.7,
+            "p95": 1166.6,
+            "max": 1166.6,
+            "total": 1500
+          },
+          "longtasks": {
+            "count": 1,
+            "p50": 1167,
+            "p95": 1167,
+            "max": 1167,
+            "total": 1167
+          },
+          "hot": [
+            {
+              "name": "runStudioTestCode src/ui/studio/Tools.tsx:587",
+              "ms": 1077.9
+            },
+            {
+              "name": "runCommand src/core/commands/parse.ts:23",
+              "ms": 1077.9
+            },
+            {
+              "name": "runCommands src/core/commands/parse.ts:46",
+              "ms": 1077.9
+            },
+            {
+              "name": "S src/ui/studio/Tools.tsx:626",
+              "ms": 1077.9
+            },
+            {
+              "name": "onKeyDown src/ui/studio/Tools.tsx:678",
+              "ms": 1077.9
+            },
+            {
+              "name": "executeTestCode src/content/testing/cheats.ts:79",
+              "ms": 1073.2
+            }
+          ]
+        },
+        {
+          "name": "open",
+          "wallMs": 14118.8,
+          "ticks": 130,
+          "gameSeconds": 15.4,
+          "frames": {
+            "count": 392,
+            "p50": 16.7,
+            "p95": 116.7,
+            "max": 383.3,
+            "total": 14099.7
+          },
+          "longtasks": {
+            "count": 10,
+            "p50": 58,
+            "p95": 436,
+            "max": 436,
+            "total": 943
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 1381.1
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 1321.4
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 1319.8
+            },
+            {
+              "name": "batch src/core/economy/speedrun.ts:35",
+              "ms": 671.1
+            },
+            {
+              "name": "actionBatch src/core/economy/game.ts:125",
+              "ms": 671.1
+            },
+            {
+              "name": "automationWake src/core/economy/game.ts:1526",
+              "ms": 640.7
+            }
+          ]
+        },
+        {
+          "name": "idle",
+          "wallMs": 3658.3,
+          "ticks": 36,
+          "gameSeconds": 3.7,
+          "frames": {
+            "count": 206,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 283.3,
+            "total": 3699.9
+          },
+          "longtasks": {
+            "count": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "hot": [
+            {
+              "name": "shellPreviewKey src/ui/shell/shellPreview.ts:32",
+              "ms": 43.9
+            }
+          ]
+        },
+        {
+          "name": "camera",
+          "wallMs": 3156.7,
+          "ticks": 31,
+          "gameSeconds": 3.1,
+          "frames": {
+            "count": 97,
+            "p50": 16.7,
+            "p95": 133.3,
+            "max": 283.5,
+            "total": 3149.9
+          },
+          "longtasks": {
+            "count": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 91.3
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 87.4
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "wallMs": 2133.9,
+          "ticks": 21,
+          "gameSeconds": 2.2,
+          "frames": {
+            "count": 55,
+            "p50": 16.7,
+            "p95": 133.3,
+            "max": 283.2,
+            "total": 2133.4
+          },
+          "longtasks": {
+            "count": 1,
+            "p50": 59,
+            "p95": 59,
+            "max": 59,
+            "total": 59
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 73
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 65.4
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 65.4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "final-gpu-deep-1",
+      "kind": "nested",
+      "browser": "155.0.4283.45",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "settled": true,
+      "errors": [],
+      "firstContentAfterOpenMs": 634.4,
+      "firstCompleteAfterOpenMs": 2323.7,
+      "paintAtOpen": {
+        "paths": 3112200,
+        "culled": 0,
+        "tiles": 1,
+        "pixels": 1011080,
+        "ms": 937.6999999992549,
+        "backend": "webgl2",
+        "drawCalls": 54,
+        "gpuMs": 22.886048000000002,
+        "overviewPaths": 9576,
+        "firstContentMs": 137.39999999850988
+      },
+      "stages": [
+        {
+          "name": "cheat",
+          "wallMs": 1414.7,
+          "ticks": 2,
+          "gameSeconds": 0.2,
+          "frames": {
+            "count": 10,
+            "p50": 16.7,
+            "p95": 1133.3,
+            "max": 1133.3,
+            "total": 1416.7
+          },
+          "longtasks": {
+            "count": 1,
+            "p50": 1122,
+            "p95": 1122,
+            "max": 1122,
+            "total": 1122
+          },
+          "hot": [
+            {
+              "name": "runStudioTestCode src/ui/studio/Tools.tsx:587",
+              "ms": 1060.4
+            },
+            {
+              "name": "runCommand src/core/commands/parse.ts:23",
+              "ms": 1060.4
+            },
+            {
+              "name": "runCommands src/core/commands/parse.ts:46",
+              "ms": 1060.4
+            },
+            {
+              "name": "S src/ui/studio/Tools.tsx:626",
+              "ms": 1060.4
+            },
+            {
+              "name": "onKeyDown src/ui/studio/Tools.tsx:678",
+              "ms": 1060.4
+            },
+            {
+              "name": "executeTestCode src/content/testing/cheats.ts:79",
+              "ms": 1055.6
+            }
+          ]
+        },
+        {
+          "name": "open",
+          "wallMs": 2377,
+          "ticks": 14,
+          "gameSeconds": 3.6,
+          "frames": {
+            "count": 92,
+            "p50": 16.7,
+            "p95": 50,
+            "max": 416.6,
+            "total": 2399.9
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 417,
+            "p95": 417,
+            "max": 417,
+            "total": 467
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 585.7
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 547
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 547
+            },
+            {
+              "name": "batch src/core/economy/speedrun.ts:35",
+              "ms": 331
+            },
+            {
+              "name": "actionBatch src/core/economy/game.ts:125",
+              "ms": 331
+            },
+            {
+              "name": " src/core/economy/game.ts:3079",
+              "ms": 283.7
+            }
+          ]
+        },
+        {
+          "name": "idle",
+          "wallMs": 3770.3,
+          "ticks": 36,
+          "gameSeconds": 3.7,
+          "frames": {
+            "count": 201,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 216.6,
+            "total": 3766.5
+          },
+          "longtasks": {
+            "count": 4,
+            "p50": 55,
+            "p95": 59,
+            "max": 59,
+            "total": 223
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 360.7
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 355.9
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 355.9
+            },
+            {
+              "name": "batch src/core/economy/speedrun.ts:35",
+              "ms": 185.5
+            },
+            {
+              "name": "actionBatch src/core/economy/game.ts:125",
+              "ms": 185.5
+            }
+          ]
+        },
+        {
+          "name": "camera",
+          "wallMs": 2797.5,
+          "ticks": 26,
+          "gameSeconds": 2.8,
+          "frames": {
+            "count": 143,
+            "p50": 16.7,
+            "p95": 33.3,
+            "max": 250.1,
+            "total": 2800
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 59,
+            "p95": 59,
+            "max": 59,
+            "total": 115
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 181.7
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 172.2
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 172.2
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "wallMs": 2163.2,
+          "ticks": 21,
+          "gameSeconds": 2.2,
+          "frames": {
+            "count": 118,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 116.8,
+            "total": 2166.6
+          },
+          "longtasks": {
+            "count": 1,
+            "p50": 61,
+            "p95": 61,
+            "max": 61,
+            "total": 61
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 129.3
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 118.3
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 118.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "final-gpu-deep-2",
+      "kind": "nested",
+      "browser": "155.0.4283.45",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "settled": true,
+      "errors": [],
+      "firstContentAfterOpenMs": 743.8,
+      "firstCompleteAfterOpenMs": 2471.9,
+      "paintAtOpen": {
+        "paths": 3112200,
+        "culled": 0,
+        "tiles": 1,
+        "pixels": 1011080,
+        "ms": 961.1999999992549,
+        "backend": "webgl2",
+        "drawCalls": 54,
+        "gpuMs": 22.564576000000006,
+        "overviewPaths": 9576,
+        "firstContentMs": 161.19999999925494
+      },
+      "stages": [
+        {
+          "name": "cheat",
+          "wallMs": 1540.9,
+          "ticks": 2,
+          "gameSeconds": 0.3,
+          "frames": {
+            "count": 14,
+            "p50": 16.7,
+            "p95": 1100,
+            "max": 1100,
+            "total": 1516.7
+          },
+          "longtasks": {
+            "count": 1,
+            "p50": 1088,
+            "p95": 1088,
+            "max": 1088,
+            "total": 1088
+          },
+          "hot": [
+            {
+              "name": "runStudioTestCode src/ui/studio/Tools.tsx:587",
+              "ms": 1024.9
+            },
+            {
+              "name": "runCommand src/core/commands/parse.ts:23",
+              "ms": 1024.9
+            },
+            {
+              "name": "runCommands src/core/commands/parse.ts:46",
+              "ms": 1024.9
+            },
+            {
+              "name": "S src/ui/studio/Tools.tsx:626",
+              "ms": 1024.9
+            },
+            {
+              "name": "onKeyDown src/ui/studio/Tools.tsx:678",
+              "ms": 1024.9
+            },
+            {
+              "name": "executeTestCode src/content/testing/cheats.ts:79",
+              "ms": 1021.6
+            }
+          ]
+        },
+        {
+          "name": "open",
+          "wallMs": 2513.7,
+          "ticks": 15,
+          "gameSeconds": 3.7,
+          "frames": {
+            "count": 91,
+            "p50": 16.7,
+            "p95": 66.6,
+            "max": 416.7,
+            "total": 2533.2
+          },
+          "longtasks": {
+            "count": 1,
+            "p50": 423,
+            "p95": 423,
+            "max": 423,
+            "total": 423
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 612.6
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 580.7
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 580.7
+            },
+            {
+              "name": "batch src/core/economy/speedrun.ts:35",
+              "ms": 359.8
+            },
+            {
+              "name": "actionBatch src/core/economy/game.ts:125",
+              "ms": 359.8
+            },
+            {
+              "name": " src/core/economy/game.ts:3079",
+              "ms": 309.5
+            }
+          ]
+        },
+        {
+          "name": "idle",
+          "wallMs": 3727.9,
+          "ticks": 37,
+          "gameSeconds": 3.8,
+          "frames": {
+            "count": 197,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 183.4,
+            "total": 3733.2
+          },
+          "longtasks": {
+            "count": 4,
+            "p50": 57,
+            "p95": 80,
+            "max": 80,
+            "total": 245
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 357
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 351.6
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 351.6
+            },
+            {
+              "name": "automationWake src/core/economy/game.ts:1526",
+              "ms": 188.7
+            }
+          ]
+        },
+        {
+          "name": "camera",
+          "wallMs": 2805.9,
+          "ticks": 27,
+          "gameSeconds": 2.8,
+          "frames": {
+            "count": 145,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 250,
+            "total": 2800.1
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 66,
+            "p95": 66,
+            "max": 66,
+            "total": 129
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 198.5
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 193.8
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 193.8
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "wallMs": 2361.6,
+          "ticks": 21,
+          "gameSeconds": 2.3,
+          "frames": {
+            "count": 108,
+            "p50": 16.7,
+            "p95": 33.5,
+            "max": 316.7,
+            "total": 2366.4
+          },
+          "longtasks": {
+            "count": 1,
+            "p50": 77,
+            "p95": 77,
+            "max": 77,
+            "total": 77
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 158.5
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 149.5
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 149.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "final-gpu-deep-3",
+      "kind": "nested",
+      "browser": "155.0.4283.45",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "settled": true,
+      "errors": [],
+      "firstContentAfterOpenMs": 1876.1,
+      "firstCompleteAfterOpenMs": 2719.7,
+      "paintAtOpen": {
+        "paths": 3112200,
+        "culled": 0,
+        "tiles": 1,
+        "pixels": 1011080,
+        "ms": 1033.5,
+        "backend": "webgl2",
+        "drawCalls": 54,
+        "gpuMs": 23.787168000000005,
+        "overviewPaths": 9576,
+        "firstContentMs": 183.79999999701977
+      },
+      "stages": [
+        {
+          "name": "cheat",
+          "wallMs": 2029.5,
+          "ticks": 2,
+          "gameSeconds": 0.5,
+          "frames": {
+            "count": 16,
+            "p50": 16.7,
+            "p95": 1366.6,
+            "max": 1366.6,
+            "total": 2016.7
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 1349,
+            "p95": 1349,
+            "max": 1349,
+            "total": 1405
+          },
+          "hot": [
+            {
+              "name": "runStudioTestCode src/ui/studio/Tools.tsx:587",
+              "ms": 1279.1
+            },
+            {
+              "name": "runCommand src/core/commands/parse.ts:23",
+              "ms": 1279.1
+            },
+            {
+              "name": "runCommands src/core/commands/parse.ts:46",
+              "ms": 1279.1
+            },
+            {
+              "name": "S src/ui/studio/Tools.tsx:626",
+              "ms": 1279.1
+            },
+            {
+              "name": "onKeyDown src/ui/studio/Tools.tsx:678",
+              "ms": 1279.1
+            },
+            {
+              "name": "executeTestCode src/content/testing/cheats.ts:79",
+              "ms": 1274.5
+            }
+          ]
+        },
+        {
+          "name": "open",
+          "wallMs": 2779.6,
+          "ticks": 14,
+          "gameSeconds": 4.3,
+          "frames": {
+            "count": 73,
+            "p50": 16.7,
+            "p95": 116.6,
+            "max": 616.4,
+            "total": 2783.1
+          },
+          "longtasks": {
+            "count": 4,
+            "p50": 68,
+            "p95": 588,
+            "max": 588,
+            "total": 773
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 779.1
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 747.1
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 745.5
+            },
+            {
+              "name": "actionBatch src/core/economy/game.ts:125",
+              "ms": 476.8
+            },
+            {
+              "name": "batch src/core/economy/speedrun.ts:35",
+              "ms": 475.2
+            },
+            {
+              "name": " src/core/economy/game.ts:3079",
+              "ms": 407.7
+            }
+          ]
+        },
+        {
+          "name": "idle",
+          "wallMs": 3775.9,
+          "ticks": 36,
+          "gameSeconds": 3.8,
+          "frames": {
+            "count": 195,
+            "p50": 16.7,
+            "p95": 16.9,
+            "max": 233.3,
+            "total": 3783.3
+          },
+          "longtasks": {
+            "count": 5,
+            "p50": 62,
+            "p95": 66,
+            "max": 66,
+            "total": 308
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 433.2
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 426.2
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 426.2
+            },
+            {
+              "name": "automationWake src/core/economy/game.ts:1526",
+              "ms": 226.2
+            },
+            {
+              "name": "solveBlueprint src/core/graph/solve.ts:67",
+              "ms": 209.6
+            }
+          ]
+        },
+        {
+          "name": "camera",
+          "wallMs": 2709.5,
+          "ticks": 25,
+          "gameSeconds": 2.7,
+          "frames": {
+            "count": 143,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 249.9,
+            "total": 2699.8
+          },
+          "longtasks": {
+            "count": 1,
+            "p50": 63,
+            "p95": 63,
+            "max": 63,
+            "total": 63
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 144
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 129.7
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "wallMs": 2227.6,
+          "ticks": 20,
+          "gameSeconds": 2.2,
+          "frames": {
+            "count": 108,
+            "p50": 16.7,
+            "p95": 16.9,
+            "max": 333.2,
+            "total": 2233.3
+          },
+          "longtasks": {
+            "count": 1,
+            "p50": 63,
+            "p95": 63,
+            "max": 63,
+            "total": 63
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 129.3
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 126.1
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 124.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "final-gpu-pan",
+      "kind": "pan",
+      "browser": "155.0.4283.45",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "settled": true,
+      "errors": [],
+      "stages": [
+        {
+          "name": "cheat",
+          "wallMs": 2017,
+          "ticks": 2,
+          "gameSeconds": 0.5,
+          "frames": {
+            "count": 14,
+            "p50": 16.7,
+            "p95": 1366.6,
+            "max": 1366.6,
+            "total": 2016.6
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 1346,
+            "p95": 1346,
+            "max": 1346,
+            "total": 1409
+          },
+          "hot": [
+            {
+              "name": "runStudioTestCode src/ui/studio/Tools.tsx:587",
+              "ms": 1266.3
+            },
+            {
+              "name": "runCommand src/core/commands/parse.ts:23",
+              "ms": 1266.3
+            },
+            {
+              "name": "runCommands src/core/commands/parse.ts:46",
+              "ms": 1266.3
+            },
+            {
+              "name": "S src/ui/studio/Tools.tsx:626",
+              "ms": 1266.3
+            },
+            {
+              "name": "onKeyDown src/ui/studio/Tools.tsx:678",
+              "ms": 1266.3
+            },
+            {
+              "name": "unlockAll src/content/testing/cheats.ts:38",
+              "ms": 1261.2
+            }
+          ]
+        },
+        {
+          "name": "open",
+          "wallMs": 2128.3,
+          "ticks": 7,
+          "gameSeconds": 3.6,
+          "frames": {
+            "count": 48,
+            "p50": 16.7,
+            "p95": 100.1,
+            "max": 533.3,
+            "total": 2133.3
+          },
+          "longtasks": {
+            "count": 4,
+            "p50": 72,
+            "p95": 544,
+            "max": 544,
+            "total": 740
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 697.8
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 660.1
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 660.1
+            },
+            {
+              "name": "batch src/core/economy/speedrun.ts:35",
+              "ms": 410.5
+            },
+            {
+              "name": "actionBatch src/core/economy/game.ts:125",
+              "ms": 410.5
+            },
+            {
+              "name": " src/core/economy/game.ts:3079",
+              "ms": 345.4
+            }
+          ]
+        },
+        {
+          "name": "idle",
+          "wallMs": 3762,
+          "ticks": 36,
+          "gameSeconds": 3.8,
+          "frames": {
+            "count": 204,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 216.7,
+            "total": 3766.6
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 80,
+            "p95": 80,
+            "max": 80,
+            "total": 152
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 380
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 375.2
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 375.2
+            },
+            {
+              "name": "batch src/core/economy/speedrun.ts:35",
+              "ms": 224.7
+            },
+            {
+              "name": "actionBatch src/core/economy/game.ts:125",
+              "ms": 224.7
+            },
+            {
+              "name": " src/core/economy/game.ts:3079",
+              "ms": 224.5
+            }
+          ]
+        },
+        {
+          "name": "camera",
+          "wallMs": 2792.9,
+          "ticks": 27,
+          "gameSeconds": 2.8,
+          "frames": {
+            "count": 135,
+            "p50": 16.7,
+            "p95": 33.4,
+            "max": 233.3,
+            "total": 2783.4
+          },
+          "longtasks": {
+            "count": 3,
+            "p50": 61,
+            "p95": 83,
+            "max": 83,
+            "total": 199
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 370.7
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 366
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 366
+            },
+            {
+              "name": "upgradeCost src/core/economy/game.ts:905",
+              "ms": 220.9
+            },
+            {
+              "name": "sumCosts src/core/economy/cost.ts:26",
+              "ms": 216.3
+            },
+            {
+              "name": "batch src/core/economy/speedrun.ts:35",
+              "ms": 205.9
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "wallMs": 2401.4,
+          "ticks": 22,
+          "gameSeconds": 2.4,
+          "frames": {
+            "count": 106,
+            "p50": 16.7,
+            "p95": 50,
+            "max": 250,
+            "total": 2399.8
+          },
+          "longtasks": {
+            "count": 3,
+            "p50": 67,
+            "p95": 73,
+            "max": 73,
+            "total": 202
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 299.2
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 293.5
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 293.5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "visual": [
+    {
+      "name": "controls-dpr1",
+      "gpuStats": {
+        "paths": 6,
+        "culled": 0,
+        "tiles": 1,
+        "pixels": 285200,
+        "ms": 39.899999998509884,
+        "backend": "webgl2",
+        "drawCalls": 2,
+        "gpuMs": 0.11571200000000001,
+        "overviewPaths": 4,
+        "firstContentMs": 23.399999998509884
+      },
+      "mae": 0.02548815187599081,
+      "rms": 0.300211095515935,
+      "max": 11.050980392156852,
+      "changedPixels": 44,
+      "pixels": 285200,
+      "inkA": 3129,
+      "inkB": 3134
+    },
+    {
+      "name": "controls-dpr2",
+      "gpuStats": {
+        "paths": 6,
+        "culled": 0,
+        "tiles": 1,
+        "pixels": 1140800,
+        "ms": 75.59999999776483,
+        "backend": "webgl2",
+        "drawCalls": 4,
+        "gpuMs": 0.15872,
+        "overviewPaths": 4,
+        "firstContentMs": 42.100000001490116
+      },
+      "mae": 0.011671844778116678,
+      "rms": 0.18015405132124504,
+      "max": 16.709803921568632,
+      "changedPixels": 27,
+      "pixels": 1140800,
+      "inkA": 10672,
+      "inkB": 10679
+    },
+    {
+      "name": "wide-stroke-halo",
+      "gpuStats": {
+        "paths": 1,
+        "culled": 0,
+        "tiles": 1,
+        "pixels": 285200,
+        "ms": 35.399999998509884,
+        "backend": "webgl2",
+        "drawCalls": 2,
+        "gpuMs": 0.045056,
+        "overviewPaths": 1,
+        "firstContentMs": 18.600000001490116
+      },
+      "mae": 0.0023443197755960736,
+      "rms": 0.11258010786620759,
+      "max": 13.21176470588236,
+      "changedPixels": 34,
+      "pixels": 285200,
+      "inkA": 4539,
+      "inkB": 4542
+    },
+    {
+      "name": "degenerate-fallback",
+      "gpuStats": {
+        "paths": 12,
+        "culled": 1,
+        "tiles": 2,
+        "pixels": 285200,
+        "ms": 4.900000002235174,
+        "backend": "canvas",
+        "compiledPaths": 5,
+        "deliveryMs": 0.10000000149011612,
+        "yieldMs": 0.5000000037252903,
+        "firstTileMs": 4.100000001490116
+      },
+      "mae": 0,
+      "rms": 0,
+      "max": 0,
+      "changedPixels": 0,
+      "pixels": 285200,
+      "inkA": 3129,
+      "inkB": 3129
+    },
+    {
+      "name": "deep",
+      "gpuStats": {
+        "paths": 3112200,
+        "culled": 0,
+        "tiles": 1,
+        "pixels": 695600,
+        "ms": 915.1999999992549,
+        "backend": "webgl2",
+        "drawCalls": 55,
+        "gpuMs": 22.970431999999995,
+        "overviewPaths": 9576,
+        "firstContentMs": 115
+      },
+      "mae": 0.3923868987887055,
+      "rms": 1.481375143537,
+      "max": 56.09803921568627,
+      "changedPixels": 7677,
+      "pixels": 695600,
+      "inkA": 153535,
+      "inkB": 153544
+    }
+  ],
+  "canvasRepeat": [
+    {
+      "name": "controls-dpr1",
+      "gpuStats": {
+        "paths": 10,
+        "culled": 1,
+        "tiles": 2,
+        "pixels": 285200,
+        "ms": 1.5,
+        "backend": "canvas",
+        "compiledPaths": 4,
+        "deliveryMs": 0.10000000149011612,
+        "yieldMs": 0.19999999925494194,
+        "firstTileMs": 1.1000000014901161
+      },
+      "mae": 0,
+      "rms": 0,
+      "max": 0,
+      "changedPixels": 0,
+      "pixels": 285200,
+      "inkA": 3129,
+      "inkB": 3129
+    },
+    {
+      "name": "controls-dpr2",
+      "gpuStats": {
+        "paths": 28,
+        "culled": 4,
+        "tiles": 6,
+        "pixels": 1140800,
+        "ms": 2.900000002235174,
+        "backend": "canvas",
+        "compiledPaths": 4,
+        "deliveryMs": 0.3999999985098839,
+        "yieldMs": 0.5000000037252903,
+        "firstTileMs": 1.5
+      },
+      "mae": 0,
+      "rms": 0,
+      "max": 0,
+      "changedPixels": 0,
+      "pixels": 1140800,
+      "inkA": 10672,
+      "inkB": 10672
+    },
+    {
+      "name": "wide-stroke-halo",
+      "gpuStats": {
+        "paths": 1,
+        "culled": 1,
+        "tiles": 2,
+        "pixels": 285200,
+        "ms": 1.5,
+        "backend": "canvas",
+        "compiledPaths": 1,
+        "deliveryMs": 0.09999999776482582,
+        "yieldMs": 0.20000000298023224,
+        "firstTileMs": 1
+      },
+      "mae": 0,
+      "rms": 0,
+      "max": 0,
+      "changedPixels": 0,
+      "pixels": 285200,
+      "inkA": 4539,
+      "inkB": 4539
+    },
+    {
+      "name": "degenerate-fallback",
+      "gpuStats": {
+        "paths": 12,
+        "culled": 1,
+        "tiles": 2,
+        "pixels": 285200,
+        "ms": 1.699999999254942,
+        "backend": "canvas",
+        "compiledPaths": 5,
+        "deliveryMs": 0,
+        "yieldMs": 0.19999999925494194,
+        "firstTileMs": 1.199999999254942
+      },
+      "mae": 0,
+      "rms": 0,
+      "max": 0,
+      "changedPixels": 0,
+      "pixels": 285200,
+      "inkA": 3129,
+      "inkB": 3129
+    },
+    {
+      "name": "deep",
+      "gpuStats": {
+        "paths": 3272388,
+        "culled": 6879,
+        "tiles": 4,
+        "pixels": 695600,
+        "ms": 14236.89999999851,
+        "backend": "canvas",
+        "compiledPaths": 28,
+        "deliveryMs": 0.5,
+        "yieldMs": 34.89999996498227,
+        "firstTileMs": 6340.199999999255
+      },
+      "mae": 0.00012439535906369432,
+      "rms": 0.013031444608283597,
+      "max": 3.8509803921568704,
+      "changedPixels": 0,
+      "pixels": 695600,
+      "inkA": 153534,
+      "inkB": 153535
+    }
+  ],
+  "lifecycle": {
+    "cancelled": true,
+    "firstPresented": 1,
+    "fresh": {
+      "paths": 3112200,
+      "culled": 0,
+      "tiles": 1,
+      "pixels": 695600,
+      "ms": 2216.699999999255,
+      "backend": "webgl2",
+      "drawCalls": 54,
+      "gpuMs": 34.850815999999995,
+      "overviewPaths": 9576,
+      "firstContentMs": 133.40000000223517
+    },
+    "warm": {
+      "paths": 0,
+      "culled": 0,
+      "tiles": 1,
+      "pixels": 695600,
+      "ms": 0.8000000007450581,
+      "backend": "cache",
+      "drawCalls": 0,
+      "gpuMs": 0,
+      "overviewPaths": 0,
+      "firstContentMs": 0.8000000007450581
+    },
+    "reopenWallMs": 36.5,
+    "changedBytes": 0,
+    "invalidated": {
+      "paths": 3112200,
+      "culled": 0,
+      "tiles": 1,
+      "pixels": 695600,
+      "ms": 1906.3999999985099,
+      "backend": "webgl2",
+      "drawCalls": 55,
+      "gpuMs": 27.984896,
+      "overviewPaths": 9576,
+      "firstContentMs": 123
+    },
+    "cachedFrames": 2,
+    "retainedBytes": 5604298,
+    "workers": 0,
+    "disposals": 3
+  },
+  "pixelBudget": {
+    "stats": {
+      "paths": 32,
+      "culled": 0,
+      "tiles": 1,
+      "pixels": 285200,
+      "ms": 118.29999999701977,
+      "backend": "webgl2",
+      "drawCalls": 7,
+      "gpuMs": 0.702464,
+      "overviewPaths": 32,
+      "firstContentMs": 68.20000000298023
+    },
+    "frames": 8,
+    "p95": 16.899999999997817,
+    "max": 16.899999999997817
+  },
+  "failures": [
+    {
+      "mode": "unavailable",
+      "rows": [
+        {
+          "name": "controls-dpr1",
+          "gpuStats": {
+            "paths": 10,
+            "culled": 1,
+            "tiles": 2,
+            "pixels": 285200,
+            "ms": 3.5,
+            "backend": "canvas",
+            "fallbackReason": "Error: WebGL2 unavailable",
+            "compiledPaths": 4,
+            "deliveryMs": 0.09999999776482582,
+            "yieldMs": 0.5000000037252903,
+            "firstTileMs": 2.899999998509884
+          },
+          "mae": 0,
+          "rms": 0,
+          "max": 0,
+          "changedPixels": 0,
+          "pixels": 285200,
+          "inkA": 3129,
+          "inkB": 3129
+        },
+        {
+          "name": "controls-dpr2",
+          "gpuStats": {
+            "paths": 28,
+            "culled": 4,
+            "tiles": 6,
+            "pixels": 1140800,
+            "ms": 3.5,
+            "backend": "canvas",
+            "fallbackReason": "Error: WebGL2 unavailable",
+            "compiledPaths": 4,
+            "deliveryMs": 0.30000000447034836,
+            "yieldMs": 0.4999999962747097,
+            "firstTileMs": 2.400000002235174
+          },
+          "mae": 0,
+          "rms": 0,
+          "max": 0,
+          "changedPixels": 0,
+          "pixels": 1140800,
+          "inkA": 10672,
+          "inkB": 10672
+        },
+        {
+          "name": "wide-stroke-halo",
+          "gpuStats": {
+            "paths": 1,
+            "culled": 1,
+            "tiles": 2,
+            "pixels": 285200,
+            "ms": 2.600000001490116,
+            "backend": "canvas",
+            "fallbackReason": "Error: WebGL2 unavailable",
+            "compiledPaths": 1,
+            "deliveryMs": 0.10000000149011612,
+            "yieldMs": 0.5,
+            "firstTileMs": 2.100000001490116
+          },
+          "mae": 0,
+          "rms": 0,
+          "max": 0,
+          "changedPixels": 0,
+          "pixels": 285200,
+          "inkA": 4539,
+          "inkB": 4539
+        },
+        {
+          "name": "degenerate-fallback",
+          "gpuStats": {
+            "paths": 12,
+            "culled": 1,
+            "tiles": 2,
+            "pixels": 285200,
+            "ms": 2.800000000745058,
+            "backend": "canvas",
+            "compiledPaths": 5,
+            "deliveryMs": 0.20000000298023224,
+            "yieldMs": 0.29999999701976776,
+            "firstTileMs": 2.300000000745058
+          },
+          "mae": 0,
+          "rms": 0,
+          "max": 0,
+          "changedPixels": 0,
+          "pixels": 285200,
+          "inkA": 3129,
+          "inkB": 3129
+        }
+      ]
+    },
+    {
+      "mode": "lost",
+      "rows": [
+        {
+          "name": "controls-dpr1",
+          "gpuStats": {
+            "paths": 10,
+            "culled": 1,
+            "tiles": 2,
+            "pixels": 285200,
+            "ms": 65.5,
+            "backend": "canvas",
+            "fallbackReason": "Error: GPU context lost",
+            "compiledPaths": 4,
+            "deliveryMs": 0,
+            "yieldMs": 0.09999999776482582,
+            "firstTileMs": 65.19999999925494
+          },
+          "mae": 0,
+          "rms": 0,
+          "max": 0,
+          "changedPixels": 0,
+          "pixels": 285200,
+          "inkA": 3129,
+          "inkB": 3129
+        },
+        {
+          "name": "controls-dpr2",
+          "gpuStats": {
+            "paths": 28,
+            "culled": 4,
+            "tiles": 6,
+            "pixels": 1140800,
+            "ms": 65.80000000074506,
+            "backend": "canvas",
+            "fallbackReason": "Error: GPU context lost",
+            "compiledPaths": 4,
+            "deliveryMs": 0.10000000149011612,
+            "yieldMs": 0.4000000022351742,
+            "firstTileMs": 64.69999999925494
+          },
+          "mae": 0,
+          "rms": 0,
+          "max": 0,
+          "changedPixels": 0,
+          "pixels": 1140800,
+          "inkA": 10672,
+          "inkB": 10672
+        },
+        {
+          "name": "wide-stroke-halo",
+          "gpuStats": {
+            "paths": 1,
+            "culled": 0,
+            "tiles": 1,
+            "pixels": 285200,
+            "ms": 37.19999999925494,
+            "backend": "webgl2",
+            "drawCalls": 2,
+            "gpuMs": 0.03584,
+            "overviewPaths": 1,
+            "firstContentMs": 20.100000001490116
+          },
+          "mae": 0.0023443197755960736,
+          "rms": 0.11258010786620759,
+          "max": 13.21176470588236,
+          "changedPixels": 34,
+          "pixels": 285200,
+          "inkA": 4539,
+          "inkB": 4542
+        },
+        {
+          "name": "degenerate-fallback",
+          "gpuStats": {
+            "paths": 12,
+            "culled": 1,
+            "tiles": 2,
+            "pixels": 285200,
+            "ms": 3.2000000029802322,
+            "backend": "canvas",
+            "compiledPaths": 5,
+            "deliveryMs": 0,
+            "yieldMs": 0.4000000022351742,
+            "firstTileMs": 2.5
+          },
+          "mae": 0,
+          "rms": 0,
+          "max": 0,
+          "changedPixels": 0,
+          "pixels": 285200,
+          "inkA": 3129,
+          "inkB": 3129
+        },
+        {
+          "name": "deep",
+          "gpuStats": {
+            "paths": 3272388,
+            "culled": 6879,
+            "tiles": 4,
+            "pixels": 695600,
+            "ms": 13760.10000000149,
+            "backend": "canvas",
+            "fallbackReason": "Error: GPU context lost",
+            "compiledPaths": 28,
+            "deliveryMs": 0.5,
+            "yieldMs": 200.9999999962747,
+            "firstTileMs": 6467
+          },
+          "mae": 0.00015230374304216603,
+          "rms": 0.015225804595313362,
+          "max": 5.552941176470586,
+          "changedPixels": 0,
+          "pixels": 695600,
+          "inkA": 153534,
+          "inkB": 153534
+        }
+      ]
+    }
+  ],
+  "presentation": {
+    "rows": [
+      {
+        "stage": "initial",
+        "allocations": 1,
+        "canvasCopies": 0,
+        "copiedPixels": 0,
+        "bitmapTiles": 0,
+        "surfaceTiles": 2,
+        "surfaces": 1,
+        "workers": 1,
+        "disposalAcks": 0,
+        "errors": 0,
+        "changedBytes": 0,
+        "pixels": 307200
+      },
+      {
+        "stage": "hover-1",
+        "allocations": 1,
+        "canvasCopies": 0,
+        "copiedPixels": 0,
+        "bitmapTiles": 0,
+        "surfaceTiles": 4,
+        "surfaces": 1,
+        "workers": 1,
+        "disposalAcks": 0,
+        "errors": 0,
+        "sameCanvas": true,
+        "changedBytes": 0,
+        "pixels": 307200
+      },
+      {
+        "stage": "hover-2",
+        "allocations": 1,
+        "canvasCopies": 0,
+        "copiedPixels": 0,
+        "bitmapTiles": 0,
+        "surfaceTiles": 6,
+        "surfaces": 1,
+        "workers": 1,
+        "disposalAcks": 0,
+        "errors": 0,
+        "sameCanvas": true,
+        "changedBytes": 0,
+        "pixels": 307200
+      },
+      {
+        "stage": "hover-3",
+        "allocations": 1,
+        "canvasCopies": 0,
+        "copiedPixels": 0,
+        "bitmapTiles": 0,
+        "surfaceTiles": 8,
+        "surfaces": 1,
+        "workers": 1,
+        "disposalAcks": 0,
+        "errors": 0,
+        "sameCanvas": true,
+        "changedBytes": 0,
+        "pixels": 307200
+      },
+      {
+        "stage": "hover-4",
+        "allocations": 1,
+        "canvasCopies": 0,
+        "copiedPixels": 0,
+        "bitmapTiles": 0,
+        "surfaceTiles": 10,
+        "surfaces": 1,
+        "workers": 1,
+        "disposalAcks": 0,
+        "errors": 0,
+        "sameCanvas": true,
+        "changedBytes": 0,
+        "pixels": 307200
+      },
+      {
+        "stage": "hover-5",
+        "allocations": 1,
+        "canvasCopies": 0,
+        "copiedPixels": 0,
+        "bitmapTiles": 0,
+        "surfaceTiles": 12,
+        "surfaces": 1,
+        "workers": 1,
+        "disposalAcks": 0,
+        "errors": 0,
+        "sameCanvas": true,
+        "changedBytes": 0,
+        "pixels": 307200
+      },
+      {
+        "stage": "hover-6",
+        "allocations": 1,
+        "canvasCopies": 0,
+        "copiedPixels": 0,
+        "bitmapTiles": 0,
+        "surfaceTiles": 14,
+        "surfaces": 1,
+        "workers": 1,
+        "disposalAcks": 0,
+        "errors": 0,
+        "sameCanvas": true,
+        "changedBytes": 0,
+        "pixels": 307200
+      },
+      {
+        "stage": "replace-partial-frame",
+        "cancelledPartialFrame": true,
+        "allocations": 1,
+        "canvasCopies": 0,
+        "copiedPixels": 0,
+        "bitmapTiles": 0,
+        "surfaceTiles": 17,
+        "surfaces": 1,
+        "workers": 1,
+        "disposalAcks": 0,
+        "errors": 0,
+        "changedBytes": 0,
+        "pixels": 307200
+      },
+      {
+        "stage": "pan-and-zoom",
+        "allocations": 2,
+        "canvasCopies": 0,
+        "copiedPixels": 0,
+        "bitmapTiles": 0,
+        "surfaceTiles": 19,
+        "surfaces": 2,
+        "workers": 1,
+        "disposalAcks": 0,
+        "errors": 0,
+        "changedBytes": 0,
+        "pixels": 307200
+      },
+      {
+        "stage": "resize-and-dpr",
+        "allocations": 3,
+        "canvasCopies": 0,
+        "copiedPixels": 0,
+        "bitmapTiles": 0,
+        "surfaceTiles": 21,
+        "surfaces": 3,
+        "workers": 1,
+        "disposalAcks": 0,
+        "errors": 0,
+        "changedBytes": 0,
+        "pixels": 292500
+      }
+    ],
+    "beforeUnmount": {
+      "allocations": 3,
+      "canvasCopies": 0,
+      "copiedPixels": 0,
+      "bitmapTiles": 0,
+      "surfaceTiles": 21,
+      "surfaces": 3,
+      "workers": 1,
+      "disposalAcks": 0,
+      "errors": 0
+    },
+    "buffers": [
+      {
+        "width": 640,
+        "height": 480
+      },
+      {
+        "width": 640,
+        "height": 480
+      },
+      {
+        "width": 650,
+        "height": 450
+      }
+    ],
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/155.0.0.0 Safari/537.36 Edg/155.0.0.0",
+    "allBuffersReleased": true,
+    "disposalAcknowledged": 1,
+    "allWorkersStopped": true
+  },
+  "production": [
+    {
+      "kind": "pan",
+      "before": {
+        "at": 3943.5,
+        "playTime": 0,
+        "ticks": 0,
+        "id": "d69"
+      },
+      "after": {
+        "playTime": 4.3155,
+        "ticks": 2,
+        "manaRate": "7.90280609092011e76",
+        "positive": true,
+        "ready": true,
+        "node": {
+          "id": "stress-source",
+          "type": "sigil",
+          "x": 0,
+          "y": 0,
+          "design": "d69",
+          "cfg": {
+            "combined": 1
+          }
+        },
+        "longtasks": [
+          {
+            "at": 4222.60000000149,
+            "ms": 269,
+            "phase": "production"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "kind": "nested",
+      "before": {
+        "at": 2864.300000000745,
+        "playTime": 0,
+        "ticks": 0,
+        "id": "d23"
+      },
+      "after": {
+        "playTime": 3.28910000000149,
+        "ticks": 3,
+        "manaRate": "2.5620232683292463e93",
+        "positive": true,
+        "ready": true,
+        "node": {
+          "id": "stress-source",
+          "type": "sigil",
+          "x": 0,
+          "y": 0,
+          "design": "d23",
+          "cfg": {
+            "combined": 1
+          }
+        },
+        "longtasks": [
+          {
+            "at": 3141.599999997765,
+            "ms": 270,
+            "phase": "production"
+          }
+        ],
+        "errors": []
+      }
+    }
+  ],
+  "validation": {
+    "typecheck": true,
+    "build": true,
+    "bundleBudget": true,
+    "jsGzipKiB": 1252.4,
+    "jsBudgetKiB": 2073.5,
+    "focusedTests": {
+      "files": 5,
+      "passed": 44
+    },
+    "fullSuite": {
+      "command": "pnpm exec vitest run --maxWorkers=2 --testTimeout=30000",
+      "exitCode": 1,
+      "files": {
+        "failed": 1,
+        "passed": 282,
+        "skipped": 5,
+        "total": 288
+      },
+      "tests": {
+        "failed": 1,
+        "passed": 4094,
+        "skipped": 6,
+        "total": 4101
+      },
+      "durationSeconds": 195.04,
+      "knownFailures": [
+        "tests/paint-branches.test.ts:148 - expected D4, received C4; previously reproduced on isolated 18b8acbe"
+      ],
+      "unexpectedFailures": [],
+      "unhandledErrors": 0
+    },
+    "postTimingCorrection": {
+      "scope": "Close locally owned cache bitmap if postMessage transfer fails; successful transfer detaches the handle, so close is a no-op.",
+      "verifiedBy": [
+        "44 focused tests including injected cache-transfer failure",
+        "typecheck",
+        "normal production build and bundle budget",
+        "native GPU cancellation, cache reopen and subpixel invalidation"
+      ],
+      "fullSuiteReRun": false
+    }
+  },
+  "rawSHA256": {
+    "final-canvas-deep.txt": "4a4ca8354ad9751c5a6f02ac4a48d526db97125b39be620f82b61f6d7f1967ae",
+    "final-gpu-deep-1.txt": "25922c7b7e6699436a46bc663574d07ca9ee44fe2228ac3c256d50163e96af0a",
+    "final-gpu-deep-2.txt": "74ae1f8fcf11f936896b0868a334f84f99f9b6c73181a6e05493c6ae4d1aa1d1",
+    "final-gpu-deep-3.txt": "4f15dd87c31c3b73b15f8a5e9f0caed575510934f934fa21977f583720fb915b",
+    "final-gpu-pan.txt": "fa7df202d5cab6dc2c50bd078560615a1b3c7e5955a6b209db6f74342eb737b2"
+  }
+}

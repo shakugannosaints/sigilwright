@@ -187,10 +187,36 @@ async function mockPainter() {
     await vi.runAllTimersAsync()
     return responses().find((r): r is Extract<TileResponse, { kind: 'done' }> => r.kind === 'done' && r.id === id)
   }
-  return { send, render, responses, compiled, strokes, canvases, bitmaps, surface: () => new Canvas(20, 20) as unknown as OffscreenCanvas, setEncoder: (next?: () => Promise<Blob>) => { encode = next } }
+  return { send, render, responses, compiled, strokes, canvases, bitmaps, post: host.postMessage, surface: () => new Canvas(20, 20) as unknown as OffscreenCanvas, setEncoder: (next?: () => Promise<Blob>) => { encode = next } }
 }
 
 describe('resident scene worker drawing', () => {
+  it('releases a completed cache bitmap when transfer fails without failing the displayed frame', async () => {
+    const worker = await mockPainter(), bitmap = { close: vi.fn() } as unknown as ImageBitmap
+    vi.stubGlobal('createImageBitmap', vi.fn(async () => bitmap))
+    worker.post.mockImplementation((response: TileResponse) => { if (response.kind === 'cache') throw new Error('Transfer failed') })
+    const drawing = plan(path('M0 0L1 1'))
+    drawing.roots = Array.from({ length: 50001 }, (_, i) => ({ id: `${i}`, ref: 'a', c: { x: 100, y: 100 }, r: 1, rot: 0 }))
+    worker.send({ kind: 'surface', id: 20, canvas: worker.surface() })
+    worker.send({ ...settings, kind: 'render', id: 1, sceneId: 1, plan: drawing, cacheKey: 'large', backend: 'canvas', transport: 'surface', surface: 20 })
+    await vi.runAllTimersAsync()
+    expect(bitmap.close).toHaveBeenCalledOnce()
+    expect(worker.responses().some(r => r.kind === 'done' && r.id === 1)).toBe(true)
+    expect(worker.responses().some(r => r.kind === 'error')).toBe(false)
+  })
+  it('closes cache transfers rejected for a missing scene or superseded while pending', async () => {
+    const worker = await mockPainter(), missing = { close: vi.fn() } as unknown as ImageBitmap
+    const stats = { paths: 1, culled: 0, tiles: 1, pixels: 400, ms: 0 }
+    worker.send({ ...settings, kind: 'render', id: 1, sceneId: 999, cached: { bitmap: missing, stats } })
+    expect(missing.close).toHaveBeenCalledOnce()
+    worker.send({ ...settings, kind: 'render', id: 2, sceneId: 1, plan: plan(path('M0 0L1 1')) })
+    const pending = { close: vi.fn() } as unknown as ImageBitmap
+    worker.send({ ...settings, kind: 'render', id: 3, sceneId: 1, cached: { bitmap: pending, stats } })
+    worker.send({ kind: 'cancel', id: 4 })
+    await vi.runAllTimersAsync()
+    expect(pending.close).toHaveBeenCalledOnce()
+    expect(worker.responses().some(r => r.kind === 'done' && r.id === 3)).toBe(false)
+  })
   it('paints transferred surfaces without image delivery and releases backing stores', async () => {
     const worker = await mockPainter(), first = worker.surface(), second = worker.surface()
     worker.setEncoder(() => { throw new Error('PNG encoding must not run') })
