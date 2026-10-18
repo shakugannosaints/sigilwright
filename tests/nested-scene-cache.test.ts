@@ -30,6 +30,28 @@ class FakeWorker {
 }
 
 describe('resident scene client protocol', () => {
+  it('presents on a transferred surface and acknowledges disposal before terminating', async () => {
+    vi.stubGlobal('Worker', FakeWorker)
+    const client = new NestedTileClient(), offscreen = {} as OffscreenCanvas
+    const canvas = { transferControlToOffscreen: vi.fn(() => offscreen) } as unknown as HTMLCanvasElement
+    const surface = client.attachSurface(canvas)!, worker = FakeWorker.last, consume = vi.fn()
+    expect(worker.messages[0]).toEqual({ kind: 'surface', id: surface, canvas: offscreen })
+    const result = client.present({ ...settings, plan: plan() }, surface, undefined, consume)
+    const request = worker.renders().at(-1)!
+    expect(request).toMatchObject({ transport: 'surface', surface })
+    worker.onmessage?.({ data: { kind: 'presented', id: request.id, tile: { x: 0, y: 0, width: 20, height: 20, pixelsW: 20, pixelsH: 20 } } })
+    expect(consume).toHaveBeenCalledOnce()
+    worker.finish(); await result
+    client.releaseSurface(surface); client.dispose()
+    expect(worker.terminate).not.toHaveBeenCalled()
+    const stale = { close: vi.fn() } as unknown as ImageBitmap
+    worker.onmessage?.({ data: { kind: 'tile', id: request.id, tile: { x: 0, y: 0, width: 20, height: 20, pixelsW: 20, pixelsH: 20 }, bitmap: stale } })
+    expect(stale.close).toHaveBeenCalledOnce()
+    worker.onmessage?.({ data: { kind: 'disposed', id: 0 } })
+    expect(worker.terminate).toHaveBeenCalledOnce()
+    await vi.advanceTimersByTimeAsync(1000)
+    expect(worker.terminate).toHaveBeenCalledOnce()
+  })
   it('streams transferable tiles before completion and closes their owned pixels', async () => {
     vi.stubGlobal('Worker', FakeWorker)
     const client = new NestedTileClient(), consume = vi.fn(), result = client.paint({ ...settings, plan: plan() }, consume)
@@ -142,7 +164,7 @@ async function mockPainter() {
   class FakePath { constructor(readonly d: string) { compiled.push(d); if (d === 'invalid') throw new Error('Invalid path') } }
   class Context {
     strokeStyle: unknown = '#000000'; fillStyle: unknown = '#000000'; globalAlpha = 1; lineWidth = 1
-    setTransform() {}; setLineDash() {}; drawImage() {}
+    setTransform() {}; resetTransform() {}; clearRect() {}; setLineDash() {}; drawImage() {}
     createRadialGradient() { return { addColorStop() {} } }
     stroke(p: FakePath) { strokes.push({ d: p.d, ink: this.strokeStyle, opacity: this.globalAlpha, width: this.lineWidth, fill: false }) }
     fill(p: FakePath) { strokes.push({ d: p.d, ink: this.fillStyle, opacity: this.globalAlpha, width: this.lineWidth, fill: true }) }
@@ -165,10 +187,29 @@ async function mockPainter() {
     await vi.runAllTimersAsync()
     return responses().find((r): r is Extract<TileResponse, { kind: 'done' }> => r.kind === 'done' && r.id === id)
   }
-  return { send, render, responses, compiled, strokes, canvases, bitmaps, setEncoder: (next?: () => Promise<Blob>) => { encode = next } }
+  return { send, render, responses, compiled, strokes, canvases, bitmaps, surface: () => new Canvas(20, 20) as unknown as OffscreenCanvas, setEncoder: (next?: () => Promise<Blob>) => { encode = next } }
 }
 
 describe('resident scene worker drawing', () => {
+  it('paints transferred surfaces without image delivery and releases backing stores', async () => {
+    const worker = await mockPainter(), first = worker.surface(), second = worker.surface()
+    worker.setEncoder(() => { throw new Error('PNG encoding must not run') })
+    worker.send({ kind: 'surface', id: 20, canvas: first })
+    worker.send({ ...settings, kind: 'render', id: 1, sceneId: 1, plan: plan(path('M0 0L1 1')), transport: 'surface', surface: 20 })
+    await vi.runAllTimersAsync()
+    expect(worker.responses().some(r => r.kind === 'presented' && r.id === 1)).toBe(true)
+    expect(worker.responses().some(r => r.kind === 'tile')).toBe(false)
+    expect(worker.bitmaps).toHaveLength(0)
+    worker.send({ kind: 'surface', id: 21, canvas: second })
+    worker.send({ ...settings, kind: 'render', id: 2, sceneId: 1, transport: 'surface', surface: 21, previousSurface: 20, view: { ...view, ox: 12 } })
+    await vi.runAllTimersAsync()
+    worker.send({ kind: 'release', id: 20 })
+    expect(first.width).toBe(0)
+    expect(second.width).toBeGreaterThan(0)
+    worker.send({ kind: 'dispose', id: 9 })
+    expect(second.width).toBe(0)
+    expect(worker.responses().at(-1)).toEqual({ kind: 'disposed', id: 9 })
+  })
   it('transfers the rendered tile without invoking the PNG encoder', async () => {
     const worker = await mockPainter()
     worker.setEncoder(() => { throw new Error('PNG encoding must not run') })

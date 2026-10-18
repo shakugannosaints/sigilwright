@@ -4,6 +4,7 @@ import type { SigilEconomy } from '../../core/sigil/economy'
 import type { SubInspection } from '../../core/sigil/sub-inspection'
 import type { AmplifierInkBonus } from '../../core/ink/types'
 import { sameDoc } from '../../core/sigil/ops'
+import { finishSteps } from '../../core/steps'
 
 /** Strings survive worker cloning and remain separate from geometric P. */
 export interface EconomicPreview { output: Record<ElementId, string>; geometricFour: string; total: string; paint?:SigilEconomy['paint']; amplifierInk?: AmplifierInkBonus }
@@ -37,10 +38,13 @@ export function economicPreview(g: Game, doc: SigilDoc, id?: string): EconomicPr
     : packEconomy(g.economicForDoc(doc, id))
 }
 export function economicDetail(g: Game, doc: SigilDoc, id?: string, compare = false): EconomicDetail & { baseline?: EconomicDetail } {
-  const result = g.inspectEconomicDoc(doc, id)
+  return finishSteps(economicDetailSteps(g, doc, id, compare))
+}
+export function* economicDetailSteps(g: Game, doc: SigilDoc, id?: string, compare = false): Generator<void, EconomicDetail & { baseline?: EconomicDetail }> {
+  const result = yield* g.inspectEconomicDocSteps(doc, id)
   const saved = compare && id && g.state.designs[id]
   const changed = saved && !sameDoc(saved.doc, doc)
-  const base = changed ? g.inspectEconomicDoc(saved.doc, id) : undefined
+  const base = changed ? yield* g.inspectEconomicBaselineSteps(saved.doc, id) : undefined
   return { economy: packEconomy(result?.economy), inspection: result?.inspection,
     ...(changed ? { baseline: { economy: packEconomy(base?.economy), inspection: base?.inspection } } : {}) }
 }

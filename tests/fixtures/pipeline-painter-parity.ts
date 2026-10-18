@@ -5,7 +5,7 @@ import { tileLayout, type PaintPlan, type PaintPath, type PaintStats, type Paint
 export async function comparePainter(referenceSource: string) {
   const url = URL.createObjectURL(new Blob([referenceSource], { type: 'text/javascript' }))
   const worker = new Worker(url, { type: 'module' }), current = new NestedTileClient()
-  const rows: { variant: number; changedBytes: number; paths: number; referenceMs: number; currentMs: number }[] = []
+  const rows: { variant: number; changedBytes: number; directChangedBytes?: number; paths: number; referenceMs: number; currentMs: number }[] = []
   try {
     for (let variant = 0; variant < 6; variant++) {
       const paths: PaintPath[] = Array.from({ length: 18 }, (_, i) => ({
@@ -40,10 +40,24 @@ export async function comparePainter(referenceSource: string) {
       const a = before.getImageData(0, 0, expected.width, expected.height).data, b = after.getImageData(0, 0, actual.width, actual.height).data
       let changedBytes = 0
       for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) changedBytes++
-      rows.push({ variant, changedBytes, paths: stats.paths, referenceMs: oldStats.ms, currentMs: stats.ms })
+      const direct = make(), capture = make(), surface = current.attachSurface(direct)
+      let directChangedBytes: number | undefined
+      if (surface !== undefined) {
+        await current.present({ plan, view, ink: '#e8c47a', opacity: .55, stroke: 1 }, surface, undefined, () => {})
+        // The Worker acknowledges submitted drawing before the placeholder's
+        // next rendering update. Compare the committed image, especially at DPR 2.
+        await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())))
+        const ctx = capture.getContext('2d')!; ctx.drawImage(direct, 0, 0)
+        const pixels = ctx.getImageData(0, 0, capture.width, capture.height).data
+        directChangedBytes = 0
+        for (let i = 0; i < a.length; i++) if (a[i] !== pixels[i]) directChangedBytes++
+        current.releaseSurface(surface)
+      }
+      capture.width = capture.height = 0
+      rows.push({ variant, changedBytes, directChangedBytes, paths: stats.paths, referenceMs: oldStats.ms, currentMs: stats.ms })
       expected.width = expected.height = actual.width = actual.height = 0
     }
   } finally { worker.terminate(); current.dispose(); URL.revokeObjectURL(url) }
-  if (rows.some(row => row.changedBytes)) throw new Error(`Renderer pixel mismatch: ${JSON.stringify(rows)}`)
+  if (rows.some(row => row.changedBytes || row.directChangedBytes)) throw new Error(`Renderer pixel mismatch: ${JSON.stringify(rows)}`)
   return rows
 }

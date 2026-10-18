@@ -57,9 +57,10 @@ it('coalesces edits into the latest draft and refuses superseded and duplicate r
   worker.emit({ seq: request.seq, economy: undefined })
   expect(client.current(want.key)).toBeUndefined()
   expect(client.current(latest.key)).toBeUndefined()
-  vi.advanceTimersByTime(79); expect(worker.postMessage).toHaveBeenCalledOnce()
-  vi.advanceTimersByTime(1); expect(worker.postMessage).toHaveBeenCalledTimes(2)
-  const next = worker.postMessage.mock.calls[1][0]
+  expect(worker.postMessage.mock.calls[1][0]).toEqual({ cancel: request.seq })
+  vi.advanceTimersByTime(79); expect(worker.postMessage).toHaveBeenCalledTimes(2)
+  vi.advanceTimersByTime(1); expect(worker.postMessage).toHaveBeenCalledTimes(3)
+  const next = worker.postMessage.mock.calls[2][0]
   expect(next.doc).toEqual(latest.doc)
   worker.emit({ seq: request.seq, error: true })
   expect(client.current(latest.key)).toBeUndefined()

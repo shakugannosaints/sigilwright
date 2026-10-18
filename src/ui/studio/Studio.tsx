@@ -418,7 +418,7 @@ function PlanarStudio() {
       <div className="studio-body">
         <div className="studio-col">
           {st.trial && <TrialBar id={st.trial} res={solving ? trialRes : undefined} pending={pending || !solving} />}
-          <div className="studio-stage">
+          <div className="studio-stage" data-geometry-pending={pending} data-economy-pending={economic.pending} data-solve-error={!!(result.error || economic.error)}>
             <StudioCanvas key={`canvas:${st.canvasEpoch}`} analysis={result.geometry} inscriptionAnalysis={analysis} fitTick={fitTick} unscored={!solving || analysis.kind === 'processing' && game.hasResearch('r.ink.processing')} />
             <BackgroundWorkStatus key={`work:${nonce}`} pending={solving && (pending || economic.pending) && !economic.error} failed={solving && !!(result.error || economic.error)} />
             <SidePanel id="studio.left" title={t('layout.tools')}><Toolbar paint={economic.economy?.paint}/></SidePanel>

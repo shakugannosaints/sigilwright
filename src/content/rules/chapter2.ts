@@ -1,6 +1,7 @@
 import { R, defineRule } from '../../core/registry'
 import { corePolygonFacts, isPolygonIncircle } from '../../core/geometry/facts'
-import { closedRegularPolygons, closedRegularPolygonsUncached } from '../../core/geometry/polygons'
+import { closedRegularPolygons, closedRegularPolygonsUncached, closedRegularPolygonSteps } from '../../core/geometry/polygons'
+import { finishSteps } from '../../core/steps'
 import { dist, type V2 } from '../../core/math/vec'
 import type { CircleF, Core, ElementId, Features, RuleHit } from '../../core/sigil/types'
 import { planarConfluences } from '../../core/sigil/confluence'
@@ -28,13 +29,16 @@ defineRule({
   id: 'core.interstice', phase: 'core', order: 10, tier: TIER, nameKey: 'rule.core.interstice', descKey: 'rule.core.interstice.desc',
   flavorKey: 'flavor.rule.core.interstice', icon: 'interstice', discovery: 'explore', hintKey: 'hint.rule.core.interstice',
   params: ctx => ({ v: ctx.tune('core.interstice.frac', BAL.rules.interstice.base) * 100 }),
-  evaluate(f, ctx) {
+  evaluate(f, ctx) { return finishSteps(this.evaluateSteps!(f, ctx)) },
+  *evaluateSteps(f, ctx) {
     const sides = [3, 4, 6].filter(k => ctx.ruleState(DERIVED[k].rule) === 'mastered')
     if (sides.length === 0) return []
     const frac = ctx.tune('core.interstice.frac', BAL.rules.interstice.base)
-    const found = findInterstices(f, sides).sort((a, b) => b.r - a.r)
+    const found = (yield* closedRegularPolygonSteps({ active: f.active, tol: f.tol, precision: ctx.precision }, sides)).sort((a, b) => b.r - a.r)
     const seenPerElement: Record<string, number> = {}
-    return found.map((g, n): RuleHit => {
+    const hits: RuleHit[] = []
+    for (const [n, g] of found.entries()) {
+      if (n % 128 === 0) yield
       const d = DERIVED[g.sides]
       const i = seenPerElement[d.element] ?? 0
       seenPerElement[d.element] = i + 1
@@ -44,8 +48,9 @@ defineRule({
         id: `core:int:${n}`, kind: 'derived', rule: 'core.interstice', element: d.element, base, shapeIds: g.lines,
         center: g.center, vertices: g.vertices, edges, circumR: g.r, sides: g.sides,
       }
-      return { newCore: core, highlight: g.lines, points: g.vertices, value: base }
-    })
+      hits.push({ newCore: core, highlight: g.lines, points: g.vertices, value: base })
+    }
+    return hits
   },
 })
 

@@ -6,7 +6,24 @@ import { tileLayout, type PaintPlan, type PaintView } from '../../src/ui/sigil/t
 
 // Count only production frame buffers; independent comparison buffers are excluded.
 const excluded = new WeakSet<HTMLCanvasElement>(), frames = new Set<HTMLCanvasElement>()
-const counts = { allocations: 0, canvasCopies: 0, copiedPixels: 0, bitmapTiles: 0, errors: 0 }
+const counts = { allocations: 0, canvasCopies: 0, copiedPixels: 0, bitmapTiles: 0, surfaceTiles: 0, surfaces: 0, workers: 0, disposalAcks: 0, errors: 0 }
+const NativeWorker = window.Worker
+window.Worker = class extends NativeWorker {
+  stopped = false
+  constructor(url: string | URL, options?: WorkerOptions) {
+    super(url, options); counts.workers++
+    this.addEventListener('message', ({ data }) => {
+      if (data?.kind === 'disposed') counts.disposalAcks++
+      if (data?.kind === 'presented') counts.surfaceTiles++
+    })
+  }
+  terminate() { if (!this.stopped) { counts.workers--; this.stopped = true }; super.terminate() }
+}
+const transfer = HTMLCanvasElement.prototype.transferControlToOffscreen
+if (transfer) Object.defineProperty(HTMLCanvasElement.prototype, 'transferControlToOffscreen', { configurable: true, value: function(this: HTMLCanvasElement) {
+  frames.add(this); counts.allocations++; counts.surfaces++
+  return transfer.call(this)
+} })
 const getContext = HTMLCanvasElement.prototype.getContext, drawImage = CanvasRenderingContext2D.prototype.drawImage
 Object.defineProperty(HTMLCanvasElement.prototype, 'getContext', { configurable: true, value: function (this: HTMLCanvasElement, ...args: unknown[]) {
   if (args[0] === '2d' && !excluded.has(this) && !frames.has(this)) { frames.add(this); counts.allocations++ }
@@ -61,7 +78,11 @@ async function compare(state: State) {
   const ctx = reference.getContext('2d')!, client = new NestedTileClient()
   try {
     await client.paint({ ...state, ink: '#e8c47a', opacity: .55, stroke: 1 }, (tile, bitmap) => ctx.drawImage(bitmap, Math.round(tile.x * layout.ratio), Math.round(tile.y * layout.ratio)))
-    const actual = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height).data
+    const capture = document.createElement('canvas'); excluded.add(capture)
+    capture.width = reference.width; capture.height = reference.height
+    const captureCtx = capture.getContext('2d')!
+    captureCtx.drawImage(canvas, 0, 0)
+    const actual = captureCtx.getImageData(0, 0, capture.width, capture.height).data
     const expected = ctx.getImageData(0, 0, canvas.width, canvas.height).data
     let changedBytes = 0
     for (let i = 0; i < actual.length; i++) if (actual[i] !== expected[i]) changedBytes++
@@ -81,10 +102,11 @@ async function run() {
     state = { ...state, plan: plan(n) }; await settled(state)
     rows.push({ stage: `hover-${n}`, ...counts, sameCanvas: document.querySelector('foreignObject canvas') === first, ...await compare(state) })
   }
-  const tilesBefore = counts.bitmapTiles
+  const tilesBefore = counts.bitmapTiles + counts.surfaceTiles
   update({ ...state, plan: plan(7, 4096) })
-  await until(() => counts.bitmapTiles > tilesBefore)
+  await until(() => counts.bitmapTiles + counts.surfaceTiles > tilesBefore)
   const cancelledPartialFrame = !!document.querySelector('[data-state="refining"]')
+  if (!cancelledPartialFrame) throw new Error('The partial-frame cancellation was not exercised')
   state = { ...state, plan: plan(8) }; await settled(state)
   rows.push({ stage: 'replace-partial-frame', cancelledPartialFrame, ...counts, ...await compare(state) })
   state = { ...state, view: { ...state.view, ox: 347, oy: 225, ppu: 260 } }; await settled(state)
@@ -93,9 +115,11 @@ async function run() {
   rows.push({ stage: 'resize-and-dpr', ...counts, ...await compare(state) })
   const result = { rows, beforeUnmount: { ...counts }, buffers: [...frames].map(c => ({ width: c.width, height: c.height })), userAgent: navigator.userAgent }
   root.unmount()
-  const released = [...frames].every(c => !c.width && !c.height)
+  await until(() => counts.workers === 0)
+  const released = [...frames].every(c => (!c.width && !c.height) || c.dataset.released === 'true' && !c.isConnected)
   if (!released) throw new Error('Frame buffers leaked after unmount')
-  const final = { ...result, allBuffersReleased: released }
+  if (counts.surfaces && counts.disposalAcks !== 1) throw new Error('Surface disposal was not acknowledged')
+  const final = { ...result, allBuffersReleased: released, disposalAcknowledged: counts.disposalAcks, allWorkersStopped: counts.workers === 0 }
   Object.assign(window, { repaintResult: final })
   const output = document.createElement('pre'); output.textContent = JSON.stringify(final, null, 2); document.body.append(output)
   return final

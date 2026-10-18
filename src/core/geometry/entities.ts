@@ -154,6 +154,15 @@ export function withBoundaries<T>(f: Features, read: () => T): T {
   try { return read() } finally { coreScopes.delete(f); scopes.delete(f) }
 }
 
+/** A suspended solve owns its own immutable feature graph. Close the scope on
+ * cancellation too; other jobs have independent WeakMap entries. */
+export function* withBoundarySteps<T>(f: Features, read: Generator<void, T>): Generator<void, T> {
+  const owned = !scopes.has(f)
+  if (owned) { scopes.set(f, boundaryIndex(f)); coreScopes.set(f, new Map()) }
+  try { return yield* read }
+  finally { if (owned) { coreScopes.delete(f); scopes.delete(f) } }
+}
+
 export function boundaryHighlights(f: Features, ids: string[]): string[] {
   const index = boundaryIndex(f)
   return [...new Set(ids.flatMap(id => index.byId.get(id)?.sourceIds ?? index.strokeIds.get(id) ?? [id]))]

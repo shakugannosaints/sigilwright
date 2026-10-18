@@ -10,7 +10,7 @@
  */
 import { R } from '../registry'
 import { EPS } from '../math/vec'
-import { analyze } from './analyze'
+import { analyzeSteps } from './analyze'
 import type { AnalyzeContext, SigilAnalysis, SigilDoc } from './types'
 
 export const RESONANCE_TOL = 0.03
@@ -38,14 +38,14 @@ export function findResonance(doc: SigilDoc, ctx: AnalyzeContext, strict: SigilA
   return step.value
 }
 
-/** Each yield precedes a full pass, allowing background consumers to discard old work. */
+/** Strict and loose passes share the same cancellable exact computation. */
 export function* resonanceSteps(doc: SigilDoc, ctx: AnalyzeContext, strict: SigilAnalysis, opts: ResonanceOptions = {}): Generator<void, ResonanceHint[]> {
   if (strict.shapesActive === 0) return []
   // Hidden/minor/locked/already-found figures cannot produce a hint. In a dense
   // drawing, fully recognizing them can cost far more than the useful pass.
   const namedFilter = (id: string) => { const def = R.named.get(id); return !def?.minor && !def?.hidden && !opts.namedFound?.(id) && (opts.namedReady?.(id) ?? true) }
   yield
-  const loose = analyze(doc, ctx, { tol: RESONANCE_TOL, namedFilter })
+  const loose = yield* analyzeSteps(doc, ctx, { tol: RESONANCE_TOL, namedFilter })
   const strictUnknown = new Set(strict.unknown)
   const strictNamed = new Set(strict.named.map(n => n.id))
   const found: ResonanceHint[] = []
@@ -66,7 +66,7 @@ export function* resonanceSteps(doc: SigilDoc, ctx: AnalyzeContext, strict: Sigi
     for (let i = 0; i < steps; i++) {
       const mid = Math.sqrt(lo * hi)
       yield
-      const a = analyze(doc, ctx, { tol: mid, namedFilter: id => h.kind === 'named' && id === h.id })
+      const a = yield* analyzeSteps(doc, ctx, { tol: mid, namedFilter: id => h.kind === 'named' && id === h.id })
       const holds = h.kind === 'rule' ? a.unknown.includes(h.id) : a.named.some(n => n.id === h.id)
       if (holds) hi = mid
       else lo = mid

@@ -4,6 +4,7 @@ import { spanSources, straightSpans } from './straight'
 import { distToCurve, intersect } from './intersect'
 import { TAU, dist, type V2 } from '../math/vec'
 import type { Curve, Features } from '../sigil/types'
+import { finishSteps } from '../steps'
 
 /** Pure boundary acquisition. Neither research nor core generation belongs here. */
 export type BoundaryInput = Pick<Features, 'active' | 'tol'> & { precision?: number }
@@ -14,6 +15,10 @@ let intersticeWeight = 0
 
 /** Cache only exact geometric facts. Tuning and output settlement still run every time. */
 export function closedRegularPolygons(f: BoundaryInput, sides: number[]): ClosedPolygon[] {
+  return finishSteps(closedRegularPolygonSteps(f, sides))
+}
+
+export function* closedRegularPolygonSteps(f: BoundaryInput, sides: number[]): Generator<void, ClosedPolygon[]> {
   const lines = f.active.flatMap(s => s.geom.arc || s.geom.curve ? []
     : s.geom.curves.flatMap(c => c.t === 'circle' ? [] : [[s.id, c]]))
   if (lines.length < 3) return []
@@ -23,7 +28,7 @@ export function closedRegularPolygons(f: BoundaryInput, sides: number[]): Closed
     f.active.flatMap(s => polygonFacts(s.geom, f.tol) ? [s.geom.curves] : [])])
   let entry = intersticeCache.get(key)
   if (!entry) {
-    const value = closedRegularPolygonsUncached(f, sides)
+    const value = yield* closedRegularPolygonSearch(f, sides)
     const weight = key.length * 2 + value.reduce((n, p) => n + 80 + p.vertices.length * 16 + p.lines.reduce((n, id) => n + id.length * 2, 0), 0)
     entry = { value, weight }
     if (weight <= 8_000_000) {
@@ -40,6 +45,11 @@ export function closedRegularPolygons(f: BoundaryInput, sides: number[]): Closed
 
 /** Acquire real straight-ink corners separately from approximate regularity and global contact clustering. */
 export function closedRegularPolygonsUncached(f: BoundaryInput, sides: number[]): ClosedPolygon[] {
+  return finishSteps(closedRegularPolygonSearch(f, sides))
+}
+
+export function* closedRegularPolygonSearch(f: BoundaryInput, sides: number[]): Generator<void, ClosedPolygon[]> {
+  let work = 0
   // Tessellation segments describe a smooth curve, not straight edges that can enclose a core.
   const straight = f.active.filter(s => !s.geom.arc && !s.geom.curve)
   const lines: Line[] = straight.flatMap(s => s.geom.curves.flatMap(c => c.t === 'circle' ? [] : [{ id: s.id,
@@ -112,11 +122,12 @@ export function closedRegularPolygonsUncached(f: BoundaryInput, sides: number[])
   const corners: V2[] = lines.flatMap(({ c }) => c.t === 'seg' ? [c.a, c.b] : [c.o])
   const boxes = lines.map(({ c }) => c.t === 'seg' ? contour([c]).bounds : [-Infinity, -Infinity, Infinity, Infinity])
   for (let i = 0; i < lines.length; i++) for (let j = i + 1; j < lines.length; j++) {
+    if (++work % 1024 === 0) yield
     const a = boxes[i], b = boxes[j]
     if (a[0] > b[2] + INK_EPS || b[0] > a[2] + INK_EPS || a[1] > b[3] + INK_EPS || b[1] > a[3] + INK_EPS) continue
     corners.push(...intersect(lines[i].c, lines[j].c, INK_EPS))
   }
-  for (const p of corners.sort((a, b) => a.x - b.x || a.y - b.y)) addPt(p)
+  for (const p of corners.sort((a, b) => a.x - b.x || a.y - b.y)) { addPt(p); if (++work % 1024 === 0) yield }
   if (pts.length < 3) return []
   // Enumeration does not add more points. Reuse each cell's ordered neighbours
   // rather than rebuilding nine bucket lookups for every candidate vertex.
@@ -159,9 +170,39 @@ export function closedRegularPolygonsUncached(f: BoundaryInput, sides: number[])
   const N = pts.length
   const pointLines: number[][] = Array.from({ length: N }, () => [])
   const sharedLines: { on: number[]; owners: (a: V2, b: V2) => string[]; origin: V2; nx: number; ny: number }[] = []
-  const addLine = (c: Exclude<Curve, { t: 'circle' }>, owners: (a: V2, b: V2) => string[], bounds?: number[]) => {
+  const addLine = function* (c: Exclude<Curve, { t: 'circle' }>, owners: (a: V2, b: V2) => string[], bounds?: number[]): Generator<void> {
     const on: number[] = []
-    for (let i = 0; i < N; i++) {
+    let candidates: number[] | undefined
+    if (grid && c.t === 'seg') {
+      // A point within INK_EPS has a witness on the finite segment. Traverse
+      // only grid slabs intersecting its conservatively padded capsule, then
+      // retain the original exact distance predicate and global point order.
+      candidates = []
+      const pad = INK_EPS + 1e-9 * (1 + Math.abs(c.a.x) + Math.abs(c.a.y) + Math.abs(c.b.x) + Math.abs(c.b.y))
+      const x0 = Math.floor((Math.min(c.a.x, c.b.x) - pad) / tol), x1 = Math.floor((Math.max(c.a.x, c.b.x) + pad) / tol)
+      const dx = c.b.x - c.a.x, dy = c.b.y - c.a.y
+      for (let x = x0; x <= x1; x++) {
+        const column = buckets.get(x)
+        if (!column) continue
+        let low = 0, high = 1
+        if (Math.abs(dx) > pad) {
+          const a = (x * tol - pad - c.a.x) / dx, b = ((x + 1) * tol + pad - c.a.x) / dx
+          low = Math.max(0, Math.min(a, b)); high = Math.min(1, Math.max(a, b))
+          if (low > high) continue
+        }
+        const a = c.a.y + low * dy, b = c.a.y + high * dy
+        const y0 = Math.floor((Math.min(a, b) - pad) / tol), y1 = Math.floor((Math.max(a, b) + pad) / tol)
+        for (let y = y0; y <= y1; y++) {
+          if (++work % 1024 === 0) yield
+          const bucket = column.get(y)
+          if (bucket) candidates.push(...bucket)
+        }
+      }
+      candidates.sort((a, b) => a - b)
+    }
+    for (let at = 0, count = candidates?.length ?? N; at < count; at++) {
+      if (++work % 2048 === 0) yield
+      const i = candidates ? candidates[at] : at
       const p = pts[i]
       if (bounds && (p.x < bounds[0] - INK_EPS || p.y < bounds[1] - INK_EPS || p.x > bounds[2] + INK_EPS || p.y > bounds[3] + INK_EPS)) continue
       if (distToCurve(p, c) <= INK_EPS) on.push(i)
@@ -173,11 +214,11 @@ export function closedRegularPolygonsUncached(f: BoundaryInput, sides: number[])
     sharedLines.push({ on, owners, origin, nx: length ? -dy / length : 0, ny: length ? dx / length : 0 })
     for (const i of on) pointLines[i].push(index)
   }
-  lines.forEach((l, i) => addLine(l.c, () => [l.id], boxes[i]))
+  for (let i = 0; i < lines.length; i++) yield* addLine(lines[i].c, () => [lines[i].id], boxes[i])
   // Keep the original matching order; only supply pairs that require multiple
   // contiguous pieces. Gaps remain gaps under the strict ink identity tolerance.
   for (const span of straightSpans(straight)) if (span.fragments.length > 1)
-    addLine({ t: 'seg', a: span.a, b: span.b }, (a, b) => spanSources(span, a, b))
+    yield* addLine({ t: 'seg', a: span.a, b: span.b }, (a, b) => spanSources(span, a, b))
   const firstLine = (i: number, j: number): number => {
     const a = pointLines[i], b = pointLines[j]
     let x = 0, y = 0
@@ -206,8 +247,14 @@ export function closedRegularPolygonsUncached(f: BoundaryInput, sides: number[])
   function* pairs() {
     for (let line = 0; line < sharedLines.length; line++) {
       const on = sharedLines[line].on
-      for (let a = 0; a < on.length; a++) for (let b = a + 1; b < on.length; b++)
+      for (let a = 0; a < on.length; a++) for (let b = a + 1; b < on.length; b++) {
+        if (++work % 2048 === 0) yield undefined
+        if (edgeBounds) {
+          const limit = edgeBounds[line][b], p = pts[on[a]], q = pts[on[b]]
+          if (Math.abs(p.x - q.x) > limit || Math.abs(p.y - q.y) > limit) continue
+        }
         if (firstLine(on[a], on[b]) === line) yield on[a] * N + on[b]
+      }
     }
   }
   const inkIndex = new ContourIndex()
@@ -230,10 +277,41 @@ export function closedRegularPolygonsUncached(f: BoundaryInput, sides: number[])
     // For k >= 3 the error bounds increase; the last covers any chosen corner.
     return { c, s, radiusPad: sum / k + prev + 1e-9, edgeToRadius: 1 / (2 * Math.sin(Math.PI / k)) }
   }) }))
+  let edgeBounds: Float64Array[] | undefined
+  if (sharedLines.length >= 32 && N >= 512) {
+    // A surviving third-corner prediction must be close to an incident line at
+    // the second corner. For unit edge direction u and a candidate normal n,
+    // its along-line projection q obeys |q| * |n·rotate(u)| <= slack.
+    // Both acquired endpoints are within INK_EPS of the first line, so rotation
+    // adds at most 2*INK_EPS error. Include their offsets, the original lookup
+    // radius and generous domain-scaled roundoff; never reject near-parallel or
+    // non-finite cases. Component bounds only discard edges longer than every
+    // possible next-line/turn bound; final acquisition/coverage stays unchanged.
+    const domain = pts.reduce((m, p) => Math.max(m, Math.abs(p.x) + Math.abs(p.y)), 0)
+    const origin = sharedLines.reduce((m, l) => Math.max(m, Math.abs(l.origin.x) + Math.abs(l.origin.y)), 0)
+    const slack = tol + 8 * INK_EPS + 1e-8 * (1 + 8 * domain + origin)
+    edgeBounds = []
+    for (const line of sharedLines) {
+      const bounds = new Float64Array(line.on.length)
+      for (let at = 0; at < line.on.length; at++) {
+        let bound = 0
+        for (const incident of pointLines[line.on[at]]) for (const { rotations } of turns) for (const { c, s } of rotations) {
+          const n = sharedLines[incident]
+          const sine = Math.abs(n.nx * (line.ny * c + line.nx * s) + n.ny * (line.ny * s - line.nx * c))
+          bound = Math.max(bound, sine > 1e-12 ? slack / sine + 2 * INK_EPS : Infinity)
+        }
+        bounds[at] = Number.isFinite(bound) ? bound : Infinity
+        if (++work % 1024 === 0) yield
+      }
+      edgeBounds.push(bounds)
+    }
+  }
   // Candidate indices are scratch storage. Accepted vertices are copied below;
   // retaining the array avoids allocating it for every rejected edge/turn.
   const idx: number[] = []
   for (const key of pairs()) {
+    if (key === undefined) { yield; continue }
+    if (++work % 256 === 0) yield
     const i = Math.floor(key / N), j = key % N
     const edgeLength = dist(pts[i], pts[j])
     for (const { k, rotations } of turns) {

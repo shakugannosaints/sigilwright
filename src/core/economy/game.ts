@@ -5,7 +5,8 @@ import Decimal from 'break_eternity.js'
 import { R } from '../registry'
 import { EventBus } from '../events/bus'
 import { StatSheet, modValue, type Modifier } from '../stats/stats'
-import { analyze, recognizeNamed } from '../sigil/analyze'
+import { analyze, analyzeSteps, recognizeNamed } from '../sigil/analyze'
+import { finishSteps } from '../steps'
 import { namedProgressReady } from '../sigil/named-visibility'
 import type { CurioReward, CurioGrantResult } from '../sigil/defs'
 import { BAL } from '../../content/economy/balance'
@@ -349,6 +350,14 @@ export class Game {
     a.named = recognizeNamed(a.features)
     return a
   }
+  /** Large local drafts yield during exact polygon search. Reference graphs
+   * retain their existing finite synchronous policy in this first stage. */
+  *analyzeDocSteps(doc: SigilDoc, selfId?: string): Generator<void, SigilAnalysis> {
+    if (this.draftAnalysis(doc, selfId) || doc.shapes.some(s => s.prim === 'sub')) return this.analyzeDoc(doc, selfId)
+    const a = yield* analyzeSteps(doc, this.ctx(), { namedFilter: () => false })
+    a.named = recognizeNamed(a.features)
+    return a
+  }
   private geometrySigils?: { key: string; engine: ReferenceGeometry }
   private geometryEngine(): ReferenceGeometry {
     const key = this.geometryContextKey()
@@ -584,11 +593,33 @@ export class Game {
   }
   /** Read-only presentation summaries from the settled DAG; no new solve. */
   inspectEconomicDoc(doc: SigilDoc, selfId = 'd-1') {
+    return finishSteps(this.inspectEconomicDocSteps(doc, selfId))
+  }
+  /** A secondary saved-body comparison must not replace the current draft.
+   * Preserve its recognition state and oversized current geometry as well. */
+  *inspectEconomicBaselineSteps(doc: SigilDoc, selfId?: string): Generator<void, ReturnType<EconomicSigils['inspect']>> {
+    const current = this.draftPreview
+    try {
+      const result = yield* this.inspectEconomicDocSteps(doc, selfId)
+      const saved = selfId && this.state.designs[selfId], a = this.draftAnalysis(doc, selfId)
+      // Only an explicit comparison retains a second geometry. Library summaries
+      // must not populate this cache and evict active production analyses.
+      if (selfId && saved && sameDoc(saved.doc, doc) && this.designReady(selfId) && !this.peekGeometryAnalysis(selfId) && a)
+        this.keepAnalysis(selfId, this.savedAnalysisKey(selfId)!, a, this.draftPreview!.recognized)
+      return result
+    }
+    finally { this.draftPreview = current }
+  }
+  /** Same ordinary-draft settlement, with cancellation points before publishing
+   * completed geometry. The finite reference engine keeps its original policy. */
+  *inspectEconomicDocSteps(doc: SigilDoc, selfId = 'd-1'): Generator<void, ReturnType<EconomicSigils['inspect']>> {
     const saved = this.state.designs[selfId]
     if ((this.hasResearch('r.sub') || this.state.flags['tool.prim.sub']) && doc.shapes.some(s => !s.guide && s.prim === 'sub'))
       return this.economicEngine().inspect(selfId, saved && sameDoc(saved.doc, doc) ? undefined : doc)
     const known = this.draftAnalysis(doc, selfId)
-    const a = known ?? (saved && sameDoc(saved.doc, doc) ? this.peekGeometryAnalysis(selfId) ?? this.geometryAnalysis(doc, selfId) : this.geometryAnalysis(doc, selfId))
+    const cached = saved && sameDoc(saved.doc, doc) ? this.peekGeometryAnalysis(selfId) : undefined
+    const a = known ?? cached ?? (doc.shapes.some(s => s.prim === 'sub') ? this.geometryAnalysis(doc, selfId)
+      : yield* analyzeSteps(doc, this.ctx(), { namedFilter: () => false }))
     if (!known) this.rememberDraftAnalysis(doc, selfId, a, this.geometryContextKey(), this.designsKey(), false)
     const settled = settleEconomy(a, this.ctx(), undefined, true, undefined, doc)
     return { economy: settled.economy, inspection: inspectSubarray({ analysis: a, ...settled,

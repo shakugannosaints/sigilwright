@@ -105,6 +105,8 @@ export interface RuleDef {
   /** Geometric evidence for exploration, independently of production eligibility. */
   recognize?(f: Features, ctx: AnalyzeContext): RuleHit[]
   evaluate(f: Features, ctx: AnalyzeContext): RuleHit[]
+  /** Optional cooperative traversal; must return the same ordered evidence. */
+  evaluateSteps?(f: Features, ctx: AnalyzeContext): Generator<void, RuleHit[]>
 }
 
 /**

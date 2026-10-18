@@ -3,8 +3,13 @@ import { SIGIL_APPEARANCE as A } from './appearance'
 import { NestedTileClient } from './tile-client'
 import { tileLayout, type PaintPlan, type PaintStats, type PaintView } from './tile-plan'
 
-interface Frame { view: PaintView; ratio: number; canvas: HTMLCanvasElement; stats: PaintStats }
-function release(frame: Frame) { frame.canvas.width = frame.canvas.height = 0 }
+interface Frame { view: PaintView; ratio: number; canvas: HTMLCanvasElement; stats: PaintStats; surface?: number }
+function release(frame: Frame, client?: NestedTileClient | null) {
+  if (frame.surface === undefined) frame.canvas.width = frame.canvas.height = 0
+  else client?.releaseSurface(frame.surface)
+  frame.canvas.dataset.released = 'true'
+  frame.canvas.remove()
+}
 function CanvasFrame({ frame }: { frame: Frame }) {
   const holder = useRef<HTMLDivElement>(null)
   useLayoutEffect(() => { holder.current?.replaceChildren(frame.canvas) }, [frame])
@@ -24,7 +29,7 @@ export function TiledNested({ plan, view, ink, onError, renderer = 'worker', tim
   const viewKey = JSON.stringify(view)
   useEffect(() => {
     try { client.current = new NestedTileClient() } catch { onError() }
-    return () => { client.current?.dispose(); client.current = null; owned.current.forEach(release); owned.current.clear() }
+    return () => { owned.current.forEach(frame => release(frame, client.current)); owned.current.clear(); client.current?.dispose(); client.current = null }
   }, [onError])
   useEffect(() => {
     const abort = new AbortController()
@@ -43,46 +48,61 @@ export function TiledNested({ plan, view, ink, onError, renderer = 'worker', tim
           canvas.width = Math.ceil(Math.max(1, view.width) * layout.ratio)
           canvas.height = Math.ceil(Math.max(1, view.height) * layout.ratio)
           canvas.style.width = `${canvas.width / layout.ratio}px`; canvas.style.height = `${canvas.height / layout.ratio}px`; canvas.style.display = 'block'
-          next = { view, ratio: layout.ratio, canvas, stats: { paths: 0, culled: 0, tiles: 0, pixels: layout.pixels, ms: 0 } }
+          if (!client.current) throw new Error('Drawing worker unavailable')
+          const surface = client.current.attachSurface(canvas)
+          if (surface !== undefined) canvas.dataset.workerSurface = String(surface)
+          next = { view, ratio: layout.ratio, canvas, surface, stats: { paths: 0, culled: 0, tiles: 0, pixels: layout.pixels, ms: 0 } }
         }
         const canvas = next.canvas
-        const ctx = canvas.getContext('2d')
-        if (!ctx) throw new Error('Drawing canvas unavailable')
         building.current = next
         owned.current.add(next)
-        // Only a changed camera needs a transformed copy of the old frame.
-        // Every arriving tile clears its region, including reused buffers.
-        if (!published && old && old.canvas.width && old.view.ppu > 0) {
-          const scale = view.ppu / old.view.ppu, ratio = old.ratio
-          ctx.setTransform(layout.ratio * scale / ratio, 0, 0, layout.ratio * scale / ratio,
-            (view.ox - old.view.ox * scale) * layout.ratio, (view.oy - old.view.oy * scale) * layout.ratio)
-          ctx.drawImage(old.canvas, 0, 0)
-        }
-        ctx.resetTransform()
+        const publish = () => { if (!abort.signal.aborted && next && !published) { published = true; setFrame(next) } }
+        let painting: Promise<PaintStats>
         if (!client.current) throw new Error('Drawing worker unavailable')
-        void client.current.paint({ plan, view, ink, opacity: A.nestedOpacity, stroke: 1 }, (tile, bitmap) => {
-          if (abort.signal.aborted || !next) return
-          const x = Math.round(tile.x * layout.ratio), y = Math.round(tile.y * layout.ratio)
-          ctx.clearRect(x, y, tile.pixelsW, tile.pixelsH)
-          ctx.drawImage(bitmap, x, y)
-          if (!published) { published = true; setFrame(next) }
-        }, abort.signal, timeoutMs).then(stats => {
+        const request = { plan, view, ink, opacity: A.nestedOpacity, stroke: 1 }
+        if (next.surface !== undefined) {
+          painting = client.current.present(request, next.surface, published ? undefined : old?.surface, publish, abort.signal, timeoutMs)
+        } else {
+          const ctx = canvas.getContext('2d')
+          if (!ctx) throw new Error('Drawing canvas unavailable')
+          // Only a changed camera needs a transformed copy of the old frame.
+          // Every arriving tile clears its region, including reused buffers.
+          if (!published && old && old.canvas.width && old.view.ppu > 0) {
+            const scale = view.ppu / old.view.ppu, ratio = old.ratio
+            ctx.setTransform(layout.ratio * scale / ratio, 0, 0, layout.ratio * scale / ratio,
+              (view.ox - old.view.ox * scale) * layout.ratio, (view.oy - old.view.oy * scale) * layout.ratio)
+            ctx.drawImage(old.canvas, 0, 0)
+          }
+          ctx.resetTransform()
+          painting = client.current.paint(request, (tile, bitmap) => {
+            if (abort.signal.aborted || !next) return
+            const x = Math.round(tile.x * layout.ratio), y = Math.round(tile.y * layout.ratio)
+            ctx.clearRect(x, y, tile.pixelsW, tile.pixelsH)
+            ctx.drawImage(bitmap, x, y)
+            publish()
+          }, abort.signal, timeoutMs)
+        }
+        void painting.then(stats => {
           if (abort.signal.aborted || !next) return
           next.stats = stats
           if (!published) { published = true; setFrame(next) }
           setPending(false)
         }).catch(error => {
-          if (!published && next) { release(next); owned.current.delete(next) }
+          if (!published && next) { release(next, client.current); owned.current.delete(next) }
           if (!abort.signal.aborted && error?.name !== 'AbortError') { setPending(false); setFailed(true); console.warn('[preview] direct drawing', error); onError() }
         })
       } catch (error) {
-        if (!published && next) { release(next); owned.current.delete(next) }
+        if (!published && next) { release(next, client.current); owned.current.delete(next) }
         if (!abort.signal.aborted) { setPending(false); setFailed(true); console.warn('[preview] canvas drawing', error); onError() }
       }
-    }, 60)
+    // Wheel events can arrive a frame plus ~55 ms apart. Starting a multi-million
+    // path GPU job between them stalls subsequent compositor frames even when
+    // no main-thread drawImage remains. Transform the retained frame throughout
+    // the gesture; begin its exact replacement after the camera becomes quiet.
+    }, retained.current && JSON.stringify(retained.current.view) !== viewKey ? 180 : 60)
     return () => {
       window.clearTimeout(timer); abort.abort()
-      if (!published && next) { release(next); owned.current.delete(next) }
+      if (!published && next) { release(next, client.current); owned.current.delete(next) }
     }
   }, [plan, viewKey, ink, onError, timeoutMs])
   useEffect(() => {
@@ -90,7 +110,7 @@ export function TiledNested({ plan, view, ink, onError, renderer = 'worker', tim
     // while preserving the latest in-flight buffer awaiting its first tile.
     // A reused frame settles without changing identity, so pending matters too.
     for (const previous of owned.current) if (previous !== frame && previous !== building.current) {
-      release(previous); owned.current.delete(previous)
+      release(previous, client.current); owned.current.delete(previous)
     }
     retained.current = frame
   }, [frame, pending])

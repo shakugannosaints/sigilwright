@@ -8,6 +8,7 @@ import type { SigilDoc } from '../src/core/sigil/types'
 import { economicPreview, economicVersion, packEconomy, savedEconomicPreview } from '../src/ui/sigil/economicPreview'
 import { analysisSnapshot } from '../src/ui/sigil/analysisSnapshot'
 import { EconomicPreviewEngine } from '../src/ui/studio/economicPreviewEngine'
+import { finishSteps } from '../src/core/steps'
 import { computeSummary, LibrarySummaries } from '../src/ui/blueprint/librarySummaries'
 
 afterEach(() => vi.restoreAllMocks())
@@ -146,5 +147,28 @@ it('still recognizes names lazily after an economic-only geometry cache hit', ()
   expect(detect).toHaveBeenCalled()
   expect(a.named).toEqual(new Game().analyzeDoc(doc).named)
   detect.mockClear(); g.analyzeDoc(doc, leaf)
+  expect(detect).not.toHaveBeenCalled()
+})
+
+it('keeps both current and saved comparison geometry warm across income snapshots', () => {
+  const { g, leaf } = setup(), doc = frame(undefined, .63), engine = new EconomicPreviewEngine()
+  const request = { seq: 1, snapshot: analysisSnapshot(g), doc, id: leaf, inspect: true, compare: true }
+  finishSteps(engine.evaluateSteps(request))
+  const rule = vi.spyOn(R.rules.all().find(r => r.phase === 'core')!, 'evaluate')
+  g.state.upgrades['u.aff.fire'] = 1; g.invalidate()
+  const next = { ...request, seq: 2, snapshot: analysisSnapshot(g) }
+  const result = finishSteps(engine.evaluateSteps(next))
+  expect(rule).not.toHaveBeenCalled()
+  expect(result).toEqual(new EconomicPreviewEngine().evaluate(next))
+  expect(result.baseline).toBeDefined()
+})
+
+it('does not lose the current draft recognition state after a baseline comparison', () => {
+  const { g, leaf } = setup(), doc = frame(undefined, .63)
+  const current = g.analyzeDoc(doc, leaf)
+  g.rememberDraftAnalysis(doc, leaf, current, g.geometryContextKey(), g.designsKey())
+  const detect = vi.spyOn(R.named.all()[0], 'detect')
+  finishSteps(g.inspectEconomicBaselineSteps(g.state.designs[leaf].doc, leaf))
+  expect(g.analyzeDoc(doc, leaf)).toBe(current)
   expect(detect).not.toHaveBeenCalled()
 })

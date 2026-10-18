@@ -6,6 +6,7 @@ interface Scene { id: number; plan: PaintPlan; definitions: Map<string, PaintDef
 interface Job { request: TileRequest; scene: Scene }
 let latest = 0, pending: Job | undefined, running = false, resident: Scene | undefined
 let previousPaths = new Map<string, Path2D>()
+const surfaces = new Map<number, { canvas: OffscreenCanvas; view?: TileRequest['view']; ratio?: number }>()
 // A task boundary admits newer render/cancel messages without nested timers'
 // minimum delay. Keep the timer fallback for hosts without MessageChannel.
 const channel = typeof self.MessageChannel === 'function' ? new self.MessageChannel() : undefined
@@ -18,6 +19,17 @@ const yieldTask = () => new Promise<void>(resolve => {
 const fadeStops = [[0, 1], [.25, .8], [.5, .45], [.75, .15], [1, 0]] as const
 
 host.onmessage = ({ data }) => {
+  if (data.kind === 'dispose') {
+    latest = Infinity; pending = undefined
+    for (const surface of surfaces.values()) surface.canvas.width = surface.canvas.height = 0
+    surfaces.clear(); host.postMessage({ kind: 'disposed', id: data.id }); return
+  }
+  if (data.kind === 'surface') { surfaces.set(data.id, { canvas: data.canvas }); return }
+  if (data.kind === 'release') {
+    const surface = surfaces.get(data.id)
+    if (surface) { surface.canvas.width = surface.canvas.height = 0; surfaces.delete(data.id) }
+    return
+  }
   latest = data.id
   pending = undefined
   if (data.kind === 'render') {
@@ -54,6 +66,22 @@ async function drain() {
 
 async function render({ request: job, scene }: Job) {
   const began = performance.now(), layout = tileLayout(job.view)
+  const surface = job.transport === 'surface' ? surfaces.get(job.surface!) : undefined
+  if (job.transport === 'surface' && !surface) throw new Error('Missing drawing surface')
+  const display = surface?.canvas.getContext('2d')
+  if (surface && !display) throw new Error('Drawing surface unavailable')
+  if (surface && !surface.view) {
+    surface.canvas.width = Math.ceil(Math.max(1, job.view.width) * layout.ratio)
+    surface.canvas.height = Math.ceil(Math.max(1, job.view.height) * layout.ratio)
+    const old = job.previousSurface === undefined ? undefined : surfaces.get(job.previousSurface)
+    if (old?.view && old.canvas.width && old.view.ppu > 0) {
+      const scale = job.view.ppu / old.view.ppu
+      display!.setTransform(layout.ratio * scale / old.ratio!, 0, 0, layout.ratio * scale / old.ratio!,
+        (job.view.ox - old.view.ox * scale) * layout.ratio, (job.view.oy - old.view.oy * scale) * layout.ratio)
+      display!.drawImage(old.canvas, 0, 0); display!.resetTransform()
+    }
+    surface.view = job.view; surface.ratio = layout.ratio
+  }
   const defs = scene.definitions, plan = scene.plan
   let compiledPaths = 0
   if (!scene.paths) {
@@ -187,7 +215,12 @@ async function render({ request: job, scene }: Job) {
       output.imageSmoothingEnabled = true; output.imageSmoothingQuality = 'high'
       output.drawImage(canvas, gutter, gutter, tile.pixelsW * ss, tile.pixelsH * ss, 0, 0, tile.pixelsW, tile.pixelsH)
       const delivery = performance.now()
-      if (job.transport === 'bitmap') {
+      if (surface && display) {
+        const x = Math.round(tile.x * layout.ratio), y = Math.round(tile.y * layout.ratio)
+        display.clearRect(x, y, tile.pixelsW, tile.pixelsH)
+        display.drawImage(out, x, y)
+        host.postMessage({ kind: 'presented', id: job.id, tile })
+      } else if (job.transport === 'bitmap') {
         const bitmap = out.transferToImageBitmap()
         try { host.postMessage({ kind: 'tile', id: job.id, tile, bitmap }, [bitmap]) }
         catch (error) { bitmap.close(); throw error }

@@ -1,4 +1,4 @@
-import type { PaintPlan, PaintRequest, PaintTile, TileRequest, TileResponse, PaintStats } from './tile-plan'
+import type { PaintPlan, PaintRequest, PaintTile, TileMessage, TileRequest, TileResponse, PaintStats } from './tile-plan'
 import { reportBackgroundPerformance } from '../../core/performance'
 
 export interface PaintedTile { tile: PaintTile; blob: Blob }
@@ -7,6 +7,7 @@ export class NestedTileClient {
   private worker = new Worker(new URL('./nested.worker.ts', import.meta.url), { type: 'module' })
   private id = 0
   private sceneId = 0
+  private surfaceId = 0
   private uploadedPlan?: PaintPlan
   private stopped = false
   private reject?: (reason: Error) => void
@@ -18,7 +19,18 @@ export class NestedTileClient {
   paint(request: PaintRequest, consume: (tile: PaintTile, bitmap: ImageBitmap) => void, signal?: AbortSignal, timeoutMs?: number): Promise<PaintStats> {
     return this.start(request, signal, timeoutMs, consume).then(result => result.stats)
   }
-  private start(request: PaintRequest, signal?: AbortSignal, timeoutMs?: number, consume?: (tile: PaintTile, bitmap: ImageBitmap) => void): Promise<{ tiles: PaintedTile[]; stats: PaintStats }> {
+  attachSurface(canvas: HTMLCanvasElement): number | undefined {
+    if (typeof canvas.transferControlToOffscreen !== 'function') return
+    const surface = canvas.transferControlToOffscreen(), id = ++this.surfaceId
+    this.worker.postMessage({ kind: 'surface', id, canvas: surface } satisfies TileMessage, [surface])
+    return id
+  }
+  releaseSurface(id: number) { if (!this.stopped) this.worker.postMessage({ kind: 'release', id } satisfies TileMessage) }
+  present(request: PaintRequest, surface: number, previousSurface: number | undefined, consume: () => void, signal?: AbortSignal, timeoutMs?: number): Promise<PaintStats> {
+    return this.start(request, signal, timeoutMs, undefined, { id: surface, previous: previousSurface, consume }).then(result => result.stats)
+  }
+  private start(request: PaintRequest, signal?: AbortSignal, timeoutMs?: number, consume?: (tile: PaintTile, bitmap: ImageBitmap) => void,
+    surface?: { id: number; previous?: number; consume: () => void }): Promise<{ tiles: PaintedTile[]; stats: PaintStats }> {
     if (this.stopped) return Promise.reject(new Error('Drawing worker unavailable'))
     this.cancel()
     const id = ++this.id
@@ -32,6 +44,7 @@ export class NestedTileClient {
       if (signal?.aborted) { abort(); return }
       signal?.addEventListener('abort', abort, { once: true })
       this.worker.onmessage = ({ data }: MessageEvent<TileResponse>) => {
+        if (data.kind === 'disposed') return
         if (settled || data.id !== id || id !== this.id) { if (data.kind === 'tile' && 'bitmap' in data) data.bitmap.close(); return }
         if (data.kind === 'tile') {
           if ('bitmap' in data) {
@@ -40,6 +53,10 @@ export class NestedTileClient {
             finally { data.bitmap.close() }
           } else if (consume) { cleanup(); reject(new Error('Unexpected drawing PNG')) }
           else tiles.push({ tile: data.tile, blob: data.blob })
+        }
+        else if (data.kind === 'presented') {
+          try { if (!surface) throw new Error('Unexpected drawing surface'); surface.consume() }
+          catch (error) { cleanup(); reject(error) }
         }
         else if (data.kind === 'done') { reportBackgroundPerformance('render', data.stats.ms); cleanup(); resolve({ tiles, stats: data.stats }) }
         else { this.uploadedPlan = undefined; cleanup(); reject(new Error(data.message)) }
@@ -54,11 +71,25 @@ export class NestedTileClient {
       const { plan, ...settings } = request
       const changed = plan !== this.uploadedPlan, sceneId = changed ? this.sceneId + 1 : this.sceneId
       try {
-        this.worker.postMessage({ ...settings, kind: 'render', id, sceneId, ...(consume ? { transport: 'bitmap' as const } : {}), ...(changed ? { plan } : {}) } satisfies TileRequest)
+        this.worker.postMessage({ ...settings, kind: 'render', id, sceneId,
+          ...(surface ? { transport: 'surface' as const, surface: surface.id, previousSurface: surface.previous } : consume ? { transport: 'bitmap' as const } : {}), ...(changed ? { plan } : {}) } satisfies TileRequest)
         this.uploadedPlan = plan; this.sceneId = sceneId
       } catch (error) { this.uploadedPlan = undefined; cleanup(); reject(error) }
     })
   }
   cancel() { this.reject?.(new DOMException('Drawing superseded', 'AbortError')); if (!this.stopped) this.worker.postMessage({ kind: 'cancel', id: ++this.id }) }
-  dispose() { this.cancel(); this.stopped = true; this.uploadedPlan = undefined; this.worker.terminate() }
+  dispose() {
+    this.cancel(); this.stopped = true; this.uploadedPlan = undefined
+    if (!this.surfaceId) { this.worker.terminate(); return }
+    // Transferred placeholder canvases cannot be resized on the main thread.
+    // Let the Worker release their backing stores before terminating it.
+    const stop = () => { clearTimeout(timer); this.worker.terminate() }
+    const timer = setTimeout(stop, 1000)
+    this.worker.onmessage = ({ data }: MessageEvent<TileResponse>) => {
+      if (data.kind === 'tile' && 'bitmap' in data) data.bitmap.close()
+      if (data.kind === 'disposed') stop()
+    }
+    this.worker.onerror = stop
+    try { this.worker.postMessage({ kind: 'dispose', id: ++this.id } satisfies TileMessage) } catch { stop() }
+  }
 }

@@ -2,26 +2,37 @@ import { Game } from '../../core/economy/game'
 import { deserialize, serialize } from '../../core/save/save'
 import { applyPaintStar, paintStar } from '../../core/paint/stars'
 import type { SigilDoc } from '../../core/sigil/types'
-import { economicDetail, economicPreview, type EconomicDetail, type EconomicPreview } from '../sigil/economicPreview'
+import { economicDetail, economicDetailSteps, economicPreview, type EconomicDetail, type EconomicPreview } from '../sigil/economicPreview'
 import type { SubInspection } from '../../core/sigil/sub-inspection'
 import {designRate} from './metrics'
 import { amplifierCapacity } from '../../content/economy/nodes'
 
 export interface EconomicPreviewRequest { seq: number; snapshot?: string; doc: SigilDoc; id?: string; inspect?: boolean; compare?: boolean; refine?: string }
+export type EconomicPreviewMessage = EconomicPreviewRequest | { cancel: number }
 export interface EconomicPreviewReply { seq: number; economy?: EconomicPreview; inspection?: SubInspection; baseline?: EconomicDetail; error?: boolean; performanceMs?: number; marginal?: { before: string; after: string; kind?: 'ampCapacity' | 'ampFollow' } }
 
 /** The client sends another snapshot only when economic semantics or saved designs change. */
 export class EconomicPreviewEngine {
   private game?: Game
-  evaluate(request: EconomicPreviewRequest): EconomicPreviewReply {
+  private load(request: EconomicPreviewRequest): Game {
     if (request.snapshot !== undefined) {
       const next = new Game(deserialize(request.snapshot))
       if (this.game) next.reuseAnalysisCaches(this.game)
       this.game = next
     }
     if (!this.game) throw new Error('Economic preview requires an initial snapshot')
+    return this.game
+  }
+  *evaluateSteps(request: EconomicPreviewRequest): Generator<void, EconomicPreviewReply> {
+    const game = this.load(request)
+    if (request.inspect && !request.refine) return { seq: request.seq, ...yield* economicDetailSteps(game, request.doc, request.id, request.compare) }
+    yield* game.inspectEconomicDocSteps(request.doc, request.id)
+    return this.evaluate({ ...request, snapshot: undefined })
+  }
+  evaluate(request: EconomicPreviewRequest): EconomicPreviewReply {
+    const g = this.load(request)
     if(request.refine){
-      const g=this.game,id=request.refine,level=g.researchLevel(id),star=paintStar(id)
+      const id=request.refine,level=g.researchLevel(id),star=paintStar(id)
       if(star ? !Object.keys(star.targets).length||!g.starReady(id) : !id.startsWith('r.coating.refine.')||!g.researchReady(id)||level>=g.researchLimit(id))throw new Error('paint.invalid')
       const snapshot=star?serialize(g.state):undefined
       const before=economicPreview(g,request.doc,request.id)
@@ -39,7 +50,7 @@ export class EconomicPreviewEngine {
         return {seq:request.seq,marginal:{before:rate(before),after:rate(after),kind}}
       }finally{if(snapshot)g.state=deserialize(snapshot);else{g.state.researchLv[id]=level;if(level===0)g.state.research=g.state.research.filter(r=>r!==id)}g.invalidate()}
     }
-    return request.inspect ? { seq: request.seq, ...economicDetail(this.game, request.doc, request.id, request.compare) }
-      : { seq: request.seq, economy: economicPreview(this.game, request.doc, request.id) }
+    return request.inspect ? { seq: request.seq, ...economicDetail(g, request.doc, request.id, request.compare) }
+      : { seq: request.seq, economy: economicPreview(g, request.doc, request.id) }
   }
 }

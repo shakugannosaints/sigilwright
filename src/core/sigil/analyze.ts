@@ -5,7 +5,8 @@ import { buildFeatures } from './features'
 import { interweaves } from '../geometry/work-domains'
 import { canonicalSubDoc } from './sub-contract'
 import { symmetryGeometry } from './symmetry-geometry'
-import { boundaryHighlights, boundaryIndex, coreBoundary, withBoundaries } from '../geometry/entities'
+import { boundaryHighlights, boundaryIndex, coreBoundary, withBoundaries, withBoundarySteps } from '../geometry/entities'
+import { finishSteps } from '../steps'
 import { evalInscription, transliterate, type HouseDef, type InscriptionResult } from './inscription'
 import type { RuleDef } from './defs'
 import {
@@ -57,14 +58,15 @@ function recognizeNamedMeasured(f: Features, filter?: AnalyzeOptions['namedFilte
 }
 
 export function analyze(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions = {}): SigilAnalysis {
-  return measurePerformance('solve', () => analyzeMeasured(doc, ctx, opts))
+  return measurePerformance('solve', () => finishSteps(analyzeSteps(doc, ctx, opts)))
 }
 
-function analyzeMeasured(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions): SigilAnalysis {
+export function* analyzeSteps(doc: SigilDoc, ctx: AnalyzeContext, opts: AnalyzeOptions = {}): Generator<void, SigilAnalysis> {
   const f = buildFeatures(canonicalSubDoc(doc, ctx), ctx, opts.tol)
-  return withBoundaries(f, () => analyzeFeatures(doc, f, ctx, opts))
+  yield
+  return yield* withBoundarySteps(f, analyzeFeatureSteps(doc, f, ctx, opts))
 }
-function analyzeFeatures(doc: SigilDoc, f: Features, ctx: AnalyzeContext, opts: AnalyzeOptions): SigilAnalysis {
+function* analyzeFeatureSteps(doc: SigilDoc, f: Features, ctx: AnalyzeContext, opts: AnalyzeOptions): Generator<void, SigilAnalysis> {
   f.ctx = ctx
   f.geometry ??= symmetryGeometry([...f.src.values()], ctx, new Map(f.active.map(s => [s.id, s.geom])), boundaryIndex(f))
   const tier = ctx.wardTier ?? 1
@@ -81,11 +83,13 @@ function analyzeFeatures(doc: SigilDoc, f: Features, ctx: AnalyzeContext, opts: 
   let junctions = 0
   const candidates: Core[] = []
   let coresSettled = false
-  const settleCores = () => {
+  const settleCores = function* (): Generator<void> {
     if (coresSettled) return
     coresSettled = true
     const index = boundaryIndex(f), selected = new Map<string, Core>()
+    let work = 0
     for (const core of candidates) {
+      if (++work % 128 === 0) yield
       const entity = coreBoundary(f, core, index)
       if (entity) {
         core.geometryId = entity.id
@@ -109,12 +113,12 @@ function analyzeFeatures(doc: SigilDoc, f: Features, ctx: AnalyzeContext, opts: 
   }
 
   for (const rule of sortedRules()) {
-    if (rule.phase !== 'core') settleCores()
+    if (rule.phase !== 'core') yield* settleCores()
     if ((rule.tier ?? 1) > tier) continue
     if (rule.phase === 'derive') { deriveRules.push(rule); continue }
     if (rule.phase === 'inscription') continue
     const state = ctx.ruleState(rule.id)
-    const productionHits = rule.evaluate(f, ctx)
+    const productionHits = rule.evaluateSteps ? yield* rule.evaluateSteps(f, ctx) : rule.evaluate(f, ctx)
     const hits = productionHits.length || state === 'mastered' ? productionHits : rule.recognize?.(f, ctx) ?? productionHits
     if (hits.length === 0) continue
     const active = state === 'mastered'
@@ -170,8 +174,9 @@ function analyzeFeatures(doc: SigilDoc, f: Features, ctx: AnalyzeContext, opts: 
       }
     }
     lines.push(line)
+    yield
   }
-  settleCores()
+  yield* settleCores()
 
   // Load settlement
   const pointLoad = ctx.tune('load.point', 0.05)

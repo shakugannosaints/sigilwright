@@ -13,6 +13,8 @@ import { installDeviceWatch } from '../../src/ui/kit/device'
 import { mainThreadPerformance, observePerformance } from '../../src/core/performance'
 import { stressDrawing } from './pipeline-stress-cases'
 import { comparePainter } from './pipeline-painter-parity'
+import { EconomicPreviewClient, type EconomicPreviewDesired } from '../../src/ui/studio/economicPreviewClient'
+import { economicVersion } from '../../src/ui/sigil/economicPreview'
 import '../../src/ui/styles/base.css'
 import '../../src/ui/styles/shell.css'
 import '../../src/ui/styles/studio.css'
@@ -22,6 +24,14 @@ import '../../src/ui/styles/mobile.css'
 import panCode from './player-pan.swdp.txt?raw'
 
 type Row = { name: string; at: number; ms: number; phase: string }
+const economicClients = new Set<EconomicPreviewClient>(), economicRequest = EconomicPreviewClient.prototype.request
+EconomicPreviewClient.prototype.request = function(desired) { economicClients.add(this); return economicRequest.call(this, desired) }
+const economicStatus = () => [...economicClients].map(client => {
+  const c = client as unknown as { game: Game; desired?: EconomicPreviewDesired; result?: { key: string; error?: boolean }; job?: { seq: number; desired: EconomicPreviewDesired }; seq: number }
+  return { shapes: c.desired?.doc.shapes.length, compare: c.desired?.compare, seq: c.seq, job: c.job?.seq,
+    jobCurrent: c.job?.desired.key === c.desired?.key, resultCurrent: c.result?.key === c.desired?.key,
+    contextCurrent: c.desired && c.desired.context === economicVersion(c.game, c.desired.doc, c.desired.compare ? c.desired.id : undefined), error: c.result?.error }
+})
 const telemetry = { phase: 'boot', calls: [] as Row[], counts: {} as Record<string, number>,
   workers: [] as { name: string; posts: Row[]; replies: object[]; stopped?: number }[],
   longtasks: [] as object[], samples: [] as object[], errors: [] as string[], frames: [] as { at: number; ms: number; phase: string }[], ticks: 0 }
@@ -103,6 +113,7 @@ const status = () => ({ at: performance.now(), ready: useStudio.getState().solve
   main: mainThreadPerformance(), telemetry })
 Object.assign(window, { pipelineStress: { get game() { return game }, useUI, useStudio, prepare, edit, status,
   comparePainter,
+  economicStatus,
   phase(name: string) { telemetry.phase = name },
   drawing: () => active ? game.peekAnalysis(active) : undefined } })
 

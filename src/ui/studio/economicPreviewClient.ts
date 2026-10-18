@@ -4,6 +4,7 @@ import { ANALYSIS_IDLE_TIMEOUT, reportBackgroundPerformance } from '../../core/p
 import { analysisSnapshot } from '../sigil/analysisSnapshot'
 import { economicDetail, economicVersion, type EconomicDetail } from '../sigil/economicPreview'
 import type { EconomicPreviewReply, EconomicPreviewRequest } from './economicPreviewEngine'
+import { geometryDoc, sameDoc } from '../../core/sigil/ops'
 
 export interface EconomicPreviewDesired { key: string; context: string; doc: SigilDoc; id?: string; compare?: boolean }
 interface Result extends EconomicDetail { key: string; baseline?: EconomicDetail; error?: boolean }
@@ -47,6 +48,13 @@ export class EconomicPreviewClient {
     // that job on every familiar purchase starves expensive drawings forever.
     // Changed geometry semantics or a disabled preview still start clean.
     if (!desired || semantics !== this.semantics) this.cancel()
+    else if (this.job && !sameDoc(geometryDoc(this.job.desired.doc), geometryDoc(desired.doc))) {
+      // Input changed; allow a cooperative local solve to stop without throwing
+      // away its warm engine. Income-only snapshots still finish in order.
+      this.worker?.postMessage({ cancel: this.job.seq })
+      clearTimeout(this.watchdog); this.watchdog = undefined
+      this.seq++; this.job = undefined; this.sentContext = undefined
+    }
     this.semantics = semantics
     this.desired = desired; this.quiet = Date.now(); this.changed(); this.schedule()
   }
@@ -94,7 +102,13 @@ export class EconomicPreviewClient {
         else if (data.error) fail()
         else finish({ economy: data.economy, inspection: data.inspection, ...(data.baseline ? { baseline: data.baseline } : {}) })
       }
-      this.worker.onerror = fail
+      const worker = this.worker
+      this.worker.onerror = () => {
+        if (this.worker !== worker) return
+        worker.terminate(); this.worker = undefined; this.sentContext = undefined
+        if (this.job?.seq === seq) finish({ error: true })
+        else this.schedule()
+      }
       this.watchdog = setTimeout(fail, ANALYSIS_IDLE_TIMEOUT)
       const request: EconomicPreviewRequest = { seq, doc: desired.doc, id: desired.id, inspect: true }
       if (desired.compare) request.compare = true

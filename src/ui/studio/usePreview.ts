@@ -65,7 +65,7 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string,
   const background = useMemo(() => enabled && substantial(doc), [doc, version, enabled])
   const latest = useRef(desired); latest.current = desired
   const [settled, setSettled] = useState<Settled>()
-  const work = useRef<{ worker?: Worker; busy: boolean; seq: number; timer?: number; quiet: number; sent?: Desired; job?: { id: number; desired: Desired; hintsKey: string }; fallback?: boolean }>({ busy: false, seq: 0, quiet: 0 })
+  const work = useRef<{ worker?: Worker; busy: boolean; seq: number; timer?: number; quiet: number; sent?: Desired; job?: { id: number; desired: Desired; hintsKey: string; cancelling?: boolean }; fallback?: boolean }>({ busy: false, seq: 0, quiet: 0 })
   const synchronous = useMemo(() => {
     if (!enabled) return undefined
     if (cached) return { analysis: cached, trial: undefined }
@@ -111,7 +111,16 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string,
         const worker = new Worker(new URL('../compute.worker.ts', import.meta.url), { type: 'module', name: 'analysis' })
         state.worker = worker
         worker.onmessage = ({ data }: MessageEvent<PreviewReply>) => {
+          if (data.type === 'progress') return
           if (data.type === 'performance') { reportBackgroundPerformance('solve', data.ms); return }
+          if (data.type === 'cancelled') {
+            if (data.id === state.job?.id) {
+              state.busy = false; state.job = undefined
+              window.clearTimeout(state.timer)
+              state.timer = window.setTimeout(() => submit.current(), Math.max(0, state.quiet + 80 - performance.now()))
+            }
+            return
+          }
           if (data.type === 'error') {
             console.warn('[preview]', data.message)
             if (state.job && data.id !== state.job.id) return
@@ -170,7 +179,13 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string,
     if (!enabled || cached || error) return
     const state = work.current, want = latest.current
     if (!fresh(want)) return
-    if (state.busy) return
+    if (state.busy) {
+      if (state.job && state.job.desired !== want && !state.job.cancelling) {
+        state.job.cancelling = true
+        state.worker?.postMessage({ type: 'cancel', id: state.job.id })
+      }
+      return
+    }
     if (state.fallback) {
       const trial = want.trial ? game.trialCheck(want.trial, want.doc) : undefined
       const analysis = trial?.a ?? game.analyzeDoc(want.doc, want.selfId)

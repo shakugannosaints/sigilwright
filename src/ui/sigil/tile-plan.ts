@@ -96,9 +96,14 @@ export interface PaintStats {
 }
 export interface PaintRequest { plan: PaintPlan; view: PaintView; ink: string; opacity: number; stroke: number }
 /** Plans are immutable scenes. Camera-only jobs refer to the last uploaded scene. */
-export interface TileRequest extends Omit<PaintRequest, 'plan'> { kind: 'render'; id: number; sceneId: number; plan?: PaintPlan; transport?: 'bitmap' }
+export interface TileRequest extends Omit<PaintRequest, 'plan'> { kind: 'render'; id: number; sceneId: number; plan?: PaintPlan; transport?: 'bitmap' | 'surface'; surface?: number; previousSurface?: number }
 export type TileMessage = TileRequest | { kind: 'cancel'; id: number }
+  | { kind: 'surface'; id: number; canvas: OffscreenCanvas }
+  | { kind: 'release'; id: number }
+  | { kind: 'dispose'; id: number }
 export type TileResponse = { kind: 'tile'; id: number; tile: PaintTile; blob: Blob }
   | { kind: 'tile'; id: number; tile: PaintTile; bitmap: ImageBitmap }
+  | { kind: 'presented'; id: number; tile: PaintTile }
+  | { kind: 'disposed'; id: number }
   | { kind: 'done'; id: number; stats: PaintStats }
   | { kind: 'error'; id: number; message: string }
