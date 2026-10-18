@@ -1,5 +1,7 @@
 # 技术交接
 
+- `whosyourdaddy` 完成预设校验与蓝图部署后，仅保留当前蓝图所用阵图及递归子阵依赖的解算，其余图库作品标为 `unresolved`，避免整库排队；不能只按直接放入蓝图的节点暂停子阵，否则会切断生产。工坊命令入口 `runStudioTestCode` 在成功后持久关闭 `sigilPreviews`，并暂停当前未使用作品／新草稿的解算。重新开启仍沿用现有工坊解算流程。作弊码事务失败不改预览设置；重复执行重建预设后重新计算使用范围。回归见 `tests/cheats.test.ts` 与 `tests/studio-draft.test.ts`。
+
 - 删除阵图保留其他作品内的子阵引用，不级联改写母阵。确认弹窗通过 `deleteDesignId` 展示 `Game.designDependents()` 的直接依赖（按作品去重、显示引用数，排除被删作品自身）；点击母阵取消本次删除并打开工坊。工坊缺失引用横幅可定位选择，属性区可替换目标。中英文文案需明确蓝图节点与子阵引用的区别；隔离浏览器夹具为 `tests/fixtures/design-delete.html`。
 
 - 染色统计及场景编译遇到缺失子阵时，按几何／经济引用合同跳过不存在的正文；本层引用环上的颜色仍计入，其他有效来源不受影响。缺失引用不能标成染色计算超限而清空整阵产出。经济缓存键已升至 `coating:15`。截图同值复现与 Worker 核验见 [缺失引用归零修复](reviews/2026-10-18/missing-reference-zero-output/README.md)，回归见 `tests/paint-missing-reference.test.ts`。

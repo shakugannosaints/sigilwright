@@ -61,6 +61,18 @@ function unlockAll(g: Game): void {
   g.invalidate()
   fillTestAlbum(g)
   fillGraduationProduction(g)
+  // A deployed root needs its whole reference closure, including children that
+  // have no blueprint card of their own. Unused library works stay editable,
+  // but must not enqueue a solve for every gifted drawing.
+  const used = new Set(g.state.blueprint.nodes.flatMap(n => n.design ? [n.design] : []))
+  const pending = [...used]
+  for (let i = 0; i < pending.length; i++) for (const s of g.state.designs[pending[i]]?.doc.shapes ?? []) {
+    if (s.prim !== 'sub') continue
+    const id = `d${s.p.did}`
+    if (!used.has(id)) { used.add(id); pending.push(id) }
+  }
+  for (const d of Object.values(g.state.designs)) if (!used.has(d.id)) d.unresolved = true
+  g.invalidate()
 }
 
 /** Exact standalone inputs only. No registration, completion, help text or public announcement. */

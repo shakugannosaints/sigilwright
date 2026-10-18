@@ -11,6 +11,7 @@ import * as albumPresets from '../src/content/testing/albumPresets'
 import * as productionPresets from '../src/content/testing/productionPresets'
 import { albumMethodShare, albumSignature, albumThreshold, endingReached, GRADUATION_TASKS } from '../src/content/economy/chapter6'
 import { BAL } from '../src/content/economy/balance'
+import { LibrarySummaries } from '../src/ui/blueprint/librarySummaries'
 
 const run = (g: Game, code: string) => runCommand(code, {
   doc: emptyDoc(), selection: [], unlocked: (k, id) => g.isUnlocked(k, id), num: Number,
@@ -18,6 +19,33 @@ const run = (g: Game, code: string) => runCommand(code, {
 })
 
 describe('hidden console test inputs', () => {
+  it.each([false, true])('pauses unused works while retaining deployed reference dependencies, existing blueprint=%s', existing => {
+    const g = new Game()
+    const leaf = g.createDesign('leaf', addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: .4, rot: 0 }).doc)
+    const middle = g.createDesign('middle', addShape(emptyDoc(), 'sub', { did: Number(leaf.slice(1)), cx: 0, cy: 0, r: .5, rot: 0 }).doc)
+    const root = g.createDesign('root', addShape(emptyDoc(), 'sub', { did: Number(middle.slice(1)), cx: 0, cy: 0, r: .5, rot: 0 }).doc)
+    if (existing) g.state.blueprint.nodes.push({ id: 'placed', type: 'sigil', design: root, x: 0, y: 0 })
+    expect(executeTestCode(g, 'whosyourdaddy')).toBe(true)
+    const used = new Set(g.state.blueprint.nodes.flatMap(n => n.design ? [n.design] : [])), pending = [...used]
+    for (const id of pending) for (const s of g.state.designs[id].doc.shapes) if (s.prim === 'sub') {
+      const child = `d${s.p.did}`
+      if (!used.has(child)) { used.add(child); pending.push(child) }
+    }
+    expect(used.size).toBeGreaterThan(0)
+    expect(g.state.designs[leaf].unresolved).toBe(existing ? undefined : true)
+    expect(g.state.designs[middle].unresolved).toBe(existing ? undefined : true)
+    expect(g.state.designs[root].unresolved).toBe(existing ? undefined : true)
+    const restored = new Game(deserialize(serialize(g.state)))
+    for (const d of Object.values(g.state.designs)) {
+      expect(d.unresolved, d.name).toBe(used.has(d.id) ? undefined : true)
+      expect(restored.designReady(d.id), d.name).toBe(used.has(d.id))
+    }
+    const requests = new LibrarySummaries().pending(g)
+    expect(requests.every(r => used.has(r.id))).toBe(true)
+    expect(requests.length).toBe(used.size)
+    if (existing) expect(g.productionShape(root)!.economy!.total.gt(0)).toBe(true)
+    else expect(g.rate('mana').gt(0)).toBe(true)
+  })
   it('never lists test inputs in the registry or autocomplete, and requires an exact input', () => {
     for (const code of ['fkxqsvivo50', 'iseedeadpeople', 'blacksheepwall', 'whosyourdaddy']) {
       expect(suggest(code.slice(0, 4))).toEqual([])

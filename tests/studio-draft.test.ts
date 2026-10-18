@@ -14,6 +14,7 @@ let studio: typeof import('../src/ui/studio/studioStore')
 let ui: typeof import('../src/ui/store')
 let actions: typeof import('../src/ui/studio/Studio')
 let reforge: typeof import('../src/ui/shell/reforge')
+let tools: typeof import('../src/ui/studio/Tools')
 const saved = () => deserialize(storage.get(SAVE_KEY)!)
 const canvas = () => studio.useStudio.getState()
 const triangle = () => addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: 0.7, rot: 0 }).doc
@@ -25,6 +26,7 @@ beforeAll(async () => {
   ui = await import('../src/ui/store')
   actions = await import('../src/ui/studio/Studio')
   reforge = await import('../src/ui/shell/reforge')
+  tools = await import('../src/ui/studio/Tools')
 })
 beforeEach(() => {
   runtime.replaceGame(new Game())
@@ -34,6 +36,27 @@ beforeEach(() => {
   write.mockClear()
 })
 afterAll(() => { vi.unstubAllGlobals() })
+
+it.each([false, true])('the bulk unlock command closes previews and pauses only an unused editor, placed=%s', placed => {
+  const g = runtime.game, id = g.createDesign('当前阵图', triangle())
+  if (placed) g.state.blueprint.nodes.push({ id: 'placed', type: 'sigil', design: id, x: 0, y: 0 })
+  canvas().load(id)
+  ui.useUI.getState().setSettings({ sigilPreviews: true })
+  expect(tools.runStudioTestCode(' WHOSYOURDADDY ')).toBe(true)
+  expect(ui.useUI.getState().settings.sigilPreviews).toBe(false)
+  expect(canvas().solveEnabled).toBe(placed)
+  expect(saved().designs[id].unresolved).toBe(placed ? undefined : true)
+  expect(saved().studioDraft?.solveEnabled).toBe(placed)
+  expect(JSON.parse(storage.get('sigilwright.settings.v1')!).sigilPreviews).toBe(false)
+})
+
+it('does not change preview or editor settings for an unrecognized command', () => {
+  ui.useUI.getState().setSettings({ sigilPreviews: true })
+  canvas().set({ solveEnabled: true })
+  expect(tools.runStudioTestCode('whosyourdaddy extra')).toBe(false)
+  expect(ui.useUI.getState().settings.sigilPreviews).toBe(true)
+  expect(canvas().solveEnabled).toBe(true)
+})
 
 describe('editor design management and reforge shortcut', () => {
   it('checks coloring permission for tool entry and restored drafts while retaining saved colors', () => {

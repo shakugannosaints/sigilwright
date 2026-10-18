@@ -584,6 +584,17 @@ export function PropsPanel() {
   )
 }
 
+export function runStudioTestCode(code: string): boolean {
+  if (!executeTestCode(game, code)) return false
+  if (code.trim().toLowerCase() === 'whosyourdaddy') {
+    useUI.getState().setSettings({ sigilPreviews: false })
+    const current = useStudio.getState()
+    if (!current.designId || !game.designReady(current.designId)) current.set({ solveEnabled: false })
+  }
+  saveNow()
+  return true
+}
+
 export function CommandBar({ onAction }: { onAction: (a: 'save' | 'undo' | 'redo' | 'fit' | 'clear') => void }) {
   useLocale()
   const st = useEditorState()
@@ -628,11 +639,7 @@ export function CommandBar({ onAction }: { onAction: (a: 'save' | 'undo' | 'redo
           paint: game.ctx().paint,
           inscription: game.hasResearch('r.ins'),
           canEmbed: did => (`d${did}` !== current.designId || game.stats.get('sub.cycles') >= 1) && game.productionShape(`d${did}`)?.kind === 'generator',
-          runTestCode: code => {
-            if (!executeTestCode(game, code)) return false
-            saveNow()
-            return true
-          },
+          runTestCode: runStudioTestCode,
         }
       }, r => {
         const current = useStudio.getState()
