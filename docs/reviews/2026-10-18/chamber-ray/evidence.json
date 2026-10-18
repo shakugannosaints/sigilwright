@@ -1,0 +1,461 @@
+{
+  "fixtureSha256": "20999f14730ad5837b41019c021bfe6a63ea645dde9351724f062996e175dd3e",
+  "context": {
+    "wardTier": 6,
+    "capacity": 10000,
+    "precision": 0.02,
+    "tolerance": 0.001,
+    "rules": "all mastered"
+  },
+  "counts": [
+    {
+      "precision": 0.12,
+      "original": 0,
+      "withoutRays": 0,
+      "withoutRadialInk": 0,
+      "onlyRays": 0
+    },
+    {
+      "precision": 0.08,
+      "original": 0,
+      "withoutRays": 0,
+      "withoutRadialInk": 0,
+      "onlyRays": 0
+    },
+    {
+      "precision": 0.03,
+      "original": 24,
+      "withoutRays": 24,
+      "withoutRadialInk": 24,
+      "onlyRays": 24
+    },
+    {
+      "precision": 0.024,
+      "original": 24,
+      "withoutRays": 24,
+      "withoutRadialInk": 24,
+      "onlyRays": 24
+    },
+    {
+      "precision": 0.02,
+      "original": 32,
+      "withoutRays": 32,
+      "withoutRadialInk": 32,
+      "onlyRays": 32
+    },
+    {
+      "precision": 0.01,
+      "original": 32,
+      "withoutRays": 32,
+      "withoutRadialInk": 32,
+      "onlyRays": 32
+    },
+    {
+      "precision": 0.005,
+      "original": 32,
+      "withoutRays": 32,
+      "withoutRadialInk": 32,
+      "onlyRays": 32
+    }
+  ],
+  "sweep": {
+    "cases": 160,
+    "lossCases": 6,
+    "minimum": 30,
+    "maximum": 32
+  },
+  "reproductions": [
+    {
+      "target": "core:s30",
+      "ray": {
+        "x": -0.8226025947684573,
+        "y": -0.34073315119639375,
+        "a": 0.39269908169872414
+      },
+      "chambers": 30,
+      "lost": [
+        {
+          "core": "core:s46",
+          "rooms": [
+            {
+              "id": "s39",
+              "center": {
+                "x": 0.14491943898965537,
+                "y": -0.3498664750603269
+              },
+              "radius": 0.079405,
+              "blockers": [
+                {
+                  "id": "core:int:15",
+                  "element": "fire",
+                  "center": {
+                    "x": 0.12756114412169603,
+                    "y": -0.3079598441704288
+                  },
+                  "sourceIds": [
+                    "audit-ray",
+                    "s157",
+                    "s171"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "core": "core:s50",
+          "rooms": [
+            {
+              "id": "s43",
+              "center": {
+                "x": -0.1449194389896553,
+                "y": 0.3498664750603269
+              },
+              "radius": 0.079405,
+              "blockers": [
+                {
+                  "id": "core:int:14",
+                  "element": "fire",
+                  "center": {
+                    "x": -0.1275611441216967,
+                    "y": 0.30795984417042926
+                  },
+                  "sourceIds": [
+                    "audit-ray",
+                    "s167",
+                    "s153"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target": "core:s46",
+      "ray": {
+        "x": 0.03487845757106747,
+        "y": -0.39544694198075175,
+        "a": 0.39269908169872414
+      },
+      "chambers": 31,
+      "lost": [
+        {
+          "core": "core:s98",
+          "rooms": [
+            {
+              "id": "s91",
+              "center": {
+                "x": 0.6164975644174331,
+                "y": -7.549917689459487e-17
+              },
+              "radius": 0.02,
+              "blockers": [
+                {
+                  "id": "core:int:42",
+                  "element": "fire",
+                  "center": {
+                    "x": 0.6300150561206141,
+                    "y": -0.012301934016490082
+                  },
+                  "sourceIds": [
+                    "audit-ray",
+                    "s167",
+                    "s157"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target": "core:s47",
+      "ray": {
+        "x": 0.3042860081399018,
+        "y": -0.25496042040824374,
+        "a": 1.1780972450961724
+      },
+      "chambers": 31,
+      "lost": [
+        {
+          "core": "core:s99",
+          "rooms": [
+            {
+              "id": "s92",
+              "center": {
+                "x": 0.43592960838455747,
+                "y": 0.4359296083845573
+              },
+              "radius": 0.02,
+              "blockers": [
+                {
+                  "id": "core:int:42",
+                  "element": "fire",
+                  "center": {
+                    "x": 0.45418669939727924,
+                    "y": 0.4367891374677398
+                  },
+                  "sourceIds": [
+                    "audit-ray",
+                    "s168",
+                    "s150"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target": "core:s50",
+      "ray": {
+        "x": -0.25496042040824324,
+        "y": 0.30428600813990203,
+        "a": 0.39269908169872414
+      },
+      "chambers": 31,
+      "lost": [
+        {
+          "core": "core:s99",
+          "rooms": [
+            {
+              "id": "s92",
+              "center": {
+                "x": 0.43592960838455747,
+                "y": 0.4359296083845573
+              },
+              "radius": 0.02,
+              "blockers": [
+                {
+                  "id": "core:int:42",
+                  "element": "fire",
+                  "center": {
+                    "x": 0.43678913746774056,
+                    "y": 0.4541866993972792
+                  },
+                  "sourceIds": [
+                    "audit-ray",
+                    "s157",
+                    "s167"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target": "core:s51",
+      "ray": {
+        "x": -0.3954469419807516,
+        "y": 0.034878457571067945,
+        "a": 1.1780972450961724
+      },
+      "chambers": 31,
+      "lost": [
+        {
+          "core": "core:s100",
+          "rooms": [
+            {
+              "id": "s93",
+              "center": {
+                "x": 1.1324876534189228e-16,
+                "y": 0.6164975644174331
+              },
+              "radius": 0.02,
+              "blockers": [
+                {
+                  "id": "core:int:42",
+                  "element": "fire",
+                  "center": {
+                    "x": -0.012301934016489694,
+                    "y": 0.6300150561206143
+                  },
+                  "sourceIds": [
+                    "audit-ray",
+                    "s150",
+                    "s168"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "target": "core:s81",
+      "ray": {
+        "x": -0.34073315119639463,
+        "y": -0.8226025947684571,
+        "a": 1.1780972450961724
+      },
+      "chambers": 30,
+      "lost": [
+        {
+          "core": "core:s47",
+          "rooms": [
+            {
+              "id": "s40",
+              "center": {
+                "x": 0.3498664750603267,
+                "y": -0.1449194389896558
+              },
+              "radius": 0.079405,
+              "blockers": [
+                {
+                  "id": "core:int:14",
+                  "element": "fire",
+                  "center": {
+                    "x": 0.3079598441704285,
+                    "y": -0.12756114412169683
+                  },
+                  "sourceIds": [
+                    "audit-ray",
+                    "s150",
+                    "s149"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "core": "core:s51",
+          "rooms": [
+            {
+              "id": "s44",
+              "center": {
+                "x": -0.3498664750603267,
+                "y": 0.14491943898965584
+              },
+              "radius": 0.079405,
+              "blockers": [
+                {
+                  "id": "core:int:15",
+                  "element": "fire",
+                  "center": {
+                    "x": -0.3079598441704292,
+                    "y": 0.12756114412169675
+                  },
+                  "sourceIds": [
+                    "audit-ray",
+                    "s168",
+                    "s154"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "independentTriangleChecks": [
+    {
+      "lostCore": "core:s46",
+      "room": "s39",
+      "sourceArcs": [
+        "s157",
+        "s171"
+      ],
+      "arcHeights": [
+        -2.1243197887715343e-17,
+        -2.1243197887715343e-17
+      ],
+      "vertices": [
+        [
+          0.38268343236508906,
+          -0.9238795325112872
+        ],
+        [
+          0.5334020967941774,
+          0.22094238269039518
+        ],
+        [
+          -0.5334020967941774,
+          -0.22094238269039418
+        ]
+      ],
+      "sideLengths": [
+        1.1547005383792528,
+        1.1547005383792524,
+        1.1547005383792517
+      ],
+      "maxSideDifference": 1.1102230246251565e-15,
+      "center": [
+        0.12756114412169636,
+        -0.3079598441704287
+      ],
+      "centerDistanceToRoom": 0.045359410415758084,
+      "strictInsideLimit": 0.078405,
+      "flatArcGeometry": true,
+      "finiteInkCoverage": true,
+      "segmentParameters": [
+        -0.0,
+        1.0,
+        0.6666666666666673,
+        0.33333333333333326
+      ],
+      "rayParameters": [
+        1.4677289017072892,
+        0.3130283633280369
+      ]
+    },
+    {
+      "lostCore": "core:s50",
+      "room": "s43",
+      "sourceArcs": [
+        "s167",
+        "s153"
+      ],
+      "arcHeights": [
+        -2.1243197887715343e-17,
+        -2.1243197887715343e-17
+      ],
+      "vertices": [
+        [
+          -0.38268343236508906,
+          0.9238795325112867
+        ],
+        [
+          0.5334020967941765,
+          0.22094238269039485
+        ],
+        [
+          -0.5334020967941773,
+          -0.22094238269039418
+        ]
+      ],
+      "sideLengths": [
+        1.1547005383792504,
+        1.1547005383792512,
+        1.1547005383792512
+      ],
+      "maxSideDifference": 8.881784197001252e-16,
+      "center": [
+        -0.1275611441216966,
+        0.30795984417042915
+      ],
+      "centerDistanceToRoom": 0.045359410415757556,
+      "strictInsideLimit": 0.078405,
+      "flatArcGeometry": true,
+      "finiteInkCoverage": true,
+      "segmentParameters": [
+        0.9999999999999998,
+        1.7093001656742784e-16,
+        0.3333333333333338,
+        0.6666666666666667
+      ],
+      "rayParameters": [
+        1.4677289017072883,
+        0.31302836332803696
+      ]
+    }
+  ]
+}
