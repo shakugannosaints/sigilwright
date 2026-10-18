@@ -1,0 +1,28 @@
+import { readFileSync } from 'node:fs'
+import { expect, it, vi } from 'vitest'
+import '../src/content'
+import { Game } from '../src/core/economy/game'
+import { executeTestCode } from '../src/content/testing/cheats'
+import { importDesignPackage } from '../src/core/save/designPackage'
+import { deserialize, serialize } from '../src/core/save/save'
+import { requiresBackgroundPreview } from '../src/ui/studio/preview'
+
+const bundle = () => importDesignPackage(readFileSync(new URL('./fixtures/player-pan.swdp.txt', import.meta.url), 'utf8').trim())
+
+it('settles the supplied Pan and reuses ley roles across ordinary flow invalidations', () => {
+  const g = new Game()
+  executeTestCode(g, 'whosyourdaddy')
+  const id = g.importDesignBundle(bundle()).roots[0], doc = g.state.designs[id].doc
+  expect(doc.shapes).toHaveLength(295)
+  expect(requiresBackgroundPreview(doc)).toBe(true)
+  const a = g.analysisFor(id)!
+  expect(a.cores).toHaveLength(43)
+  expect(a.features.points).toHaveLength(929)
+  expect(a.total).toBeCloseTo(589140440.683205, 5)
+  expect(g.economicForDesign(id)!.total.toNumber()).toBeCloseTo(589136868.6613584, 5)
+  expect(g.curveQuality(doc).eligible).toBe(true)
+  const before = g.ley(), points = vi.spyOn(g, 'leyPoints')
+  for (let i = 0; i < 10; i++) { g.invalidate('flow'); expect(g.ley()).toBe(before) }
+  expect(points).not.toHaveBeenCalled()
+  expect(g.ley()).toEqual(new Game(deserialize(serialize(g.state))).ley())
+})

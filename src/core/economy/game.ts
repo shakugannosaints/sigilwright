@@ -103,6 +103,7 @@ export class Game {
   private _ctx?: AnalyzeContext
   private _ctxKey = ''
   private _ley?: LeyAnalysis
+  private leyGeometry?: { library: GameState['designs']; key: string; analysis: LeyAnalysis }
   private _flow?: FlowSolution
   private _unit?: { of: StatSheet; unit: Decimal; aetherUnit: Decimal; inv: number }
   private _prod?: { of: FlowSolution; d: Record<string, Decimal> }
@@ -1753,7 +1754,16 @@ export class Game {
 
   ley(): LeyAnalysis {
     if (this._ley) return this._ley
-    const a = analyzeLey(this.leyPoints(), this.state.ley.lines, this.leyCtx(), R.leyRules.all(), R.leyNamed.all())
+    const ctx = this.leyCtx()
+    // Income and familiar purchases invalidate flow frequently. Ley geometry
+    // only changes with its actual layout, node roles, slots and geometric rules.
+    // Check those inputs before traversing production programs for generator roles.
+    const key = JSON.stringify([this.geometryContextKey(), this.designsKey(), this.stats.get('slots'),
+      ctx.tol, ctx.maxLines, R.leyNamed.all().map(n => this.namedCollected(n.id, true)), this.state.ley,
+      this.state.blueprint.nodes.map(n => [n.id, n.type, n.design, n.cfg?.disabled, n.cfg?.solveHeld])])
+    const a = this.leyGeometry?.library === this.state.designs && this.leyGeometry.key === key ? this.leyGeometry.analysis
+      : analyzeLey(this.leyPoints(), this.state.ley.lines, ctx, R.leyRules.all(), R.leyNamed.all())
+    this.leyGeometry = { library: this.state.designs, key, analysis: a }
     this._ley = a
     const fresh = a.named.filter(id => this.rememberNamedDiscovery(id, true))
     if (fresh.length) this.recordAction('discovery', { leyDiscovered: fresh })
