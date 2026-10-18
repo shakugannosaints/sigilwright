@@ -93,7 +93,7 @@ async function render({ request: job, scene }: Job) {
     surface.painted = true
     const ms = performance.now() - began
     host.postMessage({ kind: 'presented', id: job.id, stage: 'complete', tile: { x: 0, y: 0, width: job.view.width, height: job.view.height, pixelsW: surface.canvas.width, pixelsH: surface.canvas.height } })
-    host.postMessage({ kind: 'done', id: job.id, stats: { ...job.cached.stats, backend: 'cache', paths: 0, drawCalls: 0, gpuMs: 0, overviewPaths: 0, ms, firstContentMs: ms } })
+    host.postMessage({ kind: 'done', id: job.id, stats: { ...job.cached.stats, backend: 'cache', paths: 0, drawCalls: 0, gpuMs: 0, overviewPaths: 0, batchWaitMs: 0, batchSubmitMs: 0, frameWaits: 0, taskWaits: 0, ms, firstContentMs: ms } })
     return
   }
   const cacheFrame = async (stats: import('./tile-plan').PaintStats) => {

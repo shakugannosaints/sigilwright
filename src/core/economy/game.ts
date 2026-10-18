@@ -1527,6 +1527,12 @@ export class Game {
     let next = Infinity
     const weighted = weightedSupply(this)
     if (weighted) next = this.state.automation.supplyCurrency !== weighted.currency ? 0 : weighted.next
+    // All automation shares the next half-second pulse. Once any read-only ETA
+    // is already due, later forecasts cannot make that pulse any earlier.
+    // runFamiliars still executes every eligible action in its original order.
+    const due = () => Number.isFinite(next) && next <= 0
+    const pulse = () => .5 - this.state.automationPhase
+    if (due()) return pulse()
     const goal = this.activeGoal()
     if (goal && this.hasGrant('automation.queue') && this.familiarEnabled('fam.queue')) next = Math.min(next, goalStatus(this, goal).seconds)
     if (goal && this.state.automation.supply && this.familiarEnabled('fam.queue')) {
@@ -1537,11 +1543,13 @@ export class Game {
           next=Math.min(next,plan && blueprintMeaning(this.supplyBlueprint(plan))!==blueprintMeaning(this.state.blueprint)?0:choice.phase.toNumber())
       }
     }
+    if (due()) return pulse()
     for (const f of R.familiars.all()) {
       if (!this.familiarEnabled(f.id) || !this.hasGrant(f.grant) || f.pauseReason?.(this)) continue
       if (f.upgrade && this.upgradeMaxed(f.upgrade)) continue
       const time = f.nextIn ? f.nextIn(this) : f.upgrade ? this.timeToAfford(this.automaticCost({ [R.upgrades.must(f.upgrade).currency]: this.upgradeCost(f.upgrade) }, f.upgrade)) : 0
       next = Math.min(next, time)
+      if (due()) return pulse()
     }
     // Passive monetary unlocks use the same half-second clock as familiars.
     if (!this.state.flags.altar) {

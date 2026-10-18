@@ -8,12 +8,19 @@ import { tileLayout, type PaintPlan, type PaintRequest, type PaintStats, type Pa
 import { completedFrames, frameKey } from '../../src/ui/sigil/tile-cache'
 
 const NativeWorker = window.Worker
-const audit = { workers: 0, disposals: 0, replies: [] as { kind: string; stage?: string; id: number; at: number }[] }
+const audit = { workers: 0, disposals: 0, replies: [] as { kind: string; stage?: string; id: number; at: number }[],
+  released: [] as { syncs: number; queries: number; maxSyncs: number; maxQueries: number }[] }
+let onBatch: ((job: number) => void) | undefined
 window.Worker = class extends NativeWorker {
   stopped = false
   constructor(url: string | URL, options?: WorkerOptions) {
     super(url, options); audit.workers++
-    this.addEventListener('message', ({ data }) => { audit.replies.push({ kind: data?.kind, stage: data?.stage, id: data?.id, at: performance.now() }); if (data?.kind === 'disposed') audit.disposals++ })
+    this.addEventListener('message', ({ data }) => {
+      audit.replies.push({ kind: data?.kind, stage: data?.stage, id: data?.id, at: performance.now() })
+      if (data?.kind === 'disposed') audit.disposals++
+      if (data?.kind === 'gpu-probe' && data.event === 'submit') onBatch?.(data.job)
+      if (data?.kind === 'gpu-probe' && data.event === 'released') audit.released.push(data)
+    })
   }
   terminate() { if (!this.stopped) { this.stopped = true; audit.workers-- }; super.terminate() }
 }
@@ -129,6 +136,28 @@ Object.assign(window, { gpuCompare: async (deep = true, backend: PaintRequest['b
   const result = { cancelled, firstPresented, fresh, warm, reopenWallMs, changedBytes, invalidated, cachedFrames: completedFrames.size, retainedBytes: completedFrames.retainedBytes, workers: audit.workers, disposals: audit.disposals }
   completedFrames.clear()
   return result
+}, gpuRapidCancel: async () => {
+  completedFrames.clear()
+  const plan = deepPlan(), view: PaintView = { width: 940, height: 740, ox: 470, oy: 370, ppu: 315, dpr: 1 }
+  const client = new NestedTileClient(), canvas = make(view), surface = client.attachSurface(canvas)!, cancellations: boolean[] = []
+  const request: PaintRequest = { plan, view, ink: '#e8c47a', opacity: .55, stroke: 1, backend: 'webgl2' }
+  try {
+    for (let i = 0; i < 3; i++) {
+      const abort = new AbortController()
+      const result = client.present(request, surface, undefined, () => {}, abort.signal, 15000).then(() => false, error => error.name === 'AbortError')
+      const id = (client as unknown as { id: number }).id
+      onBatch = job => { if (job === id) abort.abort() }
+      cancellations.push(await result); onBatch = undefined
+      if (completedFrames.size) throw new Error('Cancelled in-flight frame entered cache')
+    }
+    const fresh = await client.present(request, surface, undefined, () => {}, undefined, 15000)
+    if (fresh.backend !== 'webgl2' || fresh.paths !== 3112200 || !completedFrames.size) throw new Error('Latest frame did not finish')
+    client.releaseSurface(surface); client.dispose(); await until(() => audit.workers === 0)
+    const resources = audit.released.at(-1)
+    if (!cancellations.every(Boolean) || !resources || resources.syncs || resources.queries || resources.maxSyncs !== 1 || resources.maxQueries > 1)
+      throw new Error(`In-flight GPU resources were not bounded/released: ${JSON.stringify(resources)}`)
+    return { cancellations, fresh, resources, workers: audit.workers }
+  } finally { onBatch = undefined; completedFrames.clear(); if (audit.workers) { client.releaseSurface(surface); client.dispose() } }
 }, gpuBudget: async () => {
   const view: PaintView = { width: 620, height: 460, ox: 310, oy: 230, ppu: 200, dpr: 1 }
   const plan: PaintPlan = { roots: Array.from({ length: 32 }, (_, i) => ({ id: `${i}`, ref: 'circle', c: { x: 0, y: 0 }, r: 1, rot: 0 })),

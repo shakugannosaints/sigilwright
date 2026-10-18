@@ -1,5 +1,6 @@
 import { SIGIL_APPEARANCE as A } from './appearance'
 import { gpuColor, MAX_GPU_PIECES, prepareGpuGeometry, type GpuGeometry } from './gpu-path'
+import { GpuFrameSchedule } from './gpu-schedule'
 import { compose, IDENTITY, intersectsTile, tileLayout, type PaintPlan, type PaintRequest, type PaintStats, type Transform } from './tile-plan'
 
 const STRIDE = 14, MAX_BATCH = 65536, MAX_GPU_PIXELS = 8 * 1024 * 1024
@@ -60,7 +61,6 @@ void main() {
 }`
 
 interface TimerExtension { TIME_ELAPSED_EXT: number; GPU_DISJOINT_EXT: number }
-const frame = () => new Promise<void>(resolve => typeof requestAnimationFrame === 'function' ? requestAnimationFrame(() => resolve()) : setTimeout(resolve, 16))
 
 /** An optional stroke-only backend. All instance order and depth opacity are
  * retained; unsupported paint semantics are admitted by the Canvas renderer. */
@@ -76,6 +76,8 @@ export class GpuPainter {
   private prepared?: { plan: PaintPlan; geometry: GpuGeometry }
   private batch = 32768
   private pixelBudget = 4 * 1024 * 1024
+  private schedule: GpuFrameSchedule
+  private inFlight?: { sync: WebGLSync; query: WebGLQuery | null; stats: PaintStats }
 
   constructor() {
     const gl = this.canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: true })
@@ -100,6 +102,7 @@ export class GpuPainter {
     for (const [i, size, offset] of [[0, 4, 0], [1, 4, 4], [2, 4, 8], [3, 2, 12]]) {
       gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, size, gl.FLOAT, false, STRIDE * 4, offset * 4); gl.vertexAttribDivisor(i, 1)
     }
+    this.schedule = new GpuFrameSchedule()
   }
 
   static geometry(plan: PaintPlan, ink?: string) {
@@ -110,6 +113,34 @@ export class GpuPainter {
     return prepareGpuGeometry(plan)
   }
   forgetScene() { this.prepared = undefined }
+  private fenceDone(sync: WebGLSync) {
+    if (this.gl.isContextLost()) throw new Error('GPU context lost')
+    const status = this.gl.clientWaitSync(sync, 0, 0)
+    if (status === this.gl.WAIT_FAILED) throw new Error('GPU fence failed')
+    return status !== this.gl.TIMEOUT_EXPIRED
+  }
+  private async finishBatch(current: () => boolean): Promise<boolean> {
+    const batch = this.inFlight
+    if (!batch) return current()
+    const { gl } = this, at = performance.now()
+    let done = false
+    try {
+      if (!await this.schedule.wait(() => this.fenceDone(batch.sync), current)) return false
+      done = true
+      let gpuMs: number | undefined
+      if (batch.query && gl.getQueryParameter(batch.query, gl.QUERY_RESULT_AVAILABLE) && !gl.getParameter(this.timer!.GPU_DISJOINT_EXT)) {
+        gpuMs = Number(gl.getQueryParameter(batch.query, gl.QUERY_RESULT)) / 1e6
+        batch.stats.gpuMs = (batch.stats.gpuMs ?? 0) + gpuMs
+        if (gpuMs > 4) { this.batch = Math.max(4096, Math.floor(this.batch * .6)); this.pixelBudget = Math.max(262144, this.pixelBudget * .6) }
+        else if (gpuMs < 1.5) { this.batch = Math.min(MAX_BATCH, Math.floor(this.batch * 1.25)); this.pixelBudget = Math.min(8 * 1024 * 1024, this.pixelBudget * 1.25) }
+      }
+      this.schedule.record(gpuMs)
+      return true
+    } finally {
+      batch.stats.batchWaitMs! += performance.now() - at
+      if (done) { gl.deleteSync(batch.sync); if (batch.query) gl.deleteQuery(batch.query); this.inFlight = undefined }
+    }
+  }
 
   async paint(request: PaintRequest, geometry: GpuGeometry, current: () => boolean,
     present: (canvas: OffscreenCanvas, overview: boolean) => void, overview = true): Promise<PaintStats | undefined> {
@@ -120,6 +151,10 @@ export class GpuPainter {
     if (width * height > MAX_GPU_PIXELS || Math.max(width, height) > gl.getParameter(gl.MAX_TEXTURE_SIZE)) throw new GpuFrameUnsupported('GPU frame exceeds memory budget')
     const fallback = gpuColor(request.ink)
     if (!fallback) throw new Error('Unsupported GPU ink')
+    this.schedule.begin()
+    // A cancelled job can leave its one submitted batch on the device. Retire
+    // it before any replacement uploads/resizes; rapid edits cannot grow a queue.
+    if (!await this.finishBatch(current)) return
     if (this.canvas.width !== width || this.canvas.height !== height) { this.canvas.width = width; this.canvas.height = height }
     gl.viewport(0, 0, width, height); gl.useProgram(this.program); gl.bindVertexArray(this.vao); gl.bindBuffer(gl.ARRAY_BUFFER, this.buffer)
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.texture)
@@ -132,43 +167,50 @@ export class GpuPainter {
     gl.uniform4f(gl.getUniformLocation(this.program, 'camera'), view.ox, view.oy, view.ppu, ratio)
     gl.uniform2f(gl.getUniformLocation(this.program, 'size'), width / ratio, height / ratio)
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0)
-    const defs = new Map(request.plan.definitions.map(d => [d.key, d]))
+    // Resolve static style, texture lookup and bounds once per definition,
+    // instead of repeating them for millions of placed paths.
+    const defs = new Map(request.plan.definitions.map(d => {
+      const opacity = request.opacity * A.nestedDepthOpacity ** d.depth
+      return [d.key, { ...d, paths: d.paths.map(path => {
+        const index = geometry.indices.get(path.d)!, offset = index * 8
+        const ink = path.ink === A.brass || !path.ink ? fallback : gpuColor(path.ink)
+        if (!ink) throw new Error('Unsupported GPU pigment')
+        const stroke = path.relativeStyle ? (path.width ?? 1) * request.stroke * A.nestedStroke : path.width ?? request.stroke * A.nestedStroke
+        return { index, ink, stroke, alpha: path.relativeStyle ? (path.opacity ?? 1) * opacity : path.opacity ?? opacity,
+          pieces: geometry.texture[offset + 5], bw: geometry.texture[offset + 2] - geometry.texture[offset], bh: geometry.texture[offset + 3] - geometry.texture[offset + 1],
+          pad: stroke * .5 + 1 / ratio, from: path.fade?.from ?? -1, to: path.fade?.to ?? -1 }
+      }) }]
+    }))
     let padding = Math.max(3, request.stroke * A.nestedStroke / 2 + 1)
     for (const d of request.plan.definitions) for (const p of d.paths) {
       const stroke = p.relativeStyle ? (p.width ?? 1) * request.stroke * A.nestedStroke : p.width ?? request.stroke * A.nestedStroke
       padding = Math.max(padding, stroke / 2 + 1)
     }
-    const stats: PaintStats = { paths: 0, culled: 0, tiles: 1, pixels: layout.pixels, ms: 0, backend: 'webgl2', drawCalls: 0, gpuMs: this.timer ? 0 : undefined, overviewPaths: 0, firstContentMs: 0 }
+    const stats: PaintStats = { paths: 0, culled: 0, tiles: 1, pixels: layout.pixels, ms: 0, backend: 'webgl2', drawCalls: 0, gpuMs: this.timer ? 0 : undefined, overviewPaths: 0, firstContentMs: 0, batchWaitMs: 0, batchSubmitMs: 0, frameWaits: 0, taskWaits: 0 }
     const tile = { x: 0, y: 0, width: view.width, height: view.height, pixelsW: width / ss, pixelsH: height / ss }
-    let count = 0, work = 0, measured = 0
+    let count = 0, work = 0
     const flush = async () => {
       if (!count || !current()) return false
-      const query = this.timer ? gl.createQuery() : null, sync = (() => {
-        gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.data.subarray(0, count * STRIDE))
-        if (query) gl.beginQuery(this.timer!.TIME_ELAPSED_EXT, query)
-        gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, count)
-        if (query) gl.endQuery(this.timer!.TIME_ELAPSED_EXT)
-        const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush(); return sync
-      })()
+      // JS fills this.data while the previous batch reads its separate GL
+      // buffer. Only the next upload needs that fence, so the work overlaps.
+      if (!await this.finishBatch(current)) return false
+      const waitingAt = performance.now()
+      const allowed = await this.schedule.beforeSubmit(current, !!this.timer)
+      stats.batchWaitMs! += performance.now() - waitingAt
+      stats.frameWaits = this.schedule.frameWaits; stats.taskWaits = this.schedule.taskWaits
+      if (!allowed) return false
+      const submittedAt = performance.now()
+      const query = this.timer ? gl.createQuery() : null
+      gl.bufferSubData(gl.ARRAY_BUFFER, 0, this.data.subarray(0, count * STRIDE))
+      if (query) gl.beginQuery(this.timer!.TIME_ELAPSED_EXT, query)
+      gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, count)
+      if (query) gl.endQuery(this.timer!.TIME_ELAPSED_EXT)
+      const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush()
+      if (!sync) { if (query) gl.deleteQuery(query); throw new Error('GPU fence unavailable') }
+      this.inFlight = { sync, query, stats }
       stats.drawCalls!++; count = 0; work = 0
-      try {
-        // One batch in flight. A JS yield alone does not bound the GPU queue.
-        do {
-          await frame()
-          if (!current()) return false
-          if (gl.isContextLost()) throw new Error('GPU context lost')
-          const status = sync ? gl.clientWaitSync(sync, 0, 0) : gl.ALREADY_SIGNALED
-          if (status === gl.WAIT_FAILED) throw new Error('GPU fence failed')
-          if (status !== gl.TIMEOUT_EXPIRED) break
-        } while (true)
-        if (query && gl.getQueryParameter(query, gl.QUERY_RESULT_AVAILABLE) && !gl.getParameter(this.timer!.GPU_DISJOINT_EXT)) {
-          const ms = Number(gl.getQueryParameter(query, gl.QUERY_RESULT)) / 1e6
-          measured += ms; stats.gpuMs = measured
-          if (ms > 4) { this.batch = Math.max(4096, Math.floor(this.batch * .6)); this.pixelBudget = Math.max(262144, this.pixelBudget * .6) }
-          else if (ms < 1.5) { this.batch = Math.min(MAX_BATCH, Math.floor(this.batch * 1.25)); this.pixelBudget = Math.min(8 * 1024 * 1024, this.pixelBudget * 1.25) }
-        }
-        return true
-      } finally { if (sync) gl.deleteSync(sync); if (query) gl.deleteQuery(query) }
+      stats.batchSubmitMs! += performance.now() - submittedAt
+      return true
     }
     const draw = async (maxDepth: number) => {
       const stack = [{ uses: request.plan.roots, i: 0, t: IDENTITY }]
@@ -181,29 +223,22 @@ export class GpuPainter {
         if (!Number.isFinite(scale) || scale < 1e-10 || scale > 1e6 || !Number.isFinite(t.x) || !Number.isFinite(t.y) || Math.max(Math.abs(t.x), Math.abs(t.y)) > 4096)
           throw new GpuFrameUnsupported('GPU placement exceeds precision envelope')
         if (!intersectsTile(t, d.extent, view, tile, padding)) { stats.culled++; continue }
+        const aa = Math.abs(t.a), ab = Math.abs(t.b), p = view.ppu * ratio, halo = 2 * (aa + ab) * ratio / scale
         for (const path of d.paths) {
-          const ink = path.ink === A.brass || !path.ink ? fallback : gpuColor(path.ink)
-          if (!ink) throw new Error('Unsupported GPU pigment')
-          const index = geometry.indices.get(path.d)!, info = geometry.texture[index * 8 + 5]
-          if (!info) continue
-          const opacity = request.opacity * A.nestedDepthOpacity ** d.depth
-          const alpha = path.relativeStyle ? (path.opacity ?? 1) * opacity : path.opacity ?? opacity
-          const stroke = path.relativeStyle ? (path.width ?? 1) * request.stroke * A.nestedStroke : path.width ?? request.stroke * A.nestedStroke
+          if (!path.pieces) continue
           // Instance count alone does not bound fill cost: a large circle's
           // bounding quad can cover the whole framebuffer. Budget its clipped
           // area and distance pieces too, before queueing another instance.
-          const bounds = index * 8, pad = (stroke * .5 + 1 / ratio) / (scale * view.ppu)
-          const bw = geometry.texture[bounds + 2] - geometry.texture[bounds] + 2 * pad, bh = geometry.texture[bounds + 3] - geometry.texture[bounds + 1] + 2 * pad
-          const aabbW = (Math.abs(t.a) * bw + Math.abs(t.b) * bh) * view.ppu * ratio
-          const aabbH = (Math.abs(t.b) * bw + Math.abs(t.a) * bh) * view.ppu * ratio
-          const cost = Math.min(width, aabbW) * Math.min(height, aabbH) * info
+          const aabbW = (aa * path.bw + ab * path.bh) * p + path.pad * halo
+          const aabbH = (ab * path.bw + aa * path.bh) * p + path.pad * halo
+          const cost = Math.min(width, aabbW) * Math.min(height, aabbH) * path.pieces
           if (count && work + cost > this.pixelBudget && !await flush()) return false
           work += cost
           const at = count++ * STRIDE, a = this.data
           a[at] = t.a; a[at + 1] = t.b; a[at + 2] = t.x; a[at + 3] = t.y
-          a[at + 4] = index; a[at + 5] = t.w ?? 1; a[at + 6] = alpha; a[at + 7] = stroke
-          a[at + 8] = ink[0]; a[at + 9] = ink[1]; a[at + 10] = ink[2]; a[at + 11] = ink[3]
-          a[at + 12] = path.fade?.from ?? -1; a[at + 13] = path.fade?.to ?? -1
+          a[at + 4] = path.index; a[at + 5] = t.w ?? 1; a[at + 6] = path.alpha; a[at + 7] = path.stroke
+          a[at + 8] = path.ink[0]; a[at + 9] = path.ink[1]; a[at + 10] = path.ink[2]; a[at + 11] = path.ink[3]
+          a[at + 12] = path.from; a[at + 13] = path.to
           if (maxDepth === Infinity) stats.paths++; else stats.overviewPaths!++
           if (count >= this.batch && !await flush()) return false
         }
@@ -213,18 +248,21 @@ export class GpuPainter {
     }
     gl.clear(gl.COLOR_BUFFER_BIT)
     if (overview) {
-      if (!await draw(1)) return
+      if (!await draw(1) || !await this.finishBatch(current)) return
       present(this.canvas, true); stats.firstContentMs = performance.now() - began
       gl.clear(gl.COLOR_BUFFER_BIT)
     }
-    if (!await draw(Infinity) || !current()) return
+    if (!await draw(Infinity) || !await this.finishBatch(current) || !current()) return
     present(this.canvas, false)
     stats.ms = performance.now() - began; stats.firstContentMs ||= stats.ms
+    stats.frameWaits = this.schedule.frameWaits; stats.taskWaits = this.schedule.taskWaits
     return stats
   }
 
   dispose() {
     const gl = this.gl
+    this.schedule.dispose()
+    if (this.inFlight) { gl.deleteSync(this.inFlight.sync); if (this.inFlight.query) gl.deleteQuery(this.inFlight.query); this.inFlight = undefined }
     gl.deleteTexture(this.texture); gl.deleteBuffer(this.buffer); gl.deleteVertexArray(this.vao); gl.deleteProgram(this.program)
     this.canvas.width = this.canvas.height = 1; this.prepared = undefined
     gl.getExtension('WEBGL_lose_context')?.loseContext()

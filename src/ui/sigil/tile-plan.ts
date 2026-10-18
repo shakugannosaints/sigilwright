@@ -94,6 +94,7 @@ export interface PaintStats {
   compiledPaths?: number
   deliveryMs?: number; yieldMs?: number; firstTileMs?: number
   backend?: 'canvas' | 'webgl2' | 'cache'; drawCalls?: number; gpuMs?: number; overviewPaths?: number; firstContentMs?: number
+  batchWaitMs?: number; batchSubmitMs?: number; frameWaits?: number; taskWaits?: number
   fallbackReason?: string
 }
 export interface PaintRequest { plan: PaintPlan; view: PaintView; ink: string; opacity: number; stroke: number; backend?: 'canvas' | 'webgl2' }

@@ -1,0 +1,6664 @@
+{
+  "previousRevision": "6c23bf57",
+  "environment": {
+    "browser": "155.0.4283.45",
+    "viewport": {
+      "width": 1600,
+      "height": 1000
+    },
+    "devices": [
+      {
+        "vendorId": 4318,
+        "deviceId": 9346,
+        "subSysId": 2282950723,
+        "revision": 161,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 3070 Ti",
+        "driverVendor": "NVIDIA",
+        "driverVersion": "32.0.16.1742"
+      },
+      {
+        "vendorId": 4318,
+        "deviceId": 9346,
+        "subSysId": 2282950723,
+        "revision": 161,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 3070 Ti",
+        "driverVendor": "",
+        "driverVersion": "32.0.16.1742"
+      },
+      {
+        "vendorId": 4318,
+        "deviceId": 9346,
+        "subSysId": 2282950723,
+        "revision": 161,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 3070 Ti",
+        "driverVendor": "",
+        "driverVersion": "32.0.16.1742"
+      },
+      {
+        "vendorId": 5140,
+        "deviceId": 140,
+        "subSysId": 0,
+        "revision": 0,
+        "vendorString": "",
+        "deviceString": "Microsoft Basic Render Driver",
+        "driverVendor": "",
+        "driverVersion": "10.0.26100.9587"
+      }
+    ],
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 3070 Ti (0x00002482) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.1742)",
+    "features": {
+      "2d_canvas": "enabled",
+      "direct_rendering_display_compositor": "disabled_off_ok",
+      "gpu_compositing": "enabled",
+      "multiple_raster_threads": "enabled_on",
+      "opengl": "enabled_on",
+      "rasterization": "enabled",
+      "raw_draw": "disabled_off_ok",
+      "skia_graphite": "disabled_off",
+      "trees_in_viz": "disabled_off",
+      "video_decode": "enabled",
+      "video_encode": "enabled",
+      "webgl": "enabled",
+      "webgpu": "enabled",
+      "webnn": "disabled_off"
+    }
+  },
+  "normalizedSourceSHA256": {
+    "src/core/economy/cost.ts": "842cce5d1b4aef27bc8b63796098c848f09a8765123e28b83af98ecd3341f4aa",
+    "src/core/economy/game.ts": "d7458bdef5369a065101b14c1297236954e6fc5e59c1d8f4bcc6b861d3396e3e",
+    "src/ui/sigil/gpu-painter.ts": "244d1d25e12e3395df5121c6f72b0d5a8f51a60757442b3a6f14bd113f4398b4",
+    "src/ui/sigil/gpu-schedule.ts": "02c8645ce3b1167a938299464633a89ab5024bd6c947ce01882d7d27d9cf79c3",
+    "src/ui/sigil/tile-plan.ts": "d1bbb7e11172366071d5b2490fbb9e8dc6876c8041349526461fefaae214fe07",
+    "src/ui/sigil/nested.worker.ts": "ce4356d4ff10bd600287a78ebf6efa9c43e82f6e0bd4287c6905b1e494c0b290",
+    "tests/automation-wake.test.ts": "b0ef4cab2c0d5debfad4595af14a0e7ef1b6f6ce05a0d168ae173680c29a4787",
+    "tests/bulk-quote.test.ts": "efa2713445b114db3f9931a8ff1fa03840620fbf61735c782506fd24083363e1",
+    "tests/gpu-schedule.test.ts": "e583df5a0ba414dbe5ff83f6faa0e1f5c0139347043ca31c07dc569ef45ede7f",
+    "tests/fixtures/gpu-compare.ts": "1fd516e2eca67e548205657a251f03ca5b81d15c8c5ecbb6c0698f8b19089086"
+  },
+  "timedBuildSourceSHA256": {
+    "baseline": {
+      "src/ui/sigil/gpu-painter.ts": "aff977e4db8ae06185952462b5058b854cd38b383632202335bdb76a7f45b88e",
+      "src/ui/sigil/gpu-path.ts": "e94c613047c74225b6097aced0097dc736e65743eff6bc9b657141357fc3943c",
+      "src/ui/sigil/nested.worker.ts": "d55a30517f0ed8983aab247fdc084af58e6aaf01b5131f08b8f17b509509981c",
+      "src/ui/sigil/tile-cache.ts": "9bb2bef61f6c82804fda78574304db69f06d123d9b848dd46071c009397c99a3",
+      "src/ui/sigil/tile-client.ts": "d7528fd18c45c1c7dd5fcde9d6c7352a061ecd844511bf76d65d7fd3ccada6b7",
+      "src/ui/sigil/tile-plan.ts": "6f53ecda279ffda8a033d01525e67ea1df865b6a6df9f2c42262d5c2059031d8",
+      "src/ui/sigil/render.tsx": "f7da9ce5f314c86bbfa1f74f43a38612d75e2524e45a5da20fb9cd7de31922e7",
+      "src/ui/sigil/TiledNested.tsx": "a5cd10b6e1b983edec98531cc3e7dcf0ce51be40060e4f3b6c3b1d8a7b9ccb8f",
+      "tests/fixtures/pipeline-stress.tsx": "1d3d40b226ac3d8d509a6ac2813508e52742968617d1ea88ab8397b02dde3e61"
+    },
+    "candidate": {
+      "src/core/economy/cost.ts": "842cce5d1b4aef27bc8b63796098c848f09a8765123e28b83af98ecd3341f4aa",
+      "src/core/economy/game.ts": "d7458bdef5369a065101b14c1297236954e6fc5e59c1d8f4bcc6b861d3396e3e",
+      "src/ui/sigil/gpu-painter.ts": "244d1d25e12e3395df5121c6f72b0d5a8f51a60757442b3a6f14bd113f4398b4",
+      "src/ui/sigil/gpu-schedule.ts": "02c8645ce3b1167a938299464633a89ab5024bd6c947ce01882d7d27d9cf79c3",
+      "src/ui/sigil/gpu-path.ts": "e94c613047c74225b6097aced0097dc736e65743eff6bc9b657141357fc3943c",
+      "src/ui/sigil/nested.worker.ts": "d55a30517f0ed8983aab247fdc084af58e6aaf01b5131f08b8f17b509509981c",
+      "src/ui/sigil/tile-cache.ts": "9bb2bef61f6c82804fda78574304db69f06d123d9b848dd46071c009397c99a3",
+      "src/ui/sigil/tile-client.ts": "d7528fd18c45c1c7dd5fcde9d6c7352a061ecd844511bf76d65d7fd3ccada6b7",
+      "src/ui/sigil/tile-plan.ts": "d1bbb7e11172366071d5b2490fbb9e8dc6876c8041349526461fefaae214fe07",
+      "src/ui/sigil/render.tsx": "f7da9ce5f314c86bbfa1f74f43a38612d75e2524e45a5da20fb9cd7de31922e7",
+      "src/ui/sigil/TiledNested.tsx": "a5cd10b6e1b983edec98531cc3e7dcf0ce51be40060e4f3b6c3b1d8a7b9ccb8f",
+      "tests/fixtures/pipeline-stress.tsx": "1d3d40b226ac3d8d509a6ac2813508e52742968617d1ea88ab8397b02dde3e61"
+    }
+  },
+  "nativeValidationSourceSHA256": {
+    "src/core/economy/cost.ts": "842cce5d1b4aef27bc8b63796098c848f09a8765123e28b83af98ecd3341f4aa",
+    "src/core/economy/game.ts": "d7458bdef5369a065101b14c1297236954e6fc5e59c1d8f4bcc6b861d3396e3e",
+    "src/ui/sigil/gpu-painter.ts": "244d1d25e12e3395df5121c6f72b0d5a8f51a60757442b3a6f14bd113f4398b4",
+    "src/ui/sigil/gpu-schedule.ts": "02c8645ce3b1167a938299464633a89ab5024bd6c947ce01882d7d27d9cf79c3",
+    "src/ui/sigil/gpu-path.ts": "e94c613047c74225b6097aced0097dc736e65743eff6bc9b657141357fc3943c",
+    "src/ui/sigil/nested.worker.ts": "ce4356d4ff10bd600287a78ebf6efa9c43e82f6e0bd4287c6905b1e494c0b290",
+    "src/ui/sigil/tile-cache.ts": "9bb2bef61f6c82804fda78574304db69f06d123d9b848dd46071c009397c99a3",
+    "src/ui/sigil/tile-client.ts": "d7528fd18c45c1c7dd5fcde9d6c7352a061ecd844511bf76d65d7fd3ccada6b7",
+    "src/ui/sigil/tile-plan.ts": "d1bbb7e11172366071d5b2490fbb9e8dc6876c8041349526461fefaae214fe07",
+    "src/ui/sigil/render.tsx": "f7da9ce5f314c86bbfa1f74f43a38612d75e2524e45a5da20fb9cd7de31922e7",
+    "src/ui/sigil/TiledNested.tsx": "a5cd10b6e1b983edec98531cc3e7dcf0ce51be40060e4f3b6c3b1d8a7b9ccb8f",
+    "tests/fixtures/pipeline-stress.tsx": "1d3d40b226ac3d8d509a6ac2813508e52742968617d1ea88ab8397b02dde3e61"
+  },
+  "nativeValidationBuilds": {
+    "visual": "candidate-final",
+    "budget": "candidate-final",
+    "presentation": "candidate-final",
+    "production": "candidate-final",
+    "lifecycle": "candidate-validation",
+    "inflight": "candidate-validation",
+    "unavailable": "candidate-validation",
+    "lost": "candidate-validation",
+    "notimer": "candidate-validation"
+  },
+  "finalCodeNote": "After the isolated timing matrix, cache-hit telemetry alone was corrected to reset batch wait/submit and frame/task counters to zero. The timed quote, automation and GPU drawing/scheduling sources remain identical. The rebuilt lifecycle/fault checks validate that final Worker.",
+  "rawSHA256": {
+    "verified-baseline-nested-1.txt": "fac5e3542f452d21a283f798c0c82a0cfba9474ed6e5f09cf79b960e82c3d030",
+    "verified-baseline-nested-1.json": "51220e75f4ba91627de645ea6a8d75ef0c5a6c6036ad46731a3f8ccfc99eceb0",
+    "verified-candidate-nested-1.txt": "d25a03026261a06dbf17c67f55b803ecbc4ad020162c55e824173da57694b311",
+    "verified-candidate-nested-1.json": "7ec566417cd30195bd561915c619ce67dc9e76251026035746d4f1eeee6b4011",
+    "verified-baseline-nested-2.txt": "6744c7d2a309d3e778c6c5230ccd3eec49df0a7b1a7ccecedcdf6580ffb237da",
+    "verified-baseline-nested-2.json": "81c227e621200f5dbf0eb1f87da93acfb206c9c746c332555a0ef62d129f7442",
+    "verified-candidate-nested-2.txt": "36fbeb9a68ee8232a420b5b35a11583603bfa1e330f89afd4bc7fbd4ad720eff",
+    "verified-candidate-nested-2.json": "01242ac92cbb99bc9524e7a2a0a8fe592fa701105e5d8e211a3a4e4677f72ff5",
+    "verified-baseline-nested-3.txt": "d4471d220088f924b3c4e0173d3d3b149c490f77b9047cc56df164b8d3d65a25",
+    "verified-baseline-nested-3.json": "8b73dfea57ee114c8ec26378f1afcd13f802747761c09ef5519a86c88d8accac",
+    "verified-candidate-nested-3.txt": "67411cf9256c226280c59de9edd16db157f7e68a2083236ccf4d90d827b03b2a",
+    "verified-candidate-nested-3.json": "e4954bee2d052a2cbd89f1df5aaf571c47a6dcca53cac06d6c83b1d8f19ba833",
+    "verified-baseline-pan-1.txt": "23dd709169acbe362832f0e0dca4e80e1b681e372df83da76b51a94b7cd1a591",
+    "verified-baseline-pan-1.json": "08949f96172683b7df22b5a1b5514c0f5786c449a3bd056d6982bc36cabc675c",
+    "verified-candidate-pan-1.txt": "1a628c763ab6c6469293dacc41a628a24d554aa816bd45b6814a38978900b6d8",
+    "verified-candidate-pan-1.json": "60c4da5607e72889ff5fef20929dd9b0d5ecd157ff64d575072e5512bb495ab7",
+    "verified-baseline-pan-2.txt": "88d22abe2db516501a9357d9da4663b1f3c9fef87b0d24c8031c920753b5db17",
+    "verified-baseline-pan-2.json": "40158f42f33fcd2692d1960a55e8c451e4460f5ebb394d9726108970f76a2ad8",
+    "verified-candidate-pan-2.txt": "ec20a4a41e073ded436b90a917c99f4d1d65de75a53a20dbe29db5e701ca4bf4",
+    "verified-candidate-pan-2.json": "5be74eeaffac36dab192b7decdaf955c11be17e6835c420477292b75f9edbbbc",
+    "verified-baseline-pan-3.txt": "aa6ad9933803761fcda4c092f310f53eae11b6e7e6909a7b3e78041ac29040cc",
+    "verified-baseline-pan-3.json": "5f34ae446e18c1fccd4bb7be07ae6cb57e658ee883d00b8e038031447bf26a0a",
+    "verified-candidate-pan-3.txt": "009af2934ed9ed0cec37a479a2d54d67f3dd3bb288a29cdd00b982ad03625f37",
+    "verified-candidate-pan-3.json": "e9e3d1893ff8f0e4cb49c433a5e028aeb74e792d379e1d5d6942182da6a3939d",
+    "verified-cpu-baseline-1.json": "9a37e43be099ad543d013ef422f13c7a249214d716e676ae68e199df05affabc",
+    "verified-cpu-candidate-1.json": "2be49c2a8f41215698fa71382b9abe1a98437423522a60ab80f3dc1faee68a4c",
+    "verified-cpu-baseline-2.json": "a1733a23dbac4f6d9c431e3bb3c818800a354a6c7cf8b7feaba307f1325d849b",
+    "verified-cpu-candidate-2.json": "f4516010fbf8988402a304b8ecfc2a3fdd2b86013d5ad47d37b74ca3384c87bd",
+    "verified-cpu-baseline-3.json": "531d4abc3ffb1d039f0760a1e75e07a9e9a2fa5bd7225bde30f463d6222e5a49",
+    "verified-cpu-candidate-3.json": "af9de6037bfe1f33bf3b5ab5b752f1ff9ad886340649953cac3516865830e15f",
+    "visual-final.txt": "fec6f603d6cc5a7644ee8ddd261d484a27f2c9567518ba06fc02a44e8b70c19a",
+    "lifecycle-final.txt": "53da02afddd23a3fc529753d287ffbe1952bdffda07f44bef0fe47ad595f658c",
+    "budget-final.txt": "5620476156301703cb161f12171c4e55f94c01d0f7eb0a05ffdda5e312174963",
+    "inflight-final.txt": "112860d4e4f6ed99c1807e1fbdcc1df1c18da70c987bf75bd40bff04a1d640af",
+    "unavailable-final.txt": "3d3f8abcbafd9f5b57256b5a469c7b201e0ae43edcc2bae764ab13575926dcd7",
+    "lost-final.txt": "9f5313a4c0989b8245127cd5446535c2a79c173c86342735787bb12458f80e0a",
+    "notimer-final.txt": "ccfe581b029b6016e16de358de3436808146bf79f6ae56088a71ea3a31fa94a2",
+    "presentation-final.txt": "de60a214ceb3c0bb7eb6b60546655a6727f0c94681e72f5f5e14fa12ef960cd4",
+    "production-final.txt": "cae5989dc16895dea13d558417a4de3e1c351e7cd0811441e62356fff04acbf0",
+    "environment-final.txt": "e6f0d6d06ee6c1f211c2dc60eb785c23a74adad23b71d42df95d78e6e39a79ea",
+    "validation.json": "a173cdc09a67670ce620f2ae81a345b7f8227c300367e4549b6f1b4d80efb7c2"
+  },
+  "timingNote": "Sequential alternating baseline/candidate full App runs on one local machine with live progression. Baseline has the same new batch telemetry. CPU replays are separate deterministic Node processes; they are not browser-frame benchmarks. Changes are bundled, so overall timings do not isolate each change.",
+  "runs": [
+    {
+      "name": "verified-baseline-nested-1",
+      "scene": "nested",
+      "variant": "baseline",
+      "sample": 1,
+      "settled": true,
+      "errors": [],
+      "browser": "155.0.4283.45",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "firstOverviewMs": 719.6999999992549,
+      "paintAtOpen": {
+        "paths": 3112200,
+        "culled": 0,
+        "tiles": 1,
+        "pixels": 1011080,
+        "ms": 962.1999999992549,
+        "backend": "webgl2",
+        "drawCalls": 54,
+        "gpuMs": 81.81856000000003,
+        "overviewPaths": 9576,
+        "firstContentMs": 145.39999999850988,
+        "batchWaitMs": 640.9999999925494,
+        "batchSubmitMs": 20.099999986588955,
+        "frameWaits": 59
+      },
+      "stages": [
+        {
+          "name": "cheat",
+          "wallMs": 1798.5,
+          "ticks": 2,
+          "gameSeconds": 0.2,
+          "frames": {
+            "count": 15,
+            "p50": 16.7,
+            "p95": 1450.1,
+            "max": 1450.1,
+            "total": 1799.9
+          },
+          "longtasks": {
+            "count": 1,
+            "p50": 1453,
+            "p95": 1453,
+            "max": 1453,
+            "total": 1453
+          },
+          "hot": [
+            {
+              "name": "runStudioTestCode src/ui/studio/Tools.tsx:587",
+              "ms": 1344.8
+            },
+            {
+              "name": "runCommand src/core/commands/parse.ts:23",
+              "ms": 1344.8
+            },
+            {
+              "name": "runCommands src/core/commands/parse.ts:46",
+              "ms": 1344.8
+            },
+            {
+              "name": "S src/ui/studio/Tools.tsx:626",
+              "ms": 1344.8
+            },
+            {
+              "name": "onKeyDown src/ui/studio/Tools.tsx:678",
+              "ms": 1344.8
+            },
+            {
+              "name": "executeTestCode src/content/testing/cheats.ts:79",
+              "ms": 1340
+            },
+            {
+              "name": "unlockAll src/content/testing/cheats.ts:38",
+              "ms": 1291.3
+            },
+            {
+              "name": "fillGraduationProduction src/content/testing/productionPresets.ts:178",
+              "ms": 1112.2
+            }
+          ]
+        },
+        {
+          "name": "open",
+          "wallMs": 2834.7,
+          "ticks": 13,
+          "gameSeconds": 4.4,
+          "frames": {
+            "count": 103,
+            "p50": 16.7,
+            "p95": 49.9,
+            "max": 566.8,
+            "total": 2833.3
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 582,
+            "p95": 582,
+            "max": 582,
+            "total": 695
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 828.9
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 759.1
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 757.4
+            },
+            {
+              "name": "batch src/core/economy/speedrun.ts:35",
+              "ms": 476.3
+            },
+            {
+              "name": "actionBatch src/core/economy/game.ts:125",
+              "ms": 476.3
+            },
+            {
+              "name": " src/core/economy/game.ts:3079",
+              "ms": 399.7
+            },
+            {
+              "name": "runFamiliars src/core/economy/game.ts:3076",
+              "ms": 399.7
+            },
+            {
+              "name": "productionShape src/core/economy/game.ts:628",
+              "ms": 290
+            }
+          ]
+        },
+        {
+          "name": "idle",
+          "wallMs": 3749.2,
+          "ticks": 37,
+          "gameSeconds": 3.8,
+          "frames": {
+            "count": 198,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 183.3,
+            "total": 3749.9
+          },
+          "longtasks": {
+            "count": 5,
+            "p50": 64,
+            "p95": 80,
+            "max": 80,
+            "total": 332
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 442.6
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 429.6
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 429.6
+            },
+            {
+              "name": "automationWake src/core/economy/game.ts:1526",
+              "ms": 251.1
+            }
+          ]
+        },
+        {
+          "name": "camera",
+          "wallMs": 2654.8,
+          "ticks": 24,
+          "gameSeconds": 2.6,
+          "frames": {
+            "count": 143,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 216.7,
+            "total": 2666.6
+          },
+          "longtasks": {
+            "count": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 133.7
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 129.2
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "wallMs": 2168.5,
+          "ticks": 20,
+          "gameSeconds": 2.2,
+          "frames": {
+            "count": 107,
+            "p50": 16.7,
+            "p95": 33.3,
+            "max": 250,
+            "total": 2166.6
+          },
+          "longtasks": {
+            "count": 1,
+            "p50": 73,
+            "p95": 73,
+            "max": 73,
+            "total": 73
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 118.7
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 113.6
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 113.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "verified-candidate-nested-1",
+      "scene": "nested",
+      "variant": "candidate",
+      "sample": 1,
+      "settled": true,
+      "errors": [],
+      "browser": "155.0.4283.45",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "firstOverviewMs": 791.5,
+      "paintAtOpen": {
+        "paths": 3112200,
+        "culled": 0,
+        "tiles": 1,
+        "pixels": 1011080,
+        "ms": 759.7999999970198,
+        "backend": "webgl2",
+        "drawCalls": 48,
+        "gpuMs": 53.88742400000003,
+        "overviewPaths": 0,
+        "firstContentMs": 759.6999999955297,
+        "batchWaitMs": 551.1999999992549,
+        "batchSubmitMs": 23.399999994784594,
+        "frameWaits": 43,
+        "taskWaits": 73
+      },
+      "stages": [
+        {
+          "name": "cheat",
+          "wallMs": 2129.1,
+          "ticks": 2,
+          "gameSeconds": 0.4,
+          "frames": {
+            "count": 15,
+            "p50": 16.7,
+            "p95": 1500,
+            "max": 1500,
+            "total": 2133.4
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 1496,
+            "p95": 1496,
+            "max": 1496,
+            "total": 1562
+          },
+          "hot": [
+            {
+              "name": "runStudioTestCode src/ui/studio/Tools.tsx:587",
+              "ms": 1397.3
+            },
+            {
+              "name": "runCommand src/core/commands/parse.ts:23",
+              "ms": 1397.3
+            },
+            {
+              "name": "runCommands src/core/commands/parse.ts:46",
+              "ms": 1397.3
+            },
+            {
+              "name": "S src/ui/studio/Tools.tsx:626",
+              "ms": 1397.3
+            },
+            {
+              "name": "onKeyDown src/ui/studio/Tools.tsx:678",
+              "ms": 1397.3
+            },
+            {
+              "name": "executeTestCode src/content/testing/cheats.ts:79",
+              "ms": 1392.7
+            },
+            {
+              "name": "unlockAll src/content/testing/cheats.ts:38",
+              "ms": 1387.9
+            },
+            {
+              "name": "fillGraduationProduction src/content/testing/productionPresets.ts:178",
+              "ms": 1165.5
+            }
+          ]
+        },
+        {
+          "name": "open",
+          "wallMs": 2721.8,
+          "ticks": 12,
+          "gameSeconds": 4.4,
+          "frames": {
+            "count": 86,
+            "p50": 16.7,
+            "p95": 49.9,
+            "max": 616.7,
+            "total": 2716.5
+          },
+          "longtasks": {
+            "count": 1,
+            "p50": 633,
+            "p95": 633,
+            "max": 633,
+            "total": 633
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 745.5
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 691.9
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 691.9
+            },
+            {
+              "name": "batch src/core/economy/speedrun.ts:35",
+              "ms": 427.2
+            },
+            {
+              "name": "actionBatch src/core/economy/game.ts:125",
+              "ms": 427.2
+            },
+            {
+              "name": " src/core/economy/game.ts:3087",
+              "ms": 356.9
+            },
+            {
+              "name": "runFamiliars src/core/economy/game.ts:3084",
+              "ms": 356.9
+            },
+            {
+              "name": "productionShape src/core/economy/game.ts:628",
+              "ms": 275.2
+            }
+          ]
+        },
+        {
+          "name": "idle",
+          "wallMs": 3891.8,
+          "ticks": 37,
+          "gameSeconds": 4,
+          "frames": {
+            "count": 189,
+            "p50": 16.7,
+            "p95": 33.4,
+            "max": 300,
+            "total": 3900
+          },
+          "longtasks": {
+            "count": 6,
+            "p50": 62,
+            "p95": 62,
+            "max": 62,
+            "total": 353
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 437.2
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 432.7
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 432.7
+            },
+            {
+              "name": "automationWake src/core/economy/game.ts:1526",
+              "ms": 298.5
+            },
+            {
+              "name": "affordability src/core/economy/game.ts:1204",
+              "ms": 290.3
+            }
+          ]
+        },
+        {
+          "name": "camera",
+          "wallMs": 2986.8,
+          "ticks": 26,
+          "gameSeconds": 2.9,
+          "frames": {
+            "count": 139,
+            "p50": 16.7,
+            "p95": 33.3,
+            "max": 433.3,
+            "total": 2983.2
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 79,
+            "p95": 79,
+            "max": 79,
+            "total": 133
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 217.7
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 209.6
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 208
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "wallMs": 2167.1,
+          "ticks": 20,
+          "gameSeconds": 2.2,
+          "frames": {
+            "count": 111,
+            "p50": 16.7,
+            "p95": 33.3,
+            "max": 233.4,
+            "total": 2166.7
+          },
+          "longtasks": {
+            "count": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 47.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "verified-baseline-nested-2",
+      "scene": "nested",
+      "variant": "baseline",
+      "sample": 2,
+      "settled": true,
+      "errors": [],
+      "browser": "155.0.4283.45",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "firstOverviewMs": 1896.4000000022352,
+      "paintAtOpen": {
+        "paths": 3112200,
+        "culled": 0,
+        "tiles": 1,
+        "pixels": 1011080,
+        "ms": 981.8000000007451,
+        "backend": "webgl2",
+        "drawCalls": 55,
+        "gpuMs": 89.63763200000001,
+        "overviewPaths": 9576,
+        "firstContentMs": 148.39999999850988,
+        "batchWaitMs": 670.9999999888241,
+        "batchSubmitMs": 20.80000000447035,
+        "frameWaits": 59
+      },
+      "stages": [
+        {
+          "name": "cheat",
+          "wallMs": 2163.5,
+          "ticks": 2,
+          "gameSeconds": 0.6,
+          "frames": {
+            "count": 15,
+            "p50": 16.7,
+            "p95": 1366.5,
+            "max": 1366.5,
+            "total": 2166.7
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 1352,
+            "p95": 1352,
+            "max": 1352,
+            "total": 1410
+          },
+          "hot": [
+            {
+              "name": "runStudioTestCode src/ui/studio/Tools.tsx:587",
+              "ms": 1262.4
+            },
+            {
+              "name": "runCommand src/core/commands/parse.ts:23",
+              "ms": 1262.4
+            },
+            {
+              "name": "runCommands src/core/commands/parse.ts:46",
+              "ms": 1262.4
+            },
+            {
+              "name": "S src/ui/studio/Tools.tsx:626",
+              "ms": 1262.4
+            },
+            {
+              "name": "onKeyDown src/ui/studio/Tools.tsx:678",
+              "ms": 1262.4
+            },
+            {
+              "name": "executeTestCode src/content/testing/cheats.ts:79",
+              "ms": 1256.1
+            },
+            {
+              "name": "unlockAll src/content/testing/cheats.ts:38",
+              "ms": 1254.6
+            },
+            {
+              "name": "fillGraduationProduction src/content/testing/productionPresets.ts:178",
+              "ms": 1065.8
+            }
+          ]
+        },
+        {
+          "name": "open",
+          "wallMs": 2736,
+          "ticks": 14,
+          "gameSeconds": 4.3,
+          "frames": {
+            "count": 72,
+            "p50": 16.7,
+            "p95": 66.7,
+            "max": 699.8,
+            "total": 2733.2
+          },
+          "longtasks": {
+            "count": 3,
+            "p50": 65,
+            "p95": 613,
+            "max": 613,
+            "total": 733
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 767.2
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 755.3
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 755.3
+            },
+            {
+              "name": "batch src/core/economy/speedrun.ts:35",
+              "ms": 475.7
+            },
+            {
+              "name": "actionBatch src/core/economy/game.ts:125",
+              "ms": 475.7
+            },
+            {
+              "name": " src/core/economy/game.ts:3079",
+              "ms": 399.5
+            },
+            {
+              "name": "runFamiliars src/core/economy/game.ts:3076",
+              "ms": 399.5
+            },
+            {
+              "name": "automationWake src/core/economy/game.ts:1526",
+              "ms": 278.1
+            }
+          ]
+        },
+        {
+          "name": "idle",
+          "wallMs": 3855.3,
+          "ticks": 36,
+          "gameSeconds": 3.8,
+          "frames": {
+            "count": 195,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 283.3,
+            "total": 3849.9
+          },
+          "longtasks": {
+            "count": 5,
+            "p50": 68,
+            "p95": 78,
+            "max": 78,
+            "total": 340
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 444.9
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 440.1
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 440.1
+            },
+            {
+              "name": "automationWake src/core/economy/game.ts:1526",
+              "ms": 231.1
+            },
+            {
+              "name": "batch src/core/economy/speedrun.ts:35",
+              "ms": 207.4
+            },
+            {
+              "name": "actionBatch src/core/economy/game.ts:125",
+              "ms": 207.4
+            },
+            {
+              "name": " src/core/economy/game.ts:3079",
+              "ms": 207.4
+            },
+            {
+              "name": "runFamiliars src/core/economy/game.ts:3076",
+              "ms": 207.4
+            }
+          ]
+        },
+        {
+          "name": "camera",
+          "wallMs": 2740.1,
+          "ticks": 25,
+          "gameSeconds": 2.8,
+          "frames": {
+            "count": 142,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 266.7,
+            "total": 2750
+          },
+          "longtasks": {
+            "count": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 115
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 107
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "wallMs": 2198.1,
+          "ticks": 20,
+          "gameSeconds": 2.2,
+          "frames": {
+            "count": 107,
+            "p50": 16.7,
+            "p95": 33.2,
+            "max": 300,
+            "total": 2183.2
+          },
+          "longtasks": {
+            "count": 1,
+            "p50": 70,
+            "p95": 70,
+            "max": 70,
+            "total": 70
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 109.1
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 105.9
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 105.9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "verified-candidate-nested-2",
+      "scene": "nested",
+      "variant": "candidate",
+      "sample": 2,
+      "settled": true,
+      "errors": [],
+      "browser": "155.0.4283.45",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "firstOverviewMs": 1548.9000000022352,
+      "paintAtOpen": {
+        "paths": 3112200,
+        "culled": 0,
+        "tiles": 1,
+        "pixels": 1011080,
+        "ms": 810,
+        "backend": "webgl2",
+        "drawCalls": 54,
+        "gpuMs": 52.75222400000001,
+        "overviewPaths": 9576,
+        "firstContentMs": 60.400000002235174,
+        "batchWaitMs": 614.7000000029802,
+        "batchSubmitMs": 21.19999999552965,
+        "frameWaits": 48,
+        "taskWaits": 100
+      },
+      "stages": [
+        {
+          "name": "cheat",
+          "wallMs": 2034.7,
+          "ticks": 2,
+          "gameSeconds": 0.5,
+          "frames": {
+            "count": 15,
+            "p50": 16.7,
+            "p95": 1383.2,
+            "max": 1383.2,
+            "total": 2033.4
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 1367,
+            "p95": 1367,
+            "max": 1367,
+            "total": 1427
+          },
+          "hot": [
+            {
+              "name": "runStudioTestCode src/ui/studio/Tools.tsx:587",
+              "ms": 1283
+            },
+            {
+              "name": "runCommand src/core/commands/parse.ts:23",
+              "ms": 1283
+            },
+            {
+              "name": "runCommands src/core/commands/parse.ts:46",
+              "ms": 1283
+            },
+            {
+              "name": "S src/ui/studio/Tools.tsx:626",
+              "ms": 1283
+            },
+            {
+              "name": "onKeyDown src/ui/studio/Tools.tsx:678",
+              "ms": 1283
+            },
+            {
+              "name": "executeTestCode src/content/testing/cheats.ts:79",
+              "ms": 1278.4
+            },
+            {
+              "name": "unlockAll src/content/testing/cheats.ts:38",
+              "ms": 1276.8
+            },
+            {
+              "name": "fillGraduationProduction src/content/testing/productionPresets.ts:178",
+              "ms": 1092
+            }
+          ]
+        },
+        {
+          "name": "open",
+          "wallMs": 2513.3,
+          "ticks": 11,
+          "gameSeconds": 4,
+          "frames": {
+            "count": 64,
+            "p50": 16.7,
+            "p95": 83.3,
+            "max": 583.3,
+            "total": 2516.5
+          },
+          "longtasks": {
+            "count": 1,
+            "p50": 524,
+            "p95": 524,
+            "max": 524,
+            "total": 524
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 626.2
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 596
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 596
+            },
+            {
+              "name": "batch src/core/economy/speedrun.ts:35",
+              "ms": 352.4
+            },
+            {
+              "name": "actionBatch src/core/economy/game.ts:125",
+              "ms": 352.4
+            },
+            {
+              "name": " src/core/economy/game.ts:3087",
+              "ms": 293.5
+            },
+            {
+              "name": "runFamiliars src/core/economy/game.ts:3084",
+              "ms": 293.5
+            },
+            {
+              "name": "productionShape src/core/economy/game.ts:628",
+              "ms": 251.6
+            }
+          ]
+        },
+        {
+          "name": "idle",
+          "wallMs": 4039.7,
+          "ticks": 37,
+          "gameSeconds": 4.1,
+          "frames": {
+            "count": 202,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 433.3,
+            "total": 4033.3
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 55,
+            "p95": 55,
+            "max": 55,
+            "total": 105
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 340.9
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 331.5
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 331.5
+            },
+            {
+              "name": "automationWake src/core/economy/game.ts:1526",
+              "ms": 217.8
+            },
+            {
+              "name": "get flow src/core/economy/game.ts:887",
+              "ms": 206.2
+            },
+            {
+              "name": "productionFor src/core/economy/game.ts:844",
+              "ms": 206.2
+            },
+            {
+              "name": "get produce src/core/economy/game.ts:857",
+              "ms": 206.2
+            }
+          ]
+        },
+        {
+          "name": "camera",
+          "wallMs": 2935.7,
+          "ticks": 26,
+          "gameSeconds": 2.9,
+          "frames": {
+            "count": 140,
+            "p50": 16.7,
+            "p95": 33.3,
+            "max": 433.3,
+            "total": 2933.2
+          },
+          "longtasks": {
+            "count": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 118.5
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 113.7
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "wallMs": 2461.6,
+          "ticks": 21,
+          "gameSeconds": 2.5,
+          "frames": {
+            "count": 111,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 499.9,
+            "total": 2466.6
+          },
+          "longtasks": {
+            "count": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 73.4
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 71.9
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 71.9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "verified-baseline-nested-3",
+      "scene": "nested",
+      "variant": "baseline",
+      "sample": 3,
+      "settled": true,
+      "errors": [],
+      "browser": "155.0.4283.45",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "firstOverviewMs": 1764.1000000014901,
+      "paintAtOpen": {
+        "paths": 3112200,
+        "culled": 0,
+        "tiles": 1,
+        "pixels": 1011080,
+        "ms": 997.5,
+        "backend": "webgl2",
+        "drawCalls": 55,
+        "gpuMs": 71.6224,
+        "overviewPaths": 9576,
+        "firstContentMs": 114.19999999925494,
+        "batchWaitMs": 654.5000000037253,
+        "batchSubmitMs": 21.99999999627471,
+        "frameWaits": 61
+      },
+      "stages": [
+        {
+          "name": "cheat",
+          "wallMs": 2201.7,
+          "ticks": 2,
+          "gameSeconds": 0.6,
+          "frames": {
+            "count": 15,
+            "p50": 16.7,
+            "p95": 1416.7,
+            "max": 1416.7,
+            "total": 2199.8
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 1403,
+            "p95": 1403,
+            "max": 1403,
+            "total": 1464
+          },
+          "hot": [
+            {
+              "name": "runStudioTestCode src/ui/studio/Tools.tsx:587",
+              "ms": 1324.8
+            },
+            {
+              "name": "runCommand src/core/commands/parse.ts:23",
+              "ms": 1324.8
+            },
+            {
+              "name": "runCommands src/core/commands/parse.ts:46",
+              "ms": 1324.8
+            },
+            {
+              "name": "S src/ui/studio/Tools.tsx:626",
+              "ms": 1324.8
+            },
+            {
+              "name": "onKeyDown src/ui/studio/Tools.tsx:678",
+              "ms": 1324.8
+            },
+            {
+              "name": "executeTestCode src/content/testing/cheats.ts:79",
+              "ms": 1320
+            },
+            {
+              "name": "unlockAll src/content/testing/cheats.ts:38",
+              "ms": 1318.5
+            },
+            {
+              "name": "fillGraduationProduction src/content/testing/productionPresets.ts:178",
+              "ms": 1129.2
+            }
+          ]
+        },
+        {
+          "name": "open",
+          "wallMs": 2717.2,
+          "ticks": 14,
+          "gameSeconds": 4.3,
+          "frames": {
+            "count": 74,
+            "p50": 16.7,
+            "p95": 100.1,
+            "max": 649.9,
+            "total": 2716.6
+          },
+          "longtasks": {
+            "count": 3,
+            "p50": 84,
+            "p95": 542,
+            "max": 542,
+            "total": 697
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 739.2
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 716.9
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 716.9
+            },
+            {
+              "name": "batch src/core/economy/speedrun.ts:35",
+              "ms": 452.4
+            },
+            {
+              "name": "actionBatch src/core/economy/game.ts:125",
+              "ms": 452.4
+            },
+            {
+              "name": " src/core/economy/game.ts:3079",
+              "ms": 395.9
+            },
+            {
+              "name": "runFamiliars src/core/economy/game.ts:3076",
+              "ms": 395.9
+            },
+            {
+              "name": "automationWake src/core/economy/game.ts:1526",
+              "ms": 261.3
+            }
+          ]
+        },
+        {
+          "name": "idle",
+          "wallMs": 4159.2,
+          "ticks": 37,
+          "gameSeconds": 4.2,
+          "frames": {
+            "count": 193,
+            "p50": 16.7,
+            "p95": 49.9,
+            "max": 566.7,
+            "total": 4166.7
+          },
+          "longtasks": {
+            "count": 5,
+            "p50": 65,
+            "p95": 90,
+            "max": 90,
+            "total": 348
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 501.4
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 493.3
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 493.3
+            },
+            {
+              "name": "automationWake src/core/economy/game.ts:1526",
+              "ms": 283.7
+            },
+            {
+              "name": "solveBlueprint src/core/graph/solve.ts:67",
+              "ms": 240.5
+            },
+            {
+              "name": "get flow src/core/economy/game.ts:887",
+              "ms": 240.5
+            },
+            {
+              "name": "productionFor src/core/economy/game.ts:844",
+              "ms": 240.5
+            },
+            {
+              "name": "get produce src/core/economy/game.ts:857",
+              "ms": 240.5
+            }
+          ]
+        },
+        {
+          "name": "camera",
+          "wallMs": 2832.6,
+          "ticks": 26,
+          "gameSeconds": 2.8,
+          "frames": {
+            "count": 140,
+            "p50": 16.7,
+            "p95": 33.3,
+            "max": 300,
+            "total": 2833.1
+          },
+          "longtasks": {
+            "count": 1,
+            "p50": 66,
+            "p95": 66,
+            "max": 66,
+            "total": 66
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 136
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 132.9
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "wallMs": 2354.8,
+          "ticks": 20,
+          "gameSeconds": 2.3,
+          "frames": {
+            "count": 113,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 333.4,
+            "total": 2350
+          },
+          "longtasks": {
+            "count": 1,
+            "p50": 65,
+            "p95": 65,
+            "max": 65,
+            "total": 65
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 104.1
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 100.8
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 100.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "verified-candidate-nested-3",
+      "scene": "nested",
+      "variant": "candidate",
+      "sample": 3,
+      "settled": true,
+      "errors": [],
+      "browser": "155.0.4283.45",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "firstOverviewMs": 1781.699999999255,
+      "paintAtOpen": {
+        "paths": 3112200,
+        "culled": 0,
+        "tiles": 1,
+        "pixels": 1011080,
+        "ms": 882.3999999985099,
+        "backend": "webgl2",
+        "drawCalls": 55,
+        "gpuMs": 37.66172800000001,
+        "overviewPaths": 9576,
+        "firstContentMs": 66,
+        "batchWaitMs": 665.600000012666,
+        "batchSubmitMs": 24.599999997764826,
+        "frameWaits": 53,
+        "taskWaits": 90
+      },
+      "stages": [
+        {
+          "name": "cheat",
+          "wallMs": 2183.4,
+          "ticks": 2,
+          "gameSeconds": 0.5,
+          "frames": {
+            "count": 14,
+            "p50": 16.8,
+            "p95": 1466.7,
+            "max": 1466.7,
+            "total": 2183.3
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 1458,
+            "p95": 1458,
+            "max": 1458,
+            "total": 1515
+          },
+          "hot": [
+            {
+              "name": "runStudioTestCode src/ui/studio/Tools.tsx:587",
+              "ms": 1366.2
+            },
+            {
+              "name": "runCommand src/core/commands/parse.ts:23",
+              "ms": 1366.2
+            },
+            {
+              "name": "runCommands src/core/commands/parse.ts:46",
+              "ms": 1366.2
+            },
+            {
+              "name": "S src/ui/studio/Tools.tsx:626",
+              "ms": 1366.2
+            },
+            {
+              "name": "onKeyDown src/ui/studio/Tools.tsx:678",
+              "ms": 1366.2
+            },
+            {
+              "name": "unlockAll src/content/testing/cheats.ts:38",
+              "ms": 1361.5
+            },
+            {
+              "name": "executeTestCode src/content/testing/cheats.ts:79",
+              "ms": 1361.5
+            },
+            {
+              "name": "fillGraduationProduction src/content/testing/productionPresets.ts:178",
+              "ms": 1178.1
+            }
+          ]
+        },
+        {
+          "name": "open",
+          "wallMs": 2680.2,
+          "ticks": 12,
+          "gameSeconds": 4.3,
+          "frames": {
+            "count": 69,
+            "p50": 16.7,
+            "p95": 50.1,
+            "max": 683.2,
+            "total": 2683.3
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 606,
+            "p95": 606,
+            "max": 606,
+            "total": 656
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 713.5
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 688.8
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 688.8
+            },
+            {
+              "name": "batch src/core/economy/speedrun.ts:35",
+              "ms": 419.3
+            },
+            {
+              "name": "actionBatch src/core/economy/game.ts:125",
+              "ms": 419.3
+            },
+            {
+              "name": " src/core/economy/game.ts:3087",
+              "ms": 335.8
+            },
+            {
+              "name": "runFamiliars src/core/economy/game.ts:3084",
+              "ms": 335.8
+            },
+            {
+              "name": "productionShape src/core/economy/game.ts:628",
+              "ms": 299.6
+            }
+          ]
+        },
+        {
+          "name": "idle",
+          "wallMs": 4210,
+          "ticks": 36,
+          "gameSeconds": 4.2,
+          "frames": {
+            "count": 200,
+            "p50": 16.7,
+            "p95": 33.3,
+            "max": 583.2,
+            "total": 4199.9
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 62,
+            "p95": 62,
+            "max": 62,
+            "total": 120
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 356.8
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 353.7
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 353.7
+            },
+            {
+              "name": "automationWake src/core/economy/game.ts:1526",
+              "ms": 235.3
+            },
+            {
+              "name": "solveBlueprint src/core/graph/solve.ts:67",
+              "ms": 230.6
+            }
+          ]
+        },
+        {
+          "name": "camera",
+          "wallMs": 3111.2,
+          "ticks": 26,
+          "gameSeconds": 3.1,
+          "frames": {
+            "count": 136,
+            "p50": 16.7,
+            "p95": 33.4,
+            "max": 633.2,
+            "total": 3099.9
+          },
+          "longtasks": {
+            "count": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 163.4
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 160.3
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 160.3
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "wallMs": 2573.9,
+          "ticks": 21,
+          "gameSeconds": 2.6,
+          "frames": {
+            "count": 105,
+            "p50": 16.7,
+            "p95": 33.5,
+            "max": 616.7,
+            "total": 2583.3
+          },
+          "longtasks": {
+            "count": 0,
+            "p50": 0,
+            "p95": 0,
+            "max": 0,
+            "total": 0
+          },
+          "hot": []
+        }
+      ]
+    },
+    {
+      "name": "verified-baseline-pan-1",
+      "scene": "pan",
+      "variant": "baseline",
+      "sample": 1,
+      "settled": true,
+      "errors": [],
+      "browser": "155.0.4283.45",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "stages": [
+        {
+          "name": "cheat",
+          "wallMs": 2032.5,
+          "ticks": 2,
+          "gameSeconds": 0.5,
+          "frames": {
+            "count": 14,
+            "p50": 16.7,
+            "p95": 1383.3,
+            "max": 1383.3,
+            "total": 2033.3
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 1379,
+            "p95": 1379,
+            "max": 1379,
+            "total": 1442
+          },
+          "hot": [
+            {
+              "name": "runStudioTestCode src/ui/studio/Tools.tsx:587",
+              "ms": 1292.3
+            },
+            {
+              "name": "runCommand src/core/commands/parse.ts:23",
+              "ms": 1292.3
+            },
+            {
+              "name": "runCommands src/core/commands/parse.ts:46",
+              "ms": 1292.3
+            },
+            {
+              "name": "S src/ui/studio/Tools.tsx:626",
+              "ms": 1292.3
+            },
+            {
+              "name": "onKeyDown src/ui/studio/Tools.tsx:678",
+              "ms": 1292.3
+            },
+            {
+              "name": "unlockAll src/content/testing/cheats.ts:38",
+              "ms": 1286
+            },
+            {
+              "name": "executeTestCode src/content/testing/cheats.ts:79",
+              "ms": 1286
+            },
+            {
+              "name": "fillGraduationProduction src/content/testing/productionPresets.ts:178",
+              "ms": 1100.5
+            }
+          ]
+        },
+        {
+          "name": "open",
+          "wallMs": 2185.1,
+          "ticks": 8,
+          "gameSeconds": 3.8,
+          "frames": {
+            "count": 51,
+            "p50": 16.7,
+            "p95": 133.3,
+            "max": 583.3,
+            "total": 2183.2
+          },
+          "longtasks": {
+            "count": 4,
+            "p50": 60,
+            "p95": 603,
+            "max": 603,
+            "total": 769
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 726.6
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 690.7
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 690.7
+            },
+            {
+              "name": "batch src/core/economy/speedrun.ts:35",
+              "ms": 450.2
+            },
+            {
+              "name": "actionBatch src/core/economy/game.ts:125",
+              "ms": 450.2
+            },
+            {
+              "name": " src/core/economy/game.ts:3079",
+              "ms": 375.8
+            },
+            {
+              "name": "runFamiliars src/core/economy/game.ts:3076",
+              "ms": 375.8
+            },
+            {
+              "name": "productionShape src/core/economy/game.ts:628",
+              "ms": 249.2
+            }
+          ]
+        },
+        {
+          "name": "idle",
+          "wallMs": 3979.1,
+          "ticks": 37,
+          "gameSeconds": 4,
+          "frames": {
+            "count": 200,
+            "p50": 16.7,
+            "p95": 33.3,
+            "max": 416.5,
+            "total": 3983.3
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 86,
+            "p95": 86,
+            "max": 86,
+            "total": 157
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 431.4
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 426
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 426
+            },
+            {
+              "name": "batch src/core/economy/speedrun.ts:35",
+              "ms": 269
+            },
+            {
+              "name": "actionBatch src/core/economy/game.ts:125",
+              "ms": 269
+            },
+            {
+              "name": " src/core/economy/game.ts:3079",
+              "ms": 267.4
+            },
+            {
+              "name": "runFamiliars src/core/economy/game.ts:3076",
+              "ms": 267.4
+            },
+            {
+              "name": "upgradeCost src/core/economy/game.ts:905",
+              "ms": 261.7
+            }
+          ]
+        },
+        {
+          "name": "camera",
+          "wallMs": 3136.2,
+          "ticks": 28,
+          "gameSeconds": 3.1,
+          "frames": {
+            "count": 142,
+            "p50": 16.7,
+            "p95": 33.3,
+            "max": 400.1,
+            "total": 3133.3
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 77,
+            "p95": 77,
+            "max": 77,
+            "total": 145
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 356.7
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 348.9
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 347.4
+            },
+            {
+              "name": "sumCosts src/core/economy/cost.ts:26",
+              "ms": 208.7
+            },
+            {
+              "name": "upgradeCost src/core/economy/game.ts:905",
+              "ms": 200.7
+            },
+            {
+              "name": "batch src/core/economy/speedrun.ts:35",
+              "ms": 199.2
+            },
+            {
+              "name": "actionBatch src/core/economy/game.ts:125",
+              "ms": 199.2
+            },
+            {
+              "name": " src/core/economy/game.ts:3079",
+              "ms": 196
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "wallMs": 2728.1,
+          "ticks": 23,
+          "gameSeconds": 2.7,
+          "frames": {
+            "count": 100,
+            "p50": 16.7,
+            "p95": 83.3,
+            "max": 450,
+            "total": 2649.9
+          },
+          "longtasks": {
+            "count": 5,
+            "p50": 73,
+            "p95": 105,
+            "max": 105,
+            "total": 394
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 466.1
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 464.5
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 464.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "verified-candidate-pan-1",
+      "scene": "pan",
+      "variant": "candidate",
+      "sample": 1,
+      "settled": true,
+      "errors": [],
+      "browser": "155.0.4283.45",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "stages": [
+        {
+          "name": "cheat",
+          "wallMs": 2025.1,
+          "ticks": 1,
+          "gameSeconds": 0.4,
+          "frames": {
+            "count": 16,
+            "p50": 16.7,
+            "p95": 1349.9,
+            "max": 1349.9,
+            "total": 2033.3
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 1349,
+            "p95": 1349,
+            "max": 1349,
+            "total": 1409
+          },
+          "hot": [
+            {
+              "name": "runStudioTestCode src/ui/studio/Tools.tsx:587",
+              "ms": 1265.6
+            },
+            {
+              "name": "runCommand src/core/commands/parse.ts:23",
+              "ms": 1265.6
+            },
+            {
+              "name": "runCommands src/core/commands/parse.ts:46",
+              "ms": 1265.6
+            },
+            {
+              "name": "S src/ui/studio/Tools.tsx:626",
+              "ms": 1265.6
+            },
+            {
+              "name": "onKeyDown src/ui/studio/Tools.tsx:678",
+              "ms": 1265.6
+            },
+            {
+              "name": "executeTestCode src/content/testing/cheats.ts:79",
+              "ms": 1260.7
+            },
+            {
+              "name": "unlockAll src/content/testing/cheats.ts:38",
+              "ms": 1259.1
+            },
+            {
+              "name": "fillGraduationProduction src/content/testing/productionPresets.ts:178",
+              "ms": 1080.4
+            }
+          ]
+        },
+        {
+          "name": "open",
+          "wallMs": 2083.5,
+          "ticks": 8,
+          "gameSeconds": 3.7,
+          "frames": {
+            "count": 51,
+            "p50": 16.7,
+            "p95": 100,
+            "max": 533.2,
+            "total": 2083.3
+          },
+          "longtasks": {
+            "count": 3,
+            "p50": 82,
+            "p95": 534,
+            "max": 534,
+            "total": 681
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 649.3
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 618.1
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 618.1
+            },
+            {
+              "name": "batch src/core/economy/speedrun.ts:35",
+              "ms": 375.8
+            },
+            {
+              "name": "actionBatch src/core/economy/game.ts:125",
+              "ms": 375.8
+            },
+            {
+              "name": "runFamiliars src/core/economy/game.ts:3084",
+              "ms": 305.3
+            },
+            {
+              "name": " src/core/economy/game.ts:3087",
+              "ms": 303.7
+            },
+            {
+              "name": "productionShape src/core/economy/game.ts:628",
+              "ms": 256.6
+            }
+          ]
+        },
+        {
+          "name": "idle",
+          "wallMs": 3939.7,
+          "ticks": 36,
+          "gameSeconds": 3.9,
+          "frames": {
+            "count": 207,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 366.6,
+            "total": 3933.2
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 59,
+            "p95": 59,
+            "max": 59,
+            "total": 113
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 214.3
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 206.8
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 206.8
+            }
+          ]
+        },
+        {
+          "name": "camera",
+          "wallMs": 2986.9,
+          "ticks": 26,
+          "gameSeconds": 3,
+          "frames": {
+            "count": 141,
+            "p50": 16.7,
+            "p95": 33.3,
+            "max": 433.3,
+            "total": 2983.3
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 51,
+            "p95": 51,
+            "max": 51,
+            "total": 101
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 160.9
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 156.2
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "wallMs": 2629.3,
+          "ticks": 22,
+          "gameSeconds": 2.6,
+          "frames": {
+            "count": 110,
+            "p50": 16.7,
+            "p95": 50.1,
+            "max": 433.3,
+            "total": 2616.5
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 74,
+            "p95": 74,
+            "max": 74,
+            "total": 143
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 247.2
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 242.5
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 242.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "verified-baseline-pan-2",
+      "scene": "pan",
+      "variant": "baseline",
+      "sample": 2,
+      "settled": true,
+      "errors": [],
+      "browser": "155.0.4283.45",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "stages": [
+        {
+          "name": "cheat",
+          "wallMs": 1965.3,
+          "ticks": 2,
+          "gameSeconds": 0.4,
+          "frames": {
+            "count": 14,
+            "p50": 16.7,
+            "p95": 1350,
+            "max": 1350,
+            "total": 1966.6
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 1340,
+            "p95": 1340,
+            "max": 1340,
+            "total": 1399
+          },
+          "hot": [
+            {
+              "name": "runStudioTestCode src/ui/studio/Tools.tsx:587",
+              "ms": 1262.9
+            },
+            {
+              "name": "runCommand src/core/commands/parse.ts:23",
+              "ms": 1262.9
+            },
+            {
+              "name": "runCommands src/core/commands/parse.ts:46",
+              "ms": 1262.9
+            },
+            {
+              "name": "S src/ui/studio/Tools.tsx:626",
+              "ms": 1262.9
+            },
+            {
+              "name": "onKeyDown src/ui/studio/Tools.tsx:678",
+              "ms": 1262.9
+            },
+            {
+              "name": "unlockAll src/content/testing/cheats.ts:38",
+              "ms": 1256.7
+            },
+            {
+              "name": "executeTestCode src/content/testing/cheats.ts:79",
+              "ms": 1256.7
+            },
+            {
+              "name": "fillGraduationProduction src/content/testing/productionPresets.ts:178",
+              "ms": 1075.3
+            }
+          ]
+        },
+        {
+          "name": "open",
+          "wallMs": 2282.4,
+          "ticks": 8,
+          "gameSeconds": 3.8,
+          "frames": {
+            "count": 54,
+            "p50": 16.7,
+            "p95": 133.4,
+            "max": 600.1,
+            "total": 2283.3
+          },
+          "longtasks": {
+            "count": 4,
+            "p50": 119,
+            "p95": 604,
+            "max": 604,
+            "total": 841
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 802.3
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 761.6
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 761.6
+            },
+            {
+              "name": "batch src/core/economy/speedrun.ts:35",
+              "ms": 475.6
+            },
+            {
+              "name": "actionBatch src/core/economy/game.ts:125",
+              "ms": 475.6
+            },
+            {
+              "name": " src/core/economy/game.ts:3079",
+              "ms": 405
+            },
+            {
+              "name": "runFamiliars src/core/economy/game.ts:3076",
+              "ms": 405
+            },
+            {
+              "name": "automationWake src/core/economy/game.ts:1526",
+              "ms": 288.6
+            }
+          ]
+        },
+        {
+          "name": "idle",
+          "wallMs": 3987.9,
+          "ticks": 36,
+          "gameSeconds": 4,
+          "frames": {
+            "count": 199,
+            "p50": 16.7,
+            "p95": 33.2,
+            "max": 416.7,
+            "total": 3983.2
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 97,
+            "p95": 97,
+            "max": 97,
+            "total": 171
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 454.1
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 452.5
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 452.5
+            },
+            {
+              "name": "batch src/core/economy/speedrun.ts:35",
+              "ms": 280
+            },
+            {
+              "name": "actionBatch src/core/economy/game.ts:125",
+              "ms": 280
+            },
+            {
+              "name": "runFamiliars src/core/economy/game.ts:3076",
+              "ms": 278.4
+            },
+            {
+              "name": " src/core/economy/game.ts:3079",
+              "ms": 276.7
+            },
+            {
+              "name": "sumCosts src/core/economy/cost.ts:26",
+              "ms": 250.5
+            }
+          ]
+        },
+        {
+          "name": "camera",
+          "wallMs": 2883.3,
+          "ticks": 27,
+          "gameSeconds": 2.9,
+          "frames": {
+            "count": 140,
+            "p50": 16.7,
+            "p95": 33.4,
+            "max": 233.3,
+            "total": 2883.3
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 79,
+            "p95": 79,
+            "max": 79,
+            "total": 148
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 383.1
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 370.5
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 370.5
+            },
+            {
+              "name": "sumCosts src/core/economy/cost.ts:26",
+              "ms": 211.4
+            },
+            {
+              "name": "upgradeCost src/core/economy/game.ts:905",
+              "ms": 208.2
+            },
+            {
+              "name": "batch src/core/economy/speedrun.ts:35",
+              "ms": 202.6
+            },
+            {
+              "name": "actionBatch src/core/economy/game.ts:125",
+              "ms": 202.6
+            },
+            {
+              "name": " src/core/economy/game.ts:3079",
+              "ms": 201
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "wallMs": 2525.8,
+          "ticks": 23,
+          "gameSeconds": 2.5,
+          "frames": {
+            "count": 112,
+            "p50": 16.7,
+            "p95": 50,
+            "max": 266.6,
+            "total": 2516.6
+          },
+          "longtasks": {
+            "count": 5,
+            "p50": 77,
+            "p95": 94,
+            "max": 94,
+            "total": 384
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 460.9
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 456.2
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 456.2
+            },
+            {
+              "name": "automationWake src/core/economy/game.ts:1526",
+              "ms": 262.6
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "verified-candidate-pan-2",
+      "scene": "pan",
+      "variant": "candidate",
+      "sample": 2,
+      "settled": true,
+      "errors": [],
+      "browser": "155.0.4283.45",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "stages": [
+        {
+          "name": "cheat",
+          "wallMs": 2120.8,
+          "ticks": 2,
+          "gameSeconds": 0.4,
+          "frames": {
+            "count": 14,
+            "p50": 16.7,
+            "p95": 1499.9,
+            "max": 1499.9,
+            "total": 2116.6
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 1498,
+            "p95": 1498,
+            "max": 1498,
+            "total": 1556
+          },
+          "hot": [
+            {
+              "name": "S src/ui/studio/Tools.tsx:626",
+              "ms": 1410.2
+            },
+            {
+              "name": "onKeyDown src/ui/studio/Tools.tsx:678",
+              "ms": 1410.2
+            },
+            {
+              "name": "runStudioTestCode src/ui/studio/Tools.tsx:587",
+              "ms": 1408.7
+            },
+            {
+              "name": "runCommand src/core/commands/parse.ts:23",
+              "ms": 1408.7
+            },
+            {
+              "name": "runCommands src/core/commands/parse.ts:46",
+              "ms": 1408.7
+            },
+            {
+              "name": "unlockAll src/content/testing/cheats.ts:38",
+              "ms": 1404.1
+            },
+            {
+              "name": "executeTestCode src/content/testing/cheats.ts:79",
+              "ms": 1404.1
+            },
+            {
+              "name": "fillGraduationProduction src/content/testing/productionPresets.ts:178",
+              "ms": 1201.6
+            }
+          ]
+        },
+        {
+          "name": "open",
+          "wallMs": 2376.4,
+          "ticks": 9,
+          "gameSeconds": 4.1,
+          "frames": {
+            "count": 60,
+            "p50": 16.7,
+            "p95": 133.4,
+            "max": 700,
+            "total": 2383.3
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 713,
+            "p95": 713,
+            "max": 713,
+            "total": 786
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 755.9
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 724.6
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 724.6
+            },
+            {
+              "name": "batch src/core/economy/speedrun.ts:35",
+              "ms": 429
+            },
+            {
+              "name": "actionBatch src/core/economy/game.ts:125",
+              "ms": 429
+            },
+            {
+              "name": " src/core/economy/game.ts:3087",
+              "ms": 346.9
+            },
+            {
+              "name": "runFamiliars src/core/economy/game.ts:3084",
+              "ms": 346.9
+            },
+            {
+              "name": "productionShape src/core/economy/game.ts:628",
+              "ms": 304.3
+            }
+          ]
+        },
+        {
+          "name": "idle",
+          "wallMs": 3912.6,
+          "ticks": 37,
+          "gameSeconds": 3.9,
+          "frames": {
+            "count": 208,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 316.6,
+            "total": 3900
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 61,
+            "p95": 61,
+            "max": 61,
+            "total": 120
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 215.3
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 204
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 204
+            }
+          ]
+        },
+        {
+          "name": "camera",
+          "wallMs": 2947.1,
+          "ticks": 27,
+          "gameSeconds": 2.9,
+          "frames": {
+            "count": 142,
+            "p50": 16.7,
+            "p95": 33.4,
+            "max": 316.6,
+            "total": 2949.8
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 60,
+            "p95": 60,
+            "max": 60,
+            "total": 119
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 197.3
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 194.2
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 194.2
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "wallMs": 2661.3,
+          "ticks": 24,
+          "gameSeconds": 2.7,
+          "frames": {
+            "count": 114,
+            "p50": 16.7,
+            "p95": 50,
+            "max": 349.9,
+            "total": 2616.6
+          },
+          "longtasks": {
+            "count": 3,
+            "p50": 69,
+            "p95": 94,
+            "max": 94,
+            "total": 224
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 297.1
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 289
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 289
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "verified-baseline-pan-3",
+      "scene": "pan",
+      "variant": "baseline",
+      "sample": 3,
+      "settled": true,
+      "errors": [],
+      "browser": "155.0.4283.45",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "stages": [
+        {
+          "name": "cheat",
+          "wallMs": 2204.8,
+          "ticks": 2,
+          "gameSeconds": 0.5,
+          "frames": {
+            "count": 15,
+            "p50": 16.7,
+            "p95": 1500.1,
+            "max": 1500.1,
+            "total": 2216.6
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 1489,
+            "p95": 1489,
+            "max": 1489,
+            "total": 1552
+          },
+          "hot": [
+            {
+              "name": "runStudioTestCode src/ui/studio/Tools.tsx:587",
+              "ms": 1377.8
+            },
+            {
+              "name": "runCommand src/core/commands/parse.ts:23",
+              "ms": 1377.8
+            },
+            {
+              "name": "runCommands src/core/commands/parse.ts:46",
+              "ms": 1377.8
+            },
+            {
+              "name": "S src/ui/studio/Tools.tsx:626",
+              "ms": 1377.8
+            },
+            {
+              "name": "onKeyDown src/ui/studio/Tools.tsx:678",
+              "ms": 1377.8
+            },
+            {
+              "name": "executeTestCode src/content/testing/cheats.ts:79",
+              "ms": 1367.4
+            },
+            {
+              "name": "unlockAll src/content/testing/cheats.ts:38",
+              "ms": 1365.8
+            },
+            {
+              "name": "fillGraduationProduction src/content/testing/productionPresets.ts:178",
+              "ms": 1178.2
+            }
+          ]
+        },
+        {
+          "name": "open",
+          "wallMs": 2541.4,
+          "ticks": 8,
+          "gameSeconds": 4.2,
+          "frames": {
+            "count": 55,
+            "p50": 16.7,
+            "p95": 216.7,
+            "max": 666.6,
+            "total": 2533.2
+          },
+          "longtasks": {
+            "count": 4,
+            "p50": 134,
+            "p95": 656,
+            "max": 656,
+            "total": 908
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 864.9
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 827
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 827
+            },
+            {
+              "name": "batch src/core/economy/speedrun.ts:35",
+              "ms": 526.9
+            },
+            {
+              "name": "actionBatch src/core/economy/game.ts:125",
+              "ms": 526.9
+            },
+            {
+              "name": "runFamiliars src/core/economy/game.ts:3076",
+              "ms": 445.4
+            },
+            {
+              "name": " src/core/economy/game.ts:3079",
+              "ms": 443.7
+            },
+            {
+              "name": "automationWake src/core/economy/game.ts:1526",
+              "ms": 302.6
+            }
+          ]
+        },
+        {
+          "name": "idle",
+          "wallMs": 4005.6,
+          "ticks": 36,
+          "gameSeconds": 4,
+          "frames": {
+            "count": 199,
+            "p50": 16.7,
+            "p95": 33.3,
+            "max": 433.4,
+            "total": 3999.9
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 87,
+            "p95": 87,
+            "max": 87,
+            "total": 159
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 467.8
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 459.5
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 459.5
+            },
+            {
+              "name": "batch src/core/economy/speedrun.ts:35",
+              "ms": 272.2
+            },
+            {
+              "name": "actionBatch src/core/economy/game.ts:125",
+              "ms": 272.2
+            },
+            {
+              "name": " src/core/economy/game.ts:3079",
+              "ms": 266.6
+            },
+            {
+              "name": "runFamiliars src/core/economy/game.ts:3076",
+              "ms": 266.6
+            },
+            {
+              "name": "upgradeCost src/core/economy/game.ts:905",
+              "ms": 258.3
+            }
+          ]
+        },
+        {
+          "name": "camera",
+          "wallMs": 3150.1,
+          "ticks": 28,
+          "gameSeconds": 3.2,
+          "frames": {
+            "count": 141,
+            "p50": 16.7,
+            "p95": 33.4,
+            "max": 433.3,
+            "total": 3150
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 78,
+            "p95": 78,
+            "max": 78,
+            "total": 154
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 359.6
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 358.1
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 358.1
+            },
+            {
+              "name": "upgradeCost src/core/economy/game.ts:905",
+              "ms": 221
+            },
+            {
+              "name": "sumCosts src/core/economy/cost.ts:26",
+              "ms": 212.4
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "wallMs": 2706.9,
+          "ticks": 24,
+          "gameSeconds": 2.7,
+          "frames": {
+            "count": 109,
+            "p50": 16.7,
+            "p95": 66.6,
+            "max": 433.4,
+            "total": 2716.5
+          },
+          "longtasks": {
+            "count": 6,
+            "p50": 68,
+            "p95": 92,
+            "max": 92,
+            "total": 427
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 497.7
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3008",
+              "ms": 494.5
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2990",
+              "ms": 494.5
+            },
+            {
+              "name": "automationWake src/core/economy/game.ts:1526",
+              "ms": 256
+            },
+            {
+              "name": "upgradeCost src/core/economy/game.ts:905",
+              "ms": 249.9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "verified-candidate-pan-3",
+      "scene": "pan",
+      "variant": "candidate",
+      "sample": 3,
+      "settled": true,
+      "errors": [],
+      "browser": "155.0.4283.45",
+      "viewport": {
+        "width": 1600,
+        "height": 1000
+      },
+      "stages": [
+        {
+          "name": "cheat",
+          "wallMs": 2277.7,
+          "ticks": 2,
+          "gameSeconds": 0.6,
+          "frames": {
+            "count": 20,
+            "p50": 16.7,
+            "p95": 1383.3,
+            "max": 1383.3,
+            "total": 2283.2
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 1375,
+            "p95": 1375,
+            "max": 1375,
+            "total": 1436
+          },
+          "hot": [
+            {
+              "name": "runStudioTestCode src/ui/studio/Tools.tsx:587",
+              "ms": 1295.5
+            },
+            {
+              "name": "runCommand src/core/commands/parse.ts:23",
+              "ms": 1295.5
+            },
+            {
+              "name": "runCommands src/core/commands/parse.ts:46",
+              "ms": 1295.5
+            },
+            {
+              "name": "S src/ui/studio/Tools.tsx:626",
+              "ms": 1295.5
+            },
+            {
+              "name": "onKeyDown src/ui/studio/Tools.tsx:678",
+              "ms": 1295.5
+            },
+            {
+              "name": "executeTestCode src/content/testing/cheats.ts:79",
+              "ms": 1290.9
+            },
+            {
+              "name": "unlockAll src/content/testing/cheats.ts:38",
+              "ms": 1289.4
+            },
+            {
+              "name": "fillGraduationProduction src/content/testing/productionPresets.ts:178",
+              "ms": 1099.5
+            }
+          ]
+        },
+        {
+          "name": "open",
+          "wallMs": 2084.4,
+          "ticks": 7,
+          "gameSeconds": 3.7,
+          "frames": {
+            "count": 57,
+            "p50": 16.7,
+            "p95": 133.4,
+            "max": 533.2,
+            "total": 2083.3
+          },
+          "longtasks": {
+            "count": 4,
+            "p50": 63,
+            "p95": 526,
+            "max": 526,
+            "total": 691
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 647.1
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 606.5
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 606.5
+            },
+            {
+              "name": "batch src/core/economy/speedrun.ts:35",
+              "ms": 369.5
+            },
+            {
+              "name": "actionBatch src/core/economy/game.ts:125",
+              "ms": 369.5
+            },
+            {
+              "name": " src/core/economy/game.ts:3087",
+              "ms": 292.7
+            },
+            {
+              "name": "runFamiliars src/core/economy/game.ts:3084",
+              "ms": 292.7
+            },
+            {
+              "name": "productionShape src/core/economy/game.ts:628",
+              "ms": 254.2
+            }
+          ]
+        },
+        {
+          "name": "idle",
+          "wallMs": 3909.6,
+          "ticks": 37,
+          "gameSeconds": 4,
+          "frames": {
+            "count": 208,
+            "p50": 16.7,
+            "p95": 16.8,
+            "max": 350,
+            "total": 3899.9
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 59,
+            "p95": 59,
+            "max": 59,
+            "total": 116
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 210.5
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 205.1
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 205.1
+            }
+          ]
+        },
+        {
+          "name": "camera",
+          "wallMs": 2879.9,
+          "ticks": 25,
+          "gameSeconds": 2.8,
+          "frames": {
+            "count": 138,
+            "p50": 16.7,
+            "p95": 33.4,
+            "max": 366.7,
+            "total": 2883.3
+          },
+          "longtasks": {
+            "count": 2,
+            "p50": 56,
+            "p95": 56,
+            "max": 56,
+            "total": 106
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 172.1
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 170.5
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 170.5
+            }
+          ]
+        },
+        {
+          "name": "edit",
+          "wallMs": 2609.4,
+          "ticks": 22,
+          "gameSeconds": 2.6,
+          "frames": {
+            "count": 113,
+            "p50": 16.7,
+            "p95": 33.5,
+            "max": 399.9,
+            "total": 2616.6
+          },
+          "longtasks": {
+            "count": 3,
+            "p50": 76,
+            "p95": 79,
+            "max": 79,
+            "total": 221
+          },
+          "hot": [
+            {
+              "name": " src/ui/runtime.ts:694",
+              "ms": 251.2
+            },
+            {
+              "name": "tickSteps src/core/economy/game.ts:3016",
+              "ms": 243.2
+            },
+            {
+              "name": "tick src/core/economy/game.ts:2998",
+              "ms": 243.2
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "cpu": [
+    {
+      "sample": 1,
+      "baseline": {
+        "node": "v24.15.0",
+        "cpu": "AMD Ryzen 7 5800X 8-Core Processor             ",
+        "logicalCpus": 16,
+        "inputSHA256": "dbaa02e6dec827a44d1387360bedab2d1bb1f6b6230d8c6c4c02d6fe5f69764b",
+        "costSourceSHA256": "f6acff1fcc7a220cbc3f070c3ff92a836652f02dd57996bfaf8e8278a0bf3e36",
+        "gameSourceSHA256": "c7129fe7f70993563a6dd97ce575f7812f73384a9464c4b65cf35b0956cbc685",
+        "modes": [
+          {
+            "mode": "normal",
+            "ticks": [
+              {
+                "step": 0,
+                "ms": 1208.5972999999994,
+                "prices": 37
+              },
+              {
+                "step": 1,
+                "ms": 5.958400000000438,
+                "prices": 55
+              },
+              {
+                "step": 2,
+                "ms": 2.022899999999936,
+                "prices": 55
+              },
+              {
+                "step": 3,
+                "ms": 1.569100000000617,
+                "prices": 55
+              },
+              {
+                "step": 4,
+                "ms": 54.679299999999785,
+                "prices": 1690
+              },
+              {
+                "step": 5,
+                "ms": 3.9521999999997206,
+                "prices": 47
+              },
+              {
+                "step": 6,
+                "ms": 1.2807999999995445,
+                "prices": 47
+              },
+              {
+                "step": 7,
+                "ms": 1.4375,
+                "prices": 47
+              },
+              {
+                "step": 8,
+                "ms": 1.509700000000521,
+                "prices": 47
+              },
+              {
+                "step": 9,
+                "ms": 64.68289999999979,
+                "prices": 2564
+              },
+              {
+                "step": 10,
+                "ms": 50.06490000000031,
+                "prices": 50
+              },
+              {
+                "step": 11,
+                "ms": 1.311399999999594,
+                "prices": 50
+              },
+              {
+                "step": 12,
+                "ms": 1.1525000000001455,
+                "prices": 50
+              },
+              {
+                "step": 13,
+                "ms": 1.0501000000003842,
+                "prices": 50
+              },
+              {
+                "step": 14,
+                "ms": 51.8751000000002,
+                "prices": 1959
+              },
+              {
+                "step": 15,
+                "ms": 44.14539999999943,
+                "prices": 51
+              },
+              {
+                "step": 16,
+                "ms": 1.4299000000000888,
+                "prices": 51
+              },
+              {
+                "step": 17,
+                "ms": 0.8337000000001353,
+                "prices": 51
+              },
+              {
+                "step": 18,
+                "ms": 0.9027999999998428,
+                "prices": 51
+              },
+              {
+                "step": 19,
+                "ms": 66.09760000000006,
+                "prices": 3733
+              },
+              {
+                "step": 20,
+                "ms": 3.8984999999993306,
+                "prices": 47
+              },
+              {
+                "step": 21,
+                "ms": 2.6655000000000655,
+                "prices": 47
+              },
+              {
+                "step": 22,
+                "ms": 0.8648000000002867,
+                "prices": 47
+              },
+              {
+                "step": 23,
+                "ms": 0.8177999999998065,
+                "prices": 47
+              },
+              {
+                "step": 24,
+                "ms": 54.08989999999994,
+                "prices": 3915
+              },
+              {
+                "step": 25,
+                "ms": 4.480599999999868,
+                "prices": 47
+              },
+              {
+                "step": 26,
+                "ms": 1.0601999999998952,
+                "prices": 47
+              },
+              {
+                "step": 27,
+                "ms": 1.016500000000633,
+                "prices": 47
+              },
+              {
+                "step": 28,
+                "ms": 0.7786999999998443,
+                "prices": 47
+              },
+              {
+                "step": 29,
+                "ms": 51.80549999999948,
+                "prices": 4539
+              },
+              {
+                "step": 30,
+                "ms": 3.615899999999783,
+                "prices": 47
+              },
+              {
+                "step": 31,
+                "ms": 0.8130999999993946,
+                "prices": 47
+              },
+              {
+                "step": 32,
+                "ms": 1.011899999999514,
+                "prices": 47
+              },
+              {
+                "step": 33,
+                "ms": 0.9269000000003871,
+                "prices": 47
+              },
+              {
+                "step": 34,
+                "ms": 44.23979999999938,
+                "prices": 4152
+              },
+              {
+                "step": 35,
+                "ms": 2.852100000000064,
+                "prices": 47
+              },
+              {
+                "step": 36,
+                "ms": 1.137499999999818,
+                "prices": 47
+              },
+              {
+                "step": 37,
+                "ms": 1.0131000000001222,
+                "prices": 47
+              },
+              {
+                "step": 38,
+                "ms": 0.8406999999997424,
+                "prices": 47
+              },
+              {
+                "step": 39,
+                "ms": 28.360899999999674,
+                "prices": 4063
+              }
+            ],
+            "quoteCalls": 28161,
+            "totalMs": 1770.843399999997,
+            "maxMs": 1208.5972999999994,
+            "stateSHA256": "bd7f0f85e5f73f76d87358bd2d4818af095f244887a38566bf39b105b9b5dc93",
+            "eventsSHA256": "58ef1b4f6515d8daf39e99f5f7a5ea40aabe23de5d678c7cb6477971824caa53",
+            "eventCount": 91,
+            "positiveMana": true,
+            "playTime": 4.000000000000002
+          },
+          {
+            "mode": "speedrun",
+            "ticks": [
+              {
+                "step": 0,
+                "ms": 535.9647999999997,
+                "prices": 37
+              },
+              {
+                "step": 1,
+                "ms": 5.029999999999745,
+                "prices": 55
+              },
+              {
+                "step": 2,
+                "ms": 1.2674999999999272,
+                "prices": 55
+              },
+              {
+                "step": 3,
+                "ms": 1.2132000000001426,
+                "prices": 55
+              },
+              {
+                "step": 4,
+                "ms": 42.745600000000195,
+                "prices": 1690
+              },
+              {
+                "step": 5,
+                "ms": 3.738600000000588,
+                "prices": 47
+              },
+              {
+                "step": 6,
+                "ms": 1.4201999999995678,
+                "prices": 47
+              },
+              {
+                "step": 7,
+                "ms": 1.058100000000195,
+                "prices": 47
+              },
+              {
+                "step": 8,
+                "ms": 0.8885000000000218,
+                "prices": 47
+              },
+              {
+                "step": 9,
+                "ms": 56.488900000000285,
+                "prices": 2564
+              },
+              {
+                "step": 10,
+                "ms": 79.96060000000034,
+                "prices": 50
+              },
+              {
+                "step": 11,
+                "ms": 1.944499999999607,
+                "prices": 50
+              },
+              {
+                "step": 12,
+                "ms": 1.7772000000004482,
+                "prices": 50
+              },
+              {
+                "step": 13,
+                "ms": 1.7379000000000815,
+                "prices": 50
+              },
+              {
+                "step": 14,
+                "ms": 57.93910000000051,
+                "prices": 1959
+              },
+              {
+                "step": 15,
+                "ms": 46.243099999999686,
+                "prices": 51
+              },
+              {
+                "step": 16,
+                "ms": 1.5505000000002838,
+                "prices": 51
+              },
+              {
+                "step": 17,
+                "ms": 1.445600000000013,
+                "prices": 51
+              },
+              {
+                "step": 18,
+                "ms": 1.5195999999996275,
+                "prices": 51
+              },
+              {
+                "step": 19,
+                "ms": 68.04370000000017,
+                "prices": 3733
+              },
+              {
+                "step": 20,
+                "ms": 3.031699999999546,
+                "prices": 47
+              },
+              {
+                "step": 21,
+                "ms": 1.0904999999993379,
+                "prices": 47
+              },
+              {
+                "step": 22,
+                "ms": 0.8818999999994048,
+                "prices": 47
+              },
+              {
+                "step": 23,
+                "ms": 0.798200000000179,
+                "prices": 47
+              },
+              {
+                "step": 24,
+                "ms": 52.45089999999982,
+                "prices": 3915
+              },
+              {
+                "step": 25,
+                "ms": 3.1675999999997657,
+                "prices": 47
+              },
+              {
+                "step": 26,
+                "ms": 0.8917999999994208,
+                "prices": 47
+              },
+              {
+                "step": 27,
+                "ms": 2.470800000000054,
+                "prices": 47
+              },
+              {
+                "step": 28,
+                "ms": 1.4557000000004336,
+                "prices": 47
+              },
+              {
+                "step": 29,
+                "ms": 54.17700000000059,
+                "prices": 4539
+              },
+              {
+                "step": 30,
+                "ms": 3.3661000000001877,
+                "prices": 47
+              },
+              {
+                "step": 31,
+                "ms": 0.767800000000534,
+                "prices": 47
+              },
+              {
+                "step": 32,
+                "ms": 0.8127999999996973,
+                "prices": 47
+              },
+              {
+                "step": 33,
+                "ms": 0.9369999999998981,
+                "prices": 47
+              },
+              {
+                "step": 34,
+                "ms": 49.938600000000406,
+                "prices": 4152
+              },
+              {
+                "step": 35,
+                "ms": 3.901600000000144,
+                "prices": 47
+              },
+              {
+                "step": 36,
+                "ms": 0.7579999999998108,
+                "prices": 47
+              },
+              {
+                "step": 37,
+                "ms": 0.8303999999998268,
+                "prices": 47
+              },
+              {
+                "step": 38,
+                "ms": 1.0438999999996668,
+                "prices": 47
+              },
+              {
+                "step": 39,
+                "ms": 30.193100000000413,
+                "prices": 4063
+              }
+            ],
+            "quoteCalls": 28161,
+            "totalMs": 1124.9426000000003,
+            "maxMs": 535.9647999999997,
+            "stateSHA256": "5da8b925b58f92cfc1ce3fd81430f3fca8eee602340979dbccce12c01334b250",
+            "eventsSHA256": "58ef1b4f6515d8daf39e99f5f7a5ea40aabe23de5d678c7cb6477971824caa53",
+            "eventCount": 91,
+            "positiveMana": true,
+            "playTime": 4.000000000000002
+          }
+        ]
+      },
+      "candidate": {
+        "node": "v24.15.0",
+        "cpu": "AMD Ryzen 7 5800X 8-Core Processor             ",
+        "logicalCpus": 16,
+        "inputSHA256": "dbaa02e6dec827a44d1387360bedab2d1bb1f6b6230d8c6c4c02d6fe5f69764b",
+        "costSourceSHA256": "842cce5d1b4aef27bc8b63796098c848f09a8765123e28b83af98ecd3341f4aa",
+        "gameSourceSHA256": "d7458bdef5369a065101b14c1297236954e6fc5e59c1d8f4bcc6b861d3396e3e",
+        "modes": [
+          {
+            "mode": "normal",
+            "ticks": [
+              {
+                "step": 0,
+                "ms": 1346.7364000000002,
+                "prices": 37
+              },
+              {
+                "step": 1,
+                "ms": 4.338300000000345,
+                "prices": 1
+              },
+              {
+                "step": 2,
+                "ms": 0.09490000000005239,
+                "prices": 1
+              },
+              {
+                "step": 3,
+                "ms": 0.06419999999980064,
+                "prices": 1
+              },
+              {
+                "step": 4,
+                "ms": 51.406700000000455,
+                "prices": 1565
+              },
+              {
+                "step": 5,
+                "ms": 3.375,
+                "prices": 20
+              },
+              {
+                "step": 6,
+                "ms": 0.07160000000021682,
+                "prices": 1
+              },
+              {
+                "step": 7,
+                "ms": 0.057999999999992724,
+                "prices": 1
+              },
+              {
+                "step": 8,
+                "ms": 0.07210000000031869,
+                "prices": 1
+              },
+              {
+                "step": 9,
+                "ms": 65.22280000000046,
+                "prices": 2095
+              },
+              {
+                "step": 10,
+                "ms": 46.789200000000164,
+                "prices": 1
+              },
+              {
+                "step": 11,
+                "ms": 0.07319999999981519,
+                "prices": 1
+              },
+              {
+                "step": 12,
+                "ms": 0.06869999999980791,
+                "prices": 1
+              },
+              {
+                "step": 13,
+                "ms": 0.0956000000005588,
+                "prices": 1
+              },
+              {
+                "step": 14,
+                "ms": 54.754799999999705,
+                "prices": 1839
+              },
+              {
+                "step": 15,
+                "ms": 36.165500000000065,
+                "prices": 20
+              },
+              {
+                "step": 16,
+                "ms": 0.08440000000064174,
+                "prices": 1
+              },
+              {
+                "step": 17,
+                "ms": 0.07030000000031578,
+                "prices": 1
+              },
+              {
+                "step": 18,
+                "ms": 0.07399999999961437,
+                "prices": 1
+              },
+              {
+                "step": 19,
+                "ms": 57.26260000000002,
+                "prices": 2405
+              },
+              {
+                "step": 20,
+                "ms": 3.2712000000001353,
+                "prices": 20
+              },
+              {
+                "step": 21,
+                "ms": 0.05400000000008731,
+                "prices": 1
+              },
+              {
+                "step": 22,
+                "ms": 0.08150000000023283,
+                "prices": 1
+              },
+              {
+                "step": 23,
+                "ms": 0.05519999999978609,
+                "prices": 1
+              },
+              {
+                "step": 24,
+                "ms": 42.433899999999994,
+                "prices": 2303
+              },
+              {
+                "step": 25,
+                "ms": 4.288099999999758,
+                "prices": 20
+              },
+              {
+                "step": 26,
+                "ms": 0.06880000000001019,
+                "prices": 1
+              },
+              {
+                "step": 27,
+                "ms": 0.04519999999956781,
+                "prices": 1
+              },
+              {
+                "step": 28,
+                "ms": 0.06439999999929569,
+                "prices": 1
+              },
+              {
+                "step": 29,
+                "ms": 43.71360000000004,
+                "prices": 2447
+              },
+              {
+                "step": 30,
+                "ms": 3.649000000000342,
+                "prices": 20
+              },
+              {
+                "step": 31,
+                "ms": 0.05729999999948632,
+                "prices": 1
+              },
+              {
+                "step": 32,
+                "ms": 0.04490000000077998,
+                "prices": 1
+              },
+              {
+                "step": 33,
+                "ms": 0.040799999999762804,
+                "prices": 1
+              },
+              {
+                "step": 34,
+                "ms": 33.166699999999764,
+                "prices": 1772
+              },
+              {
+                "step": 35,
+                "ms": 2.7794000000003507,
+                "prices": 20
+              },
+              {
+                "step": 36,
+                "ms": 0.04820000000017899,
+                "prices": 1
+              },
+              {
+                "step": 37,
+                "ms": 0.04160000000047148,
+                "prices": 1
+              },
+              {
+                "step": 38,
+                "ms": 0.03960000000006403,
+                "prices": 1
+              },
+              {
+                "step": 39,
+                "ms": 12.926399999999376,
+                "prices": 1174
+              }
+            ],
+            "quoteCalls": 15782,
+            "totalMs": 1813.748100000002,
+            "maxMs": 1346.7364000000002,
+            "stateSHA256": "bd7f0f85e5f73f76d87358bd2d4818af095f244887a38566bf39b105b9b5dc93",
+            "eventsSHA256": "58ef1b4f6515d8daf39e99f5f7a5ea40aabe23de5d678c7cb6477971824caa53",
+            "eventCount": 91,
+            "positiveMana": true,
+            "playTime": 4.000000000000002
+          },
+          {
+            "mode": "speedrun",
+            "ticks": [
+              {
+                "step": 0,
+                "ms": 562.9996000000001,
+                "prices": 37
+              },
+              {
+                "step": 1,
+                "ms": 2.821700000000419,
+                "prices": 1
+              },
+              {
+                "step": 2,
+                "ms": 0.05870000000049913,
+                "prices": 1
+              },
+              {
+                "step": 3,
+                "ms": 0.06230000000050495,
+                "prices": 1
+              },
+              {
+                "step": 4,
+                "ms": 41.603799999999865,
+                "prices": 1565
+              },
+              {
+                "step": 5,
+                "ms": 4.244800000000396,
+                "prices": 20
+              },
+              {
+                "step": 6,
+                "ms": 0.0875000000005457,
+                "prices": 1
+              },
+              {
+                "step": 7,
+                "ms": 0.07210000000031869,
+                "prices": 1
+              },
+              {
+                "step": 8,
+                "ms": 0.07269999999971333,
+                "prices": 1
+              },
+              {
+                "step": 9,
+                "ms": 62.605499999999665,
+                "prices": 2095
+              },
+              {
+                "step": 10,
+                "ms": 34.99260000000049,
+                "prices": 1
+              },
+              {
+                "step": 11,
+                "ms": 0.07320000000072469,
+                "prices": 1
+              },
+              {
+                "step": 12,
+                "ms": 0.0433999999995649,
+                "prices": 1
+              },
+              {
+                "step": 13,
+                "ms": 0.040799999999762804,
+                "prices": 1
+              },
+              {
+                "step": 14,
+                "ms": 89.27019999999993,
+                "prices": 1839
+              },
+              {
+                "step": 15,
+                "ms": 50.41850000000068,
+                "prices": 20
+              },
+              {
+                "step": 16,
+                "ms": 0.09870000000046275,
+                "prices": 1
+              },
+              {
+                "step": 17,
+                "ms": 0.08899999999994179,
+                "prices": 1
+              },
+              {
+                "step": 18,
+                "ms": 0.09789999999975407,
+                "prices": 1
+              },
+              {
+                "step": 19,
+                "ms": 60.894100000000435,
+                "prices": 2405
+              },
+              {
+                "step": 20,
+                "ms": 2.659899999999652,
+                "prices": 20
+              },
+              {
+                "step": 21,
+                "ms": 0.052700000000186265,
+                "prices": 1
+              },
+              {
+                "step": 22,
+                "ms": 0.0430000000005748,
+                "prices": 1
+              },
+              {
+                "step": 23,
+                "ms": 0.04049999999915599,
+                "prices": 1
+              },
+              {
+                "step": 24,
+                "ms": 40.58389999999963,
+                "prices": 2303
+              },
+              {
+                "step": 25,
+                "ms": 2.618000000000393,
+                "prices": 20
+              },
+              {
+                "step": 26,
+                "ms": 0.09879999999975553,
+                "prices": 1
+              },
+              {
+                "step": 27,
+                "ms": 0.08709999999973661,
+                "prices": 1
+              },
+              {
+                "step": 28,
+                "ms": 0.047700000000077125,
+                "prices": 1
+              },
+              {
+                "step": 29,
+                "ms": 43.82289999999921,
+                "prices": 2447
+              },
+              {
+                "step": 30,
+                "ms": 2.7003999999997177,
+                "prices": 20
+              },
+              {
+                "step": 31,
+                "ms": 0.0603000000000975,
+                "prices": 1
+              },
+              {
+                "step": 32,
+                "ms": 0.04419999999936408,
+                "prices": 1
+              },
+              {
+                "step": 33,
+                "ms": 0.03990000000067084,
+                "prices": 1
+              },
+              {
+                "step": 34,
+                "ms": 35.54370000000017,
+                "prices": 1772
+              },
+              {
+                "step": 35,
+                "ms": 4.342900000000554,
+                "prices": 20
+              },
+              {
+                "step": 36,
+                "ms": 0.0918999999994412,
+                "prices": 1
+              },
+              {
+                "step": 37,
+                "ms": 0.07749999999941792,
+                "prices": 1
+              },
+              {
+                "step": 38,
+                "ms": 0.07989999999972497,
+                "prices": 1
+              },
+              {
+                "step": 39,
+                "ms": 15.58390000000054,
+                "prices": 1174
+              }
+            ],
+            "quoteCalls": 15782,
+            "totalMs": 1059.2662000000018,
+            "maxMs": 562.9996000000001,
+            "stateSHA256": "5da8b925b58f92cfc1ce3fd81430f3fca8eee602340979dbccce12c01334b250",
+            "eventsSHA256": "58ef1b4f6515d8daf39e99f5f7a5ea40aabe23de5d678c7cb6477971824caa53",
+            "eventCount": 91,
+            "positiveMana": true,
+            "playTime": 4.000000000000002
+          }
+        ]
+      }
+    },
+    {
+      "sample": 2,
+      "baseline": {
+        "node": "v24.15.0",
+        "cpu": "AMD Ryzen 7 5800X 8-Core Processor             ",
+        "logicalCpus": 16,
+        "inputSHA256": "dbaa02e6dec827a44d1387360bedab2d1bb1f6b6230d8c6c4c02d6fe5f69764b",
+        "costSourceSHA256": "f6acff1fcc7a220cbc3f070c3ff92a836652f02dd57996bfaf8e8278a0bf3e36",
+        "gameSourceSHA256": "c7129fe7f70993563a6dd97ce575f7812f73384a9464c4b65cf35b0956cbc685",
+        "modes": [
+          {
+            "mode": "normal",
+            "ticks": [
+              {
+                "step": 0,
+                "ms": 1221.3481999999995,
+                "prices": 37
+              },
+              {
+                "step": 1,
+                "ms": 6.057800000000498,
+                "prices": 55
+              },
+              {
+                "step": 2,
+                "ms": 2.4815000000007785,
+                "prices": 55
+              },
+              {
+                "step": 3,
+                "ms": 1.5721000000003187,
+                "prices": 55
+              },
+              {
+                "step": 4,
+                "ms": 52.32890000000043,
+                "prices": 1690
+              },
+              {
+                "step": 5,
+                "ms": 9.06750000000011,
+                "prices": 47
+              },
+              {
+                "step": 6,
+                "ms": 1.693899999999303,
+                "prices": 47
+              },
+              {
+                "step": 7,
+                "ms": 1.7762999999995372,
+                "prices": 47
+              },
+              {
+                "step": 8,
+                "ms": 1.03479999999945,
+                "prices": 47
+              },
+              {
+                "step": 9,
+                "ms": 56.72440000000006,
+                "prices": 2564
+              },
+              {
+                "step": 10,
+                "ms": 51.55789999999979,
+                "prices": 50
+              },
+              {
+                "step": 11,
+                "ms": 1.375699999999597,
+                "prices": 50
+              },
+              {
+                "step": 12,
+                "ms": 1.5307000000002517,
+                "prices": 50
+              },
+              {
+                "step": 13,
+                "ms": 1.235899999999674,
+                "prices": 50
+              },
+              {
+                "step": 14,
+                "ms": 51.48980000000029,
+                "prices": 1959
+              },
+              {
+                "step": 15,
+                "ms": 38.704500000000735,
+                "prices": 51
+              },
+              {
+                "step": 16,
+                "ms": 1.205500000000029,
+                "prices": 51
+              },
+              {
+                "step": 17,
+                "ms": 1.4370000000008076,
+                "prices": 51
+              },
+              {
+                "step": 18,
+                "ms": 1.641099999999824,
+                "prices": 51
+              },
+              {
+                "step": 19,
+                "ms": 68.11469999999917,
+                "prices": 3733
+              },
+              {
+                "step": 20,
+                "ms": 3.805699999999888,
+                "prices": 47
+              },
+              {
+                "step": 21,
+                "ms": 1.196100000000115,
+                "prices": 47
+              },
+              {
+                "step": 22,
+                "ms": 0.973800000000665,
+                "prices": 47
+              },
+              {
+                "step": 23,
+                "ms": 0.9279999999998836,
+                "prices": 47
+              },
+              {
+                "step": 24,
+                "ms": 59.77219999999943,
+                "prices": 3915
+              },
+              {
+                "step": 25,
+                "ms": 3.5552999999999884,
+                "prices": 47
+              },
+              {
+                "step": 26,
+                "ms": 1.0475999999998749,
+                "prices": 47
+              },
+              {
+                "step": 27,
+                "ms": 0.811200000000099,
+                "prices": 47
+              },
+              {
+                "step": 28,
+                "ms": 1.876999999999498,
+                "prices": 47
+              },
+              {
+                "step": 29,
+                "ms": 50.73499999999967,
+                "prices": 4539
+              },
+              {
+                "step": 30,
+                "ms": 4.249700000000303,
+                "prices": 47
+              },
+              {
+                "step": 31,
+                "ms": 0.958400000000438,
+                "prices": 47
+              },
+              {
+                "step": 32,
+                "ms": 0.8333000000002357,
+                "prices": 47
+              },
+              {
+                "step": 33,
+                "ms": 0.8965000000007421,
+                "prices": 47
+              },
+              {
+                "step": 34,
+                "ms": 50.964600000000246,
+                "prices": 4152
+              },
+              {
+                "step": 35,
+                "ms": 2.955500000000029,
+                "prices": 47
+              },
+              {
+                "step": 36,
+                "ms": 1.0817999999999302,
+                "prices": 47
+              },
+              {
+                "step": 37,
+                "ms": 0.8666000000002896,
+                "prices": 47
+              },
+              {
+                "step": 38,
+                "ms": 0.8159999999998035,
+                "prices": 47
+              },
+              {
+                "step": 39,
+                "ms": 39.157899999999245,
+                "prices": 4063
+              }
+            ],
+            "quoteCalls": 28161,
+            "totalMs": 1799.8604000000005,
+            "maxMs": 1221.3481999999995,
+            "stateSHA256": "bd7f0f85e5f73f76d87358bd2d4818af095f244887a38566bf39b105b9b5dc93",
+            "eventsSHA256": "58ef1b4f6515d8daf39e99f5f7a5ea40aabe23de5d678c7cb6477971824caa53",
+            "eventCount": 91,
+            "positiveMana": true,
+            "playTime": 4.000000000000002
+          },
+          {
+            "mode": "speedrun",
+            "ticks": [
+              {
+                "step": 0,
+                "ms": 622.1823999999997,
+                "prices": 37
+              },
+              {
+                "step": 1,
+                "ms": 5.717800000000352,
+                "prices": 55
+              },
+              {
+                "step": 2,
+                "ms": 1.5542000000004919,
+                "prices": 55
+              },
+              {
+                "step": 3,
+                "ms": 1.3125,
+                "prices": 55
+              },
+              {
+                "step": 4,
+                "ms": 48.79370000000017,
+                "prices": 1690
+              },
+              {
+                "step": 5,
+                "ms": 4.180999999999585,
+                "prices": 47
+              },
+              {
+                "step": 6,
+                "ms": 1.0126000000000204,
+                "prices": 47
+              },
+              {
+                "step": 7,
+                "ms": 0.8215000000000146,
+                "prices": 47
+              },
+              {
+                "step": 8,
+                "ms": 0.891500000000633,
+                "prices": 47
+              },
+              {
+                "step": 9,
+                "ms": 56.705699999999524,
+                "prices": 2564
+              },
+              {
+                "step": 10,
+                "ms": 41.79779999999937,
+                "prices": 50
+              },
+              {
+                "step": 11,
+                "ms": 0.9843000000000757,
+                "prices": 50
+              },
+              {
+                "step": 12,
+                "ms": 0.9701000000004569,
+                "prices": 50
+              },
+              {
+                "step": 13,
+                "ms": 1.210399999999936,
+                "prices": 50
+              },
+              {
+                "step": 14,
+                "ms": 48.79899999999998,
+                "prices": 1959
+              },
+              {
+                "step": 15,
+                "ms": 46.57130000000052,
+                "prices": 51
+              },
+              {
+                "step": 16,
+                "ms": 1.6511000000000422,
+                "prices": 51
+              },
+              {
+                "step": 17,
+                "ms": 1.5294000000003507,
+                "prices": 51
+              },
+              {
+                "step": 18,
+                "ms": 1.6958999999997104,
+                "prices": 51
+              },
+              {
+                "step": 19,
+                "ms": 69.33190000000013,
+                "prices": 3733
+              },
+              {
+                "step": 20,
+                "ms": 2.7730000000001382,
+                "prices": 47
+              },
+              {
+                "step": 21,
+                "ms": 0.8330999999998312,
+                "prices": 47
+              },
+              {
+                "step": 22,
+                "ms": 0.8348000000005413,
+                "prices": 47
+              },
+              {
+                "step": 23,
+                "ms": 0.9730999999992491,
+                "prices": 47
+              },
+              {
+                "step": 24,
+                "ms": 58.70420000000013,
+                "prices": 3915
+              },
+              {
+                "step": 25,
+                "ms": 3.0893999999998414,
+                "prices": 47
+              },
+              {
+                "step": 26,
+                "ms": 0.7583000000004176,
+                "prices": 47
+              },
+              {
+                "step": 27,
+                "ms": 1.0626000000002023,
+                "prices": 47
+              },
+              {
+                "step": 28,
+                "ms": 1.4310000000004948,
+                "prices": 47
+              },
+              {
+                "step": 29,
+                "ms": 53.34519999999975,
+                "prices": 4539
+              },
+              {
+                "step": 30,
+                "ms": 3.1481000000003405,
+                "prices": 47
+              },
+              {
+                "step": 31,
+                "ms": 0.7618000000002212,
+                "prices": 47
+              },
+              {
+                "step": 32,
+                "ms": 0.727100000000064,
+                "prices": 47
+              },
+              {
+                "step": 33,
+                "ms": 1.0471999999999753,
+                "prices": 47
+              },
+              {
+                "step": 34,
+                "ms": 53.44920000000002,
+                "prices": 4152
+              },
+              {
+                "step": 35,
+                "ms": 3.662800000000061,
+                "prices": 47
+              },
+              {
+                "step": 36,
+                "ms": 1.0276999999996406,
+                "prices": 47
+              },
+              {
+                "step": 37,
+                "ms": 0.9039999999995416,
+                "prices": 47
+              },
+              {
+                "step": 38,
+                "ms": 1.0757999999996173,
+                "prices": 47
+              },
+              {
+                "step": 39,
+                "ms": 30.13420000000042,
+                "prices": 4063
+              }
+            ],
+            "quoteCalls": 28161,
+            "totalMs": 1177.4567000000015,
+            "maxMs": 622.1823999999997,
+            "stateSHA256": "5da8b925b58f92cfc1ce3fd81430f3fca8eee602340979dbccce12c01334b250",
+            "eventsSHA256": "58ef1b4f6515d8daf39e99f5f7a5ea40aabe23de5d678c7cb6477971824caa53",
+            "eventCount": 91,
+            "positiveMana": true,
+            "playTime": 4.000000000000002
+          }
+        ]
+      },
+      "candidate": {
+        "node": "v24.15.0",
+        "cpu": "AMD Ryzen 7 5800X 8-Core Processor             ",
+        "logicalCpus": 16,
+        "inputSHA256": "dbaa02e6dec827a44d1387360bedab2d1bb1f6b6230d8c6c4c02d6fe5f69764b",
+        "costSourceSHA256": "842cce5d1b4aef27bc8b63796098c848f09a8765123e28b83af98ecd3341f4aa",
+        "gameSourceSHA256": "d7458bdef5369a065101b14c1297236954e6fc5e59c1d8f4bcc6b861d3396e3e",
+        "modes": [
+          {
+            "mode": "normal",
+            "ticks": [
+              {
+                "step": 0,
+                "ms": 1256.9041000000002,
+                "prices": 37
+              },
+              {
+                "step": 1,
+                "ms": 4.172700000000077,
+                "prices": 1
+              },
+              {
+                "step": 2,
+                "ms": 0.0999999999994543,
+                "prices": 1
+              },
+              {
+                "step": 3,
+                "ms": 0.0625,
+                "prices": 1
+              },
+              {
+                "step": 4,
+                "ms": 51.75420000000031,
+                "prices": 1565
+              },
+              {
+                "step": 5,
+                "ms": 3.616399999999885,
+                "prices": 20
+              },
+              {
+                "step": 6,
+                "ms": 0.11859999999978754,
+                "prices": 1
+              },
+              {
+                "step": 7,
+                "ms": 0.06590000000051077,
+                "prices": 1
+              },
+              {
+                "step": 8,
+                "ms": 0.07359999999971478,
+                "prices": 1
+              },
+              {
+                "step": 9,
+                "ms": 61.310999999999694,
+                "prices": 2095
+              },
+              {
+                "step": 10,
+                "ms": 55.18130000000019,
+                "prices": 1
+              },
+              {
+                "step": 11,
+                "ms": 0.0775999999996202,
+                "prices": 1
+              },
+              {
+                "step": 12,
+                "ms": 0.08039999999982683,
+                "prices": 1
+              },
+              {
+                "step": 13,
+                "ms": 0.09519999999974971,
+                "prices": 1
+              },
+              {
+                "step": 14,
+                "ms": 53.91179999999986,
+                "prices": 1839
+              },
+              {
+                "step": 15,
+                "ms": 38.4340000000002,
+                "prices": 20
+              },
+              {
+                "step": 16,
+                "ms": 0.05610000000069704,
+                "prices": 1
+              },
+              {
+                "step": 17,
+                "ms": 0.04309999999986758,
+                "prices": 1
+              },
+              {
+                "step": 18,
+                "ms": 0.041099999999460124,
+                "prices": 1
+              },
+              {
+                "step": 19,
+                "ms": 52.594999999999345,
+                "prices": 2405
+              },
+              {
+                "step": 20,
+                "ms": 3.2912999999998647,
+                "prices": 20
+              },
+              {
+                "step": 21,
+                "ms": 0.054799999999886495,
+                "prices": 1
+              },
+              {
+                "step": 22,
+                "ms": 0.04529999999977008,
+                "prices": 1
+              },
+              {
+                "step": 23,
+                "ms": 0.06480000000010477,
+                "prices": 1
+              },
+              {
+                "step": 24,
+                "ms": 40.19369999999981,
+                "prices": 2303
+              },
+              {
+                "step": 25,
+                "ms": 4.285800000000563,
+                "prices": 20
+              },
+              {
+                "step": 26,
+                "ms": 0.05389999999988504,
+                "prices": 1
+              },
+              {
+                "step": 27,
+                "ms": 0.044499999999970896,
+                "prices": 1
+              },
+              {
+                "step": 28,
+                "ms": 0.04129999999986467,
+                "prices": 1
+              },
+              {
+                "step": 29,
+                "ms": 47.13029999999981,
+                "prices": 2447
+              },
+              {
+                "step": 30,
+                "ms": 4.138799999999719,
+                "prices": 20
+              },
+              {
+                "step": 31,
+                "ms": 0.06780000000071595,
+                "prices": 1
+              },
+              {
+                "step": 32,
+                "ms": 0.055099999999583815,
+                "prices": 1
+              },
+              {
+                "step": 33,
+                "ms": 0.049799999999777356,
+                "prices": 1
+              },
+              {
+                "step": 34,
+                "ms": 32.92030000000068,
+                "prices": 1772
+              },
+              {
+                "step": 35,
+                "ms": 2.9840000000003783,
+                "prices": 20
+              },
+              {
+                "step": 36,
+                "ms": 0.061599999999998545,
+                "prices": 1
+              },
+              {
+                "step": 37,
+                "ms": 0.04879999999957363,
+                "prices": 1
+              },
+              {
+                "step": 38,
+                "ms": 0.04909999999927095,
+                "prices": 1
+              },
+              {
+                "step": 39,
+                "ms": 12.5666999999994,
+                "prices": 1174
+              }
+            ],
+            "quoteCalls": 15782,
+            "totalMs": 1726.842299999997,
+            "maxMs": 1256.9041000000002,
+            "stateSHA256": "bd7f0f85e5f73f76d87358bd2d4818af095f244887a38566bf39b105b9b5dc93",
+            "eventsSHA256": "58ef1b4f6515d8daf39e99f5f7a5ea40aabe23de5d678c7cb6477971824caa53",
+            "eventCount": 91,
+            "positiveMana": true,
+            "playTime": 4.000000000000002
+          },
+          {
+            "mode": "speedrun",
+            "ticks": [
+              {
+                "step": 0,
+                "ms": 546.7079000000003,
+                "prices": 37
+              },
+              {
+                "step": 1,
+                "ms": 2.5581999999994878,
+                "prices": 1
+              },
+              {
+                "step": 2,
+                "ms": 0.06239999999979773,
+                "prices": 1
+              },
+              {
+                "step": 3,
+                "ms": 0.046000000000276486,
+                "prices": 1
+              },
+              {
+                "step": 4,
+                "ms": 39.10449999999946,
+                "prices": 1565
+              },
+              {
+                "step": 5,
+                "ms": 3.385400000000118,
+                "prices": 20
+              },
+              {
+                "step": 6,
+                "ms": 0.059799999999995634,
+                "prices": 1
+              },
+              {
+                "step": 7,
+                "ms": 0.045900000000074215,
+                "prices": 1
+              },
+              {
+                "step": 8,
+                "ms": 0.0522000000000844,
+                "prices": 1
+              },
+              {
+                "step": 9,
+                "ms": 76.94620000000032,
+                "prices": 2095
+              },
+              {
+                "step": 10,
+                "ms": 55.051400000000285,
+                "prices": 1
+              },
+              {
+                "step": 11,
+                "ms": 0.10649999999986903,
+                "prices": 1
+              },
+              {
+                "step": 12,
+                "ms": 0.06829999999990832,
+                "prices": 1
+              },
+              {
+                "step": 13,
+                "ms": 0.066899999999805,
+                "prices": 1
+              },
+              {
+                "step": 14,
+                "ms": 61.72190000000046,
+                "prices": 1839
+              },
+              {
+                "step": 15,
+                "ms": 45.45899999999983,
+                "prices": 20
+              },
+              {
+                "step": 16,
+                "ms": 0.0625,
+                "prices": 1
+              },
+              {
+                "step": 17,
+                "ms": 0.054600000000391447,
+                "prices": 1
+              },
+              {
+                "step": 18,
+                "ms": 0.07679999999982101,
+                "prices": 1
+              },
+              {
+                "step": 19,
+                "ms": 75.8077000000003,
+                "prices": 2405
+              },
+              {
+                "step": 20,
+                "ms": 2.7992999999996755,
+                "prices": 20
+              },
+              {
+                "step": 21,
+                "ms": 0.08349999999973079,
+                "prices": 1
+              },
+              {
+                "step": 22,
+                "ms": 0.0702000000001135,
+                "prices": 1
+              },
+              {
+                "step": 23,
+                "ms": 0.0717000000004191,
+                "prices": 1
+              },
+              {
+                "step": 24,
+                "ms": 43.18469999999979,
+                "prices": 2303
+              },
+              {
+                "step": 25,
+                "ms": 3.3847999999998137,
+                "prices": 20
+              },
+              {
+                "step": 26,
+                "ms": 0.11300000000028376,
+                "prices": 1
+              },
+              {
+                "step": 27,
+                "ms": 0.1168999999999869,
+                "prices": 1
+              },
+              {
+                "step": 28,
+                "ms": 0.07039999999960855,
+                "prices": 1
+              },
+              {
+                "step": 29,
+                "ms": 61.6868000000004,
+                "prices": 2447
+              },
+              {
+                "step": 30,
+                "ms": 4.3672999999998865,
+                "prices": 20
+              },
+              {
+                "step": 31,
+                "ms": 0.06440000000020518,
+                "prices": 1
+              },
+              {
+                "step": 32,
+                "ms": 0.04419999999936408,
+                "prices": 1
+              },
+              {
+                "step": 33,
+                "ms": 0.04110000000036962,
+                "prices": 1
+              },
+              {
+                "step": 34,
+                "ms": 45.650399999999536,
+                "prices": 1772
+              },
+              {
+                "step": 35,
+                "ms": 3.785299999999552,
+                "prices": 20
+              },
+              {
+                "step": 36,
+                "ms": 0.10580000000027212,
+                "prices": 1
+              },
+              {
+                "step": 37,
+                "ms": 0.0819999999994252,
+                "prices": 1
+              },
+              {
+                "step": 38,
+                "ms": 0.07700000000022555,
+                "prices": 1
+              },
+              {
+                "step": 39,
+                "ms": 14.595999999999549,
+                "prices": 1174
+              }
+            ],
+            "quoteCalls": 15782,
+            "totalMs": 1087.8388999999988,
+            "maxMs": 546.7079000000003,
+            "stateSHA256": "5da8b925b58f92cfc1ce3fd81430f3fca8eee602340979dbccce12c01334b250",
+            "eventsSHA256": "58ef1b4f6515d8daf39e99f5f7a5ea40aabe23de5d678c7cb6477971824caa53",
+            "eventCount": 91,
+            "positiveMana": true,
+            "playTime": 4.000000000000002
+          }
+        ]
+      }
+    },
+    {
+      "sample": 3,
+      "baseline": {
+        "node": "v24.15.0",
+        "cpu": "AMD Ryzen 7 5800X 8-Core Processor             ",
+        "logicalCpus": 16,
+        "inputSHA256": "dbaa02e6dec827a44d1387360bedab2d1bb1f6b6230d8c6c4c02d6fe5f69764b",
+        "costSourceSHA256": "f6acff1fcc7a220cbc3f070c3ff92a836652f02dd57996bfaf8e8278a0bf3e36",
+        "gameSourceSHA256": "c7129fe7f70993563a6dd97ce575f7812f73384a9464c4b65cf35b0956cbc685",
+        "modes": [
+          {
+            "mode": "normal",
+            "ticks": [
+              {
+                "step": 0,
+                "ms": 1295.1227,
+                "prices": 37
+              },
+              {
+                "step": 1,
+                "ms": 9.706500000000233,
+                "prices": 55
+              },
+              {
+                "step": 2,
+                "ms": 2.805699999999888,
+                "prices": 55
+              },
+              {
+                "step": 3,
+                "ms": 2.3010999999996784,
+                "prices": 55
+              },
+              {
+                "step": 4,
+                "ms": 59.85779999999977,
+                "prices": 1690
+              },
+              {
+                "step": 5,
+                "ms": 5.9593000000004395,
+                "prices": 47
+              },
+              {
+                "step": 6,
+                "ms": 1.731300000000374,
+                "prices": 47
+              },
+              {
+                "step": 7,
+                "ms": 1.998199999999997,
+                "prices": 47
+              },
+              {
+                "step": 8,
+                "ms": 1.1517000000003463,
+                "prices": 47
+              },
+              {
+                "step": 9,
+                "ms": 61.29919999999947,
+                "prices": 2564
+              },
+              {
+                "step": 10,
+                "ms": 47.81259999999929,
+                "prices": 50
+              },
+              {
+                "step": 11,
+                "ms": 1.5545000000001892,
+                "prices": 50
+              },
+              {
+                "step": 12,
+                "ms": 1.55829999999969,
+                "prices": 50
+              },
+              {
+                "step": 13,
+                "ms": 2.0613000000003012,
+                "prices": 50
+              },
+              {
+                "step": 14,
+                "ms": 57.95100000000002,
+                "prices": 1959
+              },
+              {
+                "step": 15,
+                "ms": 43.03219999999965,
+                "prices": 51
+              },
+              {
+                "step": 16,
+                "ms": 1.5614999999997963,
+                "prices": 51
+              },
+              {
+                "step": 17,
+                "ms": 1.4318999999995867,
+                "prices": 51
+              },
+              {
+                "step": 18,
+                "ms": 1.4617000000007465,
+                "prices": 51
+              },
+              {
+                "step": 19,
+                "ms": 65.63010000000031,
+                "prices": 3733
+              },
+              {
+                "step": 20,
+                "ms": 5.771199999999226,
+                "prices": 47
+              },
+              {
+                "step": 21,
+                "ms": 1.190400000000409,
+                "prices": 47
+              },
+              {
+                "step": 22,
+                "ms": 0.8402999999998428,
+                "prices": 47
+              },
+              {
+                "step": 23,
+                "ms": 1.0769000000000233,
+                "prices": 47
+              },
+              {
+                "step": 24,
+                "ms": 54.59339999999975,
+                "prices": 3915
+              },
+              {
+                "step": 25,
+                "ms": 4.552400000000489,
+                "prices": 47
+              },
+              {
+                "step": 26,
+                "ms": 1.0478000000002794,
+                "prices": 47
+              },
+              {
+                "step": 27,
+                "ms": 1.1048999999993612,
+                "prices": 47
+              },
+              {
+                "step": 28,
+                "ms": 0.8247000000001208,
+                "prices": 47
+              },
+              {
+                "step": 29,
+                "ms": 55.78300000000036,
+                "prices": 4539
+              },
+              {
+                "step": 30,
+                "ms": 3.4124999999994543,
+                "prices": 47
+              },
+              {
+                "step": 31,
+                "ms": 0.8286000000007334,
+                "prices": 47
+              },
+              {
+                "step": 32,
+                "ms": 0.9457000000002154,
+                "prices": 47
+              },
+              {
+                "step": 33,
+                "ms": 1.1247999999995955,
+                "prices": 47
+              },
+              {
+                "step": 34,
+                "ms": 48.14519999999993,
+                "prices": 4152
+              },
+              {
+                "step": 35,
+                "ms": 3.320699999999306,
+                "prices": 47
+              },
+              {
+                "step": 36,
+                "ms": 1.256999999999607,
+                "prices": 47
+              },
+              {
+                "step": 37,
+                "ms": 0.8555000000005748,
+                "prices": 47
+              },
+              {
+                "step": 38,
+                "ms": 0.8032999999995809,
+                "prices": 47
+              },
+              {
+                "step": 39,
+                "ms": 31.55829999999969,
+                "prices": 4063
+              }
+            ],
+            "quoteCalls": 28161,
+            "totalMs": 1885.0251999999982,
+            "maxMs": 1295.1227,
+            "stateSHA256": "bd7f0f85e5f73f76d87358bd2d4818af095f244887a38566bf39b105b9b5dc93",
+            "eventsSHA256": "58ef1b4f6515d8daf39e99f5f7a5ea40aabe23de5d678c7cb6477971824caa53",
+            "eventCount": 91,
+            "positiveMana": true,
+            "playTime": 4.000000000000002
+          },
+          {
+            "mode": "speedrun",
+            "ticks": [
+              {
+                "step": 0,
+                "ms": 548.5883000000003,
+                "prices": 37
+              },
+              {
+                "step": 1,
+                "ms": 5.312200000000303,
+                "prices": 55
+              },
+              {
+                "step": 2,
+                "ms": 1.2795999999998457,
+                "prices": 55
+              },
+              {
+                "step": 3,
+                "ms": 1.1682999999993626,
+                "prices": 55
+              },
+              {
+                "step": 4,
+                "ms": 43.62289999999939,
+                "prices": 1690
+              },
+              {
+                "step": 5,
+                "ms": 3.8128999999998996,
+                "prices": 47
+              },
+              {
+                "step": 6,
+                "ms": 1.4879999999993743,
+                "prices": 47
+              },
+              {
+                "step": 7,
+                "ms": 0.8248999999996158,
+                "prices": 47
+              },
+              {
+                "step": 8,
+                "ms": 0.7903999999998632,
+                "prices": 47
+              },
+              {
+                "step": 9,
+                "ms": 56.82080000000042,
+                "prices": 2564
+              },
+              {
+                "step": 10,
+                "ms": 81.42400000000089,
+                "prices": 50
+              },
+              {
+                "step": 11,
+                "ms": 1.276199999999335,
+                "prices": 50
+              },
+              {
+                "step": 12,
+                "ms": 1.532799999999952,
+                "prices": 50
+              },
+              {
+                "step": 13,
+                "ms": 1.2557999999999083,
+                "prices": 50
+              },
+              {
+                "step": 14,
+                "ms": 55.80439999999999,
+                "prices": 1959
+              },
+              {
+                "step": 15,
+                "ms": 44.470900000000256,
+                "prices": 51
+              },
+              {
+                "step": 16,
+                "ms": 1.707100000000537,
+                "prices": 51
+              },
+              {
+                "step": 17,
+                "ms": 1.5454999999992651,
+                "prices": 51
+              },
+              {
+                "step": 18,
+                "ms": 1.6594000000004598,
+                "prices": 51
+              },
+              {
+                "step": 19,
+                "ms": 68.19750000000022,
+                "prices": 3733
+              },
+              {
+                "step": 20,
+                "ms": 3.2672999999995227,
+                "prices": 47
+              },
+              {
+                "step": 21,
+                "ms": 1.186000000000604,
+                "prices": 47
+              },
+              {
+                "step": 22,
+                "ms": 0.8640999999997803,
+                "prices": 47
+              },
+              {
+                "step": 23,
+                "ms": 0.8117000000002008,
+                "prices": 47
+              },
+              {
+                "step": 24,
+                "ms": 50.89590000000044,
+                "prices": 3915
+              },
+              {
+                "step": 25,
+                "ms": 5.81919999999991,
+                "prices": 47
+              },
+              {
+                "step": 26,
+                "ms": 1.043999999999869,
+                "prices": 47
+              },
+              {
+                "step": 27,
+                "ms": 0.8494000000000597,
+                "prices": 47
+              },
+              {
+                "step": 28,
+                "ms": 1.0861999999997352,
+                "prices": 47
+              },
+              {
+                "step": 29,
+                "ms": 53.92070000000058,
+                "prices": 4539
+              },
+              {
+                "step": 30,
+                "ms": 3.277600000000348,
+                "prices": 47
+              },
+              {
+                "step": 31,
+                "ms": 0.8170000000000073,
+                "prices": 47
+              },
+              {
+                "step": 32,
+                "ms": 0.8065999999998894,
+                "prices": 47
+              },
+              {
+                "step": 33,
+                "ms": 0.9781999999995605,
+                "prices": 47
+              },
+              {
+                "step": 34,
+                "ms": 62.83860000000004,
+                "prices": 4152
+              },
+              {
+                "step": 35,
+                "ms": 3.6708000000007814,
+                "prices": 47
+              },
+              {
+                "step": 36,
+                "ms": 0.8937999999998283,
+                "prices": 47
+              },
+              {
+                "step": 37,
+                "ms": 0.961500000000342,
+                "prices": 47
+              },
+              {
+                "step": 38,
+                "ms": 1.1795000000001892,
+                "prices": 47
+              },
+              {
+                "step": 39,
+                "ms": 46.92939999999999,
+                "prices": 4063
+              }
+            ],
+            "quoteCalls": 28161,
+            "totalMs": 1164.679400000001,
+            "maxMs": 548.5883000000003,
+            "stateSHA256": "5da8b925b58f92cfc1ce3fd81430f3fca8eee602340979dbccce12c01334b250",
+            "eventsSHA256": "58ef1b4f6515d8daf39e99f5f7a5ea40aabe23de5d678c7cb6477971824caa53",
+            "eventCount": 91,
+            "positiveMana": true,
+            "playTime": 4.000000000000002
+          }
+        ]
+      },
+      "candidate": {
+        "node": "v24.15.0",
+        "cpu": "AMD Ryzen 7 5800X 8-Core Processor             ",
+        "logicalCpus": 16,
+        "inputSHA256": "dbaa02e6dec827a44d1387360bedab2d1bb1f6b6230d8c6c4c02d6fe5f69764b",
+        "costSourceSHA256": "842cce5d1b4aef27bc8b63796098c848f09a8765123e28b83af98ecd3341f4aa",
+        "gameSourceSHA256": "d7458bdef5369a065101b14c1297236954e6fc5e59c1d8f4bcc6b861d3396e3e",
+        "modes": [
+          {
+            "mode": "normal",
+            "ticks": [
+              {
+                "step": 0,
+                "ms": 1232.8642999999997,
+                "prices": 37
+              },
+              {
+                "step": 1,
+                "ms": 4.062600000000202,
+                "prices": 1
+              },
+              {
+                "step": 2,
+                "ms": 0.12010000000009313,
+                "prices": 1
+              },
+              {
+                "step": 3,
+                "ms": 0.09379999999964639,
+                "prices": 1
+              },
+              {
+                "step": 4,
+                "ms": 55.92039999999997,
+                "prices": 1565
+              },
+              {
+                "step": 5,
+                "ms": 5.274699999999939,
+                "prices": 20
+              },
+              {
+                "step": 6,
+                "ms": 0.11570000000028813,
+                "prices": 1
+              },
+              {
+                "step": 7,
+                "ms": 0.09540000000015425,
+                "prices": 1
+              },
+              {
+                "step": 8,
+                "ms": 0.10829999999987194,
+                "prices": 1
+              },
+              {
+                "step": 9,
+                "ms": 63.52140000000054,
+                "prices": 2095
+              },
+              {
+                "step": 10,
+                "ms": 46.98060000000078,
+                "prices": 1
+              },
+              {
+                "step": 11,
+                "ms": 0.08080000000063592,
+                "prices": 1
+              },
+              {
+                "step": 12,
+                "ms": 0.08320000000003347,
+                "prices": 1
+              },
+              {
+                "step": 13,
+                "ms": 0.11779999999998836,
+                "prices": 1
+              },
+              {
+                "step": 14,
+                "ms": 47.67879999999968,
+                "prices": 1839
+              },
+              {
+                "step": 15,
+                "ms": 37.620599999999286,
+                "prices": 20
+              },
+              {
+                "step": 16,
+                "ms": 0.08230000000003201,
+                "prices": 1
+              },
+              {
+                "step": 17,
+                "ms": 0.0690999999997075,
+                "prices": 1
+              },
+              {
+                "step": 18,
+                "ms": 0.06679999999960273,
+                "prices": 1
+              },
+              {
+                "step": 19,
+                "ms": 47.42309999999998,
+                "prices": 2405
+              },
+              {
+                "step": 20,
+                "ms": 3.363600000000588,
+                "prices": 20
+              },
+              {
+                "step": 21,
+                "ms": 0.053900000000794535,
+                "prices": 1
+              },
+              {
+                "step": 22,
+                "ms": 0.0455999999994674,
+                "prices": 1
+              },
+              {
+                "step": 23,
+                "ms": 0.04550000000017462,
+                "prices": 1
+              },
+              {
+                "step": 24,
+                "ms": 44.27970000000005,
+                "prices": 2303
+              },
+              {
+                "step": 25,
+                "ms": 4.270299999999224,
+                "prices": 20
+              },
+              {
+                "step": 26,
+                "ms": 0.05650000000059663,
+                "prices": 1
+              },
+              {
+                "step": 27,
+                "ms": 0.04379999999946449,
+                "prices": 1
+              },
+              {
+                "step": 28,
+                "ms": 0.04249999999956344,
+                "prices": 1
+              },
+              {
+                "step": 29,
+                "ms": 54.005300000000716,
+                "prices": 2447
+              },
+              {
+                "step": 30,
+                "ms": 4.157000000000153,
+                "prices": 20
+              },
+              {
+                "step": 31,
+                "ms": 0.0794000000005326,
+                "prices": 1
+              },
+              {
+                "step": 32,
+                "ms": 0.06819999999970605,
+                "prices": 1
+              },
+              {
+                "step": 33,
+                "ms": 0.06460000000060973,
+                "prices": 1
+              },
+              {
+                "step": 34,
+                "ms": 33.286699999999655,
+                "prices": 1772
+              },
+              {
+                "step": 35,
+                "ms": 2.8302999999996246,
+                "prices": 20
+              },
+              {
+                "step": 36,
+                "ms": 0.055900000000292493,
+                "prices": 1
+              },
+              {
+                "step": 37,
+                "ms": 0.062199999999393185,
+                "prices": 1
+              },
+              {
+                "step": 38,
+                "ms": 0.05850000000009459,
+                "prices": 1
+              },
+              {
+                "step": 39,
+                "ms": 13.170500000000175,
+                "prices": 1174
+              }
+            ],
+            "quoteCalls": 15782,
+            "totalMs": 1702.419800000001,
+            "maxMs": 1232.8642999999997,
+            "stateSHA256": "bd7f0f85e5f73f76d87358bd2d4818af095f244887a38566bf39b105b9b5dc93",
+            "eventsSHA256": "58ef1b4f6515d8daf39e99f5f7a5ea40aabe23de5d678c7cb6477971824caa53",
+            "eventCount": 91,
+            "positiveMana": true,
+            "playTime": 4.000000000000002
+          },
+          {
+            "mode": "speedrun",
+            "ticks": [
+              {
+                "step": 0,
+                "ms": 547.0192999999999,
+                "prices": 37
+              },
+              {
+                "step": 1,
+                "ms": 2.4745999999995547,
+                "prices": 1
+              },
+              {
+                "step": 2,
+                "ms": 0.05900000000019645,
+                "prices": 1
+              },
+              {
+                "step": 3,
+                "ms": 0.0419000000001688,
+                "prices": 1
+              },
+              {
+                "step": 4,
+                "ms": 36.788800000000265,
+                "prices": 1565
+              },
+              {
+                "step": 5,
+                "ms": 3.477299999999559,
+                "prices": 20
+              },
+              {
+                "step": 6,
+                "ms": 0.05079999999998108,
+                "prices": 1
+              },
+              {
+                "step": 7,
+                "ms": 0.043500000000676664,
+                "prices": 1
+              },
+              {
+                "step": 8,
+                "ms": 0.03989999999976135,
+                "prices": 1
+              },
+              {
+                "step": 9,
+                "ms": 93.70080000000053,
+                "prices": 2095
+              },
+              {
+                "step": 10,
+                "ms": 45.9377999999997,
+                "prices": 1
+              },
+              {
+                "step": 11,
+                "ms": 0.11759999999958382,
+                "prices": 1
+              },
+              {
+                "step": 12,
+                "ms": 0.08510000000023865,
+                "prices": 1
+              },
+              {
+                "step": 13,
+                "ms": 0.07619999999951688,
+                "prices": 1
+              },
+              {
+                "step": 14,
+                "ms": 51.70510000000013,
+                "prices": 1839
+              },
+              {
+                "step": 15,
+                "ms": 35.64770000000044,
+                "prices": 20
+              },
+              {
+                "step": 16,
+                "ms": 0.05400000000008731,
+                "prices": 1
+              },
+              {
+                "step": 17,
+                "ms": 0.044399999999768625,
+                "prices": 1
+              },
+              {
+                "step": 18,
+                "ms": 0.04359999999996944,
+                "prices": 1
+              },
+              {
+                "step": 19,
+                "ms": 66.25730000000021,
+                "prices": 2405
+              },
+              {
+                "step": 20,
+                "ms": 2.654000000000451,
+                "prices": 20
+              },
+              {
+                "step": 21,
+                "ms": 0.04690000000027794,
+                "prices": 1
+              },
+              {
+                "step": 22,
+                "ms": 0.04169999999976426,
+                "prices": 1
+              },
+              {
+                "step": 23,
+                "ms": 0.03960000000006403,
+                "prices": 1
+              },
+              {
+                "step": 24,
+                "ms": 58.44869999999992,
+                "prices": 2303
+              },
+              {
+                "step": 25,
+                "ms": 2.92200000000048,
+                "prices": 20
+              },
+              {
+                "step": 26,
+                "ms": 0.10450000000037107,
+                "prices": 1
+              },
+              {
+                "step": 27,
+                "ms": 0.08739999999943393,
+                "prices": 1
+              },
+              {
+                "step": 28,
+                "ms": 0.0580999999992855,
+                "prices": 1
+              },
+              {
+                "step": 29,
+                "ms": 41.73570000000018,
+                "prices": 2447
+              },
+              {
+                "step": 30,
+                "ms": 2.7953999999999724,
+                "prices": 20
+              },
+              {
+                "step": 31,
+                "ms": 0.10620000000017171,
+                "prices": 1
+              },
+              {
+                "step": 32,
+                "ms": 0.055900000000292493,
+                "prices": 1
+              },
+              {
+                "step": 33,
+                "ms": 0.04290000000037253,
+                "prices": 1
+              },
+              {
+                "step": 34,
+                "ms": 42.97980000000007,
+                "prices": 1772
+              },
+              {
+                "step": 35,
+                "ms": 4.026400000000649,
+                "prices": 20
+              },
+              {
+                "step": 36,
+                "ms": 0.04899999999997817,
+                "prices": 1
+              },
+              {
+                "step": 37,
+                "ms": 0.04370000000017171,
+                "prices": 1
+              },
+              {
+                "step": 38,
+                "ms": 0.04100000000016735,
+                "prices": 1
+              },
+              {
+                "step": 39,
+                "ms": 12.378000000000611,
+                "prices": 1174
+              }
+            ],
+            "quoteCalls": 15782,
+            "totalMs": 1052.321600000003,
+            "maxMs": 547.0192999999999,
+            "stateSHA256": "5da8b925b58f92cfc1ce3fd81430f3fca8eee602340979dbccce12c01334b250",
+            "eventsSHA256": "58ef1b4f6515d8daf39e99f5f7a5ea40aabe23de5d678c7cb6477971824caa53",
+            "eventCount": 91,
+            "positiveMana": true,
+            "playTime": 4.000000000000002
+          }
+        ]
+      }
+    }
+  ],
+  "visual": [
+    {
+      "name": "controls-dpr1",
+      "gpuStats": {
+        "paths": 6,
+        "culled": 0,
+        "tiles": 1,
+        "pixels": 285200,
+        "ms": 31.800000000745058,
+        "backend": "webgl2",
+        "drawCalls": 2,
+        "gpuMs": 0.08704,
+        "overviewPaths": 4,
+        "firstContentMs": 13.900000002235174,
+        "batchWaitMs": 21.699999999254942,
+        "batchSubmitMs": 0.19999999925494194,
+        "frameWaits": 2,
+        "taskWaits": 6
+      },
+      "mae": 0.02548815187599081,
+      "rms": 0.300211095515935,
+      "max": 11.050980392156852,
+      "changedPixels": 44,
+      "pixels": 285200,
+      "inkA": 3129,
+      "inkB": 3134
+    },
+    {
+      "name": "controls-dpr2",
+      "gpuStats": {
+        "paths": 6,
+        "culled": 0,
+        "tiles": 1,
+        "pixels": 1140800,
+        "ms": 41.5,
+        "backend": "webgl2",
+        "drawCalls": 4,
+        "gpuMs": 0.164864,
+        "overviewPaths": 4,
+        "firstContentMs": 24.50000000372529,
+        "batchWaitMs": 32.00000000745058,
+        "batchSubmitMs": 0.3999999947845936,
+        "frameWaits": 3,
+        "taskWaits": 10
+      },
+      "mae": 0.011671844778116678,
+      "rms": 0.18015405132124504,
+      "max": 16.709803921568632,
+      "changedPixels": 27,
+      "pixels": 1140800,
+      "inkA": 10672,
+      "inkB": 10679
+    },
+    {
+      "name": "wide-stroke-halo",
+      "gpuStats": {
+        "paths": 1,
+        "culled": 0,
+        "tiles": 1,
+        "pixels": 285200,
+        "ms": 18.300000000745058,
+        "backend": "webgl2",
+        "drawCalls": 2,
+        "gpuMs": 0.034816,
+        "overviewPaths": 1,
+        "firstContentMs": 13.199999999254942,
+        "batchWaitMs": 9.800000000745058,
+        "batchSubmitMs": 0.19999999925494194,
+        "frameWaits": 1,
+        "taskWaits": 6
+      },
+      "mae": 0.0023443197755960736,
+      "rms": 0.11258010786620759,
+      "max": 13.21176470588236,
+      "changedPixels": 34,
+      "pixels": 285200,
+      "inkA": 4539,
+      "inkB": 4542
+    },
+    {
+      "name": "degenerate-fallback",
+      "gpuStats": {
+        "paths": 12,
+        "culled": 1,
+        "tiles": 2,
+        "pixels": 285200,
+        "ms": 3.199999999254942,
+        "backend": "canvas",
+        "compiledPaths": 5,
+        "deliveryMs": 0,
+        "yieldMs": 0.5000000037252903,
+        "firstTileMs": 2.599999997764826
+      },
+      "mae": 0,
+      "rms": 0,
+      "max": 0,
+      "changedPixels": 0,
+      "pixels": 285200,
+      "inkA": 3129,
+      "inkB": 3129
+    },
+    {
+      "name": "deep",
+      "gpuStats": {
+        "paths": 3112200,
+        "culled": 0,
+        "tiles": 1,
+        "pixels": 695600,
+        "ms": 707.1999999992549,
+        "backend": "webgl2",
+        "drawCalls": 55,
+        "gpuMs": 62.404896,
+        "overviewPaths": 9576,
+        "firstContentMs": 85.19999999925494,
+        "batchWaitMs": 522.5999999977648,
+        "batchSubmitMs": 21.80000000819564,
+        "frameWaits": 42,
+        "taskWaits": 110
+      },
+      "mae": 0.39241122912655285,
+      "rms": 1.4815437973601908,
+      "max": 56.09803921568627,
+      "changedPixels": 7680,
+      "pixels": 695600,
+      "inkA": 153534,
+      "inkB": 153544
+    }
+  ],
+  "lifecycle": {
+    "cancelled": true,
+    "firstPresented": 1,
+    "fresh": {
+      "paths": 3112200,
+      "culled": 0,
+      "tiles": 1,
+      "pixels": 695600,
+      "ms": 713.8000000007451,
+      "backend": "webgl2",
+      "drawCalls": 54,
+      "gpuMs": 61.18959999999999,
+      "overviewPaths": 9576,
+      "firstContentMs": 52.19999999925494,
+      "batchWaitMs": 507.0999999754131,
+      "batchSubmitMs": 24.600000023841858,
+      "frameWaits": 43,
+      "taskWaits": 90
+    },
+    "warm": {
+      "paths": 0,
+      "culled": 0,
+      "tiles": 1,
+      "pixels": 695600,
+      "ms": 1.1000000014901161,
+      "backend": "cache",
+      "drawCalls": 0,
+      "gpuMs": 0,
+      "overviewPaths": 0,
+      "firstContentMs": 1.1000000014901161,
+      "batchWaitMs": 0,
+      "batchSubmitMs": 0,
+      "frameWaits": 0,
+      "taskWaits": 0
+    },
+    "reopenWallMs": 36.100000001490116,
+    "changedBytes": 0,
+    "invalidated": {
+      "paths": 3112200,
+      "culled": 0,
+      "tiles": 1,
+      "pixels": 695600,
+      "ms": 715.1999999992549,
+      "backend": "webgl2",
+      "drawCalls": 55,
+      "gpuMs": 61.889887999999985,
+      "overviewPaths": 9576,
+      "firstContentMs": 71.60000000149012,
+      "batchWaitMs": 502.3999999836087,
+      "batchSubmitMs": 25.100000005215406,
+      "frameWaits": 42,
+      "taskWaits": 103
+    },
+    "cachedFrames": 2,
+    "retainedBytes": 5604298,
+    "workers": 0,
+    "disposals": 3
+  },
+  "budget": {
+    "stats": {
+      "paths": 32,
+      "culled": 0,
+      "tiles": 1,
+      "pixels": 285200,
+      "ms": 92,
+      "backend": "webgl2",
+      "drawCalls": 8,
+      "gpuMs": 0.653312,
+      "overviewPaths": 32,
+      "firstContentMs": 58.69999999925494,
+      "batchWaitMs": 81.3999999947846,
+      "batchSubmitMs": 0.5,
+      "frameWaits": 5,
+      "taskWaits": 22
+    },
+    "frames": 6,
+    "p95": 16.800000000000182,
+    "max": 16.800000000000182
+  },
+  "inflight": {
+    "cancellations": [
+      true,
+      true,
+      true
+    ],
+    "fresh": {
+      "paths": 3112200,
+      "culled": 0,
+      "tiles": 1,
+      "pixels": 695600,
+      "ms": 930.1000000014901,
+      "backend": "webgl2",
+      "drawCalls": 54,
+      "gpuMs": 38.23068799999999,
+      "overviewPaths": 9576,
+      "firstContentMs": 84,
+      "batchWaitMs": 585.8000000230968,
+      "batchSubmitMs": 44.30000000447035,
+      "frameWaits": 54,
+      "taskWaits": 70
+    },
+    "resources": {
+      "kind": "gpu-probe",
+      "id": -1,
+      "event": "released",
+      "syncs": 0,
+      "queries": 0,
+      "maxSyncs": 1,
+      "maxQueries": 1
+    },
+    "workers": 0
+  },
+  "failures": [
+    {
+      "mode": "unavailable",
+      "rows": [
+        {
+          "name": "controls-dpr1",
+          "gpuStats": {
+            "paths": 10,
+            "culled": 1,
+            "tiles": 2,
+            "pixels": 285200,
+            "ms": 4.199999999254942,
+            "backend": "canvas",
+            "fallbackReason": "Error: WebGL2 unavailable",
+            "compiledPaths": 4,
+            "deliveryMs": 0.19999999925494194,
+            "yieldMs": 0.29999999701976776,
+            "firstTileMs": 3.600000001490116
+          },
+          "mae": 0,
+          "rms": 0,
+          "max": 0,
+          "changedPixels": 0,
+          "pixels": 285200,
+          "inkA": 3129,
+          "inkB": 3129
+        },
+        {
+          "name": "controls-dpr2",
+          "gpuStats": {
+            "paths": 28,
+            "culled": 4,
+            "tiles": 6,
+            "pixels": 1140800,
+            "ms": 4.900000002235174,
+            "backend": "canvas",
+            "fallbackReason": "Error: WebGL2 unavailable",
+            "compiledPaths": 4,
+            "deliveryMs": 0.19999999552965164,
+            "yieldMs": 0.4000000022351742,
+            "firstTileMs": 3.5
+          },
+          "mae": 0,
+          "rms": 0,
+          "max": 0,
+          "changedPixels": 0,
+          "pixels": 1140800,
+          "inkA": 10672,
+          "inkB": 10672
+        },
+        {
+          "name": "wide-stroke-halo",
+          "gpuStats": {
+            "paths": 1,
+            "culled": 1,
+            "tiles": 2,
+            "pixels": 285200,
+            "ms": 3.300000000745058,
+            "backend": "canvas",
+            "fallbackReason": "Error: WebGL2 unavailable",
+            "compiledPaths": 1,
+            "deliveryMs": 0.30000000074505806,
+            "yieldMs": 0.30000000074505806,
+            "firstTileMs": 2.699999999254942
+          },
+          "mae": 0,
+          "rms": 0,
+          "max": 0,
+          "changedPixels": 0,
+          "pixels": 285200,
+          "inkA": 4539,
+          "inkB": 4539
+        },
+        {
+          "name": "degenerate-fallback",
+          "gpuStats": {
+            "paths": 12,
+            "culled": 1,
+            "tiles": 2,
+            "pixels": 285200,
+            "ms": 3.699999999254942,
+            "backend": "canvas",
+            "compiledPaths": 5,
+            "deliveryMs": 0.09999999776482582,
+            "yieldMs": 0.3999999985098839,
+            "firstTileMs": 3
+          },
+          "mae": 0,
+          "rms": 0,
+          "max": 0,
+          "changedPixels": 0,
+          "pixels": 285200,
+          "inkA": 3129,
+          "inkB": 3129
+        }
+      ]
+    },
+    {
+      "mode": "lost",
+      "rows": [
+        {
+          "name": "controls-dpr1",
+          "gpuStats": {
+            "paths": 10,
+            "culled": 1,
+            "tiles": 2,
+            "pixels": 285200,
+            "ms": 83.10000000149012,
+            "backend": "canvas",
+            "fallbackReason": "Error: GPU context lost",
+            "compiledPaths": 4,
+            "deliveryMs": 0.19999999925494194,
+            "yieldMs": 0.19999999925494194,
+            "firstTileMs": 82.69999999925494
+          },
+          "mae": 0,
+          "rms": 0,
+          "max": 0,
+          "changedPixels": 0,
+          "pixels": 285200,
+          "inkA": 3129,
+          "inkB": 3129
+        },
+        {
+          "name": "controls-dpr2",
+          "gpuStats": {
+            "paths": 6,
+            "culled": 0,
+            "tiles": 1,
+            "pixels": 1140800,
+            "ms": 47.79999999701977,
+            "backend": "webgl2",
+            "drawCalls": 4,
+            "gpuMs": 0.165792,
+            "overviewPaths": 4,
+            "firstContentMs": 34,
+            "batchWaitMs": 37.600000001490116,
+            "batchSubmitMs": 0.4000000022351742,
+            "frameWaits": 3,
+            "taskWaits": 11
+          },
+          "mae": 0.011671844778116678,
+          "rms": 0.18015405132124504,
+          "max": 16.709803921568632,
+          "changedPixels": 27,
+          "pixels": 1140800,
+          "inkA": 10672,
+          "inkB": 10679
+        },
+        {
+          "name": "wide-stroke-halo",
+          "gpuStats": {
+            "paths": 1,
+            "culled": 0,
+            "tiles": 1,
+            "pixels": 285200,
+            "ms": 21.900000002235174,
+            "backend": "webgl2",
+            "drawCalls": 2,
+            "gpuMs": 0.034816,
+            "overviewPaths": 1,
+            "firstContentMs": 15.700000002980232,
+            "batchWaitMs": 11.800000000745058,
+            "batchSubmitMs": 0.30000000074505806,
+            "frameWaits": 2,
+            "taskWaits": 6
+          },
+          "mae": 0.0023443197755960736,
+          "rms": 0.11258010786620759,
+          "max": 13.21176470588236,
+          "changedPixels": 34,
+          "pixels": 285200,
+          "inkA": 4539,
+          "inkB": 4542
+        },
+        {
+          "name": "degenerate-fallback",
+          "gpuStats": {
+            "paths": 12,
+            "culled": 1,
+            "tiles": 2,
+            "pixels": 285200,
+            "ms": 4.199999999254942,
+            "backend": "canvas",
+            "compiledPaths": 5,
+            "deliveryMs": 0.09999999776482582,
+            "yieldMs": 0.30000000074505806,
+            "firstTileMs": 3.399999998509884
+          },
+          "mae": 0,
+          "rms": 0,
+          "max": 0,
+          "changedPixels": 0,
+          "pixels": 285200,
+          "inkA": 3129,
+          "inkB": 3129
+        },
+        {
+          "name": "deep",
+          "gpuStats": {
+            "paths": 3272388,
+            "culled": 6879,
+            "tiles": 4,
+            "pixels": 695600,
+            "ms": 19543.400000002235,
+            "backend": "canvas",
+            "fallbackReason": "Error: GPU context lost",
+            "compiledPaths": 28,
+            "deliveryMs": 0.9000000022351742,
+            "yieldMs": 73.40000003948808,
+            "firstTileMs": 9229.400000002235
+          },
+          "mae": 0.00009846204151585867,
+          "rms": 0.01087373649590471,
+          "max": 3.8509803921568704,
+          "changedPixels": 0,
+          "pixels": 695600,
+          "inkA": 153534,
+          "inkB": 153534
+        }
+      ]
+    },
+    {
+      "mode": "notimer",
+      "rows": [
+        {
+          "name": "controls-dpr1",
+          "gpuStats": {
+            "paths": 6,
+            "culled": 0,
+            "tiles": 1,
+            "pixels": 285200,
+            "ms": 87.19999999925494,
+            "backend": "webgl2",
+            "drawCalls": 2,
+            "overviewPaths": 4,
+            "firstContentMs": 53.899999998509884,
+            "batchWaitMs": 56.79999999701977,
+            "batchSubmitMs": 0.09999999776482582,
+            "frameWaits": 5,
+            "taskWaits": 4
+          },
+          "mae": 0.02548815187599081,
+          "rms": 0.300211095515935,
+          "max": 11.050980392156852,
+          "changedPixels": 44,
+          "pixels": 285200,
+          "inkA": 3129,
+          "inkB": 3134
+        },
+        {
+          "name": "controls-dpr2",
+          "gpuStats": {
+            "paths": 6,
+            "culled": 0,
+            "tiles": 1,
+            "pixels": 1140800,
+            "ms": 130.70000000298023,
+            "backend": "webgl2",
+            "drawCalls": 6,
+            "overviewPaths": 4,
+            "firstContentMs": 64,
+            "batchWaitMs": 118.19999999925494,
+            "batchSubmitMs": 0.8000000007450581,
+            "frameWaits": 8,
+            "taskWaits": 11
+          },
+          "mae": 0.011671844778116678,
+          "rms": 0.18015405132124504,
+          "max": 16.709803921568632,
+          "changedPixels": 27,
+          "pixels": 1140800,
+          "inkA": 10672,
+          "inkB": 10679
+        },
+        {
+          "name": "wide-stroke-halo",
+          "gpuStats": {
+            "paths": 1,
+            "culled": 0,
+            "tiles": 1,
+            "pixels": 285200,
+            "ms": 28.800000000745058,
+            "backend": "webgl2",
+            "drawCalls": 2,
+            "overviewPaths": 1,
+            "firstContentMs": 15.300000000745058,
+            "batchWaitMs": 16.400000002235174,
+            "batchSubmitMs": 0.10000000149011612,
+            "frameWaits": 2,
+            "taskWaits": 4
+          },
+          "mae": 0.0023443197755960736,
+          "rms": 0.11258010786620759,
+          "max": 13.21176470588236,
+          "changedPixels": 34,
+          "pixels": 285200,
+          "inkA": 4539,
+          "inkB": 4542
+        },
+        {
+          "name": "degenerate-fallback",
+          "gpuStats": {
+            "paths": 12,
+            "culled": 1,
+            "tiles": 2,
+            "pixels": 285200,
+            "ms": 3.900000002235174,
+            "backend": "canvas",
+            "compiledPaths": 5,
+            "deliveryMs": 0.19999999925494194,
+            "yieldMs": 0.4000000022351742,
+            "firstTileMs": 3.300000000745058
+          },
+          "mae": 0,
+          "rms": 0,
+          "max": 0,
+          "changedPixels": 0,
+          "pixels": 285200,
+          "inkA": 3129,
+          "inkB": 3129
+        },
+        {
+          "name": "deep",
+          "gpuStats": {
+            "paths": 3112200,
+            "culled": 0,
+            "tiles": 1,
+            "pixels": 695600,
+            "ms": 1862.6000000014901,
+            "backend": "webgl2",
+            "drawCalls": 107,
+            "overviewPaths": 9576,
+            "firstContentMs": 241,
+            "batchWaitMs": 1591.199999973178,
+            "batchSubmitMs": 31.600000012665987,
+            "frameWaits": 111,
+            "taskWaits": 171
+          },
+          "mae": 0.392409765209569,
+          "rms": 1.4814684083324359,
+          "max": 56.09803921568627,
+          "changedPixels": 7679,
+          "pixels": 695600,
+          "inkA": 153534,
+          "inkB": 153544
+        }
+      ]
+    }
+  ],
+  "presentation": {
+    "rows": [
+      {
+        "stage": "initial",
+        "allocations": 1,
+        "canvasCopies": 0,
+        "copiedPixels": 0,
+        "bitmapTiles": 0,
+        "surfaceTiles": 2,
+        "surfaces": 1,
+        "workers": 1,
+        "disposalAcks": 0,
+        "errors": 0,
+        "changedBytes": 0,
+        "pixels": 307200
+      },
+      {
+        "stage": "hover-1",
+        "allocations": 1,
+        "canvasCopies": 0,
+        "copiedPixels": 0,
+        "bitmapTiles": 0,
+        "surfaceTiles": 4,
+        "surfaces": 1,
+        "workers": 1,
+        "disposalAcks": 0,
+        "errors": 0,
+        "sameCanvas": true,
+        "changedBytes": 0,
+        "pixels": 307200
+      },
+      {
+        "stage": "hover-2",
+        "allocations": 1,
+        "canvasCopies": 0,
+        "copiedPixels": 0,
+        "bitmapTiles": 0,
+        "surfaceTiles": 6,
+        "surfaces": 1,
+        "workers": 1,
+        "disposalAcks": 0,
+        "errors": 0,
+        "sameCanvas": true,
+        "changedBytes": 0,
+        "pixels": 307200
+      },
+      {
+        "stage": "hover-3",
+        "allocations": 1,
+        "canvasCopies": 0,
+        "copiedPixels": 0,
+        "bitmapTiles": 0,
+        "surfaceTiles": 8,
+        "surfaces": 1,
+        "workers": 1,
+        "disposalAcks": 0,
+        "errors": 0,
+        "sameCanvas": true,
+        "changedBytes": 0,
+        "pixels": 307200
+      },
+      {
+        "stage": "hover-4",
+        "allocations": 1,
+        "canvasCopies": 0,
+        "copiedPixels": 0,
+        "bitmapTiles": 0,
+        "surfaceTiles": 10,
+        "surfaces": 1,
+        "workers": 1,
+        "disposalAcks": 0,
+        "errors": 0,
+        "sameCanvas": true,
+        "changedBytes": 0,
+        "pixels": 307200
+      },
+      {
+        "stage": "hover-5",
+        "allocations": 1,
+        "canvasCopies": 0,
+        "copiedPixels": 0,
+        "bitmapTiles": 0,
+        "surfaceTiles": 12,
+        "surfaces": 1,
+        "workers": 1,
+        "disposalAcks": 0,
+        "errors": 0,
+        "sameCanvas": true,
+        "changedBytes": 0,
+        "pixels": 307200
+      },
+      {
+        "stage": "hover-6",
+        "allocations": 1,
+        "canvasCopies": 0,
+        "copiedPixels": 0,
+        "bitmapTiles": 0,
+        "surfaceTiles": 14,
+        "surfaces": 1,
+        "workers": 1,
+        "disposalAcks": 0,
+        "errors": 0,
+        "sameCanvas": true,
+        "changedBytes": 0,
+        "pixels": 307200
+      },
+      {
+        "stage": "replace-partial-frame",
+        "cancelledPartialFrame": true,
+        "allocations": 1,
+        "canvasCopies": 0,
+        "copiedPixels": 0,
+        "bitmapTiles": 0,
+        "surfaceTiles": 17,
+        "surfaces": 1,
+        "workers": 1,
+        "disposalAcks": 0,
+        "errors": 0,
+        "changedBytes": 0,
+        "pixels": 307200
+      },
+      {
+        "stage": "pan-and-zoom",
+        "allocations": 2,
+        "canvasCopies": 0,
+        "copiedPixels": 0,
+        "bitmapTiles": 0,
+        "surfaceTiles": 19,
+        "surfaces": 2,
+        "workers": 1,
+        "disposalAcks": 0,
+        "errors": 0,
+        "changedBytes": 0,
+        "pixels": 307200
+      },
+      {
+        "stage": "resize-and-dpr",
+        "allocations": 3,
+        "canvasCopies": 0,
+        "copiedPixels": 0,
+        "bitmapTiles": 0,
+        "surfaceTiles": 21,
+        "surfaces": 3,
+        "workers": 1,
+        "disposalAcks": 0,
+        "errors": 0,
+        "changedBytes": 0,
+        "pixels": 292500
+      }
+    ],
+    "beforeUnmount": {
+      "allocations": 3,
+      "canvasCopies": 0,
+      "copiedPixels": 0,
+      "bitmapTiles": 0,
+      "surfaceTiles": 21,
+      "surfaces": 3,
+      "workers": 1,
+      "disposalAcks": 0,
+      "errors": 0
+    },
+    "buffers": [
+      {
+        "width": 640,
+        "height": 480
+      },
+      {
+        "width": 640,
+        "height": 480
+      },
+      {
+        "width": 650,
+        "height": 450
+      }
+    ],
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/155.0.0.0 Safari/537.36 Edg/155.0.0.0",
+    "allBuffersReleased": true,
+    "disposalAcknowledged": 1,
+    "allWorkersStopped": true
+  },
+  "production": [
+    {
+      "kind": "pan",
+      "before": {
+        "at": 2949.300000000745,
+        "playTime": 0,
+        "ticks": 0,
+        "id": "d69"
+      },
+      "after": {
+        "playTime": 3.24760000000149,
+        "ticks": 2,
+        "manaRate": "7.842015274835958e76",
+        "positive": true,
+        "ready": true,
+        "node": {
+          "id": "stress-source",
+          "type": "sigil",
+          "x": 0,
+          "y": 0,
+          "design": "d69",
+          "cfg": {
+            "combined": 1
+          }
+        },
+        "longtasks": [
+          {
+            "at": 3166.400000002235,
+            "ms": 212,
+            "phase": "production"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "kind": "nested",
+      "before": {
+        "at": 2428.300000000745,
+        "playTime": 0,
+        "ticks": 0,
+        "id": "d23"
+      },
+      "after": {
+        "playTime": 3.008699999999255,
+        "ticks": 4,
+        "manaRate": "2.5620232683292463e93",
+        "positive": true,
+        "ready": true,
+        "node": {
+          "id": "stress-source",
+          "type": "sigil",
+          "x": 0,
+          "y": 0,
+          "design": "d23",
+          "cfg": {
+            "combined": 1
+          }
+        },
+        "longtasks": [
+          {
+            "at": 2680.39999999851,
+            "ms": 246,
+            "phase": "production"
+          }
+        ],
+        "errors": []
+      }
+    }
+  ],
+  "validation": {
+    "build": true,
+    "fullSuite": {
+      "total": 4115,
+      "unexpectedFailures": [],
+      "knownFailures": [
+        {
+          "historicalEvidence": "docs/reviews/2026-10-18/pipeline-stress/gpu.md",
+          "expected": "D4",
+          "received": "C4",
+          "name": "keeps main constellation musical keys and ID-based paint pitches stable across ordering and charts",
+          "line": 148,
+          "file": "tests/paint-branches.test.ts"
+        }
+      ],
+      "skipped": 6,
+      "passed": 4108,
+      "durationSeconds": 220.52,
+      "failed": 1,
+      "testFiles": 291
+    },
+    "bundle": {
+      "jsGzipKiB": 1253.5,
+      "budgetKiB": 2073.5
+    },
+    "native": {
+      "inFlightCancellations": 3,
+      "visual": 5,
+      "canvasPresentation": 10,
+      "gpuFailureModes": [
+        "unavailable",
+        "lost",
+        "notimer"
+      ],
+      "productionScenes": [
+        "pan",
+        "nested"
+      ]
+    },
+    "typecheck": true,
+    "bundleBudget": true,
+    "deterministicReplay": {
+      "purchaseEventsEqual": true,
+      "completeStateEqual": true,
+      "modes": [
+        "normal",
+        "speedrun"
+      ],
+      "secondsPerStep": 0.1,
+      "pairs": 3,
+      "steps": 40
+    },
+    "focused": {
+      "newTests": 13,
+      "newFiles": [
+        "tests/bulk-quote.test.ts",
+        "tests/automation-wake.test.ts",
+        "tests/gpu-schedule.test.ts"
+      ],
+      "latestFocusedTests": 22,
+      "latestFocusedFiles": 4
+    }
+  }
+}

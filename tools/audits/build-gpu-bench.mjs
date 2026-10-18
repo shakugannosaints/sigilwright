@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto'
 
 const outDir = process.argv[2]
 assert.ok(outDir && isAbsolute(outDir), 'Usage: node tools/audits/build-gpu-bench.mjs <absolute temporary output directory>')
-const sources = ['src/ui/sigil/gpu-painter.ts', 'src/ui/sigil/gpu-path.ts', 'src/ui/sigil/nested.worker.ts', 'src/ui/sigil/tile-cache.ts',
+const sources = ['src/core/economy/cost.ts', 'src/core/economy/game.ts', 'src/ui/sigil/gpu-painter.ts', 'src/ui/sigil/gpu-schedule.ts', 'src/ui/sigil/gpu-path.ts', 'src/ui/sigil/nested.worker.ts', 'src/ui/sigil/tile-cache.ts',
   'src/ui/sigil/tile-client.ts', 'src/ui/sigil/tile-plan.ts', 'src/ui/sigil/render.tsx', 'src/ui/sigil/TiledNested.tsx', 'tests/fixtures/pipeline-stress.tsx']
 const hashes = Object.fromEntries(sources.map(file => [file, createHash('sha256').update(fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n')).digest('hex')]))
 await build({ build: { outDir, sourcemap: true, emptyOutDir: false, rolldownOptions: {
