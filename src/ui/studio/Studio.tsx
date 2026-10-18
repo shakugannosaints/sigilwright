@@ -369,7 +369,9 @@ function PlanarStudio() {
     useUI.getState().toast({ tone: n ? 'gold' : 'plain', titleKey: n ? 'studio.cleanup.done' : 'studio.cleanup.none', params: { n } })
   }
   return (
-    <div className="view studio" data-panel-layout="studio" style={panelStyle}>
+    // Derive this from the same tool state as Toolbar. A descendant :has()
+    // would invalidate the whole editor when hover overlays add/remove SVG nodes.
+    <div className="view studio" data-panel-layout="studio" data-paint-mode={st.tool === 'paint'} style={panelStyle}>
       <div className="studio-top">
         <DesignMenu onPick={id => useUI.getState().openStudio(id)} />
         <InsertMenu />

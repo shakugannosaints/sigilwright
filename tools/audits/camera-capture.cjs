@@ -21,8 +21,10 @@ async page => {
   await page.mouse.down({ button: 'middle' }); await page.mouse.move(x + 35, y + 20, { steps: 12 }); await page.mouse.up({ button: 'middle' });
   await ready(); await page.waitForTimeout(300);
   await page.evaluate(() => document.fonts.ready);
-  // The coordinate readout is not part of the completed drawing comparison.
-  await page.addStyleTag({ content: '.coord-readout, .toasts, .studio-work-status { visibility: hidden !important; }' });
+  // Explicitly hide notification SVG descendants too, then allow the rendering
+  // updates before capture; a hidden parent alone can leave a stale close icon.
+  await page.addStyleTag({ content: '.coord-readout, .toasts, .toasts *, .studio-work-status { visibility: hidden !important; }' });
+  await frames();
   await canvas.screenshot({ path: capture });
   return page.evaluate(() => { const h = window.pipelineStress; return { view: h.useStudio.getState().planarView,
     matrix: document.querySelector('[data-studio-layer="geometry"] > g').getAttribute('transform'), painting: h.status().painting, errors: h.status().telemetry.errors }; });

@@ -10,7 +10,8 @@ const sources = ['src/core/economy/cost.ts', 'src/core/economy/game.ts', 'src/ui
   'src/ui/sigil/tile-client.ts', 'src/ui/sigil/tile-plan.ts', 'src/ui/sigil/render.tsx', 'src/ui/sigil/TiledNested.tsx', 'tests/fixtures/pipeline-stress.tsx',
   'src/core/save/save.ts', 'src/ui/runtime.ts', 'src/ui/onlinePreparation.ts', 'src/ui/onlinePreparationClient.ts', 'src/ui/onlinePreparation.worker.ts',
   'src/ui/studio/testCode.ts', 'src/ui/studio/testCode.worker.ts', 'src/ui/studio/Tools.tsx', 'src/ui/compute.worker.ts',
-  'src/content/testing/albumPresets.ts', 'src/ui/studio/StudioCanvas.tsx', 'src/ui/studio/studioStore.ts', 'src/ui/studio/camera.ts'].filter(file => fs.existsSync(file))
+  'src/content/testing/albumPresets.ts', 'src/ui/studio/StudioCanvas.tsx', 'src/ui/studio/studioStore.ts', 'src/ui/studio/camera.ts',
+  'src/ui/studio/Studio.tsx', 'src/ui/studio/paint.css'].filter(file => fs.existsSync(file))
 const hashes = Object.fromEntries(sources.map(file => [file, createHash('sha256').update(fs.readFileSync(file, 'utf8').replace(/\r\n/g, '\n')).digest('hex')]))
 await build({ build: { outDir, sourcemap: true, emptyOutDir: false, rolldownOptions: {
   input: ['tests/fixtures/pipeline-stress.html', 'tests/fixtures/tiled-repaint.html', 'tests/fixtures/gpu-compare.html'],

@@ -1,5 +1,7 @@
 # 技术交接
 
+- 工坊涂色布局由根节点 `data-paint-mode={st.tool === 'paint'}` 驱动，与 Toolbar 使用同一工具状态。不要恢复 `.studio:has([data-paint-toolbar]) .studio-top > :not(...)`：高亮增删 SVG 节点会让浏览器将整个工坊子树标为样式失效，未打开涂色时也会付出成本。局部关系选择器不必一概移除；先用 invalidation trace 查实际失效范围。三组悬停、响应式布局与源码指纹见 [悬停样式优化](reviews/2026-10-19/hover-styles/README.md)。
+
 - 工坊相机调度见 [相机更新与测量拆分](reviews/2026-10-19/camera-scheduling/README.md)。`FrameCamera` 每条输入同步更新 current，只合并显示提交；必须保留逐步限幅和每步锚点，不能合并净滚轮量。命中／绘图前以 `flushSync` 同步待显示相机，再调用 `drawingEvents.current` 中的新处理器；纯平移／双指移动保持按帧合并。偏好在静止 220 ms／持续操作 1 秒时写回，退出保存前 capture 同步；旧画布的回调必须核对 Game 和 canvasEpoch。依赖 StudioCanvas 按 canvasEpoch 重建；React 严格 effect 重挂载必须恢复未显示的 current，迟到旧 RAF 则按 epoch 拒绝。`useEditorState` 排除相机偏好，防止工具栏订阅它。计时应拆开 wheel、hover、pan 和精绘，关闭 Profiler；原先相机阶段约 33 ms 的 P95 不能直接当作纯缩放基线。
 
 - 工坊预览必须保持已完成几何对象的身份稳定，避免无变化的 UI 帧反复创建提示 Worker／重绘；当前结果可独立于共享历史缓存预算保留。有 Worker 的环境解算失败不能转入主线程重算，显示失败并等待新输入／解算开关重试；仅 Worker API 不存在时保留兼容路径。经济预览的收益变化只排队最新快照，不反复终止在途任务；编辑改变几何时协作取消。严格分析、间隙搜索及提示的宽松／二分分析共用生成器，`sliceSteps` 约 6 ms 让出且定期进入 timer 队列；取消须关闭迭代器，不能发布部分缓存。特征构建、具名识别、引用图和部分结算仍同步，6 ms 并非最大延迟保证。完整 App、故障、像素与剩余瓶颈见 [首轮核查](reviews/2026-10-18/pipeline-stress/README.md) 和 [后续处理](reviews/2026-10-18/pipeline-stress/followup.md)。
