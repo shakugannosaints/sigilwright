@@ -1,5 +1,7 @@
 # 技术交接
 
+- 染色统计及场景编译遇到缺失子阵时，按几何／经济引用合同跳过不存在的正文；本层引用环上的颜色仍计入，其他有效来源不受影响。缺失引用不能标成染色计算超限而清空整阵产出。经济缓存键已升至 `coating:15`。截图同值复现与 Worker 核验见 [缺失引用归零修复](reviews/2026-10-18/missing-reference-zero-output/README.md)，回归见 `tests/paint-missing-reference.test.ts`。
+
 - 二维交融区域取产物色面积覆盖与真实交融边界内侧覆盖中的较高评分，完整填色与产物色环带等效；不随宽度、分层或细分增加。`paint/confluence.ts` 是工具与 `fill range=confluence width=0.2` 的共用几何，内圈为颜色分界，不创建图元。边界分段沿同一真实边界工作，中央可留空。参见 `tests/paint-confluence-band.test.ts`。
 - 二维染色经济语义为 `coating:14`。来源仍取 `max(同色成核, 阵核区域) + 分色对称`；二维基本配色系数为 0.15～1.05，分色对称为 0.05～1.95，最高来源倍率仍为 ×4。分色对称各用一半评分比较完整单元的线条／区域配色和外环与实际来源的角度对应，只增强参与来源；空白、复制、数量、环宽均不增加倍率。`paint/pattern.ts` 比较物理线条及解析颜色公共细分，`paint/ring.ts` 用实际阵核顶点的角度范围比较描弧段或相邻环带填色，`paint/field.ts` 只做颜色积分，不证明几何。对应工作超限标记 `regionsComplete:false` 并保留未染色基础产出。额度与稀释沿用原合同。工具的来源位置吸附、环带分段和旋转涂色必须共用几何角度范围；环带两条径向颜色分界不生成图元。见 [成长与结算](design/graduation-coating.md) 及 `tests/paint-correspondence.test.ts`。
 

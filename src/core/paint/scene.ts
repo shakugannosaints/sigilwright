@@ -37,7 +37,7 @@ export function paintScene(root: SigilDoc, ctx: PaintContext, lookup: (did:numbe
     for (const ref of refs) {
       if (planar <= 0) continue
       const child = lookup(ref.did)
-      if (!child) { scene.complete = false; continue }
+      if (!child) continue
       const path = prefix + ref.id + '/', gains: Partial<Record<ElementId,number>> = {}
       for (const e of ctx.colors) {
         const match = correspondingCoverage(ref.paint,child.paint?.bands,e,ref.angle,ref.mirror)

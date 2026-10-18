@@ -36,7 +36,7 @@ describe('permanent semantic coloring data and physical quota', () => {
     parent = addShape(parent, 'sub', { cx: .3, cy: 0, r: .25, rot: 0, did: 1 }).doc
     expect(measurePaint(parent, () => leaf).used).toBeCloseTo((1 + 2 * Math.PI) * .5)
     expect(measurePaint({ ...leaf, shapes: leaf.shapes.map(s => ({ ...s, guide: true })) }).used).toBeCloseTo(1 + 2 * Math.PI)
-    expect(measurePaint(parent).complete).toBe(false)
+    expect(measurePaint(parent)).toEqual({ line: 0, surface: 0, used: 0, complete: true })
   })
   it('terminates finite cyclic references and does not grant each layer a new budget', () => {
     const cyclic = addShape(stroke(), 'sub', { cx: 0, cy: 0, r: .5, rot: 0, did: 1 }).doc

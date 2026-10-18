@@ -154,7 +154,9 @@ export function measurePaint(doc: SigilDoc, lookup: (did: number) => SigilDoc | 
       if (planar <= 0) continue
       if (++work > WORK_LIMIT) { complete = false; break }
       const child = lookup(ref.did)
-      if (!child) { complete = false; continue }
+      // Unresolved references supply no body, as in geometry/economy. Their
+      // local interface paint is already measured; absence is not unfinished work.
+      if (!child) continue
       const next = visit(child, planar - 1)
       line += next.line * ref.scale; surface += next.surface * ref.scale ** 2; complete &&= next.complete
       area += (next.area??0)*ref.scale**2;regionsComplete &&= next.regionsComplete!==false
