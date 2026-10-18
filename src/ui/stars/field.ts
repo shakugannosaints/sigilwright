@@ -11,18 +11,40 @@ export const STAR_FIELD_OVERVIEW = {x:500,y:460,zoom:.32}
 export const chartForSky = (sky: StarSky): StarChart => SKY_CURRENCY[sky]
 export type FieldStar = StarDef & {paint:boolean;angle?:number}
 
+// Compose connected branches in their own open sectors. These are fixed display
+// coordinates, never a force simulation: ownership and locale cannot move a key.
+const FIELD_POSITIONS: Record<string, readonly [number, number]> = {
+  's4.crown':[940,30], 's4.gate':[1080,230],
+  's.paintDust.entry':[-210,200], 's.paintDust.earth':[-470,70],
+  's.paintDust.water':[-440,-140], 's.paintDust.wind':[-230,-260],
+  's.paintDust.source1':[-40,10], 's.paintDust.source2':[100,-170],
+  's.paintDust.section':[-30,380], 's.paintDust.reference':[40,600],
+  's.paintDust.region':[-200,530], 's.paintDust.fusion':[-200,800],
+  's.paintDust.quota1':[-450,380], 's.paintDust.ampCapacity1':[-440,650],
+  's.paintDust.ampCapacity2':[-400,900],
+  's.paintSeal.quota5':[500,760], 's.paintSeal.quota4':[650,1150],
+  's.paintSeal.ampCapacity6':[1420,850], 's.paintSeal.ampCapacity7':[1250,1050],
+  's.paintSeal.ampCapacity8':[1150,750],
+  's.paintSeal.ampFollow':[0,1000], 's.paintSeal.ampFollow1':[100,1180],
+  's.paintSeal.ampFollow2':[330,1250], 's.paintSeal.ampFollow3':[500,1000],
+  's.paintSeal.fireWaterWind':[270,520], 's.paintSeal.fireWind':[-150,650],
+  's.paintSeal.earthWaterWind':[260,850],
+}
+
 /** Layout is presentation only: IDs, prices and economic chart membership stay intact. */
 export function starField(defs: readonly StarDef[], sky: StarSky): FieldStar[] {
   const paintSky=CHART_PAINT[chartForSky(sky)]
   return defs.filter(s=>(s.sky??'I')===sky&&!isPaintSky(sky)||s.sky===paintSky).map(s=>{
     if(s.sky===paintSky){
-      return {...s,paint:true}
+      const [x,y]=FIELD_POSITIONS[s.id]??[s.x,s.y]
+      return {...s,paint:true,x,y}
     }
     if(s.sky==='crown'){
       const scale=s.id.startsWith('c2.')?1.2:1.65
       return {...s,paint:false,x:500+(s.x-500)*scale,y:320+(s.y-320)*scale}
     }
-    return {...s,paint:false}
+    const [x,y]=FIELD_POSITIONS[s.id]??[s.x,s.y]
+    return {...s,paint:false,x,y}
   })
 }
 /** Real branch edges connect stable star positions. */
