@@ -87,6 +87,8 @@ describe('i18n', () => {
       'wiki.coating.structure.scope','wiki.example.paint-fusion-band','save.unsupported3d'])operational.add(key)
     // Existing recovery/sharing statuses describe actual failure paths and protective actions.
     for(const key of ['save.recovery.intro','save.recovery.keep','save.recovery.report','save.recovery.downloadFailed','save.recovery.manual','save.recovery.saveWarning','save.recovery.copy','save.damaged.help','settings.slots.unreadable','bp.replace.unavailable','ley.share.invalid','ley.share.downloadFailed'])operational.add(key)
+    // Deletion consequences and missing references are operational states.
+    for(const key of ['bp.delete.body','bp.delete.dependencies.help','studio.delete.body','studio.sub.missing.help','studio.sub.missing.summary'])operational.add(key)
     operational.add('processing.limit')
     operational.add('processing.warning.empty')
     for(const key of Object.keys(dict))if(key.startsWith('spatial.issue.'))operational.add(key)
