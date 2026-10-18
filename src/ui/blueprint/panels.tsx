@@ -173,7 +173,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
                   ...[{ id: undefined, name: t('bp.folder.unfiled') }, ...folders].filter(f => f.id !== d.folderId).map(f => ({ label: t('bp.folder.moveTo', { name: folderName(f) }), icon: 'import' as const, onSelect: () => game.moveDesign(id, f.id) })),
                   'sep',
                   { label: t('bp.delete.title'), icon: 'trash', danger: true, onSelect: () => setModal({
-                    kind: 'confirm', titleKey: 'bp.delete.title', bodyKey: 'bp.delete.body', params: { name: d.name }, confirmKey: 'bp.delete', danger: true,
+                    kind: 'confirm', titleKey: 'bp.delete.title', bodyKey: 'bp.delete.body', deleteDesignId: id, params: { name: d.name }, confirmKey: 'bp.delete', danger: true,
                     onConfirm: () => { if (game.deleteDesign(id)) sfx('delete'); else useUI.getState().toast({ tone: 'plain', titleKey: 'ink.insufficient' }) },
                   }) },
                 ], d.name)
@@ -200,7 +200,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
                 <Tip content={t('share.title')}><button className="btn sm icon ghost" onClick={() => setModal({ kind: 'share', designId: id })}><Icon name="share" size={14} /></button></Tip>
                 <Tip content={t('bp.delete')}>
                   <button className="btn sm icon ghost danger" onClick={() => setModal({
-                    kind: 'confirm', titleKey: 'bp.delete.title', bodyKey: 'bp.delete.body', params: { name: d.name }, confirmKey: 'bp.delete', danger: true,
+                    kind: 'confirm', titleKey: 'bp.delete.title', bodyKey: 'bp.delete.body', deleteDesignId: id, params: { name: d.name }, confirmKey: 'bp.delete', danger: true,
                     onConfirm: () => { if (game.deleteDesign(id)) sfx('delete'); else useUI.getState().toast({ tone: 'plain', titleKey: 'ink.insufficient' }) },
                   })}><Icon name="trash" size={14} /></button>
                 </Tip>

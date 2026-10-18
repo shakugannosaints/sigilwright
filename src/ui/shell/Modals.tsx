@@ -391,9 +391,17 @@ function ConfirmModal({ m, onClose }: { m: Extract<NonNullable<ReturnType<typeof
   const preview = m.prestige ? curves.display?.forecasts[m.prestige] : undefined
   const params = preview ? { ...m.params, n: fmt(preview.gain, nf) } : m.params
   const can = !m.prestige || !!preview && (m.prestige === 'reforge' ? curves.display?.reforge?.can : m.prestige === 'ascend' ? curves.display?.ascend?.can : curves.display?.unity?.can)
+  const dependents = m.deleteDesignId ? game.designDependents(m.deleteDesignId) : []
   return (
     <Shell title={t(m.titleKey, m.params)} onClose={onClose}>
       <p className="confirm-body"><GlossaryText>{t(m.bodyKey, params)}</GlossaryText></p>
+      {dependents.length > 0 && <details className="confirm-dependencies">
+        <summary>{t('bp.delete.dependencies', { n: dependents.length })}</summary>
+        <p>{t('bp.delete.dependencies.help')}</p>
+        <ul>{dependents.map(d => <li key={d.id}><button className="btn ghost sm" onClick={() => {
+          onClose(); useUI.getState().openStudio(d.id)
+        }}>{t('bp.delete.dependent', { name: d.name, n: d.count })}</button></li>)}</ul>
+      </details>}
       {m.prestige && <PrestigeForecast layer={m.prestige} />}
       <div className="modal-acts">
         {m.suppress && (

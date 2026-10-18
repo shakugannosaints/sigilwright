@@ -453,6 +453,8 @@ function SubReferenceField({ shape }: { shape: ShapeDef }) {
       <span>{st.name}{st.designId && <span className="dim"> · {t('studio.sub.designId', { n: Number(st.designId.slice(1)) })}</span>}</span>
       <span aria-hidden="true">→</span><span>{subarrayLabel(shape.p.did, st.designId, st.name)}</span>
     </div>
+    {`d${shape.p.did}` !== st.designId && !game.state.designs[`d${shape.p.did}`] &&
+      <p className="warn wide" role="status">{t('studio.sub.missing.help')}</p>}
     {game.hasResearch('r.sub.depth2') && matching > 1 && <label className="sub-reference-all">
       <input type="checkbox" checked={replaceAll} onChange={e => setReplaceAll(e.target.checked)} />
       <span>{t('studio.sub.replaceAll', { n: matching, name: targetName })}</span>

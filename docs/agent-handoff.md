@@ -1,5 +1,7 @@
 # 技术交接
 
+- 删除阵图保留其他作品内的子阵引用，不级联改写母阵。确认弹窗通过 `deleteDesignId` 展示 `Game.designDependents()` 的直接依赖（按作品去重、显示引用数，排除被删作品自身）；点击母阵取消本次删除并打开工坊。工坊缺失引用横幅可定位选择，属性区可替换目标。中英文文案需明确蓝图节点与子阵引用的区别；隔离浏览器夹具为 `tests/fixtures/design-delete.html`。
+
 - 染色统计及场景编译遇到缺失子阵时，按几何／经济引用合同跳过不存在的正文；本层引用环上的颜色仍计入，其他有效来源不受影响。缺失引用不能标成染色计算超限而清空整阵产出。经济缓存键已升至 `coating:15`。截图同值复现与 Worker 核验见 [缺失引用归零修复](reviews/2026-10-18/missing-reference-zero-output/README.md)，回归见 `tests/paint-missing-reference.test.ts`。
 
 - 二维交融区域取产物色面积覆盖与真实交融边界内侧覆盖中的较高评分，完整填色与产物色环带等效；不随宽度、分层或细分增加。`paint/confluence.ts` 是工具与 `fill range=confluence width=0.2` 的共用几何，内圈为颜色分界，不创建图元。边界分段沿同一真实边界工作，中央可留空。参见 `tests/paint-confluence-band.test.ts`。

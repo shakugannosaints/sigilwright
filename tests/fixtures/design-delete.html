@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>删除依赖检查</title></head><body><div id="root"></div><script>
+const memory = new Map();
+Object.defineProperty(window, 'localStorage', { value: { getItem: k => memory.get(k) ?? null, setItem: (k,v) => memory.set(k,v), removeItem: k => memory.delete(k) } });
+Object.defineProperty(window, 'indexedDB', { value: undefined });
+</script><script type="module" src="./design-delete.tsx"></script></body></html>

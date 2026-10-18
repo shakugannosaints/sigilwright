@@ -2,6 +2,7 @@
 .sigil-purpose { cursor: var(--cursor-pointer, pointer); gap: 6px; align-self: flex-start; flex-shrink: 0; }
 .sigil-purpose:hover, .sigil-purpose:focus-visible { border-color: var(--gold); background: var(--gold-a1); outline-offset: 3px; }
 .view.studio { display: flex; flex-direction: column; }
+.studio-missing-references { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 6px 14px; max-height: 112px; overflow: auto; color: var(--warn); border-bottom: 1px solid var(--line-soft); font-size: .8125rem; }
 .studio-top {
   flex: none; height: 48px; display: flex; align-items: center; gap: 8px; padding: 0 14px;
   border-bottom: 1px solid var(--line-soft); background: rgba(11, 14, 26, 0.5);

@@ -2363,6 +2363,14 @@ export class Game {
     return true
   }
 
+  designDependents(id: string): { id: string; name: string; count: number }[] {
+    return Object.values(this.state.designs).flatMap(d => {
+      if (d.id === id) return []
+      const count = d.doc.shapes.filter(s => s.prim === 'sub' && `d${s.p.did}` === id).length
+      return count ? [{ id: d.id, name: d.name, count }] : []
+    })
+  }
+
   instancesOf(id: string): number {
     return this.state.blueprint.nodes.filter(n => n.design === id).length
   }

@@ -135,6 +135,26 @@ describe('editor design management and reforge shortcut', () => {
     canvas().select([added.id])
     expect(canvas().selection).toEqual([added.id])
   })
+  it('lists direct dependent designs once and preserves their references after deletion', () => {
+    const child = runtime.game.createDesign('子阵', triangle())
+    const did = Number(child.slice(1))
+    let parentDoc = addShape(triangle(), 'sub', { did, cx: 0, cy: 0, r: .2, rot: 0 }).doc
+    parentDoc = addShape(parentDoc, 'sub', { did, cx: .3, cy: 0, r: .2, rot: 0 }, { guide: true }).doc
+    const parent = runtime.game.createDesign('母阵', parentDoc)
+    const outer = runtime.game.createDesign('外层', addShape(triangle(), 'sub', { did: Number(parent.slice(1)), cx: 0, cy: 0, r: .4, rot: 0 }).doc)
+    expect(runtime.game.designDependents(child)).toEqual([{ id: parent, name: '母阵', count: 2 }])
+    const before = runtime.game.state.designs[parent].doc
+    actions.deleteStudioDesign(child)
+    const modal = ui.useUI.getState().modal
+    if (modal?.kind !== 'confirm') throw new Error('Missing confirmation')
+    expect(modal.deleteDesignId).toBe(child)
+    expect(runtime.game.state.designs[child]).toBeDefined()
+    modal.onConfirm()
+    expect(runtime.game.state.designs[child]).toBeUndefined()
+    expect(runtime.game.state.designs[parent].doc).toBe(before)
+    expect(runtime.game.state.designs[outer]).toBeDefined()
+    expect(runtime.game.designDependents(child)).toHaveLength(1)
+  })
   it('deletes the current design and all its instances only after confirmation', () => {
     const id = runtime.game.createDesign('原阵', triangle())
     runtime.game.setBlueprint({ nodes: [{ id: 'placed', type: 'sigil', design: id, x: 0, y: 0 }], links: [] })
@@ -147,6 +167,7 @@ describe('editor design management and reforge shortcut', () => {
     expect(modal?.kind).toBe('confirm')
     if (modal?.kind !== 'confirm') throw new Error('Missing confirmation')
     expect(modal.bodyKey).toBe('studio.delete.body')
+    expect(modal.deleteDesignId).toBe(id)
     modal.onConfirm()
     expect(runtime.game.state.designs[id]).toBeUndefined()
     expect(runtime.game.state.blueprint.nodes).toEqual([])

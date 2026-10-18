@@ -127,7 +127,7 @@ export function deleteStudioDesign(id: string): void {
   const d = game.state.designs[id]
   if (!d) return
   const current = useStudio.getState()
-  useUI.getState().setModal({ kind: 'confirm', titleKey: 'bp.delete.title', bodyKey: current.designId === id && isDirty(current) ? 'studio.delete.body' : 'bp.delete.body', params: { name: d.name }, confirmKey: 'bp.delete', danger: true,
+  useUI.getState().setModal({ kind: 'confirm', titleKey: 'bp.delete.title', bodyKey: current.designId === id && isDirty(current) ? 'studio.delete.body' : 'bp.delete.body', deleteDesignId: id, params: { name: d.name }, confirmKey: 'bp.delete', danger: true,
     onConfirm: () => {
       if (!game.deleteDesign(id)) { useUI.getState().toast({ tone: 'plain', titleKey: 'ink.insufficient' }); return }
       if (useStudio.getState().designId === id) { useStudio.getState().load(undefined); useUI.getState().openStudio(undefined) }
@@ -356,6 +356,7 @@ function PlanarStudio() {
   }, [])
 
   const dirty = isDirty(st)
+  const missingReferences = st.doc.shapes.filter(s => s.prim === 'sub' && `d${s.p.did}` !== st.designId && !game.state.designs[`d${s.p.did}`])
   const exists = !!(st.designId && game.state.designs[st.designId])
   const clean = () => {
     const s = useStudio.getState()
@@ -408,6 +409,12 @@ function PlanarStudio() {
           </Tip>
         </div>
       </div>
+      {missingReferences.length > 0 && <div className="studio-missing-references" role="status">
+        <span>{t('studio.sub.missing.summary', { n: missingReferences.length })}</span>
+        {missingReferences.map(s => <button key={s.id} className="btn ghost sm" onClick={() => {
+          st.setTool('select'); st.select([s.id]); st.set({ fitSelection: st.fitSelection + 1 })
+        }}>{s.name || `#${s.seq}`} · {t('studio.sub.designId', { n: s.p.did })}</button>)}
+      </div>}
       <div className="studio-body">
         <div className="studio-col">
           {st.trial && <TrialBar id={st.trial} res={solving ? trialRes : undefined} pending={pending || !solving} />}

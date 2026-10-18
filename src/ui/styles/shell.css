@@ -125,6 +125,11 @@
 .modal-body { flex: 1; min-height: 0; padding: 16px 18px 18px; overflow: auto; overscroll-behavior: contain; touch-action: pan-y; }
 .modal-acts { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; margin-top: 16px; }
 .confirm-body { color: var(--text-1); line-height: 1.8; margin: 0; white-space: pre-line; }
+.confirm-dependencies { margin-top: 12px; color: var(--text-1); }
+.confirm-dependencies summary { cursor: var(--cursor-pointer, pointer); color: var(--gold); }
+.confirm-dependencies p { line-height: 1.6; }
+.confirm-dependencies ul { max-height: 220px; overflow: auto; padding-left: 20px; }
+.confirm-dependencies button { max-width: 100%; height: auto; white-space: normal; overflow-wrap: anywhere; text-align: left; }
 .field.code { height: 88px; padding: 8px; resize: none; font-size: var(--fs-func); line-height: 1.5; word-break: break-all; }
 
 .set-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 12px; border-bottom: 1px solid var(--line-soft); }
