@@ -1,0 +1,145 @@
+- banner:
+  - navigation:
+    - button "生产蓝图":
+    - button "阵图工坊":
+    - button "阵位图":
+    - button "图录" [active]:
+    - button "阵律典":
+    - button "大书库":
+    - button "星图":
+  - button "搜索当前页面":
+  - button "语言":
+  - button "设置":
+- region "资源栏":
+  - list:
+    - button "拖动魔力调整顺序":
+    - generic: 魔
+    - generic: 魔力
+    - generic: "0"
+    - generic: +0/s
+    - button "拖动星尘调整顺序":
+    - generic: 星
+    - generic: 星尘
+    - generic: "0"
+    - generic: +0/s
+    - button "拖动灵感调整顺序":
+    - generic: 灵
+    - generic: 灵感
+    - generic: "1e100"
+    - generic: +0/s
+  - button "恢复默认" [disabled]:
+  - button "收起资源栏" [expanded]:
+  - status
+- status:
+  - generic: 存档已保存 · 上次确认保存 03:06:44
+  - button "存档管理"
+- main:
+  - button "01 内切 入门 P ≥ 80":
+    - generic: "01"
+    - generic: 内切
+    - generic: 入门
+    - generic: P ≥ 80
+  - button "02 和声 入门 P ≥ 96":
+    - generic: "02"
+    - generic: 和声
+    - generic: 入门
+    - generic: P ≥ 96
+  - button "03 双鱼 入门 P ≥ 72":
+    - generic: "03"
+    - generic: 双鱼
+    - generic: 入门
+    - generic: P ≥ 72
+  - button "04 同调嵌套 入门 P ≥ 120 待启封的图录格":
+    - generic: "04"
+    - generic: 同调嵌套
+    - generic: 入门
+    - generic: P ≥ 120
+    - generic "待启封的图录格":
+      - text: 前序作品
+  - button "05 曲线 入门 P ≥ 72 待启封的图录格":
+    - generic: "05"
+    - generic: 曲线
+    - generic: 入门
+    - generic: P ≥ 72
+    - generic "待启封的图录格":
+      - text: 前序作品
+  - button "06 三线共点 入门 P ≥ 64 待启封的图录格":
+    - generic: "06"
+    - generic: 三线共点
+    - generic: 入门
+    - generic: P ≥ 64
+    - generic "待启封的图录格":
+      - text: 前序作品
+  - button "07 室利耶陀罗 入门 P ≥ 120 待启封的图录格":
+    - generic: "07"
+    - generic: 室利耶陀罗
+    - generic: 入门
+    - generic: P ≥ 120
+    - generic "待启封的图录格":
+      - text: 前序作品
+  - button "08 自由收录 P ≥ 308 待启封的图录格":
+    - generic: "08"
+    - generic: 自由收录
+    - generic: P ≥ 308
+    - generic "待启封的图录格":
+      - text: 毕业后开放
+  - button "09 自由收录 P ≥ 333 待启封的图录格":
+    - generic: "09"
+    - generic: 自由收录
+    - generic: P ≥ 333
+    - generic "待启封的图录格":
+      - text: 毕业后开放
+  - button "10 自由收录 P ≥ 360 待启封的图录格":
+    - generic: "10"
+    - generic: 自由收录
+    - generic: P ≥ 360
+    - generic "待启封的图录格":
+      - text: 毕业后开放
+  - button "11 自由收录 P ≥ 389 待启封的图录格":
+    - generic: "11"
+    - generic: 自由收录
+    - generic: P ≥ 389
+    - generic "待启封的图录格":
+      - text: 毕业后开放
+  - button "12 自由收录 P ≥ 420 待启封的图录格":
+    - generic: "12"
+    - generic: 自由收录
+    - generic: P ≥ 420
+    - generic "待启封的图录格":
+      - text: 毕业后开放
+  - complementary:
+    - generic: 图录
+    - button "图录 · ?": "?"
+    - generic "图录倍率":
+      - generic: ×1
+    - generic: 0 / 3 件（已开放）
+    - generic: 毕业设计：已完成 0 / 7 个课题
+    - generic: 阶段认可：0 / 21
+    - generic: 01 · 内切
+    - generic: 入门 · P ≥ 80
+    - text: 以
+    - button "查看内切的解释": 内切
+    - text: 圆强化
+    - button "查看阵核的解释": 阵核
+    - text: ，并组合其他
+    - button "查看阵律的解释": 阵律
+    - text: 提升
+    - button "查看几何品质的解释": 几何品质
+    - text: 。
+    - button "方法贡献 · ?": "?"
+    - generic: 每档首次认可：产出 ×4，玄 ×2，律印结晶 ×4。
+    - paragraph: 入门、进阶可直接认可，毕业时支付一次试制材料。完成第一 / 三 / 五 / 六件毕业作品，依次将子阵生产计算层数提高至七 / 八 / 九 / 十层；第二件增加承载，第四件增加铭位。
+    - generic: 选择生成阵
+    - text: 名称筛选
+    - textbox "名称筛选":
+      - /placeholder: 输入阵图名称
+    - text: 排列方式
+    - combobox "排列方式":
+      - option "保存顺序" [selected]
+      - option "几何品质从高到低"
+    - generic: 0 / 0 个生成阵
+    - text: 收录第一件作品，
+    - button "查看图录的解释": 图录
+    - text: 就此展开。
+  - button "收起图录侧栏" [expanded]:
+  - separator "调整图录侧栏宽度"

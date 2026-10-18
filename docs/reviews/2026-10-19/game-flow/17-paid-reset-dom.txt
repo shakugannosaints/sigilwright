@@ -1,0 +1,162 @@
+- banner:
+  - generic: 法阵工学
+  - navigation:
+    - button "生产蓝图":
+    - button "阵图工坊":
+    - button "阵律典":
+    - button "大书库":
+    - button "星图" [active]:
+  - button "搜索当前页面":
+  - button "重铸 · 上升中":
+    - text: 重铸
+    - generic: "+9.43e81"
+  - button "语言":
+  - button "设置":
+- region "资源栏":
+  - list:
+    - button "拖动魔力调整顺序":
+    - generic: 魔
+    - generic: 魔力
+    - generic: "9.18e97"
+    - generic: +1.13e96/s
+    - button "拖动冕晶调整顺序":
+    - generic: 冕
+    - generic: 冕晶
+    - generic: "1.57e25"
+    - generic: +0/s
+    - button "拖动灵感调整顺序":
+    - generic: 灵
+    - generic: 灵感
+    - generic: "1.45e84"
+    - generic: +0/s
+    - button "拖动炎调整顺序":
+    - generic: 炎
+    - generic: 炎
+    - generic: "1.69e72"
+    - generic: +0/s
+    - button "拖动磐调整顺序":
+    - generic: 磐
+    - generic: 磐
+    - generic: "4.01e68"
+    - generic: +0/s
+    - button "拖动潮调整顺序":
+    - generic: 潮
+    - generic: 潮
+    - generic: "3.1e70"
+    - generic: +0/s
+    - button "拖动岚调整顺序":
+    - generic: 岚
+    - generic: 岚
+    - generic: "4.99e65"
+    - generic: +0/s
+    - button "拖动汽调整顺序":
+    - generic: 汽
+    - generic: 汽
+    - generic: "1.18e71"
+    - generic: +0/s
+    - button "拖动熔调整顺序":
+    - generic: 熔
+    - generic: 熔
+    - generic: "8.72e68"
+    - generic: +0/s
+    - button "拖动霆调整顺序":
+    - generic: 霆
+    - generic: 霆
+    - generic: "3.41e66"
+    - generic: +0/s
+    - button "拖动砂调整顺序":
+    - generic: 砂
+    - generic: 砂
+    - generic: "2.27e66"
+    - generic: +0/s
+    - button "拖动玄调整顺序":
+    - generic: 玄
+    - generic: 玄
+    - generic: "6.24e11"
+    - generic: +0/s
+    - button "拖动星尘调整顺序":
+    - generic: 星
+    - generic: 星尘
+    - generic: "4.07e76"
+    - generic: +0/s
+  - button "恢复默认" [disabled]:
+  - button "收起资源栏" [expanded]:
+  - status
+- status:
+  - generic: 存档已保存 · 上次确认保存 03:11:07
+  - button "存档管理"
+- main:
+  - group "星图缩放":
+    - button "缩小星图": −
+    - button "复位星图": 32%
+    - button "放大星图":
+    - button "全景"
+    - button "星图配色"
+    - button "点亮主星座" [disabled]:
+      - text: 点亮主星座
+    - button "点亮染色星群" [disabled]
+  - generic: 界环晋阶
+  - button "五阶界环 · ?": "?"
+  - generic: 五阶界环
+  - text: 完成首次归一
+  - text: 完成「有限回环」研究
+  - button "晋阶" [disabled]
+  - button "收起界环晋阶侧栏" [expanded]:
+  - separator "调整界环晋阶侧栏宽度"
+  - group "选择星空":
+    - button "星尘"
+    - button "冕晶"
+    - button "律印"
+  - group "选择星尘内部星座":
+    - button "第一星座": I
+    - button "第二星座": II
+    - button "第三星座": III
+    - button "第四星座": IV
+  - generic "星尘":
+    - generic: 星
+    - text: "4.07e76"
+  - generic: 重铸
+  - button "重铸 · ?": "?"
+  - generic: 重铸前累计魔力
+  - generic: 魔
+  - text: "9.16e97"
+  - generic: 累计 4.04e143 魔力时再得 1 星尘
+  - text: 星尘/分钟 2.48e80 · 峰值 2.48e80
+  - generic: 上升中
+  - button "重铸时机 · ?": "?"
+  - generic: 可得星尘
+  - generic: 星
+  - text: "+9.43e81"
+  - button "重铸"
+  - generic: 目标：星火 · 8.25e79 · ×1.2
+  - generic: 结算后可选 1 项升级 · 保留 57 个星位及 60 项研究；已购染色能力保留
+  - text: 按当前构筑，恢复还需供给：砂、磐、炎、熔、汽、霆、潮、岚
+  - button "?"
+  - generic: 升阶
+  - button "升阶 · ?": "?"
+  - generic: 条件
+  - text: 点亮「冕门」
+  - text: 周期星尘（含待结算）：9.43e81 / 1e6
+  - text: 上次归一后已获 4.2e35 冕晶
+  - generic: 可得冕晶
+  - generic: 冕
+  - text: "+9.71e37"
+  - button "升阶"
+  - generic: 目标：星尘回响 · 3.76e34 · ×2 · 星尘倍率
+  - generic: 结算后可选 3 项升级 · 保留 57 个星位及 60 项研究；已购染色能力保留
+  - text: 按当前构筑，恢复还需供给：玄、砂、磐、炎、熔、汽、霆、潮、岚
+  - button "?"
+  - generic: 归一
+  - button "归一 · ?": "?"
+  - generic: 条件
+  - text: 周期冕晶（含待结算）：9.75e37 / 1e12
+  - text: 保存到阵图库的阵图须满足：生成阵触发流线 / 定宽 / 花室 / 尖锁 / 黄金生长之一；固定基准下曲线贡献 ≥ 1.000，曲线贡献占比 ≥ 20%。
+  - generic: 可得律印
+  - generic: 印
+  - text: "+3.1e19"
+  - button "归一" [disabled]
+  - generic: 目标：恒久灌注 · 1e22 · ×4
+  - generic: 结算后可选 0 项升级 · 保留 39 个星位及 60 项研究；已购染色能力保留
+  - text: 恢复估算：需继续投资后测算
+  - button "?"
+  - generic: 首次归一后可开启升阶使魔，自动补回冕晶投资。

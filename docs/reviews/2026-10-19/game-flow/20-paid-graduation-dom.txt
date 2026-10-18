@@ -1,0 +1,201 @@
+- banner:
+  - generic: 法阵工学
+  - navigation:
+    - button "生产蓝图":
+    - button "阵图工坊":
+    - button "阵位图":
+    - button "图录":
+    - button "阵律典":
+    - button "大书库":
+    - button "星图":
+  - button "搜索当前页面":
+  - button "重铸 · 上升中":
+    - text: 重铸
+    - generic: "+2.44e213"
+  - button "语言":
+  - button "设置":
+- region "资源栏":
+  - list:
+    - button "拖动魔力调整顺序":
+    - generic: 魔
+    - generic: 魔力
+    - generic: "1.29e192"
+    - generic: +1.13e190/s
+    - button "拖动律印调整顺序":
+    - generic: 印
+    - generic: 律印
+    - generic: "2.16e66"
+    - generic: +0/s
+    - button "拖动灵感调整顺序":
+    - generic: 灵
+    - generic: 灵感
+    - generic: "5.12e187"
+    - generic: +0/s
+    - button "拖动炎调整顺序":
+    - generic: 炎
+    - generic: 炎
+    - generic: "1.93e164"
+    - generic: +0/s
+    - button "拖动磐调整顺序":
+    - generic: 磐
+    - generic: 磐
+    - generic: "1.44e149"
+    - generic: +0/s
+    - button "拖动潮调整顺序":
+    - generic: 潮
+    - generic: 潮
+    - generic: "6.98e171"
+    - generic: +0/s
+    - button "拖动岚调整顺序":
+    - generic: 岚
+    - generic: 岚
+    - generic: "2.63e145"
+    - generic: +0/s
+    - button "拖动汽调整顺序":
+    - generic: 汽
+    - generic: 汽
+    - generic: "2.55e159"
+    - generic: +0/s
+    - button "拖动熔调整顺序":
+    - generic: 熔
+    - generic: 熔
+    - generic: "3.27e149"
+    - generic: +0/s
+    - button "拖动霆调整顺序":
+    - generic: 霆
+    - generic: 霆
+    - generic: "1.35e146"
+    - generic: +0/s
+    - button "拖动砂调整顺序":
+    - generic: 砂
+    - generic: 砂
+    - generic: "1.19e146"
+    - generic: +0/s
+    - button "拖动玄调整顺序":
+    - generic: 玄
+    - generic: 玄
+    - generic: "5.7e48"
+    - generic: +0/s
+    - button "拖动冕晶调整顺序":
+    - generic: 冕
+    - generic: 冕晶
+    - generic: "2.26e90"
+    - generic: +0/s
+    - button "拖动星尘调整顺序":
+    - generic: 星
+    - generic: 星尘
+    - generic: "3.07e197"
+    - generic: +0/s
+  - button "恢复默认" [disabled]:
+  - button "收起资源栏" [expanded]:
+  - status
+- status:
+  - generic: 存档已保存 · 上次确认保存 03:16:51
+  - button "存档管理"
+- main:
+  - button "01 内切 毕业 内切共圆六芒 P 5.59e5" [active]:
+    - generic: "01"
+    - generic: 内切
+    - generic: 毕业
+    - generic: 内切共圆六芒
+    - generic: P 5.59e5
+  - button "02 和声 毕业 黄金同心和声 P 3.4e4":
+    - generic: "02"
+    - generic: 和声
+    - generic: 毕业
+    - generic: 黄金同心和声
+    - generic: P 3.4e4
+  - button "03 双鱼 毕业 双圆透镜围核 P 1.1e6":
+    - generic: "03"
+    - generic: 双鱼
+    - generic: 毕业
+    - generic: 双圆透镜围核
+    - generic: P 1.1e6
+  - button "04 同调嵌套 毕业 六重对称嵌套 P 1.85e4":
+    - generic: "04"
+    - generic: 同调嵌套
+    - generic: 毕业
+    - generic: 六重对称嵌套
+    - generic: P 1.85e4
+  - button "05 曲线 毕业 十二瓣独室玫瑰 P 7.58e4":
+    - generic: "05"
+    - generic: 曲线
+    - generic: 毕业
+    - generic: 十二瓣独室玫瑰
+    - generic: P 7.58e4
+  - button "06 三线共点 毕业 八重整数格交汇 P 543.8":
+    - generic: "06"
+    - generic: 三线共点
+    - generic: 毕业
+    - generic: 八重整数格交汇
+    - generic: P 543.8
+  - button "07 室利耶陀罗 毕业 九重整数格室利衍图 P 999.2":
+    - generic: "07"
+    - generic: 室利耶陀罗
+    - generic: 毕业
+    - generic: 九重整数格室利衍图
+    - generic: P 999.2
+  - button "08 自由收录 P ≥ 308":
+    - generic: "08"
+    - generic: 自由收录
+    - generic: P ≥ 308
+  - button "09 自由收录 P ≥ 333":
+    - generic: "09"
+    - generic: 自由收录
+    - generic: P ≥ 333
+  - button "10 自由收录 P ≥ 360":
+    - generic: "10"
+    - generic: 自由收录
+    - generic: P ≥ 360
+  - button "11 自由收录 P ≥ 389":
+    - generic: "11"
+    - generic: 自由收录
+    - generic: P ≥ 389
+  - button "12 自由收录 P ≥ 420":
+    - generic: "12"
+    - generic: 自由收录
+    - generic: P ≥ 420
+  - complementary:
+    - generic: 图录
+    - button "图录 · ?": "?"
+    - generic "图录倍率":
+      - generic: ×4.12
+    - generic: 7 / 12 件（已开放）
+    - generic: 毕业设计：已完成 7 / 7 个课题
+    - generic: 阶段认可：21 / 21
+    - generic: 01 · 内切
+    - generic: 毕业 · P ≥ 200
+    - text: 以
+    - button "查看内切的解释": 内切
+    - text: 圆强化
+    - button "查看阵核的解释": 阵核
+    - text: ，并组合其他
+    - button "查看阵律的解释": 阵律
+    - text: 提升
+    - button "查看几何品质的解释": 几何品质
+    - text: 。
+    - button "方法贡献 · ?": "?"
+    - generic: 每档首次认可：产出 ×4，玄 ×2，律印结晶 ×4。
+    - paragraph: 入门、进阶可直接认可，毕业时支付一次试制材料。完成第一 / 三 / 五 / 六件毕业作品，依次将子阵生产计算层数提高至七 / 八 / 九 / 十层；第二件增加承载，第四件增加铭位。
+    - button "查看大图":
+      - img "内切共圆六芒"
+    - button "查看大图"
+    - button "分享作品":
+      - text: 分享作品
+    - button "保存高清快照":
+      - text: 保存高清快照
+    - generic: PNG · 2048 × 2048
+    - generic: 内切共圆六芒
+    - generic: P 5.59e5 · 收录于 9 小时 30 分
+    - generic: 风格
+    - text: 外接
+    - text: 同轴
+    - text: 星辉
+    - text: 室利耶陀罗
+    - text: 六芒双环
+    - generic: 方法贡献 56.51%
+    - button "选择新版作品"
+    - button "移出图录":
+      - text: 移出图录
+  - button "收起图录侧栏" [expanded]:
+  - separator "调整图录侧栏宽度"

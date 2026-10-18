@@ -1,0 +1,101 @@
+{
+  "date": "2026-10-19",
+  "source": "822e368c9d77c49ff35e92d5999b2a76489847a7",
+  "sourceChecks": {
+    "files": 184,
+    "mismatches": []
+  },
+  "viewport": {
+    "02-first-drawing": {
+      "width": 65536,
+      "height": 4292542531,
+      "sha256": "8b9aafbf960dae655aa2f22fd1749a0da9bcbe87551b1740441f735dd1058f1b"
+    },
+    "03-first-construction": {
+      "width": 65536,
+      "height": 4292542531,
+      "sha256": "d3c4abab80e15a3623638ba588231345dfbebd0b41417aed896a219ce24acdef"
+    },
+    "04-first-library": {
+      "width": 65536,
+      "height": 4292542531,
+      "sha256": "edeb5dd930cb315f8912c756214715af1095089aebcced7c61548be8526c5e56"
+    },
+    "05-first-blueprint": {
+      "width": 65536,
+      "height": 4292542531,
+      "sha256": "bd2ca705d5c19cfa64f27ea00a50bdf34038c3a89afe4f5ca658c77bbacf551b"
+    },
+    "07-production-loop": {
+      "width": 65536,
+      "height": 4292542531,
+      "sha256": "c43a96888a2f93e18e4fde848570ef3ecff95e93d397441f5a68c6dcb65b1663"
+    },
+    "11-graduation-album": {
+      "width": 65536,
+      "height": 4292542531,
+      "sha256": "70e55eac457aa6e5fe6fc7810078684b82cd1cf471b2e356fb97764b7fb3813b"
+    },
+    "12-final-assignment": {
+      "width": 65536,
+      "height": 4292542531,
+      "sha256": "413d507a907f196b85ff44ed76a61f14520bcc1a056d80d8b8064c5a8499b700"
+    },
+    "14-ley-entry": {
+      "width": 65536,
+      "height": 4292542531,
+      "sha256": "f912f2aab4b912d38081cfbe57959a4441090513e680efa6f2692005a4227136"
+    },
+    "15-paid-ward4-projects": {
+      "width": 65536,
+      "height": 4292542531,
+      "sha256": "7d8e3865d6ac25e625ab5ab0522aa6da6687bcbe839e013686b3bfb11cf2d5ab"
+    },
+    "16-current-goal-detail": {
+      "width": 65536,
+      "height": 4292542531,
+      "sha256": "b2506bdc7fa85fd5fc8dcc4b1acbbd9d7dce8e99f364cda47f1b245a7beb9e80"
+    },
+    "17-paid-star-entry": {
+      "width": 65536,
+      "height": 4292542531,
+      "sha256": "1294dd5facd7a2b59c90b32d9ba30653cb57db5a73257f2cffdfeaa4c8d179f1"
+    },
+    "18-paid-reset-forecasts": {
+      "width": 65536,
+      "height": 4292542531,
+      "sha256": "0b7d6d7f19c60bc87c64b65326492ca1eddc2db6ddebd075906bf80e3d29db76"
+    },
+    "19-post-graduation-research": {
+      "width": 65536,
+      "height": 4292542531,
+      "sha256": "78d55aaa91330891d2bfdcd6cd03c603a81fc20ba8c00b88969c551282b9332f"
+    },
+    "20-paid-graduation-album": {
+      "width": 65536,
+      "height": 4292542531,
+      "sha256": "5b09542c03dabea679654a10fd2abeedfb4c7db14e9f5e7cea1e4c6c8de41a77"
+    }
+  },
+  "actualOnboarding": {
+    "circumBefore": 0.19,
+    "circumAfter": 0.94,
+    "firstUpgradeAfter": 1.41,
+    "generatorRect": {
+      "x": 155.75,
+      "y": 328.62188720703125,
+      "width": 241.5,
+      "height": 187.45001220703125
+    },
+    "condenserRect": {
+      "x": 184.5,
+      "y": 359.671875,
+      "width": 207,
+      "height": 108.67498779296876
+    },
+    "recoveredByMovingNode": true
+  },
+  "uiFixture": "tests/fixtures/codex-navigation.html?case=late",
+  "paidUiCheckpoint": "campaign-part1 ward4 and campaign-part2 graduated, imported as SW1 in dedicated local-origin test slot 2",
+  "notes": "Only this-run screenshots. Fixture zero production is synthetic and excluded from balance findings."
+}

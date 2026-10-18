@@ -1,0 +1,1373 @@
+{
+  "source": "822e368c9d77c49ff35e92d5999b2a76489847a7",
+  "sourceMismatches": [],
+  "economyVersion": 17,
+  "date": "2026-10-19",
+  "timezone": "Asia/Shanghai",
+  "limits": [
+    "Scripted references, not measured human playtime, player averages or optimal completion times.",
+    "Prefix uses runSim configured ordinary known-build policy with instant construction; generative search disabled.",
+    "Parts 1 and 2 use a different explicit adaptive ordinary controller; familiars and native supply automation disabled.",
+    "All routes use fixed registered prices and actual Game purchases/resets; no compile, quote or resource grant flags.",
+    "Checkpoint independent production comparisons do not validate player discovery time or native automation.",
+    "Part 1 process timed out after work 1; part 2 resumes that exact checkpoint. Graduation and post-process exit are separate outcomes."
+  ],
+  "continuity": {
+    "prefixToPart1": {
+      "actual": "16a8563b0782aad3adaf7c4cdd86722992f0f4d08c7d43cbeb2fce9a47c87986",
+      "recorded": "16a8563b0782aad3adaf7c4cdd86722992f0f4d08c7d43cbeb2fce9a47c87986"
+    },
+    "part1ToPart2": {
+      "actual": "a33935be538e2a1b91a54168ab4c1f631adab34206e058faf3413cc7ca6f09ff",
+      "recorded": "a33935be538e2a1b91a54168ab4c1f631adab34206e058faf3413cc7ca6f09ff"
+    },
+    "part2ToSkilled": {
+      "actual": "d89948ae245980c41099a0758679a1ed14582ffd679c061b177eabce193ee184",
+      "recorded": "d89948ae245980c41099a0758679a1ed14582ffd679c061b177eabce193ee184"
+    }
+  },
+  "prefix": {
+    "freshSave": true,
+    "priceDesign": false,
+    "termination": "stage_stop",
+    "hours": 1.95,
+    "options": {
+      "dt": 5,
+      "maxHours": 4,
+      "stopAtWard": 3,
+      "generative": false,
+      "strategy": {
+        "cohort": "ordinary",
+        "decisionSeconds": 30,
+        "evaluationSeconds": 600,
+        "resetPolicy": "growth",
+        "automaticAscend": true,
+        "automaticUnity": true,
+        "growthSearch": true,
+        "reforgeSeconds": 300,
+        "reserveResearchSeconds": 900,
+        "amplifierCircles": [
+          1,
+          4,
+          8
+        ]
+      }
+    },
+    "firstReforge": {
+      "method": "reforge",
+      "automated": false,
+      "t": 1020,
+      "ward": 1,
+      "gain": "32",
+      "before": "11375672.710728262",
+      "crownRate": "0",
+      "permanentForce": 0,
+      "permanentCrown": 0,
+      "permanentAether": 0,
+      "target": "f.fire",
+      "after": "7279.693353874551"
+    },
+    "chapters": [
+      {
+        "ward": 1,
+        "hours": 0.008333333333333333,
+        "manaRate": "25.590948958804898",
+        "aetherRate": "0",
+        "duration": 1.425
+      },
+      {
+        "ward": 2,
+        "hours": 1.4333333333333333,
+        "manaRate": "4360563088558.0625",
+        "aetherRate": "0",
+        "duration": 0.5166666666666666
+      },
+      {
+        "ward": 3,
+        "hours": 1.95,
+        "manaRate": "8.132133267882331e65",
+        "aetherRate": "0",
+        "duration": 0
+      }
+    ],
+    "courseTimes": [
+      {
+        "t": 810,
+        "what": "research r.course.1.1"
+      },
+      {
+        "t": 1410,
+        "what": "research r.course.1.2"
+      },
+      {
+        "t": 2040,
+        "what": "research r.course.1.3"
+      },
+      {
+        "t": 5160,
+        "what": "research r.course.1.4"
+      }
+    ],
+    "longestPurchaseWaits": [
+      {
+        "seconds": 387.5,
+        "after": "u.ampT",
+        "before": "u.condense"
+      },
+      {
+        "seconds": 332.5,
+        "after": "u.condense",
+        "before": "r.course.1.4"
+      },
+      {
+        "seconds": 265.5,
+        "after": "u.ink",
+        "before": "u.aff.fire"
+      },
+      {
+        "seconds": 243.5,
+        "after": "u.insight",
+        "before": "u.ink"
+      },
+      {
+        "seconds": 242.5,
+        "after": "u.insight",
+        "before": "u.ink"
+      },
+      {
+        "seconds": 210,
+        "after": "u.aff.fire",
+        "before": "u.ampT"
+      },
+      {
+        "seconds": 181,
+        "after": "u.ampT",
+        "before": "u.insight"
+      },
+      {
+        "seconds": 176,
+        "after": "u.ink",
+        "before": "u.condense"
+      }
+    ],
+    "wallSeconds": 18.036
+  },
+  "part1": {
+    "run": {
+      "strategyName": "ordinary",
+      "purchases": "adaptive",
+      "deadline": 180000,
+      "wallSeconds": 180.1632873,
+      "completed": false,
+      "exit": null,
+      "signal": "SIGTERM",
+      "error": "spawnSync D:\\environment\\nodejs\\node.exe ETIMEDOUT"
+    },
+    "inputSHA256": "16a8563b0782aad3adaf7c4cdd86722992f0f4d08c7d43cbeb2fce9a47c87986",
+    "boundary": "Continuation of the complete supplied chapter entry, retaining wallets, ledgers, investments, drawings and history. Fresh-campaign provenance must be verified against its prefix report. Drawing and decisions are instant. No resource grants. Familiars and supply automation are disabled for the explicit strategy controller. Funding ticks have a recorded minimum duration; raw ETAs are separate. Prices compile offline only in --compile mode; final verification uses fixed BAL values.",
+    "startTime": 7020,
+    "checkpoints": [
+      {
+        "label": "just-sub",
+        "t": 7037.616676508563,
+        "ward": 3,
+        "rates": {
+          "mana": "1.3519139615303584e76",
+          "insight": "1.597124485087091e78",
+          "aether": "102043834723906.31"
+        },
+        "errors": {
+          "mana": 3.2640556923978334e-14,
+          "insight": 3.2640556923978334e-14,
+          "aether": 1.5312047065141752e-16
+        },
+        "paintStars": []
+      },
+      {
+        "label": "chapter3-end",
+        "t": 10751.484563793147,
+        "ward": 3,
+        "rates": {
+          "mana": "1.109992637176571e89",
+          "insight": "4.050324331455109e92",
+          "aether": "3.932875799646269e18"
+        },
+        "errors": {
+          "mana": 6.55031584528801e-14,
+          "insight": 6.55031584528801e-14,
+          "aether": 0
+        },
+        "paintStars": []
+      },
+      {
+        "label": "ward4",
+        "t": 10751.484563793147,
+        "ward": 4,
+        "rates": {
+          "mana": "1.1341153024837383e96",
+          "insight": "1.890151354679082e98",
+          "aether": "3.932875799646269e19"
+        },
+        "errors": {
+          "mana": 6.55031584528801e-14,
+          "insight": 9.814371537685481e-14,
+          "aether": 0
+        },
+        "paintStars": []
+      },
+      {
+        "label": "first-unity-funding",
+        "t": 11679.349746948648,
+        "ward": 4,
+        "rates": {
+          "mana": "1.20694267287725e108",
+          "insight": "2.3944654807713963e109",
+          "aether": "7.68606758669647e23"
+        },
+        "errors": {
+          "mana": 3.2640556923978334e-14,
+          "insight": 3.2640556923978334e-14,
+          "aether": 1.643130076445207e-14
+        },
+        "paintStars": [
+          "s.paintDust.entry"
+        ]
+      },
+      {
+        "label": "ward5",
+        "t": 20936.556342345088,
+        "ward": 5,
+        "rates": {
+          "mana": "3.3192826780006164e121",
+          "insight": "4.035763409761716e123",
+          "aether": "4.682402143702102e28"
+        },
+        "errors": {
+          "mana": 0,
+          "insight": 0,
+          "aether": 0
+        },
+        "paintStars": [
+          "s.paintDust.entry",
+          "s.paintDust.earth",
+          "s.paintDust.water",
+          "s.paintDust.ampCapacity1",
+          "s.paintDust.section",
+          "s.paintDust.quota1",
+          "s.paintDust.region",
+          "s.paintDust.source1",
+          "s.paintDust.ampCapacity2",
+          "s.paintDust.wind"
+        ]
+      },
+      {
+        "label": "ward6",
+        "t": 34180.67077098878,
+        "ward": 6,
+        "rates": {
+          "mana": "1.9032356118061924e145",
+          "insight": "8.914925599105263e147",
+          "aether": "1.897518338845275e38"
+        },
+        "errors": {
+          "mana": 0,
+          "insight": 0,
+          "aether": 0
+        },
+        "paintStars": [
+          "s.paintDust.entry",
+          "s.paintDust.earth",
+          "s.paintDust.water",
+          "s.paintDust.ampCapacity1",
+          "s.paintDust.section",
+          "s.paintDust.quota1",
+          "s.paintDust.region",
+          "s.paintDust.source1",
+          "s.paintDust.ampCapacity2",
+          "s.paintDust.wind",
+          "s.paintDust.fusion",
+          "s.paintCrown.steam",
+          "s.paintDust.source2",
+          "s.paintCrown.ampCapacity3",
+          "s.paintDust.reference",
+          "s.paintCrown.magma",
+          "s.paintCrown.thunder",
+          "s.paintCrown.fusion1",
+          "s.paintCrown.quota2",
+          "s.paintCrown.boundary",
+          "s.paintCrown.reference1",
+          "s.paintCrown.ampCapacity4",
+          "s.paintCrown.dust",
+          "s.paintCrown.ampCapacity5",
+          "s.paintCrown.source3"
+        ]
+      },
+      {
+        "label": "work0",
+        "t": 34254.46315657495,
+        "ward": 6,
+        "rates": {
+          "mana": "1.6293935305539922e151",
+          "insight": "5.3303940527949605e154",
+          "aether": "1.7776999464865708e40"
+        },
+        "errors": {
+          "mana": 0,
+          "insight": 6.55031584528801e-14,
+          "aether": 1.643130076445207e-14
+        },
+        "paintStars": [
+          "s.paintDust.entry",
+          "s.paintDust.earth",
+          "s.paintDust.water",
+          "s.paintDust.ampCapacity1",
+          "s.paintDust.section",
+          "s.paintDust.quota1",
+          "s.paintDust.region",
+          "s.paintDust.source1",
+          "s.paintDust.ampCapacity2",
+          "s.paintDust.wind",
+          "s.paintDust.fusion",
+          "s.paintCrown.steam",
+          "s.paintDust.source2",
+          "s.paintCrown.ampCapacity3",
+          "s.paintDust.reference",
+          "s.paintCrown.magma",
+          "s.paintCrown.thunder",
+          "s.paintCrown.fusion1",
+          "s.paintCrown.quota2",
+          "s.paintCrown.boundary",
+          "s.paintCrown.reference1",
+          "s.paintCrown.ampCapacity4",
+          "s.paintCrown.dust",
+          "s.paintCrown.ampCapacity5",
+          "s.paintCrown.source3"
+        ]
+      },
+      {
+        "label": "work1",
+        "t": 36059.19243077083,
+        "ward": 6,
+        "rates": {
+          "mana": "2.3122250077949884e153",
+          "insight": "6.574998340198257e156",
+          "aether": "6.4102251300900175e41"
+        },
+        "errors": {
+          "mana": 0,
+          "insight": 0,
+          "aether": 0
+        },
+        "paintStars": [
+          "s.paintDust.entry",
+          "s.paintDust.earth",
+          "s.paintDust.water",
+          "s.paintDust.ampCapacity1",
+          "s.paintDust.section",
+          "s.paintDust.quota1",
+          "s.paintDust.region",
+          "s.paintDust.source1",
+          "s.paintDust.ampCapacity2",
+          "s.paintDust.wind",
+          "s.paintDust.fusion",
+          "s.paintCrown.steam",
+          "s.paintDust.source2",
+          "s.paintCrown.ampCapacity3",
+          "s.paintDust.reference",
+          "s.paintCrown.magma",
+          "s.paintCrown.thunder",
+          "s.paintCrown.fusion1",
+          "s.paintCrown.quota2",
+          "s.paintCrown.boundary",
+          "s.paintCrown.reference1",
+          "s.paintCrown.ampCapacity4",
+          "s.paintCrown.dust",
+          "s.paintCrown.ampCapacity5",
+          "s.paintCrown.source3"
+        ]
+      }
+    ],
+    "longestFunding": [
+      {
+        "label": "r.sub.full",
+        "currency": "aether",
+        "seconds": 3524.357446623997,
+        "advanced": 3524.3574469764326,
+        "t": 31310.038348697373,
+        "ward": 5
+      },
+      {
+        "label": "r.sub.depth3",
+        "currency": "aether",
+        "seconds": 3002.5160373643544,
+        "advanced": 3002.516037664606,
+        "t": 17972.988921916065,
+        "ward": 4
+      },
+      {
+        "label": "r.sub.depth2",
+        "currency": "aether",
+        "seconds": 2100.935055716815,
+        "advanced": 2100.9350559269087,
+        "t": 10751.484563793147,
+        "ward": 3
+      },
+      {
+        "label": "r.amp.9",
+        "currency": "insight",
+        "seconds": 2010.8745130353332,
+        "advanced": 2010.8745132364206,
+        "t": 23441.84796444258,
+        "ward": 5
+      },
+      {
+        "label": "r.ley2",
+        "currency": "insight",
+        "seconds": 1839.1244284873483,
+        "advanced": 1839.1244286712608,
+        "t": 25285.97239311384,
+        "ward": 5
+      },
+      {
+        "label": "work.1",
+        "currency": "aether",
+        "seconds": 1797.0161844956428,
+        "advanced": 1797.0161846753444,
+        "t": 36059.19243077083,
+        "ward": 6
+      },
+      {
+        "label": "r.sub.depth5",
+        "currency": "aether",
+        "seconds": 1749.653709175519,
+        "advanced": 1749.6537093504844,
+        "t": 34180.67077098878,
+        "ward": 5
+      },
+      {
+        "label": "r.sub.inscription",
+        "currency": "aether",
+        "seconds": 1349.4747916558779,
+        "advanced": 1349.4747917908253,
+        "t": 27010.850802788103,
+        "ward": 5
+      },
+      {
+        "label": "r.amp.12",
+        "currency": "aether",
+        "seconds": 1111.478712829777,
+        "advanced": 1111.4787129409249,
+        "t": 32431.017061638297,
+        "ward": 5
+      },
+      {
+        "label": "r.sub.cycle",
+        "currency": "insight",
+        "seconds": 1048.3471775306666,
+        "advanced": 1048.3471776355013,
+        "t": 20936.556342345088,
+        "ward": 4
+      },
+      {
+        "label": "r.sub.resonance",
+        "currency": "insight",
+        "seconds": 905.9195408369961,
+        "advanced": 905.9195409275881,
+        "t": 13535.267027400045,
+        "ward": 4
+      },
+      {
+        "label": "r.amp.8",
+        "currency": "insight",
+        "seconds": 684.777964544418,
+        "advanced": 684.7779646128957,
+        "t": 14307.78378202987,
+        "ward": 4
+      },
+      {
+        "label": "r.amp.eff.3",
+        "currency": "insight",
+        "seconds": 655.6891021560201,
+        "advanced": 655.689102221589,
+        "t": 14963.47288425146,
+        "ward": 4
+      },
+      {
+        "label": "r.amp.11",
+        "currency": "aether",
+        "seconds": 599.5745373612762,
+        "advanced": 599.5745374212336,
+        "t": 27756.72483399944,
+        "ward": 5
+      },
+      {
+        "label": "r.sub.follow",
+        "currency": "insight",
+        "seconds": 508.14045663698425,
+        "advanced": 508.1404566877983,
+        "t": 12465.030510158545,
+        "ward": 4
+      }
+    ],
+    "lastEvent": {
+      "kind": "support-investment",
+      "goal": "r.sub.follow3",
+      "id": "u.ampT",
+      "previousETA": 95948927807426.25,
+      "projectedETA": 91663852074358.84,
+      "t": 36062.41016874005,
+      "ward": 6,
+      "depth": 7,
+      "amplifierDepth": 13,
+      "amplifierEfficiency": 0.63,
+      "amplifierFullDepth": 3,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1,
+        "coupling": "inscription"
+      },
+      "follow": 0.0012,
+      "slots": 18,
+      "capacity": 325
+    }
+  },
+  "part2": {
+    "run": {
+      "strategyName": "ordinary",
+      "purchases": "adaptive",
+      "deadline": 240000,
+      "wallSeconds": 240.1350222,
+      "completed": false,
+      "exit": null,
+      "signal": "SIGTERM",
+      "error": "spawnSync D:\\environment\\nodejs\\node.exe ETIMEDOUT"
+    },
+    "inputSHA256": "a33935be538e2a1b91a54168ab4c1f631adab34206e058faf3413cc7ca6f09ff",
+    "boundary": "Continuation of the complete supplied chapter entry, retaining wallets, ledgers, investments, drawings and history. Fresh-campaign provenance must be verified against its prefix report. Drawing and decisions are instant. No resource grants. Familiars and supply automation are disabled for the explicit strategy controller. Funding ticks have a recorded minimum duration; raw ETAs are separate. Prices compile offline only in --compile mode; final verification uses fixed BAL values.",
+    "startTime": 36059.19243077083,
+    "graduationCompleted": true,
+    "ending": true,
+    "totalPlayTime": 140925.87482691128,
+    "elapsed": 104866.68239614044,
+    "post": {
+      "start": 140925.87482691128,
+      "budgetHours": 12,
+      "goals": []
+    },
+    "checkpoints": [
+      {
+        "label": "ward6",
+        "t": 36059.19243077083,
+        "ward": 6,
+        "rates": {
+          "mana": "2.3122250077949884e153",
+          "insight": "6.574998340198257e156",
+          "aether": "6.4102251300900175e41"
+        },
+        "errors": {
+          "mana": 0,
+          "insight": 0,
+          "aether": 0
+        },
+        "paintStars": [
+          "s.paintDust.entry",
+          "s.paintDust.earth",
+          "s.paintDust.water",
+          "s.paintDust.ampCapacity1",
+          "s.paintDust.section",
+          "s.paintDust.quota1",
+          "s.paintDust.region",
+          "s.paintDust.source1",
+          "s.paintDust.ampCapacity2",
+          "s.paintDust.wind",
+          "s.paintDust.fusion",
+          "s.paintCrown.steam",
+          "s.paintDust.source2",
+          "s.paintCrown.ampCapacity3",
+          "s.paintDust.reference",
+          "s.paintCrown.magma",
+          "s.paintCrown.thunder",
+          "s.paintCrown.fusion1",
+          "s.paintCrown.quota2",
+          "s.paintCrown.boundary",
+          "s.paintCrown.reference1",
+          "s.paintCrown.ampCapacity4",
+          "s.paintCrown.dust",
+          "s.paintCrown.ampCapacity5",
+          "s.paintCrown.source3"
+        ]
+      },
+      {
+        "label": "work2",
+        "t": 44649.47226376383,
+        "ward": 6,
+        "rates": {
+          "mana": "9.190386767956447e167",
+          "insight": "3.2830850478584064e172",
+          "aether": "3.394901428732213e44"
+        },
+        "errors": {
+          "mana": 1.3078427230082605e-13,
+          "insight": 6.55031584528801e-14,
+          "aether": 0
+        },
+        "paintStars": [
+          "s.paintDust.entry",
+          "s.paintDust.earth",
+          "s.paintDust.water",
+          "s.paintDust.ampCapacity1",
+          "s.paintDust.section",
+          "s.paintDust.quota1",
+          "s.paintDust.region",
+          "s.paintDust.source1",
+          "s.paintDust.ampCapacity2",
+          "s.paintDust.wind",
+          "s.paintDust.fusion",
+          "s.paintCrown.steam",
+          "s.paintDust.source2",
+          "s.paintCrown.ampCapacity3",
+          "s.paintDust.reference",
+          "s.paintCrown.magma",
+          "s.paintCrown.thunder",
+          "s.paintCrown.fusion1",
+          "s.paintCrown.quota2",
+          "s.paintCrown.boundary",
+          "s.paintCrown.reference1",
+          "s.paintCrown.ampCapacity4",
+          "s.paintCrown.dust",
+          "s.paintCrown.ampCapacity5",
+          "s.paintCrown.source3",
+          "s.paintCrown.fusion2",
+          "s.paintCrown.reference2",
+          "s.paintCrown.source4",
+          "s.paintSeal.ampFollow",
+          "s.paintCrown.quota3",
+          "s.paintCrown.symmetry"
+        ]
+      },
+      {
+        "label": "work3",
+        "t": 48522.44555554559,
+        "ward": 6,
+        "rates": {
+          "mana": "1.194396804567186e173",
+          "insight": "1.5913880358941581e177",
+          "aether": "1.0119992925008388e46"
+        },
+        "errors": {
+          "mana": 0,
+          "insight": 6.55031584528801e-14,
+          "aether": 3.2640556923978334e-14
+        },
+        "paintStars": [
+          "s.paintDust.entry",
+          "s.paintDust.earth",
+          "s.paintDust.water",
+          "s.paintDust.ampCapacity1",
+          "s.paintDust.section",
+          "s.paintDust.quota1",
+          "s.paintDust.region",
+          "s.paintDust.source1",
+          "s.paintDust.ampCapacity2",
+          "s.paintDust.wind",
+          "s.paintDust.fusion",
+          "s.paintCrown.steam",
+          "s.paintDust.source2",
+          "s.paintCrown.ampCapacity3",
+          "s.paintDust.reference",
+          "s.paintCrown.magma",
+          "s.paintCrown.thunder",
+          "s.paintCrown.fusion1",
+          "s.paintCrown.quota2",
+          "s.paintCrown.boundary",
+          "s.paintCrown.reference1",
+          "s.paintCrown.ampCapacity4",
+          "s.paintCrown.dust",
+          "s.paintCrown.ampCapacity5",
+          "s.paintCrown.source3",
+          "s.paintCrown.fusion2",
+          "s.paintCrown.reference2",
+          "s.paintCrown.source4",
+          "s.paintSeal.ampFollow",
+          "s.paintCrown.quota3",
+          "s.paintCrown.symmetry",
+          "s.paintCrown.symmetry1",
+          "s.paintSeal.ampFollow1"
+        ]
+      },
+      {
+        "label": "work4",
+        "t": 59315.310830804585,
+        "ward": 6,
+        "rates": {
+          "mana": "1.0118961652194671e179",
+          "insight": "9.937080782247246e183",
+          "aether": "2.851962566145699e47"
+        },
+        "errors": {
+          "mana": 6.55031584528801e-14,
+          "insight": 0,
+          "aether": 3.2640556923978864e-14
+        },
+        "paintStars": [
+          "s.paintDust.entry",
+          "s.paintDust.earth",
+          "s.paintDust.water",
+          "s.paintDust.ampCapacity1",
+          "s.paintDust.section",
+          "s.paintDust.quota1",
+          "s.paintDust.region",
+          "s.paintDust.source1",
+          "s.paintDust.ampCapacity2",
+          "s.paintDust.wind",
+          "s.paintDust.fusion",
+          "s.paintCrown.steam",
+          "s.paintDust.source2",
+          "s.paintCrown.ampCapacity3",
+          "s.paintDust.reference",
+          "s.paintCrown.magma",
+          "s.paintCrown.thunder",
+          "s.paintCrown.fusion1",
+          "s.paintCrown.quota2",
+          "s.paintCrown.boundary",
+          "s.paintCrown.reference1",
+          "s.paintCrown.ampCapacity4",
+          "s.paintCrown.dust",
+          "s.paintCrown.ampCapacity5",
+          "s.paintCrown.source3",
+          "s.paintCrown.fusion2",
+          "s.paintCrown.reference2",
+          "s.paintCrown.source4",
+          "s.paintSeal.ampFollow",
+          "s.paintCrown.quota3",
+          "s.paintCrown.symmetry",
+          "s.paintCrown.symmetry1",
+          "s.paintSeal.ampFollow1"
+        ]
+      },
+      {
+        "label": "work5",
+        "t": 62928.96760816808,
+        "ward": 6,
+        "rates": {
+          "mana": "7.781905914823268e180",
+          "insight": "7.636576752166839e185",
+          "aether": "5.699774118154081e48"
+        },
+        "errors": {
+          "mana": 6.55031584528801e-14,
+          "insight": 6.55031584528801e-14,
+          "aether": 3.2640556923978864e-14
+        },
+        "paintStars": [
+          "s.paintDust.entry",
+          "s.paintDust.earth",
+          "s.paintDust.water",
+          "s.paintDust.ampCapacity1",
+          "s.paintDust.section",
+          "s.paintDust.quota1",
+          "s.paintDust.region",
+          "s.paintDust.source1",
+          "s.paintDust.ampCapacity2",
+          "s.paintDust.wind",
+          "s.paintDust.fusion",
+          "s.paintCrown.steam",
+          "s.paintDust.source2",
+          "s.paintCrown.ampCapacity3",
+          "s.paintDust.reference",
+          "s.paintCrown.magma",
+          "s.paintCrown.thunder",
+          "s.paintCrown.fusion1",
+          "s.paintCrown.quota2",
+          "s.paintCrown.boundary",
+          "s.paintCrown.reference1",
+          "s.paintCrown.ampCapacity4",
+          "s.paintCrown.dust",
+          "s.paintCrown.ampCapacity5",
+          "s.paintCrown.source3",
+          "s.paintCrown.fusion2",
+          "s.paintCrown.reference2",
+          "s.paintCrown.source4",
+          "s.paintSeal.ampFollow",
+          "s.paintCrown.quota3",
+          "s.paintCrown.symmetry",
+          "s.paintCrown.symmetry1",
+          "s.paintSeal.ampFollow1"
+        ]
+      },
+      {
+        "label": "work6",
+        "t": 140925.87482691128,
+        "ward": 6,
+        "rates": {
+          "mana": "1.130464583064959e190",
+          "insight": "5.656940287071255e195",
+          "aether": "1.3199683262035249e50"
+        },
+        "errors": {
+          "mana": 6.55031584528801e-14,
+          "insight": 0,
+          "aether": 1.6431300764451935e-14
+        },
+        "paintStars": [
+          "s.paintDust.entry",
+          "s.paintDust.earth",
+          "s.paintDust.water",
+          "s.paintDust.ampCapacity1",
+          "s.paintDust.section",
+          "s.paintDust.quota1",
+          "s.paintDust.region",
+          "s.paintDust.source1",
+          "s.paintDust.ampCapacity2",
+          "s.paintDust.wind",
+          "s.paintDust.fusion",
+          "s.paintCrown.steam",
+          "s.paintDust.source2",
+          "s.paintCrown.ampCapacity3",
+          "s.paintDust.reference",
+          "s.paintCrown.magma",
+          "s.paintCrown.thunder",
+          "s.paintCrown.fusion1",
+          "s.paintCrown.quota2",
+          "s.paintCrown.boundary",
+          "s.paintCrown.reference1",
+          "s.paintCrown.ampCapacity4",
+          "s.paintCrown.dust",
+          "s.paintCrown.ampCapacity5",
+          "s.paintCrown.source3",
+          "s.paintCrown.fusion2",
+          "s.paintCrown.reference2",
+          "s.paintCrown.source4",
+          "s.paintSeal.ampFollow",
+          "s.paintCrown.quota3",
+          "s.paintCrown.symmetry",
+          "s.paintCrown.symmetry1",
+          "s.paintSeal.ampFollow1",
+          "s.paintSeal.boundary1",
+          "s.paintSeal.reference3",
+          "s.paintSeal.symmetry2",
+          "s.paintSeal.ampCapacity6",
+          "s.paintSeal.ampFollow2"
+        ]
+      },
+      {
+        "label": "graduated",
+        "t": 140925.87482691128,
+        "ward": 6,
+        "rates": {
+          "mana": "1.130464583064959e190",
+          "insight": "5.656940287071255e195",
+          "aether": "1.3199683262035249e50"
+        },
+        "errors": {
+          "mana": 6.55031584528801e-14,
+          "insight": 0,
+          "aether": 1.6431300764451935e-14
+        },
+        "paintStars": [
+          "s.paintDust.entry",
+          "s.paintDust.earth",
+          "s.paintDust.water",
+          "s.paintDust.ampCapacity1",
+          "s.paintDust.section",
+          "s.paintDust.quota1",
+          "s.paintDust.region",
+          "s.paintDust.source1",
+          "s.paintDust.ampCapacity2",
+          "s.paintDust.wind",
+          "s.paintDust.fusion",
+          "s.paintCrown.steam",
+          "s.paintDust.source2",
+          "s.paintCrown.ampCapacity3",
+          "s.paintDust.reference",
+          "s.paintCrown.magma",
+          "s.paintCrown.thunder",
+          "s.paintCrown.fusion1",
+          "s.paintCrown.quota2",
+          "s.paintCrown.boundary",
+          "s.paintCrown.reference1",
+          "s.paintCrown.ampCapacity4",
+          "s.paintCrown.dust",
+          "s.paintCrown.ampCapacity5",
+          "s.paintCrown.source3",
+          "s.paintCrown.fusion2",
+          "s.paintCrown.reference2",
+          "s.paintCrown.source4",
+          "s.paintSeal.ampFollow",
+          "s.paintCrown.quota3",
+          "s.paintCrown.symmetry",
+          "s.paintCrown.symmetry1",
+          "s.paintSeal.ampFollow1",
+          "s.paintSeal.boundary1",
+          "s.paintSeal.reference3",
+          "s.paintSeal.symmetry2",
+          "s.paintSeal.ampCapacity6",
+          "s.paintSeal.ampFollow2"
+        ]
+      },
+      {
+        "label": "post-entry",
+        "t": 140925.87482691128,
+        "ward": 6,
+        "rates": {
+          "mana": "1.130464583064959e190",
+          "insight": "5.656940287071255e195",
+          "aether": "1.3199683262035249e50"
+        },
+        "errors": {
+          "mana": 6.55031584528801e-14,
+          "insight": 0,
+          "aether": 1.6431300764451935e-14
+        },
+        "paintStars": [
+          "s.paintDust.entry",
+          "s.paintDust.earth",
+          "s.paintDust.water",
+          "s.paintDust.ampCapacity1",
+          "s.paintDust.section",
+          "s.paintDust.quota1",
+          "s.paintDust.region",
+          "s.paintDust.source1",
+          "s.paintDust.ampCapacity2",
+          "s.paintDust.wind",
+          "s.paintDust.fusion",
+          "s.paintCrown.steam",
+          "s.paintDust.source2",
+          "s.paintCrown.ampCapacity3",
+          "s.paintDust.reference",
+          "s.paintCrown.magma",
+          "s.paintCrown.thunder",
+          "s.paintCrown.fusion1",
+          "s.paintCrown.quota2",
+          "s.paintCrown.boundary",
+          "s.paintCrown.reference1",
+          "s.paintCrown.ampCapacity4",
+          "s.paintCrown.dust",
+          "s.paintCrown.ampCapacity5",
+          "s.paintCrown.source3",
+          "s.paintCrown.fusion2",
+          "s.paintCrown.reference2",
+          "s.paintCrown.source4",
+          "s.paintSeal.ampFollow",
+          "s.paintCrown.quota3",
+          "s.paintCrown.symmetry",
+          "s.paintCrown.symmetry1",
+          "s.paintSeal.ampFollow1",
+          "s.paintSeal.boundary1",
+          "s.paintSeal.reference3",
+          "s.paintSeal.symmetry2",
+          "s.paintSeal.ampCapacity6",
+          "s.paintSeal.ampFollow2"
+        ]
+      }
+    ],
+    "longestFunding": [
+      {
+        "label": "r.sub.follow4",
+        "currency": "insight",
+        "seconds": 55915.49019438184,
+        "advanced": 55915.49019997339,
+        "t": 122402.6038754909,
+        "ward": 6
+      },
+      {
+        "label": "work.4",
+        "currency": "insight",
+        "seconds": 8352.833192689988,
+        "advanced": 8352.833193525272,
+        "t": 59315.310830804585,
+        "ward": 6
+      },
+      {
+        "label": "work.6",
+        "currency": "insight",
+        "seconds": 6792.593014915097,
+        "advanced": 6792.593015594357,
+        "t": 140925.87482691128,
+        "ward": 6
+      },
+      {
+        "label": "ascend",
+        "currency": "mana",
+        "seconds": 4297.201938662999,
+        "advanced": 4297.201939092719,
+        "t": 126706.80581458361,
+        "ward": 6
+      },
+      {
+        "label": "r.amp.16",
+        "currency": "insight",
+        "seconds": 4114.2467944670325,
+        "advanced": 4114.246794878457,
+        "t": 131407.33892658626,
+        "ward": 6
+      },
+      {
+        "label": "work.5",
+        "currency": "aether",
+        "seconds": 3593.7663176308415,
+        "advanced": 3593.7663179902183,
+        "t": 62928.96760816808,
+        "ward": 6
+      },
+      {
+        "label": "work.3",
+        "currency": "aether",
+        "seconds": 3578.646252235885,
+        "advanced": 3578.64625259375,
+        "t": 48503.90779500858,
+        "ward": 6
+      },
+      {
+        "label": "work.2",
+        "currency": "insight",
+        "seconds": 2926.5800970450778,
+        "advanced": 2926.580097337736,
+        "t": 44649.47226376383,
+        "ward": 6
+      },
+      {
+        "label": "investment:u.ampT",
+        "currency": "mana",
+        "seconds": 1739.613916041278,
+        "advanced": 1739.6139162152392,
+        "t": 134133.28181131693,
+        "ward": 6
+      },
+      {
+        "label": "investment:u.ampT",
+        "currency": "mana",
+        "seconds": 1535.2152980437427,
+        "advanced": 1535.2152981972642,
+        "t": 65173.433242942294,
+        "ward": 6
+      },
+      {
+        "label": "investment:u.insight",
+        "currency": "mana",
+        "seconds": 1313.6804324438356,
+        "advanced": 1313.6804325752037,
+        "t": 66487.1136755175,
+        "ward": 6
+      },
+      {
+        "label": "r.amp.14",
+        "currency": "insight",
+        "seconds": 1132.4192139634988,
+        "advanced": 1132.4192140767407,
+        "t": 39318.0683655349,
+        "ward": 6
+      },
+      {
+        "label": "r.amp.eff.5",
+        "currency": "insight",
+        "seconds": 1132.4192138502597,
+        "advanced": 1132.4192139635015,
+        "t": 40450.4875794984,
+        "ward": 6
+      },
+      {
+        "label": "ascend",
+        "currency": "mana",
+        "seconds": 891.8120946491262,
+        "advanced": 891.8120947383073,
+        "t": 37968.11386520318,
+        "ward": 6
+      },
+      {
+        "label": "investment:u.insight",
+        "currency": "mana",
+        "seconds": 808.4670780422636,
+        "advanced": 808.4670781231102,
+        "t": 50962.47763727931,
+        "ward": 6
+      }
+    ],
+    "finalFollow": {
+      "kind": "research",
+      "id": "r.sub.follow4",
+      "cost": {
+        "insight": "1.6999999999999797e197"
+      },
+      "fixedBefore": {
+        "fire": "3.4711095785815416e16",
+        "aether": "7523917344401.755"
+      },
+      "fixedAfter": {
+        "fire": "3.4711095785815416e16",
+        "aether": "7523917344401.755"
+      },
+      "t": 122402.6038754909,
+      "ward": 6,
+      "depth": 10,
+      "amplifierDepth": 15,
+      "amplifierEfficiency": 0.67,
+      "amplifierFullDepth": 3,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1,
+        "coupling": "inscription"
+      },
+      "follow": 0.0018,
+      "slots": 19,
+      "capacity": 349
+    },
+    "finalAlbum": [
+      {
+        "slot": 0,
+        "stage": 3,
+        "name": "内切共圆六芒",
+        "P": 558818.479936493,
+        "named": [
+          "named.yantra",
+          "named.hexagram"
+        ]
+      },
+      {
+        "slot": 1,
+        "stage": 3,
+        "name": "黄金同心和声",
+        "P": 33981.10986344293,
+        "named": [
+          "named.yantra",
+          "named.golden"
+        ]
+      },
+      {
+        "slot": 2,
+        "stage": 3,
+        "name": "双圆透镜围核",
+        "P": 1098311.61467345,
+        "named": [
+          "named.hexagram"
+        ]
+      },
+      {
+        "slot": 3,
+        "stage": 3,
+        "name": "六重对称嵌套",
+        "P": 18519.94428427562,
+        "named": [
+          "named.hexagram"
+        ]
+      },
+      {
+        "slot": 4,
+        "stage": 3,
+        "name": "十二瓣独室玫瑰",
+        "P": 75778.95427540931,
+        "named": []
+      },
+      {
+        "slot": 5,
+        "stage": 3,
+        "name": "八重整数格交汇",
+        "P": 543.8483830296888,
+        "named": []
+      },
+      {
+        "slot": 6,
+        "stage": 3,
+        "name": "九重整数格室利衍图",
+        "P": 999.1950730317976,
+        "named": [
+          "named.yantra"
+        ]
+      }
+    ],
+    "lastEvent": {
+      "kind": "drawing-change",
+      "sources": {
+        "fire": "d619",
+        "aether": "d651"
+      },
+      "references": {
+        "fire": 12,
+        "aether": 12
+      },
+      "output": {
+        "fire": "4.095107177891686e16",
+        "aether": "8572922057208.213"
+      },
+      "t": 140925.87482691128,
+      "ward": 6,
+      "depth": 10,
+      "amplifierDepth": 16,
+      "amplifierEfficiency": 0.67,
+      "amplifierFullDepth": 3,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1,
+        "coupling": "inscription"
+      },
+      "follow": 0.0018,
+      "slots": 20,
+      "capacity": 355
+    }
+  },
+  "sameCheckpointStrongerConstruction": {
+    "run": {
+      "strategyName": "skilled",
+      "purchases": "adaptive",
+      "deadline": 60000,
+      "wallSeconds": 60.1142926,
+      "completed": false,
+      "exit": null,
+      "signal": "SIGTERM",
+      "error": "spawnSync D:\\environment\\nodejs\\node.exe ETIMEDOUT"
+    },
+    "inputSHA256": "d89948ae245980c41099a0758679a1ed14582ffd679c061b177eabce193ee184",
+    "startTime": 62928.96760816808,
+    "longestFunding": [
+      {
+        "label": "investment:u.ampT",
+        "currency": "mana",
+        "seconds": 1535.2152980437427,
+        "advanced": 1535.2152981972642,
+        "t": 65173.433242942294,
+        "ward": 6
+      },
+      {
+        "label": "investment:u.insight",
+        "currency": "mana",
+        "seconds": 1313.6804324438356,
+        "advanced": 1313.6804325752037,
+        "t": 66487.1136755175,
+        "ward": 6
+      },
+      {
+        "label": "investment:u.ink2",
+        "currency": "mana",
+        "seconds": 447.21088339285745,
+        "advanced": 447.21088343757856,
+        "t": 63638.21794474503,
+        "ward": 6
+      },
+      {
+        "label": "investment:u.ampT",
+        "currency": "mana",
+        "seconds": 77.00714144982314,
+        "advanced": 77.00714145752386,
+        "t": 63122.805959518075,
+        "ward": 6
+      },
+      {
+        "label": "investment:u.insight",
+        "currency": "mana",
+        "seconds": 68.20110178256104,
+        "advanced": 68.20110178938116,
+        "t": 63191.00706130746,
+        "ward": 6
+      },
+      {
+        "label": "investment:u.magma",
+        "currency": "magma",
+        "seconds": 22.665464169817152,
+        "advanced": 22.6654641720837,
+        "t": 63028.22589200902,
+        "ward": 6
+      },
+      {
+        "label": "investment:u.ink2",
+        "currency": "mana",
+        "seconds": 17.57292604977887,
+        "advanced": 17.572926051536164,
+        "t": 63045.79881806055,
+        "ward": 6
+      },
+      {
+        "label": "investment:u.insight",
+        "currency": "mana",
+        "seconds": 12.57078006431675,
+        "advanced": 12.570780065573828,
+        "t": 62981.17818720983,
+        "ward": 6
+      },
+      {
+        "label": "investment:u.ampT",
+        "currency": "mana",
+        "seconds": 9.973816678518547,
+        "advanced": 9.973816679515929,
+        "t": 62996.738627110964,
+        "ward": 6
+      },
+      {
+        "label": "investment:u.dust",
+        "currency": "dust",
+        "seconds": 4.321800725535942,
+        "advanced": 4.321800725968123,
+        "t": 63001.060427836936,
+        "ward": 6
+      },
+      {
+        "label": "investment:u.thunder",
+        "currency": "thunder",
+        "seconds": 3.8036514610987533,
+        "advanced": 3.8036514614791184,
+        "t": 62986.76481043145,
+        "ward": 6
+      },
+      {
+        "label": "investment:u.ampT",
+        "currency": "mana",
+        "seconds": 2.5129226654881576,
+        "advanced": 2.51292266573945,
+        "t": 62951.08432803555,
+        "ward": 6
+      },
+      {
+        "label": "investment:u.ampT",
+        "currency": "mana",
+        "seconds": 2.203343560060194,
+        "advanced": 2.2033435602805285,
+        "t": 62960.78767159583,
+        "ward": 6
+      },
+      {
+        "label": "investment:u.insight",
+        "currency": "mana",
+        "seconds": 2.1519052065451296,
+        "advanced": 2.15190520676032,
+        "t": 62962.939576802586,
+        "ward": 6
+      },
+      {
+        "label": "investment:u.insight",
+        "currency": "mana",
+        "seconds": 2.0573194616588726,
+        "advanced": 2.0573194618646045,
+        "t": 62934.29477476511,
+        "ward": 6
+      }
+    ],
+    "lastEvent": {
+      "kind": "fund",
+      "label": "investment:u.insight",
+      "currency": "mana",
+      "rate": "6.089713614229568e186",
+      "seconds": 1313.6804324438356,
+      "advanced": 1313.6804325752037,
+      "configuration": {
+        "currency": "mana",
+        "generators": 7,
+        "amplifiers": 12
+      },
+      "t": 66487.1136755175,
+      "ward": 6,
+      "depth": 10,
+      "amplifierDepth": 15,
+      "amplifierEfficiency": 0.67,
+      "amplifierFullDepth": 3,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1,
+        "coupling": "inscription"
+      },
+      "follow": 0.00145,
+      "slots": 19,
+      "capacity": 349
+    },
+    "comparisonAllowed": false,
+    "limits": "Same paid work-5 input, different legal construction strategy. An unfinished deadline is not a timing result."
+  }
+}
