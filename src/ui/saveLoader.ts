@@ -8,6 +8,7 @@ import type { SavePatch } from '../core/save/parts'
 import { t } from '../i18n'
 import { backupRetiredStage } from '../core/save/retiredBackup'
 import { needsChapterMigrationBackup } from '../core/save/chapterMigration'
+import { recoverSave, type RecoveryMode } from '../core/save/compatibility'
 
 export const SAVE_LOAD_TIMEOUT_MS = 10_000
 
@@ -102,4 +103,23 @@ export async function readSaveInBackground(raw: string): Promise<GameState> {
 export function readSaveCodeInBackground(code: string): Promise<GameState> {
   if (!code.trim().startsWith('SW1.')) return Promise.reject(new Error('prefix'))
   return readSaveInBackground(code)
+}
+
+/** Explicit consent path; bypasses historical progress migrations and isolates bad entries. */
+export async function readRecoveryInBackground(raw:string,mode:RecoveryMode):Promise<GameState> {
+  checkSaveText(raw)
+  let worker:Worker|undefined
+  try {if(typeof Worker!=='undefined')worker=new Worker(new URL('./compute.worker.ts',import.meta.url),{type:'module',name:'saveLoad'})} catch {/* Bounded worker-less fallback below. */}
+  if(!worker) {
+    checkSaveText(raw,SYNCHRONOUS_SAVE_LIMIT)
+    return new Game(recoverSave(raw,mode)).state
+  }
+  const active=worker
+  try {return await new Promise<GameState>((resolve,reject)=>{
+    const timer=setTimeout(()=>{active.terminate();reject(new Error(t('save.load.timeout')))},SAVE_LOAD_TIMEOUT_MS*3)
+    active.onmessage=({data})=>{clearTimeout(timer);if(data.error)reject(new Error(data.error));else try{resolve(deserialize(data.raw))}catch(e){reject(e)}}
+    active.onerror=()=>{clearTimeout(timer);reject(new Error('save recovery worker failed'))}
+    active.onmessageerror=()=>{clearTimeout(timer);reject(new Error('save recovery worker failed'))}
+    active.postMessage({id:1,kind:'recover',raw,mode})
+  })} finally {active.terminate()}
 }

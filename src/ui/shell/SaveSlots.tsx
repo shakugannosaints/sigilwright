@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { fmtDuration, t, useLocale } from '../../i18n'
 
 import type { SaveSlotInfo } from '../../core/save/slots'
-import { activeSaveSlot, canCreateActiveSave, canPlaySave, deleteSaveSlotPersisted, exportSlotSavePersisted, game, renameSaveSlot, replaceSaveSlotPersisted, saveIsBusy, saveSlotInfos, switchSaveSlotPersisted } from '../runtime'
+import { activeSaveSlot, canCreateActiveSave, canPlaySave, deleteSaveSlotPersisted, exportSlotSavePersisted, game, readCompatibilitySource, renameSaveSlot, replaceSaveSlotPersisted, saveIsBusy, saveSlotInfos, switchSaveSlotPersisted } from '../runtime'
 import { Game } from '../../core/economy/game'
 import { readSaveCodeInBackground } from '../saveLoader'
 import { downloadText } from '../kit/download'
@@ -14,6 +14,7 @@ import { useSaveSlotsChange, useUI } from '../store'
 import { Icon } from '../kit/Icon'
 import './saveSlots.css'
 import './speedrun.css'
+import { SaveHeritagePanel } from './SaveCompatibility'
 
 function SlotCard({ info }: { info: SaveSlotInfo }) {
   useLocale()
@@ -49,6 +50,12 @@ function SlotCard({ info }: { info: SaveSlotInfo }) {
     {fresh && !info.damaged && <label className="save-slot-mode"><input type="checkbox" checked={speedrun} onChange={e => setSpeedrun(e.target.checked)} />{t('speedrun.create')}</label>}
     {info.exists && info.lastSeen > 0 && <p className="save-slot-date faint"><GlossaryText>{t('settings.slots.last', { time: new Date(info.lastSeen).toLocaleString('zh-CN') })}</GlossaryText></p>}
     <div className="save-slot-actions">
+      {info.exists&&!info.unavailable&&<button className="btn ghost sm" disabled={reading||saveIsBusy()} onClick={async()=>{
+        setReading(true)
+        try {const raw=await readCompatibilitySource(info.id);if(mounted.current)manage({kind:'save-compatibility',raw,sourceSlot:info.id})}
+        catch{if(mounted.current)setMessage('save.restore.invalid')}
+        finally{if(mounted.current)setReading(false)}
+      }}>{t('save.compatibility.open')}</button>}
       <button className={`btn sm ${active && !fresh ? 'ghost' : 'primary'}`} disabled={saveIsBusy() || (active && !fresh) || info.damaged} onClick={async () => {
         const result = await switchSaveSlotPersisted(info.id, fresh ? speedrun ? 'speedrun' : 'normal' : undefined)
         if (!result.ok) setMessage(`settings.slots.${result.reason}`)
@@ -61,7 +68,7 @@ function SlotCard({ info }: { info: SaveSlotInfo }) {
         try {setMessage(await downloadRawSave(info.id)?'save.backup.done':'save.backup.partial')} catch {setMessage('settings.slots.storage')}
         finally {setBackingUp(false)}
       }}><Icon name="export" size={14}/>{t('save.backup.raw')}</button>}
-      {info.damaged&&<><input ref={fileInput} type="file" accept=".txt,text/plain" hidden aria-label={t('save.restore.file')} onChange={async event=>{
+      {info.damaged&&<><input ref={fileInput} type="file" accept=".txt,.json,text/plain,application/json" hidden aria-label={t('save.restore.file')} onChange={async event=>{
         const file=event.target.files?.[0];event.target.value=''
         if(!file)return
         setReading(true)
@@ -75,7 +82,7 @@ function SlotCard({ info }: { info: SaveSlotInfo }) {
             toast({tone:ok?'gold':'plain',titleKey:ok?'settings.import.done':'settings.slots.storage'})
             if(ok&&!active)manage({kind:'settings',tab:'save'})
           }})
-        } catch {if(mounted.current)setMessage('save.restore.invalid')}
+        } catch {if(mounted.current){try{const text=await file.text();manage({kind:'save-compatibility',raw:text,sourceSlot:info.id})}catch{setMessage('save.restore.invalid')}}}
         finally {if(mounted.current)setReading(false)}
       }}/><button className="btn ghost sm" disabled={reading||saveIsBusy()} onClick={()=>fileInput.current?.click()}><Icon name="import" size={14}/>{t('save.restore.file')}</button></>}
       {info.exists && <button className="btn ghost sm save-slot-delete" disabled={saveIsBusy()} onClick={() => manage({
@@ -98,6 +105,7 @@ export function SaveSlotsPanel() {
   const [backup,setBackup]=useState(false)
   useEffect(()=>{let mounted=true;void readRetiredBackups().then(rows=>{if(mounted)setBackup(rows.length>0)}).catch(()=>{});return()=>{mounted=false}},[])
   return <div className="save-slots">
+    <SaveHeritagePanel/>
     {backup&&<button className="btn ghost sm" onClick={()=>void downloadRetiredBackup().catch(()=>useUI.getState().toast({tone:'plain',titleKey:'settings.slots.storage'}))}>{t('settings.slots.retiredBackup')}</button>}
     <p className="save-slots-help dim"><GlossaryText>{t('settings.slots.help')}</GlossaryText></p>
     {saveSlotInfos().map(info => <SlotCard key={info.id} info={info} />)}

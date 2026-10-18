@@ -4,6 +4,7 @@ import { readRawSaveSlot,readSaveImages } from '../src/core/save/indexed'
 import { joinSave,SavePartsBuilder } from '../src/core/save/parts'
 import { newState } from '../src/core/economy/state'
 import { deserialize } from '../src/core/save/save'
+import { recoverSave } from '../src/core/save/compatibility'
 
 // Only adapts IDB event delivery; compression, manifests and byte export are real.
 function reader(heads:unknown[],records:unknown[]) {
@@ -16,6 +17,12 @@ function reader(heads:unknown[],records:unknown[]) {
 }
 afterEach(()=>vi.unstubAllGlobals())
 describe('database corruption isolation and original backups',()=>{
+  it('reads the independent archive record after a real compression and manifest round trip',async()=>{
+    const state=recoverSave(JSON.stringify(newState()),'restart'),image={...new SavePartsBuilder().capture(state),seq:1}
+    const records=Object.entries(image.records).map(([key,value])=>({key:[1,key],data:zlibSync(strToU8(value))}))
+    const images=await readSaveImages(reader([{...image,slot:1}],records))
+    expect(deserialize(joinSave(images[1])!).heritage).toEqual(state.heritage)
+  })
   it('isolates a damaged referenced record and still reads a healthy slot',async()=>{
     const state=newState();state.studioDraft={name:'草稿',doc:{nextSeq:1,shapes:[]}}
     const image={...new SavePartsBuilder().capture(state),seq:1}

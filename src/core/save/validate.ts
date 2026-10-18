@@ -29,6 +29,18 @@ export function validateSaveData(value: unknown): asserts value is Json {
   if (!record(value)) bad('root')
   const version = Number(value.schema ?? 1)
   if (!Number.isInteger(version) || version < 1 || version > SCHEMA) bad('schema')
+  if(value.heritage!=null){
+    const h=value.heritage
+    if(!record(h)||h.version!==1||!record(h.works)||!record(h.exploration)||!record(h.report))bad('heritage')
+    const {works,exploration,report}=h
+    if(!Array.isArray(h.originals)||h.originals.some(o=>!record(o)||typeof o.encoded!=='string'||!o.encoded.startsWith('SWO1.')||!Number.isFinite(o.at))||
+      works.version!==1||!Array.isArray(works.unavailable)||works.unavailable.some(w=>!record(w)||typeof w.path!=='string'||typeof w.name!=='string'||typeof w.reason!=='string')||
+      exploration.version!==1||typeof report.mode!=='string'||!['progress','restart'].includes(report.mode)||!Array.isArray(report.skipped)||
+      report.skipped.some(s=>!record(s)||typeof s.path!=='string'||typeof s.reason!=='string')||
+      ['designs','archivedWorks','discoveries'].some(k=>!Number.isSafeInteger(report[k])||(report[k] as number)<0)||
+      ['named','namedDiscoveries','leyDiscoveries','rules','leyCollected'].some(k=>!record(exploration[k]))||
+      ['techniques','researchDiscoveries'].some(k=>!Array.isArray(exploration[k])||(exploration[k] as unknown[]).some(id=>typeof id!=='string')))bad('heritage')
+  }
   // Pure storage readers may run before content registration; game loaders register content first.
   const knownNodes = R.nodes.all().length > 0, knownShapes = R.primitives.all().length > 0
   for (const key of ['res', 'life', 'run', 'prestige', 'upgrades', 'researchLv', 'flags', 'rules', 'designs', 'named', 'trials', 'automation', 'starCosts']) {

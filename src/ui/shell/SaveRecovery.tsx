@@ -2,7 +2,7 @@ import { useRef, useState, useSyncExternalStore, useEffect } from 'react'
 import { t, useLocale } from '../../i18n'
 import { pack } from '../../core/save/save'
 import { APP_VERSION, COMMUNITY_QQ } from '../about'
-import { activeSaveSlot, migrationBackupToDownload, onSaveStatusChanged, rawSaveBackup, retrySave, retrySaveAfterExternalBackup, saveStatus } from '../runtime'
+import { activeSaveSlot, migrationBackupToDownload, onSaveStatusChanged, rawSaveBackup, readCompatibilitySource, retrySave, retrySaveAfterExternalBackup, saveStatus } from '../runtime'
 import { downloadText } from '../kit/download'
 import { useUI } from '../store'
 
@@ -29,6 +29,12 @@ export function SaveRecoveryPanel({onClose}:{onClose:()=>void}) {
     </ol>
     {status.detail&&<details open className="save-health-cause"><summary>{t('save.damaged.cause')}</summary><code>{status.detail}</code></details>}
     <div className="save-recovery-actions">
+      <button className="btn" disabled={busy} onClick={async()=>{
+        setBusy(true)
+        try {const slot=activeSaveSlot(),source=await readCompatibilitySource(slot);if(mounted.current)useUI.getState().setModal({kind:'save-compatibility',raw:source,sourceSlot:slot})}
+        catch{if(mounted.current)setMessage('save.restore.invalid')}
+        finally{if(mounted.current)setBusy(false)}
+      }}>{t('save.compatibility.open')}</button>
       <button className="btn primary" disabled={busy} onClick={()=>void attempt(retrySave)}>{t('save.retry')}</button>
       <button className="btn ghost" disabled={busy} onClick={async()=>{
         setBusy(true);setMessage('')

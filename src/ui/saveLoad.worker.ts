@@ -7,13 +7,14 @@ import { SaveSimulationEngine, type SimulationRequest } from './saveSimulationEn
 import { pointTransfers } from './studio/preview'
 import { RegionCacheStorage, CurveProofStorage } from './regionCacheStorage'
 import { needsChapterMigrationBackup } from '../core/save/chapterMigration'
+import { recoverSave, type RecoveryMode } from '../core/save/compatibility'
 
 export function installSaveLoadWorker() {
   const engine=new SaveSimulationEngine()
   const regions=new RegionCacheStorage(import.meta.env.PROD ? import.meta.url : undefined)
   const curves=new CurveProofStorage(import.meta.env.PROD ? import.meta.url : undefined)
   let queue=Promise.resolve()
-  const worker = self as unknown as { onmessage: (e: MessageEvent<{ id: number; raw: string; kind?:'save'|'journal' }|SimulationRequest>) => void; postMessage(value: unknown,transfer?:Transferable[]): void }
+  const worker = self as unknown as { onmessage: (e: MessageEvent<{ id: number; raw: string; kind?:'save'|'journal'|'recover'; mode?:RecoveryMode }|SimulationRequest>) => void; postMessage(value: unknown,transfer?:Transferable[]): void }
   worker.onmessage = ({ data }) => { queue=queue.then(async()=>{
     try {
       if(data.kind==='prepare'||data.kind==='tick'||data.kind==='handoff'||data.kind==='begin'||data.kind==='advance'||data.kind==='skip') {
@@ -31,6 +32,17 @@ export function installSaveLoadWorker() {
       }
       if(typeof data.raw!=='string')throw new Error('missing save data')
       checkSaveText(data.raw)
+      if(data.kind==='recover') {
+        const mode=data.mode==='progress'?'progress':'restart'
+        let state=recoverSave(data.raw,mode)
+        try {state=new Game(state).state} catch(error) {
+          if(mode!=='progress')throw error
+          state=new Game(recoverSave(data.raw,'restart')).state
+          state.heritage!.report.mode=mode
+          state.heritage!.report.skipped.push({path:'progress',reason:String(error)})
+        }
+        worker.postMessage({id:data.id,raw:serialize(state)});return
+      }
       if(data.kind==='journal') {
         const raw=data.raw.startsWith('SWJ1.')?unpack('SWJ1.',data.raw):data.raw
         worker.postMessage({id:data.id,patch:JSON.parse(raw)});return

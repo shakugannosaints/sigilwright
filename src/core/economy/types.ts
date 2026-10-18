@@ -57,6 +57,8 @@ export interface AlbumEntry {
 }
 
 export interface GameState {
+  /** Versioned works/exploration archive, independent from the active economy projection. */
+  heritage?: import('../save/compatibility').SaveHeritage
   inkWorld?: InkWorld
   schema: number
   economyVersion: number

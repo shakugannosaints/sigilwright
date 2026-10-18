@@ -19,6 +19,7 @@ import { ResGlyph } from './TopBar'
 import { sfx } from '../audio/sfx'
 import { SaveSlotsPanel } from './SaveSlots'
 import { SaveRecoveryPanel } from './SaveRecovery'
+import { SaveCompatibilityPanel } from './SaveCompatibility'
 import { SpeedrunPanel } from './Speedrun'
 import { PrestigeForecast } from './PrestigeForecast'
 import { useShellDisplay } from './ShellDisplay'
@@ -131,7 +132,7 @@ function SettingsModal({ onClose, initialTab = 'general' }: { onClose: () => voi
         if (ok) { game.recordAction('import'); saveNow() }
         toast({ tone: ok ? 'gold' : 'plain', titleKey: ok ? 'settings.import.done' : 'settings.slots.storage' })
       } })
-    } catch { if (mounted.current) setImportErr('invalid') }
+    } catch { if (mounted.current) setModal({kind:'save-compatibility',raw:text}) }
     finally { if (mounted.current) setReadingFile(false) }
   }
   const loadFile = async (file: File) => {
@@ -208,7 +209,7 @@ function SettingsModal({ onClose, initialTab = 'general' }: { onClose: () => voi
           <div className="eyebrow">{t('settings.import')}</div>
           <div className="set-code">
             <textarea className={`field code ${importErr ? 'bad' : ''}`} disabled={readingFile} value={importText} placeholder={t('settings.import.placeholder')} onChange={e => { setImportText(e.target.value); setImportErr(false) }} />
-            <input ref={importFile} type="file" accept=".txt,text/plain" hidden onChange={e => {
+            <input ref={importFile} type="file" accept=".txt,.json,text/plain,application/json" hidden onChange={e => {
               const file = e.currentTarget.files?.[0]
               e.currentTarget.value = ''
               if (file) void loadFile(file)
@@ -527,6 +528,7 @@ export function Modals() {
   if (m.kind === 'keys') return <KeysModal onClose={close} />
   if (m.kind === 'settings') return <SettingsModal onClose={close} initialTab={m.tab} />
   if (m.kind === 'save-recovery') return <Shell title={t('save.recovery.title')} onClose={close}><SaveRecoveryPanel key={activeSaveSlot()} onClose={close}/></Shell>
+  if (m.kind === 'save-compatibility') return <Shell title={t('save.compatibility.title')} onClose={close} wide><SaveCompatibilityPanel raw={m.raw} sourceSlot={m.sourceSlot} onClose={close}/></Shell>
   if (m.kind === 'speedrun') return <Shell title={t('speedrun.name')} onClose={close} wide><SpeedrunPanel /></Shell>
   if (m.kind === 'offline') return <OfflineModal onClose={close} />
   if (m.kind === 'share') return <Shell title={t('share.title')} onClose={close} wide className="share-modal"><DesignShare key={m.designId} target={{ designId: m.designId }} /></Shell>

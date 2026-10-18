@@ -1,0 +1,38 @@
+{
+  "cases": [
+    {
+      "mode": "progress",
+      "slot": 2,
+      "canPlay": true,
+      "designs": [
+        "d2"
+      ],
+      "mana": "12345",
+      "archivedWorks": 1,
+      "skipped": 5,
+      "originalUnchanged": true,
+      "previewDidNotWrite": true,
+      "occupiedSlotRequiresConfirmation": true,
+      "reload": true,
+      "originalExport": true,
+      "fileImportRoutesToRecovery": true
+    },
+    {
+      "mode": "restart",
+      "slot": 2,
+      "canPlay": true,
+      "designs": [
+        "d2"
+      ],
+      "mana": "0",
+      "archivedWorks": 1,
+      "skipped": 2,
+      "originalUnchanged": true,
+      "previewDidNotWrite": true,
+      "occupiedSlotRequiresConfirmation": true,
+      "reload": true,
+      "originalExport": true
+    }
+  ],
+  "errors": []
+}

@@ -23,6 +23,7 @@ import { modValue } from '../stats/stats'
 import { validateSaveData, validateShapeParameters } from './validate'
 import { finitePrimitive, isRetiredInfinityResearch, retireInfinityDoc, retireInfinityState } from './retiredInfinity'
 import { retirePostInfinity } from './retiredStage'
+import { needsChapterMigrationBackup } from './chapterMigration'
 
 type Json = Record<string, unknown>
 
@@ -317,9 +318,25 @@ export function deserialize(text: string): GameState {
   const progress=j?.dimensionProgress as Json|undefined
   const hasProgress=progress&&(progress.introSeen===true||progress.studioArrivalSeen===true||progress.firstDeployment!=null
     ||['practices','discoveries','guideDone'].some(key=>progress[key]&&Object.keys(progress[key] as object).length>0))
-  if(/"dimension"\s*:\s*3\b/.test(text)||spatialProgress||hasProgress||Object.keys((j?.researchLv as Json)??{}).some(spatialReceipt)
+  const spatialDoc=(v:unknown)=>{const d=v as {dimension?:number;spatial?:{objects?:unknown[]}}|null;return d?.dimension===3||Array.isArray(d?.spatial?.objects)&&d.spatial.objects.length>0}
+  const workDocs=[...Object.values((j?.designs as Json)??{}).flatMap(v=>{const d=v as {doc?:unknown;history?:{doc?:unknown}[]}|null;return [d?.doc,...(Array.isArray(d?.history)?d.history.map(r=>r?.doc):[])]}),
+    ...(Array.isArray(j?.album)?j.album.map((a:any)=>a?.doc):[]), ...(Object.values((j?.studioDrafts as Json)??{}).map((d:any)=>d?.doc)),(j?.studioDraft as any)?.doc,(j?.inkWorld as any)?.sourceDoc]
+  // Opaque heritage archives are deliberately outside the active geometry contract.
+  if(workDocs.some(spatialDoc)||spatialProgress||hasProgress||Object.keys((j?.researchLv as Json)??{}).some(spatialReceipt)
     ||j?.worldEnding!=null||Array.isArray(j?.worldPlans)&&j.worldPlans.length>0||Array.isArray(layout?.placements)&&layout.placements.length>0)throw new Error('save.unsupported3d')
   validateSaveData(j)
+  // Even successful ordinary migrations retain their source works and exploration.
+  // Unknown discovery IDs may leave the active catalog, but never the player's archive.
+  const unknownDiscovery=['namedDiscoveries','leyDiscoveries'].some(key=>Object.keys((j[key] as Json)??{}).some(id=>!(key==='namedDiscoveries'?R.named.has(id):R.leyNamed.has(id))))
+    ||Array.isArray(j.researchDiscoveries)&&j.researchDiscoveries.some(id=>typeof id!=='string'||!discoverableResearch(id))
+    ||Object.keys((j.rules as Json)??{}).some(id=>id==='core.family'||id==='st.response'||id.startsWith('st.family.'))
+  const archiveSource=Number(j.schema??1)<SCHEMA||Number(j.economyVersion??0)!==ECONOMY_VERSION||needsChapterMigrationBackup(j)||unknownDiscovery
+  const originalArchive=archiveSource?pack('SWO1.',text):undefined
+  const originalExploration=archiveSource?JSON.parse(JSON.stringify({
+    named:j.named??{},namedDiscoveries:j.namedDiscoveries??{},leyDiscoveries:j.leyDiscoveries??{},rules:j.rules??{},
+    techniques:j.techniques??[],researchDiscoveries:j.researchDiscoveries??[],
+    leyCollected:Object.fromEntries(Object.entries((j.flags as Json)??{}).filter(([id])=>id.startsWith('ley.'))),
+  })):undefined
   let v = Number(j.schema ?? 1)
   while (v < SCHEMA) { j = migrations[v]?.(j) ?? j; v++ }
   j = retirePostInfinity(j)
@@ -502,6 +519,19 @@ export function deserialize(text: string): GameState {
   // Grandfather completed 0.1.0.2 portfolios. Their snapshots and bonus remain intact;
   // missing slots form a separate archive and never consume a new assignment slot.
   if (s.album.filter(e => e.slot === undefined).length >= 7 && s.album.some(e => e.slot === undefined && e.named.includes('named.yantra'))) s.flags.ending = 1
+  if(originalArchive){
+    const previous=s.heritage,record=(v:unknown):Record<string,unknown>=>v&&typeof v==='object'&&!Array.isArray(v)?v as Record<string,unknown>:{}
+    const e=originalExploration,p=previous?.exploration
+    const exploration={version:1 as const,named:{...p?.named,...record(e.named)},namedDiscoveries:{...p?.namedDiscoveries,...record(e.namedDiscoveries)},
+      leyDiscoveries:{...p?.leyDiscoveries,...record(e.leyDiscoveries)},rules:{...p?.rules,...record(e.rules)},leyCollected:{...p?.leyCollected,...record(e.leyCollected)},
+      techniques:[...new Set([...(p?.techniques??[]),...(Array.isArray(e.techniques)?e.techniques.filter((id:unknown)=>typeof id==='string'):[])])] as string[],
+      researchDiscoveries:[...new Set([...(p?.researchDiscoveries??[]),...(Array.isArray(e.researchDiscoveries)?e.researchDiscoveries.filter((id:unknown)=>typeof id==='string'):[])])] as string[]}
+    // The archived source includes every earlier archive; do not duplicate that tree.
+    const originals=[{encoded:originalArchive,at:Date.now()}]
+    s.heritage={version:1,originals,exploration,works:previous?.works??{version:1,unavailable:[]},
+      report:previous?.report??{mode:'progress',designs:s.designOrder.length,archivedWorks:0,
+        discoveries:new Set([...Object.keys(exploration.named),...Object.keys(exploration.namedDiscoveries)]).size+Object.keys(exploration.leyDiscoveries).length,skipped:[]}}
+  }
   return s
 }
 

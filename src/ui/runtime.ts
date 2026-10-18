@@ -57,6 +57,17 @@ const saveFailed = (error:unknown,id=slots.active) => {
   if(id===slots.active)for(const fn of saveFailures)fn()
 }
 const readSlot = (id=slots.active) => backgroundSaves ? backgroundSaves.read(id) : slots.read(id)
+/** Reads an incompatible slot without accepting or overwriting it. */
+export async function readCompatibilitySource(id:SaveSlotId):Promise<string> {
+  const loader=createSaveLoader()
+  try {
+    let raw:string|null
+    try{raw=backgroundSaves?await backgroundSaves.recoveryRaw(id,loader.read,loader.journal):slots.read(id)}
+    catch{return JSON.stringify(await rawSaveBackup(id))}
+    if(raw===null)throw new Error('save slot empty')
+    return raw
+  } finally {loader.dispose()}
+}
 const TICK_MS = 100
 
 export interface OfflineReport {

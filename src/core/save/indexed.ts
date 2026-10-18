@@ -46,6 +46,7 @@ export async function readSaveImages(db: IDBDatabase, slot?: number): Promise<Re
 function referenced(image:SaveImage,key:unknown,designs:Set<string>):key is string {
   if(typeof key!=='string')return false
   if(key==='draft')return image.draft
+  if(key==='heritage')return image.heritage===true
   if(key==='world-ending')return image.worldEnding===true
   if(key==='draft:2'||key==='draft:3')return image.drafts?.includes(Number(key.slice(6)))===true
   if(key.startsWith('design:'))return designs.has(key)
@@ -85,10 +86,10 @@ export async function writeSavePatch(db: IDBDatabase, patch: SavePatch): Promise
       // Remove obsolete entities after import/deletion; keep only the current manifest.
       const designs=new Set(patch.designs.map(id=>`design:${id}`))
       const prior=old.result as SavePatch | undefined
-      if(prior && (!validSaveManifest(prior) || prior.designs.some(id=>!designs.has(`design:${id}`)) || prior.album>patch.album || prior.steps>patch.steps || (prior.draft&&!patch.draft)||prior.drafts?.some(d=>!patch.drafts?.includes(d))||prior.worldEnding&&!patch.worldEnding)) {
+      if(prior && (!validSaveManifest(prior) || prior.designs.some(id=>!designs.has(`design:${id}`)) || prior.album>patch.album || prior.steps>patch.steps || (prior.draft&&!patch.draft)||prior.drafts?.some(d=>!patch.drafts?.includes(d))||prior.worldEnding&&!patch.worldEnding||prior.heritage&&!patch.heritage)) {
         const cursor=records.openCursor(IDBKeyRange.bound([patch.slot,''],[patch.slot,'\uffff']))
         cursor.onsuccess=()=>{const c=cursor.result;if(!c)return;const key=c.key as [number,string],k=key[1]
-          if((k.startsWith('design:')&&!designs.has(k))||(k.startsWith('album:')&&Number(k.slice(6))>=patch.album)||(k.startsWith('step:')&&Number(k.slice(5))>=patch.steps)||(k==='draft'&&!patch.draft)||((k==='draft:2'||k==='draft:3')&&!patch.drafts?.includes(Number(k.slice(6))))||(k==='world-ending'&&!patch.worldEnding))c.delete()
+          if((k.startsWith('design:')&&!designs.has(k))||(k.startsWith('album:')&&Number(k.slice(6))>=patch.album)||(k.startsWith('step:')&&Number(k.slice(5))>=patch.steps)||(k==='draft'&&!patch.draft)||((k==='draft:2'||k==='draft:3')&&!patch.drafts?.includes(Number(k.slice(6))))||(k==='world-ending'&&!patch.worldEnding)||(k==='heritage'&&!patch.heritage))c.delete()
           c.continue()}
       }
     }

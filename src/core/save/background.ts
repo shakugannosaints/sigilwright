@@ -68,6 +68,11 @@ export class BackgroundSaves {
     const cached=this.joined.get(id);if(cached?.image===image)return cached.raw
     const raw=joinSave(image);this.joined.set(id,{image,raw});return raw
   }
+  /** Explicit compatibility recovery can read original bytes despite validation failure. */
+  async recoveryRaw(id:SaveSlotId,decodeSave=this.decodeSave,decodeJournal=this.decodeJournal):Promise<string|null> {
+    await this.ensure(id,decodeSave,decodeJournal)
+    return this.invalid.get(id) ?? this.imageRaw(id)
+  }
   private async recover(id:SaveSlotId,decodeSave:(raw:string)=>Promise<GameState>,decodeJournal:(raw:string)=>Promise<SavePatch>):Promise<void> {
     let cancelled=false
     try {
@@ -150,14 +155,14 @@ export class BackgroundSaves {
   private prune(patch:SaveImage):void {
     const designs=new Set(patch.designs.map(id=>'design:'+id))
     for(const key of Object.keys(patch.records))if((key.startsWith('design:')&&!designs.has(key)) ||
-      (key.startsWith('album:')&&Number(key.slice(6))>=patch.album) || (key.startsWith('step:')&&Number(key.slice(5))>=patch.steps) || (key==='draft'&&!patch.draft))delete patch.records[key]
+      (key.startsWith('album:')&&Number(key.slice(6))>=patch.album) || (key.startsWith('step:')&&Number(key.slice(5))>=patch.steps) || (key==='draft'&&!patch.draft) || (key==='heritage'&&!patch.heritage))delete patch.records[key]
   }
   private adopt(id:SaveSlotId,patch:SavePatch):void {
     this.joined.delete(id);this.validated.delete(id);this.loaded.add(id)
     const prior=this.images[id],records=patch.deleted?{}:prior?.records??{}
     Object.assign(records,patch.records)
     const image={...patch,records},keep=new Set(patch.designs)
-    if(prior && (!validSaveManifest(prior) || prior.designs.some(did=>!keep.has(did)) || prior.album>patch.album || prior.steps>patch.steps || (prior.draft&&!patch.draft)))this.prune(image)
+    if(prior && (!validSaveManifest(prior) || prior.designs.some(did=>!keep.has(did)) || prior.album>patch.album || prior.steps>patch.steps || (prior.draft&&!patch.draft) || prior.heritage&&!patch.heritage))this.prune(image)
     this.images[id]=image
   }
   /** Explicit recovery replaces only this slot and can bypass a failed previous write. */
