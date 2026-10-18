@@ -34,7 +34,18 @@ const economicStatus = () => [...economicClients].map(client => {
 })
 const telemetry = { phase: 'boot', calls: [] as Row[], counts: {} as Record<string, number>,
   workers: [] as { name: string; posts: Row[]; replies: object[]; stopped?: number }[],
-  longtasks: [] as object[], samples: [] as object[], errors: [] as string[], frames: [] as { at: number; ms: number; phase: string }[], ticks: 0 }
+  longtasks: [] as object[], samples: [] as object[], errors: [] as string[], frames: [] as { at: number; ms: number; phase: string }[], ticks: 0,
+  cameraInputs: [] as { at: number; type: string; phase: string }[], cameraCommits: [] as { at: number; matrix: string; phase: string }[],
+  cameraWrites: [] as { at: number; phase: string }[] }
+useStudio.subscribe((s, previous) => { if (s.planarView !== previous.planarView) telemetry.cameraWrites.push({ at: performance.now(), phase: telemetry.phase }) })
+for (const type of ['wheel', 'pointerdown', 'pointermove', 'pointerup']) document.addEventListener(type, e => {
+  if ((e.target as Element)?.closest?.('.studio-canvas')) telemetry.cameraInputs.push({ at: performance.now(), type, phase: telemetry.phase })
+}, true)
+new MutationObserver(records => {
+  for (const record of records) if ((record.target as Element).matches('[data-studio-layer="geometry"] > g:first-child')) {
+    telemetry.cameraCommits.push({ at: performance.now(), matrix: (record.target as Element).getAttribute('transform') ?? '', phase: telemetry.phase })
+  }
+}).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['transform'] })
 for (const name of ['tick', 'analyzeDoc', 'analysisFor', 'productionShape', 'ley', 'geometryContextKey', 'economicContextKey', 'designsKey', 'curveQuality', 'rememberAnalysis'] as const) {
   const original = Game.prototype[name] as (...args: unknown[]) => unknown
   Object.defineProperty(Game.prototype, name, { configurable: true, writable: true, value: function(this: Game, ...args: unknown[]) {

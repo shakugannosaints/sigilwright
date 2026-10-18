@@ -1,5 +1,6 @@
 import { SIGIL_APPEARANCE as A } from '../sigil/appearance'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { InscriptionRing } from '../sigil/InscriptionRing'
 import { R } from '../../core/registry'
 import { TAU, dist, len, type V2 } from '../../core/math/vec'
@@ -35,6 +36,7 @@ import { AreaOverlay } from '../sigil/AreaOverlay'
 import { usePlanarPaint } from './usePlanarPaint'
 import { ELEMENT_COLORS } from '../../core/elements'
 import { useDevice } from '../kit/device'
+import { useStudioCamera } from './camera'
 
 type Gesture =
   | { kind: 'paint'; base: SigilDoc }
@@ -89,8 +91,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     fit();const observer=new ResizeObserver(fit);observer.observe(canvas);observer.observe(toolbar)
     return()=>observer.disconnect()
   },[tool,mobile])
-  const [view, setView] = useState(st.planarView??{ zoom: 1, px: 0, py: 0 })
-  useEffect(()=>{const current=useStudio.getState();if(current.planarView!==view)current.set({planarView:view})},[view])
+  const { view, camera, setView } = useStudioCamera(st.planarView??{ zoom: 1, px: 0, py: 0 })
   const [coreViewport, setCoreViewport] = useState<number>()
   const locatedCore = useRef('')
   useLayoutEffect(() => {
@@ -566,10 +567,11 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     if (e && !pointers.current.delete(e.pointerId)) return
     if (e?.pointerType === 'touch') {
       touchPts.current.delete(e.pointerId)
-      if (pinch.current) { if (touchPts.current.size === 0) pinch.current = null; return }
+      if (pinch.current) { if (touchPts.current.size === 0) { pinch.current = null; camera.persist() }; return }
     }
     const cur = g.current
     g.current = null
+    camera.persist()
     setGesture(null)
     lastFeel.current = ''
     if (!cur) return
@@ -598,6 +600,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   }
 
   const cancelGesture = () => {
+    camera.persist()
     const cur = g.current
     g.current = null; pointers.current.clear(); touchPts.current.clear(); pinch.current = null
     space.current = false; setGesture(null); setCursor(null); lastFeel.current = ''
@@ -652,6 +655,15 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
 
   const drawingEvents = useRef({ onDown, onMove, onUp, onWheel, cancelGesture })
   drawingEvents.current = { onDown, onMove, onUp, onWheel, cancelGesture }
+  const syncCamera = () => { if (camera.pending) flushSync(camera.flush) }
+  const pointerDown = (e: React.PointerEvent) => { syncCamera(); drawingEvents.current.onDown(e) }
+  const pointerMove = (e: React.PointerEvent) => {
+    // Camera-only pan/pinch streams stay batched. Actual editing/hit tests must
+    // use handlers from the render containing the latest camera, even before RAF.
+    if (!pinch.current && g.current?.kind !== 'pan') syncCamera()
+    drawingEvents.current.onMove(e)
+  }
+  const pointerUp = (e: Pick<PointerEvent, 'pointerId' | 'pointerType' | 'shiftKey'>) => { syncCamera(); drawingEvents.current.onUp(e) }
   useEffect(() => {
     const el = wrap.current!
     // React's delegated wheel handler is passive; prevent native Ctrl-wheel page zoom here.
@@ -661,7 +673,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   }, [])
   useEffect(() => {
     // Capture termination even when an overlay stops bubbling or capture is lost.
-    const up = (e: PointerEvent) => drawingEvents.current.onUp(e)
+    const up = (e: PointerEvent) => pointerUp(e)
     const cancel = (e: PointerEvent) => { if (pointers.current.has(e.pointerId)) drawingEvents.current.cancelGesture() }
     const blur = () => drawingEvents.current.cancelGesture()
     const visibility = () => { if (document.hidden) blur() }
@@ -678,7 +690,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   }, [])
   // Markup and nested bitmap jobs depend on geometry and interaction, not inscription text.
   const drawing = useMemo(() => (
-      <svg data-studio-layer="geometry" width={size.w} height={size.h} data-longpress="off" onPointerDown={e => drawingEvents.current.onDown(e)} onPointerMove={e => drawingEvents.current.onMove(e)} onPointerUp={e => drawingEvents.current.onUp(e)} onPointerCancel={() => drawingEvents.current.cancelGesture()}
+      <svg data-studio-layer="geometry" width={size.w} height={size.h} data-longpress="off" onPointerDown={pointerDown} onPointerMove={pointerMove} onPointerUp={pointerUp} onPointerCancel={() => drawingEvents.current.cancelGesture()}
         onLostPointerCapture={e => { if (pointers.current.has(e.pointerId)) drawingEvents.current.cancelGesture() }}
         onPointerLeave={() => { if (!g.current) { setCursor(null); painting.hover(); st.set({ hoverShape: undefined }) } }}>
         <g transform={`translate(${ox} ${oy}) scale(${base} ${-base})`} fill="none" strokeLinecap="round" strokeLinejoin="round">
