@@ -1,0 +1,42 @@
+import { Component, type ReactNode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './styles/base.css'
+import './styles/cursors.css'
+import './styles/shell.css'
+import './styles/studio.css'
+import './styles/blueprint.css'
+import './styles/views.css'
+import './styles/mobile.css'
+import { App } from './App'
+import { installDeviceWatch, useDevice } from './kit/device'
+import { useUI } from './store'
+import { installLongPress } from './kit/touch'
+import { activeSaveSlot, cancelSaveLoading, markSavesLoading, rawSaveBackup, stopLoop } from './runtime'
+import type { StartupGuard } from './startupGuard'
+
+export class StartupBoundary extends Component<{guard:StartupGuard;children:ReactNode},{failed:boolean}> {
+  state={failed:false}
+  static getDerivedStateFromError(){return {failed:true}}
+  componentDidCatch(error:Error){this.props.guard.fail(error)}
+  componentDidMount(){this.props.guard.ready()}
+  render(){return this.state.failed?null:this.props.children}
+}
+export function mountGame(guard:StartupGuard):void {
+  let root:ReturnType<typeof createRoot>|undefined
+  guard.attach({stop(){
+    cancelSaveLoading();stopLoop()
+    // A global async failure also needs to release display workers/subscriptions.
+    // Wait until React has finished its current commit before unmounting.
+    const failedRoot=root
+    if(failedRoot)queueMicrotask(()=>{try{failedRoot.unmount()}finally{stopLoop()}})
+  },backup:()=>rawSaveBackup(activeSaveSlot())})
+  if(guard.failed)return
+  useDevice.getState().setPref(useUI.getState().settings.layout)
+  installDeviceWatch();installLongPress()
+  markSavesLoading()
+  const host=document.getElementById('ui')
+  if(!host)throw new Error('Missing game interface host')
+  root=createRoot(host,{onUncaughtError:error=>guard.fail(error)})
+  root.render(<StartupBoundary guard={guard}><App/></StartupBoundary>)
+  // App starts initializeSaves in its effect, after the title controls are mounted.
+}

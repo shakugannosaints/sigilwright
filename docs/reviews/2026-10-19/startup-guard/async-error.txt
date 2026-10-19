@@ -1,0 +1,14 @@
+- alert:
+  - heading "游戏启动未完成" [active] [level=1]
+  - paragraph: 请勿清除网站数据。请先备份再重试；反馈时请附上诊断详情与存档备份。
+  - textbox "诊断详情": "{ \"at\": \"2026-10-19T06:52:21.848Z\", \"url\": \"http://127.0.0.1:3214/tests/fixtures/startup-guard.html\", \"browser\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36\", \"error\": \"Error: fixture async failure\\n at http://127.0.0.1:3214/tests/fixtures/startup-guard.tsx?t=1792392740813:42:10\" }"
+  - button "重新载入"
+  - button "下载诊断详情"
+  - button "备份原始存档"
+  - status
+  - text: 存档位
+  - combobox "存档位":
+    - option "1" [selected]
+    - option "2"
+    - option "3"
+  - button "使用此存档位重新载入"

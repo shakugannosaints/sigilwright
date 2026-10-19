@@ -1,4 +1,5 @@
 import { pack } from './save'
+import { checkSaveText, SYNCHRONOUS_SAVE_LIMIT } from './limits'
 
 const DB='sigilwright.retired-stage-backups.v1',LOCAL='sigilwright.retired-stage-backup.v1'
 interface Backup { id:string;raw:string;created:number }
@@ -23,20 +24,25 @@ function database():Promise<IDBDatabase> {
     r.onblocked=()=>{clearTimeout(timer);fail(new Error('legacy backup database blocked'))}
   })
 }
-function backupLocally(text:string):void {
-  const records=localRecords(),encoded=text.trim().startsWith('SW1.')?text:pack('SW1.',text)
+function backupLocally(text:string,preparedCode?:string):void {
+  if(preparedCode!==undefined&&!preparedCode.trim().startsWith('SW1.'))throw new Error('invalid prepared backup')
+  // Large originals are compressed by the owned migration worker. A storage
+  // denial must never introduce a new unbounded UI-thread compression job.
+  if(preparedCode===undefined&&!text.trim().startsWith('SW1.'))checkSaveText(text,SYNCHRONOUS_SAVE_LIMIT)
+  const records=localRecords(),encoded=preparedCode??(text.trim().startsWith('SW1.')?text:pack('SW1.',text))
   if(records.some(b=>b.raw===encoded))return
   // Preserve earlier full backups when the previous migration is upgraded.
   const value=records.length?JSON.stringify({version:2,records:[...records,{id:`local-${Date.now()}-${records.length}`,raw:encoded,created:Date.now()}]}):encoded
   localStorage.setItem(LOCAL,value)
   if(localStorage.getItem(LOCAL)!==value)throw new Error('legacy backup was not persisted')
 }
-/** Durable original bytes are committed before any migration result can be adopted. Failure blocks replacement. */
-export async function backupRetiredStage(raw:string,required=false):Promise<void> {
+/** Durable original bytes are committed before adoption. preparedCode, when supplied,
+ * must be the owned migration worker's compression of these exact original bytes. */
+export async function backupRetiredStage(raw:string,required=false,preparedCode?:string):Promise<void> {
   if(!required)return
   const text=raw
   if(typeof indexedDB==='undefined') {
-    try {backupLocally(text);return} catch(error) {throw new MigrationBackupError(raw,`localStorage: ${String(error)}`)}
+    try {backupLocally(text,preparedCode);return} catch(error) {throw new MigrationBackupError(raw,`localStorage: ${String(error)}`)}
   }
   try {
     const bytes=new TextEncoder().encode(text),hash=await crypto.subtle.digest('SHA-256',bytes)
@@ -49,7 +55,7 @@ export async function backupRetiredStage(raw:string,required=false):Promise<void
   } catch(databaseError) {
     // A denied backup database or unavailable Web Crypto must not block a readable
     // save when the existing compressed local backup format can still be persisted.
-    try {backupLocally(text)} catch(localError) {
+    try {backupLocally(text,preparedCode)} catch(localError) {
       throw new MigrationBackupError(raw,`IndexedDB: ${String(databaseError)}; localStorage: ${String(localError)}`)
     }
   }

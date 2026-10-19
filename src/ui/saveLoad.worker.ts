@@ -1,6 +1,6 @@
 import '../content'
 import { Game } from '../core/economy/game'
-import { deserialize, serialize, unpack } from '../core/save/save'
+import { deserialize, pack, serialize, unpack } from '../core/save/save'
 import { saveHeader } from '../core/save/slots'
 import { checkSaveText } from '../core/save/limits'
 import { SaveSimulationEngine, type SimulationRequest } from './saveSimulationEngine'
@@ -51,7 +51,9 @@ export function installSaveLoadWorker() {
       const raw = data.raw.trim().startsWith('SW1.') ? unpack('SW1.', data.raw) : data.raw
       const header=saveHeader(raw)
       const state = new Game(deserialize(raw)).state
-      worker.postMessage({ id: data.id, raw: serialize(state),retiredStage:needsChapterMigrationBackup(header) })
+      const retiredStage=needsChapterMigrationBackup(header)
+      const backupCode=retiredStage?(data.raw.trim().startsWith('SW1.')?data.raw:pack('SW1.',data.raw)):undefined
+      worker.postMessage({ id: data.id, raw: serialize(state),retiredStage,backupCode })
     } catch (error) { worker.postMessage({ id: data.id, error: String(error) }) }
   }) }
 }

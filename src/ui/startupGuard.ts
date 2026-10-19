@@ -1,0 +1,88 @@
+/** This recovery surface must not import React, content, or any save decoder. */
+export const STARTUP_TIMEOUT_MS=30_000
+export interface StartupGuard {
+  readonly failed:boolean
+  ready():void
+  fail(error:unknown):void
+  attach(handlers:{stop():void;backup():Promise<unknown>}):void
+}
+export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
+  let failed=false,handlers:{stop():void;backup():Promise<unknown>}|undefined
+  let backupControl:HTMLButtonElement|undefined,backupNote:HTMLParagraphElement|undefined
+  let en=false
+  try {en=JSON.parse(localStorage.getItem('sigilwright.settings.v1')??'{}').locale==='en-US'} catch {/* Recovery also works when storage is denied. */}
+  const words=en?{
+    loading:'Starting the game…',title:'The game could not finish starting',
+    help:'Do not clear site data. Save a backup before retrying. Send the diagnostic details and your save backup when reporting this problem.',
+    retry:'Reload',backup:'Back up original save',diagnostic:'Download diagnostic details',slot:'Save slot',switch:'Reload with this slot',
+    unavailable:'The save reader is unavailable. Diagnostic details do not contain your save.',timeout:'Startup timed out. No usable interface appeared within 30 seconds.',
+    pending:'Preparing backup…',backupFailed:'Backup failed. Keep site data and copy the diagnostic details below.',
+  }:{
+    loading:'正在启动游戏…',title:'游戏启动未完成',
+    help:'请勿清除网站数据。请先备份再重试；反馈时请附上诊断详情与存档备份。',
+    retry:'重新载入',backup:'备份原始存档',diagnostic:'下载诊断详情',slot:'存档位',switch:'使用此存档位重新载入',
+    unavailable:'存档读取模块尚不可用。诊断详情不包含存档。',timeout:'启动超时，30 秒内未显示可用界面。',
+    pending:'正在准备备份…',backupFailed:'备份未完成。请保留网站数据，并复制下方诊断详情。',
+  }
+  const panel=document.getElementById('startup-status')??document.body.appendChild(document.createElement('section'))
+  panel.id='startup-status';panel.setAttribute('role','status')
+  panel.style.cssText='position:fixed;inset:0;z-index:100000;overflow:auto;box-sizing:border-box;padding:clamp(20px,6vw,70px);background:#0b0e1a;color:#eee7d8;font:16px/1.6 system-ui;'
+  panel.textContent=words.loading
+  const download=(value:unknown,name:string)=>{
+    const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json;charset=utf-8'}))
+    const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+  }
+  const button=(label:string,run:()=>void)=>{
+    const b=document.createElement('button');b.textContent=label;b.type='button'
+    b.style.cssText='margin:8px 10px 8px 0;padding:10px 16px;border:1px solid #bca577;border-radius:6px;color:#eee7d8;background:#1b2135;cursor:pointer;font:inherit;'
+    b.addEventListener('click',run);panel.append(b);return b
+  }
+  const timer=setTimeout(()=>guard.fail(new Error(words.timeout)),timeout)
+  const onError=(event:ErrorEvent|Event)=>{
+    if(event instanceof ErrorEvent){if(event.filename.startsWith('chrome-extension:')||event.filename.startsWith('edge-extension:'))return;guard.fail(event.error??event.message)}
+    else if(event.target instanceof HTMLScriptElement)guard.fail(new Error(`Script load failed: ${event.target.src}`))
+  }
+  const onRejection=(event:PromiseRejectionEvent)=>guard.fail(event.reason)
+  window.addEventListener('error',onError,true);window.addEventListener('unhandledrejection',onRejection)
+  const guard:StartupGuard={
+    get failed(){return failed},
+    attach(next){handlers=next;if(backupControl){backupControl.disabled=false;if(backupNote)backupNote.textContent=''};if(failed)next.stop()},
+    ready(){if(failed)return;clearTimeout(timer);panel.hidden=true},
+    fail(error){
+      if(failed)return
+      failed=true;clearTimeout(timer)
+      const host=document.getElementById('ui')
+      if(host){host.hidden=true;host.inert=true;host.setAttribute('aria-hidden','true')}
+      try {handlers?.stop()} catch {/* A broken app cannot break the recovery controls. */}
+      console.error('[startup]',error)
+      panel.hidden=false;panel.setAttribute('role','alert');panel.replaceChildren()
+      const heading=document.createElement('h1');heading.textContent=words.title;panel.append(heading)
+      const help=document.createElement('p');help.textContent=words.help;panel.append(help)
+      const diagnostic={at:new Date().toISOString(),url:location.origin+location.pathname,browser:navigator.userAgent,error:error instanceof Error?error.stack??error.message:String(error)}
+      const details=document.createElement('textarea');details.readOnly=true;details.setAttribute('aria-label',en?'Diagnostic details':'诊断详情');details.value=JSON.stringify(diagnostic,null,2)
+      details.style.cssText='display:block;box-sizing:border-box;width:100%;height:180px;padding:12px;background:#111827;color:#eee7d8;border:1px solid #555;font:13px/1.5 monospace;'
+      panel.append(details)
+      button(words.retry,()=>location.reload())
+      button(words.diagnostic,()=>download(diagnostic,`sigilwright-startup-${Date.now()}.json`))
+      const note=document.createElement('p');note.setAttribute('role','status')
+      const backup=button(words.backup,()=>{
+        if(!handlers)return
+        backup.disabled=true;note.textContent=words.pending
+        let expired=false
+        const limit=setTimeout(()=>{expired=true;backup.disabled=false;note.textContent=words.backupFailed},15_000)
+        void Promise.resolve().then(()=>handlers!.backup()).then(value=>{if(!expired){download(value,`sigilwright-recovery-${Date.now()}.json`);note.textContent=''}}).catch(()=>{if(!expired)note.textContent=words.backupFailed}).finally(()=>{clearTimeout(limit);if(!expired)backup.disabled=false})
+      })
+      backupControl=backup;backupNote=note
+      backup.disabled=!handlers;if(!handlers)note.textContent=words.unavailable
+      panel.append(note)
+      const label=document.createElement('label');label.textContent=words.slot+' '
+      const select=document.createElement('select');select.setAttribute('aria-label',words.slot)
+      for(const id of [1,2,3]){const option=document.createElement('option');option.value=String(id);option.textContent=String(id);select.append(option)}
+      try {const id=localStorage.getItem('sigilwright.save.active.v1');select.value=id&&['1','2','3'].includes(id)?id:'1'} catch {/* Keep an explicit choice available. */}
+      label.append(select);panel.append(label)
+      button(words.switch,()=>{try{localStorage.setItem('sigilwright.save.active.v1',select.value);location.reload()}catch(e){note.textContent=String(e)}})
+      heading.tabIndex=-1;heading.focus()
+    },
+  }
+  return guard
+}

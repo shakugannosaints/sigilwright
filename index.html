@@ -14,6 +14,11 @@
   </head>
   <body>
     <canvas id="game" aria-hidden="true"></canvas>
+    <section id="startup-status" role="status" style="position:fixed;inset:0;z-index:100000;padding:40px;background:#0b0e1a;color:#eee7d8;font:16px/1.6 system-ui">
+      <p>正在启动游戏… / Starting the game…</p>
+      <p>若长时间没有出现控件，请重新载入；请勿清除网站数据。 / If no controls appear, reload without clearing site data.</p>
+      <a href="" style="color:#e8c47a">重新载入 / Reload</a>
+    </section>
     <div id="ui"></div>
     <script type="module" src="/src/main.ts"></script>
   </body>

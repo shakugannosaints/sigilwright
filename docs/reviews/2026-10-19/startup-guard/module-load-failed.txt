@@ -1,0 +1,14 @@
+- alert:
+  - heading "游戏启动未完成" [active] [level=1]
+  - paragraph: 请勿清除网站数据。请先备份再重试；反馈时请附上诊断详情与存档备份。
+  - textbox "诊断详情": "{ \"at\": \"2026-10-19T06:53:45.640Z\", \"url\": \"http://127.0.0.1:3214/\", \"browser\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36\", \"error\": \"TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:3214/src/ui/mount.tsx?t=1792392740813\" }"
+  - button "重新载入"
+  - button "下载诊断详情"
+  - button "备份原始存档" [disabled]
+  - status: 存档读取模块尚不可用。诊断详情不包含存档。
+  - text: 存档位
+  - combobox "存档位":
+    - option "1" [selected]
+    - option "2"
+    - option "3"
+  - button "使用此存档位重新载入"

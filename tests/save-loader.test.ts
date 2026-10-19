@@ -5,6 +5,7 @@ import { newState, SCHEMA } from '../src/core/economy/state'
 import { deserialize, exportSave, serialize } from '../src/core/save/save'
 import { createSaveLoader, readSaveCodeInBackground, readSaveSynchronously, SAVE_LOAD_TIMEOUT_MS } from '../src/ui/saveLoader'
 import * as backups from '../src/core/save/retiredBackup'
+import { Game } from '../src/core/economy/game'
 
 const rawSave = () => JSON.parse(serialize(newState()))
 class LoaderWorker {
@@ -21,6 +22,20 @@ beforeEach(() => { LoaderWorker.instances = []; vi.stubGlobal('Worker', LoaderWo
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals() })
 
 describe('legacy save compatibility', () => {
+  it('adopts a fully repaired worker state without scanning references again, while retaining event handlers',()=>{
+    const source=new Game(deserialize(JSON.stringify({...rawSave(),schema:1,upgrades:{'u.echo':3}})))
+    const design=source.createDesign('prepared',{shapes:[],nextSeq:1})
+    const state=source.state
+    state.blueprint.nodes.push({id:'n2',type:'sigil',design,x:0,y:0,cfg:{}})
+    const before=serialize(state),scan=vi.spyOn(Game.prototype,'designReady').mockImplementation(()=>{throw new Error('unexpected reference scan')})
+    try {
+      const game=Game.fromPreparedSave(state)
+      expect(serialize(game.state)).toBe(before)
+      const record=vi.spyOn(game,'recordAction')
+      game.bus.emit('ward:advance',{tier:2})
+      expect(record).toHaveBeenCalledWith('ward',{tier:2})
+    }finally{scan.mockRestore()}
+  })
   it('validates resumable offline cursors without restricting legitimate large resource values', () => {
     const p={total:3600,remaining:3599,until:Date.now(),started:true,capped:false,before:{mana:'1e400'}}
     expect(deserialize(JSON.stringify({...rawSave(),offlineProgress:p})).offlineProgress).toEqual(p)
@@ -88,6 +103,30 @@ describe('legacy save compatibility', () => {
 })
 
 describe('bounded save loading worker', () => {
+  it.each([false,true])('bounds a stalled migration backup with worker unavailable=%s',async(noWorker)=>{
+    vi.useFakeTimers()
+    if(noWorker)vi.stubGlobal('Worker',undefined)
+    let release:()=>void=()=>{}
+    const backup=vi.spyOn(backups,'backupRetiredStage').mockImplementation(()=>new Promise<void>(resolve=>{release=resolve}))
+    const loader=createSaveLoader(),raw=serialize(newState())
+    try {
+      const pending=loader.read(raw),failed=expect(pending).rejects.toThrow('超时')
+      if(!noWorker)LoaderWorker.instances[0].finish(0,raw)
+      await vi.advanceTimersByTimeAsync(SAVE_LOAD_TIMEOUT_MS)
+      await failed
+      release();await Promise.resolve();await Promise.resolve()
+      backup.mockResolvedValue()
+      const retry=loader.read(raw)
+      if(!noWorker)LoaderWorker.instances.at(-1)!.finish(0,raw)
+      expect((await retry).schema).toBe(SCHEMA)
+    }finally{loader.dispose();backup.mockRestore()}
+  })
+  it('does not run legacy migrations on a worker response on the UI thread',async()=>{
+    const loader=createSaveLoader(),raw=serialize(newState()),pending=loader.read(raw)
+    const failed=expect(pending).rejects.toThrow('Snapshot version mismatch')
+    LoaderWorker.instances[0].finish(0,JSON.stringify({...JSON.parse(raw),schema:1,upgrades:{'u.echo':3}}))
+    await failed;loader.dispose()
+  })
   it('accepts an external migration backup only for the exact original bytes and still validates the save',async()=>{
     vi.stubGlobal('Worker',undefined)
     const raw=JSON.stringify({...rawSave(),schema:13,flags:{started:1}})

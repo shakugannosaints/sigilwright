@@ -1,0 +1,23 @@
+{
+  "base": "2a51c323",
+  "tests": 142,
+  "testFiles": 10,
+  "build": "pnpm run manus:build-source",
+  "assets": [
+    {
+      "name": "index-84RFWKFg.js",
+      "sha256": "2095FB360458BE9EFFAB53E9C858AB3B5043F8A6F9E20FD7F726074C8CE05DFF",
+      "bytes": 7106
+    },
+    {
+      "name": "mount-BNlVFtDl.js",
+      "sha256": "DFDD7595EAD6BC1922AFB2B937AF249D513F2B8F634DD44D188B6088808E98EC",
+      "bytes": 2416041
+    },
+    {
+      "name": "compute.worker-D0UBwl7_.js",
+      "sha256": "9C155A01910377D3DDCBE6A1AB5821B65EEE8ED45D6E7B17218F1662B354E148",
+      "bytes": 830877
+    }
+  ]
+}

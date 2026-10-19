@@ -135,6 +135,7 @@ export function saveNow(): boolean {
 /** Finish migration/recovery before adopting a save or simulating offline progress. */
 let saveInitialization:Promise<void>|undefined
 let loadingSession:ReturnType<typeof createSaveLoader>|undefined
+let loadingStorage:BackgroundSaves|undefined
 let loadingCancelled=false
 export function cancelSaveLoading():void {
   if(entryProgress?.phase==='error'){setEntryProgress(null);return}
@@ -142,10 +143,17 @@ export function cancelSaveLoading():void {
   loadingCancelled=true
   if(entryProgress)entryCancelled=true
   loadingSession?.dispose()
+  loadingStorage?.dispose()
   simulation?.dispose()
 }
 const checkLoadingCancelled=()=>{if(loadingCancelled)throw new Error('save loading cancelled')}
 export const initializeSaves = () => saveInitialization ??= initializeSavesOnce()
+/** Gate the first rendered controls without reading or migrating any save yet. */
+export function markSavesLoading():void {
+  if(saveInitialization||backgroundSaves)return
+  saveLoading=true
+  setSaveStatus(slots.active,{phase:'loading',lastSaved:saveStatus().lastSaved})
+}
 async function initializeSavesOnce(): Promise<void> {
   if(backgroundSaves)return
   saveLoading=true
@@ -160,7 +168,7 @@ async function initializeSavesOnce(): Promise<void> {
     try {
       if(protectedData()) {loadBlocked=true;saveStorageBlocked=true;throw new Error('save database unavailable')}
       const raw=slots.read()
-      const next=raw===null?new Game():new Game(await loader.read(raw))
+      const next=raw===null?new Game():Game.fromPreparedSave(await loader.read(raw))
       checkLoadingCancelled()
       installGame(next,false,true)
       setSaveStatus(slots.active,{phase:'saved',lastSaved:raw===null?0:game.state.lastSeen})
@@ -172,9 +180,10 @@ async function initializeSavesOnce(): Promise<void> {
   try {
     if(typeof Worker!=='undefined') {
       service=new BackgroundSaves(storage,saveTransport(),saveFailed,saveUpdated,loader.read,loader.journal)
+      loadingStorage=service
       try {await service.initialize(slots.active)} catch {service.dispose();service=undefined;checkLoadingCancelled()}
     }
-    if(!service) {service=new BackgroundSaves(storage,directSaveTransport(),saveFailed,saveUpdated,loader.read,loader.journal);await service.initialize(slots.active)}
+    if(!service) {service=new BackgroundSaves(storage,directSaveTransport(),saveFailed,saveUpdated,loader.read,loader.journal);loadingStorage=service;await service.initialize(slots.active)}
     checkLoadingCancelled()
     backgroundSaves=service
     saveStorageBlocked=false
@@ -182,7 +191,7 @@ async function initializeSavesOnce(): Promise<void> {
       const info=service.infos(id=>slots.name(id)).find(info=>info.id===slots.active)
       if(info?.damaged)throw new Error(info.damage??'unreadable save')
       const state=await service.load(slots.active,loader.read,loader.journal)
-      const next=state!==null?new Game(state):new Game()
+      const next=state!==null?Game.fromPreparedSave(state):new Game()
       checkLoadingCancelled()
       installGame(next,false,true)
       service.prime(slots.active,game.state)
@@ -195,7 +204,7 @@ async function initializeSavesOnce(): Promise<void> {
     backgroundSaves=undefined
     saveFailed(error)
     setSaveStatus(slots.active,{...saveStatus(),phase:'blocked'})
-  } finally {saveLoading=false;loader.dispose();loadingSession=undefined;slotsChanged();if(!loadBlocked&&preparedReport)saveNow()}
+  } finally {saveLoading=false;loader.dispose();loadingSession=undefined;loadingStorage=undefined;slotsChanged();if(!loadBlocked&&preparedReport)saveNow()}
 }
 export const flushSaves = async () => {if(backgroundSaves)await backgroundSaves.flush();else if(!saveNow())throw new Error('save failed')}
 
@@ -357,7 +366,7 @@ export function switchSaveSlot(id: SaveSlotId, newMode?: SaveMode): SlotResult {
     if (newMode !== undefined && raw !== null && !(id === slots.active && canCreateActiveSave())) return { ok: false, reason: 'occupied' }
     if (newMode !== undefined && id === slots.active && !canCreateActiveSave()) return { ok: false, reason: 'occupied' }
     if (raw !== null) saveHeader(raw)
-    next = newMode !== undefined ? new Game(newState(Date.now(), newMode)) : raw === null ? new Game() : new Game(readSaveSynchronously(raw))
+    next = newMode !== undefined ? new Game(newState(Date.now(), newMode)) : raw === null ? new Game() : Game.fromPreparedSave(readSaveSynchronously(raw))
     if (newMode !== undefined) next.state.flags.started = 1
   } catch (e) { console.error('[save] slot unreadable; data retained', e); return { ok: false, reason: 'unreadable' } }
   // A damaged source stays untouched; a healthy source is saved before leaving it.
@@ -401,7 +410,7 @@ export async function switchSaveSlotPersisted(id:SaveSlotId,newMode?:SaveMode):P
     raw=readSlot(id)
     if(newMode!==undefined && raw!==null && !(id===slots.active&&canCreateActiveSave()))return {ok:false,reason:'occupied'}
     if(newMode!==undefined && id===slots.active&&!canCreateActiveSave())return {ok:false,reason:'occupied'}
-    next=newMode!==undefined?new Game(newState(Date.now(),newMode)):raw===null?new Game():new Game(state??await loader.read(raw))
+    next=newMode!==undefined?new Game(newState(Date.now(),newMode)):raw===null?new Game():Game.fromPreparedSave(state??await loader.read(raw))
     if(newMode!==undefined)next.state.flags.started=1
   } catch(error){console.error('[save] slot unreadable; data retained',error);return {ok:false,reason:'unreadable'}}
   finally {loader.dispose();loadingSession=undefined;saveTransition=false;if(saveStatus().phase==='loading')setSaveStatus(slots.active,previousStatus);slotsChanged()}

@@ -28,6 +28,15 @@ beforeEach(async()=>{
 })
 afterEach(()=>{vi.restoreAllMocks();vi.unstubAllGlobals()})
 describe('runtime save recovery and durable transitions',()=>{
+  it('gates the first title controls without starting database reads or allowing a blank save to overwrite progress',async()=>{
+    const read=vi.spyOn(fixture.transport,'send'),before=structuredClone(images)
+    runtime.markSavesLoading()
+    expect(runtime.saveStatus().phase).toBe('loading')
+    expect(runtime.canPlaySave()).toBe(false);expect(runtime.canCreateActiveSave()).toBe(false)
+    expect(runtime.saveNow()).toBe(false);expect(read).not.toHaveBeenCalled();expect(images).toEqual(before)
+    await runtime.initializeSaves()
+    expect(runtime.canPlaySave()).toBe(true);expect(runtime.game.state.res.mana.eq(77)).toBe(true)
+  })
   it('retries a migration after a matching external file backup without waiving later saves or other errors',async()=>{
     const backups=await import('../src/core/save/retiredBackup')
     const old=JSON.parse(serialize(newState()));old.schema=13;old.flags={started:1};old.res.mana='321'

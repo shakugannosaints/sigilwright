@@ -1,0 +1,21 @@
+{
+  "backup": {
+    "result": {
+      "type": "object",
+      "value": {
+        "format": "sigilwright-raw-save-v1",
+        "records": 36,
+        "unchanged": true
+      }
+    }
+  },
+  "root": {
+    "result": {
+      "type": "object",
+      "value": {
+        "children": 0,
+        "hidden": true
+      }
+    }
+  }
+}

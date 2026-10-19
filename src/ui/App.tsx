@@ -74,7 +74,7 @@ function useShellEffects() {
     void initializeSaves()
     const offSave=onSaveFailure(()=>useUI.getState().toast({tone:'plain',titleKey:'settings.slots.storage'}))
     const offReplace = onGameReplaced(() => { pendingReport = null; setOfflineReport(null); useTipStore.getState().clear() })
-    return () => { offR(); offReplace(); offSave() }
+    return () => { offR(); offReplace(); offSave(); bg?.dispose();bg=null }
   }, [])
 
   useEffect(() => {

@@ -2,15 +2,33 @@ import type { SaveSlotId } from '../core/save/slots'
 import type { SaveTransport } from '../core/save/background'
 import type { SaveImage, SavePatch } from '../core/save/parts'
 import { openSaveDatabase, readSaveImages, writeSavePatch } from '../core/save/indexed'
+import { t } from '../i18n'
+
+export const SAVE_STORAGE_TIMEOUT_MS=30_000
 
 /** Compatibility when Workers are blocked: retain async transactions and incremental records. */
 export function directSaveTransport(): SaveTransport {
   let db:Promise<IDBDatabase>|undefined,tail:Promise<unknown>=Promise.resolve()
+  let stopped=false
+  const pending=new Set<(error:Error)=>void>()
   return {send(patch,slot){
-    const job=tail.then(async()=>{db??=openSaveDatabase();const connection=await db;return patch?writeSavePatch(connection,patch):readSaveImages(connection,slot)})
+    if(stopped)return Promise.reject(new Error('save transport stopped'))
+    const job=new Promise<Record<number,SaveImage>|void>((resolve,reject)=>{
+      let expired=false
+      const fail=(error:Error)=>{expired=true;clearTimeout(timer);pending.delete(fail);reject(error)}
+      const timer=setTimeout(()=>fail(new Error(t('save.load.timeout'))),SAVE_STORAGE_TIMEOUT_MS)
+      pending.add(fail)
+      const work=tail.then(async()=>{
+        if(stopped||expired)throw new Error('save transport stopped')
+        db??=openSaveDatabase();const connection=await db
+        if(stopped||expired)throw new Error('save transport stopped')
+        return patch?writeSavePatch(connection,patch):readSaveImages(connection,slot)
+      })
+      void work.then(value=>{clearTimeout(timer);pending.delete(fail);resolve(value)},fail)
+    })
     tail=job.catch(()=>{void db?.then(connection=>connection.close(),()=>{});db=undefined})
     return job
-  },dispose(){void db?.then(connection=>connection.close(),()=>{})}}
+  },dispose(){stopped=true;for(const fail of pending)fail(new Error('save transport stopped'));pending.clear();void db?.then(connection=>connection.close(),()=>{})}}
 }
 
 /** Lazy Worker; a crash/timeout rejects the job, preserving its recovery journal. */

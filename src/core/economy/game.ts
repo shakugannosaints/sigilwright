@@ -98,6 +98,7 @@ export interface ProcessingCacheEntry extends ProcessingSummary {
 const clone = <T>(x: T): T => JSON.parse(JSON.stringify(x))
 export const PREPARED_PRODUCTION_LIMIT = 128, PREPARED_PRODUCTION_BYTES = 8 * 1024 * 1024
 
+const PREPARED_SAVE=Symbol('prepared save')
 export class Game {
   state: GameState
   readonly bus = new EventBus<GameEvents>()
@@ -198,27 +199,32 @@ export class Game {
       && p.doc === JSON.stringify(doc) ? p.analysis : undefined
   }
 
-  constructor(state?: GameState) {
+  /** Only use after the save loader has completed validation and constructor repairs. */
+  static fromPreparedSave(state:GameState):Game {return new Game(state,PREPARED_SAVE)}
+
+  constructor(state?: GameState, prepared?:typeof PREPARED_SAVE) {
     this.state = state ?? newState()
-    if(needsGraduationMigration(this.state))this.state=deserialize(serialize(this.state))
-    retireInfinityState(this.state)
-    let source = false
-    this.state.blueprint.nodes = this.state.blueprint.nodes.filter(n => n.type !== 'ink-source' || inInkWorld(this) && !source && (source = true))
-    normalizeMergerInputs(this.state.blueprint)
-    this.holdUnsolvedCards()
-    this.state.starCosts ??= {}
-    this.state.starHistory = [...new Set([...this.state.starHistory, ...this.state.stars])]
-    migratePaintStars(this.state)
-    // Old saves may still track a finished, disabled or removed target.
-    const pin = this.state.pin
-    const def = pin ? R.research.get(pin) : undefined
-    if (pin && (isRetiredInfinityResearch(pin) || def && (def.retired || def.disabled || this.researchLevel(pin) >= (def.levels ?? 1)))) this.state.pin = undefined
-    const target = R.research.get(this.state.automation.target)
-    if (target?.retired || target?.disabled || isRetiredInfinityResearch(this.state.automation.target)) this.state.automation.target = ''
-    this.state.automation.queue = this.state.automation.queue.filter(goal => goal.kind !== 'research' ||
-      !isRetiredInfinityResearch(goal.id) && !R.research.get(goal.id)?.disabled && !R.research.get(goal.id)?.retired)
-    this.restoreSeals()
-    this.rememberPrecision()
+    if(prepared!==PREPARED_SAVE){
+      if(needsGraduationMigration(this.state))this.state=deserialize(serialize(this.state))
+      retireInfinityState(this.state)
+      let source = false
+      this.state.blueprint.nodes = this.state.blueprint.nodes.filter(n => n.type !== 'ink-source' || inInkWorld(this) && !source && (source = true))
+      normalizeMergerInputs(this.state.blueprint)
+      this.holdUnsolvedCards()
+      this.state.starCosts ??= {}
+      this.state.starHistory = [...new Set([...this.state.starHistory, ...this.state.stars])]
+      migratePaintStars(this.state)
+      // Old saves may still track a finished, disabled or removed target.
+      const pin = this.state.pin
+      const def = pin ? R.research.get(pin) : undefined
+      if (pin && (isRetiredInfinityResearch(pin) || def && (def.retired || def.disabled || this.researchLevel(pin) >= (def.levels ?? 1)))) this.state.pin = undefined
+      const target = R.research.get(this.state.automation.target)
+      if (target?.retired || target?.disabled || isRetiredInfinityResearch(this.state.automation.target)) this.state.automation.target = ''
+      this.state.automation.queue = this.state.automation.queue.filter(goal => goal.kind !== 'research' ||
+        !isRetiredInfinityResearch(goal.id) && !R.research.get(goal.id)?.disabled && !R.research.get(goal.id)?.retired)
+      this.restoreSeals()
+      this.rememberPrecision()
+    }
     for (const type of ['reforge', 'ascend', 'unity'] as const) this.bus.on(type, e => { if (!this.isReplayed(type, e)) this.recordAction(type, { gain: e.gain.toString() }) })
     this.bus.on('ward:advance', e => { if (!this.isReplayed('ward:advance', e)) this.recordAction('ward', e) })
     this.bus.on('ley:named', e => { if (!this.isReplayed('ley:named', e)) this.actionBatch(() => this.recordAction('discovery', { ley: [e.id] }), 'system') })

@@ -1,6 +1,6 @@
 import type { GameState } from '../core/economy/types'
 import { Game } from '../core/economy/game'
-import { cloneSaveState, deserialize, unpack } from '../core/save/save'
+import { cloneSaveState, deserialize, restoreSaveSnapshot, unpack } from '../core/save/save'
 import { saveHeader } from '../core/save/slots'
 import { validateSynchronousMigration } from '../core/save/validate'
 import { checkSaveText, SYNCHRONOUS_SAVE_LIMIT } from '../core/save/limits'
@@ -26,7 +26,7 @@ export function readSaveSynchronously(raw: string, backupPrepared=false): GameSt
 export function createSaveLoader(externalBackupRaw?:string) {
   let worker: Worker | undefined, sequence = 0, stopped = false, unavailable = false, cancelEpoch=0
   type Kind='save'|'journal'
-  const ensureBackup=(raw:string,required:boolean)=>raw===externalBackupRaw?Promise.resolve():backupRetiredStage(raw,required)
+  const ensureBackup=(raw:string,required:boolean,code?:string)=>raw===externalBackupRaw?Promise.resolve():code===undefined?backupRetiredStage(raw,required):backupRetiredStage(raw,required,code)
   const compatibilityRead=(raw:string,kind:Kind):GameState|SavePatch=>{
     if(kind==='save')return readSaveSynchronously(raw,true)
     checkSaveText(raw,SYNCHRONOUS_SAVE_LIMIT)
@@ -38,57 +38,68 @@ export function createSaveLoader(externalBackupRaw?:string) {
     if(stopped||epoch!==cancelEpoch)throw new Error(t('save.load.cancelled'))
     return compatibilityRead(raw,kind)
   }
-  const jobs = new Map<number, { raw: string; kind:Kind; resolve: (state: GameState|SavePatch) => void; reject: (error: unknown) => void; timer: ReturnType<typeof setTimeout> }>()
+  type Job = { raw: string; kind:Kind; received?:boolean; compatibility?:boolean; resolve: (state: GameState|SavePatch) => void; reject: (error: unknown) => void; timer: ReturnType<typeof setTimeout> }
+  const jobs = new Map<number, Job>()
+  const finish=(id:number,job:Job,result:{value:GameState|SavePatch}|{error:unknown})=>{
+    if(jobs.get(id)!==job)return
+    jobs.delete(id);clearTimeout(job.timer)
+    if('error' in result)job.reject(result.error);else job.resolve(result.value)
+  }
+  const compatible=(id:number,job:Job)=>{
+    if(job.compatibility||job.received)return
+    job.compatibility=true
+    void preparedCompatibilityRead(job.raw,job.kind).then(value=>finish(id,job,{value}),error=>finish(id,job,{error}))
+  }
   // Initialization checks the same image several times before clearing recovery bytes.
   const cache = new Map<string, GameState>()
   const fail = (error: Error, compatibility = false) => {
     if(!compatibility)cancelEpoch++
     if (worker) { worker.onmessage = null; worker.onerror = null; worker.terminate(); worker = undefined }
-    for (const job of jobs.values()) {
-      clearTimeout(job.timer)
-      if (compatibility) {
-        void preparedCompatibilityRead(job.raw,job.kind).then(job.resolve,job.reject)
-      } else job.reject(error)
+    for (const [id,job] of jobs) {
+      if (compatibility) compatible(id,job)
+      else finish(id,job,{error})
     }
-    jobs.clear()
   }
   const task = async (raw: string,kind:Kind): Promise<GameState|SavePatch> => {
     checkSaveText(raw)
     if (stopped) throw new Error(t('save.load.cancelled'))
     const cached = kind==='save'?cache.get(raw):undefined
     if (cached !== undefined) return cloneSaveState(cached)
-    if (typeof Worker === 'undefined' || unavailable) {
-      return preparedCompatibilityRead(raw,kind)
-    }
+    const id=++sequence
+    let job:Job
+    const result=new Promise<GameState|SavePatch>((resolve,reject)=>{
+      job={raw,kind,resolve,reject,timer:setTimeout(()=>fail(new Error(t('save.load.timeout'))),SAVE_LOAD_TIMEOUT_MS)}
+      jobs.set(id,job)
+    })
+    if (typeof Worker === 'undefined' || unavailable) {compatible(id,job!);return result}
     if (!worker) {
       try { worker = new Worker(new URL('./compute.worker.ts', import.meta.url), { type: 'module', name: 'saveLoad' }) }
-      catch { unavailable = true; return preparedCompatibilityRead(raw,kind) }
-      worker.onmessage = async ({ data }: MessageEvent<{ id: number; raw?: string; patch?:SavePatch; error?: string;retiredStage?:boolean }>) => {
+      catch { unavailable = true; compatible(id,job!);return result }
+      worker.onmessage = async ({ data }: MessageEvent<{ id: number; raw?: string; patch?:SavePatch; error?: string;retiredStage?:boolean;backupCode?:string }>) => {
         const job = jobs.get(data.id)
-        if (!job) return
+        if (!job||job.received||job.compatibility) return
+        job.received=true
         const epoch=cancelEpoch
-        clearTimeout(job.timer); jobs.delete(data.id)
-        if(data.error) {job.reject(new Error(data.error.includes('save.unsupported3d')?t('save.unsupported3d'):data.error));return}
-        if(job.kind==='journal') {if(data.patch&&typeof data.patch==='object')job.resolve(data.patch);else job.reject(new Error('bad journal worker response'));return}
-        if (typeof data.raw !== 'string') { job.reject(new Error('bad save worker response')); return }
+        if(data.error) {finish(data.id,job,{error:new Error(data.error.includes('save.unsupported3d')?t('save.unsupported3d'):data.error)});return}
+        if(job.kind==='journal') {if(data.patch&&typeof data.patch==='object')finish(data.id,job,{value:data.patch});else finish(data.id,job,{error:new Error('bad journal worker response')});return}
+        if (typeof data.raw !== 'string') { finish(data.id,job,{error:new Error('bad save worker response')}); return }
         try {
-          await ensureBackup(job.raw,data.retiredStage===true)
+          await ensureBackup(job.raw,data.retiredStage===true,data.backupCode)
           if(stopped||epoch!==cancelEpoch)throw new Error(t('save.load.cancelled'))
-          const state = deserialize(data.raw)
+          // The owned worker already validated, migrated and repaired this state.
+          // Crossing back must not repeat migrations or archive compression on the UI thread.
+          const state = restoreSaveSnapshot(data.raw)
           cache.set(job.raw, cloneSaveState(state))
           while (cache.size > 3) cache.delete(cache.keys().next().value!)
-          job.resolve(state)
-        } catch (error) { job.reject(error) }
+          finish(data.id,job,{value:state})
+        } catch (error) { finish(data.id,job,{error}) }
       }
       worker.onerror = () => { unavailable = true; fail(new Error('save loading worker failed'), true) }
       worker.onmessageerror = () => fail(new Error('save loading worker failed'))
     }
-    return new Promise<GameState|SavePatch>((resolve, reject) => {
-      const id = ++sequence, timer = setTimeout(() => fail(new Error(t('save.load.timeout'))), SAVE_LOAD_TIMEOUT_MS)
-      jobs.set(id, { raw, kind, resolve, reject, timer })
-      try { worker!.postMessage({ id, raw, kind }) }
-      catch { unavailable = true; fail(new Error('save loading worker failed'), true) }
-    })
+    try { worker!.postMessage({ id, raw, kind }) }
+    catch { unavailable = true; fail(new Error('save loading worker failed'), true) }
+    return result
   }
   return { read:async(raw:string)=>await task(raw,'save') as GameState, journal:async(raw:string)=>await task(raw,'journal') as SavePatch,
     cancel() { fail(new Error(t('save.load.cancelled'))) }, dispose() { stopped = true; cache.clear(); fail(new Error(t('save.load.cancelled'))) } }
@@ -117,7 +128,7 @@ export async function readRecoveryInBackground(raw:string,mode:RecoveryMode):Pro
   const active=worker
   try {return await new Promise<GameState>((resolve,reject)=>{
     const timer=setTimeout(()=>{active.terminate();reject(new Error(t('save.load.timeout')))},SAVE_LOAD_TIMEOUT_MS*3)
-    active.onmessage=({data})=>{clearTimeout(timer);if(data.error)reject(new Error(data.error));else try{resolve(deserialize(data.raw))}catch(e){reject(e)}}
+    active.onmessage=({data})=>{clearTimeout(timer);if(data.error)reject(new Error(data.error));else try{resolve(restoreSaveSnapshot(data.raw))}catch(e){reject(e)}}
     active.onerror=()=>{clearTimeout(timer);reject(new Error('save recovery worker failed'))}
     active.onmessageerror=()=>{clearTimeout(timer);reject(new Error('save recovery worker failed'))}
     active.postMessage({id:1,kind:'recover',raw,mode})

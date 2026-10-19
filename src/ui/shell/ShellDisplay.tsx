@@ -22,14 +22,15 @@ export function ShellDisplayProvider({ children, enabled = true }: { children: R
   const demand: ShellDemand = modal?.kind==='confirm' && modal.prestige ? modal.prestige : view==='stars' ? 'full' : 'base'
   const curves = curveScoresFor(g)
   const curveError = useSyncExternalStore(curves.subscribe, () => curves.error, () => false)
-  const key = shellPreviewKey(g,demand), economy = shellPreviewKey(g,'base')
+  // A disabled title/loading shell must not build gameplay contexts on the UI thread.
+  const key = active ? shellPreviewKey(g,demand) : '', economy = active ? shellPreviewKey(g,'base') : ''
   const revision = active ? shellFrame(g) : ''
   useSyncExternalStore(client.subscribe, client.snapshot, client.snapshot)
   useEffect(() => { setShellDemand(g,demand); client.request(active ? key : undefined, revision) }, [g, client, active, key, owner, revision, demand])
-  const current = client.current(key)
+  const current = active ? client.current(key) : undefined
   const previous = useRef<{game:Game;owner:typeof owner;economy:string;rates:ShellDisplay['rates']}|undefined>(undefined)
   if(current?.display)previous.current={game:g,owner,economy,rates:current.display.rates}
-  const display=current?.display ?? (previous.current?.owner===owner && previous.current.economy===economy ? {rates:previous.current.rates,forecasts:{}}:undefined)
+  const display=current?.display ?? (active && previous.current?.owner===owner && previous.current.economy===economy ? {rates:previous.current.rates,forecasts:{}}:undefined)
   // Only the resource strip may retain a settled rate across reforge/edit refreshes.
   // Forecasts and action eligibility still require the current semantic context.
   // A different Game is a different save and must never inherit these rates.
