@@ -1,0 +1,16 @@
+{
+  "testedAt": "2026-10-19T06:34:55.189Z",
+  "mainRef": "eff37800b3dad4e6e84559cce96e82ddc597c525",
+  "branchRef": "19f433dab8d144d689e85ae4388eb21c89c86d7e",
+  "fixture": "previously supplied recovery backup, 36 records, 35 designs",
+  "mainContinueEnabled": true,
+  "branchContinueEnabled": true,
+  "mainErrors": [],
+  "branchErrors": [],
+  "browser": {
+    "result": {
+      "type": "string",
+      "value": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36 Edg/155.0.0.0"
+    }
+  }
+}

@@ -1,0 +1,99 @@
+- status:
+  - generic: 存档已保存 · 上次确认保存 16:47:59
+  - button "存档管理"
+- main:
+  - button "语言":
+  - button "设置":
+    - text: 设置
+  - generic: Sigilwright
+  - heading "法阵工学" [level=1]
+  - generic: 以几何为文，以星辰为墨
+  - button "继续" [active]:
+    - text: 继续
+  - generic: 已游玩 61 小时 30 分
+  - generic: 当前：存档位 1
+  - complementary "0.4.0.1 更新 · 存档恢复与判定修复":
+    - generic: 更新公告
+    - time: 2026.10.16
+    - heading "0.4.0.1 更新 · 存档恢复与判定修复" [level=2]
+    - paragraph:
+      - text: 为存档读取补上恢复与反馈入口，并修正复杂
+      - button "查看阵图的解释": 阵图
+      - text: 的部分零产出误判。
+    - note "玩法探索预览":
+      - strong: 玩法探索预览
+      - paragraph: 该版本是新的，对下一个阶段的玩法内容探索，主要修改、拓展了毕业后的流程，尚未形成稳定机制与数值。如果遇到问题，请随时反馈。
+    - generic "更新重点":
+      - generic: 存档恢复
+      - generic: 判定修复
+      - generic: 操作改进
+    - navigation "更新公告版本翻页":
+      - button "上一页" [disabled]:
+        - text: 上一页
+      - text: v0.4.0.1
+      - generic: 1 / 18
+      - button "下一页":
+        - text: 下一页
+    - region "0.4.0.1 更新详情":
+      - heading "01 存档读取与恢复" [level=3]:
+        - generic: "01"
+        - generic: 存档读取与恢复
+      - list:
+        - strong: 自动备份兼容
+        - paragraph: 旧档迁移前的备份无法写入数据库，或浏览器缺少所需接口时，尝试压缩保存到本地存储，确认写入成功后继续读取。
+        - strong: 下载旧档后继续
+        - paragraph: 两种自动备份都失败、但存档仍可读取时，可下载完整旧档并确认文件已保存，再继续载入；损坏或无法解析的数据仍保留保护。
+        - strong: 失败处理与反馈
+        - paragraph: 读取受阻时弹出恢复说明，提供重试、原始排障备份和存档管理入口，说明下载文件的位置及 QQ 群反馈办法。下载不可用时可复制备份文本；排障备份记录实际失败原因。
+      - heading "02 配色判定" [level=3]:
+        - generic: "02"
+        - generic: 配色判定
+      - list:
+        - strong: 复杂阵图零产出修复
+        - paragraph: 修正部分密集配色、无效色对、共享引用与明细压缩导致的完整性误判，避免已完成的配色结算被错误清零。
+      - heading "03 工坊操作与说明" [level=3]:
+        - generic: "03"
+        - generic: 工坊操作与说明
+      - list:
+        - strong: 阵位图线条分享
+        - paragraph:
+          - button "查看阵位图的解释": 阵位图
+          - text: 新增线条分享码与 TXT 文件导出、导入，只包含已经画好的线，不包含
+          - button "查看阵图的解释": 阵图
+          - text: 或
+          - button "查看节点的解释": 节点
+          - text: 位置。导入前确认替换当前线条，保留原有
+          - button "查看节点的解释": 节点
+          - text: 位置，并支持撤销。
+        - strong: 蓝图节点原位替换
+        - paragraph:
+          - text: 右键
+          - button "查看节点的解释": 节点
+          - text: 后可搜索选择替换对象，也可将图库中的
+          - button "查看阵图的解释": 阵图
+          - text: 直接拖到已有
+          - button "查看节点的解释": 节点
+          - text: 上替换。保留原
+          - button "查看节点的解释": 节点
+          - text: 的位置，同类保留配置；仍有效的连线自动保留，无效连线断开，操作支持撤销与重做。
+        - strong: 子阵引用目标
+        - paragraph:
+          - text: 明确
+          - button "查看子阵的解释": 子阵
+          - text: 工具的引用目标选择与自引用操作，并补充相关说明，减少选错目标造成的困惑。
+        - strong: 染色分析与知识库
+        - paragraph:
+          - text: 整理
+          - button "查看工坊的解释": 工坊
+          - button "查看染色的解释": 染色
+          - text: 分析展示，完善配色相关浮窗及控制台入口。
+      - paragraph:
+        - generic: 更新前建议导出存档备份。文件备份后继续载入不代表自动保存已恢复，请留意存档状态；仍有问题时，请携原始排障备份、失败原因和操作步骤到 QQ 群 609375590 反馈。
+    - generic: 桌面与触屏均可编辑
+    - text: 交流构图 · 反馈建议
+    - text: QQ群
+    - strong: "609375590"
+    - button "复制 QQ 群号":
+      - text: 复制群号
+    - status
+  - generic: v0.4.0.1 · 第六章 · 图录

@@ -1,0 +1,30 @@
+{
+  "scenario": "healthy",
+  "heartbeats": 93,
+  "clicks": 1,
+  "active": 1,
+  "status": "saved",
+  "playable": true,
+  "mana": "0",
+  "rawRetained": false,
+  "slots": [
+    {
+      "id": 1,
+      "damaged": false,
+      "loading": false,
+      "deferred": false
+    },
+    {
+      "id": 2,
+      "damaged": false,
+      "loading": false,
+      "deferred": true
+    },
+    {
+      "id": 3,
+      "damaged": false,
+      "loading": false,
+      "deferred": false
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "scenario": "no-worker",
+  "heartbeats": 132,
+  "clicks": 1,
+  "active": 1,
+  "status": "blocked",
+  "playable": false,
+  "mana": "0",
+  "rawRetained": true,
+  "slots": [
+    {
+      "id": 1,
+      "damaged": true,
+      "loading": false,
+      "deferred": false
+    },
+    {
+      "id": 2,
+      "damaged": false,
+      "loading": false,
+      "deferred": true
+    },
+    {
+      "id": 3,
+      "damaged": false,
+      "loading": false,
+      "deferred": false
+    }
+  ]
+}

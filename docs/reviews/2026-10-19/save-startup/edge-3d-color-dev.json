@@ -1,0 +1,54 @@
+{
+  "scenario": "historical",
+  "rawBytes": 559593,
+  "heartbeats": 669,
+  "maxHeartbeatGapMs": 333.1,
+  "clicks": [],
+  "longtasks": [
+    {
+      "start": 1541.6,
+      "ms": 63
+    },
+    {
+      "start": 1609.4,
+      "ms": 195
+    },
+    {
+      "start": 1887.4,
+      "ms": 62
+    }
+  ],
+  "calls": [],
+  "workers": [
+    {
+      "url": "http://127.0.0.1:3215/src/ui/save.worker.ts?worker_file&type=module",
+      "sent": [
+        1600.8,
+        3012.8
+      ],
+      "received": [
+        2150.5,
+        3054.7
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:3215/src/ui/compute.worker.ts?worker_file&type=module",
+      "sent": [
+        2151.1
+      ],
+      "received": [
+        2919.1
+      ],
+      "terminated": 3067.4
+    }
+  ],
+  "errors": [],
+  "elapsedMs": 67478.6,
+  "status": "saved",
+  "progress": null,
+  "playable": true,
+  "designs": 109,
+  "mana": "1.228987399034684e136",
+  "rawRetained": false,
+  "view": "app-root view-title"
+}
