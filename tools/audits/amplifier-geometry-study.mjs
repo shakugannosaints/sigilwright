@@ -2,6 +2,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { resolve, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
 
 const OUT = resolve('docs/reviews/2026-10-20/amplifier-geometry')
@@ -332,10 +333,13 @@ function verify() {
   assert.deepEqual(symmetry(canonical(mixed)),{rotation:1,mirror:false});checks++
   return {checks,passed:true}
 }
-const verification=verify()
-if(process.argv.includes('--verify')) {console.log(JSON.stringify(verification));process.exit(0)}
+const isMain=process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)
+if(isMain&&process.argv.includes('--verify')) {console.log(JSON.stringify(verify()));process.exit(0)}
 
-mkdirSync(join(OUT,'figures'),{recursive:true})
+/** Optional observer only exposes candidates; frozen v0 scoring is unchanged. */
+export function runStudy({writeArtifacts=true,quiet=false,onCandidate}={}) {
+const verification=verify()
+if(writeArtifacts)mkdirSync(join(OUT,'figures'),{recursive:true})
 const modelSource=readFileSync(join(OUT,'model-v0.md'),'utf8')
 const seed=20261020;let state=seed
 const random=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296}
@@ -347,6 +351,7 @@ const familyBest={}
 function addCandidate(doc,family,label) {
   evaluated++
   const a=analyze(normalize(doc))
+  onCandidate?.(a.d,family,label,a)
   if(!a.Q||!a.A||a.feature<MIN_FEATURE-EPS)return
   legal++
   const record={family,label,a}
@@ -387,7 +392,7 @@ for(let iteration=0;iteration<2800;iteration++) {
   }
   if(random()<.12)addMoon(d,.35,.2+random()*.45,random()*TAU)
   addCandidate(d,'mixed',description.join(' + '))
-  if(iteration%700===699)console.log(JSON.stringify({progress:iteration+1,evaluated}))
+  if(!quiet&&iteration%700===699)console.log(JSON.stringify({progress:iteration+1,evaluated}))
 }
 // Preserve the already-selected full-field geometry; probe shrinking only its
 // active construction while adding an unsupported outer circle. No model edits.
@@ -445,9 +450,17 @@ function svg(row) {
     row.geometry.circles.map(c=>`<circle cx="${c.x}" cy="${c.y}" r="${c.r}"/>`).join('\n')+'\n'+
     row.geometry.lines.map(l=>`<path d="M${l.a.x},${l.a.y} L${l.b.x},${l.b.y}"/>`).join('\n')+'\n</g>\n</svg>\n'
 }
-for(const row of [...winners,...efficiencyWinners,...familyRows])writeFileSync(join(OUT,'figures',`${row.id}.svg`),svg(row))
+if(writeArtifacts)for(const row of [...winners,...efficiencyWinners,...familyRows])writeFileSync(join(OUT,'figures',`${row.id}.svg`),svg(row))
 const result={model:'v0',modelSha256:createHash('sha256').update(modelSource).digest('hex'),seed,capacity:CAPACITY,inputs:INPUTS,
   search:{evaluated,legal,randomCompositions:2800,globalOptimalityProved:false,aestheticsInObjective:false,liveGameIntegration:false},
   verification,winners,efficiencyWinners,references:referenceRows,familyBest:familyRows,shortlist}
-writeFileSync(join(OUT,'results.json'),JSON.stringify(result)+'\n')
-console.log(JSON.stringify({search:result.search,verification,winners:winners.map(r=>({id:r.id,family:r.family,label:r.label,...r.stats}))},null,2))
+if(writeArtifacts)writeFileSync(join(OUT,'results.json'),JSON.stringify(result)+'\n')
+if(!quiet)console.log(JSON.stringify({search:result.search,verification,winners:winners.map(r=>({id:r.id,family:r.family,label:r.label,...r.stats}))},null,2))
+return result
+}
+if(isMain)runStudy()
+
+export {analyze,verify,canonical,transform,normalize,empty,merge,addCircle,addStar,addRose,addMoon,
+  circleCircle,lineCircle,lineLine,pointSegment,verifiedSeals,sealPolygon,polygonArea,unionArea,
+  symmetry,polar,dist,cross,sub,mid,pointKey,circleKey,lineKey,round,compareOutput,
+  EPS,CAPACITY,INPUTS,RADIUS,MIN_FEATURE}
