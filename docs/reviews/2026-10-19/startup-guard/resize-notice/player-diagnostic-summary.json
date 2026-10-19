@@ -1,0 +1,28 @@
+{
+  "at": "2026-10-19T15:40:57.381Z",
+  "error": "ResizeObserver loop completed with undelivered notifications.",
+  "elapsedMs": 38536,
+  "phases": [
+    {
+      "name": "loading-game-module",
+      "afterMs": 0
+    },
+    {
+      "name": "game-module-loaded",
+      "afterMs": 85
+    },
+    {
+      "name": "runtime-attached",
+      "afterMs": 86
+    },
+    {
+      "name": "render-requested",
+      "afterMs": 86
+    },
+    {
+      "name": "interface-mounted",
+      "afterMs": 146
+    }
+  ],
+  "saveReaderAvailable": true
+}

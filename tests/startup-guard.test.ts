@@ -12,7 +12,7 @@ class Element {
   focus(){}
 }
 class Script extends Element {src='';type='';constructor(){super('script')}}
-class ScriptError {constructor(readonly filename:string,readonly error:Error,readonly message=error.message){}}
+class ScriptError {constructor(readonly filename:string,readonly error:Error|null,readonly message=error?.message??''){}}
 let panel:Element,host:Element,listeners:Map<string,(event:unknown)=>void>
 const stop=vi.fn()
 beforeEach(()=>{
@@ -30,6 +30,19 @@ const resourceError=(src:string,type='')=>{const target=new Script();target.src=
 const diagnostic=()=>JSON.parse(panel.children.find(child=>child.tag==='textarea')!.value)
 
 describe('startup recovery and hosting scripts',()=>{
+  it.each(['ResizeObserver loop completed with undelivered notifications.','ResizeObserver loop limit exceeded'])('keeps the game running for the browser layout notice: %s',message=>{
+    const guard=createStartupGuard();guard.attach({stop,backup:async()=>({})})
+    listeners.get('error')!(new ScriptError('https://sigilwright.manus.game/',null,message))
+    expect(guard.failed).toBe(false)
+    guard.ready();listeners.get('error')!(new ScriptError('',null,message))
+    expect(guard.failed).toBe(false);expect(panel.hidden).toBe(true);expect(host.hidden).toBe(false);expect(stop).not.toHaveBeenCalled()
+  })
+  it('still stops for a real exception even if its message matches a browser layout notice',()=>{
+    const guard=createStartupGuard();guard.attach({stop,backup:async()=>({})});guard.ready()
+    listeners.get('error')!(new ScriptError('',new Error('ResizeObserver loop completed with undelivered notifications.')))
+    expect(guard.failed).toBe(true);expect(stop).toHaveBeenCalledOnce()
+    expect(panel.children.find(child=>child.tag==='h1')?.textContent).toBe('游戏运行中断')
+  })
   it('does not stop startup when the observed Cloudflare analytics download fails',()=>{
     const guard=createStartupGuard();guard.attach({stop,backup:async()=>({})})
     resourceError('https://static.cloudflareinsights.com/beacon.min.js/vce701823')
@@ -58,6 +71,7 @@ describe('startup recovery and hosting scripts',()=>{
   })
   it('records the last startup phase on timeout without depending on resource diagnostic APIs',()=>{
     const guard=createStartupGuard();guard.phase('loading-game-module')
+    listeners.get('error')!(new ScriptError('',null,'ResizeObserver loop completed with undelivered notifications.'))
     vi.spyOn(performance,'getEntriesByType').mockImplementation(()=>{throw new Error('unavailable')})
     vi.advanceTimersByTime(STARTUP_TIMEOUT_MS)
     expect(guard.failed).toBe(true)

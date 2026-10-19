@@ -417,3 +417,5 @@ Shell 首次启动现在通过 `shellCacheSeed` 将入场已准备的缓存交�
 
 
 - 启动守护的资源错误只将同源 `type=module` 脚本视为游戏模块失败。宿主会注入 Cloudflare 等可选 classic 统计脚本，捕获它们的资源 error 并停止游戏会造成线上误报；不要恢复为“所有 script error 均致命”。游戏动态 import／CSS 预载的拒绝继续由轻量入口捕获。诊断阶段名为 `loading-game-module`、`game-module-loaded`、`runtime-attached`、`render-requested`、`interface-mounted`，结合有界资源／预载链接记录定位超时；完成资源列表不能充当 Pending 请求表。线上证据与边界见 [统计脚本误判](reviews/2026-10-19/startup-guard/README.md#线上-edge-补充可选统计脚本被误判为致命错误)。
+
+- `ResizeObserver loop completed with undelivered notifications.`／`ResizeObserver loop limit exceeded` 是浏览器布局递送通知；全局 error 守护仅在消息精确匹配且没有 `event.error` 抛出值时跳过致命处理，原生报告保持。Chromium 的 filename 可为页面 URL，不能以 filename 为空作为必要条件；其他异常及同文本真实 Error 仍须恢复。不要因使魔／报价变化触发此通知而隐藏游戏或停止保存；也不要把本次分类修复说成已解决所有布局抖动。见 [运行期通知复核](reviews/2026-10-19/startup-guard/README.md#运行期补充使魔与魔力操作后的-resizeobserver-通知)。

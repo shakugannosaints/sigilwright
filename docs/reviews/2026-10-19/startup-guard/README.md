@@ -68,3 +68,22 @@ at https://sigilwright.manus.game/assets/index-CVLtebfx.js:2:2895
 
 ![线上 Edge 实际错误](live-host-script/cloudflare-script-fatal.png)
 ![可选资源确实失败后仍可点击](live-host-script/optional-script-fixed.png)
+
+
+## 运行期补充：使魔与魔力操作后的 ResizeObserver 通知
+
+玩家新提供 `sigilwright-startup-1792424463020.json`，报告关闭钟灵等使魔、操作魔力相关界面时进入恢复页。该文件的阶段时间线显示：85ms 游戏模块已加载，86ms 接入运行期，146ms 已完成首次挂载；38,536ms 时记录的原因是 `ResizeObserver loop completed with undelivered notifications.`，存档读取接口可用。这次是已进入游戏后的浏览器布局通知被误判为致命错误，不能称为启动超时或据此判定存档损坏。
+
+[Resize Observer 规范](https://www.w3.org/TR/resize-observer/#deliver-resize-loop-error) 定义此 ErrorEvent；尚未递送的尺寸通知可留待下轮。旧全局 error 处理会对这类没有抛出值的事件调用 fail，主动隐藏 React 根界面、停止计时与保存。修复只忽略两条精确消息且没有 event.error 抛出值的浏览器通知（另一条为 `ResizeObserver loop limit exceeded`），不调用 preventDefault，原生控制台报告仍然保留。真正抛出的 Error 即使使用相同文字也继续进入恢复。已挂载后的真实异常标题改为「游戏运行中断」，首次启动失败仍沿用启动提示。
+
+验证：
+
+- 9 项 `startup-guard` 回归通过，包括原有统计脚本、游戏模块、CSS 导入、超时与代码错误；新增布局通知在挂载前后均不停止游戏、同文本真实异常仍停止、忽略布局通知不会取消启动超时。
+- `pnpm run manus:build-source`（类型、正式构建、体积预算）通过；中文字体覆盖检查无缺字。
+- 原生浏览器夹具 `?case=resize-observer` 用 ResizeObserver 在首次回调里修改被观察元素一次，真实产生浏览器通知而非合成 ErrorEvent，然后稳定。观察到 filename 是页面 URL、line/column 为 0、没有 error 对象；不能要求 filename 为空才判为此通知。通知计数为 1 后仍能将按钮从 Healthy interface 0 点击到 1，根界面保持可用。
+- 用此前提供的 schema 13 / economy 11 原始 35 图、36 记录存档在独立 `127.0.0.1:3221` 恢复并进入新正式构建，完成离线结算后逐个关闭钟灵、书灵、匠灵、元灵、炉灵、星灵、复原使魔、研修使魔；各开关值均为 0，未出现恢复页。继续切换 ×10、最大、×1 报价，界面仍可操作且显示存档已保存。没有改变用户原件或线上存储。
+
+本轮浏览器为内置 Chromium；没有在玩家 Edge 配置中完成同一操作，也没有声称所有 ResizeObserver 的布局反馈或持续抖动都已消除。没有改动使魔、魔力、生产、报价或存档规则；当前修复针对错误分类。尚未推送／部署。
+
+![真实浏览器通知出现后仍可点击](resize-notice/native-resize-fixed.png)
+![玩家存档关闭全部上述使魔后仍可操作](resize-notice/familiars-off.png)

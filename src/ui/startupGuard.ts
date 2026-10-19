@@ -8,19 +8,19 @@ export interface StartupGuard {
   attach(handlers:{stop():void;backup():Promise<unknown>}):void
 }
 export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
-  let failed=false,handlers:{stop():void;backup():Promise<unknown>}|undefined
+  let failed=false,mounted=false,handlers:{stop():void;backup():Promise<unknown>}|undefined
   const started=Date.now(),phases:Array<{name:string;afterMs:number}>=[]
   let backupControl:HTMLButtonElement|undefined,backupNote:HTMLParagraphElement|undefined
   let en=false
   try {en=JSON.parse(localStorage.getItem('sigilwright.settings.v1')??'{}').locale==='en-US'} catch {/* Recovery also works when storage is denied. */}
   const words=en?{
-    loading:'Starting the game…',title:'The game could not finish starting',
+    loading:'Starting the game…',title:'The game could not finish starting',runtimeTitle:'The game stopped unexpectedly',
     help:'Do not clear site data. Save a backup before retrying. Send the diagnostic details and your save backup when reporting this problem.',
     retry:'Reload',backup:'Back up original save',diagnostic:'Download diagnostic details',slot:'Save slot',switch:'Reload with this slot',
     unavailable:'The save reader is unavailable. Diagnostic details do not contain your save.',timeout:'Startup timed out. No usable interface appeared within 30 seconds.',
     pending:'Preparing backup…',backupFailed:'Backup failed. Keep site data and copy the diagnostic details below.',
   }:{
-    loading:'正在启动游戏…',title:'游戏启动未完成',
+    loading:'正在启动游戏…',title:'游戏启动未完成',runtimeTitle:'游戏运行中断',
     help:'请勿清除网站数据。请先备份再重试；反馈时请附上诊断详情与存档备份。',
     retry:'重新载入',backup:'备份原始存档',diagnostic:'下载诊断详情',slot:'存档位',switch:'使用此存档位重新载入',
     unavailable:'存档读取模块尚不可用。诊断详情不包含存档。',timeout:'启动超时，30 秒内未显示可用界面。',
@@ -41,7 +41,15 @@ export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
   }
   const timer=setTimeout(()=>guard.fail(new Error(words.timeout)),timeout)
   const onError=(event:ErrorEvent|Event)=>{
-    if(event instanceof ErrorEvent){if(event.filename.startsWith('chrome-extension:')||event.filename.startsWith('edge-extension:'))return;guard.fail(event.error??event.message)}
+    if(event instanceof ErrorEvent){
+      if(event.filename.startsWith('chrome-extension:')||event.filename.startsWith('edge-extension:'))return
+      // Browser delivery notices defer unfinished layout observations to another
+      // frame; they are not thrown callback exceptions. Keep native reporting,
+      // but never unmount the game for these two exact notices without a thrown
+      // value. Chromium may populate filename with the document URL.
+      if(!event.error&&(event.message==='ResizeObserver loop completed with undelivered notifications.'||event.message==='ResizeObserver loop limit exceeded'))return
+      guard.fail(event.error??event.message)
+    }
     // Hosting services inject optional classic scripts (e.g. Cloudflare analytics).
     // Their resource errors must never stop a healthy game. Dynamic game imports
     // and CSS preload failures already reject the entry's import promise.
@@ -55,7 +63,7 @@ export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
     get failed(){return failed},
     phase(name){if(!failed&&phases.length<16)phases.push({name,afterMs:Date.now()-started})},
     attach(next){handlers=next;guard.phase('runtime-attached');if(backupControl){backupControl.disabled=false;if(backupNote)backupNote.textContent=''};if(failed)next.stop()},
-    ready(){if(failed)return;guard.phase('interface-mounted');clearTimeout(timer);panel.hidden=true},
+    ready(){if(failed)return;mounted=true;guard.phase('interface-mounted');clearTimeout(timer);panel.hidden=true},
     fail(error){
       if(failed)return
       failed=true;clearTimeout(timer)
@@ -64,7 +72,7 @@ export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
       try {handlers?.stop()} catch {/* A broken app cannot break the recovery controls. */}
       console.error('[startup]',error)
       panel.hidden=false;panel.setAttribute('role','alert');panel.replaceChildren()
-      const heading=document.createElement('h1');heading.textContent=words.title;panel.append(heading)
+      const heading=document.createElement('h1');heading.textContent=mounted?words.runtimeTitle:words.title;panel.append(heading)
       const help=document.createElement('p');help.textContent=words.help;panel.append(help)
       const startup={elapsedMs:Date.now()-started,phases,saveReaderAvailable:!!handlers,readyState:document.readyState,resources:[] as unknown[],preloads:[] as unknown[]}
       try {
