@@ -40,3 +40,31 @@
 定时器不能抢占已在主线程执行的同步代码。本次移除了重复迁移、重复构造修复、标题显示上下文及大备份压缩；JSON 解析、受限兼容读取和有界快照复制仍有同步成本，进入蓝图后的挂载也可能出现长帧。浏览器进程崩溃、内存耗尽或脚本完全被禁用无法由页面 JavaScript 恢复；入口脚本本身无法执行时仍有静态提示与重新载入链接。
 
 ![正式构建遇到致命异常后的独立恢复界面](production-fatal.png)
+
+
+## 线上 Edge 补充：可选统计脚本被误判为致命错误
+
+2026-10-19 直接访问 `https://sigilwright.manus.game/`，在已连接的 Edge 155 页面读取到实际恢复界面，错误为：
+
+```text
+Script load failed: https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092
+at https://sigilwright.manus.game/assets/index-CVLtebfx.js:2:2895
+```
+
+这是独立于存档内容的确定缺陷：捕获阶段的资源 error 会冒泡到启动守护，旧实现将所有 HTMLScriptElement 加载错误都视为致命错误。宿主注入的可选 Cloudflare classic 统计脚本因此也会隐藏并停止游戏，甚至可在标题已经可用后发生。修复后只把同源 module script 的资源错误直接交给致命处理；游戏动态 import 和 Vite CSS 预载失败仍通过入口 Promise 的 catch 进入恢复，运行异常／超时保护保持有效。没有给统计服务器添加放行或修改浏览器的安全、扩展、网络设置。
+
+诊断新增阶段时间线、总等待时间、是否已挂接存档接口、文档状态、最近 32 个已完成资源和最多 24 个 modulepreload／stylesheet 链接状态；资源 URL 去掉查询与片段。采集失败仍须显示恢复控件。`stylesheetAvailable=false` 或缺少资源记录本身不能证明网络失败，只供下一次故障对照。
+
+验证：
+
+- 新增 `tests/startup-guard.test.ts`，6 项测试通过，涵盖实际统计资源失败、标题可用后的统计失败、外部 module／同源 classic 可选资源、真正游戏 module 错误、CSS import 拒绝、超时诊断 API 不可用和运行／扩展错误。
+- `pnpm run manus:build-source` 通过；新增记录令 JavaScript gzip 增加约 0.4 KiB，现有预算通过。
+- 浏览器夹具 `?case=optional-script` 实际收到可选 classic 脚本的资源错误（`Optional script failed: true`），修复后按钮从 `Healthy interface 0` 点击至 `Healthy interface 1`，没有进入致命恢复界面。夹具在内置 Chromium 验证；线上错误证据来自 Edge。
+- Edge 后续连接中断，内置浏览器访问线上及部分恢复页的诊断调用也发生工具超时；没有把工具超时认作游戏卡死，没有取得本次的完整 Network 记录。
+
+玩家另发的 `sigilwright-recovery-slot1-1792122471723 (1).json` 与此前排障文件逐字节一致，SHA-256 为 `62b9194414b66ee08d813fce44e88b77b883c4738c8719c01f7c30318f0d222e`。本轮用隔离 localhost 正式构建恢复其原始 schema 13 / economy 11 数据库与 localStorage，35 图 / 36 记录正常读入、点击继续后正常完成 24 小时上限的离线结算并进入蓝图，未跳过逐步结算。原文件及实际网站存储未被修改。
+
+**边界：玩家原截图报的是 30 秒超时，而本轮 Edge 抓到的是统计脚本资源错误。两者不能直接等同。已修复确定的统计误判，但尚未证明它解释全部旧版本卡死或原截图中的超时。修复仅在本地，不曾推送或部署。**
+
+![线上 Edge 实际错误](live-host-script/cloudflare-script-fatal.png)
+![可选资源确实失败后仍可点击](live-host-script/optional-script-fixed.png)

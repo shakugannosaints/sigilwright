@@ -37,6 +37,7 @@ export function mountGame(guard:StartupGuard):void {
   const host=document.getElementById('ui')
   if(!host)throw new Error('Missing game interface host')
   root=createRoot(host,{onUncaughtError:error=>guard.fail(error)})
+  guard.phase('render-requested')
   root.render(<StartupBoundary guard={guard}><App/></StartupBoundary>)
   // App starts initializeSaves in its effect, after the title controls are mounted.
 }

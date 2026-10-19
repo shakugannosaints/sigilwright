@@ -414,3 +414,6 @@ Shell 首次启动现在通过 `shellCacheSeed` 将入场已准备的缓存交�
 “自然”指分支清楚、疏密有序的固定构图。`field.ts::FIELD_POSITIONS` 只覆盖展示坐标：星尘染色分支收束在主星座左侧，律印按额度节点展开并把两条环带链分开，第四星座右臂避开原有交叉。新增或移动星位时运行 `tests/star-field.test.ts`，七片视图必须满足依赖线零交叉、不穿过无关星位（24 单位净距）、星位间距至少 90；不能只检查文字重叠。实际标签仍以中英、100%／150% 字号浏览器验收。音高取最终固定展示横坐标，不能把布局优化改成运行时力导向排布。
 
 `ui/stars/field.ts` 组合同一货币的主星座和染色星位，直接使用固定坐标及真实分支连线；已移除统一外围椭圆。Ⅰ～Ⅴ作为星尘内部星座，`starFocus` 仅移动同一画布。标签与价格可避让，星位坐标和 `starPitch(x)` 不能随语言、字号、数组顺序或已购集合移动。主星座与染色批量购买仍分开；弹奏仅限已购星位，鼠标与 Enter／空格共用动作，不能修改经济状态。Wiki 的 `paintBranches` 表直接读取生产星位配置及同一名称／参数；正式星名使用既有阵律加序号，避免重新引入设计稿的临时称谓。
+
+
+- 启动守护的资源错误只将同源 `type=module` 脚本视为游戏模块失败。宿主会注入 Cloudflare 等可选 classic 统计脚本，捕获它们的资源 error 并停止游戏会造成线上误报；不要恢复为“所有 script error 均致命”。游戏动态 import／CSS 预载的拒绝继续由轻量入口捕获。诊断阶段名为 `loading-game-module`、`game-module-loaded`、`runtime-attached`、`render-requested`、`interface-mounted`，结合有界资源／预载链接记录定位超时；完成资源列表不能充当 Pending 请求表。线上证据与边界见 [统计脚本误判](reviews/2026-10-19/startup-guard/README.md#线上-edge-补充可选统计脚本被误判为致命错误)。

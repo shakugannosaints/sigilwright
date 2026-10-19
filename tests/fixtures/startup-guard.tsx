@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { StartupBoundary } from '../../src/ui/mount'
 import { createStartupGuard } from '../../src/ui/startupGuard'
@@ -10,4 +10,10 @@ guard.attach({stop(){stops++;document.body.dataset.stops=String(stops)},backup:a
 function Crash():never {throw new Error('fixture render failure')}
 function EffectCrash(){useEffect(()=>{throw new Error('fixture effect failure')},[]);return <div>Before effect</div>}
 function AsyncCrash(){useEffect(()=>{setTimeout(()=>{throw new Error('fixture async failure')},50)},[]);return <div>Before asynchronous failure</div>}
-if(scenario!=='timeout')createRoot(document.getElementById('ui')!).render(<StartupBoundary guard={guard}>{scenario==='async'?<AsyncCrash/>:scenario==='effect'?<EffectCrash/>:<Crash/>}</StartupBoundary>)
+function OptionalScript(){
+  const [clicks,setClicks]=useState(0)
+  const [resourceFailed,setResourceFailed]=useState(false)
+  useEffect(()=>{const script=document.createElement('script');script.onerror=()=>setResourceFailed(true);script.src='/__audit_missing_analytics.js';document.body.append(script);return()=>script.remove()},[])
+  return <><button onClick={()=>setClicks(clicks+1)}>Healthy interface {clicks}</button><output>Optional script failed: {String(resourceFailed)}</output></>
+}
+if(scenario!=='timeout')createRoot(document.getElementById('ui')!).render(<StartupBoundary guard={guard}>{scenario==='optional-script'?<OptionalScript/>:scenario==='async'?<AsyncCrash/>:scenario==='effect'?<EffectCrash/>:<Crash/>}</StartupBoundary>)

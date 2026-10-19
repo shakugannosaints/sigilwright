@@ -2,12 +2,14 @@
 export const STARTUP_TIMEOUT_MS=30_000
 export interface StartupGuard {
   readonly failed:boolean
+  phase(name:string):void
   ready():void
   fail(error:unknown):void
   attach(handlers:{stop():void;backup():Promise<unknown>}):void
 }
 export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
   let failed=false,handlers:{stop():void;backup():Promise<unknown>}|undefined
+  const started=Date.now(),phases:Array<{name:string;afterMs:number}>=[]
   let backupControl:HTMLButtonElement|undefined,backupNote:HTMLParagraphElement|undefined
   let en=false
   try {en=JSON.parse(localStorage.getItem('sigilwright.settings.v1')??'{}').locale==='en-US'} catch {/* Recovery also works when storage is denied. */}
@@ -40,14 +42,20 @@ export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
   const timer=setTimeout(()=>guard.fail(new Error(words.timeout)),timeout)
   const onError=(event:ErrorEvent|Event)=>{
     if(event instanceof ErrorEvent){if(event.filename.startsWith('chrome-extension:')||event.filename.startsWith('edge-extension:'))return;guard.fail(event.error??event.message)}
-    else if(event.target instanceof HTMLScriptElement)guard.fail(new Error(`Script load failed: ${event.target.src}`))
+    // Hosting services inject optional classic scripts (e.g. Cloudflare analytics).
+    // Their resource errors must never stop a healthy game. Dynamic game imports
+    // and CSS preload failures already reject the entry's import promise.
+    else if(event.target instanceof HTMLScriptElement && event.target.type==='module'){
+      try {if(new URL(event.target.src,location.href).origin===location.origin)guard.fail(new Error(`Script load failed: ${event.target.src}`))}catch{/* Ignore unrelated or invalid resource URLs. */}
+    }
   }
   const onRejection=(event:PromiseRejectionEvent)=>guard.fail(event.reason)
   window.addEventListener('error',onError,true);window.addEventListener('unhandledrejection',onRejection)
   const guard:StartupGuard={
     get failed(){return failed},
-    attach(next){handlers=next;if(backupControl){backupControl.disabled=false;if(backupNote)backupNote.textContent=''};if(failed)next.stop()},
-    ready(){if(failed)return;clearTimeout(timer);panel.hidden=true},
+    phase(name){if(!failed&&phases.length<16)phases.push({name,afterMs:Date.now()-started})},
+    attach(next){handlers=next;guard.phase('runtime-attached');if(backupControl){backupControl.disabled=false;if(backupNote)backupNote.textContent=''};if(failed)next.stop()},
+    ready(){if(failed)return;guard.phase('interface-mounted');clearTimeout(timer);panel.hidden=true},
     fail(error){
       if(failed)return
       failed=true;clearTimeout(timer)
@@ -58,7 +66,13 @@ export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
       panel.hidden=false;panel.setAttribute('role','alert');panel.replaceChildren()
       const heading=document.createElement('h1');heading.textContent=words.title;panel.append(heading)
       const help=document.createElement('p');help.textContent=words.help;panel.append(help)
-      const diagnostic={at:new Date().toISOString(),url:location.origin+location.pathname,browser:navigator.userAgent,error:error instanceof Error?error.stack??error.message:String(error)}
+      const startup={elapsedMs:Date.now()-started,phases,saveReaderAvailable:!!handlers,readyState:document.readyState,resources:[] as unknown[],preloads:[] as unknown[]}
+      try {
+        const safeUrl=(src:string)=>{const u=new URL(src,location.href);return u.origin+u.pathname}
+        startup.resources=performance.getEntriesByType('resource').slice(-32).map(entry=>{const r=entry as PerformanceResourceTiming;return {url:safeUrl(r.name),type:r.initiatorType,durationMs:Math.round(r.duration),transferBytes:r.transferSize}})
+        startup.preloads=Array.from(document.querySelectorAll<HTMLLinkElement>('link[rel="modulepreload"],link[rel="stylesheet"]')).slice(-24).map(link=>({url:safeUrl(link.href),rel:link.rel,stylesheetAvailable:link.rel==='stylesheet'?!!link.sheet:undefined}))
+      }catch{/* Diagnostic APIs must not prevent the recovery panel from appearing. */}
+      const diagnostic={at:new Date().toISOString(),url:location.origin+location.pathname,browser:navigator.userAgent,error:error instanceof Error?error.stack??error.message:String(error),startup}
       const details=document.createElement('textarea');details.readOnly=true;details.setAttribute('aria-label',en?'Diagnostic details':'诊断详情');details.value=JSON.stringify(diagnostic,null,2)
       details.style.cssText='display:block;box-sizing:border-box;width:100%;height:180px;padding:12px;background:#111827;color:#eee7d8;border:1px solid #555;font:13px/1.5 monospace;'
       panel.append(details)
