@@ -340,7 +340,7 @@ if(isMain&&process.argv.includes('--verify')) {console.log(JSON.stringify(verify
 export function runStudy({writeArtifacts=true,quiet=false,onCandidate}={}) {
 const verification=verify()
 if(writeArtifacts)mkdirSync(join(OUT,'figures'),{recursive:true})
-const modelSource=readFileSync(join(OUT,'model-v0.md'),'utf8')
+const modelSource=readFileSync(join(OUT,'model-v0.md'),'utf8').replace(/\r\n/g,'\n')
 const seed=20261020;let state=seed
 const random=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296}
 const pick=xs=>xs[Math.floor(random()*xs.length)]

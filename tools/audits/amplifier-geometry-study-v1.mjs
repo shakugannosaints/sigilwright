@@ -263,12 +263,13 @@ function svg(row) {
     row.geometry.lines.map(l=>`<path d="M${l.a.x},${l.a.y} L${l.b.x},${l.b.y}"/>`).join('\n')+'\n</g></svg>\n'
 }
 
-export function runV1({writeArtifacts=true,quiet=false,includeContinuous=true}={}) {
+export function runV1({writeArtifacts=true,quiet=false,includeContinuous=true,onCandidate}={}) {
   const verification=verifyV1(),records=[],poolCounts={original:0,additional:0},byGenerator={}
   const lists=Object.fromEntries(['v0-fixed','v0-scaled','v1'].map(model=>[model,INPUTS.map(()=>({output:[],perLoad:[]}))]))
   function add(doc,family,label,base,origin='additional') {
     base??=analyze(normalize(doc));poolCounts[origin]++;byGenerator[family]=(byGenerator[family]??0)+1
     const e=evaluateV1(base.d,base),r={family,label,base,e,origin,index:records.length};records.push(r)
+    onCandidate?.(base.d,family,label,base,e)
     if(!e.legal)return
     for(const [i,I] of INPUTS.entries()) {
       const v1=bestAt(e,I),scaled=scaledV0(base,I),fixed={s:1,m:base.m,T:base.T,output:I+(base.m-1)*Math.min(I,base.T)}
@@ -361,7 +362,7 @@ export function runV1({writeArtifacts=true,quiet=false,includeContinuous=true}={
     const base=analyze(row.source,true),e=evaluateV1(row.source,base,true),v=bestAt(e,row.stats.input)
     return pack({base,e,...v,model:'v1',I:row.stats.input,label:row.label,family:row.family,origin:'original'},`old-winner-v1-${row.stats.input}`)
   })
-  const result={model:'v1',modelSha256:createHash('sha256').update(readFileSync(join(OUT,'model-v1.md'))).digest('hex'),
+  const result={model:'v1',modelSha256:createHash('sha256').update(readFileSync(join(OUT,'model-v1.md'),'utf8').replace(/\r\n/g,'\n')).digest('hex'),
     capacity:CAPACITY,inputs:INPUTS,verification,v0ReplayIdentical:true,
     search:{poolCounts,evaluated:records.length,legal:records.filter(r=>r.e.legal).length,
       legalByOrigin:Object.fromEntries(Object.keys(poolCounts).map(origin=>[origin,records.filter(r=>r.origin===origin&&r.e.legal).length])),
@@ -376,6 +377,7 @@ export function runV1({writeArtifacts=true,quiet=false,includeContinuous=true}={
     winners:winners.map(r=>({id:r.id,label:r.label,...r.stats})),efficiencyWinners:efficiencyWinners.map(r=>({id:r.id,label:r.label,...r.stats}))},null,2))
   return result
 }
+export {orbits,signature,macrotype}
 const main=process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)
 if(main) {
   if(process.argv.includes('--verify'))console.log(JSON.stringify(verifyV1()))
