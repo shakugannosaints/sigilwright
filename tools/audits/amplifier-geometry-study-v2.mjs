@@ -293,7 +293,7 @@ function svg(row) {
     row.geometry.lines.map(l=>`<path d="M${l.a.x},${l.a.y} L${l.b.x},${l.b.y}"/>`).join('\n')+'\n</g></svg>\n'
 }
 
-export function runV2({writeArtifacts=true,quiet=false,selfSupport=false}={}) {
+export function runV2({writeArtifacts=true,quiet=false,selfSupport=false,onCandidate}={}) {
   const out=selfSupport?resolve(OUT,'../v2-1'):OUT,model=selfSupport?'v2-1':'v2'
   const compute=(d,b,e,options={})=>evaluateV2(d,b,e,{...options,selfSupport})
   const verification=selfSupport?verifySelfSupport():verifyV2(),records=[],poolCounts={v1:0,new:0,continuous:0},lists={v1:INPUTS.map(()=>({output:[],perLoad:[]})),v2:INPUTS.map(()=>({output:[],perLoad:[]}))}
@@ -301,6 +301,7 @@ export function runV2({writeArtifacts=true,quiet=false,selfSupport=false}={}) {
     base??=analyze(normalize(doc));e1??=evaluateV1(base.d,base)
     const e2=compute(base.d,base,e1),record={doc:base.d,base,e1,e2,family,label,origin,index:records.length}
     records.push(record);poolCounts[origin]++
+    onCandidate?.(base.d,family,label,base,e1,e2)
     if(!quiet&&records.length%3000===0)console.log(JSON.stringify({evaluated:records.length}))
     if(!e2.legal)return record
     for(const [i,I] of INPUTS.entries())for(const [model,e] of [['v1',e1],['v2',e2]])if(e.groups.length) {
