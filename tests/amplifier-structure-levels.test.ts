@@ -97,7 +97,7 @@ describe('graded amplifier structure research', () => {
     g.state.res.stardust = new Decimal('1e300')
     expect(g.research(id)).toBe(false)
     expect(g.researchLevel(id)).toBe(1)
-    const expected = [{ aether: '5.94e20' }, { insight: '2e121' }, { aether: '8.66e63' }, { insight: '7.52742e218' }]
+    const expected = [{ aether: '5.94e20' }, { insight: '8e118' }, { aether: '4.22e38' }, { insight: '2.74e196' }]
     for (const bill of expected) {
       const actual = g.researchCost(id)
       expect(Object.keys(actual)).toEqual(Object.keys(bill))

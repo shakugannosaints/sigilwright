@@ -2,7 +2,7 @@
 import Decimal from 'break_eternity.js'
 import { Game } from '../../src/core/economy/game'
 import { R } from '../../src/core/registry'
-import { ELEMENTS, type SigilAnalysis } from '../../src/core/sigil/types'
+import { ELEMENTS, type SigilAnalysis, type SigilDoc } from '../../src/core/sigil/types'
 import type { Blueprint, BPNode } from '../../src/core/graph/types'
 import { analyzeLey, type LeyState } from '../../src/core/ley/ley'
 import { BAL } from '../../src/content/economy/balance'
@@ -238,7 +238,7 @@ function chooseLey(g: Game): { layout?: LeyLayout; multiplier: number } {
   return { layout, multiplier: a.mul['0'] }
 }
 
-export function growthPolicy(config: StrategyConfig, objective?: (g: Game) => Rates) {
+export function growthPolicy(config: StrategyConfig, objective?: (g: Game) => Rates, extraAmps?: (g: Game) => SigilDoc[]) {
   let geometryKey = '', amps: Amp[] = [], lastSignature = '', nextSearch = 0
   const ampIds = new Map<string, string>()
   let chosen: GrowthPlan | undefined
@@ -273,6 +273,11 @@ export function growthPolicy(config: StrategyConfig, objective?: (g: Game) => Ra
           }
           return { id, analysis: g.analysisFor(id)! }
         })
+        for (const doc of extraAmps?.(g) ?? []) {
+          const name = JSON.stringify(doc); let id = ampIds.get(name)
+          if (!id) { id = g.createDesign('growth structure amplifier', doc); ampIds.set(name, id) }
+          options.push({ id, analysis: g.analysisFor(id)! })
+        }
         amps = options.filter((a, i) => a.analysis.kind === 'amplifier' && !options.some((b, j) => i !== j &&
           b.analysis.m >= a.analysis.m && b.analysis.T >= a.analysis.T && (b.analysis.m > a.analysis.m || b.analysis.T > a.analysis.T || j < i)))
       }

@@ -7,6 +7,8 @@
  *   [--designs=fixed|adaptive] [--colors=off|on] [--color-purchases=affordable|staged]
  *   [--post-hours=24] (bounded paid pursuit of post-graduation color goals)
  *   [--capture-funding=r.sub.curve,r.sub.depth3] (save paid states before funding ticks)
+ *   [--amplifier-structures] (paid five-level amplifier campaign audit)
+ *   [--structure-study=milestones|open] (open pursues any ready level)
  *   [--training-prices=PARTIAL_TRAINING_REPORT] (compile-only continuation)
  * Default entry is counterfactual. --start retains an actual III or IV checkpoint.
  * Compilation designs fixed bills offline; it is not campaign acceptance.
@@ -35,6 +37,9 @@ const postElements=process.argv.includes('--post-elements'),quoteElements=proces
 if(quoteElements&&(!postElements||strategyName!=='ordinary'))throw Error('Element quotation requires the ordinary post-element route')
 const startFile = option('start', ''), fundingStep = Number(option('funding-step', .5))
 const captureFunding=new Set(option('capture-funding','').split(',').filter(Boolean))
+const amplifierStructures=process.argv.includes('--amplifier-structures')
+const structureStudyPolicy=option('structure-study','milestones')
+if (!['milestones','open'].includes(structureStudyPolicy)) throw Error('Unknown amplifier study policy')
 if([...captureFunding].some(id=>!/^r\.[\w.]+$/.test(id))||captureFunding.size&&compile)throw Error('Funding captures require fixed-price research IDs')
 const minInvestmentETA = Number(option('min-investment-eta',designs==='adaptive'?'30':String(fundingStep)))
 const stopWard = Number(option('stop-ward', 0)), stageStop = Symbol('chapter checkpoint reached')
@@ -121,6 +126,11 @@ try {
   const { SUBARRAY_STRATEGIES, investmentCompletionSeconds, calibrationRelativeError, calibrationPrestigeLayer, calibrationInvestmentScore } = await server.ssrLoadModule('/tools/audits/subarray-calibration-policy.ts')
   const { colorCalibrationDoc, colorOrbit, optimizedColorSample, REFERENCE_BUDGETS } = await server.ssrLoadModule('/tools/audits/planar-color-policy.ts')
   const {researchPriceFloors}=await server.ssrLoadModule('/tools/audits/research-price-floors.ts')
+  const {campaignAmplifiers,STRUCTURE_RESEARCH}=await server.ssrLoadModule('/tools/audits/amplifier-campaign-policy.ts')
+  report.amplifierStructures=amplifierStructures
+  report.structureStudyPolicy=structureStudyPolicy
+  report.structureStudy={ observations:[], purchases:[], milestones:[] }
+  report.sourceSHA256['tools/audits/amplifier-campaign-policy.ts']=createHash('sha256').update(readFileSync(resolve(gameRoot,'tools/audits/amplifier-campaign-policy.ts'))).digest('hex')
   const strategy = SUBARRAY_STRATEGIES[strategyName]
   report.strategy = strategy ?? { legacy: true, extreme }
   const bytes = readFileSync(input), old = deserialize((input.endsWith('.gz') ? gunzipSync(bytes) : bytes).toString()), s = startFile ? old : newState()
@@ -171,7 +181,7 @@ try {
   const updateDrawing=(id,doc)=>{
     if(JSON.stringify(s.designs[id].doc)!==JSON.stringify(doc))g.saveDesign(id,doc)
   }
-  let amp, leyMode = g.hasResearch('r.ley'), restoring = false, selectedPlan, ampKey = '', preparing = false, sourceKey = '', fundingColors = false, until = Infinity, optimizingPost = postElements && !!s.flags.ending, colorQuote
+  let amp, ampOptions=[], leyMode = g.hasResearch('r.ley'), restoring = false, selectedPlan, ampKey = '', preparing = false, sourceKey = '', fundingColors = false, until = Infinity, optimizingPost = postElements && !!s.flags.ending, colorQuote
   const postSamples=new PostElementSamples(g,strategyName!=='ordinary',data=>emit({kind:'post-element-candidate',...data})),postIds={},postFusion={},postRecipe={}
   let selectingPost=false
   const legacyPaint=()=>{
@@ -197,12 +207,24 @@ try {
   }
   function amplifier() {
     const capacity = Math.max(1, Math.floor(g.stats.get('capacity'))), length = Math.min(36, Math.floor(g.stats.get('ins.slots')))
-    const key = JSON.stringify([capacity, length, colors === 'on' && legacyPaint()])
+    const key = JSON.stringify([capacity, length, colors === 'on' && legacyPaint(),
+      amplifierStructures && [g.ctx().precision,g.ctx().symCap,g.ctx().junctionCap,legacyTunes(),s.ward,g.hasResearch('r.ray')]])
     if (amp && key === ampKey) return
     let doc = circleAmp(capacity)
     if (length >= 3) doc.ins = { text: `T${'U'.repeat(length - 2)}W` }
     if (colors === 'on') doc = colorCalibrationDoc(g, doc, 'fire', true)
-    if (amp) g.saveDesign(amp, doc); else amp = save('审计：满承载放大器', doc)
+    if (!amplifierStructures) {
+      if (amp) g.saveDesign(amp, doc); else amp = save('审计：满承载放大器', doc)
+    } else {
+      const candidates=[doc,...campaignAmplifiers(g,strategyName!=='ordinary').map(d=>colors==='on'?colorCalibrationDoc(g,d,'fire',true):d)]
+      const analyses=candidates.map(doc=>({doc,a:g.analyzeDoc(doc)})).filter(c=>c.a.kind==='amplifier')
+      const frontier=analyses.filter((a,i)=>!analyses.some((b,j)=>i!==j&&b.a.m>=a.a.m&&b.a.T>=a.a.T&&(b.a.m>a.a.m||b.a.T>a.a.T||j<i)))
+      ampOptions=frontier.map((c,i)=>{
+        const id=ampOptions[i]??save(`审计：结构增幅候选 ${i+1}`,c.doc)
+        updateDrawing(id,c.doc);return id
+      })
+      amp=ampOptions[0]
+    }
     ampKey = key
   }
   function sources() {
@@ -365,25 +387,67 @@ try {
     if (!strategy || named || !amp) { selectedPlan = { currency, generators: named ? 3 : 1 }; return fixedConfiguration(currency, named) }
     const stats=g.stats
     if (planStats!==stats) { planStats=stats;planCounts=new Map() }
-    const signature=JSON.stringify([currency,leyMode,ids.fire,ids.aether,postIds[currency],postFusion[currency],postRecipe[currency],amp,s.designs[amp]?.rev])
-    const install=count=>{
+    const signature=JSON.stringify([currency,leyMode,ids.fire,ids.aether,postIds[currency],postFusion[currency],postRecipe[currency],
+      (amplifierStructures?ampOptions:[amp]).map(id=>[id,s.designs[id]?.rev])])
+    const install=choice=>{
+      const {count,id}=choice
+      amp=id
       selectedPlan = { currency,generators:count,amplifiers:Math.min(g.slotsMax()-count,Math.floor(g.stats.get('amp.chain'))) }
       return fixedConfiguration(currency,false,count)
     }
     if (planCounts.has(signature)) { report.configurationSearch.hits++;return install(planCounts.get(signature)) }
     report.configurationSearch.searches++
-    let best = { count: 1, rate: new Decimal(-1) }
-    for (let count = FUSIONS[currency] ? 2 : 1; count <= g.slotsMax(); count++) {
+    let best = { count: 1, id:amp, rate: new Decimal(-1) }
+    for (const id of amplifierStructures?ampOptions:[amp]) for (let count = FUSIONS[currency] ? 2 : 1; count <= g.slotsMax(); count++) {
+      amp=id
       const rate = fixedConfiguration(currency, false, count, false)
-      if (rate.gt(best.rate)) best = { count, rate }
+      if (rate.gt(best.rate)) best = { count, id, rate }
     }
-    const actual=install(best.count)
+    const actual=install(best)
     if (g.stats!==stats && retry<2) return configure(currency,named,retry+1)
     const error=calibrationRelativeError(best.rate,actual)
     report.configurationSearch.maxDecisionError=Math.max(report.configurationSearch.maxDecisionError,error)
     if (error>1e-9) throw Error(`Independent configuration prediction ${currency}: ${error}`)
-    if (g.stats===stats) planCounts.set(signature,best.count)
+    if (g.stats===stats) planCounts.set(signature,best)
     return actual
+  }
+  // The initial calibration can pace studies by five public milestones.
+  // Acceptance uses "open": any ready level taking <= ten minutes is pursued,
+  // with no chapter/level gating. Record deferred quotes and actual paid waits.
+  let studyingStructure=false, structureTarget=1
+  function studyStructures(label) {
+    if (!amplifierStructures || studyingStructure || restoring || preparing) return
+    studyingStructure=true
+    try {
+      const milestone={'r.sub.depth2':2,'r.sub.depth3':3,'r.sub.depth5':4,'r.amp.16':5}[label]
+      if (milestone) structureTarget=Math.max(structureTarget,milestone)
+      amplifier()
+      const rates=Object.fromEntries(['mana','insight',...(ids.aether?['aether']:[])].map(c=>[c,configure(c)]))
+      if (milestone || label==='opening' || label==='graduation') {
+        const row={label,target:structureTarget,rates:{...rates},wallet:{...s.res},...summary()}
+        report.structureStudy.milestones.push(row)
+        writeFileSync(join(out,`structure-${structureTarget}-${label}.txt.gz`),gzipSync(serialize(s)))
+      }
+      for (const id of STRUCTURE_RESEARCH) for (let pass=0;pass<5;pass++) {
+        const level=g.researchLevel(id)
+        if (level>=(structureStudyPolicy==='open'?5:structureTarget) || !g.researchReady(id)) break
+        const cost=g.researchCost(id),currency=Object.keys(cost)[0],rate=rates[currency]
+        const eta=rate?.gt(0)?cost[currency].sub(s.res[currency]).max(0).div(rate).toNumber():Infinity
+        const row={label,id,level:level+1,cost,currency,rate:rate??'0',wallet:s.res[currency],
+          fromZero:rate?.gt(0)?cost[currency].div(rate).toString():null,
+          eta:Number.isFinite(eta)?eta:null,...summary()}
+        report.structureStudy.observations.push(row)
+        if (!g.canAfford(cost) && eta>600) break
+        const started=now()
+        fund(cost,`${id}.${level+1}`)
+        const before={...s.res}
+        if (!g.research(id)) throw Error(`Structure research payment ${id}/${level+1}`)
+        const paid={...row,started,seconds:now()-started,paidAt:now(),before,after:{...s.res}}
+        report.structureStudy.purchases.push(paid);emit({kind:'amplifier-study',...paid})
+        ampKey='';amplifier()
+        for(const c of Object.keys(rates))rates[c]=configure(c)
+      }
+    } finally {studyingStructure=false}
   }
   function wait(currency, requested, label) {
     // Prestige multipliers and paid ledgers can change during support buying.
@@ -681,7 +745,7 @@ try {
     if (!g.research(id)) throw Error(`Research payment failed ${id}`)
     const fixedAfter = Object.fromEntries(['fire', 'aether'].map(e => [e, g.productionShape(ids[e])?.economy?.output[e] ?? new Decimal(0)]))
     emit({ kind: 'research', id, cost: report.costs[id], fixedBefore, fixedAfter, ...summary() })
-    sources(); learnColors()
+    sources(); learnColors(); studyStructures(id)
   }
   function invest(restoreOnly = false) {
     const bought = []
@@ -770,6 +834,10 @@ try {
     amplifier(); const started = now(); restore()
     emit({ kind: 'opening-recovery', seconds: now() - started, restored: g.recoveryInvestmentsReady(), ...summary() })
   }
+  if (amplifierStructures) {
+    structureTarget=s.ward>=6?4:s.ward>=5?3:s.ward>=4?2:1
+    studyStructures('opening')
+  }
   efficiency(1)
   if (s.ward === 3) {
     configure('insight')
@@ -837,13 +905,14 @@ try {
     }
     report.costs[`work.${slot}`] = albumCommission(g, slot)
     if (!enshrine(g, work.did, slot, 3)) throw Error(`Commission ${slot}`)
-    emit({ kind: 'commission', slot, ...summary() }); sources(); learnColors(); checkpoint(`work${slot}`)
+    emit({ kind: 'commission', slot, ...summary() }); sources(); learnColors(); studyStructures(`work.${slot}`); checkpoint(`work${slot}`)
     }
     if (slot === 1) { research('r.sub.follow3', 60); sources(); research('r.amp.14', 20); efficiency(5) }
     if (slot === 3) research('r.amp.15', 20)
     if (slot === 5) { research('r.sub.follow4', 60); sources(); research('r.amp.16', 20) }
   }
-  checkpoint('graduated')
+  studyStructures('graduation'); checkpoint('graduated')
+  report.structureStudy.finalLevels=Object.fromEntries(STRUCTURE_RESEARCH.map(id=>[id,g.researchLevel(id)]))
   report.ending = endingReached(s.album); report.elapsed = now() - report.startTime; report.totalPlayTime = now(); report.completed = true
   report.final = JSON.parse(JSON.stringify({ album:s.album,resources:s.res,prestige:s.prestige,upgrades:s.upgrades,life:s.life }))
   flush(true)

@@ -1,0 +1,224 @@
+[
+  {
+    "id": "r.amp.wheel",
+    "levels": 5,
+    "requires": [
+      "r.amplifier"
+    ],
+    "bills": [
+      {
+        "level": 1,
+        "strength": 0.2,
+        "cost": {
+          "stardust": "40"
+        }
+      },
+      {
+        "level": 2,
+        "strength": 0.4,
+        "cost": {
+          "aether": "5.940000000000012e20"
+        }
+      },
+      {
+        "level": 3,
+        "strength": 0.6,
+        "cost": {
+          "insight": "2.0000000000000004e121"
+        }
+      },
+      {
+        "level": 4,
+        "strength": 0.8,
+        "cost": {
+          "aether": "8.659999999999862e63"
+        }
+      },
+      {
+        "level": 5,
+        "strength": 1,
+        "cost": {
+          "insight": "7.527420000000215e218"
+        }
+      }
+    ]
+  },
+  {
+    "id": "r.amp.petals",
+    "levels": 5,
+    "requires": [
+      "r.amp.wheel"
+    ],
+    "bills": [
+      {
+        "level": 1,
+        "strength": 0.2,
+        "cost": {
+          "stardust": "80"
+        }
+      },
+      {
+        "level": 2,
+        "strength": 0.4,
+        "cost": {
+          "aether": "1.1880000000000026e21"
+        }
+      },
+      {
+        "level": 3,
+        "strength": 0.6,
+        "cost": {
+          "insight": "4.000000000000001e121"
+        }
+      },
+      {
+        "level": 4,
+        "strength": 0.8,
+        "cost": {
+          "aether": "1.7319999999999727e64"
+        }
+      },
+      {
+        "level": 5,
+        "strength": 1,
+        "cost": {
+          "insight": "1.5054840000000433e219"
+        }
+      }
+    ]
+  },
+  {
+    "id": "r.amp.tangent",
+    "levels": 5,
+    "requires": [
+      "r.amp.wheel"
+    ],
+    "bills": [
+      {
+        "level": 1,
+        "strength": 0.2,
+        "cost": {
+          "stardust": "80"
+        }
+      },
+      {
+        "level": 2,
+        "strength": 0.4,
+        "cost": {
+          "aether": "1.1880000000000026e21"
+        }
+      },
+      {
+        "level": 3,
+        "strength": 0.6,
+        "cost": {
+          "insight": "4.000000000000001e121"
+        }
+      },
+      {
+        "level": 4,
+        "strength": 0.8,
+        "cost": {
+          "aether": "1.7319999999999727e64"
+        }
+      },
+      {
+        "level": 5,
+        "strength": 1,
+        "cost": {
+          "insight": "1.5054840000000433e219"
+        }
+      }
+    ]
+  },
+  {
+    "id": "r.amp.align",
+    "levels": 5,
+    "requires": [
+      "r.amp.wheel",
+      "r.amp.4"
+    ],
+    "bills": [
+      {
+        "level": 1,
+        "strength": 0.2,
+        "cost": {
+          "aether": "5.940000000000012e20"
+        }
+      },
+      {
+        "level": 2,
+        "strength": 0.4,
+        "cost": {
+          "insight": "2.0000000000000004e121"
+        }
+      },
+      {
+        "level": 3,
+        "strength": 0.6,
+        "cost": {
+          "insight": "8.128360000000258e141"
+        }
+      },
+      {
+        "level": 4,
+        "strength": 0.8,
+        "cost": {
+          "insight": "6.987999999999792e168"
+        }
+      },
+      {
+        "level": 5,
+        "strength": 1,
+        "cost": {
+          "insight": "7.527420000000215e218"
+        }
+      }
+    ]
+  },
+  {
+    "id": "r.amp.outlets",
+    "levels": 5,
+    "requires": [
+      "r.amp.wheel",
+      "r.ray"
+    ],
+    "bills": [
+      {
+        "level": 1,
+        "strength": 0.2,
+        "cost": {
+          "aether": "5.940000000000012e20"
+        }
+      },
+      {
+        "level": 2,
+        "strength": 0.4,
+        "cost": {
+          "insight": "2.0000000000000004e121"
+        }
+      },
+      {
+        "level": 3,
+        "strength": 0.6,
+        "cost": {
+          "insight": "8.128360000000258e141"
+        }
+      },
+      {
+        "level": 4,
+        "strength": 0.8,
+        "cost": {
+          "insight": "6.987999999999792e168"
+        }
+      },
+      {
+        "level": 5,
+        "strength": 1,
+        "cost": {
+          "insight": "7.527420000000215e218"
+        }
+      }
+    ]
+  }
+]

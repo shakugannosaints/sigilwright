@@ -1,0 +1,2344 @@
+{
+  "summaries": {
+    "ordinary": {
+      "cohort": "ordinary",
+      "completed": true,
+      "ending": true,
+      "totalSeconds": 63926.498347527966,
+      "sourceMismatches": [],
+      "inputSHA256": "59b58a31094fd7f5a96c47a2de922653c37218ff868d7cc5dcad7a706aa52cec",
+      "chapters": [
+        {
+          "ward": 1,
+          "hours": 0.008333333333333333
+        },
+        {
+          "ward": 2,
+          "hours": 0.9833333333333333
+        },
+        {
+          "ward": 3,
+          "hours": 1.65
+        },
+        {
+          "ward": 4,
+          "hours": 3.0656423371044954
+        },
+        {
+          "ward": 5,
+          "hours": 5.942785283316595
+        },
+        {
+          "ward": 6,
+          "hours": 10.188295130044088
+        }
+      ],
+      "policy": {
+        "prefix": "fresh runSim, 5-second ticks, 30-second decisions, known constructions",
+        "route": "adaptive paid investments and resets, staged colors, required campaign, any ready structure grade whose frozen ETA is <= 600 seconds",
+        "ordinary": "up to 12 references per branch and 6/8/12-circle amplifier families",
+        "skilled": "24/30 references and additional 16/24/32-circle amplifier families",
+        "drawingAndDecisionSeconds": 0,
+        "grants": false,
+        "minFundingTickSeconds": 0.5
+      },
+      "receipts": [
+        {
+          "id": "r.amp.wheel",
+          "level": 1,
+          "ward": 2,
+          "t": 3570,
+          "cost": {
+            "stardust": "20"
+          },
+          "wait": 0,
+          "fromZero": null,
+          "source": "prefix",
+          "label": "campaign decisions at 30-second intervals"
+        },
+        {
+          "id": "r.amp.petals",
+          "level": 1,
+          "ward": 2,
+          "t": 3600,
+          "cost": {
+            "stardust": "80"
+          },
+          "wait": 0,
+          "fromZero": null,
+          "source": "prefix",
+          "label": "campaign decisions at 30-second intervals"
+        },
+        {
+          "id": "r.amp.tangent",
+          "level": 1,
+          "ward": 2,
+          "t": 3600,
+          "cost": {
+            "stardust": "80"
+          },
+          "wait": 0,
+          "fromZero": null,
+          "source": "prefix",
+          "label": "campaign decisions at 30-second intervals"
+        },
+        {
+          "id": "r.amp.wheel",
+          "level": 2,
+          "ward": 3,
+          "t": 7691.717675380625,
+          "cost": {
+            "aether": "5.940000000000012e20"
+          },
+          "rate": "2.6113107964978286e18",
+          "wait": 227.43930934532818,
+          "fromZero": "227.47196572566045",
+          "source": "route",
+          "label": "r.ins"
+        },
+        {
+          "id": "r.amp.petals",
+          "level": 2,
+          "ward": 3,
+          "t": 8146.661606854697,
+          "cost": {
+            "aether": "1.1880000000000026e21"
+          },
+          "rate": "2.6113107964978286e18",
+          "wait": 454.9439314740721,
+          "fromZero": "454.94393145132096",
+          "source": "route",
+          "label": "r.ins"
+        },
+        {
+          "id": "r.amp.tangent",
+          "level": 2,
+          "ward": 3,
+          "t": 8601.60553830602,
+          "cost": {
+            "aether": "1.1880000000000026e21"
+          },
+          "rate": "2.6113107964978286e18",
+          "wait": 454.943931451322,
+          "fromZero": "454.94393145132096",
+          "source": "route",
+          "label": "r.ins"
+        },
+        {
+          "id": "r.amp.align",
+          "level": 1,
+          "ward": 3,
+          "t": 8715.34152113473,
+          "cost": {
+            "aether": "2.9700000000000055e20"
+          },
+          "rate": "2.6113107964978286e18",
+          "wait": 113.7359828287099,
+          "fromZero": "113.73598286283021",
+          "source": "route",
+          "label": "r.ins"
+        },
+        {
+          "id": "r.amp.outlets",
+          "level": 1,
+          "ward": 3,
+          "t": 8829.07750399756,
+          "cost": {
+            "aether": "2.9700000000000055e20"
+          },
+          "rate": "2.6113107964978286e18",
+          "wait": 113.7359828628305,
+          "fromZero": "113.73598286283021",
+          "source": "route",
+          "label": "r.ins"
+        },
+        {
+          "id": "r.amp.align",
+          "level": 2,
+          "ward": 4,
+          "t": 11768.31230942133,
+          "cost": {
+            "insight": "8.659999999999862e110"
+          },
+          "rate": "1.7110409009106446e108",
+          "wait": 64.29215001713965,
+          "fromZero": "506.12466337834854",
+          "source": "route",
+          "label": "r.sub.curve"
+        },
+        {
+          "id": "r.amp.outlets",
+          "level": 2,
+          "ward": 4,
+          "t": 11820.026451911026,
+          "cost": {
+            "insight": "8.659999999999862e110"
+          },
+          "rate": "1.6745902731975453e109",
+          "wait": 51.714142489696314,
+          "fromZero": "51.71414248969708",
+          "source": "route",
+          "label": "r.sub.curve"
+        },
+        {
+          "id": "r.amp.wheel",
+          "level": 3,
+          "ward": 4,
+          "t": 14826.8507102532,
+          "cost": {
+            "insight": "8.000000000000004e118"
+          },
+          "rate": "6.115703291106533e116",
+          "wait": 130.81079346043225,
+          "fromZero": "130.81079344764188",
+          "source": "route",
+          "label": "r.amp.8"
+        },
+        {
+          "id": "r.amp.petals",
+          "level": 3,
+          "ward": 4,
+          "t": 15088.472297161565,
+          "cost": {
+            "insight": "1.6000000000000008e119"
+          },
+          "rate": "6.115703291106533e116",
+          "wait": 261.6215869083644,
+          "fromZero": "261.62158689528377",
+          "source": "route",
+          "label": "r.amp.8"
+        },
+        {
+          "id": "r.amp.tangent",
+          "level": 3,
+          "ward": 4,
+          "t": 15350.093884056849,
+          "cost": {
+            "insight": "1.6000000000000008e119"
+          },
+          "rate": "6.115703291106533e116",
+          "wait": 261.62158689528405,
+          "fromZero": "261.62158689528377",
+          "source": "route",
+          "label": "r.amp.8"
+        },
+        {
+          "id": "r.amp.align",
+          "level": 3,
+          "ward": 4,
+          "t": 15480.90467749141,
+          "cost": {
+            "insight": "8.000000000000004e118"
+          },
+          "rate": "6.115703291106533e116",
+          "wait": 130.81079343456076,
+          "fromZero": "130.81079344764188",
+          "source": "route",
+          "label": "r.amp.8"
+        },
+        {
+          "id": "r.amp.outlets",
+          "level": 3,
+          "ward": 4,
+          "t": 15611.715470939052,
+          "cost": {
+            "insight": "8.000000000000004e118"
+          },
+          "rate": "6.115703291106533e116",
+          "wait": 130.81079344764294,
+          "fromZero": "130.81079344764188",
+          "source": "route",
+          "label": "r.amp.8"
+        },
+        {
+          "id": "r.amp.align",
+          "level": 4,
+          "ward": 5,
+          "t": 27657.78493905981,
+          "cost": {
+            "insight": "1.6720000000000015e139"
+          },
+          "rate": "2.9767971667549276e136",
+          "wait": 187.95555061267805,
+          "fromZero": "561.6775031476819",
+          "source": "route",
+          "label": "r.sub.inscription"
+        },
+        {
+          "id": "r.amp.outlets",
+          "level": 4,
+          "ward": 5,
+          "t": 27755.879205367037,
+          "cost": {
+            "insight": "1.6720000000000015e139"
+          },
+          "rate": "1.7044829050082873e137",
+          "wait": 98.09426630722737,
+          "fromZero": "98.09426630722778",
+          "source": "route",
+          "label": "r.sub.inscription"
+        },
+        {
+          "id": "r.amp.wheel",
+          "level": 4,
+          "ward": 5,
+          "t": 32176.403997119138,
+          "cost": {
+            "aether": "4.219999999999987e38"
+          },
+          "rate": "1.5812652823710098e36",
+          "wait": 266.87489097305297,
+          "fromZero": "266.87489107914627",
+          "source": "route",
+          "label": "r.sub.full"
+        },
+        {
+          "id": "r.amp.petals",
+          "level": 4,
+          "ward": 5,
+          "t": 32710.153779304117,
+          "cost": {
+            "aether": "8.439999999999975e38"
+          },
+          "rate": "1.5812652823710098e36",
+          "wait": 533.7497821849793,
+          "fromZero": "533.7497821582926",
+          "source": "route",
+          "label": "r.sub.full"
+        },
+        {
+          "id": "r.amp.tangent",
+          "level": 4,
+          "ward": 5,
+          "t": 33243.90356146241,
+          "cost": {
+            "aether": "8.439999999999975e38"
+          },
+          "rate": "1.5812652823710098e36",
+          "wait": 533.749782158291,
+          "fromZero": "533.7497821582926",
+          "source": "route",
+          "label": "r.sub.full"
+        },
+        {
+          "id": "r.amp.wheel",
+          "level": 5,
+          "ward": 6,
+          "t": 63805.69257620198,
+          "cost": {
+            "insight": "2.739999999999972e196"
+          },
+          "rate": "1.4722398845153335e195",
+          "wait": 18.611097467146465,
+          "fromZero": "18.61109747683537",
+          "source": "route",
+          "label": "r.sub.follow4"
+        },
+        {
+          "id": "r.amp.petals",
+          "level": 5,
+          "ward": 6,
+          "t": 63822.88450169731,
+          "cost": {
+            "insight": "5.4799999999999445e196"
+          },
+          "rate": "1.6341180402213606e195",
+          "wait": 17.19192549532454,
+          "fromZero": "33.53490913825058",
+          "source": "route",
+          "label": "r.sub.follow4"
+        },
+        {
+          "id": "r.amp.tangent",
+          "level": 5,
+          "ward": 6,
+          "t": 63834.53848533019,
+          "cost": {
+            "insight": "5.4799999999999445e196"
+          },
+          "rate": "4.702254759082948e195",
+          "wait": 11.653983632881136,
+          "fromZero": "11.65398363288312",
+          "source": "route",
+          "label": "r.sub.follow4"
+        },
+        {
+          "id": "r.amp.align",
+          "level": 5,
+          "ward": 6,
+          "t": 63840.36547714605,
+          "cost": {
+            "insight": "2.739999999999972e196"
+          },
+          "rate": "4.702254759082948e195",
+          "wait": 5.826991815862129,
+          "fromZero": "5.826991816441559",
+          "source": "route",
+          "label": "r.sub.follow4"
+        },
+        {
+          "id": "r.amp.outlets",
+          "level": 5,
+          "ward": 6,
+          "t": 63846.192468962494,
+          "cost": {
+            "insight": "2.739999999999972e196"
+          },
+          "rate": "4.702254759082948e195",
+          "wait": 5.826991816444206,
+          "fromZero": "5.826991816441559",
+          "source": "route",
+          "label": "r.sub.follow4"
+        }
+      ],
+      "structureStudySeconds": 4076.01624707927,
+      "finalLevels": {
+        "r.amp.wheel": 5,
+        "r.amp.petals": 5,
+        "r.amp.tangent": 5,
+        "r.amp.align": 5,
+        "r.amp.outlets": 5
+      },
+      "maxIndependentDeliveryError": 1.3078427230082605e-13,
+      "files": {
+        "prefix": "prefix/ordinary.json",
+        "route": "route/result.json",
+        "final": "route/graduated.txt.gz"
+      }
+    },
+    "skilled": {
+      "cohort": "skilled",
+      "completed": true,
+      "ending": true,
+      "totalSeconds": 54995.134627632644,
+      "sourceMismatches": [],
+      "inputSHA256": "2758b9c103ab0a10ea9473cf1dfdd151a8830c7d6b7e96447cfaf5e5b28e8e9d",
+      "chapters": [
+        {
+          "ward": 1,
+          "hours": 0.008333333333333333
+        },
+        {
+          "ward": 2,
+          "hours": 0.7583333333333333
+        },
+        {
+          "ward": 3,
+          "hours": 1.275
+        },
+        {
+          "ward": 4,
+          "hours": 3.6582706024267226
+        },
+        {
+          "ward": 5,
+          "hours": 5.826233331379165
+        },
+        {
+          "ward": 6,
+          "hours": 9.524665887573596
+        }
+      ],
+      "policy": {
+        "prefix": "fresh runSim, 5-second ticks, 30-second decisions, known constructions",
+        "route": "adaptive paid investments and resets, staged colors, required campaign, any ready structure grade whose frozen ETA is <= 600 seconds",
+        "ordinary": "up to 12 references per branch and 6/8/12-circle amplifier families",
+        "skilled": "24/30 references and additional 16/24/32-circle amplifier families",
+        "drawingAndDecisionSeconds": 0,
+        "grants": false,
+        "minFundingTickSeconds": 0.5
+      },
+      "receipts": [
+        {
+          "id": "r.amp.wheel",
+          "level": 1,
+          "ward": 2,
+          "t": 2760,
+          "cost": {
+            "stardust": "20"
+          },
+          "wait": 0,
+          "fromZero": null,
+          "source": "prefix",
+          "label": "campaign decisions at 30-second intervals"
+        },
+        {
+          "id": "r.amp.petals",
+          "level": 1,
+          "ward": 2,
+          "t": 2790,
+          "cost": {
+            "stardust": "80"
+          },
+          "wait": 0,
+          "fromZero": null,
+          "source": "prefix",
+          "label": "campaign decisions at 30-second intervals"
+        },
+        {
+          "id": "r.amp.tangent",
+          "level": 1,
+          "ward": 2,
+          "t": 2790,
+          "cost": {
+            "stardust": "80"
+          },
+          "wait": 0,
+          "fromZero": null,
+          "source": "prefix",
+          "label": "campaign decisions at 30-second intervals"
+        },
+        {
+          "id": "r.amp.wheel",
+          "level": 2,
+          "ward": 3,
+          "t": 7767.80760567397,
+          "cost": {
+            "aether": "5.940000000000012e20"
+          },
+          "rate": "1.000385822320121e18",
+          "wait": 593.7283713837232,
+          "fromZero": "593.7709099299117",
+          "source": "route",
+          "label": "r.ins"
+        },
+        {
+          "id": "r.amp.align",
+          "level": 1,
+          "ward": 3,
+          "t": 8361.578515603887,
+          "cost": {
+            "aether": "5.940000000000012e20"
+          },
+          "rate": "1.000385822320121e18",
+          "wait": 593.7709099299173,
+          "fromZero": "593.7709099299117",
+          "source": "route",
+          "label": "r.ins"
+        },
+        {
+          "id": "r.amp.outlets",
+          "level": 1,
+          "ward": 3,
+          "t": 8658.463970539156,
+          "cost": {
+            "aether": "2.9700000000000055e20"
+          },
+          "rate": "1.000385822320121e18",
+          "wait": 296.8854549352691,
+          "fromZero": "296.88545496495584",
+          "source": "route",
+          "label": "r.ins"
+        },
+        {
+          "id": "r.amp.petals",
+          "level": 2,
+          "ward": 3,
+          "t": 10668.819222196988,
+          "cost": {
+            "aether": "1.1880000000000026e21"
+          },
+          "rate": "2.9700654986944004e18",
+          "wait": 399.99117886143904,
+          "fromZero": "399.9911788215549",
+          "source": "route",
+          "label": "r.sub.bandwidth"
+        },
+        {
+          "id": "r.amp.tangent",
+          "level": 2,
+          "ward": 3,
+          "t": 11068.81040101854,
+          "cost": {
+            "aether": "1.1880000000000026e21"
+          },
+          "rate": "2.9700654986944004e18",
+          "wait": 399.99117882155224,
+          "fromZero": "399.9911788215549",
+          "source": "route",
+          "label": "r.sub.bandwidth"
+        },
+        {
+          "id": "r.amp.align",
+          "level": 2,
+          "ward": 4,
+          "t": 13991.59005071238,
+          "cost": {
+            "insight": "8.659999999999862e110"
+          },
+          "rate": "1.8200555300591272e108",
+          "wait": 55.2650730303194,
+          "fromZero": "475.80965838545205",
+          "source": "route",
+          "label": "r.sub.curve"
+        },
+        {
+          "id": "r.amp.outlets",
+          "level": 2,
+          "ward": 4,
+          "t": 14043.304193202077,
+          "cost": {
+            "insight": "8.659999999999862e110"
+          },
+          "rate": "1.6745902731975453e109",
+          "wait": 51.714142489696314,
+          "fromZero": "51.71414248969708",
+          "source": "route",
+          "label": "r.sub.curve"
+        },
+        {
+          "id": "r.amp.wheel",
+          "level": 3,
+          "ward": 4,
+          "t": 16874.165825317756,
+          "cost": {
+            "insight": "8.000000000000004e118"
+          },
+          "rate": "7.564445433930512e116",
+          "wait": 105.7579180212997,
+          "fromZero": "105.75791801095954",
+          "source": "route",
+          "label": "r.amp.8"
+        },
+        {
+          "id": "r.amp.petals",
+          "level": 3,
+          "ward": 4,
+          "t": 17063.006883096805,
+          "cost": {
+            "insight": "1.6000000000000008e119"
+          },
+          "rate": "8.472733731199845e116",
+          "wait": 188.84105777904915,
+          "fromZero": "188.84105776960618",
+          "source": "route",
+          "label": "r.amp.8"
+        },
+        {
+          "id": "r.amp.tangent",
+          "level": 3,
+          "ward": 4,
+          "t": 17189.17721109454,
+          "cost": {
+            "insight": "1.6000000000000008e119"
+          },
+          "rate": "1.2681270037030692e117",
+          "wait": 126.1703279977337,
+          "fromZero": "126.17032799773415",
+          "source": "route",
+          "label": "r.amp.8"
+        },
+        {
+          "id": "r.amp.align",
+          "level": 3,
+          "ward": 4,
+          "t": 17252.2623750871,
+          "cost": {
+            "insight": "8.000000000000004e118"
+          },
+          "rate": "1.2681270037030692e117",
+          "wait": 63.08516399256041,
+          "fromZero": "63.08516399886707",
+          "source": "route",
+          "label": "r.amp.8"
+        },
+        {
+          "id": "r.amp.outlets",
+          "level": 3,
+          "ward": 4,
+          "t": 17281.92676799069,
+          "cost": {
+            "insight": "8.000000000000004e118"
+          },
+          "rate": "2.6968359089632328e117",
+          "wait": 29.66439290359267,
+          "fromZero": "29.66439290359164",
+          "source": "route",
+          "label": "r.amp.8"
+        },
+        {
+          "id": "r.amp.align",
+          "level": 4,
+          "ward": 5,
+          "t": 26614.1433219394,
+          "cost": {
+            "insight": "1.6720000000000015e139"
+          },
+          "rate": "1.2723727021031837e138",
+          "wait": 13.140803770525963,
+          "fromZero": "13.140803769494969",
+          "source": "route",
+          "label": "r.sub.flux"
+        },
+        {
+          "id": "r.amp.outlets",
+          "level": 4,
+          "ward": 5,
+          "t": 26621.509214940845,
+          "cost": {
+            "insight": "1.6720000000000015e139"
+          },
+          "rate": "2.2699216506020443e138",
+          "wait": 7.3658930014462385,
+          "fromZero": "7.365893001445852",
+          "source": "route",
+          "label": "r.sub.flux"
+        },
+        {
+          "id": "r.amp.wheel",
+          "level": 4,
+          "ward": 5,
+          "t": 31002.62216390168,
+          "cost": {
+            "aether": "4.219999999999987e38"
+          },
+          "rate": "1.897518338845213e36",
+          "wait": 221.89574258814537,
+          "fromZero": "222.3957425659551",
+          "source": "route",
+          "label": "r.sub.full"
+        },
+        {
+          "id": "r.amp.petals",
+          "level": 4,
+          "ward": 5,
+          "t": 31447.41364905588,
+          "cost": {
+            "aether": "8.439999999999975e38"
+          },
+          "rate": "1.897518338845213e36",
+          "wait": 444.7914851542009,
+          "fromZero": "444.79148513191024",
+          "source": "route",
+          "label": "r.sub.full"
+        },
+        {
+          "id": "r.amp.tangent",
+          "level": 4,
+          "ward": 5,
+          "t": 31829.646309703923,
+          "cost": {
+            "aether": "8.439999999999975e38"
+          },
+          "rate": "2.208079232604222e36",
+          "wait": 382.23266064804193,
+          "fromZero": "382.2326606480416",
+          "source": "route",
+          "label": "r.sub.full"
+        },
+        {
+          "id": "r.amp.wheel",
+          "level": 5,
+          "ward": 6,
+          "t": 53963.985205769946,
+          "cost": {
+            "insight": "2.739999999999972e196"
+          },
+          "rate": "4.265710892271419e194",
+          "wait": 64.23313880784553,
+          "fromZero": "64.23313884127221",
+          "source": "route",
+          "label": "r.sub.follow4"
+        },
+        {
+          "id": "r.amp.petals",
+          "level": 5,
+          "ward": 6,
+          "t": 54085.737756412156,
+          "cost": {
+            "insight": "5.4799999999999445e196"
+          },
+          "rate": "4.500932400486415e194",
+          "wait": 121.75255064220983,
+          "fromZero": "121.75255063612421",
+          "source": "route",
+          "label": "r.sub.follow4"
+        },
+        {
+          "id": "r.amp.tangent",
+          "level": 5,
+          "ward": 6,
+          "t": 54190.67213032147,
+          "cost": {
+            "insight": "5.4799999999999445e196"
+          },
+          "rate": "5.222311618055392e194",
+          "wait": 104.93437390931649,
+          "fromZero": "104.93437390931693",
+          "source": "route",
+          "label": "r.sub.follow4"
+        },
+        {
+          "id": "r.amp.align",
+          "level": 5,
+          "ward": 6,
+          "t": 54243.139317270885,
+          "cost": {
+            "insight": "2.739999999999972e196"
+          },
+          "rate": "5.222311618055392e194",
+          "wait": 52.46718694941228,
+          "fromZero": "52.46718695465846",
+          "source": "route",
+          "label": "r.sub.follow4"
+        },
+        {
+          "id": "r.amp.outlets",
+          "level": 5,
+          "ward": 6,
+          "t": 54277.92811238825,
+          "cost": {
+            "insight": "2.739999999999972e196"
+          },
+          "rate": "7.87609915996338e194",
+          "wait": 34.78879511736159,
+          "fromZero": "34.78879511736253",
+          "source": "route",
+          "label": "r.sub.follow4"
+        }
+      ],
+      "structureStudySeconds": 4352.467800734658,
+      "finalLevels": {
+        "r.amp.wheel": 5,
+        "r.amp.petals": 5,
+        "r.amp.tangent": 5,
+        "r.amp.align": 5,
+        "r.amp.outlets": 5
+      },
+      "maxIndependentDeliveryError": 1.3078427230082605e-13,
+      "files": {
+        "prefix": "prefix/skilled.json",
+        "route": "route/result.json",
+        "final": "route/graduated.txt.gz"
+      }
+    }
+  },
+  "manifest": {
+    "ordinary": {
+      "prefixSHA256": "40e3c5593e7b6ebd12ded4153d6c88d3d308d3ef8eacbda68bc79054cb7df1b7",
+      "routeSHA256": "73bed49b4d88f8d733ebdc3a20eb78b63acf0a51e5f3d8a1f30f1931afabc6ae",
+      "entrySHA256": "59b58a31094fd7f5a96c47a2de922653c37218ff868d7cc5dcad7a706aa52cec",
+      "finalSHA256": "a1044603f4f8e686de59f9e509c6b56f9564e16843d06928fa34a93ad7c3cb1d"
+    },
+    "skilled": {
+      "prefixSHA256": "bd316655f1083171970e5aaedce617f7b511f667a4304cafdd1b8e7f784420e8",
+      "routeSHA256": "c7d3835f2603875f5f240ae5b6634e0c22e55e8b12576452d4b2812b34aeb56a",
+      "entrySHA256": "2758b9c103ab0a10ea9473cf1dfdd151a8830c7d6b7e96447cfaf5e5b28e8e9d",
+      "finalSHA256": "0911b03b7638f9152dbe83f844a198d840846c4026c4291ab9f6cbd15fd9bcbd"
+    },
+    "baseline": {
+      "prefixSHA256": "e0405fdccd1fb924204284aecaed3e979aeecbe4d6ff0bba7429fa9754aae167",
+      "entrySHA256": "df632f07bcc0cb5b75f774de87bee426b39628be0a0f59725ccd763c860cf56d",
+      "routeSHA256": "eb503ac8715ccf9e683a771fa46756a47094a5c5a3484e403cb112d33cde9cab"
+    }
+  },
+  "validation": {
+    "exactMaterialPayments": 44,
+    "currentSourceChecks": 376,
+    "prefixPurchases": 6
+  },
+  "prices": [
+    {
+      "id": "r.amp.wheel",
+      "levels": 5,
+      "requires": [
+        "r.amplifier"
+      ],
+      "bills": [
+        {
+          "level": 1,
+          "strength": 0.2,
+          "cost": {
+            "stardust": "40"
+          }
+        },
+        {
+          "level": 2,
+          "strength": 0.4,
+          "cost": {
+            "aether": "5.940000000000012e20"
+          }
+        },
+        {
+          "level": 3,
+          "strength": 0.6,
+          "cost": {
+            "insight": "8.000000000000004e118"
+          }
+        },
+        {
+          "level": 4,
+          "strength": 0.8,
+          "cost": {
+            "aether": "4.219999999999987e38"
+          }
+        },
+        {
+          "level": 5,
+          "strength": 1,
+          "cost": {
+            "insight": "2.739999999999972e196"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r.amp.petals",
+      "levels": 5,
+      "requires": [
+        "r.amp.wheel"
+      ],
+      "bills": [
+        {
+          "level": 1,
+          "strength": 0.2,
+          "cost": {
+            "stardust": "80"
+          }
+        },
+        {
+          "level": 2,
+          "strength": 0.4,
+          "cost": {
+            "aether": "1.1880000000000026e21"
+          }
+        },
+        {
+          "level": 3,
+          "strength": 0.6,
+          "cost": {
+            "insight": "1.6000000000000008e119"
+          }
+        },
+        {
+          "level": 4,
+          "strength": 0.8,
+          "cost": {
+            "aether": "8.439999999999975e38"
+          }
+        },
+        {
+          "level": 5,
+          "strength": 1,
+          "cost": {
+            "insight": "5.4799999999999445e196"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r.amp.tangent",
+      "levels": 5,
+      "requires": [
+        "r.amp.wheel"
+      ],
+      "bills": [
+        {
+          "level": 1,
+          "strength": 0.2,
+          "cost": {
+            "stardust": "80"
+          }
+        },
+        {
+          "level": 2,
+          "strength": 0.4,
+          "cost": {
+            "aether": "1.1880000000000026e21"
+          }
+        },
+        {
+          "level": 3,
+          "strength": 0.6,
+          "cost": {
+            "insight": "1.6000000000000008e119"
+          }
+        },
+        {
+          "level": 4,
+          "strength": 0.8,
+          "cost": {
+            "aether": "8.439999999999975e38"
+          }
+        },
+        {
+          "level": 5,
+          "strength": 1,
+          "cost": {
+            "insight": "5.4799999999999445e196"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r.amp.align",
+      "levels": 5,
+      "requires": [
+        "r.amp.wheel",
+        "r.amp.4"
+      ],
+      "bills": [
+        {
+          "level": 1,
+          "strength": 0.2,
+          "cost": {
+            "aether": "5.940000000000012e20"
+          }
+        },
+        {
+          "level": 2,
+          "strength": 0.4,
+          "cost": {
+            "insight": "8.659999999999862e110"
+          }
+        },
+        {
+          "level": 3,
+          "strength": 0.6,
+          "cost": {
+            "insight": "8.000000000000004e118"
+          }
+        },
+        {
+          "level": 4,
+          "strength": 0.8,
+          "cost": {
+            "insight": "1.6720000000000015e139"
+          }
+        },
+        {
+          "level": 5,
+          "strength": 1,
+          "cost": {
+            "insight": "2.739999999999972e196"
+          }
+        }
+      ]
+    },
+    {
+      "id": "r.amp.outlets",
+      "levels": 5,
+      "requires": [
+        "r.amp.wheel",
+        "r.ray"
+      ],
+      "bills": [
+        {
+          "level": 1,
+          "strength": 0.2,
+          "cost": {
+            "aether": "5.940000000000012e20"
+          }
+        },
+        {
+          "level": 2,
+          "strength": 0.4,
+          "cost": {
+            "insight": "8.659999999999862e110"
+          }
+        },
+        {
+          "level": 3,
+          "strength": 0.6,
+          "cost": {
+            "insight": "8.000000000000004e118"
+          }
+        },
+        {
+          "level": 4,
+          "strength": 0.8,
+          "cost": {
+            "insight": "1.6720000000000015e139"
+          }
+        },
+        {
+          "level": 5,
+          "strength": 1,
+          "cost": {
+            "insight": "2.739999999999972e196"
+          }
+        }
+      ]
+    }
+  ],
+  "oldQuotes": [
+    {
+      "id": "r.amp.wheel",
+      "level": 3,
+      "milestone": "r.sub.depth3",
+      "currency": "insight",
+      "cost": "2.0000000000000004e121",
+      "ward": 4,
+      "t": 17880.129531984487,
+      "rate": "1.4290405123193102e117",
+      "zeroSeconds": "13995.404488246675"
+    },
+    {
+      "id": "r.amp.petals",
+      "level": 3,
+      "milestone": "r.sub.depth3",
+      "currency": "insight",
+      "cost": "4.000000000000001e121",
+      "ward": 4,
+      "t": 17880.129531984487,
+      "rate": "1.4290405123193102e117",
+      "zeroSeconds": "27990.808976493354"
+    },
+    {
+      "id": "r.amp.wheel",
+      "level": 4,
+      "milestone": "r.sub.depth5",
+      "currency": "aether",
+      "cost": "8.659999999999862e63",
+      "ward": 5,
+      "t": 34591.21836174313,
+      "rate": "1.897518338845213e36",
+      "zeroSeconds": "4.563855759765749e27"
+    }
+  ],
+  "baseline": {
+    "completed": false,
+    "process": {
+      "strategyName": "ordinary",
+      "purchases": "adaptive",
+      "deadline": 900000,
+      "wallSeconds": 648.7151976000001,
+      "completed": false,
+      "exit": 3221226505,
+      "signal": null
+    },
+    "lastEvent": {
+      "kind": "fund",
+      "label": "ascend",
+      "currency": "mana",
+      "rate": "3.006809057935722e185",
+      "seconds": 1.3991630076375777e-20,
+      "advanced": 0.5,
+      "configuration": {
+        "currency": "mana",
+        "generators": 7,
+        "amplifiers": 12
+      },
+      "t": 64675.318475644504,
+      "ward": 6,
+      "depth": 10,
+      "amplifierDepth": 15,
+      "amplifierEfficiency": 0.67,
+      "amplifierFullDepth": 3,
+      "transfer": {
+        "reference": 100000000,
+        "power": 1,
+        "coupling": "inscription"
+      },
+      "follow": 0.00145,
+      "slots": 19,
+      "capacity": 349
+    },
+    "milestones": [
+      {
+        "label": "opening",
+        "target": 1,
+        "rates": {
+          "mana": "1.0280391373290751e70",
+          "insight": "1.9130339434110597e71"
+        },
+        "wallet": {
+          "mana": "1.2261579057088363e42",
+          "fire": "5.516236607478676e55",
+          "earth": "1.1201412933058623e54",
+          "water": "1.4844502135384894e54",
+          "wind": "6.8852583201040884e51",
+          "insight": "0",
+          "stardust": "1.317674160886379e54",
+          "steam": "4.784725827419644e54",
+          "magma": "3.609306632037568e54",
+          "thunder": "3.718039492856213e52",
+          "dust": "2.4786929952374743e52",
+          "crown": "7.976615524410301e20",
+          "aether": "0",
+          "seal": "0",
+          "fireWind": "0",
+          "earthWater": "0",
+          "fireEarthWater": "0",
+          "fireEarthWind": "0",
+          "fireWaterWind": "0",
+          "earthWaterWind": "0"
+        },
+        "t": 5944,
+        "ward": 3,
+        "depth": 1,
+        "amplifierDepth": 4,
+        "amplifierEfficiency": 0.5,
+        "amplifierFullDepth": 3,
+        "transfer": {
+          "reference": 100,
+          "power": 0,
+          "coupling": "source"
+        },
+        "follow": 0,
+        "slots": 9,
+        "capacity": 117
+      },
+      {
+        "label": "r.sub.depth2",
+        "target": 2,
+        "rates": {
+          "mana": "1.109992637176571e89",
+          "insight": "4.050324331455109e92",
+          "aether": "3.932875799646269e18"
+        },
+        "wallet": {
+          "mana": "2.591395475216156e79",
+          "fire": "1.6937147723305215e72",
+          "earth": "4.014046738660381e68",
+          "water": "3.0990515491632142e70",
+          "wind": "4.991121192880857e65",
+          "insight": "1.4488746475259953e84",
+          "stardust": "4.07079693910333e76",
+          "steam": "1.1796709942741392e71",
+          "magma": "8.722111011077633e68",
+          "thunder": "3.4107260560239077e66",
+          "dust": "2.2738173706826044e66",
+          "crown": "1.5677438302441398e25",
+          "aether": "623933544829.9248",
+          "seal": "0",
+          "fireWind": "0",
+          "earthWater": "0",
+          "fireEarthWater": "0",
+          "fireEarthWind": "0",
+          "fireWaterWind": "0",
+          "earthWaterWind": "0"
+        },
+        "t": 9898.952584947878,
+        "ward": 3,
+        "depth": 2,
+        "amplifierDepth": 6,
+        "amplifierEfficiency": 0.56,
+        "amplifierFullDepth": 3,
+        "transfer": {
+          "reference": 300,
+          "power": 0.25,
+          "coupling": "structure"
+        },
+        "follow": 0,
+        "slots": 11,
+        "capacity": 149
+      },
+      {
+        "label": "r.sub.depth3",
+        "target": 3,
+        "rates": {
+          "mana": "1.3100835722719189e115",
+          "insight": "1.4290405123193102e117",
+          "aether": "1.539906731003158e27"
+        },
+        "wallet": {
+          "mana": "6.339422017129704e75",
+          "fire": "5.747947304232092e94",
+          "earth": "1.4336979503921534e87",
+          "water": "9.829463042471051e92",
+          "wind": "6.6063451918440315e83",
+          "insight": "0",
+          "stardust": "1.615865276575059e102",
+          "steam": "2.94883763038798e93",
+          "magma": "2.998422741453629e87",
+          "thunder": "2.972855336329816e84",
+          "dust": "2.972855336329816e84",
+          "crown": "225939607917530",
+          "aether": "3.719603824947614e20",
+          "seal": "3.7771587097958723e27",
+          "fireWind": "0",
+          "earthWater": "0",
+          "fireEarthWater": "0",
+          "fireEarthWind": "0",
+          "fireWaterWind": "0",
+          "earthWaterWind": "0"
+        },
+        "t": 17880.129531984487,
+        "ward": 4,
+        "depth": 3,
+        "amplifierDepth": 8,
+        "amplifierEfficiency": 0.6,
+        "amplifierFullDepth": 3,
+        "transfer": {
+          "reference": 100000,
+          "power": 0.5,
+          "coupling": "field"
+        },
+        "follow": 0.001,
+        "slots": 12,
+        "capacity": 179
+      },
+      {
+        "label": "r.sub.depth5",
+        "target": 4,
+        "rates": {
+          "mana": "8.375732309648813e135",
+          "insight": "1.8969100146601343e139",
+          "aether": "1.897518338845213e36"
+        },
+        "wallet": {
+          "mana": "3.278705599109022e93",
+          "fire": "1.4266244883228947e114",
+          "earth": "3.7431687777601717e104",
+          "water": "6.23345498442232e112",
+          "wind": "2.6078409987729145e101",
+          "insight": "0",
+          "stardust": "5020",
+          "steam": "2.473600221539585e113",
+          "magma": "9.438295229869206e104",
+          "thunder": "1.3357993257821044e102",
+          "dust": "1.1735284494478124e102",
+          "crown": "2.3449055463670736e59",
+          "aether": "9.487591694226063e35",
+          "seal": "1.0466977029754634e24",
+          "fireWind": "0",
+          "earthWater": "0",
+          "fireEarthWater": "0",
+          "fireEarthWind": "0",
+          "fireWaterWind": "0",
+          "earthWaterWind": "0"
+        },
+        "t": 34591.21836174313,
+        "ward": 5,
+        "depth": 5,
+        "amplifierDepth": 12,
+        "amplifierEfficiency": 0.63,
+        "amplifierFullDepth": 3,
+        "transfer": {
+          "reference": 100000000,
+          "power": 1,
+          "coupling": "inscription"
+        },
+        "follow": 0.0012,
+        "slots": 17,
+        "capacity": 293
+      }
+    ],
+    "purchases": [
+      {
+        "label": "r.ins",
+        "id": "r.amp.align",
+        "level": 1,
+        "cost": {
+          "aether": "2.9700000000000055e20"
+        },
+        "currency": "aether",
+        "rate": "2.6113107964978286e18",
+        "wallet": "8.527601792767113e16",
+        "eta": 113.70332645975444,
+        "t": 7464.278366035297,
+        "ward": 3,
+        "depth": 1,
+        "amplifierDepth": 6,
+        "amplifierEfficiency": 0.56,
+        "amplifierFullDepth": 3,
+        "transfer": {
+          "reference": 300,
+          "power": 0.25,
+          "coupling": "structure"
+        },
+        "follow": 0,
+        "slots": 11,
+        "capacity": 143,
+        "started": 7464.278366035297,
+        "seconds": 113.70332647112446,
+        "paidAt": 7577.9816925064215,
+        "before": {
+          "mana": "1.3685080848082474e79",
+          "fire": "3.049771345567025e70",
+          "earth": "2.1195294222640757e67",
+          "water": "7.428218494131855e68",
+          "wind": "4.940599701070787e64",
+          "insight": "8.426745794785223e81",
+          "stardust": "5.219586362728045e68",
+          "steam": "2.4582263366482318e69",
+          "magma": "3.471554719872812e67",
+          "thunder": "2.6679238385782282e65",
+          "dust": "1.7786158923854851e65",
+          "crown": "1.5677438302441398e25",
+          "aether": "2.9700000002969253e20",
+          "seal": "0",
+          "fireWind": "0",
+          "earthWater": "0",
+          "fireEarthWater": "0",
+          "fireEarthWind": "0",
+          "fireWaterWind": "0",
+          "earthWaterWind": "0"
+        },
+        "after": {
+          "mana": "1.3685080848082474e79",
+          "fire": "3.049771345567025e70",
+          "earth": "2.1195294222640757e67",
+          "water": "7.428218494131855e68",
+          "wind": "4.940599701070787e64",
+          "insight": "8.426745794785223e81",
+          "stardust": "5.219586362728045e68",
+          "steam": "2.4582263366482318e69",
+          "magma": "3.471554719872812e67",
+          "thunder": "2.6679238385782282e65",
+          "dust": "1.7786158923854851e65",
+          "crown": "1.5677438302441398e25",
+          "aether": "29691956893.174244",
+          "seal": "0",
+          "fireWind": "0",
+          "earthWater": "0",
+          "fireEarthWater": "0",
+          "fireEarthWind": "0",
+          "fireWaterWind": "0",
+          "earthWaterWind": "0"
+        }
+      },
+      {
+        "label": "r.ins",
+        "id": "r.amp.outlets",
+        "level": 1,
+        "cost": {
+          "aether": "2.9700000000000055e20"
+        },
+        "currency": "aether",
+        "rate": "2.6113107964978286e18",
+        "wallet": "29691956893.174244",
+        "eta": 113.73598285145968,
+        "t": 7577.9816925064215,
+        "ward": 3,
+        "depth": 1,
+        "amplifierDepth": 6,
+        "amplifierEfficiency": 0.56,
+        "amplifierFullDepth": 3,
+        "transfer": {
+          "reference": 300,
+          "power": 0.25,
+          "coupling": "structure"
+        },
+        "follow": 0,
+        "slots": 11,
+        "capacity": 143,
+        "started": 7577.9816925064215,
+        "seconds": 113.73598286283323,
+        "paidAt": 7691.717675369255,
+        "before": {
+          "mana": "1.3685080848082474e79",
+          "fire": "3.049771345567025e70",
+          "earth": "2.1195294222640757e67",
+          "water": "7.428218494131855e68",
+          "wind": "4.940599701070787e64",
+          "insight": "8.426745794785223e81",
+          "stardust": "5.219586362728045e68",
+          "steam": "2.4582263366482318e69",
+          "magma": "3.471554719872812e67",
+          "thunder": "2.6679238385782282e65",
+          "dust": "1.7786158923854851e65",
+          "crown": "1.5677438302441398e25",
+          "aether": "2.970000000296998e20",
+          "seal": "0",
+          "fireWind": "0",
+          "earthWater": "0",
+          "fireEarthWater": "0",
+          "fireEarthWind": "0",
+          "fireWaterWind": "0",
+          "earthWaterWind": "0"
+        },
+        "after": {
+          "mana": "1.3685080848082474e79",
+          "fire": "3.049771345567025e70",
+          "earth": "2.1195294222640757e67",
+          "water": "7.428218494131855e68",
+          "wind": "4.940599701070787e64",
+          "insight": "8.426745794785223e81",
+          "stardust": "5.219586362728045e68",
+          "steam": "2.4582263366482318e69",
+          "magma": "3.471554719872812e67",
+          "thunder": "2.6679238385782282e65",
+          "dust": "1.7786158923854851e65",
+          "crown": "1.5677438302441398e25",
+          "aether": "29699277037.664806",
+          "seal": "0",
+          "fireWind": "0",
+          "earthWater": "0",
+          "fireEarthWater": "0",
+          "fireEarthWind": "0",
+          "fireWaterWind": "0",
+          "earthWaterWind": "0"
+        }
+      },
+      {
+        "label": "r.sub.depth2",
+        "id": "r.amp.wheel",
+        "level": 2,
+        "cost": {
+          "aether": "5.940000000000012e20"
+        },
+        "currency": "aether",
+        "rate": "3.932875799646269e18",
+        "wallet": "623933544829.9248",
+        "eta": 151.03451764978044,
+        "t": 9898.952584947878,
+        "ward": 3,
+        "depth": 2,
+        "amplifierDepth": 6,
+        "amplifierEfficiency": 0.56,
+        "amplifierFullDepth": 3,
+        "transfer": {
+          "reference": 300,
+          "power": 0.25,
+          "coupling": "structure"
+        },
+        "follow": 0,
+        "slots": 11,
+        "capacity": 149,
+        "started": 9898.952584947878,
+        "seconds": 151.03451766488433,
+        "paidAt": 10049.987102612762,
+        "before": {
+          "mana": "2.591395475216156e79",
+          "fire": "1.6937147723305215e72",
+          "earth": "4.014046738660381e68",
+          "water": "3.0990515491632142e70",
+          "wind": "4.991121192880857e65",
+          "insight": "1.4488746475259953e84",
+          "stardust": "4.07079693910333e76",
+          "steam": "1.1796709942741392e71",
+          "magma": "8.722111011077633e68",
+          "thunder": "3.4107260560239077e66",
+          "dust": "2.2738173706826044e66",
+          "crown": "1.5677438302441398e25",
+          "aether": "5.940000000593997e20",
+          "seal": "0",
+          "fireWind": "0",
+          "earthWater": "0",
+          "fireEarthWater": "0",
+          "fireEarthWind": "0",
+          "fireWaterWind": "0",
+          "earthWaterWind": "0"
+        },
+        "after": {
+          "mana": "2.591395475216156e79",
+          "fire": "1.6937147723305215e72",
+          "earth": "4.014046738660381e68",
+          "water": "3.0990515491632142e70",
+          "wind": "4.991121192880857e65",
+          "insight": "1.4488746475259953e84",
+          "stardust": "4.07079693910333e76",
+          "steam": "1.1796709942741392e71",
+          "magma": "8.722111011077633e68",
+          "thunder": "3.4107260560239077e66",
+          "dust": "2.2738173706826044e66",
+          "crown": "1.5677438302441398e25",
+          "aether": "59398554075.32962",
+          "seal": "0",
+          "fireWind": "0",
+          "earthWater": "0",
+          "fireEarthWater": "0",
+          "fireEarthWind": "0",
+          "fireWaterWind": "0",
+          "earthWaterWind": "0"
+        }
+      },
+      {
+        "label": "r.sub.depth2",
+        "id": "r.amp.petals",
+        "level": 2,
+        "cost": {
+          "aether": "1.1880000000000026e21"
+        },
+        "currency": "aether",
+        "rate": "3.932875799646269e18",
+        "wallet": "59398554075.32962",
+        "eta": 302.0690356017485,
+        "t": 10049.987102612762,
+        "ward": 3,
+        "depth": 2,
+        "amplifierDepth": 6,
+        "amplifierEfficiency": 0.56,
+        "amplifierFullDepth": 3,
+        "transfer": {
+          "reference": 300,
+          "power": 0.25,
+          "coupling": "structure"
+        },
+        "follow": 0,
+        "slots": 11,
+        "capacity": 149,
+        "started": 10049.987102612762,
+        "seconds": 302.06903563195556,
+        "paidAt": 10352.056138244718,
+        "before": {
+          "mana": "2.591395475216156e79",
+          "fire": "1.6937147723305215e72",
+          "earth": "4.014046738660381e68",
+          "water": "3.0990515491632142e70",
+          "wind": "4.991121192880857e65",
+          "insight": "1.4488746475259953e84",
+          "stardust": "4.07079693910333e76",
+          "steam": "1.1796709942741392e71",
+          "magma": "8.722111011077633e68",
+          "thunder": "3.4107260560239077e66",
+          "dust": "2.2738173706826044e66",
+          "crown": "1.5677438302441398e25",
+          "aether": "1.1880000001187996e21",
+          "seal": "0",
+          "fireWind": "0",
+          "earthWater": "0",
+          "fireEarthWater": "0",
+          "fireEarthWind": "0",
+          "fireWaterWind": "0",
+          "earthWaterWind": "0"
+        },
+        "after": {
+          "mana": "2.591395475216156e79",
+          "fire": "1.6937147723305215e72",
+          "earth": "4.014046738660381e68",
+          "water": "3.0990515491632142e70",
+          "wind": "4.991121192880857e65",
+          "insight": "1.4488746475259953e84",
+          "stardust": "4.07079693910333e76",
+          "steam": "1.1796709942741392e71",
+          "magma": "8.722111011077633e68",
+          "thunder": "3.4107260560239077e66",
+          "dust": "2.2738173706826044e66",
+          "crown": "1.5677438302441398e25",
+          "aether": "118797108150.65926",
+          "seal": "0",
+          "fireWind": "0",
+          "earthWater": "0",
+          "fireEarthWater": "0",
+          "fireEarthWind": "0",
+          "fireWaterWind": "0",
+          "earthWaterWind": "0"
+        }
+      },
+      {
+        "label": "r.sub.depth2",
+        "id": "r.amp.tangent",
+        "level": 2,
+        "cost": {
+          "aether": "1.1880000000000026e21"
+        },
+        "currency": "aether",
+        "rate": "3.932875799646269e18",
+        "wallet": "118797108150.65926",
+        "eta": 302.06903558664544,
+        "t": 10352.056138244718,
+        "ward": 3,
+        "depth": 2,
+        "amplifierDepth": 6,
+        "amplifierEfficiency": 0.56,
+        "amplifierFullDepth": 3,
+        "transfer": {
+          "reference": 300,
+          "power": 0.25,
+          "coupling": "structure"
+        },
+        "follow": 0,
+        "slots": 11,
+        "capacity": 149,
+        "started": 10352.056138244718,
+        "seconds": 302.0690356168525,
+        "paidAt": 10654.12517386157,
+        "before": {
+          "mana": "2.591395475216156e79",
+          "fire": "1.6937147723305215e72",
+          "earth": "4.014046738660381e68",
+          "water": "3.0990515491632142e70",
+          "wind": "4.991121192880857e65",
+          "insight": "1.4488746475259953e84",
+          "stardust": "4.07079693910333e76",
+          "steam": "1.1796709942741392e71",
+          "magma": "8.722111011077633e68",
+          "thunder": "3.4107260560239077e66",
+          "dust": "2.2738173706826044e66",
+          "crown": "1.5677438302441398e25",
+          "aether": "1.1880000001187996e21",
+          "seal": "0",
+          "fireWind": "0",
+          "earthWater": "0",
+          "fireEarthWater": "0",
+          "fireEarthWind": "0",
+          "fireWaterWind": "0",
+          "earthWaterWind": "0"
+        },
+        "after": {
+          "mana": "2.591395475216156e79",
+          "fire": "1.6937147723305215e72",
+          "earth": "4.014046738660381e68",
+          "water": "3.0990515491632142e70",
+          "wind": "4.991121192880857e65",
+          "insight": "1.4488746475259953e84",
+          "stardust": "4.07079693910333e76",
+          "steam": "1.1796709942741392e71",
+          "magma": "8.722111011077633e68",
+          "thunder": "3.4107260560239077e66",
+          "dust": "2.2738173706826044e66",
+          "crown": "1.5677438302441398e25",
+          "aether": "118797108150.65926",
+          "seal": "0",
+          "fireWind": "0",
+          "earthWater": "0",
+          "fireEarthWater": "0",
+          "fireEarthWind": "0",
+          "fireWaterWind": "0",
+          "earthWaterWind": "0"
+        }
+      },
+      {
+        "label": "r.ley",
+        "id": "r.amp.wheel",
+        "level": 3,
+        "cost": {
+          "insight": "2.0000000000000004e121"
+        },
+        "currency": "insight",
+        "rate": "3.154877027685245e129",
+        "wallet": "0",
+        "eta": 6.339391305744218e-9,
+        "t": 20908.782185558804,
+        "ward": 5,
+        "depth": 4,
+        "amplifierDepth": 8,
+        "amplifierEfficiency": 0.6,
+        "amplifierFullDepth": 3,
+        "transfer": {
+          "reference": 100000,
+          "power": 0.5,
+          "coupling": "field"
+        },
+        "follow": 0.001,
+        "slots": 13,
+        "capacity": 221,
+        "started": 20908.782185558804,
+        "seconds": 0.5,
+        "paidAt": 20909.282185558804,
+        "before": {
+          "mana": "1.5428607989170862e85",
+          "fire": "9.580063847794179e104",
+          "earth": "1.253933256880669e97",
+          "water": "9.89976068661629e102",
+          "wind": "6.703603188484989e93",
+          "insight": "1.5774385138426223e129",
+          "stardust": "2.52293875888067e115",
+          "steam": "3.4346534607764947e103",
+          "magma": "2.2403292201215397e97",
+          "thunder": "3.6199457217818987e94",
+          "dust": "2.4132971478545984e94",
+          "crown": "1.5931551388444878e53",
+          "aether": "4.682402143702141e29",
+          "seal": "4.933407048869828e30",
+          "fireWind": "0",
+          "earthWater": "0",
+          "fireEarthWater": "0",
+          "fireEarthWind": "0",
+          "fireWaterWind": "0",
+          "earthWaterWind": "0"
+        },
+        "after": {
+          "mana": "1.5428607989170862e85",
+          "fire": "9.580063847794179e104",
+          "earth": "1.253933256880669e97",
+          "water": "9.89976068661629e102",
+          "wind": "6.703603188484989e93",
+          "insight": "1.577438493842581e129",
+          "stardust": "2.52293875888067e115",
+          "steam": "3.4346534607764947e103",
+          "magma": "2.2403292201215397e97",
+          "thunder": "3.6199457217818987e94",
+          "dust": "2.4132971478545984e94",
+          "crown": "1.5931551388444878e53",
+          "aether": "4.682402143702141e29",
+          "seal": "4.933407048869828e30",
+          "fireWind": "0",
+          "earthWater": "0",
+          "fireEarthWater": "0",
+          "fireEarthWind": "0",
+          "fireWaterWind": "0",
+          "earthWaterWind": "0"
+        }
+      },
+      {
+        "label": "r.ley",
+        "id": "r.amp.petals",
+        "level": 3,
+        "cost": {
+          "insight": "4.000000000000001e121"
+        },
+        "currency": "insight",
+        "rate": "3.154877027685245e129",
+        "wallet": "1.577438493842581e129",
+        "eta": 0,
+        "t": 20909.282185558804,
+        "ward": 5,
+        "depth": 4,
+        "amplifierDepth": 8,
+        "amplifierEfficiency": 0.6,
+        "amplifierFullDepth": 3,
+        "transfer": {
+          "reference": 100000,
+          "power": 0.5,
+          "coupling": "field"
+        },
+        "follow": 0.001,
+        "slots": 13,
+        "capacity": 221,
+        "started": 20909.282185558804,
+        "seconds": 0,
+        "paidAt": 20909.282185558804,
+        "before": {
+          "mana": "1.5428607989170862e85",
+          "fire": "9.580063847794179e104",
+          "earth": "1.253933256880669e97",
+          "water": "9.89976068661629e102",
+          "wind": "6.703603188484989e93",
+          "insight": "1.577438493842581e129",
+          "stardust": "2.52293875888067e115",
+          "steam": "3.4346534607764947e103",
+          "magma": "2.2403292201215397e97",
+          "thunder": "3.6199457217818987e94",
+          "dust": "2.4132971478545984e94",
+          "crown": "1.5931551388444878e53",
+          "aether": "4.682402143702141e29",
+          "seal": "4.933407048869828e30",
+          "fireWind": "0",
+          "earthWater": "0",
+          "fireEarthWater": "0",
+          "fireEarthWind": "0",
+          "fireWaterWind": "0",
+          "earthWaterWind": "0"
+        },
+        "after": {
+          "mana": "1.5428607989170862e85",
+          "fire": "9.580063847794179e104",
+          "earth": "1.253933256880669e97",
+          "water": "9.89976068661629e102",
+          "wind": "6.703603188484989e93",
+          "insight": "1.5774384538426025e129",
+          "stardust": "2.52293875888067e115",
+          "steam": "3.4346534607764947e103",
+          "magma": "2.2403292201215397e97",
+          "thunder": "3.6199457217818987e94",
+          "dust": "2.4132971478545984e94",
+          "crown": "1.5931551388444878e53",
+          "aether": "4.682402143702141e29",
+          "seal": "4.933407048869828e30",
+          "fireWind": "0",
+          "earthWater": "0",
+          "fireEarthWater": "0",
+          "fireEarthWind": "0",
+          "fireWaterWind": "0",
+          "earthWaterWind": "0"
+        }
+      },
+      {
+        "label": "r.ley",
+        "id": "r.amp.tangent",
+        "level": 3,
+        "cost": {
+          "insight": "4.000000000000001e121"
+        },
+        "currency": "insight",
+        "rate": "3.154877027685245e129",
+        "wallet": "1.5774384538426025e129",
+        "eta": 0,
+        "t": 20909.282185558804,
+        "ward": 5,
+        "depth": 4,
+        "amplifierDepth": 8,
+        "amplifierEfficiency": 0.6,
+        "amplifierFullDepth": 3,
+        "transfer": {
+          "reference": 100000,
+          "power": 0.5,
+          "coupling": "field"
+        },
+        "follow": 0.001,
+        "slots": 13,
+        "capacity": 221,
+        "started": 20909.282185558804,
+        "seconds": 0,
+        "paidAt": 20909.282185558804,
+        "before": {
+          "mana": "1.5428607989170862e85",
+          "fire": "9.580063847794179e104",
+          "earth": "1.253933256880669e97",
+          "water": "9.89976068661629e102",
+          "wind": "6.703603188484989e93",
+          "insight": "1.5774384538426025e129",
+          "stardust": "2.52293875888067e115",
+          "steam": "3.4346534607764947e103",
+          "magma": "2.2403292201215397e97",
+          "thunder": "3.6199457217818987e94",
+          "dust": "2.4132971478545984e94",
+          "crown": "1.5931551388444878e53",
+          "aether": "4.682402143702141e29",
+          "seal": "4.933407048869828e30",
+          "fireWind": "0",
+          "earthWater": "0",
+          "fireEarthWater": "0",
+          "fireEarthWind": "0",
+          "fireWaterWind": "0",
+          "earthWaterWind": "0"
+        },
+        "after": {
+          "mana": "1.5428607989170862e85",
+          "fire": "9.580063847794179e104",
+          "earth": "1.253933256880669e97",
+          "water": "9.89976068661629e102",
+          "wind": "6.703603188484989e93",
+          "insight": "1.577438413842625e129",
+          "stardust": "2.52293875888067e115",
+          "steam": "3.4346534607764947e103",
+          "magma": "2.2403292201215397e97",
+          "thunder": "3.6199457217818987e94",
+          "dust": "2.4132971478545984e94",
+          "crown": "1.5931551388444878e53",
+          "aether": "4.682402143702141e29",
+          "seal": "4.933407048869828e30",
+          "fireWind": "0",
+          "earthWater": "0",
+          "fireEarthWater": "0",
+          "fireEarthWind": "0",
+          "fireWaterWind": "0",
+          "earthWaterWind": "0"
+        }
+      },
+      {
+        "label": "r.ley",
+        "id": "r.amp.align",
+        "level": 2,
+        "cost": {
+          "insight": "2.0000000000000004e121"
+        },
+        "currency": "insight",
+        "rate": "3.154877027685245e129",
+        "wallet": "1.577438413842625e129",
+        "eta": 0,
+        "t": 20909.282185558804,
+        "ward": 5,
+        "depth": 4,
+        "amplifierDepth": 8,
+        "amplifierEfficiency": 0.6,
+        "amplifierFullDepth": 3,
+        "transfer": {
+          "reference": 100000,
+          "power": 0.5,
+          "coupling": "field"
+        },
+        "follow": 0.001,
+        "slots": 13,
+        "capacity": 221,
+        "started": 20909.282185558804,
+        "seconds": 0,
+        "paidAt": 20909.282185558804,
+        "before": {
+          "mana": "1.5428607989170862e85",
+          "fire": "9.580063847794179e104",
+          "earth": "1.253933256880669e97",
+          "water": "9.89976068661629e102",
+          "wind": "6.703603188484989e93",
+          "insight": "1.577438413842625e129",
+          "stardust": "2.52293875888067e115",
+          "steam": "3.4346534607764947e103",
+          "magma": "2.2403292201215397e97",
+          "thunder": "3.6199457217818987e94",
+          "dust": "2.4132971478545984e94",
+          "crown": "1.5931551388444878e53",
+          "aether": "4.682402143702141e29",
+          "seal": "4.933407048869828e30",
+          "fireWind": "0",
+          "earthWater": "0",
+          "fireEarthWater": "0",
+          "fireEarthWind": "0",
+          "fireWaterWind": "0",
+          "earthWaterWind": "0"
+        },
+        "after": {
+          "mana": "1.5428607989170862e85",
+          "fire": "9.580063847794179e104",
+          "earth": "1.253933256880669e97",
+          "water": "9.89976068661629e102",
+          "wind": "6.703603188484989e93",
+          "insight": "1.577438393842585e129",
+          "stardust": "2.52293875888067e115",
+          "steam": "3.4346534607764947e103",
+          "magma": "2.2403292201215397e97",
+          "thunder": "3.6199457217818987e94",
+          "dust": "2.4132971478545984e94",
+          "crown": "1.5931551388444878e53",
+          "aether": "4.682402143702141e29",
+          "seal": "4.933407048869828e30",
+          "fireWind": "0",
+          "earthWater": "0",
+          "fireEarthWater": "0",
+          "fireEarthWind": "0",
+          "fireWaterWind": "0",
+          "earthWaterWind": "0"
+        }
+      },
+      {
+        "label": "r.ley",
+        "id": "r.amp.outlets",
+        "level": 2,
+        "cost": {
+          "insight": "2.0000000000000004e121"
+        },
+        "currency": "insight",
+        "rate": "3.154877027685245e129",
+        "wallet": "1.577438393842585e129",
+        "eta": 0,
+        "t": 20909.282185558804,
+        "ward": 5,
+        "depth": 4,
+        "amplifierDepth": 8,
+        "amplifierEfficiency": 0.6,
+        "amplifierFullDepth": 3,
+        "transfer": {
+          "reference": 100000,
+          "power": 0.5,
+          "coupling": "field"
+        },
+        "follow": 0.001,
+        "slots": 13,
+        "capacity": 221,
+        "started": 20909.282185558804,
+        "seconds": 0,
+        "paidAt": 20909.282185558804,
+        "before": {
+          "mana": "1.5428607989170862e85",
+          "fire": "9.580063847794179e104",
+          "earth": "1.253933256880669e97",
+          "water": "9.89976068661629e102",
+          "wind": "6.703603188484989e93",
+          "insight": "1.577438393842585e129",
+          "stardust": "2.52293875888067e115",
+          "steam": "3.4346534607764947e103",
+          "magma": "2.2403292201215397e97",
+          "thunder": "3.6199457217818987e94",
+          "dust": "2.4132971478545984e94",
+          "crown": "1.5931551388444878e53",
+          "aether": "4.682402143702141e29",
+          "seal": "4.933407048869828e30",
+          "fireWind": "0",
+          "earthWater": "0",
+          "fireEarthWater": "0",
+          "fireEarthWind": "0",
+          "fireWaterWind": "0",
+          "earthWaterWind": "0"
+        },
+        "after": {
+          "mana": "1.5428607989170862e85",
+          "fire": "9.580063847794179e104",
+          "earth": "1.253933256880669e97",
+          "water": "9.89976068661629e102",
+          "wind": "6.703603188484989e93",
+          "insight": "1.5774383738425453e129",
+          "stardust": "2.52293875888067e115",
+          "steam": "3.4346534607764947e103",
+          "magma": "2.2403292201215397e97",
+          "thunder": "3.6199457217818987e94",
+          "dust": "2.4132971478545984e94",
+          "crown": "1.5931551388444878e53",
+          "aether": "4.682402143702141e29",
+          "seal": "4.933407048869828e30",
+          "fireWind": "0",
+          "earthWater": "0",
+          "fireEarthWater": "0",
+          "fireEarthWind": "0",
+          "fireWaterWind": "0",
+          "earthWaterWind": "0"
+        }
+      },
+      {
+        "label": "r.sub.depth5",
+        "id": "r.amp.align",
+        "level": 3,
+        "cost": {
+          "insight": "8.128360000000258e141"
+        },
+        "currency": "insight",
+        "rate": "1.8969100146601343e139",
+        "wallet": "0",
+        "eta": 428.50530268598953,
+        "t": 34591.21836174313,
+        "ward": 5,
+        "depth": 5,
+        "amplifierDepth": 12,
+        "amplifierEfficiency": 0.63,
+        "amplifierFullDepth": 3,
+        "transfer": {
+          "reference": 100000000,
+          "power": 1,
+          "coupling": "inscription"
+        },
+        "follow": 0.0012,
+        "slots": 17,
+        "capacity": 293,
+        "started": 34591.21836174313,
+        "seconds": 36.66992993772146,
+        "paidAt": 34627.88829168085,
+        "before": {
+          "mana": "3.615056791253186e93",
+          "fire": "7.122925169350175e121",
+          "earth": "5.575432209739822e104",
+          "water": "4.388462774456679e120",
+          "wind": "3.4819173611202756e101",
+          "insight": "8.128360000813073e141",
+          "stardust": "5020",
+          "steam": "5.305055351624266e113",
+          "magma": "1.7097318865266504e114",
+          "thunder": "1.7835224101477054e102",
+          "dust": "1.566862812504125e102",
+          "crown": "3.2062157319595648e59",
+          "aether": "9.487591694226063e35",
+          "seal": "1.0466977029754634e24",
+          "fireWind": "0",
+          "earthWater": "0",
+          "fireEarthWater": "0",
+          "fireEarthWind": "0",
+          "fireWaterWind": "0",
+          "earthWaterWind": "0"
+        },
+        "after": {
+          "mana": "3.615056791253186e93",
+          "fire": "7.122925169350175e121",
+          "earth": "5.575432209739822e104",
+          "water": "4.388462774456679e120",
+          "wind": "3.4819173611202756e101",
+          "insight": "8.128162138110648e131",
+          "stardust": "5020",
+          "steam": "5.305055351624266e113",
+          "magma": "1.7097318865266504e114",
+          "thunder": "1.7835224101477054e102",
+          "dust": "1.566862812504125e102",
+          "crown": "3.2062157319595648e59",
+          "aether": "9.487591694226063e35",
+          "seal": "1.0466977029754634e24",
+          "fireWind": "0",
+          "earthWater": "0",
+          "fireEarthWater": "0",
+          "fireEarthWind": "0",
+          "fireWaterWind": "0",
+          "earthWaterWind": "0"
+        }
+      },
+      {
+        "label": "r.sub.depth5",
+        "id": "r.amp.outlets",
+        "level": 3,
+        "cost": {
+          "insight": "8.128360000000258e141"
+        },
+        "currency": "insight",
+        "rate": "4.245040918666611e140",
+        "wallet": "8.128162138110648e131",
+        "eta": 19.147895520735293,
+        "t": 34627.88829168085,
+        "ward": 5,
+        "depth": 5,
+        "amplifierDepth": 12,
+        "amplifierEfficiency": 0.63,
+        "amplifierFullDepth": 3,
+        "transfer": {
+          "reference": 100000000,
+          "power": 1,
+          "coupling": "inscription"
+        },
+        "follow": 0.0012,
+        "slots": 17,
+        "capacity": 293,
+        "started": 34627.88829168085,
+        "seconds": 19.14789552264847,
+        "paidAt": 34647.0361872035,
+        "before": {
+          "mana": "3.615056791253186e93",
+          "fire": "7.122925169350175e121",
+          "earth": "5.575432209739822e104",
+          "water": "4.388462774456679e120",
+          "wind": "3.4819173611202756e101",
+          "insight": "8.128360000813073e141",
+          "stardust": "5020",
+          "steam": "5.305055351624266e113",
+          "magma": "1.7097318865266504e114",
+          "thunder": "1.7835224101477054e102",
+          "dust": "1.566862812504125e102",
+          "crown": "3.2062157319595648e59",
+          "aether": "9.487591694226063e35",
+          "seal": "1.0466977029754634e24",
+          "fireWind": "0",
+          "earthWater": "0",
+          "fireEarthWater": "0",
+          "fireEarthWind": "0",
+          "fireWaterWind": "0",
+          "earthWaterWind": "0"
+        },
+        "after": {
+          "mana": "3.615056791253186e93",
+          "fire": "7.122925169350175e121",
+          "earth": "5.575432209739822e104",
+          "water": "4.388462774456679e120",
+          "wind": "3.4819173611202756e101",
+          "insight": "8.128162138110648e131",
+          "stardust": "5020",
+          "steam": "5.305055351624266e113",
+          "magma": "1.7097318865266504e114",
+          "thunder": "1.7835224101477054e102",
+          "dust": "1.566862812504125e102",
+          "crown": "3.2062157319595648e59",
+          "aether": "9.487591694226063e35",
+          "seal": "1.0466977029754634e24",
+          "fireWind": "0",
+          "earthWater": "0",
+          "fireEarthWater": "0",
+          "fireEarthWind": "0",
+          "fireWaterWind": "0",
+          "earthWaterWind": "0"
+        }
+      },
+      {
+        "label": "r.sub.follow3",
+        "id": "r.amp.align",
+        "level": 4,
+        "cost": {
+          "insight": "6.987999999999792e168"
+        },
+        "currency": "insight",
+        "rate": "4.00486612368554e168",
+        "wallet": "0",
+        "eta": 1.7448773028070603,
+        "t": 39202.66419779996,
+        "ward": 6,
+        "depth": 7,
+        "amplifierDepth": 13,
+        "amplifierEfficiency": 0.63,
+        "amplifierFullDepth": 3,
+        "transfer": {
+          "reference": 100000000,
+          "power": 1,
+          "coupling": "inscription"
+        },
+        "follow": 0.00145,
+        "slots": 18,
+        "capacity": 325,
+        "started": 39202.66419779996,
+        "seconds": 1.7448773029827862,
+        "paidAt": 39204.40907510294,
+        "before": {
+          "mana": "1.6493763347016561e119",
+          "fire": "1.5975147504018232e140",
+          "earth": "9.196428065362813e127",
+          "water": "3.0560134828967476e137",
+          "wind": "2.6920448884747326e124",
+          "insight": "6.988000000698575e168",
+          "stardust": "4.810776236106876e149",
+          "steam": "1.126065765639988e138",
+          "magma": "2.0501613963257084e128",
+          "thunder": "1.3844802283584123e125",
+          "dust": "1.1882399160065433e125",
+          "crown": "3.7571005519107215e32",
+          "aether": "6.4102251300900175e41",
+          "seal": "3.3084390028415527e48",
+          "fireWind": "0",
+          "earthWater": "0",
+          "fireEarthWater": "0",
+          "fireEarthWind": "0",
+          "fireWaterWind": "0",
+          "earthWaterWind": "0"
+        },
+        "after": {
+          "mana": "1.6493763347016561e119",
+          "fire": "1.5975147504018232e140",
+          "earth": "9.196428065362813e127",
+          "water": "3.0560134828967476e137",
+          "wind": "2.6920448884747326e124",
+          "insight": "6.987829896942768e158",
+          "stardust": "4.810776236106876e149",
+          "steam": "1.126065765639988e138",
+          "magma": "2.0501613963257084e128",
+          "thunder": "1.3844802283584123e125",
+          "dust": "1.1882399160065433e125",
+          "crown": "3.7571005519107215e32",
+          "aether": "6.4102251300900175e41",
+          "seal": "3.3084390028415527e48",
+          "fireWind": "0",
+          "earthWater": "0",
+          "fireEarthWater": "0",
+          "fireEarthWind": "0",
+          "fireWaterWind": "0",
+          "earthWaterWind": "0"
+        }
+      },
+      {
+        "label": "r.sub.follow3",
+        "id": "r.amp.outlets",
+        "level": 4,
+        "cost": {
+          "insight": "6.987999999999792e168"
+        },
+        "currency": "insight",
+        "rate": "6.770937138044432e168",
+        "wallet": "6.987829896942768e158",
+        "eta": 1.0320580234066785,
+        "t": 39204.40907510294,
+        "ward": 6,
+        "depth": 7,
+        "amplifierDepth": 13,
+        "amplifierEfficiency": 0.63,
+        "amplifierFullDepth": 3,
+        "transfer": {
+          "reference": 100000000,
+          "power": 1,
+          "coupling": "inscription"
+        },
+        "follow": 0.00145,
+        "slots": 18,
+        "capacity": 325,
+        "started": 39204.40907510294,
+        "seconds": 1.0320580235129455,
+        "paidAt": 39205.44113312646,
+        "before": {
+          "mana": "1.6493763347016561e119",
+          "fire": "1.5975147504018232e140",
+          "earth": "9.196428065362813e127",
+          "water": "3.0560134828967476e137",
+          "wind": "2.6920448884747326e124",
+          "insight": "6.988000000698575e168",
+          "stardust": "4.810776236106876e149",
+          "steam": "1.126065765639988e138",
+          "magma": "2.0501613963257084e128",
+          "thunder": "1.3844802283584123e125",
+          "dust": "1.1882399160065433e125",
+          "crown": "3.7571005519107215e32",
+          "aether": "6.4102251300900175e41",
+          "seal": "3.3084390028415527e48",
+          "fireWind": "0",
+          "earthWater": "0",
+          "fireEarthWater": "0",
+          "fireEarthWind": "0",
+          "fireWaterWind": "0",
+          "earthWaterWind": "0"
+        },
+        "after": {
+          "mana": "1.6493763347016561e119",
+          "fire": "1.5975147504018232e140",
+          "earth": "9.196428065362813e127",
+          "water": "3.0560134828967476e137",
+          "wind": "2.6920448884747326e124",
+          "insight": "6.987829896942768e158",
+          "stardust": "4.810776236106876e149",
+          "steam": "1.126065765639988e138",
+          "magma": "2.0501613963257084e128",
+          "thunder": "1.3844802283584123e125",
+          "dust": "1.1882399160065433e125",
+          "crown": "3.7571005519107215e32",
+          "aether": "6.4102251300900175e41",
+          "seal": "3.3084390028415527e48",
+          "fireWind": "0",
+          "earthWater": "0",
+          "fireEarthWater": "0",
+          "fireEarthWind": "0",
+          "fireWaterWind": "0",
+          "earthWaterWind": "0"
+        }
+      }
+    ],
+    "boundary": "Calibration probe used the old prices and milestone-limited optional studies. It is not a complete old/new campaign-time A/B comparison."
+  }
+}

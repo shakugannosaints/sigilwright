@@ -40,6 +40,7 @@ try {
   const { GROWTH_BUILDERS, budgetGrowthSearch } = await server.ssrLoadModule('/tools/simulator/growth-designs.ts')
   const { subSearch } = await server.ssrLoadModule('/tools/simulator/sub-search.ts')
   const { growthPolicy, nextGrowthResearch } = await server.ssrLoadModule('/tools/simulator/growth-search.ts')
+  const { campaignAmplifiers } = await server.ssrLoadModule('/tools/audits/amplifier-campaign-policy.ts')
   const { serialize, deserialize } = await server.ssrLoadModule('/src/core/save/save.ts')
   const { Game } = await server.ssrLoadModule('/src/core/economy/game.ts')
   const { productionConfiguration, productionBenchmark } = await server.ssrLoadModule('/tools/simulator/benchmark.ts')
@@ -87,6 +88,7 @@ try {
   const hashes = Object.fromEntries(['src/core', 'src/content', 'tools/simulator'].flatMap(root =>
     readdirSync(resolve(server.config.root, root), { recursive: true }).filter(p => /\.(ts|mjs)$/.test(p) && p !== 'report.mjs').map(p => `${root}/${p.replaceAll('\\', '/')}`))
     .map(p => [p, createHash('sha256').update(readFileSync(resolve(server.config.root, p))).digest('hex')]))
+  hashes['tools/audits/amplifier-campaign-policy.ts']=createHash('sha256').update(readFileSync(resolve(server.config.root,'tools/audits/amplifier-campaign-policy.ts'))).digest('hex')
   if (process.env.SIM_AUTOMATIC_UNITY && !['0', '1'].includes(process.env.SIM_AUTOMATIC_UNITY)) throw Error('SIM_AUTOMATIC_UNITY must be 0 or 1')
   const strategy = { ...STRATEGIES[cohort], ...(process.env.SIM_RESET_POLICY ? { resetPolicy: process.env.SIM_RESET_POLICY } : {}),
     ...(process.env.SIM_AUTOMATIC_UNITY ? { automaticUnity: process.env.SIM_AUTOMATIC_UNITY === '1' } : {}) }, dt = Number(process.env.SIM_DT ?? 30), maxHours = Number(process.env.SIM_HOURS ?? 320)
@@ -361,7 +363,8 @@ try {
     builders: [...(cohort === 'ordinary' ? ordinaryBuilders : [...EXPERT_BUILDERS, ...(cohort === 'extreme' ? EXTREME_BUILDERS : [])]),
       ...GROWTH_BUILDERS.filter(b => cohort !== 'ordinary' || !b.id.startsWith('GROW-H-7') && !b.id.startsWith('GROW-H-5') && !b.id.startsWith('GROW-P-7'))],
     onConfigure: strategy.growthSearch ? (() => {
-      const configure = growthPolicy(strategy)
+      const configure = growthPolicy(strategy, undefined, process.env.SIM_AMP_STRUCTURES === '1'
+        ? g => campaignAmplifiers(g, cohort !== 'ordinary') : undefined)
       return g => { try {
         configure(g)
         // Offline price design only. These runs are never acceptance evidence:
