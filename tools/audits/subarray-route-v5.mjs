@@ -7,6 +7,7 @@
  *   [--designs=fixed|adaptive] [--colors=off|on] [--color-purchases=affordable|staged]
  *   [--post-hours=24] (bounded paid pursuit of post-graduation color goals)
  *   [--capture-funding=r.sub.curve,r.sub.depth3] (save paid states before funding ticks)
+ *   [--capture-stage-boundaries] (save the paid state immediately before advancing)
  *   [--amplifier-structures] (paid five-level amplifier campaign audit)
  *   [--structure-study=milestones|open] (open pursues any ready level)
  *   [--training-prices=PARTIAL_TRAINING_REPORT] (compile-only continuation)
@@ -37,10 +38,11 @@ const postElements=process.argv.includes('--post-elements'),quoteElements=proces
 if(quoteElements&&(!postElements||strategyName!=='ordinary'))throw Error('Element quotation requires the ordinary post-element route')
 const startFile = option('start', ''), fundingStep = Number(option('funding-step', .5))
 const captureFunding=new Set(option('capture-funding','').split(',').filter(Boolean))
+const captureStageBoundaries=process.argv.includes('--capture-stage-boundaries')
 const amplifierStructures=process.argv.includes('--amplifier-structures')
 const structureStudyPolicy=option('structure-study','milestones')
 if (!['milestones','open'].includes(structureStudyPolicy)) throw Error('Unknown amplifier study policy')
-if([...captureFunding].some(id=>!/^r\.[\w.]+$/.test(id))||captureFunding.size&&compile)throw Error('Funding captures require fixed-price research IDs')
+if([...captureFunding].some(id=>! /^(?:r\.[\w.]+|work\.\d+)$/.test(id))||(captureFunding.size||captureStageBoundaries)&&compile)throw Error('Captures require fixed-price research or commission IDs')
 const minInvestmentETA = Number(option('min-investment-eta',designs==='adaptive'?'30':String(fundingStep)))
 const stopWard = Number(option('stop-ward', 0)), stageStop = Symbol('chapter checkpoint reached')
 const quoteScale = Number(option('quote-scale', 1))
@@ -815,7 +817,13 @@ try {
       reset(g.starCurrency(star.id), g.starCost(star.id), star.id)
       if (!s.stars.includes(star.id) && !g.lightStar(star.id)) throw Error(`Chart payment ${star.id}`)
     }
-    const req = g.wardRequirements(); if (!g.advanceWard()) throw Error(`Chapter blocked ${JSON.stringify(req)}`)
+    const req = g.wardRequirements()
+    if(captureStageBoundaries) {
+      const file=join(out,`before-ward${s.ward+1}.txt.gz`),bytes=gzipSync(serialize(s))
+      writeFileSync(file,bytes)
+      emit({kind:'stage-boundary',file,sha256:createHash('sha256').update(bytes).digest('hex'),...summary()})
+    }
+    if (!g.advanceWard()) throw Error(`Chapter blocked ${JSON.stringify(req)}`)
     emit({ kind: 'chapter-entry', resources: { ...s.res }, ready: R.research.all().filter(r => !r.retired && g.researchReady(r.id))
       .map(r => ({ id: r.id, cost: g.researchCost(r.id), affordable: g.canAfford(g.researchCost(r.id)) })), ...summary() })
     sources(); checkpoint(`ward${s.ward}`)

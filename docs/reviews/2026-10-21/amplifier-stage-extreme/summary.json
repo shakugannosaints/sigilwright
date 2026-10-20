@@ -1,0 +1,5202 @@
+{
+  "completed": true,
+  "stages": [
+    {
+      "ward": 1,
+      "nextWard": 2,
+      "inputSHA256": "df649dae813f033b97356f040c93f9f247f80f6f6d89f1d7ca185d55458c5809",
+      "context": {
+        "ward": 1,
+        "time": 3540,
+        "capacity": 42,
+        "precision": 0.064,
+        "slots": 7,
+        "depth": 1,
+        "research": [
+          "r.square",
+          "r.splitter",
+          "r.d.incircle",
+          "r.merger",
+          "r.amplifier",
+          "r.d.rotation",
+          "r.d.echo",
+          "r.hex",
+          "r.routing",
+          "r.div6",
+          "r.precision",
+          "r.segment",
+          "r.star",
+          "r.div12",
+          "r.div5",
+          "r.div10",
+          "r.div7",
+          "r.div16",
+          "r.div24",
+          "r.ray",
+          "r.d.junction",
+          "r.d.starglow",
+          "r.symcap",
+          "r.course.1.1",
+          "r.amp.2",
+          "r.course.1.2",
+          "r.course.1.3",
+          "r.course.1.4"
+        ],
+        "levels": {
+          "r.d.incircle": 6,
+          "r.d.rotation": 6,
+          "r.d.echo": 6,
+          "r.precision": 1,
+          "r.d.junction": 1,
+          "r.d.starglow": 6
+        },
+        "upgrades": {
+          "u.capacity": 24,
+          "u.slots": 5,
+          "u.junction": 1,
+          "u.ink": 41,
+          "u.aff.earth": 2,
+          "u.aff.fire": 14,
+          "u.condense": 23,
+          "u.aff.water": 2,
+          "u.insight": 28,
+          "u.ampT": 25,
+          "u.aff.wind": 2
+        },
+        "stars": [
+          "s.dawn",
+          "s.ward",
+          "s.ink",
+          "s.k1",
+          "s.insight",
+          "s.condense",
+          "s.ring",
+          "s.night",
+          "s.fine",
+          "s.slot",
+          "s.four",
+          "s.k2",
+          "s.ember",
+          "s.twelve",
+          "s.echo"
+        ],
+        "stats": {
+          "output.mul": "387000",
+          "aether.mul": "1",
+          "insight.mul": "286.606397840349",
+          "ampT.mul": "25251.16829404235",
+          "amp.chain": "2",
+          "amp.follow": "0",
+          "amp.efficiency": "0.4",
+          "amp.fullDepth": "3"
+        }
+      },
+      "rates": {
+        "mana": "2672080440804047.5",
+        "insight": "706367811253860.6"
+      },
+      "observedPeakStock": {
+        "mana": "4.0679534515113955e16",
+        "insight": "7988274682828479",
+        "fire": "468444562405968",
+        "earth": "1827.0039400704",
+        "water": "58678.093690091344",
+        "wind": "1744.4791599984542",
+        "stardust": "221"
+      },
+      "bills": [
+        {
+          "id": "r.fusion",
+          "level": 1,
+          "cost": {
+            "insight": "5000000"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": true,
+          "frozenZeroSeconds": "7.078465241960262e-9",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.wheel",
+          "level": 1,
+          "cost": {
+            "stardust": "20"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": true,
+          "frozenZeroSeconds": "0",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.interstice",
+          "level": 1,
+          "cost": {
+            "insight": "20000000",
+            "fire": "10000000"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": true,
+          "frozenZeroSeconds": "2.831386096784105e-8",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.interstice",
+          "level": 2,
+          "cost": {
+            "insight": "80000000",
+            "fire": "40000000"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": true,
+          "frozenZeroSeconds": "1.132554438713642e-7",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.interstice",
+          "level": 3,
+          "cost": {
+            "insight": "321477052",
+            "fire": "160738526"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": true,
+          "frozenZeroSeconds": "4.551128277339704e-7",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.interstice",
+          "level": 4,
+          "cost": {
+            "insight": "1297806573",
+            "fire": "648903286"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": true,
+          "frozenZeroSeconds": "0.000001837295743553613",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.interstice",
+          "level": 5,
+          "cost": {
+            "insight": "5263443446",
+            "fire": "2631721723"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": true,
+          "frozenZeroSeconds": "0.00000745142029710691",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.interstice",
+          "level": 6,
+          "cost": {
+            "insight": "21445192664",
+            "fire": "10722596332"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": true,
+          "frozenZeroSeconds": "0.000030359810175853043",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.interstice",
+          "level": 7,
+          "cost": {
+            "insight": "87778861485",
+            "fire": "43889430742"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": true,
+          "frozenZeroSeconds": "0.00012426792400008338",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.interstice",
+          "level": 8,
+          "cost": {
+            "insight": "360952400950",
+            "fire": "180476200475"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": true,
+          "frozenZeroSeconds": "0.000510997804825336",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.petals",
+          "level": 1,
+          "cost": {
+            "stardust": "80"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": true,
+          "frozenZeroSeconds": "0",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.tangent",
+          "level": 1,
+          "cost": {
+            "stardust": "80"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": true,
+          "frozenZeroSeconds": "0",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.anchor",
+          "level": 1,
+          "cost": {
+            "insight": "4000",
+            "earth": "1500"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": true,
+          "frozenZeroSeconds": "5.66277219356821e-12",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.anchor",
+          "level": 2,
+          "cost": {
+            "insight": "18000",
+            "earth": "6750"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "2.548247487105695e-11",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.anchor",
+          "level": 3,
+          "cost": {
+            "insight": "81373",
+            "earth": "30515"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "1.1519919042680649e-10",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.anchor",
+          "level": 4,
+          "cost": {
+            "insight": "369570",
+            "earth": "138589"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "5.231976798942508e-10",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.anchor",
+          "level": 5,
+          "cost": {
+            "insight": "1686203",
+            "earth": "632326"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "2.3871458652778244e-9",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.anchor",
+          "level": 6,
+          "cost": {
+            "insight": "7728986",
+            "earth": "2898370"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "1.0941871751319496e-8",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.junction",
+          "level": 2,
+          "cost": {
+            "insight": "19200",
+            "wind": "1920"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "2.718130652912741e-11",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.junction",
+          "level": 3,
+          "cost": {
+            "insight": "61723",
+            "wind": "6172"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "8.738082202590267e-11",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.junction",
+          "level": 4,
+          "cost": {
+            "insight": "199343",
+            "wind": "19934"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "2.822084993456169e-10",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.junction",
+          "level": 5,
+          "cost": {
+            "insight": "646771",
+            "wind": "64677"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "9.156292086015762e-10",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.junction",
+          "level": 6,
+          "cost": {
+            "insight": "2108148",
+            "wind": "210814"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "2.9844904685816087e-9",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.lead",
+          "level": 1,
+          "cost": {
+            "insight": "15000",
+            "wind": "1000"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": true,
+          "frozenZeroSeconds": "2.123539572588079e-11",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.lead",
+          "level": 2,
+          "cost": {
+            "insight": "48000",
+            "wind": "3200"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "6.795326632281853e-11",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.lead",
+          "level": 3,
+          "cost": {
+            "insight": "154308",
+            "wind": "10287"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "2.1845276291128086e-10",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.lead",
+          "level": 4,
+          "cost": {
+            "insight": "498357",
+            "wind": "33223"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "7.0552054051751805e-10",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.lead",
+          "level": 5,
+          "cost": {
+            "insight": "1616929",
+            "wind": "107795"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "2.289075145043513e-9",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.lead",
+          "level": 6,
+          "cost": {
+            "insight": "5270370",
+            "wind": "351358"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "7.4612261714540224e-9",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.chamber",
+          "level": 1,
+          "cost": {
+            "insight": "30000000",
+            "earth": "10000000"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "4.247079145176158e-8",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.chamber",
+          "level": 2,
+          "cost": {
+            "insight": "120000000",
+            "earth": "40000000"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "1.698831658070463e-7",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.chamber",
+          "level": 3,
+          "cost": {
+            "insight": "482215579",
+            "earth": "160738526"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "6.826692430166486e-7",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.3",
+          "level": 1,
+          "cost": {
+            "stardust": "10000000000"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.precision",
+          "level": 2,
+          "cost": {
+            "insight": "3600",
+            "earth": "720"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": true,
+          "frozenZeroSeconds": "5.096494974211389e-12",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.chain",
+          "level": 1,
+          "cost": {
+            "insight": "50000000",
+            "water": "10000000"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "7.078465241960263e-8",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.confluence",
+          "level": 1,
+          "cost": {
+            "insight": "80000000",
+            "steam": "100000"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "1.132554438713642e-7",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.chamber",
+          "level": 4,
+          "cost": {
+            "insight": "1946709860",
+            "earth": "648903286"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0.000002755943616038266",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.precision",
+          "level": 3,
+          "cost": {
+            "insight": "43399",
+            "earth": "8679"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "6.14396626071667e-11",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.chain",
+          "level": 2,
+          "cost": {
+            "insight": "200000000",
+            "water": "40000000"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "2.831386096784105e-7",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.confluence",
+          "level": 2,
+          "cost": {
+            "insight": "360000000",
+            "steam": "450000"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "5.096494974211389e-7",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.chamber",
+          "level": 5,
+          "cost": {
+            "insight": "7895165169",
+            "earth": "2631721723"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0.000011177130445660365",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.chain",
+          "level": 3,
+          "cost": {
+            "insight": "803692632",
+            "water": "160738526"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0.000001137782072166312",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.confluence",
+          "level": 3,
+          "cost": {
+            "insight": "1627477580",
+            "steam": "2034346"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0.0000023040086964199205",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.chamber",
+          "level": 6,
+          "cost": {
+            "insight": "32167788996",
+            "earth": "10722596332"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0.000045539715263779566",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.chain",
+          "level": 4,
+          "cost": {
+            "insight": "3244516434",
+            "water": "648903286"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0.000004593239361007572",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.confluence",
+          "level": 4,
+          "cost": {
+            "insight": "7391414002",
+            "steam": "9239267"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0.00001046397342041908",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.chamber",
+          "level": 7,
+          "cost": {
+            "insight": "131668292227",
+            "earth": "43889430742"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0.00018640188599941722",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.chain",
+          "level": 5,
+          "cost": {
+            "insight": "13158608616",
+            "water": "2631721723"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0.000018628550744182967",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.confluence",
+          "level": 5,
+          "cost": {
+            "insight": "33724074660",
+            "steam": "42155093"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0.000047742938059616575",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.chamber",
+          "level": 8,
+          "cost": {
+            "insight": "541428601425",
+            "earth": "180476200475"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0.0007664967072380039",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.chain",
+          "level": 6,
+          "cost": {
+            "insight": "53612981660",
+            "water": "10722596332"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0.00007589952543963261",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.confluence",
+          "level": 6,
+          "cost": {
+            "insight": "154579734084",
+            "steam": "193224667"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0.00021883745496501083",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.chain",
+          "level": 7,
+          "cost": {
+            "insight": "219447153712",
+            "water": "43889430742"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0.0003106698099995006",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.confluence",
+          "level": 7,
+          "cost": {
+            "insight": "711811613868",
+            "steam": "889764517"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0.0010077067535176555",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.chain",
+          "level": 8,
+          "cost": {
+            "insight": "902381002376",
+            "water": "180476200475"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0.0012774945120647555",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.confluence",
+          "level": 8,
+          "cost": {
+            "insight": "3292892731136",
+            "steam": "4116115913"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0.004661725348569955",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.concord",
+          "level": 1,
+          "cost": {
+            "insight": "100000000",
+            "wind": "10000000"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "1.4156930483920526e-7",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.concord",
+          "level": 2,
+          "cost": {
+            "insight": "450000000",
+            "wind": "45000000"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "6.370618717764236e-7",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.concord",
+          "level": 3,
+          "cost": {
+            "insight": "2034346975",
+            "wind": "203434697"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0.0000028800108705249006",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.concord",
+          "level": 4,
+          "cost": {
+            "insight": "9239267502",
+            "wind": "923926750"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0.000013079966774816005",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.concord",
+          "level": 5,
+          "cost": {
+            "insight": "42155093325",
+            "wind": "4215509332"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0.000059678672574520715",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.concord",
+          "level": 6,
+          "cost": {
+            "insight": "193224667605",
+            "wind": "19322466760"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0.00027354681870626354",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.concord",
+          "level": 7,
+          "cost": {
+            "insight": "889764517335",
+            "wind": "88976451733"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0.0012596334418970695",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.d.concord",
+          "level": 8,
+          "cost": {
+            "insight": "4116115913920",
+            "wind": "411611591392"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0.005827156685712444",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.forge.expand",
+          "level": 1,
+          "cost": {
+            "stardust": "10000000000000"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.symcap2",
+          "level": 1,
+          "cost": {
+            "insight": "1e23",
+            "water": "1e17"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "141569304.83920544",
+          "frozenPeakStockSeconds": "141569293.53026092",
+          "unproduced": []
+        },
+        {
+          "id": "r.fusion.control",
+          "level": 1,
+          "cost": {
+            "insight": "1e42"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "1.4156930483920545e27",
+          "frozenPeakStockSeconds": "1.4156930483920545e27",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.4",
+          "level": 1,
+          "cost": {
+            "crown": "1000000000"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.matrix.composite",
+          "level": 1,
+          "cost": {
+            "insight": "1e52"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "1.415693048392043e37",
+          "frozenPeakStockSeconds": "1.415693048392043e37",
+          "unproduced": []
+        },
+        {
+          "id": "r.junction2",
+          "level": 1,
+          "cost": {
+            "insight": "2.0000000000000004e52",
+            "wind": "1e41"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "2.8313860967840863e37",
+          "frozenPeakStockSeconds": "2.8313860967840863e37",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.eff.1",
+          "level": 1,
+          "cost": {
+            "crown": "3.0000000000000013e17"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.crown.integration",
+          "level": 1,
+          "cost": {
+            "crown": "3.0000000000000013e20"
+          },
+          "source": "paid-prefix-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        }
+      ],
+      "totals": {
+        "insight": "3.0000000000999822e52",
+        "stardust": "10010000000180",
+        "fire": "238579591084",
+        "earth": "238583308533",
+        "wind": "1e41",
+        "water": "1.0000023857959088e17",
+        "steam": "5253083803",
+        "crown": "3.0030000000100037e20"
+      },
+      "optimisticFrozenBundleSeconds": "4.247079145317743e37",
+      "serialFrozenBundleSeconds": "4.247079145317743e37",
+      "unproduced": [],
+      "ignoredCurrencies": [
+        "stardust",
+        "fire",
+        "earth",
+        "wind",
+        "water",
+        "steam",
+        "crown"
+      ],
+      "structureBillCount": 3,
+      "structureBillsCoveredByPeakStock": 3
+    },
+    {
+      "ward": 2,
+      "nextWard": 3,
+      "inputSHA256": "c4341781e04c9f0628bfe8d2e4b60d2f945ef801a9146a1889a0b0410dbbc02c",
+      "context": {
+        "ward": 2,
+        "time": 5940,
+        "capacity": 117,
+        "precision": 0.02,
+        "slots": 9,
+        "depth": 1,
+        "research": [
+          "r.square",
+          "r.splitter",
+          "r.d.incircle",
+          "r.merger",
+          "r.amplifier",
+          "r.d.rotation",
+          "r.d.echo",
+          "r.hex",
+          "r.routing",
+          "r.div6",
+          "r.precision",
+          "r.segment",
+          "r.star",
+          "r.div12",
+          "r.div5",
+          "r.div10",
+          "r.div7",
+          "r.div16",
+          "r.div24",
+          "r.ray",
+          "r.d.junction",
+          "r.d.starglow",
+          "r.symcap",
+          "r.course.1.1",
+          "r.amp.2",
+          "r.course.1.2",
+          "r.course.1.3",
+          "r.course.1.4",
+          "r.fusion",
+          "r.amp.wheel",
+          "r.d.interstice",
+          "r.amp.petals",
+          "r.amp.tangent",
+          "r.d.anchor",
+          "r.d.lead",
+          "r.d.chamber",
+          "r.amp.3",
+          "r.d.chain",
+          "r.d.confluence",
+          "r.d.concord",
+          "r.forge.expand",
+          "r.symcap2",
+          "r.fusion.control",
+          "r.amp.4",
+          "r.matrix.composite",
+          "r.junction2",
+          "r.amp.eff.1",
+          "r.crown.integration"
+        ],
+        "levels": {
+          "r.d.incircle": 6,
+          "r.d.rotation": 6,
+          "r.d.echo": 6,
+          "r.precision": 3,
+          "r.d.junction": 6,
+          "r.d.starglow": 6,
+          "r.amp.wheel": 1,
+          "r.d.interstice": 8,
+          "r.amp.petals": 1,
+          "r.amp.tangent": 1,
+          "r.d.anchor": 6,
+          "r.d.lead": 6,
+          "r.d.chamber": 8,
+          "r.d.chain": 8,
+          "r.d.confluence": 8,
+          "r.d.concord": 8
+        },
+        "upgrades": {
+          "u.capacity": 24,
+          "u.slots": 5,
+          "u.junction": 5,
+          "u.capacity2": 10,
+          "f.cap": 12,
+          "u.crown.force": 25,
+          "u.crown.dust": 25,
+          "u.crown.yield": 25,
+          "u.aff.earth": 32,
+          "u.aff.fire": 32,
+          "u.condense": 79,
+          "u.aff.water": 32,
+          "u.insight": 92,
+          "u.ink": 112,
+          "u.ink2": 59,
+          "u.ampT": 87,
+          "u.aff.wind": 2,
+          "u.steam": 34,
+          "u.magma": 34
+        },
+        "stars": [
+          "s.dawn",
+          "s.ward",
+          "s.ink",
+          "s.k1",
+          "s.insight",
+          "s.condense",
+          "s.ring",
+          "s.night",
+          "s.fine",
+          "s.slot",
+          "s.four",
+          "s.k2",
+          "s.ember",
+          "s.twelve",
+          "s.echo",
+          "c.hand",
+          "c.k",
+          "c.cap",
+          "c.keep",
+          "c.dust",
+          "c.fused",
+          "c.insight",
+          "c.slot",
+          "c.crown",
+          "c.k2"
+        ],
+        "stats": {
+          "output.mul": "9.318656329580731e35",
+          "aether.mul": "1",
+          "insight.mul": "664917037.1446265",
+          "ampT.mul": "6267015842527178",
+          "amp.chain": "4",
+          "amp.follow": "0",
+          "amp.efficiency": "0.5",
+          "amp.fullDepth": "3"
+        }
+      },
+      "rates": {
+        "mana": "1.9493135024753125e62",
+        "insight": "3.6021847788513073e61"
+      },
+      "observedPeakStock": {
+        "mana": "1.0505640214433634e63",
+        "stardust": "2.4480153721763713e31",
+        "fire": "2.4567902033662863e51",
+        "insight": "1.2306887044957464e54",
+        "earth": "1.4630715793567683e51",
+        "water": "1.4529411714438438e51",
+        "wind": "3.7204312439825573e48",
+        "steam": "1.264541098387268e52",
+        "magma": "1.2376461766580775e52",
+        "thunder": "3.2639943169059515e49",
+        "dust": "3.2639943169059515e49",
+        "crown": "1.8123025461217936e21"
+      },
+      "bills": [
+        {
+          "id": "r.pent",
+          "cost": {
+            "insight": "4.999999999999999e76"
+          },
+          "source": "registered-quote-at-old-discovery-state",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "1388046507040773.8",
+          "frozenPeakStockSeconds": "1388046507040773.8",
+          "unproduced": []
+        },
+        {
+          "id": "r.sub",
+          "cost": {
+            "insight": "3.0000000000000013e77",
+            "aether": "20"
+          },
+          "source": "registered-quote-at-old-discovery-state",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "8328279042244647",
+          "frozenPeakStockSeconds": "8328279042244647",
+          "unproduced": [
+            "aether"
+          ]
+        },
+        {
+          "id": "r.amp.5",
+          "cost": {
+            "crown": "3.0000000000000013e21"
+          },
+          "source": "registered-quote-at-old-discovery-state",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": []
+        },
+        {
+          "id": "r.sub.structure",
+          "cost": {
+            "aether": "4.850000000000003e17"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": [
+            "aether"
+          ]
+        },
+        {
+          "id": "r.amp.6",
+          "cost": {
+            "aether": "6.289999999999977e17"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": [
+            "aether"
+          ]
+        },
+        {
+          "id": "r.amp.eff.2",
+          "cost": {
+            "aether": "6.289999999999977e17"
+          },
+          "source": "registered-quote-at-old-discovery-state",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": [
+            "aether"
+          ]
+        },
+        {
+          "id": "r.sub.bandwidth",
+          "cost": {
+            "aether": "3.439999999999992e18"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": [
+            "aether"
+          ]
+        },
+        {
+          "id": "r.ins",
+          "cost": {
+            "insight": "6.039999999999943e92"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "1.6767601805052392e31",
+          "frozenPeakStockSeconds": "1.6767601805052392e31",
+          "unproduced": []
+        },
+        {
+          "id": "r.ins.layout",
+          "cost": {
+            "insight": "1.6000000000000008e94"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "4.441748822530479e32",
+          "frozenPeakStockSeconds": "4.441748822530479e32",
+          "unproduced": []
+        },
+        {
+          "id": "r.sub.depth2",
+          "cost": {
+            "aether": "6.240000000000008e21"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": [
+            "aether"
+          ]
+        },
+        {
+          "id": "r.amp.wheel",
+          "level": 2,
+          "cost": {
+            "aether": "5.940000000000012e20"
+          },
+          "source": "paid-structure-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": [
+            "aether"
+          ]
+        },
+        {
+          "id": "r.amp.petals",
+          "level": 2,
+          "cost": {
+            "aether": "1.1880000000000026e21"
+          },
+          "source": "paid-structure-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": [
+            "aether"
+          ]
+        },
+        {
+          "id": "r.amp.tangent",
+          "level": 2,
+          "cost": {
+            "aether": "1.1880000000000026e21"
+          },
+          "source": "paid-structure-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": [
+            "aether"
+          ]
+        },
+        {
+          "id": "r.amp.align",
+          "level": 1,
+          "cost": {
+            "aether": "2.9700000000000055e20"
+          },
+          "source": "paid-structure-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": [
+            "aether"
+          ]
+        },
+        {
+          "id": "r.amp.outlets",
+          "level": 1,
+          "cost": {
+            "aether": "2.9700000000000055e20"
+          },
+          "source": "paid-structure-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0",
+          "frozenPeakStockSeconds": "0",
+          "unproduced": [
+            "aether"
+          ]
+        }
+      ],
+      "totals": {
+        "insight": "1.6604000000000125e94",
+        "aether": "9.809182999999985e21",
+        "crown": "3.0000000000000013e21"
+      },
+      "optimisticFrozenBundleSeconds": "4.609424840581037e32",
+      "serialFrozenBundleSeconds": "4.609424840581037e32",
+      "unproduced": [
+        "aether"
+      ],
+      "ignoredCurrencies": [
+        "crown"
+      ],
+      "structureBillCount": 5,
+      "structureBillsCoveredByPeakStock": 0
+    },
+    {
+      "ward": 3,
+      "nextWard": 4,
+      "inputSHA256": "048bdb3b0f8578707205112a23e046ceb5e945164cccc34fbf991a5377af77d9",
+      "context": {
+        "ward": 3,
+        "time": 11036.312413576183,
+        "capacity": 149,
+        "precision": 0.02,
+        "inscription": {
+          "slots": 6,
+          "cap": 1.3,
+          "a": 0.08,
+          "p": 0.7,
+          "capRatio": 0.25
+        },
+        "slots": 11,
+        "depth": 2,
+        "research": [
+          "r.square",
+          "r.splitter",
+          "r.d.incircle",
+          "r.merger",
+          "r.amplifier",
+          "r.d.rotation",
+          "r.d.echo",
+          "r.hex",
+          "r.routing",
+          "r.div6",
+          "r.precision",
+          "r.segment",
+          "r.star",
+          "r.div12",
+          "r.div5",
+          "r.div10",
+          "r.div7",
+          "r.div16",
+          "r.div24",
+          "r.ray",
+          "r.d.junction",
+          "r.d.starglow",
+          "r.symcap",
+          "r.course.1.1",
+          "r.amp.2",
+          "r.course.1.2",
+          "r.course.1.3",
+          "r.course.1.4",
+          "r.fusion",
+          "r.amp.wheel",
+          "r.d.interstice",
+          "r.amp.petals",
+          "r.amp.tangent",
+          "r.d.anchor",
+          "r.d.lead",
+          "r.d.chamber",
+          "r.amp.3",
+          "r.d.chain",
+          "r.d.confluence",
+          "r.d.concord",
+          "r.forge.expand",
+          "r.symcap2",
+          "r.fusion.control",
+          "r.amp.4",
+          "r.matrix.composite",
+          "r.junction2",
+          "r.amp.eff.1",
+          "r.crown.integration",
+          "r.pent",
+          "r.sub",
+          "r.d.pent",
+          "r.d.harmony",
+          "r.amp.5",
+          "r.sub.structure",
+          "r.amp.6",
+          "r.amp.eff.2",
+          "r.sub.bandwidth",
+          "r.ins",
+          "r.d.pentad",
+          "r.d.nest",
+          "r.d.sub",
+          "r.amp.align",
+          "r.amp.outlets",
+          "r.ins.layout",
+          "r.sub.depth2"
+        ],
+        "levels": {
+          "r.d.incircle": 6,
+          "r.d.rotation": 6,
+          "r.d.echo": 6,
+          "r.precision": 3,
+          "r.d.junction": 6,
+          "r.d.starglow": 6,
+          "r.amp.wheel": 2,
+          "r.d.interstice": 8,
+          "r.amp.petals": 2,
+          "r.amp.tangent": 2,
+          "r.d.anchor": 6,
+          "r.d.lead": 6,
+          "r.d.chamber": 8,
+          "r.d.chain": 8,
+          "r.d.confluence": 8,
+          "r.d.concord": 8,
+          "r.d.pent": 8,
+          "r.d.harmony": 8,
+          "r.d.pentad": 8,
+          "r.d.nest": 8,
+          "r.d.sub": 8,
+          "r.amp.align": 1,
+          "r.amp.outlets": 1
+        },
+        "upgrades": {
+          "u.capacity": 24,
+          "u.slots": 5,
+          "u.junction": 5,
+          "u.capacity2": 10,
+          "f.cap": 12,
+          "u.crown.force": 38,
+          "u.crown.dust": 36,
+          "u.crown.yield": 36,
+          "a.eff": 12,
+          "a.cap": 10,
+          "f.fire": 57,
+          "f.k": 10,
+          "a.k": 10,
+          "u.ink": 131,
+          "u.aff.earth": 38,
+          "u.aff.fire": 41,
+          "u.condense": 94,
+          "u.aff.water": 38,
+          "u.insight": 120,
+          "u.ink2": 83,
+          "u.ampT": 114,
+          "u.aff.wind": 37,
+          "u.steam": 40,
+          "u.magma": 42,
+          "u.thunder": 41,
+          "u.dust": 41
+        },
+        "stars": [
+          "s.dawn",
+          "s.ward",
+          "s.ink",
+          "s.k1",
+          "s.insight",
+          "s.condense",
+          "s.ring",
+          "s.night",
+          "s.fine",
+          "s.slot",
+          "s.four",
+          "s.k2",
+          "s.ember",
+          "s.twelve",
+          "s.echo",
+          "c.hand",
+          "c.k",
+          "c.cap",
+          "c.keep",
+          "c.dust",
+          "c.fused",
+          "c.insight",
+          "c.slot",
+          "c.crown",
+          "c.k2",
+          "s3.aether",
+          "s3.k1",
+          "s2.lens",
+          "s2.k1",
+          "s2.fused",
+          "s2.clock",
+          "s2.cap",
+          "s2.scribe",
+          "s2.aff",
+          "s2.night",
+          "s2.slot",
+          "s2.k2",
+          "s2.fine",
+          "s2.dust",
+          "s2.gate",
+          "c2.keep",
+          "c2.aether",
+          "c2.k",
+          "c2.start",
+          "c2.cap",
+          "s3.sub",
+          "s3.cap",
+          "s3.depth",
+          "s3.fine",
+          "s3.slot",
+          "c2.slot",
+          "c2.crown",
+          "s3.sym",
+          "c2.k2",
+          "s3.dust",
+          "s3.k2",
+          "s3.crown"
+        ],
+        "stats": {
+          "output.mul": "9.175466062188482e55",
+          "aether.mul": "9",
+          "insight.mul": "39135738841962.305",
+          "ampT.mul": "1.0968222238624092e23",
+          "amp.chain": "6",
+          "amp.follow": "0",
+          "amp.efficiency": "0.56",
+          "amp.fullDepth": "3"
+        }
+      },
+      "rates": {
+        "mana": "2.406608675057509e91",
+        "insight": "4.010927846031296e93",
+        "aether": "1.8749555419532176e19"
+      },
+      "observedPeakStock": {
+        "mana": "2.3131552584668267e88",
+        "fire": "1.0908869625490203e78",
+        "earth": "3.332989656759744e74",
+        "water": "2.2656806017976203e76",
+        "insight": "1.4488746475259953e84",
+        "stardust": "4.07079693910333e76",
+        "steam": "1.1796709942741392e71",
+        "magma": "8.826931938740811e71",
+        "crown": "3.9465688086104906e35",
+        "wind": "4.991121192880857e65",
+        "thunder": "1.1315511823215345e70",
+        "dust": "4.832640469073276e72",
+        "aether": "1.1880000001187996e21"
+      },
+      "bills": [
+        {
+          "id": "r.ins2",
+          "cost": {
+            "insight": "6.369999999999953e102"
+          },
+          "source": "registered-quote-at-old-discovery-state",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "1588161204.7204726",
+          "frozenPeakStockSeconds": "1588161204.7204726",
+          "unproduced": []
+        },
+        {
+          "id": "r.ins.free",
+          "cost": {
+            "insight": "2.2900000000000067e103"
+          },
+          "source": "registered-quote-at-old-discovery-state",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "5709402133.139591",
+          "frozenPeakStockSeconds": "5709402133.139591",
+          "unproduced": []
+        },
+        {
+          "id": "r.ins3",
+          "cost": {
+            "insight": "2.3900000000000357e103"
+          },
+          "source": "registered-quote-at-old-discovery-state",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "5958721003.582439",
+          "frozenPeakStockSeconds": "5958721003.582439",
+          "unproduced": []
+        },
+        {
+          "id": "r.symcap3",
+          "cost": {
+            "insight": "3.359999999999949e103"
+          },
+          "source": "registered-quote-at-old-discovery-state",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "8377114046.877152",
+          "frozenPeakStockSeconds": "8377114046.877152",
+          "unproduced": []
+        },
+        {
+          "id": "r.arc",
+          "cost": {
+            "insight": "1.5250000000000123e103"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "3802112774.2523675",
+          "frozenPeakStockSeconds": "3802112774.2523675",
+          "unproduced": []
+        },
+        {
+          "id": "r.sub.curve",
+          "cost": {
+            "aether": "5.400000000000007e23"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "28800.682891790635",
+          "frozenPeakStockSeconds": "28737.321389422457",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.7",
+          "cost": {
+            "insight": "4.32999999999993e111"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "1.0795507090172034e18",
+          "frozenPeakStockSeconds": "1.0795507090172034e18",
+          "unproduced": []
+        },
+        {
+          "id": "r.sub.follow",
+          "cost": {
+            "insight": "3.990000000000034e117"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "9.947822930666854e23",
+          "frozenPeakStockSeconds": "9.947822930666854e23",
+          "unproduced": []
+        },
+        {
+          "id": "r.sub.resonance",
+          "cost": {
+            "insight": "8.789999999999978e117"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "2.191512871191997e24",
+          "frozenPeakStockSeconds": "2.191512871191997e24",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.8",
+          "cost": {
+            "insight": "4.000000000000001e119"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "9.97275481771105e25",
+          "frozenPeakStockSeconds": "9.97275481771105e25",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.eff.3",
+          "cost": {
+            "insight": "4.009999999999966e119"
+          },
+          "source": "registered-quote-at-old-discovery-state",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "9.997686704755239e25",
+          "frozenPeakStockSeconds": "9.997686704755239e25",
+          "unproduced": []
+        },
+        {
+          "id": "r.sub.depth3",
+          "cost": {
+            "aether": "3.719999999999991e30"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "198404704365.66806",
+          "frozenPeakStockSeconds": "198404704302.3064",
+          "unproduced": []
+        },
+        {
+          "id": "r.ins4",
+          "cost": {
+            "insight": "8.049999999999873e119"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "2.0070169070643162e26",
+          "frozenPeakStockSeconds": "2.0070169070643162e26",
+          "unproduced": []
+        },
+        {
+          "id": "r.rose",
+          "cost": {
+            "insight": "1.0199999999999885e120"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "2.5430524785162882e26",
+          "frozenPeakStockSeconds": "2.5430524785162882e26",
+          "unproduced": []
+        },
+        {
+          "id": "r.cycloid",
+          "cost": {
+            "insight": "1.2699999999999856e120"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "3.1663496546232213e26",
+          "frozenPeakStockSeconds": "3.1663496546232213e26",
+          "unproduced": []
+        },
+        {
+          "id": "r.spiral",
+          "cost": {
+            "insight": "1.4199999999999862e120"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "3.5403279602873874e26",
+          "frozenPeakStockSeconds": "3.5403279602873874e26",
+          "unproduced": []
+        },
+        {
+          "id": "r.sub.cycle",
+          "cost": {
+            "insight": "4.219999999999987e120"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "1.0521256332685123e27",
+          "frozenPeakStockSeconds": "1.0521256332685123e27",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.align",
+          "level": 2,
+          "cost": {
+            "insight": "8.659999999999862e110"
+          },
+          "source": "paid-structure-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "2.1591014180344072e17",
+          "frozenPeakStockSeconds": "2.1591014180344072e17",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.outlets",
+          "level": 2,
+          "cost": {
+            "insight": "8.659999999999862e110"
+          },
+          "source": "paid-structure-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "2.1591014180344072e17",
+          "frozenPeakStockSeconds": "2.1591014180344072e17",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.wheel",
+          "level": 3,
+          "cost": {
+            "insight": "8.000000000000004e118"
+          },
+          "source": "paid-structure-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "1.9945509635422103e25",
+          "frozenPeakStockSeconds": "1.9945509635422103e25",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.petals",
+          "level": 3,
+          "cost": {
+            "insight": "1.6000000000000008e119"
+          },
+          "source": "paid-structure-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "3.989101927084421e25",
+          "frozenPeakStockSeconds": "3.989101927084421e25",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.tangent",
+          "level": 3,
+          "cost": {
+            "insight": "1.6000000000000008e119"
+          },
+          "source": "paid-structure-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "3.989101927084421e25",
+          "frozenPeakStockSeconds": "3.989101927084421e25",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.align",
+          "level": 3,
+          "cost": {
+            "insight": "8.000000000000004e118"
+          },
+          "source": "paid-structure-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "1.9945509635422103e25",
+          "frozenPeakStockSeconds": "1.9945509635422103e25",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.outlets",
+          "level": 3,
+          "cost": {
+            "insight": "8.000000000000004e118"
+          },
+          "source": "paid-structure-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "1.9945509635422103e25",
+          "frozenPeakStockSeconds": "1.9945509635422103e25",
+          "unproduced": []
+        }
+      ],
+      "totals": {
+        "insight": "1.010878000606231e121",
+        "aether": "3.7200005399999734e30"
+      },
+      "optimisticFrozenBundleSeconds": "2.5203096126659754e27",
+      "serialFrozenBundleSeconds": "2.5203096126659754e27",
+      "unproduced": [],
+      "ignoredCurrencies": [],
+      "structureBillCount": 7,
+      "structureBillsCoveredByPeakStock": 0
+    },
+    {
+      "ward": 4,
+      "nextWard": 5,
+      "inputSHA256": "3ac6328cc9ca9af3b29d8b84255e8d2cf5e90c3127ade9d464e1625043ea9e68",
+      "context": {
+        "ward": 4,
+        "time": 21394.027019939742,
+        "capacity": 197,
+        "precision": 0.02,
+        "inscription": {
+          "slots": 24,
+          "cap": 2.1999999999999997,
+          "a": 0.08,
+          "p": 0.7,
+          "capRatio": 0.25
+        },
+        "paint": {
+          "version": 1,
+          "mode": "planar",
+          "tools": [
+            "stroke",
+            "section",
+            "fill"
+          ],
+          "grade": 2,
+          "budget": 12,
+          "colors": [
+            "fire",
+            "earth",
+            "water",
+            "wind"
+          ],
+          "laws": [
+            "core",
+            "ampCapacity",
+            "coreRegion"
+          ],
+          "levels": {
+            "core": 0,
+            "symmetry": 0,
+            "reference": 0,
+            "ampCapacity": 0,
+            "ampFollow": 0,
+            "coreRegion": 0,
+            "fusionRegion": 0,
+            "boundary": 0
+          },
+          "coefficients": {
+            "core": 0.3,
+            "symmetry": 0.05,
+            "reference": 0.01,
+            "ampCapacity": 0.3,
+            "ampFollow": 0.1,
+            "coreRegion": 0.3,
+            "fusionRegion": 0.15,
+            "boundary": 0.1
+          }
+        },
+        "slots": 12,
+        "depth": 4,
+        "research": [
+          "r.square",
+          "r.splitter",
+          "r.d.incircle",
+          "r.merger",
+          "r.amplifier",
+          "r.d.rotation",
+          "r.d.echo",
+          "r.hex",
+          "r.routing",
+          "r.div6",
+          "r.precision",
+          "r.segment",
+          "r.star",
+          "r.div12",
+          "r.div5",
+          "r.div10",
+          "r.div7",
+          "r.div16",
+          "r.div24",
+          "r.ray",
+          "r.d.junction",
+          "r.d.starglow",
+          "r.symcap",
+          "r.course.1.1",
+          "r.amp.2",
+          "r.course.1.2",
+          "r.course.1.3",
+          "r.course.1.4",
+          "r.fusion",
+          "r.amp.wheel",
+          "r.d.interstice",
+          "r.amp.petals",
+          "r.amp.tangent",
+          "r.d.anchor",
+          "r.d.lead",
+          "r.d.chamber",
+          "r.amp.3",
+          "r.d.chain",
+          "r.d.confluence",
+          "r.d.concord",
+          "r.forge.expand",
+          "r.symcap2",
+          "r.fusion.control",
+          "r.amp.4",
+          "r.matrix.composite",
+          "r.junction2",
+          "r.amp.eff.1",
+          "r.crown.integration",
+          "r.pent",
+          "r.sub",
+          "r.d.pent",
+          "r.d.harmony",
+          "r.amp.5",
+          "r.sub.structure",
+          "r.amp.6",
+          "r.amp.eff.2",
+          "r.sub.bandwidth",
+          "r.ins",
+          "r.d.pentad",
+          "r.d.nest",
+          "r.d.sub",
+          "r.amp.align",
+          "r.amp.outlets",
+          "r.ins.layout",
+          "r.sub.depth2",
+          "r.ins2",
+          "r.ins.free",
+          "r.ins3",
+          "r.symcap3",
+          "r.arc",
+          "r.sub.curve",
+          "r.coating.entry",
+          "r.amp.7",
+          "r.sub.follow",
+          "r.d.stream",
+          "r.d.width",
+          "r.coating.color.earth",
+          "r.sub.resonance",
+          "r.coating.color.water",
+          "r.coating.law.ampCapacity",
+          "r.amp.8",
+          "r.amp.eff.3",
+          "r.sub.depth3",
+          "r.coating.tool.section",
+          "r.ins4",
+          "r.coating.capacity",
+          "r.rose",
+          "r.coating.tool.fill",
+          "r.coating.law.coreRegion",
+          "r.cycloid",
+          "r.spiral",
+          "r.coating.color.wind",
+          "r.sub.cycle"
+        ],
+        "levels": {
+          "r.d.incircle": 6,
+          "r.d.rotation": 6,
+          "r.d.echo": 6,
+          "r.precision": 3,
+          "r.d.junction": 6,
+          "r.d.starglow": 6,
+          "r.amp.wheel": 3,
+          "r.d.interstice": 8,
+          "r.amp.petals": 3,
+          "r.amp.tangent": 3,
+          "r.d.anchor": 6,
+          "r.d.lead": 6,
+          "r.d.chamber": 8,
+          "r.d.chain": 8,
+          "r.d.confluence": 8,
+          "r.d.concord": 8,
+          "r.d.pent": 8,
+          "r.d.harmony": 8,
+          "r.d.pentad": 8,
+          "r.d.nest": 8,
+          "r.d.sub": 8,
+          "r.amp.align": 3,
+          "r.amp.outlets": 3,
+          "r.coating.entry": 1,
+          "r.d.stream": 8,
+          "r.d.width": 7,
+          "r.coating.color.earth": 1,
+          "r.coating.color.water": 1,
+          "r.coating.law.ampCapacity": 1,
+          "r.coating.tool.section": 1,
+          "r.coating.capacity": 1,
+          "r.coating.tool.fill": 1,
+          "r.coating.law.coreRegion": 1,
+          "r.coating.color.wind": 1
+        },
+        "upgrades": {
+          "u.capacity": 24,
+          "u.slots": 5,
+          "u.junction": 5,
+          "u.capacity2": 10,
+          "f.cap": 12,
+          "a.eff": 12,
+          "a.cap": 10,
+          "u.law.force": 2,
+          "u.law.crown": 2,
+          "u.law.aether": 2,
+          "rw.ins.cap": 1,
+          "rw.stream": 1,
+          "rw.k": 3,
+          "rw.echo": 1,
+          "rw.cap": 3,
+          "u.crown.force": 47,
+          "u.crown.dust": 45,
+          "u.crown.yield": 45,
+          "f.fire": 67,
+          "f.k": 10,
+          "a.k": 10,
+          "u.ink": 131,
+          "u.aff.earth": 44,
+          "u.aff.fire": 48,
+          "u.condense": 121,
+          "u.aff.water": 45,
+          "u.insight": 146,
+          "u.ink2": 105,
+          "u.ampT": 139,
+          "u.aff.wind": 43,
+          "u.steam": 47,
+          "u.magma": 48,
+          "u.thunder": 47,
+          "u.dust": 47
+        },
+        "stars": [
+          "s.dawn",
+          "s.ward",
+          "s.ink",
+          "s.k1",
+          "s.insight",
+          "s.condense",
+          "s.ring",
+          "s.night",
+          "s.fine",
+          "s.slot",
+          "s.four",
+          "s.k2",
+          "s.ember",
+          "s.twelve",
+          "s.echo",
+          "s3.aether",
+          "s3.k1",
+          "s2.lens",
+          "s2.k1",
+          "s2.fused",
+          "s2.clock",
+          "s2.cap",
+          "s2.scribe",
+          "s2.aff",
+          "s2.night",
+          "s2.slot",
+          "s2.k2",
+          "s2.fine",
+          "s2.dust",
+          "s2.gate",
+          "s3.sub",
+          "s3.cap",
+          "s3.depth",
+          "s3.fine",
+          "s3.slot",
+          "s3.sym",
+          "s3.dust",
+          "s3.k2",
+          "s3.crown",
+          "s3.gate",
+          "s.paintDust.entry",
+          "s.paintDust.earth",
+          "s.paintDust.water",
+          "s.paintDust.ampCapacity1",
+          "c.hand",
+          "c.k",
+          "c.cap",
+          "c.keep",
+          "c.dust",
+          "c.fused",
+          "c.insight",
+          "c.slot",
+          "c.crown",
+          "c.k2",
+          "c2.keep",
+          "c2.aether",
+          "c2.k",
+          "c2.start",
+          "c2.cap",
+          "c2.slot",
+          "c2.crown",
+          "c2.k2",
+          "s4.arc",
+          "s4.k1",
+          "s4.petal",
+          "s4.cap",
+          "s4.lock",
+          "s4.fine",
+          "s4.slot",
+          "s4.width",
+          "s4.crown",
+          "s4.dust",
+          "s4.gate",
+          "s.paintDust.section",
+          "s.paintDust.quota1",
+          "s.paintDust.region",
+          "s.paintDust.source1",
+          "s.paintDust.ampCapacity2",
+          "s.paintDust.wind"
+        ],
+        "stats": {
+          "output.mul": "1.4357426187229492e71",
+          "aether.mul": "2880",
+          "insight.mul": "1.3788567700446055e16",
+          "ampT.mul": "6.406262941647065e27",
+          "amp.chain": "8",
+          "amp.follow": "0.001",
+          "amp.efficiency": "0.6",
+          "amp.fullDepth": "3"
+        }
+      },
+      "rates": {
+        "mana": "9.137001068654692e116",
+        "insight": "1.165224771264435e119",
+        "aether": "2.925314341528428e30"
+      },
+      "observedPeakStock": {
+        "mana": "2.8034605470349487e116",
+        "fire": "1.0851840329669526e101",
+        "earth": "7.572215190241457e93",
+        "water": "6.3009852986354025e99",
+        "wind": "1.4624570561479806e84",
+        "insight": "1.600000000159997e119",
+        "stardust": "1.593326291547438e103",
+        "steam": "7.0165651936590026e93",
+        "magma": "7.6047285391320525e87",
+        "thunder": "2.5506790250348117e88",
+        "dust": "1.2639372719107245e88",
+        "crown": "2.405155059119611e46",
+        "aether": "4.183907053606822e25",
+        "seal": "3.809088077300895e27"
+      },
+      "bills": [
+        {
+          "id": "r.ley",
+          "cost": {
+            "insight": "2.300000000000001e130"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "197386809542.6922",
+          "frozenPeakStockSeconds": "197386809541.32294",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.9",
+          "cost": {
+            "insight": "5.520000000000007e136"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "4.737283429024616e17",
+          "frozenPeakStockSeconds": "4.737283429024616e17",
+          "unproduced": []
+        },
+        {
+          "id": "r.ley2",
+          "cost": {
+            "insight": "5.310000000000054e136"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "4.557060689876981e17",
+          "frozenPeakStockSeconds": "4.557060689876981e17",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.10",
+          "cost": {
+            "insight": "2.190000000000032e137"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "1.8794657082543569e18",
+          "frozenPeakStockSeconds": "1.8794657082543569e18",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.eff.4",
+          "cost": {
+            "insight": "2.190000000000032e137"
+          },
+          "source": "registered-quote-at-old-discovery-state",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "1.8794657082543569e18",
+          "frozenPeakStockSeconds": "1.8794657082543569e18",
+          "unproduced": []
+        },
+        {
+          "id": "r.sub.inscription",
+          "cost": {
+            "aether": "5.38000000000004e36"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "1839118.5944102951",
+          "frozenPeakStockSeconds": "1839118.5943960026",
+          "unproduced": []
+        },
+        {
+          "id": "r.sub.flux",
+          "cost": {
+            "insight": "3.6199999999999193e138"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "3.1066967414979545e19",
+          "frozenPeakStockSeconds": "3.1066967414979545e19",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.11",
+          "cost": {
+            "aether": "3.490000000000027e38"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "119303418.11323293",
+          "frozenPeakStockSeconds": "119303418.11321926",
+          "unproduced": []
+        },
+        {
+          "id": "r.sub.follow2",
+          "cost": {
+            "insight": "8.360000000000007e139"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "7.174581425116989e20",
+          "frozenPeakStockSeconds": "7.174581425116989e20",
+          "unproduced": []
+        },
+        {
+          "id": "r.sub.full",
+          "cost": {
+            "aether": "2.1000000000000014e39"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "717871570.3088464",
+          "frozenPeakStockSeconds": "717871570.3088346",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.12",
+          "cost": {
+            "aether": "2.109999999999993e39"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "721290006.3579334",
+          "frozenPeakStockSeconds": "721290006.3579216",
+          "unproduced": []
+        },
+        {
+          "id": "r.sub.depth5",
+          "cost": {
+            "aether": "3.320000000000013e39"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "1134920768.2977989",
+          "frozenPeakStockSeconds": "1134920768.2977805",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.align",
+          "level": 4,
+          "cost": {
+            "insight": "1.6720000000000015e139"
+          },
+          "source": "paid-structure-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "1.4349162850233979e20",
+          "frozenPeakStockSeconds": "1.4349162850233979e20",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.outlets",
+          "level": 4,
+          "cost": {
+            "insight": "1.6720000000000015e139"
+          },
+          "source": "paid-structure-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "1.4349162850233979e20",
+          "frozenPeakStockSeconds": "1.4349162850233979e20",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.wheel",
+          "level": 4,
+          "cost": {
+            "aether": "4.219999999999987e38"
+          },
+          "source": "paid-structure-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "144258001.2715867",
+          "frozenPeakStockSeconds": "144258001.27157253",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.petals",
+          "level": 4,
+          "cost": {
+            "aether": "8.439999999999975e38"
+          },
+          "source": "paid-structure-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "288516002.54317343",
+          "frozenPeakStockSeconds": "288516002.54315925",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.tangent",
+          "level": 4,
+          "cost": {
+            "aether": "8.439999999999975e38"
+          },
+          "source": "paid-structure-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "288516002.54317343",
+          "frozenPeakStockSeconds": "288516002.54315925",
+          "unproduced": []
+        }
+      ],
+      "totals": {
+        "insight": "1.2120630002300568e140",
+        "aether": "9.994380000000028e39"
+      },
+      "optimisticFrozenBundleSeconds": "1.0401967329571922e21",
+      "serialFrozenBundleSeconds": "1.0401967329606128e21",
+      "unproduced": [],
+      "ignoredCurrencies": [],
+      "structureBillCount": 5,
+      "structureBillsCoveredByPeakStock": 0
+    },
+    {
+      "ward": 5,
+      "nextWard": 6,
+      "inputSHA256": "cbc96c7849842868bf9bdb7ccdeb4fd070fba08f911146c41a30c775f1adb97e",
+      "context": {
+        "ward": 5,
+        "time": 36677.86246815872,
+        "capacity": 293,
+        "precision": 0.02,
+        "inscription": {
+          "slots": 24,
+          "cap": 2.1999999999999997,
+          "a": 0.08,
+          "p": 0.7,
+          "capRatio": 0.25
+        },
+        "paint": {
+          "version": 1,
+          "mode": "planar",
+          "tools": [
+            "stroke",
+            "section",
+            "fill",
+            "band",
+            "confluence"
+          ],
+          "grade": 3,
+          "budget": 18,
+          "colors": [
+            "fire",
+            "earth",
+            "water",
+            "wind",
+            "steam",
+            "magma",
+            "thunder",
+            "dust"
+          ],
+          "laws": [
+            "core",
+            "reference",
+            "ampCapacity",
+            "coreRegion",
+            "fusionRegion",
+            "boundary"
+          ],
+          "levels": {
+            "core": 0,
+            "symmetry": 0,
+            "reference": 0,
+            "ampCapacity": 0,
+            "ampFollow": 0,
+            "coreRegion": 0,
+            "fusionRegion": 0,
+            "boundary": 0
+          },
+          "coefficients": {
+            "core": 0.6,
+            "symmetry": 0.05,
+            "reference": 0.15,
+            "ampCapacity": 5,
+            "ampFollow": 0.1,
+            "coreRegion": 0.6,
+            "fusionRegion": 0.23333333333333334,
+            "boundary": 0.1
+          }
+        },
+        "slots": 16,
+        "depth": 6,
+        "research": [
+          "r.square",
+          "r.splitter",
+          "r.d.incircle",
+          "r.merger",
+          "r.amplifier",
+          "r.d.rotation",
+          "r.d.echo",
+          "r.hex",
+          "r.routing",
+          "r.div6",
+          "r.precision",
+          "r.segment",
+          "r.star",
+          "r.div12",
+          "r.div5",
+          "r.div10",
+          "r.div7",
+          "r.div16",
+          "r.div24",
+          "r.ray",
+          "r.d.junction",
+          "r.d.starglow",
+          "r.symcap",
+          "r.course.1.1",
+          "r.amp.2",
+          "r.course.1.2",
+          "r.course.1.3",
+          "r.course.1.4",
+          "r.fusion",
+          "r.amp.wheel",
+          "r.d.interstice",
+          "r.amp.petals",
+          "r.amp.tangent",
+          "r.d.anchor",
+          "r.d.lead",
+          "r.d.chamber",
+          "r.amp.3",
+          "r.d.chain",
+          "r.d.confluence",
+          "r.d.concord",
+          "r.forge.expand",
+          "r.symcap2",
+          "r.fusion.control",
+          "r.amp.4",
+          "r.matrix.composite",
+          "r.junction2",
+          "r.amp.eff.1",
+          "r.crown.integration",
+          "r.pent",
+          "r.sub",
+          "r.d.pent",
+          "r.d.harmony",
+          "r.amp.5",
+          "r.sub.structure",
+          "r.amp.6",
+          "r.amp.eff.2",
+          "r.sub.bandwidth",
+          "r.ins",
+          "r.d.pentad",
+          "r.d.nest",
+          "r.d.sub",
+          "r.amp.align",
+          "r.amp.outlets",
+          "r.ins.layout",
+          "r.sub.depth2",
+          "r.ins2",
+          "r.ins.free",
+          "r.ins3",
+          "r.symcap3",
+          "r.arc",
+          "r.sub.curve",
+          "r.coating.entry",
+          "r.amp.7",
+          "r.sub.follow",
+          "r.d.stream",
+          "r.d.width",
+          "r.coating.color.earth",
+          "r.sub.resonance",
+          "r.coating.color.water",
+          "r.coating.law.ampCapacity",
+          "r.amp.8",
+          "r.amp.eff.3",
+          "r.sub.depth3",
+          "r.coating.tool.section",
+          "r.ins4",
+          "r.coating.capacity",
+          "r.rose",
+          "r.coating.tool.fill",
+          "r.coating.law.coreRegion",
+          "r.cycloid",
+          "r.spiral",
+          "r.coating.color.wind",
+          "r.sub.cycle",
+          "r.ley",
+          "r.d.petal",
+          "r.d.lock",
+          "r.coating.law.fusionRegion",
+          "r.coating.tool.confluence",
+          "r.amp.9",
+          "r.d.growth",
+          "r.coating.color.steam",
+          "r.ley2",
+          "r.amp.10",
+          "r.amp.eff.4",
+          "r.sub.inscription",
+          "r.coating.law.reference",
+          "r.coating.color.magma",
+          "r.sub.flux",
+          "r.amp.11",
+          "r.coating.color.thunder",
+          "r.sub.follow2",
+          "r.coating.law.boundary",
+          "r.coating.tool.band",
+          "r.sub.full",
+          "r.amp.12",
+          "r.sub.depth5",
+          "r.coating.color.dust"
+        ],
+        "levels": {
+          "r.d.incircle": 6,
+          "r.d.rotation": 6,
+          "r.d.echo": 6,
+          "r.precision": 3,
+          "r.d.junction": 6,
+          "r.d.starglow": 6,
+          "r.amp.wheel": 4,
+          "r.d.interstice": 8,
+          "r.amp.petals": 4,
+          "r.amp.tangent": 4,
+          "r.d.anchor": 6,
+          "r.d.lead": 6,
+          "r.d.chamber": 8,
+          "r.d.chain": 8,
+          "r.d.confluence": 8,
+          "r.d.concord": 8,
+          "r.d.pent": 8,
+          "r.d.harmony": 8,
+          "r.d.pentad": 8,
+          "r.d.nest": 8,
+          "r.d.sub": 8,
+          "r.amp.align": 4,
+          "r.amp.outlets": 4,
+          "r.coating.entry": 1,
+          "r.d.stream": 8,
+          "r.d.width": 8,
+          "r.coating.color.earth": 1,
+          "r.coating.color.water": 1,
+          "r.coating.law.ampCapacity": 1,
+          "r.coating.tool.section": 1,
+          "r.coating.capacity": 2,
+          "r.coating.tool.fill": 1,
+          "r.coating.law.coreRegion": 1,
+          "r.coating.color.wind": 1,
+          "r.d.petal": 8,
+          "r.d.lock": 8,
+          "r.coating.law.fusionRegion": 1,
+          "r.coating.tool.confluence": 1,
+          "r.d.growth": 8,
+          "r.coating.color.steam": 1,
+          "r.coating.law.reference": 1,
+          "r.coating.color.magma": 1,
+          "r.coating.color.thunder": 1,
+          "r.coating.law.boundary": 1,
+          "r.coating.tool.band": 1,
+          "r.coating.color.dust": 1
+        },
+        "upgrades": {
+          "u.capacity": 24,
+          "u.slots": 5,
+          "u.junction": 5,
+          "u.capacity2": 10,
+          "f.cap": 12,
+          "a.eff": 12,
+          "a.cap": 10,
+          "u.law.force": 5,
+          "u.law.crown": 4,
+          "u.law.aether": 5,
+          "rw.ins.cap": 1,
+          "rw.stream": 1,
+          "rw.k": 3,
+          "rw.echo": 1,
+          "rw.cap": 3,
+          "rw.lines": 1,
+          "rw.lens": 1,
+          "u.crown.force": 53,
+          "u.crown.dust": 53,
+          "u.crown.yield": 53,
+          "f.fire": 74,
+          "f.k": 10,
+          "u.aff.earth": 50,
+          "u.aff.fire": 52,
+          "u.condense": 133,
+          "u.aff.water": 50,
+          "u.insight": 160,
+          "u.ink": 173,
+          "u.ink2": 117,
+          "u.ampT": 153,
+          "u.aff.wind": 47,
+          "u.steam": 52,
+          "u.magma": 52,
+          "u.thunder": 52,
+          "u.dust": 52,
+          "a.k": 10
+        },
+        "stars": [
+          "s.dawn",
+          "s.ward",
+          "s.ink",
+          "s.k1",
+          "s.insight",
+          "s.condense",
+          "s.ring",
+          "s.night",
+          "s.fine",
+          "s.slot",
+          "s.four",
+          "s.k2",
+          "s.ember",
+          "s.twelve",
+          "s.echo",
+          "s3.aether",
+          "s3.k1",
+          "s2.lens",
+          "s2.k1",
+          "s2.fused",
+          "s2.clock",
+          "s2.cap",
+          "s2.scribe",
+          "s2.aff",
+          "s2.night",
+          "s2.slot",
+          "s2.k2",
+          "s2.fine",
+          "s2.dust",
+          "s2.gate",
+          "s3.sub",
+          "s3.cap",
+          "s3.depth",
+          "s3.fine",
+          "s3.slot",
+          "s3.sym",
+          "s3.dust",
+          "s3.k2",
+          "s3.crown",
+          "s3.gate",
+          "s.paintDust.entry",
+          "s.paintDust.earth",
+          "s.paintDust.water",
+          "s.paintDust.ampCapacity1",
+          "s4.arc",
+          "s4.k1",
+          "s4.petal",
+          "s4.cap",
+          "s4.lock",
+          "s4.fine",
+          "s4.slot",
+          "s4.width",
+          "s4.crown",
+          "s4.dust",
+          "s4.gate",
+          "s.paintDust.section",
+          "s.paintDust.quota1",
+          "s.paintDust.region",
+          "s.paintDust.source1",
+          "s.paintDust.ampCapacity2",
+          "s.paintDust.wind",
+          "s4.growth",
+          "s.paintDust.fusion",
+          "s.paintCrown.steam",
+          "s.paintDust.source2",
+          "s.paintCrown.ampCapacity3",
+          "c.hand",
+          "c.k",
+          "c.cap",
+          "c.keep",
+          "c.dust",
+          "c.fused",
+          "c.insight",
+          "c.slot",
+          "c.crown",
+          "c.k2",
+          "c2.keep",
+          "c2.aether",
+          "c2.k",
+          "c2.start",
+          "c2.cap",
+          "c2.slot",
+          "c2.crown",
+          "c2.k2",
+          "s5.line",
+          "s5.lines",
+          "s5.cross",
+          "s5.slot",
+          "s5.k",
+          "s5.ratio",
+          "s5.lines2",
+          "s5.seal",
+          "s5.dust",
+          "s5.crown",
+          "s5.gate",
+          "s.paintDust.reference",
+          "s.paintCrown.magma",
+          "s.paintCrown.thunder",
+          "s.paintCrown.fusion1",
+          "s.paintCrown.quota2",
+          "s.paintCrown.boundary",
+          "s.paintCrown.reference1",
+          "s.paintCrown.ampCapacity4",
+          "s.paintCrown.dust",
+          "s.paintCrown.ampCapacity5",
+          "s.paintCrown.source3"
+        ],
+        "stats": {
+          "output.mul": "3.1169167717317716e85",
+          "aether.mul": "1843200.0000000007",
+          "insight.mul": "4.337212025767188e18",
+          "ampT.mul": "3.761591138058765e30",
+          "amp.chain": "12",
+          "amp.follow": "0.0012",
+          "amp.efficiency": "0.63",
+          "amp.fullDepth": "3"
+        }
+      },
+      "rates": {
+        "mana": "1.237056341395435e140",
+        "insight": "3.2203007525215006e143",
+        "aether": "6.29200243368871e46"
+      },
+      "observedPeakStock": {
+        "mana": "4.179430277841504e135",
+        "fire": "2.2139550529321244e114",
+        "earth": "2.4562271717033624e112",
+        "water": "3.315747844360987e115",
+        "wind": "1.800710916924115e101",
+        "insight": "1.6720000001671973e139",
+        "stardust": "4.5785718140519505e121",
+        "steam": "6.685516152390097e112",
+        "magma": "6.367307032585817e104",
+        "thunder": "1.8466981560509954e102",
+        "dust": "7.916912712648473e101",
+        "crown": "3.596902901248523e58",
+        "aether": "8.440000000843954e38",
+        "seal": "4.020774811784518e34"
+      },
+      "bills": [
+        {
+          "id": "r.itri",
+          "cost": {
+            "insight": "1.3999999999999775e151"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "43474200.31820864",
+          "frozenPeakStockSeconds": "43474200.31815743",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.13",
+          "cost": {
+            "insight": "1.180000000000011e153"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "3664254026.8205357",
+          "frozenPeakStockSeconds": "3664254026.8205357",
+          "unproduced": []
+        },
+        {
+          "id": "r.sub.follow3",
+          "cost": {
+            "insight": "4.1299999999999715e171"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "1.2824889093871668e28",
+          "frozenPeakStockSeconds": "1.2824889093871668e28",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.14",
+          "cost": {
+            "insight": "7.699999999999944e172"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "2.3910810175014965e29",
+          "frozenPeakStockSeconds": "2.3910810175014965e29",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.eff.5",
+          "cost": {
+            "insight": "7.699999999999944e172"
+          },
+          "source": "registered-quote-at-old-discovery-state",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "2.3910810175014965e29",
+          "frozenPeakStockSeconds": "2.3910810175014965e29",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.15",
+          "cost": {
+            "aether": "1.4499999999999924e49"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "230.45127767853143",
+          "frozenPeakStockSeconds": "230.4512776651164",
+          "unproduced": []
+        },
+        {
+          "id": "r.sub.follow4",
+          "cost": {
+            "insight": "1.6999999999999797e197"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "5.279010038639643e53",
+          "frozenPeakStockSeconds": "5.279010038639643e53",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.16",
+          "cost": {
+            "insight": "1.3699999999999857e197"
+          },
+          "source": "paid-route-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "4.254261031139012e53",
+          "frozenPeakStockSeconds": "4.254261031139012e53",
+          "unproduced": []
+        },
+        {
+          "id": "work.0",
+          "cost": {
+            "insight": "8.020000000000195e153"
+          },
+          "source": "paid-commission-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "24904506182.289097",
+          "frozenPeakStockSeconds": "24904506182.289097",
+          "unproduced": []
+        },
+        {
+          "id": "work.1",
+          "cost": {
+            "aether": "6.390000000000047e43"
+          },
+          "source": "paid-commission-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "0.0010155749409419548",
+          "frozenPeakStockSeconds": "0.0010155615270882677",
+          "unproduced": []
+        },
+        {
+          "id": "work.2",
+          "cost": {
+            "insight": "1.0800000000000016e174"
+          },
+          "source": "paid-commission-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "3.3537240245475823e30",
+          "frozenPeakStockSeconds": "3.3537240245475823e30",
+          "unproduced": []
+        },
+        {
+          "id": "work.3",
+          "cost": {
+            "aether": "2.4300000000000046e48"
+          },
+          "source": "paid-commission-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "38.62045550060934",
+          "frozenPeakStockSeconds": "38.62045548719551",
+          "unproduced": []
+        },
+        {
+          "id": "work.4",
+          "cost": {
+            "insight": "9.880000000000166e185"
+          },
+          "source": "paid-commission-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "3.068036422456539e42",
+          "frozenPeakStockSeconds": "3.068036422456539e42",
+          "unproduced": []
+        },
+        {
+          "id": "work.5",
+          "cost": {
+            "aether": "2.050000000000008e51"
+          },
+          "source": "paid-commission-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "32581.042706275428",
+          "frozenPeakStockSeconds": "32581.042706262102",
+          "unproduced": []
+        },
+        {
+          "id": "work.6",
+          "cost": {
+            "insight": "5.120000000000006e197"
+          },
+          "source": "paid-commission-quote",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "1.589913611637372e54",
+          "frozenPeakStockSeconds": "1.589913611637372e54",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.wheel",
+          "level": 5,
+          "cost": {
+            "insight": "2.739999999999972e196"
+          },
+          "source": "paid-structure-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "8.508522062278026e52",
+          "frozenPeakStockSeconds": "8.508522062278026e52",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.petals",
+          "level": 5,
+          "cost": {
+            "insight": "5.4799999999999445e196"
+          },
+          "source": "paid-structure-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "1.7017044124556053e53",
+          "frozenPeakStockSeconds": "1.7017044124556053e53",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.tangent",
+          "level": 5,
+          "cost": {
+            "insight": "5.4799999999999445e196"
+          },
+          "source": "paid-structure-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "1.7017044124556053e53",
+          "frozenPeakStockSeconds": "1.7017044124556053e53",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.align",
+          "level": 5,
+          "cost": {
+            "insight": "2.739999999999972e196"
+          },
+          "source": "paid-structure-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "8.508522062278026e52",
+          "frozenPeakStockSeconds": "8.508522062278026e52",
+          "unproduced": []
+        },
+        {
+          "id": "r.amp.outlets",
+          "level": 5,
+          "cost": {
+            "insight": "2.739999999999972e196"
+          },
+          "source": "paid-structure-receipt",
+          "peakStockCovered": false,
+          "frozenZeroSeconds": "8.508522062278026e52",
+          "frozenPeakStockSeconds": "8.508522062278026e52",
+          "unproduced": []
+        }
+      ],
+      "totals": {
+        "insight": "1.0108000000009592e198",
+        "aether": "2.066930063899997e51"
+      },
+      "optimisticFrozenBundleSeconds": "3.1388372629776926e54",
+      "serialFrozenBundleSeconds": "3.1388372629776926e54",
+      "unproduced": [],
+      "ignoredCurrencies": [],
+      "structureBillCount": 5,
+      "structureBillsCoveredByPeakStock": 0
+    }
+  ],
+  "payments": [
+    {
+      "id": "r.sub.depth2",
+      "ward": 3,
+      "currency": "aether",
+      "inputSHA256": "f701626d20bd849a69488859bbcb1347c257bf4b7c534fd4cf7edd46307c2dff",
+      "refined": true,
+      "nativeCheck": {
+        "currency": "aether",
+        "expected": "7.622358777841177e18",
+        "actual": "7.622358777841177e18",
+        "error": 0
+      },
+      "variants": {
+        "original": {
+          "cost": {
+            "aether": "6.240000000000008e21"
+          },
+          "rates": {
+            "aether": "2.9700654986944004e18"
+          },
+          "beforeFunding": {
+            "mana": "2.591395475216156e79",
+            "fire": "1.6937147723305215e72",
+            "earth": "4.014046738660381e68",
+            "water": "3.0990515491632142e70",
+            "wind": "4.991121192880857e65",
+            "insight": "1.4488746475259953e84",
+            "stardust": "4.07079693910333e76",
+            "steam": "1.1796709942741392e71",
+            "magma": "8.722111011077633e68",
+            "thunder": "3.4107260560239077e66",
+            "dust": "2.2738173706826044e66",
+            "crown": "1.5677438302441398e25",
+            "aether": "29640898482.664806",
+            "seal": "0",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "beforePayment": {
+            "mana": "2.591395475216156e79",
+            "fire": "1.6937147723305215e72",
+            "earth": "4.014046738660381e68",
+            "water": "3.0990515491632142e70",
+            "wind": "4.991121192880857e65",
+            "insight": "1.4488746475259953e84",
+            "stardust": "4.07079693910333e76",
+            "steam": "1.1796709942741392e71",
+            "magma": "8.722111011077633e68",
+            "thunder": "3.4107260560239077e66",
+            "dust": "2.2738173706826044e66",
+            "crown": "1.5677438302441398e25",
+            "aether": "6.240000006240007e21",
+            "seal": "0",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "afterPayment": {
+            "mana": "2.591395475216156e79",
+            "fire": "1.6937147723305215e72",
+            "earth": "4.014046738660381e68",
+            "water": "3.0990515491632142e70",
+            "wind": "4.991121192880857e65",
+            "insight": "1.4488746475259953e84",
+            "stardust": "4.07079693910333e76",
+            "steam": "1.1796709942741392e71",
+            "magma": "8.722111011077633e68",
+            "thunder": "3.4107260560239077e66",
+            "dust": "2.2738173706826044e66",
+            "crown": "1.5677438302441398e25",
+            "aether": "6239999130741.6",
+            "seal": "0",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "seconds": 2100.963767537574,
+          "advanced": 2100.963769638538,
+          "endingTime": 11036.312415467051
+        },
+        "extreme": {
+          "cost": {
+            "aether": "6.240000000000008e21"
+          },
+          "rates": {
+            "aether": "7.622358777841177e18"
+          },
+          "beforeFunding": {
+            "mana": "2.591395475216156e79",
+            "fire": "1.6937147723305215e72",
+            "earth": "4.014046738660381e68",
+            "water": "3.0990515491632142e70",
+            "wind": "4.991121192880857e65",
+            "insight": "1.4488746475259953e84",
+            "stardust": "4.07079693910333e76",
+            "steam": "1.1796709942741392e71",
+            "magma": "8.722111011077633e68",
+            "thunder": "3.4107260560239077e66",
+            "dust": "2.2738173706826044e66",
+            "crown": "1.5677438302441398e25",
+            "aether": "29640898482.664806",
+            "seal": "0",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "beforePayment": {
+            "mana": "2.591395475216156e79",
+            "fire": "1.6937147723305215e72",
+            "earth": "4.014046738660381e68",
+            "water": "3.0990515491632142e70",
+            "wind": "4.991121192880857e65",
+            "insight": "1.4488746475259953e84",
+            "stardust": "4.07079693910333e76",
+            "steam": "1.1796709942741392e71",
+            "magma": "8.722111011077633e68",
+            "thunder": "3.4107260560239077e66",
+            "dust": "2.2738173706826044e66",
+            "crown": "1.5677438302441398e25",
+            "aether": "6.240000006240007e21",
+            "seal": "0",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "afterPayment": {
+            "mana": "2.591395475216156e79",
+            "fire": "1.6937147723305215e72",
+            "earth": "4.014046738660381e68",
+            "water": "3.0990515491632142e70",
+            "wind": "4.991121192880857e65",
+            "insight": "1.4488746475259953e84",
+            "stardust": "4.07079693910333e76",
+            "steam": "1.1796709942741392e71",
+            "magma": "8.722111011077633e68",
+            "thunder": "3.4107260560239077e66",
+            "dust": "2.2738173706826044e66",
+            "crown": "1.5677438302441398e25",
+            "aether": "6239999130741.6",
+            "seal": "0",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "seconds": 818.6442257363353,
+          "advanced": 818.6442265549796,
+          "endingTime": 9753.992872383493
+        }
+      },
+      "speedup": 2.566394169149422,
+      "rateSpeedup": 2.5663941691494214
+    },
+    {
+      "id": "r.sub.depth3",
+      "ward": 4,
+      "currency": "aether",
+      "inputSHA256": "e7cb0b37e05eae12baf724f43b4b2aad14eca6401bcbf468f39d06cea28974ea",
+      "refined": true,
+      "nativeCheck": {
+        "currency": "aether",
+        "expected": "7.992470113610367e28",
+        "actual": "7.992470113610367e28",
+        "error": 0
+      },
+      "variants": {
+        "original": {
+          "cost": {
+            "aether": "3.719999999999991e30"
+          },
+          "rates": {
+            "aether": "1.2388577577176727e27"
+          },
+          "beforeFunding": {
+            "mana": "4.004466831297988e75",
+            "fire": "3.9204900479766023e94",
+            "earth": "9.949130627891607e86",
+            "water": "5.816676231586908e92",
+            "wind": "5.342040789033856e83",
+            "insight": "0",
+            "stardust": "3.961101659379637e91",
+            "steam": "1.7450019796681118e93",
+            "magma": "2.080831253732565e87",
+            "thunder": "2.4039183550652368e84",
+            "dust": "2.4039183550652368e84",
+            "crown": "225939607917530",
+            "aether": "3.097144394294181e26",
+            "seal": "3.7790880773008952e27",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "beforePayment": {
+            "mana": "4.004466831297988e75",
+            "fire": "3.9204900479766023e94",
+            "earth": "9.949130627891607e86",
+            "water": "5.816676231586908e92",
+            "wind": "5.342040789033856e83",
+            "insight": "0",
+            "stardust": "3.961101659379637e91",
+            "steam": "1.7450019796681118e93",
+            "magma": "2.080831253732565e87",
+            "thunder": "2.4039183550652368e84",
+            "dust": "2.4039183550652368e84",
+            "crown": "225939607917530",
+            "aether": "3.7200000037196856e30",
+            "seal": "3.7790880773008952e27",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "afterPayment": {
+            "mana": "4.004466831297988e75",
+            "fire": "3.9204900479766023e94",
+            "earth": "9.949130627891607e86",
+            "water": "5.816676231586908e92",
+            "wind": "5.342040789033856e83",
+            "insight": "0",
+            "stardust": "3.961101659379637e91",
+            "steam": "1.7450019796681118e93",
+            "magma": "2.080831253732565e87",
+            "thunder": "2.4039183550652368e84",
+            "dust": "2.4039183550652368e84",
+            "crown": "225939607917530",
+            "aether": "3.7196946855999444e21",
+            "seal": "3.7790880773008952e27",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "seconds": 3002.5160373643544,
+          "advanced": 3002.5160403668706,
+          "endingTime": 19276.920613514703
+        },
+        "extreme": {
+          "cost": {
+            "aether": "3.719999999999991e30"
+          },
+          "rates": {
+            "aether": "7.992470113610367e28"
+          },
+          "beforeFunding": {
+            "mana": "4.004466831297988e75",
+            "fire": "3.9204900479766023e94",
+            "earth": "9.949130627891607e86",
+            "water": "5.816676231586908e92",
+            "wind": "5.342040789033856e83",
+            "insight": "0",
+            "stardust": "3.961101659379637e91",
+            "steam": "1.7450019796681118e93",
+            "magma": "2.080831253732565e87",
+            "thunder": "2.4039183550652368e84",
+            "dust": "2.4039183550652368e84",
+            "crown": "225939607917530",
+            "aether": "3.097144394294181e26",
+            "seal": "3.7790880773008952e27",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "beforePayment": {
+            "mana": "4.004466831297988e75",
+            "fire": "3.9204900479766023e94",
+            "earth": "9.949130627891607e86",
+            "water": "5.816676231586908e92",
+            "wind": "5.342040789033856e83",
+            "insight": "0",
+            "stardust": "3.961101659379637e91",
+            "steam": "1.7450019796681118e93",
+            "magma": "2.080831253732565e87",
+            "thunder": "2.4039183550652368e84",
+            "dust": "2.4039183550652368e84",
+            "crown": "225939607917530",
+            "aether": "3.7200000037196856e30",
+            "seal": "3.7790880773008952e27",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "afterPayment": {
+            "mana": "4.004466831297988e75",
+            "fire": "3.9204900479766023e94",
+            "earth": "9.949130627891607e86",
+            "water": "5.816676231586908e92",
+            "wind": "5.342040789033856e83",
+            "insight": "0",
+            "stardust": "3.961101659379637e91",
+            "steam": "1.7450019796681118e93",
+            "magma": "2.080831253732565e87",
+            "thunder": "2.4039183550652368e84",
+            "dust": "2.4039183550652368e84",
+            "crown": "225939607917530",
+            "aether": "3.7196946855999444e21",
+            "seal": "3.7790880773008952e27",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "seconds": 46.539933621100445,
+          "advanced": 46.53993366764038,
+          "endingTime": 16320.944506815473
+        }
+      },
+      "speedup": 64.51483282741647,
+      "rateSpeedup": 64.51483282741647
+    },
+    {
+      "id": "r.sub.full",
+      "ward": 5,
+      "currency": "aether",
+      "inputSHA256": "d823ae6f61479d7ea58b001f2a58333449bf663e3be5171f263331ec976dffba",
+      "refined": true,
+      "nativeCheck": {
+        "currency": "aether",
+        "expected": "1.0200060547276355e42",
+        "actual": "1.0200060547276355e42",
+        "error": 0
+      },
+      "variants": {
+        "original": {
+          "cost": {
+            "aether": "2.1000000000000014e39"
+          },
+          "rates": {
+            "aether": "5.957687741418595e35"
+          },
+          "beforeFunding": {
+            "mana": "2.2702394933149534e92",
+            "fire": "5.3037171758708945e113",
+            "earth": "2.9538854329617092e104",
+            "water": "1.014805336870572e112",
+            "wind": "1.800710916924115e101",
+            "insight": "0",
+            "stardust": "5020",
+            "steam": "6.685516152390097e112",
+            "magma": "6.367307032585817e104",
+            "thunder": "9.723838951390233e101",
+            "dust": "7.916912712648473e101",
+            "crown": "3.596902901248523e58",
+            "aether": "2.978843870709297e35",
+            "seal": "1.0525584605009044e24",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "beforePayment": {
+            "mana": "2.2702394933149534e92",
+            "fire": "5.3037171758708945e113",
+            "earth": "2.9538854329617092e104",
+            "water": "1.014805336870572e112",
+            "wind": "1.800710916924115e101",
+            "insight": "0",
+            "stardust": "5020",
+            "steam": "6.685516152390097e112",
+            "magma": "6.367307032585817e104",
+            "thunder": "9.723838951390233e101",
+            "dust": "7.916912712648473e101",
+            "crown": "3.596902901248523e58",
+            "aether": "2.1000000020997085e39",
+            "seal": "1.0525584605009044e24",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "afterPayment": {
+            "mana": "2.2702394933149534e92",
+            "fire": "5.3037171758708945e113",
+            "earth": "2.9538854329617092e104",
+            "water": "1.014805336870572e112",
+            "wind": "1.800710916924115e101",
+            "insight": "0",
+            "stardust": "5020",
+            "steam": "6.685516152390097e112",
+            "magma": "6.367307032585817e104",
+            "thunder": "9.723838951390233e101",
+            "dust": "7.916912712648473e101",
+            "crown": "3.596902901248523e58",
+            "aether": "2.099707341329802e30",
+            "seal": "1.0525584605009044e24",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "seconds": 3524.357446623997,
+          "advanced": 3524.357450148355,
+          "endingTime": 31909.52910931801
+        },
+        "extreme": {
+          "cost": {
+            "aether": "2.1000000000000014e39"
+          },
+          "rates": {
+            "aether": "1.0200060547276355e42"
+          },
+          "beforeFunding": {
+            "mana": "2.2702394933149534e92",
+            "fire": "5.3037171758708945e113",
+            "earth": "2.9538854329617092e104",
+            "water": "1.014805336870572e112",
+            "wind": "1.800710916924115e101",
+            "insight": "0",
+            "stardust": "5020",
+            "steam": "6.685516152390097e112",
+            "magma": "6.367307032585817e104",
+            "thunder": "9.723838951390233e101",
+            "dust": "7.916912712648473e101",
+            "crown": "3.596902901248523e58",
+            "aether": "2.978843870709297e35",
+            "seal": "1.0525584605009044e24",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "beforePayment": {
+            "mana": "2.2702394933149534e92",
+            "fire": "5.3037171758708945e113",
+            "earth": "2.9538854329617092e104",
+            "water": "1.014805336870572e112",
+            "wind": "1.800710916924115e101",
+            "insight": "0",
+            "stardust": "5020",
+            "steam": "6.685516152390097e112",
+            "magma": "6.367307032585817e104",
+            "thunder": "9.723838951390233e101",
+            "dust": "7.916912712648473e101",
+            "crown": "3.596902901248523e58",
+            "aether": "5.100033252482064e41",
+            "seal": "1.0525584605009044e24",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "afterPayment": {
+            "mana": "2.2702394933149534e92",
+            "fire": "5.3037171758708945e113",
+            "earth": "2.9538854329617092e104",
+            "water": "1.014805336870572e112",
+            "wind": "1.800710916924115e101",
+            "insight": "0",
+            "stardust": "5020",
+            "steam": "6.685516152390097e112",
+            "magma": "6.367307032585817e104",
+            "thunder": "9.723838951390233e101",
+            "dust": "7.916912712648473e101",
+            "crown": "3.596902901248523e58",
+            "aether": "5.079033252482064e41",
+            "seal": "1.0525584605009044e24",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "seconds": 0.0020585192665092365,
+          "advanced": 0.5,
+          "endingTime": 28385.671659169653
+        }
+      },
+      "speedup": 7048.71490029671,
+      "rateSpeedup": 1712083.7798134754
+    },
+    {
+      "id": "r.amp.14",
+      "ward": 6,
+      "currency": "insight",
+      "inputSHA256": "c76419171c6d7da1485901ed784316db31aa000f173e4046d082d38aaeb92d57",
+      "refined": true,
+      "nativeCheck": {
+        "currency": "insight",
+        "expected": "1.6871704187866228e174",
+        "actual": "1.6871704187866228e174",
+        "error": 0
+      },
+      "variants": {
+        "original": {
+          "cost": {
+            "insight": "7.699999999999944e172"
+          },
+          "rates": {
+            "insight": "1.8229227717966723e169"
+          },
+          "beforeFunding": {
+            "mana": "1.7778373986451685e156",
+            "fire": "8.873216414438032e140",
+            "earth": "1.1276575161335225e128",
+            "water": "6.978916768015262e148",
+            "wind": "2.8484272553679473e124",
+            "insight": "0",
+            "stardust": "3.8003505302028877e151",
+            "steam": "1.3279108248552338e138",
+            "magma": "2.5138395008008194e128",
+            "thunder": "1.4649054456178265e125",
+            "dust": "1.2572654256842408e125",
+            "crown": "4.225352848090982e32",
+            "aether": "6.4102251300900175e41",
+            "seal": "5.940394275980936e48",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "beforePayment": {
+            "mana": "1.7778373986451685e156",
+            "fire": "8.873216414438032e140",
+            "earth": "1.1276575161335225e128",
+            "water": "6.978916768015262e148",
+            "wind": "2.8484272553679473e124",
+            "insight": "7.700000007699754e172",
+            "stardust": "3.8003505302028877e151",
+            "steam": "1.3279108248552338e138",
+            "magma": "2.5138395008008194e128",
+            "thunder": "1.4649054456178265e125",
+            "dust": "1.2572654256842408e125",
+            "crown": "4.225352848090982e32",
+            "aether": "6.4102251300900175e41",
+            "seal": "5.940394275980936e48",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "afterPayment": {
+            "mana": "1.7778373986451685e156",
+            "fire": "8.873216414438032e140",
+            "earth": "1.1276575161335225e128",
+            "water": "6.978916768015262e148",
+            "wind": "2.8484272553679473e124",
+            "insight": "7.699809145833695e163",
+            "stardust": "3.8003505302028877e151",
+            "steam": "1.3279108248552338e138",
+            "magma": "2.5138395008008194e128",
+            "thunder": "1.4649054456178265e125",
+            "dust": "1.2572654256842408e125",
+            "crown": "4.225352848090982e32",
+            "aether": "6.4102251300900175e41",
+            "seal": "5.940394275980936e48",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "seconds": 4223.985853449417,
+          "advanced": 4223.985857673403,
+          "endingTime": 44588.28705982417
+        },
+        "extreme": {
+          "cost": {
+            "insight": "7.699999999999944e172"
+          },
+          "rates": {
+            "insight": "1.6871704187866228e174"
+          },
+          "beforeFunding": {
+            "mana": "1.7778373986451685e156",
+            "fire": "8.873216414438032e140",
+            "earth": "1.1276575161335225e128",
+            "water": "6.978916768015262e148",
+            "wind": "2.8484272553679473e124",
+            "insight": "0",
+            "stardust": "3.8003505302028877e151",
+            "steam": "1.3279108248552338e138",
+            "magma": "2.5138395008008194e128",
+            "thunder": "1.4649054456178265e125",
+            "dust": "1.2572654256842408e125",
+            "crown": "4.225352848090982e32",
+            "aether": "6.4102251300900175e41",
+            "seal": "5.940394275980936e48",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "beforePayment": {
+            "mana": "1.7778373986451685e156",
+            "fire": "8.873216414438032e140",
+            "earth": "1.1276575161335225e128",
+            "water": "6.978916768015262e148",
+            "wind": "2.8484272553679473e124",
+            "insight": "8.435852093933113e173",
+            "stardust": "3.8003505302028877e151",
+            "steam": "1.3279108248552338e138",
+            "magma": "2.5138395008008194e128",
+            "thunder": "1.4649054456178265e125",
+            "dust": "1.2572654256842408e125",
+            "crown": "4.225352848090982e32",
+            "aether": "6.4102251300900175e41",
+            "seal": "5.940394275980936e48",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "afterPayment": {
+            "mana": "1.7778373986451685e156",
+            "fire": "8.873216414438032e140",
+            "earth": "1.1276575161335225e128",
+            "water": "6.978916768015262e148",
+            "wind": "2.8484272553679473e124",
+            "insight": "7.665852093933305e173",
+            "stardust": "3.8003505302028877e151",
+            "steam": "1.3279108248552338e138",
+            "magma": "2.5138395008008194e128",
+            "thunder": "1.4649054456178265e125",
+            "dust": "1.2572654256842408e125",
+            "crown": "4.225352848090982e32",
+            "aether": "6.4102251300900175e41",
+            "seal": "5.940394275980936e48",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "seconds": 0.04563854317418404,
+          "advanced": 0.5,
+          "endingTime": 40364.80120215077
+        }
+      },
+      "speedup": 8447.971715346806,
+      "rateSpeedup": 92553.03871835163
+    },
+    {
+      "id": "r.amp.eff.5",
+      "ward": 6,
+      "currency": "insight",
+      "inputSHA256": "5f5a49becc58ff7a3005dd25f3224291b44f173b6d0b4873204dea8cdddb14ba",
+      "refined": true,
+      "nativeCheck": {
+        "currency": "insight",
+        "expected": "1.6871704187866228e174",
+        "actual": "1.6871704187866228e174",
+        "error": 0
+      },
+      "variants": {
+        "original": {
+          "cost": {
+            "insight": "7.699999999999944e172"
+          },
+          "rates": {
+            "insight": "1.8229227717966723e169"
+          },
+          "beforeFunding": {
+            "mana": "1.7778373986451685e156",
+            "fire": "8.873216414438032e140",
+            "earth": "1.1276575161335225e128",
+            "water": "6.978916768015262e148",
+            "wind": "2.8484272553679473e124",
+            "insight": "7.699812565320625e162",
+            "stardust": "3.8003505302028877e151",
+            "steam": "1.3279108248552338e138",
+            "magma": "2.5138395008008194e128",
+            "thunder": "1.4649054456178265e125",
+            "dust": "1.2572654256842408e125",
+            "crown": "4.225352848090982e32",
+            "aether": "6.4102251300900175e41",
+            "seal": "5.940394275980936e48",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "beforePayment": {
+            "mana": "1.7778373986451685e156",
+            "fire": "8.873216414438032e140",
+            "earth": "1.1276575161335225e128",
+            "water": "6.978916768015262e148",
+            "wind": "2.8484272553679473e124",
+            "insight": "7.700000007699754e172",
+            "stardust": "3.8003505302028877e151",
+            "steam": "1.3279108248552338e138",
+            "magma": "2.5138395008008194e128",
+            "thunder": "1.4649054456178265e125",
+            "dust": "1.2572654256842408e125",
+            "crown": "4.225352848090982e32",
+            "aether": "6.4102251300900175e41",
+            "seal": "5.940394275980936e48",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "afterPayment": {
+            "mana": "1.7778373986451685e156",
+            "fire": "8.873216414438032e140",
+            "earth": "1.1276575161335225e128",
+            "water": "6.978916768015262e148",
+            "wind": "2.8484272553679473e124",
+            "insight": "7.699809145833695e163",
+            "stardust": "3.8003505302028877e151",
+            "steam": "1.3279108248552338e138",
+            "magma": "2.5138395008008194e128",
+            "thunder": "1.4649054456178265e125",
+            "dust": "1.2572654256842408e125",
+            "crown": "4.225352848090982e32",
+            "aether": "6.4102251300900175e41",
+            "seal": "5.940394275980936e48",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "seconds": 4223.985853027029,
+          "advanced": 4223.985857251016,
+          "endingTime": 48812.2729132736
+        },
+        "extreme": {
+          "cost": {
+            "insight": "7.699999999999944e172"
+          },
+          "rates": {
+            "insight": "1.6871704187866228e174"
+          },
+          "beforeFunding": {
+            "mana": "1.7778373986451685e156",
+            "fire": "8.873216414438032e140",
+            "earth": "1.1276575161335225e128",
+            "water": "6.978916768015262e148",
+            "wind": "2.8484272553679473e124",
+            "insight": "7.699812565320625e162",
+            "stardust": "3.8003505302028877e151",
+            "steam": "1.3279108248552338e138",
+            "magma": "2.5138395008008194e128",
+            "thunder": "1.4649054456178265e125",
+            "dust": "1.2572654256842408e125",
+            "crown": "4.225352848090982e32",
+            "aether": "6.4102251300900175e41",
+            "seal": "5.940394275980936e48",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "beforePayment": {
+            "mana": "1.7778373986451685e156",
+            "fire": "8.873216414438032e140",
+            "earth": "1.1276575161335225e128",
+            "water": "6.978916768015262e148",
+            "wind": "2.8484272553679473e124",
+            "insight": "8.435852094009851e173",
+            "stardust": "3.8003505302028877e151",
+            "steam": "1.3279108248552338e138",
+            "magma": "2.5138395008008194e128",
+            "thunder": "1.4649054456178265e125",
+            "dust": "1.2572654256842408e125",
+            "crown": "4.225352848090982e32",
+            "aether": "6.4102251300900175e41",
+            "seal": "5.940394275980936e48",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "afterPayment": {
+            "mana": "1.7778373986451685e156",
+            "fire": "8.873216414438032e140",
+            "earth": "1.1276575161335225e128",
+            "water": "6.978916768015262e148",
+            "wind": "2.8484272553679473e124",
+            "insight": "7.665852094010062e173",
+            "stardust": "3.8003505302028877e151",
+            "steam": "1.3279108248552338e138",
+            "magma": "2.5138395008008194e128",
+            "thunder": "1.4649054456178265e125",
+            "dust": "1.2572654256842408e125",
+            "crown": "4.225352848090982e32",
+            "aether": "6.4102251300900175e41",
+            "seal": "5.940394275980936e48",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "seconds": 0.045638543169620294,
+          "advanced": 0.5,
+          "endingTime": 44588.787056022586
+        }
+      },
+      "speedup": 8447.971714502031,
+      "rateSpeedup": 92553.03871835163
+    },
+    {
+      "id": "work.3",
+      "ward": 6,
+      "currency": "aether",
+      "inputSHA256": "e82ca3c7b8e5575be87d3d457a45c8279704cc2fc0a9238dd80d30b18d38312a",
+      "refined": true,
+      "nativeCheck": {
+        "currency": "aether",
+        "expected": "6.872931810262145e59",
+        "actual": "6.872931810262145e59",
+        "error": 0
+      },
+      "variants": {
+        "original": {
+          "cost": {
+            "aether": "2.4300000000000046e48"
+          },
+          "rates": {
+            "aether": "6.7898028574644265e44"
+          },
+          "beforeFunding": {
+            "mana": "1.4838588114544597e122",
+            "fire": "6.891746970014276e143",
+            "earth": "6.712310019817223e131",
+            "water": "1.2484339416787522e141",
+            "wind": "1.8281224371554174e128",
+            "insight": "0",
+            "stardust": "1.5794873402015568e158",
+            "steam": "5.706343424354364e141",
+            "magma": "1.5524271376032273e132",
+            "thunder": "9.63022781183863e128",
+            "dust": "8.226550967199383e128",
+            "crown": "4.53754272284036e36",
+            "aether": "1.697450714366106e44",
+            "seal": "7.496907767350676e41",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "beforePayment": {
+            "mana": "1.4838588114544597e122",
+            "fire": "6.891746970014276e143",
+            "earth": "6.712310019817223e131",
+            "water": "1.2484339416787522e141",
+            "wind": "1.8281224371554174e128",
+            "insight": "0",
+            "stardust": "1.5794873402015568e158",
+            "steam": "5.706343424354364e141",
+            "magma": "1.5524271376032273e132",
+            "thunder": "9.63022781183863e128",
+            "dust": "8.226550967199383e128",
+            "crown": "4.53754272284036e36",
+            "aether": "2.430000002429865e48",
+            "seal": "7.496907767350676e41",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "afterPayment": {
+            "mana": "1.4838588114544597e122",
+            "fire": "6.891746970014276e143",
+            "earth": "6.712310019817223e131",
+            "water": "1.2484339416787522e141",
+            "wind": "1.8281224371554174e128",
+            "insight": "0",
+            "stardust": "1.5794873402015568e158",
+            "steam": "5.706343424354364e141",
+            "magma": "1.5524271376032273e132",
+            "thunder": "9.63022781183863e128",
+            "dust": "8.226550967199383e128",
+            "crown": "4.53754272284036e36",
+            "aether": "2.429860452846121e39",
+            "seal": "7.496907767350676e41",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "seconds": 3578.646252235885,
+          "advanced": 3578.6462558145317,
+          "design": "d116",
+          "endingTime": 55197.36250828495
+        },
+        "extreme": {
+          "cost": {
+            "aether": "2.4300000000000046e48"
+          },
+          "rates": {
+            "aether": "6.872931810262145e59"
+          },
+          "beforeFunding": {
+            "mana": "1.4838588114544597e122",
+            "fire": "6.891746970014276e143",
+            "earth": "6.712310019817223e131",
+            "water": "1.2484339416787522e141",
+            "wind": "1.8281224371554174e128",
+            "insight": "0",
+            "stardust": "1.5794873402015568e158",
+            "steam": "5.706343424354364e141",
+            "magma": "1.5524271376032273e132",
+            "thunder": "9.63022781183863e128",
+            "dust": "8.226550967199383e128",
+            "crown": "4.53754272284036e36",
+            "aether": "1.697450714366106e44",
+            "seal": "7.496907767350676e41",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "beforePayment": {
+            "mana": "1.4838588114544597e122",
+            "fire": "6.891746970014276e143",
+            "earth": "6.712310019817223e131",
+            "water": "1.2484339416787522e141",
+            "wind": "1.8281224371554174e128",
+            "insight": "0",
+            "stardust": "1.5794873402015568e158",
+            "steam": "5.706343424354364e141",
+            "magma": "1.5524271376032273e132",
+            "thunder": "9.63022781183863e128",
+            "dust": "8.226550967199383e128",
+            "crown": "4.53754272284036e36",
+            "aether": "3.4364659051310715e59",
+            "seal": "7.496907767350676e41",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "afterPayment": {
+            "mana": "1.4838588114544597e122",
+            "fire": "6.891746970014276e143",
+            "earth": "6.712310019817223e131",
+            "water": "1.2484339416787522e141",
+            "wind": "1.8281224371554174e128",
+            "insight": "0",
+            "stardust": "1.5794873402015568e158",
+            "steam": "5.706343424354364e141",
+            "magma": "1.5524271376032273e132",
+            "thunder": "9.63022781183863e128",
+            "dust": "8.226550967199383e128",
+            "crown": "4.53754272284036e36",
+            "aether": "3.4364659051067834e59",
+            "seal": "7.496907767350676e41",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "seconds": 3.535362087108907e-12,
+          "advanced": 0.5,
+          "design": "d116",
+          "endingTime": 51619.21625247042
+        }
+      },
+      "speedup": 7157.2925116290635,
+      "rateSpeedup": 1012243205663376.5
+    },
+    {
+      "id": "work.5",
+      "ward": 6,
+      "currency": "aether",
+      "inputSHA256": "efd9791f0fc2f35956a924dbedd549b1871b506e7fc96d8015eaf7231f9b0208",
+      "refined": true,
+      "nativeCheck": {
+        "currency": "aether",
+        "expected": "4.0085780365730015e64",
+        "actual": "4.0085780365730015e64",
+        "error": 0
+      },
+      "variants": {
+        "original": {
+          "cost": {
+            "aether": "2.050000000000008e51"
+          },
+          "rates": {
+            "aether": "5.703925132291399e47"
+          },
+          "beforeFunding": {
+            "mana": "5.270904477771626e131",
+            "fire": "7.692573550307077e154",
+            "earth": "7.36144012256398e141",
+            "water": "4.034133038356623e151",
+            "wind": "3.855670331267502e138",
+            "insight": "0",
+            "stardust": "9.051832532306188e179",
+            "steam": "2.4545878738093156e152",
+            "magma": "4.397595530394619e142",
+            "thunder": "2.2583181406113595e139",
+            "dust": "1.9869359000753746e139",
+            "crown": "7.618827659840216e43",
+            "aether": "1.4259812830728493e47",
+            "seal": "1.4057826514199585e60",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "beforePayment": {
+            "mana": "5.270904477771626e131",
+            "fire": "7.692573550307077e154",
+            "earth": "7.36144012256398e141",
+            "water": "4.034133038356623e151",
+            "wind": "3.855670331267502e138",
+            "insight": "0",
+            "stardust": "9.051832532306188e179",
+            "steam": "2.4545878738093156e152",
+            "magma": "4.397595530394619e142",
+            "thunder": "2.2583181406113595e139",
+            "dust": "1.9869359000753746e139",
+            "crown": "7.618827659840216e43",
+            "aether": "2.0500000020498566e51",
+            "seal": "1.4057826514199585e60",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "afterPayment": {
+            "mana": "5.270904477771626e131",
+            "fire": "7.692573550307077e154",
+            "earth": "7.36144012256398e141",
+            "water": "4.034133038356623e151",
+            "wind": "3.855670331267502e138",
+            "insight": "0",
+            "stardust": "9.051832532306188e179",
+            "steam": "2.4545878738093156e152",
+            "magma": "4.397595530394619e142",
+            "thunder": "2.2583181406113595e139",
+            "dust": "1.9869359000753746e139",
+            "crown": "7.618827659840216e43",
+            "aether": "2.0498485908682262e42",
+            "seal": "1.4057826514199585e60",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "seconds": 3593.7663176308415,
+          "advanced": 3593.766321224608,
+          "design": "d2",
+          "endingTime": 60975.27509194809
+        },
+        "extreme": {
+          "cost": {
+            "aether": "2.050000000000008e51"
+          },
+          "rates": {
+            "aether": "4.0085780365730015e64"
+          },
+          "beforeFunding": {
+            "mana": "5.270904477771626e131",
+            "fire": "7.692573550307077e154",
+            "earth": "7.36144012256398e141",
+            "water": "4.034133038356623e151",
+            "wind": "3.855670331267502e138",
+            "insight": "0",
+            "stardust": "9.051832532306188e179",
+            "steam": "2.4545878738093156e152",
+            "magma": "4.397595530394619e142",
+            "thunder": "2.2583181406113595e139",
+            "dust": "1.9869359000753746e139",
+            "crown": "7.618827659840216e43",
+            "aether": "1.4259812830728493e47",
+            "seal": "1.4057826514199585e60",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "beforePayment": {
+            "mana": "5.270904477771626e131",
+            "fire": "7.692573550307077e154",
+            "earth": "7.36144012256398e141",
+            "water": "4.034133038356623e151",
+            "wind": "3.855670331267502e138",
+            "insight": "0",
+            "stardust": "9.051832532306188e179",
+            "steam": "2.4545878738093156e152",
+            "magma": "4.397595530394619e142",
+            "thunder": "2.2583181406113595e139",
+            "dust": "1.9869359000753746e139",
+            "crown": "7.618827659840216e43",
+            "aether": "2.0042890182865003e64",
+            "seal": "1.4057826514199585e60",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "afterPayment": {
+            "mana": "5.270904477771626e131",
+            "fire": "7.692573550307077e154",
+            "earth": "7.36144012256398e141",
+            "water": "4.034133038356623e151",
+            "wind": "3.855670331267502e138",
+            "insight": "0",
+            "stardust": "9.051832532306188e179",
+            "steam": "2.4545878738093156e152",
+            "magma": "4.397595530394619e142",
+            "thunder": "2.2583181406113595e139",
+            "dust": "1.9869359000753746e139",
+            "crown": "7.618827659840216e43",
+            "aether": "2.0042890182863036e64",
+            "seal": "1.4057826514199585e60",
+            "fireWind": "0",
+            "earthWater": "0",
+            "fireEarthWater": "0",
+            "fireEarthWind": "0",
+            "fireWaterWind": "0",
+            "earthWaterWind": "0"
+          },
+          "seconds": 5.113677177217045e-14,
+          "advanced": 0.5,
+          "design": "d2",
+          "endingTime": 57382.00877072348
+        }
+      },
+      "speedup": 7187.532642449216,
+      "rateSpeedup": 70277535970439060
+    }
+  ],
+  "counters": {
+    "generatorCandidates": 47295,
+    "amplifierCandidates": 62231,
+    "chainChoices": 1092596,
+    "lockedRejected": 16,
+    "nativeConfigurations": 4320
+  },
+  "manifest": [
+    {
+      "name": "chapter1-base-mana.txt.gz",
+      "sha256": "7dfdd5a2084225ef77249df78d47b14e415040ebebdc1f4e2b7b02240f972a3a"
+    },
+    {
+      "name": "chapter1-base-insight.txt.gz",
+      "sha256": "06f2b6806548b1aef2aa04bb0cf0eed30838d341fd456f0e1677d52550a352d6"
+    },
+    {
+      "name": "chapter2-base-mana.txt.gz",
+      "sha256": "3d96cc43a2b25360f34c3e5decb0fc62df829a78e8030aefc799f0f556ec7353"
+    },
+    {
+      "name": "chapter2-base-insight.txt.gz",
+      "sha256": "c95b97b932ed3ad05b1a7cfcc4c92f300d30c6de322733c0dbf29dd2dc5edb68"
+    },
+    {
+      "name": "chapter3-base-mana.txt.gz",
+      "sha256": "b8fbea91dc815ab8f81e6a788e7f3e7e581236ea70fe36217feeb7bec515ed99"
+    },
+    {
+      "name": "chapter3-base-insight.txt.gz",
+      "sha256": "b84c251fe755aff455e8e5cbcd20e9036b2b44230de1325da48be7d94918ac39"
+    },
+    {
+      "name": "chapter3-base-aether.txt.gz",
+      "sha256": "718ea3ec33e7af18a8745cb1f3c1ccba09780d18f50fbee6b745dff71bbc9586"
+    },
+    {
+      "name": "chapter3-dense-mana.txt.gz",
+      "sha256": "767cb7e70f3452971472d377042ad6196212b6caaef39d0ca5977b3a3b5e2b27"
+    },
+    {
+      "name": "chapter3-dense-insight.txt.gz",
+      "sha256": "9658a0a47a851b7d4c539029af59df08a4123181b4e6c402f860017add5e9fdf"
+    },
+    {
+      "name": "chapter3-dense-aether.txt.gz",
+      "sha256": "9cfc25acc997c77bc5487b9ac505776b86a123ad2ab778be880696b634e14cd6"
+    },
+    {
+      "name": "chapter3-harmony-mana.txt.gz",
+      "sha256": "767cb7e70f3452971472d377042ad6196212b6caaef39d0ca5977b3a3b5e2b27"
+    },
+    {
+      "name": "chapter3-harmony-insight.txt.gz",
+      "sha256": "9658a0a47a851b7d4c539029af59df08a4123181b4e6c402f860017add5e9fdf"
+    },
+    {
+      "name": "chapter3-harmony-aether.txt.gz",
+      "sha256": "c73c93cec6e8c8a9cccccff7aa86375541ab3f5699a9e269bfcf66851b893aff"
+    },
+    {
+      "name": "chapter4-base-mana.txt.gz",
+      "sha256": "66e998e39e005adb260673031923a791d1e0a9dde490bd6ad57741d1abd311de"
+    },
+    {
+      "name": "chapter4-base-insight.txt.gz",
+      "sha256": "f1bc40a85c1bb54f00c6e5557f1ed858dc2e88653d7f3972261a44c56e7b8ab6"
+    },
+    {
+      "name": "chapter4-base-aether.txt.gz",
+      "sha256": "4d236e99a093fd08ca6112b3414367821922ea2dac2b3281f8d0fa92746c4e05"
+    },
+    {
+      "name": "chapter4-dense-mana.txt.gz",
+      "sha256": "3def07922e65d22c4ca1d4dd2f57c17226c6ddbc57f0ba41f96043a233a49e9a"
+    },
+    {
+      "name": "chapter4-dense-insight.txt.gz",
+      "sha256": "3af65979dcabd1d8fe853320d13fa3acbfe52567ce83bda6d49d38c3e043ae8e"
+    },
+    {
+      "name": "chapter4-dense-aether.txt.gz",
+      "sha256": "e9b69c0643c9de3b5d0235d195dfe09a927c977271aed02ded131bf7fa301d2a"
+    },
+    {
+      "name": "chapter4-harmony-mana.txt.gz",
+      "sha256": "3def07922e65d22c4ca1d4dd2f57c17226c6ddbc57f0ba41f96043a233a49e9a"
+    },
+    {
+      "name": "chapter4-harmony-insight.txt.gz",
+      "sha256": "3af65979dcabd1d8fe853320d13fa3acbfe52567ce83bda6d49d38c3e043ae8e"
+    },
+    {
+      "name": "chapter4-harmony-aether.txt.gz",
+      "sha256": "b528a68398cf609912cac0acb34b5edd773332d16d86411de64edd999764b6d2"
+    },
+    {
+      "name": "chapter5-base-mana.txt.gz",
+      "sha256": "5c87eb6a4a224d5da5c668f998bee8fd805f7e3e42832f6fa045584a04000631"
+    },
+    {
+      "name": "chapter5-base-insight.txt.gz",
+      "sha256": "8fc590265a040bf348fd24b48841138e66d49d60ca336160420143a90663ddd2"
+    },
+    {
+      "name": "chapter5-base-aether.txt.gz",
+      "sha256": "92b582e606b8695797726f3384b6fd4b493405c9cee613163d2ff49e1900d3e2"
+    },
+    {
+      "name": "chapter5-dense-mana.txt.gz",
+      "sha256": "7401521b1b12f0c4fb5df80aa8e6f05171b7b5fd4cccf961360f9b2c1847462f"
+    },
+    {
+      "name": "chapter5-dense-insight.txt.gz",
+      "sha256": "6b55cbc575b9073902d0521c03a7f0996a636e7bb7aba81af979031456ea31e1"
+    },
+    {
+      "name": "chapter5-dense-aether.txt.gz",
+      "sha256": "b3c931868ebb9f5f83ddc6f6b9cf7178cefd64943e8d5d2df9a5857ac6741d5f"
+    },
+    {
+      "name": "chapter5-harmony-mana.txt.gz",
+      "sha256": "7401521b1b12f0c4fb5df80aa8e6f05171b7b5fd4cccf961360f9b2c1847462f"
+    },
+    {
+      "name": "chapter5-harmony-insight.txt.gz",
+      "sha256": "6b55cbc575b9073902d0521c03a7f0996a636e7bb7aba81af979031456ea31e1"
+    },
+    {
+      "name": "chapter5-harmony-aether.txt.gz",
+      "sha256": "843b54e7985a194689ad66f63bedfd122ccce378be67d1ccb07d4142401f6c25"
+    },
+    {
+      "name": "r.sub.depth2-base-mana.txt.gz",
+      "sha256": "acfd500042abec95ebf82e0757487c6690581d3adc116851498d3792989fba3b"
+    },
+    {
+      "name": "r.sub.depth2-base-insight.txt.gz",
+      "sha256": "8d7739a9911dce2379aa40d14bcf4d7527a6cc84a30479e7828e28edc2004d45"
+    },
+    {
+      "name": "r.sub.depth2-base-aether.txt.gz",
+      "sha256": "4b518efa217e7700545900ff94a5adbcbb54395766b1d5e6669a9255aa8c9b13"
+    },
+    {
+      "name": "r.sub.depth2-dense-mana.txt.gz",
+      "sha256": "4dfa5fc778e42674ef33233461dd5ee2f7c173f4335431ad7e6f68659578907f"
+    },
+    {
+      "name": "r.sub.depth2-dense-insight.txt.gz",
+      "sha256": "282a8f17d74b3b0a5004ba709e87df39fe04dd04a0bccb836a40fc1c0c219e04"
+    },
+    {
+      "name": "r.sub.depth2-dense-aether.txt.gz",
+      "sha256": "51245e888601bc39edc88833096e7830f4b5364edf9cc250409e4f6f88185b4e"
+    },
+    {
+      "name": "r.sub.depth2-harmony-mana.txt.gz",
+      "sha256": "4dfa5fc778e42674ef33233461dd5ee2f7c173f4335431ad7e6f68659578907f"
+    },
+    {
+      "name": "r.sub.depth2-harmony-insight.txt.gz",
+      "sha256": "282a8f17d74b3b0a5004ba709e87df39fe04dd04a0bccb836a40fc1c0c219e04"
+    },
+    {
+      "name": "r.sub.depth2-harmony-aether.txt.gz",
+      "sha256": "3d7889ea3a241937455a4fb88375beee0db1099692659ecac1ed53efeba1051e"
+    },
+    {
+      "name": "r.sub.depth3-base-mana.txt.gz",
+      "sha256": "2aaf0643f5bfb03aa5b14eb67b2da4e7f382a272a82f56a8d804f1bf4dd6371b"
+    },
+    {
+      "name": "r.sub.depth3-base-insight.txt.gz",
+      "sha256": "2ce70a739aee02f86ad48889869bdd10ddffba25bafd341d3290a58f50328a51"
+    },
+    {
+      "name": "r.sub.depth3-base-aether.txt.gz",
+      "sha256": "6a30ee775e48576d1f4f3597130cf7b17d0a251455b308b4b82c9aa15e9981b6"
+    },
+    {
+      "name": "r.sub.depth3-dense-mana.txt.gz",
+      "sha256": "93b767ec76831d21fc528ad2b1d269e29a23c32831abae30d14d17016a3a1a5f"
+    },
+    {
+      "name": "r.sub.depth3-dense-insight.txt.gz",
+      "sha256": "94378e2fefa98a546e5bd5e3ad8dda73f55e8449acc9079512b8a15fbac5ce34"
+    },
+    {
+      "name": "r.sub.depth3-dense-aether.txt.gz",
+      "sha256": "2b7dcdce5a5f5accb9e522e71f0e4c263354a7b21dc85361196013fc6651fdb6"
+    },
+    {
+      "name": "r.sub.depth3-harmony-mana.txt.gz",
+      "sha256": "93b767ec76831d21fc528ad2b1d269e29a23c32831abae30d14d17016a3a1a5f"
+    },
+    {
+      "name": "r.sub.depth3-harmony-insight.txt.gz",
+      "sha256": "94378e2fefa98a546e5bd5e3ad8dda73f55e8449acc9079512b8a15fbac5ce34"
+    },
+    {
+      "name": "r.sub.depth3-harmony-aether.txt.gz",
+      "sha256": "5f2399ee20b1fabca8a43bef68e6c91ab639fab834a776dfc10e42912844b0ab"
+    },
+    {
+      "name": "r.sub.full-base-mana.txt.gz",
+      "sha256": "c5dcf85bb6e3caedd5c99fc5c031ce7100f0aaee8cc571bdb0978fda38bbf7d6"
+    },
+    {
+      "name": "r.sub.full-base-insight.txt.gz",
+      "sha256": "f40606f8dca53a8f8108a27ff754de8daece961fdc84243504c711fe9b78e4e8"
+    },
+    {
+      "name": "r.sub.full-base-aether.txt.gz",
+      "sha256": "0201cb4fa54e1d273d1d41f133849d9c0dcd86b837f582b2b30e4e0ae0a3439a"
+    },
+    {
+      "name": "r.sub.full-dense-mana.txt.gz",
+      "sha256": "56e2f712e3d00f8340ecbf4f5a5f025fa2b5e87d80fddad068adfd88218d524f"
+    },
+    {
+      "name": "r.sub.full-dense-insight.txt.gz",
+      "sha256": "7134704dc402d897d1b2b2a9b969b8ab73bf092a081331e50599af56e2b8bc38"
+    },
+    {
+      "name": "r.sub.full-dense-aether.txt.gz",
+      "sha256": "82fb7a150e33f8b876753896319c085e76684c45bb86607d202117bb5c1cb7b0"
+    },
+    {
+      "name": "r.sub.full-harmony-mana.txt.gz",
+      "sha256": "56e2f712e3d00f8340ecbf4f5a5f025fa2b5e87d80fddad068adfd88218d524f"
+    },
+    {
+      "name": "r.sub.full-harmony-insight.txt.gz",
+      "sha256": "7134704dc402d897d1b2b2a9b969b8ab73bf092a081331e50599af56e2b8bc38"
+    },
+    {
+      "name": "r.sub.full-harmony-aether.txt.gz",
+      "sha256": "cd9981709aae1fdf5160bd5cd8caf622ffcd3048cee551210740186ef418bcae"
+    },
+    {
+      "name": "r.amp.14-base-mana.txt.gz",
+      "sha256": "20cc770601839fe9a18ec6ba2ceb25d84883fbbc07829e217f866b1bdfe9e553"
+    },
+    {
+      "name": "r.amp.14-base-insight.txt.gz",
+      "sha256": "8bb8041e5e504fc596507914f4d0bfced337da2639a6e4739aecd18cf8e62cf4"
+    },
+    {
+      "name": "r.amp.14-base-aether.txt.gz",
+      "sha256": "12a12b59fa65752c3e855dcd2516d219917cfcee30825b4c49129c3318354fdb"
+    },
+    {
+      "name": "r.amp.14-dense-mana.txt.gz",
+      "sha256": "cf64a402a1ed9456395af2b03a3fcc799a066d2d9c4a8946a60e0cd732949d53"
+    },
+    {
+      "name": "r.amp.14-dense-insight.txt.gz",
+      "sha256": "eefa43b6918841da27b848ef1fcb5eadbf106e30b095c5a622b76ea59814c067"
+    },
+    {
+      "name": "r.amp.14-dense-aether.txt.gz",
+      "sha256": "f08104328a676e8630eb66bb5b34a9669ab6906f56a5dd252a6193728e52dbde"
+    },
+    {
+      "name": "r.amp.14-harmony-mana.txt.gz",
+      "sha256": "cf64a402a1ed9456395af2b03a3fcc799a066d2d9c4a8946a60e0cd732949d53"
+    },
+    {
+      "name": "r.amp.14-harmony-insight.txt.gz",
+      "sha256": "eefa43b6918841da27b848ef1fcb5eadbf106e30b095c5a622b76ea59814c067"
+    },
+    {
+      "name": "r.amp.14-harmony-aether.txt.gz",
+      "sha256": "78b59a5fab7fd3470431e051f0be81efe3578fbdc03386aab07efb917946c0c2"
+    },
+    {
+      "name": "r.amp.eff.5-base-mana.txt.gz",
+      "sha256": "9f930b7cdff648850201f36af12597d925c31fe2f59df634d9fd99f7b2b6243a"
+    },
+    {
+      "name": "r.amp.eff.5-base-insight.txt.gz",
+      "sha256": "a0afeb234e51cdf9a1647fd65b338f9de9431b056d71cea38b3596d1ae659066"
+    },
+    {
+      "name": "r.amp.eff.5-base-aether.txt.gz",
+      "sha256": "c3c4054b64644c06cbbe3b3f4d6806aaef8a5bd23e436d1788383d512b1fae9b"
+    },
+    {
+      "name": "r.amp.eff.5-dense-mana.txt.gz",
+      "sha256": "80555256556bd8d02ea92e8ab9e7969721318e8b9ab0ed6f55ff4ba39289be7b"
+    },
+    {
+      "name": "r.amp.eff.5-dense-insight.txt.gz",
+      "sha256": "9ef296276ff3cfbf040cda4e16dcba94aec80df34db7ee83dc561bed9b6bc404"
+    },
+    {
+      "name": "r.amp.eff.5-dense-aether.txt.gz",
+      "sha256": "ed5d6880fdc2a9a56945410ec4cea3bd7ccfa91b8eb01b50e31936531a014ad7"
+    },
+    {
+      "name": "r.amp.eff.5-harmony-mana.txt.gz",
+      "sha256": "80555256556bd8d02ea92e8ab9e7969721318e8b9ab0ed6f55ff4ba39289be7b"
+    },
+    {
+      "name": "r.amp.eff.5-harmony-insight.txt.gz",
+      "sha256": "9ef296276ff3cfbf040cda4e16dcba94aec80df34db7ee83dc561bed9b6bc404"
+    },
+    {
+      "name": "r.amp.eff.5-harmony-aether.txt.gz",
+      "sha256": "f8fdee056933e0a336b4f184bff675015d758127e3b12e2ae77704795c48e5da"
+    },
+    {
+      "name": "work.3-base-mana.txt.gz",
+      "sha256": "decfde3a20936b022b6990dead821615fb06072a9234762cc0418f3085a2d459"
+    },
+    {
+      "name": "work.3-base-insight.txt.gz",
+      "sha256": "347b902fcfb3a62cf357a692fba4149b225ef20776b569ebb407a34fc94e62c2"
+    },
+    {
+      "name": "work.3-base-aether.txt.gz",
+      "sha256": "bcb173bdf3c9cf8a1eadadec371dfa7b1f6c2c70b788cfff72309c2c71169cb9"
+    },
+    {
+      "name": "work.3-dense-mana.txt.gz",
+      "sha256": "f9f6c2530409fd04ff2ee916205f2a3f5626132f6a595657c12dccb69bdb4ba3"
+    },
+    {
+      "name": "work.3-dense-insight.txt.gz",
+      "sha256": "5fcdb5df2dc5adfd145a072749ca22f22f9c6dace173c4f7e76ceb9ae743ff42"
+    },
+    {
+      "name": "work.3-dense-aether.txt.gz",
+      "sha256": "f11348f7c39e60f0d536850678c022da1add8a8dbc222ea8948db4696829f455"
+    },
+    {
+      "name": "work.3-harmony-mana.txt.gz",
+      "sha256": "f9f6c2530409fd04ff2ee916205f2a3f5626132f6a595657c12dccb69bdb4ba3"
+    },
+    {
+      "name": "work.3-harmony-insight.txt.gz",
+      "sha256": "5fcdb5df2dc5adfd145a072749ca22f22f9c6dace173c4f7e76ceb9ae743ff42"
+    },
+    {
+      "name": "work.3-harmony-aether.txt.gz",
+      "sha256": "bf4cacf59aefdb6c3a12628602140a2ea390a628b762a14f24a6338fcf0e23a3"
+    },
+    {
+      "name": "work.5-base-mana.txt.gz",
+      "sha256": "e47093ba80858b150d0b942a461fc054e9769b4b330bc16a8752e58344f08cc3"
+    },
+    {
+      "name": "work.5-base-insight.txt.gz",
+      "sha256": "e7ca210fda6bd9fddf374a8fde96bad967ae24b1be3e11cd38e101ab7405f349"
+    },
+    {
+      "name": "work.5-base-aether.txt.gz",
+      "sha256": "acf2959b2b73e7e39c8ff17662d36c37b56699271a2052f597deb152e2c0d8bb"
+    },
+    {
+      "name": "work.5-dense-mana.txt.gz",
+      "sha256": "2ef029db7dcf9c10fede33cf89bc1f072696f67bd8d373d124d6012190d3a840"
+    },
+    {
+      "name": "work.5-dense-insight.txt.gz",
+      "sha256": "9c979905a1484977e8b06033770d9b29c3f2ecfb80597938c734e90e4fca0eac"
+    },
+    {
+      "name": "work.5-dense-aether.txt.gz",
+      "sha256": "dc9c60656c46efb0568d27c9219da391ec48312416e3300452de39598a5c82f0"
+    },
+    {
+      "name": "work.5-harmony-mana.txt.gz",
+      "sha256": "2ef029db7dcf9c10fede33cf89bc1f072696f67bd8d373d124d6012190d3a840"
+    },
+    {
+      "name": "work.5-harmony-insight.txt.gz",
+      "sha256": "9c979905a1484977e8b06033770d9b29c3f2ecfb80597938c734e90e4fca0eac"
+    },
+    {
+      "name": "work.5-harmony-aether.txt.gz",
+      "sha256": "45116d1b379f85583f304f6a55c9b02c827e80eeb532d290ef96bdcc6552be01"
+    }
+  ],
+  "materialLaws": [
+    {
+      "id": "r.amp.wheel",
+      "level": 2,
+      "cost": {
+        "aether": "5.940000000000012e20"
+      },
+      "source": "paid-structure-receipt",
+      "peakStockCovered": false,
+      "frozenZeroSeconds": "0",
+      "frozenPeakStockSeconds": "0",
+      "unproduced": [
+        "aether"
+      ],
+      "ward": 2,
+      "nextWard": 3
+    },
+    {
+      "id": "r.amp.petals",
+      "level": 2,
+      "cost": {
+        "aether": "1.1880000000000026e21"
+      },
+      "source": "paid-structure-receipt",
+      "peakStockCovered": false,
+      "frozenZeroSeconds": "0",
+      "frozenPeakStockSeconds": "0",
+      "unproduced": [
+        "aether"
+      ],
+      "ward": 2,
+      "nextWard": 3
+    },
+    {
+      "id": "r.amp.tangent",
+      "level": 2,
+      "cost": {
+        "aether": "1.1880000000000026e21"
+      },
+      "source": "paid-structure-receipt",
+      "peakStockCovered": false,
+      "frozenZeroSeconds": "0",
+      "frozenPeakStockSeconds": "0",
+      "unproduced": [
+        "aether"
+      ],
+      "ward": 2,
+      "nextWard": 3
+    },
+    {
+      "id": "r.amp.align",
+      "level": 1,
+      "cost": {
+        "aether": "2.9700000000000055e20"
+      },
+      "source": "paid-structure-receipt",
+      "peakStockCovered": false,
+      "frozenZeroSeconds": "0",
+      "frozenPeakStockSeconds": "0",
+      "unproduced": [
+        "aether"
+      ],
+      "ward": 2,
+      "nextWard": 3
+    },
+    {
+      "id": "r.amp.outlets",
+      "level": 1,
+      "cost": {
+        "aether": "2.9700000000000055e20"
+      },
+      "source": "paid-structure-receipt",
+      "peakStockCovered": false,
+      "frozenZeroSeconds": "0",
+      "frozenPeakStockSeconds": "0",
+      "unproduced": [
+        "aether"
+      ],
+      "ward": 2,
+      "nextWard": 3
+    },
+    {
+      "id": "r.amp.align",
+      "level": 2,
+      "cost": {
+        "insight": "8.659999999999862e110"
+      },
+      "source": "paid-structure-receipt",
+      "peakStockCovered": false,
+      "frozenZeroSeconds": "2.1591014180344072e17",
+      "frozenPeakStockSeconds": "2.1591014180344072e17",
+      "unproduced": [],
+      "ward": 3,
+      "nextWard": 4
+    },
+    {
+      "id": "r.amp.outlets",
+      "level": 2,
+      "cost": {
+        "insight": "8.659999999999862e110"
+      },
+      "source": "paid-structure-receipt",
+      "peakStockCovered": false,
+      "frozenZeroSeconds": "2.1591014180344072e17",
+      "frozenPeakStockSeconds": "2.1591014180344072e17",
+      "unproduced": [],
+      "ward": 3,
+      "nextWard": 4
+    },
+    {
+      "id": "r.amp.wheel",
+      "level": 3,
+      "cost": {
+        "insight": "8.000000000000004e118"
+      },
+      "source": "paid-structure-receipt",
+      "peakStockCovered": false,
+      "frozenZeroSeconds": "1.9945509635422103e25",
+      "frozenPeakStockSeconds": "1.9945509635422103e25",
+      "unproduced": [],
+      "ward": 3,
+      "nextWard": 4
+    },
+    {
+      "id": "r.amp.petals",
+      "level": 3,
+      "cost": {
+        "insight": "1.6000000000000008e119"
+      },
+      "source": "paid-structure-receipt",
+      "peakStockCovered": false,
+      "frozenZeroSeconds": "3.989101927084421e25",
+      "frozenPeakStockSeconds": "3.989101927084421e25",
+      "unproduced": [],
+      "ward": 3,
+      "nextWard": 4
+    },
+    {
+      "id": "r.amp.tangent",
+      "level": 3,
+      "cost": {
+        "insight": "1.6000000000000008e119"
+      },
+      "source": "paid-structure-receipt",
+      "peakStockCovered": false,
+      "frozenZeroSeconds": "3.989101927084421e25",
+      "frozenPeakStockSeconds": "3.989101927084421e25",
+      "unproduced": [],
+      "ward": 3,
+      "nextWard": 4
+    },
+    {
+      "id": "r.amp.align",
+      "level": 3,
+      "cost": {
+        "insight": "8.000000000000004e118"
+      },
+      "source": "paid-structure-receipt",
+      "peakStockCovered": false,
+      "frozenZeroSeconds": "1.9945509635422103e25",
+      "frozenPeakStockSeconds": "1.9945509635422103e25",
+      "unproduced": [],
+      "ward": 3,
+      "nextWard": 4
+    },
+    {
+      "id": "r.amp.outlets",
+      "level": 3,
+      "cost": {
+        "insight": "8.000000000000004e118"
+      },
+      "source": "paid-structure-receipt",
+      "peakStockCovered": false,
+      "frozenZeroSeconds": "1.9945509635422103e25",
+      "frozenPeakStockSeconds": "1.9945509635422103e25",
+      "unproduced": [],
+      "ward": 3,
+      "nextWard": 4
+    },
+    {
+      "id": "r.amp.align",
+      "level": 4,
+      "cost": {
+        "insight": "1.6720000000000015e139"
+      },
+      "source": "paid-structure-receipt",
+      "peakStockCovered": false,
+      "frozenZeroSeconds": "1.4349162850233979e20",
+      "frozenPeakStockSeconds": "1.4349162850233979e20",
+      "unproduced": [],
+      "ward": 4,
+      "nextWard": 5
+    },
+    {
+      "id": "r.amp.outlets",
+      "level": 4,
+      "cost": {
+        "insight": "1.6720000000000015e139"
+      },
+      "source": "paid-structure-receipt",
+      "peakStockCovered": false,
+      "frozenZeroSeconds": "1.4349162850233979e20",
+      "frozenPeakStockSeconds": "1.4349162850233979e20",
+      "unproduced": [],
+      "ward": 4,
+      "nextWard": 5
+    },
+    {
+      "id": "r.amp.wheel",
+      "level": 4,
+      "cost": {
+        "aether": "4.219999999999987e38"
+      },
+      "source": "paid-structure-receipt",
+      "peakStockCovered": false,
+      "frozenZeroSeconds": "144258001.2715867",
+      "frozenPeakStockSeconds": "144258001.27157253",
+      "unproduced": [],
+      "ward": 4,
+      "nextWard": 5
+    },
+    {
+      "id": "r.amp.petals",
+      "level": 4,
+      "cost": {
+        "aether": "8.439999999999975e38"
+      },
+      "source": "paid-structure-receipt",
+      "peakStockCovered": false,
+      "frozenZeroSeconds": "288516002.54317343",
+      "frozenPeakStockSeconds": "288516002.54315925",
+      "unproduced": [],
+      "ward": 4,
+      "nextWard": 5
+    },
+    {
+      "id": "r.amp.tangent",
+      "level": 4,
+      "cost": {
+        "aether": "8.439999999999975e38"
+      },
+      "source": "paid-structure-receipt",
+      "peakStockCovered": false,
+      "frozenZeroSeconds": "288516002.54317343",
+      "frozenPeakStockSeconds": "288516002.54315925",
+      "unproduced": [],
+      "ward": 4,
+      "nextWard": 5
+    },
+    {
+      "id": "r.amp.wheel",
+      "level": 5,
+      "cost": {
+        "insight": "2.739999999999972e196"
+      },
+      "source": "paid-structure-receipt",
+      "peakStockCovered": false,
+      "frozenZeroSeconds": "8.508522062278026e52",
+      "frozenPeakStockSeconds": "8.508522062278026e52",
+      "unproduced": [],
+      "ward": 5,
+      "nextWard": 6
+    },
+    {
+      "id": "r.amp.petals",
+      "level": 5,
+      "cost": {
+        "insight": "5.4799999999999445e196"
+      },
+      "source": "paid-structure-receipt",
+      "peakStockCovered": false,
+      "frozenZeroSeconds": "1.7017044124556053e53",
+      "frozenPeakStockSeconds": "1.7017044124556053e53",
+      "unproduced": [],
+      "ward": 5,
+      "nextWard": 6
+    },
+    {
+      "id": "r.amp.tangent",
+      "level": 5,
+      "cost": {
+        "insight": "5.4799999999999445e196"
+      },
+      "source": "paid-structure-receipt",
+      "peakStockCovered": false,
+      "frozenZeroSeconds": "1.7017044124556053e53",
+      "frozenPeakStockSeconds": "1.7017044124556053e53",
+      "unproduced": [],
+      "ward": 5,
+      "nextWard": 6
+    },
+    {
+      "id": "r.amp.align",
+      "level": 5,
+      "cost": {
+        "insight": "2.739999999999972e196"
+      },
+      "source": "paid-structure-receipt",
+      "peakStockCovered": false,
+      "frozenZeroSeconds": "8.508522062278026e52",
+      "frozenPeakStockSeconds": "8.508522062278026e52",
+      "unproduced": [],
+      "ward": 5,
+      "nextWard": 6
+    },
+    {
+      "id": "r.amp.outlets",
+      "level": 5,
+      "cost": {
+        "insight": "2.739999999999972e196"
+      },
+      "source": "paid-structure-receipt",
+      "peakStockCovered": false,
+      "frozenZeroSeconds": "8.508522062278026e52",
+      "frozenPeakStockSeconds": "8.508522062278026e52",
+      "unproduced": [],
+      "ward": 5,
+      "nextWard": 6
+    }
+  ],
+  "fastCarryover": [
+    {
+      "id": "r.fusion",
+      "level": 1,
+      "cost": {
+        "insight": "5000000"
+      },
+      "source": "paid-prefix-receipt",
+      "peakStockCovered": true,
+      "frozenZeroSeconds": "7.078465241960262e-9",
+      "frozenPeakStockSeconds": "0",
+      "unproduced": [],
+      "ward": 1,
+      "nextWard": 2
+    },
+    {
+      "id": "r.amp.15",
+      "cost": {
+        "aether": "1.4499999999999924e49"
+      },
+      "source": "paid-route-quote",
+      "peakStockCovered": false,
+      "frozenZeroSeconds": "230.45127767853143",
+      "frozenPeakStockSeconds": "230.4512776651164",
+      "unproduced": [],
+      "ward": 5,
+      "nextWard": 6
+    },
+    {
+      "id": "work.1",
+      "cost": {
+        "aether": "6.390000000000047e43"
+      },
+      "source": "paid-commission-quote",
+      "peakStockCovered": false,
+      "frozenZeroSeconds": "0.0010155749409419548",
+      "frozenPeakStockSeconds": "0.0010155615270882677",
+      "unproduced": [],
+      "ward": 5,
+      "nextWard": 6
+    },
+    {
+      "id": "work.3",
+      "cost": {
+        "aether": "2.4300000000000046e48"
+      },
+      "source": "paid-commission-quote",
+      "peakStockCovered": false,
+      "frozenZeroSeconds": "38.62045550060934",
+      "frozenPeakStockSeconds": "38.62045548719551",
+      "unproduced": [],
+      "ward": 5,
+      "nextWard": 6
+    }
+  ],
+  "referenceTotalSeconds": 63926.498347527966,
+  "stageChecks": [
+    {
+      "ward": 1,
+      "currency": "mana",
+      "expected": "2672080440804047.5",
+      "actual": "2672080440804047.5",
+      "error": 0
+    },
+    {
+      "ward": 1,
+      "currency": "insight",
+      "expected": "706367811253860.6",
+      "actual": "706367811253860.6",
+      "error": 0
+    },
+    {
+      "ward": 2,
+      "currency": "mana",
+      "expected": "1.9493135024753125e62",
+      "actual": "1.9493135024753125e62",
+      "error": 0
+    },
+    {
+      "ward": 2,
+      "currency": "insight",
+      "expected": "3.6021847788513073e61",
+      "actual": "3.6021847788513073e61",
+      "error": 0
+    },
+    {
+      "ward": 3,
+      "currency": "mana",
+      "expected": "2.406608675057509e91",
+      "actual": "2.406608675057509e91",
+      "error": 0
+    },
+    {
+      "ward": 3,
+      "currency": "insight",
+      "expected": "4.010927846031296e93",
+      "actual": "4.010927846031296e93",
+      "error": 0
+    },
+    {
+      "ward": 3,
+      "currency": "aether",
+      "expected": "1.8749555419532176e19",
+      "actual": "1.8749555419532176e19",
+      "error": 0
+    },
+    {
+      "ward": 4,
+      "currency": "mana",
+      "expected": "9.137001068654692e116",
+      "actual": "9.137001068654692e116",
+      "error": 0
+    },
+    {
+      "ward": 4,
+      "currency": "insight",
+      "expected": "1.165224771264435e119",
+      "actual": "1.165224771264435e119",
+      "error": 0
+    },
+    {
+      "ward": 4,
+      "currency": "aether",
+      "expected": "2.925314341528428e30",
+      "actual": "2.925314341528428e30",
+      "error": 0
+    },
+    {
+      "ward": 5,
+      "currency": "mana",
+      "expected": "1.237056341395435e140",
+      "actual": "1.237056341395435e140",
+      "error": 0
+    },
+    {
+      "ward": 5,
+      "currency": "insight",
+      "expected": "3.2203007525215006e143",
+      "actual": "3.2203007525215006e143",
+      "error": 0
+    },
+    {
+      "ward": 5,
+      "currency": "aether",
+      "expected": "6.29200243368871e46",
+      "actual": "6.29200243368871e46",
+      "error": 0
+    }
+  ],
+  "maximumNativeRelativeError": 0,
+  "maximumModelRelativeError": 6.55031584528801e-14,
+  "feeDecision": {
+    "changed": false,
+    "amplifierStructurePrices": "retain",
+    "reason": "None of the 22 next-stage material amplifier-law receipts is covered by observed old-stage stock; old-stage delivery cannot trivialize these receipts or the complete next-stage reference bundle. Long reference waits are substantially construction-dependent. Some Chapter VI Aether-only bills are cheap using Chapter V extreme output, but their Insight prerequisites and other graduation costs remain unmet.",
+    "remainingWait": "The best searched second-depth funding wait remains about 14 minutes. This is neither a proven minimum nor evidence of a new compulsory amplifier-law wall."
+  },
+  "boundary": "Frozen paid capabilities, prices and economic upgrades. Stage carryover combines observed peak stock with searched old-stage rates and ignores non-material currencies, favoring carryover. Bundle quotes follow the reference route, not every possible purchase. Finite geometry/generator beam/mixed-chain greedy search is not a global optimum or a new complete campaign."
+}

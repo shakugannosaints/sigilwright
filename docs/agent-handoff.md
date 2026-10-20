@@ -6,6 +6,8 @@
 
 - 战役平衡允许更好构筑缩短总通关时间，不以旧版总时长或固定最低等待为调价目标。重点防止新增必须硬等的瓶颈，以及旧阶段库存／产能直接支付下一阶段的关键成长；当前阶段突破后的快速购买属于奖励。[阶段复核](reviews/2026-10-20/amplifier-campaign/stage-boundaries.md)用 `amplifier-stage-boundaries.mjs` 重算既有两条路线，保留逐笔旧阶段最高库存／产速及来源。采购器的 10 分钟筛选意味着“单项等待不足 10 分钟”不能单独证明无卡点；还应查连续研究总等待、是否为必要购买、章内能力突破和极限构筑，不能只看章节或总通关时长。
 
+- [阶段极限构筑审计](reviews/2026-10-21/amplifier-stage-extreme/README.md)从五个真实升章前存档及七个筹资前存档搜索：保留付费能力、库存、精度、生产子阵层数、配色、铭文和阵位，原生计算超载惩罚；不能将“极限”当全局最优证明。除增幅圆组与混合链，还须纳入生成阵引用、匹配和声框架及承载铭文，遗漏后两者会把构筑空间误判为高费用。22 笔跨阶段材料阵律账单均不能由旧库存覆盖，保留现价；入门星尘可提前积攒，第五章极限玄产能也能快速备齐第六章部分玄账单，但不能覆盖其悟性主线和整章采购。二层／三层子阵的同存档筹资降至 13.64 分／46.54 秒，其余五个长段在 0.5 秒测试步长内实付；不是新的完整通关时间。`amplifier-stage-payments.mjs` 使用无模拟转换插件的正式模块、完整配色明细，核对 20 个输出与 14 次实付。`subarray-route-v5.mjs --capture-stage-boundaries` 只在真实升章前捕获，`--capture-funding` 也支持 `work.N`；完整复现顺序和边界见报告。
+
 - 工坊涂色布局由根节点 `data-paint-mode={st.tool === 'paint'}` 驱动，与 Toolbar 使用同一工具状态。不要恢复 `.studio:has([data-paint-toolbar]) .studio-top > :not(...)`：高亮增删 SVG 节点会让浏览器将整个工坊子树标为样式失效，未打开涂色时也会付出成本。局部关系选择器不必一概移除；先用 invalidation trace 查实际失效范围。三组悬停、响应式布局与源码指纹见 [悬停样式优化](reviews/2026-10-19/hover-styles/README.md)。
 
 - 工坊相机调度见 [相机更新与测量拆分](reviews/2026-10-19/camera-scheduling/README.md)。`FrameCamera` 每条输入同步更新 current，只合并显示提交；必须保留逐步限幅和每步锚点，不能合并净滚轮量。命中／绘图前以 `flushSync` 同步待显示相机，再调用 `drawingEvents.current` 中的新处理器；纯平移／双指移动保持按帧合并。偏好在静止 220 ms／持续操作 1 秒时写回，退出保存前 capture 同步；旧画布的回调必须核对 Game 和 canvasEpoch。依赖 StudioCanvas 按 canvasEpoch 重建；React 严格 effect 重挂载必须恢复未显示的 current，迟到旧 RAF 则按 epoch 拒绝。`useEditorState` 排除相机偏好，防止工具栏订阅它。计时应拆开 wheel、hover、pan 和精绘，关闭 Profiler；原先相机阶段约 33 ms 的 P95 不能直接当作纯缩放基线。
