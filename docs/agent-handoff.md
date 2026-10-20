@@ -1,8 +1,5 @@
 # 技术交接
 
-- 增幅阵“递阶／拱卫／柔性对应”的新几何规则仍是 [离线试算](reviews/2026-10-20/amplifier-geometry/v3-1/README.md)，未接入正式游戏。`tools/audits/amplifier-geometry-study-v3.mjs --guard-scale` 使用冻结 v3.1；不带该参数重放 v3。v0—v3 的模型和结果保留，切勿把试算 m/T、连续拥挤负载或容差平台直接当作正式经济与识别规则。真实旋转／吸附 API 的夹具单独验收；精确工具输出与 `intersect(..., 1e-4)` 的近似相切必须分开说明。
-- 增幅阵 [实际工坊验证](reviews/2026-10-20/amplifier-geometry/editor/README.md) **尚未通过主体接入验收**。隔离页面 `tests/fixtures/amplifier-editor.html` 复用真实 Studio，用 `tools/audits/amplifier-editor-server.mjs` 启动；浏览器脚本只以鼠标／键盘作画，画稿可回读。已确认原生星形与独立线段的内部交点吸附不同、附近中点会遮蔽更近交点；本轮最大线族候选去重在子循环切换处制造 33.59% 收益跳变。默认端点发现还会漏掉有限长线被支撑圆截取的内封；`coverage:'finite'` 是诊断，不能静默接入或沿用旧最佳数值。浏览器近重复圈约 1e-8 的偏差也超过旧实验 1e-9 清理边界。先明确共享墨迹的连续计分合同并处理工具一致性，再复测和重新搜索；没有改动正式几何或冻结模型。
-
 - 工坊涂色布局由根节点 `data-paint-mode={st.tool === 'paint'}` 驱动，与 Toolbar 使用同一工具状态。不要恢复 `.studio:has([data-paint-toolbar]) .studio-top > :not(...)`：高亮增删 SVG 节点会让浏览器将整个工坊子树标为样式失效，未打开涂色时也会付出成本。局部关系选择器不必一概移除；先用 invalidation trace 查实际失效范围。三组悬停、响应式布局与源码指纹见 [悬停样式优化](reviews/2026-10-19/hover-styles/README.md)。
 
 - 工坊相机调度见 [相机更新与测量拆分](reviews/2026-10-19/camera-scheduling/README.md)。`FrameCamera` 每条输入同步更新 current，只合并显示提交；必须保留逐步限幅和每步锚点，不能合并净滚轮量。命中／绘图前以 `flushSync` 同步待显示相机，再调用 `drawingEvents.current` 中的新处理器；纯平移／双指移动保持按帧合并。偏好在静止 220 ms／持续操作 1 秒时写回，退出保存前 capture 同步；旧画布的回调必须核对 Game 和 canvasEpoch。依赖 StudioCanvas 按 canvasEpoch 重建；React 严格 effect 重挂载必须恢复未显示的 current，迟到旧 RAF 则按 epoch 拒绝。`useEditorState` 排除相机偏好，防止工具栏订阅它。计时应拆开 wheel、hover、pan 和精绘，关闭 Profiler；原先相机阶段约 33 ms 的 P95 不能直接当作纯缩放基线。
