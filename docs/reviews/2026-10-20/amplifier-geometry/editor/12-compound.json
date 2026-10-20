@@ -1,0 +1,1828 @@
+{
+  "id": "12-compound",
+  "note": "通过现有六芒星快捷工具绘制两只三角形；按同外圆的最大完整线族识别一个 6/2 星封，避免子循环重复奖励。",
+  "report": {
+    "empty": false,
+    "legal": true,
+    "cost": {
+      "W": 3.4000000000000004,
+      "congestion": 8.897183710081668,
+      "L": 3.8448591855040837,
+      "eta": 1
+    },
+    "symmetry": {
+      "rotation": 6,
+      "rotationQuality": 1,
+      "mirrorQuality": 1,
+      "S": 1.42
+    },
+    "elapsedMs": 8.472500000032596,
+    "extent": 0.8200000250258047,
+    "feature": 0.410000012512902,
+    "counts": {
+      "circles": 1,
+      "lines": 6
+    },
+    "subsetAlternatives": 2,
+    "units": [
+      {
+        "i": 0,
+        "type": "star",
+        "n": 6,
+        "k": 2,
+        "quality": 1,
+        "error": 1.0629387254832774e-15,
+        "ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ],
+    "edges": [],
+    "near": [],
+    "values": [
+      {
+        "input": 0.2,
+        "output": 1.2007179768029714,
+        "m": 6.003589884014857,
+        "T": 17.751127037129955,
+        "type": "单星封",
+        "H": 0,
+        "G": 0,
+        "a": 0.27566444771089593,
+        "ring": 0,
+        "contributions": [
+          {
+            "type": "star",
+            "n": 6,
+            "k": 2,
+            "quality": 1,
+            "membership": 1,
+            "q": 3.489699375973561,
+            "crowding": 0,
+            "retention": 1,
+            "participation": 1,
+            "span": 0,
+            "chain": 1,
+            "internalOrbits": 1,
+            "supportedOrbits": 0,
+            "selfRetention": 1,
+            "value": 3.489699375973561
+          }
+        ],
+        "unitIds": [
+          0
+        ],
+        "rings": 0
+      },
+      {
+        "input": 5,
+        "output": 30.017949420074284,
+        "m": 6.003589884014857,
+        "T": 17.751127037129955,
+        "type": "单星封",
+        "H": 0,
+        "G": 0,
+        "a": 0.27566444771089593,
+        "ring": 0,
+        "contributions": [
+          {
+            "type": "star",
+            "n": 6,
+            "k": 2,
+            "quality": 1,
+            "membership": 1,
+            "q": 3.489699375973561,
+            "crowding": 0,
+            "retention": 1,
+            "participation": 1,
+            "span": 0,
+            "chain": 1,
+            "internalOrbits": 1,
+            "supportedOrbits": 0,
+            "selfRetention": 1,
+            "value": 3.489699375973561
+          }
+        ],
+        "unitIds": [
+          0
+        ],
+        "rings": 0
+      },
+      {
+        "input": 20,
+        "output": 108.81935967284606,
+        "m": 6.003589884014857,
+        "T": 17.751127037129955,
+        "type": "单星封",
+        "H": 0,
+        "G": 0,
+        "a": 0.27566444771089593,
+        "ring": 0,
+        "contributions": [
+          {
+            "type": "star",
+            "n": 6,
+            "k": 2,
+            "quality": 1,
+            "membership": 1,
+            "q": 3.489699375973561,
+            "crowding": 0,
+            "retention": 1,
+            "participation": 1,
+            "span": 0,
+            "chain": 1,
+            "internalOrbits": 1,
+            "supportedOrbits": 0,
+            "selfRetention": 1,
+            "value": 3.489699375973561
+          }
+        ],
+        "unitIds": [
+          0
+        ],
+        "rings": 0
+      },
+      {
+        "input": 80,
+        "output": 168.81935967284608,
+        "m": 6.003589884014857,
+        "T": 17.751127037129955,
+        "type": "单星封",
+        "H": 0,
+        "G": 0,
+        "a": 0.27566444771089593,
+        "ring": 0,
+        "contributions": [
+          {
+            "type": "star",
+            "n": 6,
+            "k": 2,
+            "quality": 1,
+            "membership": 1,
+            "q": 3.489699375973561,
+            "crowding": 0,
+            "retention": 1,
+            "participation": 1,
+            "span": 0,
+            "chain": 1,
+            "internalOrbits": 1,
+            "supportedOrbits": 0,
+            "selfRetention": 1,
+            "value": 3.489699375973561
+          }
+        ],
+        "unitIds": [
+          0
+        ],
+        "rings": 0
+      },
+      {
+        "input": 320,
+        "output": 408.8193596728461,
+        "m": 6.003589884014857,
+        "T": 17.751127037129955,
+        "type": "单星封",
+        "H": 0,
+        "G": 0,
+        "a": 0.27566444771089593,
+        "ring": 0,
+        "contributions": [
+          {
+            "type": "star",
+            "n": 6,
+            "k": 2,
+            "quality": 1,
+            "membership": 1,
+            "q": 3.489699375973561,
+            "crowding": 0,
+            "retention": 1,
+            "participation": 1,
+            "span": 0,
+            "chain": 1,
+            "internalOrbits": 1,
+            "supportedOrbits": 0,
+            "selfRetention": 1,
+            "value": 3.489699375973561
+          }
+        ],
+        "unitIds": [
+          0
+        ],
+        "rings": 0
+      },
+      {
+        "input": 1280,
+        "output": 1368.819359672846,
+        "m": 6.003589884014857,
+        "T": 17.751127037129955,
+        "type": "单星封",
+        "H": 0,
+        "G": 0,
+        "a": 0.27566444771089593,
+        "ring": 0,
+        "contributions": [
+          {
+            "type": "star",
+            "n": 6,
+            "k": 2,
+            "quality": 1,
+            "membership": 1,
+            "q": 3.489699375973561,
+            "crowding": 0,
+            "retention": 1,
+            "participation": 1,
+            "span": 0,
+            "chain": 1,
+            "internalOrbits": 1,
+            "supportedOrbits": 0,
+            "selfRetention": 1,
+            "value": 3.489699375973561
+          }
+        ],
+        "unitIds": [
+          0
+        ],
+        "rings": 0
+      }
+    ],
+    "doc": {
+      "circles": [
+        {
+          "x": 0,
+          "y": 0,
+          "r": 0.8200000250258045
+        }
+      ],
+      "lines": [
+        {
+          "a": {
+            "x": -0.710140852776222,
+            "y": -0.4100000125129021
+          },
+          "b": {
+            "x": 7.105427357601002e-17,
+            "y": 0.8200000250258043
+          }
+        },
+        {
+          "a": {
+            "x": -0.7101408527762222,
+            "y": -0.410000012512902
+          },
+          "b": {
+            "x": 0.7101408527762219,
+            "y": -0.4100000125129026
+          }
+        },
+        {
+          "a": {
+            "x": -7.105427357601002e-17,
+            "y": 0.820000025025804
+          },
+          "b": {
+            "x": 0.7101408527762214,
+            "y": -0.4100000125129024
+          }
+        },
+        {
+          "a": {
+            "x": -0.7101408527762217,
+            "y": 0.4100000125129024
+          },
+          "b": {
+            "x": -7.105427357601002e-17,
+            "y": -0.8200000250258042
+          }
+        },
+        {
+          "a": {
+            "x": -1.4210854715202004e-16,
+            "y": -0.8200000250258043
+          },
+          "b": {
+            "x": 0.7101408527762223,
+            "y": 0.41000001251290147
+          }
+        },
+        {
+          "a": {
+            "x": -0.7101408527762219,
+            "y": 0.4100000125129026
+          },
+          "b": {
+            "x": 0.7101408527762224,
+            "y": 0.4100000125129016
+          }
+        }
+      ],
+      "seals": [
+        {
+          "n": 6,
+          "k": 2,
+          "r": 0.8200000250258045,
+          "phase": 0.5235987755982985,
+          "c": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      ],
+      "roses": [],
+      "moons": []
+    }
+  },
+  "doc": {
+    "shapes": [
+      {
+        "id": "s1",
+        "seq": 1,
+        "prim": "circle",
+        "p": {
+          "cx": 0,
+          "cy": 0,
+          "r": 0.8200000250258044
+        }
+      },
+      {
+        "id": "s2",
+        "seq": 2,
+        "prim": "tri",
+        "p": {
+          "cx": 0,
+          "cy": 0,
+          "R": 0.8200000250258044,
+          "rot": 1.5707963267948966
+        }
+      },
+      {
+        "id": "s3",
+        "seq": 3,
+        "prim": "tri",
+        "p": {
+          "cx": 0,
+          "cy": 0,
+          "R": 0.8200000250258044,
+          "rot": 2.617993877991494
+        }
+      }
+    ],
+    "nextSeq": 4
+  },
+  "actions": [
+    {
+      "type": "tool",
+      "name": "圆"
+    },
+    {
+      "type": "drag",
+      "a": [
+        0,
+        0
+      ],
+      "b": [
+        0,
+        0.82
+      ]
+    },
+    {
+      "type": "tool",
+      "name": "星形"
+    },
+    {
+      "type": "drag",
+      "a": [
+        0,
+        0
+      ],
+      "b": [
+        0,
+        0.82
+      ]
+    },
+    {
+      "type": "key",
+      "key": "Control+a"
+    },
+    {
+      "type": "tool",
+      "name": "旋转选区"
+    },
+    {
+      "type": "rotateButton",
+      "degrees": 15
+    },
+    {
+      "type": "rotateButton",
+      "degrees": 15
+    },
+    {
+      "type": "rotateButton",
+      "degrees": 15
+    },
+    {
+      "type": "rotateButton",
+      "degrees": 15
+    },
+    {
+      "type": "rotateButton",
+      "degrees": 15
+    },
+    {
+      "type": "rotateButton",
+      "degrees": 15
+    },
+    {
+      "type": "rotateButton",
+      "degrees": 15
+    },
+    {
+      "type": "rotateButton",
+      "degrees": 15
+    },
+    {
+      "type": "rotateButton",
+      "degrees": 15
+    },
+    {
+      "type": "rotateButton",
+      "degrees": 15
+    },
+    {
+      "type": "rotateButton",
+      "degrees": 15
+    },
+    {
+      "type": "rotateButton",
+      "degrees": 15
+    },
+    {
+      "type": "rotateButton",
+      "degrees": 15
+    },
+    {
+      "type": "rotateButton",
+      "degrees": 15
+    },
+    {
+      "type": "rotateButton",
+      "degrees": 15
+    },
+    {
+      "type": "rotateButton",
+      "degrees": 15
+    },
+    {
+      "type": "rotateButton",
+      "degrees": 15
+    },
+    {
+      "type": "rotateButton",
+      "degrees": 15
+    },
+    {
+      "type": "rotateButton",
+      "degrees": 15
+    },
+    {
+      "type": "rotateButton",
+      "degrees": 15
+    },
+    {
+      "type": "rotateButton",
+      "degrees": 15
+    },
+    {
+      "type": "rotateButton",
+      "degrees": 15
+    },
+    {
+      "type": "rotateButton",
+      "degrees": 15
+    },
+    {
+      "type": "rotateButton",
+      "degrees": 15
+    },
+    {
+      "type": "key",
+      "key": "Escape"
+    },
+    {
+      "type": "key",
+      "key": "Escape"
+    },
+    {
+      "type": "tool",
+      "name": "星形"
+    },
+    {
+      "type": "tool",
+      "name": "圆"
+    },
+    {
+      "type": "drag",
+      "a": [
+        0,
+        0
+      ],
+      "b": [
+        0.18440147601627402,
+        0.25319394312085497
+      ]
+    },
+    {
+      "type": "tool",
+      "name": "星形"
+    },
+    {
+      "type": "drag",
+      "a": [
+        0,
+        0
+      ],
+      "b": [
+        0.18430147601627403,
+        0.2530939431208549
+      ]
+    },
+    {
+      "type": "tool",
+      "name": "圆"
+    },
+    {
+      "type": "drag",
+      "a": [
+        0,
+        0
+      ],
+      "b": [
+        0.0002000000000004441,
+        0.1194363913264743
+      ]
+    },
+    {
+      "type": "tool",
+      "name": "星形"
+    },
+    {
+      "type": "drag",
+      "a": [
+        0,
+        0
+      ],
+      "b": [
+        -0.00019999999999955592,
+        0.1197363913264743
+      ]
+    },
+    {
+      "type": "key",
+      "key": "v"
+    },
+    {
+      "type": "canvasClick",
+      "x": -0.03516025322959632,
+      "y": 0.01142425879883265
+    },
+    {
+      "type": "property",
+      "name": "∠ °",
+      "value": "90.000572957795"
+    },
+    {
+      "type": "property",
+      "name": "∠ °",
+      "value": "89.999427042205"
+    },
+    {
+      "type": "property",
+      "name": "∠ °",
+      "value": "90"
+    },
+    {
+      "type": "property",
+      "name": "∠ °",
+      "value": "90.05"
+    },
+    {
+      "type": "property",
+      "name": "∠ °",
+      "value": "90.6"
+    },
+    {
+      "type": "clear"
+    },
+    {
+      "type": "tool",
+      "name": "圆"
+    },
+    {
+      "type": "drag",
+      "a": [
+        0,
+        0
+      ],
+      "b": [
+        0,
+        0.35
+      ]
+    },
+    {
+      "type": "drag",
+      "a": [
+        0,
+        0.5669700415476213
+      ],
+      "b": [
+        0,
+        0.35009999999999997
+      ]
+    },
+    {
+      "type": "key",
+      "key": "v"
+    },
+    {
+      "type": "canvasClick",
+      "x": 0,
+      "y": 0.7839400830952425
+    },
+    {
+      "type": "key",
+      "key": "k"
+    },
+    {
+      "type": "construct",
+      "name": "旋转复制 ×8"
+    },
+    {
+      "type": "key",
+      "key": "Escape"
+    },
+    {
+      "type": "key",
+      "key": "Control+a"
+    },
+    {
+      "type": "tool",
+      "name": "旋转选区"
+    },
+    {
+      "type": "key",
+      "key": "Escape"
+    },
+    {
+      "type": "key",
+      "key": "Escape"
+    },
+    {
+      "type": "tool",
+      "name": "星形"
+    },
+    {
+      "type": "variant",
+      "value": "8/3"
+    },
+    {
+      "type": "drag",
+      "a": [
+        0,
+        0
+      ],
+      "b": [
+        0,
+        0.35
+      ]
+    },
+    {
+      "type": "tool",
+      "name": "圆"
+    },
+    {
+      "type": "drag",
+      "a": [
+        0,
+        0
+      ],
+      "b": [
+        -0.07228737876284541,
+        0.17510001291013733
+      ]
+    },
+    {
+      "type": "tool",
+      "name": "星形"
+    },
+    {
+      "type": "drag",
+      "a": [
+        0,
+        0
+      ],
+      "b": [
+        -0.07258737876284542,
+        0.17520001291013734
+      ]
+    },
+    {
+      "type": "tool",
+      "name": "圆"
+    },
+    {
+      "type": "drag",
+      "a": [
+        0,
+        0
+      ],
+      "b": [
+        0.00009999999999977796,
+        -0.14507475752569118
+      ]
+    },
+    {
+      "type": "tool",
+      "name": "星形"
+    },
+    {
+      "type": "drag",
+      "a": [
+        0,
+        0
+      ],
+      "b": [
+        -0.00010000000000022205,
+        -0.1447747575256912
+      ]
+    },
+    {
+      "type": "key",
+      "key": "Control+z"
+    },
+    {
+      "type": "key",
+      "key": "Control+z"
+    },
+    {
+      "type": "tool",
+      "name": "圆"
+    },
+    {
+      "type": "drag",
+      "a": [
+        0,
+        0
+      ],
+      "b": [
+        0.07258737876284564,
+        -0.00010000000000013878
+      ]
+    },
+    {
+      "type": "tool",
+      "name": "星形"
+    },
+    {
+      "type": "drag",
+      "a": [
+        0,
+        0
+      ],
+      "b": [
+        0.07238737876284564,
+        0.00019999999999986123
+      ]
+    },
+    {
+      "type": "clear"
+    },
+    {
+      "type": "tool",
+      "name": "圆"
+    },
+    {
+      "type": "drag",
+      "a": [
+        0,
+        0
+      ],
+      "b": [
+        0,
+        0.35
+      ],
+      "hint": "0°90°180°270°极角 90°r 0.350 · 90°"
+    },
+    {
+      "type": "tool",
+      "name": "星形"
+    },
+    {
+      "type": "drag",
+      "a": [
+        0,
+        0
+      ],
+      "b": [
+        0,
+        0.35
+      ],
+      "hint": "0°90°180°270°等半径 90°r 0.350 · 90°"
+    },
+    {
+      "type": "tool",
+      "name": "圆"
+    },
+    {
+      "type": "drag",
+      "a": [
+        0,
+        0
+      ],
+      "b": [
+        -0.17490001291013724,
+        0.07258737876284561
+      ],
+      "hint": "0°90°180°270°中点r 0.134 · 158°"
+    },
+    {
+      "type": "clear"
+    },
+    {
+      "type": "tool",
+      "name": "圆"
+    },
+    {
+      "type": "drag",
+      "a": [
+        0,
+        0
+      ],
+      "b": [
+        0,
+        0.35
+      ],
+      "hint": "0°90°180°270°极角 90°r 0.350 · 90°"
+    },
+    {
+      "type": "tool",
+      "name": "线段"
+    },
+    {
+      "type": "drag",
+      "a": [
+        0,
+        0.35
+      ],
+      "b": [
+        -0.2474873734152916,
+        -0.2474873734152916
+      ],
+      "hint": "0°90°180°270°线上 247.5°0.647 · 247°"
+    },
+    {
+      "type": "key",
+      "key": "v"
+    },
+    {
+      "type": "canvasClick",
+      "x": -0.1732411613907041,
+      "y": -0.06824116139070412
+    },
+    {
+      "type": "key",
+      "key": "k"
+    },
+    {
+      "type": "construct",
+      "name": "旋转复制 ×8"
+    },
+    {
+      "type": "tool",
+      "name": "圆"
+    },
+    {
+      "type": "drag",
+      "a": [
+        0,
+        0
+      ],
+      "b": [
+        -0.07238737876284558,
+        0.1751000129101376
+      ],
+      "hint": "0°90°180°270°交点r 0.189 · 112°"
+    },
+    {
+      "type": "key",
+      "key": "Control+z"
+    },
+    {
+      "type": "tool",
+      "name": "圆"
+    },
+    {
+      "type": "drag",
+      "a": [
+        0,
+        0
+      ],
+      "b": [
+        -0.1749000129101374,
+        0.07258737876284584
+      ],
+      "hint": "0°90°180°270°交点r 0.189 · 158°"
+    },
+    {
+      "type": "clear"
+    },
+    {
+      "type": "tool",
+      "name": "圆"
+    },
+    {
+      "type": "drag",
+      "a": [
+        0,
+        0
+      ],
+      "b": [
+        0,
+        0.82
+      ],
+      "hint": "0°90°180°270°极角 90°r 0.820 · 90°"
+    },
+    {
+      "type": "tool",
+      "name": "星形"
+    },
+    {
+      "type": "variant",
+      "value": "6/2"
+    },
+    {
+      "type": "drag",
+      "a": [
+        0,
+        0
+      ],
+      "b": [
+        0,
+        0.82
+      ],
+      "hint": "0°90°180°270°等半径 90°r 0.820 · 90°"
+    }
+  ],
+  "operations": [
+    {
+      "at": 42563.5,
+      "tool": "circle",
+      "shapes": 1,
+      "selection": []
+    },
+    {
+      "at": 42963.90000000037,
+      "tool": "star",
+      "shapes": 2,
+      "selection": []
+    },
+    {
+      "at": 49364,
+      "tool": "rotate",
+      "shapes": 2,
+      "selection": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "at": 49409.200000000186,
+      "tool": "rotate",
+      "shapes": 2,
+      "selection": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "at": 49459.40000000037,
+      "tool": "rotate",
+      "shapes": 2,
+      "selection": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "at": 49509.40000000037,
+      "tool": "rotate",
+      "shapes": 2,
+      "selection": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "at": 49559.90000000037,
+      "tool": "rotate",
+      "shapes": 2,
+      "selection": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "at": 49610.60000000009,
+      "tool": "rotate",
+      "shapes": 2,
+      "selection": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "at": 49659.700000000186,
+      "tool": "rotate",
+      "shapes": 2,
+      "selection": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "at": 49709.30000000028,
+      "tool": "rotate",
+      "shapes": 2,
+      "selection": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "at": 49761.80000000028,
+      "tool": "rotate",
+      "shapes": 2,
+      "selection": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "at": 49810.700000000186,
+      "tool": "rotate",
+      "shapes": 2,
+      "selection": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "at": 49859.700000000186,
+      "tool": "rotate",
+      "shapes": 2,
+      "selection": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "at": 49912.30000000028,
+      "tool": "rotate",
+      "shapes": 2,
+      "selection": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "at": 49961.30000000028,
+      "tool": "rotate",
+      "shapes": 2,
+      "selection": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "at": 50011.30000000028,
+      "tool": "rotate",
+      "shapes": 2,
+      "selection": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "at": 50059.80000000028,
+      "tool": "rotate",
+      "shapes": 2,
+      "selection": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "at": 50110,
+      "tool": "rotate",
+      "shapes": 2,
+      "selection": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "at": 50159.80000000028,
+      "tool": "rotate",
+      "shapes": 2,
+      "selection": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "at": 50209.700000000186,
+      "tool": "rotate",
+      "shapes": 2,
+      "selection": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "at": 50260,
+      "tool": "rotate",
+      "shapes": 2,
+      "selection": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "at": 50311.200000000186,
+      "tool": "rotate",
+      "shapes": 2,
+      "selection": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "at": 50360.200000000186,
+      "tool": "rotate",
+      "shapes": 2,
+      "selection": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "at": 50417.30000000028,
+      "tool": "rotate",
+      "shapes": 2,
+      "selection": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "at": 50461.80000000028,
+      "tool": "rotate",
+      "shapes": 2,
+      "selection": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "at": 50510.40000000037,
+      "tool": "rotate",
+      "shapes": 2,
+      "selection": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "at": 60978.700000000186,
+      "tool": "circle",
+      "shapes": 3,
+      "selection": []
+    },
+    {
+      "at": 61361.30000000028,
+      "tool": "star",
+      "shapes": 4,
+      "selection": []
+    },
+    {
+      "at": 62162.40000000037,
+      "tool": "circle",
+      "shapes": 5,
+      "selection": []
+    },
+    {
+      "at": 62595,
+      "tool": "star",
+      "shapes": 6,
+      "selection": []
+    },
+    {
+      "at": 108253.6000000001,
+      "tool": "select",
+      "shapes": 6,
+      "selection": [
+        "s6"
+      ]
+    },
+    {
+      "at": 108577.20000000019,
+      "tool": "select",
+      "shapes": 6,
+      "selection": [
+        "s6"
+      ]
+    },
+    {
+      "at": 108912,
+      "tool": "select",
+      "shapes": 6,
+      "selection": [
+        "s6"
+      ]
+    },
+    {
+      "at": 109243.30000000028,
+      "tool": "select",
+      "shapes": 6,
+      "selection": [
+        "s6"
+      ]
+    },
+    {
+      "at": 109562.40000000037,
+      "tool": "select",
+      "shapes": 6,
+      "selection": [
+        "s6"
+      ]
+    },
+    {
+      "at": 109990.40000000037,
+      "tool": "select",
+      "shapes": 6,
+      "selection": [
+        "s6"
+      ]
+    },
+    {
+      "at": 136512.40000000037,
+      "tool": "select",
+      "shapes": 0,
+      "selection": []
+    },
+    {
+      "at": 136926.7000000002,
+      "tool": "circle",
+      "shapes": 1,
+      "selection": []
+    },
+    {
+      "at": 137245,
+      "tool": "circle",
+      "shapes": 2,
+      "selection": []
+    },
+    {
+      "at": 142429.90000000037,
+      "tool": "select",
+      "shapes": 9,
+      "selection": [
+        "s2"
+      ]
+    },
+    {
+      "at": 143032.6000000001,
+      "tool": "rotate",
+      "shapes": 9,
+      "selection": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "at": 143092.5,
+      "tool": "rotate",
+      "shapes": 9,
+      "selection": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "at": 143159,
+      "tool": "rotate",
+      "shapes": 9,
+      "selection": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "at": 143208.30000000028,
+      "tool": "rotate",
+      "shapes": 9,
+      "selection": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "at": 143275.5,
+      "tool": "rotate",
+      "shapes": 9,
+      "selection": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "at": 143336.6000000001,
+      "tool": "rotate",
+      "shapes": 9,
+      "selection": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "at": 143401.2000000002,
+      "tool": "rotate",
+      "shapes": 9,
+      "selection": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "at": 143464.1000000001,
+      "tool": "rotate",
+      "shapes": 9,
+      "selection": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "at": 143525.30000000028,
+      "tool": "rotate",
+      "shapes": 9,
+      "selection": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "at": 143573.7000000002,
+      "tool": "rotate",
+      "shapes": 9,
+      "selection": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "at": 143624.40000000037,
+      "tool": "rotate",
+      "shapes": 9,
+      "selection": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "at": 143695.40000000037,
+      "tool": "rotate",
+      "shapes": 9,
+      "selection": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "at": 143779.30000000028,
+      "tool": "rotate",
+      "shapes": 9,
+      "selection": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "at": 143850.5,
+      "tool": "rotate",
+      "shapes": 9,
+      "selection": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "at": 143910.80000000028,
+      "tool": "rotate",
+      "shapes": 9,
+      "selection": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "at": 143978.7000000002,
+      "tool": "rotate",
+      "shapes": 9,
+      "selection": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "at": 144043.40000000037,
+      "tool": "rotate",
+      "shapes": 9,
+      "selection": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "at": 144108.5,
+      "tool": "rotate",
+      "shapes": 9,
+      "selection": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "at": 144158.80000000028,
+      "tool": "rotate",
+      "shapes": 9,
+      "selection": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "at": 144949.2000000002,
+      "tool": "rotate",
+      "shapes": 9,
+      "selection": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "at": 145059.2000000002,
+      "tool": "rotate",
+      "shapes": 9,
+      "selection": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "at": 145196.40000000037,
+      "tool": "rotate",
+      "shapes": 9,
+      "selection": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "at": 145244.7000000002,
+      "tool": "rotate",
+      "shapes": 9,
+      "selection": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "at": 145308,
+      "tool": "rotate",
+      "shapes": 9,
+      "selection": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7",
+        "s8",
+        "s9"
+      ]
+    },
+    {
+      "at": 178011.1000000001,
+      "tool": "star",
+      "shapes": 10,
+      "selection": []
+    },
+    {
+      "at": 178677.90000000037,
+      "tool": "circle",
+      "shapes": 11,
+      "selection": []
+    },
+    {
+      "at": 179093.2000000002,
+      "tool": "star",
+      "shapes": 12,
+      "selection": []
+    },
+    {
+      "at": 179779,
+      "tool": "circle",
+      "shapes": 13,
+      "selection": []
+    },
+    {
+      "at": 180210.6000000001,
+      "tool": "star",
+      "shapes": 14,
+      "selection": []
+    },
+    {
+      "at": 213464.90000000037,
+      "tool": "star",
+      "shapes": 13,
+      "selection": []
+    },
+    {
+      "at": 213498.7000000002,
+      "tool": "star",
+      "shapes": 12,
+      "selection": []
+    },
+    {
+      "at": 214244.40000000037,
+      "tool": "circle",
+      "shapes": 13,
+      "selection": []
+    },
+    {
+      "at": 214677.5,
+      "tool": "star",
+      "shapes": 14,
+      "selection": []
+    },
+    {
+      "at": 321369.3000000003,
+      "tool": "star",
+      "shapes": 0,
+      "selection": []
+    },
+    {
+      "at": 321808.6000000001,
+      "tool": "circle",
+      "shapes": 1,
+      "selection": []
+    },
+    {
+      "at": 322245.3000000003,
+      "tool": "star",
+      "shapes": 2,
+      "selection": []
+    },
+    {
+      "at": 322941,
+      "tool": "circle",
+      "shapes": 3,
+      "selection": []
+    },
+    {
+      "at": 336358.3000000003,
+      "tool": "circle",
+      "shapes": 0,
+      "selection": []
+    },
+    {
+      "at": 336742.5,
+      "tool": "circle",
+      "shapes": 1,
+      "selection": []
+    },
+    {
+      "at": 337141.3000000003,
+      "tool": "segment",
+      "shapes": 2,
+      "selection": []
+    },
+    {
+      "at": 350609.2000000002,
+      "tool": "select",
+      "shapes": 9,
+      "selection": [
+        "s2"
+      ]
+    },
+    {
+      "at": 351273.7000000002,
+      "tool": "circle",
+      "shapes": 10,
+      "selection": []
+    },
+    {
+      "at": 363437.7000000002,
+      "tool": "circle",
+      "shapes": 9,
+      "selection": []
+    },
+    {
+      "at": 364107.5,
+      "tool": "circle",
+      "shapes": 10,
+      "selection": []
+    },
+    {
+      "at": 364569.7000000002,
+      "tool": "circle",
+      "shapes": 0,
+      "selection": []
+    },
+    {
+      "at": 364957.7000000002,
+      "tool": "circle",
+      "shapes": 1,
+      "selection": []
+    },
+    {
+      "at": 365407.6000000001,
+      "tool": "star",
+      "shapes": 3,
+      "selection": []
+    }
+  ]
+}

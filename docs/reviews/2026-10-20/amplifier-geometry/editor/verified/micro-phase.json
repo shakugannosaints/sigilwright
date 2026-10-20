@@ -1,0 +1,638 @@
+[
+  {
+    "offset": -0.000572957795,
+    "units": [
+      {
+        "i": 0,
+        "type": "star",
+        "n": 5,
+        "k": 2,
+        "quality": 1,
+        "error": 4.568009044411499e-16,
+        "ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "i": 1,
+        "type": "star",
+        "n": 5,
+        "k": 2,
+        "quality": 1,
+        "error": 6.499358791433804e-16,
+        "ids": [
+          "s3",
+          "s4"
+        ]
+      },
+      {
+        "i": 2,
+        "type": "star",
+        "n": 5,
+        "k": 2,
+        "quality": 1,
+        "error": 4.486759935106968e-16,
+        "ids": [
+          "s5",
+          "s6"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "a": 0,
+        "b": 1,
+        "kind": "nested-orbit",
+        "error": 3.4376553475480766e-16,
+        "quality": 1,
+        "orbitKind": "intersection"
+      },
+      {
+        "a": 1,
+        "b": 2,
+        "kind": "nested-orbit",
+        "error": 0.000003819660110559449,
+        "quality": 0.9999993787242138,
+        "orbitKind": "intersection"
+      }
+    ],
+    "value": {
+      "input": 80,
+      "output": 443.8493350788375,
+      "m": 9.507838097326397,
+      "T": 42.76636801459325,
+      "type": "递阶",
+      "H": 1.9248461043773941,
+      "G": 0,
+      "a": 0.11041953159835485,
+      "ring": 0,
+      "contributions": [
+        {
+          "type": "star",
+          "n": 5,
+          "k": 2,
+          "quality": 1,
+          "membership": 1,
+          "q": 3.134602928097939,
+          "crowding": 0.5278640450004206,
+          "retention": 1,
+          "participation": 1,
+          "span": 1.9248461043773941,
+          "chain": 1.7699384417509578,
+          "internalOrbits": 1,
+          "supportedOrbits": 1,
+          "selfRetention": 1,
+          "value": 5.548054222065656
+        },
+        {
+          "type": "star",
+          "n": 5,
+          "k": 2,
+          "quality": 1,
+          "membership": 1,
+          "q": 3.134602928097939,
+          "crowding": 0.7639320225002103,
+          "retention": 0.9909840203749914,
+          "participation": 0.3819660112501052,
+          "span": 1.9248461043773941,
+          "chain": 1.7699384417509578,
+          "internalOrbits": 1,
+          "supportedOrbits": 1,
+          "selfRetention": 1,
+          "value": 2.100061764616879
+        },
+        {
+          "type": "star",
+          "n": 5,
+          "k": 2,
+          "quality": 1,
+          "membership": 0.9999993787242138,
+          "q": 3.134602928097939,
+          "crowding": 0.5278640450004206,
+          "retention": 1,
+          "participation": 0.14589803375031546,
+          "span": 1.9248461043773941,
+          "chain": 1.7699384417509578,
+          "internalOrbits": 1,
+          "supportedOrbits": 0,
+          "selfRetention": 1,
+          "value": 0.8094496992477046
+        }
+      ],
+      "unitIds": [
+        0,
+        1,
+        2
+      ],
+      "rings": 0
+    }
+  },
+  {
+    "offset": 0,
+    "units": [
+      {
+        "i": 0,
+        "type": "star",
+        "n": 5,
+        "k": 2,
+        "quality": 1,
+        "error": 4.568009044411499e-16,
+        "ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "i": 1,
+        "type": "star",
+        "n": 5,
+        "k": 2,
+        "quality": 1,
+        "error": 6.499358791433804e-16,
+        "ids": [
+          "s3",
+          "s4"
+        ]
+      },
+      {
+        "i": 2,
+        "type": "star",
+        "n": 5,
+        "k": 2,
+        "quality": 1,
+        "error": 4.253885555263535e-16,
+        "ids": [
+          "s5",
+          "s6"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "a": 0,
+        "b": 1,
+        "kind": "nested-orbit",
+        "error": 3.4376553475480766e-16,
+        "quality": 1,
+        "orbitKind": "intersection"
+      },
+      {
+        "a": 1,
+        "b": 2,
+        "kind": "nested-orbit",
+        "error": 1.4949408259269503e-15,
+        "quality": 1,
+        "orbitKind": "intersection"
+      }
+    ],
+    "value": {
+      "input": 80,
+      "output": 443.8495540157126,
+      "m": 9.507839410268822,
+      "T": 42.76638714836956,
+      "type": "递阶",
+      "H": 1.9248473002384139,
+      "G": 0,
+      "a": 0.11041953159835484,
+      "ring": 0,
+      "contributions": [
+        {
+          "type": "star",
+          "n": 5,
+          "k": 2,
+          "quality": 1,
+          "membership": 1,
+          "q": 3.134602928097939,
+          "crowding": 0.5278640450004206,
+          "retention": 1,
+          "participation": 1,
+          "span": 1.9248473002384139,
+          "chain": 1.7699389200953655,
+          "internalOrbits": 1,
+          "supportedOrbits": 1,
+          "selfRetention": 1,
+          "value": 5.5480557214854365
+        },
+        {
+          "type": "star",
+          "n": 5,
+          "k": 2,
+          "quality": 1,
+          "membership": 1,
+          "q": 3.134602928097939,
+          "crowding": 0.7639320225002103,
+          "retention": 0.9909840203749914,
+          "participation": 0.3819660112501052,
+          "span": 1.9248473002384139,
+          "chain": 1.7699389200953655,
+          "internalOrbits": 1,
+          "supportedOrbits": 1,
+          "selfRetention": 1,
+          "value": 2.100062332180573
+        },
+        {
+          "type": "star",
+          "n": 5,
+          "k": 2,
+          "quality": 1,
+          "membership": 1,
+          "q": 3.134602928097939,
+          "crowding": 0.5278640450004206,
+          "retention": 1,
+          "participation": 0.14589803375031546,
+          "span": 1.9248473002384139,
+          "chain": 1.7699389200953655,
+          "internalOrbits": 1,
+          "supportedOrbits": 0,
+          "selfRetention": 1,
+          "value": 0.809450420901913
+        }
+      ],
+      "unitIds": [
+        0,
+        1,
+        2
+      ],
+      "rings": 0
+    }
+  },
+  {
+    "offset": 0.000572957795,
+    "units": [
+      {
+        "i": 0,
+        "type": "star",
+        "n": 5,
+        "k": 2,
+        "quality": 1,
+        "error": 4.568009044411499e-16,
+        "ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "i": 1,
+        "type": "star",
+        "n": 5,
+        "k": 2,
+        "quality": 1,
+        "error": 6.499358791433804e-16,
+        "ids": [
+          "s3",
+          "s4"
+        ]
+      },
+      {
+        "i": 2,
+        "type": "star",
+        "n": 5,
+        "k": 2,
+        "quality": 1,
+        "error": 4.486821474875892e-16,
+        "ids": [
+          "s5",
+          "s6"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "a": 0,
+        "b": 1,
+        "kind": "nested-orbit",
+        "error": 3.4376553475480766e-16,
+        "quality": 1,
+        "orbitKind": "intersection"
+      },
+      {
+        "a": 1,
+        "b": 2,
+        "kind": "nested-orbit",
+        "error": 0.0000038196601131386005,
+        "quality": 0.9999993787242121,
+        "orbitKind": "intersection"
+      }
+    ],
+    "value": {
+      "input": 80,
+      "output": 443.8493350788368,
+      "m": 9.507838097326392,
+      "T": 42.76636801459319,
+      "type": "递阶",
+      "H": 1.9248461043773908,
+      "G": 0,
+      "a": 0.11041953159835485,
+      "ring": 0,
+      "contributions": [
+        {
+          "type": "star",
+          "n": 5,
+          "k": 2,
+          "quality": 1,
+          "membership": 1,
+          "q": 3.134602928097939,
+          "crowding": 0.5278640450004206,
+          "retention": 1,
+          "participation": 1,
+          "span": 1.9248461043773908,
+          "chain": 1.7699384417509565,
+          "internalOrbits": 1,
+          "supportedOrbits": 1,
+          "selfRetention": 1,
+          "value": 5.548054222065652
+        },
+        {
+          "type": "star",
+          "n": 5,
+          "k": 2,
+          "quality": 1,
+          "membership": 1,
+          "q": 3.134602928097939,
+          "crowding": 0.7639320225002103,
+          "retention": 0.9909840203749914,
+          "participation": 0.3819660112501052,
+          "span": 1.9248461043773908,
+          "chain": 1.7699384417509565,
+          "internalOrbits": 1,
+          "supportedOrbits": 1,
+          "selfRetention": 1,
+          "value": 2.1000617646168775
+        },
+        {
+          "type": "star",
+          "n": 5,
+          "k": 2,
+          "quality": 1,
+          "membership": 0.9999993787242121,
+          "q": 3.134602928097939,
+          "crowding": 0.5278640450004206,
+          "retention": 1,
+          "participation": 0.14589803375031546,
+          "span": 1.9248461043773908,
+          "chain": 1.7699384417509565,
+          "internalOrbits": 1,
+          "supportedOrbits": 0,
+          "selfRetention": 1,
+          "value": 0.8094496992477026
+        }
+      ],
+      "unitIds": [
+        0,
+        1,
+        2
+      ],
+      "rings": 0
+    }
+  },
+  {
+    "offset": 0.05,
+    "units": [
+      {
+        "i": 0,
+        "type": "star",
+        "n": 5,
+        "k": 2,
+        "quality": 1,
+        "error": 4.568009044411499e-16,
+        "ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "i": 1,
+        "type": "star",
+        "n": 5,
+        "k": 2,
+        "quality": 1,
+        "error": 6.499358791433804e-16,
+        "ids": [
+          "s3",
+          "s4"
+        ]
+      },
+      {
+        "i": 2,
+        "type": "star",
+        "n": 5,
+        "k": 2,
+        "quality": 1,
+        "error": 5.380786904129136e-16,
+        "ids": [
+          "s5",
+          "s6"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "a": 0,
+        "b": 1,
+        "kind": "nested-orbit",
+        "error": 3.4376553475480766e-16,
+        "quality": 1,
+        "orbitKind": "intersection"
+      },
+      {
+        "a": 1,
+        "b": 2,
+        "kind": "nested-orbit",
+        "error": 0.00033332821577581354,
+        "quality": 0.9805343064533081,
+        "orbitKind": "intersection"
+      }
+    ],
+    "value": {
+      "input": 80,
+      "output": 436.8363234068846,
+      "m": 9.462476412641308,
+      "T": 42.16689134563967,
+      "type": "递阶",
+      "H": 1.8873788125677957,
+      "G": 0,
+      "a": 0.11041953159835484,
+      "ring": 0,
+      "contributions": [
+        {
+          "type": "star",
+          "n": 5,
+          "k": 2,
+          "quality": 1,
+          "membership": 1,
+          "q": 3.134602928097939,
+          "crowding": 0.5278640450004206,
+          "retention": 1,
+          "participation": 1,
+          "span": 1.8873788125677957,
+          "chain": 1.7549515250271184,
+          "internalOrbits": 1,
+          "supportedOrbits": 1,
+          "selfRetention": 1,
+          "value": 5.501076189019948
+        },
+        {
+          "type": "star",
+          "n": 5,
+          "k": 2,
+          "quality": 1,
+          "membership": 1,
+          "q": 3.134602928097939,
+          "crowding": 0.7639320225002103,
+          "retention": 0.9909840203749914,
+          "participation": 0.3819660112501052,
+          "span": 1.8873788125677957,
+          "chain": 1.7549515250271184,
+          "internalOrbits": 1,
+          "supportedOrbits": 1,
+          "selfRetention": 1,
+          "value": 2.0822795355637056
+        },
+        {
+          "type": "star",
+          "n": 5,
+          "k": 2,
+          "quality": 1,
+          "membership": 0.9805343064533081,
+          "q": 3.134602928097939,
+          "crowding": 0.5278640450004206,
+          "retention": 1,
+          "participation": 0.14589803375031546,
+          "span": 1.8873788125677957,
+          "chain": 1.7549515250271184,
+          "internalOrbits": 1,
+          "supportedOrbits": 0,
+          "selfRetention": 1,
+          "value": 0.7869731078277028
+        }
+      ],
+      "unitIds": [
+        0,
+        1,
+        2
+      ],
+      "rings": 0
+    }
+  },
+  {
+    "offset": 0.61,
+    "units": [
+      {
+        "i": 0,
+        "type": "star",
+        "n": 5,
+        "k": 2,
+        "quality": 1,
+        "error": 4.568009044411499e-16,
+        "ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "i": 1,
+        "type": "star",
+        "n": 5,
+        "k": 2,
+        "quality": 1,
+        "error": 6.499358791433804e-16,
+        "ids": [
+          "s3",
+          "s4"
+        ]
+      },
+      {
+        "i": 2,
+        "type": "star",
+        "n": 5,
+        "k": 2,
+        "quality": 1,
+        "error": 6.859184355659743e-16,
+        "ids": [
+          "s5",
+          "s6"
+        ]
+      }
+    ],
+    "edges": [
+      {
+        "a": 0,
+        "b": 1,
+        "kind": "nested-orbit",
+        "error": 3.4376553475480766e-16,
+        "quality": 1,
+        "orbitKind": "intersection"
+      }
+    ],
+    "value": {
+      "input": 80,
+      "output": 151.92781047981356,
+      "m": 7.009593954394729,
+      "T": 11.96883034455494,
+      "type": "复合星封",
+      "H": 0,
+      "G": 0,
+      "a": 0.11041953159835485,
+      "ring": 0,
+      "contributions": [
+        {
+          "type": "star",
+          "n": 5,
+          "k": 2,
+          "quality": 1,
+          "membership": 1,
+          "q": 3.134602928097939,
+          "crowding": 0.5278640450004206,
+          "retention": 1,
+          "participation": 1,
+          "span": 0,
+          "chain": 1,
+          "internalOrbits": 1,
+          "supportedOrbits": 1,
+          "selfRetention": 1,
+          "value": 3.134602928097939
+        },
+        {
+          "type": "star",
+          "n": 5,
+          "k": 2,
+          "quality": 1,
+          "membership": 1,
+          "q": 3.134602928097939,
+          "crowding": 0.7639320225002103,
+          "retention": 0.9909840203749914,
+          "participation": 0.3819660112501052,
+          "span": 0,
+          "chain": 1,
+          "internalOrbits": 1,
+          "supportedOrbits": 1,
+          "selfRetention": 1,
+          "value": 1.1865168387095644
+        },
+        {
+          "type": "star",
+          "n": 5,
+          "k": 2,
+          "quality": 1,
+          "membership": 0,
+          "q": 3.134602928097939,
+          "crowding": 0.5278640450004206,
+          "retention": 1,
+          "participation": 0.14589803375031546,
+          "span": 0,
+          "chain": 1,
+          "internalOrbits": 1,
+          "supportedOrbits": 0,
+          "selfRetention": 1,
+          "value": 0
+        }
+      ],
+      "unitIds": [
+        0,
+        1
+      ],
+      "rings": 0
+    }
+  }
+]

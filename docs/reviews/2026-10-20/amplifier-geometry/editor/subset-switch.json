@@ -1,0 +1,374 @@
+[
+  {
+    "offset": 0.00399,
+    "units": [
+      {
+        "i": 0,
+        "type": "star",
+        "n": 6,
+        "k": 2,
+        "quality": 0.000018747378724426333,
+        "error": 0.003989997353284306,
+        "ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ],
+    "value": {
+      "input": 80,
+      "output": 100.52361501382008,
+      "m": 1.6488794968044944,
+      "T": 31.629316560149814,
+      "type": "自由圆线",
+      "H": 0,
+      "G": 0,
+      "a": 0,
+      "ring": 0,
+      "contributions": [],
+      "unitIds": [],
+      "rings": 0
+    },
+    "doc": {
+      "shapes": [
+        {
+          "id": "s1",
+          "seq": 1,
+          "prim": "circle",
+          "p": {
+            "cx": 0,
+            "cy": 0,
+            "r": 0.8200000250258044
+          }
+        },
+        {
+          "id": "s2",
+          "seq": 2,
+          "prim": "tri",
+          "p": {
+            "cx": 0,
+            "cy": 0,
+            "R": 0.8200000250258044,
+            "rot": 1.5747863267948967
+          }
+        },
+        {
+          "id": "s3",
+          "seq": 3,
+          "prim": "tri",
+          "p": {
+            "cx": 0,
+            "cy": 0,
+            "R": 0.8200000250258044,
+            "rot": 2.617993877991494
+          }
+        }
+      ],
+      "nextSeq": 4
+    }
+  },
+  {
+    "offset": 0.004,
+    "units": [
+      {
+        "i": 0,
+        "type": "star",
+        "n": 6,
+        "k": 2,
+        "quality": 1.3347101202043632e-12,
+        "error": 0.003999997333333895,
+        "ids": [
+          "s1",
+          "s2",
+          "s3"
+        ]
+      }
+    ],
+    "value": {
+      "input": 80,
+      "output": 100.52361501382008,
+      "m": 1.6488794968044944,
+      "T": 31.629316560149814,
+      "type": "自由圆线",
+      "H": 0,
+      "G": 0,
+      "a": 0,
+      "ring": 0,
+      "contributions": [],
+      "unitIds": [],
+      "rings": 0
+    },
+    "doc": {
+      "shapes": [
+        {
+          "id": "s1",
+          "seq": 1,
+          "prim": "circle",
+          "p": {
+            "cx": 0,
+            "cy": 0,
+            "r": 0.8200000250258044
+          }
+        },
+        {
+          "id": "s2",
+          "seq": 2,
+          "prim": "tri",
+          "p": {
+            "cx": 0,
+            "cy": 0,
+            "R": 0.8200000250258044,
+            "rot": 1.5747963267948968
+          }
+        },
+        {
+          "id": "s3",
+          "seq": 3,
+          "prim": "tri",
+          "p": {
+            "cx": 0,
+            "cy": 0,
+            "R": 0.8200000250258044,
+            "rot": 2.617993877991494
+          }
+        }
+      ],
+      "nextSeq": 4
+    }
+  },
+  {
+    "offset": 0.00401,
+    "units": [
+      {
+        "i": 0,
+        "type": "star",
+        "n": 3,
+        "k": 1,
+        "quality": 1,
+        "error": 1.2008898127460172e-15,
+        "ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "i": 1,
+        "type": "star",
+        "n": 3,
+        "k": 1,
+        "quality": 1,
+        "error": 7.021666937153407e-16,
+        "ids": [
+          "s1",
+          "s3"
+        ]
+      }
+    ],
+    "value": {
+      "input": 80,
+      "output": 134.29323491158854,
+      "m": 3.5500422319563323,
+      "T": 21.291112057362305,
+      "type": "单星封",
+      "H": 0,
+      "G": 0,
+      "a": 0.4134966715663438,
+      "ring": 0,
+      "contributions": [
+        {
+          "type": "star",
+          "n": 3,
+          "k": 1,
+          "quality": 1,
+          "membership": 1,
+          "q": 1.584962500721156,
+          "crowding": 1,
+          "retention": 0.85,
+          "participation": 1,
+          "span": 0,
+          "chain": 1,
+          "internalOrbits": 0,
+          "supportedOrbits": 0,
+          "selfRetention": 1,
+          "value": 1.3472181256129827
+        },
+        {
+          "type": "star",
+          "n": 3,
+          "k": 1,
+          "quality": 1,
+          "membership": 0,
+          "q": 1.584962500721156,
+          "crowding": 1,
+          "retention": 0.85,
+          "participation": 1,
+          "span": 0,
+          "chain": 1,
+          "internalOrbits": 0,
+          "supportedOrbits": 0,
+          "selfRetention": 1,
+          "value": 0
+        }
+      ],
+      "unitIds": [
+        0
+      ],
+      "rings": 0
+    },
+    "doc": {
+      "shapes": [
+        {
+          "id": "s1",
+          "seq": 1,
+          "prim": "circle",
+          "p": {
+            "cx": 0,
+            "cy": 0,
+            "r": 0.8200000250258044
+          }
+        },
+        {
+          "id": "s2",
+          "seq": 2,
+          "prim": "tri",
+          "p": {
+            "cx": 0,
+            "cy": 0,
+            "R": 0.8200000250258044,
+            "rot": 1.5748063267948964
+          }
+        },
+        {
+          "id": "s3",
+          "seq": 3,
+          "prim": "tri",
+          "p": {
+            "cx": 0,
+            "cy": 0,
+            "R": 0.8200000250258044,
+            "rot": 2.617993877991494
+          }
+        }
+      ],
+      "nextSeq": 4
+    }
+  },
+  {
+    "offset": 0.00402,
+    "units": [
+      {
+        "i": 0,
+        "type": "star",
+        "n": 3,
+        "k": 1,
+        "quality": 1,
+        "error": 2.775557561562893e-16,
+        "ids": [
+          "s1",
+          "s2"
+        ]
+      },
+      {
+        "i": 1,
+        "type": "star",
+        "n": 3,
+        "k": 1,
+        "quality": 1,
+        "error": 8.005932084973448e-16,
+        "ids": [
+          "s1",
+          "s3"
+        ]
+      }
+    ],
+    "value": {
+      "input": 80,
+      "output": 134.29323491158857,
+      "m": 3.5500422319563323,
+      "T": 21.29111205736231,
+      "type": "单星封",
+      "H": 0,
+      "G": 0,
+      "a": 0.41349667156634384,
+      "ring": 0,
+      "contributions": [
+        {
+          "type": "star",
+          "n": 3,
+          "k": 1,
+          "quality": 1,
+          "membership": 1,
+          "q": 1.584962500721156,
+          "crowding": 1,
+          "retention": 0.85,
+          "participation": 1,
+          "span": 0,
+          "chain": 1,
+          "internalOrbits": 0,
+          "supportedOrbits": 0,
+          "selfRetention": 1,
+          "value": 1.3472181256129827
+        },
+        {
+          "type": "star",
+          "n": 3,
+          "k": 1,
+          "quality": 1,
+          "membership": 0,
+          "q": 1.584962500721156,
+          "crowding": 1,
+          "retention": 0.85,
+          "participation": 1,
+          "span": 0,
+          "chain": 1,
+          "internalOrbits": 0,
+          "supportedOrbits": 0,
+          "selfRetention": 1,
+          "value": 0
+        }
+      ],
+      "unitIds": [
+        0
+      ],
+      "rings": 0
+    },
+    "doc": {
+      "shapes": [
+        {
+          "id": "s1",
+          "seq": 1,
+          "prim": "circle",
+          "p": {
+            "cx": 0,
+            "cy": 0,
+            "r": 0.8200000250258044
+          }
+        },
+        {
+          "id": "s2",
+          "seq": 2,
+          "prim": "tri",
+          "p": {
+            "cx": 0,
+            "cy": 0,
+            "R": 0.8200000250258044,
+            "rot": 1.5748163267948965
+          }
+        },
+        {
+          "id": "s3",
+          "seq": 3,
+          "prim": "tri",
+          "p": {
+            "cx": 0,
+            "cy": 0,
+            "R": 0.8200000250258044,
+            "rot": 2.617993877991494
+          }
+        }
+      ],
+      "nextSeq": 4
+    }
+  }
+]
