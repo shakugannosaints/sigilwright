@@ -4,6 +4,7 @@ shots/
 tools/simulator/.audit/
 
 # Local browser / test runner output
+/.playwright-cli/
 /test-results/
 /playwright-report/
 /blob-report/
