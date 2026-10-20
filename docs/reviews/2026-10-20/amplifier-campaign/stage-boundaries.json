@@ -1,0 +1,1459 @@
+{
+  "method": {
+    "source": "Two completed, paid campaigns; archived observations only, no new simulation or price changes.",
+    "previousChapterEnvelope": "Combine independently observed peak stock and peak production from the previous chapter. They need not coexist; this deliberately favors carryover within the recorded samples. It does not bound unsearched builds or unrecorded states.",
+    "frozenSeconds": "max(0, bill - observed previous peak stock) / observed previous peak rate; no future investment, reset or chapter multiplier. Null means no production observed and stock insufficient.",
+    "exclusions": "Six introductory Stardust purchases are excluded: prestige currency is not a constant production stream.",
+    "waits": "The purchase controller defers frozen shortages above 600 seconds. Max purchased wait alone cannot prove absence of a time wall. Batch sums include sequential purchases even when the route does not use every law."
+  },
+  "validation": {
+    "sourceChecks": 376,
+    "archiveChecks": 4,
+    "materialReceipts": 44,
+    "coveredByPreviousPeakStock": 0,
+    "noPreviousProductionObserved": 10,
+    "chapterEntryBillCount": 30,
+    "affordableAtChapterEntry": 0,
+    "shortestFrozenPreviousChapterSeconds": "90124681103.59245"
+  },
+  "results": {
+    "ordinary": {
+      "receipts": [
+        {
+          "id": "r.amp.wheel",
+          "level": 2,
+          "ward": 3,
+          "currency": "aether",
+          "cost": "5.940000000000012e20",
+          "paidAt": 7691.717675380625,
+          "label": "r.ins",
+          "actualFundingSeconds": 227.43930934532818,
+          "previousChapter": 2,
+          "previousPeakStock": "0",
+          "previousPeakRate": "0",
+          "previousStockFraction": "0",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": null,
+          "previousProductionObserved": false
+        },
+        {
+          "id": "r.amp.petals",
+          "level": 2,
+          "ward": 3,
+          "currency": "aether",
+          "cost": "1.1880000000000026e21",
+          "paidAt": 8146.661606854697,
+          "label": "r.ins",
+          "actualFundingSeconds": 454.9439314740721,
+          "previousChapter": 2,
+          "previousPeakStock": "0",
+          "previousPeakRate": "0",
+          "previousStockFraction": "0",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": null,
+          "previousProductionObserved": false
+        },
+        {
+          "id": "r.amp.tangent",
+          "level": 2,
+          "ward": 3,
+          "currency": "aether",
+          "cost": "1.1880000000000026e21",
+          "paidAt": 8601.60553830602,
+          "label": "r.ins",
+          "actualFundingSeconds": 454.943931451322,
+          "previousChapter": 2,
+          "previousPeakStock": "0",
+          "previousPeakRate": "0",
+          "previousStockFraction": "0",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": null,
+          "previousProductionObserved": false
+        },
+        {
+          "id": "r.amp.align",
+          "level": 1,
+          "ward": 3,
+          "currency": "aether",
+          "cost": "2.9700000000000055e20",
+          "paidAt": 8715.34152113473,
+          "label": "r.ins",
+          "actualFundingSeconds": 113.7359828287099,
+          "previousChapter": 2,
+          "previousPeakStock": "0",
+          "previousPeakRate": "0",
+          "previousStockFraction": "0",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": null,
+          "previousProductionObserved": false
+        },
+        {
+          "id": "r.amp.outlets",
+          "level": 1,
+          "ward": 3,
+          "currency": "aether",
+          "cost": "2.9700000000000055e20",
+          "paidAt": 8829.07750399756,
+          "label": "r.ins",
+          "actualFundingSeconds": 113.7359828628305,
+          "previousChapter": 2,
+          "previousPeakStock": "0",
+          "previousPeakRate": "0",
+          "previousStockFraction": "0",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": null,
+          "previousProductionObserved": false
+        },
+        {
+          "id": "r.amp.align",
+          "level": 2,
+          "ward": 4,
+          "currency": "insight",
+          "cost": "8.659999999999862e110",
+          "paidAt": 11768.31230942133,
+          "label": "r.sub.curve",
+          "actualFundingSeconds": 64.29215001713965,
+          "previousChapter": 3,
+          "previousPeakStock": "1.4488746475259953e84",
+          "previousPeakRate": "4.050324331455109e92",
+          "previousStockFraction": "1.6730654128475964e-27",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": "2.138100381923907e18",
+          "previousProductionObserved": true
+        },
+        {
+          "id": "r.amp.outlets",
+          "level": 2,
+          "ward": 4,
+          "currency": "insight",
+          "cost": "8.659999999999862e110",
+          "paidAt": 11820.026451911026,
+          "label": "r.sub.curve",
+          "actualFundingSeconds": 51.714142489696314,
+          "previousChapter": 3,
+          "previousPeakStock": "1.4488746475259953e84",
+          "previousPeakRate": "4.050324331455109e92",
+          "previousStockFraction": "1.6730654128475964e-27",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": "2.138100381923907e18",
+          "previousProductionObserved": true
+        },
+        {
+          "id": "r.amp.wheel",
+          "level": 3,
+          "ward": 4,
+          "currency": "insight",
+          "cost": "8.000000000000004e118",
+          "paidAt": 14826.8507102532,
+          "label": "r.amp.8",
+          "actualFundingSeconds": 130.81079346043225,
+          "previousChapter": 3,
+          "previousPeakStock": "1.4488746475259953e84",
+          "previousPeakRate": "4.050324331455109e92",
+          "previousStockFraction": "1.8110933094074935e-35",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": "1.9751504682900154e26",
+          "previousProductionObserved": true
+        },
+        {
+          "id": "r.amp.petals",
+          "level": 3,
+          "ward": 4,
+          "currency": "insight",
+          "cost": "1.6000000000000008e119",
+          "paidAt": 15088.472297161565,
+          "label": "r.amp.8",
+          "actualFundingSeconds": 261.6215869083644,
+          "previousChapter": 3,
+          "previousPeakStock": "1.4488746475259953e84",
+          "previousPeakRate": "4.050324331455109e92",
+          "previousStockFraction": "9.055466547037467e-36",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": "3.9503009365800317e26",
+          "previousProductionObserved": true
+        },
+        {
+          "id": "r.amp.tangent",
+          "level": 3,
+          "ward": 4,
+          "currency": "insight",
+          "cost": "1.6000000000000008e119",
+          "paidAt": 15350.093884056849,
+          "label": "r.amp.8",
+          "actualFundingSeconds": 261.62158689528405,
+          "previousChapter": 3,
+          "previousPeakStock": "1.4488746475259953e84",
+          "previousPeakRate": "4.050324331455109e92",
+          "previousStockFraction": "9.055466547037467e-36",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": "3.9503009365800317e26",
+          "previousProductionObserved": true
+        },
+        {
+          "id": "r.amp.align",
+          "level": 3,
+          "ward": 4,
+          "currency": "insight",
+          "cost": "8.000000000000004e118",
+          "paidAt": 15480.90467749141,
+          "label": "r.amp.8",
+          "actualFundingSeconds": 130.81079343456076,
+          "previousChapter": 3,
+          "previousPeakStock": "1.4488746475259953e84",
+          "previousPeakRate": "4.050324331455109e92",
+          "previousStockFraction": "1.8110933094074935e-35",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": "1.9751504682900154e26",
+          "previousProductionObserved": true
+        },
+        {
+          "id": "r.amp.outlets",
+          "level": 3,
+          "ward": 4,
+          "currency": "insight",
+          "cost": "8.000000000000004e118",
+          "paidAt": 15611.715470939052,
+          "label": "r.amp.8",
+          "actualFundingSeconds": 130.81079344764294,
+          "previousChapter": 3,
+          "previousPeakStock": "1.4488746475259953e84",
+          "previousPeakRate": "4.050324331455109e92",
+          "previousStockFraction": "1.8110933094074935e-35",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": "1.9751504682900154e26",
+          "previousProductionObserved": true
+        },
+        {
+          "id": "r.amp.align",
+          "level": 4,
+          "ward": 5,
+          "currency": "insight",
+          "cost": "1.6720000000000015e139",
+          "paidAt": 27657.78493905981,
+          "label": "r.sub.inscription",
+          "actualFundingSeconds": 187.95555061267805,
+          "previousChapter": 4,
+          "previousPeakStock": "1.600000000159997e119",
+          "previousPeakRate": "5.952394066658909e117",
+          "previousStockFraction": "9.569377991387533e-21",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": "2.8089538113166266e21",
+          "previousProductionObserved": true
+        },
+        {
+          "id": "r.amp.outlets",
+          "level": 4,
+          "ward": 5,
+          "currency": "insight",
+          "cost": "1.6720000000000015e139",
+          "paidAt": 27755.879205367037,
+          "label": "r.sub.inscription",
+          "actualFundingSeconds": 98.09426630722737,
+          "previousChapter": 4,
+          "previousPeakStock": "1.600000000159997e119",
+          "previousPeakRate": "5.952394066658909e117",
+          "previousStockFraction": "9.569377991387533e-21",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": "2.8089538113166266e21",
+          "previousProductionObserved": true
+        },
+        {
+          "id": "r.amp.wheel",
+          "level": 4,
+          "ward": 5,
+          "currency": "aether",
+          "cost": "4.219999999999987e38",
+          "paidAt": 32176.403997119138,
+          "label": "r.sub.full",
+          "actualFundingSeconds": 266.87489097305297,
+          "previousChapter": 4,
+          "previousPeakStock": "4.183907053606822e25",
+          "previousPeakRate": "4.682402143702102e27",
+          "previousStockFraction": "9.914471691011457e-14",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": "90124681103.59836",
+          "previousProductionObserved": true
+        },
+        {
+          "id": "r.amp.petals",
+          "level": 4,
+          "ward": 5,
+          "currency": "aether",
+          "cost": "8.439999999999975e38",
+          "paidAt": 32710.153779304117,
+          "label": "r.sub.full",
+          "actualFundingSeconds": 533.7497821849793,
+          "previousChapter": 4,
+          "previousPeakStock": "4.183907053606822e25",
+          "previousPeakRate": "4.682402143702102e27",
+          "previousStockFraction": "4.9572358455057275e-14",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": "180249362207.20557",
+          "previousProductionObserved": true
+        },
+        {
+          "id": "r.amp.tangent",
+          "level": 4,
+          "ward": 5,
+          "currency": "aether",
+          "cost": "8.439999999999975e38",
+          "paidAt": 33243.90356146241,
+          "label": "r.sub.full",
+          "actualFundingSeconds": 533.749782158291,
+          "previousChapter": 4,
+          "previousPeakStock": "4.183907053606822e25",
+          "previousPeakRate": "4.682402143702102e27",
+          "previousStockFraction": "4.9572358455057275e-14",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": "180249362207.20557",
+          "previousProductionObserved": true
+        },
+        {
+          "id": "r.amp.wheel",
+          "level": 5,
+          "ward": 6,
+          "currency": "insight",
+          "cost": "2.739999999999972e196",
+          "paidAt": 63805.69257620198,
+          "label": "r.sub.follow4",
+          "actualFundingSeconds": 18.611097467146465,
+          "previousChapter": 5,
+          "previousPeakStock": "1.6720000001671973e139",
+          "previousPeakRate": "6.938703687239064e139",
+          "previousStockFraction": "6.10218978163217e-58",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": "3.9488644039362746e56",
+          "previousProductionObserved": true
+        },
+        {
+          "id": "r.amp.petals",
+          "level": 5,
+          "ward": 6,
+          "currency": "insight",
+          "cost": "5.4799999999999445e196",
+          "paidAt": 63822.88450169731,
+          "label": "r.sub.follow4",
+          "actualFundingSeconds": 17.19192549532454,
+          "previousChapter": 5,
+          "previousPeakStock": "1.6720000001671973e139",
+          "previousPeakRate": "6.938703687239064e139",
+          "previousStockFraction": "3.0510948908160844e-58",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": "7.897728807872551e56",
+          "previousProductionObserved": true
+        },
+        {
+          "id": "r.amp.tangent",
+          "level": 5,
+          "ward": 6,
+          "currency": "insight",
+          "cost": "5.4799999999999445e196",
+          "paidAt": 63834.53848533019,
+          "label": "r.sub.follow4",
+          "actualFundingSeconds": 11.653983632881136,
+          "previousChapter": 5,
+          "previousPeakStock": "1.6720000001671973e139",
+          "previousPeakRate": "6.938703687239064e139",
+          "previousStockFraction": "3.0510948908160844e-58",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": "7.897728807872551e56",
+          "previousProductionObserved": true
+        },
+        {
+          "id": "r.amp.align",
+          "level": 5,
+          "ward": 6,
+          "currency": "insight",
+          "cost": "2.739999999999972e196",
+          "paidAt": 63840.36547714605,
+          "label": "r.sub.follow4",
+          "actualFundingSeconds": 5.826991815862129,
+          "previousChapter": 5,
+          "previousPeakStock": "1.6720000001671973e139",
+          "previousPeakRate": "6.938703687239064e139",
+          "previousStockFraction": "6.10218978163217e-58",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": "3.9488644039362746e56",
+          "previousProductionObserved": true
+        },
+        {
+          "id": "r.amp.outlets",
+          "level": 5,
+          "ward": 6,
+          "currency": "insight",
+          "cost": "2.739999999999972e196",
+          "paidAt": 63846.192468962494,
+          "label": "r.sub.follow4",
+          "actualFundingSeconds": 5.826991816444206,
+          "previousChapter": 5,
+          "previousPeakStock": "1.6720000001671973e139",
+          "previousPeakRate": "6.938703687239064e139",
+          "previousStockFraction": "6.10218978163217e-58",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": "3.9488644039362746e56",
+          "previousProductionObserved": true
+        }
+      ],
+      "envelopes": {
+        "1": {
+          "rates": {
+            "aether": {
+              "value": "0",
+              "label": "prefix snapshot",
+              "t": 30
+            }
+          },
+          "stocks": {
+            "insight": {
+              "value": "7988274682828479",
+              "label": "r.course.1.4",
+              "t": 3540
+            },
+            "aether": {
+              "value": "0",
+              "label": "prefix snapshot",
+              "t": 30
+            }
+          }
+        },
+        "2": {
+          "rates": {
+            "insight": {
+              "value": "15156411417279.176",
+              "label": "prefix snapshot",
+              "t": 3630
+            },
+            "aether": {
+              "value": "0",
+              "label": "prefix snapshot",
+              "t": 3540
+            }
+          },
+          "stocks": {
+            "insight": {
+              "value": "1.2306887044957464e54",
+              "label": "r.junction2",
+              "t": 5642.5
+            },
+            "aether": {
+              "value": "0",
+              "label": "prefix snapshot",
+              "t": 3540
+            }
+          }
+        },
+        "3": {
+          "rates": {
+            "insight": {
+              "value": "4.050324331455109e92",
+              "label": "chapter3-end",
+              "t": 11036.312413576183
+            },
+            "aether": {
+              "value": "3.932875799646269e18",
+              "label": "chapter3-end",
+              "t": 11036.312413576183
+            }
+          },
+          "stocks": {
+            "insight": {
+              "value": "1.4488746475259953e84",
+              "label": "r.sub.depth2",
+              "t": 11036.312413576183
+            },
+            "aether": {
+              "value": "1.1880000001187996e21",
+              "label": "r.ins",
+              "t": 7691.717675380625
+            }
+          }
+        },
+        "4": {
+          "rates": {
+            "insight": {
+              "value": "5.952394066658909e117",
+              "label": "r.sub.cycle",
+              "t": 21394.027019939742
+            },
+            "aether": {
+              "value": "4.682402143702102e27",
+              "label": "r.sub.cycle",
+              "t": 21394.027019939742
+            }
+          },
+          "stocks": {
+            "insight": {
+              "value": "1.600000000159997e119",
+              "label": "r.amp.8",
+              "t": 14826.8507102532
+            },
+            "aether": {
+              "value": "4.183907053606822e25",
+              "label": "r.amp.8",
+              "t": 14826.8507102532
+            }
+          }
+        },
+        "5": {
+          "rates": {
+            "insight": {
+              "value": "6.938703687239064e139",
+              "label": "r.sub.depth5",
+              "t": 36677.86246815872
+            },
+            "aether": {
+              "value": "1.5812652823710098e36",
+              "label": "r.sub.depth5",
+              "t": 36677.86246815872
+            }
+          },
+          "stocks": {
+            "insight": {
+              "value": "1.6720000001671973e139",
+              "label": "r.sub.inscription",
+              "t": 27469.82938844713
+            },
+            "aether": {
+              "value": "8.440000000843954e38",
+              "label": "r.sub.full",
+              "t": 32176.403997119138
+            }
+          }
+        },
+        "6": {
+          "rates": {
+            "insight": {
+              "value": "7.148949092519618e197",
+              "label": "work6",
+              "t": 63926.498347527966
+            },
+            "aether": {
+              "value": "1.3199683262035249e50",
+              "label": "work6",
+              "t": 63926.498347527966
+            }
+          },
+          "stocks": {
+            "insight": {
+              "value": "5.480000000547931e196",
+              "label": "r.sub.follow4",
+              "t": 63805.69257620198
+            },
+            "aether": {
+              "value": "5.699774118153988e48",
+              "label": "r.amp.16",
+              "t": 63871.45499115438
+            }
+          }
+        }
+      },
+      "batches": [
+        {
+          "ward": 3,
+          "label": "r.ins",
+          "count": 5,
+          "seconds": 1364.7991379622626
+        },
+        {
+          "ward": 4,
+          "label": "r.sub.curve",
+          "count": 2,
+          "seconds": 116.00629250683596
+        },
+        {
+          "ward": 4,
+          "label": "r.amp.8",
+          "count": 5,
+          "seconds": 915.6755541462844
+        },
+        {
+          "ward": 5,
+          "label": "r.sub.inscription",
+          "count": 2,
+          "seconds": 286.0498169199054
+        },
+        {
+          "ward": 5,
+          "label": "r.sub.full",
+          "count": 3,
+          "seconds": 1334.3744553163233
+        },
+        {
+          "ward": 6,
+          "label": "r.sub.follow4",
+          "count": 5,
+          "seconds": 59.110990227658476
+        }
+      ],
+      "entries": [
+        {
+          "ward": 4,
+          "t": 11036.312413576183,
+          "structureBills": [
+            {
+              "id": "r.amp.wheel",
+              "cost": {
+                "insight": "8.000000000000004e118"
+              },
+              "affordable": false
+            },
+            {
+              "id": "r.amp.petals",
+              "cost": {
+                "insight": "1.6000000000000008e119"
+              },
+              "affordable": false
+            },
+            {
+              "id": "r.amp.tangent",
+              "cost": {
+                "insight": "1.6000000000000008e119"
+              },
+              "affordable": false
+            },
+            {
+              "id": "r.amp.align",
+              "cost": {
+                "insight": "8.659999999999862e110"
+              },
+              "affordable": false
+            },
+            {
+              "id": "r.amp.outlets",
+              "cost": {
+                "insight": "8.659999999999862e110"
+              },
+              "affordable": false
+            }
+          ]
+        },
+        {
+          "ward": 5,
+          "t": 21394.027019939742,
+          "structureBills": [
+            {
+              "id": "r.amp.wheel",
+              "cost": {
+                "aether": "4.219999999999987e38"
+              },
+              "affordable": false
+            },
+            {
+              "id": "r.amp.petals",
+              "cost": {
+                "aether": "8.439999999999975e38"
+              },
+              "affordable": false
+            },
+            {
+              "id": "r.amp.tangent",
+              "cost": {
+                "aether": "8.439999999999975e38"
+              },
+              "affordable": false
+            },
+            {
+              "id": "r.amp.align",
+              "cost": {
+                "insight": "1.6720000000000015e139"
+              },
+              "affordable": false
+            },
+            {
+              "id": "r.amp.outlets",
+              "cost": {
+                "insight": "1.6720000000000015e139"
+              },
+              "affordable": false
+            }
+          ]
+        },
+        {
+          "ward": 6,
+          "t": 36677.86246815872,
+          "structureBills": [
+            {
+              "id": "r.amp.wheel",
+              "cost": {
+                "insight": "2.739999999999972e196"
+              },
+              "affordable": false
+            },
+            {
+              "id": "r.amp.petals",
+              "cost": {
+                "insight": "5.4799999999999445e196"
+              },
+              "affordable": false
+            },
+            {
+              "id": "r.amp.tangent",
+              "cost": {
+                "insight": "5.4799999999999445e196"
+              },
+              "affordable": false
+            },
+            {
+              "id": "r.amp.align",
+              "cost": {
+                "insight": "2.739999999999972e196"
+              },
+              "affordable": false
+            },
+            {
+              "id": "r.amp.outlets",
+              "cost": {
+                "insight": "2.739999999999972e196"
+              },
+              "affordable": false
+            }
+          ]
+        }
+      ],
+      "longestMainlineTicks": [
+        {
+          "label": "r.amp.14",
+          "ward": 6,
+          "currency": "insight",
+          "seconds": 4223.985853871815
+        },
+        {
+          "label": "r.amp.eff.5",
+          "ward": 6,
+          "currency": "insight",
+          "seconds": 4223.985853449428
+        },
+        {
+          "label": "work.5",
+          "ward": 6,
+          "currency": "aether",
+          "seconds": 3593.7663179902183
+        }
+      ],
+      "maxIndividualFundingSeconds": 533.7497821849793,
+      "maxBatchFundingSeconds": 1364.7991379622626
+    },
+    "skilled": {
+      "receipts": [
+        {
+          "id": "r.amp.wheel",
+          "level": 2,
+          "ward": 3,
+          "currency": "aether",
+          "cost": "5.940000000000012e20",
+          "paidAt": 7767.80760567397,
+          "label": "r.ins",
+          "actualFundingSeconds": 593.7283713837232,
+          "previousChapter": 2,
+          "previousPeakStock": "0",
+          "previousPeakRate": "0",
+          "previousStockFraction": "0",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": null,
+          "previousProductionObserved": false
+        },
+        {
+          "id": "r.amp.align",
+          "level": 1,
+          "ward": 3,
+          "currency": "aether",
+          "cost": "5.940000000000012e20",
+          "paidAt": 8361.578515603887,
+          "label": "r.ins",
+          "actualFundingSeconds": 593.7709099299173,
+          "previousChapter": 2,
+          "previousPeakStock": "0",
+          "previousPeakRate": "0",
+          "previousStockFraction": "0",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": null,
+          "previousProductionObserved": false
+        },
+        {
+          "id": "r.amp.outlets",
+          "level": 1,
+          "ward": 3,
+          "currency": "aether",
+          "cost": "2.9700000000000055e20",
+          "paidAt": 8658.463970539156,
+          "label": "r.ins",
+          "actualFundingSeconds": 296.8854549352691,
+          "previousChapter": 2,
+          "previousPeakStock": "0",
+          "previousPeakRate": "0",
+          "previousStockFraction": "0",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": null,
+          "previousProductionObserved": false
+        },
+        {
+          "id": "r.amp.petals",
+          "level": 2,
+          "ward": 3,
+          "currency": "aether",
+          "cost": "1.1880000000000026e21",
+          "paidAt": 10668.819222196988,
+          "label": "r.sub.bandwidth",
+          "actualFundingSeconds": 399.99117886143904,
+          "previousChapter": 2,
+          "previousPeakStock": "0",
+          "previousPeakRate": "0",
+          "previousStockFraction": "0",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": null,
+          "previousProductionObserved": false
+        },
+        {
+          "id": "r.amp.tangent",
+          "level": 2,
+          "ward": 3,
+          "currency": "aether",
+          "cost": "1.1880000000000026e21",
+          "paidAt": 11068.81040101854,
+          "label": "r.sub.bandwidth",
+          "actualFundingSeconds": 399.99117882155224,
+          "previousChapter": 2,
+          "previousPeakStock": "0",
+          "previousPeakRate": "0",
+          "previousStockFraction": "0",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": null,
+          "previousProductionObserved": false
+        },
+        {
+          "id": "r.amp.align",
+          "level": 2,
+          "ward": 4,
+          "currency": "insight",
+          "cost": "8.659999999999862e110",
+          "paidAt": 13991.59005071238,
+          "label": "r.sub.curve",
+          "actualFundingSeconds": 55.2650730303194,
+          "previousChapter": 3,
+          "previousPeakStock": "1.4488746475259953e84",
+          "previousPeakRate": "6.922210206295345e91",
+          "previousStockFraction": "1.6730654128475964e-27",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": "1.251045510308846e19",
+          "previousProductionObserved": true
+        },
+        {
+          "id": "r.amp.outlets",
+          "level": 2,
+          "ward": 4,
+          "currency": "insight",
+          "cost": "8.659999999999862e110",
+          "paidAt": 14043.304193202077,
+          "label": "r.sub.curve",
+          "actualFundingSeconds": 51.714142489696314,
+          "previousChapter": 3,
+          "previousPeakStock": "1.4488746475259953e84",
+          "previousPeakRate": "6.922210206295345e91",
+          "previousStockFraction": "1.6730654128475964e-27",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": "1.251045510308846e19",
+          "previousProductionObserved": true
+        },
+        {
+          "id": "r.amp.wheel",
+          "level": 3,
+          "ward": 4,
+          "currency": "insight",
+          "cost": "8.000000000000004e118",
+          "paidAt": 16874.165825317756,
+          "label": "r.amp.8",
+          "actualFundingSeconds": 105.7579180212997,
+          "previousChapter": 3,
+          "previousPeakStock": "1.4488746475259953e84",
+          "previousPeakRate": "6.922210206295345e91",
+          "previousStockFraction": "1.8110933094074935e-35",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": "1.1557002404700845e27",
+          "previousProductionObserved": true
+        },
+        {
+          "id": "r.amp.petals",
+          "level": 3,
+          "ward": 4,
+          "currency": "insight",
+          "cost": "1.6000000000000008e119",
+          "paidAt": 17063.006883096805,
+          "label": "r.amp.8",
+          "actualFundingSeconds": 188.84105777904915,
+          "previousChapter": 3,
+          "previousPeakStock": "1.4488746475259953e84",
+          "previousPeakRate": "6.922210206295345e91",
+          "previousStockFraction": "9.055466547037467e-36",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": "2.3114004809401694e27",
+          "previousProductionObserved": true
+        },
+        {
+          "id": "r.amp.tangent",
+          "level": 3,
+          "ward": 4,
+          "currency": "insight",
+          "cost": "1.6000000000000008e119",
+          "paidAt": 17189.17721109454,
+          "label": "r.amp.8",
+          "actualFundingSeconds": 126.1703279977337,
+          "previousChapter": 3,
+          "previousPeakStock": "1.4488746475259953e84",
+          "previousPeakRate": "6.922210206295345e91",
+          "previousStockFraction": "9.055466547037467e-36",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": "2.3114004809401694e27",
+          "previousProductionObserved": true
+        },
+        {
+          "id": "r.amp.align",
+          "level": 3,
+          "ward": 4,
+          "currency": "insight",
+          "cost": "8.000000000000004e118",
+          "paidAt": 17252.2623750871,
+          "label": "r.amp.8",
+          "actualFundingSeconds": 63.08516399256041,
+          "previousChapter": 3,
+          "previousPeakStock": "1.4488746475259953e84",
+          "previousPeakRate": "6.922210206295345e91",
+          "previousStockFraction": "1.8110933094074935e-35",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": "1.1557002404700845e27",
+          "previousProductionObserved": true
+        },
+        {
+          "id": "r.amp.outlets",
+          "level": 3,
+          "ward": 4,
+          "currency": "insight",
+          "cost": "8.000000000000004e118",
+          "paidAt": 17281.92676799069,
+          "label": "r.amp.8",
+          "actualFundingSeconds": 29.66439290359267,
+          "previousChapter": 3,
+          "previousPeakStock": "1.4488746475259953e84",
+          "previousPeakRate": "6.922210206295345e91",
+          "previousStockFraction": "1.8110933094074935e-35",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": "1.1557002404700845e27",
+          "previousProductionObserved": true
+        },
+        {
+          "id": "r.amp.align",
+          "level": 4,
+          "ward": 5,
+          "currency": "insight",
+          "cost": "1.6720000000000015e139",
+          "paidAt": 26614.1433219394,
+          "label": "r.sub.flux",
+          "actualFundingSeconds": 13.140803770525963,
+          "previousChapter": 4,
+          "previousPeakStock": "1.600000000159997e119",
+          "previousPeakRate": "2.3817436233842404e118",
+          "previousStockFraction": "9.569377991387533e-21",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": "7.020067078522255e20",
+          "previousProductionObserved": true
+        },
+        {
+          "id": "r.amp.outlets",
+          "level": 4,
+          "ward": 5,
+          "currency": "insight",
+          "cost": "1.6720000000000015e139",
+          "paidAt": 26621.509214940845,
+          "label": "r.sub.flux",
+          "actualFundingSeconds": 7.3658930014462385,
+          "previousChapter": 4,
+          "previousPeakStock": "1.600000000159997e119",
+          "previousPeakRate": "2.3817436233842404e118",
+          "previousStockFraction": "9.569377991387533e-21",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": "7.020067078522255e20",
+          "previousProductionObserved": true
+        },
+        {
+          "id": "r.amp.wheel",
+          "level": 4,
+          "ward": 5,
+          "currency": "aether",
+          "cost": "4.219999999999987e38",
+          "paidAt": 31002.62216390168,
+          "label": "r.sub.full",
+          "actualFundingSeconds": 221.89574258814537,
+          "previousChapter": 4,
+          "previousPeakStock": "6.507522029945604e25",
+          "previousPeakRate": "4.682402143702102e27",
+          "previousStockFraction": "1.5420668317406692e-13",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": "90124681103.59245",
+          "previousProductionObserved": true
+        },
+        {
+          "id": "r.amp.petals",
+          "level": 4,
+          "ward": 5,
+          "currency": "aether",
+          "cost": "8.439999999999975e38",
+          "paidAt": 31447.41364905588,
+          "label": "r.sub.full",
+          "actualFundingSeconds": 444.7914851542009,
+          "previousChapter": 4,
+          "previousPeakStock": "6.507522029945604e25",
+          "previousPeakRate": "4.682402143702102e27",
+          "previousStockFraction": "7.710334158703345e-14",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": "180249362207.19968",
+          "previousProductionObserved": true
+        },
+        {
+          "id": "r.amp.tangent",
+          "level": 4,
+          "ward": 5,
+          "currency": "aether",
+          "cost": "8.439999999999975e38",
+          "paidAt": 31829.646309703923,
+          "label": "r.sub.full",
+          "actualFundingSeconds": 382.23266064804193,
+          "previousChapter": 4,
+          "previousPeakStock": "6.507522029945604e25",
+          "previousPeakRate": "4.682402143702102e27",
+          "previousStockFraction": "7.710334158703345e-14",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": "180249362207.19968",
+          "previousProductionObserved": true
+        },
+        {
+          "id": "r.amp.wheel",
+          "level": 5,
+          "ward": 6,
+          "currency": "insight",
+          "cost": "2.739999999999972e196",
+          "paidAt": 53963.985205769946,
+          "label": "r.sub.follow4",
+          "actualFundingSeconds": 64.23313880784553,
+          "previousChapter": 5,
+          "previousPeakStock": "1.6720000001671973e139",
+          "previousPeakRate": "1.5855273657444438e139",
+          "previousStockFraction": "6.10218978163217e-58",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": "1.728131635693008e57",
+          "previousProductionObserved": true
+        },
+        {
+          "id": "r.amp.petals",
+          "level": 5,
+          "ward": 6,
+          "currency": "insight",
+          "cost": "5.4799999999999445e196",
+          "paidAt": 54085.737756412156,
+          "label": "r.sub.follow4",
+          "actualFundingSeconds": 121.75255064220983,
+          "previousChapter": 5,
+          "previousPeakStock": "1.6720000001671973e139",
+          "previousPeakRate": "1.5855273657444438e139",
+          "previousStockFraction": "3.0510948908160844e-58",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": "3.4562632713860166e57",
+          "previousProductionObserved": true
+        },
+        {
+          "id": "r.amp.tangent",
+          "level": 5,
+          "ward": 6,
+          "currency": "insight",
+          "cost": "5.4799999999999445e196",
+          "paidAt": 54190.67213032147,
+          "label": "r.sub.follow4",
+          "actualFundingSeconds": 104.93437390931649,
+          "previousChapter": 5,
+          "previousPeakStock": "1.6720000001671973e139",
+          "previousPeakRate": "1.5855273657444438e139",
+          "previousStockFraction": "3.0510948908160844e-58",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": "3.4562632713860166e57",
+          "previousProductionObserved": true
+        },
+        {
+          "id": "r.amp.align",
+          "level": 5,
+          "ward": 6,
+          "currency": "insight",
+          "cost": "2.739999999999972e196",
+          "paidAt": 54243.139317270885,
+          "label": "r.sub.follow4",
+          "actualFundingSeconds": 52.46718694941228,
+          "previousChapter": 5,
+          "previousPeakStock": "1.6720000001671973e139",
+          "previousPeakRate": "1.5855273657444438e139",
+          "previousStockFraction": "6.10218978163217e-58",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": "1.728131635693008e57",
+          "previousProductionObserved": true
+        },
+        {
+          "id": "r.amp.outlets",
+          "level": 5,
+          "ward": 6,
+          "currency": "insight",
+          "cost": "2.739999999999972e196",
+          "paidAt": 54277.92811238825,
+          "label": "r.sub.follow4",
+          "actualFundingSeconds": 34.78879511736159,
+          "previousChapter": 5,
+          "previousPeakStock": "1.6720000001671973e139",
+          "previousPeakRate": "1.5855273657444438e139",
+          "previousStockFraction": "6.10218978163217e-58",
+          "coveredByPreviousPeakStock": false,
+          "frozenPreviousChapterSeconds": "1.728131635693008e57",
+          "previousProductionObserved": true
+        }
+      ],
+      "envelopes": {
+        "1": {
+          "rates": {
+            "aether": {
+              "value": "0",
+              "label": "prefix snapshot",
+              "t": 30
+            }
+          },
+          "stocks": {
+            "insight": {
+              "value": "7843580250664415",
+              "label": "r.course.1.4",
+              "t": 2730
+            },
+            "aether": {
+              "value": "0",
+              "label": "prefix snapshot",
+              "t": 30
+            }
+          }
+        },
+        "2": {
+          "rates": {
+            "insight": {
+              "value": "6.305771646834562e33",
+              "label": "prefix snapshot",
+              "t": 3630
+            },
+            "aether": {
+              "value": "0",
+              "label": "prefix snapshot",
+              "t": 2730
+            }
+          },
+          "stocks": {
+            "insight": {
+              "value": "3.218398230522623e53",
+              "label": "r.junction2",
+              "t": 4293.5
+            },
+            "aether": {
+              "value": "0",
+              "label": "prefix snapshot",
+              "t": 2730
+            }
+          }
+        },
+        "3": {
+          "rates": {
+            "insight": {
+              "value": "6.922210206295345e91",
+              "label": "chapter3-end",
+              "t": 13169.774168736201
+            },
+            "aether": {
+              "value": "3.932875799646269e18",
+              "label": "chapter3-end",
+              "t": 13169.774168736201
+            }
+          },
+          "stocks": {
+            "insight": {
+              "value": "1.4488746475259953e84",
+              "label": "r.sub.depth2",
+              "t": 13169.774168736201
+            },
+            "aether": {
+              "value": "1.1880000001188094e21",
+              "label": "r.sub.bandwidth",
+              "t": 10268.828043335549
+            }
+          }
+        },
+        "4": {
+          "rates": {
+            "insight": {
+              "value": "2.3817436233842404e118",
+              "label": "r.sub.cycle",
+              "t": 20974.439992964995
+            },
+            "aether": {
+              "value": "4.682402143702102e27",
+              "label": "r.sub.cycle",
+              "t": 20974.439992964995
+            }
+          },
+          "stocks": {
+            "insight": {
+              "value": "1.600000000159997e119",
+              "label": "r.amp.8",
+              "t": 16874.165825317756
+            },
+            "aether": {
+              "value": "6.507522029945604e25",
+              "label": "r.amp.8",
+              "t": 16874.165825317756
+            }
+          }
+        },
+        "5": {
+          "rates": {
+            "insight": {
+              "value": "1.5855273657444438e139",
+              "label": "r.sub.depth5",
+              "t": 34288.797195264946
+            },
+            "aether": {
+              "value": "2.208079232604222e36",
+              "label": "r.sub.depth5",
+              "t": 34288.797195264946
+            }
+          },
+          "stocks": {
+            "insight": {
+              "value": "1.6720000001671973e139",
+              "label": "r.sub.flux",
+              "t": 26601.002518168872
+            },
+            "aether": {
+              "value": "8.440000000843954e38",
+              "label": "r.sub.full",
+              "t": 31002.62216390168
+            }
+          }
+        },
+        "6": {
+          "rates": {
+            "insight": {
+              "value": "9.051291878618557e196",
+              "label": "work6",
+              "t": 54995.134627632644
+            },
+            "aether": {
+              "value": "4.262374953061225e50",
+              "label": "work6",
+              "t": 54995.134627632644
+            }
+          },
+          "stocks": {
+            "insight": {
+              "value": "5.480000000547931e196",
+              "label": "r.sub.follow4",
+              "t": 53963.985205769946
+            },
+            "aether": {
+              "value": "6.3848445803207365e48",
+              "label": "r.amp.16",
+              "t": 54450.45033232755
+            }
+          }
+        }
+      },
+      "batches": [
+        {
+          "ward": 3,
+          "label": "r.ins",
+          "count": 3,
+          "seconds": 1484.3847362489096
+        },
+        {
+          "ward": 3,
+          "label": "r.sub.bandwidth",
+          "count": 2,
+          "seconds": 799.9823576829913
+        },
+        {
+          "ward": 4,
+          "label": "r.sub.curve",
+          "count": 2,
+          "seconds": 106.97921552001571
+        },
+        {
+          "ward": 4,
+          "label": "r.amp.8",
+          "count": 5,
+          "seconds": 513.5188606942356
+        },
+        {
+          "ward": 5,
+          "label": "r.sub.flux",
+          "count": 2,
+          "seconds": 20.5066967719722
+        },
+        {
+          "ward": 5,
+          "label": "r.sub.full",
+          "count": 3,
+          "seconds": 1048.9198883903882
+        },
+        {
+          "ward": 6,
+          "label": "r.sub.follow4",
+          "count": 5,
+          "seconds": 378.1760454261457
+        }
+      ],
+      "entries": [
+        {
+          "ward": 4,
+          "t": 13169.774168736201,
+          "structureBills": [
+            {
+              "id": "r.amp.wheel",
+              "cost": {
+                "insight": "8.000000000000004e118"
+              },
+              "affordable": false
+            },
+            {
+              "id": "r.amp.petals",
+              "cost": {
+                "insight": "1.6000000000000008e119"
+              },
+              "affordable": false
+            },
+            {
+              "id": "r.amp.tangent",
+              "cost": {
+                "insight": "1.6000000000000008e119"
+              },
+              "affordable": false
+            },
+            {
+              "id": "r.amp.align",
+              "cost": {
+                "insight": "8.659999999999862e110"
+              },
+              "affordable": false
+            },
+            {
+              "id": "r.amp.outlets",
+              "cost": {
+                "insight": "8.659999999999862e110"
+              },
+              "affordable": false
+            }
+          ]
+        },
+        {
+          "ward": 5,
+          "t": 20974.439992964995,
+          "structureBills": [
+            {
+              "id": "r.amp.wheel",
+              "cost": {
+                "aether": "4.219999999999987e38"
+              },
+              "affordable": false
+            },
+            {
+              "id": "r.amp.petals",
+              "cost": {
+                "aether": "8.439999999999975e38"
+              },
+              "affordable": false
+            },
+            {
+              "id": "r.amp.tangent",
+              "cost": {
+                "aether": "8.439999999999975e38"
+              },
+              "affordable": false
+            },
+            {
+              "id": "r.amp.align",
+              "cost": {
+                "insight": "1.6720000000000015e139"
+              },
+              "affordable": false
+            },
+            {
+              "id": "r.amp.outlets",
+              "cost": {
+                "insight": "1.6720000000000015e139"
+              },
+              "affordable": false
+            }
+          ]
+        },
+        {
+          "ward": 6,
+          "t": 34288.797195264946,
+          "structureBills": [
+            {
+              "id": "r.amp.wheel",
+              "cost": {
+                "insight": "2.739999999999972e196"
+              },
+              "affordable": false
+            },
+            {
+              "id": "r.amp.petals",
+              "cost": {
+                "insight": "5.4799999999999445e196"
+              },
+              "affordable": false
+            },
+            {
+              "id": "r.amp.tangent",
+              "cost": {
+                "insight": "5.4799999999999445e196"
+              },
+              "affordable": false
+            },
+            {
+              "id": "r.amp.align",
+              "cost": {
+                "insight": "2.739999999999972e196"
+              },
+              "affordable": false
+            },
+            {
+              "id": "r.amp.outlets",
+              "cost": {
+                "insight": "2.739999999999972e196"
+              },
+              "affordable": false
+            }
+          ]
+        }
+      ],
+      "longestMainlineTicks": [
+        {
+          "label": "r.sub.full",
+          "ward": 5,
+          "currency": "aether",
+          "seconds": 3524.3574469764326
+        },
+        {
+          "label": "work.5",
+          "ward": 6,
+          "currency": "aether",
+          "seconds": 3193.748166268866
+        },
+        {
+          "label": "work.3",
+          "ward": 6,
+          "currency": "aether",
+          "seconds": 3151.8157821696886
+        }
+      ],
+      "maxIndividualFundingSeconds": 593.7709099299173,
+      "maxBatchFundingSeconds": 1484.3847362489096
+    }
+  }
+}
