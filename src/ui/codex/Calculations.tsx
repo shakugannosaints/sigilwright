@@ -91,18 +91,21 @@ export function Calculations() {
   }, [])
   useEffect(() => {
     if (!target) return
-    setQuery(''); navigate(target.id)
-    let inner = 0
-    const frame = requestAnimationFrame(() => { inner = requestAnimationFrame(() => {
+    setQuery(''); setCatalogOpen(false)
+    // A large article can commit after multiple animation frames. Keep the
+    // target until its article is mounted, then locate the actual DOM anchor.
+    if (selected !== target.id) { setSelected(target.id); return }
+    const frame = requestAnimationFrame(() => {
       if (useWikiReference.getState().nonce !== nonce) return
       const term = target.term && document.getElementById(`wiki-term-${target.term}`)
       const section = target.section && (document.getElementById(`wiki-${target.section}`) ?? document.getElementById(`wiki-${target.id}-${target.section}`))
       const destination = term || section
       if (destination) { destination.scrollIntoView({ block: 'start' }); destination.focus({ preventScroll: true }) }
+      else { reader.current?.scrollTo({ top: 0 }); heading.current?.focus({ preventScroll: true }) }
       useWikiReference.setState({ target: undefined })
-    }) })
-    return () => { cancelAnimationFrame(frame); cancelAnimationFrame(inner) }
-  }, [target, nonce, navigate])
+    })
+    return () => { cancelAnimationFrame(frame) }
+  }, [target, nonce, selected])
   const source = useMemo(() => ({ view: 'library' as const, scope: 'library', title: t('wiki.ui.title'),
     items: [...WIKI_ENTRIES.map(e => ({ id: `wiki:${e.id}`, label: wikiText(e.title), detail: wikiText(WIKI_GROUPS.find(g => g.id === e.group)!.title),
       text: wikiEntryText(e), select: () => navigate(e.id) })),

@@ -15,6 +15,9 @@ const topics: Record<string, string> = {
   reforge: 'stardust', ascend: 'crown', unity: 'seal', stardust: 'stardust', crown: 'crown', seal: 'seal',
   generator: 'generator', resonance: 'generator', k: 'generator', quality: 'generator', basefour: 'generator',
   amplifier: 'amplifier', multiplier: 'amplifier', throughput: 'amplifier',
+  ampWeight:'amplifier',ampThroughput:'amplifier',ampScore:'amplifier',ampStrokeCost:'amplifier',ampParticipation:'amplifier',
+  ampBaseThroughput:'amplifier',ampGeometricThroughput:'amplifier',ampFollow:'amplifier',
+  ampChain:'amplifier',ampEfficiency:'amplifier',ampFullDepth:'amplifier',ampPaintFollow:'amplifier',
   condenser: 'condenser', mana: 'condenser', altar: 'altar', insight: 'altar',
   sub: 'sub', subcore: 'sub', embedded: 'sub', embedEfficiency: 'sub', embedDepth: 'sub-transfer',
   inscription: 'inscription', insring: 'inscription', insletter: 'inscription', insslot: 'inscription', inscap: 'inscription', inssystem: 'inscription',
@@ -33,6 +36,8 @@ export function topicForTerm(id: string): string {
 }
 export function referenceTargetForTerm(id: string): WikiTarget {
   const topic=topicForTerm(id),entry=GLOSSARY.find(e=>e.id===id)
+  if(topic==='amplifier')return {id:topic,section:['ampChain','ampEfficiency','ampFullDepth','ampFollow'].includes(id)?'progression'
+    :['throughput','ampPaintFollow'].includes(id)?'calculation':'parameters'}
   if(topic==='law-reference'&&entry)return {id:topic,section:'rule-'+entry.nameKey.slice(5)}
   if(topic==='coating')return {id:topic,section:id==='paintQuota'?'quota':PAINT_LAWS.includes(id.slice(6) as typeof PAINT_LAWS[number])?'law-'+id.slice(6):'reading'}
   return topic==='term-index'?{id:topic,term:id}:{id:topic}

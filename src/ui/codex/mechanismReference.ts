@@ -11,13 +11,22 @@ import { PAINT_STARS, paintLawStar, paintStarParams } from '../../core/paint/sta
 import { researchFlagText,researchDescription } from '../kit/researchRequirements'
 import { referenceTargetForRule, useWikiReference, type WikiTarget } from './wikiReference'
 
-export type ReferenceSource = 'rules' | 'research' | 'named' | 'ley' | 'nodes' | 'editorFunctions'
+export type ReferenceSource = 'rules' | 'research' | 'upgrades' | 'stars' | 'familiars' | 'named' | 'ley' | 'nodes' | 'editorFunctions'
 export interface MechanismReference { id: string; name: string; description: string; facts: string[]; related?: WikiTarget[]; available?:boolean }
 export const EDITOR_FUNCTION_KEYS = [['settings.sigilPreviews','settings.sigilPreviews.help'],['studio.solve','studio.solve.help']]
 
 /** Definitions and search use the same registry data as the live controls. Never solve drawings here. */
 export function mechanismReferences(source: ReferenceSource): MechanismReference[] {
   const reading=useWikiReference.getState().reading,requested=(article:string,prefix:string,id:string)=>reading?.id===article&&reading.section===prefix+id
+  if(source==='upgrades')return R.upgrades.all().filter(u=>u.visible(game.state)).sort((a,b)=>a.order-b.order).map(u=>({
+    id:'upgrade-'+u.id,name:t(u.nameKey),description:t(u.descKey),
+    facts:[t('wiki.catalog.group',{name:t('up.tab.'+u.group)}),t('wiki.catalog.currency',{name:t('res.'+u.currency)})],
+  }))
+  if(source==='stars')return R.stars.all().filter(s=>game.skyOpen(s.sky??'I')||game.state.stars.includes(s.id)).map(s=>({
+    id:'star-'+s.id,name:t(s.nameKey),description:t(s.descKey,paintStarParams(s.id)),
+    facts:[t('wiki.catalog.group',{name:t('stars.sky.'+(s.sky??'I'))}),t('wiki.catalog.currency',{name:t('res.'+game.starCurrency(s.id))})],
+  }))
+  if(source==='familiars')return R.familiars.all().filter(f=>game.hasGrant(f.grant)).map(f=>({id:'familiar-'+f.id,name:t(f.nameKey),description:t(f.descKey),facts:[]}))
   if(source==='named')return R.named.all().filter(n=>game.namedDiscovered(n.id)||game.namedCollected(n.id)).map(n=>({id:'named-'+n.id,name:t(n.nameKey),description:t(n.descKey),facts:[]}))
   if(source==='ley')return [
     ...R.leyRules.all().map(r=>({id:'ley-'+r.id,name:t(r.nameKey),description:t(r.nameKey+'.desc',r.params?.(game.leyCtx())),facts:[]})),

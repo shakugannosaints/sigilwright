@@ -16,7 +16,7 @@ const course = (chapter: number, n: number) => research(`r.course.${chapter}.${n
 
 for (const [i, title] of ['元素供给', '分流与储备', '放大回路', '星尘基础'].entries())
   add(1, title, '完成工程研究，稳定产出提高四倍、承载增加两点；以新投资缩短下一轮重建。', [course(1, i + 1)])
-add(1, '二级串联', '首次重铸后，用星尘增加一级永久串联深度。', [research('r.amp.2')], 'project.amp.2')
+add(1, '二级串联', '首次重铸后，用星尘将串联上限永久提高一级。', [research('r.amp.2')], 'project.amp.2')
 add(2, '熔合入门', '建立熔合供给，元素和普通工坊交给使魔投资。', [research('r.fusion')], 'project.workshop.fusion')
 add(2, '星炉扩建', '增加十二点承载并开放炉灵，扩建后尝试三级串联。', [research('r.forge.expand'), research('r.amp.3')], 'project.workshop.forge')
 add(2, '联合供给', '增加十二点承载，开放目标队列和供给预设轮换；多种材料共用已有增幅链。', [research('r.fusion.control')], 'project.workshop.supply')

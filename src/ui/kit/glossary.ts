@@ -23,6 +23,18 @@ export const GLOSSARY: readonly GlossaryEntry[] = [
   entry('researchUnlock','codex.tab.research','glossary.research.body'),
   ...PAINT_LAWS.map(law=>entry('paint.'+law,'rule.paint.'+law,'rs.coating.law.'+law+'.desc')),
   ...['wheel', 'petals', 'tangent', 'align', 'outlets'].map(law => entry(`amp.${law}`, `rule.amp.${law}`, `rule.amp.${law}.desc`)),
+  entry('ampWeight', 'glossary.amp.weight.name', 'glossary.amp.weight.body', 'studio.geometry.structureWeight'),
+  entry('ampThroughput', 'glossary.amp.throughput.name', 'glossary.amp.throughput.body', 'studio.geometry.structureThroughput'),
+  entry('ampScore', 'glossary.amp.score.name', 'glossary.amp.score.body', 'glossary.amp.score.label'),
+  entry('ampStrokeCost', 'glossary.amp.strokeCost.name', 'glossary.amp.strokeCost.body'),
+  entry('ampParticipation', 'glossary.amp.participation.name', 'glossary.amp.participation.body'),
+  entry('ampBaseThroughput', 'glossary.amp.baseThroughput.name', 'glossary.amp.baseThroughput.body'),
+  entry('ampGeometricThroughput', 'glossary.amp.geometricThroughput.name', 'glossary.amp.geometricThroughput.body'),
+  entry('ampFollow', 'glossary.amp.follow.name', 'glossary.amp.follow.body'),
+  entry('ampChain', 'stat.amp.chain', 'glossary.amp.chain.body'),
+  entry('ampEfficiency', 'stat.amp.efficiency', 'glossary.amp.efficiency.body'),
+  entry('ampFullDepth', 'stat.amp.fullDepth', 'glossary.amp.fullDepth.body'),
+  entry('ampPaintFollow', 'coating.ampFollow', 'glossary.amp.paintFollow.body'),
   ...['instant', 'floor', 'burst', 'cut'].map(id => ({
     id: `curio.${id}`,
     nameKey: `glossary.curio.${id}.name`,
@@ -155,7 +167,7 @@ export const GLOSSARY: readonly GlossaryEntry[] = [
   entry('concur', 'rule.st.concur', 'ui.text.36e8ade069'),
   entry('bindu', 'rule.st.bindu', 'ui.text.937efd8dc9'),
   entry('ratio', 'ui.text.a97f36906f', 'ui.text.ae593defc4'),
-  entry('throughput', 'ui.text.e75779ba03', 'ui.text.c0b2acb38b', 'ui.text.e6cc7b522e', 'T', 'ui.text.7c6740a371'),
+  entry('throughput', 'ui.text.e75779ba03', 'ui.text.c0b2acb38b', 'ui.text.e6cc7b522e', 'T', 'ui.text.7c6740a371', 'glossary.amp.fixedThroughput.name', 'studio.amp.T'),
   entry('multiplier', 'ui.text.371f725618', 'ui.text.d646ac3a67', 'm'),
 ]
 

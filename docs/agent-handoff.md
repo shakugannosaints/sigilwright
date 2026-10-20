@@ -58,7 +58,7 @@
 - `Game` 构造与 `invalidate('stats')` 的精度记忆会读取并缓存属性表。测试夹具或模拟器直接修改 `Game.state` 的研究、星位或界环后，必须先 `invalidate()`，再读取属性、产速或记录比较基线。重新载入的对照对象会从新状态重建缓存；未刷新的实时对象会造成承载、收益倍率、随流及离线结算的假差异。
 - 当前有八条配色阵律；增幅阵用独立的同色／异色环带判据（`paint/amplifier.ts`），不借用生成阵来源收益。新增固定和跟随吞吐跨元素共享，继续保留来源、深度及串联衰减。`PaintResult.amplifier` 随经济 Worker 传输；精研比较对生成阵显示每秒产出，对增幅阵显示吞吐增益，不伪造未知输入收益。
 
-- 当前公告源 `ui/title/release4003.ts`，同步 `docs/releases/0.4.0.3.md`、CHANGELOG、APP_VERSION、package.json 与专用英文公告字典。历史公告按日期翻页保留；当前醒目提示和趣味文本使用用户原文，强调毕业后玩法仍在探索、机制与数值尚未稳定。
+- 当前公告源 `ui/title/release4003.ts`，同步 `docs/releases/0.4.0.3.md`、CHANGELOG、APP_VERSION、package.json 与专用英文公告字典。历史公告按日期翻页保留；当前醒目提示为「测试版本」「游戏尚处于测试版本，如果有问题请反馈。」，趣味文本使用用户原文；历史公告保留当时内容。
 
 - 进入游戏时的离线结算可在准备／结算阶段请求跳过；`runtime.skipOfflineSettlement` 固定点击时已展示的持久快照，当前 Worker 批次返回后发送 `skip`，舍弃点击后才完成的未提交批次。`SaveSimulationEngine` 直接按快照净产速乘剩余时间，清除游标并报告 `skippedSeconds`；该路径不能调用 `tick`、使魔、购买、重置或订单完成处理。累计魔力／灵感和经过时间仍更新，自动操作在恢复普通 tick 后继续；旧游标与新增离线区间分别处理，共用本次跳过请求，快照仅用于其所属区间，防止刷新重领。
 
@@ -72,6 +72,8 @@
 - 悬停说明使用 `TipBody` 的首句摘要，完整定义／公式在知识库中阅读；`facts` 默认保留当前费用、速率或暂停原因，可传 `null` 将推导明细移到正文。名词点击或 Enter／空格通过 `openWiki` 定位 `term-index` 下的稳定 `wiki-term-{id}` 锚点；所有问号使用 `Help`，`article` 可指定已有主题，否则完整说明在临时的 `context` 文章展示。上下文保留源位置的原文及点击时数值快照，按名词关联到机制文章；只存 UI 内存，换存档清理，打开时关闭阻挡弹窗。术语索引从 `GLOSSARY` 读取定义及 `calculationText`，Ctrl+F 还索引每个独立释义。避免重新在悬停加入公式／长韵笔，或用不可点击的裸问号；回归为 `tests/wiki-tooltip.test.tsx` 及扩展的 `wiki-reference.mjs` 浏览器核验，含触屏定位。
 
 - “大书库”是与阵律典并列的顶层 `View = 'library'`，桌面顶部和手机底部导航共用 `TopBar` 的入口，手机导航可横向滚动并保持当前入口可见；`Calculations` 不再作为 Codex 页签挂载。`openWiki` 保留名词／问号上下文和精确锚点，经兼容的 `focusCodex('wiki:…')` 路由到大书库。`ui/codex/wikiCatalog.ts` 仅定义分类、稳定条目／章节 ID、类型化内容块与关联链接；正文在中英字典的 `wiki.*` 下。新增条目优先复用文本、提示、公式、表格、步骤和代码块，补齐两种语言及关联链接。原 13 项公式继续读取 `calculationText`，公开命令表读取 `R.commands`，循环预算与重叠参数从实际常量生成。目录与 Ctrl+F 都全文检索未挂载条目，知识库使用独立 `library` 搜索源。阅读只导航和复制代码，不解算、购买或执行示例。教程示例经 `tests/wiki-reference.test.ts` 执行验证；保存阵图引用例要求玩家提供合格源阵。浏览器回归 `node tools/audits/wiki-reference.mjs <Vite地址> <输出目录>` 使用隔离存档夹具，覆盖中英、100%／150% 字号、320～1440px、目录／搜索／复制和正文滚动。
+
+- `mechanismReference.ts` 逐项复用研究、阵律、升级、星辰、使魔、具名阵和生产节点的注册名称及说明；升级沿用 `visible`，星辰沿用 `skyOpen`／已购记录，使魔沿用 `hasGrant`。旧子阵层数升级 `a.depth`／`rw.depth` 仍只保留历史权益，不作为现行购买条目。增幅参数的规范见 `docs/terminology.md`：串联上限、完整增幅深度与已增幅次数分别表述，随流承载与异色环带的跟随吞吐增益上限分开计算。覆盖回归为 `tests/wiki-content-coverage.test.ts`；中英正文、公告、术语往返和 320／390px 阅读区检查使用 `node tools/audits/amplifier-copy.mjs <Vite地址> <输出目录>`。
 
 - 控制台 `for i=0..5 { circle r=0.1+i*0.05 }` 为单层、含两端整数循环，支持递减；`commands/script.ts` 在执行前解析结构并检查每循环 100 次／1000 命令预算。循环变量仅在数值参数中替换，保留安全表达式求值和既有解锁门禁。循环使用本地文档执行，成功后一次 `apply`／撤销；错误、取消、新增超过 512 图元或期间编辑器文档变化时整循环丢弃，保留输入。循环内仅允许绘图命令，不执行 save/undo/redo/clear/fit 或测试代码；普通批量语句仍按原来的逐句提交。执行每 16 命令让出事件循环；回归在 `tests/command-script.test.ts`。
 

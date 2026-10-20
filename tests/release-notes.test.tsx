@@ -51,7 +51,8 @@ describe('0.4.0.3 release announcement', () => {
     expect(RELEASE_4000.intro).toBe('是的，一切都会有它的尽头，但不是现在。')
     expect(RELEASE_4000.notice).toBe('该版本是新的，对下一个阶段的玩法内容探索，主要修改、拓展了毕业后的流程，尚未形成稳定机制与数值。如果遇到问题，请随时反馈。')
     expect(RELEASE_4003.intro).toBe('一些学徒向学院报告增幅阵教材太过老旧——所以现在我们更新教材！')
-    expect(RELEASE_4003.notice).toBe(RELEASE_4000.notice)
+    expect(RELEASE_4003.noticeTitle).toBe('测试版本')
+    expect(RELEASE_4003.notice).toBe('游戏尚处于测试版本，如果有问题请反馈。')
     expect(visibleText).toContain(RELEASE_4003.intro)
     expect(RELEASE_2000.title).toBe('0.2.0.0 更新 · 终点之后')
     expect(RELEASE_2000.notice).toBe('此版本包含了原版本毕业后的后续内容的初步设想，但是整体流程与内容尚未完成，也没有经过任何测试，仅供预览。如果遇到问题或者有任何想法都请反馈。此外，在上个版本中有手机用户汇报了崩溃问题，暂时没有修复计划，推荐使用电脑浏览器游玩。')
@@ -59,10 +60,10 @@ describe('0.4.0.3 release announcement', () => {
     expect(RELEASE_2100.notice).toContain('完整阶段与数值平衡尚未定稿')
     expect(RELEASE_2100.notice).toContain('暂时没有修复计划，推荐使用电脑浏览器游玩')
     expect(RELEASE_2100.notice).not.toContain('没有经过任何测试')
-    expect(html).toContain(RELEASE_4000.notice)
-    expect(html.indexOf(RELEASE_4000.notice)).toBeLessThan(html.indexOf('<section class="release-section">'))
+    expect(html).toContain(RELEASE_4003.notice)
+    expect(html.indexOf(RELEASE_4003.notice)).toBeLessThan(html.indexOf('<section class="release-section">'))
     expect(html.match(/role="note"/g)).toHaveLength(1)
-    expect(html).toContain('aria-label="玩法探索预览"')
+    expect(html).toContain('aria-label="测试版本"')
     expect(RELEASE_4002.intro).toBe('很遗憾的通知大家，法师世界遭到了二向箔打击。')
     expect(visibleText).toContain(RELEASE_4003.saveNote)
     expect(html).toContain(RELEASE_4003.title)
@@ -86,7 +87,7 @@ describe('0.4.0.3 release announcement', () => {
     }
   })
 
-  it('localizes every announcement and preserves the inherited notice', () => {
+  it('localizes every announcement and displays the current notice', () => {
     setLocale('en-US')
     try {
       const strings = (value: unknown): string[] => typeof value === 'string' ? [value]
@@ -95,7 +96,7 @@ describe('0.4.0.3 release announcement', () => {
         for (const value of strings(release)) expect(localizeReleaseText(value), value).not.toMatch(/\p{Script=Han}/u)
       }
       const html = renderToStaticMarkup(<ReleaseNotes />)
-      expect(html).toContain(localizeReleaseText(RELEASE_4000.notice))
+      expect(html).toContain(localizeReleaseText(RELEASE_4003.notice))
       expect(html.match(/role="note"/g)).toHaveLength(1)
       expect(html).not.toMatch(/\p{Script=Han}/u)
     } finally { setLocale('zh-CN') }

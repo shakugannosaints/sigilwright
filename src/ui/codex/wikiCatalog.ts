@@ -52,6 +52,8 @@ export const WIKI_GROUPS: WikiGroup[] = [
 
 export const WIKI_ENTRIES: WikiEntry[] = [
   {id:'research-reference',group:'progress',title:'wiki.catalog.research.title',intro:'wiki.catalog.research.intro',sections:[{id:'entries',title:'wiki.catalog.research.title',blocks:[{kind:'reference',source:'research'}]}],related:['research','law-reference']},
+  {id:'upgrade-reference',group:'progress',title:'wiki.catalog.upgrades.title',intro:'wiki.catalog.upgrades.intro',sections:[{id:'entries',title:'wiki.catalog.upgrades.title',blocks:[{kind:'reference',source:'upgrades'}]}],related:['pricing','automation']},
+  {id:'star-reference',group:'progress',title:'wiki.catalog.stars.title',intro:'wiki.catalog.stars.intro',sections:[{id:'entries',title:'wiki.catalog.stars.title',blocks:[{kind:'reference',source:'stars'}]}],related:['stars','coating','automation']},
   {id:'named-reference',group:'geometry',title:'wiki.example.namedTitle',intro:'wiki.example.named',sections:[{id:'entries',title:'wiki.example.namedTitle',blocks:[{kind:'reference',source:'named'}]}],related:['geometry','trial','ley']},
   { id: 'term-index', group: 'start', title: 'wiki.term-index.title', intro: 'wiki.term-index.intro',
     sections: [{ id: 'definitions', title: 'wiki.term-index.definitions', blocks: [{ kind: 'glossary' }] }], related: ['terms', 'phases', 'console-reference'] },
@@ -393,6 +395,23 @@ export const WIKI_ENTRIES: WikiEntry[] = [
             "kind": "calculation",
             "id": "amplifier"
           }
+        ]
+      },
+      {
+        "id": "parameters",
+        "title": "wiki.amplifier.parameters.title",
+        "blocks": [
+          { "kind": "text", "key": "wiki.amplifier.parameters.0" },
+          { "kind": "text", "key": "wiki.amplifier.parameters.1" },
+          { "kind": "text", "key": "wiki.amplifier.parameters.2" }
+        ]
+      },
+      {
+        "id": "progression",
+        "title": "wiki.amplifier.progression.title",
+        "blocks": [
+          { "kind": "text", "key": "wiki.amplifier.progression.0" },
+          { "kind": "text", "key": "wiki.amplifier.progression.1" }
         ]
       },
       {
@@ -1484,6 +1503,10 @@ addExamples('inscription','inscription',['ins-word','ins-period','ins-mirror','i
 addExamples('generator','regions',['fusion'])
 addExamples('ley','geometry',['ley-line','ley-cross','ley-ratio','ley-quad','ley-grid','ley-pappus','ley-desargues','ley-trio','ley-hub'])
 WIKI_ENTRIES.find(e=>e.id==='ley')!.sections.push({id:'laws',title:'wiki.example.leyTitle',blocks:[{kind:'reference',source:'ley'}]})
+WIKI_ENTRIES.find(e=>e.id==='automation')!.sections.push({id:'familiars',title:'up.familiars',blocks:[{kind:'reference',source:'familiars'}]})
+WIKI_ENTRIES.find(e=>e.id==='pricing')!.related.push('upgrade-reference')
+WIKI_ENTRIES.find(e=>e.id==='stars')!.related.push('star-reference')
+WIKI_ENTRIES.find(e=>e.id==='amplifier')!.related.push('research-reference','law-reference')
 addExamples('coating','refine',['paint-core'])
 addExamples('coating','amplifier',['paint-amplifier'])
 for(const law of PAINT_LAWS)addExamples('coating','law-'+law,['paint-'+law])

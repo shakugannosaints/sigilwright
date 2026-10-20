@@ -4,6 +4,7 @@ import { BAL } from '../../content/economy/balance'
 import { t } from '../../i18n'
 import { MAX_LOOP_COMMANDS, MAX_LOOP_ITERATIONS, MAX_LOOP_SHAPES } from '../../core/commands/script'
 import { OVERLAP_FREE, OVERLAP_RETAIN } from '../../core/sigil/overlap'
+import { fmtPct } from '../../core/math/format'
 import { INK_FEED_REFERENCE } from '../../core/ink/production'
 import { inkCoverage } from '../../core/ink/progression'
 import { AMPLIFIER_INK_GAIN } from '../../core/ink/pigment'
@@ -36,6 +37,10 @@ export function wikiText(key: string): string {
   const lawKey = /^wiki\.processing\.(?:method\.[\w-]+|spatial\.(?:rooms|weave|hole|compound))$/.test(key)
     ? key.slice('wiki.'.length) : undefined
   return t(key, { iterations: MAX_LOOP_ITERATIONS, commands: MAX_LOOP_COMMANDS, shapes: MAX_LOOP_SHAPES,
+    ampFullDepth:BAL.v9.amplifier.fullDepth,
+    ampChainLimit:Math.max(...BAL.v7.chain.map(step=>step.depth)),
+    ampEfficiencies:[BAL.v9.amplifier.efficiency,...BAL.v9.amplifier.tuning.map(step=>step.efficiency)].map(value=>fmtPct(value)).join(' → '),
+    ampFollowLevels:BAL.v6.follow.map(value=>fmtPct(value,3)).join(' → '),
     coreNext:paintCoefficient({version:1,mode:'planar',grade:1,budget:8,colors:[],laws:[],levels:{core:1}},'core'),
     coreNextRate:Number((100*(1+paintCoefficient({version:1,mode:'planar',grade:1,budget:8,colors:[],laws:[],levels:{core:1}},'core'))).toFixed(3)),
     coreNextDelta:Number(((paintCoefficient({version:1,mode:'planar',grade:1,budget:8,colors:[],laws:[],levels:{core:1}},'core')-.15)/1.15*100).toFixed(2)),
