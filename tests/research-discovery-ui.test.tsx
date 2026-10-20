@@ -17,6 +17,27 @@ const previousLocale = getLocale()
 const future = R.research.all().find(r => (r.tier ?? 1) > 1 && r.branch !== 'ink' && discoverableResearch(r.id))!
 const rules = researchDiscoveryRuleIds(future.id)
 const detail = () => renderToStaticMarkup(<ResearchDetail id={future.id} onRule={() => undefined} onResearch={() => undefined} />)
+
+it.each(['zh-CN', 'en-US'] as const)('shows current and next graded amplifier strength with the existing research detail in %s', locale => {
+  setLocale(locale)
+  game.state.ward = 6
+  game.state.research = ['r.amplifier', 'r.amp.wheel']
+  game.state.researchLv['r.amp.wheel'] = 1
+  game.state.rules['amp.wheel'] = 'mastered'
+  game.invalidate()
+  const render = () => renderToStaticMarkup(<ResearchDetail id="r.amp.wheel" onRule={() => undefined} onResearch={() => undefined} />)
+  const first = render()
+  expect(first).toContain('20%')
+  expect(first).toContain('40%')
+  expect(first).not.toContain('data-research-discovery="r.amp.wheel"')
+  game.state.researchLv['r.amp.wheel'] = 5
+  game.invalidate()
+  const full = render()
+  expect(full).toContain('100%')
+  expect(full).toContain(t('codex.maxed'))
+  expect(full).not.toContain('data-research="r.amp.wheel"')
+})
+
 beforeEach(() => {
   game.state = new Game().state
   game.state.researchDiscoveries = [future.id]

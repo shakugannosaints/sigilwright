@@ -366,7 +366,7 @@ export interface SigilAnalysis {
   unknown: string[]
   /** Rules satisfied while aware but not yet mastered. */
   pending: string[]
-  /** Geometry satisfying an unmastered one-time research rule, without effects or discovery grants. */
+  /** Geometry satisfying an unmastered research unlock, without effects or discovery grants. */
   observations?: { rule: string; highlight: string[] }[]
   named: { id: string; highlight: string[] }[]
   /** Ring inscription result (present when the design carries an inscription and it is unlocked). */

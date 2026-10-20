@@ -224,6 +224,8 @@ export interface ResearchDef {
   requiresFlag?: string
   /** Multi-level research: number of levels (default 1). */
   levels?: number
+  /** Opt in to geometric discovery of the first unlock; later levels get no discount. */
+  discoverFirstLevel?: boolean
   /** Current chapter limit; already-paid levels are never revoked. */
   levelCap?(s: GameState): number
   /** Cost growth per level for multi-level research. */

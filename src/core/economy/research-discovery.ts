@@ -1,10 +1,11 @@
 import { R } from '../registry'
 import type { ResearchDef } from './types'
 
-/** Only a first, one-off unlock can earn an exploration discount. Deepening is separate. */
+/** Only a first unlock can earn an exploration discount. Graded entries opt in explicitly. */
 export function discoverableResearch(id: string): ResearchDef | undefined {
   const research = R.research.get(id)
-  if (!research || id==='r.coating.entry' || research.disabled || research.retired || research.branch === 'deepen' || (research.levels ?? 1) !== 1) return undefined
+  if (!research || id==='r.coating.entry' || research.disabled || research.retired || research.branch === 'deepen'
+    || (research.levels ?? 1) !== 1 && !research.discoverFirstLevel) return undefined
   const rules = research.unlocks.rules ?? []
   return rules.length || R.rules.all().some(rule => rule.research === id) ? research : undefined
 }

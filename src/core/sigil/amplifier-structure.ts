@@ -3,6 +3,8 @@ import { distToCurve } from '../geometry/intersect'
 import { dist, len, modAngle, TAU, type V2 } from '../math/vec'
 import type { Features } from './types'
 
+export const AMP_STRUCTURE_LEVELS = 5
+
 /** All measures use ward coordinates, never rendered pixels or editing-object counts. */
 export const AMP_STRUCTURE = {
   clearance: .04,

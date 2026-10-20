@@ -8,13 +8,17 @@ for (const [i, law] of AMPLIFIER_STRUCTURE_LAWS.entries()) {
     id: `amp.${law}`, phase: 'structure', order: 80 + i, tier: i < 3 ? 2 : 3,
     nameKey: `rule.amp.${law}`, descKey: `rule.amp.${law}.desc`, icon: law === 'outlets' ? 'ray' : 'circle',
     discovery: 'research', research: `r.amp.${law}`,
-    params: () => ({ weight: coefficient.weight, throughput: coefficient.throughput }),
-    evaluate(f) {
+    params: ctx => {
+      const strength = ctx.tune(`amp.${law}.strength`, 1)
+      return { weight: coefficient.weight * strength, throughput: coefficient.throughput * strength }
+    },
+    evaluate(f, ctx) {
       if (f.cores.length || f.subCores.length) return []
       const proof = amplifierStructure(f).proofs[law]
       if (!proof) return []
+      const strength = ctx.tune(`amp.${law}.strength`, 1)
       return [{ highlight: proof.ids, points: proof.points, count: proof.count, value: proof.score,
-        ampWeightShare: coefficient.weight * proof.score, ampThroughputShare: coefficient.throughput * proof.score }]
+        ampWeightShare: coefficient.weight * strength * proof.score, ampThroughputShare: coefficient.throughput * strength * proof.score }]
     },
   })
 }

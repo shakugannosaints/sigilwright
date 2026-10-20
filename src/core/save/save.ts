@@ -415,6 +415,15 @@ export function deserialize(text: string): GameState {
   s.seen = Array.isArray(s.seen) ? s.seen : []
   s.techniques = Array.isArray(s.techniques) ? s.techniques : []
   s.researchLv = s.researchLv && typeof s.researchLv === 'object' ? s.researchLv : {}
+  // The prototype sold the full effect once. Preserve that paid endpoint;
+  // discovered or merely mastered geometry is not a purchase receipt.
+  if (!s.flags['fix.amplifierStructureLevels']) {
+    for (const law of ['wheel', 'petals', 'tangent', 'align', 'outlets']) {
+      const id = `r.amp.${law}`
+      if (s.research.includes(id)) s.researchLv[id] = R.research.must(id).levels ?? 1
+    }
+    s.flags['fix.amplifierStructureLevels'] = 1
+  }
   // Old RGB bands remain appearance. No palette, level, bill or completion is granted or charged again.
   s.flags['fix.coating1']=1
   // Delaying entry must not reduce the caps already enjoyed by paid saves.

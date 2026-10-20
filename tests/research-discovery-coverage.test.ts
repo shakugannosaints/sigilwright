@@ -83,7 +83,7 @@ const samples: Record<string, () => SigilDoc> = {
   'st.region.opposition': () => processingExamples().parallel,
 }
 
-describe('complete current one-off geometric research discovery coverage', () => {
+describe('complete current geometric research unlock discovery coverage', () => {
   const research = R.research.all().filter(r => !r.campaign&&!r.id.startsWith('r.coating.')&&discoverableResearch(r.id))
   const pairs = research.flatMap(r => researchDiscoveryRuleIds(r.id).map(rule => [r.id, rule] as const))
   it('covers every current eligible rule rather than only the early polygon cases', () => {

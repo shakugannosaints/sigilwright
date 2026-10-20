@@ -22,6 +22,7 @@ export const GLOSSARY: readonly GlossaryEntry[] = [
   entry('sigilPreviews','settings.sigilPreviews','settings.sigilPreviews.help'),
   entry('researchUnlock','codex.tab.research','glossary.research.body'),
   ...PAINT_LAWS.map(law=>entry('paint.'+law,'rule.paint.'+law,'rs.coating.law.'+law+'.desc')),
+  ...['wheel', 'petals', 'tangent', 'align', 'outlets'].map(law => entry(`amp.${law}`, `rule.amp.${law}`, `rule.amp.${law}.desc`)),
   ...['instant', 'floor', 'burst', 'cut'].map(id => ({
     id: `curio.${id}`,
     nameKey: `glossary.curio.${id}.name`,
