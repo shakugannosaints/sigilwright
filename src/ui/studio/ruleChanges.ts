@@ -6,7 +6,7 @@ export interface RuleChange {
   current: string[]; old: ShapeDef[]; points: V2[]; oldPoints: V2[]
 }
 const pointKey = (p: V2) => `${Math.round(p.x * 1e9)},${Math.round(p.y * 1e9)}`
-const metrics = (l?: AnalysisLine) => [l?.count, l?.mul, l?.ampMul, l?.tMul, l?.value]
+const metrics = (l?: AnalysisLine) => [l?.count, l?.mul, l?.ampMul, l?.tMul, l?.value, l?.ampWeightShare, l?.ampThroughputShare]
 /** Compare retained evidence once per completed solve, independent of total output. */
 export function ruleChanges(before: AnalysisLine[], after: AnalysisLine[], saved: SigilDoc, current: SigilDoc): RuleChange[] {
   const keep = (l: AnalysisLine) => l.active && l.phase !== 'core' && l.rule !== 'ld.settle'
@@ -17,7 +17,7 @@ export function ruleChanges(before: AnalysisLine[], after: AnalysisLine[], saved
     return s ? JSON.stringify([id, s.prim, Object.entries(s.p).sort(([a], [b]) => a.localeCompare(b))]) : id
   }
   const hitKey = (h: NonNullable<AnalysisLine['hits']>[number], shapes: Map<string, ShapeDef>) =>
-    JSON.stringify([h.mul, h.highlight.map(id => shapeKey(id, shapes)).sort()])
+    JSON.stringify([h.mul, h.ampWeightShare, h.ampThroughputShare, h.highlight.map(id => shapeKey(id, shapes)).sort()])
   const result: RuleChange[] = []
   for (const rule of new Set([...a.keys(), ...b.keys()])) {
     const x = a.get(rule), y = b.get(rule)

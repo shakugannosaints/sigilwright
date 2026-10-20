@@ -55,6 +55,18 @@ add('rotation',['gl.rotation'],tri,{counter:tri+'\nline x1=0.1 y1=0.12 x2=0.48 y
 add('mirror',['gl.mirror'],tri,{counter:tri+'\nline x1=0.1 y1=0.12 x2=0.48 y2=0.18'})
 add('junction',['gl.junction'],tri+'\ncircle r=0.5\nline x1=0 y1=0.5 x2=0 y2=0.8')
 add('lead',['gl.lead'],tri+'\nray x=0 y=0 a=0')
+const ampWheel = (d:number,r:number,ports=false,phase=0) => Array.from({length:6},(_,i)=>{
+  const a=(i*60+phase)*Math.PI/180
+  return `circle x=${n(d*Math.cos(a))} y=${n(d*Math.sin(a))} r=${n(r)}`+
+    (ports?`\nray x=${n((d+r)*Math.cos(a))} y=${n((d+r)*Math.sin(a))} a=${i*60+phase}`:'')
+}).join('\n')
+const ampTangent=ampWheel(.55,.275),ampPetals=ampWheel(.5,.35),ampOutlets=ampWheel(.55,.275,true)
+add('amp-wheel',['amp.wheel','amp.tangent'],ampTangent,{note:'rs.amp.tangent.desc',counter:ampTangent.split('\n').slice(1).join('\n')})
+add('amp-petals',['amp.petals'],ampPetals,{note:'rs.amp.petals.desc',counter:ampTangent})
+add('amp-align',['amp.align'],ampWheel(.28,.098)+'\n'+ampWheel(.66,.231,false,30),{
+  note:'rs.amp.align.desc',counter:ampWheel(.28,.098)+'\n'+ampWheel(.66,.231,false,22.5),
+})
+add('amp-outlets',['amp.outlets'],ampOutlets,{note:'rs.amp.outlets.desc',counter:ampOutlets.split('\n').slice(0,-1).join('\n')})
 add('anchor',['ld.anchor'],'tri r=1 rot=90',{counter:'tri r=0.8 rot=90'})
 add('settle',['ld.settle'],tri,{setup:'wiki.example.loadSetup'})
 add('stream',['st.stream'],'tri r=0.2\narc x1=-0.5 y1=0 x2=0.5 y2=0 h=0.5\narc x1=0.5 y1=0 x2=-0.5 y2=0 h=0.5')

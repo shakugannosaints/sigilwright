@@ -1,5 +1,7 @@
 # 技术交接
 
+- 增幅几何结构由 `core/sigil/amplifier-structure.ts` 提供圆组证明，`content/rules/amplifier.ts` 注册轮列、合瓣、环切、层间对位和有序引出，研究独立于串联深度。保留阵核／子阵核优先和增幅／加工用途资格；未研究的新阵律只提供发现证据。结构份额按真实并集面积及参与笔画成本比例平方计分，各律取最强组／对，再以有效承载换算额外权重和吞吐；不要改成全阵倍率连乘或图元数量奖励。旧引线吞吐、共享预算、链路衰减及染色在原路径结算。几何缓存语义为 16。固定 C=24/60 的原生搜索、导入包和审美检查见 [增幅构筑实验](reviews/2026-10-20/amplifier-structure/README.md)；复现需先运行 search 再运行 gallery 脚本。高容量仍向双层花冠收敛，研究价格及全战役经济尚待校准。
+
 - 工坊涂色布局由根节点 `data-paint-mode={st.tool === 'paint'}` 驱动，与 Toolbar 使用同一工具状态。不要恢复 `.studio:has([data-paint-toolbar]) .studio-top > :not(...)`：高亮增删 SVG 节点会让浏览器将整个工坊子树标为样式失效，未打开涂色时也会付出成本。局部关系选择器不必一概移除；先用 invalidation trace 查实际失效范围。三组悬停、响应式布局与源码指纹见 [悬停样式优化](reviews/2026-10-19/hover-styles/README.md)。
 
 - 工坊相机调度见 [相机更新与测量拆分](reviews/2026-10-19/camera-scheduling/README.md)。`FrameCamera` 每条输入同步更新 current，只合并显示提交；必须保留逐步限幅和每步锚点，不能合并净滚轮量。命中／绘图前以 `flushSync` 同步待显示相机，再调用 `drawingEvents.current` 中的新处理器；纯平移／双指移动保持按帧合并。偏好在静止 220 ms／持续操作 1 秒时写回，退出保存前 capture 同步；旧画布的回调必须核对 Game 和 canvasEpoch。依赖 StudioCanvas 按 canvasEpoch 重建；React 严格 effect 重挂载必须恢复未显示的 current，迟到旧 RAF 则按 epoch 拒绝。`useEditorState` 排除相机偏好，防止工具栏订阅它。计时应拆开 wheel、hover、pan 和精绘，关闭 Profiler；原先相机阶段约 33 ms 的 P95 不能直接当作纯缩放基线。

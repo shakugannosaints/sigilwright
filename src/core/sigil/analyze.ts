@@ -78,6 +78,7 @@ function* analyzeFeatureSteps(doc: SigilDoc, f: Features, ctx: AnalyzeContext, o
   const globalMuls: { rule: string; mul: number; amp: number }[] = []
   const loadMuls = new Map<string, number>()
   let tMul = 1
+  let ampWeightShare = 0, ampThroughputShare = 0
   let symmetry: SigilAnalysis['symmetry'] = { n: f.geometry.order, mirror: f.geometry.axis !== undefined, axis: f.geometry.axis }
   let leads = 0
   let junctions = 0
@@ -135,12 +136,20 @@ function* analyzeFeatureSteps(doc: SigilDoc, f: Features, ctx: AnalyzeContext, o
     const line: AnalysisLine = { rule: rule.id, phase: rule.phase, state, active, highlight, points, count: hits.length }
     if (rule.phase === 'structure' || rule.phase === 'load') line.hits = hits.map(h => ({
       highlight: boundaryHighlights(f, h.highlight), mul: h.mul ?? h.loadMul?.mul,
+      ...(h.ampWeightShare !== undefined ? { ampWeightShare: h.ampWeightShare, ampThroughputShare: h.ampThroughputShare } : {}),
     }))
     if (rule.phase === 'core') {
       line.value = hits[0].newCore?.base
       if (active) for (const h of productionHits) if (h.newCore) candidates.push(h.newCore)
     } else if (rule.phase === 'structure') {
       line.mul = Math.max(...hits.map(h => h.mul ?? 1))
+      if (hits.some(h => h.ampWeightShare !== undefined || h.ampThroughputShare !== undefined)) {
+        line.ampWeightShare = hits.reduce((n, h) => n + (h.ampWeightShare ?? 0), 0)
+        line.ampThroughputShare = hits.reduce((n, h) => n + (h.ampThroughputShare ?? 0), 0)
+        line.count = hits[0].count ?? hits.length
+        line.value = hits[0].value
+        if (active) { ampWeightShare += line.ampWeightShare; ampThroughputShare += line.ampThroughputShare }
+      }
       const amp = hits.reduce((n, h) => n * (h.ampMul ?? 1), 1)
       if (amp > 1) {
         line.ampMul = amp
@@ -204,7 +213,6 @@ function* analyzeFeatureSteps(doc: SigilDoc, f: Features, ctx: AnalyzeContext, o
   const weight = f.active.reduce((a, s) => a + physical(s, 'weight'), 0)
   const S = globalMuls.reduce((a, g) => a * g.amp, 1)
   const gMul = globalMuls.reduce((a, g) => a * g.mul, 1)
-  const T = kind === 'amplifier' ? ctx.tune('amp.T', 2) * tMul : 0
 
   /** Settle load against a capacity: η, core values, derive-phase production and amplifier m. */
   const settle = (capacity: number, record: boolean) => {
@@ -243,7 +251,7 @@ function* analyzeFeatureSteps(doc: SigilDoc, f: Features, ctx: AnalyzeContext, o
       lines.push({ rule: rule.id, phase: rule.phase, state, active, highlight, points: [...new Set([...pointArrays].flat())], count: hits.length, value: sum })
       if (active) f.applied.add(rule.id)
     }
-    const m = kind === 'amplifier' ? 1 + ctx.tune('amp.k', 0.3) * weight * S * eta : 1
+    const m = kind === 'amplifier' ? 1 + ctx.tune('amp.k', 0.3) * (weight + capacity * ampWeightShare) * S * eta : 1
     return { eta, output, cores, m }
   }
 
@@ -277,6 +285,9 @@ function* analyzeFeatureSteps(doc: SigilDoc, f: Features, ctx: AnalyzeContext, o
     geometricFour = ELEMENTS.filter(e => e !== 'aether').reduce((n,e) => n + fin.output[e],0)
   }
   const { eta, output, cores, m } = fin
+  const structureWeight = kind === 'amplifier' ? capacity * ampWeightShare : 0
+  const structureThroughput = kind === 'amplifier' ? ctx.tune('amp.T', 2) * capacity * ampThroughputShare * eta : 0
+  const T = kind === 'amplifier' ? ctx.tune('amp.T', 2) * tMul + structureThroughput : 0
   const total = ELEMENTS.reduce((a, e) => a + output[e], 0)
 
   const named = recognizeNamed(f, opts.namedFilter)
@@ -298,7 +309,8 @@ function* analyzeFeatureSteps(doc: SigilDoc, f: Features, ctx: AnalyzeContext, o
 
   return {
     kind, purposeSwitchable, output, total, geometricFour, m, T, load, expandedLoad, capacity, eta, symmetry, leads, junctions, weight,
-    factors: { global: gMul, amp: S, ampK: ctx.tune('amp.k', 0.3), ampBaseT: ctx.tune('amp.T', 2), throughput: tMul },
+    factors: { global: gMul, amp: S, ampK: ctx.tune('amp.k', 0.3), ampBaseT: ctx.tune('amp.T', 2), throughput: tMul,
+      ...(structureWeight || structureThroughput ? { structureWeight, structureThroughput } : {}) },
     cores, lines, unknown, pending, named, ins, observations,
     shapesActive: f.active.length, shapesTotal: f.shapes.filter(s => s.reason !== 'guide').length, features: f,
   }

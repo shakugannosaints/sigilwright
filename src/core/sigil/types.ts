@@ -293,6 +293,10 @@ export interface RuleHit {
   mul?: number
   /** Multiplier applied to amplifier arrays instead of `mul` (defaults to `mul`). */
   ampMul?: number
+  /** Additive structural weight as a share of final drawing capacity. */
+  ampWeightShare?: number
+  /** Additive throughput in base-T units per capacity, settled with eta. */
+  ampThroughputShare?: number
   /** Throughput multiplier for amplifier arrays. */
   tMul?: number
   /** Elements produced directly (derive phase), per second before resonance. */
@@ -310,7 +314,7 @@ export interface RuleHit {
 
 export interface AnalysisLine {
   /** Resolved evidence retained for comparisons; never re-evaluate rules on hover. */
-  hits?: { highlight: string[]; mul?: number }[]
+  hits?: { highlight: string[]; mul?: number; ampWeightShare?: number; ampThroughputShare?: number }[]
   rule: string
   phase: RulePhase
   state: RuleState
@@ -318,6 +322,8 @@ export interface AnalysisLine {
   mul?: number
   /** Actual amplifier channels, kept separate from generator production. */
   ampMul?: number
+  ampWeightShare?: number
+  ampThroughputShare?: number
   tMul?: number
   count?: number
   value?: number
@@ -333,7 +339,7 @@ export interface CoreResult {
 
 export interface SigilAnalysis {
   /** Resolved geometry factors, shared with the preview worker and the editor breakdown. */
-  factors?: { global: number; amp: number; ampK: number; ampBaseT: number; throughput: number }
+  factors?: { global: number; amp: number; ampK: number; ampBaseT: number; throughput: number; structureWeight?: number; structureThroughput?: number }
   /** Editor-only fixed curve benchmark; populated by preview, including its worker. */
   curveQuality?: { contribution: number; share: number; total: number; eligible: boolean }
   kind: 'generator' | 'amplifier' | 'processing'

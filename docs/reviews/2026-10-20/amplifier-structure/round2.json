@@ -1,0 +1,1004 @@
+{
+  "seed": 20261020,
+  "uniqueCandidates": 10190,
+  "context": {
+    "capacity": [
+      24,
+      60
+    ],
+    "precision": 0.02,
+    "symCap": 12,
+    "wardTier": 6,
+    "rules": "all mastered",
+    "tuning": "defaults",
+    "paint": "none",
+    "inscription": "none",
+    "economicMultipliers": 1,
+    "note": "Controlled geometry experiment, not an earned campaign save. Search domain is finite, not a global optimality proof."
+  },
+  "coefficients": {
+    "clearance": 0.04,
+    "lensArea": 0.2,
+    "minLayerRatio": 1.35,
+    "maxLayerRatio": 3,
+    "wheel": {
+      "weight": 0.8,
+      "throughput": 0
+    },
+    "petals": {
+      "weight": 3.2,
+      "throughput": 0
+    },
+    "tangent": {
+      "weight": 0,
+      "throughput": 5
+    },
+    "align": {
+      "weight": 3.2,
+      "throughput": 1.2
+    },
+    "outlets": {
+      "weight": 0,
+      "throughput": 0.25
+    }
+  },
+  "winners": {
+    "naive/24/low": "c24-3",
+    "naive/24/medium": "c24-4",
+    "naive/24/high": "c24-2",
+    "naive/60/low": "c60-3",
+    "naive/60/medium": "c60-4",
+    "naive/60/high": "c60-2",
+    "optimized/24/low": "c24-6404",
+    "optimized/24/medium": "c24-5392",
+    "optimized/24/high": "c24-5392",
+    "optimized/60/low": "c60-7852",
+    "optimized/60/medium": "c60-7852",
+    "optimized/60/high": "c60-7852",
+    "extreme/24/low": "c24-9041",
+    "extreme/24/medium": "c24-8681",
+    "extreme/24/high": "c24-8805",
+    "extreme/60/low": "c60-9174",
+    "extreme/60/medium": "c60-9174",
+    "extreme/60/high": "c60-9174"
+  },
+  "finalists": [
+    {
+      "id": 3,
+      "C": 24,
+      "stage": "naive",
+      "p": {
+        "family": "petals",
+        "n": 6,
+        "q": 0.7,
+        "extent": 0.9,
+        "ports": true,
+        "frames": 1
+      },
+      "load": 11.2,
+      "m": 48.36521144706577,
+      "T": 16.155167717580927,
+      "gains": {
+        "low": 47.36521144706577,
+        "medium": 765.1929349060315,
+        "high": 765.1929349060315
+      },
+      "laws": [
+        {
+          "id": "amp.wheel",
+          "q": 0.6795973097984105
+        },
+        {
+          "id": "amp.petals",
+          "q": 0.5955305670647524
+        },
+        {
+          "id": "amp.outlets",
+          "q": 0.6795973097984105
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "C": 24,
+      "stage": "naive",
+      "p": {
+        "family": "layers",
+        "n": 8,
+        "q": 0.28,
+        "extent": 0.9,
+        "layers": true,
+        "ratio": 2.3,
+        "phase": 1,
+        "frames": 1,
+        "ports": true
+      },
+      "load": 21.8,
+      "m": 42.12398194328924,
+      "T": 32.66271349243857,
+      "gains": {
+        "low": 41.12398194328924,
+        "medium": 1343.2208398818734,
+        "high": 1343.2208398818734
+      },
+      "laws": [
+        {
+          "id": "amp.wheel",
+          "q": 0.11882812500000002
+        },
+        {
+          "id": "amp.align",
+          "q": 0.3686940276465029
+        },
+        {
+          "id": "amp.outlets",
+          "q": 0.11882812500000002
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "C": 24,
+      "stage": "naive",
+      "p": {
+        "family": "tangent",
+        "n": 6,
+        "extent": 0.9,
+        "ports": true,
+        "frames": 1
+      },
+      "load": 10.9,
+      "m": 13.504959999999995,
+      "T": 118.15999999999994,
+      "gains": {
+        "low": 12.504959999999995,
+        "medium": 600.2380799999997,
+        "high": 1477.5860735999986
+      },
+      "laws": [
+        {
+          "id": "amp.wheel",
+          "q": 0.5399999999999997
+        },
+        {
+          "id": "amp.tangent",
+          "q": 0.4319999999999998
+        },
+        {
+          "id": "amp.outlets",
+          "q": 0.5399999999999997
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "C": 60,
+      "stage": "naive",
+      "p": {
+        "family": "petals",
+        "n": 6,
+        "q": 0.7,
+        "extent": 0.9,
+        "ports": true,
+        "frames": 1
+      },
+      "load": 11.2,
+      "m": 111.85302861766444,
+      "T": 28.38791929395232,
+      "gains": {
+        "low": 110.85302861766444,
+        "medium": 3146.886829888445,
+        "high": 3146.886829888445
+      },
+      "laws": [
+        {
+          "id": "amp.wheel",
+          "q": 0.6795973097984105
+        },
+        {
+          "id": "amp.petals",
+          "q": 0.5955305670647524
+        },
+        {
+          "id": "amp.outlets",
+          "q": 0.6795973097984105
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "C": 60,
+      "stage": "naive",
+      "p": {
+        "family": "layers",
+        "n": 8,
+        "q": 0.28,
+        "extent": 0.9,
+        "layers": true,
+        "ratio": 2.3,
+        "phase": 1,
+        "frames": 1,
+        "ports": true
+      },
+      "load": 21.8,
+      "m": 81.77795485822308,
+      "T": 66.65678373109643,
+      "gains": {
+        "low": 80.77795485822308,
+        "medium": 5384.398667224846,
+        "high": 5384.398667224846
+      },
+      "laws": [
+        {
+          "id": "amp.wheel",
+          "q": 0.11882812500000002
+        },
+        {
+          "id": "amp.align",
+          "q": 0.3686940276465029
+        },
+        {
+          "id": "amp.outlets",
+          "q": 0.11882812500000002
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "C": 60,
+      "stage": "naive",
+      "p": {
+        "family": "tangent",
+        "n": 6,
+        "extent": 0.9,
+        "ports": true,
+        "frames": 1
+      },
+      "load": 10.9,
+      "m": 24.70239999999999,
+      "T": 283.3999999999998,
+      "gains": {
+        "low": 23.70239999999999,
+        "medium": 2844.2879999999986,
+        "high": 6717.2601599999925
+      },
+      "laws": [
+        {
+          "id": "amp.wheel",
+          "q": 0.5399999999999997
+        },
+        {
+          "id": "amp.tangent",
+          "q": 0.4319999999999998
+        },
+        {
+          "id": "amp.outlets",
+          "q": 0.5399999999999997
+        }
+      ]
+    },
+    {
+      "id": 6404,
+      "C": 24,
+      "stage": "optimized",
+      "p": {
+        "family": "petals",
+        "n": 12,
+        "extent": 1,
+        "q": 0.4270514244191592,
+        "ports": true,
+        "frames": 1
+      },
+      "load": 20.8,
+      "m": 116.81838726527292,
+      "T": 23.30291244577228,
+      "gains": {
+        "low": 115.81838726527292,
+        "medium": 2698.9057380532017,
+        "high": 2698.9057380532017
+      },
+      "laws": [
+        {
+          "id": "amp.wheel",
+          "q": 0.7752427038143567
+        },
+        {
+          "id": "amp.petals",
+          "q": 0.7752427038143567
+        },
+        {
+          "id": "amp.outlets",
+          "q": 0.7752427038143567
+        }
+      ]
+    },
+    {
+      "id": 5392,
+      "C": 24,
+      "stage": "optimized",
+      "p": {
+        "family": "layers",
+        "n": 10,
+        "extent": 1,
+        "q": 0.38,
+        "layers": true,
+        "ratio": 2.3,
+        "phase": 1,
+        "ports": false,
+        "frames": 1
+      },
+      "load": 24,
+      "m": 95.90721365375651,
+      "T": 49.04155678909733,
+      "gains": {
+        "low": 94.90721365375651,
+        "medium": 4555.546255380313,
+        "high": 4654.397508095693
+      },
+      "laws": [
+        {
+          "id": "amp.wheel",
+          "q": 0.1884564516818571
+        },
+        {
+          "id": "amp.petals",
+          "q": 0.0887179975035617
+        },
+        {
+          "id": "amp.align",
+          "q": 0.8166936942551619
+        }
+      ]
+    },
+    {
+      "id": 7852,
+      "C": 60,
+      "stage": "optimized",
+      "p": {
+        "family": "layers",
+        "n": 15,
+        "extent": 1,
+        "q": 0.38,
+        "layers": true,
+        "ratio": 2.3,
+        "phase": 1,
+        "ports": true,
+        "frames": 1
+      },
+      "load": 42.25,
+      "m": 358.0848526726814,
+      "T": 153.94460757512,
+      "gains": {
+        "low": 357.0848526726814,
+        "medium": 42850.18232072177,
+        "high": 54971.28751571547
+      },
+      "laws": [
+        {
+          "id": "amp.wheel",
+          "q": 0.2797293850090183
+        },
+        {
+          "id": "amp.petals",
+          "q": 0.2797293850090183
+        },
+        {
+          "id": "amp.align",
+          "q": 0.8927272640614545
+        },
+        {
+          "id": "amp.outlets",
+          "q": 0.2797293850090183
+        }
+      ]
+    },
+    {
+      "id": 9041,
+      "C": 24,
+      "stage": "extreme",
+      "p": {
+        "family": "petals",
+        "n": 13,
+        "extent": 1,
+        "q": 0.44884717299381843,
+        "ports": true,
+        "frames": 1
+      },
+      "load": 22.45,
+      "m": 121.92078737568528,
+      "T": 24.659343615610403,
+      "gains": {
+        "low": 120.92078737568528,
+        "medium": 2981.8272461671877,
+        "high": 2981.8272461671877
+      },
+      "laws": [
+        {
+          "id": "amp.wheel",
+          "q": 0.8049453013008669
+        },
+        {
+          "id": "amp.petals",
+          "q": 0.8049453013008669
+        },
+        {
+          "id": "amp.outlets",
+          "q": 0.8049453013008669
+        }
+      ]
+    },
+    {
+      "id": 8681,
+      "C": 24,
+      "stage": "extreme",
+      "p": {
+        "family": "layers",
+        "n": 10,
+        "extent": 1,
+        "q": 0.38307204916141924,
+        "layers": true,
+        "ratio": 2.2643888060003516,
+        "phase": 1,
+        "ports": false,
+        "frames": 1
+      },
+      "load": 24,
+      "m": 97.04881343572784,
+      "T": 49.57580401779514,
+      "gains": {
+        "low": 96.04881343572784,
+        "medium": 4610.343044914936,
+        "high": 4761.697151031412
+      },
+      "laws": [
+        {
+          "id": "amp.wheel",
+          "q": 0.18964097697005164
+        },
+        {
+          "id": "amp.petals",
+          "q": 0.09389334831663818
+        },
+        {
+          "id": "amp.align",
+          "q": 0.825968819753388
+        }
+      ]
+    },
+    {
+      "id": 8805,
+      "C": 24,
+      "stage": "extreme",
+      "p": {
+        "family": "layers",
+        "n": 8,
+        "extent": 1,
+        "q": 0.38307204916141924,
+        "layers": true,
+        "ratio": 2.2643888060003516,
+        "phase": 1,
+        "ports": true,
+        "frames": 1
+      },
+      "load": 23,
+      "m": 76.32469028741288,
+      "T": 100.22142712925965,
+      "gains": {
+        "low": 75.32469028741288,
+        "medium": 3615.5851337958184,
+        "high": 7549.147958674002
+      },
+      "laws": [
+        {
+          "id": "amp.wheel",
+          "q": 0.23518489352716462
+        },
+        {
+          "id": "amp.tangent",
+          "q": 0.1881479148217317
+        },
+        {
+          "id": "amp.align",
+          "q": 0.7333977230853832
+        },
+        {
+          "id": "amp.outlets",
+          "q": 0.23518489352716462
+        }
+      ]
+    },
+    {
+      "id": 9174,
+      "C": 60,
+      "stage": "extreme",
+      "p": {
+        "family": "layers",
+        "n": 15,
+        "extent": 1,
+        "q": 0.3895587197272107,
+        "layers": true,
+        "ratio": 2.2969102384522553,
+        "phase": 1,
+        "ports": true,
+        "frames": 1
+      },
+      "load": 42.25,
+      "m": 362.5917035899225,
+      "T": 155.91072245119102,
+      "gains": {
+        "low": 361.5917035899225,
+        "medium": 43391.004430790694,
+        "high": 56376.02373906173
+      },
+      "laws": [
+        {
+          "id": "amp.wheel",
+          "q": 0.2836315045747988
+        },
+        {
+          "id": "amp.petals",
+          "q": 0.2836315045747988
+        },
+        {
+          "id": "amp.align",
+          "q": 0.9055678980135213
+        },
+        {
+          "id": "amp.outlets",
+          "q": 0.2836315045747988
+        }
+      ]
+    },
+    {
+      "id": 1119,
+      "C": 24,
+      "stage": "optimized",
+      "p": {
+        "family": "stack",
+        "n": 24,
+        "rays": 0,
+        "rayStart": 0
+      },
+      "load": 24,
+      "m": 28.647999999999996,
+      "T": 2,
+      "gains": {
+        "low": 27.647999999999996,
+        "medium": 55.29599999999999,
+        "high": 55.29599999999999
+      },
+      "laws": []
+    },
+    {
+      "id": 662,
+      "C": 24,
+      "stage": "optimized",
+      "p": {
+        "family": "stack",
+        "n": 13,
+        "rays": 20,
+        "rayStart": 0.98
+      },
+      "load": 24,
+      "m": 15.975999999999999,
+      "T": 22,
+      "gains": {
+        "low": 14.975999999999999,
+        "medium": 329.472,
+        "high": 329.472
+      },
+      "laws": []
+    },
+    {
+      "id": 1803,
+      "C": 60,
+      "stage": "optimized",
+      "p": {
+        "family": "stack",
+        "n": 60,
+        "rays": 0,
+        "rayStart": 0
+      },
+      "load": 60,
+      "m": 70.12,
+      "T": 2,
+      "gains": {
+        "low": 69.12,
+        "medium": 138.24,
+        "high": 138.24
+      },
+      "laws": []
+    },
+    {
+      "id": 1320,
+      "C": 60,
+      "stage": "optimized",
+      "p": {
+        "family": "stack",
+        "n": 29,
+        "rays": 56,
+        "rayStart": 0.98
+      },
+      "load": 59.8,
+      "m": 34.407999999999994,
+      "T": 58,
+      "gains": {
+        "low": 33.407999999999994,
+        "medium": 1937.6639999999998,
+        "high": 1937.6639999999998
+      },
+      "laws": []
+    },
+    {
+      "id": 7359,
+      "C": 24,
+      "stage": "optimized",
+      "p": {
+        "family": "tangent",
+        "n": 14,
+        "extent": 1,
+        "ports": true,
+        "frames": 1
+      },
+      "load": 23.4,
+      "m": 32.670008993451354,
+      "T": 132.8847131937267,
+      "gains": {
+        "low": 31.670008993451354,
+        "medium": 1520.1604316856651,
+        "high": 4208.460061937529
+      },
+      "laws": [
+        {
+          "id": "amp.wheel",
+          "q": 0.4638282269592329
+        },
+        {
+          "id": "amp.tangent",
+          "q": 0.4638282269592329
+        },
+        {
+          "id": "amp.outlets",
+          "q": 0.4638282269592329
+        }
+      ]
+    },
+    {
+      "id": 6399,
+      "C": 24,
+      "stage": "optimized",
+      "p": {
+        "family": "tangent",
+        "n": 12,
+        "extent": 1,
+        "ports": true,
+        "frames": 1
+      },
+      "load": 20.2,
+      "m": 31.125636148081995,
+      "T": 141.8343708058395,
+      "gains": {
+        "low": 30.125636148081995,
+        "medium": 1446.0305351079357,
+        "high": 4272.850648188864
+      },
+      "laws": [
+        {
+          "id": "amp.wheel",
+          "q": 0.5072792492295218
+        },
+        {
+          "id": "amp.tangent",
+          "q": 0.5072792492295218
+        },
+        {
+          "id": "amp.outlets",
+          "q": 0.5072792492295218
+        }
+      ]
+    },
+    {
+      "id": 9952,
+      "C": 60,
+      "stage": "extreme",
+      "p": {
+        "family": "tangent",
+        "n": 14,
+        "extent": 1,
+        "ports": true,
+        "frames": 1,
+        "filler": 32
+      },
+      "load": 55.4,
+      "m": 68.16120729838002,
+      "T": 64.50154422647782,
+      "gains": {
+        "low": 67.16120729838002,
+        "medium": 4332.001582860104,
+        "high": 4332.001582860104
+      },
+      "laws": [
+        {
+          "id": "amp.wheel",
+          "q": 0.07698657813726636
+        },
+        {
+          "id": "amp.tangent",
+          "q": 0.07698657813726636
+        },
+        {
+          "id": "amp.outlets",
+          "q": 0.07698657813726636
+        }
+      ]
+    },
+    {
+      "id": 10048,
+      "C": 60,
+      "stage": "extreme",
+      "p": {
+        "family": "tangent",
+        "n": 34,
+        "extent": 0.8242459549335763,
+        "q": 0.09012600944377482,
+        "ports": true,
+        "frames": 2,
+        "ratio": 1.462982514279429,
+        "layers": false,
+        "filler": 1
+      },
+      "load": 56.4,
+      "m": 59.17448282861689,
+      "T": 120.06391912292763,
+      "gains": {
+        "low": 58.17448282861689,
+        "medium": 6980.937939434027,
+        "high": 6984.656401353201
+      },
+      "laws": [
+        {
+          "id": "amp.wheel",
+          "q": 0.16483121396652473
+        },
+        {
+          "id": "amp.tangent",
+          "q": 0.1318649711732198
+        },
+        {
+          "id": "amp.outlets",
+          "q": 0.16483121396652473
+        }
+      ]
+    },
+    {
+      "id": 6399,
+      "C": 60,
+      "stage": "optimized",
+      "p": {
+        "family": "tangent",
+        "n": 12,
+        "extent": 1,
+        "ports": true,
+        "frames": 1
+      },
+      "load": 20.2,
+      "m": 50.48049037020499,
+      "T": 333.5859270145987,
+      "gains": {
+        "low": 49.48049037020499,
+        "medium": 5937.658844424599,
+        "high": 16505.995249281757
+      },
+      "laws": [
+        {
+          "id": "amp.wheel",
+          "q": 0.5072792492295218
+        },
+        {
+          "id": "amp.tangent",
+          "q": 0.5072792492295218
+        },
+        {
+          "id": "amp.outlets",
+          "q": 0.5072792492295218
+        }
+      ]
+    },
+    {
+      "id": 9041,
+      "C": 60,
+      "stage": "extreme",
+      "p": {
+        "family": "petals",
+        "n": 13,
+        "extent": 1,
+        "q": 0.44884717299381843,
+        "ports": true,
+        "frames": 1
+      },
+      "load": 22.45,
+      "m": 275.4811684392132,
+      "T": 39.148359039026005,
+      "gains": {
+        "low": 274.4811684392132,
+        "medium": 10745.487331509692,
+        "high": 10745.487331509692
+      },
+      "laws": [
+        {
+          "id": "amp.wheel",
+          "q": 0.8049453013008669
+        },
+        {
+          "id": "amp.petals",
+          "q": 0.8049453013008669
+        },
+        {
+          "id": "amp.outlets",
+          "q": 0.8049453013008669
+        }
+      ]
+    },
+    {
+      "id": 9875,
+      "C": 24,
+      "stage": "extreme",
+      "p": {
+        "family": "mutated",
+        "n": 10,
+        "extent": 1,
+        "q": 0.38307204916141924,
+        "layers": true,
+        "ratio": 2.2643888060003516,
+        "phase": 1,
+        "ports": false,
+        "frames": 1
+      },
+      "load": 24,
+      "m": 97.04881343572784,
+      "T": 49.57580401779514,
+      "gains": {
+        "low": 96.04881343572784,
+        "medium": 4610.343044914936,
+        "high": 4761.697151031412
+      },
+      "laws": [
+        {
+          "id": "amp.wheel",
+          "q": 0.18964097697005164
+        },
+        {
+          "id": "amp.petals",
+          "q": 0.09389334831663818
+        },
+        {
+          "id": "amp.align",
+          "q": 0.825968819753388
+        }
+      ]
+    },
+    {
+      "id": 9875,
+      "C": 60,
+      "stage": "extreme",
+      "p": {
+        "family": "mutated",
+        "n": 10,
+        "extent": 1,
+        "q": 0.38307204916141924,
+        "layers": true,
+        "ratio": 2.2643888060003516,
+        "phase": 1,
+        "ports": false,
+        "frames": 1
+      },
+      "load": 24,
+      "m": 209.37003358931958,
+      "T": 120.93951004448786,
+      "gains": {
+        "low": 208.37003358931958,
+        "medium": 25004.40403071835,
+        "high": 25200.16977024579
+      },
+      "laws": [
+        {
+          "id": "amp.wheel",
+          "q": 0.18964097697005164
+        },
+        {
+          "id": "amp.petals",
+          "q": 0.09389334831663818
+        },
+        {
+          "id": "amp.align",
+          "q": 0.825968819753388
+        }
+      ]
+    },
+    {
+      "id": 10156,
+      "C": 24,
+      "stage": "extreme",
+      "p": {
+        "family": "microstack",
+        "n": 16,
+        "rings": 1,
+        "scale": 0.04
+      },
+      "load": 17,
+      "m": 20.584,
+      "T": 2,
+      "gains": {
+        "low": 19.584,
+        "medium": 39.168,
+        "high": 39.168
+      },
+      "laws": []
+    },
+    {
+      "id": 10154,
+      "C": 60,
+      "stage": "extreme",
+      "p": {
+        "family": "microstack",
+        "n": 12,
+        "rings": 4,
+        "scale": 0.08
+      },
+      "load": 49,
+      "m": 57.44799999999999,
+      "T": 2,
+      "gains": {
+        "low": 56.44799999999999,
+        "medium": 112.89599999999999,
+        "high": 112.89599999999999
+      },
+      "laws": []
+    },
+    {
+      "id": 1,
+      "C": 24,
+      "stage": "naive",
+      "p": {
+        "family": "stack",
+        "n": 12,
+        "rays": 8
+      },
+      "load": 19.65,
+      "m": 11.52352,
+      "T": 10,
+      "gains": {
+        "low": 10.52352,
+        "medium": 105.23519999999999,
+        "high": 105.23519999999999
+      },
+      "laws": []
+    },
+    {
+      "id": 1,
+      "C": 60,
+      "stage": "naive",
+      "p": {
+        "family": "stack",
+        "n": 12,
+        "rays": 8
+      },
+      "load": 19.65,
+      "m": 11.52352,
+      "T": 10,
+      "gains": {
+        "low": 10.52352,
+        "medium": 105.23519999999999,
+        "high": 105.23519999999999
+      },
+      "laws": []
+    }
+  ],
+  "maxNativeError": 4.2476251539939033E-16,
+  "fingerprints": {
+    "src/core/sigil/amplifier-structure.ts": "9311c502eb954b95344ce4213978f65b5b35cdb59ea0c24b5dcf2caa6db84080",
+    "src/core/sigil/analyze.ts": "aab46a35e596c59a47cf182ff335f64ef415dd92ece8511a703592985c29fe05",
+    "src/content/economy/nodes.ts": "3c3b226e6db5cfe175380d938d178f1e0a93d2a4f8a389e366d452830ae04f7d",
+    "tools/audits/amplifier-structure-search.mjs": "7f6c07f38c1d7c38d80afe016b39f51e4f651e249899628f4dec994b3ffbd874"
+  }
+}

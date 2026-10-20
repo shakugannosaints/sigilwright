@@ -43,6 +43,12 @@ function lineValue(l: AnalysisLine, kind: SigilAnalysis['kind']): string {
   if (l.phase === 'core') return l.count && l.count > 1 ? `×${l.count}` : ''
   if (l.phase === 'derive') return l.value !== undefined ? `+P ${fmtQuality(l.value)}` : ''
   if (l.phase === 'load') return l.mul !== undefined ? fmtMul(l.mul) : ''
+  if (kind === 'amplifier' && (l.ampWeightShare !== undefined || l.ampThroughputShare !== undefined)) {
+    return [
+      l.ampWeightShare ? t('studio.line.structureWeight', { value: fmt(l.ampWeightShare) }) : '',
+      l.ampThroughputShare ? t('studio.line.structureThroughput', { value: fmt(l.ampThroughputShare) }) : '',
+    ].filter(Boolean).join(' · ')
+  }
   if (kind === 'amplifier' && (l.phase === 'global' || l.ampMul !== undefined)) {
     const mul = l.ampMul ?? l.mul
     const throughput = l.tMul !== undefined ? t('studio.line.throughput', { mul: fmtMul(l.tMul) }) : ''
@@ -155,7 +161,9 @@ function Line({ l, kind, ctx, nest, quality = false }: { l: AnalysisLine; kind: 
   const pending = !l.active && !fresh
   const name = t(rule.nameKey)
   const detail = nest ? t('studio.sub.nestCount', { instances: nest.instances, channels: nest.channelHits })
-    : l.phase === 'core' ? t(quality ? 'studio.sub.coreBase' : 'studio.line.coreBase', { v: (l.value ?? 0).toFixed(2) }) : l.phase === 'global' && l.value !== undefined && l.rule === 'gl.rotation' ? t('studio.line.order', { n: Number.isFinite(l.value) ? l.value : '∞' }) : l.count && l.count > 1 ? t('studio.line.count', { n: l.count }) : ''
+    : l.phase === 'core' ? t(quality ? 'studio.sub.coreBase' : 'studio.line.coreBase', { v: (l.value ?? 0).toFixed(2) })
+    : l.ampWeightShare !== undefined ? t(l.rule === 'amp.align' ? 'studio.line.structureLayers' : 'studio.line.structureGroup', { n: l.count ?? 0 })
+    : l.phase === 'global' && l.value !== undefined && l.rule === 'gl.rotation' ? t('studio.line.order', { n: Number.isFinite(l.value) ? l.value : '∞' }) : l.count && l.count > 1 ? t('studio.line.count', { n: l.count }) : ''
   return (
     <Tip content={() => <TipBody title={t(rule.nameKey)} body={ruleDesc(rule, kind, ctx)} flavor={rule.flavorKey ? t(rule.flavorKey) : undefined}
           extra={pending ? <div style={{ marginTop: 6, color: 'var(--ley)' }}>{t('studio.line.pending')}</div> : nest ? <p>{t('studio.sub.nestHelp')}{!nest.applied && ` ${t('studio.sub.structureLocked')}`}</p> : undefined} />}>
@@ -427,10 +435,12 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
             <div className="an-bonus-sources">
               <div><span>{t('studio.geometry.ampCoefficient')}</span><span className="mono">{fmt(a.factors.ampK, nf)}</span></div>
               <div><span>{t('studio.geometry.weight')}</span><span className="mono">{fmt(a.weight, nf)}</span></div>
+              {!!a.factors.structureWeight && <div><span>{t('studio.geometry.structureWeight')}</span><span className="mono">+{fmt(a.factors.structureWeight, nf)}</span></div>}
               <div><span>{t('studio.geometry.ampFactor')}</span><span className="mono">{fmtMul(a.factors.amp, nf)}</span></div>
               <div><span>{t('studio.efficiency')}</span><span className="mono">{fmtPct(a.eta)}</span></div>
               <div><span>{t('studio.geometry.baseT')}</span><span className="mono">{fmt(a.factors.ampBaseT, nf)}</span></div>
               <div><span>{t('studio.geometry.throughputFactor')}</span><span className="mono">{fmtMul(a.factors.throughput, nf)}</span></div>
+              {!!a.factors.structureThroughput && <div><span>{t('studio.geometry.structureThroughput')}</span><span className="mono">+{fmt(a.factors.structureThroughput, nf)}</span></div>}
             </div>
             <p className="an-bonus-note"><GlossaryText>{t('studio.geometry.ampBreakdown.help')}</GlossaryText></p>
           </details>}

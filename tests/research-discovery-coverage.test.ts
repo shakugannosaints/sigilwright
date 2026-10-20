@@ -49,7 +49,20 @@ function spokes() {
     x2: .6 * Math.cos(i * 2 * Math.PI / 3), y2: .6 * Math.sin(i * 2 * Math.PI / 3) })
   return doc
 }
+function amplifierWheel(d = .55, r = .275, ports = false, doc = emptyDoc(), phase = 0) {
+  for (let i = 0; i < 6; i++) {
+    const a = phase + i * Math.PI / 3
+    doc = put(doc, 'circle', { cx: d * Math.cos(a), cy: d * Math.sin(a), r })
+    if (ports) doc = put(doc, 'ray', { x: (d + r) * Math.cos(a), y: (d + r) * Math.sin(a), a })
+  }
+  return doc
+}
 const samples: Record<string, () => SigilDoc> = {
+  'amp.wheel': () => amplifierWheel(),
+  'amp.petals': () => amplifierWheel(.5, .35),
+  'amp.tangent': () => amplifierWheel(),
+  'amp.align': () => amplifierWheel(.66, .231, false, amplifierWheel(.28, .098), Math.PI / 6),
+  'amp.outlets': () => amplifierWheel(.55, .275, true),
   'dv.triconfluence':()=>postElementDoc('fireEarthWater'),
   'core.square': () => polygon('square'),
   'core.hex': () => polygon('hex'),

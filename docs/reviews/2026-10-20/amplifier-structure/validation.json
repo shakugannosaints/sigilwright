@@ -1,0 +1,33 @@
+{
+  "focusedTests": { "files": 10, "passed": 235, "failed": 0, "workers": 1 },
+  "typecheck": { "command": "node node_modules/typescript/bin/tsc --noEmit", "exitCode": 0 },
+  "fonts": { "sansMissingChineseGlyphs": 0, "serifMissingChineseGlyphs": 0 },
+  "search": {
+    "uniqueCandidates": 14540,
+    "finalists": 31,
+    "nativeNodeChecks": 93,
+    "importRoundTripChecks": 31,
+    "maxRelativeOutputError": 4.2476251539939033e-16,
+    "fingerprintsMatchWorkingSource": true,
+    "legalFillerComparisons": 64,
+    "improvedFillerComparisons": 0
+  },
+  "browser": {
+    "fixture": "/tests/fixtures/amplifier-structure.html",
+    "storage": "isolated in-memory localStorage; IndexedDB disabled",
+    "observed": [
+      "Native App and Worker recognize wheel, tangent, aligned layers and full outward ports",
+      "Analysis shows one group or two layers instead of counting each circle as a separate occurrence",
+      "Geometry breakdown includes structure weight and structure throughput",
+      "Removing research in the fixture restores the old gain and throughput",
+      "Final gallery controls switch budget and input and match recorded native outputs",
+      "Native renders inspected for all three C24 objectives and C60 medium"
+    ],
+    "qualification": "The forced research-removal fixture action showed one analysis retry notification. Retrying recovered the settled analysis. This is not recorded as an error-free state-transition check."
+  },
+  "limits": [
+    "Finite family, stochastic, boundary and adversarial search; no global optimality proof",
+    "No complete campaign-economy or all legacy tuning, paint and inscription combinations acceptance",
+    "Visual assessment is a manual reading of the actual numerical winners"
+  ]
+}

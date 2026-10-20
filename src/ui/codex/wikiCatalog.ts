@@ -373,6 +373,19 @@ export const WIKI_ENTRIES: WikiEntry[] = [
     "intro": "wiki.amplifier.intro",
     "sections": [
       {
+        "id": "structure",
+        "title": "wiki.amplifier.structure.title",
+        "blocks": [
+          { "kind": "text", "key": "wiki.amplifier.structure.0" },
+          { "kind": "text", "key": "wiki.amplifier.structure.1" },
+          { "kind": "text", "key": "wiki.amplifier.structure.2" },
+          { "kind": "example", "id": "amp-wheel" },
+          { "kind": "example", "id": "amp-petals" },
+          { "kind": "example", "id": "amp-align" },
+          { "kind": "example", "id": "amp-outlets" }
+        ]
+      },
+      {
         "id": "calculation",
         "title": "wiki.amplifier.calculation.title",
         "blocks": [
