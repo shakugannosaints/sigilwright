@@ -1,0 +1,1265 @@
+{
+  "scope": "One fire generator outlet, 16 amplifiers, neutral ley. Each array independently respects load 355. Greedy selection among the exported candidate pool; monotone single-channel transfer makes greedy optimal within this pool and fixed stage count. This is not a new geometry search or a global blueprint optimum.",
+  "results": {
+    "old": {
+      "poolSize": 5,
+      "rows": [
+        {
+          "stage": 1,
+          "id": "5-1-none",
+          "family": "stack",
+          "load": 355,
+          "input": "4.4683473343676665e163",
+          "output": "1.7692683163927676e167",
+          "effectiveM": 3959.5586108194602
+        },
+        {
+          "stage": 2,
+          "id": "5-1-none",
+          "family": "stack",
+          "load": 355,
+          "input": "1.7692683163927676e167",
+          "output": "7.005521597023033e170",
+          "effectiveM": 3959.5586108194602
+        },
+        {
+          "stage": 3,
+          "id": "5-1-none",
+          "family": "stack",
+          "load": 355,
+          "input": "7.005521597023033e170",
+          "output": "2.7738773362774247e174",
+          "effectiveM": 3959.5586108194602
+        },
+        {
+          "stage": 4,
+          "id": "5-1-both",
+          "family": "stack",
+          "load": 355,
+          "input": "2.7738773362774247e174",
+          "output": "7.1369161126341165e176",
+          "effectiveM": 257.29025646865625
+        },
+        {
+          "stage": 5,
+          "id": "7614-1-both",
+          "family": "stack",
+          "load": 354.6,
+          "input": "7.1369161126341165e176",
+          "output": "2.6523222713471197e178",
+          "effectiveM": 37.16342226093713
+        },
+        {
+          "stage": 6,
+          "id": "7614-1-both",
+          "family": "stack",
+          "load": 354.6,
+          "input": "2.6523222713471197e178",
+          "output": "1.1578084469822756e179",
+          "effectiveM": 4.365263073383015
+        },
+        {
+          "stage": 7,
+          "id": "7614-1-both",
+          "family": "stack",
+          "load": 354.6,
+          "input": "1.1578084469822756e179",
+          "output": "2.3954951889507177e179",
+          "effectiveM": 2.068990941631461
+        },
+        {
+          "stage": 8,
+          "id": "7614-1-both",
+          "family": "stack",
+          "load": 354.6,
+          "input": "2.3954951889507177e179",
+          "output": "3.634889823021998e179",
+          "effectiveM": 1.5173855659523252
+        },
+        {
+          "stage": 9,
+          "id": "7614-1-both",
+          "family": "stack",
+          "load": 354.6,
+          "input": "3.634889823021998e179",
+          "output": "4.701116009714377e179",
+          "effectiveM": 1.2933310880399274
+        },
+        {
+          "stage": 10,
+          "id": "7614-1-both",
+          "family": "stack",
+          "load": 354.6,
+          "input": "4.701116009714377e179",
+          "output": "5.541547209155224e179",
+          "effectiveM": 1.1787726994407866
+        },
+        {
+          "stage": 11,
+          "id": "7614-1-both",
+          "family": "stack",
+          "load": 354.6,
+          "input": "5.541547209155224e179",
+          "output": "6.168482273015659e179",
+          "effectiveM": 1.1131335780781173
+        },
+        {
+          "stage": 12,
+          "id": "7614-1-both",
+          "family": "stack",
+          "load": 354.6,
+          "input": "6.168482273015659e179",
+          "output": "6.619648757562046e179",
+          "effectiveM": 1.073140598380224
+        },
+        {
+          "stage": 13,
+          "id": "7614-1-both",
+          "family": "stack",
+          "load": 354.6,
+          "input": "6.619648757562046e179",
+          "output": "6.93670116786721e179",
+          "effectiveM": 1.0478956545758116
+        },
+        {
+          "stage": 14,
+          "id": "7614-1-both",
+          "family": "stack",
+          "load": 354.6,
+          "input": "6.93670116786721e179",
+          "output": "7.156011061982667e179",
+          "effectiveM": 1.0316158774622217
+        },
+        {
+          "stage": 15,
+          "id": "7614-1-both",
+          "family": "stack",
+          "load": 354.6,
+          "input": "7.156011061982667e179",
+          "output": "7.306118480221155e179",
+          "effectiveM": 1.0209764094742273
+        },
+        {
+          "stage": 16,
+          "id": "7614-1-both",
+          "family": "stack",
+          "load": 354.6,
+          "input": "7.306118480221155e179",
+          "output": "7.40813776874089e179",
+          "effectiveM": 1.013963541488707
+        }
+      ],
+      "output": "7.40813776874089e179"
+    },
+    "naive": {
+      "poolSize": 7,
+      "rows": [
+        {
+          "stage": 1,
+          "id": "5-1-none",
+          "family": "stack",
+          "load": 355,
+          "input": "4.4683473343676665e163",
+          "output": "1.7692683163927676e167",
+          "effectiveM": 3959.5586108194602
+        },
+        {
+          "stage": 2,
+          "id": "5-1-none",
+          "family": "stack",
+          "load": 355,
+          "input": "1.7692683163927676e167",
+          "output": "7.005521597023033e170",
+          "effectiveM": 3959.5586108194602
+        },
+        {
+          "stage": 3,
+          "id": "5-1-none",
+          "family": "stack",
+          "load": 355,
+          "input": "7.005521597023033e170",
+          "output": "2.7738773362774247e174",
+          "effectiveM": 3959.5586108194602
+        },
+        {
+          "stage": 4,
+          "id": "5-1-both",
+          "family": "stack",
+          "load": 355,
+          "input": "2.7738773362774247e174",
+          "output": "7.1369161126341165e176",
+          "effectiveM": 257.29025646865625
+        },
+        {
+          "stage": 5,
+          "id": "4-27-none",
+          "family": "layers",
+          "load": 21.32,
+          "input": "7.1369161126341165e176",
+          "output": "9.904839679385447e177",
+          "effectiveM": 13.878318762709593
+        },
+        {
+          "stage": 6,
+          "id": "4-27-none",
+          "family": "layers",
+          "load": 21.32,
+          "input": "9.904839679385447e177",
+          "output": "2.6971763532182953e178",
+          "effectiveM": 2.7230893588633585
+        },
+        {
+          "stage": 7,
+          "id": "4-27-none",
+          "family": "layers",
+          "load": 21.32,
+          "input": "2.6971763532182953e178",
+          "output": "4.458296078298651e178",
+          "effectiveM": 1.6529494161473888
+        },
+        {
+          "stage": 8,
+          "id": "5-1-both",
+          "family": "stack",
+          "load": 355,
+          "input": "4.458296078298651e178",
+          "output": "6.150291693896631e178",
+          "effectiveM": 1.3795162066140458
+        },
+        {
+          "stage": 9,
+          "id": "5-1-both",
+          "family": "stack",
+          "load": 355,
+          "input": "6.150291693896631e178",
+          "output": "7.604643400875326e178",
+          "effectiveM": 1.236468736665279
+        },
+        {
+          "stage": 10,
+          "id": "5-1-both",
+          "family": "stack",
+          "load": 355,
+          "input": "7.604643400875326e178",
+          "output": "8.756768018572155e178",
+          "effectiveM": 1.1515027802045354
+        },
+        {
+          "stage": 11,
+          "id": "5-1-both",
+          "family": "stack",
+          "load": 355,
+          "input": "8.756768018572155e178",
+          "output": "9.620620471936823e178",
+          "effectiveM": 1.098649690334686
+        },
+        {
+          "stage": 12,
+          "id": "5-1-both",
+          "family": "stack",
+          "load": 355,
+          "input": "9.620620471936823e178",
+          "output": "1.024479696687874e179",
+          "effectiveM": 1.0648790269570063
+        },
+        {
+          "stage": 13,
+          "id": "5-1-both",
+          "family": "stack",
+          "load": 355,
+          "input": "1.024479696687874e179",
+          "output": "1.0684720619881778e179",
+          "effectiveM": 1.0429411782805924
+        },
+        {
+          "stage": 14,
+          "id": "5-1-both",
+          "family": "stack",
+          "load": 355,
+          "input": "1.0684720619881778e179",
+          "output": "1.09896501232725e179",
+          "effectiveM": 1.0285388373022426
+        },
+        {
+          "stage": 15,
+          "id": "5-1-both",
+          "family": "stack",
+          "load": 355,
+          "input": "1.09896501232725e179",
+          "output": "1.1198656582210147e179",
+          "effectiveM": 1.0190184816252572
+        },
+        {
+          "stage": 16,
+          "id": "5-1-both",
+          "family": "stack",
+          "load": 355,
+          "input": "1.1198656582210147e179",
+          "output": "1.1340843582511628e179",
+          "effectiveM": 1.0126967908389437
+        }
+      ],
+      "output": "1.1340843582511628e179"
+    },
+    "optimized": {
+      "poolSize": 11,
+      "rows": [
+        {
+          "stage": 1,
+          "id": "3549-3-none",
+          "family": "layers",
+          "load": 243.1,
+          "input": "4.4683473343676665e163",
+          "output": "1.0521962237812403e168",
+          "effectiveM": 23547.77158186475
+        },
+        {
+          "stage": 2,
+          "id": "3549-3-none",
+          "family": "layers",
+          "load": 243.1,
+          "input": "1.0521962237812403e168",
+          "output": "2.4776876336901292e172",
+          "effectiveM": 23547.77158186475
+        },
+        {
+          "stage": 3,
+          "id": "3549-3-none",
+          "family": "layers",
+          "load": 243.1,
+          "input": "2.4776876336901292e172",
+          "output": "5.834402244934615e176",
+          "effectiveM": 23547.77158186475
+        },
+        {
+          "stage": 4,
+          "id": "2892-27-both",
+          "family": "layers",
+          "load": 82.2,
+          "input": "5.834402244934615e176",
+          "output": "4.237715387888742e179",
+          "effectiveM": 726.3324004730554
+        },
+        {
+          "stage": 5,
+          "id": "2892-27-both",
+          "family": "layers",
+          "load": 82.2,
+          "input": "4.237715387888742e179",
+          "output": "5.167978347889209e180",
+          "effectiveM": 12.195199240277471
+        },
+        {
+          "stage": 6,
+          "id": "2892-27-both",
+          "family": "layers",
+          "load": 82.2,
+          "input": "5.167978347889209e180",
+          "output": "1.7197190377264293e181",
+          "effectiveM": 3.3276436586247327
+        },
+        {
+          "stage": 7,
+          "id": "3549-3-none",
+          "family": "layers",
+          "load": 243.1,
+          "input": "1.7197190377264293e181",
+          "output": "3.6806301372744046e181",
+          "effectiveM": 2.1402508529187054
+        },
+        {
+          "stage": 8,
+          "id": "3549-3-none",
+          "family": "layers",
+          "load": 243.1,
+          "input": "3.6806301372744046e181",
+          "output": "6.125573005386202e181",
+          "effectiveM": 1.6642729035312513
+        },
+        {
+          "stage": 9,
+          "id": "3549-3-none",
+          "family": "layers",
+          "load": 243.1,
+          "input": "6.125573005386202e181",
+          "output": "8.616348593721588e181",
+          "effectiveM": 1.406619198913328
+        },
+        {
+          "stage": 10,
+          "id": "3549-3-none",
+          "family": "layers",
+          "load": 243.1,
+          "input": "8.616348593721588e181",
+          "output": "1.0829009444363016e182",
+          "effectiveM": 1.2567979726648402
+        },
+        {
+          "stage": 11,
+          "id": "3549-3-none",
+          "family": "layers",
+          "load": 243.1,
+          "input": "1.0829009444363016e182",
+          "output": "1.2620956900793194e182",
+          "effectiveM": 1.1654765808116998
+        },
+        {
+          "stage": 12,
+          "id": "3549-3-none",
+          "family": "layers",
+          "load": 243.1,
+          "input": "1.2620956900793194e182",
+          "output": "1.3984536098746516e182",
+          "effectiveM": 1.1080408727064854
+        },
+        {
+          "stage": 13,
+          "id": "3549-3-none",
+          "family": "layers",
+          "load": 243.1,
+          "input": "1.3984536098746516e182",
+          "output": "1.4979585845409045e182",
+          "effectiveM": 1.0711535756092558
+        },
+        {
+          "stage": 14,
+          "id": "3549-3-none",
+          "family": "layers",
+          "load": 243.1,
+          "input": "1.4979585845409045e182",
+          "output": "1.5685566676704532e182",
+          "effectiveM": 1.0471295293862786
+        },
+        {
+          "stage": 15,
+          "id": "3549-3-none",
+          "family": "layers",
+          "load": 243.1,
+          "input": "1.5685566676704532e182",
+          "output": "1.6177089032022482e182",
+          "effectiveM": 1.031335964166867
+        },
+        {
+          "stage": 16,
+          "id": "3549-3-none",
+          "family": "layers",
+          "load": 243.1,
+          "input": "1.6177089032022482e182",
+          "output": "1.6514994634793132e182",
+          "effectiveM": 1.0208879114222444
+        }
+      ],
+      "output": "1.6514994634793132e182"
+    },
+    "extreme": {
+      "poolSize": 51,
+      "rows": [
+        {
+          "stage": 1,
+          "id": "4335-3-none",
+          "family": "layers",
+          "load": 243.06,
+          "input": "4.4683473343676665e163",
+          "output": "1.2105292874664506e168",
+          "effectiveM": 27091.208379344964
+        },
+        {
+          "stage": 2,
+          "id": "4335-3-none",
+          "family": "layers",
+          "load": 243.06,
+          "input": "1.2105292874664506e168",
+          "output": "3.2794701176053596e172",
+          "effectiveM": 27091.208379344964
+        },
+        {
+          "stage": 3,
+          "id": "4335-3-none",
+          "family": "layers",
+          "load": 243.06,
+          "input": "3.2794701176053596e172",
+          "output": "8.884480832988173e176",
+          "effectiveM": 27091.208379344964
+        },
+        {
+          "stage": 4,
+          "id": "4554-27-both",
+          "family": "layers",
+          "load": 84.84,
+          "input": "8.884480832988173e176",
+          "output": "7.254345427964838e179",
+          "effectiveM": 816.5187774427262
+        },
+        {
+          "stage": 5,
+          "id": "4554-27-both",
+          "family": "layers",
+          "load": 84.84,
+          "input": "7.254345427964838e179",
+          "output": "8.464905621568343e180",
+          "effectiveM": 11.668738007618227
+        },
+        {
+          "stage": 6,
+          "id": "4554-27-both",
+          "family": "layers",
+          "load": 84.84,
+          "input": "8.464905621568343e180",
+          "output": "2.886146493300148e181",
+          "effectiveM": 3.409543617292357
+        },
+        {
+          "stage": 7,
+          "id": "4335-3-none",
+          "family": "layers",
+          "load": 243.06,
+          "input": "2.886146493300148e181",
+          "output": "6.34815081389061e181",
+          "effectiveM": 2.1995248088159087
+        },
+        {
+          "stage": 8,
+          "id": "4335-3-none",
+          "family": "layers",
+          "load": 243.06,
+          "input": "6.34815081389061e181",
+          "output": "1.0761363643910753e182",
+          "effectiveM": 1.6951965949459824
+        },
+        {
+          "stage": 9,
+          "id": "4335-3-none",
+          "family": "layers",
+          "load": 243.06,
+          "input": "1.0761363643910753e182",
+          "output": "1.5325426628828513e182",
+          "effectiveM": 1.4241156730634041
+        },
+        {
+          "stage": 10,
+          "id": "4335-3-none",
+          "family": "layers",
+          "load": 243.06,
+          "input": "1.5325426628828513e182",
+          "output": "1.9421316214948892e182",
+          "effectiveM": 1.2672610482775464
+        },
+        {
+          "stage": 11,
+          "id": "4335-3-none",
+          "family": "layers",
+          "load": 243.06,
+          "input": "1.9421316214948892e182",
+          "output": "2.2761236808930723e182",
+          "effectiveM": 1.171971897116378
+        },
+        {
+          "stage": 12,
+          "id": "4335-3-none",
+          "family": "layers",
+          "load": 243.06,
+          "input": "2.2761236808930723e182",
+          "output": "2.5314493750575546e182",
+          "effectiveM": 1.1121756679163854
+        },
+        {
+          "stage": 13,
+          "id": "4335-3-none",
+          "family": "layers",
+          "load": 243.06,
+          "input": "2.5314493750575546e182",
+          "output": "2.7183474887987216e182",
+          "effectiveM": 1.0738304765572428
+        },
+        {
+          "stage": 14,
+          "id": "4335-3-none",
+          "family": "layers",
+          "load": 243.06,
+          "input": "2.7183474887987216e182",
+          "output": "2.8512265436590147e182",
+          "effectiveM": 1.048882291689336
+        },
+        {
+          "stage": 15,
+          "id": "4335-3-none",
+          "family": "layers",
+          "load": 243.06,
+          "input": "2.8512265436590147e182",
+          "output": "2.9438696270009115e182",
+          "effectiveM": 1.0324923614182402
+        },
+        {
+          "stage": 16,
+          "id": "4335-3-none",
+          "family": "layers",
+          "load": 243.06,
+          "input": "2.9438696270009115e182",
+          "output": "3.007618359006454e182",
+          "effectiveM": 1.0216547402169909
+        }
+      ],
+      "output": "3.007618359006454e182"
+    }
+  },
+  "sensitivity": [
+    {
+      "throughputLevel": 184,
+      "objective": "first",
+      "winner": {
+        "id": "4335-3-none",
+        "family": "layers",
+        "load": 243.06,
+        "output": "1.2105292874664506e168",
+        "effectiveM": 27091.208379344964
+      },
+      "topFive": [
+        {
+          "id": "4335-3-none",
+          "family": "layers",
+          "load": 243.06,
+          "output": "1.2105292874664506e168",
+          "effectiveM": 27091.208379344964
+        },
+        {
+          "id": "3549-3-none",
+          "family": "layers",
+          "load": 243.1,
+          "output": "1.0521962237812403e168",
+          "effectiveM": 23547.77158186475
+        },
+        {
+          "id": "4554-27-both",
+          "family": "layers",
+          "load": 84.84,
+          "output": "9.916652581567968e167",
+          "effectiveM": 22193.110426522635
+        },
+        {
+          "id": "7111-5-none",
+          "family": "petals",
+          "load": 77.32,
+          "output": "9.716863479902257e167",
+          "effectiveM": 21745.989630587497
+        },
+        {
+          "id": "7269-19-same",
+          "family": "petals",
+          "load": 78.32,
+          "output": "9.32873629701546e167",
+          "effectiveM": 20877.37500902133
+        }
+      ]
+    },
+    {
+      "throughputLevel": 184,
+      "objective": "middle",
+      "winner": {
+        "id": "4335-3-none",
+        "family": "layers",
+        "load": 243.06,
+        "output": "2.9100736693849942e178",
+        "effectiveM": 1.6952478270463895
+      },
+      "topFive": [
+        {
+          "id": "4335-3-none",
+          "family": "layers",
+          "load": 243.06,
+          "output": "2.9100736693849942e178",
+          "effectiveM": 1.6952478270463895
+        },
+        {
+          "id": "4554-27-both",
+          "family": "layers",
+          "load": 84.84,
+          "output": "2.8676795636027936e178",
+          "effectiveM": 1.6705513678251225
+        },
+        {
+          "id": "3549-3-none",
+          "family": "layers",
+          "load": 243.1,
+          "output": "2.856518362435806e178",
+          "effectiveM": 1.6640494698750399
+        },
+        {
+          "id": "7111-5-none",
+          "family": "petals",
+          "load": 77.32,
+          "output": "2.826275358037442e178",
+          "effectiveM": 1.6464315696723564
+        },
+        {
+          "id": "7341-19-both",
+          "family": "mutated",
+          "load": 79.32,
+          "output": "2.8186160933991022e178",
+          "effectiveM": 1.6419697060874177
+        }
+      ]
+    },
+    {
+      "throughputLevel": 184,
+      "objective": "last",
+      "winner": {
+        "id": "4335-3-none",
+        "family": "layers",
+        "load": 243.06,
+        "output": "4.468946192195603e178",
+        "effectiveM": 1.0216572128958699
+      },
+      "topFive": [
+        {
+          "id": "4335-3-none",
+          "family": "layers",
+          "load": 243.06,
+          "output": "4.468946192195603e178",
+          "effectiveM": 1.0216572128958699
+        },
+        {
+          "id": "3549-3-none",
+          "family": "layers",
+          "load": 243.1,
+          "output": "4.465582856033029e178",
+          "effectiveM": 1.0208883120180994
+        },
+        {
+          "id": "4554-27-both",
+          "family": "layers",
+          "load": 84.84,
+          "output": "4.465474455622316e178",
+          "effectiveM": 1.020863530323104
+        },
+        {
+          "id": "7111-5-none",
+          "family": "petals",
+          "load": 77.32,
+          "output": "4.46367011870929e178",
+          "effectiveM": 1.0204510362490185
+        },
+        {
+          "id": "7341-19-both",
+          "family": "mutated",
+          "load": 79.32,
+          "output": "4.46305350829811e178",
+          "effectiveM": 1.020310071366687
+        }
+      ]
+    },
+    {
+      "throughputLevel": 204,
+      "objective": "first",
+      "winner": {
+        "id": "4335-3-none",
+        "family": "layers",
+        "load": 243.06,
+        "output": "1.2105292874664506e168",
+        "effectiveM": 27091.208379344964
+      },
+      "topFive": [
+        {
+          "id": "4335-3-none",
+          "family": "layers",
+          "load": 243.06,
+          "output": "1.2105292874664506e168",
+          "effectiveM": 27091.208379344964
+        },
+        {
+          "id": "3549-3-none",
+          "family": "layers",
+          "load": 243.1,
+          "output": "1.0521962237812403e168",
+          "effectiveM": 23547.77158186475
+        },
+        {
+          "id": "4554-27-both",
+          "family": "layers",
+          "load": 84.84,
+          "output": "9.916652581567968e167",
+          "effectiveM": 22193.110426522635
+        },
+        {
+          "id": "7111-5-none",
+          "family": "petals",
+          "load": 77.32,
+          "output": "9.716863479902257e167",
+          "effectiveM": 21745.989630587497
+        },
+        {
+          "id": "7269-19-same",
+          "family": "petals",
+          "load": 78.32,
+          "output": "9.32873629701546e167",
+          "effectiveM": 20877.37500902133
+        }
+      ]
+    },
+    {
+      "throughputLevel": 204,
+      "objective": "middle",
+      "winner": {
+        "id": "4554-27-both",
+        "family": "layers",
+        "load": 84.84,
+        "output": "5.807170900047435e178",
+        "effectiveM": 3.382936299228798
+      },
+      "topFive": [
+        {
+          "id": "4554-27-both",
+          "family": "layers",
+          "load": 84.84,
+          "output": "5.807170900047435e178",
+          "effectiveM": 3.382936299228798
+        },
+        {
+          "id": "2892-27-both",
+          "family": "layers",
+          "load": 82.2,
+          "output": "5.509762028531042e178",
+          "effectiveM": 3.2096823543247033
+        },
+        {
+          "id": "3767-7-both",
+          "family": "tangent",
+          "load": 188.8,
+          "output": "4.752090416963789e178",
+          "effectiveM": 2.7683048157981367
+        },
+        {
+          "id": "3767-5-both",
+          "family": "tangent",
+          "load": 188.8,
+          "output": "4.752071135334265e178",
+          "effectiveM": 2.768293583388148
+        },
+        {
+          "id": "7269-19-same",
+          "family": "petals",
+          "load": 78.32,
+          "output": "4.504935811736177e178",
+          "effectiveM": 2.6243262245121075
+        }
+      ]
+    },
+    {
+      "throughputLevel": 204,
+      "objective": "last",
+      "winner": {
+        "id": "4554-27-both",
+        "family": "layers",
+        "load": 84.84,
+        "output": "4.572822530610985e178",
+        "effectiveM": 1.0454046481584875
+      },
+      "topFive": [
+        {
+          "id": "4554-27-both",
+          "family": "layers",
+          "load": 84.84,
+          "output": "4.572822530610985e178",
+          "effectiveM": 1.0454046481584875
+        },
+        {
+          "id": "2892-27-both",
+          "family": "layers",
+          "load": 82.2,
+          "output": "4.563120131379876e178",
+          "effectiveM": 1.0431865578681707
+        },
+        {
+          "id": "3767-5-both",
+          "family": "tangent",
+          "load": 188.8,
+          "output": "4.535850218129371e178",
+          "effectiveM": 1.0369523132903151
+        },
+        {
+          "id": "3767-7-both",
+          "family": "tangent",
+          "load": 188.8,
+          "output": "4.535848693670521e178",
+          "effectiveM": 1.0369519647798804
+        },
+        {
+          "id": "7269-19-same",
+          "family": "petals",
+          "load": 78.32,
+          "output": "4.526861852454258e178",
+          "effectiveM": 1.0348974600365073
+        }
+      ]
+    },
+    {
+      "throughputLevel": 224,
+      "objective": "first",
+      "winner": {
+        "id": "4335-3-none",
+        "family": "layers",
+        "load": 243.06,
+        "output": "1.2105292874664506e168",
+        "effectiveM": 27091.208379344964
+      },
+      "topFive": [
+        {
+          "id": "4335-3-none",
+          "family": "layers",
+          "load": 243.06,
+          "output": "1.2105292874664506e168",
+          "effectiveM": 27091.208379344964
+        },
+        {
+          "id": "3549-3-none",
+          "family": "layers",
+          "load": 243.1,
+          "output": "1.0521962237812403e168",
+          "effectiveM": 23547.77158186475
+        },
+        {
+          "id": "4554-27-both",
+          "family": "layers",
+          "load": 84.84,
+          "output": "9.916652581567968e167",
+          "effectiveM": 22193.110426522635
+        },
+        {
+          "id": "7111-5-none",
+          "family": "petals",
+          "load": 77.32,
+          "output": "9.716863479902257e167",
+          "effectiveM": 21745.989630587497
+        },
+        {
+          "id": "7269-19-same",
+          "family": "petals",
+          "load": 78.32,
+          "output": "9.32873629701546e167",
+          "effectiveM": 20877.37500902133
+        }
+      ]
+    },
+    {
+      "throughputLevel": 224,
+      "objective": "middle",
+      "winner": {
+        "id": "4335-3-none",
+        "family": "layers",
+        "load": 243.06,
+        "output": "6.810171920936875e178",
+        "effectiveM": 3.96722917094413
+      },
+      "topFive": [
+        {
+          "id": "4335-3-none",
+          "family": "layers",
+          "load": 243.06,
+          "output": "6.810171920936875e178",
+          "effectiveM": 3.96722917094413
+        },
+        {
+          "id": "3549-3-none",
+          "family": "layers",
+          "load": 243.1,
+          "output": "6.682496010381288e178",
+          "effectiveM": 3.892852253200578
+        },
+        {
+          "id": "4554-27-both",
+          "family": "layers",
+          "load": 84.84,
+          "output": "6.6292533198200525e178",
+          "effectiveM": 3.861836009031366
+        },
+        {
+          "id": "7111-5-none",
+          "family": "petals",
+          "load": 77.32,
+          "output": "6.611062143805819e178",
+          "effectiveM": 3.8512388368930863
+        },
+        {
+          "id": "7269-19-same",
+          "family": "petals",
+          "load": 78.32,
+          "output": "6.57477771825369e178",
+          "effectiveM": 3.830101539160733
+        }
+      ]
+    },
+    {
+      "throughputLevel": 224,
+      "objective": "last",
+      "winner": {
+        "id": "4335-3-none",
+        "family": "layers",
+        "load": 243.06,
+        "output": "4.6259672572042465e178",
+        "effectiveM": 1.0575541999580156
+      },
+      "topFive": [
+        {
+          "id": "4335-3-none",
+          "family": "layers",
+          "load": 243.06,
+          "output": "4.6259672572042465e178",
+          "effectiveM": 1.0575541999580156
+        },
+        {
+          "id": "3549-3-none",
+          "family": "layers",
+          "load": 243.1,
+          "output": "4.622413496374512e178",
+          "effectiveM": 1.0567417656103062
+        },
+        {
+          "id": "4554-27-both",
+          "family": "layers",
+          "load": 84.84,
+          "output": "4.620912243490538e178",
+          "effectiveM": 1.0563985603508712
+        },
+        {
+          "id": "7111-5-none",
+          "family": "petals",
+          "load": 77.32,
+          "output": "4.620396665196154e178",
+          "effectiveM": 1.0562806926790274
+        },
+        {
+          "id": "7269-19-same",
+          "family": "petals",
+          "load": 78.32,
+          "output": "4.619364206462552e178",
+          "effectiveM": 1.0560446596486803
+        }
+      ]
+    }
+  ],
+  "maxRelativeError": 6.550315845288424e-14,
+  "investmentQuotes": {
+    "u.ink": {
+      "level": 194,
+      "currency": "mana",
+      "nextCost": "7.2325233412499275e148",
+      "wallet": "1.1339408812828136e148"
+    },
+    "u.ink2": {
+      "level": 164,
+      "currency": "mana",
+      "nextCost": "2.7977252529817225e203",
+      "wallet": "1.1339408812828136e148"
+    },
+    "u.ampT": {
+      "level": 204,
+      "currency": "mana",
+      "nextCost": "3.6450707907362916e204",
+      "wallet": "1.1339408812828136e148"
+    },
+    "u.crown.force": {
+      "level": 79,
+      "currency": "crown",
+      "nextCost": "1.5231382162375964e109",
+      "wallet": "6.93145533034892e52"
+    },
+    "u.law.force": {
+      "level": 14,
+      "currency": "seal",
+      "nextCost": "1.2589254117941506e73",
+      "wallet": "5.300915262296308e61"
+    }
+  },
+  "relativeToOld": {
+    "old": 1,
+    "naive": 0.15308629424205694,
+    "optimized": 222.93044689961366,
+    "extreme": 405.9884485001469
+  },
+  "diagnostics": [
+    {
+      "id": "5-1-none",
+      "parameters": {
+        "family": "stack",
+        "n": 355,
+        "rays": 0
+      },
+      "circles": 355,
+      "rays": 0,
+      "weight": 355,
+      "structureWeight": 0,
+      "totalMultiplier": 3959.5586108194098,
+      "symmetry": null,
+      "rewardedJunctions": 0,
+      "globalFactor": 14.424,
+      "junctionEvidence": [],
+      "multiplierWithoutJunctionReward": 3959.5586108194098,
+      "multiplierWithoutNewStructures": 3959.5586108194098,
+      "note": "Read-only rule-mask attribution with the same inscription. Not a retuned or reoptimized alternative ruleset."
+    },
+    {
+      "id": "4335-3-none",
+      "parameters": {
+        "family": "layers",
+        "n": 98,
+        "extent": 1,
+        "q": 0.06281909406450174,
+        "layers": true,
+        "ratio": 1.3784614835865794,
+        "phase": 1,
+        "ports": true,
+        "frames": 1,
+        "paintRings": false
+      },
+      "circles": 197,
+      "rays": 98,
+      "weight": 197,
+      "structureWeight": 363.905989192432,
+      "totalMultiplier": 27091.208379343374,
+      "symmetry": 98,
+      "rewardedJunctions": 77,
+      "globalFactor": 64.40316,
+      "junctionEvidence": [
+        {
+          "count": 77,
+          "detected": 98,
+          "multiplier": 4.465
+        }
+      ],
+      "multiplierWithoutJunctionReward": 6068.23591922584,
+      "multiplierWithoutNewStructures": 9515.555297250961,
+      "note": "Read-only rule-mask attribution with the same inscription. Not a retuned or reoptimized alternative ruleset."
+    },
+    {
+      "id": "4554-27-both",
+      "parameters": {
+        "family": "layers",
+        "n": 31,
+        "extent": 1,
+        "q": 0.1965337861269424,
+        "layers": true,
+        "ratio": 1.4970601663924752,
+        "phase": 1,
+        "ports": true,
+        "frames": 0,
+        "paintRings": true
+      },
+      "circles": 65,
+      "rays": 31,
+      "weight": 65,
+      "structureWeight": 921.4656333293485,
+      "totalMultiplier": 22193.110426521995,
+      "symmetry": 31,
+      "rewardedJunctions": 31,
+      "globalFactor": 34.54548,
+      "junctionEvidence": [
+        {
+          "count": 31,
+          "detected": 31,
+          "multiplier": 2.395
+        }
+      ],
+      "multiplierWithoutJunctionReward": 9267.016879549894,
+      "multiplierWithoutNewStructures": 1463.2781868796542,
+      "note": "Read-only rule-mask attribution with the same inscription. Not a retuned or reoptimized alternative ruleset."
+    },
+    {
+      "id": "7694-7-none",
+      "parameters": {
+        "family": "previous",
+        "n": 15,
+        "extent": 1,
+        "q": 0.38,
+        "layers": true,
+        "ratio": 2.3,
+        "phase": 1,
+        "ports": true,
+        "frames": 1,
+        "previousId": "c60-7852"
+      },
+      "circles": 31,
+      "rays": 15,
+      "weight": 31,
+      "structureWeight": 1132.6645765093429,
+      "totalMultiplier": 10853.914890861572,
+      "symmetry": 15,
+      "rewardedJunctions": 15,
+      "globalFactor": 12.703199999999997,
+      "junctionEvidence": [
+        {
+          "count": 15,
+          "detected": 15,
+          "multiplier": 1.6749999999999998
+        }
+      ],
+      "multiplierWithoutJunctionReward": 6480.352173648702,
+      "multiplierWithoutNewStructures": 290.1214258888352,
+      "note": "Read-only rule-mask attribution with the same inscription. Not a retuned or reoptimized alternative ruleset."
+    },
+    {
+      "id": "7694-29-none",
+      "parameters": {
+        "family": "previous",
+        "n": 15,
+        "extent": 1,
+        "q": 0.38,
+        "layers": true,
+        "ratio": 2.3,
+        "phase": 1,
+        "ports": true,
+        "frames": 1,
+        "previousId": "c60-7852"
+      },
+      "circles": 31,
+      "rays": 15,
+      "weight": 31,
+      "structureWeight": 1244.2249325505977,
+      "totalMultiplier": 10408.3379502432,
+      "symmetry": 15,
+      "rewardedJunctions": 15,
+      "globalFactor": 12.703199999999997,
+      "junctionEvidence": [
+        {
+          "count": 15,
+          "detected": 15,
+          "multiplier": 1.6749999999999998
+        }
+      ],
+      "multiplierWithoutJunctionReward": 6214.3360896974345,
+      "multiplierWithoutNewStructures": 253.99652494422833,
+      "note": "Read-only rule-mask attribution with the same inscription. Not a retuned or reoptimized alternative ruleset."
+    },
+    {
+      "id": "7694-27-none",
+      "parameters": {
+        "family": "previous",
+        "n": 15,
+        "extent": 1,
+        "q": 0.38,
+        "layers": true,
+        "ratio": 2.3,
+        "phase": 1,
+        "ports": true,
+        "frames": 1,
+        "previousId": "c60-7852"
+      },
+      "circles": 31,
+      "rays": 15,
+      "weight": 31,
+      "structureWeight": 1235.3780207725467,
+      "totalMultiplier": 10477.154953713878,
+      "symmetry": 15,
+      "rewardedJunctions": 15,
+      "globalFactor": 12.703199999999997,
+      "junctionEvidence": [
+        {
+          "count": 15,
+          "detected": 15,
+          "multiplier": 1.6749999999999998
+        }
+      ],
+      "multiplierWithoutJunctionReward": 6255.420867888883,
+      "multiplierWithoutNewStructures": 257.44854714630293,
+      "note": "Read-only rule-mask attribution with the same inscription. Not a retuned or reoptimized alternative ruleset."
+    }
+  ]
+}

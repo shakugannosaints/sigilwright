@@ -1,0 +1,51 @@
+{
+  "baseRevision": "0f66d3c5cffc76dd7683c88165572b70ad305cde",
+  "scope": "Endgame analysis and review artifacts only; production rules unchanged.",
+  "geometryCandidates": 7696,
+  "scoredVariants": 2266029,
+  "loadLimit": 355,
+  "researchAtCap": 126,
+  "nativeSearchComparisons": 153,
+  "designImportRoundTrips": 51,
+  "nativeChainSegments": 64,
+  "nativeSensitivityComparisons": 459,
+  "maximumRelativeError": 6.550315845288424e-14,
+  "browser": {
+    "mainObjectives": [
+      "first",
+      "middle",
+      "last"
+    ],
+    "allVariants": 51,
+    "previousVariants": 31,
+    "nativeImagesInspected": true,
+    "screenshots": [
+      "comparison-first.png",
+      "comparison-middle.png",
+      "comparison-last.png"
+    ]
+  },
+  "syntaxChecks": 4,
+  "searchSourceHashesMatch": true,
+  "sourceCheckpointUnchanged": true,
+  "artifacts": {
+    "search.json": "73a5d064c24fd1cb8aee656f2aac6332c0dcd0b1904996534257b8b87330d2df",
+    "profile.json": "ad8b43f9395ab1651d69fecf3084c4e49aed4ab9fdee80d8a33f6eda8d4cd815",
+    "chain.json": "c0d4849e78d39273e2c2e9eab7e46a70693d6c096c0daba6e5867d5c1447b205",
+    "designs.txt": "ae99f6af1275ac179860fef5a6fb1be2513c19ab1a9d8348e1554f9e1d4f7e81",
+    "gallery.html": "05dad1d9ba2ddfc04e44709543cf710c0110e6b9f3c2b1b4880bf51e0c9ff2d2"
+  },
+  "scripts": {
+    "tools/audits/amplifier-endgame-profile.mjs": "5d903180618686f2a5a2580dc9f34f2da6396663b9fc358f92ffb93eea7eb045",
+    "tools/audits/amplifier-endgame-search.mjs": "f3ccff4e661ee51ded2dce36bfd5d5e9bc851724f027b0d22328687773baec0f",
+    "tools/audits/amplifier-endgame-chain.mjs": "92204a293658fd48343d1033b683abfafae5b677a3b6ceb7842437b2c67a74b9",
+    "tools/audits/amplifier-endgame-gallery.mjs": "bad19066a27123f29954f98105535e394d1aac22d0a68e09f2a9e9fc101590de"
+  },
+  "limits": [
+    "Finite geometry/inscription/color search, not a global optimum proof",
+    "Sensitivity re-ranks finalists only",
+    "Synthetic all-research condition on an earned checkpoint, not a new paid campaign",
+    "Legacy following-compatible native single-fire channel; neutral ley",
+    "Aesthetic goal only partially achieved: high-order repetition and concentric filler remain beneficial"
+  ]
+}

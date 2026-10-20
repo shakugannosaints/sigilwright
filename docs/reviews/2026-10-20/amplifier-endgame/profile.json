@@ -1,0 +1,384 @@
+{
+  "source": "docs/reviews/2026-10-17/planar-color-calibration/data/optimized-post-final.txt.gz",
+  "sourceSha256": "6e8a5fbbc15109b12caf61aee24e60ffd2b732abf9d3078b0687581db844c99e",
+  "basis": "Earned post-graduation optimized checkpoint, migrated by current deserialize. All current ordinary-world research and visible bounded upgrades set to registered caps, respecting legacy levelCap; all current paint stars enabled. Paid unbounded upgrades and reset history retained. Synthetic research-complete comparison, not a new paid playthrough. Ink-world research belongs to a separate mode.",
+  "researchCount": 126,
+  "addedResearch": [
+    "r.d.vesica",
+    "r.amp.wheel",
+    "r.amp.petals",
+    "r.amp.tangent",
+    "r.amp.align",
+    "r.amp.outlets",
+    "r.elements.fireWind",
+    "r.elements.sample.fireWind",
+    "r.elements.earthWater",
+    "r.elements.sample.earthWater",
+    "r.elements.fireEarthWater",
+    "r.elements.sample.fireEarthWater",
+    "r.elements.fireEarthWind",
+    "r.elements.sample.fireEarthWind",
+    "r.elements.fireWaterWind",
+    "r.elements.sample.fireWaterWind",
+    "r.elements.earthWaterWind",
+    "r.elements.sample.earthWaterWind",
+    "r.elements.threefold"
+  ],
+  "researchLevels": {
+    "r.square": 1,
+    "r.hex": 1,
+    "r.segment": 1,
+    "r.ray": 1,
+    "r.star": 1,
+    "r.merger": 1,
+    "r.routing": 1,
+    "r.splitter": 1,
+    "r.amplifier": 1,
+    "r.symcap": 1,
+    "r.d.rotation": 6,
+    "r.d.incircle": 6,
+    "r.d.echo": 6,
+    "r.d.vesica": 6,
+    "r.d.anchor": 6,
+    "r.d.junction": 6,
+    "r.d.lead": 6,
+    "r.d.starglow": 6,
+    "r.fusion": 1,
+    "r.symcap2": 1,
+    "r.junction2": 1,
+    "r.d.interstice": 8,
+    "r.d.chamber": 8,
+    "r.d.chain": 8,
+    "r.d.concord": 8,
+    "r.d.confluence": 8,
+    "r.pent": 1,
+    "r.sub": 1,
+    "r.symcap3": 1,
+    "r.d.pent": 8,
+    "r.d.harmony": 8,
+    "r.d.pentad": 8,
+    "r.d.nest": 8,
+    "r.d.sub": 8,
+    "r.arc": 1,
+    "r.rose": 1,
+    "r.cycloid": 1,
+    "r.spiral": 1,
+    "r.d.stream": 8,
+    "r.d.width": 8,
+    "r.d.petal": 8,
+    "r.d.lock": 8,
+    "r.d.growth": 8,
+    "r.ley": 1,
+    "r.ley2": 1,
+    "r.d.ley.line": 8,
+    "r.d.ley.cross": 8,
+    "r.d.ley.ratio": 8,
+    "r.itri": 1,
+    "r.d.concur": 12,
+    "r.d.coaxis": 12,
+    "r.course.1.1": 1,
+    "r.course.1.2": 1,
+    "r.course.1.3": 1,
+    "r.course.1.4": 1,
+    "r.sub.structure": 1,
+    "r.sub.bandwidth": 1,
+    "r.sub.depth2": 1,
+    "r.sub.curve": 1,
+    "r.sub.resonance": 1,
+    "r.sub.depth3": 1,
+    "r.sub.cycle": 1,
+    "r.sub.follow": 1,
+    "r.sub.inscription": 1,
+    "r.sub.flux": 1,
+    "r.sub.follow2": 1,
+    "r.sub.full": 1,
+    "r.sub.depth5": 1,
+    "r.sub.follow3": 1,
+    "r.sub.follow4": 1,
+    "r.amp.eff.1": 1,
+    "r.amp.eff.2": 1,
+    "r.amp.eff.3": 1,
+    "r.amp.eff.4": 1,
+    "r.amp.eff.5": 1,
+    "r.amp.2": 1,
+    "r.amp.3": 1,
+    "r.amp.4": 1,
+    "r.amp.5": 1,
+    "r.amp.6": 1,
+    "r.amp.7": 1,
+    "r.amp.8": 1,
+    "r.amp.9": 1,
+    "r.amp.10": 1,
+    "r.amp.11": 1,
+    "r.amp.12": 1,
+    "r.amp.13": 1,
+    "r.amp.14": 1,
+    "r.amp.15": 1,
+    "r.amp.16": 1,
+    "r.forge.expand": 1,
+    "r.fusion.control": 1,
+    "r.matrix.composite": 1,
+    "r.crown.integration": 1,
+    "r.amp.wheel": 1,
+    "r.amp.petals": 1,
+    "r.amp.tangent": 1,
+    "r.amp.align": 1,
+    "r.amp.outlets": 1,
+    "r.ins": 1,
+    "r.ins2": 1,
+    "r.ins3": 1,
+    "r.ins4": 1,
+    "r.ins.layout": 1,
+    "r.ins.free": 1,
+    "r.div6": 1,
+    "r.div12": 1,
+    "r.div5": 1,
+    "r.div10": 1,
+    "r.div7": 1,
+    "r.div16": 1,
+    "r.div24": 1,
+    "r.precision": 3,
+    "r.elements.fireWind": 1,
+    "r.elements.sample.fireWind": 1,
+    "r.elements.earthWater": 1,
+    "r.elements.sample.earthWater": 1,
+    "r.elements.fireEarthWater": 1,
+    "r.elements.sample.fireEarthWater": 1,
+    "r.elements.fireEarthWind": 1,
+    "r.elements.sample.fireEarthWind": 1,
+    "r.elements.fireWaterWind": 1,
+    "r.elements.sample.fireWaterWind": 1,
+    "r.elements.earthWaterWind": 1,
+    "r.elements.sample.earthWaterWind": 1,
+    "r.elements.threefold": 1
+  },
+  "upgrades": {
+    "u.capacity": 24,
+    "u.slots": 5,
+    "u.junction": 5,
+    "u.capacity2": 10,
+    "f.cap": 12,
+    "a.eff": 12,
+    "a.cap": 10,
+    "u.law.force": 14,
+    "u.law.crown": 14,
+    "u.law.aether": 14,
+    "rw.ins.cap": 3,
+    "rw.stream": 1,
+    "rw.k": 3,
+    "rw.echo": 1,
+    "rw.cap": 3,
+    "rw.lines": 3,
+    "rw.lens": 1,
+    "u.crown.force": 79,
+    "u.crown.dust": 78,
+    "u.crown.yield": 78,
+    "u.ink": 194,
+    "u.aff.earth": 60,
+    "u.aff.fire": 66,
+    "u.condense": 191,
+    "u.aff.water": 63,
+    "u.insight": 204,
+    "u.ink2": 164,
+    "u.ampT": 204,
+    "u.aff.wind": 60,
+    "f.fire": 103,
+    "f.k": 10,
+    "u.steam": 68,
+    "u.magma": 65,
+    "u.thunder": 63,
+    "u.dust": 65,
+    "a.k": 10,
+    "rw.harmony": 1,
+    "rw.petal": 1,
+    "rw.lock": 1,
+    "rw.keep": 1,
+    "rw.fine": 1,
+    "rw.seal": 2,
+    "rw.ins.slots": 1,
+    "rw.ins.deep": 1
+  },
+  "boundedUpgrades": {
+    "rw.harmony": {
+      "before": 0,
+      "after": 1
+    },
+    "rw.petal": {
+      "before": 0,
+      "after": 1
+    },
+    "rw.lock": {
+      "before": 0,
+      "after": 1
+    },
+    "rw.keep": {
+      "before": 0,
+      "after": 1
+    },
+    "rw.fine": {
+      "before": 0,
+      "after": 1
+    },
+    "rw.seal": {
+      "before": 0,
+      "after": 2
+    },
+    "rw.lines": {
+      "before": 1,
+      "after": 3
+    },
+    "rw.ins.slots": {
+      "before": 0,
+      "after": 1
+    },
+    "rw.ins.cap": {
+      "before": 2,
+      "after": 3
+    },
+    "rw.ins.deep": {
+      "before": 0,
+      "after": 1
+    }
+  },
+  "paintStars": 56,
+  "capacity": 355,
+  "precision": 0.02,
+  "symCap": 30,
+  "junctionCap": 77,
+  "wardTier": 6,
+  "inscription": {
+    "slots": 42,
+    "cap": 4,
+    "a": 0.08,
+    "p": 0.7,
+    "capRatio": 0.25
+  },
+  "tuning": {
+    "amp.k": 0.3,
+    "amp.T": 2,
+    "ld.anchor.mul": 0.78,
+    "gl.rotation.k": 0.38,
+    "gl.junction.per": 0.045,
+    "gl.lead.amp": 0.5,
+    "gl.lead.gen": 0.13
+  },
+  "stats": {
+    "output.mul": "2.5653731283873493e133",
+    "ampT.mul": "2.2135927568172593e40",
+    "amp.chain": "16",
+    "amp.efficiency": "0.67",
+    "amp.fullDepth": "3",
+    "amp.follow": "0.0018",
+    "fire.mul": "66266075.033597365",
+    "k": "2.53"
+  },
+  "referenceSupply": {
+    "design": "d852",
+    "name": "优化样机 · fire/2/0.6/10",
+    "channel": "fire",
+    "ley": 1,
+    "inputPerSecond": "4.4683473343676665e163",
+    "referenceAmplifier": "d617",
+    "chain": [
+      {
+        "stage": 1,
+        "input": "4.4683473343676665e163",
+        "output": "1.5493275354821154e167"
+      },
+      {
+        "stage": 2,
+        "input": "1.5493275354821154e167",
+        "output": "5.372043918208023e170"
+      },
+      {
+        "stage": 3,
+        "input": "5.372043918208023e170",
+        "output": "1.8626697840347615e174"
+      },
+      {
+        "stage": 4,
+        "input": "1.8626697840347615e174",
+        "output": "4.384634539467144e176"
+      },
+      {
+        "stage": 5,
+        "input": "4.384634539467144e176",
+        "output": "3.9549626854922124e177"
+      },
+      {
+        "stage": 6,
+        "input": "3.9549626854922124e177",
+        "output": "1.0085221430229787e178"
+      },
+      {
+        "stage": 7,
+        "input": "1.0085221430229787e178",
+        "output": "1.7166066358894447e178"
+      },
+      {
+        "stage": 8,
+        "input": "1.7166066358894447e178",
+        "output": "2.394087882415661e178"
+      },
+      {
+        "stage": 9,
+        "input": "2.394087882415661e178",
+        "output": "2.970112415550511e178"
+      },
+      {
+        "stage": 10,
+        "input": "2.970112415550511e178",
+        "output": "3.4229450783391724e178"
+      },
+      {
+        "stage": 11,
+        "input": "3.4229450783391724e178",
+        "output": "3.760698970047698e178"
+      },
+      {
+        "stage": 12,
+        "input": "3.760698970047698e178",
+        "output": "4.003879490057463e178"
+      },
+      {
+        "stage": 13,
+        "input": "4.003879490057463e178",
+        "output": "4.174866336387664e178"
+      },
+      {
+        "stage": 14,
+        "input": "4.174866336387664e178",
+        "output": "4.293194751959908e178"
+      },
+      {
+        "stage": 15,
+        "input": "4.293194751959908e178",
+        "output": "4.374212931486533e178"
+      },
+      {
+        "stage": 16,
+        "input": "4.374212931486533e178",
+        "output": "4.429289848717046e178"
+      }
+    ]
+  },
+  "throughputUnitPerSecond": "5.678691375531869e173",
+  "fixedLoadLimit": 355,
+  "inputs": {
+    "first": {
+      "raw": "4.4683473343676665e163",
+      "normalized": 7.868621551825677e-11,
+      "depth": 0
+    },
+    "middle": {
+      "raw": "1.7166066358894447e178",
+      "normalized": 30228.912303385507,
+      "depth": 7
+    },
+    "last": {
+      "raw": "4.374212931486533e178",
+      "normalized": 77028.53777780522,
+      "depth": 15
+    }
+  }
+}
