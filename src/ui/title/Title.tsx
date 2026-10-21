@@ -11,6 +11,7 @@ import { ReleaseNotes } from './ReleaseNotes'
 import { SpeedrunBadge } from '../shell/Speedrun'
 import { LanguagePicker } from '../shell/LanguagePicker'
 import { useReadingZoom } from '../kit/readingZoom'
+import { OtherGames } from './OtherGames'
 
 const TAU = Math.PI * 2
 const S = 200
@@ -80,7 +81,7 @@ export function Title() {
     } finally {setEntering(false)}
   }
   return (
-    <div className="view title-screen" {...reading}>
+    <><div className="view title-screen" {...reading}>
       <div className="ts-top">
         <LanguagePicker />
         <button className="btn ghost ts-settings" onClick={() => setModal({ kind: 'settings' })}><Icon name="settings" size={16} />{t('settings.title')}</button>
@@ -111,6 +112,6 @@ export function Title() {
         <span className="mono faint">{APP_VERSION} · {t('title.build')}</span>
         <span className="spacer" />
       </div>
-    </div>
+    </div><OtherGames/></>
   )
 }

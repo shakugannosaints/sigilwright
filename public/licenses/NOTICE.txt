@@ -9,3 +9,6 @@ Fonts (SIL Open Font License 1.1, https://openfontlicense.org), subset by tools/
 Music: two original loops generated for this project (public/audio).
 Sound effects: synthesized at runtime with WebAudio (src/ui/audio/sfx.ts).
 Libraries: see package.json (React, @xyflow/react, zustand, break_eternity.js, fflate).
+
+Other games: Shift Chess store header image is bundled locally for the title-screen link to its official Steam page.
+Source: https://store.steampowered.com/app/4746450/
