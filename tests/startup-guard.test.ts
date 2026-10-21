@@ -113,4 +113,43 @@ describe('startup recovery and hosting scripts',()=>{
     listeners.get('error')!(new ScriptError('https://sigilwright.manus.game/assets/game.js',new Error('game failure')))
     expect(guard.failed).toBe(true);expect(diagnostic().error).toContain('game failure')
   })
+  it.each(['chrome-extension','edge-extension','moz-extension','safari-web-extension','ms-browser-extension'])('ignores %s throwing frames in errors and promise rejections',scheme=>{
+    const guard=createStartupGuard();guard.attach({stop,backup:async()=>({})})
+    const error=new Error("Cannot read properties of null (reading 'forEach')")
+    error.stack=`TypeError: ${error.message}\n    at ${scheme}://fixture/userscript.html?name=Lanzou.user.js:55:11\n    at Proxy.<anonymous> (${scheme}://fixture/userscript.html:58:3)\n    at At (<anonymous>:10:89)`
+    for(const filename of ['',location.href])listeners.get('error')!(new ScriptError(filename,error))
+    listeners.get('unhandledrejection')!({reason:error})
+    guard.ready()
+    listeners.get('unhandledrejection')!({reason:error})
+    expect(guard.failed).toBe(false);expect(panel.hidden).toBe(true);expect(host.inert).toBe(false);expect(stop).not.toHaveBeenCalled()
+  })
+  it('recognizes Firefox stacks and error-like objects from another realm',()=>{
+    const guard=createStartupGuard()
+    listeners.get('unhandledrejection')!({reason:{stack:'run@moz-extension://fixture/script.js:55:11\n@https://sigilwright.manus.game/:1:2'}})
+    expect(guard.failed).toBe(false)
+  })
+  it.each(['','chrome-extension://fixture/caller.js'])('keeps game throwing frames fatal even with an extension caller or filename (%s)',filename=>{
+    const guard=createStartupGuard();guard.attach({stop,backup:async()=>({})})
+    const error=new Error('game failure')
+    error.stack='Error: game failure\n    at run (https://sigilwright.manus.game/assets/game.js:12:3)\n    at chrome-extension://fixture/caller.js:4:5'
+    listeners.get('error')!(new ScriptError(filename,error))
+    expect(guard.failed).toBe(true);expect(stop).toHaveBeenCalledOnce()
+  })
+  it.each([
+    {stack:'Error: chrome-extension://fixture/mentioned.js\n    at <anonymous>:1:2\n    at chrome-extension://fixture/caller.js:4:5'},
+    'chrome-extension://fixture/mentioned.js failed',null,
+  ])('retains recovery for ambiguous rejection values: %j',reason=>{
+    const guard=createStartupGuard();listeners.get('unhandledrejection')!({reason})
+    expect(guard.failed).toBe(true)
+  })
+  it('does not filter explicit game failures even when their stack points to an extension',()=>{
+    const guard=createStartupGuard(),error=new Error('owned import failure')
+    error.stack='Error: owned import failure\n    at chrome-extension://fixture/intercept.js:1:2'
+    guard.fail(error);expect(guard.failed).toBe(true)
+  })
+  it('still times out if an ignored extension failure is followed by no game interface',()=>{
+    const guard=createStartupGuard()
+    listeners.get('unhandledrejection')!({reason:{stack:'Error: unrelated\n    at chrome-extension://fixture/script.js:1:2'}})
+    vi.advanceTimersByTime(STARTUP_TIMEOUT_MS);expect(guard.failed).toBe(true)
+  })
 })

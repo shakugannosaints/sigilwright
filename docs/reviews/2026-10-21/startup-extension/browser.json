@@ -1,0 +1,44 @@
+{
+  "checks": [
+    "extension: interface remains interactive",
+    "extension: recovery hidden and runtime not stopped",
+    "game rejection with extension caller: recovery and stop preserved",
+    "optional-script: interface remains interactive",
+    "optional-script: recovery hidden and runtime not stopped",
+    "resize-observer: interface remains interactive",
+    "resize-observer: recovery hidden and runtime not stopped",
+    "render: genuine failure still stops runtime",
+    "effect: genuine failure still stops runtime",
+    "async: genuine failure still stops runtime",
+    "timeout: genuine failure still stops runtime",
+    "native extension errors remain reported by the browser",
+    "extension promise rejections remain reported by the browser"
+  ],
+  "reported": [
+    {
+      "scenario": "extension",
+      "message": "fixture native extension error",
+      "stack": "Error: fixture native extension error\n    at chrome-extension://fixture/userscript.html:4:9\n    at http://127.0.0.1:3214/tests/fixtures/startup-guard.tsx:75:16"
+    },
+    {
+      "scenario": "extension",
+      "message": "Cannot read properties of null (reading 'forEach')",
+      "stack": "TypeError: Cannot read properties of null (reading 'forEach')\n    at chrome-extension://fixture/userscript.html:1:13\n    at http://127.0.0.1:3214/tests/fixtures/startup-guard.tsx:75:16"
+    },
+    {
+      "scenario": "extension",
+      "message": "fixture runtime extension rejection",
+      "stack": "Error: fixture runtime extension rejection\n    at chrome-extension://fixture/userscript.html:1:13\n    at eval (eval at evaluate (:311:30), <anonymous>:6:25)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)"
+    },
+    {
+      "scenario": "extension",
+      "message": "fixture game failure with extension caller",
+      "stack": "Error: fixture game failure with extension caller\n    at run (http://127.0.0.1:3214/assets/game.js:1:2)\n    at chrome-extension://fixture/caller.js:3:4"
+    },
+    {
+      "scenario": "async",
+      "message": "fixture async failure",
+      "stack": "Error: fixture async failure\n    at http://127.0.0.1:3214/tests/fixtures/startup-guard.tsx:42:10"
+    }
+  ]
+}

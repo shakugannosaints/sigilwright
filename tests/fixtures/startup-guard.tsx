@@ -10,6 +10,17 @@ guard.attach({stop(){stops++;document.body.dataset.stops=String(stops)},backup:a
 function Crash():never {throw new Error('fixture render failure')}
 function EffectCrash(){useEffect(()=>{throw new Error('fixture effect failure')},[]);return <div>Before effect</div>}
 function AsyncCrash(){useEffect(()=>{setTimeout(()=>{throw new Error('fixture async failure')},50)},[]);return <div>Before asynchronous failure</div>}
+function Healthy(){const [clicks,setClicks]=useState(0);return <button onClick={()=>setClicks(clicks+1)}>Healthy interface {clicks}</button>}
+if(scenario==='extension'){
+  // Execute a harmless stand-in for an injected userscript before React mounts.
+  const script=document.createElement('script')
+  script.textContent=`try { throw new TypeError("Cannot read properties of null (reading 'forEach')") } catch(error) {
+    window.dispatchEvent(new ErrorEvent('error',{error,filename:''})); Promise.reject(error);
+  }
+  throw new Error('fixture native extension error');
+  //# sourceURL=chrome-extension://fixture/userscript.html`
+  document.body.append(script);script.remove()
+}
 function OptionalScript(){
   const [clicks,setClicks]=useState(0)
   const [resourceFailed,setResourceFailed]=useState(false)
@@ -33,4 +44,4 @@ function ResizeDelivery(){
   },[])
   return <><div ref={box} style={{width:100,height:20}}>Observed box</div><button onClick={()=>setClicks(clicks+1)}>Healthy interface {clicks}</button><output>Native resize notices: {notices}</output></>
 }
-if(scenario!=='timeout')createRoot(document.getElementById('ui')!).render(<StartupBoundary guard={guard}>{scenario==='resize-observer'?<ResizeDelivery/>:scenario==='optional-script'?<OptionalScript/>:scenario==='async'?<AsyncCrash/>:scenario==='effect'?<EffectCrash/>:<Crash/>}</StartupBoundary>)
+if(scenario!=='timeout')createRoot(document.getElementById('ui')!).render(<StartupBoundary guard={guard}>{scenario==='extension'?<Healthy/>:scenario==='resize-observer'?<ResizeDelivery/>:scenario==='optional-script'?<OptionalScript/>:scenario==='async'?<AsyncCrash/>:scenario==='effect'?<EffectCrash/>:<Crash/>}</StartupBoundary>)

@@ -9,6 +9,26 @@ export interface StartupGuard {
   fail(error:unknown):void
   attach(handlers:RecoveryHandlers):void
 }
+const extensionSource=/^(?:chrome-extension|edge-extension|moz-extension|safari-web-extension|ms-browser-extension):\/\//i
+/** Attribute only the throwing frame, never an extension URL in an error message
+ * or a caller farther down the stack. Error values may come from another realm. */
+function isExtensionFailure(error:unknown,filename=''):boolean {
+  try {
+    if(error!==null&&typeof error==='object'){
+      const stack=(error as {stack?:unknown}).stack
+      if(typeof stack==='string'){
+        const frame=stack.split('\n').find(line=>/^\s*at\s/.test(line)||/^[^\s]*@\S/.test(line))
+        if(frame){
+          const source=frame.match(/(?:https?|file|blob|chrome-extension|edge-extension|moz-extension|safari-web-extension|ms-browser-extension):\/\/[^\s)]+/i)?.[0]
+          // A known game frame wins over an extension filename. Otherwise only
+          // an explicit extension filename can disambiguate an anonymous frame.
+          return source?extensionSource.test(source):extensionSource.test(filename)
+        }
+      }
+    }
+    return extensionSource.test(filename)
+  }catch{return false}
+}
 export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
   let failed=false,mounted=false,erasing=false,handlers:RecoveryHandlers|undefined
   const started=Date.now(),phases:Array<{name:string;afterMs:number}>=[]
@@ -53,7 +73,7 @@ export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
   const timer=setTimeout(()=>guard.fail(new Error(words.timeout)),timeout)
   const onError=(event:ErrorEvent|Event)=>{
     if(event instanceof ErrorEvent){
-      if(event.filename.startsWith('chrome-extension:')||event.filename.startsWith('edge-extension:'))return
+      if(isExtensionFailure(event.error,event.filename))return
       // Browser delivery notices defer unfinished layout observations to another
       // frame; they are not thrown callback exceptions. Keep native reporting,
       // but never unmount the game for these two exact notices without a thrown
@@ -68,7 +88,7 @@ export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
       try {if(new URL(event.target.src,location.href).origin===location.origin)guard.fail(new Error(`Script load failed: ${event.target.src}`))}catch{/* Ignore unrelated or invalid resource URLs. */}
     }
   }
-  const onRejection=(event:PromiseRejectionEvent)=>guard.fail(event.reason)
+  const onRejection=(event:PromiseRejectionEvent)=>{if(!isExtensionFailure(event.reason))guard.fail(event.reason)}
   window.addEventListener('error',onError,true);window.addEventListener('unhandledrejection',onRejection)
   const guard:StartupGuard={
     get failed(){return failed},
