@@ -1,0 +1,11 @@
+{
+  "assertions": 653365,
+  "footprintSamples": 188688,
+  "rigidTransforms": 856,
+  "independentGridLinks": 220798,
+  "maxAbsoluteError": 1.3785417252165644e-10,
+  "nativeChecks": 252,
+  "gameRateChecks": 96,
+  "maxNativeRelativeError": 1.3955503419538218e-13,
+  "scope": "Analytic area/holes examples, independent point-to-curve eligibility and footprint probes, line/arc faces, rigid rotations, node/primitive relabeling, duplicate boundaries, independent raster paths. No subjective beauty test and no global-optimality claim."
+}

@@ -1,0 +1,1074 @@
+{
+  "date": "2026-10-22",
+  "seed": 584847887,
+  "scope": "Synthetic full-strength exterior laws. Research-complete cheat gifts and an earned endgame investment profile; 20 positions, straight line costs1/full circle costs2, total18. Internal designs fixed. Real generation, capacity, following, depth attenuation, sinks and parallel depth histories. No game source/save changed. Search objective is real production, tie breaks only lower drawing cost. Bounded multi-start search, not a global optimum proof or a new paid campaign.",
+  "radius": 0.105,
+  "tolerance": 0.0042,
+  "budget": 18,
+  "laws": [
+    {
+      "id": "line",
+      "name": "共线",
+      "g": 0.45,
+      "m": 0.35,
+      "T": 0,
+      "condition": "至少三处有效阵位穿心共线；支撑从第三处起计，最多三份。"
+    },
+    {
+      "id": "cross",
+      "name": "交汇",
+      "g": 0.15,
+      "m": 0.65,
+      "T": 0,
+      "condition": "两条以上得到阵位支撑的轮廓穿心交汇，方向相隔至少15度；最多三份。"
+    },
+    {
+      "id": "spacing",
+      "name": "比例间距",
+      "g": 0.45,
+      "m": 0.3,
+      "T": 0.1,
+      "condition": "共线阵位的连续相邻间隔之比为黄金比或2，按合格比例结算。"
+    },
+    {
+      "id": "orbit",
+      "name": "共圆",
+      "g": 0.65,
+      "m": 0.4,
+      "T": 0.1,
+      "condition": "至少三处阵位中心落在同一个已绘圆周上。完整组版还要求完整等角排列。"
+    },
+    {
+      "id": "opposed",
+      "name": "对置",
+      "g": 0.2,
+      "m": 0.2,
+      "T": 0.1,
+      "condition": "阵位位置关于母阵中心或已绘外框中心成半周对应；不读取内部图案。"
+    },
+    {
+      "id": "rotation",
+      "name": "等角轮列",
+      "g": 0.65,
+      "m": 0.4,
+      "T": 0.25,
+      "condition": "至少三处阵位等距、等角成组，全部位于母阵或已绘完整圆框内。"
+    },
+    {
+      "id": "cycle",
+      "name": "闭切",
+      "g": 1.05,
+      "m": 0.2,
+      "T": 1.4,
+      "condition": "阵位圆形占位相切成环。完整组版须为不分叉的完整等角环。"
+    },
+    {
+      "id": "boundary",
+      "name": "边界相切",
+      "g": 0.25,
+      "m": 0.1,
+      "T": 0.8,
+      "condition": "阵位占位与不同边界相切。完整组版须处于未被切开的基本面，并由至少三个方向包围。"
+    },
+    {
+      "id": "solo",
+      "name": "独室",
+      "g": 0.2,
+      "m": 0.65,
+      "T": 1.8,
+      "condition": "真实基本面只完整容纳一个有效阵位，至少两条不同边界；按面积利用率结算。"
+    },
+    {
+      "id": "room",
+      "name": "多阵共室",
+      "g": 1.25,
+      "m": 0.1,
+      "T": 0.35,
+      "condition": "真实基本面完整容纳2至6处阵位；完整组版要求这些阵位形成等角组或等距直列。"
+    },
+    {
+      "id": "annulus",
+      "name": "环域",
+      "g": 0.45,
+      "m": 0.15,
+      "T": 2.2,
+      "condition": "连续环域的内外完整圆边界同心，并容纳至少三处阵位；完整组版要求真实面恰有一孔、等角排列且环宽不超过四倍阵位半径。"
+    },
+    {
+      "id": "lens",
+      "name": "透镜围合",
+      "g": 0.35,
+      "m": 1.6,
+      "T": 0.1,
+      "condition": "阵位占位完整处于两个相交圆的透镜内；完整组版要求所在基本面恰由这两条圆周围合。"
+    },
+    {
+      "id": "align",
+      "name": "层间对位",
+      "g": 0.25,
+      "m": 1.65,
+      "T": 0.3,
+      "condition": "两组同心、同数量等角阵位按径向对齐；轨道半径比1.35至3；两组都取得加成。"
+    },
+    {
+      "id": "stagger",
+      "name": "层间错位",
+      "g": 0.5,
+      "m": 0.3,
+      "T": 1.8,
+      "condition": "上述两层统一错开半步。与同一层对的径向对位互斥。"
+    },
+    {
+      "id": "shared",
+      "name": "共界",
+      "g": 0.3,
+      "m": 0.2,
+      "T": 1.1,
+      "condition": "两个有完整入驻阵位的真实基本面共享正长度边界；按共界长度结算，点接触不算。"
+    }
+  ],
+  "schemes": [
+    {
+      "id": "local",
+      "name": "A · 多阵律局部累加",
+      "description": "十五条关系分别结算；允许局部共圆、一般相切环、局部相切与相交轮廓组合。旧收益不再独立相乘。"
+    },
+    {
+      "id": "complete",
+      "name": "B · 完整组与实际区域",
+      "description": "同样十五条阵律；闭切、共圆、共室须满足完整组，围合与环域读取真实拓扑；仅作用于实际参与阵位。"
+    },
+    {
+      "id": "coverage",
+      "name": "C · 完整组加规模权重",
+      "description": "在B基础上，每条证明再乘 sqrt(实际参与阵位数/20)，检验鼓励大范围组织是否过度压制局部组合。"
+    },
+    {
+      "id": "balanced",
+      "name": "D · 完整组与收益再分配",
+      "description": "保留B的十五条判定。首轮发现双环同时取得多项倍率加成，故降低同向共线/对位权重，提高围合、共室、环域与错位的收益；独立完整重搜。",
+      "weights": {
+        "line": [
+          0.8,
+          0.15,
+          0.2
+        ],
+        "cross": [
+          0.15,
+          0.65,
+          0
+        ],
+        "spacing": [
+          0.7,
+          0.15,
+          0.1
+        ],
+        "orbit": [
+          0.6,
+          0.35,
+          0.1
+        ],
+        "opposed": [
+          0.2,
+          0.15,
+          0.1
+        ],
+        "rotation": [
+          0.5,
+          0.3,
+          0.25
+        ],
+        "cycle": [
+          1.2,
+          0.2,
+          1.4
+        ],
+        "boundary": [
+          0.25,
+          0.15,
+          1.2
+        ],
+        "solo": [
+          0.35,
+          1.8,
+          3
+        ],
+        "room": [
+          2,
+          0.4,
+          0.7
+        ],
+        "annulus": [
+          1,
+          0.8,
+          5
+        ],
+        "lens": [
+          0.7,
+          3.2,
+          1
+        ],
+        "align": [
+          0.4,
+          1,
+          0.4
+        ],
+        "stagger": [
+          0.7,
+          0.65,
+          3
+        ],
+        "shared": [
+          0.5,
+          0.5,
+          1.8
+        ]
+      }
+    }
+  ],
+  "evaluations": 631655,
+  "geometryEvaluations": 108793,
+  "seedTemplates": 420,
+  "areaPartition": {
+    "invalidAreas": 0,
+    "maxAreaError": 5.762514909690708e-10
+  },
+  "nativeChecks": 252,
+  "gameRateChecks": 96,
+  "maxRelativeError": 1.3955503419538218e-13,
+  "finishing": {
+    "productionEvaluations": 59339,
+    "geometryComputations": 54,
+    "passLimit": 8,
+    "localMoveLimit": 40,
+    "records": [
+      {
+        "pass": 0,
+        "scenario": "cheat-aether",
+        "scheme": "complete",
+        "candidate": "d420",
+        "initialScore": 8.080793958847718,
+        "finalScore": 8.124039081849304,
+        "initialBudget": 10,
+        "finalBudget": 10,
+        "moves": [
+          {
+            "type": "swap-assignment",
+            "i": 0,
+            "j": 8,
+            "outputRelative": 1.0197600210155977,
+            "budget": 10
+          },
+          {
+            "type": "swap-assignment",
+            "i": 1,
+            "j": 9,
+            "outputRelative": 1.019253359816211,
+            "budget": 10
+          },
+          {
+            "type": "swap-assignment",
+            "i": 16,
+            "j": 18,
+            "outputRelative": 1.0045703236733128,
+            "budget": 10
+          },
+          {
+            "type": "swap-assignment",
+            "i": 15,
+            "j": 16,
+            "outputRelative": 1.0000420104735988,
+            "budget": 10
+          },
+          {
+            "type": "swap-assignment",
+            "i": 14,
+            "j": 19,
+            "outputRelative": 1.0000045886628535,
+            "budget": 10
+          },
+          {
+            "type": "swap-assignment",
+            "i": 17,
+            "j": 18,
+            "outputRelative": 1.0000009281277338,
+            "budget": 10
+          }
+        ]
+      },
+      {
+        "pass": 0,
+        "scenario": "cheat-aether",
+        "scheme": "balanced",
+        "candidate": "d421",
+        "initialScore": 8.828116175075364,
+        "finalScore": 8.857734558409685,
+        "initialBudget": 10,
+        "finalBudget": 10,
+        "moves": [
+          {
+            "type": "swap-assignment",
+            "i": 0,
+            "j": 8,
+            "outputRelative": 1.012835610492025,
+            "budget": 10
+          },
+          {
+            "type": "swap-assignment",
+            "i": 1,
+            "j": 9,
+            "outputRelative": 1.012568345418747,
+            "budget": 10
+          },
+          {
+            "type": "swap-assignment",
+            "i": 13,
+            "j": 18,
+            "outputRelative": 1.0043547822304562,
+            "budget": 10
+          },
+          {
+            "type": "swap-assignment",
+            "i": 13,
+            "j": 15,
+            "outputRelative": 1.0000277743722994,
+            "budget": 10
+          },
+          {
+            "type": "swap-assignment",
+            "i": 17,
+            "j": 18,
+            "outputRelative": 1.0000013301470272,
+            "budget": 10
+          }
+        ]
+      },
+      {
+        "pass": 0,
+        "scenario": "end-balanced",
+        "scheme": "complete",
+        "candidate": "d422",
+        "initialScore": 7.199247507136716,
+        "finalScore": 7.254823786884515,
+        "initialBudget": 10,
+        "finalBudget": 10,
+        "moves": [
+          {
+            "type": "swap-assignment",
+            "i": 14,
+            "j": 17,
+            "outputRelative": 1.02555636575227,
+            "budget": 10
+          },
+          {
+            "type": "swap-assignment",
+            "i": 0,
+            "j": 8,
+            "outputRelative": 1.0115731840958775,
+            "budget": 10
+          },
+          {
+            "type": "swap-assignment",
+            "i": 1,
+            "j": 9,
+            "outputRelative": 1.0112283077393227,
+            "budget": 10
+          },
+          {
+            "type": "swap-assignment",
+            "i": 15,
+            "j": 16,
+            "outputRelative": 1.007496954010069,
+            "budget": 10
+          },
+          {
+            "type": "swap-assignment",
+            "i": 10,
+            "j": 12,
+            "outputRelative": 1.0001198267259805,
+            "budget": 10
+          },
+          {
+            "type": "swap-assignment",
+            "i": 2,
+            "j": 7,
+            "outputRelative": 1.000052215300974,
+            "budget": 10
+          },
+          {
+            "type": "swap-assignment",
+            "i": 11,
+            "j": 13,
+            "outputRelative": 1.0000264436428479,
+            "budget": 10
+          },
+          {
+            "type": "swap-assignment",
+            "i": 14,
+            "j": 15,
+            "outputRelative": 1.000001084986535,
+            "budget": 10
+          }
+        ]
+      },
+      {
+        "pass": 0,
+        "scenario": "end-balanced",
+        "scheme": "balanced",
+        "candidate": "d423",
+        "initialScore": 8.037695860235996,
+        "finalScore": 8.089054629012093,
+        "initialBudget": 10,
+        "finalBudget": 10,
+        "moves": [
+          {
+            "type": "swap-assignment",
+            "i": 14,
+            "j": 17,
+            "outputRelative": 1.0257769853488516,
+            "budget": 10
+          },
+          {
+            "type": "swap-assignment",
+            "i": 0,
+            "j": 8,
+            "outputRelative": 1.0091728033978917,
+            "budget": 10
+          },
+          {
+            "type": "swap-assignment",
+            "i": 1,
+            "j": 9,
+            "outputRelative": 1.0089434312006162,
+            "budget": 10
+          },
+          {
+            "type": "swap-assignment",
+            "i": 15,
+            "j": 16,
+            "outputRelative": 1.0077126560641443,
+            "budget": 10
+          },
+          {
+            "type": "swap-assignment",
+            "i": 10,
+            "j": 12,
+            "outputRelative": 1.000163325176193,
+            "budget": 10
+          },
+          {
+            "type": "swap-assignment",
+            "i": 11,
+            "j": 13,
+            "outputRelative": 1.0000252206550524,
+            "budget": 10
+          },
+          {
+            "type": "swap-assignment",
+            "i": 14,
+            "j": 15,
+            "outputRelative": 1.0000021467790625,
+            "budget": 10
+          }
+        ]
+      },
+      {
+        "pass": 0,
+        "scenario": "end-aether",
+        "scheme": "balanced",
+        "candidate": "d424",
+        "initialScore": 9.679471128707542,
+        "finalScore": 9.753398432748984,
+        "initialBudget": 10,
+        "finalBudget": 10,
+        "moves": [
+          {
+            "type": "swap-assignment",
+            "i": 14,
+            "j": 17,
+            "outputRelative": 1.0243951370879103,
+            "budget": 10
+          },
+          {
+            "type": "swap-assignment",
+            "i": 0,
+            "j": 8,
+            "outputRelative": 1.0215517241379306,
+            "budget": 10
+          },
+          {
+            "type": "swap-assignment",
+            "i": 1,
+            "j": 9,
+            "outputRelative": 1.0210970464135039,
+            "budget": 10
+          },
+          {
+            "type": "swap-assignment",
+            "i": 15,
+            "j": 16,
+            "outputRelative": 1.0076516981678243,
+            "budget": 10
+          },
+          {
+            "type": "swap-assignment",
+            "i": 14,
+            "j": 15,
+            "outputRelative": 1.000002048899048,
+            "budget": 10
+          }
+        ]
+      }
+    ],
+    "resumedFrom": {
+      "evaluations": 572316,
+      "geometryEvaluations": 108365,
+      "sourceHashes": {
+        "tools/audits/ley-diversity-geometry.mjs": "ea3da1619a1498a8ceb6569bfcbf469bbf2aed2daa9106c7a9ee30e5af0911dd",
+        "tools/audits/ley-diversity-rules.mjs": "a5ebcebe203c0bc401e7ce1917cd00fd22fa8c836fab35a45e41a26cb3c5a6d1",
+        "tools/audits/ley-diversity-layouts.mjs": "4248471ebb0ecb8fcb0a9fb34ec9c77018f1e6a5eab3518a91c5fa1a294a5e70",
+        "tools/audits/ley-diversity-profile.mjs": "8b3e73db6aa767d6b28309d520493bb4b825ad0890602d02a8326f8f6dbcd009",
+        "tools/audits/ley-diversity-search.mjs": "57f069e2a3263e5ebab7fa29b49893bc9a897ed0274c2b83309687cb1827a009",
+        "src/content/economy/nodes.ts": "3c3b226e6db5cfe175380d938d178f1e0a93d2a4f8a389e366d452830ae04f7d",
+        "src/core/graph/types.ts": "41264e4c5f12d4c35f36f7b571046e51942db34eb1cca03898a40fb7984cce2a",
+        "src/core/ley/ley.ts": "59c4daf8da9177b7a5576e291dc1d17ce51ac9b11737c9b7ea01930de771ecb9",
+        "src/content/testing/productionPresets.ts": "497de97f1702f009bb53833fc097b90c3b1f5a95daedb60cf303542febfa8ee1"
+      }
+    }
+  },
+  "sourceHashes": {
+    "tools/audits/ley-diversity-geometry.mjs": "ea3da1619a1498a8ceb6569bfcbf469bbf2aed2daa9106c7a9ee30e5af0911dd",
+    "tools/audits/ley-diversity-rules.mjs": "a5ebcebe203c0bc401e7ce1917cd00fd22fa8c836fab35a45e41a26cb3c5a6d1",
+    "tools/audits/ley-diversity-layouts.mjs": "4248471ebb0ecb8fcb0a9fb34ec9c77018f1e6a5eab3518a91c5fa1a294a5e70",
+    "tools/audits/ley-diversity-profile.mjs": "8b3e73db6aa767d6b28309d520493bb4b825ad0890602d02a8326f8f6dbcd009",
+    "tools/audits/ley-diversity-search.mjs": "c2f6231add3092af9ac6d6ad0aa0e557fa05c7124716e272841c8817d793fd19",
+    "src/content/economy/nodes.ts": "3c3b226e6db5cfe175380d938d178f1e0a93d2a4f8a389e366d452830ae04f7d",
+    "src/core/graph/types.ts": "41264e4c5f12d4c35f36f7b571046e51942db34eb1cca03898a40fb7984cce2a",
+    "src/core/ley/ley.ts": "59c4daf8da9177b7a5576e291dc1d17ce51ac9b11737c9b7ea01930de771ecb9",
+    "src/content/testing/productionPresets.ts": "497de97f1702f009bb53833fc097b90c3b1f5a95daedb60cf303542febfa8ee1"
+  },
+  "scenarios": [
+    {
+      "id": "cheat-balanced",
+      "name": "作弊码配置 · 综合产出",
+      "basis": "cheat",
+      "generators": 10,
+      "lanes": 1,
+      "depth": 10,
+      "objective": "balanced",
+      "stats": {
+        "output.mul": "2.9179468492918894e50",
+        "ampT.mul": "2.5875",
+        "amp.chain": "16",
+        "amp.efficiency": "0.67",
+        "amp.fullDepth": "3",
+        "amp.follow": "0.0018"
+      }
+    },
+    {
+      "id": "cheat-mana",
+      "name": "作弊码配置 · 魔力优先",
+      "basis": "cheat",
+      "generators": 10,
+      "lanes": 1,
+      "depth": 10,
+      "objective": "mana",
+      "stats": {
+        "output.mul": "2.9179468492918894e50",
+        "ampT.mul": "2.5875",
+        "amp.chain": "16",
+        "amp.efficiency": "0.67",
+        "amp.fullDepth": "3",
+        "amp.follow": "0.0018"
+      }
+    },
+    {
+      "id": "cheat-aether",
+      "name": "作弊码配置 · 以太优先",
+      "basis": "cheat",
+      "generators": 10,
+      "lanes": 1,
+      "depth": 10,
+      "objective": "aether",
+      "stats": {
+        "output.mul": "2.9179468492918894e50",
+        "ampT.mul": "2.5875",
+        "amp.chain": "16",
+        "amp.efficiency": "0.67",
+        "amp.fullDepth": "3",
+        "amp.follow": "0.0018"
+      }
+    },
+    {
+      "id": "end-balanced",
+      "name": "终局投资 · 综合产出",
+      "basis": "earned",
+      "generators": 10,
+      "lanes": 1,
+      "depth": 10,
+      "objective": "balanced",
+      "stats": {
+        "output.mul": "2.5653731283873493e133",
+        "ampT.mul": "2.2135927568172593e40",
+        "amp.chain": "16",
+        "amp.efficiency": "0.67",
+        "amp.fullDepth": "3",
+        "amp.follow": "0.0018"
+      }
+    },
+    {
+      "id": "end-mana",
+      "name": "终局投资 · 魔力优先",
+      "basis": "earned",
+      "generators": 10,
+      "lanes": 1,
+      "depth": 10,
+      "objective": "mana",
+      "stats": {
+        "output.mul": "2.5653731283873493e133",
+        "ampT.mul": "2.2135927568172593e40",
+        "amp.chain": "16",
+        "amp.efficiency": "0.67",
+        "amp.fullDepth": "3",
+        "amp.follow": "0.0018"
+      }
+    },
+    {
+      "id": "end-short",
+      "name": "终局投资 · 多源短链",
+      "basis": "earned",
+      "generators": 16,
+      "lanes": 1,
+      "depth": 4,
+      "objective": "balanced",
+      "stats": {
+        "output.mul": "2.5653731283873493e133",
+        "ampT.mul": "2.2135927568172593e40",
+        "amp.chain": "16",
+        "amp.efficiency": "0.67",
+        "amp.fullDepth": "3",
+        "amp.follow": "0.0018"
+      }
+    },
+    {
+      "id": "end-parallel",
+      "name": "终局投资 · 三路并行",
+      "basis": "earned",
+      "generators": 14,
+      "lanes": 3,
+      "depth": 2,
+      "objective": "balanced",
+      "stats": {
+        "output.mul": "2.5653731283873493e133",
+        "ampT.mul": "2.2135927568172593e40",
+        "amp.chain": "16",
+        "amp.efficiency": "0.67",
+        "amp.fullDepth": "3",
+        "amp.follow": "0.0018"
+      }
+    },
+    {
+      "id": "end-aether",
+      "name": "终局投资 · 以太优先",
+      "basis": "earned",
+      "generators": 10,
+      "lanes": 1,
+      "depth": 10,
+      "objective": "aether",
+      "stats": {
+        "output.mul": "2.5653731283873493e133",
+        "ampT.mul": "2.2135927568172593e40",
+        "amp.chain": "16",
+        "amp.efficiency": "0.67",
+        "amp.fullDepth": "3",
+        "amp.follow": "0.0018"
+      }
+    }
+  ],
+  "runs": [
+    {
+      "scenario": "cheat-balanced",
+      "scheme": "local",
+      "naive": "d1",
+      "optimized": "d2",
+      "extreme": "d3",
+      "evaluations": 14221,
+      "restarts": 12,
+      "score": 9.284870421202093,
+      "crossWinner": "d395",
+      "crossScore": 9.44658912376795
+    },
+    {
+      "scenario": "cheat-balanced",
+      "scheme": "complete",
+      "naive": "d1",
+      "optimized": "d17",
+      "extreme": "d17",
+      "evaluations": 14221,
+      "restarts": 12,
+      "score": 7.952578314815141,
+      "crossWinner": "d17",
+      "crossScore": 7.952578314815141
+    },
+    {
+      "scenario": "cheat-balanced",
+      "scheme": "coverage",
+      "naive": "d1",
+      "optimized": "d29",
+      "extreme": "d30",
+      "evaluations": 14221,
+      "restarts": 12,
+      "score": 6.815116265815247,
+      "crossWinner": "d396",
+      "crossScore": 6.815116265815247
+    },
+    {
+      "scenario": "cheat-balanced",
+      "scheme": "balanced",
+      "naive": "d1",
+      "optimized": "d42",
+      "extreme": "d43",
+      "evaluations": 14221,
+      "restarts": 12,
+      "score": 8.505214183685238,
+      "crossWinner": "d419",
+      "crossScore": 8.745223068765025
+    },
+    {
+      "scenario": "cheat-mana",
+      "scheme": "local",
+      "naive": "d1",
+      "optimized": "d54",
+      "extreme": "d55",
+      "evaluations": 14221,
+      "restarts": 12,
+      "score": 9.468156672498585,
+      "crossWinner": "d412",
+      "crossScore": 9.679055854850846
+    },
+    {
+      "scenario": "cheat-mana",
+      "scheme": "complete",
+      "naive": "d1",
+      "optimized": "d67",
+      "extreme": "d68",
+      "evaluations": 14221,
+      "restarts": 12,
+      "score": 7.976388098872363,
+      "crossWinner": "d80",
+      "crossScore": 7.976388098872363
+    },
+    {
+      "scenario": "cheat-mana",
+      "scheme": "coverage",
+      "naive": "d1",
+      "optimized": "d80",
+      "extreme": "d80",
+      "evaluations": 14221,
+      "restarts": 12,
+      "score": 6.669019169730522,
+      "crossWinner": "d80",
+      "crossScore": 6.669019169730522
+    },
+    {
+      "scenario": "cheat-mana",
+      "scheme": "balanced",
+      "naive": "d1",
+      "optimized": "d91",
+      "extreme": "d92",
+      "evaluations": 14221,
+      "restarts": 12,
+      "score": 8.4013104467525,
+      "crossWinner": "d413",
+      "crossScore": 8.69321277611852
+    },
+    {
+      "scenario": "cheat-aether",
+      "scheme": "local",
+      "naive": "d1",
+      "optimized": "d104",
+      "extreme": "d105",
+      "evaluations": 14221,
+      "restarts": 12,
+      "score": 9.36239548039357,
+      "crossWinner": "d400",
+      "crossScore": 9.36513921942709
+    },
+    {
+      "scenario": "cheat-aether",
+      "scheme": "complete",
+      "naive": "d1",
+      "optimized": "d117",
+      "extreme": "d117",
+      "evaluations": 14221,
+      "restarts": 12,
+      "score": 8.035265767218576,
+      "crossWinner": "d420",
+      "crossScore": 8.124039081849304
+    },
+    {
+      "scenario": "cheat-aether",
+      "scheme": "coverage",
+      "naive": "d1",
+      "optimized": "d129",
+      "extreme": "d129",
+      "evaluations": 14221,
+      "restarts": 12,
+      "score": 7.0351511449777915,
+      "crossWinner": "d117",
+      "crossScore": 7.0351511449777915
+    },
+    {
+      "scenario": "cheat-aether",
+      "scheme": "balanced",
+      "naive": "d1",
+      "optimized": "d140",
+      "extreme": "d141",
+      "evaluations": 14221,
+      "restarts": 12,
+      "score": 8.72003447692663,
+      "crossWinner": "d421",
+      "crossScore": 8.857734558409685
+    },
+    {
+      "scenario": "end-balanced",
+      "scheme": "local",
+      "naive": "d1",
+      "optimized": "d152",
+      "extreme": "d153",
+      "evaluations": 14221,
+      "restarts": 12,
+      "score": 8.650464835735189,
+      "crossWinner": "d402",
+      "crossScore": 8.86657273646594
+    },
+    {
+      "scenario": "end-balanced",
+      "scheme": "complete",
+      "naive": "d1",
+      "optimized": "d165",
+      "extreme": "d165",
+      "evaluations": 14221,
+      "restarts": 12,
+      "score": 7.180353438603623,
+      "crossWinner": "d422",
+      "crossScore": 7.254823786884515
+    },
+    {
+      "scenario": "end-balanced",
+      "scheme": "coverage",
+      "naive": "d1",
+      "optimized": "d177",
+      "extreme": "d177",
+      "evaluations": 14221,
+      "restarts": 12,
+      "score": 6.000333884497955,
+      "crossWinner": "d165",
+      "crossScore": 6.000333884497955
+    },
+    {
+      "scenario": "end-balanced",
+      "scheme": "balanced",
+      "naive": "d1",
+      "optimized": "d188",
+      "extreme": "d189",
+      "evaluations": 14221,
+      "restarts": 12,
+      "score": 7.892124706645847,
+      "crossWinner": "d423",
+      "crossScore": 8.089054629012093
+    },
+    {
+      "scenario": "end-mana",
+      "scheme": "local",
+      "naive": "d1",
+      "optimized": "d199",
+      "extreme": "d200",
+      "evaluations": 14221,
+      "restarts": 12,
+      "score": 7.023712525603631,
+      "crossWinner": "d414",
+      "crossScore": 7.098546633828275
+    },
+    {
+      "scenario": "end-mana",
+      "scheme": "complete",
+      "naive": "d1",
+      "optimized": "d212",
+      "extreme": "d213",
+      "evaluations": 14221,
+      "restarts": 12,
+      "score": 5.653960782598901,
+      "crossWinner": "d415",
+      "crossScore": 5.717923772325578
+    },
+    {
+      "scenario": "end-mana",
+      "scheme": "coverage",
+      "naive": "d1",
+      "optimized": "d225",
+      "extreme": "d225",
+      "evaluations": 14221,
+      "restarts": 12,
+      "score": 4.417537859207259,
+      "crossWinner": "d225",
+      "crossScore": 4.417537859207259
+    },
+    {
+      "scenario": "end-mana",
+      "scheme": "balanced",
+      "naive": "d1",
+      "optimized": "d236",
+      "extreme": "d237",
+      "evaluations": 14221,
+      "restarts": 12,
+      "score": 6.37334274290597,
+      "crossWinner": "d416",
+      "crossScore": 6.470328028497237
+    },
+    {
+      "scenario": "end-short",
+      "scheme": "local",
+      "naive": "d1",
+      "optimized": "d249",
+      "extreme": "d250",
+      "evaluations": 14221,
+      "restarts": 12,
+      "score": 6.761405334958747,
+      "crossWinner": "d406",
+      "crossScore": 6.983647760779438
+    },
+    {
+      "scenario": "end-short",
+      "scheme": "complete",
+      "naive": "d1",
+      "optimized": "d262",
+      "extreme": "d262",
+      "evaluations": 14221,
+      "restarts": 12,
+      "score": 5.6588141980121005,
+      "crossWinner": "d417",
+      "crossScore": 5.709675036531305
+    },
+    {
+      "scenario": "end-short",
+      "scheme": "coverage",
+      "naive": "d1",
+      "optimized": "d274",
+      "extreme": "d274",
+      "evaluations": 14221,
+      "restarts": 12,
+      "score": 4.69389549996842,
+      "crossWinner": "d262",
+      "crossScore": 4.69389549996842
+    },
+    {
+      "scenario": "end-short",
+      "scheme": "balanced",
+      "naive": "d1",
+      "optimized": "d285",
+      "extreme": "d286",
+      "evaluations": 14221,
+      "restarts": 12,
+      "score": 6.216160654382663,
+      "crossWinner": "d407",
+      "crossScore": 6.38304822100473
+    },
+    {
+      "scenario": "end-parallel",
+      "scheme": "local",
+      "naive": "d1",
+      "optimized": "d298",
+      "extreme": "d299",
+      "evaluations": 14221,
+      "restarts": 12,
+      "score": 5.271006391541148,
+      "crossWinner": "d418",
+      "crossScore": 5.389822209968921
+    },
+    {
+      "scenario": "end-parallel",
+      "scheme": "complete",
+      "naive": "d1",
+      "optimized": "d311",
+      "extreme": "d311",
+      "evaluations": 14221,
+      "restarts": 12,
+      "score": 4.570511372213404,
+      "crossWinner": "d298",
+      "crossScore": 4.570511372213404
+    },
+    {
+      "scenario": "end-parallel",
+      "scheme": "coverage",
+      "naive": "d1",
+      "optimized": "d323",
+      "extreme": "d323",
+      "evaluations": 14221,
+      "restarts": 12,
+      "score": 3.814293853955884,
+      "crossWinner": "d298",
+      "crossScore": 3.814293853955884
+    },
+    {
+      "scenario": "end-parallel",
+      "scheme": "balanced",
+      "naive": "d1",
+      "optimized": "d334",
+      "extreme": "d335",
+      "evaluations": 14221,
+      "restarts": 12,
+      "score": 4.980056454388999,
+      "crossWinner": "d409",
+      "crossScore": 4.980190877622104
+    },
+    {
+      "scenario": "end-aether",
+      "scheme": "local",
+      "naive": "d1",
+      "optimized": "d347",
+      "extreme": "d348",
+      "evaluations": 14221,
+      "restarts": 12,
+      "score": 10.615265185186054,
+      "crossWinner": "d410",
+      "crossScore": 10.800230815718832
+    },
+    {
+      "scenario": "end-aether",
+      "scheme": "complete",
+      "naive": "d1",
+      "optimized": "d360",
+      "extreme": "d360",
+      "evaluations": 14221,
+      "restarts": 12,
+      "score": 9.008084357361767,
+      "crossWinner": "d360",
+      "crossScore": 9.008084357361767
+    },
+    {
+      "scenario": "end-aether",
+      "scheme": "coverage",
+      "naive": "d1",
+      "optimized": "d372",
+      "extreme": "d372",
+      "evaluations": 14221,
+      "restarts": 12,
+      "score": 7.624562732937009,
+      "crossWinner": "d360",
+      "crossScore": 7.624562732937009
+    },
+    {
+      "scenario": "end-aether",
+      "scheme": "balanced",
+      "naive": "d1",
+      "optimized": "d383",
+      "extreme": "d384",
+      "evaluations": 14221,
+      "restarts": 12,
+      "score": 9.464981842441407,
+      "crossWinner": "d424",
+      "crossScore": 9.753398432748984
+    }
+  ]
+}

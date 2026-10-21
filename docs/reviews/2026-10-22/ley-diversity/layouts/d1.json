@@ -1,0 +1,299 @@
+{
+  "scope": "Experimental coordinates only. Not a released game save or native import.",
+  "geometry": {
+    "sites": [
+      {
+        "x": 0.6712075882574644,
+        "y": 0
+      },
+      {
+        "x": 0.6383563505990159,
+        "y": 0.2074145515249789
+      },
+      {
+        "x": 0.5430183456537111,
+        "y": 0.39452592160453615
+      },
+      {
+        "x": 0.39452592160453615,
+        "y": 0.5430183456537111
+      },
+      {
+        "x": 0.20741455152497892,
+        "y": 0.6383563505990159
+      },
+      {
+        "x": 4.109961122614592e-17,
+        "y": 0.6712075882574644
+      },
+      {
+        "x": -0.20741455152497884,
+        "y": 0.638356350599016
+      },
+      {
+        "x": -0.3945259216045361,
+        "y": 0.5430183456537111
+      },
+      {
+        "x": -0.5430183456537111,
+        "y": 0.3945259216045362
+      },
+      {
+        "x": -0.6383563505990159,
+        "y": 0.20741455152497895
+      },
+      {
+        "x": -0.6712075882574644,
+        "y": 8.219922245229184e-17
+      },
+      {
+        "x": -0.6383563505990161,
+        "y": -0.20741455152497856
+      },
+      {
+        "x": -0.5430183456537111,
+        "y": -0.3945259216045361
+      },
+      {
+        "x": -0.3945259216045362,
+        "y": -0.5430183456537111
+      },
+      {
+        "x": -0.207414551524979,
+        "y": -0.6383563505990159
+      },
+      {
+        "x": -1.2329883367843776e-16,
+        "y": -0.6712075882574644
+      },
+      {
+        "x": 0.20741455152497879,
+        "y": -0.638356350599016
+      },
+      {
+        "x": 0.394525921604536,
+        "y": -0.5430183456537112
+      },
+      {
+        "x": 0.5430183456537111,
+        "y": -0.3945259216045363
+      },
+      {
+        "x": 0.6383563505990159,
+        "y": -0.20741455152497904
+      }
+    ],
+    "curves": [
+      {
+        "type": "circle",
+        "x": 0,
+        "y": 0,
+        "r": 0.5662075882574644,
+        "id": "c0"
+      },
+      {
+        "type": "circle",
+        "x": 0,
+        "y": 0,
+        "r": 0.7762075882574644,
+        "id": "c1"
+      }
+    ],
+    "family": "ring",
+    "spec": {
+      "type": "ring",
+      "R": 0.6712075882574644,
+      "mode": "walls",
+      "spokes": null
+    }
+  },
+  "assignment": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "foundIn": [
+    {
+      "scenario": "cheat-balanced",
+      "scheme": "local",
+      "stage": "naive"
+    },
+    {
+      "scenario": "cheat-balanced",
+      "scheme": "complete",
+      "stage": "naive"
+    },
+    {
+      "scenario": "cheat-balanced",
+      "scheme": "coverage",
+      "stage": "naive"
+    },
+    {
+      "scenario": "cheat-balanced",
+      "scheme": "balanced",
+      "stage": "naive"
+    },
+    {
+      "scenario": "cheat-mana",
+      "scheme": "local",
+      "stage": "naive"
+    },
+    {
+      "scenario": "cheat-mana",
+      "scheme": "complete",
+      "stage": "naive"
+    },
+    {
+      "scenario": "cheat-mana",
+      "scheme": "coverage",
+      "stage": "naive"
+    },
+    {
+      "scenario": "cheat-mana",
+      "scheme": "balanced",
+      "stage": "naive"
+    },
+    {
+      "scenario": "cheat-aether",
+      "scheme": "local",
+      "stage": "naive"
+    },
+    {
+      "scenario": "cheat-aether",
+      "scheme": "complete",
+      "stage": "naive"
+    },
+    {
+      "scenario": "cheat-aether",
+      "scheme": "coverage",
+      "stage": "naive"
+    },
+    {
+      "scenario": "cheat-aether",
+      "scheme": "balanced",
+      "stage": "naive"
+    },
+    {
+      "scenario": "end-balanced",
+      "scheme": "local",
+      "stage": "naive"
+    },
+    {
+      "scenario": "end-balanced",
+      "scheme": "complete",
+      "stage": "naive"
+    },
+    {
+      "scenario": "end-balanced",
+      "scheme": "coverage",
+      "stage": "naive"
+    },
+    {
+      "scenario": "end-balanced",
+      "scheme": "balanced",
+      "stage": "naive"
+    },
+    {
+      "scenario": "end-mana",
+      "scheme": "local",
+      "stage": "naive"
+    },
+    {
+      "scenario": "end-mana",
+      "scheme": "complete",
+      "stage": "naive"
+    },
+    {
+      "scenario": "end-mana",
+      "scheme": "coverage",
+      "stage": "naive"
+    },
+    {
+      "scenario": "end-mana",
+      "scheme": "coverage",
+      "stage": "family"
+    },
+    {
+      "scenario": "end-mana",
+      "scheme": "balanced",
+      "stage": "naive"
+    },
+    {
+      "scenario": "end-short",
+      "scheme": "local",
+      "stage": "naive"
+    },
+    {
+      "scenario": "end-short",
+      "scheme": "complete",
+      "stage": "naive"
+    },
+    {
+      "scenario": "end-short",
+      "scheme": "coverage",
+      "stage": "naive"
+    },
+    {
+      "scenario": "end-short",
+      "scheme": "balanced",
+      "stage": "naive"
+    },
+    {
+      "scenario": "end-parallel",
+      "scheme": "local",
+      "stage": "naive"
+    },
+    {
+      "scenario": "end-parallel",
+      "scheme": "complete",
+      "stage": "naive"
+    },
+    {
+      "scenario": "end-parallel",
+      "scheme": "coverage",
+      "stage": "naive"
+    },
+    {
+      "scenario": "end-parallel",
+      "scheme": "balanced",
+      "stage": "naive"
+    },
+    {
+      "scenario": "end-aether",
+      "scheme": "local",
+      "stage": "naive"
+    },
+    {
+      "scenario": "end-aether",
+      "scheme": "complete",
+      "stage": "naive"
+    },
+    {
+      "scenario": "end-aether",
+      "scheme": "coverage",
+      "stage": "naive"
+    },
+    {
+      "scenario": "end-aether",
+      "scheme": "balanced",
+      "stage": "naive"
+    }
+  ]
+}

@@ -1,0 +1,382 @@
+{
+  "scope": "Experimental coordinates only. Not a released game save or native import.",
+  "geometry": {
+    "sites": [
+      {
+        "x": 0.1827029770435847,
+        "y": -0.14570076226185164
+      },
+      {
+        "x": 1.4309133173098317e-17,
+        "y": 0.23368587878661656
+      },
+      {
+        "x": -0.10139250286690969,
+        "y": -0.21054370165515984
+      },
+      {
+        "x": 0.22782688591181077,
+        "y": -0.05200000000000005
+      },
+      {
+        "x": 0.10139250286690966,
+        "y": 0.21054370165515987
+      },
+      {
+        "x": -0.10139250286690964,
+        "y": 0.21054370165515987
+      },
+      {
+        "x": 0.2278268859118108,
+        "y": 0.052
+      },
+      {
+        "x": -0.22782688591181083,
+        "y": 0.05199999999999992
+      },
+      {
+        "x": 0.10139250286690961,
+        "y": -0.2105437016551599
+      },
+      {
+        "x": -0.18270297704358468,
+        "y": -0.14570076226185164
+      },
+      {
+        "x": 0.10400000000000001,
+        "y": 0
+      },
+      {
+        "x": 0.05200000000000002,
+        "y": 0.09006664199358162
+      },
+      {
+        "x": 0.05200000000000002,
+        "y": -0.09006664199358162
+      },
+      {
+        "x": -0.051999999999999984,
+        "y": 0.09006664199358164
+      },
+      {
+        "x": -0.05200000000000005,
+        "y": -0.09006664199358161
+      },
+      {
+        "x": -0.10400000000000001,
+        "y": 1.2736326711132474e-17
+      },
+      {
+        "x": 0.18270297704358474,
+        "y": 0.14570076226185158
+      },
+      {
+        "x": -4.292739951929495e-17,
+        "y": -0.23368587878661656
+      },
+      {
+        "x": -0.22782688591181083,
+        "y": -0.051999999999999866
+      },
+      {
+        "x": -0.18270297704358468,
+        "y": 0.14570076226185166
+      }
+    ],
+    "curves": [
+      {
+        "type": "line",
+        "angle": 2.617993877991495,
+        "c": -0.09006664199358161,
+        "id": "c0"
+      },
+      {
+        "type": "line",
+        "angle": 2.6927937030769655,
+        "c": -0.10139250286690965,
+        "id": "c1"
+      },
+      {
+        "type": "line",
+        "angle": 0.4487989505128276,
+        "c": -5.551115123125783e-17,
+        "id": "c2"
+      },
+      {
+        "type": "line",
+        "angle": 2.0409777095909725,
+        "c": -0.047116991280036324,
+        "id": "c3"
+      },
+      {
+        "type": "line",
+        "angle": 0.41872309833972743,
+        "c": 0.09501532204161696,
+        "id": "c4"
+      },
+      {
+        "type": "line",
+        "angle": 2.094395102393195,
+        "c": 0.052000000000000046,
+        "id": "c5"
+      },
+      {
+        "type": "line",
+        "angle": 1.0471975511965983,
+        "c": 0.05199999999999988,
+        "id": "c6"
+      },
+      {
+        "type": "line",
+        "angle": 0.2243994752564138,
+        "c": 0.05199999999999997,
+        "id": "c7"
+      },
+      {
+        "type": "line",
+        "angle": 1.121997376282069,
+        "c": -0.0520000000000001,
+        "id": "c8"
+      },
+      {
+        "type": "line",
+        "angle": 2.6927937030769655,
+        "c": 0,
+        "id": "c9"
+      },
+      {
+        "type": "line",
+        "angle": 0.012383955511043432,
+        "c": -0.10399202525950636,
+        "id": "c10"
+      },
+      {
+        "type": "line",
+        "angle": 2.236581647217715,
+        "c": 0.10295048525642447,
+        "id": "c11"
+      },
+      {
+        "type": "line",
+        "angle": 0.5235987755982983,
+        "c": 0.09006664199358161,
+        "id": "c12"
+      },
+      {
+        "type": "line",
+        "angle": 0.49526379149054733,
+        "c": -0.09150371047101247,
+        "id": "c13"
+      },
+      {
+        "type": "line",
+        "angle": 1.3380514990329218,
+        "c": -0.0996319311384662,
+        "id": "c14"
+      },
+      {
+        "type": "line",
+        "angle": 2.646328862099246,
+        "c": 0.09150371047101252,
+        "id": "c15"
+      },
+      {
+        "type": "line",
+        "angle": 1.8035411545568714,
+        "c": -0.0996319311384662,
+        "id": "c16"
+      },
+      {
+        "type": "line",
+        "angle": 1.7060027635787591,
+        "c": 0.08223531803576162,
+        "id": "c17"
+      }
+    ],
+    "family": "prior-spaced-small"
+  },
+  "assignment": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "foundIn": [
+    {
+      "scenario": "cheat-balanced",
+      "scheme": "local",
+      "stage": "family"
+    },
+    {
+      "scenario": "cheat-balanced",
+      "scheme": "complete",
+      "stage": "family"
+    },
+    {
+      "scenario": "cheat-balanced",
+      "scheme": "coverage",
+      "stage": "family"
+    },
+    {
+      "scenario": "cheat-balanced",
+      "scheme": "balanced",
+      "stage": "family"
+    },
+    {
+      "scenario": "cheat-mana",
+      "scheme": "local",
+      "stage": "family"
+    },
+    {
+      "scenario": "cheat-mana",
+      "scheme": "complete",
+      "stage": "family"
+    },
+    {
+      "scenario": "cheat-mana",
+      "scheme": "coverage",
+      "stage": "family"
+    },
+    {
+      "scenario": "cheat-mana",
+      "scheme": "balanced",
+      "stage": "family"
+    },
+    {
+      "scenario": "cheat-aether",
+      "scheme": "local",
+      "stage": "family"
+    },
+    {
+      "scenario": "cheat-aether",
+      "scheme": "complete",
+      "stage": "family"
+    },
+    {
+      "scenario": "cheat-aether",
+      "scheme": "coverage",
+      "stage": "family"
+    },
+    {
+      "scenario": "cheat-aether",
+      "scheme": "balanced",
+      "stage": "family"
+    },
+    {
+      "scenario": "end-balanced",
+      "scheme": "local",
+      "stage": "family"
+    },
+    {
+      "scenario": "end-balanced",
+      "scheme": "complete",
+      "stage": "family"
+    },
+    {
+      "scenario": "end-balanced",
+      "scheme": "coverage",
+      "stage": "family"
+    },
+    {
+      "scenario": "end-balanced",
+      "scheme": "balanced",
+      "stage": "family"
+    },
+    {
+      "scenario": "end-mana",
+      "scheme": "local",
+      "stage": "family"
+    },
+    {
+      "scenario": "end-mana",
+      "scheme": "complete",
+      "stage": "family"
+    },
+    {
+      "scenario": "end-mana",
+      "scheme": "coverage",
+      "stage": "family"
+    },
+    {
+      "scenario": "end-mana",
+      "scheme": "balanced",
+      "stage": "family"
+    },
+    {
+      "scenario": "end-short",
+      "scheme": "local",
+      "stage": "family"
+    },
+    {
+      "scenario": "end-short",
+      "scheme": "complete",
+      "stage": "family"
+    },
+    {
+      "scenario": "end-short",
+      "scheme": "coverage",
+      "stage": "family"
+    },
+    {
+      "scenario": "end-short",
+      "scheme": "balanced",
+      "stage": "family"
+    },
+    {
+      "scenario": "end-parallel",
+      "scheme": "local",
+      "stage": "family"
+    },
+    {
+      "scenario": "end-parallel",
+      "scheme": "complete",
+      "stage": "family"
+    },
+    {
+      "scenario": "end-parallel",
+      "scheme": "coverage",
+      "stage": "family"
+    },
+    {
+      "scenario": "end-parallel",
+      "scheme": "balanced",
+      "stage": "family"
+    },
+    {
+      "scenario": "end-aether",
+      "scheme": "local",
+      "stage": "family"
+    },
+    {
+      "scenario": "end-aether",
+      "scheme": "complete",
+      "stage": "family"
+    },
+    {
+      "scenario": "end-aether",
+      "scheme": "coverage",
+      "stage": "family"
+    },
+    {
+      "scenario": "end-aether",
+      "scheme": "balanced",
+      "stage": "family"
+    }
+  ]
+}
