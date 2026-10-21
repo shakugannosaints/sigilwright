@@ -504,6 +504,11 @@ function PerformanceWarningModal() {
   </Shell>
 }
 
+function SaveRecoveryModal({onClose}:{onClose:()=>void}) {
+  const [clearing,setClearing]=useState(false)
+  return <Shell title={t('save.recovery.title')} onClose={onClose} acknowledgeOnly={clearing}><SaveRecoveryPanel key={activeSaveSlot()} onClose={onClose} onClearing={setClearing}/></Shell>
+}
+
 export function Modals() {
   useLocale()
   const m = useUI(s => s.modal)
@@ -527,7 +532,7 @@ export function Modals() {
   if (!m) return performanceWarning ? <PerformanceWarningModal /> : null
   if (m.kind === 'keys') return <KeysModal onClose={close} />
   if (m.kind === 'settings') return <SettingsModal onClose={close} initialTab={m.tab} />
-  if (m.kind === 'save-recovery') return <Shell title={t('save.recovery.title')} onClose={close}><SaveRecoveryPanel key={activeSaveSlot()} onClose={close}/></Shell>
+  if (m.kind === 'save-recovery') return <SaveRecoveryModal onClose={close}/>
   if (m.kind === 'save-compatibility') return <Shell title={t('save.compatibility.title')} onClose={close} wide><SaveCompatibilityPanel raw={m.raw} sourceSlot={m.sourceSlot} onClose={close}/></Shell>
   if (m.kind === 'speedrun') return <Shell title={t('speedrun.name')} onClose={close} wide><SpeedrunPanel /></Shell>
   if (m.kind === 'offline') return <OfflineModal onClose={close} />

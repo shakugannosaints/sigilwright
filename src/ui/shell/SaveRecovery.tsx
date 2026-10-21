@@ -8,7 +8,7 @@ import { downloadText } from '../kit/download'
 import { useUI } from '../store'
 
 /** Recovery instructions remain available even when every browser storage write fails. */
-export function SaveRecoveryPanel({onClose}:{onClose:()=>void}) {
+export function SaveRecoveryPanel({onClose,onClearing}:{onClose:()=>void;onClearing?:(clearing:boolean)=>void}) {
   useLocale()
   const status=useSyncExternalStore(onSaveStatusChanged,saveStatus),raw=migrationBackupToDownload()
   const [busy,setBusy]=useState(false),[message,setMessage]=useState(''),[text,setText]=useState('')
@@ -71,9 +71,9 @@ export function SaveRecoveryPanel({onClose}:{onClose:()=>void}) {
       <p>{t('save.recovery.clear.help')}</p>
       <button className="btn danger" disabled={busy} onClick={async()=>{
         if(!window.confirm(t('save.recovery.clear.warning')+'\n'+t('save.recovery.clear.help')))return
-        setBusy(true);setMessage('save.recovery.clear.pending')
-        try {stopForSiteDataClear();await clearSiteData();window.location.reload()}
-        catch(error){if(mounted.current){setMessage(error instanceof SiteDataClearError&&error.blocked?'save.recovery.clear.blocked':'save.recovery.clear.failed');setBusy(false)}}
+        setBusy(true);onClearing?.(true);setMessage('save.recovery.clear.pending')
+        try {stopForSiteDataClear();await clearSiteData(()=>{if(mounted.current)setMessage('save.recovery.clear.waiting')});window.location.reload()}
+        catch(error){if(mounted.current){setMessage(error instanceof SiteDataClearError&&error.blocked?'save.recovery.clear.blocked':'save.recovery.clear.failed');setBusy(false);onClearing?.(false)}}
       }}>{t('save.recovery.clear.action')}</button>
     </section>
     <p role="status">{message&&t(message)}</p>

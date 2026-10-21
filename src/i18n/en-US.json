@@ -4985,10 +4985,11 @@
  "wiki.catalog.group": "Category: {name}",
  "wiki.catalog.currency": "Purchase resource: {name}",
  "glossary.amp.score.label": "Structure score",
- "save.recovery.clear.action": "Clear website data",
+ "save.recovery.clear.action": "Clear game data",
  "save.recovery.clear.warning": "This feature will permanently delete all your save data",
- "save.recovery.clear.help": "This removes every save slot, browser backup and setting. Export your backups and close other game tabs first. The page reloads after clearing.",
- "save.recovery.clear.pending": "Clearing website data…",
- "save.recovery.clear.blocked": "Clearing is incomplete. Close other game tabs and retry. Some data may already have been deleted.",
+ "save.recovery.clear.help": "This removes all Sigilwright save slots, browser backups, settings and geometry cache. Other website data and Service Workers are kept. Export backups and close other game tabs first. The page reloads after clearing.",
+ "save.recovery.clear.pending": "Clearing game data…",
+ "save.recovery.clear.waiting": "Clearing has not finished. A database deletion request is still pending and may complete later. Close other game tabs and wait. Do not import or create saves yet.",
+ "save.recovery.clear.blocked": "Clearing is incomplete. The pending deletion request has ended; you can retry. Some game data may already have been deleted.",
  "save.recovery.clear.failed": "Clearing is incomplete. Some data may already have been deleted. Check browser storage permissions or clear website data in browser settings."
 }

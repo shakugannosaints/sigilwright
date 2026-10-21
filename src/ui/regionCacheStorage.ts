@@ -1,10 +1,11 @@
 import { regionCacheEntries, restoreRegionCache, type RegionCacheEntry } from '../core/geometry/regions'
 import type { CurveProofCacheEntry } from '../core/economy/game'
+import { GEOMETRY_CACHE_DATABASE } from '../core/save/storageNames'
 
 // Disposable optimization storage, separate from player saves. Independently
 // bounded physical/curve records replace old versions. The hashed worker URL versions all
 // solver/content dependencies; development builds never trust persisted facts.
-const DB = 'sigilwright.geometry-cache.v1'
+const DB = GEOMETRY_CACHE_DATABASE
 const MAX_TEXT_BYTES = 32 * 1024 * 1024
 interface StoredRegions { version: string; text: string; digest: string; count: number }
 export interface RegionStorageResult { ms: number; rows: number; status: 'hit'|'miss'|'saved'|'unavailable' }

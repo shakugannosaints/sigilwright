@@ -38,9 +38,10 @@ export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
   const words=en?{
     loading:'Starting the game…',title:'The game could not finish starting',runtimeTitle:'The game stopped unexpectedly',
     help:'Only delete website data when you have no other options. Download a backup first; include diagnostic details and the backup when reporting this problem.',
-    clear:'Clear website data',clearWarning:'This feature will permanently delete all your save data',
-    clearHelp:'This removes every save slot, browser backup and setting. Export your backups and close other game tabs first. The page reloads after clearing.',
-    clearing:'Clearing website data…',clearBlocked:'Clearing is incomplete. Close other game tabs and retry. Some data may already have been deleted.',
+    clear:'Clear game data',clearWarning:'This feature will permanently delete all your save data',
+    clearHelp:'This removes all Sigilwright save slots, browser backups, settings and geometry cache. Other website data and Service Workers are kept. Export backups and close other game tabs first. The page reloads after clearing.',
+    clearing:'Clearing game data…',clearWaiting:'Clearing has not finished. A database deletion request is still pending and may complete later. Close other game tabs and wait. Do not import or create saves yet.',
+    clearBlocked:'Clearing is incomplete. The pending deletion request has ended; you can retry. Some game data may already have been deleted.',
     clearFailed:'Clearing is incomplete. Some data may already have been deleted. Check browser storage permissions or clear website data in browser settings.',
     retry:'Reload',backup:'Back up original save',diagnostic:'Download diagnostic details',slot:'Save slot',switch:'Reload with this slot',
     unavailable:'The save reader is unavailable. Diagnostic details do not contain your save.',timeout:'Startup timed out. No usable interface appeared within 30 seconds.',
@@ -48,9 +49,10 @@ export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
   }:{
     loading:'正在启动游戏…',title:'游戏启动未完成',runtimeTitle:'游戏运行中断',
     help:'仅在你没有其他办法时删除网站数据。请先下载备份；反馈时请附上诊断详情与存档备份。',
-    clear:'清除网站数据',clearWarning:'该功能会彻底删除你的所有存档数据',
-    clearHelp:'此操作会删除全部存档位、浏览器内备份及设置。请先导出备份并关闭其他游戏标签页，清除后将重新载入。',
-    clearing:'正在清除网站数据…',clearBlocked:'清除未完成，请关闭其他游戏标签页后重试。部分数据可能已被删除。',
+    clear:'清除游戏数据',clearWarning:'该功能会彻底删除你的所有存档数据',
+    clearHelp:'此操作会删除法阵工学的全部存档位、浏览器内备份、设置及几何缓存，保留其他网站数据和 Service Worker。请先导出备份并关闭其他游戏标签页，清除后将重新载入。',
+    clearing:'正在清除游戏数据…',clearWaiting:'清理尚未结束：仍有数据库删除请求等待完成，之后仍可能删除该数据库。请关闭其他游戏标签页并等待，待删除请求结束后再导入或新建存档。',
+    clearBlocked:'清除未完成，等待中的删除请求已结束，可以重试。部分游戏数据可能已被删除。',
     clearFailed:'清除未完成，部分数据可能已被删除。请检查浏览器存储权限，或在浏览器设置中清除网站数据。',
     retry:'重新载入',backup:'备份原始存档',diagnostic:'下载诊断详情',slot:'存档位',switch:'使用此存档位重新载入',
     unavailable:'存档读取模块尚不可用。诊断详情不包含存档。',timeout:'启动超时，30 秒内未显示可用界面。',
@@ -141,7 +143,7 @@ export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
       const clear=button(words.clear,()=>{
         if(!window.confirm(words.clearWarning+'\n'+words.clearHelp))return
         erasing=true;for(const control of controls)control.disabled=true;select.disabled=true;clearNote.textContent=words.clearing
-        void Promise.resolve().then(()=>{handlers?.beforeClear?.();handlers?.stop();return clearSiteData()}).then(()=>location.reload()).catch(error=>{
+        void Promise.resolve().then(()=>{handlers?.beforeClear?.();handlers?.stop();return clearSiteData(()=>{clearNote.textContent=words.clearWaiting})}).then(()=>location.reload()).catch(error=>{
           clearNote.textContent=error instanceof SiteDataClearError&&error.blocked?words.clearBlocked:words.clearFailed
           for(const control of controls)control.disabled=false;select.disabled=false;backup.disabled=!handlers
         })

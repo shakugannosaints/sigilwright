@@ -81,6 +81,7 @@ describe('i18n', () => {
     for(const key of ['world.empty','world.error','world.plans.help','world.package.invalid','world.routeManual','world.slots','world.imported','world.plan.preview'])operational.add(key)
     operational.add('cmd.msg.loopFailed')
     for(const key of ['save.compatibility.intro','save.compatibility.failed','save.compatibility.archive.help'])operational.add(key)
+    operational.add('save.recovery.clear.waiting') // Pending destructive work needs an explicit protective warning.
     // These mechanics explain precise eligibility and coverage boundaries.
     for(const key of ['rule.paint.symmetry.desc','rs.coating.law.symmetry.desc','wiki.coating.quota.0','wiki.coating.law.symmetry.0','wiki.coating.law.symmetry.2',
       'wiki.example.paint-symmetry','wiki.painting.regions.0','wiki.coating.law.fusionRegion.0','wiki.example.paint-fusionRegion','wiki.coating.structure.1',

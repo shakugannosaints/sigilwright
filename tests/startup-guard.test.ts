@@ -58,6 +58,18 @@ describe('startup recovery and hosting scripts',()=>{
     await vi.waitFor(()=>expect(danger.children.filter(child=>child.tag==='p').at(-1)!.textContent).toContain('清除未完成'))
     expect(location.reload).not.toHaveBeenCalled();expect(panel.hidden).toBe(false)
   })
+  it('keeps controls locked while a non-cancellable deletion is still pending',async()=>{
+    vi.mocked(window.confirm).mockReturnValue(true)
+    let finish!:()=>void
+    vi.mocked(clearSiteData).mockImplementation(onPending=>{onPending?.();return new Promise<void>((_resolve,reject)=>{finish=()=>reject(new Error('partial clear'))})})
+    const guard=createStartupGuard();guard.fail(new Error('fixture'))
+    const danger=panel.children.find(child=>child.tag==='section')!
+    const control=danger.children.find(child=>child.tag==='button')! as Element&{disabled:boolean}
+    control.listeners.get('click')!()
+    await vi.waitFor(()=>expect(danger.children.filter(child=>child.tag==='p').at(-1)!.textContent).toContain('清理尚未结束'))
+    expect(control.disabled).toBe(true);expect(location.reload).not.toHaveBeenCalled()
+    finish();await vi.waitFor(()=>expect(control.disabled).toBe(false));expect(location.reload).not.toHaveBeenCalled()
+  })
   it.each(['ResizeObserver loop completed with undelivered notifications.','ResizeObserver loop limit exceeded'])('keeps the game running for the browser layout notice: %s',message=>{
     const guard=createStartupGuard();guard.attach({stop,backup:async()=>({})})
     listeners.get('error')!(new ScriptError('https://sigilwright.manus.game/',null,message))

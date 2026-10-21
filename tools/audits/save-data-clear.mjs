@@ -16,18 +16,21 @@ async function seed(page) {
     if (location.hostname !== '127.0.0.1' || !['3214', '5214'].includes(location.port)) throw Error('Not an audit origin')
     for (const slot of [1, 2, 3]) localStorage.setItem(slot === 1 ? 'sigilwright.save.v1' : `sigilwright.save.slot${slot}.v1`, `fixture-slot-${slot}`)
     localStorage.setItem('sigilwright.retired-stage-backup.v1', 'fixture-original')
-    sessionStorage.setItem('fixture-session', 'present')
-    for (const name of ['sigilwright.retired-stage-backups.v1', 'fixture-extra-database']) await new Promise((resolve, reject) => {
+    sessionStorage.setItem('sigilwright.fixture-session', 'game')
+    sessionStorage.setItem('fixture-session', 'present');localStorage.setItem('fixture-host-key','present')
+    for (const name of ['sigilwright.saves.v1','sigilwright.retired-stage-backups.v1','sigilwright.geometry-cache.v1', 'fixture-extra-database']) await new Promise((resolve, reject) => {
       const request = indexedDB.open(name, 1)
       request.onupgradeneeded = () => request.result.createObjectStore('fixture')
       request.onerror = () => reject(request.error)
       request.onsuccess = () => { request.result.close(); resolve() }
     })
     const cache = await caches.open('fixture-site-cache'); await cache.put('/__clear-fixture', new Response('fixture'))
+    await navigator.serviceWorker.register('/tests/fixtures/host-storage-worker.js',{scope:'/tests/fixtures/'})
+    await navigator.serviceWorker.ready
   })
 }
 async function snapshot(page) {
-  return page.evaluate(async () => ({ local: Object.fromEntries(Object.keys(localStorage).map(k => [k, localStorage.getItem(k)])), session: Object.fromEntries(Object.keys(sessionStorage).map(k => [k, sessionStorage.getItem(k)])), databases: (await indexedDB.databases()).map(d => d.name).sort(), caches: (await caches.keys()).sort() }))
+  return page.evaluate(async () => ({ local: Object.fromEntries(Object.keys(localStorage).map(k => [k, localStorage.getItem(k)])), session: Object.fromEntries(Object.keys(sessionStorage).map(k => [k, sessionStorage.getItem(k)])), databases: (await indexedDB.databases()).map(d => d.name).sort(), caches: (await caches.keys()).sort(), workers:(await navigator.serviceWorker.getRegistrations()).map(r=>r.scope).sort() }))
 }
 async function erase(page, button, label) {
   await seed(page)
@@ -35,13 +38,36 @@ async function erase(page, button, label) {
   page.once('dialog', dialog => dialog.dismiss())
   await button.click()
   check(`${label}: cancelling preserves every storage area`, JSON.stringify(await snapshot(page)) === JSON.stringify(before))
+  // Hold an actual connection open: deleteDatabase emits blocked, and can still
+  // delete after the UI has warned. Verify both the UI lock and the late result.
+  await page.evaluate(async()=>{
+    window.clearAuditDeletes=[]
+    const native=indexedDB.deleteDatabase.bind(indexedDB)
+    indexedDB.deleteDatabase=name=>{window.clearAuditDeletes.push(name);return native(name)}
+    window.clearAuditHold=await new Promise((resolve,reject)=>{
+      const request=indexedDB.open('sigilwright.saves.v1');request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error)
+    })
+  })
+  page.once('dialog',dialog=>dialog.accept());await button.click()
+  const waiting=page.getByText(/清理尚未结束|Clearing has not finished/)
+  await waiting.waitFor()
+  check(`${label}: blocked deletion keeps recovery controls locked`,await button.isDisabled())
+  if(label==='in-game'){
+    check('in-game: pending cleanup cannot be dismissed',await page.getByRole('button',{name:'Close',exact:true}).count()===0)
+    await page.keyboard.press('Escape');check('in-game: Escape keeps pending recovery open',await waiting.isVisible())
+  }
+  await page.evaluate(()=>window.clearAuditHold.close())
+  await page.getByText(/等待中的删除请求已结束|pending deletion request has ended/).waitFor()
+  check(`${label}: after the late delete no further database or local deletions start`,await page.evaluate(()=>window.clearAuditDeletes.length===1&&localStorage.getItem('sigilwright.save.v1')==='fixture-slot-1'))
+  check(`${label}: retry becomes available only after the pending request ends`,await button.isEnabled())
   // Observe deletion before the fixture can seed fresh data after the real reload.
   await page.route('**/tests/fixtures/*.html*', route => route.fulfill({ contentType: 'text/html', body: '<html><body>Clear completed</body></html>' }))
   page.once('dialog', dialog => { check(`${label}: confirmation repeats the warning`, dialog.message().includes(warning) || dialog.message().includes('permanently delete all your save data')); void dialog.accept() })
   await button.click()
   await page.getByText('Clear completed', { exact: true }).waitFor()
   const after = await snapshot(page)
-  check(`${label}: all three slots, backups, databases, caches and settings are gone`, Object.keys(after.local).length === 0 && Object.keys(after.session).length === 0 && after.databases.length === 0 && after.caches.length === 0)
+  check(`${label}: all game slots, backups, settings and geometry cache are gone`, !Object.keys(after.local).some(k=>k.startsWith('sigilwright.')) && !Object.keys(after.session).some(k=>k.startsWith('sigilwright.')) && !after.databases.some(name=>['sigilwright.saves.v1','sigilwright.retired-stage-backups.v1','sigilwright.geometry-cache.v1'].includes(name)))
+  check(`${label}: unrelated same-origin storage, caches and workers survive`, after.local['fixture-host-key']==='present' && after.session['fixture-session']==='present' && after.databases.includes('fixture-extra-database') && JSON.stringify(after.caches)===JSON.stringify(before.caches) && JSON.stringify(after.workers)===JSON.stringify(before.workers))
 }
 try {
   const startupContext = await browser.newContext({ viewport: { width: 1280, height: 900 } })
@@ -53,7 +79,7 @@ try {
   check('startup: last-resort guidance replaces the prohibition', (await startup.locator('#startup-status').innerText()).includes('仅在你没有其他办法时删除网站数据。'))
   check('startup: exact warning is visible', await startup.getByText(warning, { exact: true }).isVisible())
   await startup.screenshot({ path: resolve(output, 'startup-warning.png') })
-  await erase(startup, startup.getByRole('button', { name: '清除网站数据', exact: true }), 'startup')
+  await erase(startup, startup.getByRole('button', { name: '清除游戏数据', exact: true }), 'startup')
   await startupContext.close()
 
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, acceptDownloads: true })
@@ -100,7 +126,7 @@ try {
   await page.screenshot({ path: resolve(output, 'recovery-warning-mobile.png') })
   await page.evaluate(() => window.saveCompatibilityFixture.language('en-US'))
   check('in-game: English warning is visible', await page.getByText('This feature will permanently delete all your save data', { exact: true }).isVisible())
-  await erase(page, page.getByRole('button', { name: 'Clear website data', exact: true }), 'in-game')
+  await erase(page, page.getByRole('button', { name: 'Clear game data', exact: true }), 'in-game')
   await context.close()
   check('no uncaught browser errors', errors.length === 0)
   writeFileSync(resolve(output, 'browser.json'), JSON.stringify({ checks, errors }, null, 2))
