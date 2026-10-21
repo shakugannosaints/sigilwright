@@ -2,6 +2,8 @@
 
 部署使用已提交的游戏源码与完整运行资源，输出目录为 `dist`。源码同步与本地构建不会发布、push 或改变玩家存档。
 
+当前技术栈为 TypeScript、React、SVG、Canvas 2D 与 Vite，项目元数据为 `template.json` 的 `engine: react`。Three.js 已随旧三维玩法移除，依赖与锁文件均不包含它；部署不要求保留或重新添加 Three.js／@types/three。复杂二维子阵仍有原生 WebGL2 绘图后端，它与 Three.js 无关，需要保留。技术要求以当前包中的 `AGENTS.md`、`package.json`、锁文件及实际入口为准，历史模板或旧会话中的三维要求已经过期。
+
 ## 构建
 
 使用 Node.js 20.19+ 或 22.12+、pnpm 10.18.0：
@@ -26,6 +28,8 @@ pnpm source:package
 ```
 
 默认生成 `sigilwright-<版本>-source-deploy-<提交号>.zip`，可以解压到空目录、按锁文件安装并直接构建。包含全部 `src`、`public`、`assets`、`scripts`、构建配置及公告，含全部字体、音乐、分享图片和游戏内控制台使用的 `src/content/testing`；不包含 `.git`、`node_modules`、`dist`、测试、开发工具或历史审查数据。默认输出目录在 Windows 为 `F:/temp/codex/sigilwright-packages`，其他系统为临时目录下的 `sigilwright-packages`。
+
+包内同时携带根目录 `AGENTS.md`、`README.md` 与 `template.json`，供部署 agent 直接核对当前技术栈。同步时一并更新这些文件；部署端其他旧指引若仍要求 Three.js，应移除该过期要求，保留其中仍有效的平台配置。平台初始化记录 `.manus-starter-init.json` 不作为技术栈依据，也不随部署包覆盖。
 
 每个包附 SHA-256 校验和文件清单，记录完整提交 SHA、Git blob、原始字节数及是否能独立构建。脚本从 Git 提交导出，拒绝在有未提交或未跟踪修改时打包，避免遗漏刚完成的修复。可指定输出目录或其他用途：
 

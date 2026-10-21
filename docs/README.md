@@ -1,8 +1,10 @@
 # 文档索引
 
+当前工程与部署要求以 [项目约定](../AGENTS.md)、[技术交接](agent-handoff.md)、[源码包说明](../SOURCE_PACKAGE.md) 和 [部署说明](deployment.md) 为准。早期方案、MVP 计划、决策日志与校准记录保留历史上下文，不代表当前依赖或功能要求。
+
 | 文件 | 内容 |
 |---|---|
-| [design/Sigilwright_Design_Plan.md](design/Sigilwright_Design_Plan.md) | 游戏设计方案（当前 v0.4，含概念图与图表） |
+| [design/Sigilwright_Design_Plan.md](design/Sigilwright_Design_Plan.md) | 早期游戏设计方案（v0.6，含概念图与图表） |
 | [DECISIONS.md](DECISIONS.md) | 逐条决策记录 |
 | [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) | MVP 实现计划与目录结构 |
 | [PROGRESS.md](PROGRESS.md) | 里程碑进度与日志 |

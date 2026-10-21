@@ -19,6 +19,8 @@
 
 使用支持 Vite 8 的 Node.js（20.19+ 或 22.12+）与 pnpm 10.18.0。项目使用 TypeScript、React 与 Vite。
 
+项目已移除 Three.js，部署不需要保留或重新添加该依赖。背景使用 Canvas 2D，复杂二维子阵使用的原生 WebGL2 后端仍需保留。包内 `AGENTS.md`、`README.md` 和 `template.json` 说明当前技术栈，不能沿用旧三维模板的要求。
+
 Windows 上请在 NTFS 目录安装依赖和构建。本机 F 盘为 exFAT，适合保存 ZIP，不适合 pnpm 隔离依赖布局所需的链接。
 
 ```powershell

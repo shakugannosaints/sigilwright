@@ -4,6 +4,8 @@
 
 当前主线保留二维六章、交融与熔合炉、有限子阵、增幅阵、阵位图、作品图录及大书库。染色能力由星图购买，配色额度最高 48，精研最高十二级。
 
+技术栈为 TypeScript、React 与 Vite；Three.js 已移除，不是部署要求。背景使用 Canvas 2D，复杂二维子阵保留独立的原生 WebGL2 绘图后端。项目约定见 [AGENTS.md](AGENTS.md)，依赖以 package.json 与锁文件为准。
+
 ## 开发
 
 使用 Node.js 20.19+ 或 22.12+ 与 pnpm 10.18.0。Windows 请在 NTFS 目录安装依赖和构建。
@@ -27,6 +29,6 @@ pnpm build
 
 完整构建和源码打包说明见 [SOURCE_PACKAGE.md](SOURCE_PACKAGE.md)，技术约定与重要边界见 [技术交接](docs/agent-handoff.md)，更新内容见 [CHANGELOG.md](CHANGELOG.md)。
 
-含三维进度或作品的旧存档须使用支持相应内容的版本打开；本版本会明确拒绝载入，保留原始数据。二维存档与 SWDP1／SWD1 阵图分享继续兼容。
+含三维进度或作品的旧存档默认阻止直接载入并保留原始数据；可用支持相应内容的旧版打开，或明确选择兼容恢复、预览后写入目标存档位。不支持的内容随原始档案封存，可再次导出。二维存档与 SWDP1／SWD1 阵图分享继续兼容。
 
 字体与音频说明见 [第三方资源说明](public/licenses/NOTICE.txt)。

@@ -25,7 +25,7 @@ beforeEach(() => {
   git('config', 'user.email', 'source-package@example.invalid')
   git('config', 'core.autocrlf', 'false')
   write('package.json', JSON.stringify({ version: '0.1.1.5' }))
-  for (const path of ['pnpm-lock.yaml', 'index.html', 'tsconfig.json', 'vite.config.ts', 'src/main.ts', 'scripts/manus-game-sharing/build.mjs', 'game-sharing.json', 'docs/deployment.md']) write(path, 'committed\n')
+  for (const path of ['pnpm-lock.yaml', 'index.html', 'tsconfig.json', 'vite.config.ts', 'src/main.ts', 'scripts/manus-game-sharing/build.mjs', 'game-sharing.json', 'docs/deployment.md', 'AGENTS.md', 'README.md', 'template.json']) write(path, 'committed\n')
   for (const path of ['src/ui/styles/fonts/NotoSansSC.subset.woff2', 'assets/share/og.png', 'assets/share/favicon.png', 'public/audio/music.mp3']) write(path, Buffer.from([0, 128, 255, 10]))
   write('src/runtime.txt', '中文\nsecond line\n')
   write('docs/reviews/expensive.json.gz', Buffer.from([255, 254]))
@@ -53,6 +53,7 @@ describe('committed source packages', () => {
     expect(files['src/ui/styles/fonts/NotoSansSC.subset.woff2']).toBeDefined()
     expect(files['scripts/manus-game-sharing/build.mjs']).toBeDefined()
     expect(files['docs/releases/0.1.1.5.md']).toBeDefined()
+    for(const path of ['AGENTS.md','README.md','template.json'])expect(Buffer.from(files[path]).toString()).toBe('committed\n')
     expect(Object.keys(files).some(path => /^(docs\/reviews|tests|tools|\.git)\//.test(path))).toBe(false)
     for (const file of result.files) {
       const blob = execFileSync('git', ['-C', root, 'cat-file', 'blob', file.blob])
