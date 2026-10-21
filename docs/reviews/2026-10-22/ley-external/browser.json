@@ -1,0 +1,9 @@
+{
+  "browser": "Microsoft Edge / Playwright",
+  "nativeThumbnailCount": 6,
+  "rulesets": 5,
+  "stageCards": 15,
+  "errors": [],
+  "mobileWidth": 390,
+  "livePlayerStorage": "Separate browser context; no real save was accessed."
+}

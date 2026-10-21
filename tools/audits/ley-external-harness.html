@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>阵位图实验：原生缩略图</title>
+<style>body{background:#101c29;color:#e8c47a;font:16px system-ui}img{width:96px;height:96px;margin:12px}</style>
+<p>在独立浏览器上下文中渲染实验快照，不读取或写入游戏存档。</p><main></main>
+<script type="module">
+import { thumbBitmap } from '/src/ui/sigil/bitmap.tsx'
+import '/src/content/index.ts'
+window.makeLeyAuditThumbs=async fixtureUrl=>{
+  const fixture=await(await fetch(fixtureUrl)).json()
+  const colors=new Map([['--gold','#e8c47a'],['--ley','#6fe3ff'],['--fire','#eb836c'],['--earth','#d5b783'],
+    ['--water','#7ac9e0'],['--wind','#b9d6ad'],['--steam','#b9d6e0'],['--magma','#dd966e'],['--thunder','#cfc08d'],['--dust','#c1b69d'],['--aether','#cfc6f2']])
+  const rows=[]
+  for(const {id} of fixture.summary.designs){
+    const result=await thumbBitmap({doc:fixture.designs[id].doc,size:80,ward:false},key=>fixture.designs[key]?.doc,colors,undefined,'ley-external-audit')
+    const img=new Image();img.src=result.href;img.alt=id;document.querySelector('main').append(img)
+    rows.push({id,href:result.href,pixels:result.pixels})
+  }
+  return rows
+}
+</script></html>

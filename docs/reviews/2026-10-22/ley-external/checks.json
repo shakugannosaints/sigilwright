@@ -1,0 +1,8 @@
+{
+  "checks": 48999,
+  "containmentSamples": 22320,
+  "rigidTransformCases": 60,
+  "nativeCrossChecks": 220,
+  "maxNativeRelativeError": 1.4055423491754482e-13,
+  "note": "Analytic/sampled containment checks are independent of recognizer normals and SVG polygon clipping. No assertion grades visual beauty."
+}
