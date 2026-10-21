@@ -2,7 +2,8 @@ import { useRef, useState, useSyncExternalStore, useEffect } from 'react'
 import { t, useLocale } from '../../i18n'
 import { pack } from '../../core/save/save'
 import { APP_VERSION, COMMUNITY_QQ } from '../about'
-import { activeSaveSlot, migrationBackupToDownload, onSaveStatusChanged, rawSaveBackup, readCompatibilitySource, retrySave, retrySaveAfterExternalBackup, saveStatus } from '../runtime'
+import { activeSaveSlot, migrationBackupToDownload, onSaveStatusChanged, rawSaveBackup, readCompatibilitySource, retrySave, retrySaveAfterExternalBackup, saveStatus, stopForSiteDataClear } from '../runtime'
+import { clearSiteData, SiteDataClearError } from '../clearSiteData'
 import { downloadText } from '../kit/download'
 import { useUI } from '../store'
 
@@ -65,6 +66,16 @@ export function SaveRecoveryPanel({onClose}:{onClose:()=>void}) {
       <p className="dim">{t('save.recovery.saveWarning')}</p>
     </section>}
     {text&&<label className="save-recovery-copy">{t('save.recovery.copy')}<textarea className="field" aria-label={t('save.recovery.copy')} readOnly value={text} onFocus={e=>e.currentTarget.select()}/></label>}
+    <section className="save-recovery-danger" aria-labelledby="save-clear-warning">
+      <strong id="save-clear-warning">{t('save.recovery.clear.warning')}</strong>
+      <p>{t('save.recovery.clear.help')}</p>
+      <button className="btn danger" disabled={busy} onClick={async()=>{
+        if(!window.confirm(t('save.recovery.clear.warning')+'\n'+t('save.recovery.clear.help')))return
+        setBusy(true);setMessage('save.recovery.clear.pending')
+        try {stopForSiteDataClear();await clearSiteData();window.location.reload()}
+        catch(error){if(mounted.current){setMessage(error instanceof SiteDataClearError&&error.blocked?'save.recovery.clear.blocked':'save.recovery.clear.failed');setBusy(false)}}
+      }}>{t('save.recovery.clear.action')}</button>
+    </section>
     <p role="status">{message&&t(message)}</p>
   </div>
 }

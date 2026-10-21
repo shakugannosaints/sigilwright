@@ -271,7 +271,7 @@
  "save.recovery.title": "Save recovery and support",
  "save.recovery.intro": "The save operation did not finish. Original data is retained. Browser permissions or insufficient space can also prevent loading; this does not necessarily mean the save is damaged.",
  "save.recovery.storage": "Check that this website is allowed to store data and that your device has free space, then retry.",
- "save.recovery.keep": "Do not clear website data, delete this slot, or overwrite it with new progress. Download the original diagnostic backup first. Find it in your browser's downloads or your device's Downloads folder.",
+ "save.recovery.keep": "Only delete website data when you have no other options. Download the original diagnostic backup first. Find it in your browser’s downloads or your device’s Downloads folder.",
  "save.recovery.report": "If recovery still fails, report it to QQ group {group}. Include the original diagnostic backup, failure details, version {version}, browser name, and steps to reproduce.",
  "save.recovery.failed": "This attempt did not succeed. Keep the original data, download a diagnostic backup, and follow the reporting instructions above.",
  "save.recovery.downloadFailed": "Could not start the download. Check your browser's download permissions. If backup text is shown below, copy it into a text file. If this also fails, send a screenshot of this dialog and the error details to the QQ support group.",
@@ -288,7 +288,7 @@
  "save.backup.partial": "Readable original data downloaded. Some storage is inaccessible; restore access and back up again.",
  "save.damaged.help": "This slot’s original data is retained. Other healthy slots remain usable. Check the failure details and retry. If it still fails, download the original backup for diagnosis or restore an earlier exported TXT save.",
  "save.restore.file": "Restore from save file",
- "save.restore.invalid": "This is not a readable TXT save. Original backup JSON is for diagnosis and recovery; select a previously exported save file.",
+ "save.restore.invalid": "The file contents could not be read. Select a complete .txt, .json or .save backup, then try compatibility recovery.",
  "save.damaged.cause": "View failure details",
  "save.unavailable": "Save status unavailable",
  "save.unavailable.help": "Storage is temporarily inaccessible. Restore browser storage permission and retry. You can first back up any readable original data.",
@@ -4984,5 +4984,11 @@
  "wiki.catalog.stars.intro": "Stars and abilities in open charts, including color stars. Names and descriptions match the Star Chart; see each star for prerequisites and its current price.",
  "wiki.catalog.group": "Category: {name}",
  "wiki.catalog.currency": "Purchase resource: {name}",
- "glossary.amp.score.label": "Structure score"
+ "glossary.amp.score.label": "Structure score",
+ "save.recovery.clear.action": "Clear website data",
+ "save.recovery.clear.warning": "This feature will permanently delete all your save data",
+ "save.recovery.clear.help": "This removes every save slot, browser backup and setting. Export your backups and close other game tabs first. The page reloads after clearing.",
+ "save.recovery.clear.pending": "Clearing website data…",
+ "save.recovery.clear.blocked": "Clearing is incomplete. Close other game tabs and retry. Some data may already have been deleted.",
+ "save.recovery.clear.failed": "Clearing is incomplete. Some data may already have been deleted. Check browser storage permissions or clear website data in browser settings."
 }

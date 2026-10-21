@@ -1,7 +1,8 @@
 import { pack } from './save'
 import { checkSaveText, SYNCHRONOUS_SAVE_LIMIT } from './limits'
+import { RETIRED_BACKUP_DATABASE } from './storageNames'
 
-const DB='sigilwright.retired-stage-backups.v1',LOCAL='sigilwright.retired-stage-backup.v1'
+const DB=RETIRED_BACKUP_DATABASE,LOCAL='sigilwright.retired-stage-backup.v1'
 interface Backup { id:string;raw:string;created:number }
 /** Only this failure permits an explicitly confirmed external backup of these exact bytes. */
 export class MigrationBackupError extends Error {

@@ -1354,7 +1354,7 @@
  "save.recovery.title": "存档恢复与反馈",
  "save.recovery.intro": "本次存档操作未完成，原始数据仍保留。读取失败也可能由浏览器权限或空间不足引起，不代表存档一定损坏。",
  "save.recovery.storage": "请先检查浏览器是否允许此网站保存数据、设备剩余空间是否充足，再点击重试。",
- "save.recovery.keep": "请勿清除网站数据、删除此存档位或用新进度覆盖。先下载原始排障备份；文件通常在浏览器的“下载”记录或设备下载文件夹中。",
+ "save.recovery.keep": "仅在你没有其他办法时删除网站数据。请先下载原始排障备份；文件通常在浏览器的“下载”记录或设备下载文件夹中。",
  "save.recovery.report": "仍无法恢复时，请到 QQ 群 {group} 反馈，附上原始排障备份、失败原因、版本 {version}、浏览器名称和复现步骤。",
  "save.recovery.failed": "本次尝试仍未成功。请保留原始数据，下载排障备份并按上方说明反馈。",
  "save.recovery.downloadFailed": "未能发起备份下载。请检查浏览器下载权限；若下方已有备份文本，可复制并保存为文本文件。仍失败时，请将本弹窗及失败原因截图后到 QQ 群反馈。",
@@ -1371,7 +1371,7 @@
  "save.backup.partial": "已下载可读取的原始数据；部分存储无法访问，请恢复权限后再次备份。",
  "save.damaged.help": "该位置的原始数据已保留，其他正常存档位可以继续使用。请先查看失败原因并重试；若仍失败，可下载原始备份用于排查，或从此前导出的 TXT 存档恢复。",
  "save.restore.file": "从存档文件恢复",
- "save.restore.invalid": "文件不是可读取的 TXT 存档。原始备份 JSON 用于排查修复，请选择此前导出的存档文件。",
+ "save.restore.invalid": "文件内容无法读取。请确认已选择完整的 .txt、.json 或 .save 存档备份，再尝试兼容恢复。",
  "save.damaged.cause": "查看失败原因",
  "save.unavailable": "存档状态未能读取",
  "save.unavailable.help": "暂时无法访问存档，请恢复浏览器存储权限后重试。可先备份当前能读取的原始数据。",
@@ -4984,5 +4984,11 @@
  "wiki.catalog.stars.intro": "已开放星图中的各颗星辰及其能力，包含配色星辰。名称、说明与星图一致，前置与当前费用见对应星辰。",
  "wiki.catalog.group": "所属分类：{name}",
  "wiki.catalog.currency": "购买资源：{name}",
- "glossary.amp.score.label": "结构评分"
+ "glossary.amp.score.label": "结构评分",
+ "save.recovery.clear.action": "清除网站数据",
+ "save.recovery.clear.warning": "该功能会彻底删除你的所有存档数据",
+ "save.recovery.clear.help": "此操作会删除全部存档位、浏览器内备份及设置。请先导出备份并关闭其他游戏标签页，清除后将重新载入。",
+ "save.recovery.clear.pending": "正在清除网站数据…",
+ "save.recovery.clear.blocked": "清除未完成，请关闭其他游戏标签页后重试。部分数据可能已被删除。",
+ "save.recovery.clear.failed": "清除未完成，部分数据可能已被删除。请检查浏览器存储权限，或在浏览器设置中清除网站数据。"
 }

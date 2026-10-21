@@ -1,0 +1,24 @@
+{
+  "checks": [
+    "startup: last-resort guidance replaces the prohibition",
+    "startup: exact warning is visible",
+    "startup: cancelling preserves every storage area",
+    "startup: confirmation repeats the warning",
+    "startup: all three slots, backups, databases, caches and settings are gone",
+    "in-game: exact warning is visible",
+    "export: diagnostic backup is complete JSON regardless of filename suffix",
+    "settings: file chooser accepts .save",
+    "settings: .save backup reaches compatibility recovery",
+    "settings: real .save backup reconstructs its artwork in the preview",
+    "preview: active slot remains untouched",
+    "damaged slot: file chooser also accepts .save",
+    "damaged slot: .save backup reaches recovery",
+    "in-game: warning panel fits a 390px viewport",
+    "in-game: English warning is visible",
+    "in-game: cancelling preserves every storage area",
+    "in-game: confirmation repeats the warning",
+    "in-game: all three slots, backups, databases, caches and settings are gone",
+    "no uncaught browser errors"
+  ],
+  "errors": []
+}

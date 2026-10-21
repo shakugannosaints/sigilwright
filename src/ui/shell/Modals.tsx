@@ -6,7 +6,7 @@ import { R } from '../../core/registry'
 import { visibleNamed } from '../../core/sigil/named-visibility'
 import { fmt } from '../../core/math/format'
 import { exportSave } from '../../core/save/save'
-import { readSaveCodeInBackground } from '../saveLoader'
+import { readSaveCodeInBackground, SAVE_FILE_ACCEPT } from '../saveLoader'
 import { buildDesignPackage, DesignPackageError, designDependencies, exportDesignPackage, readDesignShare } from '../../core/save/designPackage'
 import { Game } from '../../core/economy/game'
 import { fmtDuration, t, useLocale } from '../../i18n'
@@ -209,7 +209,7 @@ function SettingsModal({ onClose, initialTab = 'general' }: { onClose: () => voi
           <div className="eyebrow">{t('settings.import')}</div>
           <div className="set-code">
             <textarea className={`field code ${importErr ? 'bad' : ''}`} disabled={readingFile} value={importText} placeholder={t('settings.import.placeholder')} onChange={e => { setImportText(e.target.value); setImportErr(false) }} />
-            <input ref={importFile} type="file" accept=".txt,.json,text/plain,application/json" hidden onChange={e => {
+            <input ref={importFile} type="file" accept={SAVE_FILE_ACCEPT} hidden onChange={e => {
               const file = e.currentTarget.files?.[0]
               e.currentTarget.value = ''
               if (file) void loadFile(file)

@@ -36,6 +36,8 @@ Object.assign(window,{saveCompatibilityFixture:{
   archived:()=>unpack('SWO1.',game.state.heritage!.originals[0].encoded),
   open:async()=>useUI.getState().setModal({kind:'save-compatibility',raw:await readCompatibilitySource(1),sourceSlot:1}),
   settings:()=>useUI.getState().setModal({kind:'settings',tab:'save'}),
+  recovery:()=>useUI.getState().setModal({kind:'save-recovery'}),
+  language:(locale:'zh-CN'|'en-US')=>useUI.getState().setSettings({locale}),
 }})
 function Fixture(){
   useGameChange();useSaveSlotsChange()

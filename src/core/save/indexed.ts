@@ -2,7 +2,8 @@ import { strFromU8, strToU8, zlibSync } from 'fflate'
 import { decodeSaveBytes, SAVE_TEXT_LIMIT } from './limits'
 import { validSaveManifest, type SaveImage, type SavePatch } from './parts'
 
-export const SAVE_DATABASE = 'sigilwright.saves.v1'
+import { SAVE_DATABASE } from './storageNames'
+export { SAVE_DATABASE } from './storageNames'
 const request = <T>(r: IDBRequest<T>) => new Promise<T>((resolve,reject)=>{r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})
 const finished = (tx: IDBTransaction) => new Promise<void>((resolve,reject)=>{tx.oncomplete=()=>resolve();tx.onabort=()=>reject(tx.error??new Error('save transaction aborted'));tx.onerror=()=>{/* onabort is authoritative */}})
 

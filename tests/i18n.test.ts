@@ -92,6 +92,7 @@ describe('i18n', () => {
     operational.add('processing.limit')
     operational.add('game.prepare.failed') // A real Worker failure status includes the retry action.
     operational.add('processing.warning.empty')
+    operational.add('save.restore.invalid') // File-read failures must state the actual cause and supported backup types.
     for(const key of Object.keys(dict))if(key.startsWith('spatial.issue.'))operational.add(key)
     for(const key of ['spatial.command.invalid','spatial.webglError','spatial.incomplete','studio.save.invalid'])operational.add(key)
     for(const key of Object.keys(dict))if(key.startsWith('coating.reason.')||key.startsWith('paint.'))operational.add(key)

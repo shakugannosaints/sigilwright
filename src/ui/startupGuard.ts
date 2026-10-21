@@ -1,30 +1,40 @@
 /** This recovery surface must not import React, content, or any save decoder. */
+import { clearSiteData, SiteDataClearError } from './clearSiteData'
+interface RecoveryHandlers { stop():void; backup():Promise<unknown>; beforeClear?():void }
 export const STARTUP_TIMEOUT_MS=30_000
 export interface StartupGuard {
   readonly failed:boolean
   phase(name:string):void
   ready():void
   fail(error:unknown):void
-  attach(handlers:{stop():void;backup():Promise<unknown>}):void
+  attach(handlers:RecoveryHandlers):void
 }
 export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
-  let failed=false,mounted=false,handlers:{stop():void;backup():Promise<unknown>}|undefined
+  let failed=false,mounted=false,erasing=false,handlers:RecoveryHandlers|undefined
   const started=Date.now(),phases:Array<{name:string;afterMs:number}>=[]
   let backupControl:HTMLButtonElement|undefined,backupNote:HTMLParagraphElement|undefined
   let en=false
   try {en=JSON.parse(localStorage.getItem('sigilwright.settings.v1')??'{}').locale==='en-US'} catch {/* Recovery also works when storage is denied. */}
   const words=en?{
     loading:'Starting the game…',title:'The game could not finish starting',runtimeTitle:'The game stopped unexpectedly',
-    help:'Do not clear site data. Save a backup before retrying. Send the diagnostic details and your save backup when reporting this problem.',
+    help:'Only delete website data when you have no other options. Download a backup first; include diagnostic details and the backup when reporting this problem.',
+    clear:'Clear website data',clearWarning:'This feature will permanently delete all your save data',
+    clearHelp:'This removes every save slot, browser backup and setting. Export your backups and close other game tabs first. The page reloads after clearing.',
+    clearing:'Clearing website data…',clearBlocked:'Clearing is incomplete. Close other game tabs and retry. Some data may already have been deleted.',
+    clearFailed:'Clearing is incomplete. Some data may already have been deleted. Check browser storage permissions or clear website data in browser settings.',
     retry:'Reload',backup:'Back up original save',diagnostic:'Download diagnostic details',slot:'Save slot',switch:'Reload with this slot',
     unavailable:'The save reader is unavailable. Diagnostic details do not contain your save.',timeout:'Startup timed out. No usable interface appeared within 30 seconds.',
-    pending:'Preparing backup…',backupFailed:'Backup failed. Keep site data and copy the diagnostic details below.',
+    pending:'Preparing backup…',backupFailed:'Backup failed. Copy the diagnostic details below. Only delete website data when you have no other options.',
   }:{
     loading:'正在启动游戏…',title:'游戏启动未完成',runtimeTitle:'游戏运行中断',
-    help:'请勿清除网站数据。请先备份再重试；反馈时请附上诊断详情与存档备份。',
+    help:'仅在你没有其他办法时删除网站数据。请先下载备份；反馈时请附上诊断详情与存档备份。',
+    clear:'清除网站数据',clearWarning:'该功能会彻底删除你的所有存档数据',
+    clearHelp:'此操作会删除全部存档位、浏览器内备份及设置。请先导出备份并关闭其他游戏标签页，清除后将重新载入。',
+    clearing:'正在清除网站数据…',clearBlocked:'清除未完成，请关闭其他游戏标签页后重试。部分数据可能已被删除。',
+    clearFailed:'清除未完成，部分数据可能已被删除。请检查浏览器存储权限，或在浏览器设置中清除网站数据。',
     retry:'重新载入',backup:'备份原始存档',diagnostic:'下载诊断详情',slot:'存档位',switch:'使用此存档位重新载入',
     unavailable:'存档读取模块尚不可用。诊断详情不包含存档。',timeout:'启动超时，30 秒内未显示可用界面。',
-    pending:'正在准备备份…',backupFailed:'备份未完成。请保留网站数据，并复制下方诊断详情。',
+    pending:'正在准备备份…',backupFailed:'备份未完成，请复制下方诊断详情。仅在你没有其他办法时删除网站数据。',
   }
   const panel=document.getElementById('startup-status')??document.body.appendChild(document.createElement('section'))
   panel.id='startup-status';panel.setAttribute('role','status')
@@ -34,10 +44,11 @@ export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
     const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json;charset=utf-8'}))
     const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
   }
-  const button=(label:string,run:()=>void)=>{
+  const controls:HTMLButtonElement[]=[]
+  const button=(label:string,run:()=>void,parent:HTMLElement=panel)=>{
     const b=document.createElement('button');b.textContent=label;b.type='button'
     b.style.cssText='margin:8px 10px 8px 0;padding:10px 16px;border:1px solid #bca577;border-radius:6px;color:#eee7d8;background:#1b2135;cursor:pointer;font:inherit;'
-    b.addEventListener('click',run);panel.append(b);return b
+    b.addEventListener('click',run);parent.append(b);controls.push(b);return b
   }
   const timer=setTimeout(()=>guard.fail(new Error(words.timeout)),timeout)
   const onError=(event:ErrorEvent|Event)=>{
@@ -62,7 +73,7 @@ export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
   const guard:StartupGuard={
     get failed(){return failed},
     phase(name){if(!failed&&phases.length<16)phases.push({name,afterMs:Date.now()-started})},
-    attach(next){handlers=next;guard.phase('runtime-attached');if(backupControl){backupControl.disabled=false;if(backupNote)backupNote.textContent=''};if(failed)next.stop()},
+    attach(next){handlers=next;guard.phase('runtime-attached');if(erasing)next.beforeClear?.();if(backupControl){backupControl.disabled=erasing;if(backupNote)backupNote.textContent=''};if(failed)next.stop()},
     ready(){if(failed)return;mounted=true;guard.phase('interface-mounted');clearTimeout(timer);panel.hidden=true},
     fail(error){
       if(failed)return
@@ -103,6 +114,19 @@ export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
       try {const id=localStorage.getItem('sigilwright.save.active.v1');select.value=id&&['1','2','3'].includes(id)?id:'1'} catch {/* Keep an explicit choice available. */}
       label.append(select);panel.append(label)
       button(words.switch,()=>{try{localStorage.setItem('sigilwright.save.active.v1',select.value);location.reload()}catch(e){note.textContent=String(e)}})
+      const danger=document.createElement('section');danger.style.cssText='border:2px solid #ee8888;background:#351b25;padding:16px;margin-top:24px;border-radius:6px;'
+      const warning=document.createElement('strong');warning.textContent=words.clearWarning;warning.style.cssText='display:block;color:#ffaaaa;font-size:20px;';danger.append(warning)
+      const clearHelp=document.createElement('p');clearHelp.textContent=words.clearHelp;danger.append(clearHelp);panel.append(danger)
+      const clearNote=document.createElement('p');clearNote.setAttribute('role','status')
+      const clear=button(words.clear,()=>{
+        if(!window.confirm(words.clearWarning+'\n'+words.clearHelp))return
+        erasing=true;for(const control of controls)control.disabled=true;select.disabled=true;clearNote.textContent=words.clearing
+        void Promise.resolve().then(()=>{handlers?.beforeClear?.();handlers?.stop();return clearSiteData()}).then(()=>location.reload()).catch(error=>{
+          clearNote.textContent=error instanceof SiteDataClearError&&error.blocked?words.clearBlocked:words.clearFailed
+          for(const control of controls)control.disabled=false;select.disabled=false;backup.disabled=!handlers
+        })
+      },danger)
+      clear.style.cssText+='border-color:#ee8888;background:#702c3b;font-weight:bold;';danger.append(clearNote)
       heading.tabIndex=-1;heading.focus()
     },
   }

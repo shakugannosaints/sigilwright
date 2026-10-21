@@ -28,6 +28,16 @@ beforeEach(async()=>{
 })
 afterEach(()=>{vi.restoreAllMocks();vi.unstubAllGlobals()})
 describe('runtime save recovery and durable transitions',()=>{
+  it('permanently blocks old writes, slot changes and retries after clearing is requested',async()=>{
+    await runtime.initializeSaves()
+    const dispose=vi.spyOn(fixture.transport,'dispose')
+    Object.assign(document,{removeEventListener:vi.fn()})
+    runtime.stopForSiteDataClear()
+    expect(dispose).toHaveBeenCalled()
+    expect(runtime.saveNow()).toBe(false);expect(await runtime.retrySave()).toBe(false)
+    expect(await runtime.switchSaveSlotPersisted(2)).toEqual({ok:false,reason:'storage'})
+    expect(runtime.saveIsBusy()).toBe(true)
+  })
   it('gates the first title controls without starting database reads or allowing a blank save to overwrite progress',async()=>{
     const read=vi.spyOn(fixture.transport,'send'),before=structuredClone(images)
     runtime.markSavesLoading()

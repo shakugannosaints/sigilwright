@@ -11,6 +11,7 @@ import { needsChapterMigrationBackup } from '../core/save/chapterMigration'
 import { recoverSave, type RecoveryMode } from '../core/save/compatibility'
 
 export const SAVE_LOAD_TIMEOUT_MS = 10_000
+export const SAVE_FILE_ACCEPT = '.txt,.json,.save,text/plain,application/json,application/octet-stream'
 
 /** The synchronous compatibility path is bounded even when Worker construction is denied. */
 export function readSaveSynchronously(raw: string, backupPrepared=false): GameState {

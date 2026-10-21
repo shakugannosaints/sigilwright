@@ -5,7 +5,7 @@ import { fmtDuration, t, useLocale } from '../../i18n'
 import type { SaveSlotInfo } from '../../core/save/slots'
 import { activeSaveSlot, canCreateActiveSave, canPlaySave, deleteSaveSlotPersisted, exportSlotSavePersisted, game, readCompatibilitySource, renameSaveSlot, replaceSaveSlotPersisted, saveIsBusy, saveSlotInfos, switchSaveSlotPersisted } from '../runtime'
 import { Game } from '../../core/economy/game'
-import { readSaveCodeInBackground } from '../saveLoader'
+import { readSaveCodeInBackground, SAVE_FILE_ACCEPT } from '../saveLoader'
 import { downloadText } from '../kit/download'
 import { readRetiredBackups, downloadRetiredBackup } from '../../core/save/retiredBackup'
 import { downloadRawSave } from './SaveStatus'
@@ -68,7 +68,7 @@ function SlotCard({ info }: { info: SaveSlotInfo }) {
         try {setMessage(await downloadRawSave(info.id)?'save.backup.done':'save.backup.partial')} catch {setMessage('settings.slots.storage')}
         finally {setBackingUp(false)}
       }}><Icon name="export" size={14}/>{t('save.backup.raw')}</button>}
-      {info.damaged&&<><input ref={fileInput} type="file" accept=".txt,.json,text/plain,application/json" hidden aria-label={t('save.restore.file')} onChange={async event=>{
+      {info.damaged&&<><input ref={fileInput} type="file" accept={SAVE_FILE_ACCEPT} hidden aria-label={t('save.restore.file')} onChange={async event=>{
         const file=event.target.files?.[0];event.target.value=''
         if(!file)return
         setReading(true)

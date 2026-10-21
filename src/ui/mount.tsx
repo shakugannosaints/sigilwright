@@ -11,7 +11,7 @@ import { App } from './App'
 import { installDeviceWatch, useDevice } from './kit/device'
 import { useUI } from './store'
 import { installLongPress } from './kit/touch'
-import { activeSaveSlot, cancelSaveLoading, markSavesLoading, rawSaveBackup, stopLoop } from './runtime'
+import { activeSaveSlot, cancelSaveLoading, markSavesLoading, rawSaveBackup, stopLoop, stopForSiteDataClear } from './runtime'
 import type { StartupGuard } from './startupGuard'
 
 export class StartupBoundary extends Component<{guard:StartupGuard;children:ReactNode},{failed:boolean}> {
@@ -29,7 +29,7 @@ export function mountGame(guard:StartupGuard):void {
     // Wait until React has finished its current commit before unmounting.
     const failedRoot=root
     if(failedRoot)queueMicrotask(()=>{try{failedRoot.unmount()}finally{stopLoop()}})
-  },backup:()=>rawSaveBackup(activeSaveSlot())})
+  },backup:()=>rawSaveBackup(activeSaveSlot()),beforeClear:stopForSiteDataClear})
   if(guard.failed)return
   useDevice.getState().setPref(useUI.getState().settings.layout)
   installDeviceWatch();installLongPress()

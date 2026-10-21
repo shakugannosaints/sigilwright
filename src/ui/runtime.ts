@@ -30,10 +30,11 @@ let saveTransition = false
 let saveMaintenance = false
 let saveStorageBlocked = false
 let saveLoading = false
+let erasingSiteData = false
 let awaitingEntry = false
 let waitingSince=Date.now()
 let entryCancelled = false
-export const saveIsBusy = () => saveTransition || saveMaintenance || saveLoading
+export const saveIsBusy = () => saveTransition || saveMaintenance || saveLoading || erasingSiteData
 export interface SaveStatus { phase:'loading'|'preparing'|'saving'|'journal'|'saved'|'error'|'blocked'; lastSaved:number; detail?:string }
 const statuses=new Map<SaveSlotId,SaveStatus>()
 const migrationBackupFailures=new Map<SaveSlotId,string>()
@@ -88,12 +89,12 @@ export const activeSaveSlot = () => slots.active
 export const saveSlotName = (id = slots.active) => slots.name(id)
 export const saveSlotInfos = ():SaveSlotInfo[] => saveLoading ? SAVE_SLOT_IDS.map(id=>({id,name:slots.name(id),exists:true,damaged:false,loading:true,ward:1,playTime:0,designs:0,lastSeen:0})) : backgroundSaves ? backgroundSaves.infos(id=>slots.name(id)) : slots.list().map(info=>saveStorageBlocked?{...info,exists:true,damaged:true,unavailable:true,damage:saveStatus().detail??'save database unavailable'}:info)
 export const guideSaveKey = () => guideSlotKey(slots.active)
-export const canPlaySave = () => !loadBlocked && !saveTransition && !saveLoading
+export const canPlaySave = () => !erasingSiteData && !loadBlocked && !saveTransition && !saveLoading
 export const hasSave = () => { try { return backgroundSaves ? backgroundSaves.has(slots.active) : slots.read() !== null } catch { return false } }
 /** A waiting, empty first slot may be initialized even if its idle title screen was autosaved. */
 export function canCreateActiveSave(): boolean {
   const s = game.state
-  return !loadBlocked && !saveLoading && !s.flags.started && !s.speedrun && s.ward === 1 && !s.designOrder.length && !s.studioDraft?.doc.shapes.length &&
+  return !erasingSiteData && !loadBlocked && !saveLoading && !s.flags.started && !s.speedrun && s.ward === 1 && !s.designOrder.length && !s.studioDraft?.doc.shapes.length &&
     !s.research.length && !s.techniques.length && !s.stars.length && !Object.keys(s.named).length && !Object.keys(s.upgrades).length &&
     !s.guide.done.length && !s.life.shapesPlaced && !s.life.reforges && !s.life.ascensions && !s.life.unities &&
     Object.values(s.res).every(v => v.eq(0)) && s.blueprint.nodes.length === 1 && s.blueprint.nodes[0].type === 'condenser' && !s.blueprint.links.length &&
@@ -111,7 +112,7 @@ export function renameSaveSlot(id: SaveSlotId, name: string): boolean {
 }
 
 export function saveNow(): boolean {
-  if(saveTransition)return false
+  if(erasingSiteData||saveTransition)return false
   if(awaitingEntry)return !saveLoading&&!loadBlocked&&!saveStorageBlocked
   if (wiping || loadBlocked || saveStorageBlocked || saveLoading) return false
   try {
@@ -787,4 +788,15 @@ export function stopLoop(): void {
   window.removeEventListener('beforeunload', saveNow)
   document.removeEventListener('visibilitychange', onVisibilityChange)
   loopId = saveId = undefined
+}
+
+/** Irreversible recovery is followed by reload. Never resume old writers on failure. */
+export function stopForSiteDataClear(): void {
+  erasingSiteData = true
+  loadBlocked = true; saveStorageBlocked = true
+  cancelSaveLoading(); stopLoop()
+  loadingCancelled = true
+  loadingSession?.dispose(); loadingSession = undefined
+  backgroundSaves?.dispose(); backgroundSaves = undefined
+  loadingStorage?.dispose(); loadingStorage = undefined
 }
