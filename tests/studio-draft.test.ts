@@ -59,6 +59,24 @@ it('does not change preview or editor settings for an unrecognized command', () 
 })
 
 describe('editor design management and reforge shortcut', () => {
+  it.each([false, true])('keeps an unchanged published amplifier solved when saving with preview enabled=%s', enabled => {
+    const g = runtime.game, doc = addShape(emptyDoc(), 'circle', { cx: 0, cy: 0, r: .7 }).doc
+    g.state.research.push('r.amplifier'); g.invalidate()
+    const id = g.createDesign('增幅阵', doc), instance = g.addNode('sigil', 0, 0, id)!
+    canvas().load(id); canvas().set({ solveEnabled: enabled, solveReady: false })
+    const revision = g.state.designs[id].rev, analyze = vi.spyOn(g, 'analyzeDoc'), worker = vi.fn()
+    const toast = vi.spyOn(ui.useUI.getState(), 'toast').mockImplementation(() => {})
+    vi.stubGlobal('Worker', worker)
+    try {
+      actions.saveCurrent()
+      expect(g.state.designs[id].unresolved).toBeUndefined()
+      expect(g.state.designs[id].rev).toBe(revision)
+      expect(g.generatorEnabled(g.state.blueprint.nodes.find(n => n.id === instance)!)).toBe(true)
+      expect(canvas().solveEnabled).toBe(enabled)
+      expect(analyze).not.toHaveBeenCalled(); expect(worker).not.toHaveBeenCalled()
+    } finally { analyze.mockRestore(); toast.mockRestore(); vi.stubGlobal('Worker', undefined) }
+  })
+
   it('checks coloring permission for tool entry and restored drafts while retaining saved colors', () => {
     canvas().setTool('paint')
     expect(canvas().tool).not.toBe('paint')

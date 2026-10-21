@@ -118,7 +118,8 @@ export class SaveSimulationEngine {
       timings.curveScores=performance.now()-curvesAt
     }
     mark('handoffPreparation')
-    const geometry = handingOff ? g.geometryCacheEntries().map(({ analysis, ...row }) => ({ ...row, preview: packPreview(0, analysis) })) : undefined
+    const geometry = handingOff ? g.geometryCacheEntries().map(({ analysis, ...row }) => ({ ...row,
+      preview: packPreview(0, { ...analysis, curveQuality: analysis.curveQuality ?? g.peekCurveQuality(row.doc) }) })) : undefined
     mark('geometryPack')
     const p=g.state.offlineProgress
     const raw=serialize(g.state)

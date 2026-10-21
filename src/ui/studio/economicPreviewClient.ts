@@ -5,6 +5,7 @@ import { analysisSnapshot } from '../sigil/analysisSnapshot'
 import { economicDetail, economicVersion, type EconomicDetail } from '../sigil/economicPreview'
 import type { EconomicPreviewReply, EconomicPreviewRequest } from './economicPreviewEngine'
 import { geometryDoc, sameDoc } from '../../core/sigil/ops'
+import { packPreview, pointTransfers } from './preview'
 
 export interface EconomicPreviewDesired { key: string; context: string; doc: SigilDoc; id?: string; compare?: boolean }
 interface Result extends EconomicDetail { key: string; baseline?: EconomicDetail; error?: boolean }
@@ -112,8 +113,15 @@ export class EconomicPreviewClient {
       this.watchdog = setTimeout(fail, ANALYSIS_IDLE_TIMEOUT)
       const request: EconomicPreviewRequest = { seq, doc: desired.doc, id: desired.id, inspect: true }
       if (desired.compare) request.compare = true
-      if (this.sentContext !== desired.context) request.snapshot = analysisSnapshot(this.game)
-      this.worker.postMessage(request); this.sentContext = desired.context
+      if (this.sentContext !== desired.context) {
+        request.snapshot = analysisSnapshot(this.game)
+        // Nested economic graphs keep separate geometry; their root alone is not a useful seed.
+        const nested = (this.game.hasResearch('r.sub') || this.game.state.flags['tool.prim.sub'])
+          && desired.doc.shapes.some(s => !s.guide && s.prim === 'sub')
+        const cached = !nested && this.game.geometryCacheEntries().find(row => row.id === desired.id && sameDoc(row.doc, desired.doc))
+        if (cached) { const { analysis, ...row } = cached; request.geometry = { ...row, preview: packPreview(seq, analysis) } }
+      }
+      this.worker.postMessage(request, request.geometry ? pointTransfers(request.geometry.preview.points) : []); this.sentContext = desired.context
     } catch { fail() }
   }
 }

@@ -1,0 +1,132 @@
+[
+  {
+    "kind": "circle",
+    "prepared": {
+      "geometry": true,
+      "production": true,
+      "curveMetadata": true
+    },
+    "geometry": 0,
+    "curve": 0,
+    "discoveries": 1,
+    "enabled": true,
+    "ready": true,
+    "id": "d2",
+    "shapes": 16,
+    "unresolved": false,
+    "slots": 1,
+    "nodes": [
+      {
+        "id": "n3",
+        "enabled": true,
+        "active": true
+      }
+    ],
+    "workers": [
+      {
+        "role": "economy",
+        "shapes": 16,
+        "geometrySeed": true
+      }
+    ],
+    "revision": 1,
+    "failed": false,
+    "errors": []
+  },
+  {
+    "kind": "arc",
+    "prepared": {
+      "geometry": true,
+      "production": true,
+      "curveMetadata": true
+    },
+    "geometry": 0,
+    "curve": 0,
+    "discoveries": 1,
+    "enabled": true,
+    "ready": true,
+    "id": "d2",
+    "shapes": 17,
+    "unresolved": false,
+    "slots": 1,
+    "nodes": [
+      {
+        "id": "n3",
+        "enabled": true,
+        "active": true
+      }
+    ],
+    "workers": [
+      {
+        "role": "economy",
+        "shapes": 17,
+        "geometrySeed": true
+      }
+    ],
+    "revision": 1,
+    "failed": false,
+    "errors": []
+  },
+  {
+    "kind": "pending-save",
+    "prepared": {
+      "geometry": true,
+      "production": true,
+      "curveMetadata": true
+    },
+    "geometry": 0,
+    "curve": 0,
+    "discoveries": 1,
+    "enabled": true,
+    "ready": true,
+    "id": "d2",
+    "shapes": 16,
+    "unresolved": false,
+    "slots": 1,
+    "nodes": [
+      {
+        "id": "n3",
+        "enabled": true,
+        "active": true
+      }
+    ],
+    "workers": [
+      {
+        "role": "economy",
+        "shapes": 16,
+        "geometrySeed": true
+      }
+    ],
+    "revision": 1,
+    "failed": false,
+    "errors": []
+  },
+  {
+    "kind": "paused",
+    "prepared": {
+      "geometry": true,
+      "production": true,
+      "curveMetadata": true
+    },
+    "geometry": 0,
+    "curve": 0,
+    "discoveries": 0,
+    "enabled": false,
+    "ready": false,
+    "id": "d2",
+    "shapes": 16,
+    "unresolved": false,
+    "slots": 1,
+    "nodes": [
+      {
+        "id": "n3",
+        "enabled": true,
+        "active": true
+      }
+    ],
+    "workers": [],
+    "revision": 1,
+    "failed": false,
+    "errors": []
+  }
+]

@@ -5,6 +5,7 @@ import { Game } from '../src/core/economy/game'
 import { newState } from '../src/core/economy/state'
 import { deserialize, serialize } from '../src/core/save/save'
 import { SavePartsBuilder } from '../src/core/save/parts'
+import { savedPreview } from '../src/ui/studio/previewCache'
 import { adoptSimulation, createSaveSimulation, SaveSimulationEngine, SAVE_SIMULATION_TIMEOUT_MS, type SimulationReply, type SimulationRequest } from '../src/ui/saveSimulation'
 
 function deployed() {
@@ -15,6 +16,21 @@ function deployed() {
   g.state.designOrder = ['d2']; g.state.nextId = 3
   g.state.blueprint.nodes.push({ id: 'n2', type: 'sigil', design: 'd2', x: 0, y: 0, cfg: { combined: 1 } })
   g.state.blueprint.links.push({ id: 'l1', from: 'n2', fromPort: 'out', to: 'n1', toPort: 'in' })
+  return g
+}
+function amplified(legacyDisabled = false) {
+  const g = deployed()
+  g.state.research.push('r.amplifier'); g.state.upgrades['u.slots'] = 1
+  g.state.designs.d3 = { id: 'd3', name: '增幅', rev: 1, created: 1, updated: 1, history: [],
+    doc: { shapes: [{ id: 's1', seq: 1, prim: 'circle', p: { cx: 0, cy: 0, r: .5 } }], nextSeq: 2 } }
+  g.state.designOrder.push('d3'); g.state.nextId = 4
+  g.state.blueprint.nodes.push({ id: 'n3', type: 'sigil', design: 'd3', x: 100, y: 0,
+    ...(legacyDisabled ? { cfg: { disabled: 1 } } : {}) })
+  g.state.blueprint.links = [
+    { id: 'l2', from: 'n2', fromPort: 'out', to: 'n3', toPort: 'in' },
+    { id: 'l3', from: 'n3', fromPort: 'out', to: 'n1', toPort: 'in' },
+  ]
+  g.invalidate()
   return g
 }
 class SimulationWorker {
@@ -32,6 +48,41 @@ beforeEach(() => { SimulationWorker.instances = []; vi.stubGlobal('Worker', Simu
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks() })
 
 describe('startup settlement keeps game semantics', () => {
+  it('hands off the curve benchmark needed to reuse a curved amplifier in the workshop', () => {
+    const g = amplified(), doc = g.state.designs.d3.doc
+    doc.shapes.push({ id: 's2', seq: 2, prim: 'arc', p: { x1: -.5, y1: 0, x2: .5, y2: 0, h: .25 } })
+    doc.nextSeq = 3
+    g.state.research.push('r.arc'); g.invalidate()
+    const engine = new SaveSimulationEngine(), now = g.state.lastSeen
+    engine.compute({ id: 1, kind: 'begin', raw: serialize(g.state), now })
+    adoptSimulation(g, engine.compute({ id: 2, kind: 'handoff', now }))
+    expect(savedPreview(g, doc, 'd3')?.curveQuality).toEqual(new Game().curveQuality(doc))
+  })
+
+  it.each([false, true])('hands off running amplifiers after offline settlement without a manual solve or switch (legacy disabled: %s)', legacyDisabled => {
+    const g = amplified(legacyDisabled), engine = new SaveSimulationEngine(), now = g.state.lastSeen + 3600_000
+    const expected = new Game(deserialize(serialize(g.state))), expectedGains = expected.simulate(3600)
+    let reply = engine.compute({ id: 1, kind: 'begin', raw: serialize(g.state), now, offline: true })
+    for (let i = 0; reply.progress && i < 100; i++) reply = engine.compute({ id: i + 2, kind: 'advance', now })
+    expect(reply.progress).toBeUndefined()
+    expect(reply.report?.gains).toEqual(Object.fromEntries(Object.entries(expectedGains).map(([id, n]) => [id, n.toString()])))
+    const handoff = engine.compute({ id: 102, kind: 'handoff', now })
+    expect(handoff.production.map(row => row.id)).toContain('d3')
+    expect(handoff.geometry?.map(row => row.id)).toContain('d3')
+    adoptSimulation(g, handoff)
+    const geometry = vi.spyOn(g as unknown as { geometryAnalysis: (...args: unknown[]) => unknown }, 'geometryAnalysis')
+    const amp = g.state.blueprint.nodes.find(n => n.id === 'n3')!
+    expect(g.designReady('d3')).toBe(true)
+    expect(g.peekAnalysis('d3')?.kind).toBe('amplifier')
+    expect(g.peekProductionShape('d3')?.kind).toBe('amplifier')
+    expect(g.generatorEnabled(amp)).toBe(true)
+    expect(amp.cfg?.solveHeld).not.toBe(1)
+    expect(g.flow.nodes.get('n3')?.active).toBe(true)
+    expect(g.rate('mana').toString()).toBe(expected.rate('mana').toString())
+    g.analysisFor('d3')
+    expect(geometry).not.toHaveBeenCalled()
+  })
+
   it('preserves an old planar stage and queues its legitimate waiting time without creating a template run',()=>{
     const g=deployed(),engine=new SaveSimulationEngine(),now=g.state.lastSeen,ids=[...g.state.designOrder],created=g.state.created
     g.state.flags['ink.0']=1;g.state.flags['ink.entryPending']=1;g.state.res['ink.raw']=new Decimal(1)

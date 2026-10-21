@@ -50,6 +50,40 @@ it('keeps the Worker warm and sends the snapshot only for its first request', ()
   expect(serialize(g.state)).toBe(before)
 })
 
+it('seeds a saved amplifier with prepared geometry without solving it again on the input thread', () => {
+  const g = new Game(), doc = { nextSeq: 2, shapes: [
+    { id: 's1', seq: 1, prim: 'circle', p: { cx: 0, cy: 0, r: .7 } },
+  ] }, id = g.createDesign('增幅阵', doc)
+  g.analysisFor(id)
+  const before = serialize(g.state), analysis = vi.spyOn(g, 'analyzeDoc'), client = new EconomicPreviewClient(g)
+  disposers.push(client.subscribe(vi.fn()))
+  const want = { key: 'saved-amplifier', context: economicVersion(g, doc), doc, id }
+  client.request(want); vi.advanceTimersByTime(80)
+  const request = FakeWorker.instances[0].postMessage.mock.calls[0][0]
+  expect(request.geometry?.id).toBe(id)
+  expect(request.geometry?.preview.analysis.kind).toBe('amplifier')
+  expect(request.snapshot).toBeDefined()
+  expect(g.peekAnalysis(id)).toBeDefined()
+  expect(analysis).not.toHaveBeenCalled()
+  expect(serialize(g.state)).toBe(before)
+})
+
+it('does not transfer a nested root that the economic reference graph cannot reuse', () => {
+  const g = new Game(); g.state.ward = 3; g.state.research.push('r.sub'); g.invalidate()
+  const child = g.createDesign('内环', { nextSeq: 2, shapes: [
+    { id: 's1', seq: 1, prim: 'circle', p: { cx: 0, cy: 0, r: .7 } },
+  ] })
+  const doc = { nextSeq: 2, shapes: [
+    { id: 's1', seq: 1, prim: 'sub', p: { cx: 0, cy: 0, r: .5, rot: 0, did: Number(child.slice(1)) } },
+  ] }, id = g.createDesign('嵌套增幅阵', doc)
+  g.analysisFor(id)
+  const client = new EconomicPreviewClient(g)
+  disposers.push(client.subscribe(vi.fn()))
+  client.request({ key: 'nested-amplifier', context: economicVersion(g, doc), doc, id }); vi.advanceTimersByTime(80)
+  const request = FakeWorker.instances[0].postMessage.mock.calls[0][0]
+  expect(request.snapshot).toBeDefined(); expect(request.geometry).toBeUndefined()
+})
+
 it('coalesces edits into the latest draft and refuses superseded and duplicate replies', () => {
   const { g, client, want, worker, request } = setup()
   client.request(desired(g, .6)); vi.advanceTimersByTime(40)

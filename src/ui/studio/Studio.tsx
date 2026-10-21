@@ -52,6 +52,15 @@ export function saveCurrent(opts: { confirmed?: boolean; baseline?: { key: strin
   const original = s.designId ? game.state.designs[s.designId]?.doc : undefined
   const inkCost = game.inkEditBill(original ?? emptyDoc(), s.doc)
   if (!game.canAfford(inkCost)) { ui.toast({ tone: 'plain', titleKey: 'ink.insufficient', bodyKey: 'ink.preview.help' }); return }
+  // A paused or still-loading editor does not invalidate an unchanged published body.
+  const published = s.designId && game.state.designs[s.designId]
+  if (published && game.designReady(published.id) && sameDoc(published.doc, s.doc)) {
+    const name = s.name.trim() || published.name
+    if (name !== published.name) game.renameDesign(published.id, name)
+    s.markSaved(published.id, name)
+    ui.toast({ tone: 'plain', titleKey: 'studio.saved' }); sfx('save')
+    return
+  }
   // Off/pending drawings are published as inert bodies, never solved by the save path.
   if (!s.solveEnabled || typeof Worker !== 'undefined' && (!s.solveReady || !game.draftAnalysis(s.doc, s.designId))) {
     const name = s.name.trim() || nextDesignName()

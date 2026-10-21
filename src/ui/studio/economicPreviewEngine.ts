@@ -1,4 +1,4 @@
-import { Game } from '../../core/economy/game'
+import { Game, type GeometryCacheEntry } from '../../core/economy/game'
 import { deserialize, serialize } from '../../core/save/save'
 import { applyPaintStar, paintStar } from '../../core/paint/stars'
 import type { SigilDoc } from '../../core/sigil/types'
@@ -6,8 +6,11 @@ import { economicDetail, economicDetailSteps, economicPreview, type EconomicDeta
 import type { SubInspection } from '../../core/sigil/sub-inspection'
 import {designRate} from './metrics'
 import { amplifierCapacity } from '../../content/economy/nodes'
+import { unpackPreview, type PreviewResult } from './preview'
 
-export interface EconomicPreviewRequest { seq: number; snapshot?: string; doc: SigilDoc; id?: string; inspect?: boolean; compare?: boolean; refine?: string }
+export interface EconomicPreviewRequest { seq: number; snapshot?: string; doc: SigilDoc; id?: string; inspect?: boolean; compare?: boolean; refine?: string
+  geometry?: Omit<GeometryCacheEntry, 'analysis'> & { preview: PreviewResult }
+}
 export type EconomicPreviewMessage = EconomicPreviewRequest | { cancel: number }
 export interface EconomicPreviewReply { seq: number; economy?: EconomicPreview; inspection?: SubInspection; baseline?: EconomicDetail; error?: boolean; performanceMs?: number; marginal?: { before: string; after: string; kind?: 'ampCapacity' | 'ampFollow' } }
 
@@ -21,13 +24,14 @@ export class EconomicPreviewEngine {
       this.game = next
     }
     if (!this.game) throw new Error('Economic preview requires an initial snapshot')
+    if (request.geometry) this.game.rememberGeometryCache({ ...request.geometry, analysis: unpackPreview(request.geometry.preview) })
     return this.game
   }
   *evaluateSteps(request: EconomicPreviewRequest): Generator<void, EconomicPreviewReply> {
     const game = this.load(request)
     if (request.inspect && !request.refine) return { seq: request.seq, ...yield* economicDetailSteps(game, request.doc, request.id, request.compare) }
     yield* game.inspectEconomicDocSteps(request.doc, request.id)
-    return this.evaluate({ ...request, snapshot: undefined })
+    return this.evaluate({ ...request, snapshot: undefined, geometry: undefined })
   }
   evaluate(request: EconomicPreviewRequest): EconomicPreviewReply {
     const g = this.load(request)

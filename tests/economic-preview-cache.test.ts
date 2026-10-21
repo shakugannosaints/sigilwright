@@ -10,8 +10,33 @@ import { analysisSnapshot } from '../src/ui/sigil/analysisSnapshot'
 import { EconomicPreviewEngine } from '../src/ui/studio/economicPreviewEngine'
 import { finishSteps } from '../src/core/steps'
 import { computeSummary, LibrarySummaries } from '../src/ui/blueprint/librarySummaries'
+import { packPreview } from '../src/ui/studio/preview'
 
 afterEach(() => vi.restoreAllMocks())
+
+it('reuses verified startup amplifier geometry for economic details and rejects a changed source body', () => {
+  const g = new Game(), doc: SigilDoc = { nextSeq: 3, shapes: [
+    { id: 's1', seq: 1, prim: 'circle', p: { cx: 0, cy: 0, r: .5 } },
+    { id: 's2', seq: 2, prim: 'circle', p: { cx: 0, cy: 0, r: .7 } },
+  ] }
+  const id = g.createDesign('增幅阵', doc)
+  g.analysisFor(id)
+  const { analysis, ...row } = g.geometryCacheEntries().find(r => r.id === id)!
+  const geometry = { ...row, preview: packPreview(1, analysis) }
+  const request = { seq: 1, snapshot: analysisSnapshot(g), doc, id, inspect: true }
+  const expected = new EconomicPreviewEngine().evaluate(request)
+  const rule = vi.spyOn(R.rules.must('gl.rotation'), 'evaluate')
+  expect(finishSteps(new EconomicPreviewEngine().evaluateSteps({ ...request, geometry: structuredClone(geometry) }))).toEqual(expected)
+  expect(rule).not.toHaveBeenCalled()
+  const changed = { ...doc, shapes: doc.shapes.map(s => ({ ...s, p: { ...s.p, r: s.p.r * .8 } })) }
+  g.state.designs[id] = { ...g.state.designs[id], doc: changed }; g.invalidate()
+  const next = { ...request, snapshot: analysisSnapshot(g), doc: changed }
+  const revised = new EconomicPreviewEngine().evaluate(next)
+  rule.mockClear()
+  expect(finishSteps(new EconomicPreviewEngine().evaluateSteps({ ...next, geometry: structuredClone(geometry) }))).toEqual(revised)
+  expect(rule).toHaveBeenCalled()
+})
+
 const frame = (child?: number, radius = .45): SigilDoc => ({ nextSeq: 4, shapes: [
   { id: 's1', seq: 1, prim: 'tri', p: { cx: 0, cy: 0, R: radius, rot: 0 } },
   { id: 's2', seq: 2, prim: 'circle', p: { cx: 0, cy: 0, r: radius } },
