@@ -130,6 +130,11 @@
 .confirm-dependencies p { line-height: 1.6; }
 .confirm-dependencies ul { max-height: 220px; overflow: auto; padding-left: 20px; }
 .confirm-dependencies button { max-width: 100%; height: auto; white-space: normal; overflow-wrap: anywhere; text-align: left; }
+.confirm-designs { margin-top: 12px; padding: 12px; background: var(--bg-1); border: 1px solid var(--line-soft); border-radius: var(--r-2); }
+.confirm-designs ul { display: flex; flex-wrap: wrap; gap: 6px; max-height: 140px; overflow: auto; margin: 0; padding: 0; list-style: none; }
+.confirm-designs li { max-width: 100%; padding: 3px 8px; color: var(--text-0); background: var(--gold-a1); border-radius: var(--r-1); overflow-wrap: anywhere; }
+.confirm-designs p { display: flex; align-items: flex-start; gap: 6px; margin: 12px 0 0; color: var(--warn); font-size: var(--fs-func); }
+.confirm-designs p svg { flex: none; margin-top: 3px; }
 .field.code { height: 88px; padding: 8px; resize: none; font-size: var(--fs-func); line-height: 1.5; word-break: break-all; }
 
 .set-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 12px; border-bottom: 1px solid var(--line-soft); }

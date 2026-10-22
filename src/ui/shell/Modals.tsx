@@ -392,12 +392,19 @@ function ConfirmModal({ m, onClose }: { m: Extract<NonNullable<ReturnType<typeof
   const preview = m.prestige ? curves.display?.forecasts[m.prestige] : undefined
   const params = preview ? { ...m.params, n: fmt(preview.gain, nf) } : m.params
   const can = !m.prestige || !!preview && (m.prestige === 'reforge' ? curves.display?.reforge?.can : m.prestige === 'ascend' ? curves.display?.ascend?.can : curves.display?.unity?.can)
-  const dependents = m.deleteDesignId ? game.designDependents(m.deleteDesignId) : []
+  const deleteIds = m.deleteDesignIds ?? (m.deleteDesignId ? [m.deleteDesignId] : [])
+  const dependents = deleteIds.length ? game.designDependents(deleteIds) : []
+  const deletedDesigns = m.deleteDesignIds?.flatMap(id => game.state.designs[id] ? [game.state.designs[id]] : [])
+  const instances = m.deleteDesignIds ? game.state.blueprint.nodes.filter(n => n.design && deleteIds.includes(n.design)).length : 0
   return (
     <Shell title={t(m.titleKey, m.params)} onClose={onClose}>
       <p className="confirm-body"><GlossaryText>{t(m.bodyKey, params)}</GlossaryText></p>
+      {deletedDesigns && <div className="confirm-designs">
+        <ul>{deletedDesigns.map(d => <li key={d.id}>{d.name}</li>)}</ul>
+        {instances > 0 && <p><Icon name="blueprint" size={14} />{t('bp.batch.delete.instances', { n: instances })}</p>}
+      </div>}
       {dependents.length > 0 && <details className="confirm-dependencies">
-        <summary>{t('bp.delete.dependencies', { n: dependents.length })}</summary>
+        <summary>{t(m.deleteDesignIds ? 'bp.batch.delete.dependencies' : 'bp.delete.dependencies', { n: dependents.length })}</summary>
         <p>{t('bp.delete.dependencies.help')}</p>
         <ul>{dependents.map(d => <li key={d.id}><button className="btn ghost sm" onClick={() => {
           onClose(); useUI.getState().openStudio(d.id)

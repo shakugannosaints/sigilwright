@@ -35,6 +35,9 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
   const [renaming, setRenaming] = useState<string | null>(null)
   const [folder, setFolder] = useState('all')
   const [folderEdit, setFolderEdit] = useState<{ id?: string; name: string } | null>(null)
+  const [selection, setSelection] = useState<{ owner: typeof game; filter: string; ids: Set<string>; anchor?: string } | null>(null)
+  const [selectionFilters, setSelectionFilters] = useState(false)
+  const selectionToggle = useRef<HTMLButtonElement>(null)
   const folders = game.state.designFolders
   const scope = folder === 'all' || folder === 'unfiled' || folders.some(f => f.id === folder) ? folder : 'all'
   const currentFolder = folders.find(f => f.id === scope)
@@ -72,6 +75,47 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
   const folderName=(f:{id?:string;name:string})=>f.name
   const rows = queryLibrary(entries, query, !previews)
   const rowsKey = JSON.stringify(rows.map(row => row.id))
+  const selectionFilter = JSON.stringify([scope, query.kind, query.elements])
+  const selecting = selection?.owner === game
+  const selected = new Set(rows.filter(row => selecting && selection.filter === selectionFilter && selection.ids.has(row.id)).map(row => row.id))
+  const allSelected = rows.length > 0 && selected.size === rows.length
+  const clearSelection = () => setSelection({ owner: game, filter: selectionFilter, ids: new Set() })
+  const finishSelection = () => { setSelection(null); selectionToggle.current?.focus() }
+  // A changed filter starts a fresh selection; disappearing rows cannot remain hidden targets.
+  useEffect(() => {
+    const visible = new Set<string>(JSON.parse(rowsKey))
+    setSelection(previous => {
+      if (!previous || previous.owner !== game) return null
+      if (previous.filter !== selectionFilter) return { owner: game, filter: selectionFilter, ids: new Set() }
+      if ([...previous.ids].every(id => visible.has(id))) return previous
+      return { ...previous, ids: new Set([...previous.ids].filter(id => visible.has(id))), anchor: undefined }
+    })
+  }, [rowsKey, selectionFilter, game])
+  const toggleSelection = (id: string, range: boolean) => {
+    const ids = new Set(selected)
+    const from = selecting && selection.filter === selectionFilter ? rows.findIndex(row => row.id === selection.anchor) : -1
+    const to = rows.findIndex(row => row.id === id)
+    const targets = range && from >= 0 ? rows.slice(Math.min(from, to), Math.max(from, to) + 1).map(row => row.id) : [id]
+    const remove = selected.has(id)
+    for (const target of targets) { if (remove) ids.delete(target); else ids.add(target) }
+    setSelection({ owner: game, filter: selectionFilter, ids, anchor: id })
+  }
+  const selectAll = (toggle = true) => setSelection({ owner: game, filter: selectionFilter, ids: new Set(toggle && allSelected ? [] : rows.map(row => row.id)) })
+  const deleteSelected = () => {
+    const ids = [...selected], owner = game
+    if (!ids.length) return
+    setModal({
+      kind: 'confirm', titleKey: 'bp.batch.delete.title', bodyKey: 'bp.batch.delete.body',
+      deleteDesignIds: ids, params: { n: ids.length }, confirmKey: 'bp.batch.delete.confirm', danger: true,
+      onConfirm: () => {
+        if (game !== owner) return
+        if (game.deleteDesigns(ids)) {
+          sfx('delete'); finishSelection()
+          useUI.getState().toast({ tone: 'plain', titleKey: 'bp.batch.deleted', params: { n: ids.length } })
+        } else useUI.getState().toast({ tone: 'plain', titleKey: 'ink.insufficient' })
+      },
+    })
+  }
   useEffect(() => {
     const root = list.current
     if (!root) return
@@ -91,7 +135,15 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
     return () => observer.disconnect()
   }, [rowsKey])
   return (
-    <aside className="bp-library panel" aria-busy={summaries.pending} data-library-state={summaries.error ? 'error' : summaries.pending ? 'updating' : 'ready'}>
+    <aside className={`bp-library panel ${selecting ? 'is-selecting' : ''}`} aria-busy={summaries.pending} data-library-state={summaries.error ? 'error' : summaries.pending ? 'updating' : 'ready'}
+      onKeyDown={e => {
+        if (!selecting) return
+        e.stopPropagation()
+        if (e.key === 'Escape') { e.preventDefault(); finishSelection(); return }
+        if ((e.target as Element).closest('input, select, textarea')) return
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a') { e.preventDefault(); selectAll(false) }
+        if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); deleteSelected() }
+      }}>
       <div className="panel-title">
         <span>{t('bp.library')}</span>
         {summaries.error ? <button className="btn sm" onClick={summaries.retry}>{t('ui.text.9439b96d51')}</button> : summaries.pending && <span className="dim" style={{fontSize:'.6875rem'}}>{t('ui.text.711389be2e')}</span>}
@@ -119,7 +171,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
           <button className="btn sm" type="submit" disabled={!folderEdit.name.trim()}>{t('bp.folder.save')}</button>
           <button className="btn sm ghost" type="button" onClick={() => setFolderEdit(null)}>{t('bp.folder.cancel')}</button>
         </form>}
-        <div className="lib-filter-selects">
+        {(!selecting || selectionFilters) && <><div className="lib-filter-selects">
           <label>{t('bp.filter.kind')}<select className="field" value={query.kind} onChange={e => setQuery({ kind: e.target.value as LibraryQuery['kind'] })}>
             <option value="all">{t('bp.filter.allKinds')}</option>
             <option value="generator">{t('studio.kind.generator')}</option>
@@ -141,13 +193,25 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
         <div className="lib-elements" role="group" aria-label={t('bp.filter.elements')}>
           {ELEMENTS.map(e => <button key={e} className={`lib-element ${query.elements.includes(e) ? 'on' : ''}`} style={{ color: ELEMENT_COLOR[e] }} aria-pressed={query.elements.includes(e)} aria-label={t('bp.filter.element', { name: t(`res.${e}`) })}
             onClick={() => setQuery({ elements: query.elements.includes(e) ? query.elements.filter(x => x !== e) : [...query.elements, e] })}>{t(`res.${e}`)}</button>)}
-        </div>
-        <div className="lib-filter-info">
+        </div></>}
+        <div className="lib-filter-info lib-selection-bar">
           <span aria-live="polite">{filtered && summaries.pending ? t('analysis.updating') : t('bp.filter.count', { count: rows.length, total: entries.length })}</span>
           <span className="spacer" />
-          {filtered && <button className="lib-element-all" onClick={() => setQuery(defaultLibraryQuery())}>{t('bp.filter.reset')}</button>}
+          {filtered && !selecting && <button className="lib-element-all" onClick={() => setQuery(defaultLibraryQuery())}>{t('bp.filter.reset')}</button>}
+          {selecting && <button className={`btn sm ghost lib-selection-toggle ${filtered || selectionFilters ? 'active' : ''}`} aria-expanded={selectionFilters} onClick={() => setSelectionFilters(!selectionFilters)}>{t('bp.batch.filters')}</button>}
+          <button ref={selectionToggle} className={`btn sm ghost lib-selection-toggle ${selecting ? 'active' : ''}`} disabled={!selecting && !rows.length} aria-pressed={selecting}
+            onClick={() => { if (selecting) finishSelection(); else { setRenaming(null); setFolderEdit(null); setSelectionFilters(false); clearSelection() } }}>
+            <Icon name={selecting ? 'close' : 'check'} size={13} />{t(selecting ? 'bp.batch.done' : 'bp.batch.select')}
+          </button>
         </div>
       </div>
+      {selecting && <div className="lib-select-all">
+        <button className="lib-select-control" role="checkbox" aria-checked={allSelected ? true : selected.size > 0 ? 'mixed' : false} disabled={!rows.length} onClick={() => selectAll()}>
+          <span className="lib-check" aria-hidden="true">{allSelected ? <Icon name="check" size={12} /> : selected.size > 0 ? <span className="lib-check-mixed" /> : null}</span>
+          {t('bp.batch.all')}
+        </button>
+        {!mobile && <span className="lib-select-hint">{t('bp.batch.range')}</span>}
+      </div>}
       <div ref={list} className="lib-list scroll">
         {rows.map(({ id, design: d, analysis: a, rate }, i) => {
           const n = game.instancesOf(id)
@@ -156,15 +220,25 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
           const canPlace = !game.designReady(id) ? game.isUnlocked('node', 'sigil')
             : a?.kind==='processing' ? canAddProcessing : a?.kind==='generator'||canAddSigil
           return (
-            <div key={id} data-design-id={id} data-search-title={d.name} data-search-kind={t('bp.library')} data-guide={i === 0 ? 'lib-first' : undefined} className="lib-item" draggable={!mobile} onDragStart={e => { e.dataTransfer.setData(DND_TYPE, id); e.dataTransfer.effectAllowed = 'copy' }}
+            <div key={id} data-design-id={id} data-search-title={d.name} data-search-kind={t('bp.library')} data-guide={i === 0 ? 'lib-first' : undefined} className={`lib-item ${selecting ? 'selectable' : ''} ${selected.has(id) ? 'selected' : ''}`}
+              role={selecting ? 'checkbox' : undefined} aria-checked={selecting ? selected.has(id) : undefined} aria-label={selecting ? d.name : undefined} tabIndex={selecting ? 0 : undefined}
+              draggable={!mobile && !selecting} onDragStart={e => {
+                if (selecting) { e.preventDefault(); return }
+                e.dataTransfer.setData(DND_TYPE, id); e.dataTransfer.effectAllowed = 'copy'
+              }}
               onClick={e => {
+                if (selecting) { toggleSelection(id, e.shiftKey); return }
                 // Phone: a tap places the design and lowers the drawer so the new node is in view.
                 if (!mobile || (e.target as Element).closest('button, input, select') || !canPlace) return
                 onPlace(id); openSheet('bp', null)
               }}
-              onDoubleClick={() => openStudio(id)}
+              onDoubleClick={() => { if (!selecting) openStudio(id) }}
+              onKeyDown={e => {
+                if (selecting && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); e.stopPropagation(); toggleSelection(id, e.shiftKey) }
+              }}
               onContextMenu={e => {
                 e.preventDefault()
+                if (selecting) return
                 openContextMenu(e.clientX, e.clientY, [
                   { label: t('bp.place'), icon: 'plus', disabled: !canPlace, onSelect: () => onPlace(id) },
                   { label: t('ctx.edit'), icon: 'studio', hint: t('ctx.dbl'), onSelect: () => openStudio(id) },
@@ -178,23 +252,24 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
                   }) },
                 ], d.name)
               }}>
+              {selecting && <span className="lib-check" aria-hidden="true">{selected.has(id) && <Icon name="check" size={12} />}</span>}
               <SigilThumb doc={d.doc} analysis={a} size={46} />
               <div className="lib-meta">
                 {renaming === id ? (
                   <input className="field" autoFocus defaultValue={d.name} maxLength={24}
                     onBlur={e => { game.renameDesign(id, e.target.value); setRenaming(null) }}
                     onKeyDown={e => { e.stopPropagation(); if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); if (e.key === 'Escape') setRenaming(null) }} />
-                ) : <span className="lib-name serif" onDoubleClick={e => { e.stopPropagation(); setRenaming(id) }}>{d.name}</span>}
+                ) : <span className="lib-name serif" onDoubleClick={e => { e.stopPropagation(); if (!selecting) setRenaming(id) }}>{d.name}</span>}
                 <span className="lib-sub mono">
                   {!game.designReady(id) ? t('studio.solve.unresolved') : !a ? t(previews ? 'analysis.updating' : 'studio.solve.unresolved') : a.kind==='processing'?t('studio.kind.processing'):a.kind === 'amplifier' ? <span className="ley">{fmtMul(a.m)}</span> : <>{fmt(rate, nf, true)}/s</>}
                   {n > 0 && <span className="dim"> · ×{n}</span>}
                 </span>
-                <select className="lib-folder-move field" aria-label={t('bp.folder.move', { name: d.name })} value={d.folderId ?? ''} onDoubleClick={e => e.stopPropagation()} onChange={e => game.moveDesign(id, e.target.value || undefined)}>
+                {selecting ? <span className="lib-folder-label">{folders.find(f => f.id === d.folderId)?.name ?? t('bp.folder.unfiled')}</span> : <select className="lib-folder-move field" aria-label={t('bp.folder.move', { name: d.name })} value={d.folderId ?? ''} onDoubleClick={e => e.stopPropagation()} onChange={e => game.moveDesign(id, e.target.value || undefined)}>
                   <option value="">{t('bp.folder.unfiled')}</option>
                   {folders.map(f => <option key={f.id} value={f.id}>{folderName(f)}</option>)}
-                </select>
+                </select>}
               </div>
-              <div className="lib-acts">
+              {!selecting && <div className="lib-acts">
                 <Tip content={t('bp.place')}><button className="btn sm icon ghost" disabled={!canPlace} onClick={() => onPlace(id)}><Icon name="plus" size={14} /></button></Tip>
                 <Tip content={t('bp.edit')}><button className="btn sm icon ghost" onClick={() => openStudio(id)}><Icon name="edit" size={14} /></button></Tip>
                 <Tip content={t('share.title')}><button className="btn sm icon ghost" onClick={() => setModal({ kind: 'share', designId: id })}><Icon name="share" size={14} /></button></Tip>
@@ -204,7 +279,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
                     onConfirm: () => { if (game.deleteDesign(id)) sfx('delete'); else useUI.getState().toast({ tone: 'plain', titleKey: 'ink.insufficient' }) },
                   })}><Icon name="trash" size={14} /></button>
                 </Tip>
-              </div>
+              </div>}
             </div>
           )
         })}
@@ -212,10 +287,16 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
         {entries.length > 0 && rows.length === 0 && <div className="lib-empty">{t(summaries.pending ? 'analysis.updating' : 'bp.filter.empty')}</div>}
         {game.state.designOrder.length > 0 && entries.length === 0 && <div className="lib-empty">{t('bp.folder.empty')}</div>}
       </div>
-      <div className="lib-foot">
+      {selecting ? <div className="lib-foot lib-batch-foot">
+        <div className="lib-batch-summary">
+          <span aria-live="polite">{t('bp.batch.count', { n: selected.size })}</span>
+          <button className="lib-element-all" disabled={!selected.size} onClick={clearSelection}>{t('bp.batch.clear')}</button>
+        </div>
+        <button className="btn danger" disabled={!selected.size} onClick={deleteSelected}><Icon name="trash" size={15} />{t('bp.batch.delete')}</button>
+      </div> : <div className="lib-foot">
         <button className="btn primary" onClick={() => openStudio(undefined)}><Icon name="plus" size={15} />{t('studio.new')}</button>
         <Tip content={t('share.import')}><button className="btn icon" onClick={() => setModal({ kind: 'import-design' })}><Icon name="import" size={15} /></button></Tip>
-      </div>
+      </div>}
     </aside>
   )
 }

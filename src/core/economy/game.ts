@@ -2482,25 +2482,34 @@ export class Game {
   }
 
   deleteDesign(id: string): boolean {
-    if (!this.state.designs[id] || !this.payInkEdit(this.state.designs[id].doc, { shapes: [], nextSeq: 1 })) return false
+    return this.deleteDesigns([id])
+  }
+
+  deleteDesigns(ids: readonly string[]): boolean {
+    const selected = new Set(ids.filter(id => this.state.designs[id]))
+    if (!selected.size || [...selected].some(id => !this.payInkEdit(this.state.designs[id].doc, { shapes: [], nextSeq: 1 }))) return false
     this.actionBatch(() => {
-      const name = this.state.designs[id].name
-      this.dropAnalysis(id)
-      this.curveScores.delete(id); this.qualityScores.delete(id); this.nestedScores.delete(id)
-      delete this.state.designs[id]
-      this.state.designOrder = this.state.designOrder.filter(x => x !== id)
-      this.removeNodes(this.state.blueprint.nodes.filter(n => n.type === 'sigil' && n.design === id).map(n => n.id))
-      for (const node of this.state.blueprint.nodes) if (node.design === id) delete node.design
+      const deleted = [...selected].map(id => ({ id, name: this.state.designs[id].name }))
+      for (const id of selected) {
+        this.dropAnalysis(id)
+        this.curveScores.delete(id); this.qualityScores.delete(id); this.nestedScores.delete(id)
+        delete this.state.designs[id]
+      }
+      this.state.designOrder = this.state.designOrder.filter(id => !selected.has(id))
+      const nodes = this.state.blueprint.nodes.filter(n => n.type === 'sigil' && n.design && selected.has(n.design)).map(n => n.id)
+      for (const node of this.state.blueprint.nodes) if (node.type !== 'sigil' && node.design && selected.has(node.design)) delete node.design
+      this.removeNodes(nodes)
       this.invalidate('flow')
-      this.recordAction('design-delete', { id, name })
+      for (const design of deleted) this.recordAction('design-delete', design)
     })
     return true
   }
 
-  designDependents(id: string): { id: string; name: string; count: number }[] {
+  designDependents(ids: string | readonly string[]): { id: string; name: string; count: number }[] {
+    const selected = new Set(typeof ids === 'string' ? [ids] : ids)
     return Object.values(this.state.designs).flatMap(d => {
-      if (d.id === id) return []
-      const count = d.doc.shapes.filter(s => s.prim === 'sub' && `d${s.p.did}` === id).length
+      if (selected.has(d.id)) return []
+      const count = d.doc.shapes.filter(s => s.prim === 'sub' && selected.has(`d${s.p.did}`)).length
       return count ? [{ id: d.id, name: d.name, count }] : []
     })
   }
