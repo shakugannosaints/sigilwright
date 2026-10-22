@@ -1,0 +1,10 @@
+{
+  "browser": "Microsoft Edge / Playwright",
+  "variants": 84,
+  "familyViews": 372,
+  "desktopWidth": 1600,
+  "mobileWidth": 390,
+  "pageErrors": [],
+  "failedResponses": [],
+  "storage": "Fresh isolated context. Static audit artifact; player saves are not accessed."
+}

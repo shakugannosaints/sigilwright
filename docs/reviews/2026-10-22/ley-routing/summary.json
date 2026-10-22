@@ -1,0 +1,3646 @@
+{
+  "date": "2026-10-22",
+  "seed": 584069401,
+  "quick": false,
+  "defaultCost": 0.12,
+  "modes": {
+    "ring": "环线均流",
+    "axis": "主轴串联",
+    "cells": "分区独立",
+    "layers": "内外接力",
+    "none": "局部汇流组"
+  },
+  "scope": "Geometry-selected production DAG; fixed purchased facilities and investment. Whole arrays, original line budgets. Replaces old external scalar rewards; changes wiring. Bounded search.",
+  "evaluations": 91236,
+  "geometries": 27748,
+  "rejected": {
+    "overlap": 2788,
+    "shared-budget": 1152,
+    "footprint-outside": 210,
+    "curve-outside": 15,
+    "budget": 15
+  },
+  "nativeChecks": 150,
+  "maxRelativeError": 1.0547118733938987e-13,
+  "seedCounts": {
+    "7": 209,
+    "20": 586
+  },
+  "sourceHashes": {
+    "tools/audits/ley-routing-rules.mjs": "a196b737f71ba023091e6b2f5593c269c8225ef7c968675801f493d1d610ce72",
+    "tools/audits/ley-routing-search.mjs": "6fed9c75796b5eb90ca2f8c4413b0326e0990c8b57ccdde5e776886188b628f4",
+    "tools/audits/ley-composition-rules.mjs": "92ae8f60cf191c4ae00b94ccf80cf83106dd8631355c90b94188c2c269ef977f",
+    "tools/audits/ley-composition-layouts.mjs": "7e64ee5ed7e463483b5d34cea1cb57ba76d5f3420ec78818e4e531a4b0161063",
+    "tools/audits/ley-structure-geometry.mjs": "7a83e6e8b97eb9c3c3c044c49b22601c5f13475ad99a216292d4140b5f0546b9",
+    "tools/audits/ley-structure-rules.mjs": "a9ecb30169f85abc6fde44a232ff2d75e32f68e08fbe51c4eab9d957ca91d582",
+    "tools/audits/ley-structure-layouts.mjs": "d344790468d974d013f1ab5d9621d09524d93fe5b0aae04c43581670fae01eaf",
+    "tools/audits/ley-structure-profile.mjs": "030086343a2601d6c94d742a74eb3e0121e0d8b6a89112abed4a937891a330b9",
+    "tools/audits/ley-external-profile.mjs": "9e41db20733d7e808832a1d95cb148876d1071a2f34a362ae34a77f913700980",
+    "tools/audits/amplifier-endgame-profile.mjs": "5d903180618686f2a5a2580dc9f34f2da6396663b9fc358f92ffb93eea7eb045",
+    "src/core/graph/solve.ts": "472c8e04e0a24f0a0c3607db6a232035260818aa66ff524892cc43e6377bd1e3",
+    "src/core/graph/types.ts": "60438235f3e8d51d91c501b9083ca0820a718d00c6b6b63fff4493c41c35332f",
+    "src/content/economy/nodes.ts": "df9da8688459cb2e270eaeeab1ec54e29ffffdb5f14bc0d402080f9e5ff5a1cf",
+    "docs/reviews/2026-10-22/ley-composition/search.json.gz": "b7fcd8e7df017e294cc3dfc617942911a7bf949bd9658ab7607e4192d728351d"
+  },
+  "scenarios": [
+    {
+      "id": "seven-cheat",
+      "name": "七阵 · 初始投资",
+      "slots": 7
+    },
+    {
+      "id": "seven-end",
+      "name": "七阵 · 终局投资",
+      "slots": 7
+    },
+    {
+      "id": "end-long",
+      "name": "二十阵 · 十级长链",
+      "slots": 20
+    },
+    {
+      "id": "end-short",
+      "name": "二十阵 · 多源短链",
+      "slots": 20
+    },
+    {
+      "id": "end-parallel",
+      "name": "二十阵 · 三路并行",
+      "slots": 20
+    },
+    {
+      "id": "end-aether",
+      "name": "二十阵 · 以太需求",
+      "slots": 20
+    },
+    {
+      "id": "end-mana",
+      "name": "二十阵 · 魔力需求",
+      "slots": 20
+    }
+  ],
+  "runs": [
+    {
+      "scenario": "seven-cheat",
+      "initial": "r1",
+      "restarts": 7,
+      "evaluations": 5304,
+      "winner": "r7",
+      "score": -0.15588923834790006,
+      "families": {
+        "ring": {
+          "id": "r10",
+          "score": -0.3479423466305963,
+          "kind": "ring",
+          "length": 2.8995195552549697
+        },
+        "axis": {
+          "id": "r11",
+          "score": -0.21609318003583108,
+          "kind": "axis",
+          "length": 1.7647344060462433
+        },
+        "cells": null,
+        "layers": null,
+        "none": {
+          "id": "r7",
+          "score": -0.15588923834790006,
+          "kind": "none",
+          "length": 1.2990769862325018
+        }
+      },
+      "sensitivity": [
+        {
+          "cost": 0,
+          "capacity": 0.01,
+          "winner": {
+            "id": "r7",
+            "score": 1.1102230246251564e-16,
+            "kind": "none",
+            "length": 1.2990769862325018
+          },
+          "families": {
+            "ring": {
+              "id": "r10",
+              "score": 1.1102230246251564e-16,
+              "kind": "ring",
+              "length": 2.8995195552549697
+            },
+            "axis": {
+              "id": "r6",
+              "score": 0,
+              "kind": "axis",
+              "length": 2.667005920651076
+            },
+            "cells": null,
+            "layers": null,
+            "none": {
+              "id": "r7",
+              "score": 1.1102230246251564e-16,
+              "kind": "none",
+              "length": 1.2990769862325018
+            }
+          }
+        },
+        {
+          "cost": 0,
+          "capacity": 1,
+          "winner": {
+            "id": "r7",
+            "score": 1.1102230246251564e-16,
+            "kind": "none",
+            "length": 1.2990769862325018
+          },
+          "families": {
+            "ring": {
+              "id": "r10",
+              "score": 1.1102230246251564e-16,
+              "kind": "ring",
+              "length": 2.8995195552549697
+            },
+            "axis": {
+              "id": "r6",
+              "score": 0,
+              "kind": "axis",
+              "length": 2.667005920651076
+            },
+            "cells": null,
+            "layers": null,
+            "none": {
+              "id": "r7",
+              "score": 1.1102230246251564e-16,
+              "kind": "none",
+              "length": 1.2990769862325018
+            }
+          }
+        },
+        {
+          "cost": 0,
+          "capacity": 100,
+          "winner": {
+            "id": "r7",
+            "score": 1.1102230246251564e-16,
+            "kind": "none",
+            "length": 1.2990769862325018
+          },
+          "families": {
+            "ring": {
+              "id": "r10",
+              "score": 1.1102230246251564e-16,
+              "kind": "ring",
+              "length": 2.8995195552549697
+            },
+            "axis": {
+              "id": "r6",
+              "score": 0,
+              "kind": "axis",
+              "length": 2.667005920651076
+            },
+            "cells": null,
+            "layers": null,
+            "none": {
+              "id": "r7",
+              "score": 1.1102230246251564e-16,
+              "kind": "none",
+              "length": 1.2990769862325018
+            }
+          }
+        },
+        {
+          "cost": 0.06,
+          "capacity": 0.01,
+          "winner": {
+            "id": "r7",
+            "score": -0.07794461917395007,
+            "kind": "none",
+            "length": 1.2990769862325018
+          },
+          "families": {
+            "ring": {
+              "id": "r10",
+              "score": -0.17397117331529804,
+              "kind": "ring",
+              "length": 2.8995195552549697
+            },
+            "axis": {
+              "id": "r11",
+              "score": -0.11020911567305687,
+              "kind": "axis",
+              "length": 1.7647344060462433
+            },
+            "cells": null,
+            "layers": null,
+            "none": {
+              "id": "r7",
+              "score": -0.07794461917395007,
+              "kind": "none",
+              "length": 1.2990769862325018
+            }
+          }
+        },
+        {
+          "cost": 0.06,
+          "capacity": 1,
+          "winner": {
+            "id": "r7",
+            "score": -0.07794461917395007,
+            "kind": "none",
+            "length": 1.2990769862325018
+          },
+          "families": {
+            "ring": {
+              "id": "r10",
+              "score": -0.17397117331529804,
+              "kind": "ring",
+              "length": 2.8995195552549697
+            },
+            "axis": {
+              "id": "r11",
+              "score": -0.11020911567305687,
+              "kind": "axis",
+              "length": 1.7647344060462433
+            },
+            "cells": null,
+            "layers": null,
+            "none": {
+              "id": "r7",
+              "score": -0.07794461917395007,
+              "kind": "none",
+              "length": 1.2990769862325018
+            }
+          }
+        },
+        {
+          "cost": 0.06,
+          "capacity": 100,
+          "winner": {
+            "id": "r7",
+            "score": -0.07794461917395007,
+            "kind": "none",
+            "length": 1.2990769862325018
+          },
+          "families": {
+            "ring": {
+              "id": "r10",
+              "score": -0.17397117331529804,
+              "kind": "ring",
+              "length": 2.8995195552549697
+            },
+            "axis": {
+              "id": "r11",
+              "score": -0.11020911567305687,
+              "kind": "axis",
+              "length": 1.7647344060462433
+            },
+            "cells": null,
+            "layers": null,
+            "none": {
+              "id": "r7",
+              "score": -0.07794461917395007,
+              "kind": "none",
+              "length": 1.2990769862325018
+            }
+          }
+        },
+        {
+          "cost": 0.12,
+          "capacity": 0.01,
+          "winner": {
+            "id": "r7",
+            "score": -0.15588923834790006,
+            "kind": "none",
+            "length": 1.2990769862325018
+          },
+          "families": {
+            "ring": {
+              "id": "r10",
+              "score": -0.3479423466305963,
+              "kind": "ring",
+              "length": 2.8995195552549697
+            },
+            "axis": {
+              "id": "r11",
+              "score": -0.21609318003583108,
+              "kind": "axis",
+              "length": 1.7647344060462433
+            },
+            "cells": null,
+            "layers": null,
+            "none": {
+              "id": "r7",
+              "score": -0.15588923834790006,
+              "kind": "none",
+              "length": 1.2990769862325018
+            }
+          }
+        },
+        {
+          "cost": 0.12,
+          "capacity": 1,
+          "winner": {
+            "id": "r7",
+            "score": -0.15588923834790006,
+            "kind": "none",
+            "length": 1.2990769862325018
+          },
+          "families": {
+            "ring": {
+              "id": "r10",
+              "score": -0.3479423466305963,
+              "kind": "ring",
+              "length": 2.8995195552549697
+            },
+            "axis": {
+              "id": "r11",
+              "score": -0.21609318003583108,
+              "kind": "axis",
+              "length": 1.7647344060462433
+            },
+            "cells": null,
+            "layers": null,
+            "none": {
+              "id": "r7",
+              "score": -0.15588923834790006,
+              "kind": "none",
+              "length": 1.2990769862325018
+            }
+          }
+        },
+        {
+          "cost": 0.12,
+          "capacity": 100,
+          "winner": {
+            "id": "r7",
+            "score": -0.15588923834790006,
+            "kind": "none",
+            "length": 1.2990769862325018
+          },
+          "families": {
+            "ring": {
+              "id": "r10",
+              "score": -0.3479423466305963,
+              "kind": "ring",
+              "length": 2.8995195552549697
+            },
+            "axis": {
+              "id": "r11",
+              "score": -0.21609318003583108,
+              "kind": "axis",
+              "length": 1.7647344060462433
+            },
+            "cells": null,
+            "layers": null,
+            "none": {
+              "id": "r7",
+              "score": -0.15588923834790006,
+              "kind": "none",
+              "length": 1.2990769862325018
+            }
+          }
+        },
+        {
+          "cost": 0.24,
+          "capacity": 0.01,
+          "winner": {
+            "id": "r7",
+            "score": -0.3117784766958003,
+            "kind": "none",
+            "length": 1.2990769862325018
+          },
+          "families": {
+            "ring": {
+              "id": "r10",
+              "score": -0.6958846932611926,
+              "kind": "ring",
+              "length": 2.8995195552549697
+            },
+            "axis": {
+              "id": "r11",
+              "score": -0.4278613087613804,
+              "kind": "axis",
+              "length": 1.7647344060462433
+            },
+            "cells": null,
+            "layers": null,
+            "none": {
+              "id": "r7",
+              "score": -0.3117784766958003,
+              "kind": "none",
+              "length": 1.2990769862325018
+            }
+          }
+        },
+        {
+          "cost": 0.24,
+          "capacity": 1,
+          "winner": {
+            "id": "r7",
+            "score": -0.3117784766958003,
+            "kind": "none",
+            "length": 1.2990769862325018
+          },
+          "families": {
+            "ring": {
+              "id": "r10",
+              "score": -0.6958846932611926,
+              "kind": "ring",
+              "length": 2.8995195552549697
+            },
+            "axis": {
+              "id": "r11",
+              "score": -0.4278613087613804,
+              "kind": "axis",
+              "length": 1.7647344060462433
+            },
+            "cells": null,
+            "layers": null,
+            "none": {
+              "id": "r7",
+              "score": -0.3117784766958003,
+              "kind": "none",
+              "length": 1.2990769862325018
+            }
+          }
+        },
+        {
+          "cost": 0.24,
+          "capacity": 100,
+          "winner": {
+            "id": "r7",
+            "score": -0.3117784766958003,
+            "kind": "none",
+            "length": 1.2990769862325018
+          },
+          "families": {
+            "ring": {
+              "id": "r10",
+              "score": -0.6958846932611926,
+              "kind": "ring",
+              "length": 2.8995195552549697
+            },
+            "axis": {
+              "id": "r11",
+              "score": -0.4278613087613804,
+              "kind": "axis",
+              "length": 1.7647344060462433
+            },
+            "cells": null,
+            "layers": null,
+            "none": {
+              "id": "r7",
+              "score": -0.3117784766958003,
+              "kind": "none",
+              "length": 1.2990769862325018
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "seven-end",
+      "initial": "r1",
+      "restarts": 7,
+      "evaluations": 5263,
+      "winner": "r7",
+      "score": -0.15588923834790025,
+      "families": {
+        "ring": {
+          "id": "r10",
+          "score": -0.3479423466305964,
+          "kind": "ring",
+          "length": 2.8995195552549697
+        },
+        "axis": {
+          "id": "r11",
+          "score": -0.21560953896923052,
+          "kind": "axis",
+          "length": 1.7647344060462433
+        },
+        "cells": null,
+        "layers": null,
+        "none": {
+          "id": "r7",
+          "score": -0.15588923834790025,
+          "kind": "none",
+          "length": 1.2990769862325018
+        }
+      },
+      "sensitivity": [
+        {
+          "cost": 0,
+          "capacity": 0.01,
+          "winner": {
+            "id": "r12",
+            "score": 1.1102230246251564e-16,
+            "kind": "none",
+            "length": 1.303556097720691
+          },
+          "families": {
+            "ring": {
+              "id": "r10",
+              "score": 0,
+              "kind": "ring",
+              "length": 2.8995195552549697
+            },
+            "axis": {
+              "id": "r6",
+              "score": 0,
+              "kind": "axis",
+              "length": 2.667005920651076
+            },
+            "cells": null,
+            "layers": null,
+            "none": {
+              "id": "r12",
+              "score": 1.1102230246251564e-16,
+              "kind": "none",
+              "length": 1.303556097720691
+            }
+          }
+        },
+        {
+          "cost": 0,
+          "capacity": 1,
+          "winner": {
+            "id": "r12",
+            "score": 1.1102230246251564e-16,
+            "kind": "none",
+            "length": 1.303556097720691
+          },
+          "families": {
+            "ring": {
+              "id": "r10",
+              "score": 0,
+              "kind": "ring",
+              "length": 2.8995195552549697
+            },
+            "axis": {
+              "id": "r6",
+              "score": 0,
+              "kind": "axis",
+              "length": 2.667005920651076
+            },
+            "cells": null,
+            "layers": null,
+            "none": {
+              "id": "r12",
+              "score": 1.1102230246251564e-16,
+              "kind": "none",
+              "length": 1.303556097720691
+            }
+          }
+        },
+        {
+          "cost": 0,
+          "capacity": 100,
+          "winner": {
+            "id": "r12",
+            "score": 1.1102230246251564e-16,
+            "kind": "none",
+            "length": 1.303556097720691
+          },
+          "families": {
+            "ring": {
+              "id": "r10",
+              "score": 0,
+              "kind": "ring",
+              "length": 2.8995195552549697
+            },
+            "axis": {
+              "id": "r6",
+              "score": 0,
+              "kind": "axis",
+              "length": 2.667005920651076
+            },
+            "cells": null,
+            "layers": null,
+            "none": {
+              "id": "r12",
+              "score": 1.1102230246251564e-16,
+              "kind": "none",
+              "length": 1.303556097720691
+            }
+          }
+        },
+        {
+          "cost": 0.06,
+          "capacity": 0.01,
+          "winner": {
+            "id": "r7",
+            "score": -0.07794461917395012,
+            "kind": "none",
+            "length": 1.2990769862325018
+          },
+          "families": {
+            "ring": {
+              "id": "r10",
+              "score": -0.17397117331529818,
+              "kind": "ring",
+              "length": 2.8995195552549697
+            },
+            "axis": {
+              "id": "r11",
+              "score": -0.10972547460645615,
+              "kind": "axis",
+              "length": 1.7647344060462433
+            },
+            "cells": null,
+            "layers": null,
+            "none": {
+              "id": "r7",
+              "score": -0.07794461917395012,
+              "kind": "none",
+              "length": 1.2990769862325018
+            }
+          }
+        },
+        {
+          "cost": 0.06,
+          "capacity": 1,
+          "winner": {
+            "id": "r7",
+            "score": -0.07794461917395012,
+            "kind": "none",
+            "length": 1.2990769862325018
+          },
+          "families": {
+            "ring": {
+              "id": "r10",
+              "score": -0.17397117331529818,
+              "kind": "ring",
+              "length": 2.8995195552549697
+            },
+            "axis": {
+              "id": "r11",
+              "score": -0.10972547460645615,
+              "kind": "axis",
+              "length": 1.7647344060462433
+            },
+            "cells": null,
+            "layers": null,
+            "none": {
+              "id": "r7",
+              "score": -0.07794461917395012,
+              "kind": "none",
+              "length": 1.2990769862325018
+            }
+          }
+        },
+        {
+          "cost": 0.06,
+          "capacity": 100,
+          "winner": {
+            "id": "r7",
+            "score": -0.07794461917395012,
+            "kind": "none",
+            "length": 1.2990769862325018
+          },
+          "families": {
+            "ring": {
+              "id": "r10",
+              "score": -0.17397117331529818,
+              "kind": "ring",
+              "length": 2.8995195552549697
+            },
+            "axis": {
+              "id": "r11",
+              "score": -0.10972547460645615,
+              "kind": "axis",
+              "length": 1.7647344060462433
+            },
+            "cells": null,
+            "layers": null,
+            "none": {
+              "id": "r7",
+              "score": -0.07794461917395012,
+              "kind": "none",
+              "length": 1.2990769862325018
+            }
+          }
+        },
+        {
+          "cost": 0.12,
+          "capacity": 0.01,
+          "winner": {
+            "id": "r7",
+            "score": -0.15588923834790025,
+            "kind": "none",
+            "length": 1.2990769862325018
+          },
+          "families": {
+            "ring": {
+              "id": "r10",
+              "score": -0.3479423466305964,
+              "kind": "ring",
+              "length": 2.8995195552549697
+            },
+            "axis": {
+              "id": "r11",
+              "score": -0.21560953896923052,
+              "kind": "axis",
+              "length": 1.7647344060462433
+            },
+            "cells": null,
+            "layers": null,
+            "none": {
+              "id": "r7",
+              "score": -0.15588923834790025,
+              "kind": "none",
+              "length": 1.2990769862325018
+            }
+          }
+        },
+        {
+          "cost": 0.12,
+          "capacity": 1,
+          "winner": {
+            "id": "r7",
+            "score": -0.15588923834790025,
+            "kind": "none",
+            "length": 1.2990769862325018
+          },
+          "families": {
+            "ring": {
+              "id": "r10",
+              "score": -0.3479423466305964,
+              "kind": "ring",
+              "length": 2.8995195552549697
+            },
+            "axis": {
+              "id": "r11",
+              "score": -0.21560953896923052,
+              "kind": "axis",
+              "length": 1.7647344060462433
+            },
+            "cells": null,
+            "layers": null,
+            "none": {
+              "id": "r7",
+              "score": -0.15588923834790025,
+              "kind": "none",
+              "length": 1.2990769862325018
+            }
+          }
+        },
+        {
+          "cost": 0.12,
+          "capacity": 100,
+          "winner": {
+            "id": "r7",
+            "score": -0.15588923834790025,
+            "kind": "none",
+            "length": 1.2990769862325018
+          },
+          "families": {
+            "ring": {
+              "id": "r10",
+              "score": -0.3479423466305964,
+              "kind": "ring",
+              "length": 2.8995195552549697
+            },
+            "axis": {
+              "id": "r11",
+              "score": -0.21560953896923052,
+              "kind": "axis",
+              "length": 1.7647344060462433
+            },
+            "cells": null,
+            "layers": null,
+            "none": {
+              "id": "r7",
+              "score": -0.15588923834790025,
+              "kind": "none",
+              "length": 1.2990769862325018
+            }
+          }
+        },
+        {
+          "cost": 0.24,
+          "capacity": 0.01,
+          "winner": {
+            "id": "r7",
+            "score": -0.3117784766958005,
+            "kind": "none",
+            "length": 1.2990769862325018
+          },
+          "families": {
+            "ring": {
+              "id": "r10",
+              "score": -0.6958846932611926,
+              "kind": "ring",
+              "length": 2.8995195552549697
+            },
+            "axis": {
+              "id": "r11",
+              "score": -0.4273776676947798,
+              "kind": "axis",
+              "length": 1.7647344060462433
+            },
+            "cells": null,
+            "layers": null,
+            "none": {
+              "id": "r7",
+              "score": -0.3117784766958005,
+              "kind": "none",
+              "length": 1.2990769862325018
+            }
+          }
+        },
+        {
+          "cost": 0.24,
+          "capacity": 1,
+          "winner": {
+            "id": "r7",
+            "score": -0.3117784766958005,
+            "kind": "none",
+            "length": 1.2990769862325018
+          },
+          "families": {
+            "ring": {
+              "id": "r10",
+              "score": -0.6958846932611926,
+              "kind": "ring",
+              "length": 2.8995195552549697
+            },
+            "axis": {
+              "id": "r11",
+              "score": -0.4273776676947798,
+              "kind": "axis",
+              "length": 1.7647344060462433
+            },
+            "cells": null,
+            "layers": null,
+            "none": {
+              "id": "r7",
+              "score": -0.3117784766958005,
+              "kind": "none",
+              "length": 1.2990769862325018
+            }
+          }
+        },
+        {
+          "cost": 0.24,
+          "capacity": 100,
+          "winner": {
+            "id": "r7",
+            "score": -0.3117784766958005,
+            "kind": "none",
+            "length": 1.2990769862325018
+          },
+          "families": {
+            "ring": {
+              "id": "r10",
+              "score": -0.6958846932611926,
+              "kind": "ring",
+              "length": 2.8995195552549697
+            },
+            "axis": {
+              "id": "r11",
+              "score": -0.4273776676947798,
+              "kind": "axis",
+              "length": 1.7647344060462433
+            },
+            "cells": null,
+            "layers": null,
+            "none": {
+              "id": "r7",
+              "score": -0.3117784766958005,
+              "kind": "none",
+              "length": 1.2990769862325018
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "end-long",
+      "initial": "r14",
+      "restarts": 14,
+      "evaluations": 14083,
+      "winner": "r85",
+      "score": -0.3160484301137243,
+      "families": {
+        "ring": {
+          "id": "r15",
+          "score": -20.780975088537588,
+          "kind": "ring",
+          "length": 5.335559492543169
+        },
+        "axis": {
+          "id": "r18",
+          "score": -0.5503508704393834,
+          "kind": "axis",
+          "length": 4.586257253661529
+        },
+        "cells": {
+          "id": "r21",
+          "score": -3.3197586190393773,
+          "kind": "cells",
+          "length": 8.133871104940718
+        },
+        "layers": {
+          "id": "r24",
+          "score": -5.902351363629104,
+          "kind": "layers",
+          "length": 9.998370581158406
+        },
+        "none": {
+          "id": "r85",
+          "score": -0.3160484301137243,
+          "kind": "none",
+          "length": 2.561204563674797
+        }
+      },
+      "sensitivity": [
+        {
+          "cost": 0,
+          "capacity": 0.01,
+          "winner": {
+            "id": "r82",
+            "score": -1.6866946957629194,
+            "kind": "none",
+            "length": 2.864183925513228
+          },
+          "families": {
+            "ring": {
+              "id": "r58",
+              "score": -20.13765985124583,
+              "kind": "ring",
+              "length": 6.667102647174147
+            },
+            "axis": {
+              "id": "r18",
+              "score": -1.6866946957629194,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r22",
+              "score": -4.339025068847939,
+              "kind": "cells",
+              "length": 8.199157924293832
+            },
+            "layers": {
+              "id": "r24",
+              "score": -6.688539280155342,
+              "kind": "layers",
+              "length": 9.998370581158406
+            },
+            "none": {
+              "id": "r82",
+              "score": -1.6866946957629194,
+              "kind": "none",
+              "length": 2.864183925513228
+            }
+          }
+        },
+        {
+          "cost": 0,
+          "capacity": 1,
+          "winner": {
+            "id": "r82",
+            "score": 0,
+            "kind": "none",
+            "length": 2.864183925513228
+          },
+          "families": {
+            "ring": {
+              "id": "r58",
+              "score": -20.13765985124583,
+              "kind": "ring",
+              "length": 6.667102647174147
+            },
+            "axis": {
+              "id": "r33",
+              "score": 0,
+              "kind": "axis",
+              "length": 4.72756796089194
+            },
+            "cells": {
+              "id": "r22",
+              "score": -2.3414293938587765,
+              "kind": "cells",
+              "length": 8.199157924293832
+            },
+            "layers": {
+              "id": "r24",
+              "score": -4.702546893890096,
+              "kind": "layers",
+              "length": 9.998370581158406
+            },
+            "none": {
+              "id": "r82",
+              "score": 0,
+              "kind": "none",
+              "length": 2.864183925513228
+            }
+          }
+        },
+        {
+          "cost": 0,
+          "capacity": 100,
+          "winner": {
+            "id": "r27",
+            "score": 1.5418665607828217,
+            "kind": "none",
+            "length": 2.877090670977069
+          },
+          "families": {
+            "ring": {
+              "id": "r58",
+              "score": -20.13765985124583,
+              "kind": "ring",
+              "length": 6.667102647174147
+            },
+            "axis": {
+              "id": "r18",
+              "score": 1.5418665607828217,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r22",
+              "score": -0.9380818851230479,
+              "kind": "cells",
+              "length": 8.199157924293832
+            },
+            "layers": {
+              "id": "r24",
+              "score": -3.377313466985655,
+              "kind": "layers",
+              "length": 9.998370581158406
+            },
+            "none": {
+              "id": "r27",
+              "score": 1.5418665607828217,
+              "kind": "none",
+              "length": 2.877090670977069
+            }
+          }
+        },
+        {
+          "cost": 0.06,
+          "capacity": 0.01,
+          "winner": {
+            "id": "r82",
+            "score": -1.8585457312937133,
+            "kind": "none",
+            "length": 2.864183925513228
+          },
+          "families": {
+            "ring": {
+              "id": "r15",
+              "score": -20.460841518984996,
+              "kind": "ring",
+              "length": 5.335559492543169
+            },
+            "axis": {
+              "id": "r18",
+              "score": -1.9618701309826112,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r22",
+              "score": -4.830974544305569,
+              "kind": "cells",
+              "length": 8.199157924293832
+            },
+            "layers": {
+              "id": "r24",
+              "score": -7.2884415150248465,
+              "kind": "layers",
+              "length": 9.998370581158406
+            },
+            "none": {
+              "id": "r82",
+              "score": -1.8585457312937133,
+              "kind": "none",
+              "length": 2.864183925513228
+            }
+          }
+        },
+        {
+          "cost": 0.06,
+          "capacity": 1,
+          "winner": {
+            "id": "r85",
+            "score": -0.16237615629323648,
+            "kind": "none",
+            "length": 2.561204563674797
+          },
+          "families": {
+            "ring": {
+              "id": "r15",
+              "score": -20.460841518984996,
+              "kind": "ring",
+              "length": 5.335559492543169
+            },
+            "axis": {
+              "id": "r18",
+              "score": -0.2751754352196918,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r21",
+              "score": -2.831726352742934,
+              "kind": "cells",
+              "length": 8.133871104940718
+            },
+            "layers": {
+              "id": "r24",
+              "score": -5.3024491287596005,
+              "kind": "layers",
+              "length": 9.998370581158406
+            },
+            "none": {
+              "id": "r85",
+              "score": -0.16237615629323648,
+              "kind": "none",
+              "length": 2.561204563674797
+            }
+          }
+        },
+        {
+          "cost": 0.06,
+          "capacity": 100,
+          "winner": {
+            "id": "r82",
+            "score": 1.3700155252520279,
+            "kind": "none",
+            "length": 2.864183925513228
+          },
+          "families": {
+            "ring": {
+              "id": "r15",
+              "score": -20.460841518984996,
+              "kind": "ring",
+              "length": 5.335559492543169
+            },
+            "axis": {
+              "id": "r18",
+              "score": 1.26669112556313,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r21",
+              "score": -1.4283198237895864,
+              "kind": "cells",
+              "length": 8.133871104940718
+            },
+            "layers": {
+              "id": "r24",
+              "score": -3.9772157018551595,
+              "kind": "layers",
+              "length": 9.998370581158406
+            },
+            "none": {
+              "id": "r82",
+              "score": 1.3700155252520279,
+              "kind": "none",
+              "length": 2.864183925513228
+            }
+          }
+        },
+        {
+          "cost": 0.12,
+          "capacity": 0.01,
+          "winner": {
+            "id": "r82",
+            "score": -2.030396766824507,
+            "kind": "none",
+            "length": 2.864183925513228
+          },
+          "families": {
+            "ring": {
+              "id": "r15",
+              "score": -20.780975088537588,
+              "kind": "ring",
+              "length": 5.335559492543169
+            },
+            "axis": {
+              "id": "r18",
+              "score": -2.237045566202303,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r21",
+              "score": -5.320716056037007,
+              "kind": "cells",
+              "length": 8.133871104940718
+            },
+            "layers": {
+              "id": "r24",
+              "score": -7.88834374989435,
+              "kind": "layers",
+              "length": 9.998370581158406
+            },
+            "none": {
+              "id": "r82",
+              "score": -2.030396766824507,
+              "kind": "none",
+              "length": 2.864183925513228
+            }
+          }
+        },
+        {
+          "cost": 0.12,
+          "capacity": 1,
+          "winner": {
+            "id": "r85",
+            "score": -0.3160484301137243,
+            "kind": "none",
+            "length": 2.561204563674797
+          },
+          "families": {
+            "ring": {
+              "id": "r15",
+              "score": -20.780975088537588,
+              "kind": "ring",
+              "length": 5.335559492543169
+            },
+            "axis": {
+              "id": "r18",
+              "score": -0.5503508704393834,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r21",
+              "score": -3.3197586190393773,
+              "kind": "cells",
+              "length": 8.133871104940718
+            },
+            "layers": {
+              "id": "r24",
+              "score": -5.902351363629104,
+              "kind": "layers",
+              "length": 9.998370581158406
+            },
+            "none": {
+              "id": "r85",
+              "score": -0.3160484301137243,
+              "kind": "none",
+              "length": 2.561204563674797
+            }
+          }
+        },
+        {
+          "cost": 0.12,
+          "capacity": 100,
+          "winner": {
+            "id": "r55",
+            "score": 1.1993546587786499,
+            "kind": "none",
+            "length": 2.7226082869220916
+          },
+          "families": {
+            "ring": {
+              "id": "r15",
+              "score": -20.780975088537588,
+              "kind": "ring",
+              "length": 5.335559492543169
+            },
+            "axis": {
+              "id": "r18",
+              "score": 0.9915156903434381,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r21",
+              "score": -1.9163520900860296,
+              "kind": "cells",
+              "length": 8.133871104940718
+            },
+            "layers": {
+              "id": "r24",
+              "score": -4.5771179367246635,
+              "kind": "layers",
+              "length": 9.998370581158406
+            },
+            "none": {
+              "id": "r55",
+              "score": 1.1993546587786499,
+              "kind": "none",
+              "length": 2.7226082869220916
+            }
+          }
+        },
+        {
+          "cost": 0.24,
+          "capacity": 0.01,
+          "winner": {
+            "id": "r68",
+            "score": -2.3688779297057168,
+            "kind": "none",
+            "length": 2.5740876925580287
+          },
+          "families": {
+            "ring": {
+              "id": "r15",
+              "score": -21.421242227642765,
+              "kind": "ring",
+              "length": 5.335559492543169
+            },
+            "axis": {
+              "id": "r18",
+              "score": -2.7873964366416866,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r23",
+              "score": -6.294456605502846,
+              "kind": "cells",
+              "length": 8.047088953872475
+            },
+            "layers": {
+              "id": "r24",
+              "score": -9.088148219633359,
+              "kind": "layers",
+              "length": 9.998370581158406
+            },
+            "none": {
+              "id": "r68",
+              "score": -2.3688779297057168,
+              "kind": "none",
+              "length": 2.5740876925580287
+            }
+          }
+        },
+        {
+          "cost": 0.24,
+          "capacity": 1,
+          "winner": {
+            "id": "r85",
+            "score": -0.6233929777547,
+            "kind": "none",
+            "length": 2.561204563674797
+          },
+          "families": {
+            "ring": {
+              "id": "r15",
+              "score": -21.421242227642765,
+              "kind": "ring",
+              "length": 5.335559492543169
+            },
+            "axis": {
+              "id": "r19",
+              "score": -1.085550715134294,
+              "kind": "axis",
+              "length": 4.416646050818976
+            },
+            "cells": {
+              "id": "r23",
+              "score": -4.29350732649203,
+              "kind": "cells",
+              "length": 8.047088953872475
+            },
+            "layers": {
+              "id": "r24",
+              "score": -7.102155833368113,
+              "kind": "layers",
+              "length": 9.998370581158406
+            },
+            "none": {
+              "id": "r85",
+              "score": -0.6233929777547,
+              "kind": "none",
+              "length": 2.561204563674797
+            }
+          }
+        },
+        {
+          "cost": 0.24,
+          "capacity": 100,
+          "winner": {
+            "id": "r68",
+            "score": 0.8739993930474843,
+            "kind": "none",
+            "length": 2.5740876925580287
+          },
+          "families": {
+            "ring": {
+              "id": "r15",
+              "score": -21.421242227642765,
+              "kind": "ring",
+              "length": 5.335559492543169
+            },
+            "axis": {
+              "id": "r18",
+              "score": 0.44116481990405476,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r23",
+              "score": -2.8901009402748397,
+              "kind": "cells",
+              "length": 8.047088953872475
+            },
+            "layers": {
+              "id": "r24",
+              "score": -5.776922406463672,
+              "kind": "layers",
+              "length": 9.998370581158406
+            },
+            "none": {
+              "id": "r68",
+              "score": 0.8739993930474843,
+              "kind": "none",
+              "length": 2.5740876925580287
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "end-short",
+      "initial": "r14",
+      "restarts": 14,
+      "evaluations": 13944,
+      "winner": "r86",
+      "score": -0.2753315960050682,
+      "families": {
+        "ring": {
+          "id": "r45",
+          "score": -17.435553188841247,
+          "kind": "ring",
+          "length": 5.319008234043329
+        },
+        "axis": {
+          "id": "r19",
+          "score": -0.5468961136131407,
+          "kind": "axis",
+          "length": 4.416646050818976
+        },
+        "cells": {
+          "id": "r35",
+          "score": -1.8883642323752954,
+          "kind": "cells",
+          "length": 7.014251355213964
+        },
+        "layers": {
+          "id": "r38",
+          "score": -2.5547883959937634,
+          "kind": "layers",
+          "length": 9.969325477671699
+        },
+        "none": {
+          "id": "r86",
+          "score": -0.2753315960050682,
+          "kind": "none",
+          "length": 2.128271260501235
+        }
+      },
+      "sensitivity": [
+        {
+          "cost": 0,
+          "capacity": 0.01,
+          "winner": {
+            "id": "r82",
+            "score": -1.4548092442140819,
+            "kind": "none",
+            "length": 2.864183925513228
+          },
+          "families": {
+            "ring": {
+              "id": "r45",
+              "score": -16.797272200756048,
+              "kind": "ring",
+              "length": 5.319008234043329
+            },
+            "axis": {
+              "id": "r18",
+              "score": -1.4548092442140819,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r35",
+              "score": -3.025598497526222,
+              "kind": "cells",
+              "length": 7.014251355213964
+            },
+            "layers": {
+              "id": "r38",
+              "score": -3.337424466119811,
+              "kind": "layers",
+              "length": 9.969325477671699
+            },
+            "none": {
+              "id": "r82",
+              "score": -1.4548092442140819,
+              "kind": "none",
+              "length": 2.864183925513228
+            }
+          }
+        },
+        {
+          "cost": 0,
+          "capacity": 1,
+          "winner": {
+            "id": "r82",
+            "score": 0,
+            "kind": "none",
+            "length": 2.864183925513228
+          },
+          "families": {
+            "ring": {
+              "id": "r45",
+              "score": -16.797272200756048,
+              "kind": "ring",
+              "length": 5.319008234043329
+            },
+            "axis": {
+              "id": "r18",
+              "score": 0,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r35",
+              "score": -1.04665406974962,
+              "kind": "cells",
+              "length": 7.014251355213964
+            },
+            "layers": {
+              "id": "r38",
+              "score": -1.3584693386731597,
+              "kind": "layers",
+              "length": 9.969325477671699
+            },
+            "none": {
+              "id": "r82",
+              "score": 0,
+              "kind": "none",
+              "length": 2.864183925513228
+            }
+          }
+        },
+        {
+          "cost": 0,
+          "capacity": 100,
+          "winner": {
+            "id": "r82",
+            "score": 1.4631502642226664,
+            "kind": "none",
+            "length": 2.864183925513228
+          },
+          "families": {
+            "ring": {
+              "id": "r45",
+              "score": -16.797272200756048,
+              "kind": "ring",
+              "length": 5.319008234043329
+            },
+            "axis": {
+              "id": "r18",
+              "score": 1.4631502642226664,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r35",
+              "score": 0.18320983148316788,
+              "kind": "cells",
+              "length": 7.014251355213964
+            },
+            "layers": {
+              "id": "r38",
+              "score": -0.12858030577252988,
+              "kind": "layers",
+              "length": 9.969325477671699
+            },
+            "none": {
+              "id": "r82",
+              "score": 1.4631502642226664,
+              "kind": "none",
+              "length": 2.864183925513228
+            }
+          }
+        },
+        {
+          "cost": 0.06,
+          "capacity": 0.01,
+          "winner": {
+            "id": "r82",
+            "score": -1.6266602797448757,
+            "kind": "none",
+            "length": 2.864183925513228
+          },
+          "families": {
+            "ring": {
+              "id": "r45",
+              "score": -17.116412694798647,
+              "kind": "ring",
+              "length": 5.319008234043329
+            },
+            "axis": {
+              "id": "r18",
+              "score": -1.7299846794337737,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r35",
+              "score": -3.4464535788390602,
+              "kind": "cells",
+              "length": 7.014251355213964
+            },
+            "layers": {
+              "id": "r38",
+              "score": -3.935583994780113,
+              "kind": "layers",
+              "length": 9.969325477671699
+            },
+            "none": {
+              "id": "r82",
+              "score": -1.6266602797448757,
+              "kind": "none",
+              "length": 2.864183925513228
+            }
+          }
+        },
+        {
+          "cost": 0.06,
+          "capacity": 1,
+          "winner": {
+            "id": "r86",
+            "score": -0.147635320374994,
+            "kind": "none",
+            "length": 2.128271260501235
+          },
+          "families": {
+            "ring": {
+              "id": "r45",
+              "score": -17.116412694798647,
+              "kind": "ring",
+              "length": 5.319008234043329
+            },
+            "axis": {
+              "id": "r18",
+              "score": -0.2751754352196919,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r35",
+              "score": -1.4675091510624578,
+              "kind": "cells",
+              "length": 7.014251355213964
+            },
+            "layers": {
+              "id": "r38",
+              "score": -1.9566288673334615,
+              "kind": "layers",
+              "length": 9.969325477671699
+            },
+            "none": {
+              "id": "r86",
+              "score": -0.147635320374994,
+              "kind": "none",
+              "length": 2.128271260501235
+            }
+          }
+        },
+        {
+          "cost": 0.06,
+          "capacity": 100,
+          "winner": {
+            "id": "r55",
+            "score": 1.297489391252317,
+            "kind": "none",
+            "length": 2.7226082869220916
+          },
+          "families": {
+            "ring": {
+              "id": "r45",
+              "score": -17.116412694798647,
+              "kind": "ring",
+              "length": 5.319008234043329
+            },
+            "axis": {
+              "id": "r18",
+              "score": 1.1879748290029746,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r35",
+              "score": -0.2376452498296699,
+              "kind": "cells",
+              "length": 7.014251355213964
+            },
+            "layers": {
+              "id": "r38",
+              "score": -0.7267398344328316,
+              "kind": "layers",
+              "length": 9.969325477671699
+            },
+            "none": {
+              "id": "r55",
+              "score": 1.297489391252317,
+              "kind": "none",
+              "length": 2.7226082869220916
+            }
+          }
+        },
+        {
+          "cost": 0.12,
+          "capacity": 0.01,
+          "winner": {
+            "id": "r55",
+            "score": -1.7958202497490947,
+            "kind": "none",
+            "length": 2.7226082869220916
+          },
+          "families": {
+            "ring": {
+              "id": "r45",
+              "score": -17.435553188841247,
+              "kind": "ring",
+              "length": 5.319008234043329
+            },
+            "axis": {
+              "id": "r18",
+              "score": -2.0051601146534654,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r49",
+              "score": -3.8405791689796196,
+              "kind": "cells",
+              "length": 5.902677135592407
+            },
+            "layers": {
+              "id": "r38",
+              "score": -4.533743523440415,
+              "kind": "layers",
+              "length": 9.969325477671699
+            },
+            "none": {
+              "id": "r55",
+              "score": -1.7958202497490947,
+              "kind": "none",
+              "length": 2.7226082869220916
+            }
+          }
+        },
+        {
+          "cost": 0.12,
+          "capacity": 1,
+          "winner": {
+            "id": "r86",
+            "score": -0.2753315960050682,
+            "kind": "none",
+            "length": 2.128271260501235
+          },
+          "families": {
+            "ring": {
+              "id": "r45",
+              "score": -17.435553188841247,
+              "kind": "ring",
+              "length": 5.319008234043329
+            },
+            "axis": {
+              "id": "r19",
+              "score": -0.5468961136131407,
+              "kind": "axis",
+              "length": 4.416646050818976
+            },
+            "cells": {
+              "id": "r35",
+              "score": -1.8883642323752954,
+              "kind": "cells",
+              "length": 7.014251355213964
+            },
+            "layers": {
+              "id": "r38",
+              "score": -2.5547883959937634,
+              "kind": "layers",
+              "length": 9.969325477671699
+            },
+            "none": {
+              "id": "r86",
+              "score": -0.2753315960050682,
+              "kind": "none",
+              "length": 2.128271260501235
+            }
+          }
+        },
+        {
+          "cost": 0.12,
+          "capacity": 100,
+          "winner": {
+            "id": "r55",
+            "score": 1.1341328940369915,
+            "kind": "none",
+            "length": 2.7226082869220916
+          },
+          "families": {
+            "ring": {
+              "id": "r45",
+              "score": -17.435553188841247,
+              "kind": "ring",
+              "length": 5.319008234043329
+            },
+            "axis": {
+              "id": "r18",
+              "score": 0.912799393783283,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r35",
+              "score": -0.6585003311425075,
+              "kind": "cells",
+              "length": 7.014251355213964
+            },
+            "layers": {
+              "id": "r38",
+              "score": -1.3248993630931336,
+              "kind": "layers",
+              "length": 9.969325477671699
+            },
+            "none": {
+              "id": "r55",
+              "score": 1.1341328940369915,
+              "kind": "none",
+              "length": 2.7226082869220916
+            }
+          }
+        },
+        {
+          "cost": 0.24,
+          "capacity": 0.01,
+          "winner": {
+            "id": "r55",
+            "score": -2.1225332441797455,
+            "kind": "none",
+            "length": 2.7226082869220916
+          },
+          "families": {
+            "ring": {
+              "id": "r45",
+              "score": -18.073834176926447,
+              "kind": "ring",
+              "length": 5.319008234043329
+            },
+            "axis": {
+              "id": "r18",
+              "score": -2.555510985092849,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r49",
+              "score": -4.548900425250709,
+              "kind": "cells",
+              "length": 5.902677135592407
+            },
+            "layers": {
+              "id": "r38",
+              "score": -5.730062580761019,
+              "kind": "layers",
+              "length": 9.969325477671699
+            },
+            "none": {
+              "id": "r55",
+              "score": -2.1225332441797455,
+              "kind": "none",
+              "length": 2.7226082869220916
+            }
+          }
+        },
+        {
+          "cost": 0.24,
+          "capacity": 1,
+          "winner": {
+            "id": "r86",
+            "score": -0.5307241472652164,
+            "kind": "none",
+            "length": 2.128271260501235
+          },
+          "families": {
+            "ring": {
+              "id": "r45",
+              "score": -18.073834176926447,
+              "kind": "ring",
+              "length": 5.319008234043329
+            },
+            "axis": {
+              "id": "r19",
+              "score": -1.0768936397114177,
+              "kind": "axis",
+              "length": 4.416646050818976
+            },
+            "cells": {
+              "id": "r49",
+              "score": -2.6307612455309726,
+              "kind": "cells",
+              "length": 5.902677135592407
+            },
+            "layers": {
+              "id": "r38",
+              "score": -3.7511074533143676,
+              "kind": "layers",
+              "length": 9.969325477671699
+            },
+            "none": {
+              "id": "r86",
+              "score": -0.5307241472652164,
+              "kind": "none",
+              "length": 2.128271260501235
+            }
+          }
+        },
+        {
+          "cost": 0.24,
+          "capacity": 100,
+          "winner": {
+            "id": "r55",
+            "score": 0.807419899606341,
+            "kind": "none",
+            "length": 2.7226082869220916
+          },
+          "families": {
+            "ring": {
+              "id": "r45",
+              "score": -18.073834176926447,
+              "kind": "ring",
+              "length": 5.319008234043329
+            },
+            "axis": {
+              "id": "r18",
+              "score": 0.36244852334389954,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r49",
+              "score": -1.433016696759187,
+              "kind": "cells",
+              "length": 5.902677135592407
+            },
+            "layers": {
+              "id": "r38",
+              "score": -2.5212184204137373,
+              "kind": "layers",
+              "length": 9.969325477671699
+            },
+            "none": {
+              "id": "r55",
+              "score": 0.807419899606341,
+              "kind": "none",
+              "length": 2.7226082869220916
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "end-parallel",
+      "initial": "r14",
+      "restarts": 14,
+      "evaluations": 14016,
+      "winner": "r87",
+      "score": 12.611485768959888,
+      "families": {
+        "ring": {
+          "id": "r44",
+          "score": -5.670022703897397,
+          "kind": "ring",
+          "length": 6.667102647174147
+        },
+        "axis": {
+          "id": "r19",
+          "score": 12.351227350947989,
+          "kind": "axis",
+          "length": 4.416646050818976
+        },
+        "cells": {
+          "id": "r49",
+          "score": 10.756594654408252,
+          "kind": "cells",
+          "length": 5.902677135592407
+        },
+        "layers": {
+          "id": "r52",
+          "score": 7.111896132841505,
+          "kind": "layers",
+          "length": 9.9506200688902
+        },
+        "none": {
+          "id": "r87",
+          "score": 12.611485768959888,
+          "kind": "none",
+          "length": 2.259886379713058
+        }
+      },
+      "sensitivity": [
+        {
+          "cost": 0,
+          "capacity": 0.01,
+          "winner": {
+            "id": "r82",
+            "score": 11.325811640914205,
+            "kind": "none",
+            "length": 2.864183925513228
+          },
+          "families": {
+            "ring": {
+              "id": "r44",
+              "score": -4.869970386236499,
+              "kind": "ring",
+              "length": 6.667102647174147
+            },
+            "axis": {
+              "id": "r18",
+              "score": 11.325811640914205,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r50",
+              "score": 9.489886101167764,
+              "kind": "cells",
+              "length": 6.742541629796069
+            },
+            "layers": {
+              "id": "r52",
+              "score": 6.327091130042152,
+              "kind": "layers",
+              "length": 9.9506200688902
+            },
+            "none": {
+              "id": "r82",
+              "score": 11.325811640914205,
+              "kind": "none",
+              "length": 2.864183925513228
+            }
+          }
+        },
+        {
+          "cost": 0,
+          "capacity": 1,
+          "winner": {
+            "id": "r82",
+            "score": 12.897599948226151,
+            "kind": "none",
+            "length": 2.864183925513228
+          },
+          "families": {
+            "ring": {
+              "id": "r44",
+              "score": -4.869970386236499,
+              "kind": "ring",
+              "length": 6.667102647174147
+            },
+            "axis": {
+              "id": "r18",
+              "score": 12.897599948226151,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r50",
+              "score": 11.486800833972644,
+              "kind": "cells",
+              "length": 6.742541629796069
+            },
+            "layers": {
+              "id": "r52",
+              "score": 8.305970541108328,
+              "kind": "layers",
+              "length": 9.9506200688902
+            },
+            "none": {
+              "id": "r82",
+              "score": 12.897599948226151,
+              "kind": "none",
+              "length": 2.864183925513228
+            }
+          }
+        },
+        {
+          "cost": 0,
+          "capacity": 100,
+          "winner": {
+            "id": "r82",
+            "score": 14.44609267923878,
+            "kind": "none",
+            "length": 2.864183925513228
+          },
+          "families": {
+            "ring": {
+              "id": "r44",
+              "score": -4.869970386236499,
+              "kind": "ring",
+              "length": 6.667102647174147
+            },
+            "axis": {
+              "id": "r18",
+              "score": 14.44609267923878,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r50",
+              "score": 12.855671587556781,
+              "kind": "cells",
+              "length": 6.742541629796069
+            },
+            "layers": {
+              "id": "r52",
+              "score": 9.53585822533517,
+              "kind": "layers",
+              "length": 9.9506200688902
+            },
+            "none": {
+              "id": "r82",
+              "score": 14.44609267923878,
+              "kind": "none",
+              "length": 2.864183925513228
+            }
+          }
+        },
+        {
+          "cost": 0.06,
+          "capacity": 0.01,
+          "winner": {
+            "id": "r82",
+            "score": 11.15396060538341,
+            "kind": "none",
+            "length": 2.864183925513228
+          },
+          "families": {
+            "ring": {
+              "id": "r44",
+              "score": -5.269996545066947,
+              "kind": "ring",
+              "length": 6.667102647174147
+            },
+            "axis": {
+              "id": "r18",
+              "score": 11.050636205694513,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r49",
+              "score": 9.11384054974801,
+              "kind": "cells",
+              "length": 5.902677135592407
+            },
+            "layers": {
+              "id": "r52",
+              "score": 5.730053925908741,
+              "kind": "layers",
+              "length": 9.9506200688902
+            },
+            "none": {
+              "id": "r82",
+              "score": 11.15396060538341,
+              "kind": "none",
+              "length": 2.864183925513228
+            }
+          }
+        },
+        {
+          "cost": 0.06,
+          "capacity": 1,
+          "winner": {
+            "id": "r87",
+            "score": 12.74707895174267,
+            "kind": "none",
+            "length": 2.259886379713058
+          },
+          "families": {
+            "ring": {
+              "id": "r44",
+              "score": -5.269996545066947,
+              "kind": "ring",
+              "length": 6.667102647174147
+            },
+            "axis": {
+              "id": "r18",
+              "score": 12.62242451300646,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r49",
+              "score": 11.110755282543797,
+              "kind": "cells",
+              "length": 5.902677135592407
+            },
+            "layers": {
+              "id": "r52",
+              "score": 7.7089333369749165,
+              "kind": "layers",
+              "length": 9.9506200688902
+            },
+            "none": {
+              "id": "r87",
+              "score": 12.74707895174267,
+              "kind": "none",
+              "length": 2.259886379713058
+            }
+          }
+        },
+        {
+          "cost": 0.06,
+          "capacity": 100,
+          "winner": {
+            "id": "r55",
+            "score": 14.276662846707222,
+            "kind": "none",
+            "length": 2.7226082869220916
+          },
+          "families": {
+            "ring": {
+              "id": "r44",
+              "score": -5.269996545066947,
+              "kind": "ring",
+              "length": 6.667102647174147
+            },
+            "axis": {
+              "id": "r18",
+              "score": 14.170917244019087,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r49",
+              "score": 12.479626036127774,
+              "kind": "cells",
+              "length": 5.902677135592407
+            },
+            "layers": {
+              "id": "r52",
+              "score": 8.93882102120176,
+              "kind": "layers",
+              "length": 9.9506200688902
+            },
+            "none": {
+              "id": "r55",
+              "score": 14.276662846707222,
+              "kind": "none",
+              "length": 2.7226082869220916
+            }
+          }
+        },
+        {
+          "cost": 0.12,
+          "capacity": 0.01,
+          "winner": {
+            "id": "r55",
+            "score": 10.983921831010955,
+            "kind": "none",
+            "length": 2.7226082869220916
+          },
+          "families": {
+            "ring": {
+              "id": "r44",
+              "score": -5.670022703897397,
+              "kind": "ring",
+              "length": 6.667102647174147
+            },
+            "axis": {
+              "id": "r18",
+              "score": 10.775460770474822,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r49",
+              "score": 8.759679921612465,
+              "kind": "cells",
+              "length": 5.902677135592407
+            },
+            "layers": {
+              "id": "r52",
+              "score": 5.133016721775329,
+              "kind": "layers",
+              "length": 9.9506200688902
+            },
+            "none": {
+              "id": "r55",
+              "score": 10.983921831010955,
+              "kind": "none",
+              "length": 2.7226082869220916
+            }
+          }
+        },
+        {
+          "cost": 0.12,
+          "capacity": 1,
+          "winner": {
+            "id": "r87",
+            "score": 12.611485768959888,
+            "kind": "none",
+            "length": 2.259886379713058
+          },
+          "families": {
+            "ring": {
+              "id": "r44",
+              "score": -5.670022703897397,
+              "kind": "ring",
+              "length": 6.667102647174147
+            },
+            "axis": {
+              "id": "r19",
+              "score": 12.351227350947989,
+              "kind": "axis",
+              "length": 4.416646050818976
+            },
+            "cells": {
+              "id": "r49",
+              "score": 10.756594654408252,
+              "kind": "cells",
+              "length": 5.902677135592407
+            },
+            "layers": {
+              "id": "r52",
+              "score": 7.111896132841505,
+              "kind": "layers",
+              "length": 9.9506200688902
+            },
+            "none": {
+              "id": "r87",
+              "score": 12.611485768959888,
+              "kind": "none",
+              "length": 2.259886379713058
+            }
+          }
+        },
+        {
+          "cost": 0.12,
+          "capacity": 100,
+          "winner": {
+            "id": "r55",
+            "score": 14.113306349491896,
+            "kind": "none",
+            "length": 2.7226082869220916
+          },
+          "families": {
+            "ring": {
+              "id": "r44",
+              "score": -5.670022703897397,
+              "kind": "ring",
+              "length": 6.667102647174147
+            },
+            "axis": {
+              "id": "r18",
+              "score": 13.895741808799396,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r49",
+              "score": 12.12546540799223,
+              "kind": "cells",
+              "length": 5.902677135592407
+            },
+            "layers": {
+              "id": "r52",
+              "score": 8.341783817068347,
+              "kind": "layers",
+              "length": 9.9506200688902
+            },
+            "none": {
+              "id": "r55",
+              "score": 14.113306349491896,
+              "kind": "none",
+              "length": 2.7226082869220916
+            }
+          }
+        },
+        {
+          "cost": 0.24,
+          "capacity": 0.01,
+          "winner": {
+            "id": "r55",
+            "score": 10.657208836580303,
+            "kind": "none",
+            "length": 2.7226082869220916
+          },
+          "families": {
+            "ring": {
+              "id": "r44",
+              "score": -6.470075021558294,
+              "kind": "ring",
+              "length": 6.667102647174147
+            },
+            "axis": {
+              "id": "r18",
+              "score": 10.225109900035438,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r49",
+              "score": 8.051358665341377,
+              "kind": "cells",
+              "length": 5.902677135592407
+            },
+            "layers": {
+              "id": "r52",
+              "score": 3.938942313508505,
+              "kind": "layers",
+              "length": 9.9506200688902
+            },
+            "none": {
+              "id": "r55",
+              "score": 10.657208836580303,
+              "kind": "none",
+              "length": 2.7226082869220916
+            }
+          }
+        },
+        {
+          "cost": 0.24,
+          "capacity": 1,
+          "winner": {
+            "id": "r87",
+            "score": 12.34029940339432,
+            "kind": "none",
+            "length": 2.259886379713058
+          },
+          "families": {
+            "ring": {
+              "id": "r44",
+              "score": -6.470075021558294,
+              "kind": "ring",
+              "length": 6.667102647174147
+            },
+            "axis": {
+              "id": "r19",
+              "score": 11.821229824849713,
+              "kind": "axis",
+              "length": 4.416646050818976
+            },
+            "cells": {
+              "id": "r49",
+              "score": 10.048273398137164,
+              "kind": "cells",
+              "length": 5.902677135592407
+            },
+            "layers": {
+              "id": "r52",
+              "score": 5.917821724574681,
+              "kind": "layers",
+              "length": 9.9506200688902
+            },
+            "none": {
+              "id": "r87",
+              "score": 12.34029940339432,
+              "kind": "none",
+              "length": 2.259886379713058
+            }
+          }
+        },
+        {
+          "cost": 0.24,
+          "capacity": 100,
+          "winner": {
+            "id": "r55",
+            "score": 13.786593355061246,
+            "kind": "none",
+            "length": 2.7226082869220916
+          },
+          "families": {
+            "ring": {
+              "id": "r44",
+              "score": -6.470075021558294,
+              "kind": "ring",
+              "length": 6.667102647174147
+            },
+            "axis": {
+              "id": "r18",
+              "score": 13.345390938360012,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r49",
+              "score": 11.417144151721141,
+              "kind": "cells",
+              "length": 5.902677135592407
+            },
+            "layers": {
+              "id": "r52",
+              "score": 7.147709408801523,
+              "kind": "layers",
+              "length": 9.9506200688902
+            },
+            "none": {
+              "id": "r55",
+              "score": 13.786593355061246,
+              "kind": "none",
+              "length": 2.7226082869220916
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "end-aether",
+      "initial": "r14",
+      "restarts": 14,
+      "evaluations": 14010,
+      "winner": "r88",
+      "score": -0.27118636556556663,
+      "families": {
+        "ring": {
+          "id": "r15",
+          "score": -23.28815038087648,
+          "kind": "ring",
+          "length": 5.335559492543169
+        },
+        "axis": {
+          "id": "r19",
+          "score": -0.5299975260982771,
+          "kind": "axis",
+          "length": 4.416646050818976
+        },
+        "cells": {
+          "id": "r21",
+          "score": -3.9500445919976888,
+          "kind": "cells",
+          "length": 8.133871104940718
+        },
+        "layers": {
+          "id": "r65",
+          "score": -8.43394760425253,
+          "kind": "layers",
+          "length": 9.997951495291167
+        },
+        "none": {
+          "id": "r88",
+          "score": -0.27118636556556663,
+          "kind": "none",
+          "length": 2.259886379713056
+        }
+      },
+      "sensitivity": [
+        {
+          "cost": 0,
+          "capacity": 0.01,
+          "winner": {
+            "id": "r88",
+            "score": 0,
+            "kind": "none",
+            "length": 2.259886379713056
+          },
+          "families": {
+            "ring": {
+              "id": "r15",
+              "score": -22.6478832417713,
+              "kind": "ring",
+              "length": 5.335559492543169
+            },
+            "axis": {
+              "id": "r19",
+              "score": 0,
+              "kind": "axis",
+              "length": 4.416646050818976
+            },
+            "cells": {
+              "id": "r22",
+              "score": -2.9717781810614308,
+              "kind": "cells",
+              "length": 8.199157924293832
+            },
+            "layers": {
+              "id": "r65",
+              "score": -7.234193424817589,
+              "kind": "layers",
+              "length": 9.997951495291167
+            },
+            "none": {
+              "id": "r88",
+              "score": 0,
+              "kind": "none",
+              "length": 2.259886379713056
+            }
+          }
+        },
+        {
+          "cost": 0,
+          "capacity": 1,
+          "winner": {
+            "id": "r88",
+            "score": 0,
+            "kind": "none",
+            "length": 2.259886379713056
+          },
+          "families": {
+            "ring": {
+              "id": "r15",
+              "score": -22.6478832417713,
+              "kind": "ring",
+              "length": 5.335559492543169
+            },
+            "axis": {
+              "id": "r19",
+              "score": 0,
+              "kind": "axis",
+              "length": 4.416646050818976
+            },
+            "cells": {
+              "id": "r22",
+              "score": -2.9717781810614308,
+              "kind": "cells",
+              "length": 8.199157924293832
+            },
+            "layers": {
+              "id": "r65",
+              "score": -7.234193424817589,
+              "kind": "layers",
+              "length": 9.997951495291167
+            },
+            "none": {
+              "id": "r88",
+              "score": 0,
+              "kind": "none",
+              "length": 2.259886379713056
+            }
+          }
+        },
+        {
+          "cost": 0,
+          "capacity": 100,
+          "winner": {
+            "id": "r88",
+            "score": 0,
+            "kind": "none",
+            "length": 2.259886379713056
+          },
+          "families": {
+            "ring": {
+              "id": "r15",
+              "score": -22.6478832417713,
+              "kind": "ring",
+              "length": 5.335559492543169
+            },
+            "axis": {
+              "id": "r19",
+              "score": 0,
+              "kind": "axis",
+              "length": 4.416646050818976
+            },
+            "cells": {
+              "id": "r22",
+              "score": -2.9717781810614308,
+              "kind": "cells",
+              "length": 8.199157924293832
+            },
+            "layers": {
+              "id": "r65",
+              "score": -7.234193424817589,
+              "kind": "layers",
+              "length": 9.997951495291167
+            },
+            "none": {
+              "id": "r88",
+              "score": 0,
+              "kind": "none",
+              "length": 2.259886379713056
+            }
+          }
+        },
+        {
+          "cost": 0.06,
+          "capacity": 0.01,
+          "winner": {
+            "id": "r88",
+            "score": -0.13559318278278337,
+            "kind": "none",
+            "length": 2.259886379713056
+          },
+          "families": {
+            "ring": {
+              "id": "r15",
+              "score": -22.96801681132389,
+              "kind": "ring",
+              "length": 5.335559492543169
+            },
+            "axis": {
+              "id": "r19",
+              "score": -0.2649987630491385,
+              "kind": "axis",
+              "length": 4.416646050818976
+            },
+            "cells": {
+              "id": "r21",
+              "score": -3.4620123257012456,
+              "kind": "cells",
+              "length": 8.133871104940718
+            },
+            "layers": {
+              "id": "r65",
+              "score": -7.8340705145350595,
+              "kind": "layers",
+              "length": 9.997951495291167
+            },
+            "none": {
+              "id": "r88",
+              "score": -0.13559318278278337,
+              "kind": "none",
+              "length": 2.259886379713056
+            }
+          }
+        },
+        {
+          "cost": 0.06,
+          "capacity": 1,
+          "winner": {
+            "id": "r88",
+            "score": -0.13559318278278337,
+            "kind": "none",
+            "length": 2.259886379713056
+          },
+          "families": {
+            "ring": {
+              "id": "r15",
+              "score": -22.96801681132389,
+              "kind": "ring",
+              "length": 5.335559492543169
+            },
+            "axis": {
+              "id": "r19",
+              "score": -0.2649987630491385,
+              "kind": "axis",
+              "length": 4.416646050818976
+            },
+            "cells": {
+              "id": "r21",
+              "score": -3.4620123257012456,
+              "kind": "cells",
+              "length": 8.133871104940718
+            },
+            "layers": {
+              "id": "r65",
+              "score": -7.8340705145350595,
+              "kind": "layers",
+              "length": 9.997951495291167
+            },
+            "none": {
+              "id": "r88",
+              "score": -0.13559318278278337,
+              "kind": "none",
+              "length": 2.259886379713056
+            }
+          }
+        },
+        {
+          "cost": 0.06,
+          "capacity": 100,
+          "winner": {
+            "id": "r88",
+            "score": -0.13559318278278337,
+            "kind": "none",
+            "length": 2.259886379713056
+          },
+          "families": {
+            "ring": {
+              "id": "r15",
+              "score": -22.96801681132389,
+              "kind": "ring",
+              "length": 5.335559492543169
+            },
+            "axis": {
+              "id": "r19",
+              "score": -0.2649987630491385,
+              "kind": "axis",
+              "length": 4.416646050818976
+            },
+            "cells": {
+              "id": "r21",
+              "score": -3.4620123257012456,
+              "kind": "cells",
+              "length": 8.133871104940718
+            },
+            "layers": {
+              "id": "r65",
+              "score": -7.8340705145350595,
+              "kind": "layers",
+              "length": 9.997951495291167
+            },
+            "none": {
+              "id": "r88",
+              "score": -0.13559318278278337,
+              "kind": "none",
+              "length": 2.259886379713056
+            }
+          }
+        },
+        {
+          "cost": 0.12,
+          "capacity": 0.01,
+          "winner": {
+            "id": "r88",
+            "score": -0.27118636556556663,
+            "kind": "none",
+            "length": 2.259886379713056
+          },
+          "families": {
+            "ring": {
+              "id": "r15",
+              "score": -23.28815038087648,
+              "kind": "ring",
+              "length": 5.335559492543169
+            },
+            "axis": {
+              "id": "r19",
+              "score": -0.5299975260982771,
+              "kind": "axis",
+              "length": 4.416646050818976
+            },
+            "cells": {
+              "id": "r21",
+              "score": -3.9500445919976888,
+              "kind": "cells",
+              "length": 8.133871104940718
+            },
+            "layers": {
+              "id": "r65",
+              "score": -8.43394760425253,
+              "kind": "layers",
+              "length": 9.997951495291167
+            },
+            "none": {
+              "id": "r88",
+              "score": -0.27118636556556663,
+              "kind": "none",
+              "length": 2.259886379713056
+            }
+          }
+        },
+        {
+          "cost": 0.12,
+          "capacity": 1,
+          "winner": {
+            "id": "r88",
+            "score": -0.27118636556556663,
+            "kind": "none",
+            "length": 2.259886379713056
+          },
+          "families": {
+            "ring": {
+              "id": "r15",
+              "score": -23.28815038087648,
+              "kind": "ring",
+              "length": 5.335559492543169
+            },
+            "axis": {
+              "id": "r19",
+              "score": -0.5299975260982771,
+              "kind": "axis",
+              "length": 4.416646050818976
+            },
+            "cells": {
+              "id": "r21",
+              "score": -3.9500445919976888,
+              "kind": "cells",
+              "length": 8.133871104940718
+            },
+            "layers": {
+              "id": "r65",
+              "score": -8.43394760425253,
+              "kind": "layers",
+              "length": 9.997951495291167
+            },
+            "none": {
+              "id": "r88",
+              "score": -0.27118636556556663,
+              "kind": "none",
+              "length": 2.259886379713056
+            }
+          }
+        },
+        {
+          "cost": 0.12,
+          "capacity": 100,
+          "winner": {
+            "id": "r88",
+            "score": -0.27118636556556663,
+            "kind": "none",
+            "length": 2.259886379713056
+          },
+          "families": {
+            "ring": {
+              "id": "r15",
+              "score": -23.28815038087648,
+              "kind": "ring",
+              "length": 5.335559492543169
+            },
+            "axis": {
+              "id": "r19",
+              "score": -0.5299975260982771,
+              "kind": "axis",
+              "length": 4.416646050818976
+            },
+            "cells": {
+              "id": "r21",
+              "score": -3.9500445919976888,
+              "kind": "cells",
+              "length": 8.133871104940718
+            },
+            "layers": {
+              "id": "r65",
+              "score": -8.43394760425253,
+              "kind": "layers",
+              "length": 9.997951495291167
+            },
+            "none": {
+              "id": "r88",
+              "score": -0.27118636556556663,
+              "kind": "none",
+              "length": 2.259886379713056
+            }
+          }
+        },
+        {
+          "cost": 0.24,
+          "capacity": 0.01,
+          "winner": {
+            "id": "r88",
+            "score": -0.5423727311311335,
+            "kind": "none",
+            "length": 2.259886379713056
+          },
+          "families": {
+            "ring": {
+              "id": "r15",
+              "score": -23.92841751998166,
+              "kind": "ring",
+              "length": 5.335559492543169
+            },
+            "axis": {
+              "id": "r19",
+              "score": -1.0599950521965542,
+              "kind": "axis",
+              "length": 4.416646050818976
+            },
+            "cells": {
+              "id": "r23",
+              "score": -4.923793451361842,
+              "kind": "cells",
+              "length": 8.047088953872475
+            },
+            "layers": {
+              "id": "r65",
+              "score": -9.633701783687469,
+              "kind": "layers",
+              "length": 9.997951495291167
+            },
+            "none": {
+              "id": "r88",
+              "score": -0.5423727311311335,
+              "kind": "none",
+              "length": 2.259886379713056
+            }
+          }
+        },
+        {
+          "cost": 0.24,
+          "capacity": 1,
+          "winner": {
+            "id": "r88",
+            "score": -0.5423727311311335,
+            "kind": "none",
+            "length": 2.259886379713056
+          },
+          "families": {
+            "ring": {
+              "id": "r15",
+              "score": -23.92841751998166,
+              "kind": "ring",
+              "length": 5.335559492543169
+            },
+            "axis": {
+              "id": "r19",
+              "score": -1.0599950521965542,
+              "kind": "axis",
+              "length": 4.416646050818976
+            },
+            "cells": {
+              "id": "r23",
+              "score": -4.923793451361842,
+              "kind": "cells",
+              "length": 8.047088953872475
+            },
+            "layers": {
+              "id": "r65",
+              "score": -9.633701783687469,
+              "kind": "layers",
+              "length": 9.997951495291167
+            },
+            "none": {
+              "id": "r88",
+              "score": -0.5423727311311335,
+              "kind": "none",
+              "length": 2.259886379713056
+            }
+          }
+        },
+        {
+          "cost": 0.24,
+          "capacity": 100,
+          "winner": {
+            "id": "r88",
+            "score": -0.5423727311311335,
+            "kind": "none",
+            "length": 2.259886379713056
+          },
+          "families": {
+            "ring": {
+              "id": "r15",
+              "score": -23.92841751998166,
+              "kind": "ring",
+              "length": 5.335559492543169
+            },
+            "axis": {
+              "id": "r19",
+              "score": -1.0599950521965542,
+              "kind": "axis",
+              "length": 4.416646050818976
+            },
+            "cells": {
+              "id": "r23",
+              "score": -4.923793451361842,
+              "kind": "cells",
+              "length": 8.047088953872475
+            },
+            "layers": {
+              "id": "r65",
+              "score": -9.633701783687469,
+              "kind": "layers",
+              "length": 9.997951495291167
+            },
+            "none": {
+              "id": "r88",
+              "score": -0.5423727311311335,
+              "kind": "none",
+              "length": 2.259886379713056
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scenario": "end-mana",
+      "initial": "r14",
+      "restarts": 14,
+      "evaluations": 14124,
+      "winner": "r89",
+      "score": -0.28859661356205574,
+      "families": {
+        "ring": {
+          "id": "r71",
+          "score": -16.50478896231278,
+          "kind": "ring",
+          "length": 5.335559492543169
+        },
+        "axis": {
+          "id": "r18",
+          "score": -0.5503508704393832,
+          "kind": "axis",
+          "length": 4.586257253661529
+        },
+        "cells": {
+          "id": "r49",
+          "score": -2.372671901161332,
+          "kind": "cells",
+          "length": 5.902677135592407
+        },
+        "layers": {
+          "id": "r79",
+          "score": -2.684187771733173,
+          "kind": "layers",
+          "length": 9.957988862099686
+        },
+        "none": {
+          "id": "r89",
+          "score": -0.28859661356205574,
+          "kind": "none",
+          "length": 2.259886379713058
+        }
+      },
+      "sensitivity": [
+        {
+          "cost": 0,
+          "capacity": 0.01,
+          "winner": {
+            "id": "r82",
+            "score": -3.373389391525839,
+            "kind": "none",
+            "length": 2.864183925513228
+          },
+          "families": {
+            "ring": {
+              "id": "r71",
+              "score": -15.8645218232076,
+              "kind": "ring",
+              "length": 5.335559492543169
+            },
+            "axis": {
+              "id": "r18",
+              "score": -3.373389391525839,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r77",
+              "score": -5.484432552321383,
+              "kind": "cells",
+              "length": 8.704948752245917
+            },
+            "layers": {
+              "id": "r79",
+              "score": -5.471756369022025,
+              "kind": "layers",
+              "length": 9.957988862099686
+            },
+            "none": {
+              "id": "r82",
+              "score": -3.373389391525839,
+              "kind": "none",
+              "length": 2.864183925513228
+            }
+          }
+        },
+        {
+          "cost": 0,
+          "capacity": 1,
+          "winner": {
+            "id": "r82",
+            "score": 0,
+            "kind": "none",
+            "length": 2.864183925513228
+          },
+          "families": {
+            "ring": {
+              "id": "r71",
+              "score": -15.8645218232076,
+              "kind": "ring",
+              "length": 5.335559492543169
+            },
+            "axis": {
+              "id": "r33",
+              "score": 0,
+              "kind": "axis",
+              "length": 4.72756796089194
+            },
+            "cells": {
+              "id": "r77",
+              "score": -1.5265672939290054,
+              "kind": "cells",
+              "length": 8.704948752245917
+            },
+            "layers": {
+              "id": "r79",
+              "score": -1.4892291082812101,
+              "kind": "layers",
+              "length": 9.957988862099686
+            },
+            "none": {
+              "id": "r82",
+              "score": 0,
+              "kind": "none",
+              "length": 2.864183925513228
+            }
+          }
+        },
+        {
+          "cost": 0,
+          "capacity": 100,
+          "winner": {
+            "id": "r27",
+            "score": 3.0837331215656434,
+            "kind": "none",
+            "length": 2.877090670977069
+          },
+          "families": {
+            "ring": {
+              "id": "r71",
+              "score": -15.8645218232076,
+              "kind": "ring",
+              "length": 5.335559492543169
+            },
+            "axis": {
+              "id": "r18",
+              "score": 3.0837331215656434,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r51",
+              "score": 1.1522853677265577,
+              "kind": "cells",
+              "length": 6.920955616209669
+            },
+            "layers": {
+              "id": "r79",
+              "score": 1.161672886613661,
+              "kind": "layers",
+              "length": 9.957988862099686
+            },
+            "none": {
+              "id": "r27",
+              "score": 3.0837331215656434,
+              "kind": "none",
+              "length": 2.877090670977069
+            }
+          }
+        },
+        {
+          "cost": 0.06,
+          "capacity": 0.01,
+          "winner": {
+            "id": "r82",
+            "score": -3.545240427056633,
+            "kind": "none",
+            "length": 2.864183925513228
+          },
+          "families": {
+            "ring": {
+              "id": "r71",
+              "score": -16.18465539276019,
+              "kind": "ring",
+              "length": 5.335559492543169
+            },
+            "axis": {
+              "id": "r18",
+              "score": -3.6485648267455306,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r51",
+              "score": -5.95129817624178,
+              "kind": "cells",
+              "length": 6.920955616209669
+            },
+            "layers": {
+              "id": "r79",
+              "score": -6.069235700748005,
+              "kind": "layers",
+              "length": 9.957988862099686
+            },
+            "none": {
+              "id": "r82",
+              "score": -3.545240427056633,
+              "kind": "none",
+              "length": 2.864183925513228
+            }
+          }
+        },
+        {
+          "cost": 0.06,
+          "capacity": 1,
+          "winner": {
+            "id": "r89",
+            "score": -0.15300343077927242,
+            "kind": "none",
+            "length": 2.259886379713058
+          },
+          "families": {
+            "ring": {
+              "id": "r71",
+              "score": -16.18465539276019,
+              "kind": "ring",
+              "length": 5.335559492543169
+            },
+            "axis": {
+              "id": "r18",
+              "score": -0.2751754352196919,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r51",
+              "score": -1.989361130192541,
+              "kind": "cells",
+              "length": 6.920955616209669
+            },
+            "layers": {
+              "id": "r79",
+              "score": -2.086708440007192,
+              "kind": "layers",
+              "length": 9.957988862099686
+            },
+            "none": {
+              "id": "r89",
+              "score": -0.15300343077927242,
+              "kind": "none",
+              "length": 2.259886379713058
+            }
+          }
+        },
+        {
+          "cost": 0.06,
+          "capacity": 100,
+          "winner": {
+            "id": "r82",
+            "score": 2.9118820860348493,
+            "kind": "none",
+            "length": 2.864183925513228
+          },
+          "families": {
+            "ring": {
+              "id": "r71",
+              "score": -16.18465539276019,
+              "kind": "ring",
+              "length": 5.335559492543169
+            },
+            "axis": {
+              "id": "r18",
+              "score": 2.8085576863459516,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r49",
+              "score": 0.764009985017804,
+              "kind": "cells",
+              "length": 5.902677135592407
+            },
+            "layers": {
+              "id": "r79",
+              "score": 0.5641935548876795,
+              "kind": "layers",
+              "length": 9.957988862099686
+            },
+            "none": {
+              "id": "r82",
+              "score": 2.9118820860348493,
+              "kind": "none",
+              "length": 2.864183925513228
+            }
+          }
+        },
+        {
+          "cost": 0.12,
+          "capacity": 0.01,
+          "winner": {
+            "id": "r82",
+            "score": -3.7170914625874265,
+            "kind": "none",
+            "length": 2.864183925513228
+          },
+          "families": {
+            "ring": {
+              "id": "r71",
+              "score": -16.50478896231278,
+              "kind": "ring",
+              "length": 5.335559492543169
+            },
+            "axis": {
+              "id": "r18",
+              "score": -3.9237402619652224,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r51",
+              "score": -6.36655551321436,
+              "kind": "cells",
+              "length": 6.920955616209669
+            },
+            "layers": {
+              "id": "r79",
+              "score": -6.666715032473987,
+              "kind": "layers",
+              "length": 9.957988862099686
+            },
+            "none": {
+              "id": "r82",
+              "score": -3.7170914625874265,
+              "kind": "none",
+              "length": 2.864183925513228
+            }
+          }
+        },
+        {
+          "cost": 0.12,
+          "capacity": 1,
+          "winner": {
+            "id": "r89",
+            "score": -0.28859661356205574,
+            "kind": "none",
+            "length": 2.259886379713058
+          },
+          "families": {
+            "ring": {
+              "id": "r71",
+              "score": -16.50478896231278,
+              "kind": "ring",
+              "length": 5.335559492543169
+            },
+            "axis": {
+              "id": "r18",
+              "score": -0.5503508704393832,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r49",
+              "score": -2.372671901161332,
+              "kind": "cells",
+              "length": 5.902677135592407
+            },
+            "layers": {
+              "id": "r79",
+              "score": -2.684187771733173,
+              "kind": "layers",
+              "length": 9.957988862099686
+            },
+            "none": {
+              "id": "r89",
+              "score": -0.28859661356205574,
+              "kind": "none",
+              "length": 2.259886379713058
+            }
+          }
+        },
+        {
+          "cost": 0.12,
+          "capacity": 100,
+          "winner": {
+            "id": "r82",
+            "score": 2.7400310505040557,
+            "kind": "none",
+            "length": 2.864183925513228
+          },
+          "families": {
+            "ring": {
+              "id": "r71",
+              "score": -16.50478896231278,
+              "kind": "ring",
+              "length": 5.335559492543169
+            },
+            "axis": {
+              "id": "r18",
+              "score": 2.53338225112626,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r49",
+              "score": 0.40984935688225954,
+              "kind": "cells",
+              "length": 5.902677135592407
+            },
+            "layers": {
+              "id": "r79",
+              "score": -0.03328577683830147,
+              "kind": "layers",
+              "length": 9.957988862099686
+            },
+            "none": {
+              "id": "r82",
+              "score": 2.7400310505040557,
+              "kind": "none",
+              "length": 2.864183925513228
+            }
+          }
+        },
+        {
+          "cost": 0.24,
+          "capacity": 0.01,
+          "winner": {
+            "id": "r82",
+            "score": -4.060793533649013,
+            "kind": "none",
+            "length": 2.864183925513228
+          },
+          "families": {
+            "ring": {
+              "id": "r71",
+              "score": -17.14505610141796,
+              "kind": "ring",
+              "length": 5.335559492543169
+            },
+            "axis": {
+              "id": "r18",
+              "score": -4.474091132404606,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r49",
+              "score": -7.080138075152036,
+              "kind": "cells",
+              "length": 5.902677135592407
+            },
+            "layers": {
+              "id": "r79",
+              "score": -7.861673695925949,
+              "kind": "layers",
+              "length": 9.957988862099686
+            },
+            "none": {
+              "id": "r82",
+              "score": -4.060793533649013,
+              "kind": "none",
+              "length": 2.864183925513228
+            }
+          }
+        },
+        {
+          "cost": 0.24,
+          "capacity": 1,
+          "winner": {
+            "id": "r89",
+            "score": -0.5597829791276229,
+            "kind": "none",
+            "length": 2.259886379713058
+          },
+          "families": {
+            "ring": {
+              "id": "r71",
+              "score": -17.14505610141796,
+              "kind": "ring",
+              "length": 5.335559492543169
+            },
+            "axis": {
+              "id": "r18",
+              "score": -1.100701740878767,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r49",
+              "score": -3.080993157432421,
+              "kind": "cells",
+              "length": 5.902677135592407
+            },
+            "layers": {
+              "id": "r79",
+              "score": -3.879146435185135,
+              "kind": "layers",
+              "length": 9.957988862099686
+            },
+            "none": {
+              "id": "r89",
+              "score": -0.5597829791276229,
+              "kind": "none",
+              "length": 2.259886379713058
+            }
+          }
+        },
+        {
+          "cost": 0.24,
+          "capacity": 100,
+          "winner": {
+            "id": "r55",
+            "score": 2.3987093175572993,
+            "kind": "none",
+            "length": 2.7226082869220916
+          },
+          "families": {
+            "ring": {
+              "id": "r71",
+              "score": -17.14505610141796,
+              "kind": "ring",
+              "length": 5.335559492543169
+            },
+            "axis": {
+              "id": "r18",
+              "score": 1.9830313806868765,
+              "kind": "axis",
+              "length": 4.586257253661529
+            },
+            "cells": {
+              "id": "r49",
+              "score": -0.2984718993888293,
+              "kind": "cells",
+              "length": 5.902677135592407
+            },
+            "layers": {
+              "id": "r79",
+              "score": -1.2282444402902635,
+              "kind": "layers",
+              "length": 9.957988862099686
+            },
+            "none": {
+              "id": "r55",
+              "score": 2.3987093175572993,
+              "kind": "none",
+              "length": 2.7226082869220916
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

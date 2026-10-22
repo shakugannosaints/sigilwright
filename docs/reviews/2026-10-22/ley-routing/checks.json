@@ -1,0 +1,10 @@
+{
+  "checks": 44336,
+  "nativeChecks": 34,
+  "maxRelativeError": 1.270095140171179e-13,
+  "candidates": 89,
+  "sourceHashes": 14,
+  "clutterAdditions": 8,
+  "clutterRelative": 0.7551777245849874,
+  "oneGapRelative": 7561154377.166627
+}
