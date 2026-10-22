@@ -93,7 +93,7 @@ export const CONSTRUCT_VARIANTS: Record<string, ConstructVariant[]> = {
     { key: '4', label: '□', icon: 'square', opts: { sides: 4, rot: Math.PI / 4 }, unlock: () => game.isUnlocked('prim', 'square') },
     { key: '6', label: '⬡', icon: 'hex', opts: { sides: 6 }, unlock: () => game.isUnlocked('prim', 'hex') },
   ],
-  rotate: [2, 3, 4, 5, 6, 8].map(n => ({ key: String(n), label: `×${n}`, opts: { n } })),
+  rotate: [2, 3, 4, 5, 6, 7, 8].map(n => ({ key: String(n), label: `×${n}`, opts: { n } })),
   mirror: [
     { key: 'v', label: '│', opts: { axis: Math.PI / 2 } },
     { key: 'h', label: '─', opts: { axis: 0 } },
