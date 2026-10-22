@@ -89,7 +89,7 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
   const ins = ports.filter(p => p.dir === 'in')
   const amp = a.kind === 'amplifier'
   const multiplier = flow?.info.m ?? display?.multipliers?.[nodeId]
-  const enabled = node.cfg?.solveHeld !== 1 && (node.cfg?.disabled !== 1 || a.kind !== 'generator')
+  const enabled = node.cfg?.solveHeld !== 1 && (node.cfg?.disabled !== 1 || a.kind === 'processing')
   const full = !enabled && (!display || display.slotsUsed >= display.slotsMax)
   const separate = node.cfg?.separate === 1
   const wires = game.state.blueprint.links.filter(l => l.from === nodeId)
@@ -101,15 +101,15 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
       <div className="bpn-head">
         <span className="bpn-title serif">{d.name}</span>
         <span className={`bpn-kind ${amp ? 'ley' : ''}`}>{t(`studio.kind.${a.kind}`)}</span>
-        {(a.kind==='generator' || node.cfg?.solveHeld === 1) && <button type="button" className="bpn-toggle nodrag nopan" role="switch" aria-checked={enabled}
-          aria-label={t('bp.generator.switch', { name: d.name })}
-          title={t(full ? 'bp.generator.full' : enabled ? 'bp.generator.turnOff' : 'bp.generator.turnOn')}
+        {(a.kind==='generator' || amp || node.cfg?.solveHeld === 1) && <button type="button" className="bpn-toggle nodrag nopan" role="switch" aria-checked={enabled}
+          aria-label={t(amp ? 'bp.amplifier.switch' : 'bp.generator.switch', { name: d.name })}
+          title={t(full ? 'bp.generator.full' : enabled ? amp ? 'bp.amplifier.turnOff' : 'bp.generator.turnOff' : amp ? 'bp.amplifier.turnOn' : 'bp.generator.turnOn')}
           onPointerDown={e => e.stopPropagation()} onDoubleClick={e => e.stopPropagation()}
           onClick={e => {
             e.stopPropagation()
             if (full) { useUI.getState().toast({ tone: 'plain', titleKey: 'bp.generator.full' }); return }
             nodeActions.beforeEdit()
-            if (game.setGeneratorEnabled(nodeId, !enabled)) { saveNow(); sfx('tap') }
+            if (game.setSigilEnabled(nodeId, !enabled)) { saveNow(); sfx('tap') }
           }}><Icon name="power" size={16} /></button>}
       </div>
       <div className="bpn-body">

@@ -2523,11 +2523,19 @@ export class Game {
     return node.type === 'sigil' && !!node.design && this.productionShape(node.design)?.kind === 'generator'
   }
 
-  /** The switch belongs to the instance. Amplifiers keep their existing behavior. */
-  generatorEnabled(node: BPNode): boolean {
-    if (node.type === 'sigil' && (node.cfg?.solveHeld === 1 || node.design && !this.designReady(node.design))) return false
-    return node.cfg?.disabled !== 1 || !this.isGeneratorNode(node)
+  private isSwitchableSigilNode(node: BPNode): boolean {
+    if (node.type !== 'sigil' || !node.design) return false
+    const kind = this.productionShape(node.design)?.kind
+    return kind === 'generator' || kind === 'amplifier'
   }
+
+  /** Generator and amplifier power is stored on each blueprint instance. */
+  sigilEnabled(node: BPNode): boolean {
+    if (node.type === 'sigil' && (node.cfg?.solveHeld === 1 || node.design && !this.designReady(node.design))) return false
+    return node.cfg?.disabled !== 1 || !this.isSwitchableSigilNode(node)
+  }
+
+  generatorEnabled(node: BPNode): boolean { return this.sigilEnabled(node) }
 
   /** Shared by slot allocation, production, ley geometry and supply validation. */
   private nodeUsesSlot(node: BPNode): boolean {
@@ -2685,9 +2693,13 @@ export class Game {
   }
 
   setGeneratorEnabled(id: string, enabled: boolean): boolean {
+    return this.setSigilEnabled(id, enabled)
+  }
+
+  setSigilEnabled(id: string, enabled: boolean): boolean {
     const n = this.state.blueprint.nodes.find(n => n.id === id)
-    if (!n || (n.design && !this.designReady(n.design)) || !this.isGeneratorNode(n) && n.cfg?.solveHeld !== 1) return false
-    if (this.generatorEnabled(n) === enabled) return true
+    if (!n || (n.design && !this.designReady(n.design)) || !this.isSwitchableSigilNode(n) && n.cfg?.solveHeld !== 1) return false
+    if (this.sigilEnabled(n) === enabled) return true
     if (enabled && this.slotsUsed() >= this.slotsMax()) return false
     n.cfg = { ...n.cfg, disabled: enabled ? 0 : 1, ...(enabled && n.cfg?.solveHeld === 1 ? { solveHeld: 0 } : {}) }
     this.recordAction('node-config', { id, type: n.type, cfg: n.cfg })
@@ -2704,7 +2716,7 @@ export class Game {
       if (cfg.separate !== undefined) this.setMergerSeparate(id, cfg.separate === 1)
       return
     }
-    if (cfg.disabled !== undefined && n.cfg?.disabled === 1 && cfg.disabled !== 1 && this.isGeneratorNode(n)
+    if (cfg.disabled !== undefined && n.cfg?.disabled === 1 && cfg.disabled !== 1 && this.isSwitchableSigilNode(n)
       && this.slotsUsed() >= this.slotsMax()) return
     if (Object.entries(cfg).every(([key, value]) => n.cfg?.[key] === value)) return
     n.cfg = { ...(n.cfg ?? {}), ...cfg }

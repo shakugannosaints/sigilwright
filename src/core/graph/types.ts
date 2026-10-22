@@ -109,7 +109,7 @@ export interface BPNode {
   /** Sigil instance, or the saved processing drawing used by an ink device. */
   design?: string
   /** Node-specific settings, e.g. splitter ratios.
-   * Sigil cfg.disabled = 1 switches off generation; ignored for amplifiers.
+   * Sigil cfg.disabled = 1 switches off a generator or amplifier instance.
    * Missing / 0 keeps the legacy enabled state. */
   cfg?: Record<string, number>
 }

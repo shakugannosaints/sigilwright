@@ -243,22 +243,78 @@ describe('generator instance switch', () => {
     g.setBlueprint(after); expect(g.flow.nodes.get(source)?.active).toBe(false)
   })
 
-  it('does not disable amplifiers or other facilities, including after a design changes kind', () => {
+  it('retains instance power through generator/amplifier changes and excludes other facilities', () => {
     const { g, source, design } = setup()
     g.state.research.push('r.amplifier'); g.invalidate()
     g.setGeneratorEnabled(source, false)
     g.saveDesign(design, ring())
     expect(g.isGeneratorNode(node(g, source))).toBe(false)
-    expect(g.generatorEnabled(node(g, source))).toBe(true)
+    expect(g.generatorEnabled(node(g, source))).toBe(false)
+    expect(g.slotsUsed()).toBe(0)
+    expect(g.flow.nodes.get(source)?.active).toBe(false)
+    expect(g.setSigilEnabled(source, true)).toBe(true)
     expect(g.slotsUsed()).toBe(1)
-    expect(g.flow.nodes.get(source)?.active).toBe(true)
-    expect(g.setGeneratorEnabled(source, false)).toBe(false)
     expect(g.setGeneratorEnabled('n1', false)).toBe(false)
     const ampDesign = g.createDesign('另一个增幅阵', ring())
     expect(g.canAddNode('sigil', ampDesign)).toBe(false)
     expect(g.addNode('sigil', 260, 0, ampDesign)).toBeNull()
+    g.setSigilEnabled(source, false)
     g.saveDesign(design, triangle())
     expect(g.flow.nodes.get(source)?.active).toBe(false)
     expect(g.slotsUsed()).toBe(0)
+  })
+
+  it('stops amplifier transmission, frees its slot and retains ports and wires for resuming', () => {
+    const { g, source } = setup()
+    g.state.research.push('r.amplifier'); g.state.upgrades['u.slots'] = 1; g.invalidate()
+    const amp = g.addNode('sigil', 260, 0, g.createDesign('增幅阵', ring()))!
+    g.connect(source, 'fire', amp, 'in')
+    const output = g.connect(amp, 'fire', 'n1', 'in')!
+    const rate = g.rate('mana'), ports = g.flow.nodes.get(amp)!.ports
+    const wires = structuredClone(g.state.blueprint.links)
+    expect(rate.gt(0)).toBe(true)
+    expect(g.setSigilEnabled(amp, false)).toBe(true)
+    expect(g.slotsUsed()).toBe(1)
+    expect(g.activeSigilNodes().has(amp)).toBe(false)
+    expect(g.flow.nodes.get(amp)?.active).toBe(false)
+    expect(g.flow.links.get(output)?.fire ?? 0).toBe(0)
+    expect(g.rate('mana').eq(0)).toBe(true)
+    expect(g.flow.nodes.get(amp)!.ports).toEqual(ports)
+    g.pruneLinks()
+    expect(g.state.blueprint.links).toEqual(wires)
+    expect(g.setSigilEnabled(amp, true)).toBe(true)
+    expect(g.rate('mana').eq(rate)).toBe(true)
+  })
+
+  it('persists amplifier power, copies off instances and enforces capacity on both enabling paths', () => {
+    const { g } = setup()
+    g.state.research.push('r.amplifier'); g.state.upgrades['u.slots'] = 1; g.invalidate()
+    const amp = g.addNode('sigil', 260, 0, g.createDesign('增幅阵', ring()))!
+    g.setSigilEnabled(amp, false)
+    const copy = g.duplicateNodes([amp])[0]
+    expect(copy).toBeTruthy()
+    expect(g.sigilEnabled(node(g, copy))).toBe(false)
+    expect(g.setSigilEnabled(copy, true)).toBe(true)
+    expect(g.setSigilEnabled(amp, true)).toBe(false)
+    g.setNodeCfg(amp, { disabled: 0 })
+    expect(g.sigilEnabled(node(g, amp))).toBe(false)
+    const h = new Game(importSave(exportSave(g.state)))
+    expect(h.sigilEnabled(node(h, amp))).toBe(false)
+    expect(h.sigilEnabled(node(h, copy))).toBe(true)
+    h.setSigilEnabled(copy, false)
+    expect(h.setSigilEnabled(amp, true)).toBe(true)
+    expect(h.sigilEnabled(node(h, copy))).toBe(false)
+  })
+
+  it('removes off amplifiers from ley points while preserving all positions and lines', () => {
+    const { g } = setup()
+    g.state.ward = 5; g.state.research.push('r.amplifier', 'r.ley'); g.state.upgrades['u.slots'] = 1; g.invalidate()
+    const amp = g.addNode('sigil', 260, 0, g.createDesign('增幅阵', ring()))!
+    const points = g.leyPoints()
+    expect(points.some(p => p.id === amp)).toBe(true)
+    g.setSigilEnabled(amp, false)
+    expect(g.leyPoints()).toEqual(points.filter(p => p.id !== amp))
+    g.setSigilEnabled(amp, true)
+    expect(g.leyPoints()).toEqual(points)
   })
 })
