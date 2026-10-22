@@ -1854,7 +1854,7 @@ export class Game {
     const n = R.leyNamed.get(id)
     return !!n && this.leyOpen()
   }
-  /** Slot-using facilities are ley points; active generator sigils receive the multiplier. */
+  /** Slot-using facilities are ley points; active generators define the mean, amplifiers use the lens. */
   leyPoints(): LeyPoint[] {
     // Resolve legacy default positions before filtering: toggling a generator must
     // not rotate the other points whose layout has not yet been saved.

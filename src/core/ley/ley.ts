@@ -7,7 +7,7 @@ import { analyzeSpellcraft } from './spellcraft'
  *
  * A line is *active* when at least three points lie on it (distance ≤ tol).
  * Ley rules turn incidences into per-point multipliers; named configurations
- * (complete quadrilateral, Pappus, Desargues …) grant a bonus to every generator point.
+ * (complete quadrilateral, Pappus, Desargues …) grant a bonus to every point.
  */
 
 export interface LeyVec { x: number; y: number }
@@ -23,7 +23,7 @@ export interface LeyState {
   pos: Record<string, LeyVec>
   lines: LeyLine[]
 }
-export interface LeyPoint { id: string; x: number; y: number; /** Generator sigil: receives the multiplier. */ gen: boolean }
+export interface LeyPoint { id: string; x: number; y: number; /** Active generator: contributes to the mean multiplier. */ gen: boolean }
 
 export interface LeyCtx {
   tol: number
@@ -73,7 +73,7 @@ export interface LeyNamedDef {
   flavorKey?: string
   icon: string
   order: number
-  /** Multiplier applied to every generator point. */
+  /** Multiplier applied to every point. */
   bonus: number
   /** Minor configuration ("curio"): constant-size reward; `bonus` stays 1. */
   minor?: import('../sigil/defs').CurioInfo
@@ -168,7 +168,7 @@ export function analyzeLey(points: LeyPoint[], lines: LeyLine[], ctx: LeyCtx, ru
     if (!ctx.namedActive || ctx.namedActive(n.id)) namedBonus = Math.max(namedBonus, n.bonus)
   }
   const spellcraft = analyzeSpellcraft(points, lines.slice(0, Math.max(0, ctx.maxLines)), ctx.spellcraft)
-  for (const p of points) mul[p.id] = (mul[p.id] + (p.gen ? spellcraft.bonus[p.id] ?? 0 : 0)) * namedBonus
+  for (const p of points) mul[p.id] = (mul[p.id] + (spellcraft.bonus[p.id] ?? 0)) * namedBonus
   let logSum = 0
   for (const p of gens) logSum += Math.log(mul[p.id])
   return { model, mul, hits, named: found, mean: gens.length ? Math.exp(logSum / gens.length) : 1, spellcraft }

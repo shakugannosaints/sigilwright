@@ -112,11 +112,50 @@ describe('precise ley geometry', () => {
     expect(geometry.radius).toBeCloseTo(.5, 12)
     expect(Math.abs(geometry.sweep)).toBeLessThanOrEqual(LEY_ARC_LIMIT)
   })
-  it('applies new rewards to generator output while retaining the original amplifier lens value', () => {
-    const e = SPELLCRAFT_EXAMPLES[3], points = e.points.map((p, i) => ({ ...p, gen: i === 0 }))
-    const old = run(points, e.strokes, { ...context(), spellcraft: undefined }), next = run(points, e.strokes)
-    expect(next.mul[points[0].id]).toBeGreaterThan(old.mul[points[0].id])
-    for (const p of points.slice(1)) expect(next.mul[p.id]).toBe(old.mul[p.id])
+  it.each(SPELLCRAFT_EXAMPLES)('keeps $id rewards and selected relations identical across array roles', e => {
+    const generators = run(e.points, e.strokes)
+    for (const allAmplifiers of [false, true]) {
+      const points = e.points.map((p, i) => ({ ...p, gen: !allAmplifiers && i === 0 }))
+      const old = run(points, e.strokes, { ...context(), spellcraft: undefined }), next = run(points, e.strokes)
+      expect(next.mul).toEqual(generators.mul)
+      expect(next.spellcraft).toEqual(generators.spellcraft)
+      for (const [id, bonus] of Object.entries(next.spellcraft.bonus)) {
+        expect(bonus).toBeGreaterThan(0)
+        expect(next.mul[id]).toBeGreaterThan(old.mul[id])
+        expect(next.spellcraft.relations.some(r => r.usedBy.includes(id))).toBe(true)
+      }
+      expect(next.mean).toBeCloseTo(allAmplifiers ? 1 : next.mul[points[0].id], 12)
+    }
+  })
+  it('applies the full point multiplier to amplifiers after purchasing the ley lens', () => {
+    const g = game(), e = SPELLCRAFT_EXAMPLES[3]
+    g.state.research.push('r.amplifier', 'r.ley2')
+    g.state.upgrades['u.slots'] = 10; g.state.upgrades['rw.lines'] = 3; g.invalidate()
+    const generator = g.createDesign('generator', addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: .4, rot: 0 }).doc)
+    const amplifier = g.createDesign('amplifier', addShape(emptyDoc(), 'circle', { cx: 0, cy: 0, r: .4 }).doc)
+    const nodes = e.points.map((p, i) => ({ id: p.id, type: 'sigil', design: i === 0 ? generator : amplifier, x: 0, y: 0 }))
+    g.setBlueprint({ nodes, links: [] })
+    g.setLey({ pos: Object.fromEntries(e.points.map(p => [p.id, { x: p.x, y: p.y }])), lines: e.strokes })
+    const base = g.productionShape(amplifier)!
+    expect(base.kind).toBe('amplifier')
+    const layout = g.ley()
+    const old = analyzeLey(g.leyPoints(), e.strokes, { ...g.leyCtx(), spellcraft: undefined }, R.leyRules.all(), R.leyNamed.all())
+    for (const n of nodes.slice(1)) {
+      expect(layout.spellcraft.bonus[n.id]).toBeGreaterThan(0)
+      expect(layout.mul[n.id]).toBeGreaterThan(old.mul[n.id])
+      expect(g.nodeEnv(n).analysis!.m).toBe(base.m)
+    }
+    g.state.res.seal = g.upgradeCost('rw.lens')
+    expect(g.buyUpgradeN('rw.lens', 1)).toBe(1)
+    expect(g.state.res.seal.eq(0)).toBe(true)
+    expect(g.ley().mul).toEqual(layout.mul)
+    expect(g.nodeEnv(nodes[0]).ley).toBe(layout.mul[nodes[0].id])
+    const restored = new Game(deserialize(serialize(g.state)))
+    for (const n of nodes.slice(1)) {
+      expect(g.nodeEnv(n).analysis!.m).toBeCloseTo(base.m * layout.mul[n.id], 12)
+      expect(g.nodeEnv(n).analysis!.T).toBe(base.T)
+      expect(restored.nodeEnv(n).analysis!.m).toBeCloseTo(g.nodeEnv(n).analysis!.m, 12)
+    }
   })
   it('pays for studies, stars and rewrites through the real purchase paths', () => {
     const g = new Game(); g.state.ward = 5; g.state.research.push('r.ley'); g.invalidate()

@@ -12,7 +12,17 @@ import { BAL } from '../src/content/economy/balance'
 import { leyRuleDesc, ruleDesc } from '../src/ui/kit/ruleText'
 import { setLocale, t } from '../src/i18n'
 import { LeyMap } from '../src/ui/ley/LeyMap'
+import { InstanceBonuses } from '../src/ui/studio/GlobalBonuses'
+import { useStudio } from '../src/ui/studio/studioStore'
+import { SPELLCRAFT_EXAMPLES } from '../src/content/ley/spellcraft-examples'
+import { fmtMul, fmtPct } from '../src/core/math/format'
 import * as runtime from '../src/ui/runtime'
+
+// SSR uses the initial store snapshot; render the current editor selection for instance checks.
+vi.mock('../src/ui/studio/studioStore', async importOriginal => {
+  const actual = await importOriginal<typeof import('../src/ui/studio/studioStore')>()
+  return { ...actual, useStudio: Object.assign((selector: (s: ReturnType<typeof actual.useStudio.getState>) => unknown) => selector(actual.useStudio.getState()), actual.useStudio) }
+})
 
 const locales = ['zh-CN', 'en-US'] as const
 beforeAll(() => {
@@ -151,6 +161,34 @@ describe('bonus descriptions follow settlement', () => {
       for (const r of R.leyRules.all()) expect(html).toContain(`data-search-text="${leyRuleDesc(r, g.leyCtx())}"`)
       expect(html).not.toMatch(/\{(?:v|cap|tol)\}/)
     } finally { runtime.replaceGame(original) }
+  })
+
+  it.each(locales)('shows amplifier leycraft beneficiaries and instance bonuses after buying the lens in %s', locale => {
+    setLocale(locale)
+    const g = readyGame(), original = runtime.game, studio = useStudio.getState(), e = SPELLCRAFT_EXAMPLES[0]
+    g.state.research.push('r.amplifier', 'r.ley.tangent'); g.invalidate()
+    const generator = g.createDesign('generator', addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: .4, rot: 0 }).doc)
+    const amplifier = g.createDesign('amplifier', addShape(emptyDoc(), 'circle', { cx: 0, cy: 0, r: .4 }).doc)
+    const points = e.points.slice(0, 2)
+    g.setBlueprint({ nodes: points.map((p, i) => ({ id: p.id, type: 'sigil', design: i === 0 ? generator : amplifier, x: 0, y: 0 })), links: [] })
+    g.setLey({ pos: Object.fromEntries(points.map(p => [p.id, { x: p.x, y: p.y }])), lines: e.strokes.slice(0, 2) })
+    runtime.replaceGame(g)
+    useStudio.setState({ designId: amplifier })
+    try {
+      for (const lens of [false, true]) {
+        if (lens) buyUpgrade(g, 'rw.lens')
+        const html = renderToStaticMarkup(createElement(LeyMap)), count = lens ? 2 : 1
+        expect(html.match(/class="ley-mul"/g)).toHaveLength(count)
+        expect(html).toContain(t('ley.spellcraft.beneficiaries', { n: count }))
+        const instance = renderToStaticMarkup(createElement(InstanceBonuses))
+        expect(instance).toContain(t('studio.bonuses.leyLens'))
+        if (lens) {
+          expect(instance).toContain(t('ley.spellcraft.title'))
+          expect(instance).toContain(fmtPct(g.ley().spellcraft.bonus[points[1].id]))
+          expect(instance).toContain(fmtMul(g.ley().mul[points[1].id]))
+        } else expect(instance).not.toContain(t('ley.spellcraft.title'))
+      }
+    } finally { runtime.replaceGame(original); useStudio.setState(studio) }
   })
 
   it.each(locales)('shows the actual streamline sharing after its rewrite in %s', locale => {

@@ -13,7 +13,9 @@ export interface SpellcraftContext {
 }
 export interface SpellcraftRelation {
   id: string; family: SpellcraftFamily; type: 'tangent' | 'paired' | 'orbit' | 'radial' | 'junction'
-  points: string[]; lines: string[]; tracks: number[]; completion: number; usedBy: string[]
+  points: string[]; lines: string[]; tracks: number[]; completion: number
+  /** Points selecting this relation for their bonus; the economy applies role and unlock requirements. */
+  usedBy: string[]
 }
 export interface SpellcraftAnalysis {
   relations: SpellcraftRelation[]
@@ -100,7 +102,7 @@ export function analyzeSpellcraft(points: LeyPoint[], lines: LeyLine[], ctx?: Sp
     const orbit = [...best('orbit'), ...best('radial')], junction = best('junction')
     const chosen = [...tangents, ...orbit, ...junction]
     if (!chosen.length) continue
-    if (p.gen) for (const relation of chosen) relation.usedBy.push(p.id)
+    for (const relation of chosen) relation.usedBy.push(p.id)
     const families = [tangents, orbit, junction].map((rs, i) => rs.reduce((v, r) => v + r.completion, 0) * ctx.familyStrength[SPELLCRAFT_FAMILIES[i]]).sort((a, b) => b - a)
     // A main structure carries the effect, supporting families refine it. All share a hard ceiling.
     const completion = Math.min(2.5, (families[0] + .35 * (families[1] + families[2])) * Math.min(1.5, Math.max(0, ctx.strength)))

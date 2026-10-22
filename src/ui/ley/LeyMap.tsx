@@ -136,6 +136,14 @@ export function LeyMap() {
     setArcCenter(null); setArcStart(null); setTangentFrom(null); setPointer(null); setFocusRelation(null)
   }, [owner])
   const nodesById = useMemo(() => new Map(game.state.blueprint.nodes.map(n => [n.id, n])), [change])
+  const beneficiaries = useMemo(() => {
+    const active = game.activeSigilNodes(), lens = game.stats.get('ley.lens') >= 1
+    return new Set(pts.filter(p => {
+      if (p.gen) return true
+      const n = nodesById.get(p.id)
+      return lens && active.has(p.id) && n?.type === 'sigil' && n.design && game.productionShape(n.design)?.kind === 'amplifier'
+    }).map(p => p.id))
+  }, [pts, nodesById, change])
   const designs = useMemo(() => {
     const ids = new Set(game.state.blueprint.nodes.flatMap(n => n.type === 'sigil' && n.design ? [n.design] : []))
     return [...ids].flatMap(id => {
@@ -343,9 +351,9 @@ export function LeyMap() {
   const info = useMemo(() => new Map(an.model.lines.map(l => [l.id, l])), [an])
   const labelAt = useMemo(() => placeLabels(
     shown.map(q => ({ id: q.id, x: q.x, y: -q.y })),
-    shown.filter(q => q.gen && (an.mul[q.id] ?? 1) > 1.0001).map(q => q.id),
+    shown.filter(q => beneficiaries.has(q.id) && (an.mul[q.id] ?? 1) > 1.0001).map(q => q.id),
     fontScale,
-  ), [shown, an, fontScale])
+  ), [shown, an, fontScale, beneficiaries])
   /** Lines through the hovered node stay lit; everything else steps back. */
   const focused = an.spellcraft.relations.find(r => r.id === focusRelation)
   const hoverLines = useMemo(() => focused ? new Set(focused.lines) : hoverNode ? new Set([
@@ -482,7 +490,7 @@ export function LeyMap() {
                 <g className="ley-node-art" clipPath={`url(#${thumbPrefix}-art)`}>{design
                   ? <use className="ley-thumb" href={`#${thumbId(design.id)}`} transform={`translate(-0.044 -0.044) scale(${0.088 / 40})`} />
                   : <g className="ley-icon" transform={`translate(-0.03 -0.03) scale(${0.06 / 24})`}><Icon name={R.nodes.get(n?.type ?? '')?.icon ?? 'sigil'} size={24} /></g>}</g>
-                {q.gen && mul > 1.0001 && labelAt[q.id] && <text className="ley-mul" x={labelAt[q.id].dx} y={labelAt[q.id].dy + 0.012 * fontScale}>{fmtMul(mul)}</text>}
+                {beneficiaries.has(q.id) && mul > 1.0001 && labelAt[q.id] && <text className="ley-mul" x={labelAt[q.id].dx} y={labelAt[q.id].dy + 0.012 * fontScale}>{fmtMul(mul)}</text>}
               </g>
             )
           })}
@@ -537,9 +545,12 @@ export function LeyMap() {
               </Tip>
             })}
             {an.spellcraft.relations.length > 0 && <details><summary>{t('ley.spellcraft.relations')}</summary>
-              {an.spellcraft.relations.map(r => <button key={r.id} className="an-line ley-relation" onPointerEnter={() => setFocusRelation(r.id)} onPointerLeave={() => setFocusRelation(null)} onFocus={() => setFocusRelation(r.id)} onBlur={() => setFocusRelation(null)} onClick={() => setFocusRelation(focusRelation === r.id ? null : r.id)}>
-                <span>{t(`ley.relation.${r.type}`)}</span><span className="spacer" /><span className="faint">{t(r.usedBy.length ? 'ley.spellcraft.beneficiaries' : 'ley.spellcraft.candidate', { n: r.usedBy.length })}</span>
-              </button>)}
+              {an.spellcraft.relations.map(r => {
+                const count = r.usedBy.filter(id => beneficiaries.has(id)).length
+                return <button key={r.id} className="an-line ley-relation" onPointerEnter={() => setFocusRelation(r.id)} onPointerLeave={() => setFocusRelation(null)} onFocus={() => setFocusRelation(r.id)} onBlur={() => setFocusRelation(null)} onClick={() => setFocusRelation(focusRelation === r.id ? null : r.id)}>
+                  <span>{t(`ley.relation.${r.type}`)}</span><span className="spacer" /><span className="faint">{t(count ? 'ley.spellcraft.beneficiaries' : 'ley.spellcraft.candidate', { n: count })}</span>
+                </button>
+              })}
             </details>}
             <button className="btn sm ghost" onClick={() => openWiki({ id: 'ley-spellcraft' })}>{t('ley.spellcraft.read')}</button>
           </div>
