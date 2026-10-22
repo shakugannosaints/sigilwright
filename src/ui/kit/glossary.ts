@@ -12,6 +12,8 @@ const entry = (id: string, nameKey: string, bodyKey: string, ...aliases: string[
   return rule ? ruleDesc(rule) : t(bodyKey)
 }, get aliases() { return [...new Set([t(nameKey), ...aliases.map(a => hasKey(a) ? t(a) : a)])] } })
 export const GLOSSARY: readonly GlossaryEntry[] = [
+  entry('leySpellcraft', 'ley.spellcraft.title', 'ley.spellcraft.help'),
+  ...['tangent', 'orbit', 'junction'].map(id => entry(`leySpellcraft.${id}`, `ley.spellcraft.${id}`, `ley.spellcraft.${id}.help`)),
   entry('regionFill','paint.editor.fill','glossary.regionFill.body'),
   entry('strokePaint','paint.editor.stroke','glossary.strokePaint.body'),
   entry('coating','coating.title','coating.help'),

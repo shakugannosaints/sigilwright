@@ -1,4 +1,5 @@
 import type { LeyPoint, LeyState, LeyVec } from './ley'
+import { validStroke } from './geometry'
 
 export interface LeyPreset { id: string; name: string; layout: LeyState }
 export const LEY_PRESET_LIMIT = 12
@@ -31,7 +32,7 @@ export function cleanLeyPresets(raw: unknown): LeyPreset[] {
   return raw.flatMap((p: LeyPreset) => {
     if (!p || typeof p.id !== 'string' || ids.has(p.id) || typeof p.name !== 'string' || !p.name.trim() ||
       !p.layout || !p.layout.pos || typeof p.layout.pos !== 'object' || Array.isArray(p.layout.pos) || !Array.isArray(p.layout.lines)) return []
-    if (!Object.values(p.layout.pos).every(vec) || p.layout.lines.some(l => !l || typeof l.id !== 'string' || !vec(l.a) || !vec(l.b))) return []
+    if (!Object.values(p.layout.pos).every(vec) || p.layout.lines.some(l => !l || typeof l.id !== 'string' || !vec(l.a) || !vec(l.b) || (l.kind && !validStroke(l)))) return []
     ids.add(p.id)
     return [{ id: p.id, name: p.name.trim().slice(0, 40), layout: cloneLey(p.layout) }]
   }).slice(0, LEY_PRESET_LIMIT)

@@ -283,18 +283,18 @@ html:lang(en) .ts-name { font-size: min(var(--title-name-size, 2.75rem), 8cqi); 
 .ley-tools-guide { position: absolute; z-index: 4; top: 16px; left: 80px; width: min(360px, calc(100% - 420px)); padding: 14px 16px; }
 .ley-tools-guide p { margin: 8px 0; line-height: 1.6; }
 .ley-svg { width: min(100%, calc(100vh - 110px)); height: auto; aspect-ratio: 1; overflow: visible; touch-action: none; user-select: none; }
-.ley-svg.tool-line { cursor: var(--cursor-crosshair, crosshair); }
+.ley-svg:is(.tool-line,.tool-segment,.tool-tangent,.tool-arc) { cursor: var(--cursor-crosshair, crosshair); }
 .ley-disk { fill: rgba(9, 14, 30, 0.55); stroke: var(--gold-a3); stroke-width: 0.004; }
 .ley-ring { fill: none; stroke: var(--line-soft); stroke-width: 0.002; stroke-dasharray: 0.01 0.014; }
 .ley-tick { stroke: var(--gold-a3); stroke-width: 0.003; }
-.ley-line .hit { stroke: transparent; stroke-width: 0.03; cursor: var(--cursor-pointer, pointer); }
-.ley-line .vis { stroke-width: 0.0035; pointer-events: none; transition: stroke 0.2s; }
+.ley-line .hit { fill: none; stroke: transparent; stroke-width: 0.03; stroke-linecap: round; cursor: var(--cursor-pointer, pointer); }
+.ley-line .vis { fill: none; stroke-width: 0.0035; pointer-events: none; transition: stroke 0.2s; }
 .ley-line.active .vis { stroke: var(--gold); filter: drop-shadow(0 0 0.006px var(--gold)); }
 .ley-line.idle .vis { stroke: var(--text-2); stroke-dasharray: 0.016 0.012; }
 .ley-line.dormant .vis { stroke: var(--text-3); stroke-dasharray: 0.004 0.014; opacity: 0.6; }
 .ley-line.sel .vis { stroke: var(--ley); stroke-width: 0.005; }
 .ley-line:hover .vis { stroke-width: 0.005; }
-.ley-preview { stroke: var(--ley); stroke-width: 0.003; stroke-dasharray: 0.012 0.01; pointer-events: none; }
+.ley-preview { fill: none; stroke: var(--ley); stroke-width: 0.003; stroke-dasharray: 0.012 0.01; pointer-events: none; }
 .ley-cross { fill: var(--gold-a4); pointer-events: none; }
 .ley-snap { fill: none; stroke: var(--ley); stroke-width: 0.003; pointer-events: none; }
 .ley-svg.tool-move .ley-line .hit { cursor: var(--cursor-move, move); }
@@ -303,7 +303,7 @@ html:lang(en) .ts-name { font-size: min(var(--title-name-size, 2.75rem), 8cqi); 
 .ley-handle:hover .vis { fill: var(--ley); }
 .ley-box { fill: rgba(110, 220, 230, 0.10); stroke: var(--ley); stroke-width: 0.004; stroke-dasharray: 0.014 0.01; pointer-events: none; }
 .ley-node { cursor: var(--cursor-grab, grab); }
-.tool-line .ley-node { cursor: var(--cursor-crosshair, crosshair); }
+.ley-svg:is(.tool-line,.tool-segment,.tool-tangent,.tool-arc) .ley-node { cursor: var(--cursor-crosshair, crosshair); }
 .ley-node-ring { fill: rgba(8, 12, 26, 0.92); stroke: var(--line); stroke-width: 0.003; transition: stroke 0.2s; }
 .ley-node.gen .ley-node-ring { stroke: var(--gold-a3); }
 .ley-node.on .ley-node-ring { stroke: var(--gold); }
@@ -321,6 +321,20 @@ html:lang(en) .ts-name { font-size: min(var(--title-name-size, 2.75rem), 8cqi); 
 .ley-presets option { background: var(--bg-1); }
 .ley-preset-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 7px; }
 .ley-presets .an-sub { line-height: 1.6; }
+.ley-construction { position: absolute; left: 80px; top: 14px; width: min(330px, calc(100% - 420px)); padding: 12px 14px; z-index: 3; font-size: .8125rem; }
+.ley-construction-head, .ley-construction-actions { display: flex; gap: 8px; align-items: center; }
+.ley-construction p { margin: 8px 0; color: var(--text-1); line-height: 1.6; }
+.ley-construction-preview { display: block; margin-top: 8px; color: var(--ley); }
+.ley-arc-readout { position: absolute; bottom: 70px; left: 80px; padding: 8px 12px; color: var(--text-1); font-size: .75rem; pointer-events: none; }
+.ley-camera { position: absolute; bottom: 18px; left: 80px; display: flex; gap: 2px; padding: 4px; z-index: 3; }
+.ley-svg.tool-pan, .ley-svg.tool-pan .ley-node, .ley-svg.tool-pan .ley-line .hit { cursor: var(--cursor-grab, grab); }
+.ley-svg.tool-pan:active { cursor: var(--cursor-grabbing, grabbing); }
+.ley-compass { fill: none; stroke: var(--ley-a3); stroke-width: .002; stroke-dasharray: .01 .01; pointer-events: none; }
+.ley-spellcraft-panel .an-line { width: 100%; gap: 7px; text-align: left; }
+.ley-spellcraft-panel details { margin: 8px 0; color: var(--text-1); font-size: .8125rem; }
+.ley-spellcraft-panel summary { padding: 6px 0; cursor: var(--cursor-pointer, pointer); }
+.ley-spellcraft-panel .btn { margin-top: 8px; }
+.ley-relation:hover, .ley-relation:focus { background: var(--ley-a1); color: var(--ley); }
 .an-note { font-size: var(--fs-func); margin-left: 6px; }
 
 /* ── Album (chapter VI) ─────────────────────────────────────── */

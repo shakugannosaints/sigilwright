@@ -21,9 +21,10 @@ describe('current research and chart price consistency', () => {
         if (level) { g.state.research = [id]; g.state.researchLv[id] = level }
         const predecessor = g.researchCost(id)
         g.state.research = []; g.state.researchLv = {}
-        // Optional coloring is priced as a fraction of its construction gate,
-        // with a separate fixed-bill contract checked below.
-        for (const [currency, cost] of Object.entries(g.researchCost(r.id))) if (!r.campaign && !r.id.startsWith('r.coating.') && predecessor[currency]?.gt(0))
+        // Optional coloring and leycraft branch from an already-paid system gate.
+        // Their fractional bills have independent, every-grade contracts below.
+        const spellcraft = ['r.ley.tangent', 'r.ley.orbit', 'r.ley.junction', 'r.d.ley.spellcraft'].includes(r.id)
+        for (const [currency, cost] of Object.entries(g.researchCost(r.id))) if (!r.campaign && !r.id.startsWith('r.coating.') && !spellcraft && predecessor[currency]?.gt(0))
           expect(cost.gte(predecessor[currency].mul(1 - 1e-12)), `${r.id} ${currency} < ${id}`).toBe(true)
       }
     }
@@ -31,6 +32,20 @@ describe('current research and chart price consistency', () => {
     for (const star of R.stars.all()) for (const id of star.requires)
       if (g.starCurrency(star.id) === g.starCurrency(id))
         expect(g.starCost(star.id).gte(g.starCost(id).mul(1 - 1e-12)), `${star.id} < ${id}`).toBe(true)
+  })
+
+  it('charges optional leycraft as current chapter-V fractions at every grade', () => {
+    const g = new Game()
+    const bills: [string, string, number, number][] = [
+      ['r.ley.tangent', 'r.ley', .15, 0], ['r.ley.orbit', 'r.ley2', .25, 0], ['r.ley.junction', 'r.ley2', .4, 0],
+      ...Array.from({ length: 5 }, (_, level): [string, string, number, number] => ['r.d.ley.spellcraft', 'r.ley2', .1 * 8 ** level, level]),
+    ]
+    for (const [id, source, factor, level] of bills) {
+      g.state.research = level ? [id] : []; g.state.researchLv = { [id]: level }; g.invalidate()
+      const actual = g.researchCost(id), base = g.researchCost(source)
+      expect(Object.keys(actual).sort(), id).toEqual(Object.keys(base).sort())
+      for (const [currency, amount] of Object.entries(base)) expect(actual[currency].div(amount).toNumber(), `${id} ${level} ${currency}`).toBeCloseTo(factor, 10)
+    }
   })
 
   it('checks fixed coloring fractions and every budget and refinement grade independently', () => {

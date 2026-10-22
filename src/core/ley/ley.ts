@@ -1,3 +1,6 @@
+import { onStroke } from './geometry'
+import { analyzeSpellcraft } from './spellcraft'
+
 /**
  * Ley map (chapter V): a unit disk on which each slot-using facility has a position,
  * crossed by straight ley lines. Pure geometry, no economy imports.
@@ -8,7 +11,13 @@
  */
 
 export interface LeyVec { x: number; y: number }
-export interface LeyLine { id: string; a: LeyVec; b: LeyVec }
+export interface LeyLine {
+  id: string; a: LeyVec; b: LeyVec
+  /** Omitted on the original, disk-spanning straight ley lines. */
+  kind?: 'segment' | 'arc'
+  /** Signed tan(sweep / 4); circular arcs are at most 160 degrees. */
+  bulge?: number
+}
 export interface LeyState {
   /** Node id → position in the unit disk. */
   pos: Record<string, LeyVec>
@@ -23,6 +32,7 @@ export interface LeyCtx {
   tune(key: string, fallback: number): number
   /** Geometry remains recognized before its named configuration is formally collected. */
   namedActive?(id: string): boolean
+  spellcraft?: import('./spellcraft').SpellcraftContext
 }
 
 export interface LeyLineInfo {
@@ -79,6 +89,7 @@ export interface LeyAnalysis {
   named: string[]
   /** Geometric mean multiplier across generator points (1 when there are none). */
   mean: number
+  spellcraft: import('./spellcraft').SpellcraftAnalysis
 }
 
 const dist = (p: LeyVec, a: LeyVec, b: LeyVec) => {
@@ -113,7 +124,7 @@ export function buildLeyModel(points: LeyPoint[], lines: LeyLine[], ctx: LeyCtx)
   const infos: LeyLineInfo[] = lines.map((ln, i) => {
     const dx = ln.b.x - ln.a.x, dy = ln.b.y - ln.a.y
     const L = Math.hypot(dx, dy) || 1
-    const on = points.filter(p => dist(p, ln.a, ln.b) <= ctx.tol)
+    const on = points.filter(p => ln.kind ? ln.kind === 'segment' && onStroke(ln, p, ctx.tol) : dist(p, ln.a, ln.b) <= ctx.tol)
       .map(p => ({ id: p.id, t: ((p.x - ln.a.x) * dx + (p.y - ln.a.y) * dy) / L }))
       .sort((u, v) => u.t - v.t)
     const dormant = i >= ctx.maxLines
@@ -156,10 +167,11 @@ export function analyzeLey(points: LeyPoint[], lines: LeyLine[], ctx: LeyCtx, ru
     found.push(n.id)
     if (!ctx.namedActive || ctx.namedActive(n.id)) namedBonus = Math.max(namedBonus, n.bonus)
   }
-  for (const p of points) mul[p.id] *= namedBonus
+  const spellcraft = analyzeSpellcraft(points, lines.slice(0, Math.max(0, ctx.maxLines)), ctx.spellcraft)
+  for (const p of points) mul[p.id] = (mul[p.id] + (p.gen ? spellcraft.bonus[p.id] ?? 0 : 0)) * namedBonus
   let logSum = 0
   for (const p of gens) logSum += Math.log(mul[p.id])
-  return { model, mul, hits, named: found, mean: gens.length ? Math.exp(logSum / gens.length) : 1 }
+  return { model, mul, hits, named: found, mean: gens.length ? Math.exp(logSum / gens.length) : 1, spellcraft }
 }
 
 /** Intersection of two infinite lines (null when parallel). */

@@ -29,6 +29,7 @@ const topics: Record<string, string> = {
   sigil: 'orientation', design: 'orientation', workshop: 'orientation',
 }
 export function topicForTerm(id: string): string {
+  if (id.startsWith('leySpellcraft')) return 'ley-spellcraft'
   if(id.startsWith('paint.'))return 'coating'
   if(id.startsWith('curio.'))return 'trial'
   if(topics[id])return topics[id]

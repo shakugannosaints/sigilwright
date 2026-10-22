@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>精构地脉验证</title></head>
+<body><div id="root"></div><script>
+const prefix = 'sigilwright.fixture.ley-spellcraft.';
+Object.defineProperty(window,'localStorage',{value:{getItem:key=>sessionStorage.getItem(prefix+key),setItem:(key,value)=>sessionStorage.setItem(prefix+key,value),removeItem:key=>sessionStorage.removeItem(prefix+key)}});
+</script><script type="module" src="./ley-spellcraft.tsx"></script></body></html>

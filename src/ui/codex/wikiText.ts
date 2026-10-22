@@ -73,6 +73,7 @@ export function wikiBlockText(block: WikiBlock): string {
     case 'glossary': return wikiGlossary().map(entry => `${entry.name} ${entry.body} ${calculationText(entry.id) ?? ''}`).join(' ')
     case 'reference': return mechanismReferences(block.source).map(entry=>[entry.name,entry.description,...entry.facts,entry.id.startsWith('rule-')?t(exampleForRule(entry.id.slice(5))?.note??'wiki.example.method'):''].join(' ')).join(' ')
     case 'example': {const example=referenceExamples().find(e=>e.id===block.id);return example?[t(example.note),example.script,example.counter??''].join(' '):''}
+    case 'leySpellcraft': return `${t(`wiki.spellcraft.example.${block.id}`)} ${t(`wiki.spellcraft.example.caption.${block.id}`)}`
     case 'recipes': return fusionRecipeRows().flat().join(' ')
     case 'paintBranches': return paintBranchRows().flat().join(' ')
     case 'paintProgress': return paintProgressRows().flat().join(' ')

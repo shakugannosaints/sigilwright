@@ -13,6 +13,7 @@ export type WikiBlock =
   | { kind: 'reference'; source: ReferenceSource }
   | { kind: 'recipes' | 'paintProgress' | 'paintBranches' }
   | { kind:'example';id:string }
+  | { kind:'leySpellcraft';id:string }
 export interface WikiSection { id: string; title: string; blocks: WikiBlock[] }
 export interface WikiEntry { id: string; group: string; title: string; intro: string; sections: WikiSection[]; related: string[] }
 export interface WikiGroup { id: string; title: string; icon: string }
@@ -51,6 +52,23 @@ export const WIKI_GROUPS: WikiGroup[] = [
 ]
 
 export const WIKI_ENTRIES: WikiEntry[] = [
+  { id: 'ley-spellcraft', group: 'flow', title: 'wiki.spellcraft.title', intro: 'wiki.spellcraft.intro', related: ['ley', 'research', 'stars', 'seal'], sections: [
+    { id: 'start', title: 'wiki.spellcraft.start.title', blocks: [{ kind: 'steps', items: [1, 2, 3, 4].map(i => `wiki.spellcraft.start.${i}`) }] },
+    { id: 'relationships', title: 'wiki.spellcraft.rules.title', blocks: [{ kind: 'table', headers: ['wiki.spellcraft.rules.kind', 'wiki.spellcraft.rules.shape', 'wiki.spellcraft.rules.value'], rows: [
+      ['ley.spellcraft.tangent', 'wiki.spellcraft.rules.tangent', 'wiki.spellcraft.rules.tangent.value'],
+      ['ley.spellcraft.orbit', 'wiki.spellcraft.rules.orbit', 'wiki.spellcraft.rules.orbit.value'],
+      ['ley.relation.radial', 'wiki.spellcraft.rules.radial', 'wiki.spellcraft.rules.radial.value'],
+      ['ley.spellcraft.junction', 'wiki.spellcraft.rules.junction', 'wiki.spellcraft.rules.junction.value'],
+    ] }, { kind: 'text', key: 'wiki.spellcraft.rules.space' }] },
+    { id: 'examples', title: 'wiki.spellcraft.examples.title', blocks: [{ kind: 'text', key: 'wiki.spellcraft.examples.intro' },
+      ...['beams', 'orbits', 'junctions', 'combined'].map(id => ({ kind: 'leySpellcraft' as const, id }))] },
+    { id: 'rewards', title: 'wiki.spellcraft.reward.title', blocks: [
+      { kind: 'text', key: 'wiki.spellcraft.reward.0' }, { kind: 'text', key: 'wiki.spellcraft.reward.1' },
+      { kind: 'formula', key: 'wiki.spellcraft.reward.formula' }, { kind: 'text', key: 'wiki.spellcraft.reward.2' },
+      { kind: 'formula', key: 'wiki.spellcraft.reward.final' }, { kind: 'text', key: 'wiki.spellcraft.reward.3' }, { kind: 'text', key: 'wiki.spellcraft.reward.4' },
+    ] },
+    { id: 'tools', title: 'wiki.spellcraft.tools.title', blocks: [0, 1, 2].map(i => ({ kind: 'text', key: `wiki.spellcraft.tools.${i}` })) },
+  ] },
   {id:'research-reference',group:'progress',title:'wiki.catalog.research.title',intro:'wiki.catalog.research.intro',sections:[{id:'entries',title:'wiki.catalog.research.title',blocks:[{kind:'reference',source:'research'}]}],related:['research','law-reference']},
   {id:'upgrade-reference',group:'progress',title:'wiki.catalog.upgrades.title',intro:'wiki.catalog.upgrades.intro',sections:[{id:'entries',title:'wiki.catalog.upgrades.title',blocks:[{kind:'reference',source:'upgrades'}]}],related:['pricing','automation']},
   {id:'star-reference',group:'progress',title:'wiki.catalog.stars.title',intro:'wiki.catalog.stars.intro',sections:[{id:'entries',title:'wiki.catalog.stars.title',blocks:[{kind:'reference',source:'stars'}]}],related:['stars','coating','automation']},
@@ -1503,6 +1521,8 @@ addExamples('inscription','inscription',['ins-word','ins-period','ins-mirror','i
 addExamples('generator','regions',['fusion'])
 addExamples('ley','geometry',['ley-line','ley-cross','ley-ratio','ley-quad','ley-grid','ley-pappus','ley-desargues','ley-trio','ley-hub'])
 WIKI_ENTRIES.find(e=>e.id==='ley')!.sections.push({id:'laws',title:'wiki.example.leyTitle',blocks:[{kind:'reference',source:'ley'}]})
+WIKI_ENTRIES.find(e=>e.id==='ley')!.sections.push({id:'spellcraft',title:'wiki.spellcraft.title',blocks:[{kind:'text',key:'wiki.ley.spellcraft.link'}]})
+WIKI_ENTRIES.find(e=>e.id==='ley')!.related.push('ley-spellcraft')
 WIKI_ENTRIES.find(e=>e.id==='automation')!.sections.push({id:'familiars',title:'up.familiars',blocks:[{kind:'reference',source:'familiars'}]})
 WIKI_ENTRIES.find(e=>e.id==='pricing')!.related.push('upgrade-reference')
 WIKI_ENTRIES.find(e=>e.id==='stars')!.related.push('star-reference')

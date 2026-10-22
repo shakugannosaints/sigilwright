@@ -183,9 +183,14 @@
 /* ── Ley map: disc fills the width, tools along the bottom ── */
 .is-mobile .ley-stage { padding: 8px 8px calc(var(--sheet-bar) + 64px); align-items: center; }
 .is-mobile .ley-svg { width: min(100%, calc(100% - 0px)); max-height: 100%; }
-.is-mobile .ley-tools { left: 50%; top: auto; bottom: calc(var(--sheet-bar) + 8px); transform: translateX(-50%); flex-direction: row; }
-.is-mobile .ley-tools .tool { width: 40px; height: 40px; }
-.is-mobile .ley-tools .tool-sep { width: 1px; height: 22px; margin: 0 4px; }
+.is-mobile .ley-tools { left: 50%; top: auto; bottom: calc(var(--sheet-bar) + 8px); transform: translateX(-50%); flex-direction: row; flex-wrap: wrap; justify-content: center; width: 244px; max-width: calc(100% - 16px); }
+.is-mobile .ley-stage { padding-bottom: calc(var(--sheet-bar) + 104px); }
+.is-mobile .ley-construction { top: 8px; left: 8px; width: min(330px, calc(100% - 16px)); padding: 8px 10px; font-size: .75rem; }
+.is-mobile .ley-construction p { margin: 5px 0; }
+.is-mobile .ley-tools .tool { width: 44px; height: 44px; }
+.is-mobile .ley-tools .tool-sep { display: none; }
+.is-mobile .ley-camera { left: auto; right: 8px; bottom: calc(var(--sheet-bar) + 116px); }
+.is-mobile .ley-arc-readout { left: 8px; bottom: calc(var(--sheet-bar) + 124px); max-width: calc(100% - 100px); }
 .is-mobile .ley-tools-guide { top: 8px; left: 8px; width: calc(100% - 16px); max-height: 45%; overflow-y: auto; }
 
 /* ── Album: two columns, scrolls ── */

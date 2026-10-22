@@ -55,6 +55,7 @@ const P: Record<string, string> = {
   grip: 'M8 5h.01M16 5h.01M8 12h.01M16 12h.01M8 19h.01M16 19h.01',
   computer: 'M3 4.5h18v12H3ZM12 16.5v4M7.5 20.5h9',
   arc: 'M4.5,16.5A9.2,9.2 0 0,1 19.5,16.5M4.5,16.5v.01M19.5,16.5v.01',
+  tangent: 'M3,12L21,6M3,12L21,18M4,10v4M13,12a4,4 0 1,0 8,0a4,4 0 1,0 -8,0',
   rose: rose(5, 8.8),
   cycloid: hypo(3, 9),
   spiral: spiral(9, 6),

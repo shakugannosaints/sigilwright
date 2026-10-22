@@ -1870,7 +1870,14 @@ export class Game {
   leyCtx(): LeyCtx {
     const ctx = this.ctx()
     return { tol: this.stats.get('ley.tol'), maxLines: Math.floor(this.stats.get('ley.lines')), tune: ctx.tune,
-      namedActive: id => this.namedCollected(id, true) }
+      namedActive: id => this.namedCollected(id, true),
+      spellcraft: {
+        tangent: this.hasResearch('r.ley.tangent'), orbit: this.hasResearch('r.ley.orbit'), junction: this.hasResearch('r.ley.junction'),
+        strength: this.stats.get('ley.spellcraft'),
+        familyStrength: { tangent: this.stats.get('ley.spellcraft.tangent'), orbit: this.stats.get('ley.spellcraft.orbit'), junction: this.stats.get('ley.spellcraft.junction') },
+        strokeValue: BAL.ch5.supportCap * ctx.tune('ley.line', BAL.ch5.rules.line) + ctx.tune('ley.ratio', BAL.ch5.rules.ratio),
+        crossingValue: BAL.ch5.crossCap * Math.max(0, ctx.tune('ley.cross', BAL.ch5.rules.cross) - 1),
+      } }
   }
   peekLey(): LeyAnalysis | undefined { return this._ley }
 
@@ -1881,7 +1888,7 @@ export class Game {
     // only changes with its actual layout, node roles, slots and geometric rules.
     // Check those inputs before traversing production programs for generator roles.
     const key = JSON.stringify([this.geometryContextKey(), this.designsKey(), this.stats.get('slots'),
-      ctx.tol, ctx.maxLines, R.leyNamed.all().map(n => this.namedCollected(n.id, true)), this.state.ley,
+      ctx.tol, ctx.maxLines, ctx.spellcraft, R.leyNamed.all().map(n => this.namedCollected(n.id, true)), this.state.ley,
       this.state.blueprint.nodes.map(n => [n.id, n.type, n.design, n.cfg?.disabled, n.cfg?.solveHeld])])
     const a = this.leyGeometry?.library === this.state.designs && this.leyGeometry.key === key ? this.leyGeometry.analysis
       : analyzeLey(this.leyPoints(), this.state.ley.lines, ctx, R.leyRules.all(), R.leyNamed.all())

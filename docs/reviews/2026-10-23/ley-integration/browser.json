@@ -1,0 +1,14 @@
+{
+  "browser": "155.0.4283.62",
+  "checks": [
+    "Research locks keep the original drawing tool available",
+    "Pointer tangent preview, both sides, undo, redo and cancellation",
+    "Finite endpoint edit, original disk-wide drawing and camera pan/zoom preserve geometry",
+    "Seven-stroke combined construction through real pointer input",
+    "Arc endpoint handles preserve the circle centre and radius",
+    "Layout save/restore and SWL2 export/confirmed import",
+    "Relationship highlighting, four wiki sequences, Chinese/English, research and star entries",
+    "390px touch drawing, both tangent sides, three-click arc, camera pan/zoom and 150% English wiki"
+  ],
+  "errors": []
+}

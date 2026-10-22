@@ -159,6 +159,7 @@ export function InstanceBonuses() {
         <div className="an-bonus-sources">
           <div><span>{t(amp ? 'studio.bonuses.leyLens' : 'studio.bonuses.ley')}</span><span className="mono">{fmtMul(ley, nf)}</span></div>
           {eligible && leyParts.filter(p => (p.mul[alias] ?? 1) > 1).map(p => <div key={p.rule.id}><span>{t(p.rule.nameKey)}</span><span className="mono">+{fmtPct(p.mul[alias] - 1)}</span></div>)}
+          {!amp && (layout?.spellcraft.bonus[node.id] ?? 0) > 0 && <div><span>{t('ley.spellcraft.title')}</span><span className="mono">+{fmtPct(layout!.spellcraft.bonus[node.id])}</span></div>}
           {eligible && named && named.bonus > 1 && <div><span>{t(named.nameKey)}</span><span className="mono">{fmtMul(named.bonus, nf)}</span></div>}
           {amp && <div><span>{t('studio.amp.m')}</span><span className="mono">{fmtMul(a.m, nf)}</span></div>}
           {amp && <div><span>{t('studio.amp.T')}</span><span className="mono">{fmt(amplifierCapacity(env), nf)}/s</span></div>}

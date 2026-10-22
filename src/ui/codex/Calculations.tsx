@@ -12,6 +12,7 @@ import { openWiki, useWikiReference, referenceTargetForTerm, topicForTerm } from
 import { useReadingZoom } from '../kit/readingZoom'
 import { mechanismReferences, fusionRecipeRows, paintProgressRows, paintBranchRows } from './mechanismReference'
 import { WikiExample } from './WikiExample'
+import { LeySpellcraftExample } from './LeySpellcraftExample'
 import { exampleForRule,exampleForTool,referenceExamples } from './referenceExamples'
 import { selectWikiArticle, wikiContextMenu } from './wikiCopy'
 
@@ -60,6 +61,7 @@ function Block({ block }: { block: WikiBlock }) {
       {referenceExamples().filter(e=>item.id==='named-'+e.named||e.leyRules?.some(r=>item.id==='ley-'+r)||item.id==='ley-named-'+e.leyNamed).map(e=><WikiExample key={e.id} id={e.id} code={value=><CodeExample value={value}/>}/>)}
     </section>)}</div>
     case 'example': return <WikiExample id={block.id} code={value=><CodeExample value={value}/>}/>
+    case 'leySpellcraft': return <LeySpellcraftExample id={block.id}/>
     case 'recipes': case 'paintProgress': case 'paintBranches': {
       const headers=block.kind==='paintBranches'?['wiki.coating.branches.star','wiki.coating.branches.stage','wiki.coating.branches.effect','wiki.coating.branches.requires']:block.kind==='recipes'?['wiki.catalog.recipes.input','wiki.catalog.recipes.output','wiki.catalog.recipes.ability']:['wiki.coating.progress.stage','wiki.coating.progress.level','wiki.coating.progress.source','wiki.coating.progress.fusion','wiki.coating.progress.reference']
       const rows=block.kind==='paintBranches'?paintBranchRows():block.kind==='recipes'?fusionRecipeRows():paintProgressRows()
