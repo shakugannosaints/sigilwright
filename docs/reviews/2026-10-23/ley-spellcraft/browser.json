@@ -1,0 +1,29 @@
+{
+  "browser": "Microsoft Edge / Playwright",
+  "version": "155.0.4283.62",
+  "frames": 66,
+  "examples": 4,
+  "orders": 2,
+  "offsetChecks": 4,
+  "humanParticipants": 0,
+  "screens": [
+    1440,
+    390
+  ],
+  "interactive": [
+    "scene and construction order",
+    "every individual stroke",
+    "previous next and restart",
+    "range keyboard controls",
+    "load comparison",
+    "offset and restore",
+    "duplicate physical ink",
+    "monochrome line drawing",
+    "hide score",
+    "reveal geometric evidence",
+    "highlight relation participants",
+    "mobile controls"
+  ],
+  "pageErrors": [],
+  "externalRequests": []
+}

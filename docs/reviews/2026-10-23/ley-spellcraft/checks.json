@@ -1,0 +1,627 @@
+{
+  "date": "2026-10-23",
+  "checks": 2801,
+  "frames": 66,
+  "humanParticipants": 0,
+  "nativeEconomy": false,
+  "policy": {
+    "base": 100,
+    "ink": 2,
+    "tolerance": 0.000001,
+    "tangentSingle": 12,
+    "tangentPair": 32,
+    "tangentCapacity": 2,
+    "tracePerMember": 4,
+    "traceCap": 3,
+    "orbitPerLayer": 12,
+    "orbitCap": 3,
+    "radialPerLayer": 12,
+    "crossTwo": 16,
+    "crossThree": 28,
+    "minCrossAngle": 0.2617993877991494
+  },
+  "sourceHashes": {
+    "tools/audits/ley-spellcraft-rules.mjs": "22309a36bdf6bec7213a6bd5242a06f51cbcada82c09fca1599ad94eee0ed2b0",
+    "tools/audits/ley-spellcraft-examples.mjs": "8dbd77b620d1f5c0ea00eaf5383f53ee7176b554f62548e00762449262449c5d",
+    "tools/audits/ley-structure-geometry.mjs": "7a83e6e8b97eb9c3c3c044c49b22601c5f13475ad99a216292d4140b5f0546b9",
+    "tools/audits/ley-diversity-geometry.mjs": "ea3da1619a1498a8ceb6569bfcbf469bbf2aed2daa9106c7a9ee30e5af0911dd"
+  },
+  "examples": [
+    {
+      "id": "beams",
+      "title": "贯心与相切",
+      "arrays": 4,
+      "candidates": 32,
+      "budget": 8,
+      "story": [
+        {
+          "stroke": null,
+          "score": 100,
+          "delta": 0,
+          "totals": {}
+        },
+        {
+          "stroke": "t0-1-p",
+          "score": 109.64822946708195,
+          "delta": 9.648229467081947,
+          "totals": {
+            "tangent": 12
+          }
+        },
+        {
+          "stroke": "t0-1-m",
+          "score": 127.2964589341639,
+          "delta": 17.648229467081947,
+          "totals": {
+            "tangent": 32
+          }
+        },
+        {
+          "stroke": "t1-0-p",
+          "score": 136.94468840124586,
+          "delta": 9.648229467081961,
+          "totals": {
+            "tangent": 44
+          }
+        },
+        {
+          "stroke": "t1-0-m",
+          "score": 154.5929178683278,
+          "delta": 17.648229467081933,
+          "totals": {
+            "tangent": 64
+          }
+        },
+        {
+          "stroke": "t2-3-p",
+          "score": 164.24114733540972,
+          "delta": 9.648229467081933,
+          "totals": {
+            "tangent": 76
+          }
+        },
+        {
+          "stroke": "t2-3-m",
+          "score": 181.88937680249168,
+          "delta": 17.64822946708196,
+          "totals": {
+            "tangent": 96
+          }
+        },
+        {
+          "stroke": "t3-2-p",
+          "score": 191.53760626957364,
+          "delta": 9.648229467081961,
+          "totals": {
+            "tangent": 108
+          }
+        },
+        {
+          "stroke": "t3-2-m",
+          "score": 209.18583573665558,
+          "delta": 17.648229467081933,
+          "totals": {
+            "tangent": 128
+          }
+        }
+      ],
+      "greedy": [
+        {
+          "stroke": null,
+          "score": 100,
+          "delta": 0,
+          "totals": {}
+        },
+        {
+          "stroke": "t0-2-m",
+          "score": 110.16715775542853,
+          "delta": 10.167157755428534,
+          "totals": {
+            "tangent": 12
+          }
+        },
+        {
+          "stroke": "t0-2-p",
+          "score": 128.33431551085707,
+          "delta": 18.167157755428534,
+          "totals": {
+            "tangent": 32
+          }
+        },
+        {
+          "stroke": "t0-3-m",
+          "score": 138.50147326628561,
+          "delta": 10.167157755428548,
+          "totals": {
+            "tangent": 44
+          }
+        },
+        {
+          "stroke": "t0-3-p",
+          "score": 156.66863102171416,
+          "delta": 18.167157755428548,
+          "totals": {
+            "tangent": 64
+          }
+        },
+        {
+          "stroke": "t1-2-p",
+          "score": 166.83578877714268,
+          "delta": 10.16715775542852,
+          "totals": {
+            "tangent": 76
+          }
+        },
+        {
+          "stroke": "t1-2-m",
+          "score": 185.00294653257123,
+          "delta": 18.167157755428548,
+          "totals": {
+            "tangent": 96
+          }
+        },
+        {
+          "stroke": "t1-3-m",
+          "score": 195.17010428799978,
+          "delta": 10.167157755428548,
+          "totals": {
+            "tangent": 108
+          }
+        },
+        {
+          "stroke": "t1-3-p",
+          "score": 213.3372620434283,
+          "delta": 18.16715775542852,
+          "totals": {
+            "tangent": 128
+          }
+        }
+      ],
+      "offsetScore": 189.18583573665558
+    },
+    {
+      "id": "orbits",
+      "title": "共心弧轨与对位",
+      "arrays": 10,
+      "candidates": 230,
+      "budget": 6,
+      "story": [
+        {
+          "stroke": null,
+          "score": 100,
+          "delta": 0,
+          "totals": {}
+        },
+        {
+          "stroke": "o0",
+          "score": 106.4920355262769,
+          "delta": 6.492035526276894,
+          "totals": {
+            "trace": 8
+          }
+        },
+        {
+          "stroke": "o1",
+          "score": 123.58780765095834,
+          "delta": 17.095772124681446,
+          "totals": {
+            "trace": 16,
+            "orbit": 12
+          }
+        },
+        {
+          "stroke": "o2",
+          "score": 139.2873163740443,
+          "delta": 15.69950872308597,
+          "totals": {
+            "trace": 24,
+            "orbit": 24
+          }
+        },
+        {
+          "stroke": "l0-7",
+          "score": 217.1473163740443,
+          "delta": 77.85999999999999,
+          "totals": {
+            "trace": 32,
+            "orbit": 24,
+            "radial": 24,
+            "cross": 48
+          }
+        },
+        {
+          "stroke": "l0-8",
+          "score": 311.0073163740443,
+          "delta": 93.86000000000001,
+          "totals": {
+            "trace": 40,
+            "orbit": 24,
+            "radial": 48,
+            "cross": 112
+          }
+        },
+        {
+          "stroke": "l0-9",
+          "score": 400.8673163740443,
+          "delta": 89.86000000000001,
+          "totals": {
+            "trace": 48,
+            "orbit": 24,
+            "radial": 72,
+            "cross": 172
+          }
+        }
+      ],
+      "greedy": [
+        {
+          "stroke": null,
+          "score": 100,
+          "delta": 0,
+          "totals": {}
+        },
+        {
+          "stroke": "t1-2-m",
+          "score": 110.92440540129216,
+          "delta": 10.924405401292162,
+          "totals": {
+            "tangent": 12
+          }
+        },
+        {
+          "stroke": "t1-2-p",
+          "score": 129.84881080258432,
+          "delta": 18.924405401292162,
+          "totals": {
+            "tangent": 32
+          }
+        },
+        {
+          "stroke": "t2-1-m",
+          "score": 140.77321620387647,
+          "delta": 10.924405401292148,
+          "totals": {
+            "tangent": 44
+          }
+        },
+        {
+          "stroke": "t2-1-p",
+          "score": 159.69762160516865,
+          "delta": 18.924405401292177,
+          "totals": {
+            "tangent": 64
+          }
+        },
+        {
+          "stroke": "t3-6-p",
+          "score": 170.62065200446017,
+          "delta": 10.92303039929152,
+          "totals": {
+            "tangent": 76
+          }
+        },
+        {
+          "stroke": "t3-6-m",
+          "score": 189.5436824037517,
+          "delta": 18.92303039929152,
+          "totals": {
+            "tangent": 96
+          }
+        }
+      ],
+      "offsetScore": 308.8673163740443
+    },
+    {
+      "id": "junctions",
+      "title": "交点承位",
+      "arrays": 4,
+      "candidates": 36,
+      "budget": 8,
+      "story": [
+        {
+          "stroke": null,
+          "score": 100,
+          "delta": 0,
+          "totals": {}
+        },
+        {
+          "stroke": "jl0",
+          "score": 101.24672587712817,
+          "delta": 1.2467258771281706,
+          "totals": {
+            "trace": 4
+          }
+        },
+        {
+          "stroke": "jl1",
+          "score": 102.49345175425633,
+          "delta": 1.2467258771281564,
+          "totals": {
+            "trace": 8
+          }
+        },
+        {
+          "stroke": "jr0",
+          "score": 119.7401776313845,
+          "delta": 17.24672587712817,
+          "totals": {
+            "trace": 12,
+            "cross": 16
+          }
+        },
+        {
+          "stroke": "jr1",
+          "score": 136.98690350851265,
+          "delta": 17.246725877128156,
+          "totals": {
+            "trace": 16,
+            "cross": 32
+          }
+        },
+        {
+          "stroke": "l0-1",
+          "score": 162.30844253943002,
+          "delta": 25.321539030917364,
+          "totals": {
+            "trace": 20,
+            "cross": 56
+          }
+        },
+        {
+          "stroke": "l2-3",
+          "score": 194.10844253943,
+          "delta": 31.799999999999983,
+          "totals": {
+            "trace": 24,
+            "cross": 88
+          }
+        },
+        {
+          "stroke": "l2-0",
+          "score": 207.42998157034737,
+          "delta": 13.321539030917364,
+          "totals": {
+            "trace": 28,
+            "cross": 100
+          }
+        },
+        {
+          "stroke": "l3-1",
+          "score": 220.7515206012647,
+          "delta": 13.321539030917336,
+          "totals": {
+            "trace": 32,
+            "cross": 112
+          }
+        }
+      ],
+      "greedy": [
+        {
+          "stroke": null,
+          "score": 100,
+          "delta": 0,
+          "totals": {}
+        },
+        {
+          "stroke": "t0-1-m",
+          "score": 109.3285029567967,
+          "delta": 9.328502956796697,
+          "totals": {
+            "tangent": 12
+          }
+        },
+        {
+          "stroke": "t0-1-p",
+          "score": 126.65700591359341,
+          "delta": 17.32850295679671,
+          "totals": {
+            "tangent": 32
+          }
+        },
+        {
+          "stroke": "t0-2-m",
+          "score": 135.9855088703901,
+          "delta": 9.328502956796697,
+          "totals": {
+            "tangent": 44
+          }
+        },
+        {
+          "stroke": "t0-2-p",
+          "score": 153.31401182718682,
+          "delta": 17.32850295679671,
+          "totals": {
+            "tangent": 64
+          }
+        },
+        {
+          "stroke": "t1-2-m",
+          "score": 162.64251478398353,
+          "delta": 9.328502956796711,
+          "totals": {
+            "tangent": 76
+          }
+        },
+        {
+          "stroke": "t1-2-p",
+          "score": 179.9710177407802,
+          "delta": 17.328502956796683,
+          "totals": {
+            "tangent": 96
+          }
+        },
+        {
+          "stroke": "l0-1",
+          "score": 181.29255677169758,
+          "delta": 1.3215390309173642,
+          "totals": {
+            "trace": 4,
+            "tangent": 96
+          }
+        },
+        {
+          "stroke": "l0-3",
+          "score": 198.6140958026149,
+          "delta": 17.321539030917336,
+          "totals": {
+            "trace": 8,
+            "tangent": 96,
+            "cross": 16
+          }
+        }
+      ],
+      "offsetScore": 204.7515206012647
+    },
+    {
+      "id": "combined",
+      "title": "弧轨与束印",
+      "arrays": 6,
+      "candidates": 80,
+      "budget": 7,
+      "story": [
+        {
+          "stroke": null,
+          "score": 100,
+          "delta": 0,
+          "totals": {}
+        },
+        {
+          "stroke": "t0-1-p",
+          "score": 109.90751884434007,
+          "delta": 9.907518844340075,
+          "totals": {
+            "tangent": 12
+          }
+        },
+        {
+          "stroke": "t0-1-m",
+          "score": 127.81503768868014,
+          "delta": 17.90751884434006,
+          "totals": {
+            "tangent": 32
+          }
+        },
+        {
+          "stroke": "co0",
+          "score": 129.96359241816455,
+          "delta": 2.1485547294844167,
+          "totals": {
+            "trace": 4,
+            "tangent": 32
+          }
+        },
+        {
+          "stroke": "co1",
+          "score": 142.4785189677823,
+          "delta": 12.51492654961774,
+          "totals": {
+            "trace": 8,
+            "tangent": 32,
+            "orbit": 12
+          }
+        },
+        {
+          "stroke": "l0-4",
+          "score": 192.59851896778227,
+          "delta": 50.119999999999976,
+          "totals": {
+            "trace": 16,
+            "tangent": 32,
+            "orbit": 12,
+            "radial": 12,
+            "cross": 32
+          }
+        },
+        {
+          "stroke": "l0-5",
+          "score": 258.7185189677823,
+          "delta": 66.12000000000003,
+          "totals": {
+            "trace": 24,
+            "tangent": 32,
+            "orbit": 12,
+            "radial": 24,
+            "cross": 80
+          }
+        },
+        {
+          "stroke": "bridge",
+          "score": 283.83613956485806,
+          "delta": 25.117620597075756,
+          "totals": {
+            "trace": 28,
+            "tangent": 32,
+            "orbit": 12,
+            "radial": 24,
+            "cross": 104
+          }
+        }
+      ],
+      "greedy": [
+        {
+          "stroke": null,
+          "score": 100,
+          "delta": 0,
+          "totals": {}
+        },
+        {
+          "stroke": "t2-4-p",
+          "score": 110.81905249806888,
+          "delta": 10.819052498068885,
+          "totals": {
+            "tangent": 12
+          }
+        },
+        {
+          "stroke": "t2-4-m",
+          "score": 129.63810499613777,
+          "delta": 18.819052498068885,
+          "totals": {
+            "tangent": 32
+          }
+        },
+        {
+          "stroke": "t3-5-m",
+          "score": 140.45715749420665,
+          "delta": 10.819052498068885,
+          "totals": {
+            "tangent": 44
+          }
+        },
+        {
+          "stroke": "t3-5-p",
+          "score": 159.27620999227554,
+          "delta": 18.819052498068885,
+          "totals": {
+            "tangent": 64
+          }
+        },
+        {
+          "stroke": "t4-2-p",
+          "score": 170.09526249034442,
+          "delta": 10.819052498068885,
+          "totals": {
+            "tangent": 76
+          }
+        },
+        {
+          "stroke": "t4-2-m",
+          "score": 188.91431498841334,
+          "delta": 18.819052498068913,
+          "totals": {
+            "tangent": 96
+          }
+        },
+        {
+          "stroke": "t5-3-m",
+          "score": 199.73336748648222,
+          "delta": 10.819052498068885,
+          "totals": {
+            "tangent": 108
+          }
+        }
+      ],
+      "offsetScore": 255.83613956485806
+    }
+  ],
+  "scope": "Hand-constructed fixed arrays; exact finite geometry and experimental points. Greedy is one-step selection within the disclosed finite pool. Human magic-feel preference and native economy remain unmeasured."
+}
