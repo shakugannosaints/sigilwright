@@ -1,0 +1,1870 @@
+{
+  "profiles": [
+    {
+      "id": "base",
+      "sourceDesign": "d852",
+      "sourceName": "优化样机 · fire/2/0.6/10",
+      "sourceFire": "4.4683473343676665e163",
+      "ward": 6,
+      "stats": {
+        "slots": 20,
+        "ley.lines": 14,
+        "amp.chain": 16,
+        "amp.efficiency": 0.67,
+        "amp.fullDepth": 3,
+        "amp.follow": 0.0018
+      },
+      "spellcraft": {
+        "tangent": true,
+        "orbit": true,
+        "junction": true,
+        "strength": 1,
+        "familyStrength": {
+          "tangent": 1,
+          "orbit": 1,
+          "junction": 1
+        },
+        "strokeValue": 4.2,
+        "crossingValue": 3
+      },
+      "previousSpellcraft": {
+        "tangent": false,
+        "orbit": false,
+        "junction": false,
+        "strength": 1,
+        "familyStrength": {
+          "tangent": 1,
+          "orbit": 1,
+          "junction": 1
+        },
+        "strokeValue": 4.2,
+        "crossingValue": 3
+      },
+      "collectedBefore": [],
+      "amps": [
+        {
+          "id": "reference",
+          "design": "d617",
+          "m": 3467.3390843312964,
+          "T": 2,
+          "capacity": "1.590033585148898e175",
+          "paintCapacity": 14,
+          "paintFollow": 1.3,
+          "sourceRatio": 2.8102219827949293e-12
+        },
+        {
+          "id": "optimized",
+          "design": "d965",
+          "m": 1080.5891661078288,
+          "T": 32,
+          "capacity": "2.5440537362382383e176",
+          "paintCapacity": 14,
+          "paintFollow": 1.3,
+          "sourceRatio": 1.7563887392468298e-13
+        }
+      ]
+    },
+    {
+      "id": "full",
+      "sourceDesign": "d852",
+      "sourceName": "优化样机 · fire/2/0.6/10",
+      "sourceFire": "4.4683473343676665e163",
+      "ward": 6,
+      "stats": {
+        "slots": 20,
+        "ley.lines": 14,
+        "amp.chain": 16,
+        "amp.efficiency": 0.67,
+        "amp.fullDepth": 3,
+        "amp.follow": 0.0018
+      },
+      "spellcraft": {
+        "tangent": true,
+        "orbit": true,
+        "junction": true,
+        "strength": 1.3499999999999999,
+        "familyStrength": {
+          "tangent": 1.15,
+          "orbit": 1.15,
+          "junction": 1.25
+        },
+        "strokeValue": 4.2,
+        "crossingValue": 3
+      },
+      "previousSpellcraft": {
+        "tangent": false,
+        "orbit": false,
+        "junction": false,
+        "strength": 1,
+        "familyStrength": {
+          "tangent": 1,
+          "orbit": 1,
+          "junction": 1
+        },
+        "strokeValue": 4.2,
+        "crossingValue": 3
+      },
+      "collectedBefore": [],
+      "amps": [
+        {
+          "id": "reference",
+          "design": "d617",
+          "m": 3467.3390843312964,
+          "T": 2,
+          "capacity": "1.590033585148898e175",
+          "paintCapacity": 14,
+          "paintFollow": 1.3,
+          "sourceRatio": 2.8102219827949293e-12
+        },
+        {
+          "id": "optimized",
+          "design": "d965",
+          "m": 1080.5891661078288,
+          "T": 32,
+          "capacity": "2.5440537362382383e176",
+          "paintCapacity": 14,
+          "paintFollow": 1.3,
+          "sourceRatio": 1.7563887392468298e-13
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "geometryCalls": 90668,
+    "scalarCalls": 7200160,
+    "nativeCalls": 9360,
+    "graphChecks": 288,
+    "maxRelativeError": 2.864375403532904e-13,
+    "elapsedMs": 7130
+  },
+  "actual": [
+    {
+      "profile": "base",
+      "amplifier": "reference",
+      "example": "beams",
+      "nodes": 4,
+      "strokes": 8,
+      "depth": 1,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 39.69000000000001,
+      "craftedToDense": 2.459838735177866,
+      "craftedAmpExtension": 17.64,
+      "output": {
+        "crafted": "4.821036294849255e169",
+        "plain": "1.21467278781794e168",
+        "dense": "1.9598993323847658e169"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "reference",
+      "example": "beams",
+      "nodes": 4,
+      "strokes": 8,
+      "depth": 2,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 250.0253350400157,
+      "craftedToDense": 3.6091077735269352,
+      "craftedAmpExtension": 311.0849688284614,
+      "output": {
+        "crafted": "1.474390085041634e174",
+        "plain": "5.896962741018409e171",
+        "dense": "4.085192733385348e173"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "reference",
+      "example": "beams",
+      "nodes": 4,
+      "strokes": 8,
+      "depth": 3,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 1575.2961000000007,
+      "craftedToDense": 6.3665008606335185,
+      "craftedAmpExtension": 5489.031744,
+      "output": {
+        "crafted": "1.8035583303045688e179",
+        "plain": "1.1449011587755227e176",
+        "dense": "2.8328879077934994e178"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "reference",
+      "example": "orbits",
+      "nodes": 10,
+      "strokes": 6,
+      "depth": 1,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 38.07388784989422,
+      "craftedToDense": 1.8682691810152292,
+      "craftedAmpExtension": 14.520000000000001,
+      "output": {
+        "crafted": "2.8219278206586917e170",
+        "plain": "7.4117143796401965e168",
+        "dense": "1.5104503405259837e170"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "reference",
+      "example": "orbits",
+      "nodes": 10,
+      "strokes": 6,
+      "depth": 2,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 253.09489689553223,
+      "craftedToDense": 2.4706098868178588,
+      "craftedAmpExtension": 210.8253450392582,
+      "output": {
+        "crafted": "3.182420923213645e175",
+        "plain": "1.2574022480299902e173",
+        "dense": "1.2881114659961819e175"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "reference",
+      "example": "orbits",
+      "nodes": 10,
+      "strokes": 6,
+      "depth": 4,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 1487.2997879730237,
+      "craftedToDense": 3.886753977023694,
+      "craftedAmpExtension": 2944.89484654433,
+      "output": {
+        "crafted": "1.5403638270494289e182",
+        "plain": "1.0356781057225262e179",
+        "dense": "3.9631112135092574e181"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "reference",
+      "example": "orbits",
+      "nodes": 10,
+      "strokes": 6,
+      "depth": 8,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 10070.916358016997,
+      "craftedToDense": 3.631582312448432,
+      "craftedAmpExtension": 43006.525077278806,
+      "output": {
+        "crafted": "3.8203384904237176e184",
+        "plain": "3.7934368180730487e180",
+        "dense": "1.0519762907007009e184"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "reference",
+      "example": "orbits",
+      "nodes": 10,
+      "strokes": 6,
+      "depth": 9,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 9093.84681073745,
+      "craftedToDense": 2.1854637199744738,
+      "craftedAmpExtension": 39833.37483575402,
+      "output": {
+        "crafted": "6.375784411133823e184",
+        "plain": "7.011097221921333e180",
+        "dense": "2.917359987659026e184"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "reference",
+      "example": "junctions",
+      "nodes": 4,
+      "strokes": 8,
+      "depth": 1,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 10.906568877551022,
+      "craftedToDense": 0.6759486166007905,
+      "craftedAmpExtension": 8.769999999999998,
+      "output": {
+        "crafted": "1.3247912424023127e169",
+        "plain": "1.21467278781794e168",
+        "dense": "1.9598993323847658e169"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "reference",
+      "example": "junctions",
+      "nodes": 4,
+      "strokes": 8,
+      "depth": 2,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 35.853667741432275,
+      "craftedToDense": 0.5175465555694392,
+      "craftedAmpExtension": 80.70911103896175,
+      "output": {
+        "crafted": "2.1142774280008862e173",
+        "plain": "5.896962741018409e171",
+        "dense": "4.085192733385348e173"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "reference",
+      "example": "junctions",
+      "nodes": 4,
+      "strokes": 8,
+      "depth": 3,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 106.03220175187425,
+      "craftedToDense": 0.4285252173913044,
+      "craftedAmpExtension": 668.4444,
+      "output": {
+        "crafted": "1.2139639065323906e178",
+        "plain": "1.1449011587755227e176",
+        "dense": "2.8328879077934994e178"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "reference",
+      "example": "combined",
+      "nodes": 6,
+      "strokes": 7,
+      "depth": 1,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 89.02535573411248,
+      "craftedToDense": 1.5915387958412723,
+      "craftedAmpExtension": 15.816511627906976,
+      "output": {
+        "crafted": "1.8882539650808146e170",
+        "plain": "2.121029396074877e168",
+        "dense": "1.1864328849631556e170"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "reference",
+      "example": "combined",
+      "nodes": 6,
+      "strokes": 7,
+      "depth": 2,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 907.6994439854933,
+      "craftedToDense": 2.2008508645368807,
+      "craftedAmpExtension": 284.2900132569198,
+      "output": {
+        "crafted": "1.6466923306762735e175",
+        "plain": "1.8141383049063062e172",
+        "dense": "7.482071398885205e174"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "reference",
+      "example": "combined",
+      "nodes": 6,
+      "strokes": 7,
+      "depth": 4,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 2371.7462075364633,
+      "craftedToDense": 2.9552691820532444,
+      "craftedAmpExtension": 3114.3659034116545,
+      "output": {
+        "crafted": "4.770525872521346e181",
+        "plain": "2.0113981240330148e178",
+        "dense": "1.6142441106521612e181"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "reference",
+      "example": "combined",
+      "nodes": 6,
+      "strokes": 7,
+      "depth": 5,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 3148.698274668175,
+      "craftedToDense": 1.3621962928911555,
+      "craftedAmpExtension": 6156.658688379809,
+      "output": {
+        "crafted": "3.897455328101963e182",
+        "plain": "1.237798921369415e179",
+        "dense": "2.8611554358513054e182"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "reference",
+      "example": "orbits-9",
+      "nodes": 9,
+      "strokes": 10,
+      "depth": 1,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 33.925971693213306,
+      "craftedToDense": 0.7944582320956124,
+      "craftedAmpExtension": 28.598947368421054,
+      "output": {
+        "crafted": "4.857610650248486e170",
+        "plain": "1.4318265351911292e169",
+        "dense": "6.114368828975801e170"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "reference",
+      "example": "orbits-9",
+      "nodes": 9,
+      "strokes": 10,
+      "depth": 2,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 233.23247088383414,
+      "craftedToDense": 0.7651359120051415,
+      "craftedAmpExtension": 817.8997905817178,
+      "output": {
+        "crafted": "9.15214024603036e175",
+        "plain": "3.9240420561291196e173",
+        "dense": "1.1961456915603894e176"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "reference",
+      "example": "orbits-9",
+      "nodes": 9,
+      "strokes": 10,
+      "depth": 4,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 1058.214667641796,
+      "craftedToDense": 0.8286364336933445,
+      "craftedAmpExtension": 5303.802029406028,
+      "output": {
+        "crafted": "3.066107230197573e182",
+        "plain": "2.8974340688646603e179",
+        "dense": "3.700183947417671e182"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "reference",
+      "example": "orbits-9",
+      "nodes": 9,
+      "strokes": 10,
+      "depth": 8,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 4427.955963694763,
+      "craftedToDense": 0.7919634638208264,
+      "craftedAmpExtension": 161474.29184226692,
+      "output": {
+        "crafted": "8.59129630244883e184",
+        "plain": "1.9402397794580493e181",
+        "dense": "1.08480967808795e185"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "reference",
+      "example": "orbits-17",
+      "nodes": 17,
+      "strokes": 14,
+      "depth": 1,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 5.3579350700596935,
+      "craftedToDense": 0.23324686634413325,
+      "craftedAmpExtension": 28.598947368421054,
+      "output": {
+        "crafted": "5.160685144891506e170",
+        "plain": "9.631854580936071e169",
+        "dense": "2.2125421129033773e171"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "reference",
+      "example": "orbits-17",
+      "nodes": 17,
+      "strokes": 14,
+      "depth": 2,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 14.774553813844543,
+      "craftedToDense": 0.11203041065486799,
+      "craftedAmpExtension": 817.8997905817176,
+      "output": {
+        "crafted": "9.723157661727479e175",
+        "plain": "6.581016106636194e174",
+        "dense": "8.679034205883196e176"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "reference",
+      "example": "orbits-17",
+      "nodes": 17,
+      "strokes": 14,
+      "depth": 4,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 40.3893682053093,
+      "craftedToDense": 0.27757320056674695,
+      "craftedAmpExtension": 7583.4282329977195,
+      "output": {
+        "crafted": "6.120302728119623e182",
+        "plain": "1.5153251957318024e181",
+        "dense": "2.204932866581847e183"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "reference",
+      "example": "orbits-17",
+      "nodes": 17,
+      "strokes": 14,
+      "depth": 8,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 40.157920453731975,
+      "craftedToDense": 0.11971281320597293,
+      "craftedAmpExtension": 210486.24368649785,
+      "output": {
+        "crafted": "1.7100330691061179e185",
+        "plain": "4.258270970670333e183",
+        "dense": "1.428446148169557e186"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "reference",
+      "example": "orbits-17",
+      "nodes": 17,
+      "strokes": 14,
+      "depth": 16,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 15.193364685841845,
+      "craftedToDense": 0.07420704769091464,
+      "craftedAmpExtension": 420396.3182104907,
+      "output": {
+        "crafted": "3.956614463074847e185",
+        "plain": "2.6041726404170067e184",
+        "dense": "5.331858073042933e186"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "optimized",
+      "example": "beams",
+      "nodes": 4,
+      "strokes": 8,
+      "depth": 1,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 39.69000000000002,
+      "craftedToDense": 2.459838735177866,
+      "craftedAmpExtension": 17.64,
+      "output": {
+        "crafted": "1.5024661456298478e169",
+        "plain": "3.78550301242075e167",
+        "dense": "6.107986365704649e168"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "optimized",
+      "example": "beams",
+      "nodes": 4,
+      "strokes": 8,
+      "depth": 2,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 249.977498398138,
+      "craftedToDense": 3.6090642675625038,
+      "craftedAmpExtension": 310.8982126662527,
+      "output": {
+        "crafted": "1.4320450232681343e173",
+        "plain": "5.728695712392764e170",
+        "dense": "3.96791222627709e172"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "optimized",
+      "example": "beams",
+      "nodes": 4,
+      "strokes": 8,
+      "depth": 3,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 1575.2961000000007,
+      "craftedToDense": 6.366500860633517,
+      "craftedAmpExtension": 5489.031744,
+      "output": {
+        "crafted": "5.459125452798114e177",
+        "plain": "3.465459892142241e174",
+        "dense": "8.574765907209601e176"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "optimized",
+      "example": "orbits",
+      "nodes": 10,
+      "strokes": 6,
+      "depth": 1,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 38.07388784989422,
+      "craftedToDense": 1.868269181015229,
+      "craftedAmpExtension": 14.520000000000001,
+      "output": {
+        "crafted": "8.794480598456055e169",
+        "plain": "2.3098456961180776e168",
+        "dense": "4.707287733385914e169"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "optimized",
+      "example": "orbits",
+      "nodes": 10,
+      "strokes": 6,
+      "depth": 2,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 253.09158588442676,
+      "craftedToDense": 2.470609258912955,
+      "craftedAmpExtension": 210.8141808237445,
+      "output": {
+        "crafted": "3.0909210359114496e174",
+        "plain": "1.2212658216630414e172",
+        "dense": "1.2510764398541072e174"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "optimized",
+      "example": "orbits",
+      "nodes": 10,
+      "strokes": 6,
+      "depth": 4,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 217.06005856798416,
+      "craftedToDense": 2.193121253786665,
+      "craftedAmpExtension": 619.745044951238,
+      "output": {
+        "crafted": "4.922108159510994e180",
+        "plain": "2.267625002952509e178",
+        "dense": "2.2443392726290012e180"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "optimized",
+      "example": "orbits",
+      "nodes": 10,
+      "strokes": 6,
+      "depth": 8,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 368.4139947658438,
+      "craftedToDense": 2.8151873412651893,
+      "craftedAmpExtension": 1170.1516527657723,
+      "output": {
+        "crafted": "3.745271297320539e182",
+        "plain": "1.0165931127835692e180",
+        "dense": "1.3303808391086536e182"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "optimized",
+      "example": "orbits",
+      "nodes": 10,
+      "strokes": 6,
+      "depth": 9,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 475.55717685153854,
+      "craftedToDense": 3.293216786898246,
+      "craftedAmpExtension": 1635.9282685162411,
+      "output": {
+        "crafted": "8.638188358435187e182",
+        "plain": "1.8164352845277913e180",
+        "dense": "2.6230245129326786e182"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "optimized",
+      "example": "junctions",
+      "nodes": 4,
+      "strokes": 8,
+      "depth": 1,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 10.906568877551024,
+      "craftedToDense": 0.6759486166007906,
+      "craftedAmpExtension": 8.77,
+      "output": {
+        "crafted": "4.1286849341143315e168",
+        "plain": "3.78550301242075e167",
+        "dense": "6.107986365704649e168"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "optimized",
+      "example": "junctions",
+      "nodes": 4,
+      "strokes": 8,
+      "depth": 2,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 35.84785542327065,
+      "craftedToDense": 0.517555439613266,
+      "craftedAmpExtension": 80.66301523141107,
+      "output": {
+        "crafted": "2.053614556617762e172",
+        "plain": "5.728695712392764e170",
+        "dense": "3.96791222627709e172"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "optimized",
+      "example": "junctions",
+      "nodes": 4,
+      "strokes": 8,
+      "depth": 3,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 106.03220175187425,
+      "craftedToDense": 0.4285252173913043,
+      "craftedAmpExtension": 668.4444,
+      "output": {
+        "crafted": "3.674503424466491e176",
+        "plain": "3.465459892142241e174",
+        "dense": "8.574765907209601e176"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "optimized",
+      "example": "combined",
+      "nodes": 6,
+      "strokes": 7,
+      "depth": 1,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 89.02535573411248,
+      "craftedToDense": 1.5915387958412728,
+      "craftedAmpExtension": 15.816511627906982,
+      "output": {
+        "crafted": "5.884705037205641e169",
+        "plain": "6.610144928576749e167",
+        "dense": "3.697493930140243e169"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "optimized",
+      "example": "combined",
+      "nodes": 6,
+      "strokes": 7,
+      "depth": 2,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 907.6237953541415,
+      "craftedToDense": 2.200835732222578,
+      "craftedAmpExtension": 284.265710259557,
+      "output": {
+        "crafted": "1.5993452951016511e174",
+        "plain": "1.762123583899214e171",
+        "dense": "7.266990769394837e173"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "optimized",
+      "example": "combined",
+      "nodes": 6,
+      "strokes": 7,
+      "depth": 4,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 1246.3622718305649,
+      "craftedToDense": 1.696446063048962,
+      "craftedAmpExtension": 1188.0716036355363,
+      "output": {
+        "crafted": "1.705287896207521e180",
+        "plain": "1.3682120638190256e177",
+        "dense": "1.0052119742272343e180"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "optimized",
+      "example": "combined",
+      "nodes": 6,
+      "strokes": 7,
+      "depth": 5,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 244.199518566374,
+      "craftedToDense": 1.2133774566259676,
+      "craftedAmpExtension": 424.55790512135724,
+      "output": {
+        "crafted": "9.62859972196338e180",
+        "plain": "3.942923302425133e178",
+        "dense": "7.93537053897298e180"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "optimized",
+      "example": "orbits-9",
+      "nodes": 9,
+      "strokes": 10,
+      "depth": 1,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 33.925971693213306,
+      "craftedToDense": 0.7944582320956124,
+      "craftedAmpExtension": 28.598947368421054,
+      "output": {
+        "crafted": "1.5138644690243037e170",
+        "plain": "4.462258244845429e168",
+        "dense": "1.9055305966571663e170"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "optimized",
+      "example": "orbits-9",
+      "nodes": 9,
+      "strokes": 10,
+      "depth": 2,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 233.2324708838341,
+      "craftedToDense": 0.7651359120051414,
+      "craftedAmpExtension": 817.8997905817178,
+      "output": {
+        "crafted": "8.888966193983029e174",
+        "plain": "3.8112044006128754e172",
+        "dense": "1.1617499655307166e175"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "optimized",
+      "example": "orbits-9",
+      "nodes": 9,
+      "strokes": 10,
+      "depth": 4,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 106.96850826902407,
+      "craftedToDense": 0.7297554442262708,
+      "craftedAmpExtension": 4323.64256560463,
+      "output": {
+        "crafted": "1.598573730693023e181",
+        "plain": "1.4944339755328602e179",
+        "dense": "2.1905608835681925e181"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "optimized",
+      "example": "orbits-9",
+      "nodes": 9,
+      "strokes": 10,
+      "depth": 8,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 572.0510042357555,
+      "craftedToDense": 0.554728386274005,
+      "craftedAmpExtension": 11747.778542428134,
+      "output": {
+        "crafted": "2.286182309157965e183",
+        "plain": "3.996465860963237e180",
+        "dense": "4.12126432633766e183"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "optimized",
+      "example": "orbits-17",
+      "nodes": 17,
+      "strokes": 14,
+      "depth": 1,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 5.357935070059695,
+      "craftedToDense": 0.2332468663441333,
+      "craftedAmpExtension": 28.598947368421065,
+      "output": {
+        "crafted": "1.6083170182182358e170",
+        "plain": "3.001747869632811e169",
+        "dense": "6.895342447367705e170"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "optimized",
+      "example": "orbits-17",
+      "nodes": 17,
+      "strokes": 14,
+      "depth": 2,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 14.774553813844548,
+      "craftedToDense": 0.112030410654868,
+      "craftedAmpExtension": 817.899790581718,
+      "output": {
+        "crafted": "9.44356373814859e174",
+        "plain": "6.3917759257808555e173",
+        "dense": "8.429464538196953e175"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "optimized",
+      "example": "orbits-17",
+      "nodes": 17,
+      "strokes": 14,
+      "depth": 4,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 10.287641447564178,
+      "craftedToDense": 0.04906443341314421,
+      "craftedAmpExtension": 5169.794534713967,
+      "output": {
+        "crafted": "2.0306769192885756e181",
+        "plain": "1.9738993914581195e180",
+        "dense": "4.13879622778758e182"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "optimized",
+      "example": "orbits-17",
+      "nodes": 17,
+      "strokes": 14,
+      "depth": 8,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 31.80508146171445,
+      "craftedToDense": 0.015250483875749963,
+      "craftedAmpExtension": 8857.84525437596,
+      "output": {
+        "crafted": "2.7300767448806824e183",
+        "plain": "8.583775357303098e181",
+        "dense": "1.7901574580343973e185"
+      }
+    },
+    {
+      "profile": "base",
+      "amplifier": "optimized",
+      "example": "orbits-17",
+      "nodes": 17,
+      "strokes": 14,
+      "depth": 16,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 38.21454811806172,
+      "craftedToDense": 0.008504043977425522,
+      "craftedAmpExtension": 23875.038930046692,
+      "output": {
+        "crafted": "8.249742525709e183",
+        "plain": "2.158796304543978e182",
+        "dense": "9.700964091447029e185"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "reference",
+      "example": "beams",
+      "nodes": 4,
+      "strokes": 8,
+      "depth": 1,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 91.84210318367349,
+      "craftedToDense": 5.692032323794467,
+      "craftedAmpExtension": 26.8336,
+      "output": {
+        "crafted": "1.115581035131743e170",
+        "plain": "1.21467278781794e168",
+        "dense": "1.9598993323847658e169"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "reference",
+      "example": "beams",
+      "nodes": 4,
+      "strokes": 8,
+      "depth": 2,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 880.0810455237007,
+      "craftedToDense": 12.703941951422417,
+      "craftedAmpExtension": 719.8422213945441,
+      "output": {
+        "crafted": "5.18980513453e174",
+        "plain": "5.896962741018409e171",
+        "dense": "4.085192733385348e173"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "reference",
+      "example": "beams",
+      "nodes": 4,
+      "strokes": 8,
+      "depth": 3,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 8434.971917200524,
+      "craftedToDense": 34.089626686866474,
+      "craftedAmpExtension": 19321.32139831705,
+      "output": {
+        "crafted": "9.65720912224229e179",
+        "plain": "1.1449011587755227e176",
+        "dense": "2.8328879077934994e178"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "reference",
+      "example": "orbits",
+      "nodes": 10,
+      "strokes": 6,
+      "depth": 1,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 69.18979784663325,
+      "craftedToDense": 3.395113403368863,
+      "craftedAmpExtension": 19.571428571428573,
+      "output": {
+        "crafted": "5.1281501962428635e170",
+        "plain": "7.4117143796401965e168",
+        "dense": "1.5104503405259837e170"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "reference",
+      "example": "orbits",
+      "nodes": 10,
+      "strokes": 6,
+      "depth": 2,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 619.9461053991262,
+      "craftedToDense": 6.051662819284385,
+      "craftedAmpExtension": 383.0314570491518,
+      "output": {
+        "crafted": "7.795216265862807e175",
+        "plain": "1.2574022480299902e173",
+        "dense": "1.2881114659961819e175"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "reference",
+      "example": "orbits",
+      "nodes": 10,
+      "strokes": 6,
+      "depth": 4,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 2938.9570768830627,
+      "craftedToDense": 7.6803635684269755,
+      "craftedAmpExtension": 5185.428028636177,
+      "output": {
+        "crafted": "3.043813498186011e182",
+        "plain": "1.0356781057225262e179",
+        "dense": "3.9631112135092574e181"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "reference",
+      "example": "orbits",
+      "nodes": 10,
+      "strokes": 6,
+      "depth": 8,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 22896.838990861015,
+      "craftedToDense": 8.256622588668124,
+      "craftedAmpExtension": 87635.63862665143,
+      "output": {
+        "crafted": "8.685771204542586e184",
+        "plain": "3.7934368180730487e180",
+        "dense": "1.0519762907007009e184"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "reference",
+      "example": "orbits",
+      "nodes": 10,
+      "strokes": 6,
+      "depth": 9,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 21293.88228179938,
+      "craftedToDense": 5.1174171011251035,
+      "craftedAmpExtension": 82215.10361414854,
+      "output": {
+        "crafted": "1.4929347890983986e185",
+        "plain": "7.011097221921333e180",
+        "dense": "2.917359987659026e184"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "reference",
+      "example": "junctions",
+      "nodes": 4,
+      "strokes": 8,
+      "depth": 1,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 28.37787363480549,
+      "craftedToDense": 1.7587551723073123,
+      "craftedAmpExtension": 14.111875,
+      "output": {
+        "crafted": "3.4469830880333094e169",
+        "plain": "1.21467278781794e168",
+        "dense": "1.9598993323847658e169"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "reference",
+      "example": "junctions",
+      "nodes": 4,
+      "strokes": 8,
+      "depth": 2,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 150.40873647788567,
+      "craftedToDense": 2.171145335898946,
+      "craftedAmpExtension": 209.38977041153672,
+      "output": {
+        "crafted": "8.869547149337492e173",
+        "plain": "5.896962741018409e171",
+        "dense": "4.085192733385348e173"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "reference",
+      "example": "junctions",
+      "nodes": 4,
+      "strokes": 8,
+      "depth": 3,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 713.6961872176498,
+      "craftedToDense": 2.884376715051873,
+      "craftedAmpExtension": 2782.494469140625,
+      "output": {
+        "crafted": "8.171115917591612e178",
+        "plain": "1.1449011587755227e176",
+        "dense": "2.8328879077934994e178"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "reference",
+      "example": "combined",
+      "nodes": 6,
+      "strokes": 7,
+      "depth": 1,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 199.48004509130746,
+      "craftedToDense": 3.5661776146919797,
+      "craftedAmpExtension": 23.947541279069764,
+      "output": {
+        "crafted": "4.231030395690134e170",
+        "plain": "2.121029396074877e168",
+        "dense": "1.1864328849631556e170"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "reference",
+      "example": "combined",
+      "nodes": 6,
+      "strokes": 7,
+      "depth": 2,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 3084.319154000062,
+      "craftedToDense": 7.478385628158636,
+      "craftedAmpExtension": 652.7446648267721,
+      "output": {
+        "crafted": "5.595381521827695e175",
+        "plain": "1.8141383049063062e172",
+        "dense": "7.482071398885205e174"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "reference",
+      "example": "combined",
+      "nodes": 6,
+      "strokes": 7,
+      "depth": 4,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 6292.783466998023,
+      "craftedToDense": 7.841002966615903,
+      "craftedAmpExtension": 6542.191994525838,
+      "output": {
+        "crafted": "1.2657292860465734e182",
+        "plain": "2.0113981240330148e178",
+        "dense": "1.6142441106521612e181"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "reference",
+      "example": "combined",
+      "nodes": 6,
+      "strokes": 7,
+      "depth": 5,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 14312.846066102797,
+      "craftedToDense": 6.192052763144372,
+      "craftedAmpExtension": 25908.644677219156,
+      "output": {
+        "crafted": "1.7716425422349003e183",
+        "plain": "1.237798921369415e179",
+        "dense": "2.8611554358513054e182"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "reference",
+      "example": "orbits-9",
+      "nodes": 9,
+      "strokes": 10,
+      "depth": 1,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 77.25909765523556,
+      "craftedToDense": 1.8092076091886633,
+      "craftedAmpExtension": 44.01348684210525,
+      "output": {
+        "crafted": "1.1062162610768742e171",
+        "plain": "1.4318265351911292e169",
+        "dense": "6.114368828975801e170"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "reference",
+      "example": "orbits-9",
+      "nodes": 9,
+      "strokes": 10,
+      "depth": 2,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 817.4140091542391,
+      "craftedToDense": 2.6815855056970883,
+      "craftedAmpExtension": 1937.1870240001729,
+      "output": {
+        "crafted": "3.2075669491903946e176",
+        "plain": "3.9240420561291196e173",
+        "dense": "1.1961456915603894e176"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "reference",
+      "example": "orbits-9",
+      "nodes": 9,
+      "strokes": 10,
+      "depth": 4,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 2168.1258871527,
+      "craftedToDense": 1.6977539225874485,
+      "craftedAmpExtension": 9288.403549337716,
+      "output": {
+        "crafted": "6.282001811023558e182",
+        "plain": "2.8974340688646603e179",
+        "dense": "3.700183947417671e182"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "reference",
+      "example": "orbits-9",
+      "nodes": 9,
+      "strokes": 10,
+      "depth": 8,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 14752.309726500167,
+      "craftedToDense": 2.638529020195585,
+      "craftedAmpExtension": 463712.68249009654,
+      "output": {
+        "crafted": "2.862301817024082e185",
+        "plain": "1.9402397794580493e181",
+        "dense": "1.08480967808795e185"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "reference",
+      "example": "orbits-17",
+      "nodes": 17,
+      "strokes": 14,
+      "depth": 1,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 11.969232980458683,
+      "craftedToDense": 0.5210563488974372,
+      "craftedAmpExtension": 44.013486842105245,
+      "output": {
+        "crafted": "1.1528591151312813e171",
+        "plain": "9.631854580936071e169",
+        "dense": "2.2125421129033773e171"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "reference",
+      "example": "orbits-17",
+      "nodes": 17,
+      "strokes": 14,
+      "depth": 2,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 50.79476736462609,
+      "craftedToDense": 0.38515942468903464,
+      "craftedAmpExtension": 1937.1870240001726,
+      "output": {
+        "crafted": "3.3428118215944065e176",
+        "plain": "6.581016106636194e174",
+        "dense": "8.679034205883196e176"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "reference",
+      "example": "orbits-17",
+      "nodes": 17,
+      "strokes": 14,
+      "depth": 4,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 82.47976404220866,
+      "craftedToDense": 0.5668365984535613,
+      "craftedAmpExtension": 13330.013449576452,
+      "output": {
+        "crafted": "1.2498366459117551e183",
+        "plain": "1.5153251957318024e181",
+        "dense": "2.204932866581847e183"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "reference",
+      "example": "orbits-17",
+      "nodes": 17,
+      "strokes": 14,
+      "depth": 8,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 132.30317993518267,
+      "craftedToDense": 0.3944025409479302,
+      "craftedAmpExtension": 607957.2612402763,
+      "output": {
+        "crafted": "5.633827904453589e185",
+        "plain": "4.258270970670333e183",
+        "dense": "1.428446148169557e186"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "reference",
+      "example": "orbits-17",
+      "nodes": 17,
+      "strokes": 14,
+      "depth": 16,
+      "input": "actual",
+      "sourceOverCapacity": 2.8102219827949293e-12,
+      "craftedToPlain": 57.01421506182542,
+      "craftedToDense": 0.2784673878127554,
+      "craftedAmpExtension": 1384571.556403794,
+      "output": {
+        "crafted": "1.4847485897885595e186",
+        "plain": "2.6041726404170067e184",
+        "dense": "5.331858073042933e186"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "optimized",
+      "example": "beams",
+      "nodes": 4,
+      "strokes": 8,
+      "depth": 1,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 91.84210318367349,
+      "craftedToDense": 5.692032323794466,
+      "craftedAmpExtension": 26.833599999999993,
+      "output": {
+        "crafted": "3.4766855826884937e169",
+        "plain": "3.78550301242075e167",
+        "dense": "6.107986365704649e168"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "optimized",
+      "example": "beams",
+      "nodes": 4,
+      "strokes": 8,
+      "depth": 2,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 879.9017760538723,
+      "craftedToDense": 12.703631643929072,
+      "craftedAmpExtension": 719.4011723248464,
+      "output": {
+        "crafted": "5.0406895318065965e173",
+        "plain": "5.728695712392764e170",
+        "dense": "3.96791222627709e172"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "optimized",
+      "example": "beams",
+      "nodes": 4,
+      "strokes": 8,
+      "depth": 3,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 8434.971917200523,
+      "craftedToDense": 34.08962668686645,
+      "craftedAmpExtension": 19321.321398317043,
+      "output": {
+        "crafted": "2.923105687040582e178",
+        "plain": "3.465459892142241e174",
+        "dense": "8.574765907209601e176"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "optimized",
+      "example": "orbits",
+      "nodes": 10,
+      "strokes": 6,
+      "depth": 1,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 69.18979784663323,
+      "craftedToDense": 3.3951134033688617,
+      "craftedAmpExtension": 19.57142857142857,
+      "output": {
+        "crafted": "1.5981775677132453e170",
+        "plain": "2.3098456961180776e168",
+        "dense": "4.707287733385914e169"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "optimized",
+      "example": "orbits",
+      "nodes": 10,
+      "strokes": 6,
+      "depth": 2,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 619.9373684447928,
+      "craftedToDense": 6.051655162986124,
+      "craftedAmpExtension": 383.01078646533375,
+      "output": {
+        "crafted": "7.571083196533131e174",
+        "plain": "1.2212658216630414e172",
+        "dense": "1.2510764398541072e174"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "optimized",
+      "example": "orbits",
+      "nodes": 10,
+      "strokes": 6,
+      "depth": 4,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 553.2125000662259,
+      "craftedToDense": 5.589522548551685,
+      "craftedAmpExtension": 1171.5645101859288,
+      "output": {
+        "crafted": "1.2544784970960572e181",
+        "plain": "2.267625002952509e178",
+        "dense": "2.2443392726290012e180"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "optimized",
+      "example": "orbits",
+      "nodes": 10,
+      "strokes": 6,
+      "depth": 8,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 1373.6315900615564,
+      "craftedToDense": 10.496426082730842,
+      "craftedAmpExtension": 3853.032551333016,
+      "output": {
+        "crafted": "1.3964244139585908e183",
+        "plain": "1.0165931127835692e180",
+        "dense": "1.3303808391086536e182"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "optimized",
+      "example": "orbits",
+      "nodes": 10,
+      "strokes": 6,
+      "depth": 9,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 2075.03796856317,
+      "craftedToDense": 14.369565226132194,
+      "craftedAmpExtension": 6231.597598246993,
+      "output": {
+        "crafted": "3.769172182833032e183",
+        "plain": "1.8164352845277913e180",
+        "dense": "2.6230245129326786e182"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "optimized",
+      "example": "junctions",
+      "nodes": 4,
+      "strokes": 8,
+      "depth": 1,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 28.377873634805486,
+      "craftedToDense": 1.7587551723073118,
+      "craftedAmpExtension": 14.111874999999998,
+      "output": {
+        "crafted": "1.0742452613065452e169",
+        "plain": "3.78550301242075e167",
+        "dense": "6.107986365704649e168"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "optimized",
+      "example": "junctions",
+      "nodes": 4,
+      "strokes": 8,
+      "depth": 2,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 150.38060478745646,
+      "craftedToDense": 2.1711284845663954,
+      "craftedAmpExtension": 209.2649641336881,
+      "output": {
+        "crafted": "8.614847258729569e172",
+        "plain": "5.728695712392764e170",
+        "dense": "3.96791222627709e172"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "optimized",
+      "example": "junctions",
+      "nodes": 4,
+      "strokes": 8,
+      "depth": 3,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 713.6961872176498,
+      "craftedToDense": 2.8843767150518715,
+      "craftedAmpExtension": 2782.4944691406245,
+      "output": {
+        "crafted": "2.47328551197761e177",
+        "plain": "3.465459892142241e174",
+        "dense": "8.574765907209601e176"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "optimized",
+      "example": "combined",
+      "nodes": 6,
+      "strokes": 7,
+      "depth": 1,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 199.48004509130743,
+      "craftedToDense": 3.56617761469198,
+      "craftedAmpExtension": 23.947541279069767,
+      "output": {
+        "crafted": "1.3185920084125067e170",
+        "plain": "6.610144928576749e167",
+        "dense": "3.697493930140243e169"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "optimized",
+      "example": "combined",
+      "nodes": 6,
+      "strokes": 7,
+      "depth": 2,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 3084.0591451334317,
+      "craftedToDense": 7.478327035541292,
+      "craftedAmpExtension": 652.6882377754482,
+      "output": {
+        "crafted": "5.434493353779686e174",
+        "plain": "1.762123583899214e171",
+        "dense": "7.266990769394837e173"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "optimized",
+      "example": "combined",
+      "nodes": 6,
+      "strokes": 7,
+      "depth": 4,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 4527.731054197583,
+      "craftedToDense": 6.16277602029517,
+      "craftedAmpExtension": 2916.3754202142745,
+      "output": {
+        "crafted": "6.194896250081262e180",
+        "plain": "1.3682120638190256e177",
+        "dense": "1.0052119742272343e180"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "optimized",
+      "example": "combined",
+      "nodes": 6,
+      "strokes": 7,
+      "depth": 5,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 1223.8139147388113,
+      "craftedToDense": 6.080881010605412,
+      "craftedAmpExtension": 1698.8592549939747,
+      "output": {
+        "crafted": "4.825404402255889e181",
+        "plain": "3.942923302425133e178",
+        "dense": "7.93537053897298e180"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "optimized",
+      "example": "orbits-9",
+      "nodes": 9,
+      "strokes": 10,
+      "depth": 1,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 77.25909765523556,
+      "craftedToDense": 1.8092076091886633,
+      "craftedAmpExtension": 44.013486842105266,
+      "output": {
+        "crafted": "3.44750045501388e170",
+        "plain": "4.462258244845429e168",
+        "dense": "1.9055305966571663e170"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "optimized",
+      "example": "orbits-9",
+      "nodes": 9,
+      "strokes": 10,
+      "depth": 2,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 817.4140091542395,
+      "craftedToDense": 2.6815855056970896,
+      "craftedAmpExtension": 1937.1870240001733,
+      "output": {
+        "crafted": "3.115331868811295e175",
+        "plain": "3.8112044006128754e172",
+        "dense": "1.1617499655307166e175"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "optimized",
+      "example": "orbits-9",
+      "nodes": 9,
+      "strokes": 10,
+      "depth": 4,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 613.9512169326129,
+      "craftedToDense": 4.188468646483501,
+      "craftedAmpExtension": 16770.50343565732,
+      "output": {
+        "crafted": "9.175095579038407e181",
+        "plain": "1.4944339755328602e179",
+        "dense": "2.1905608835681925e181"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "optimized",
+      "example": "orbits-9",
+      "nodes": 9,
+      "strokes": 10,
+      "depth": 8,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 5705.920421874157,
+      "craftedToDense": 5.533136039264208,
+      "craftedAmpExtension": 100555.81624804392,
+      "output": {
+        "crafted": "2.280351617139396e184",
+        "plain": "3.996465860963237e180",
+        "dense": "4.12126432633766e183"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "optimized",
+      "example": "orbits-17",
+      "nodes": 17,
+      "strokes": 14,
+      "depth": 1,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 11.969232980458688,
+      "craftedToDense": 0.5210563488974373,
+      "craftedAmpExtension": 44.01348684210527,
+      "output": {
+        "crafted": "3.5928619600230167e170",
+        "plain": "3.001747869632811e169",
+        "dense": "6.895342447367705e170"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "optimized",
+      "example": "orbits-17",
+      "nodes": 17,
+      "strokes": 14,
+      "depth": 2,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 50.7947673646261,
+      "craftedToDense": 0.3851594246890347,
+      "craftedAmpExtension": 1937.1870240001736,
+      "output": {
+        "crafted": "3.2466877119685407e175",
+        "plain": "6.3917759257808555e173",
+        "dense": "8.429464538196953e175"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "optimized",
+      "example": "orbits-17",
+      "nodes": 17,
+      "strokes": 14,
+      "depth": 4,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 51.09393077074242,
+      "craftedToDense": 0.24368022319736396,
+      "craftedAmpExtension": 17688.606947010598,
+      "output": {
+        "crafted": "1.0085427885556963e182",
+        "plain": "1.9738993914581195e180",
+        "dense": "4.13879622778758e182"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "optimized",
+      "example": "orbits-17",
+      "nodes": 17,
+      "strokes": 14,
+      "depth": 8,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 285.03186857538316,
+      "craftedToDense": 0.1366723088263848,
+      "craftedAmpExtension": 69316.25082418979,
+      "output": {
+        "crafted": "2.4466495295233908e184",
+        "plain": "8.583775357303098e181",
+        "dense": "1.7901574580343973e185"
+      }
+    },
+    {
+      "profile": "full",
+      "amplifier": "optimized",
+      "example": "orbits-17",
+      "nodes": 17,
+      "strokes": 14,
+      "depth": 16,
+      "input": "actual",
+      "sourceOverCapacity": 1.7563887392468298e-13,
+      "craftedToPlain": 421.0102775397818,
+      "craftedToDense": 0.09368918622523865,
+      "craftedAmpExtension": 229340.97601304023,
+      "output": {
+        "crafted": "9.088754313279448e184",
+        "plain": "2.158796304543978e182",
+        "dense": "9.700964091447029e185"
+      }
+    }
+  ]
+}
