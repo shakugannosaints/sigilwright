@@ -1,0 +1,1275 @@
+{
+  "date": "2026-10-22",
+  "seed": 583017495,
+  "quick": false,
+  "scope": "Isolated paid backbone contracts on whole array groups. One selected backbone contract per candidate; finite drawing budgets shared with local lines. Production ranking only, followed by visual review. Bounded search, fixed native investment and production wiring.",
+  "schemes": [
+    {
+      "id": "local",
+      "name": "局部规则",
+      "strength": 0
+    },
+    {
+      "id": "low",
+      "name": "跨组奖励 ×0.5",
+      "strength": 0.5
+    },
+    {
+      "id": "medium",
+      "name": "跨组奖励 ×1",
+      "strength": 1
+    },
+    {
+      "id": "high",
+      "name": "跨组奖励 ×2",
+      "strength": 2
+    }
+  ],
+  "contracts": {
+    "ring": {
+      "name": "环形传递",
+      "weights": [
+        4,
+        0.1,
+        2
+      ]
+    },
+    "axis": {
+      "name": "轴线集中",
+      "weights": [
+        1,
+        0.6,
+        0.8
+      ]
+    },
+    "layers": {
+      "name": "内外接力",
+      "weights": [
+        1,
+        0.15,
+        6
+      ]
+    },
+    "cells": {
+      "name": "分区共享",
+      "weights": [
+        2,
+        0.3,
+        3
+      ]
+    }
+  },
+  "constraints": {
+    "7": {
+      "radius": 0.105,
+      "epsilon": 0.00001,
+      "strokes": 8,
+      "length": 4
+    },
+    "20": {
+      "radius": 0.075,
+      "epsilon": 0.00001,
+      "strokes": 24,
+      "length": 10
+    }
+  },
+  "importedCandidates": 224,
+  "evaluations": 806863,
+  "geometries": 204877,
+  "rejects": {
+    "overlap": 13245,
+    "shared-budget": 26657,
+    "budget": 851,
+    "curve-outside": 1080,
+    "footprint-outside": 5801,
+    "spine-outside": 1
+  },
+  "nativeChecks": 152,
+  "gameRateChecks": 72,
+  "maxRelativeError": 1.5942802633617248e-13,
+  "seedCounts": {
+    "7": 72,
+    "20": 185
+  },
+  "sourceHashes": {
+    "tools/audits/ley-composition-rules.mjs": "92ae8f60cf191c4ae00b94ccf80cf83106dd8631355c90b94188c2c269ef977f",
+    "tools/audits/ley-composition-layouts.mjs": "7e64ee5ed7e463483b5d34cea1cb57ba76d5f3420ec78818e4e531a4b0161063",
+    "tools/audits/ley-composition-search.mjs": "b3f8f0f0b1b503e64366e0d8a33128a0a29a095167f79f3137732b1e364b8fa2",
+    "tools/audits/ley-structure-rules.mjs": "a9ecb30169f85abc6fde44a232ff2d75e32f68e08fbe51c4eab9d957ca91d582",
+    "tools/audits/ley-structure-geometry.mjs": "7a83e6e8b97eb9c3c3c044c49b22601c5f13475ad99a216292d4140b5f0546b9",
+    "tools/audits/ley-structure-layouts.mjs": "d344790468d974d013f1ab5d9621d09524d93fe5b0aae04c43581670fae01eaf",
+    "tools/audits/ley-structure-profile.mjs": "030086343a2601d6c94d742a74eb3e0121e0d8b6a89112abed4a937891a330b9",
+    "tools/audits/ley-diversity-geometry.mjs": "ea3da1619a1498a8ceb6569bfcbf469bbf2aed2daa9106c7a9ee30e5af0911dd",
+    "tools/audits/ley-external-profile.mjs": "9e41db20733d7e808832a1d95cb148876d1071a2f34a362ae34a77f913700980",
+    "tools/audits/amplifier-endgame-profile.mjs": "5d903180618686f2a5a2580dc9f34f2da6396663b9fc358f92ffb93eea7eb045",
+    "src/core/economy/game.ts": "80da6f916ad11b78b3cc40ea8a2ef0b500f72c6569295c4933735e73fe3de8c5",
+    "src/core/graph/solve.ts": "472c8e04e0a24f0a0c3607db6a232035260818aa66ff524892cc43e6377bd1e3",
+    "src/content/economy/nodes.ts": "df9da8688459cb2e270eaeeab1ec54e29ffffdb5f14bc0d402080f9e5ff5a1cf",
+    "src/content/economy/balance.ts": "a09fd7ab090543b19e980e2abf1a1c1c258b2f27c0557c4df8d311f393a83c04",
+    "src/core/sigil/analyze.ts": "8fceb6227fd920e15d65332da25ed61f209fd0bf6496c17c1600551224735741",
+    "docs/reviews/2026-10-22/ley-structure/search.json.gz": "8ed1954740fc46aae3d9eafc0ccc3eb48d45113e10e6df082f947e1033b61ce8"
+  },
+  "scenarios": [
+    {
+      "id": "seven-cheat",
+      "name": "七阵 · 初始投资",
+      "slots": 7,
+      "stats": {
+        "output.mul": "2.9179468492918894e50",
+        "ampT.mul": "2.5875",
+        "amp.chain": "16",
+        "amp.efficiency": "0.67",
+        "amp.fullDepth": "3",
+        "amp.follow": "0.0018"
+      }
+    },
+    {
+      "id": "seven-end",
+      "name": "七阵 · 终局投资",
+      "slots": 7,
+      "stats": {
+        "output.mul": "2.5653731283873493e133",
+        "ampT.mul": "2.2135927568172593e40",
+        "amp.chain": "16",
+        "amp.efficiency": "0.67",
+        "amp.fullDepth": "3",
+        "amp.follow": "0.0018"
+      }
+    },
+    {
+      "id": "end-long",
+      "name": "二十阵 · 十级长链",
+      "slots": 20,
+      "stats": {
+        "output.mul": "2.5653731283873493e133",
+        "ampT.mul": "2.2135927568172593e40",
+        "amp.chain": "16",
+        "amp.efficiency": "0.67",
+        "amp.fullDepth": "3",
+        "amp.follow": "0.0018"
+      }
+    },
+    {
+      "id": "end-short",
+      "name": "二十阵 · 多源短链",
+      "slots": 20,
+      "stats": {
+        "output.mul": "2.5653731283873493e133",
+        "ampT.mul": "2.2135927568172593e40",
+        "amp.chain": "16",
+        "amp.efficiency": "0.67",
+        "amp.fullDepth": "3",
+        "amp.follow": "0.0018"
+      }
+    },
+    {
+      "id": "end-parallel",
+      "name": "二十阵 · 三路并行",
+      "slots": 20,
+      "stats": {
+        "output.mul": "2.5653731283873493e133",
+        "ampT.mul": "2.2135927568172593e40",
+        "amp.chain": "16",
+        "amp.efficiency": "0.67",
+        "amp.fullDepth": "3",
+        "amp.follow": "0.0018"
+      }
+    },
+    {
+      "id": "end-aether",
+      "name": "二十阵 · 以太需求",
+      "slots": 20,
+      "stats": {
+        "output.mul": "2.5653731283873493e133",
+        "ampT.mul": "2.2135927568172593e40",
+        "amp.chain": "16",
+        "amp.efficiency": "0.67",
+        "amp.fullDepth": "3",
+        "amp.follow": "0.0018"
+      }
+    }
+  ],
+  "runs": [
+    {
+      "scenario": "seven-cheat",
+      "scheme": "local",
+      "previous": "c1",
+      "naive": "c1",
+      "template": "c1",
+      "extreme": "c2",
+      "restarts": 13,
+      "evaluations": 15227,
+      "winner": "c79",
+      "score": 2.2400255722710716,
+      "families": {
+        "ring": {
+          "id": "c73",
+          "score": 1.518561106106077,
+          "length": 3.976555040136288,
+          "kind": "ring",
+          "relative": 0.4860399454550057
+        },
+        "axis": {
+          "id": "c77",
+          "score": 1.2512766543006395,
+          "length": 2.667005920651076,
+          "kind": "axis",
+          "relative": 0.3720418548611766
+        },
+        "layers": null,
+        "cells": null,
+        "none": {
+          "id": "c79",
+          "score": 2.2400255722710716,
+          "length": 3.5716543129016327,
+          "kind": "none",
+          "relative": 1
+        }
+      }
+    },
+    {
+      "scenario": "seven-cheat",
+      "scheme": "low",
+      "previous": "c1",
+      "naive": "c1",
+      "template": "c13",
+      "extreme": "c14",
+      "restarts": 13,
+      "evaluations": 15636,
+      "winner": "c36",
+      "score": 2.530158320695781,
+      "families": {
+        "ring": {
+          "id": "c36",
+          "score": 2.530158320695781,
+          "length": 3.1926916174440123,
+          "kind": "ring",
+          "relative": 1
+        },
+        "axis": {
+          "id": "c77",
+          "score": 1.6186284890353841,
+          "length": 2.667005920651076,
+          "kind": "axis",
+          "relative": 0.40190890052233486
+        },
+        "layers": null,
+        "cells": null,
+        "none": {
+          "id": "c79",
+          "score": 2.2400255722710716,
+          "length": 3.5716543129016327,
+          "kind": "none",
+          "relative": 0.7481642433614142
+        }
+      }
+    },
+    {
+      "scenario": "seven-cheat",
+      "scheme": "medium",
+      "previous": "c1",
+      "naive": "c1",
+      "template": "c13",
+      "extreme": "c24",
+      "restarts": 12,
+      "evaluations": 14964,
+      "winner": "c36",
+      "score": 3.051337422222383,
+      "families": {
+        "ring": {
+          "id": "c36",
+          "score": 3.051337422222383,
+          "length": 3.1926916174440123,
+          "kind": "ring",
+          "relative": 1
+        },
+        "axis": {
+          "id": "c77",
+          "score": 1.9253632272881873,
+          "length": 2.667005920651076,
+          "kind": "axis",
+          "relative": 0.3243363465759089
+        },
+        "layers": null,
+        "cells": null,
+        "none": {
+          "id": "c79",
+          "score": 2.2400255722710716,
+          "length": 3.5716543129016327,
+          "kind": "none",
+          "relative": 0.44427486181240367
+        }
+      }
+    },
+    {
+      "scenario": "seven-cheat",
+      "scheme": "high",
+      "previous": "c1",
+      "naive": "c35",
+      "template": "c13",
+      "extreme": "c36",
+      "restarts": 12,
+      "evaluations": 15045,
+      "winner": "c36",
+      "score": 3.6595145711247508,
+      "families": {
+        "ring": {
+          "id": "c36",
+          "score": 3.6595145711247508,
+          "length": 3.1926916174440123,
+          "kind": "ring",
+          "relative": 1
+        },
+        "axis": {
+          "id": "c77",
+          "score": 2.4214866326032056,
+          "length": 2.667005920651076,
+          "kind": "axis",
+          "relative": 0.2899554644892465
+        },
+        "layers": null,
+        "cells": null,
+        "none": {
+          "id": "c79",
+          "score": 2.2400255722710716,
+          "length": 3.5716543129016327,
+          "kind": "none",
+          "relative": 0.2418375646005733
+        }
+      }
+    },
+    {
+      "scenario": "seven-end",
+      "scheme": "local",
+      "previous": "c1",
+      "naive": "c1",
+      "template": "c1",
+      "extreme": "c45",
+      "restarts": 13,
+      "evaluations": 15208,
+      "winner": "c79",
+      "score": 2.3454879539178672,
+      "families": {
+        "ring": {
+          "id": "c73",
+          "score": 1.5297362095859728,
+          "length": 3.976555040136288,
+          "kind": "ring",
+          "relative": 0.44230670079666545
+        },
+        "axis": {
+          "id": "c77",
+          "score": 1.2522016198201658,
+          "length": 2.667005920651076,
+          "kind": "axis",
+          "relative": 0.33511338755972203
+        },
+        "layers": null,
+        "cells": null,
+        "none": {
+          "id": "c79",
+          "score": 2.3454879539178672,
+          "length": 3.5716543129016327,
+          "kind": "none",
+          "relative": 1
+        }
+      }
+    },
+    {
+      "scenario": "seven-end",
+      "scheme": "low",
+      "previous": "c1",
+      "naive": "c1",
+      "template": "c54",
+      "extreme": "c54",
+      "restarts": 13,
+      "evaluations": 15739,
+      "winner": "c36",
+      "score": 2.635479508267374,
+      "families": {
+        "ring": {
+          "id": "c36",
+          "score": 2.635479508267374,
+          "length": 3.1926916174440123,
+          "kind": "ring",
+          "relative": 1
+        },
+        "axis": {
+          "id": "c77",
+          "score": 1.6481674799716661,
+          "length": 2.667005920651076,
+          "kind": "axis",
+          "relative": 0.37257682221348076
+        },
+        "layers": null,
+        "cells": null,
+        "none": {
+          "id": "c79",
+          "score": 2.3454879539178672,
+          "length": 3.5716543129016327,
+          "kind": "none",
+          "relative": 0.7482698871778203
+        }
+      }
+    },
+    {
+      "scenario": "seven-end",
+      "scheme": "medium",
+      "previous": "c1",
+      "naive": "c1",
+      "template": "c54",
+      "extreme": "c54",
+      "restarts": 12,
+      "evaluations": 14785,
+      "winner": "c36",
+      "score": 3.157000421150113,
+      "families": {
+        "ring": {
+          "id": "c36",
+          "score": 3.157000421150113,
+          "length": 3.1926916174440123,
+          "kind": "ring",
+          "relative": 1
+        },
+        "axis": {
+          "id": "c77",
+          "score": 1.973644475972036,
+          "length": 2.667005920651076,
+          "kind": "axis",
+          "relative": 0.3062492564090967
+        },
+        "layers": null,
+        "cells": null,
+        "none": {
+          "id": "c79",
+          "score": 2.3454879539178672,
+          "length": 3.5716543129016327,
+          "kind": "none",
+          "relative": 0.4441857415374719
+        }
+      }
+    },
+    {
+      "scenario": "seven-end",
+      "scheme": "high",
+      "previous": "c1",
+      "naive": "c35",
+      "template": "c13",
+      "extreme": "c72",
+      "restarts": 12,
+      "evaluations": 14773,
+      "winner": "c36",
+      "score": 3.765840495250065,
+      "families": {
+        "ring": {
+          "id": "c36",
+          "score": 3.765840495250065,
+          "length": 3.1926916174440123,
+          "kind": "ring",
+          "relative": 1
+        },
+        "axis": {
+          "id": "c77",
+          "score": 2.4928483036444717,
+          "length": 2.667005920651076,
+          "kind": "axis",
+          "relative": 0.2799925756764738
+        },
+        "layers": null,
+        "cells": null,
+        "none": {
+          "id": "c79",
+          "score": 2.3454879539178672,
+          "length": 3.5716543129016327,
+          "kind": "none",
+          "relative": 0.2416288177345043
+        }
+      }
+    },
+    {
+      "scenario": "end-long",
+      "scheme": "local",
+      "previous": "c84",
+      "naive": "c84",
+      "template": "c84",
+      "extreme": "c85",
+      "restarts": 16,
+      "evaluations": 40670,
+      "winner": "c85",
+      "score": 5.086600341003775,
+      "families": {
+        "ring": {
+          "id": "c105",
+          "score": 5.086600341003775,
+          "length": 5.352241359846,
+          "kind": "ring",
+          "relative": 1
+        },
+        "axis": {
+          "id": "c91",
+          "score": 5.086600341003775,
+          "length": 4.327999999999999,
+          "kind": "axis",
+          "relative": 1
+        },
+        "layers": {
+          "id": "c164",
+          "score": 0.9059753843594414,
+          "length": 9.997951495291167,
+          "kind": "layers",
+          "relative": 0.015288949649726259
+        },
+        "cells": {
+          "id": "c377",
+          "score": 5.086600341003775,
+          "length": 9.013302477698435,
+          "kind": "cells",
+          "relative": 1
+        },
+        "none": {
+          "id": "c85",
+          "score": 5.086600341003775,
+          "length": 2.417946151921302,
+          "kind": "none",
+          "relative": 1
+        }
+      }
+    },
+    {
+      "scenario": "end-long",
+      "scheme": "low",
+      "previous": "c84",
+      "naive": "c84",
+      "template": "c104",
+      "extreme": "c105",
+      "restarts": 16,
+      "evaluations": 41091,
+      "winner": "c105",
+      "score": 6.003633734352727,
+      "families": {
+        "ring": {
+          "id": "c105",
+          "score": 6.003633734352727,
+          "length": 5.352241359846,
+          "kind": "ring",
+          "relative": 1
+        },
+        "axis": {
+          "id": "c153",
+          "score": 5.831193017388957,
+          "length": 4.960227192622263,
+          "kind": "axis",
+          "relative": 0.8416081804211469
+        },
+        "layers": {
+          "id": "c396",
+          "score": 1.3024724630305329,
+          "length": 9.82752852431976,
+          "kind": "layers",
+          "relative": 0.009084721147579878
+        },
+        "cells": {
+          "id": "c377",
+          "score": 5.908449015011048,
+          "length": 9.013302477698435,
+          "kind": "cells",
+          "relative": 0.9092049712119441
+        },
+        "none": {
+          "id": "c85",
+          "score": 5.086600341003775,
+          "length": 2.417946151921302,
+          "kind": "none",
+          "relative": 0.3997030456919922
+        }
+      }
+    },
+    {
+      "scenario": "end-long",
+      "scheme": "medium",
+      "previous": "c84",
+      "naive": "c84",
+      "template": "c128",
+      "extreme": "c129",
+      "restarts": 15,
+      "evaluations": 40187,
+      "winner": "c105",
+      "score": 6.517968580593765,
+      "families": {
+        "ring": {
+          "id": "c105",
+          "score": 6.517968580593765,
+          "length": 5.352241359846,
+          "kind": "ring",
+          "relative": 1
+        },
+        "axis": {
+          "id": "c153",
+          "score": 6.440868651959513,
+          "length": 4.960227192622263,
+          "kind": "axis",
+          "relative": 0.9257973353206469
+        },
+        "layers": {
+          "id": "c396",
+          "score": 1.6182045555720368,
+          "length": 9.82752852431976,
+          "kind": "layers",
+          "relative": 0.007448340485547486
+        },
+        "cells": {
+          "id": "c377",
+          "score": 6.486152846538872,
+          "length": 9.013302477698435,
+          "kind": "cells",
+          "relative": 0.968685061303203
+        },
+        "none": {
+          "id": "c85",
+          "score": 5.086600341003775,
+          "length": 2.417946151921302,
+          "kind": "none",
+          "relative": 0.23898171420264752
+        }
+      }
+    },
+    {
+      "scenario": "end-long",
+      "scheme": "high",
+      "previous": "c84",
+      "naive": "c151",
+      "template": "c152",
+      "extreme": "c153",
+      "restarts": 15,
+      "evaluations": 40402,
+      "winner": "c153",
+      "score": 7.428258633030521,
+      "families": {
+        "ring": {
+          "id": "c105",
+          "score": 7.199394188765464,
+          "length": 5.352241359846,
+          "kind": "ring",
+          "relative": 0.795436352156528
+        },
+        "axis": {
+          "id": "c153",
+          "score": 7.428258633030521,
+          "length": 4.960227192622263,
+          "kind": "axis",
+          "relative": 1
+        },
+        "layers": {
+          "id": "c397",
+          "score": 2.408529965266026,
+          "length": 9.900410418805519,
+          "kind": "layers",
+          "relative": 0.006606318973449821
+        },
+        "cells": {
+          "id": "c377",
+          "score": 7.343202731391232,
+          "length": 9.013302477698435,
+          "kind": "cells",
+          "relative": 0.9184609394941977
+        },
+        "none": {
+          "id": "c85",
+          "score": 5.086600341003775,
+          "length": 2.417946151921302,
+          "kind": "none",
+          "relative": 0.09616803125012732
+        }
+      }
+    },
+    {
+      "scenario": "end-short",
+      "scheme": "local",
+      "previous": "c175",
+      "naive": "c175",
+      "template": "c175",
+      "extreme": "c176",
+      "restarts": 16,
+      "evaluations": 40584,
+      "winner": "c176",
+      "score": 5.262362460605974,
+      "families": {
+        "ring": {
+          "id": "c192",
+          "score": 5.262362460605974,
+          "length": 5.463928947446202,
+          "kind": "ring",
+          "relative": 1
+        },
+        "axis": {
+          "id": "c244",
+          "score": 5.262362460605974,
+          "length": 4.8872890422349204,
+          "kind": "axis",
+          "relative": 1
+        },
+        "layers": {
+          "id": "c287",
+          "score": 0.8680480494742151,
+          "length": 9.990451418558983,
+          "kind": "layers",
+          "relative": 0.012347342624925902
+        },
+        "cells": {
+          "id": "c216",
+          "score": 5.262362460605974,
+          "length": 8.634458280995887,
+          "kind": "cells",
+          "relative": 1
+        },
+        "none": {
+          "id": "c176",
+          "score": 5.262362460605974,
+          "length": 2.4085068753875793,
+          "kind": "none",
+          "relative": 1
+        }
+      }
+    },
+    {
+      "scenario": "end-short",
+      "scheme": "low",
+      "previous": "c175",
+      "naive": "c175",
+      "template": "c192",
+      "extreme": "c192",
+      "restarts": 16,
+      "evaluations": 41071,
+      "winner": "c192",
+      "score": 6.176345762876814,
+      "families": {
+        "ring": {
+          "id": "c192",
+          "score": 6.176345762876814,
+          "length": 5.463928947446202,
+          "kind": "ring",
+          "relative": 1
+        },
+        "axis": {
+          "id": "c244",
+          "score": 5.740263866212829,
+          "length": 4.8872890422349204,
+          "kind": "axis",
+          "relative": 0.6465647722692062
+        },
+        "layers": {
+          "id": "c396",
+          "score": 1.2084595714385307,
+          "length": 9.82752852431976,
+          "kind": "layers",
+          "relative": 0.00695784004308318
+        },
+        "cells": {
+          "id": "c216",
+          "score": 5.94948292120154,
+          "length": 8.634458280995887,
+          "kind": "cells",
+          "relative": 0.7970300941059193
+        },
+        "none": {
+          "id": "c176",
+          "score": 5.262362460605974,
+          "length": 2.4085068753875793,
+          "kind": "none",
+          "relative": 0.40092403750709305
+        }
+      }
+    },
+    {
+      "scenario": "end-short",
+      "scheme": "medium",
+      "previous": "c175",
+      "naive": "c175",
+      "template": "c215",
+      "extreme": "c216",
+      "restarts": 15,
+      "evaluations": 40485,
+      "winner": "c192",
+      "score": 6.659138485623238,
+      "families": {
+        "ring": {
+          "id": "c192",
+          "score": 6.659138485623238,
+          "length": 5.463928947446202,
+          "kind": "ring",
+          "relative": 1
+        },
+        "axis": {
+          "id": "c244",
+          "score": 6.133883052420543,
+          "length": 4.8872890422349204,
+          "kind": "axis",
+          "relative": 0.5914042807822271
+        },
+        "layers": {
+          "id": "c396",
+          "score": 1.4931920515241353,
+          "length": 9.82752852431976,
+          "kind": "layers",
+          "relative": 0.005707658359416782
+        },
+        "cells": {
+          "id": "c216",
+          "score": 6.401318359516694,
+          "length": 8.634458280995887,
+          "kind": "cells",
+          "relative": 0.7727342143186533
+        },
+        "none": {
+          "id": "c176",
+          "score": 5.262362460605974,
+          "length": 2.4085068753875793,
+          "kind": "none",
+          "relative": 0.24739326932876227
+        }
+      }
+    },
+    {
+      "scenario": "end-short",
+      "scheme": "high",
+      "previous": "c175",
+      "naive": "c175",
+      "template": "c239",
+      "extreme": "c239",
+      "restarts": 15,
+      "evaluations": 40397,
+      "winner": "c192",
+      "score": 7.262188522436272,
+      "families": {
+        "ring": {
+          "id": "c192",
+          "score": 7.262188522436272,
+          "length": 5.463928947446202,
+          "kind": "ring",
+          "relative": 1
+        },
+        "axis": {
+          "id": "c244",
+          "score": 6.782293416101542,
+          "length": 4.8872890422349204,
+          "kind": "axis",
+          "relative": 0.6188483016683726
+        },
+        "layers": {
+          "id": "c397",
+          "score": 2.1806359640490234,
+          "length": 9.900410418805519,
+          "kind": "layers",
+          "relative": 0.0062102597365050576
+        },
+        "cells": {
+          "id": "c216",
+          "score": 7.037893390758594,
+          "length": 8.634458280995887,
+          "kind": "cells",
+          "relative": 0.7990792659605968
+        },
+        "none": {
+          "id": "c176",
+          "score": 5.262362460605974,
+          "length": 2.4085068753875793,
+          "kind": "none",
+          "relative": 0.13535882525544346
+        }
+      }
+    },
+    {
+      "scenario": "end-parallel",
+      "scheme": "local",
+      "previous": "c261",
+      "naive": "c261",
+      "template": "c261",
+      "extreme": "c262",
+      "restarts": 16,
+      "evaluations": 40521,
+      "winner": "c318",
+      "score": 4.820614613689305,
+      "families": {
+        "ring": {
+          "id": "c263",
+          "score": 4.820614613689305,
+          "length": 4.880159172028069,
+          "kind": "ring",
+          "relative": 1
+        },
+        "axis": {
+          "id": "c306",
+          "score": 4.820614613689305,
+          "length": 5.143636011278677,
+          "kind": "axis",
+          "relative": 1
+        },
+        "layers": {
+          "id": "c287",
+          "score": 0.8074739952162351,
+          "length": 9.990451418558983,
+          "kind": "layers",
+          "relative": 0.018076534496423782
+        },
+        "cells": {
+          "id": "c271",
+          "score": 4.820614613689305,
+          "length": 9.029238596594936,
+          "kind": "cells",
+          "relative": 1
+        },
+        "none": {
+          "id": "c318",
+          "score": 4.820614613689305,
+          "length": 2.415904491954483,
+          "kind": "none",
+          "relative": 1
+        }
+      }
+    },
+    {
+      "scenario": "end-parallel",
+      "scheme": "low",
+      "previous": "c261",
+      "naive": "c261",
+      "template": "c278",
+      "extreme": "c278",
+      "restarts": 16,
+      "evaluations": 40982,
+      "winner": "c278",
+      "score": 5.046860294806492,
+      "families": {
+        "ring": {
+          "id": "c278",
+          "score": 5.046860294806492,
+          "length": 5.463928947446202,
+          "kind": "ring",
+          "relative": 1
+        },
+        "axis": {
+          "id": "c306",
+          "score": 4.981378966815507,
+          "length": 5.143636011278677,
+          "kind": "axis",
+          "relative": 0.9366165351087434
+        },
+        "layers": {
+          "id": "c287",
+          "score": 0.9506069538515491,
+          "length": 9.990451418558983,
+          "kind": "layers",
+          "relative": 0.01663488403044585
+        },
+        "cells": {
+          "id": "c271",
+          "score": 4.983387707966671,
+          "length": 9.029238596594936,
+          "kind": "cells",
+          "relative": 0.9384998461946462
+        },
+        "none": {
+          "id": "c318",
+          "score": 4.820614613689305,
+          "length": 2.415904491954483,
+          "kind": "none",
+          "relative": 0.7975221414641029
+        }
+      }
+    },
+    {
+      "scenario": "end-parallel",
+      "scheme": "medium",
+      "previous": "c261",
+      "naive": "c261",
+      "template": "c301",
+      "extreme": "c301",
+      "restarts": 15,
+      "evaluations": 40397,
+      "winner": "c278",
+      "score": 5.2378674339719,
+      "families": {
+        "ring": {
+          "id": "c278",
+          "score": 5.2378674339719,
+          "length": 5.463928947446202,
+          "kind": "ring",
+          "relative": 1
+        },
+        "axis": {
+          "id": "c306",
+          "score": 5.136633295214735,
+          "length": 5.143636011278677,
+          "kind": "axis",
+          "relative": 0.9037214119042877
+        },
+        "layers": {
+          "id": "c335",
+          "score": 1.085259343771975,
+          "length": 9.96351883901336,
+          "kind": "layers",
+          "relative": 0.015723355033972087
+        },
+        "cells": {
+          "id": "c271",
+          "score": 5.135869833046058,
+          "length": 9.029238596594936,
+          "kind": "cells",
+          "relative": 0.9030317181063374
+        },
+        "none": {
+          "id": "c318",
+          "score": 4.820614613689305,
+          "length": 2.415904491954483,
+          "kind": "none",
+          "relative": 0.6588543271488104
+        }
+      }
+    },
+    {
+      "scenario": "end-parallel",
+      "scheme": "high",
+      "previous": "c261",
+      "naive": "c261",
+      "template": "c323",
+      "extreme": "c324",
+      "restarts": 14,
+      "evaluations": 39699,
+      "winner": "c278",
+      "score": 5.551361964940254,
+      "families": {
+        "ring": {
+          "id": "c278",
+          "score": 5.551361964940254,
+          "length": 5.463928947446202,
+          "kind": "ring",
+          "relative": 1
+        },
+        "axis": {
+          "id": "c306",
+          "score": 5.432281622768432,
+          "length": 5.143636011278677,
+          "kind": "axis",
+          "relative": 0.8877364752203393
+        },
+        "layers": {
+          "id": "c397",
+          "score": 1.4089537686002742,
+          "length": 9.900410418805519,
+          "kind": "layers",
+          "relative": 0.015884552286324426
+        },
+        "cells": {
+          "id": "c271",
+          "score": 5.4160994062483345,
+          "length": 9.029238596594936,
+          "kind": "cells",
+          "relative": 0.873486540094223
+        },
+        "none": {
+          "id": "c318",
+          "score": 4.820614613689305,
+          "length": 2.415904491954483,
+          "kind": "none",
+          "relative": 0.48154896935134656
+        }
+      }
+    },
+    {
+      "scenario": "end-aether",
+      "scheme": "local",
+      "previous": "c147",
+      "naive": "c147",
+      "template": "c147",
+      "extreme": "c347",
+      "restarts": 16,
+      "evaluations": 40768,
+      "winner": "c124",
+      "score": 6.986920994946721,
+      "families": {
+        "ring": {
+          "id": "c87",
+          "score": 6.986920994946721,
+          "length": 5.310928947446202,
+          "kind": "ring",
+          "relative": 1
+        },
+        "axis": {
+          "id": "c363",
+          "score": 6.986920994946721,
+          "length": 5.0675,
+          "kind": "axis",
+          "relative": 1
+        },
+        "layers": {
+          "id": "c396",
+          "score": 0.933573214337154,
+          "length": 9.82752852431976,
+          "kind": "layers",
+          "relative": 0.002349981600080815
+        },
+        "cells": {
+          "id": "c98",
+          "score": 6.986920994946721,
+          "length": 8.911744249130502,
+          "kind": "cells",
+          "relative": 1
+        },
+        "none": {
+          "id": "c124",
+          "score": 6.986920994946721,
+          "length": 2.295,
+          "kind": "none",
+          "relative": 1
+        }
+      }
+    },
+    {
+      "scenario": "end-aether",
+      "scheme": "low",
+      "previous": "c147",
+      "naive": "c147",
+      "template": "c363",
+      "extreme": "c363",
+      "restarts": 16,
+      "evaluations": 40966,
+      "winner": "c363",
+      "score": 7.6611813679324285,
+      "families": {
+        "ring": {
+          "id": "c105",
+          "score": 7.641818924312938,
+          "length": 5.352241359846,
+          "kind": "ring",
+          "relative": 0.9808238044820985
+        },
+        "axis": {
+          "id": "c363",
+          "score": 7.6611813679324285,
+          "length": 5.0675,
+          "kind": "axis",
+          "relative": 1
+        },
+        "layers": {
+          "id": "c396",
+          "score": 1.200306728341254,
+          "length": 9.82752852431976,
+          "kind": "layers",
+          "relative": 0.001563427676469284
+        },
+        "cells": {
+          "id": "c400",
+          "score": 7.500749433989485,
+          "length": 9.50151911745606,
+          "kind": "cells",
+          "relative": 0.8517757986189705
+        },
+        "none": {
+          "id": "c124",
+          "score": 6.986920994946721,
+          "length": 2.295,
+          "kind": "none",
+          "relative": 0.5095331457516038
+        }
+      }
+    },
+    {
+      "scenario": "end-aether",
+      "scheme": "medium",
+      "previous": "c147",
+      "naive": "c147",
+      "template": "c386",
+      "extreme": "c386",
+      "restarts": 15,
+      "evaluations": 40443,
+      "winner": "c369",
+      "score": 8.257068905105365,
+      "families": {
+        "ring": {
+          "id": "c105",
+          "score": 8.241435771728721,
+          "length": 5.352241359846,
+          "kind": "ring",
+          "relative": 0.9844884297576444
+        },
+        "axis": {
+          "id": "c369",
+          "score": 8.257068905105365,
+          "length": 5.24,
+          "kind": "axis",
+          "relative": 1
+        },
+        "layers": {
+          "id": "c396",
+          "score": 1.4518529300526477,
+          "length": 9.82752852431976,
+          "kind": "layers",
+          "relative": 0.0011079808490551018
+        },
+        "cells": {
+          "id": "c377",
+          "score": 8.059642847274317,
+          "length": 9.013302477698435,
+          "kind": "cells",
+          "relative": 0.8208408331353952
+        },
+        "none": {
+          "id": "c124",
+          "score": 6.986920994946721,
+          "length": 2.295,
+          "kind": "none",
+          "relative": 0.28079008700043373
+        }
+      }
+    },
+    {
+      "scenario": "end-aether",
+      "scheme": "high",
+      "previous": "c147",
+      "naive": "c147",
+      "template": "c409",
+      "extreme": "c409",
+      "restarts": 16,
+      "evaluations": 41445,
+      "winner": "c369",
+      "score": 9.287427646301573,
+      "families": {
+        "ring": {
+          "id": "c105",
+          "score": 8.998559580103857,
+          "length": 5.352241359846,
+          "kind": "ring",
+          "relative": 0.7491110319500226
+        },
+        "axis": {
+          "id": "c369",
+          "score": 9.287427646301573,
+          "length": 5.24,
+          "kind": "axis",
+          "relative": 1
+        },
+        "layers": {
+          "id": "c397",
+          "score": 2.0474089794075505,
+          "length": 9.900410418805519,
+          "kind": "layers",
+          "relative": 0.0007172983702516803
+        },
+        "cells": {
+          "id": "c377",
+          "score": 9.003564570261737,
+          "length": 9.013302477698435,
+          "kind": "cells",
+          "relative": 0.7528697235530897
+        },
+        "none": {
+          "id": "c124",
+          "score": 6.986920994946721,
+          "length": 2.295,
+          "kind": "none",
+          "relative": 0.10020806030962454
+        }
+      }
+    }
+  ],
+  "sourceHashEncoding": "Text: UTF-8 with LF; gzip inputs: original bytes"
+}

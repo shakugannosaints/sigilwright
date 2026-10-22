@@ -1,0 +1,10 @@
+{
+  "browser": "Microsoft Edge / Playwright",
+  "variants": 24,
+  "familyViews": 80,
+  "width": 1600,
+  "mobileWidth": 390,
+  "pageErrors": [],
+  "failedResponses": [],
+  "storage": "Fresh isolated context. Static experiment; player saves are not accessed."
+}

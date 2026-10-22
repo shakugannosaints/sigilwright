@@ -1,0 +1,13 @@
+{
+  "checks": 184816,
+  "mutations": 1336,
+  "replays": 429,
+  "hashes": 16,
+  "independentCentroids": 397,
+  "wholeFootprintSamples": 41400,
+  "previousCounterexample": {
+    "beforeQ": 1,
+    "afterQ": 0
+  },
+  "scope": "Whole-unit membership, single contract, shared cost, duplicate normalization, permutation and rotation invariance, mother alignment, damaged links, prior exact counterexample, independent polygon centroid integration, full circular footprints, retained candidate replay."
+}
