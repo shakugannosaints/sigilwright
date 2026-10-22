@@ -1,0 +1,11 @@
+{
+  "browser": "Microsoft Edge / Playwright",
+  "variants": 12,
+  "alternativeStructureViews": 812,
+  "width": 1600,
+  "mobileWidth": 390,
+  "pageErrors": [],
+  "failedResponses": [],
+  "storage": "Fresh isolated context; static experimental gallery; player storage is not accessed.",
+  "assets": "Original native array thumbnails from ley-external, with unchanged artwork and actual full occupancy scale."
+}

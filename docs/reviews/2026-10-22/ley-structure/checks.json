@@ -1,0 +1,9 @@
+{
+  "checks": 43248,
+  "legalMutations": 762,
+  "independentContainment": 12921,
+  "maxAreaError": 3.552713678800501e-15,
+  "retainedChecks": 224,
+  "sourceHashesVerified": 14,
+  "scope": "Analytic area fixtures; finite endpoint and arc membership; duplicate/split invariance; overlap; cycle/chord conflict; support ledger; rigid transform and renumbering; independent polygon-ray membership; all retained candidates replay."
+}

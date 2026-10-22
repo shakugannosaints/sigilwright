@@ -1,0 +1,323 @@
+{
+  "date": "2026-10-22",
+  "quick": false,
+  "seed": 580980938,
+  "importedSeedCount": 231,
+  "scope": "Isolated proposed external rules. Legal nonoverlapping whole footprints; finite segments, circular arcs and full circles. The production objective and original array designs are native. Local regularity is part of the quality rules; no whole-layout beauty score, curated winner or global optimum claim.",
+  "constraints": {
+    "7": {
+      "radius": 0.105,
+      "epsilon": 0.00001,
+      "strokes": 8,
+      "length": 4
+    },
+    "20": {
+      "radius": 0.075,
+      "epsilon": 0.00001,
+      "strokes": 24,
+      "length": 10
+    }
+  },
+  "schemes": [
+    {
+      "id": "structure",
+      "name": "结构分工"
+    },
+    {
+      "id": "quality",
+      "name": "分工＋局部规整"
+    }
+  ],
+  "weights": {
+    "cycle": [
+      5,
+      0.15,
+      4
+    ],
+    "chain": [
+      2.5,
+      0.1,
+      3
+    ],
+    "hub": [
+      2,
+      1.2,
+      0.5
+    ],
+    "room": [
+      2,
+      0.25,
+      5
+    ]
+  },
+  "rules": {
+    "cycle": "全部接线构成简单闭环，支撑由成员分享。",
+    "hub": "一个枢纽连接至少三个单接线成员，支撑集中给枢纽。",
+    "chain": "至少三阵形成完整无分叉链，支撑由成员分享。",
+    "room": "完整入驻有付费边界的基本面，区域支撑由入驻阵图分享。"
+  },
+  "evaluations": 302407,
+  "geometryEvaluations": 113973,
+  "rejects": {
+    "overlap": 10428,
+    "footprint-outside": 1430,
+    "budget": 14178,
+    "curve-outside": 835
+  },
+  "maxAreaError": 9.533573930298189e-11,
+  "nativeChecks": 111,
+  "gameRateChecks": 36,
+  "maxRelativeError": 8.482103908136196e-14,
+  "seedCounts": {
+    "7": 48,
+    "20": 75
+  },
+  "sourceHashes": {
+    "tools/audits/ley-structure-geometry.mjs": "7a83e6e8b97eb9c3c3c044c49b22601c5f13475ad99a216292d4140b5f0546b9",
+    "tools/audits/ley-structure-rules.mjs": "a9ecb30169f85abc6fde44a232ff2d75e32f68e08fbe51c4eab9d957ca91d582",
+    "tools/audits/ley-structure-layouts.mjs": "d344790468d974d013f1ab5d9621d09524d93fe5b0aae04c43581670fae01eaf",
+    "tools/audits/ley-structure-profile.mjs": "030086343a2601d6c94d742a74eb3e0121e0d8b6a89112abed4a937891a330b9",
+    "tools/audits/ley-structure-search.mjs": "d3cd051e5a7f976d6e95341dcc269c1752de8cfdc11747761b7d8d48892203cc",
+    "tools/audits/ley-diversity-geometry.mjs": "ea3da1619a1498a8ceb6569bfcbf469bbf2aed2daa9106c7a9ee30e5af0911dd",
+    "tools/audits/ley-external-profile.mjs": "9e41db20733d7e808832a1d95cb148876d1071a2f34a362ae34a77f913700980",
+    "tools/audits/amplifier-endgame-profile.mjs": "5d903180618686f2a5a2580dc9f34f2da6396663b9fc358f92ffb93eea7eb045",
+    "src/core/economy/game.ts": "d4a44b12a3d0f278ffee62bce44a9d7a87ace6387d58817ce93a168fffc8ece7",
+    "src/core/graph/solve.ts": "f741be71c3e5ae4170691c46f743e5449ada2691eaa5b64370727893b71abaf5",
+    "src/content/economy/nodes.ts": "3c3b226e6db5cfe175380d938d178f1e0a93d2a4f8a389e366d452830ae04f7d",
+    "src/content/economy/balance.ts": "a09fd7ab090543b19e980e2abf1a1c1c258b2f27c0557c4df8d311f393a83c04",
+    "src/core/sigil/analyze.ts": "aab46a35e596c59a47cf182ff335f64ef415dd92ece8511a703592985c29fe05",
+    "docs/reviews/2026-10-22/ley-structure/initial-candidates.json.gz": "cd55694660bd37fe4af9427a9d0127165be749f5301c0b53352c87213e14b7d4"
+  },
+  "scenarios": [
+    {
+      "id": "seven-cheat",
+      "name": "七阵 · 初始投资",
+      "slots": 7,
+      "generators": 6,
+      "depth": 1,
+      "lanes": 1,
+      "stats": {
+        "output.mul": "2.9179468492918894e50",
+        "ampT.mul": "2.5875",
+        "amp.chain": "16",
+        "amp.efficiency": "0.67",
+        "amp.fullDepth": "3",
+        "amp.follow": "0.0018"
+      }
+    },
+    {
+      "id": "seven-end",
+      "name": "七阵 · 终局投资",
+      "slots": 7,
+      "generators": 6,
+      "depth": 1,
+      "lanes": 1,
+      "stats": {
+        "output.mul": "2.5653731283873493e133",
+        "ampT.mul": "2.2135927568172593e40",
+        "amp.chain": "16",
+        "amp.efficiency": "0.67",
+        "amp.fullDepth": "3",
+        "amp.follow": "0.0018"
+      }
+    },
+    {
+      "id": "end-long",
+      "name": "二十阵 · 十级长链",
+      "slots": 20,
+      "generators": 10,
+      "depth": 10,
+      "lanes": 1,
+      "stats": {
+        "output.mul": "2.5653731283873493e133",
+        "ampT.mul": "2.2135927568172593e40",
+        "amp.chain": "16",
+        "amp.efficiency": "0.67",
+        "amp.fullDepth": "3",
+        "amp.follow": "0.0018"
+      }
+    },
+    {
+      "id": "end-short",
+      "name": "二十阵 · 多源短链",
+      "slots": 20,
+      "generators": 16,
+      "depth": 4,
+      "lanes": 1,
+      "stats": {
+        "output.mul": "2.5653731283873493e133",
+        "ampT.mul": "2.2135927568172593e40",
+        "amp.chain": "16",
+        "amp.efficiency": "0.67",
+        "amp.fullDepth": "3",
+        "amp.follow": "0.0018"
+      }
+    },
+    {
+      "id": "end-parallel",
+      "name": "二十阵 · 三路并行",
+      "slots": 20,
+      "generators": 14,
+      "depth": 2,
+      "lanes": 3,
+      "stats": {
+        "output.mul": "2.5653731283873493e133",
+        "ampT.mul": "2.2135927568172593e40",
+        "amp.chain": "16",
+        "amp.efficiency": "0.67",
+        "amp.fullDepth": "3",
+        "amp.follow": "0.0018"
+      }
+    },
+    {
+      "id": "end-aether",
+      "name": "二十阵 · 以太需求",
+      "slots": 20,
+      "generators": 10,
+      "depth": 10,
+      "lanes": 1,
+      "stats": {
+        "output.mul": "2.5653731283873493e133",
+        "ampT.mul": "2.2135927568172593e40",
+        "amp.chain": "16",
+        "amp.efficiency": "0.67",
+        "amp.fullDepth": "3",
+        "amp.follow": "0.0018"
+      }
+    }
+  ],
+  "runs": [
+    {
+      "scenario": "seven-cheat",
+      "scheme": "structure",
+      "naive": "s1",
+      "template": "s2",
+      "extreme": "s3",
+      "evaluations": 18905,
+      "restarts": 13,
+      "winner": "s3",
+      "score": 2.540967225079739
+    },
+    {
+      "scenario": "seven-cheat",
+      "scheme": "quality",
+      "naive": "s1",
+      "template": "s19",
+      "extreme": "s20",
+      "evaluations": 18962,
+      "restarts": 13,
+      "winner": "s46",
+      "score": 2.2252423642574186
+    },
+    {
+      "scenario": "seven-end",
+      "scheme": "structure",
+      "naive": "s1",
+      "template": "s2",
+      "extreme": "s36",
+      "evaluations": 19033,
+      "restarts": 13,
+      "winner": "s3",
+      "score": 2.653344798869324
+    },
+    {
+      "scenario": "seven-end",
+      "scheme": "quality",
+      "naive": "s1",
+      "template": "s27",
+      "extreme": "s46",
+      "evaluations": 18826,
+      "restarts": 13,
+      "winner": "s46",
+      "score": 2.330764742567303
+    },
+    {
+      "scenario": "end-long",
+      "scheme": "structure",
+      "naive": "s59",
+      "template": "s60",
+      "extreme": "s60",
+      "evaluations": 26009,
+      "restarts": 18,
+      "winner": "s60",
+      "score": 5.621938620319319
+    },
+    {
+      "scenario": "end-long",
+      "scheme": "quality",
+      "naive": "s59",
+      "template": "s84",
+      "extreme": "s84",
+      "evaluations": 27196,
+      "restarts": 19,
+      "winner": "s84",
+      "score": 5.086600341003775
+    },
+    {
+      "scenario": "end-short",
+      "scheme": "structure",
+      "naive": "s59",
+      "template": "s105",
+      "extreme": "s106",
+      "evaluations": 25997,
+      "restarts": 18,
+      "winner": "s106",
+      "score": 5.501031084854223
+    },
+    {
+      "scenario": "end-short",
+      "scheme": "quality",
+      "naive": "s59",
+      "template": "s127",
+      "extreme": "s128",
+      "evaluations": 27147,
+      "restarts": 19,
+      "winner": "s224",
+      "score": 5.262362460605974
+    },
+    {
+      "scenario": "end-parallel",
+      "scheme": "structure",
+      "naive": "s59",
+      "template": "s147",
+      "extreme": "s148",
+      "evaluations": 26938,
+      "restarts": 19,
+      "winner": "s148",
+      "score": 4.9229142152191265
+    },
+    {
+      "scenario": "end-parallel",
+      "scheme": "quality",
+      "naive": "s59",
+      "template": "s169",
+      "extreme": "s169",
+      "evaluations": 28330,
+      "restarts": 20,
+      "winner": "s169",
+      "score": 4.820614613689305
+    },
+    {
+      "scenario": "end-aether",
+      "scheme": "structure",
+      "naive": "s59",
+      "template": "s185",
+      "extreme": "s186",
+      "evaluations": 26231,
+      "restarts": 18,
+      "winner": "s186",
+      "score": 7.686926853044419
+    },
+    {
+      "scenario": "end-aether",
+      "scheme": "quality",
+      "naive": "s59",
+      "template": "s96",
+      "extreme": "s207",
+      "evaluations": 27155,
+      "restarts": 19,
+      "winner": "s207",
+      "score": 6.986920994946721
+    }
+  ]
+}
