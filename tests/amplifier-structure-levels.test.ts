@@ -50,8 +50,10 @@ describe('graded amplifier structure research', () => {
       expect(hit.ampWeightShare ?? 0).toBeCloseTo(maximum.weight * level / 5 * hit.value!, 12)
       expect(hit.ampThroughputShare ?? 0).toBeCloseTo(maximum.throughput * level / 5 * hit.value!, 12)
       const params = rule.params!(g.ctx())
-      expect(params.weight).toBeCloseTo(maximum.weight * level / 5, 12)
-      expect(params.throughput).toBeCloseTo(maximum.throughput * level / 5, 12)
+      for (const [key, coefficient] of Object.entries(maximum)) {
+        if (coefficient) expect(params[key]).toBeCloseTo(coefficient * level / 5, 12)
+        else expect(params).not.toHaveProperty(key)
+      }
       const preview = unpackPreview(engine.compute({ id: level, snapshot: serialize(g.state), doc, namedFound: [] }))
       expect(preview.m).toBeCloseTo(a.m, 10)
       expect(preview.T).toBeCloseTo(a.T, 10)

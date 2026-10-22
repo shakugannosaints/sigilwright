@@ -10,7 +10,10 @@ for (const [i, law] of AMPLIFIER_STRUCTURE_LAWS.entries()) {
     discovery: 'research', research: `r.amp.${law}`,
     params: ctx => {
       const strength = ctx.tune(`amp.${law}.strength`, 1)
-      return { weight: coefficient.weight * strength, throughput: coefficient.throughput * strength }
+      const params: Record<string, number> = {}
+      if (coefficient.weight) params.weight = coefficient.weight * strength
+      if (coefficient.throughput) params.throughput = coefficient.throughput * strength
+      return params
     },
     evaluate(f, ctx) {
       if (f.cores.length || f.subCores.length) return []

@@ -95,6 +95,18 @@ describe('bonus descriptions follow settlement', () => {
     for (const r of R.leyRules.all()) expect(leyRuleDesc(r, g.leyCtx()), r.id).not.toMatch(/\{\w+\}/)
   })
 
+  it.each(locales)('retains applicable amplifier placeholders when strength is zero in %s', locale => {
+    setLocale(locale)
+    const ctx = readyGame().ctx()
+    const zero = { ...ctx, tune: (key: string, fallback: number) => key.startsWith('amp.') && key.endsWith('.strength') ? 0 : ctx.tune(key, fallback) }
+    for (const id of ['amp.wheel', 'amp.petals', 'amp.tangent', 'amp.align', 'amp.outlets']) {
+      const rule = R.rules.must(id), params = rule.params!(zero)
+      expect(Object.keys(params), id).toEqual(Object.keys(rule.params!(ctx)))
+      expect(Object.values(params), id).toEqual(Object.keys(params).map(() => 0))
+      expect(ruleDesc(rule, undefined, zero), id).not.toMatch(/\{\w+\}/)
+    }
+  })
+
   it.each(locales)('matches fixed star and upgrade multipliers to their effects in %s', locale => {
     setLocale(locale)
     for (const d of [...R.stars.all(), ...R.upgrades.all()]) {
