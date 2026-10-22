@@ -23,11 +23,12 @@ import { RELEASE_4001 } from '../src/ui/title/release4001'
 import { RELEASE_4002 } from '../src/ui/title/release4002'
 import { RELEASE_4003 } from '../src/ui/title/release4003'
 import { RELEASE_4004 } from '../src/ui/title/release4004'
+import { RELEASE_4005 } from '../src/ui/title/release4005'
 import { RELEASE_118 } from '../src/ui/title/release118'
 import { setLocale } from '../src/i18n'
 import { localizeReleaseText } from '../src/ui/title/releaseText'
 
-describe('0.4.0.4 release announcement', () => {
+describe('0.4.0.5 release announcement', () => {
   it('does not advertise the withdrawn boundary and infinity content', () => {
     const current = [JSON.stringify(RELEASE_118), readFileSync('docs/releases/0.1.1.8.md', 'utf8'),
       readFileSync('CHANGELOG.md', 'utf8').split('## 0.1.1.8')[1].split('## 0.1.1.5')[0]]
@@ -35,7 +36,7 @@ describe('0.4.0.4 release announcement', () => {
   })
 
   it('uses four-part development versions throughout the release history', () => {
-    for (const release of [RELEASE_4004, RELEASE_4003, RELEASE_4002, RELEASE_4001, RELEASE_4000, RELEASE_2101, RELEASE_2100, RELEASE_2000, RELEASE_118, RELEASE_117, RELEASE_116, RELEASE_115, RELEASE_114, RELEASE_113, RELEASE_112, RELEASE_111, RELEASE_110, RELEASE_104, RELEASE_103, RELEASE_102, RELEASE_101]) {
+    for (const release of [RELEASE_4005, RELEASE_4004, RELEASE_4003, RELEASE_4002, RELEASE_4001, RELEASE_4000, RELEASE_2101, RELEASE_2100, RELEASE_2000, RELEASE_118, RELEASE_117, RELEASE_116, RELEASE_115, RELEASE_114, RELEASE_113, RELEASE_112, RELEASE_111, RELEASE_110, RELEASE_104, RELEASE_103, RELEASE_102, RELEASE_101]) {
       expect(release.version).toMatch(/^0\.\d+\.\d+\.\d+$/)
       expect(release.title).toContain(release.version)
       expect(JSON.stringify(release)).not.toMatch(/(?<![\d.])1\.[01]\.\d+/)
@@ -54,27 +55,27 @@ describe('0.4.0.4 release announcement', () => {
     expect(RELEASE_4003.intro).toBe('一些学徒向学院报告增幅阵教材太过老旧——所以现在我们更新教材！')
     expect(RELEASE_4003.noticeTitle).toBe('测试版本')
     expect(RELEASE_4003.notice).toBe('游戏尚处于测试版本，如果有问题请反馈。')
-    expect(visibleText).toContain(RELEASE_4004.intro)
+    expect(visibleText).toContain(RELEASE_4005.intro)
     expect(RELEASE_2000.title).toBe('0.2.0.0 更新 · 终点之后')
     expect(RELEASE_2000.notice).toBe('此版本包含了原版本毕业后的后续内容的初步设想，但是整体流程与内容尚未完成，也没有经过任何测试，仅供预览。如果遇到问题或者有任何想法都请反馈。此外，在上个版本中有手机用户汇报了崩溃问题，暂时没有修复计划，推荐使用电脑浏览器游玩。')
     expect(RELEASE_2100.notice).toContain('本版仍为实验预览')
     expect(RELEASE_2100.notice).toContain('完整阶段与数值平衡尚未定稿')
     expect(RELEASE_2100.notice).toContain('暂时没有修复计划，推荐使用电脑浏览器游玩')
     expect(RELEASE_2100.notice).not.toContain('没有经过任何测试')
-    expect(html).toContain(RELEASE_4004.notice)
-    expect(html.indexOf(RELEASE_4004.notice)).toBeLessThan(html.indexOf('<section class="release-section">'))
+    expect(html).toContain(RELEASE_4005.notice)
+    expect(html.indexOf(RELEASE_4005.notice)).toBeLessThan(html.indexOf('<section class="release-section">'))
     expect(html.match(/role="note"/g)).toHaveLength(1)
     expect(html).toContain('aria-label="测试版本"')
     expect(RELEASE_4002.intro).toBe('很遗憾的通知大家，法师世界遭到了二向箔打击。')
-    expect(visibleText).toContain(RELEASE_4004.saveNote)
-    expect(html).toContain(RELEASE_4004.title)
-    expect(html).toContain('1 / 21')
-    expect(APP_VERSION).toBe(`v${RELEASE_4004.version}`)
-    expect(JSON.parse(readFileSync('package.json', 'utf8')).version).toBe(RELEASE_4004.version)
+    expect(visibleText).toContain(RELEASE_4005.saveNote)
+    expect(html).toContain(RELEASE_4005.title)
+    expect(html).toContain('1 / 22')
+    expect(APP_VERSION).toBe(`v${RELEASE_4005.version}`)
+    expect(JSON.parse(readFileSync('package.json', 'utf8')).version).toBe(RELEASE_4005.version)
   })
 
   it('keeps the standalone announcement and changelog in sync with the game', () => {
-    for (const release of [RELEASE_4004, RELEASE_4003, RELEASE_4002, RELEASE_4001, RELEASE_4000, RELEASE_2101, RELEASE_2100, RELEASE_2000, RELEASE_118, RELEASE_117, RELEASE_116, RELEASE_115, RELEASE_114, RELEASE_113, RELEASE_112, RELEASE_111, RELEASE_110]) for (const path of [`docs/releases/${release.version}.md`, 'CHANGELOG.md']) {
+    for (const release of [RELEASE_4005, RELEASE_4004, RELEASE_4003, RELEASE_4002, RELEASE_4001, RELEASE_4000, RELEASE_2101, RELEASE_2100, RELEASE_2000, RELEASE_118, RELEASE_117, RELEASE_116, RELEASE_115, RELEASE_114, RELEASE_113, RELEASE_112, RELEASE_111, RELEASE_110]) for (const path of [`docs/releases/${release.version}.md`, 'CHANGELOG.md']) {
       const text = readFileSync(path, 'utf8')
       expect(text).toContain(release.intro)
       expect(text).toContain(release.notice)
@@ -93,11 +94,11 @@ describe('0.4.0.4 release announcement', () => {
     try {
       const strings = (value: unknown): string[] => typeof value === 'string' ? [value]
         : value && typeof value === 'object' ? Object.values(value).flatMap(strings) : []
-      for (const release of [RELEASE_4004, RELEASE_4003, RELEASE_4002, RELEASE_4001, RELEASE_4000, RELEASE_2101, RELEASE_2100, RELEASE_2000, RELEASE_118, RELEASE_117, RELEASE_116, RELEASE_115, RELEASE_114, RELEASE_113, RELEASE_112, RELEASE_111, RELEASE_110, RELEASE_104, RELEASE_103, RELEASE_102, RELEASE_101]) {
+      for (const release of [RELEASE_4005, RELEASE_4004, RELEASE_4003, RELEASE_4002, RELEASE_4001, RELEASE_4000, RELEASE_2101, RELEASE_2100, RELEASE_2000, RELEASE_118, RELEASE_117, RELEASE_116, RELEASE_115, RELEASE_114, RELEASE_113, RELEASE_112, RELEASE_111, RELEASE_110, RELEASE_104, RELEASE_103, RELEASE_102, RELEASE_101]) {
         for (const value of strings(release)) expect(localizeReleaseText(value), value).not.toMatch(/\p{Script=Han}/u)
       }
       const html = renderToStaticMarkup(<ReleaseNotes />)
-      expect(html).toContain(localizeReleaseText(RELEASE_4004.notice))
+      expect(html).toContain(localizeReleaseText(RELEASE_4005.notice))
       expect(html.match(/role="note"/g)).toHaveLength(1)
       expect(html).not.toMatch(/\p{Script=Han}/u)
     } finally { setLocale('zh-CN') }
