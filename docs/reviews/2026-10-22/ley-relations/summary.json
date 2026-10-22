@@ -1,0 +1,997 @@
+{
+  "date": "2026-10-22",
+  "seed": 586155377,
+  "quick": false,
+  "rules": {
+    "clearance": 0.7,
+    "inkCost": 0.025,
+    "tolerance": 0.00001,
+    "qualityWidth": 0.55,
+    "orbit": {
+      "gen": 0.8,
+      "m": 0,
+      "T": 0
+    },
+    "axis": {
+      "gen": 0.15,
+      "m": 0.3,
+      "T": 0.5
+    },
+    "guard": {
+      "gen": 0,
+      "m": 0.45,
+      "T": 0.2
+    },
+    "weave": {
+      "gen": 0.15,
+      "m": 0.12,
+      "T": 2
+    }
+  },
+  "kinds": {
+    "axis": "贯轴协同",
+    "orbit": "同环齐奏",
+    "guard": "围合拱卫",
+    "weave": "交织共享"
+  },
+  "schemes": [
+    {
+      "id": "relations",
+      "name": "仅关系成立",
+      "quality": false
+    },
+    {
+      "id": "ordered",
+      "name": "关系与局部秩序",
+      "quality": true
+    }
+  ],
+  "scope": "Whole-array role-aware geometric cooperation, with fixed native blueprints and investments. Independent experiment; intuition needs human recognition observations. Fixed coefficients; no whole-composition beauty objective.",
+  "evaluations": 94834,
+  "geometries": 30123,
+  "allocations": 316849,
+  "overflow": 0,
+  "rejects": {
+    "footprint-outside": 899,
+    "overlap": 952,
+    "budget": 418,
+    "curve-outside": 56
+  },
+  "nativeChecks": 78,
+  "gameRateChecks": 36,
+  "browserChecks": 872,
+  "maxRelativeError": 1.1790568521519162e-13,
+  "seedCounts": {
+    "seven-cheat": 58,
+    "seven-end": 58,
+    "end-long": 344,
+    "end-short": 344,
+    "end-parallel": 344,
+    "end-aether": 344
+  },
+  "sourceHashes": {
+    "tools/audits/ley-relations-rules.mjs": "baca2d7dd192c6d9e0376cbda9bcb1fafa1238b2783a23af24c27588bcc30edc",
+    "tools/audits/ley-relations-layouts.mjs": "2278dbca9c828d364db7f0768c79d9f5e915b24359e7aa519ed8bb44c1b4c248",
+    "tools/audits/ley-relations-search.mjs": "8bb91231d3b14115322d7f96f0912d10a64b330996fd2c5562529791f3c753f0",
+    "tools/audits/ley-structure-geometry.mjs": "7a83e6e8b97eb9c3c3c044c49b22601c5f13475ad99a216292d4140b5f0546b9",
+    "tools/audits/ley-diversity-geometry.mjs": "ea3da1619a1498a8ceb6569bfcbf469bbf2aed2daa9106c7a9ee30e5af0911dd",
+    "tools/audits/ley-structure-profile.mjs": "030086343a2601d6c94d742a74eb3e0121e0d8b6a89112abed4a937891a330b9",
+    "tools/audits/ley-external-profile.mjs": "9e41db20733d7e808832a1d95cb148876d1071a2f34a362ae34a77f913700980",
+    "tools/audits/amplifier-endgame-profile.mjs": "5d903180618686f2a5a2580dc9f34f2da6396663b9fc358f92ffb93eea7eb045",
+    "src/core/economy/game.ts": "ccc38605c1534e3b8ae8f32d7266c8945db7ecf407d012b145cf574ea518785d",
+    "src/core/graph/solve.ts": "472c8e04e0a24f0a0c3607db6a232035260818aa66ff524892cc43e6377bd1e3",
+    "src/content/economy/nodes.ts": "df9da8688459cb2e270eaeeab1ec54e29ffffdb5f14bc0d402080f9e5ff5a1cf",
+    "src/core/ley/ley.ts": "59c4daf8da9177b7a5576e291dc1d17ce51ac9b11737c9b7ea01930de771ecb9",
+    "src/content/rules/structure.ts": "54c0414cb011a90fae9b1f8cc3336d117f0de7fd2a00fdf9b3bfc84b0305ad9e",
+    "src/core/sigil/amplifier-structure.ts": "ef0004b3af2240aa206f1c6f66b131888a60aec192e0d04127509747a6afaa83"
+  },
+  "scenarios": [
+    {
+      "id": "seven-cheat",
+      "name": "七阵 · 初始投资",
+      "generators": 6,
+      "lanes": 1,
+      "depth": 1,
+      "stats": {
+        "output.mul": "2.9179468492918894e50",
+        "ampT.mul": "2.5875",
+        "amp.chain": "16",
+        "amp.efficiency": "0.67",
+        "amp.fullDepth": "3",
+        "amp.follow": "0.0018"
+      }
+    },
+    {
+      "id": "seven-end",
+      "name": "七阵 · 终局投资",
+      "generators": 6,
+      "lanes": 1,
+      "depth": 1,
+      "stats": {
+        "output.mul": "2.5653731283873493e133",
+        "ampT.mul": "2.2135927568172593e40",
+        "amp.chain": "16",
+        "amp.efficiency": "0.67",
+        "amp.fullDepth": "3",
+        "amp.follow": "0.0018"
+      }
+    },
+    {
+      "id": "end-long",
+      "name": "二十阵 · 十级长链",
+      "generators": 10,
+      "lanes": 1,
+      "depth": 10,
+      "stats": {
+        "output.mul": "2.5653731283873493e133",
+        "ampT.mul": "2.2135927568172593e40",
+        "amp.chain": "16",
+        "amp.efficiency": "0.67",
+        "amp.fullDepth": "3",
+        "amp.follow": "0.0018"
+      }
+    },
+    {
+      "id": "end-short",
+      "name": "二十阵 · 多源短链",
+      "generators": 16,
+      "lanes": 1,
+      "depth": 4,
+      "stats": {
+        "output.mul": "2.5653731283873493e133",
+        "ampT.mul": "2.2135927568172593e40",
+        "amp.chain": "16",
+        "amp.efficiency": "0.67",
+        "amp.fullDepth": "3",
+        "amp.follow": "0.0018"
+      }
+    },
+    {
+      "id": "end-parallel",
+      "name": "二十阵 · 三路并行",
+      "generators": 14,
+      "lanes": 3,
+      "depth": 2,
+      "stats": {
+        "output.mul": "2.5653731283873493e133",
+        "ampT.mul": "2.2135927568172593e40",
+        "amp.chain": "16",
+        "amp.efficiency": "0.67",
+        "amp.fullDepth": "3",
+        "amp.follow": "0.0018"
+      }
+    },
+    {
+      "id": "end-aether",
+      "name": "二十阵 · 以太需求",
+      "generators": 10,
+      "lanes": 1,
+      "depth": 10,
+      "stats": {
+        "output.mul": "2.5653731283873493e133",
+        "ampT.mul": "2.2135927568172593e40",
+        "amp.chain": "16",
+        "amp.efficiency": "0.67",
+        "amp.fullDepth": "3",
+        "amp.follow": "0.0018"
+      }
+    }
+  ],
+  "runs": [
+    {
+      "scene": "seven-cheat",
+      "scheme": "relations",
+      "initial": "r1",
+      "evaluations": 4835,
+      "restarts": 5,
+      "winner": "r4",
+      "score": 1.1684187030371724,
+      "forms": {
+        "guard": {
+          "id": "r4",
+          "score": 1.1684187030371724,
+          "length": 1.7109000554878593,
+          "kinds": "guard",
+          "selected": [
+            "guard:circle:c0"
+          ],
+          "coverage": 7
+        },
+        "orbit": {
+          "id": "r6",
+          "score": 0.5432695988047245,
+          "length": 1.7437107113495833,
+          "kinds": "orbit",
+          "selected": [
+            "orbit:circle:c0"
+          ],
+          "coverage": 3
+        },
+        "axis": {
+          "id": "r2",
+          "score": 0.5129809322573313,
+          "length": 1.9580558553246024,
+          "kinds": "axis",
+          "selected": [
+            "axis:c0"
+          ],
+          "coverage": 4
+        },
+        "weave": {
+          "id": "r15",
+          "score": 0.3995128218394049,
+          "length": 3.6503607497521577,
+          "kinds": "weave",
+          "selected": [
+            "weave:c0/c1"
+          ],
+          "coverage": 5
+        },
+        "none": {
+          "id": "r7",
+          "score": 0,
+          "length": 0,
+          "kinds": "none",
+          "selected": [],
+          "coverage": 0
+        }
+      }
+    },
+    {
+      "scene": "seven-cheat",
+      "scheme": "ordered",
+      "initial": "r1",
+      "evaluations": 4797,
+      "restarts": 5,
+      "winner": "r11",
+      "score": 1.1653562412504919,
+      "forms": {
+        "guard": {
+          "id": "r11",
+          "score": 1.1653562412504919,
+          "length": 1.823244319685567,
+          "kinds": "guard",
+          "selected": [
+            "guard:polygon:0/1/2/3/4/5"
+          ],
+          "coverage": 7
+        },
+        "orbit": {
+          "id": "r25",
+          "score": 0.5342019596911952,
+          "length": 2.112003079014611,
+          "kinds": "orbit",
+          "selected": [
+            "orbit:circle:c0"
+          ],
+          "coverage": 6
+        },
+        "axis": {
+          "id": "r8",
+          "score": 0.512247132096816,
+          "length": 1.9969836003576753,
+          "kinds": "axis",
+          "selected": [
+            "axis:c0"
+          ],
+          "coverage": 6
+        },
+        "weave": {
+          "id": "r15",
+          "score": 0.3034794375458195,
+          "length": 3.6503607497521577,
+          "kinds": "weave",
+          "selected": [
+            "weave:c0/c1"
+          ],
+          "coverage": 5
+        },
+        "none": {
+          "id": "r7",
+          "score": 0,
+          "length": 0,
+          "kinds": "none",
+          "selected": [],
+          "coverage": 0
+        }
+      }
+    },
+    {
+      "scene": "seven-end",
+      "scheme": "relations",
+      "initial": "r1",
+      "evaluations": 4819,
+      "restarts": 5,
+      "winner": "r4",
+      "score": 1.2655603182629824,
+      "forms": {
+        "guard": {
+          "id": "r4",
+          "score": 1.2655603182629824,
+          "length": 1.7109000554878593,
+          "kinds": "guard",
+          "selected": [
+            "guard:circle:c0"
+          ],
+          "coverage": 7
+        },
+        "axis": {
+          "id": "r2",
+          "score": 0.5607117151117585,
+          "length": 1.9580558553246024,
+          "kinds": "axis",
+          "selected": [
+            "axis:c0"
+          ],
+          "coverage": 4
+        },
+        "orbit": {
+          "id": "r6",
+          "score": 0.5438446875758763,
+          "length": 1.7437107113495833,
+          "kinds": "orbit",
+          "selected": [
+            "orbit:circle:c0"
+          ],
+          "coverage": 3
+        },
+        "weave": {
+          "id": "r15",
+          "score": 0.44046442863228275,
+          "length": 3.6503607497521577,
+          "kinds": "weave",
+          "selected": [
+            "weave:c0/c1"
+          ],
+          "coverage": 5
+        },
+        "none": {
+          "id": "r7",
+          "score": 0,
+          "length": 0,
+          "kinds": "none",
+          "selected": [],
+          "coverage": 0
+        }
+      }
+    },
+    {
+      "scene": "seven-end",
+      "scheme": "ordered",
+      "initial": "r1",
+      "evaluations": 4841,
+      "restarts": 5,
+      "winner": "r11",
+      "score": 1.2624873573871933,
+      "forms": {
+        "guard": {
+          "id": "r11",
+          "score": 1.2624873573871933,
+          "length": 1.823244319685567,
+          "kinds": "guard",
+          "selected": [
+            "guard:polygon:0/1/2/3/4/5"
+          ],
+          "coverage": 7
+        },
+        "axis": {
+          "id": "r8",
+          "score": 0.5598238277099773,
+          "length": 1.9969836003576753,
+          "kinds": "axis",
+          "selected": [
+            "axis:c0"
+          ],
+          "coverage": 6
+        },
+        "orbit": {
+          "id": "r25",
+          "score": 0.5342019596911952,
+          "length": 2.112003079014611,
+          "kinds": "orbit",
+          "selected": [
+            "orbit:circle:c0"
+          ],
+          "coverage": 6
+        },
+        "weave": {
+          "id": "r15",
+          "score": 0.33766626737298,
+          "length": 3.6503607497521577,
+          "kinds": "weave",
+          "selected": [
+            "weave:c0/c1"
+          ],
+          "coverage": 5
+        },
+        "none": {
+          "id": "r7",
+          "score": 0,
+          "length": 0,
+          "kinds": "none",
+          "selected": [],
+          "coverage": 0
+        }
+      }
+    },
+    {
+      "scene": "end-long",
+      "scheme": "relations",
+      "initial": "r27",
+      "evaluations": 9037,
+      "restarts": 9,
+      "winner": "r120",
+      "score": 1.970226564765997,
+      "forms": {
+        "guard": {
+          "id": "r120",
+          "score": 1.970226564765997,
+          "length": 2.593642674108004,
+          "kinds": "guard",
+          "selected": [
+            "guard:circle:c0",
+            "guard:circle:c1"
+          ],
+          "coverage": 12
+        },
+        "weave": {
+          "id": "r35",
+          "score": 1.5457603691489232,
+          "length": 5.692548478064385,
+          "kinds": "weave",
+          "selected": [
+            "weave:c0/c1"
+          ],
+          "coverage": 12
+        },
+        "guard+orbit": {
+          "id": "r38",
+          "score": 1.5139947620659124,
+          "length": 3.734713384740793,
+          "kinds": "guard+orbit",
+          "selected": [
+            "guard:polygon:4/5/6",
+            "orbit:polygon:8/9/10",
+            "guard:polygon:16/17/18"
+          ],
+          "coverage": 11
+        },
+        "axis": {
+          "id": "r28",
+          "score": 1.4887663934292044,
+          "length": 3.8576140070744436,
+          "kinds": "axis",
+          "selected": [
+            "axis:c0",
+            "axis:c1"
+          ],
+          "coverage": 14
+        },
+        "axis+guard": {
+          "id": "r100",
+          "score": 1.2399869460108912,
+          "length": 3.144981696070823,
+          "kinds": "axis+guard",
+          "selected": [
+            "axis:c5",
+            "guard:polygon:14/15/16/17/18"
+          ],
+          "coverage": 9
+        },
+        "none": {
+          "id": "r37",
+          "score": 0,
+          "length": 0,
+          "kinds": "none",
+          "selected": [],
+          "coverage": 0
+        }
+      }
+    },
+    {
+      "scene": "end-long",
+      "scheme": "ordered",
+      "initial": "r39",
+      "evaluations": 9051,
+      "restarts": 9,
+      "winner": "r120",
+      "score": 1.9701380715205645,
+      "forms": {
+        "guard": {
+          "id": "r120",
+          "score": 1.9701380715205645,
+          "length": 2.593642674108004,
+          "kinds": "guard",
+          "selected": [
+            "guard:circle:c0",
+            "guard:circle:c1"
+          ],
+          "coverage": 12
+        },
+        "weave": {
+          "id": "r47",
+          "score": 1.5453752920814736,
+          "length": 5.707951560762364,
+          "kinds": "weave",
+          "selected": [
+            "weave:c0/c1"
+          ],
+          "coverage": 12
+        },
+        "guard+orbit": {
+          "id": "r38",
+          "score": 1.4939737923857128,
+          "length": 3.734713384740793,
+          "kinds": "guard+orbit",
+          "selected": [
+            "guard:polygon:4/5/6",
+            "orbit:polygon:8/9/10",
+            "guard:polygon:16/17/18"
+          ],
+          "coverage": 11
+        },
+        "axis": {
+          "id": "r40",
+          "score": 1.4878264607402363,
+          "length": 3.891494868950268,
+          "kinds": "axis",
+          "selected": [
+            "axis:c0",
+            "axis:c1"
+          ],
+          "coverage": 14
+        },
+        "axis+guard": {
+          "id": "r100",
+          "score": 0.8976068591900079,
+          "length": 3.144981696070823,
+          "kinds": "axis+guard",
+          "selected": [
+            "axis:c5",
+            "guard:polygon:14/15/16/17/18"
+          ],
+          "coverage": 9
+        },
+        "none": {
+          "id": "r37",
+          "score": 0,
+          "length": 0,
+          "kinds": "none",
+          "selected": [],
+          "coverage": 0
+        }
+      }
+    },
+    {
+      "scene": "end-short",
+      "scheme": "relations",
+      "initial": "r52",
+      "evaluations": 9082,
+      "restarts": 9,
+      "winner": "r56",
+      "score": 2.8746329374211417,
+      "forms": {
+        "guard": {
+          "id": "r56",
+          "score": 2.8746329374211417,
+          "length": 4.863760597048993,
+          "kinds": "guard",
+          "selected": [
+            "guard:circle:c0",
+            "guard:circle:c1",
+            "guard:circle:c2",
+            "guard:circle:c3"
+          ],
+          "coverage": 20
+        },
+        "guard+orbit": {
+          "id": "r63",
+          "score": 2.1763050908159634,
+          "length": 3.897096687731712,
+          "kinds": "guard+orbit",
+          "selected": [
+            "orbit:polygon:4/5/6",
+            "guard:polygon:8/9/10",
+            "guard:polygon:12/13/14",
+            "guard:polygon:16/17/18"
+          ],
+          "coverage": 15
+        },
+        "weave": {
+          "id": "r60",
+          "score": 2.0813082303841774,
+          "length": 5.789198373344993,
+          "kinds": "weave",
+          "selected": [
+            "weave:c0/c1"
+          ],
+          "coverage": 19
+        },
+        "axis": {
+          "id": "r65",
+          "score": 1.7656989360721187,
+          "length": 5.867277482931178,
+          "kinds": "axis",
+          "selected": [
+            "axis:c0",
+            "axis:c1",
+            "axis:c2"
+          ],
+          "coverage": 20
+        },
+        "orbit": {
+          "id": "r79",
+          "score": 0.0686070566234546,
+          "length": 2.3332735540565652,
+          "kinds": "orbit",
+          "selected": [
+            "orbit:polygon:0/1/2/3"
+          ],
+          "coverage": 4
+        },
+        "none": {
+          "id": "r37",
+          "score": 0,
+          "length": 0,
+          "kinds": "none",
+          "selected": [],
+          "coverage": 0
+        }
+      }
+    },
+    {
+      "scene": "end-short",
+      "scheme": "ordered",
+      "initial": "r64",
+      "evaluations": 9117,
+      "restarts": 9,
+      "winner": "r121",
+      "score": 2.854358332984133,
+      "forms": {
+        "guard": {
+          "id": "r121",
+          "score": 2.854358332984133,
+          "length": 5.510170198544344,
+          "kinds": "guard",
+          "selected": [
+            "guard:circle:c0",
+            "guard:circle:c1",
+            "guard:circle:c2",
+            "guard:circle:c3"
+          ],
+          "coverage": 20
+        },
+        "guard+orbit": {
+          "id": "r75",
+          "score": 2.06180505095005,
+          "length": 5.383033947707392,
+          "kinds": "guard+orbit",
+          "selected": [
+            "guard:polygon:0/1/2",
+            "orbit:polygon:4/5/6",
+            "guard:polygon:8/9/10",
+            "guard:polygon:16/17/18"
+          ],
+          "coverage": 15
+        },
+        "weave": {
+          "id": "r72",
+          "score": 2.053250593770364,
+          "length": 6.911503837897546,
+          "kinds": "weave",
+          "selected": [
+            "weave:c0/c1"
+          ],
+          "coverage": 19
+        },
+        "axis": {
+          "id": "r53",
+          "score": 1.7650771017065328,
+          "length": 5.892150857554604,
+          "kinds": "axis",
+          "selected": [
+            "axis:c0",
+            "axis:c1",
+            "axis:c2"
+          ],
+          "coverage": 20
+        },
+        "orbit": {
+          "id": "r90",
+          "score": 0.034142353988169775,
+          "length": 2.5832014782023665,
+          "kinds": "orbit",
+          "selected": [
+            "orbit:polygon:0/3/4/5/6"
+          ],
+          "coverage": 5
+        },
+        "none": {
+          "id": "r37",
+          "score": 0,
+          "length": 0,
+          "kinds": "none",
+          "selected": [],
+          "coverage": 0
+        }
+      }
+    },
+    {
+      "scene": "end-parallel",
+      "scheme": "relations",
+      "initial": "r76",
+      "evaluations": 9037,
+      "restarts": 9,
+      "winner": "r122",
+      "score": 0.9340422808999993,
+      "forms": {
+        "axis": {
+          "id": "r122",
+          "score": 0.9340422808999993,
+          "length": 5.828620081372608,
+          "kinds": "axis",
+          "selected": [
+            "axis:c0",
+            "axis:c1",
+            "axis:c2"
+          ],
+          "coverage": 19
+        },
+        "guard": {
+          "id": "r93",
+          "score": 0.7358024766677508,
+          "length": 4.744514059532678,
+          "kinds": "guard",
+          "selected": [
+            "guard:circle:c0",
+            "guard:circle:c1",
+            "guard:circle:c2"
+          ],
+          "coverage": 12
+        },
+        "guard+orbit": {
+          "id": "r86",
+          "score": 0.45378927455735896,
+          "length": 2.9707489652976458,
+          "kinds": "guard+orbit",
+          "selected": [
+            "guard:polygon:0/1/2",
+            "orbit:polygon:4/5/6"
+          ],
+          "coverage": 7
+        },
+        "orbit": {
+          "id": "r79",
+          "score": 0.448737673557697,
+          "length": 2.3332735540565652,
+          "kinds": "orbit",
+          "selected": [
+            "orbit:polygon:0/1/2/3"
+          ],
+          "coverage": 4
+        },
+        "none": {
+          "id": "r37",
+          "score": 0,
+          "length": 0,
+          "kinds": "none",
+          "selected": [],
+          "coverage": 0
+        }
+      }
+    },
+    {
+      "scene": "end-parallel",
+      "scheme": "ordered",
+      "initial": "r87",
+      "evaluations": 9047,
+      "restarts": 9,
+      "winner": "r93",
+      "score": 0.7333221377514225,
+      "forms": {
+        "guard": {
+          "id": "r93",
+          "score": 0.7333221377514225,
+          "length": 4.744514059532678,
+          "kinds": "guard",
+          "selected": [
+            "guard:circle:c0",
+            "guard:circle:c1",
+            "guard:circle:c2"
+          ],
+          "coverage": 12
+        },
+        "axis": {
+          "id": "r88",
+          "score": 0.7176366778316444,
+          "length": 3.7770644922244916,
+          "kinds": "axis",
+          "selected": [
+            "axis:c0",
+            "axis:c1"
+          ],
+          "coverage": 14
+        },
+        "guard+orbit": {
+          "id": "r86",
+          "score": 0.37508343561938084,
+          "length": 2.9707489652976458,
+          "kinds": "guard+orbit",
+          "selected": [
+            "guard:polygon:0/1/2",
+            "orbit:polygon:4/5/6"
+          ],
+          "coverage": 7
+        },
+        "orbit": {
+          "id": "r90",
+          "score": 0.3297681922130494,
+          "length": 2.5832014782023665,
+          "kinds": "orbit",
+          "selected": [
+            "orbit:polygon:0/3/4/5/6"
+          ],
+          "coverage": 5
+        },
+        "none": {
+          "id": "r37",
+          "score": 0,
+          "length": 0,
+          "kinds": "none",
+          "selected": [],
+          "coverage": 0
+        }
+      }
+    },
+    {
+      "scene": "end-aether",
+      "scheme": "relations",
+      "initial": "r97",
+      "evaluations": 8994,
+      "restarts": 9,
+      "winner": "r104",
+      "score": 2.4823971917896617,
+      "forms": {
+        "guard": {
+          "id": "r104",
+          "score": 2.4823971917896617,
+          "length": 3.2339517071416495,
+          "kinds": "guard",
+          "selected": [
+            "guard:polygon:0/1/2",
+            "guard:polygon:4/5/6",
+            "guard:polygon:16/17/18"
+          ],
+          "coverage": 12
+        },
+        "guard+orbit": {
+          "id": "r119",
+          "score": 1.9602237093468595,
+          "length": 3.403167343459554,
+          "kinds": "guard+orbit",
+          "selected": [
+            "guard:polygon:0/1/2",
+            "guard:polygon:4/5/6",
+            "orbit:polygon:16/17/18"
+          ],
+          "coverage": 11
+        },
+        "axis+guard": {
+          "id": "r100",
+          "score": 1.7097960255607698,
+          "length": 3.144981696070823,
+          "kinds": "axis+guard",
+          "selected": [
+            "axis:c5",
+            "guard:polygon:14/15/16/17/18"
+          ],
+          "coverage": 9
+        },
+        "axis": {
+          "id": "r28",
+          "score": 1.6522145133003643,
+          "length": 3.8576140070744436,
+          "kinds": "axis",
+          "selected": [
+            "axis:c0",
+            "axis:c1"
+          ],
+          "coverage": 14
+        },
+        "weave": {
+          "id": "r116",
+          "score": 1.01606547376531,
+          "length": 5.324527138939491,
+          "kinds": "weave",
+          "selected": [
+            "weave:c0/c1"
+          ],
+          "coverage": 13
+        },
+        "none": {
+          "id": "r37",
+          "score": 0,
+          "length": 0,
+          "kinds": "none",
+          "selected": [],
+          "coverage": 0
+        }
+      }
+    },
+    {
+      "scene": "end-aether",
+      "scheme": "ordered",
+      "initial": "r97",
+      "evaluations": 9082,
+      "restarts": 9,
+      "winner": "r115",
+      "score": 2.4782866471971254,
+      "forms": {
+        "guard": {
+          "id": "r115",
+          "score": 2.4782866471971254,
+          "length": 3.398373490843103,
+          "kinds": "guard",
+          "selected": [
+            "guard:polygon:0/1/2",
+            "guard:polygon:4/5/6",
+            "guard:polygon:16/17/18"
+          ],
+          "coverage": 12
+        },
+        "guard+orbit": {
+          "id": "r119",
+          "score": 1.9602237093468595,
+          "length": 3.403167343459554,
+          "kinds": "guard+orbit",
+          "selected": [
+            "guard:polygon:0/1/2",
+            "guard:polygon:4/5/6",
+            "orbit:polygon:16/17/18"
+          ],
+          "coverage": 11
+        },
+        "axis": {
+          "id": "r40",
+          "score": 1.6513674917534689,
+          "length": 3.891494868950268,
+          "kinds": "axis",
+          "selected": [
+            "axis:c0",
+            "axis:c1"
+          ],
+          "coverage": 14
+        },
+        "axis+guard": {
+          "id": "r100",
+          "score": 1.0765767866380456,
+          "length": 3.144981696070823,
+          "kinds": "axis+guard",
+          "selected": [
+            "axis:c5",
+            "guard:polygon:14/15/16/17/18"
+          ],
+          "coverage": 9
+        },
+        "weave": {
+          "id": "r116",
+          "score": 1.01606547376531,
+          "length": 5.324527138939491,
+          "kinds": "weave",
+          "selected": [
+            "weave:c0/c1"
+          ],
+          "coverage": 13
+        },
+        "none": {
+          "id": "r37",
+          "score": 0,
+          "length": 0,
+          "kinds": "none",
+          "selected": [],
+          "coverage": 0
+        }
+      }
+    }
+  ]
+}

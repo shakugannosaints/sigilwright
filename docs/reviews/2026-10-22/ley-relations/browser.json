@@ -1,0 +1,29 @@
+{
+  "browser": "Microsoft Edge / Playwright",
+  "version": "155.0.4283.62",
+  "scenarioViews": 12,
+  "familyViews": 54,
+  "quizCases": 14,
+  "humanParticipants": 0,
+  "interactive": [
+    "load every scored family",
+    "quiz reveal and reset",
+    "quiz navigation and load",
+    "drag whole array",
+    "snap to existing outline",
+    "swap roles with unchanged geometry",
+    "union duplicate ink",
+    "erase enclosure",
+    "add full axis while retaining enclosure",
+    "invalid occupancy and restore",
+    "native thumbnail and role views",
+    "mobile controls"
+  ],
+  "screens": [
+    1500,
+    390
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "scope": "Isolated file:// prototype. Automated quiz responses verify interface behavior only; player comprehension and preferences remain unmeasured."
+}

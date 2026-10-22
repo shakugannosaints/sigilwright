@@ -1,0 +1,13 @@
+{
+  "checks": 182,
+  "bruteChecks": 12,
+  "nativeAxisChecks": 3,
+  "maxError": 2.437286483747414e-16,
+  "quizCases": 14,
+  "translationOffset": 0.59,
+  "translationRelative": 1,
+  "clutterAdditions": 2,
+  "clutterRelative": 0.9958575141639032,
+  "sensitivityCases": 36,
+  "humanParticipants": 0
+}
