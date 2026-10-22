@@ -1,0 +1,13 @@
+{
+  "checks": 99985,
+  "maxOracleError": 0.00008197957826650004,
+  "maxResidual": 8.5131901528257e-13,
+  "candidates": 42,
+  "clutterAdditions": 3,
+  "clutterRelative": 0.9830901717809942,
+  "cutRelative": 0.278182735891604,
+  "compressedRelative": 0.40048979815005403,
+  "phaseMixRelative": 0.6425164232560354,
+  "angularVoidRelative": 1,
+  "sensitivityCases": 54
+}

@@ -1,0 +1,26 @@
+{
+  "browser": "Microsoft Edge / Playwright",
+  "version": "155.0.4283.62",
+  "scenarios": 6,
+  "familyViews": 22,
+  "interactive": [
+    "drag whole array",
+    "reject invalid occupancy",
+    "select port",
+    "change curve",
+    "change band",
+    "enable/disable port",
+    "cut and close",
+    "compress",
+    "add idle ink",
+    "load six counterexamples",
+    "restore winner"
+  ],
+  "screens": [
+    1500,
+    390
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "scope": "Self-contained file:// prototype in an isolated context; exact audited model; normalized temporal rules."
+}

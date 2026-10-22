@@ -1,0 +1,339 @@
+{
+  "date": "2026-10-22",
+  "seed": 585122055,
+  "quick": false,
+  "scope": "Equal whole-array loads under explicitly hypothetical ambient energy pulses. Direct feed, finite single-tuning reservoirs, and partitioned reservoirs. Existing native amplifier multiplication and game saves are outside this model.",
+  "rules": {
+    "short": 0.14,
+    "long": 0.42,
+    "shortWidth": 0.07,
+    "longWidth": 0.1,
+    "clearance": 0.04,
+    "capacityDensity": 8,
+    "inkCost": 0.012,
+    "capacityCost": 0.006,
+    "fieldCost": 0.04,
+    "partitionCost": 0.012,
+    "leak": 0.025,
+    "centreWidth": 0.25,
+    "coreRadius": 0.12
+  },
+  "scenes": [
+    {
+      "id": "seven-steady",
+      "name": "七阵 · 稳定输入",
+      "n": 7,
+      "period": 4,
+      "duty": 1,
+      "phases": 1
+    },
+    {
+      "id": "seven-pulse",
+      "name": "七阵 · 同相脉冲",
+      "n": 7,
+      "period": 4,
+      "duty": 0.25,
+      "phases": 1
+    },
+    {
+      "id": "twenty-steady",
+      "name": "二十阵 · 稳定输入",
+      "n": 20,
+      "period": 8,
+      "duty": 1,
+      "phases": 2
+    },
+    {
+      "id": "twenty-pulse",
+      "name": "二十阵 · 同相脉冲",
+      "n": 20,
+      "period": 8,
+      "duty": 0.25,
+      "phases": 1
+    },
+    {
+      "id": "twenty-dual",
+      "name": "二十阵 · 两相交替",
+      "n": 20,
+      "period": 8,
+      "duty": 0.25,
+      "phases": 2
+    },
+    {
+      "id": "twenty-triple",
+      "name": "二十阵 · 三相交替",
+      "n": 20,
+      "period": 6,
+      "duty": 0.25,
+      "phases": 3
+    }
+  ],
+  "families": {
+    "direct": "径向直送",
+    "ring": "闭环蓄能",
+    "cells": "分区蓄能",
+    "open": "开弧直送"
+  },
+  "evaluations": 37794,
+  "geometries": 41316,
+  "rejects": {
+    "shared-budget": 5396,
+    "overlap": 977,
+    "core-overlap": 1,
+    "partition-cuts-array": 194
+  },
+  "maxResidual": 3.836930773104541e-13,
+  "maxDtDifference": 0.0004946235822965717,
+  "seedCounts": {
+    "7": 98,
+    "20": 163
+  },
+  "sourceHashes": {
+    "tools/audits/ley-resonance-rules.mjs": "c6f3f2f9e9a15577ca00117cc25c600447b3891d7cdf67bc7ec37fde214074b3",
+    "tools/audits/ley-resonance-layouts.mjs": "cbc293d7283c4a88c9d9ed630d1666befddaa83cce9859217697f8f7aa3bca9c",
+    "tools/audits/ley-resonance-search.mjs": "8921630aa281344e44f8c410225530a4d9aefa561df5cf7fecd0449d6ac4ab84",
+    "tools/audits/ley-structure-geometry.mjs": "7a83e6e8b97eb9c3c3c044c49b22601c5f13475ad99a216292d4140b5f0546b9",
+    "tools/audits/ley-diversity-geometry.mjs": "ea3da1619a1498a8ceb6569bfcbf469bbf2aed2daa9106c7a9ee30e5af0911dd",
+    "tools/audits/ley-structure-layouts.mjs": "d344790468d974d013f1ab5d9621d09524d93fe5b0aae04c43581670fae01eaf"
+  },
+  "runs": [
+    {
+      "scene": "seven-steady",
+      "initial": "e1",
+      "evaluations": 3648,
+      "restarts": 6,
+      "winner": "e1",
+      "score": 0.9883088785317558,
+      "families": {
+        "direct": {
+          "id": "e1",
+          "score": 0.9883088785317558,
+          "family": "direct",
+          "cells": 0,
+          "length": 0.9800000000000001,
+          "minService": 0.9883088785317595
+        },
+        "ring": {
+          "id": "e5",
+          "score": 0.777316869138464,
+          "family": "ring",
+          "cells": 0,
+          "length": 3.996561492479064,
+          "minService": 0.7773168691384581
+        },
+        "cells": null,
+        "open": {
+          "id": "e3",
+          "score": 0.9139773643799838,
+          "family": "open",
+          "cells": 0,
+          "length": 3.9888589600398534,
+          "minService": 0.9139773643799898
+        }
+      }
+    },
+    {
+      "scene": "seven-pulse",
+      "initial": "e4",
+      "evaluations": 3431,
+      "restarts": 6,
+      "winner": "e5",
+      "score": 0.47354594924094884,
+      "families": {
+        "direct": {
+          "id": "e1",
+          "score": 0.24707721963294108,
+          "family": "direct",
+          "cells": 0,
+          "length": 0.9800000000000001,
+          "minService": 0
+        },
+        "ring": {
+          "id": "e5",
+          "score": 0.47354594924094884,
+          "family": "ring",
+          "cells": 0,
+          "length": 3.996561492479064,
+          "minService": 0
+        },
+        "cells": null,
+        "open": {
+          "id": "e3",
+          "score": 0.22849434109499864,
+          "family": "open",
+          "cells": 0,
+          "length": 3.9888589600398534,
+          "minService": 0
+        }
+      }
+    },
+    {
+      "scene": "twenty-steady",
+      "initial": "e7",
+      "evaluations": 7570,
+      "restarts": 12,
+      "winner": "e35",
+      "score": 0.904196975559795,
+      "families": {
+        "direct": {
+          "id": "e35",
+          "score": 0.904196975559795,
+          "family": "direct",
+          "cells": 0,
+          "length": 8.361571000462323,
+          "minService": 0.9041969755597858
+        },
+        "ring": {
+          "id": "e9",
+          "score": 0.8488712733524294,
+          "family": "ring",
+          "cells": 0,
+          "length": 8.015043804959053,
+          "minService": 0.8488712733524274
+        },
+        "cells": {
+          "id": "e11",
+          "score": 0.822311765439017,
+          "family": "cells",
+          "cells": 2,
+          "length": 9.664050968782409,
+          "minService": 0.8223117654390251
+        },
+        "open": {
+          "id": "e10",
+          "score": 0.8755537052457488,
+          "family": "open",
+          "cells": 0,
+          "length": 7.736615036931718,
+          "minService": 0.8755537052457454
+        }
+      }
+    },
+    {
+      "scene": "twenty-pulse",
+      "initial": "e17",
+      "evaluations": 7115,
+      "restarts": 12,
+      "winner": "e42",
+      "score": 0.7769255295360814,
+      "families": {
+        "direct": {
+          "id": "e35",
+          "score": 0.2260492438899462,
+          "family": "direct",
+          "cells": 0,
+          "length": 8.361571000462323,
+          "minService": 0
+        },
+        "ring": {
+          "id": "e42",
+          "score": 0.7769255295360814,
+          "family": "ring",
+          "cells": 0,
+          "length": 8.574759966512172,
+          "minService": 0
+        },
+        "cells": {
+          "id": "e28",
+          "score": 0.6989338366953627,
+          "family": "cells",
+          "cells": 2,
+          "length": 9.999622539330417,
+          "minService": 0
+        },
+        "open": {
+          "id": "e10",
+          "score": 0.21888842631143654,
+          "family": "open",
+          "cells": 0,
+          "length": 7.736615036931718,
+          "minService": 0
+        }
+      }
+    },
+    {
+      "scene": "twenty-dual",
+      "initial": "e26",
+      "evaluations": 7157,
+      "restarts": 12,
+      "winner": "e28",
+      "score": 0.6989338366953626,
+      "families": {
+        "direct": {
+          "id": "e35",
+          "score": 0.22604924388994774,
+          "family": "direct",
+          "cells": 0,
+          "length": 8.361571000462323,
+          "minService": 0
+        },
+        "ring": {
+          "id": "e9",
+          "score": 0.5020002841333954,
+          "family": "ring",
+          "cells": 0,
+          "length": 8.015043804959053,
+          "minService": 0
+        },
+        "cells": {
+          "id": "e28",
+          "score": 0.6989338366953626,
+          "family": "cells",
+          "cells": 2,
+          "length": 9.999622539330417,
+          "minService": 0.37764247298721937
+        },
+        "open": {
+          "id": "e10",
+          "score": 0.21888842631143465,
+          "family": "open",
+          "cells": 0,
+          "length": 7.736615036931718,
+          "minService": 0
+        }
+      }
+    },
+    {
+      "scene": "twenty-triple",
+      "initial": "e34",
+      "evaluations": 7371,
+      "restarts": 12,
+      "winner": "e37",
+      "score": 0.6480047945861082,
+      "families": {
+        "direct": {
+          "id": "e35",
+          "score": 0.22604924388994632,
+          "family": "direct",
+          "cells": 0,
+          "length": 8.361571000462323,
+          "minService": 0
+        },
+        "ring": {
+          "id": "e9",
+          "score": 0.41966707781256735,
+          "family": "ring",
+          "cells": 0,
+          "length": 8.015043804959053,
+          "minService": 0
+        },
+        "cells": {
+          "id": "e37",
+          "score": 0.6480047945861082,
+          "family": "cells",
+          "cells": 3,
+          "length": 9.997837583174775,
+          "minService": 0.4453252016704747
+        },
+        "open": {
+          "id": "e10",
+          "score": 0.21888842631143454,
+          "family": "open",
+          "cells": 0,
+          "length": 7.736615036931718,
+          "minService": 0
+        }
+      }
+    }
+  ]
+}
