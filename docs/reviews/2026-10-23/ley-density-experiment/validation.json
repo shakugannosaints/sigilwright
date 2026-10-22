@@ -1,0 +1,8 @@
+{
+  "nativeStages": 13472,
+  "nativeGraphs": 288,
+  "nativeProbeGraphs": 480,
+  "maxRelativeError": 2.744471316873387e-13,
+  "invariants": 48,
+  "sourceFingerprints": 7
+}
