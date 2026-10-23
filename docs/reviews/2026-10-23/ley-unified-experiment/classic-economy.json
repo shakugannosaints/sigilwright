@@ -1,0 +1,155 @@
+{
+  "profile": "full",
+  "amp": "reference",
+  "input": "actual",
+  "rows": [
+    {
+      "id": "classic-quad",
+      "current": {
+        "layout": "classic-quad",
+        "source": 0,
+        "groups": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "value": 15664.823727590083
+      },
+      "candidate": {
+        "layout": "classic-quad",
+        "source": 0,
+        "groups": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        ],
+        "value": 3018.0430195595045
+      },
+      "newOverCurrent": 0.19266370768308722
+    },
+    {
+      "id": "classic-grid",
+      "current": {
+        "layout": "classic-grid",
+        "source": 0,
+        "groups": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        ],
+        "value": 1220250.8158193068
+      },
+      "candidate": {
+        "layout": "classic-grid",
+        "source": 0,
+        "groups": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        ],
+        "value": 29964.61467957913
+      },
+      "newOverCurrent": 0.02455611116265482
+    },
+    {
+      "id": "classic-pappus",
+      "current": {
+        "layout": "classic-pappus",
+        "source": 0,
+        "groups": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        ],
+        "value": 4427791.183051825
+      },
+      "candidate": {
+        "layout": "classic-pappus",
+        "source": 0,
+        "groups": [
+          [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+          ]
+        ],
+        "value": 32631.066418466857
+      },
+      "newOverCurrent": 0.007369603730042237
+    },
+    {
+      "id": "classic-desargues",
+      "current": {
+        "layout": "classic-desargues",
+        "source": 4,
+        "groups": [
+          [
+            9,
+            6,
+            7,
+            8,
+            0,
+            1,
+            2,
+            3,
+            5
+          ]
+        ],
+        "value": 73955245.41769311
+      },
+      "candidate": {
+        "layout": "classic-desargues",
+        "source": 0,
+        "groups": [
+          [
+            8,
+            1,
+            3,
+            2,
+            4,
+            5,
+            6,
+            7,
+            9
+          ]
+        ],
+        "value": 44867.192520266966
+      },
+      "newOverCurrent": 0.0006066803276341086
+    }
+  ]
+}

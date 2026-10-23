@@ -1,0 +1,610 @@
+{
+  "candidateCounts": {
+    "previous-search": 246,
+    "reoptimized": 240,
+    "holdout": 18,
+    "classic-control": 4,
+    "adversarial-control": 30,
+    "mixed-search": 80,
+    "core-tail": 12
+  },
+  "featureCalls": 75153,
+  "variants": [
+    {
+      "id": "gentle",
+      "cases": 384,
+      "craftedToDense": [
+        0.7694523492548813,
+        1.5116989078856529
+      ],
+      "denseToPlain": [
+        0.7079162189460279,
+        1.1582524697236987
+      ],
+      "denseWins": 96,
+      "plainWins": 120
+    },
+    {
+      "id": "root",
+      "cases": 384,
+      "craftedToDense": [
+        0.8132481420412438,
+        1.86031989819016
+      ],
+      "denseToPlain": [
+        0.570230108327848,
+        1.1198436784330055
+      ],
+      "denseWins": 96,
+      "plainWins": 120
+    },
+    {
+      "id": "common",
+      "cases": 384,
+      "craftedToDense": [
+        0.7701130043769132,
+        1.5590340368309983
+      ],
+      "denseToPlain": [
+        0.7005690539029388,
+        1.121982320842297
+      ],
+      "denseWins": 96,
+      "plainWins": 120
+    },
+    {
+      "id": "strong",
+      "cases": 384,
+      "craftedToDense": [
+        0.7711053187064787,
+        1.5929065815838352
+      ],
+      "denseToPlain": [
+        0.689554279776389,
+        1.1008409046361398
+      ],
+      "denseWins": 96,
+      "plainWins": 120
+    }
+  ],
+  "fullDepth16": [
+    0.8417996830634779,
+    1.8603198981901603
+  ],
+  "maxStressRatioChange": 2.220446049250313e-16,
+  "legacyNewOverCurrent": [
+    0.0000013196126782269285,
+    0.08611874604097786
+  ],
+  "core": [
+    {
+      "core": "classic-quad",
+      "dense": "orbits/classic-quad-tail/optimized-tail",
+      "arranged": "orbits/classic-quad-tail/arranged-tail",
+      "original": "orbits/classic-quad-tail",
+      "profile": "base",
+      "denseField": 15.220914639881148,
+      "arrangedField": 20.214916535453845,
+      "arrangedToDense": 1.328101300988026
+    },
+    {
+      "core": "classic-quad",
+      "dense": "orbits/classic-quad-tail/optimized-tail",
+      "arranged": "orbits/classic-quad-tail/arranged-tail",
+      "original": "orbits/classic-quad-tail",
+      "profile": "full",
+      "denseField": 16.27636149679982,
+      "arrangedField": 22.21438424755992,
+      "arrangedToDense": 1.364824948863885
+    },
+    {
+      "core": "classic-quad",
+      "dense": "orbits-9/classic-quad-tail/optimized-tail",
+      "arranged": "orbits-9/classic-quad-tail/arranged-tail",
+      "original": "orbits-9/classic-quad-tail",
+      "profile": "base",
+      "denseField": 20.686191033275087,
+      "arrangedField": 19.299063373170927,
+      "arrangedToDense": 0.9329442690598344
+    },
+    {
+      "core": "classic-quad",
+      "dense": "orbits-9/classic-quad-tail/optimized-tail",
+      "arranged": "orbits-9/classic-quad-tail/arranged-tail",
+      "original": "orbits-9/classic-quad-tail",
+      "profile": "full",
+      "denseField": 23.099425184591546,
+      "arrangedField": 21.507658860536445,
+      "arrangedToDense": 0.9310906521987011
+    },
+    {
+      "core": "classic-quad",
+      "dense": "orbits-17/classic-quad-tail/optimized-tail",
+      "arranged": "orbits-17/classic-quad-tail/arranged-tail",
+      "original": "orbits-17/classic-quad-tail",
+      "profile": "base",
+      "denseField": 23.671631923764213,
+      "arrangedField": 32.41759186041907,
+      "arrangedToDense": 1.3694700882821136
+    },
+    {
+      "core": "classic-quad",
+      "dense": "orbits-17/classic-quad-tail/optimized-tail",
+      "arranged": "orbits-17/classic-quad-tail/arranged-tail",
+      "original": "orbits-17/classic-quad-tail",
+      "profile": "full",
+      "denseField": 27.053262709211758,
+      "arrangedField": 37.61771016057952,
+      "arrangedToDense": 1.390505484123012
+    },
+    {
+      "core": "classic-grid",
+      "dense": "orbits-17/classic-grid-tail/optimized-tail",
+      "arranged": "orbits-17/classic-grid-tail/arranged-tail",
+      "original": "orbits-17/classic-grid-tail",
+      "profile": "base",
+      "denseField": 23.413093695112998,
+      "arrangedField": 32.77662858833865,
+      "arrangedToDense": 1.3999272806557854
+    },
+    {
+      "core": "classic-grid",
+      "dense": "orbits-17/classic-grid-tail/optimized-tail",
+      "arranged": "orbits-17/classic-grid-tail/arranged-tail",
+      "original": "orbits-17/classic-grid-tail",
+      "profile": "full",
+      "denseField": 26.034242074431088,
+      "arrangedField": 37.207813146541206,
+      "arrangedToDense": 1.429187492386574
+    },
+    {
+      "core": "classic-pappus",
+      "dense": "orbits-17/classic-pappus-tail/optimized-tail",
+      "arranged": "orbits-17/classic-pappus-tail/arranged-tail",
+      "original": "orbits-17/classic-pappus-tail",
+      "profile": "base",
+      "denseField": 24.283203645140297,
+      "arrangedField": 31.18100567314675,
+      "arrangedToDense": 1.2840565078976671
+    },
+    {
+      "core": "classic-pappus",
+      "dense": "orbits-17/classic-pappus-tail/optimized-tail",
+      "arranged": "orbits-17/classic-pappus-tail/arranged-tail",
+      "original": "orbits-17/classic-pappus-tail",
+      "profile": "full",
+      "denseField": 26.33475320952984,
+      "arrangedField": 35.53319597793654,
+      "arrangedToDense": 1.3492891197886006
+    },
+    {
+      "core": "classic-desargues",
+      "dense": "orbits-17/classic-desargues-tail/optimized-tail",
+      "arranged": "orbits-17/classic-desargues-tail/arranged-tail",
+      "original": "orbits-17/classic-desargues-tail",
+      "profile": "base",
+      "denseField": 26.95962294749735,
+      "arrangedField": 33.37036081584241,
+      "arrangedToDense": 1.237790338567779
+    },
+    {
+      "core": "classic-desargues",
+      "dense": "orbits-17/classic-desargues-tail/optimized-tail",
+      "arranged": "orbits-17/classic-desargues-tail/arranged-tail",
+      "original": "orbits-17/classic-desargues-tail",
+      "profile": "full",
+      "denseField": 29.764120212082943,
+      "arrangedField": 37.14718174466817,
+      "arrangedToDense": 1.2480524026908082
+    }
+  ],
+  "prefixDrops": [],
+  "holdouts": [
+    0.841799683063478,
+    1.86031989819016
+  ],
+  "classic": [
+    {
+      "id": "classic-quad",
+      "profile": "base",
+      "newLocal": [
+        4.1793995762045855,
+        4.1793995762045855,
+        4.1793995762045855,
+        4.1793995762045855,
+        4.1793995762045855,
+        4.1793995762045855
+      ],
+      "currentLocal": [
+        4.9399999999999995,
+        4.9399999999999995,
+        4.9399999999999995,
+        4.9399999999999995,
+        4.9399999999999995,
+        4.9399999999999995
+      ],
+      "cumulativeField": 11.568709398258349,
+      "scores": [
+        3.2427754580441572,
+        3.2427754580441572,
+        3.2427754580441572,
+        3.2427754580441572,
+        3.2427754580441572,
+        3.2427754580441572
+      ]
+    },
+    {
+      "id": "classic-quad",
+      "profile": "full",
+      "newLocal": [
+        4.386944758805822,
+        4.386944758805822,
+        4.386944758805822,
+        4.386944758805822,
+        4.386944758805822,
+        4.386944758805822
+      ],
+      "currentLocal": [
+        4.9399999999999995,
+        4.9399999999999995,
+        4.9399999999999995,
+        4.9399999999999995,
+        4.9399999999999995,
+        4.9399999999999995
+      ],
+      "cumulativeField": 12.133590489052066,
+      "scores": [
+        3.5325625946707966,
+        3.5325625946707966,
+        3.5325625946707966,
+        3.5325625946707966,
+        3.5325625946707966,
+        3.5325625946707966
+      ]
+    },
+    {
+      "id": "classic-grid",
+      "profile": "base",
+      "newLocal": [
+        7.686050773241802,
+        5.937253933193772,
+        5.937253933193772,
+        5.937253933193772,
+        5.937253933193772,
+        4.1793995762045855,
+        4.1793995762045855,
+        4.1793995762045855,
+        4.1793995762045855
+      ],
+      "currentLocal": [
+        12.16,
+        9.12,
+        9.12,
+        9.12,
+        9.12,
+        6.08,
+        6.08,
+        6.08,
+        6.08
+      ],
+      "cumulativeField": 18.653316829783243,
+      "scores": [
+        9.424397731313123,
+        6,
+        6,
+        6,
+        6,
+        3.2427754580441572,
+        3.2427754580441572,
+        3.2427754580441572,
+        3.2427754580441572
+      ]
+    },
+    {
+      "id": "classic-grid",
+      "profile": "full",
+      "newLocal": [
+        8.364973278576123,
+        6.3822564146833844,
+        6.3822564146833844,
+        6.3822564146833844,
+        6.3822564146833844,
+        4.386944758805822,
+        4.386944758805822,
+        4.386944758805822,
+        4.386944758805822
+      ],
+      "currentLocal": [
+        12.16,
+        9.12,
+        9.12,
+        9.12,
+        9.12,
+        6.08,
+        6.08,
+        6.08,
+        6.08
+      ],
+      "cumulativeField": 19.90100031687477,
+      "scores": [
+        10.936963451733009,
+        6.806913622388974,
+        6.806913622388974,
+        6.806913622388974,
+        6.806913622388974,
+        3.5325625946707966,
+        3.5325625946707966,
+        3.5325625946707966,
+        3.5325625946707966
+      ]
+    },
+    {
+      "id": "classic-pappus",
+      "profile": "base",
+      "newLocal": [
+        5.937253933193772,
+        5.937253933193772,
+        5.937253933193772,
+        5.937253933193772,
+        5.937253933193772,
+        5.937253933193772,
+        5.937253933193772,
+        5.937253933193772,
+        5.937253933193772
+      ],
+      "currentLocal": [
+        11.399999999999999,
+        11.399999999999999,
+        11.399999999999999,
+        11.399999999999999,
+        11.399999999999999,
+        11.399999999999999,
+        11.399999999999999,
+        11.399999999999999,
+        11.399999999999999
+      ],
+      "cumulativeField": 20.24859546128699,
+      "scores": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    {
+      "id": "classic-pappus",
+      "profile": "full",
+      "newLocal": [
+        6.3822564146833844,
+        6.3822564146833844,
+        6.3822564146833844,
+        6.3822564146833844,
+        6.3822564146833844,
+        6.3822564146833844,
+        6.3822564146833844,
+        6.3822564146833844,
+        6.3822564146833844
+      ],
+      "currentLocal": [
+        11.399999999999999,
+        11.399999999999999,
+        11.399999999999999,
+        11.399999999999999,
+        11.399999999999999,
+        11.399999999999999,
+        11.399999999999999,
+        11.399999999999999,
+        11.399999999999999
+      ],
+      "cumulativeField": 21.67192437072886,
+      "scores": [
+        6.806913622388974,
+        6.806913622388974,
+        6.806913622388974,
+        6.806913622388974,
+        6.806913622388974,
+        6.806913622388974,
+        6.806913622388974,
+        6.806913622388974,
+        6.806913622388974
+      ]
+    },
+    {
+      "id": "classic-desargues",
+      "profile": "base",
+      "newLocal": [
+        6.222150214266274,
+        6.39379795579544,
+        6.222150214266274,
+        6.188207310467206,
+        6.222150214266274,
+        6.222150214266274,
+        6.222150214266274,
+        5.814871437708971,
+        7.2518449181256885,
+        5.608151030169436
+      ],
+      "currentLocal": [
+        14.249999999999998,
+        14.249999999999998,
+        14.249999999999998,
+        14.249999999999998,
+        18,
+        14.249999999999998,
+        18,
+        18,
+        18,
+        21.75
+      ],
+      "cumulativeField": 22.475991622129122,
+      "scores": [
+        6.511528238439883,
+        6.82842712474619,
+        6.511528238439882,
+        6.4496376621320675,
+        6.511528238439883,
+        6.511528238439882,
+        6.511528238439883,
+        5.785801731991054,
+        8.510737154338681,
+        5.431551344207584
+      ]
+    },
+    {
+      "id": "classic-desargues",
+      "profile": "full",
+      "newLocal": [
+        6.641937244998594,
+        7.001111273454384,
+        6.641937244998594,
+        6.737814966571535,
+        6.641937244998594,
+        6.641937244998594,
+        6.641937244998594,
+        6.123342533239486,
+        8.032132755811539,
+        5.784113211110919
+      ],
+      "currentLocal": [
+        14.249999999999998,
+        14.249999999999998,
+        14.249999999999998,
+        14.249999999999998,
+        18,
+        14.249999999999998,
+        18,
+        18,
+        18,
+        21.75
+      ],
+      "cumulativeField": 24.0194083581002,
+      "scores": [
+        7.2981199273882105,
+        8.002222684123065,
+        7.2981199273882105,
+        7.4832678211157235,
+        7.2981199273882105,
+        7.2981199273882105,
+        7.2981199273882105,
+        6.3320771013708566,
+        10.18263195891409,
+        5.7324909425990604
+      ]
+    }
+  ],
+  "straightControls": [
+    {
+      "profile": "base",
+      "example": "beams",
+      "plain": "4/8/reoptimized/37",
+      "dense": "4/8/reoptimized/17",
+      "craftedToDense": 0.8919594454173337,
+      "denseToPlain": 0.9709684146279585,
+      "craftedToPlain": 0.8660644486293015
+    },
+    {
+      "profile": "base",
+      "example": "orbits",
+      "plain": "10/6/reoptimized/6",
+      "dense": "10/6/dense/5",
+      "craftedToDense": 1.771698561372916,
+      "denseToPlain": 0.9581846678756567,
+      "craftedToPlain": 1.6976143976048863
+    },
+    {
+      "profile": "base",
+      "example": "junctions",
+      "plain": "4/8/reoptimized/37",
+      "dense": "4/8/reoptimized/17",
+      "craftedToDense": 1.0221617363770048,
+      "denseToPlain": 0.9709684146279585,
+      "craftedToPlain": 0.9924867606633415
+    },
+    {
+      "profile": "base",
+      "example": "combined",
+      "plain": "6/7/reoptimized/40",
+      "dense": "6/7/dense/23",
+      "craftedToDense": 1.142217695189269,
+      "denseToPlain": 1.0801355131026018,
+      "craftedToPlain": 1.2337498962681324
+    },
+    {
+      "profile": "base",
+      "example": "orbits-9",
+      "plain": "9/10/plain/0",
+      "dense": "9/10/dense/23",
+      "craftedToDense": 1.1700762842959411,
+      "denseToPlain": 1.041162269826126,
+      "craftedToPlain": 1.2182392800272814
+    },
+    {
+      "profile": "base",
+      "example": "orbits-17",
+      "plain": "17/14/mixed-search/11",
+      "dense": "17/14/dense/5",
+      "craftedToDense": 1.1430750486069574,
+      "denseToPlain": 0.9380851449306119,
+      "craftedToPlain": 1.072301722639024
+    },
+    {
+      "profile": "full",
+      "example": "beams",
+      "plain": "4/8/reoptimized/37",
+      "dense": "4/8/reoptimized/17",
+      "craftedToDense": 0.9123947684856419,
+      "denseToPlain": 0.9763444873503346,
+      "craftedToPlain": 0.8908116024982414
+    },
+    {
+      "profile": "full",
+      "example": "orbits",
+      "plain": "10/6/reoptimized/6",
+      "dense": "10/6/dense/3",
+      "craftedToDense": 1.86031989819016,
+      "denseToPlain": 1.0281894977854509,
+      "craftedToPlain": 1.9127613818404219
+    },
+    {
+      "profile": "full",
+      "example": "junctions",
+      "plain": "4/8/reoptimized/37",
+      "dense": "4/8/reoptimized/17",
+      "craftedToDense": 1.0131181424643112,
+      "denseToPlain": 0.9763444873503346,
+      "craftedToPlain": 0.9891523134296412
+    },
+    {
+      "profile": "full",
+      "example": "combined",
+      "plain": "6/7/reoptimized/40",
+      "dense": "6/7/dense/23",
+      "craftedToDense": 1.204420083549387,
+      "denseToPlain": 1.0815145377765452,
+      "craftedToPlain": 1.3025978299487033
+    },
+    {
+      "profile": "full",
+      "example": "orbits-9",
+      "plain": "9/10/plain/0",
+      "dense": "9/10/dense/23",
+      "craftedToDense": 1.2156636347889498,
+      "denseToPlain": 1.0517861521058625,
+      "craftedToPlain": 1.278618176689696
+    },
+    {
+      "profile": "full",
+      "example": "orbits-17",
+      "plain": "17/14/mixed-search/11",
+      "dense": "17/14/dense/5",
+      "craftedToDense": 1.247083464379042,
+      "denseToPlain": 0.9367237382996484,
+      "craftedToPlain": 1.1681726847248126
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "selectorStates": 1536,
+  "drawingStates": 4608,
+  "coreComparisons": 6,
+  "controls": 6,
+  "scriptSyntax": "passed",
+  "evidence": "Minimal DOM evaluation; no browser rendering or pointer test."
+}

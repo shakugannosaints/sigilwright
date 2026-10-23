@@ -1,0 +1,13 @@
+{
+  "nativeStages": 11472,
+  "nativeBaseGraphs": 288,
+  "nativeLegacyDepthGraphs": 72,
+  "geometryInvariants": 160,
+  "packetInvariants": 83,
+  "maxRelativeError": 3.20480742056782e-11,
+  "failures": [],
+  "prefixStates": 118,
+  "prefixDrops": [],
+  "sourceFingerprints": 7,
+  "scope": "Native intrinsic carriers and independent cumulative field; single fire channel, fan-out chains; packet conservation is a separate algebra check."
+}
