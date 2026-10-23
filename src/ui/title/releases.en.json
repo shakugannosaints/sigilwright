@@ -437,5 +437,5 @@
   "收益明细更清楚": "Inspect each array’s rewards",
   "侧栏列出生成阵与增幅阵各自的地脉倍率，展开后可查看关系贡献与占位系数。提供支撑的笔画计数和高亮涵盖直线与圆弧，方案和分享表单可收起，手机收益抽屉提供更大的阅读区域。": "The sidebar lists ley multipliers for generators and amplifiers. Expand an array to see relationship contributions and its occupancy factor. Supporting-stroke counts and highlights cover lines and arcs. Layout and sharing forms can collapse, and the mobile rewards drawer offers more reading space.",
   "Wiki 逐笔示例": "Step-by-step Wiki examples",
-  "新增四组逐步构造示例，可边加笔画边查看几何关系与收益变化。界面、悬停说明、研究、星图及 Wiki 共用同一套名称，规则说明与实际结算同步。": "Four new construction examples show how geometric relationships and rewards change as you add strokes. The interface, tooltips, research, Star Chart and Wiki use consistent names, with descriptions matching the actual reward rules."
+  "新增四组逐步构造示例，可边加笔画边查看几何关系与收益变化。补齐支撑强度、精构系数、占位系数等正式术语，支持悬停释义与 Wiki 定位，并说明从支撑强度到地脉倍率的计算过程。界面、研究、星图及 Wiki 共用同一套名称与定义。": "Four new construction examples show how geometric relationships and rewards change as you add strokes. Support strength, Leycraft coefficient, Occupancy factor and related terms now have formal definitions, hover explanations and Wiki links. The Wiki explains the path from support strength to ley multiplier. The interface, research, Star Chart and Wiki share consistent names and definitions."
 }

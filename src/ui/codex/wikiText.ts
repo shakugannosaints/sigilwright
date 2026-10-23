@@ -22,7 +22,7 @@ import { mechanismReferences, fusionRecipeRows, paintProgressRows, paintBranchRo
 import { PAINT_COEFFICIENTS, paintCoefficient } from '../../core/paint/types'
 import { exampleForRule, referenceExamples } from './referenceExamples'
 
-export const wikiGlossary = () => GLOSSARY.filter(entry => glossaryAvailable(game, entry))
+export const wikiGlossary = (ids?: readonly string[]) => GLOSSARY.filter(entry => (!ids || ids.includes(entry.id)) && glossaryAvailable(game, entry))
 export const wikiCommands = () => R.commands.all().filter(command => commandAvailable(game, command.id))
 
 /** Only balance constants and reference text; browsing never asks Game to solve. */
@@ -71,7 +71,7 @@ export function wikiBlockText(block: WikiBlock): string {
     case 'steps': return block.items.map(wikiText).join(' ')
     case 'table': return [...block.headers, ...block.rows.flat()].map(wikiText).join(' ')
     case 'commands': return wikiCommands().map(c => `${c.verbs.join(' ')} ${c.syntax} ${t(c.descKey)}`).join(' ')
-    case 'glossary': return wikiGlossary().map(entry => `${entry.name} ${entry.body} ${calculationText(entry.id) ?? ''}`).join(' ')
+    case 'glossary': return wikiGlossary(block.ids).map(entry => `${entry.name} ${entry.body} ${calculationText(entry.id) ?? ''}`).join(' ')
     case 'reference': return mechanismReferences(block.source).map(entry=>[entry.name,entry.description,...entry.facts,entry.id.startsWith('rule-')?t(exampleForRule(entry.id.slice(5))?.note??'wiki.example.method'):''].join(' ')).join(' ')
     case 'example': {const example=referenceExamples().find(e=>e.id===block.id);return example?[t(example.note),example.script,example.counter??''].join(' '):''}
     case 'leySpellcraft': return `${t(`wiki.spellcraft.example.${block.id}`)} ${t(`wiki.spellcraft.example.caption.${block.id}`)}`

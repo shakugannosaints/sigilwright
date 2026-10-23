@@ -11,9 +11,20 @@ const entry = (id: string, nameKey: string, bodyKey: string, ...aliases: string[
   const rule = nameKey.startsWith('rule.') && R.rules.get(nameKey.slice(5))
   return rule ? ruleDesc(rule) : t(bodyKey)
 }, get aliases() { return [...new Set([t(nameKey), ...aliases.map(a => hasKey(a) ? t(a) : a)])] } })
+export const LEY_REWARD_TERMS: readonly GlossaryEntry[] = [
+  ...['strength', 'share', 'score', 'track', 'partner', 'shared', 'factor', 'familyFactor', 'multiplier'].map(id => entry(`ley.${id}`, `glossary.ley.${id}.name`, `glossary.ley.${id}.body`)),
+  entry('ley.occupancy', 'ley.occupancy', 'ley.occupancy.help'),
+  entry('ley.mean', 'ley.mean', 'ley.mean.help'),
+]
+export const LEY_TOOL_TERMS: readonly GlossaryEntry[] = ['line', 'segment', 'tangent', 'arc']
+  .map(id => entry(`leyTool.${id}`, `ley.tool.${id}`, `ley.tool.${id}.help`))
 export const GLOSSARY: readonly GlossaryEntry[] = [
+  ...LEY_REWARD_TERMS,
+  ...LEY_TOOL_TERMS,
   entry('leySpellcraft', 'ley.spellcraft.title', 'ley.spellcraft.help'),
-  ...['tangent', 'orbit', 'junction'].map(id => entry(`leySpellcraft.${id}`, `ley.spellcraft.${id}`, `ley.spellcraft.${id}.help`)),
+  entry('leySpellcraft.tangent', 'ley.spellcraft.tangent', 'ley.spellcraft.tangent.help', 'ley.relation.tangent', 'ley.relation.paired'),
+  ...['orbit', 'junction'].map(id => entry(`leySpellcraft.${id}`, `ley.spellcraft.${id}`, `ley.spellcraft.${id}.help`)),
+  entry('leySpellcraft.radial', 'ley.relation.radial', 'ley.spellcraft.radial.help'),
   entry('regionFill','paint.editor.fill','glossary.regionFill.body'),
   entry('strokePaint','paint.editor.stroke','glossary.strokePaint.body'),
   entry('coating','coating.title','coating.help'),

@@ -1,0 +1,44 @@
+{
+  "browser": "155.0.4283.62",
+  "checks": [
+    {
+      "locale": "zh-CN",
+      "device": "desktop",
+      "terms": 20,
+      "announcementHover": true,
+      "formalTermLink": true,
+      "mechanismLink": true,
+      "search": true,
+      "multiplierHover": true,
+      "radialHoverAndLink": true
+    },
+    {
+      "locale": "en-US",
+      "device": "desktop",
+      "terms": 20,
+      "announcementHover": true,
+      "formalTermLink": true,
+      "mechanismLink": true,
+      "search": true,
+      "multiplierHover": true,
+      "radialHoverAndLink": true
+    },
+    {
+      "locale": "zh-CN",
+      "device": "touch-emulation",
+      "termTap": true,
+      "focusedDefinition": true,
+      "mechanismTap": true,
+      "horizontalOverflow": false
+    },
+    {
+      "locale": "en-US",
+      "device": "touch-emulation",
+      "termTap": true,
+      "focusedDefinition": true,
+      "mechanismTap": true,
+      "horizontalOverflow": false
+    }
+  ],
+  "errors": []
+}

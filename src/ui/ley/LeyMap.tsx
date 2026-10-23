@@ -405,12 +405,12 @@ export function LeyMap() {
         <Tip content={<TipBody title={t('ley.tool.move')} body={t('ley.tool.move.help')} />}>
           <button className={`tool ${tool === 'move' ? 'on' : ''}`} aria-label={t('ley.tool.move')} aria-pressed={tool === 'move'} onClick={() => chooseTool('move')}><Icon name="select" /></button>
         </Tip>
-        <Tip content={<TipBody title={t('ley.tool.line')} body={t('ley.tool.line.help')} />}>
+        <Tip content={<TipBody title={t('ley.tool.line')} body={t('ley.tool.line.help')} target={{ id: 'term-index', term: 'leyTool.line' }} />}>
           <button className={`tool ${tool === 'line' ? 'on' : ''}`} aria-label={t('ley.tool.line')} aria-pressed={tool === 'line'} onClick={() => chooseTool('line')}><Icon name="ley" /></button>
         </Tip>
         {(['segment', 'tangent', 'arc'] as const).map(kind => {
           const unlocked = kind === 'arc' ? canArc : canTangent
-          return <Tip key={kind} content={<TipBody title={t(`ley.tool.${kind}`)} body={t(`ley.tool.${kind}.help`)} facts={unlocked ? t(`ley.tool.${kind}.steps`) : t('ley.spellcraft.study', { name: t(`rs.ley.${kind === 'arc' ? 'orbit' : 'tangent'}`) })} />}>
+          return <Tip key={kind} content={<TipBody title={t(`ley.tool.${kind}`)} body={t(`ley.tool.${kind}.help`)} target={{ id: 'term-index', term: `leyTool.${kind}` }} facts={unlocked ? t(`ley.tool.${kind}.steps`) : t('ley.spellcraft.study', { name: t(`rs.ley.${kind === 'arc' ? 'orbit' : 'tangent'}`) })} />}>
             <span className="ley-tool-slot">
               <button className={`tool ${tool === kind ? 'on' : ''}`} aria-label={t(`ley.tool.${kind}`)} aria-pressed={tool === kind} disabled={!unlocked} onClick={() => chooseTool(kind)}>
                 <Icon name={kind === 'segment' ? 'segment' : kind === 'tangent' ? 'tangent' : 'arc'} />
@@ -529,7 +529,7 @@ export function LeyMap() {
         </div>
         <div className="an-head">
           <div className="ley-mean-label">{t('ley.mean')}</div>
-          <Tip content={<TipBody title={t('ley.mean')} body={t('ley.mean.help')} />}>
+          <Tip content={<TipBody title={t('ley.mean')} body={t('ley.mean.help')} target={{ id: 'term-index', term: 'ley.mean' }} />}>
             <div className="an-big"><span className="mono">{fmtMul(an.mean)}</span></div>
           </Tip>
           <Tip content={<TipBody title={t('ley.seal')} body={t('ley.seal.help')} />}>
@@ -551,7 +551,7 @@ export function LeyMap() {
             <div className="an-eyebrow eyebrow">{t('ley.spellcraft.title')} <Help title={t('ley.spellcraft.title')} article="ley-spellcraft">{t('ley.spellcraft.help')}</Help></div>
             {(['tangent', 'orbit', 'junction'] as const).map(family => {
               const unlocked = game.hasResearch(`r.ley.${family}`), count = an.spellcraft.relations.filter(r => r.family === family).length
-              return <Tip key={family} content={<TipBody title={t(`ley.spellcraft.${family}`)} body={t(`ley.spellcraft.${family}.help`)} />}>
+              return <Tip key={family} content={<TipBody title={t(`ley.spellcraft.${family}`)} body={t(`ley.spellcraft.${family}.help`)} target={{ id: 'term-index', term: `leySpellcraft.${family}` }} />}>
                 <button className={`an-line ${count ? 'active' : ''}`} onClick={() => useUI.getState().focusCodex(`r.ley.${family}`)}>
                   <Icon name={family === 'tangent' ? 'segment' : family === 'orbit' ? 'arc' : 'junction'} size={14} /><span className="an-name">{t(`ley.spellcraft.${family}`)}</span><span className="spacer" /><span className="mono">{unlocked ? t('ley.spellcraft.count', { n: count }) : t('ley.spellcraft.research')}</span>
                 </button>
@@ -560,15 +560,17 @@ export function LeyMap() {
             {an.spellcraft.relations.length > 0 && <details><summary>{t('ley.spellcraft.relations')}</summary>
               {an.spellcraft.relations.map(r => {
                 const count = r.usedBy.filter(id => beneficiaries.has(id)).length
-                return <button key={r.id} className="an-line ley-relation" onPointerEnter={() => setFocusRelation(r.id)} onPointerLeave={() => setFocusRelation(null)} onFocus={() => setFocusRelation(r.id)} onBlur={() => setFocusRelation(null)} onClick={() => setFocusRelation(focusRelation === r.id ? null : r.id)}>
+                const kind = r.type === 'paired' ? 'tangent' : r.type
+                return <Tip key={r.id} content={<TipBody title={t(`ley.relation.${r.type}`)} body={t(`ley.spellcraft.${kind}.help`)} target={{ id: 'term-index', term: `leySpellcraft.${kind}` }} facts={r.usedBy.length ? undefined : <GlossaryText>{t('glossary.ley.shared.body')}</GlossaryText>} />}>
+                <button className="an-line ley-relation" onPointerEnter={() => setFocusRelation(r.id)} onPointerLeave={() => setFocusRelation(null)} onFocus={() => setFocusRelation(r.id)} onBlur={() => setFocusRelation(null)} onClick={() => setFocusRelation(focusRelation === r.id ? null : r.id)}>
                   <span>{t(`ley.relation.${r.type}`)}</span><span className="spacer" /><span className="faint">{t(count ? 'ley.spellcraft.beneficiaries' : r.usedBy.length ? 'ley.spellcraft.supported' : 'ley.spellcraft.candidate', { n: count || r.usedBy.length })}</span>
-                </button>
+                </button></Tip>
               })}
             </details>}
             <button className="btn sm ghost" onClick={() => openWiki({ id: 'ley-spellcraft' })}>{t('ley.spellcraft.read')}</button>
           </div>
           <div className="an-group ley-node-results">
-            <div className="an-eyebrow eyebrow">{t('ley.nodes')}</div>
+            <div className="an-eyebrow eyebrow">{t('ley.nodes')} <Help title={t('ley.nodes')} article="ley" section="settlement">{t('glossary.ley.multiplier.body')}</Help></div>
             {pts.filter(q => nodesById.get(q.id)?.type === 'sigil').map(q => (
               <details key={q.id} className="ley-node-result" data-ley-node={q.id}>
                 <summary data-search-title={nodeLabel(q.id)} className={`an-line ${hoverNode === q.id ? 'focus' : ''} ${(an.mul[q.id] ?? 1) > 1.0001 ? 'active' : ''}`}
@@ -580,12 +582,12 @@ export function LeyMap() {
                   <Icon name="chevronRight" size={12} />
                 </summary>
                 <div className="ley-node-detail">
-                  <p>{t(!activeNodes.has(q.id) ? 'studio.bonuses.instance.inactive.help' : !amplifiers.has(q.id) ? 'ley.node.generator.help' : beneficiaries.has(q.id) ? 'ley.node.amplifier.help' : 'ley.node.lens.help')}</p>
+                  <p><GlossaryText>{t(!activeNodes.has(q.id) ? 'studio.bonuses.instance.inactive.help' : !amplifiers.has(q.id) ? 'ley.node.generator.help' : beneficiaries.has(q.id) ? 'ley.node.amplifier.help' : 'ley.node.lens.help')}</GlossaryText></p>
                   {contributions.filter(c => (an.byFamily[c.id]?.[q.id] ?? 0) > 0).map(c => <div key={c.id} className="ley-contribution" data-ley-family={c.id}>
-                    <span>{t(c.nameKey)}</span><span className="mono">+{fmtPct(an.byFamily[c.id][q.id])}</span>
+                    <span><GlossaryText>{t(c.nameKey)}</GlossaryText></span><span className="mono">+{fmtPct(an.byFamily[c.id][q.id])}</span>
                   </div>)}
-                  <div className="ley-contribution"><span>{t('ley.occupancy')} <Help title={t('ley.occupancy')} article="ley-spellcraft">{t('ley.occupancy.help')}</Help></span><span className="mono">{fmtPct(an.freedom[q.id] ?? 1)}</span></div>
-                  <p>{t('studio.bonuses.ley.sum')}</p>
+                  <div className="ley-contribution"><span>{t('ley.occupancy')} <Help title={t('ley.occupancy')} article="ley" section="terms">{t('ley.occupancy.help')}</Help></span><span className="mono">{fmtPct(an.freedom[q.id] ?? 1)}</span></div>
+                  <p><GlossaryText>{t('studio.bonuses.ley.sum')}</GlossaryText></p>
                 </div>
               </details>
             ))}

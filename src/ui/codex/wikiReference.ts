@@ -29,7 +29,8 @@ const topics: Record<string, string> = {
   sigil: 'orientation', design: 'orientation', workshop: 'orientation',
 }
 export function topicForTerm(id: string): string {
-  if (id.startsWith('leySpellcraft')) return 'ley-spellcraft'
+  if (id.startsWith('leySpellcraft') || id.startsWith('leyTool.')) return 'ley-spellcraft'
+  if (id.startsWith('ley.')) return 'ley'
   if(id.startsWith('paint.'))return 'coating'
   if(id.startsWith('curio.'))return 'trial'
   if(topics[id])return topics[id]
@@ -37,6 +38,9 @@ export function topicForTerm(id: string): string {
 }
 export function referenceTargetForTerm(id: string): WikiTarget {
   const topic=topicForTerm(id),entry=GLOSSARY.find(e=>e.id===id)
+  if(id.startsWith('ley.'))return {id:topic,section:'settlement'}
+  if(id.startsWith('leyTool.'))return {id:topic,section:'tools'}
+  if(id.startsWith('leySpellcraft'))return {id:topic,section:'relationships'}
   if(topic==='amplifier')return {id:topic,section:['ampChain','ampEfficiency','ampFullDepth','ampFollow'].includes(id)?'progression'
     :['throughput','ampPaintFollow'].includes(id)?'calculation':'parameters'}
   if(topic==='law-reference'&&entry)return {id:topic,section:'rule-'+entry.nameKey.slice(5)}

@@ -45,11 +45,11 @@ function Block({ block }: { block: WikiBlock }) {
         {command.verbs.length > 1 && <span className="wiki-alias mono">{command.verbs.slice(1).join(' / ')}</span>}</td>
         <td><code>{command.syntax}</code><p>{t(command.descKey)}</p></td></tr>)}</tbody>
     </table></div>
-    case 'glossary': return <div className="wiki-definitions">{wikiGlossary().map(entry => <section key={entry.id} className="wiki-definition">
+    case 'glossary': return <div className="wiki-definitions">{wikiGlossary(block.ids).map(entry => <section key={entry.id} className="wiki-definition">
       <h3 className="serif" tabIndex={-1} id={`wiki-term-${entry.id}`}>{entry.name}</h3>
       <p><GlossaryText exclude={[entry.id]}>{entry.body}</GlossaryText></p>
       {calculationText(entry.id) && <div className="wiki-calculation"><p><GlossaryText exclude={[entry.id]}>{calculationText(entry.id)}</GlossaryText></p></div>}
-      {topicForTerm(entry.id)!=='term-index'&&<button className="btn ghost sm" onClick={()=>openWiki(referenceTargetForTerm(entry.id))}>{t('wiki.ui.mechanism')}</button>}
+      {!block.ids&&topicForTerm(entry.id)!=='term-index'&&<button className="btn ghost sm" onClick={()=>openWiki(referenceTargetForTerm(entry.id))}>{t('wiki.ui.mechanism')}</button>}
     </section>)}</div>
     case 'reference': return <div className="wiki-definitions">{mechanismReferences(block.source).map(item=><section key={item.id} className="wiki-definition">
       <h3 className="serif" tabIndex={-1} id={'wiki-'+item.id}>{item.name}</h3>

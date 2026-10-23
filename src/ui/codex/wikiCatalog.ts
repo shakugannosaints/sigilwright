@@ -1,6 +1,7 @@
 import type { ReferenceSource } from './mechanismReference'
 import { PAINT_LAWS } from '../../core/paint/types'
 import { ELEMENTS } from '../../core/sigil/types'
+import { LEY_REWARD_TERMS, LEY_TOOL_TERMS } from '../kit/glossary'
 
 export type WikiBlock =
   | { kind: 'text' | 'note' | 'formula'; key: string }
@@ -9,7 +10,7 @@ export type WikiBlock =
   | { kind: 'code'; value: string; dimension?:2 }
   | { kind: 'calculation'; id: string }
   | { kind: 'commands' }
-  | { kind: 'glossary' }
+  | { kind: 'glossary'; ids?: readonly string[] }
   | { kind: 'reference'; source: ReferenceSource }
   | { kind: 'recipes' | 'paintProgress' | 'paintBranches' }
   | { kind:'example';id:string }
@@ -57,7 +58,7 @@ export const WIKI_ENTRIES: WikiEntry[] = [
     { id: 'relationships', title: 'wiki.spellcraft.rules.title', blocks: [{ kind: 'table', headers: ['wiki.spellcraft.rules.kind', 'wiki.spellcraft.rules.shape', 'wiki.spellcraft.rules.value'], rows: [
       ['ley.spellcraft.tangent', 'wiki.spellcraft.rules.tangent', 'wiki.spellcraft.rules.tangent.value'],
       ['ley.spellcraft.orbit', 'wiki.spellcraft.rules.orbit', 'wiki.spellcraft.rules.orbit.value'],
-      ['ley.relation.radial', 'wiki.spellcraft.rules.radial', 'wiki.spellcraft.rules.radial.value'],
+      ['ley.relation.radial', 'ley.spellcraft.radial.help', 'wiki.spellcraft.rules.radial.value'],
       ['ley.spellcraft.junction', 'wiki.spellcraft.rules.junction', 'wiki.spellcraft.rules.junction.value'],
     ] }, { kind: 'text', key: 'wiki.spellcraft.rules.space' }] },
     { id: 'examples', title: 'wiki.spellcraft.examples.title', blocks: [{ kind: 'text', key: 'wiki.spellcraft.examples.intro' },
@@ -67,7 +68,10 @@ export const WIKI_ENTRIES: WikiEntry[] = [
       { kind: 'formula', key: 'wiki.spellcraft.reward.formula' }, { kind: 'text', key: 'wiki.spellcraft.reward.2' },
       { kind: 'formula', key: 'wiki.spellcraft.reward.final' }, { kind: 'text', key: 'wiki.spellcraft.reward.3' }, { kind: 'text', key: 'wiki.spellcraft.reward.4' },
     ] },
-    { id: 'tools', title: 'wiki.spellcraft.tools.title', blocks: [0, 1, 2].map(i => ({ kind: 'text', key: `wiki.spellcraft.tools.${i}` })) },
+    { id: 'tools', title: 'wiki.spellcraft.tools.title', blocks: [
+      { kind: 'glossary', ids: LEY_TOOL_TERMS.map(term => term.id) },
+      ...[0, 1, 2].map(i => ({ kind: 'text' as const, key: `wiki.spellcraft.tools.${i}` })),
+    ] },
   ] },
   {id:'research-reference',group:'progress',title:'wiki.catalog.research.title',intro:'wiki.catalog.research.intro',sections:[{id:'entries',title:'wiki.catalog.research.title',blocks:[{kind:'reference',source:'research'}]}],related:['research','law-reference']},
   {id:'upgrade-reference',group:'progress',title:'wiki.catalog.upgrades.title',intro:'wiki.catalog.upgrades.intro',sections:[{id:'entries',title:'wiki.catalog.upgrades.title',blocks:[{kind:'reference',source:'upgrades'}]}],related:['pricing','automation']},
@@ -1328,6 +1332,13 @@ export const WIKI_ENTRIES: WikiEntry[] = [
     "title": "wiki.ley.title",
     "intro": "wiki.ley.intro",
     "sections": [
+      { id: 'settlement', title: 'wiki.ley.settlement.title', blocks: [
+        { kind: 'steps', items: [0, 1, 2, 3].map(i => `wiki.ley.settlement.${i}`) },
+        { kind: 'note', key: 'wiki.ley.settlement.example' },
+      ] },
+      { id: 'terms', title: 'wiki.ley.terms.title', blocks: [
+        { kind: 'glossary', ids: LEY_REWARD_TERMS.map(term => term.id) },
+      ] },
       {
         "id": "geometry",
         "title": "wiki.ley.geometry.title",
@@ -1351,7 +1362,7 @@ export const WIKI_ENTRIES: WikiEntry[] = [
             "key": "wiki.ley.multiplier.1"
           },
           {
-            "kind": "formula",
+            "kind": "text",
             "key": "wiki.ley.multiplier.2"
           },
           {
