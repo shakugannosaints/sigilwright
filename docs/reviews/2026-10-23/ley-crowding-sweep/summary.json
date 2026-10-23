@@ -1,0 +1,1367 @@
+{
+  "layouts": 678,
+  "frozenLayouts": 662,
+  "baselineChecks": 1986,
+  "normalStates": 144,
+  "separatedStates": 12456,
+  "normalCases": 720,
+  "weights": {
+    "quad": 2.4279615658506373,
+    "grid": 12.343678823028288,
+    "pappus": 28.343864414177006,
+    "desargues": 91.37910973615122
+  },
+  "variants": [
+    {
+      "id": "r107-p35",
+      "radius": 0.107,
+      "overlap": 0.35,
+      "name": "0.107 / 0.35",
+      "cases": 576,
+      "denseWins": 246,
+      "denseToCrafted": [
+        0.030089463924373342,
+        3.289804532676536
+      ],
+      "plainToDense": [
+        0.7005522829357852,
+        10.163059114895688
+      ],
+      "denseRetained": [
+        1,
+        1
+      ],
+      "coreWins": 150,
+      "coreCases": 174,
+      "coreRatio": [
+        0.7382763418957283,
+        3.234934430157321
+      ],
+      "coreFull": [
+        {
+          "core": "classic-quad",
+          "arrays": 10,
+          "ratio": 3.1969102860355503
+        },
+        {
+          "core": "classic-quad",
+          "arrays": 9,
+          "ratio": 0.7884611610130388
+        },
+        {
+          "core": "classic-quad",
+          "arrays": 17,
+          "ratio": 2.7270816431896194
+        },
+        {
+          "core": "classic-grid",
+          "arrays": 17,
+          "ratio": 2.28289654842088
+        },
+        {
+          "core": "classic-pappus",
+          "arrays": 17,
+          "ratio": 1.4904898863843041
+        },
+        {
+          "core": "classic-desargues",
+          "arrays": 17,
+          "ratio": 1.400551793111882
+        }
+      ],
+      "highlights": [
+        {
+          "example": "beams",
+          "craftedToDense": 0.554781579175224,
+          "plainToDense": 1.0186990249178711,
+          "denseRetained": 1,
+          "dense": "4/8/mixed-search/4",
+          "plain": "4/8/mixed-search/12"
+        },
+        {
+          "example": "orbits",
+          "craftedToDense": 14.181862567933276,
+          "plainToDense": 0.8322884567921401,
+          "denseRetained": 1,
+          "dense": "10/6/dense/3",
+          "plain": "10/6/reoptimized/6"
+        },
+        {
+          "example": "junctions",
+          "craftedToDense": 0.8383826838876433,
+          "plainToDense": 1.0186990249178711,
+          "denseRetained": 1,
+          "dense": "4/8/mixed-search/4",
+          "plain": "4/8/mixed-search/12"
+        },
+        {
+          "example": "combined",
+          "craftedToDense": 2.116855751926637,
+          "plainToDense": 1.9318606974978187,
+          "denseRetained": 1,
+          "dense": "6/7/dense/23",
+          "plain": "6/7/mixed-search/8"
+        },
+        {
+          "example": "orbits-9",
+          "craftedToDense": 0.5747646226437573,
+          "plainToDense": 0.9583073866741068,
+          "denseRetained": 1,
+          "dense": "9/10/dense/23",
+          "plain": "9/10/mixed-search/13"
+        },
+        {
+          "example": "orbits-17",
+          "craftedToDense": 1.4913886836323698,
+          "plainToDense": 6.787899270328948,
+          "denseRetained": 1,
+          "dense": "17/14/dense/5",
+          "plain": "17/14/mixed-search/11"
+        }
+      ],
+      "stress": [
+        0.16531440240245587,
+        968.5672097077829
+      ]
+    },
+    {
+      "id": "r107-p50",
+      "radius": 0.107,
+      "overlap": 0.5,
+      "name": "0.107 / 0.50",
+      "cases": 576,
+      "denseWins": 241,
+      "denseToCrafted": [
+        0.016709340706677716,
+        3.2766055739966626
+      ],
+      "plainToDense": [
+        0.9052090806925873,
+        11.328882643625574
+      ],
+      "denseRetained": [
+        0.5529920555002374,
+        0.9996670780926405
+      ],
+      "coreWins": 150,
+      "coreCases": 174,
+      "coreRatio": [
+        0.8129279121503087,
+        3.8386418103687605
+      ],
+      "coreFull": [
+        {
+          "core": "classic-quad",
+          "arrays": 10,
+          "ratio": 3.5231278131566386
+        },
+        {
+          "core": "classic-quad",
+          "arrays": 9,
+          "ratio": 0.8842045940431581
+        },
+        {
+          "core": "classic-quad",
+          "arrays": 17,
+          "ratio": 3.8386418103687605
+        },
+        {
+          "core": "classic-grid",
+          "arrays": 17,
+          "ratio": 2.794451825524068
+        },
+        {
+          "core": "classic-pappus",
+          "arrays": 17,
+          "ratio": 1.7827637049321248
+        },
+        {
+          "core": "classic-desargues",
+          "arrays": 17,
+          "ratio": 1.5051158038079264
+        }
+      ],
+      "highlights": [
+        {
+          "example": "beams",
+          "craftedToDense": 0.5571103143011573,
+          "plainToDense": 1.0229750865088256,
+          "denseRetained": 0.9958199748485099,
+          "dense": "4/8/mixed-search/4",
+          "plain": "4/8/mixed-search/12"
+        },
+        {
+          "example": "orbits",
+          "craftedToDense": 19.462619999089675,
+          "plainToDense": 1.1421993328859905,
+          "denseRetained": 0.7286718113284133,
+          "dense": "10/6/dense/5",
+          "plain": "10/6/reoptimized/6"
+        },
+        {
+          "example": "junctions",
+          "craftedToDense": 0.8419018548158597,
+          "plainToDense": 1.0229750865088256,
+          "denseRetained": 0.9958199748485099,
+          "dense": "4/8/mixed-search/4",
+          "plain": "4/8/mixed-search/12"
+        },
+        {
+          "example": "combined",
+          "craftedToDense": 2.119611152606903,
+          "plainToDense": 1.9343752997682941,
+          "denseRetained": 0.9987000442619502,
+          "dense": "6/7/dense/23",
+          "plain": "6/7/mixed-search/8"
+        },
+        {
+          "example": "orbits-9",
+          "craftedToDense": 0.5766943020023274,
+          "plainToDense": 0.9615247488957486,
+          "denseRetained": 0.9966538955702006,
+          "dense": "9/10/dense/23",
+          "plain": "9/10/mixed-search/13"
+        },
+        {
+          "example": "orbits-17",
+          "craftedToDense": 1.6300486595574835,
+          "plainToDense": 7.418995616798155,
+          "denseRetained": 0.9149350695072157,
+          "dense": "17/14/dense/5",
+          "plain": "17/14/mixed-search/11"
+        }
+      ],
+      "stress": [
+        0.16634532704592891,
+        1920.2369846920883
+      ]
+    },
+    {
+      "id": "r107-p75",
+      "radius": 0.107,
+      "overlap": 0.75,
+      "name": "0.107 / 0.75",
+      "cases": 576,
+      "denseWins": 240,
+      "denseToCrafted": [
+        0.01648226434110576,
+        3.25472488087986
+      ],
+      "plainToDense": [
+        0.9098767441227752,
+        13.577977600559477
+      ],
+      "denseRetained": [
+        0.5455873373641191,
+        0.9991124781255202
+      ],
+      "coreWins": 171,
+      "coreCases": 174,
+      "coreRatio": [
+        0.927885602833639,
+        6.011672618223105
+      ],
+      "coreFull": [
+        {
+          "core": "classic-quad",
+          "arrays": 10,
+          "ratio": 4.042172469177519
+        },
+        {
+          "core": "classic-quad",
+          "arrays": 9,
+          "ratio": 1.048932084920154
+        },
+        {
+          "core": "classic-quad",
+          "arrays": 17,
+          "ratio": 6.011672618223105
+        },
+        {
+          "core": "classic-grid",
+          "arrays": 17,
+          "ratio": 3.6071380520283256
+        },
+        {
+          "core": "classic-pappus",
+          "arrays": 17,
+          "ratio": 2.241810474475276
+        },
+        {
+          "core": "classic-desargues",
+          "arrays": 17,
+          "ratio": 1.663353083011489
+        }
+      ],
+      "highlights": [
+        {
+          "example": "beams",
+          "craftedToDense": 0.5610132619162798,
+          "plainToDense": 1.030141742863461,
+          "denseRetained": 0.9888920937095678,
+          "dense": "4/8/mixed-search/4",
+          "plain": "4/8/mixed-search/12"
+        },
+        {
+          "example": "orbits",
+          "craftedToDense": 19.617513302087662,
+          "plainToDense": 1.1512895287260718,
+          "denseRetained": 0.7229184631889133,
+          "dense": "10/6/dense/5",
+          "plain": "10/6/reoptimized/6"
+        },
+        {
+          "example": "junctions",
+          "craftedToDense": 0.8477999664682038,
+          "plainToDense": 1.030141742863461,
+          "denseRetained": 0.9888920937095678,
+          "dense": "4/8/mixed-search/4",
+          "plain": "4/8/mixed-search/12"
+        },
+        {
+          "example": "combined",
+          "craftedToDense": 2.1242099785920674,
+          "plainToDense": 1.9385722277674198,
+          "denseRetained": 0.9965379003302185,
+          "dense": "6/7/dense/23",
+          "plain": "6/7/mixed-search/8"
+        },
+        {
+          "example": "orbits-9",
+          "craftedToDense": 0.5799232142694195,
+          "plainToDense": 0.9669083274156723,
+          "denseRetained": 0.9911046988657611,
+          "dense": "9/10/dense/23",
+          "plain": "9/10/mixed-search/13"
+        },
+        {
+          "example": "orbits-17",
+          "craftedToDense": 1.8868680371849003,
+          "plainToDense": 8.587882094974754,
+          "denseRetained": 0.7904043389581378,
+          "dense": "17/14/dense/5",
+          "plain": "17/14/mixed-search/11"
+        }
+      ],
+      "stress": [
+        0.1680778360784852,
+        1965.2543159182906
+      ]
+    },
+    {
+      "id": "r107-p100",
+      "radius": 0.107,
+      "overlap": 1,
+      "name": "0.107 / 1.00",
+      "cases": 576,
+      "denseWins": 240,
+      "denseToCrafted": [
+        0.016258298017108513,
+        3.232990302488802
+      ],
+      "plainToDense": [
+        0.9145682413916371,
+        16.27543579438478
+      ],
+      "denseRetained": [
+        0.5382825215536939,
+        0.9985582153181604
+      ],
+      "coreWins": 174,
+      "coreCases": 174,
+      "coreRatio": [
+        1.0284627020098365,
+        8.314468560885432
+      ],
+      "coreFull": [
+        {
+          "core": "classic-quad",
+          "arrays": 10,
+          "ratio": 4.513420002733542
+        },
+        {
+          "core": "classic-quad",
+          "arrays": 9,
+          "ratio": 1.2176523166862467
+        },
+        {
+          "core": "classic-quad",
+          "arrays": 17,
+          "ratio": 8.314468560885432
+        },
+        {
+          "core": "classic-grid",
+          "arrays": 17,
+          "ratio": 4.3261403067970825
+        },
+        {
+          "core": "classic-pappus",
+          "arrays": 17,
+          "ratio": 2.6476527655164452
+        },
+        {
+          "core": "classic-desargues",
+          "arrays": 17,
+          "ratio": 1.8026387515891629
+        }
+      ],
+      "highlights": [
+        {
+          "example": "beams",
+          "craftedToDense": 0.5649435250007382,
+          "plainToDense": 1.0373585563304126,
+          "denseRetained": 0.9820124572177353,
+          "dense": "4/8/mixed-search/4",
+          "plain": "4/8/mixed-search/12"
+        },
+        {
+          "example": "orbits",
+          "craftedToDense": 19.77342520520704,
+          "plainToDense": 1.1604395029710741,
+          "denseRetained": 0.7172183079438708,
+          "dense": "10/6/dense/5",
+          "plain": "10/6/reoptimized/6"
+        },
+        {
+          "example": "junctions",
+          "craftedToDense": 0.853739357098353,
+          "plainToDense": 1.0373585563304126,
+          "denseRetained": 0.9820124572177353,
+          "dense": "4/8/mixed-search/4",
+          "plain": "4/8/mixed-search/12"
+        },
+        {
+          "example": "combined",
+          "craftedToDense": 2.1288169298375914,
+          "plainToDense": 1.942776570948771,
+          "denseRetained": 0.9943813027117052,
+          "dense": "6/7/dense/23",
+          "plain": "6/7/mixed-search/8"
+        },
+        {
+          "example": "orbits-9",
+          "craftedToDense": 0.5831681558424183,
+          "plainToDense": 0.9723186316623518,
+          "denseRetained": 0.9855898626931684,
+          "dense": "9/10/dense/23",
+          "plain": "9/10/mixed-search/13"
+        },
+        {
+          "example": "orbits-17",
+          "craftedToDense": 2.178903705380641,
+          "plainToDense": 9.917051828399217,
+          "denseRetained": 0.6844674594611483,
+          "dense": "17/14/dense/5",
+          "plain": "17/14/mixed-search/11"
+        }
+      ],
+      "stress": [
+        0.1698283828063357,
+        2011.3192155500617
+      ]
+    },
+    {
+      "id": "r110-p35",
+      "radius": 0.11,
+      "overlap": 0.35,
+      "name": "0.110 / 0.35",
+      "cases": 576,
+      "denseWins": 241,
+      "denseToCrafted": [
+        0.027764181016654888,
+        3.208701849490651
+      ],
+      "plainToDense": [
+        0.7582941319142155,
+        11.403724358439483
+      ],
+      "denseRetained": [
+        0.8912052585148972,
+        0.9967815895491232
+      ],
+      "coreWins": 150,
+      "coreCases": 174,
+      "coreRatio": [
+        0.7388958574455151,
+        3.2370943065967617
+      ],
+      "coreFull": [
+        {
+          "core": "classic-quad",
+          "arrays": 10,
+          "ratio": 3.199285243580534
+        },
+        {
+          "core": "classic-quad",
+          "arrays": 9,
+          "ratio": 0.7892126672207282
+        },
+        {
+          "core": "classic-quad",
+          "arrays": 17,
+          "ratio": 2.7411274007480526
+        },
+        {
+          "core": "classic-grid",
+          "arrays": 17,
+          "ratio": 2.2864723530267193
+        },
+        {
+          "core": "classic-pappus",
+          "arrays": 17,
+          "ratio": 1.4937856447196667
+        },
+        {
+          "core": "classic-desargues",
+          "arrays": 17,
+          "ratio": 1.4111505423293036
+        }
+      ],
+      "highlights": [
+        {
+          "example": "beams",
+          "craftedToDense": 0.5693604770198634,
+          "plainToDense": 1.0454690359928434,
+          "denseRetained": 0.9743942573588038,
+          "dense": "4/8/mixed-search/4",
+          "plain": "4/8/mixed-search/12"
+        },
+        {
+          "example": "orbits",
+          "craftedToDense": 14.904407807281203,
+          "plainToDense": 0.874692341284657,
+          "denseRetained": 0.9515213721544211,
+          "dense": "10/6/dense/3",
+          "plain": "10/6/reoptimized/6"
+        },
+        {
+          "example": "junctions",
+          "craftedToDense": 0.8604142292055026,
+          "plainToDense": 1.0454690359928434,
+          "denseRetained": 0.9743942573588038,
+          "dense": "4/8/mixed-search/4",
+          "plain": "4/8/mixed-search/12"
+        },
+        {
+          "example": "combined",
+          "craftedToDense": 2.1340613471341685,
+          "plainToDense": 1.947562671110444,
+          "denseRetained": 0.9919376285828725,
+          "dense": "6/7/dense/23",
+          "plain": "6/7/mixed-search/8"
+        },
+        {
+          "example": "orbits-9",
+          "craftedToDense": 0.5868401421614529,
+          "plainToDense": 0.9784409493462607,
+          "denseRetained": 0.9794228127046337,
+          "dense": "9/10/dense/23",
+          "plain": "9/10/mixed-search/13"
+        },
+        {
+          "example": "orbits-17",
+          "craftedToDense": 1.6388516197953755,
+          "plainToDense": 7.459061367619054,
+          "denseRetained": 0.910020569048577,
+          "dense": "17/14/dense/5",
+          "plain": "17/14/mixed-search/11"
+        }
+      ],
+      "stress": [
+        0.17182108933494433,
+        1111.5132503351274
+      ]
+    },
+    {
+      "id": "r110-p50",
+      "radius": 0.11,
+      "overlap": 0.5,
+      "name": "0.110 / 0.50",
+      "cases": 576,
+      "denseWins": 240,
+      "denseToCrafted": [
+        0.01554440612383188,
+        3.1618218216330503
+      ],
+      "plainToDense": [
+        0.9301822849552073,
+        13.356325139752776
+      ],
+      "denseRetained": [
+        0.5149881698111904,
+        0.994890494660805
+      ],
+      "coreWins": 150,
+      "coreCases": 174,
+      "coreRatio": [
+        0.813771708618912,
+        3.8624481329022733
+      ],
+      "coreFull": [
+        {
+          "core": "classic-quad",
+          "arrays": 10,
+          "ratio": 3.526445006586223
+        },
+        {
+          "core": "classic-quad",
+          "arrays": 9,
+          "ratio": 0.8853159731656093
+        },
+        {
+          "core": "classic-quad",
+          "arrays": 17,
+          "ratio": 3.8624481329022733
+        },
+        {
+          "core": "classic-grid",
+          "arrays": 17,
+          "ratio": 2.799518413857205
+        },
+        {
+          "core": "classic-pappus",
+          "arrays": 17,
+          "ratio": 1.7873786642243414
+        },
+        {
+          "core": "classic-desargues",
+          "arrays": 17,
+          "ratio": 1.5207363341395175
+        }
+      ],
+      "highlights": [
+        {
+          "example": "beams",
+          "craftedToDense": 0.5781416894770194,
+          "plainToDense": 1.0615932421732295,
+          "denseRetained": 0.9595944891590041,
+          "dense": "4/8/mixed-search/4",
+          "plain": "4/8/mixed-search/12"
+        },
+        {
+          "example": "orbits",
+          "craftedToDense": 20.292451720582438,
+          "plainToDense": 1.1908995201547652,
+          "denseRetained": 0.6988737863325185,
+          "dense": "10/6/dense/5",
+          "plain": "10/6/reoptimized/6"
+        },
+        {
+          "example": "junctions",
+          "craftedToDense": 0.8736843462100414,
+          "plainToDense": 1.0615932421732295,
+          "denseRetained": 0.9595944891590041,
+          "dense": "4/8/mixed-search/4",
+          "plain": "4/8/mixed-search/12"
+        },
+        {
+          "example": "combined",
+          "craftedToDense": 2.1442514483658117,
+          "plainToDense": 1.9568622448083772,
+          "denseRetained": 0.9872236549216029,
+          "dense": "6/7/dense/23",
+          "plain": "6/7/mixed-search/8"
+        },
+        {
+          "example": "orbits-9",
+          "craftedToDense": 0.5940650237527734,
+          "plainToDense": 0.9904870237287815,
+          "denseRetained": 0.967511298700783,
+          "dense": "9/10/dense/23",
+          "plain": "9/10/mixed-search/13"
+        },
+        {
+          "example": "orbits-17",
+          "craftedToDense": 1.8621998238005828,
+          "plainToDense": 8.475607307409716,
+          "denseRetained": 0.8008746776640647,
+          "dense": "17/14/dense/5",
+          "plain": "17/14/mixed-search/11"
+        }
+      ],
+      "stress": [
+        0.17577682351786958,
+        2170.228346405286
+      ]
+    },
+    {
+      "id": "r110-p75",
+      "radius": 0.11,
+      "overlap": 0.75,
+      "name": "0.110 / 0.75",
+      "cases": 576,
+      "denseWins": 238,
+      "denseToCrafted": [
+        0.01478942539399098,
+        3.085205461021689
+      ],
+      "plainToDense": [
+        0.9467353071060532,
+        17.384977743495867
+      ],
+      "denseRetained": [
+        0.49033545976268517,
+        0.9917422405399766
+      ],
+      "coreWins": 171,
+      "coreCases": 174,
+      "coreRatio": [
+        0.9290132043090479,
+        6.052523336566273
+      ],
+      "coreFull": [
+        {
+          "core": "classic-quad",
+          "arrays": 10,
+          "ratio": 4.046792034245236
+        },
+        {
+          "core": "classic-quad",
+          "arrays": 9,
+          "ratio": 1.050655424288028
+        },
+        {
+          "core": "classic-quad",
+          "arrays": 17,
+          "ratio": 6.052523336566273
+        },
+        {
+          "core": "classic-grid",
+          "arrays": 17,
+          "ratio": 3.6139316455635697
+        },
+        {
+          "core": "classic-pappus",
+          "arrays": 17,
+          "ratio": 2.248064939452372
+        },
+        {
+          "core": "classic-desargues",
+          "arrays": 17,
+          "ratio": 1.687560629526846
+        }
+      ],
+      "highlights": [
+        {
+          "example": "beams",
+          "craftedToDense": 0.5930785976321638,
+          "plainToDense": 1.0890206376457952,
+          "denseRetained": 0.9354267400478813,
+          "dense": "4/8/mixed-search/4",
+          "plain": "4/8/mixed-search/12"
+        },
+        {
+          "example": "orbits",
+          "craftedToDense": 20.881340629672255,
+          "plainToDense": 1.2254595392651322,
+          "denseRetained": 0.6791643706908808,
+          "dense": "10/6/dense/5",
+          "plain": "10/6/reoptimized/6"
+        },
+        {
+          "example": "junctions",
+          "craftedToDense": 0.8962569146192351,
+          "plainToDense": 1.0890206376457952,
+          "denseRetained": 0.9354267400478813,
+          "dense": "4/8/mixed-search/4",
+          "plain": "4/8/mixed-search/12"
+        },
+        {
+          "example": "combined",
+          "craftedToDense": 2.1613230944907738,
+          "plainToDense": 1.972441975340507,
+          "denseRetained": 0.9794258698861432,
+          "dense": "6/7/dense/23",
+          "plain": "6/7/mixed-search/8"
+        },
+        {
+          "example": "orbits-9",
+          "craftedToDense": 0.6062816740099496,
+          "plainToDense": 1.0108558942553212,
+          "denseRetained": 0.9480158271027088,
+          "dense": "9/10/dense/23",
+          "plain": "9/10/mixed-search/13"
+        },
+        {
+          "example": "orbits-17",
+          "craftedToDense": 2.294746405355824,
+          "plainToDense": 10.44429773502587,
+          "denseRetained": 0.6499143784043163,
+          "dense": "17/14/dense/5",
+          "plain": "17/14/mixed-search/11"
+        }
+      ],
+      "stress": [
+        0.18257305755566822,
+        2361.0926461683816
+      ]
+    },
+    {
+      "id": "r110-p100",
+      "radius": 0.11,
+      "overlap": 1,
+      "name": "0.110 / 1.00",
+      "cases": 576,
+      "denseWins": 235,
+      "denseToCrafted": [
+        0.014071413559439323,
+        3.010445583018312
+      ],
+      "plainToDense": [
+        0.9635754041739636,
+        22.633531956765378
+      ],
+      "denseRetained": [
+        0.44902665365304834,
+        0.9886072159678018
+      ],
+      "coreWins": 174,
+      "coreCases": 174,
+      "coreRatio": [
+        1.0297546413822056,
+        8.367953069098121
+      ],
+      "coreFull": [
+        {
+          "core": "classic-quad",
+          "arrays": 10,
+          "ratio": 4.5189032488586625
+        },
+        {
+          "core": "classic-quad",
+          "arrays": 9,
+          "ratio": 1.2199784220501892
+        },
+        {
+          "core": "classic-quad",
+          "arrays": 17,
+          "ratio": 8.367953069098121
+        },
+        {
+          "core": "classic-grid",
+          "arrays": 17,
+          "ratio": 4.333708204536533
+        },
+        {
+          "core": "classic-pappus",
+          "arrays": 17,
+          "ratio": 2.6548994370456165
+        },
+        {
+          "core": "classic-desargues",
+          "arrays": 17,
+          "ratio": 1.8351884737059152
+        }
+      ],
+      "highlights": [
+        {
+          "example": "beams",
+          "craftedToDense": 0.6084007463373801,
+          "plainToDense": 1.1171554181279721,
+          "denseRetained": 0.9118686696475183,
+          "dense": "4/8/mixed-search/4",
+          "plain": "4/8/mixed-search/12"
+        },
+        {
+          "example": "orbits",
+          "craftedToDense": 21.484317629674717,
+          "plainToDense": 1.260846343671765,
+          "denseRetained": 0.6601030022170641,
+          "dense": "10/6/dense/5",
+          "plain": "10/6/reoptimized/6"
+        },
+        {
+          "example": "junctions",
+          "craftedToDense": 0.9194116562988386,
+          "plainToDense": 1.1171554181279721,
+          "denseRetained": 0.9118686696475183,
+          "dense": "4/8/mixed-search/4",
+          "plain": "4/8/mixed-search/12"
+        },
+        {
+          "example": "combined",
+          "craftedToDense": 2.178505461811734,
+          "plainToDense": 1.9881227509848192,
+          "denseRetained": 0.971700915620461,
+          "dense": "6/7/dense/23",
+          "plain": "6/7/mixed-search/8"
+        },
+        {
+          "example": "orbits-9",
+          "craftedToDense": 0.6187200044401826,
+          "plainToDense": 1.03159437303357,
+          "denseRetained": 0.9289575551445178,
+          "dense": "9/10/dense/23",
+          "plain": "9/10/mixed-search/13"
+        },
+        {
+          "example": "orbits-17",
+          "craftedToDense": 2.8128543089927294,
+          "plainToDense": 12.802411551796338,
+          "denseRetained": 0.5302047386046203,
+          "dense": "17/14/dense/5",
+          "plain": "17/14/mixed-search/11"
+        }
+      ],
+      "stress": [
+        0.18963196573795438,
+        2568.6025930460396
+      ]
+    },
+    {
+      "id": "r115-p35",
+      "radius": 0.115,
+      "overlap": 0.35,
+      "name": "0.115 / 0.35",
+      "cases": 576,
+      "denseWins": 235,
+      "denseToCrafted": [
+        0.024393768514164166,
+        3.0060718999280978
+      ],
+      "plainToDense": [
+        0.8613706894651317,
+        13.940178273754393
+      ],
+      "denseRetained": [
+        0.7290480017769927,
+        0.9883534128838702
+      ],
+      "coreWins": 150,
+      "coreCases": 174,
+      "coreRatio": [
+        0.7398216250233307,
+        3.2403183264990005
+      ],
+      "coreFull": [
+        {
+          "core": "classic-quad",
+          "arrays": 10,
+          "ratio": 3.2028336372715738
+        },
+        {
+          "core": "classic-quad",
+          "arrays": 9,
+          "ratio": 0.790336534982677
+        },
+        {
+          "core": "classic-quad",
+          "arrays": 17,
+          "ratio": 2.7608454943740863
+        },
+        {
+          "core": "classic-grid",
+          "arrays": 17,
+          "ratio": 2.2918140039170547
+        },
+        {
+          "core": "classic-pappus",
+          "arrays": 17,
+          "ratio": 1.4987153140012395
+        },
+        {
+          "core": "classic-desargues",
+          "arrays": 17,
+          "ratio": 1.4294708543614858
+        }
+      ],
+      "highlights": [
+        {
+          "example": "beams",
+          "craftedToDense": 0.6090055875051679,
+          "plainToDense": 1.1182660373896494,
+          "denseRetained": 0.9109630363949924,
+          "dense": "4/8/mixed-search/4",
+          "plain": "4/8/mixed-search/12"
+        },
+        {
+          "example": "orbits",
+          "craftedToDense": 16.130118060785627,
+          "plainToDense": 0.9466253818480423,
+          "denseRetained": 0.8792162905745367,
+          "dense": "10/6/dense/3",
+          "plain": "10/6/reoptimized/6"
+        },
+        {
+          "example": "junctions",
+          "craftedToDense": 0.9203256887408126,
+          "plainToDense": 1.1182660373896494,
+          "denseRetained": 0.9109630363949924,
+          "dense": "4/8/mixed-search/4",
+          "plain": "4/8/mixed-search/12"
+        },
+        {
+          "example": "combined",
+          "craftedToDense": 2.1799038508087722,
+          "plainToDense": 1.9893989327656196,
+          "denseRetained": 0.9710775780965095,
+          "dense": "6/7/dense/23",
+          "plain": "6/7/mixed-search/8"
+        },
+        {
+          "example": "orbits-9",
+          "craftedToDense": 0.6194691163629833,
+          "plainToDense": 1.032843370380977,
+          "denseRetained": 0.9278341848877079,
+          "dense": "9/10/dense/23",
+          "plain": "9/10/mixed-search/13"
+        },
+        {
+          "example": "orbits-17",
+          "craftedToDense": 1.9272328997556964,
+          "plainToDense": 8.771598536032837,
+          "denseRetained": 0.7738497427173561,
+          "dense": "17/14/dense/5",
+          "plain": "17/14/mixed-search/11"
+        }
+      ],
+      "stress": [
+        0.19006442127158932,
+        1386.8102753486937
+      ]
+    },
+    {
+      "id": "r115-p50",
+      "radius": 0.115,
+      "overlap": 0.5,
+      "name": "0.115 / 0.50",
+      "cases": 576,
+      "denseWins": 234,
+      "denseToCrafted": [
+        0.012917321599985836,
+        2.880484812004331
+      ],
+      "plainToDense": [
+        0.9938365914133501,
+        17.798765563799073
+      ],
+      "denseRetained": [
+        0.42912052902047976,
+        0.9828963352248865
+      ],
+      "coreWins": 150,
+      "coreCases": 174,
+      "coreRatio": [
+        0.8150320607470812,
+        3.8954341588346777
+      ],
+      "coreFull": [
+        {
+          "core": "classic-quad",
+          "arrays": 10,
+          "ratio": 3.5313996600756594
+        },
+        {
+          "core": "classic-quad",
+          "arrays": 9,
+          "ratio": 0.8869780063861447
+        },
+        {
+          "core": "classic-quad",
+          "arrays": 17,
+          "ratio": 3.8954341588346777
+        },
+        {
+          "core": "classic-grid",
+          "arrays": 17,
+          "ratio": 2.8070748268191155
+        },
+        {
+          "core": "classic-pappus",
+          "arrays": 17,
+          "ratio": 1.7942765723271077
+        },
+        {
+          "core": "classic-desargues",
+          "arrays": 17,
+          "ratio": 1.5476152782350199
+        }
+      ],
+      "highlights": [
+        {
+          "example": "beams",
+          "craftedToDense": 0.6364946473248816,
+          "plainToDense": 1.168741899396248,
+          "denseRetained": 0.8716201801647683,
+          "dense": "4/8/mixed-search/4",
+          "plain": "4/8/mixed-search/12"
+        },
+        {
+          "example": "orbits",
+          "craftedToDense": 22.555358613785597,
+          "plainToDense": 1.3237023362155347,
+          "denseRetained": 0.628758017585474,
+          "dense": "10/6/dense/5",
+          "plain": "10/6/reoptimized/6"
+        },
+        {
+          "example": "junctions",
+          "craftedToDense": 0.961866995471764,
+          "plainToDense": 1.168741899396248,
+          "denseRetained": 0.8716201801647683,
+          "dense": "4/8/mixed-search/4",
+          "plain": "4/8/mixed-search/12"
+        },
+        {
+          "example": "combined",
+          "craftedToDense": 2.2102405049995144,
+          "plainToDense": 2.0170844233198713,
+          "denseRetained": 0.9577490536158201,
+          "dense": "6/7/dense/23",
+          "plain": "6/7/mixed-search/8"
+        },
+        {
+          "example": "orbits-9",
+          "craftedToDense": 0.6416719859338835,
+          "plainToDense": 1.0698623048750422,
+          "denseRetained": 0.8957296488598456,
+          "dense": "9/10/dense/23",
+          "plain": "9/10/mixed-search/13"
+        },
+        {
+          "example": "orbits-17",
+          "craftedToDense": 2.337539683284449,
+          "plainToDense": 10.63906685404535,
+          "denseRetained": 0.638016412853722,
+          "dense": "17/14/dense/5",
+          "plain": "17/14/mixed-search/11"
+        }
+      ],
+      "stress": [
+        0.20303335871009354,
+        2969.047655389434
+      ]
+    },
+    {
+      "id": "r115-p75",
+      "radius": 0.115,
+      "overlap": 0.75,
+      "name": "0.115 / 0.75",
+      "cases": 576,
+      "denseWins": 175,
+      "denseToCrafted": [
+        0.011206114631876759,
+        2.6827218519347924
+      ],
+      "plainToDense": [
+        1.0156982005072048,
+        26.73214359006614
+      ],
+      "denseRetained": [
+        0.37242652976610463,
+        0.973870846627006
+      ],
+      "coreWins": 171,
+      "coreCases": 174,
+      "coreRatio": [
+        0.9306958084482546,
+        6.107285305786029
+      ],
+      "coreFull": [
+        {
+          "core": "classic-quad",
+          "arrays": 10,
+          "ratio": 4.053686660603683
+        },
+        {
+          "core": "classic-quad",
+          "arrays": 9,
+          "ratio": 1.053232280508101
+        },
+        {
+          "core": "classic-quad",
+          "arrays": 17,
+          "ratio": 6.107285305786029
+        },
+        {
+          "core": "classic-grid",
+          "arrays": 17,
+          "ratio": 3.624057782247932
+        },
+        {
+          "core": "classic-pappus",
+          "arrays": 17,
+          "ratio": 2.2573998253962575
+        },
+        {
+          "core": "classic-desargues",
+          "arrays": 17,
+          "ratio": 1.7288305420778078
+        }
+      ],
+      "highlights": [
+        {
+          "example": "beams",
+          "craftedToDense": 0.6850864734902248,
+          "plainToDense": 1.2579670067028108,
+          "denseRetained": 0.8097978877744402,
+          "dense": "4/8/mixed-search/4",
+          "plain": "4/8/mixed-search/12"
+        },
+        {
+          "example": "orbits",
+          "craftedToDense": 24.434099950958952,
+          "plainToDense": 1.43395969632867,
+          "denseRetained": 0.580412726329078,
+          "dense": "10/6/dense/5",
+          "plain": "10/6/reoptimized/6"
+        },
+        {
+          "example": "junctions",
+          "craftedToDense": 1.0352986795159005,
+          "plainToDense": 1.2579670067028108,
+          "denseRetained": 0.8097978877744402,
+          "dense": "4/8/mixed-search/4",
+          "plain": "4/8/mixed-search/12"
+        },
+        {
+          "example": "combined",
+          "craftedToDense": 2.261568085310201,
+          "plainToDense": 2.063926412912044,
+          "denseRetained": 0.9360123914360442,
+          "dense": "6/7/dense/23",
+          "plain": "6/7/mixed-search/8"
+        },
+        {
+          "example": "orbits-9",
+          "craftedToDense": 0.6802368703436441,
+          "plainToDense": 1.134161693076972,
+          "denseRetained": 0.8449477640831141,
+          "dense": "9/10/dense/23",
+          "plain": "9/10/mixed-search/13"
+        },
+        {
+          "example": "orbits-17",
+          "craftedToDense": 3.1918220713939722,
+          "plainToDense": 14.52724360001623,
+          "denseRetained": 0.4672530768549489,
+          "dense": "17/14/dense/5",
+          "plain": "17/14/mixed-search/11"
+        }
+      ],
+      "stress": [
+        0.22664385023513842,
+        3775.835196444981
+      ]
+    },
+    {
+      "id": "r115-p100",
+      "radius": 0.115,
+      "overlap": 1,
+      "name": "0.115 / 1.00",
+      "cases": 576,
+      "denseWins": 168,
+      "denseToCrafted": [
+        0.009723657199624437,
+        2.4985355555058484
+      ],
+      "plainToDense": [
+        1.0380192001344934,
+        39.88775292045745
+      ],
+      "denseRetained": [
+        0.25479146782628864,
+        0.9602314958492559
+      ],
+      "coreWins": 174,
+      "coreCases": 174,
+      "coreRatio": [
+        1.0316586478559309,
+        8.435972562463995
+      ],
+      "coreFull": [
+        {
+          "core": "classic-quad",
+          "arrays": 10,
+          "ratio": 4.527078367288181
+        },
+        {
+          "core": "classic-quad",
+          "arrays": 9,
+          "ratio": 1.2234556973792532
+        },
+        {
+          "core": "classic-quad",
+          "arrays": 17,
+          "ratio": 8.435972562463995
+        },
+        {
+          "core": "classic-grid",
+          "arrays": 17,
+          "ratio": 4.344966896707454
+        },
+        {
+          "core": "classic-pappus",
+          "arrays": 17,
+          "ratio": 2.66569880392558
+        },
+        {
+          "core": "classic-desargues",
+          "arrays": 17,
+          "ratio": 1.8901584233700335
+        }
+      ],
+      "highlights": [
+        {
+          "example": "beams",
+          "craftedToDense": 0.7373735391490122,
+          "plainToDense": 1.3539773733080078,
+          "denseRetained": 0.7523752205910266,
+          "dense": "4/8/mixed-search/4",
+          "plain": "4/8/mixed-search/12"
+        },
+        {
+          "example": "orbits",
+          "craftedToDense": 26.44108890830757,
+          "plainToDense": 1.5517435018132533,
+          "denseRetained": 0.5363569789849862,
+          "dense": "10/6/dense/5",
+          "plain": "10/6/reoptimized/6"
+        },
+        {
+          "example": "junctions",
+          "craftedToDense": 1.1143145879114065,
+          "plainToDense": 1.3539773733080078,
+          "denseRetained": 0.7523752205910266,
+          "dense": "4/8/mixed-search/4",
+          "plain": "4/8/mixed-search/12"
+        },
+        {
+          "example": "combined",
+          "craftedToDense": 2.313867483544384,
+          "plainToDense": 2.1116552918682263,
+          "denseRetained": 0.9148560870409206,
+          "dense": "6/7/dense/23",
+          "plain": "6/7/mixed-search/8"
+        },
+        {
+          "example": "orbits-9",
+          "craftedToDense": 0.7208202207702684,
+          "plainToDense": 1.2018264778560503,
+          "denseRetained": 0.797375831146307,
+          "dense": "9/10/dense/23",
+          "plain": "9/10/mixed-search/13"
+        },
+        {
+          "example": "orbits-17",
+          "craftedToDense": 4.305713052539353,
+          "plainToDense": 19.59700164573741,
+          "denseRetained": 0.34637437874611804,
+          "dense": "17/14/dense/5",
+          "plain": "17/14/mixed-search/11"
+        }
+      ],
+      "stress": [
+        0.25299896418411477,
+        4799.367848601434
+      ]
+    }
+  ],
+  "matcher": {
+    "evaluations": 2034,
+    "searches": 792,
+    "visits": 162299,
+    "proofs": 472,
+    "exhausted": 0
+  }
+}

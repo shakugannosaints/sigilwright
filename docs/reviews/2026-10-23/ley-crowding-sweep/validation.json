@@ -1,0 +1,26 @@
+{
+  "geometry": 1260,
+  "independentScores": 12024,
+  "rolePermutations": 105,
+  "nativeStages": 53520,
+  "nativeGraphs": 1416,
+  "branchedGraphs": 528,
+  "legacyGraphs": 216,
+  "maxRelativeError": 7.880586258974133e-13,
+  "sourceFingerprints": 11,
+  "baselineStates": 1986,
+  "normalStates": 144,
+  "nativeVariants": [
+    "r107-p35",
+    "r110-p75",
+    "r115-p35",
+    "r115-p100"
+  ],
+  "fixedWeights": {
+    "quad": 2.4279615658506373,
+    "grid": 12.343678823028288,
+    "pappus": 28.343864414177006,
+    "desargues": 91.37910973615122
+  },
+  "scope": "Experimental per-array multipliers injected into native Game; weighted splitter trees and native amplifier saturation/depth rules. Single fire channel, archived economy, three spellcraft growth stages."
+}

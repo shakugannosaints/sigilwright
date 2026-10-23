@@ -1,0 +1,9 @@
+{
+  "staticAnalysis": {
+    "tool": "TypeScript checkJs + noUnusedLocals + noUnusedParameters",
+    "files": 5,
+    "diagnostics": 0
+  },
+  "selectorStates": 10368,
+  "scope": "Offline DOM execution for all six controls. Graphical browser interaction has separate coverage."
+}
