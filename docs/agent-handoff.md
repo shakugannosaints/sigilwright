@@ -78,7 +78,7 @@
 
 - 页面鼠标主题使用 `ui/styles/cursors.css` 与同目录下 `cursors/` 的原生 SVG 光标，默认金墨刻针；`settings.cursorStyle` 随设备偏好持久化，可切换系统鼠标。新增交互样式通过 `cursor: var(--cursor-操作名, 原生关键字)` 保留系统回退，动态画布同样使用变量。普通说明文字使用阅读刻针，输入／可编辑区域使用 I 形光标，动作内的文字继承动作光标；根元素 `:active` 切换刻针的按下状态，绘图与抓取仍使用各自变量。主题只在具备精细指针及悬停能力的设备启用，不创建鼠标跟随浮层。
 
-当前发行号 0.4.0.3，存档 schema 18、经济 v17；几何上下文版本为 17，经济键含 `planar-only:1|post-elements:2|coating:15`。毕业后以纯二维方式研究六种扩展元素、直接生产及墨色；维度研究、三维编辑／布局和三维分享仍保持移除。机制与尾段校准见 [毕业后元素](design/post-graduation-elements.md)。
+当前发行号 0.4.0.6，存档 schema 18、经济 v17；几何上下文版本为 17，经济键含 `planar-only:1|post-elements:2|coating:15`。毕业后以纯二维方式研究六种扩展元素、直接生产及墨色；维度研究、三维编辑／布局和三维分享仍保持移除。机制与尾段校准见 [毕业后元素](design/post-graduation-elements.md)。
 
 - 新增直接生产通过 `RuleHit.incomeSources` 在 Decimal 经济结算中计入来源基础元素永久倍率，引用传输不重复乘，几何品质与共鸣基数不计这些经济倍率。原四种二阶结算保留。`fusionOf` 仍表示历史四配方；六配方查询用 `secondaryOf`，并由调用方验证 `r.elements.*` 许可。
 - 深层交融明细最多 512 条，完整次数和运输金额保留在 `planarConfluenceSummary`。不要通过展开所有引用来恢复明细，也不要据明细条数决定产出。原生高深度及大数回归见 `tests/post-elements.test.ts`。
@@ -90,7 +90,7 @@
 - `Game` 构造与 `invalidate('stats')` 的精度记忆会读取并缓存属性表。测试夹具或模拟器直接修改 `Game.state` 的研究、星位或界环后，必须先 `invalidate()`，再读取属性、产速或记录比较基线。重新载入的对照对象会从新状态重建缓存；未刷新的实时对象会造成承载、收益倍率、随流及离线结算的假差异。
 - 当前有八条配色阵律；增幅阵用独立的同色／异色环带判据（`paint/amplifier.ts`），不借用生成阵来源收益。新增固定和跟随吞吐跨元素共享，继续保留来源、深度及串联衰减。`PaintResult.amplifier` 随经济 Worker 传输；精研比较对生成阵显示每秒产出，对增幅阵显示吞吐增益，不伪造未知输入收益。
 
-- 当前公告源 `ui/title/release4003.ts`，同步 `docs/releases/0.4.0.3.md`、CHANGELOG、APP_VERSION、package.json 与专用英文公告字典。历史公告按日期翻页保留；当前醒目提示为「测试版本」「游戏尚处于测试版本，如果有问题请反馈。」，趣味文本使用用户原文；历史公告保留当时内容。
+- 当前公告源 `ui/title/release4006.ts`，同步 `docs/releases/0.4.0.6.md`、CHANGELOG、APP_VERSION、package.json 与专用英文公告字典。历史公告按日期翻页保留；当前醒目提示为「测试版本」「游戏尚处于测试版本，如果有问题请反馈。」，趣味文本使用用户原文；历史公告保留当时内容。
 
 - 进入游戏时的离线结算可在准备／结算阶段请求跳过；`runtime.skipOfflineSettlement` 固定点击时已展示的持久快照，当前 Worker 批次返回后发送 `skip`，舍弃点击后才完成的未提交批次。`SaveSimulationEngine` 直接按快照净产速乘剩余时间，清除游标并报告 `skippedSeconds`；该路径不能调用 `tick`、使魔、购买、重置或订单完成处理。累计魔力／灵感和经过时间仍更新，自动操作在恢复普通 tick 后继续；旧游标与新增离线区间分别处理，共用本次跳过请求，快照仅用于其所属区间，防止刷新重领。
 
