@@ -8,6 +8,7 @@ import { spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
 import Decimal from 'break_eternity.js'
+import { verifyCampaignDebit, verifyCampaignEntry, verifyCampaignSources } from './campaign-evidence.mjs'
 
 const out = resolve(process.argv[2]), cohort = process.argv[3] ?? 'ordinary'
 const summarizeOnly = process.argv.includes('--summarize-only')
@@ -35,11 +36,15 @@ if (!summarizeOnly) run('tools/audits/subarray-route-v5.mjs', [join(out, 'route'
 const route = JSON.parse(readFileSync(join(out, 'route', 'result.json')))
 assert.equal(route.completed, true)
 assert.equal(route.ending, true)
-assert.equal(route.compile, false)
-assert.equal(route.inputSHA256, createHash('sha256').update(readFileSync(entry)).digest('hex'))
-const mismatches = Object.entries(prefix.sourceHashes).filter(([path, hash]) =>
-  route.sourceSHA256[path] && route.sourceSHA256[path] !== hash).map(([path]) => path)
-assert.deepEqual(mismatches, [])
+verifyCampaignEntry(prefix, route, createHash('sha256').update(readFileSync(entry)).digest('hex'), JSON.parse(readFileSync(entry)))
+const currentHashes = Object.fromEntries([...new Set([...Object.keys(prefix.sourceHashes), ...Object.keys(route.sourceSHA256)])]
+  .map(path => [path, createHash('sha256').update(readFileSync(resolve(path))).digest('hex')]))
+const sourceVerification = verifyCampaignSources(prefix.sourceHashes, route.sourceSHA256, currentHashes)
+assert.ok(route.leyStudy?.purchases.length, 'Paid ley progression is required')
+for (const receipt of route.leyStudy.purchases) verifyCampaignDebit(receipt)
+const commissions = route.events.filter(e => e.kind === 'commission')
+assert.equal(commissions.length, 7, 'Seven paid final works are required')
+for (const receipt of commissions) verifyCampaignDebit(receipt)
 const ids = ['wheel', 'petals', 'tangent', 'align', 'outlets'].map(id => `r.amp.${id}`)
 const receipts = [
   ...prefix.purchases.filter(p => ids.includes(p.id)).map(p => ({
@@ -58,16 +63,20 @@ for (const id of ids) {
 }
 const summary = {
   cohort, completed: true, ending: true, totalSeconds: route.totalPlayTime,
-  sourceMismatches: mismatches, inputSHA256: route.inputSHA256,
+  sourceMismatches: sourceVerification.mismatches, sourceFilesVerified: sourceVerification.files, inputSHA256: route.inputSHA256,
   chapters: [...prefix.chapters.map(({ward,hours})=>({ward,hours})),
     ...route.events.filter(e => e.kind === 'chapter-entry').map(e => ({ ward: e.ward, hours: e.t / 3600 }))],
   policy: { prefix: 'fresh runSim, 5-second ticks, 30-second decisions, known constructions',
-    route: 'adaptive paid investments and resets, staged colors, required campaign, any ready structure grade whose frozen ETA is <= 600 seconds',
+    route: 'adaptive paid investments and resets, staged colors and ley study, finite currency-scored ley layouts, required campaign, any ready structure grade whose frozen ETA is <= 600 seconds',
     ordinary: 'up to 12 references per branch and 6/8/12-circle amplifier families',
     skilled: '24/30 references and additional 16/24/32-circle amplifier families',
     drawingAndDecisionSeconds: 0, grants: false, minFundingTickSeconds: .5 },
   receipts, structureStudySeconds: receipts.reduce((sum, p) => sum + (p.wait ?? 0), 0),
   finalLevels: route.structureStudy.finalLevels,
+  leyStudy: { policy: route.leyStudy.policy, purchases: route.leyStudy.purchases, final: route.leyStudy.final, usage: route.leyStudy.usage },
+  commissions,
+  longestFundingWaits: route.events.filter(e => e.kind === 'fund').sort((a, b) => b.seconds - a.seconds).slice(0, 12)
+    .map(({ label, currency, seconds, advanced, t, ward }) => ({ label, currency, seconds, advanced, t, ward })),
   maxIndependentDeliveryError: Math.max(...route.checkpoints.flatMap(c => Object.values(c.errors))),
   files: { prefix: 'prefix/' + cohort + '.json', route: 'route/result.json', final: 'route/graduated.txt.gz' },
 }

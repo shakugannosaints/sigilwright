@@ -18,6 +18,7 @@ import { emptyDoc, type SigilDoc } from '../../src/core/sigil/types'
 import { generatorRates } from '../../src/content/economy/nodes'
 import { deserialize } from '../../src/core/save/save'
 import { graduationHex, graduationSamples } from '../../src/content/testing/graduationPresets'
+import { createSubarraySample } from '../../src/content/economy/subarray-samples'
 import { automaticUnityEnabled, growthTarget, purchaseForGoals, type StrategyConfig } from './strategy'
 import { growthPortfolio } from './growth-designs'
 import { retainCandidateAnalyses } from './retained-analysis'
@@ -162,6 +163,13 @@ export function nestDoc(did: number, n: number, r = 0.55): SigilDoc {
     d = circAt(d, rr * Math.cos(a), rr * Math.sin(a), R_)
   }
   return d
+}
+
+/** The editable entry sample demonstrates the current useful-subarray gate.
+ * Its factory checks learned primitives and saves the referenced child first. */
+export function nestingAbilityDoc(g: Game): SigilDoc | undefined {
+  const ids = createSubarraySample(g, 'fire', 1)
+  return ids.length > 1 ? g.state.designs[ids.at(-1)!].doc : undefined
 }
 
 /** Reuleaux arcs around a regular odd polygon of circumradius R_ (centred, first vertex at rot). */
@@ -388,10 +396,11 @@ export function runSim(opts: SimOpts = {}) {
       log('nest child2 saved')
     }
     if (!docs.has('NEST-ability')) {
-      const child = g.createDesign('nesting reference child', graduationHex(4))
-      const doc = graduationSamples(Number(child.slice(1))).find(w => w.slot === 3)!.doc
-      docs.set('NEST-ability', doc)
-      dynamic.push({ id: 'NEST-ability', tier: 3, needs: ['r.sub'], build: () => doc })
+      const doc = nestingAbilityDoc(g)
+      if (doc) {
+        docs.set('NEST-ability', doc)
+        dynamic.push({ id: 'NEST-ability', tier: 3, needs: ['r.sub'], build: () => doc })
+      }
     }
     if (opts.expert && nest.child && docs.has('PENT12') && g.hasResearch('r.pent') && g.hasResearch('r.star') && !g.state.flags['sim.child.optimized']) {
       let pick = docs.get('PENT12')!, value = 0

@@ -4,13 +4,15 @@ import { Game } from '../../src/core/economy/game'
 import { R } from '../../src/core/registry'
 import { ELEMENTS, type SigilAnalysis, type SigilDoc } from '../../src/core/sigil/types'
 import type { Blueprint, BPNode } from '../../src/core/graph/types'
-import { analyzeLey, type LeyState } from '../../src/core/ley/ley'
+import { type LeyState } from '../../src/core/ley/ley'
 import { BAL } from '../../src/content/economy/balance'
 import { circleAmp } from './growth-designs'
 import { desarguesLayout, type LeyLayout } from './ley_layouts'
 import type { StrategyConfig } from './strategy'
 import type { ProductionShape } from '../../src/core/sigil/economy'
 import { generatorRates } from '../../src/content/economy/nodes'
+import { leyStrategyCandidates } from './ley-strategy'
+import { compareResearchFunding, fundableResearch, preferredResearchGoal } from './research-goals'
 
 type Rates = Record<string, Decimal>
 type SourceShape = Omit<ProductionShape, 'quality'>
@@ -22,16 +24,19 @@ export interface GrowthPlan {
   main: number; aether: number; mainAmps: number; aetherAmps: number
   insight: number; bank: number; mainDesign: string; aetherDesign?: string; ampDesign?: string
   materialDesign?: string
+  /** This plan's actual geometry is retained independently for every funding phase. */
+  ley?: LeyLayout
   eta: Decimal; rates: Rates
 }
 const total = (f: Rates) => Object.values(f).reduce((s, x) => s.add(x), new Decimal(0))
 const need = (g: Game, cost: Rates, id: string) => (cost[id] ?? new Decimal(0)).sub(g.state.res[id] ?? 0).max(0)
 
-export function nextGrowthResearch(g: Game) {
+export function nextGrowthResearch(g: Game, decisionSeconds = 30) {
   const goal = g.activeGoal()
-  if (goal?.kind === 'research' && g.researchReady(goal.id)) return R.research.must(goal.id)
-  const ready = R.research.all().filter(r => ['system', 'form'].includes(r.branch) && g.researchReady(r.id)
-    && (g.hasResearch('r.pent') || !g.researchCost(r.id).aether?.gt(0)))
+  const candidates = fundableResearch(g)
+  const active = goal?.kind === 'research' ? candidates.find(r => r.id === goal.id) : undefined
+  if (active) return preferredResearchGoal(g, candidates, active, decisionSeconds)
+  const ready = candidates.filter(r => ['system', 'form'].includes(r.branch))
   // A missing elemental line must be constructed before its zero current income
   // can be used to rank the drawing method forever behind economic research.
   const opening = ready.find(r => r.branch === 'form' && Object.entries(g.researchCost(r.id)).some(([id, amount]) =>
@@ -40,8 +45,7 @@ export function nextGrowthResearch(g: Game) {
       (g.productionShape(d.id)?.output[id as 'fire' | 'earth' | 'water' | 'wind'] ?? 0) > 0)))
   if (opening) return opening
   const pending = ready.filter(r => !g.canAfford(g.researchCost(r.id)))
-  return (pending.length ? pending : ready).sort((a, b) =>
-    g.goalFunding(g.researchCost(a.id)).eta.cmp(g.goalFunding(g.researchCost(b.id)).eta) || a.id.localeCompare(b.id))[0]
+  return (pending.length ? pending : ready).sort((a, b) => compareResearchFunding(g, a, b))[0]
 }
 
 /** Physical channels let ordinary and aether share one real amplifier budget. */
@@ -170,7 +174,7 @@ function physicalCells(g:Game,main:Source,ether:Source|undefined,amps:Amp[],ley:
       }
     }
   }
-  if(cached){memo.tables.set(key,cells);while(memo.tables.size>8)memo.tables.delete(memo.tables.keys().next().value!)}
+  if(cached){memo.tables.set(key,cells);while(memo.tables.size>32)memo.tables.delete(memo.tables.keys().next().value!)}
   return cells
 }
 
@@ -243,15 +247,20 @@ export function growthBlueprint(g: Game, p: GrowthPlan): Blueprint {
   return { nodes, links }
 }
 
-function chooseLey(g: Game): { layout?: LeyLayout; multiplier: GrowthLey } {
-  if (!g.leyOpen() || g.slotsMax() < 3) return { multiplier: 1 }
-  // Keep the existing modest layout, including every coincident instance in
-  // occupancy. Generator roles affect the mean, but not individual multipliers.
-  const pts = [{ x: -.5, y: 0 }, { x: 0, y: 0 }, { x: .5, y: 0 }]
-  const layout: LeyLayout = { id: 'three-point-line', pts, lines: [{ id: 'growth-line', a: pts[0], b: pts[2] }] }
-  const instances = Array.from({ length: g.slotsMax() }, (_, i) => ({ ...pts[i % pts.length], id: String(i), gen: false }))
-  const a = analyzeLey(instances, layout.lines, g.leyCtx(), R.leyRules.all(), R.leyNamed.all())
-  return { layout, multiplier: instances.map(p => a.mul[p.id]) }
+function chooseLey(g: Game): { layout?: LeyLayout; multiplier: GrowthLey }[] {
+  if (!g.leyOpen()) return [{ multiplier: 1 }]
+  const current = g.leyPoints(), count = g.slotsMax()
+  // Every candidate fills the same actual slot budget. Roles affect the reported
+  // mean; each instance's multiplier is independent of its generator/amp role.
+  const points = Array.from({ length: count }, (_, i) => ({
+    x: current[i]?.x ?? .72 * Math.cos(i * 2 * Math.PI / count),
+    y: current[i]?.y ?? .72 * Math.sin(i * 2 * Math.PI / count), id: String(i), gen: false,
+  }))
+  const baseline = { pos: Object.fromEntries(points.map(p => [p.id, { x: p.x, y: p.y }])), lines: g.state.ley.lines }
+  return leyStrategyCandidates(g, points, baseline).map(candidate => ({
+    layout: { id: candidate.id, pts: points.map(p => candidate.layout.pos[p.id]), lines: candidate.layout.lines },
+    multiplier: candidate.multipliers,
+  }))
 }
 
 export function growthPolicy(config: StrategyConfig, objective?: (g: Game) => Rates, extraAmps?: (g: Game) => SigilDoc[]) {
@@ -262,7 +271,7 @@ export function growthPolicy(config: StrategyConfig, objective?: (g: Game) => Ra
   return (g: Game) => {
     const main = Object.values(g.state.designs).find(d => d.name === 'sim')
     if (!main) return
-    const ley = chooseLey(g), ctx = g.ctx()
+    const leyChoices = chooseLey(g), ctx = g.ctx()
     const key = JSON.stringify([ctx.capacity, ctx.precision, ctx.symCap, ctx.junctionCap, ctx.ins, g.state.ward, g.state.rules,
       g.modifiers().filter(m => m.stat.startsWith('tune.')), g.hasResearch('r.amplifier'), g.hasResearch('r.ray')])
     if (key !== geometryKey) {
@@ -311,7 +320,7 @@ export function growthPolicy(config: StrategyConfig, objective?: (g: Game) => Ra
       g.canAdvanceWard(); g.checkUnlocks()
       if (g.state.flags['ability.ley']) return
     }
-    const goal = nextGrowthResearch(g), requested = objective?.(g) ?? (goal ? g.researchCost(goal.id) : { mana: g.upgradeCost('u.condense').max(100) })
+    const goal = nextGrowthResearch(g, config.decisionSeconds), requested = objective?.(g) ?? (goal ? g.researchCost(goal.id) : { mana: g.upgradeCost('u.condense').max(100) })
     const cost = objective || (g as Game & {pricingProbe?:boolean}).pricingProbe ? requested : g.supplyGoalCost(g.settlementFundingCost(requested) ?? requested)
     const insightSource = Object.values(g.state.designs).find(d => d.name === 'audit insight source' &&
       d.doc.shapes.every(s => s.guide || g.isUnlocked('prim', s.prim)))
@@ -321,7 +330,7 @@ export function growthPolicy(config: StrategyConfig, objective?: (g: Game) => Ra
       insightSource?.id, insightSource?.rev,
       resourceSources.map(d => [d.id, d.rev]),
       goal?.id, cost, Object.keys(cost).map(id => need(g, cost, id).gt(0)),
-      ['output.mul', 'aether.mul', 'ampT.mul', 'amp.chain', 'amp.efficiency', 'amp.fullDepth', 'amp.follow', 'ley.lens', 'insight.mul', 'condense.mul', ...ELEMENTS.map(e => `${e}.mul`)].map(id => g.stats.getD(id).toString()), ley.multiplier])
+      ['output.mul', 'aether.mul', 'ampT.mul', 'amp.chain', 'amp.efficiency', 'amp.fullDepth', 'amp.follow', 'ley.lens', 'insight.mul', 'condense.mul', ...ELEMENTS.map(e => `${e}.mul`)].map(id => g.stats.getD(id).toString()), leyChoices])
     if (!chosen || signature !== lastSignature || g.state.life.playTime >= nextSearch) {
       lastSignature = signature; nextSearch = g.state.life.playTime + config.decisionSeconds
       const m = source(g, main.id, 1), e = g.state.designs['el-aether'] ? source(g, 'el-aether', 1) : undefined
@@ -353,10 +362,10 @@ export function growthPolicy(config: StrategyConfig, objective?: (g: Game) => Ra
         })
       const bestPlan = (bill: Rates, minMain: number, useStock = true, manaReserve = .1) => {
         let best: GrowthPlan | undefined
-        for (const candidate of minMain === 0 && Object.keys(bill).every(id => id === 'aether') ? [m] : sources) {
+        for (const ley of leyChoices) for (const candidate of minMain === 0 && Object.keys(bill).every(id => id === 'aether') ? [m] : sources) {
           const plan = searchGrowthPlan(g, candidate, e, amps, bill, ley.multiplier, minMain, bank, material,
             minimumGenerators, useStock, manaReserve)
-          if (!best || plan.eta.lt(best.eta)) best = plan
+          if (!best || plan.eta.lt(best.eta)) best = { ...plan, ley: ley.layout }
         }
         return best!
       }
@@ -364,7 +373,7 @@ export function growthPolicy(config: StrategyConfig, objective?: (g: Game) => Ra
       // A full serial chain can be shared in time. Comparing only simultaneous
       // branches misses the exponential benefit of funding one currency, then
       // reconnecting the same amplifier budget to the other source.
-      const phases = Object.keys(cost).map(id => {
+      const phases = Object.keys(cost).filter(id => need(g, cost, id).gt(0)).map(id => {
         const missing = need(g,cost,id)
         const plan = bestPlan({ [id]: missing.max(cost[id]).max(1) }, id === 'aether' && !material ? 0 : 1,
           false, objective || (g as Game & {pricingProbe?:boolean}).pricingProbe ? 0 : .1)
@@ -387,7 +396,7 @@ export function growthPolicy(config: StrategyConfig, objective?: (g: Game) => Ra
           const amount = layer.amountForGain!(g.state, g.stats, g.starCost(star.id).sub(g.state.res.stardust).max(1), g.crystallizationFactor())
           if (amount.gt(g.state.run.manaTotal)) {
             const resetCost = { mana: g.state.res.mana.add(amount.sub(g.state.run.manaTotal)) }
-            const resetPlan = searchGrowthPlan(g, m, e, amps, resetCost, ley.multiplier, 1, bank)
+            const resetPlan = bestPlan(resetCost, 1)
             if (resetPlan.eta.lt(chosen.eta)) chosen = resetPlan
           }
         }
@@ -396,9 +405,9 @@ export function growthPolicy(config: StrategyConfig, objective?: (g: Game) => Ra
     const materialize=(plan:GrowthPlan)=> {
       const bp=growthBlueprint(g,plan)
       let state:LeyState={pos:{},lines:[]}
-      if (ley.layout) {
-        state={pos:{},lines:ley.layout.lines}
-        bp.nodes.filter(n => R.nodes.must(n.type).usesSlot).forEach((node, i) => { state.pos[node.id] = ley.layout!.pts[i % ley.layout!.pts.length] })
+      if (plan.ley) {
+        state={pos:{},lines:plan.ley.lines}
+        bp.nodes.filter(n => R.nodes.must(n.type).usesSlot).forEach((node, i) => { state.pos[node.id] = plan.ley!.pts[i] })
       }
       return {bp,state}
     }

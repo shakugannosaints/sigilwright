@@ -82,7 +82,8 @@ const report = { source: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 
 const sources = execFileSync('git', ['ls-files', 'src/core', 'src/content', 'tools/audits/manual-economy-model.ts', 'tools/simulator/growth-designs.ts', 'tools/simulator/ley_layouts.ts'], { encoding: 'utf8' }).trim().split(/\r?\n/)
 sources.push('src/core/paint/star-definitions.ts','src/core/paint/legacy-stars.ts','src/content/economy/amplifier-progression.ts', 'src/content/economy/paint-balance.ts',
   'src/content/economy/planar-prices.ts',
-  'tools/simulator/loader.mjs', 'tools/simulator/geometry-cache.ts', 'tools/simulator/fast-cluster.ts')
+  'tools/simulator/loader.mjs', 'tools/simulator/geometry-cache.ts', 'tools/simulator/fast-cluster.ts',
+  'tools/simulator/ley-strategy.ts', 'tools/audits/ley-campaign-purchases.ts')
 report.sourceSHA256 = Object.fromEntries([...new Set([...sources, 'src/content/economy/subarray-samples.ts', 'src/core/economy/prestige-ledger.ts', 'tools/audits/subarray-route-v5.mjs'])]
   .concat('tools/audits/post-element-policy.ts', 'src/content/testing/postElementPresets.ts', 'src/content/economy/post-elements.ts', 'src/core/sigil/triconfluence.ts', 'tools/audits/subarray-calibration-policy.ts', 'tools/audits/planar-color-policy.ts','tools/audits/research-price-floors.ts').map(path => [path, createHash('sha256').update(readFileSync(resolve(gameRoot, path))).digest('hex')]))
 report.controllerSHA256 = createHash('sha256').update(readFileSync(import.meta.filename)).digest('hex')
@@ -104,7 +105,9 @@ try {
   const { emptyDoc, BASE_ELEMENTS, FUSED_ELEMENTS, FUSIONS } = await server.ssrLoadModule('/src/core/sigil/types.ts')
   const { circleAmp, fireStack } = await server.ssrLoadModule('/tools/simulator/growth-designs.ts')
   const { manualWorks, independentProduction, physicalGenerator, recipeFlow } = await server.ssrLoadModule('/tools/audits/manual-economy-model.ts')
-  const { desarguesLayout } = await server.ssrLoadModule('/tools/simulator/ley_layouts.ts')
+  const { leyStrategyCandidates, leyStrategyContextKey, selectLeyStrategy } = await server.ssrLoadModule('/tools/simulator/ley-strategy.ts')
+  const { LEY_STUDIES, LEY_STARS, LEY_DEEPENING, LEY_REWRITE, leyPurchaseTargets, leyPurchaseLevel,
+    leyPurchaseCost, leyPurchaseReady, leyPurchaseDecision, observeLeyPurchases } = await server.ssrLoadModule('/tools/audits/ley-campaign-purchases.ts')
   const { albumCommission, albumCheck, enshrine, endingReached } = await server.ssrLoadModule('/src/content/economy/chapter6.ts')
   const { BAL } = await server.ssrLoadModule('/src/content/economy/balance.ts')
   const { PLANAR_PRICES } = await server.ssrLoadModule('/src/content/economy/planar-prices.ts')
@@ -132,6 +135,8 @@ try {
   report.amplifierStructures=amplifierStructures
   report.structureStudyPolicy=structureStudyPolicy
   report.structureStudy={ observations:[], purchases:[], milestones:[] }
+  report.leyStudy={ policy:'Geometry and chart unlocks: frozen current-funding ETA <= 600 seconds. Strength: earned cash and selected spellcraft use, chapter/commission caps. Completion funds chart prerequisites.',
+    observations:[], purchases:[], selections:[], usage:{} }
   report.sourceSHA256['tools/audits/amplifier-campaign-policy.ts']=createHash('sha256').update(readFileSync(resolve(gameRoot,'tools/audits/amplifier-campaign-policy.ts'))).digest('hex')
   const strategy = SUBARRAY_STRATEGIES[strategyName]
   report.strategy = strategy ?? { legacy: true, extreme }
@@ -155,6 +160,11 @@ try {
   for (const f of R.familiars.all()) s.familiars[f.id] = false
   s.automation.supply = false
   const g = new Game(s), ids = {}, sampleIds = new Set()
+  let leyPurchaseLabel='other-native-purchase'
+  observeLeyPurchases(g, receipt => {
+    const row={...receipt,label:leyPurchaseLabel}
+    report.leyStudy.purchases.push(row);emit(row)
+  })
   const colorQuotes = new Set()
   g.bus.on('star:lit', ({ id }) => {
     if (id.startsWith('s.paint')) emit({ kind:'paint-purchase', id, currency:g.starCurrency(id), cost:s.starCosts[id], t:s.life.playTime, ward:s.ward })
@@ -199,7 +209,7 @@ try {
   function save(name, doc) { const id = g.createDesign(name, doc); for (let p = 0; p < 3; p++) g.notice(g.analysisFor(id)); return id }
   function affordableDeepening() {
     if (deepening !== 'affordable') return
-    for (const r of R.research.all()) if (r.branch === 'deepen' && (r.tier ?? 1) >= 2 && g.researchReady(r.id)) {
+    for (const r of R.research.all()) if (r.id !== LEY_DEEPENING && r.branch === 'deepen' && (r.tier ?? 1) >= 2 && g.researchReady(r.id)) {
       const plan = g.researchBulk(r.id)
       if (!plan.levels) continue
       const level = g.researchLevel(r.id), bought = g.researchN(r.id, plan.levels)
@@ -354,10 +364,31 @@ try {
     else if (pair) { add('fusion', 'fusion'); nodes.at(-1).cfg = { recipe: FUSED_ELEMENTS.indexOf(currency) }; wire(tail, 'fusion') }
     if (currency === 'mana' || currency === 'insight') { add('sink', currency === 'mana' ? 'condenser' : 'altar'); wire(tail, 'sink') }
     g.setBlueprint({ nodes, links })
-    if (named) {
-      const layout = desarguesLayout()
-      g.setLey({ pos: Object.fromEntries(active.map((id, i) => [id, layout.pts[i % layout.pts.length]])), lines: layout.lines.slice(0, g.stats.get('ley.lines')) })
-    } else if (leyMode) g.setLey({ pos: Object.fromEntries(active.map((id, i) => [id, { x: (i % 3 - 1) * .6, y: 0 }])), lines: [{ id: 'line', a: { x: -.6, y: 0 }, b: { x: .6, y: 0 } }] })
+    leyMode=g.leyOpen()
+    if (leyMode) {
+      // A deterministic starting layout makes cached count decisions independent
+      // of whichever currency or candidate was evaluated immediately before them.
+      g.setLey({pos:Object.fromEntries(active.map((id,i)=>[id,{x:(i%3-1)*.6,y:0}])),
+        lines:g.stats.get('ley.lines')>=1?[{id:'line',a:{x:-.6,y:0},b:{x:.6,y:0}}]:[]})
+      const evaluate=game=>independentProduction(game)[currency]??new Decimal(0)
+      if (native) {
+        const selection=selectLeyStrategy(g,currency,{evaluate,requireNamed:named?'desargues':undefined})
+        const {candidate,rate,baselineRate,candidatesCount,nativeEvaluations}=selection
+        const chosen={id:candidate.id,families:candidate.families,spellcraftRelations:candidate.spellcraftRelations,
+          lines:candidate.layout.lines.length,budget:g.stats.get('ley.lines'),rate:rate.toString(),baselineRate:baselineRate.toString(),candidatesCount,nativeEvaluations}
+        selectedPlan={...selectedPlan,ley:chosen}
+        return rate
+      }
+      let best,rate=new Decimal(-1)
+      for (const candidate of leyStrategyCandidates(g)) {
+        g.setLey(candidate.layout)
+        const value=evaluate(g)
+        if(value.gt(rate)){best=candidate;rate=value}
+      }
+      if(!best)throw Error('No legal ley strategy')
+      g.setLey(best.layout)
+      return rate
+    }
     return native ? g.rate(currency) : independentProduction(g)[currency]??new Decimal(0)
   }
   let planStats, planCounts = new Map()
@@ -389,8 +420,10 @@ try {
     if (!strategy || named || !amp) { selectedPlan = { currency, generators: named ? 3 : 1 }; return fixedConfiguration(currency, named) }
     const stats=g.stats
     if (planStats!==stats) { planStats=stats;planCounts=new Map() }
-    const signature=JSON.stringify([currency,leyMode,ids.fire,ids.aether,postIds[currency],postFusion[currency],postRecipe[currency],
-      (amplifierStructures?ampOptions:[amp]).map(id=>[id,s.designs[id]?.rev])])
+    const signature=JSON.stringify([currency,g.leyOpen(),leyStrategyContextKey(g),
+      [...new Set([...Object.values(ids),...Object.values(baseIds),...Object.values(postIds)])].map(id=>[id,g.savedAnalysisKey(id)]),
+      postIds[currency],postFusion[currency],postRecipe[currency],
+      (amplifierStructures?ampOptions:[amp]).map(id=>[id,g.savedAnalysisKey(id)])])
     const install=choice=>{
       const {count,id}=choice
       amp=id
@@ -451,6 +484,53 @@ try {
       }
     } finally {studyingStructure=false}
   }
+  let studyingLey=false
+  function studyLey(label, completion=false) {
+    if (studyingLey || restoring || preparing || !g.leyOpen()) return
+    studyingLey=true
+    const priorLabel=leyPurchaseLabel
+    leyPurchaseLabel=label
+    try {
+      for (const target of leyPurchaseTargets(g,completion)) {
+        if (!leyPurchaseReady(g,target)) continue
+        const level=leyPurchaseLevel(g,target),cost=leyPurchaseCost(g,target)
+        // Each quote uses the actual currency being raised, including the real
+        // prestige ledger. Recovery, investments and the minimum funding tick
+        // remain in the recorded elapsed time rather than this frozen estimate.
+        let seconds=0
+        for(const [currency,amount] of Object.entries(cost)) {
+          const missing=amount.sub(s.res[currency]).max(0)
+          if(missing.eq(0))continue
+          const layer=calibrationPrestigeLayer(currency),rate=configure(layer?'mana':currency)
+          const need=layer?R.prestige.must(layer).amountForGain(s,g.stats,missing,g.crystallizationFactor()).sub(s.run.manaTotal).max(0):missing
+          seconds+=rate.gt(0)?need.div(rate).toNumber():Infinity
+        }
+        configure('mana')
+        const used=(selectedPlan?.ley?.spellcraftRelations??0)>0
+        const decision=leyPurchaseDecision(g,target,seconds,used)
+        const observation={label,id:target.id,level:level+1,target:target.target,cost,
+          eta:Number.isFinite(seconds)?seconds:null,used,selection:selectedPlan?.ley,...decision,...summary()}
+        report.leyStudy.observations.push(observation)
+        if(!decision.buy)continue
+        const started=now()
+        if(target.kind==='research') {
+          if(!g.canAfford(cost))fund(cost,target.id)
+          if(!g.research(target.id))throw Error(`Ley research payment ${target.id}`)
+        } else {
+          const currency=Object.keys(cost)[0]
+          if(!g.canAfford(cost))reset(currency,cost[currency],target.id)
+          if(leyPurchaseLevel(g,target)<=level && !(target.kind==='star'?g.lightStar(target.id):g.buyUpgrade(target.id)))
+            throw Error(`Ley investment payment ${target.id}`)
+        }
+        emit({kind:'ley-investment',id:target.id,level:leyPurchaseLevel(g,target),label,reason:decision.reason,
+          started,seconds:now()-started,...summary()})
+        // Stats, drawing revisions, unlocked strokes and restored charts can all
+        // change the best blueprint count and layout. Rebuild from this state.
+        ampKey='';sourceKey='';planStats=undefined;planCounts.clear();sources()
+        configure('mana')
+      }
+    } finally {leyPurchaseLabel=priorLabel;studyingLey=false}
+  }
   function wait(currency, requested, label) {
     // Prestige multipliers and paid ledgers can change during support buying.
     // Recompute their material demand instead of waiting for a stale Mana bill.
@@ -480,6 +560,11 @@ try {
       throw postStop
     }
     g.tick(advanced)
+    for(const family of selectedPlan?.ley?.families??[]) {
+      const usage=report.leyStudy.usage[family]??={ticks:0,seconds:0,currencies:[],first:now()-advanced}
+      usage.ticks++;usage.seconds+=advanced;usage.last=now()
+      if(!usage.currencies.includes(currency))usage.currencies.push(currency)
+    }
     emit({ kind: 'fund', label, currency, rate, seconds, advanced, configuration: selectedPlan, ...summary() })
   }
   function prepare(currency, demand, label) {
@@ -515,7 +600,7 @@ try {
         for (const u of R.upgrades.all()) {
           const material = !calibrationPrestigeLayer(u.currency)
           if (u.currency === 'aether' && !ids.aether) continue
-          if ((!material && purchases !== 'adaptive') || !g.upgradeReady(u.id) || g.upgradeMaxed(u.id) || ['rw.lines', 'rw.lens'].includes(u.id)) continue
+          if ((!material && purchases !== 'adaptive') || !g.upgradeReady(u.id) || g.upgradeMaxed(u.id) || ['rw.lines', 'rw.lens', LEY_REWRITE].includes(u.id)) continue
           const modifiers=u.mods?.((s.upgrades[u.id]??0)+1)??[]
           if(modifiers.length&&modifiers.every(m=>unrelated(m.stat)))continue
           const improved = g.investmentRates(u.id)[currency] ?? new Decimal(0)
@@ -583,7 +668,7 @@ try {
       // extend this to paid recovery stars or to unfunded future purchases.
       const sky = ['I', 'II', 'III', 'IV', 'V'][s.ward - 1]
       for (let pass = 0; pass < R.stars.all().length; pass++) {
-        const next = R.stars.all().filter(st => st.sky === sky && !s.starHistory.includes(st.id) && g.starReady(st.id)
+        const next = R.stars.all().filter(st => st.sky === sky && !LEY_STARS.includes(st.id) && !s.starHistory.includes(st.id) && g.starReady(st.id)
           && g.starCost(st.id).lte(s.res.stardust.add(g.reforgeGain())))
           .sort((a, b) => g.starCost(a.id).cmp(g.starCost(b.id)))[0]
         if (!next) break
@@ -747,7 +832,7 @@ try {
     if (!g.research(id)) throw Error(`Research payment failed ${id}`)
     const fixedAfter = Object.fromEntries(['fire', 'aether'].map(e => [e, g.productionShape(ids[e])?.economy?.output[e] ?? new Decimal(0)]))
     emit({ kind: 'research', id, cost: report.costs[id], fixedBefore, fixedAfter, ...summary() })
-    sources(); learnColors(); studyStructures(id)
+    sources(); learnColors(); studyStructures(id); studyLey(id)
   }
   function invest(restoreOnly = false) {
     const bought = []
@@ -766,6 +851,7 @@ try {
       const n = g.buyUpgradeN(u.id, count); if (n) bought.push([u.id, n])
     }
     for (let p = 0; p < 3; p++) for (const star of R.stars.all()) if ((!restoreOnly || s.starHistory.includes(star.id))
+      && (!LEY_STARS.includes(star.id)||s.starHistory.includes(star.id))
       && ((!quoteColors&&colorPurchases!=='staged')||!star.id.startsWith('s.paint')||s.starHistory.includes(star.id))
       && (!probeSeals||!['s.paintSeal.quota5','s.paintSeal.source6','s.paintSeal.fusion3','s.paintSeal.boundary2','s.paintSeal.reference4','s.paintSeal.ampCapacity8','s.paintSeal.ampFollow3','s.paintSeal.symmetry3'].includes(star.id)||s.starHistory.includes(star.id))
       && (!colorQuote||g.starCurrency(star.id)!==colorQuote.currency||s.starHistory.includes(star.id)||s.res[colorQuote.currency].sub(g.starCost(star.id)).gte(colorQuote.cost))
@@ -803,7 +889,11 @@ try {
     configure('mana')
     const forecast = Object.fromEntries(['reforge', 'ascend', 'unity'].map(layer => [layer,
       R.prestige.must(layer).gain({ ...s, run: { ...s.run, manaTotal: s.run.manaTotal.add(g.rate('mana').mul(1800)) } }, g.stats, g.crystallizationFactor())]))
-    report.checkpoints.push({ label, ...summary(), rates, errors, forecast30m: forecast,
+    const ley={...selectedPlan?.ley,points:g.leyPoints().map(p=>({...p,mul:g.ley().mul[p.id]??1})),
+      levels:Object.fromEntries([...LEY_STUDIES,LEY_DEEPENING].map(id=>[id,g.researchLevel(id)])),
+      stars:LEY_STARS.filter(id=>s.stars.includes(id)),rewrite:s.upgrades[LEY_REWRITE]??0}
+    report.leyStudy.selections.push({label,...summary(),...ley})
+    report.checkpoints.push({ label, ...summary(), rates, errors, ley, forecast30m: forecast,
       nextPermanent:Object.fromEntries(['u.law.force','u.law.crown','u.law.aether','u.crown.force'].map(id=>[id,{level:s.upgrades[id]??0,cost:g.upgradeCost(id)}])),
       coloring: g.ctx().paint, stars: s.stars.filter(id => id.startsWith('s.paint')), wallet: { stardust:s.res.stardust, crown:s.res.crown, seal:s.res.seal } })
     writeFileSync(join(out, `${label}.txt.gz`), gzipSync(serialize(s))); flush(true)
@@ -812,6 +902,7 @@ try {
     // New charts have their own fixed first-purchase budget. Actively fund an
     // unfinished chart instead of assuming a previous chapter buys it outright.
     const sky = ['I', 'II', 'III', 'IV', 'V'][s.ward - 1]
+    if(s.ward===5&&progression==='completion')studyLey('completion-chart',true)
     for (const star of R.stars.all().filter(st => progression === 'completion' && st.sky === sky)) if (!s.stars.includes(star.id)) {
       if (!g.starReady(star.id)) throw Error(`Chart prerequisite ${star.id}`)
       reset(g.starCurrency(star.id), g.starCost(star.id), star.id)
@@ -826,7 +917,7 @@ try {
     if (!g.advanceWard()) throw Error(`Chapter blocked ${JSON.stringify(req)}`)
     emit({ kind: 'chapter-entry', resources: { ...s.res }, ready: R.research.all().filter(r => !r.retired && g.researchReady(r.id))
       .map(r => ({ id: r.id, cost: g.researchCost(r.id), affordable: g.canAfford(g.researchCost(r.id)) })), ...summary() })
-    sources(); checkpoint(`ward${s.ward}`)
+    sources(); studyLey(`ward${s.ward}`); checkpoint(`ward${s.ward}`)
     learnColors()
     if (s.ward === stopWard) {
       report.termination = 'stage_stop'; report.completed = false
@@ -846,6 +937,7 @@ try {
     structureTarget=s.ward>=6?4:s.ward>=5?3:s.ward>=4?2:1
     studyStructures('opening')
   }
+  studyLey('opening')
   efficiency(1)
   if (s.ward === 3) {
     configure('insight')
@@ -911,15 +1003,19 @@ try {
       cost[currency] = s.res[currency].add(configure(currency).mul(3600 * quoteScale - (now() - started))).toPrecision(6)
       fund(albumCommission(g, slot), `work.${slot}`)
     }
-    report.costs[`work.${slot}`] = albumCommission(g, slot)
+    const cost=albumCommission(g, slot),before=Object.fromEntries(Object.keys(cost).map(c=>[c,s.res[c]]))
+    report.costs[`work.${slot}`] = cost
     if (!enshrine(g, work.did, slot, 3)) throw Error(`Commission ${slot}`)
-    emit({ kind: 'commission', slot, ...summary() }); sources(); learnColors(); studyStructures(`work.${slot}`); checkpoint(`work${slot}`)
+    const after=Object.fromEntries(Object.keys(cost).map(c=>[c,s.res[c]]))
+    emit({ kind: 'commission', id:`work.${slot}`,slot,cost,before,after, ...summary() }); sources(); learnColors(); studyStructures(`work.${slot}`); studyLey(`work.${slot}`); checkpoint(`work${slot}`)
     }
     if (slot === 1) { research('r.sub.follow3', 60); sources(); research('r.amp.14', 20); efficiency(5) }
     if (slot === 3) research('r.amp.15', 20)
     if (slot === 5) { research('r.sub.follow4', 60); sources(); research('r.amp.16', 20) }
   }
-  studyStructures('graduation'); checkpoint('graduated')
+  studyStructures('graduation'); studyLey('graduation'); checkpoint('graduated')
+  report.leyStudy.final={levels:Object.fromEntries([...LEY_STUDIES,LEY_DEEPENING].map(id=>[id,g.researchLevel(id)])),
+    stars:LEY_STARS.filter(id=>s.stars.includes(id)),history:LEY_STARS.filter(id=>s.starHistory.includes(id)),rewrite:s.upgrades[LEY_REWRITE]??0}
   report.structureStudy.finalLevels=Object.fromEntries(STRUCTURE_RESEARCH.map(id=>[id,g.researchLevel(id)]))
   report.ending = endingReached(s.album); report.elapsed = now() - report.startTime; report.totalPlayTime = now(); report.completed = true
   report.final = JSON.parse(JSON.stringify({ album:s.album,resources:s.res,prestige:s.prestige,upgrades:s.upgrades,life:s.life }))

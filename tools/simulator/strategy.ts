@@ -1,6 +1,7 @@
 import Decimal from 'break_eternity.js'
 import { Game } from '../../src/core/economy/game'
 import { R } from '../../src/core/registry'
+import { compareResearchFunding, fundableResearch, refreshResearchQueue } from './research-goals'
 
 export type Cohort = 'ordinary' | 'skilled' | 'extreme'
 export interface StrategyConfig {
@@ -42,8 +43,8 @@ export function permanentGrowthTarget(g: Game, cost: Record<string, Decimal>): '
 /** Compare only prices against their own stock and income. Research is a protected
  * concrete goal; a cheap purchase in a different currency cannot outrank it by denomination. */
 export function purchaseForGoals(g: Game, config: StrategyConfig) {
-  const research = R.research.all().filter(r => r.branch !== 'drafting' && r.branch !== 'deepen' && g.researchReady(r.id))
-    .sort((a, b) => g.goalFunding(g.researchCost(a.id)).eta.cmp(g.goalFunding(g.researchCost(b.id)).eta))
+  let research = fundableResearch(g).sort((a, b) => compareResearchFunding(g, a, b))
+  refreshResearchQueue(g, research, config.decisionSeconds)
   // Permanent engineering can cost reset currencies. Settle its actual bill
   // once funded instead of treating that currency as a zero-income dead end.
   const activeBefore = g.activeGoal()
@@ -59,9 +60,11 @@ export function purchaseForGoals(g: Game, config: StrategyConfig) {
   }
   const queued = g.hasGrant('automation.queue')
   if (!queued) for (const r of research) g.research(r.id)
+  research = fundableResearch(g).sort((a, b) => compareResearchFunding(g, a, b))
+  refreshResearchQueue(g, research, config.decisionSeconds)
   const active = g.activeGoal()
   const goal = active?.kind === 'research' && g.researchReady(active.id) ? R.research.get(active.id) : research.find(r => g.researchReady(r.id))
-  if (queued && goal && !active) g.enqueueGoal({ kind: 'research', id: goal.id })
+  if (queued && goal && !active) g.enqueueGoal({ kind: 'research', id: goal.id, level: g.researchLevel(goal.id) + 1 })
   const goalCost = goal ? g.researchCost(goal.id) : {}
   const reserve = goal && g.recoveryInvestmentsReady() && g.timeToAfford(g.researchCost(goal.id)) <= config.reserveResearchSeconds ? g.researchCost(goal.id) : {}
   g.state.automation.target = Object.keys(reserve).length ? goal!.id : ''
