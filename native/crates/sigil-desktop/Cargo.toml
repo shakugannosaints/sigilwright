@@ -1,0 +1,17 @@
+[package]
+name = "sigil-desktop"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "sigilwright-native"
+path = "src/main.rs"
+
+[dependencies]
+sigil-core = { path = "../sigil-core" }
+sigil-runtime = { path = "../sigil-runtime" }
+sigil-render = { path = "../sigil-render" }
+eframe = { version = "=0.32.3", default-features = false, features = ["wgpu", "default_fonts", "x11", "wayland"] }
+rfd = "0.15"
+image = { version = "0.25", default-features = false, features = ["png"] }

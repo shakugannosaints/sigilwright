@@ -1,0 +1,78 @@
+{
+  "milestone": "M1 native workbench with M2 numeric foundations",
+  "date": "2026-10-23",
+  "webBaseline": "d1667bb6a7a0922572942a0bce79ee71b2b79282",
+  "rust": "1.91.1",
+  "host": "Windows x64 / Ryzen 7 5800X / RTX 3070 Ti",
+  "tests": {
+    "workspacePassed": 47,
+    "failed": 0,
+    "numberVectors": 12033,
+    "flowVectors": 870,
+    "costVectors": 888,
+    "primitiveVectors": 52,
+    "constructionVectors": 45,
+    "freshChainVectors": 198,
+    "freshChainSupported": 189,
+    "freshChainExplicitUnsupported": 9,
+    "cycleChecks": 96,
+    "clippyWarnings": 0,
+    "webTypecheck": "passed",
+    "webInterchange": "Actual TypeScript readDesignShare accepted native SWD1 and reference-complete SWDP1 exports"
+  },
+  "nativeSmoke": [
+    {
+      "backend": "DX12",
+      "screenshot": "dx12.png",
+      "savedAndClosed": true
+    },
+    {
+      "backend": "Vulkan",
+      "screenshot": "vulkan.png",
+      "savedAndClosed": true
+    },
+    {
+      "backend": "DX12",
+      "screenshot": "fresh-chain.png",
+      "trialManaRate": "0.168",
+      "savedAndClosed": true
+    }
+  ],
+  "safety": [
+    "Latest revision owns geometry results",
+    "Undo/redo and durable reload",
+    "Queued final save",
+    "Single writer data directory",
+    "Raw source backup/readback",
+    "Forced SQLite transaction failure preserves a loadable recovery archive"
+  ],
+  "pending": [
+    "Full gameplay rules and Game runtime",
+    "Historical save migrations and full save roundtrip",
+    "Blueprint/ley/progression/native product UI",
+    "Integrated GPU and full end-to-end performance budgets",
+    "Real mouse/IME acceptance and full campaign playthrough"
+  ],
+  "evidence": [
+    {
+      "file": "dx12.png",
+      "sha256": "398a6b0d30d151f168f6d5733382444da9f03a64a210319547d176e26fa12065"
+    },
+    {
+      "file": "fresh-chain.png",
+      "sha256": "1149c14b42b1b76c26d99f4920a87b8306bb17ac25d08aabd1934ae0e0e2347c"
+    },
+    {
+      "file": "native-display-bench.json",
+      "sha256": "f35d20276f0f44767464139ac093de0d24b19931bd41e7e97059fcd4ffd63068"
+    },
+    {
+      "file": "vulkan.png",
+      "sha256": "a806f91ae416955e3b4a53034e36b5fd48bb6ba66c4d1a414cfe894f149f6459"
+    },
+    {
+      "file": "web-interop.json",
+      "sha256": "a60663a7b1548ac68dd8ae530d77b9e1632af2072fe4d29e74a4cd676eeea2de"
+    }
+  ]
+}

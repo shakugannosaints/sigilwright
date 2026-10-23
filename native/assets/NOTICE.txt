@@ -1,0 +1,14 @@
+Third-party assets bundled with 法阵工学 · Sigilwright
+
+Fonts (SIL Open Font License 1.1, https://openfontlicense.org), subset by tools/fonts/subset.py:
+- Noto Sans SC — Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+- Noto Serif SC — Copyright 2017-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+- Cormorant Garamond — Copyright 2015 The Cormorant Project Authors.
+- JetBrains Mono — Copyright 2020 The JetBrains Mono Project Authors.
+
+Music: two original loops generated for this project (public/audio).
+Sound effects: synthesized at runtime with WebAudio (src/ui/audio/sfx.ts).
+Libraries: see package.json (React, @xyflow/react, zustand, break_eternity.js, fflate).
+
+Other games: Shift Chess store header image is bundled locally for the title-screen link to its official Steam page.
+Source: https://store.steampowered.com/app/4746450/

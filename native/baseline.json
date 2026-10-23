@@ -1,0 +1,45 @@
+{
+  "sourceCommit": "d1667bb6a7a0922572942a0bce79ee71b2b79282",
+  "webVersion": "0.4.0.6",
+  "saveSchema": 18,
+  "economyVersion": 17,
+  "capturePolicy": "Tracked source at sourceCommit is the reference. Existing untracked review inputs are excluded.",
+  "fixtures": [
+    {
+      "path": "fixtures/flower.json",
+      "sha256": "4a24e0c355263d1e4628c7c7e5d8d90b10d90284efcaad90ed450ad85a29f741",
+      "bytes": 1428
+    },
+    {
+      "path": "fixtures/triangle.swd",
+      "sha256": "f2ef838630143e2f2d0aad3cbab90f8621dd7b94c2a8fd8fd731fdd73eaac865",
+      "bytes": 125
+    },
+    {
+      "path": "fixtures/nested.swdp",
+      "sha256": "d199a9c76623c8167c6715de14478b95e4c5b43c04562396b9a9d02c0b61b283",
+      "bytes": 693
+    },
+    {
+      "path": "fixtures/fresh-save.sw1",
+      "sha256": "94981e004a89dd8f2648f64778987bc1f1b9ea917022004e1b75b9bc6ab00365",
+      "bytes": 2028
+    },
+    {
+      "path": "fixtures/web-reference.json",
+      "sha256": "b247e52bd8cafc029a35702e4c47e9c740c58047d215c3e8b29d86c7d1e5b3e4",
+      "bytes": 10640
+    }
+  ],
+  "acceptance": {
+    "referenceDevice": "4 cores / 8 threads, 16 GiB RAM, integrated GPU, 1920x1080",
+    "interactiveP95Ms": 16.7,
+    "interactiveP99Ms": 33.3,
+    "inputP95Ms": 50,
+    "heavyComputeRatio": 0.5,
+    "coldStartSamples": 20,
+    "interactionSeconds": 60,
+    "interactionRuns": 5
+  },
+  "webSourceSha256": "030f8468e78ae0115d33243d290f9b00bf72a23503324d699cc9aa52ed19d75a"
+}
