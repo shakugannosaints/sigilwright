@@ -34,7 +34,7 @@ impl Point {
         Self::new(self.x * s, self.y * s)
     }
     fn length(self) -> f64 {
-        self.x.hypot(self.y)
+        crate::math::hypot2(self.x, self.y)
     }
 }
 
@@ -50,10 +50,56 @@ pub enum Curve {
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct ArcInfo {
+    pub c: Point,
+    pub r: f64,
+    pub p0: Point,
+    pub p1: Point,
+    pub t0: Point,
+    pub t1: Point,
+    pub path: Vec<Point>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct PetalInfo {
+    pub half: f64,
+    pub k: f64,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct CurveInfo {
+    pub kind: String,
+    pub c: Point,
+    #[serde(rename = "R", alias = "r")]
+    pub r: f64,
+    pub rot: f64,
+    pub n: usize,
+    pub path: Vec<Point>,
+    #[serde(default)]
+    pub petal: Option<PetalInfo>,
+    #[serde(default)]
+    pub cusps: Option<Vec<Point>>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct StarInfo {
+    pub n: usize,
+    pub k: usize,
+    pub inner: Vec<Point>,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct SnapPoint {
+    pub p: Point,
+    pub kind: String,
+}
+
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct ShapeGeometry {
     pub family: String,
     pub curves: Vec<Curve>,
     pub vertices: Vec<Point>,
+    #[serde(alias = "anchorPoints")]
     pub anchor_points: Vec<Point>,
     pub center: Option<Point>,
     pub radius: Option<f64>,
@@ -61,6 +107,14 @@ pub struct ShapeGeometry {
     pub size: f64,
     pub extent: f64,
     pub star_inner: Option<Vec<Point>>,
+    #[serde(default)]
+    pub star: Option<StarInfo>,
+    #[serde(default)]
+    pub arc: Option<ArcInfo>,
+    #[serde(default)]
+    pub curve: Option<CurveInfo>,
+    #[serde(default)]
+    pub snaps: Vec<SnapPoint>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
@@ -113,10 +167,10 @@ impl Transform {
         let angle = param(p, "rot")?;
         let winding = if p.get("w") == Some(&-1.0) { -1.0 } else { 1.0 };
         Ok(Self {
-            a: r * angle.cos(),
-            b: r * angle.sin(),
-            c: -r * angle.sin() * winding,
-            d: r * angle.cos() * winding,
+            a: r * crate::math::cos(angle),
+            b: r * crate::math::sin(angle),
+            c: -r * crate::math::sin(angle) * winding,
+            d: r * crate::math::cos(angle) * winding,
             x: param(p, "cx")?,
             y: param(p, "cy")?,
         })
@@ -130,7 +184,7 @@ fn param(p: &Params, key: &str) -> Result<f64, String> {
         .ok_or_else(|| format!("missing or invalid parameter {key}"))
 }
 fn polar(r: f64, a: f64) -> Point {
-    Point::new(r * a.cos(), r * a.sin())
+    Point::new(r * crate::math::cos(a), r * crate::math::sin(a))
 }
 fn center(p: &Params) -> Result<Point, String> {
     Ok(Point::new(param(p, "cx")?, param(p, "cy")?))
@@ -158,7 +212,7 @@ fn cancelled(cancel: &AtomicBool) -> Result<(), String> {
         Ok(())
     }
 }
-fn regular_vertices(c: Point, r: f64, rot: f64, n: usize) -> Vec<Point> {
+pub fn regular_vertices(c: Point, r: f64, rot: f64, n: usize) -> Vec<Point> {
     (0..n)
         .map(|i| c.add(polar(r, rot + TAU * i as f64 / n as f64)))
         .collect()
@@ -205,22 +259,62 @@ fn geometry(
         size,
         extent,
         star_inner: None,
+        star: None,
+        arc: None,
+        curve: None,
+        snaps: Vec::new(),
     }
 }
 
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct ArcDetails {
+    pub a: Point,
+    pub b: Point,
+    pub c: Point,
+    pub r: f64,
+    pub h: f64,
+    pub bulge: Point,
+    pub sweep: f64,
+    pub path: Vec<Point>,
+    pub t0: Point,
+    pub t1: Point,
+    pub mid: Point,
+    pub normal: Point,
+    pub flat: bool,
+}
+
 /// The source's chord-based arc evaluation avoids cancellation on shallow arcs.
-pub fn arc_path(p: &Params) -> Result<(Vec<Point>, f64, f64, bool), String> {
+pub fn arc_info(p: &Params) -> Result<ArcDetails, String> {
     let a = Point::new(param(p, "x1")?, param(p, "y1")?);
     let b = Point::new(param(p, "x2")?, param(p, "y2")?);
     let length = b.sub(a).length();
     let h = param(p, "h")?;
     let half = length / 2.0;
-    if length == 0.0 || h.abs() <= length * 1e-12 {
-        return Ok((vec![a, b], 0.0, half, true));
-    }
-    let u = b.sub(a).scale(1.0 / length);
+    let u = if length > 0.0 {
+        b.sub(a).scale(1.0 / length)
+    } else {
+        Point::new(1.0, 0.0)
+    };
     let normal = Point::new(-u.y, u.x);
-    let mid = a.add(b).scale(0.5);
+    let mid = Point::new(a.x + (b.x - a.x) * 0.5, a.y + (b.y - a.y) * 0.5);
+    let bulge = mid.add(normal.scale(h));
+    if length == 0.0 || h.abs() <= length * 1e-12 {
+        return Ok(ArcDetails {
+            a,
+            b,
+            c: mid,
+            r: half,
+            h,
+            bulge,
+            sweep: 0.0,
+            path: vec![a, b],
+            t0: u,
+            t1: u,
+            mid,
+            normal,
+            flat: true,
+        });
+    }
     let radius = (half * half + h * h) / (2.0 * h.abs());
     let r = if radius > 0.0 && radius.is_finite() {
         radius
@@ -229,9 +323,10 @@ pub fn arc_path(p: &Params) -> Result<(Vec<Point>, f64, f64, bool), String> {
     };
     let k = h - h.signum() * r;
     let c = mid.add(normal.scale(k));
-    let ccw = ((b.y - c.y).atan2(b.x - c.x) - (a.y - c.y).atan2(a.x - c.x)).rem_euclid(TAU);
+    let ccw = (crate::math::atan2(b.y - c.y, b.x - c.x) - crate::math::atan2(a.y - c.y, a.x - c.x))
+        .rem_euclid(TAU);
     let sweep = if h.abs() < length * 1e-6 || length < h.abs() * 1e-6 {
-        -4.0 * h.atan2(half)
+        -4.0 * crate::math::atan2(h, half)
     } else if h < 0.0 {
         ccw
     } else {
@@ -241,19 +336,40 @@ pub fn arc_path(p: &Params) -> Result<(Vec<Point>, f64, f64, bool), String> {
     let mut path = Vec::with_capacity(steps + 1);
     for i in 0..=steps {
         let theta = sweep * i as f64 / steps as f64;
-        let x = -half * theta.cos() + k * theta.sin();
-        let y = 2.0 * k * (theta / 2.0).sin().powi(2) - half * theta.sin();
-        path.push(mid.add(u.scale(x)).add(normal.scale(y)));
+        let x = -half * crate::math::cos(theta) + k * crate::math::sin(theta);
+        let y = 2.0 * k * crate::math::sin(theta / 2.0).powi(2) - half * crate::math::sin(theta);
+        path.push(mid.add(u.scale(x).add(normal.scale(y))));
     }
     path[0] = a;
     path[steps] = b;
-    Ok((path, sweep, r, false))
+    let travel = sweep.signum();
+    let tangent = |x| u.scale(travel * k / r).add(normal.scale(travel * x / r));
+    Ok(ArcDetails {
+        a,
+        b,
+        c,
+        r,
+        h,
+        bulge,
+        sweep,
+        path,
+        t0: tangent(-half),
+        t1: tangent(half),
+        mid,
+        normal,
+        flat: false,
+    })
+}
+
+pub fn arc_path(p: &Params) -> Result<(Vec<Point>, f64, f64, bool), String> {
+    let a = arc_info(p)?;
+    Ok((a.path, a.sweep, a.r, a.flat))
 }
 
 /// Source primitive outline facts. Unsupported inputs return errors atomically.
 pub fn shape_geometry(shape: &ShapeDef) -> Result<ShapeGeometry, String> {
     let p = &shape.p;
-    let result = match shape.prim.as_str() {
+    let mut result = match shape.prim.as_str() {
         "circle" | "sub" => {
             let c = center(p)?;
             let r = positive(p, "r")?;
@@ -303,7 +419,8 @@ pub fn shape_geometry(shape: &ShapeDef) -> Result<ShapeGeometry, String> {
                         b: vs[(i + k) % n],
                     })
                     .collect();
-                let inner_r = r * (PI * k as f64 / n as f64).cos() / (PI / n as f64).cos();
+                let inner_r = r * crate::math::cos(PI * k as f64 / n as f64)
+                    / crate::math::cos(PI / n as f64);
                 let mut g = geometry("star", curves, vs, Some(c), Some(r), Some(n), r, extent);
                 g.star_inner = Some(regular_vertices(
                     c,
@@ -311,6 +428,11 @@ pub fn shape_geometry(shape: &ShapeDef) -> Result<ShapeGeometry, String> {
                     rot + ((k + 1) % 2) as f64 * PI / n as f64,
                     n,
                 ));
+                g.star = Some(StarInfo {
+                    n,
+                    k,
+                    inner: g.star_inner.clone().unwrap(),
+                });
                 g
             } else {
                 geometry(
@@ -397,19 +519,49 @@ pub fn shape_geometry(shape: &ShapeDef) -> Result<ShapeGeometry, String> {
             )
         }
         "arc" => {
-            let (path, _, r, flat) = arc_path(p)?;
-            let ends = vec![path[0], *path.last().unwrap()];
+            let a = arc_info(p)?;
+            let ends = vec![a.a, a.b];
             let length = ends[1].sub(ends[0]).length();
-            geometry(
+            let mut g = geometry(
                 "arc",
-                segments(&path, false),
+                segments(&a.path, false),
                 ends,
                 None,
                 None,
                 None,
-                if flat { length } else { r.min(length) },
-                max_extent(&path),
-            )
+                if a.flat { length } else { a.r.min(length) },
+                max_extent(&a.path),
+            );
+            g.snaps = vec![
+                SnapPoint {
+                    p: a.a,
+                    kind: "vertex".into(),
+                },
+                SnapPoint {
+                    p: a.b,
+                    kind: "vertex".into(),
+                },
+                SnapPoint {
+                    p: a.bulge,
+                    kind: "mid".into(),
+                },
+            ];
+            if !a.flat {
+                g.snaps.push(SnapPoint {
+                    p: a.c,
+                    kind: "center".into(),
+                });
+                g.arc = Some(ArcInfo {
+                    c: a.c,
+                    r: a.r,
+                    p0: a.a,
+                    p1: a.b,
+                    t0: a.t0,
+                    t1: a.t1,
+                    path: a.path,
+                });
+            }
+            g
         }
         "rose" | "cycloid" | "spiral" => {
             let c = center(p)?;
@@ -439,25 +591,25 @@ pub fn shape_geometry(shape: &ShapeDef) -> Result<ShapeGeometry, String> {
                         path.push(if i == 0 || i == steps {
                             c
                         } else {
-                            c.add(polar(r * (k * delta).cos(), axis + delta))
+                            c.add(polar(r * crate::math::cos(k * delta), axis + delta))
                         });
                     }
                 }
                 let tips = regular_vertices(c, r, rot, n);
                 let extent = max_extent(&tips);
-                (tips, r * (PI / (2.0 * k)).sin(), extent, Some(n))
+                (tips, r * crate::math::sin(PI / (2.0 * k)), extent, Some(n))
             } else if shape.prim == "cycloid" {
                 let small_r = r / n as f64;
                 let steps = 96.max(24 * n);
                 for i in 0..=steps {
                     let t = TAU * i as f64 / steps as f64;
-                    let x =
-                        (r - small_r) * t.cos() + small_r * (((r - small_r) / small_r) * t).cos();
-                    let y =
-                        (r - small_r) * t.sin() - small_r * (((r - small_r) / small_r) * t).sin();
+                    let x = (r - small_r) * crate::math::cos(t)
+                        + small_r * crate::math::cos(((r - small_r) / small_r) * t);
+                    let y = (r - small_r) * crate::math::sin(t)
+                        - small_r * crate::math::sin(((r - small_r) / small_r) * t);
                     path.push(Point::new(
-                        c.x + x * rot.cos() - y * rot.sin(),
-                        c.y + x * rot.sin() + y * rot.cos(),
+                        c.x + x * crate::math::cos(rot) - y * crate::math::sin(rot),
+                        c.y + x * crate::math::sin(rot) + y * crate::math::cos(rot),
                     ));
                 }
                 let tips = regular_vertices(c, r, rot, n);
@@ -469,7 +621,7 @@ pub fn shape_geometry(shape: &ShapeDef) -> Result<ShapeGeometry, String> {
                 if winding != 1.0 && winding != -1.0 {
                     return Err("spiral w must be 1 or -1".into());
                 }
-                let phi = (1.0 + 5.0_f64.sqrt()) / 2.0;
+                let phi = (1.0 + crate::math::sqrt(5.0)) / 2.0;
                 let steps = 24 * n;
                 for i in 0..=steps {
                     let th = theta * i as f64 / steps as f64;
@@ -496,10 +648,65 @@ pub fn shape_geometry(shape: &ShapeDef) -> Result<ShapeGeometry, String> {
             if shape.prim == "spiral" {
                 g.anchor_points.truncate(1);
             }
+            let petal = if shape.prim == "rose" {
+                let k = if n % 2 == 1 { n as f64 } else { n as f64 / 2.0 };
+                Some(PetalInfo {
+                    half: PI / (2.0 * k),
+                    k,
+                })
+            } else {
+                None
+            };
+            g.curve = Some(CurveInfo {
+                kind: shape.prim.clone(),
+                c,
+                r,
+                rot,
+                n,
+                path,
+                petal,
+                cusps: if shape.prim == "cycloid" {
+                    Some(g.vertices.clone())
+                } else {
+                    None
+                },
+            });
             g
         }
         prim => return Err(format!("unsupported primitive: {prim}")),
     };
+    if result.snaps.is_empty() {
+        let mut snaps = Vec::new();
+        if let Some(c) = result.center
+            && !matches!(shape.prim.as_str(), "segment" | "ray")
+        {
+            snaps.push(SnapPoint {
+                p: c,
+                kind: "center".into(),
+            });
+        }
+        snaps.extend(result.vertices.iter().map(|p| SnapPoint {
+            p: *p,
+            kind: "vertex".into(),
+        }));
+        if matches!(result.family.as_str(), "polygon" | "star" | "segment") {
+            for c in &result.curves {
+                if let Curve::Segment { a, b } = c {
+                    snaps.push(SnapPoint {
+                        p: Point::new((a.x + b.x) / 2.0, (a.y + b.y) / 2.0),
+                        kind: "mid".into(),
+                    });
+                }
+            }
+        }
+        if let Some(inner) = &result.star_inner {
+            snaps.extend(inner.iter().map(|p| SnapPoint {
+                p: *p,
+                kind: "intersection".into(),
+            }));
+        }
+        result.snaps = snaps;
+    }
     if !result.extent.is_finite()
         || !result.size.is_finite()
         || result.radius.is_some_and(|r| !r.is_finite())
@@ -568,8 +775,8 @@ fn normalize_derived(prim: &str, p: &mut Params) {
         }
         "star" => {
             let pairs = [(5.0, 2.0), (7.0, 2.0), (7.0, 3.0), (8.0, 3.0)];
-            let n = p.get("n").copied().unwrap_or(f64::NAN).round();
-            let k = p.get("k").copied().unwrap_or(f64::NAN).round();
+            let n = crate::math::js_round(p.get("n").copied().unwrap_or(f64::NAN));
+            let k = crate::math::js_round(p.get("k").copied().unwrap_or(f64::NAN));
             let (n, k) = if pairs.contains(&(n, k)) {
                 (n, k)
             } else {
@@ -583,7 +790,7 @@ fn normalize_derived(prim: &str, p: &mut Params) {
             p.insert("k".into(), k);
         }
         "rose" | "cycloid" => {
-            let n = p.get("n").copied().unwrap_or(f64::NAN).round();
+            let n = crate::math::js_round(p.get("n").copied().unwrap_or(f64::NAN));
             let n = if [3.0, 4.0, 5.0, 6.0, 8.0, 10.0, 12.0].contains(&n) {
                 n
             } else if prim == "rose" {
@@ -595,7 +802,7 @@ fn normalize_derived(prim: &str, p: &mut Params) {
         }
         "spiral" => {
             if let Some(q) = p.get_mut("q") {
-                *q = q.round().clamp(2.0, 12.0);
+                *q = crate::math::js_round(*q).clamp(2.0, 12.0);
             }
             p.insert(
                 "w".into(),
@@ -613,14 +820,20 @@ fn triangle_circle(p: &Params, inner: bool) -> Result<Params, String> {
     let h = positive(p, "h")?;
     let w = positive(p, "w")?;
     let r = if inner {
-        h * w / (w + h.hypot(w))
+        h * w / (w + crate::math::hypot2(h, w))
     } else {
         (h * h + w * w) / (2.0 * h)
     };
     let offset = if inner { h - r } else { r };
     Ok(params(&[
-        ("cx", param(p, "ax")? + param(p, "rot")?.cos() * offset),
-        ("cy", param(p, "ay")? + param(p, "rot")?.sin() * offset),
+        (
+            "cx",
+            param(p, "ax")? + crate::math::cos(param(p, "rot")?) * offset,
+        ),
+        (
+            "cy",
+            param(p, "ay")? + crate::math::sin(param(p, "rot")?) * offset,
+        ),
         ("r", r),
     ]))
 }
@@ -640,14 +853,15 @@ fn derive(
             let factor = if bind.construct == "circumcircle" {
                 1.0
             } else if src.prim == "star" {
-                (PI * param(p, "k")? / param(p, "n")?).cos()
+                crate::math::cos(PI * param(p, "k")? / param(p, "n")?)
             } else {
-                (PI / match src.prim.as_str() {
-                    "tri" => 3.0,
-                    "square" => 4.0,
-                    _ => 6.0,
-                })
-                .cos()
+                crate::math::cos(
+                    PI / match src.prim.as_str() {
+                        "tri" => 3.0,
+                        "square" => 4.0,
+                        _ => 6.0,
+                    },
+                )
             };
             params(&[
                 ("cx", param(p, "cx")?),
@@ -698,14 +912,14 @@ fn transform_params(src: &ShapeDef, bind: &Binding) -> Result<Params, String> {
     let map = |v: Point| {
         if reflected {
             Point::new(
-                v.x * (2.0 * angle).cos() + v.y * (2.0 * angle).sin(),
-                v.x * (2.0 * angle).sin() - v.y * (2.0 * angle).cos(),
+                v.x * crate::math::cos(2.0 * angle) + v.y * crate::math::sin(2.0 * angle),
+                v.x * crate::math::sin(2.0 * angle) - v.y * crate::math::cos(2.0 * angle),
             )
         } else {
             let q = v.sub(pivot);
             pivot.add(Point::new(
-                q.x * angle.cos() - q.y * angle.sin(),
-                q.x * angle.sin() + q.y * angle.cos(),
+                q.x * crate::math::cos(angle) - q.y * crate::math::sin(angle),
+                q.x * crate::math::sin(angle) + q.y * crate::math::cos(angle),
             ))
         }
     };
@@ -742,7 +956,7 @@ fn transform_params(src: &ShapeDef, bind: &Binding) -> Result<Params, String> {
             let mid = Point::new(param(p, "ax")?, param(p, "ay")?)
                 .add(polar(param(p, "h")?, param(p, "rot")?));
             let delta = map(mid).sub(a);
-            out.insert("rot".into(), delta.y.atan2(delta.x));
+            out.insert("rot".into(), crate::math::atan2(delta.y, delta.x));
         }
         "circle" | "sub" | "tri" | "square" | "hex" | "pent" | "star" | "rose" | "cycloid"
         | "spiral" => {
@@ -775,6 +989,25 @@ fn transform_params(src: &ShapeDef, bind: &Binding) -> Result<Params, String> {
         _ => return Err(format!("unsupported primitive: {}", src.prim)),
     }
     Ok(out)
+}
+
+/// Symmetry transform: rotate by angle, or reflect across the angle/2 axis.
+pub fn transform_shape_params(src: &ShapeDef, angle: f64, mirror: bool) -> Result<Params, String> {
+    let bind = Binding {
+        construct: if mirror {
+            "mirror".into()
+        } else {
+            "rotate".into()
+        },
+        source: src.id.clone(),
+        args: if mirror {
+            params(&[("axis", angle / 2.0)])
+        } else {
+            params(&[("angle", angle), ("px", 0.0), ("py", 0.0)])
+        },
+        extra: BTreeMap::new(),
+    };
+    transform_params(src, &bind)
 }
 
 /// Escape a document id into the first segment of a display path.

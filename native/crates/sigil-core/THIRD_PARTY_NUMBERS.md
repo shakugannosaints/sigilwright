@@ -9,6 +9,16 @@ Fixtures record their runtime versions. Exact arithmetic at purchase boundaries
 must be verified again when changing platform or JavaScript reference runtime.
 This file accompanies native binary distributions containing these functions.
 
+`src/v8_trig.rs` ports the V8 13.6 `sin`, `cos`, `atan`, `atan2` kernels and
+double-precision argument reduction from the exact Node.js v24.15.0 source tag:
+https://github.com/nodejs/node/blob/v24.15.0/deps/v8/src/base/ieee754.cc
+`src/v8_elementary.rs` ports `exp` and `log1p` from the same fixed source.
+The Sun permission notice and V8 license below cover both ports.
+The `scalbn`, `asin`, `acos` and `expm1` operations use libm 0.2.16. Its full
+license text is preserved in `third_party/LIBM_LICENSE.txt`; include that file
+with this notice in binary distributions. The checked-in bit oracles record
+Node.js v24.15.0 / V8 13.6.233.17-node.48.
+
 ## break_eternity.js 2.1.3
 
 Source: https://github.com/Patashu/break_eternity.js

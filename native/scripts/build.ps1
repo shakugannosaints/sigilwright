@@ -20,7 +20,9 @@ Copy-Item -LiteralPath (Join-Path $nativeRoot 'assets') -Destination $stage -Rec
 Copy-Item -LiteralPath (Join-Path $nativeRoot 'README.md') -Destination $stage
 Copy-Item -LiteralPath (Join-Path $nativeRoot 'baseline.json') -Destination $stage
 Copy-Item -LiteralPath (Join-Path $nativeRoot 'reports\m1-validation.json') -Destination $stage
+Copy-Item -LiteralPath (Join-Path $nativeRoot 'reports\m2-validation.json') -Destination $stage
 Copy-Item -LiteralPath (Join-Path $nativeRoot 'crates\sigil-core\THIRD_PARTY_NUMBERS.md') -Destination $stage
+Copy-Item -LiteralPath (Join-Path $nativeRoot 'crates\sigil-core\third_party') -Destination $stage -Recurse
 [IO.File]::WriteAllText((Join-Path $stage 'portable.txt'),'Store application data beside this portable executable.')
 $metadata=(& cargo metadata --manifest-path (Join-Path $nativeRoot 'Cargo.toml') --locked --format-version 1 | ConvertFrom-Json)
 if($LASTEXITCODE -ne 0){throw 'Dependency metadata failed'}

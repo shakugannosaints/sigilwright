@@ -1,6 +1,6 @@
 # 技术交接
 
-- Rust 原生迁移工作区位于 `native/`，当前交付阶段为 M1 原生工坊；范围、核心契约、继续顺序和独立验收边界见 [原生迁移](native-migration.md)。网页源码基线固定为 `d1667bb6`，二维经济／玩法延续当前网页；原生通用阵律和战役仍按文档迁移。开发及打包入口见 `native/README.md`；Rust 1.91.1，构建目标优先放 `F:/temp/codex/sigilwright-native-target`。保持原生与网页构建入口独立，现有 `source:package` 继续生成网页部署包。
+- Rust 原生迁移工作区位于 `native/`，当前为 M1 原生工坊与 M2 几何／引用核心；范围、核心契约和继续顺序见 [原生迁移](native-migration.md)。网页基线固定为 `d1667bb6`，完整阵律、经济与战役继续按该基线迁移。原生数学内核固定 V8 13.6 求值顺序，`libm=0.2.16` 与 `zh-CN` ICU 排序经过精确对照；改平台或依赖后重跑 oracle。引用正文的原始属性顺序参与缓存身份，raw／typed 文档成对替换；`ReferenceProgram::reuse` 由调用者先确认上下文等价。开发入口见 `native/README.md`；Rust 1.91.1，构建目标使用 `F:/temp/codex/sigilwright-native-target`。原生与网页构建入口独立，现有 `source:package` 继续生成网页部署包。
 
 - 地脉收益与绘图术语由 `ui/kit/glossary.ts` 的 `LEY_REWARD_TERMS`、`LEY_TOOL_TERMS` 统一注册；Wiki 的局部 `glossary` 块复用同一名称与定义，全文检索遵循同一过滤。收益术语跳转到「阵位图 → 从支撑强度到地脉倍率」，绘图术语跳转到「精构地脉 → 绘图与保存」。悬停只展示首句，因此定义和功能应在首句内完成；支撑强度、支撑份额、支撑得分、地脉倍率分别对应权重、分配份额、调整后合计与最终乘数。
 

@@ -10,7 +10,8 @@ fn main() {
 fn run() -> Result<(), String> {
     let args: Vec<String> = std::env::args().skip(1).collect();
     match args.first().map(String::as_str) {
-        Some("inspect") | Some("bench") | Some("fresh-chain") | Some("share") => {
+        Some("inspect") | Some("bench") | Some("fresh-chain") | Some("share")
+        | Some("physical") => {
             let path = args.get(1).ok_or("需要图稿／存档文件路径")?;
             let raw = std::fs::read_to_string(path).map_err(|e| e.to_string())?;
             let imported = exchange::import_text(&raw)?;
@@ -19,6 +20,69 @@ fn run() -> Result<(), String> {
                 .iter()
                 .map(|(id, _, doc)| (id.clone(), doc.clone()))
                 .collect();
+            if args[0] == "physical" {
+                use sigil_core::{
+                    contour::GeometryWork,
+                    features::{FeatureContext, anchored_shapes, build_features},
+                    geometry::resolve_document,
+                    ink::shape_paths,
+                    regions::{region_geometry, region_rotations},
+                    symmetry::SymmetryEngine,
+                };
+                let precision = args
+                    .get(2)
+                    .map(|v| v.parse::<f64>())
+                    .transpose()
+                    .map_err(|e| e.to_string())?
+                    .unwrap_or(0.12);
+                let cancel = AtomicBool::new(false);
+                let mut reports = Vec::new();
+                for (id, name, doc) in &imported.documents {
+                    let start = std::time::Instant::now();
+                    let resolved = resolve_document(doc, &cancel)?;
+                    let f = build_features(
+                        &resolved,
+                        &FeatureContext {
+                            precision,
+                            sub: None,
+                        },
+                        sigil_core::math::EPS,
+                        &cancel,
+                    )?;
+                    let mut paths = Vec::new();
+                    let mut seen = Vec::new();
+                    for source in f.active_shapes() {
+                        for id in f
+                            .aliases
+                            .get(&source.id)
+                            .cloned()
+                            .unwrap_or_else(|| vec![source.id.clone()])
+                        {
+                            if seen.contains(&id) {
+                                continue;
+                            }
+                            seen.push(id.clone());
+                            if let Some(shape) = f.paint.get(&id).or_else(|| f.src.get(&id)) {
+                                paths.extend(shape_paths(shape)?);
+                            }
+                        }
+                    }
+                    let axes = if let Some(body) = &f.geometry {
+                        SymmetryEngine::default().reflection_axes(
+                            body,
+                            &mut GeometryWork::new(Some(&cancel), 20_000_000),
+                        )?
+                    } else {
+                        vec![]
+                    };
+                    let physical =
+                        region_geometry(&paths, f.boundaries.outlines.clone(), &axes, &cancel)?;
+                    let rotations = region_rotations(&physical, &cancel)?;
+                    reports.push(serde_json::json!({"id":id,"name":name,"elapsedMs":start.elapsed().as_secs_f64()*1000.0,"shapes":f.shapes,"active":f.active_shapes().map(|s|&s.id).collect::<Vec<_>>(),"aliases":f.aliases,"junctions":f.points,"anchored":anchored_shapes(&f).iter().map(|s|&s.id).collect::<Vec<_>>(),"symmetry":f.geometry.as_ref().map(|g|serde_json::json!({"order":g.order,"continuous":g.order.is_infinite(),"axis":g.axis,"reflectionAxes":axes})),"boundaries":f.boundaries,"physical":physical,"regionRotations":rotations}));
+                }
+                println!("{}",serde_json::to_string_pretty(&serde_json::json!({"sourceCommit":sigil_core::SOURCE_COMMIT,"algorithmVersion":sigil_core::ALGORITHM_VERSION,"scope":"Resolved ordinary drawing physical facts; rule rewards and campaign economy are separate","economySupported":false,"reports":reports})).map_err(|e|e.to_string())?);
+                return Ok(());
+            }
             if args[0] == "share" {
                 let (id, name, doc) = imported.documents.first().ok_or("需要图稿")?;
                 let names = imported
@@ -82,6 +146,29 @@ fn run() -> Result<(), String> {
             let n = LayeredNumber::parse(args.get(1).ok_or("需要数值")?)?;
             println!("{n}");
         }
+        Some("ley") => {
+            let raw = std::fs::read_to_string(args.get(1).ok_or("需要地脉请求 JSON 文件")?)
+                .map_err(|e| e.to_string())?;
+            let request: serde_json::Value =
+                serde_json::from_str(&raw).map_err(|e| e.to_string())?;
+            let state = serde_json::from_value(request.get("state").cloned().ok_or("缺少 state")?)
+                .map_err(|e| e.to_string())?;
+            let points = serde_json::from_value::<Vec<sigil_core::ley::LeyPoint>>(
+                request.get("points").cloned().ok_or("缺少 points")?,
+            )
+            .map_err(|e| e.to_string())?;
+            let context = if let Some(value) = request.get("context") {
+                serde_json::from_value(value.clone()).map_err(|e| e.to_string())?
+            } else {
+                sigil_core::ley::LeyContext::default()
+            };
+            let result =
+                sigil_core::ley::analyze_ley(&state, &points, &context, &AtomicBool::new(false))?;
+            println!(
+                "{}",
+                serde_json::to_string_pretty(&result).map_err(|e| e.to_string())?
+            );
+        }
         Some("backup-list") | Some("backup-export") => {
             let path = args.get(1).ok_or("需要 SQLite 数据库路径")?;
             let db = rusqlite::Connection::open_with_flags(
@@ -118,7 +205,7 @@ fn run() -> Result<(), String> {
             }
         }
         _ => println!(
-            "sigil-tools inspect FILE | bench FILE [SAMPLES] | fresh-chain FILE [SECONDS] | number VALUE | backup-list DATABASE | backup-export DATABASE SHA256 OUTPUT"
+            "sigil-tools inspect FILE | physical FILE [PRECISION] | ley REQUEST.json | bench FILE [SAMPLES] | fresh-chain FILE [SECONDS] | share FILE | number VALUE | backup-list DATABASE | backup-export DATABASE SHA256 OUTPUT"
         ),
     }
     Ok(())

@@ -239,7 +239,7 @@ pub fn export_design(name: &str, doc: &SigilDoc) -> Result<String, String> {
             let source = serde_json::to_value(s).unwrap();
             let rounded: serde_json::Map<String, Value> =
                 s.p.iter()
-                    .map(|(k, v)| (k.clone(), json!((v * 1e6 + 0.5).floor() / 1e6)))
+                    .map(|(k, v)| (k.clone(), json!(crate::math::js_round(v * 1e6) / 1e6)))
                     .collect();
             let mut o = json!({"i":s.seq,"p":s.prim,"v":rounded});
             for (a, b) in [("name", "n"), ("bind", "b"), ("ink", "k"), ("paint", "q")] {

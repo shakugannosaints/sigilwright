@@ -552,7 +552,7 @@ fn js_log10(mut x: f64) -> f64 {
     z + y * f64::from_bits(0x3fd34413509f6000)
 }
 
-fn js_ln(mut x: f64) -> f64 {
+pub(crate) fn js_ln(mut x: f64) -> f64 {
     if x == 0.0 {
         return f64::NEG_INFINITY;
     }

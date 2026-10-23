@@ -1,0 +1,260 @@
+{
+  "stage": "M2 physical and finite-reference core foundations",
+  "generatedAt": "2026-10-23T15:06:43.681Z",
+  "webBaseline": "d1667bb6a7a0922572942a0bce79ee71b2b79282",
+  "webSourceDiff": "unchanged",
+  "nativeCodeSha256": "d04a1e716c4207bdd435f4e00dc3b6ae350451c8af9260bee23d578a3286e7f6",
+  "checks": {
+    "workspacePassed": 101,
+    "workspaceFailed": 0,
+    "clippyWarnings": 0,
+    "releaseMathPassed": 6,
+    "exactTrigProbes": 2771,
+    "exactElementaryProbes": 7408,
+    "exactNaNPolicy": "Finite values, signed zero and infinities compare complete bits; NaN compares category"
+  },
+  "capabilities": [
+    "Primitive metadata, intersections, streaming point clusters, physical contour identity",
+    "Features, anchors, boundary provenance, reconstructed straight/circular outlines",
+    "Half-edge faces, enclosure/annulus/shared/tangent/rotation/opposition relations",
+    "Work domains and interweave speed/yield",
+    "Recursive symmetry and bijective correspondence",
+    "Ley geometry, unified shared support, occupancy, named proofs and spellcraft",
+    "Amplifier physical grammar and core-overlap tax",
+    "Lazy finite ReferenceProgram, authorized cycles, content identities and canonical references"
+  ],
+  "evidenceNormalization": [
+    "Contact-curve object reference multiplicity is normalized by geometric value in region/work-domain comparisons; source and edge provenance and discrete outputs remain exact"
+  ],
+  "pending": [
+    "Complete rule registry, named detection and inscription integration",
+    "Full subarray economy, ink/paint settlement, Game/progression/automation/offline/speedrun",
+    "Historical save upgrade chain and complete semantic save roundtrip",
+    "Blueprint/ley/progression/product UI, IME and complete playthrough",
+    "Release end-to-end performance targets and integrated-GPU acceptance"
+  ],
+  "fixtures": [
+    {
+      "path": "crates/sigil-core/tests/amplifier_structure_vectors.json",
+      "bytes": 775819,
+      "sha256": "7a4fe7fd527844a21aba05f3bc0254c632aeb6a52ffd5afbe9428807e4ae12c8",
+      "arrays": {
+        "rows": 52
+      }
+    },
+    {
+      "path": "crates/sigil-core/tests/contour_vectors.json",
+      "bytes": 228546,
+      "sha256": "384eef18485ade742e9c1380dc5668aaa161c60a9d8cfe19dbd53b62bf41e700",
+      "arrays": {
+        "contour": 14,
+        "coverage": 4,
+        "index": 8,
+        "straight": 12,
+        "circular": 15
+      }
+    },
+    {
+      "path": "crates/sigil-core/tests/cost_vectors.json",
+      "bytes": 118666,
+      "sha256": "44dbb82a1a51bcf8c2a87608b1337c832395f68c29f8cd66488bbd39a197c4f7",
+      "arrays": {
+        "rows": 888
+      }
+    },
+    {
+      "path": "crates/sigil-core/tests/elementary_vectors.json",
+      "bytes": 496489,
+      "sha256": "fbc1b16d79dfae6e2f744ad22772f0230d1ae43a02ba1f5bdf69adca01b2b8f2",
+      "arrays": {
+        "rows": 7408
+      }
+    },
+    {
+      "path": "crates/sigil-core/tests/features_vectors.json",
+      "bytes": 622855,
+      "sha256": "5f426b1cd6167a2eaea180009fa1ce3143af3d77595bc7bcc9664b52fd2b5d12",
+      "arrays": {
+        "rows": 244
+      }
+    },
+    {
+      "path": "crates/sigil-core/tests/fresh_chain_vectors.json",
+      "bytes": 71502,
+      "sha256": "0c84314f2d4c5376e598b1de12fece77403249bbbf4e41f751004cac567343bc",
+      "arrays": {
+        "rows": 198
+      }
+    },
+    {
+      "path": "crates/sigil-core/tests/geometry_math_vectors.json",
+      "bytes": 2293394,
+      "sha256": "aa0bd660196272dbdb67b2ea0117b031e504d5a7fa6fa5e53957f5dab291c9c6",
+      "arrays": {
+        "intersections": 2116,
+        "nearest": 92,
+        "pieces": 621,
+        "clusters": 29,
+        "vectors": 617,
+        "facts": 444,
+        "incircles": 48,
+        "hexagrams": 6,
+        "keys": 14
+      }
+    },
+    {
+      "path": "crates/sigil-core/tests/geometry_vectors.json",
+      "bytes": 802454,
+      "sha256": "0326d534d1d9f7f7b899388470d61f88d443533b1c1b8488ba414ffe876e7663",
+      "arrays": {
+        "primitives": 52,
+        "bindings": 45
+      }
+    },
+    {
+      "path": "crates/sigil-core/tests/graph_vectors.json",
+      "bytes": 1038405,
+      "sha256": "15bd0f1d2c5cbb9f22e6526f74768c19f4c9bbdc33482f3adc36f4956b0d80c9",
+      "arrays": {
+        "elements": 15,
+        "rows": 870,
+        "routes": 6
+      }
+    },
+    {
+      "path": "crates/sigil-core/tests/ley_vectors.json",
+      "bytes": 1464149,
+      "sha256": "b84812808b347e4228958d9c4a85ccb4055778a6d2202c5b781cfd1bd04e7199",
+      "arrays": {
+        "source": 6,
+        "rows": 234,
+        "settleRows": 9,
+        "incidenceRows": 5
+      }
+    },
+    {
+      "path": "crates/sigil-core/tests/number_vectors.json",
+      "bytes": 779680,
+      "sha256": "95a8e8287968ad8bed0808fa18b65539b737a23cbcb66374a2a9f1492af26dc0",
+      "arrays": {
+        "rows": 12033
+      }
+    },
+    {
+      "path": "crates/sigil-core/tests/ordering_vectors.json",
+      "bytes": 60236,
+      "sha256": "69faeb52836bc316b72001c6b5848d9186aaf195c818768a766b94d7f08ccb52",
+      "arrays": {
+        "comparisons": 676,
+        "numbers": 12,
+        "objects": 4
+      }
+    },
+    {
+      "path": "crates/sigil-core/tests/overlap_vectors.json",
+      "bytes": 739398,
+      "sha256": "be99f2ebe987cd3e33e76d76815acb5d57a28da6c366a6e866065f92c8082fd1",
+      "arrays": {
+        "rows": 68
+      }
+    },
+    {
+      "path": "crates/sigil-core/tests/reference_vectors.json",
+      "bytes": 420659,
+      "sha256": "dc083a6049ed3811fe6853b7852ae4440f4f50b260f4f83f6993a41f8563d446",
+      "arrays": {
+        "suites": 13
+      }
+    },
+    {
+      "path": "crates/sigil-core/tests/region_vectors.json",
+      "bytes": 11909880,
+      "sha256": "875d41f8da05093e8fb05a401f985dde0329ee791eb27e6ebf5e2906f8bbbc1c",
+      "arrays": {
+        "rows": 49
+      }
+    },
+    {
+      "path": "crates/sigil-core/tests/sub_contract_vectors.json",
+      "bytes": 100730,
+      "sha256": "9a38292046038e900d900f24a9f0c1ae674c17e38908101d6e1b62063eafd404",
+      "arrays": {
+        "contents": 31,
+        "libraries": 12,
+        "canonicals": 45,
+        "policies": 15,
+        "qualities": 80
+      }
+    },
+    {
+      "path": "crates/sigil-core/tests/symmetry_vectors.json",
+      "bytes": 118951,
+      "sha256": "58d001aeefc38f4ddf493523daef21393c37e9d66dc038339aa700b4722f716f",
+      "arrays": {
+        "bodies": 20,
+        "pairs": 5,
+        "equalities": 315,
+        "subTests": 36
+      }
+    },
+    {
+      "path": "crates/sigil-core/tests/transcendental_vectors.json",
+      "bytes": 225867,
+      "sha256": "d61d0dab6879df9f9131c8868a71c67bdde925ec129d45404bb3b6e7f48b786a",
+      "arrays": {
+        "rows": 2771
+      }
+    },
+    {
+      "path": "crates/sigil-core/tests/work_domains_vectors.json",
+      "bytes": 3108325,
+      "sha256": "cbb3963dad003378924ac2d0c6d760d7883132154ab6ef554665e32334b8bfeb",
+      "arrays": {
+        "rows": 49
+      }
+    }
+  ],
+  "nativeCodeHashNormalization": "UTF-8 source with CRLF normalized to LF",
+  "releaseSmoke": {
+    "physical": {
+      "fixture": "fixtures/flower.json",
+      "activeShapes": 8,
+      "regions": 54,
+      "relations": 111,
+      "performanceScope": "Single geometry inspection; complete-game performance acceptance remains pending"
+    },
+    "graphics": [
+      {
+        "backend": "dx12",
+        "path": "reports/m2-dx12.png",
+        "sha256": "a8efd4f644b0b1f2261974b46d77995691de644e7aadd49480561c6878d62020",
+        "result": "45-frame native window, capture and saved shutdown passed; capture visually inspected"
+      },
+      {
+        "backend": "vulkan",
+        "path": "reports/m2-vulkan.png",
+        "sha256": "aaaf450093f38d69c334a28cb499ffeeaf6758c07133727fb251bfd68e3440aa",
+        "result": "45-frame native window, capture and saved shutdown passed; capture visually inspected"
+      }
+    ],
+    "webInterop": {
+      "oracle": "actual web readDesignShare validation",
+      "results": [
+        {
+          "file": "triangle.swd",
+          "format": "SWD1",
+          "webAccepted": true,
+          "documents": 1,
+          "shapes": 1
+        },
+        {
+          "file": "nested.swdp",
+          "format": "SWDP1",
+          "webAccepted": true,
+          "documents": 2,
+          "shapes": 14
+        }
+      ]
+    }
+  }
+}

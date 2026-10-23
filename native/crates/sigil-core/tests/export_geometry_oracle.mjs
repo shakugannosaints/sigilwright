@@ -25,6 +25,7 @@ try {
       family: g.family, curves: g.curves, vertices: g.vertices, anchor_points: g.anchorPoints,
       center: g.center ?? null, radius: g.radius ?? null, sides: g.sides ?? null,
       size: g.size, extent: g.extent, star_inner: g.star?.inner ?? null,
+      arc:g.arc ?? null, curve:g.curve ?? null, star:g.star ?? null, snaps:g.snaps,
     } });
     return s;
   };

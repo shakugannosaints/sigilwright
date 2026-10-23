@@ -6,6 +6,8 @@ Rust 原生桌面迁移的首个可运行版本。窗口使用 eframe/egui，法
 
 「新建三角链示例」展示独立的新档三角阵→凝聚器试算。它使用明确限定的初始状态，输入能力边界由实际 TypeScript 差分样本验证。原生战役、完整阵律、地脉收益、蓝图编辑、自动化及毕业后系统仍在后续迁移阶段；完整验收清单见 `../docs/native-migration.md`。
 
+M2 核心现包含二维相交与轮廓拼合、区域及关系、递归对称、加工域、地脉共同支撑和占位、增幅结构证据、重叠税及有限引用程序。无窗口 CLI 提供独立的物理事实和地脉分析入口；桌面游戏流程按里程碑逐步接入这些已验证模块。
+
 ## 运行
 
 Windows 包解压后运行 `sigilwright-native.exe`。包内 `portable.txt` 启用程序旁的 `data/` 数据目录，也可显式指定：
@@ -30,14 +32,20 @@ cargo run --manifest-path native/Cargo.toml --release -p sigil-desktop -- --data
 
 `Cargo.lock` 固定依赖。`baseline.json` 固定网页源码提交和夹具 SHA-256；`scripts/capture-baseline.mjs` 检查网页源码后重新导出交换文件。`crates/sigil-core/tests/*generate.mjs` 与 `export_*oracle.mjs` 直接执行真实 TypeScript 定义生成对照数据。
 
+M2 验证清单位于 `reports/m2-validation.json`，包含本地测试计数、release 数学 gate、代码散列、各对照夹具散列和剩余产品范围。`scripts/capture-core-evidence.mjs` 在完成验证命令后整理对应日志。数学内核与排序的来源及许可分别随代码和 `THIRD_PARTY_NUMBERS.md` 保留。
+
 ```powershell
 node native/scripts/capture-baseline.mjs
 cargo run --manifest-path native/Cargo.toml --release -p sigil-tools -- bench native/fixtures/nested.swdp 20
 cargo run --manifest-path native/Cargo.toml --release -p sigil-tools -- fresh-chain native/fixtures/triangle.swd 60
+cargo run --manifest-path native/Cargo.toml --release -p sigil-tools -- physical native/fixtures/flower.json
+cargo run --manifest-path native/Cargo.toml --release -p sigil-tools -- ley 地脉请求.json
 powershell -NoProfile -File native/scripts/build.ps1
 ```
 
 `bench` 测显示路径生成，报告单列测量边界；完整几何规则、经济与帧时间各有独立基准。图形冒烟使用 `WGPU_BACKEND=dx12`／`vulkan`，配合 `--import FILE --smoke-frames 45 --capture OUTPUT.png`，截图完成及保存确认后退出。
+
+`physical FILE [PRECISION]` 输出普通图稿的有效性、支撑、对称、区域与关系，默认精度为新档的 0.12。子阵完整结算由后续有限引用解析器提供。`ley REQUEST.json` 接受 `{ "state": { "pos": {}, "lines": [] }, "points": [], "context": { "tol": 0.003, "maxLines": 4 } }`，其中 point 使用 `{ "id": "n1", "x": 0, "y": 0, "gen": true }`。
 
 ## 存储和恢复
 
