@@ -10,7 +10,7 @@ import { fmtMul } from '../../core/math/format'
 const base = BAL.ch5
 const context: LeyCtx = { tol: base.tol, maxLines: 24, tune: (_key, fallback) => fallback, namedActive: () => false,
   spellcraft: { tangent: true, orbit: true, junction: true, strength: 1, familyStrength: { tangent: 1, orbit: 1, junction: 1 },
-    strokeValue: base.supportCap * base.rules.line + base.rules.ratio, crossingValue: base.crossCap * (base.rules.cross - 1) } }
+    crossingValue: base.rules.cross - 1 } }
 
 export function LeySpellcraftExample({ id }: { id: string }) {
   const e = SPELLCRAFT_EXAMPLES.find(e => e.id === id)!

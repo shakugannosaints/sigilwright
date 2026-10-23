@@ -1,3 +1,5 @@
+import { LEY_GEOMETRY_TOL } from '../../core/ley/geometry'
+
 /**
  * Economy coefficients and historical campaign tables. Current planar campaign
  * bills (including coloring) live in planar-prices.ts; coloring milestones in paint-balance.ts.
@@ -570,14 +572,15 @@ export const BAL = {
     /** Ward tier V: lifetime seals and rewrite levels. */
     ward: { sealTotal: 10, rewrites: 3 },
     /** Ley point-to-line tolerance (unit disk). */
-    tol: 0.02,
+    tol: LEY_GEOMETRY_TOL,
     /** Ley lines available at the start (stars and rewrites add more). */
     lines: 4,
-    rules: { line: 0.4, cross: 1.5, ratio: 0.5, ratioTol: 0.02 },
+    rules: { line: 0.4, cross: 1.5, ratio: 0.5, ratioTol: 0.08 },
+    /** Evidence weights at earned line/ratio tuning 0.9/1.5 are 1.4/0.8. */
+    supportScale: { line: 14 / 9, ratio: 8 / 15 },
     /** Free routing nodes cannot buy unbounded production: geometry rewards saturate. */
     supportCap: 3,
-    crossCap: 3,
-    named: { quad: 1.3, grid: 1.6, pappus: 2, desargues: 2.5 },
+    named: { quad: 2.4279615658506373, grid: 12.343678823028288, pappus: 28.343864414177006, desargues: 91.37910973615122 },
     /** Unity seals × (1 + sealLey × log₂ mean generator ley multiplier). */
     sealLey: 0.25,
     research: {

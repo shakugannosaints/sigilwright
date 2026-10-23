@@ -130,7 +130,10 @@ leyExample('ley-line',[{x:-.5,y:0},{x:0,y:0},{x:.5,y:0}],[[0,2]],['ley.line'])
 leyExample('ley-cross',[{x:-.5,y:0},{x:0,y:0},{x:.5,y:0},{x:0,y:-.5},{x:0,y:.5}],[[0,2],[3,4]],['ley.cross'])
 leyExample('ley-ratio',[{x:-.6,y:0},{x:-.2,y:0},{x:.6,y:0}],[[0,2]],['ley.ratio'])
 const through=(a:LeyVec,b:LeyVec):LeyLine=>({id:'',a,b}),cross=(a:LeyVec,b:LeyVec,c:LeyVec,d:LeyVec)=>lineCross(through(a,b),through(c,d))!
-const quad=[through({x:-.8,y:-.3},{x:.8,y:-.1}),through({x:-.6,y:-.8},{x:.2,y:.8}),through({x:.6,y:-.8},{x:-.2,y:.8}),through({x:-.8,y:.35},{x:.8,y:.2})]
+const quad=[0,50,100,150].map(degrees=>{
+  const a=degrees*Math.PI/180,p={x:.2*Math.cos(a),y:.2*Math.sin(a)}
+  return through(p,{x:p.x-Math.sin(a),y:p.y+Math.cos(a)})
+})
 const qp:LeyVec[]=[],qi:number[][]=[[],[],[],[]]
 for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){const p=lineCross(quad[i],quad[j])!;qi[i].push(qp.length);qi[j].push(qp.length);qp.push(p)}
 leyExample('ley-quad',qp,qi.map(ids=>[ids[0],ids.at(-1)!]),[],'quad')

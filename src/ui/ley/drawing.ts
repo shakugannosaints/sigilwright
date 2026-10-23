@@ -1,5 +1,5 @@
 import type { LeyLine, LeyVec } from '../../core/ley/ley'
-import { arcGeometry, distance, LEY_ARC_LIMIT, LEY_RADIUS, makeArc, polar, turn, validStroke } from '../../core/ley/geometry'
+import { arcGeometry, distance, LEY_ARC_LIMIT, LEY_GEOMETRY_TOL, LEY_RADIUS, makeArc, polar, turn, validStroke } from '../../core/ley/geometry'
 
 /** Extend a snapped centre by its footprint, so a through-stroke visibly crosses the whole array. */
 export function drawSegment(id: string, a: LeyVec, b: LeyVec, nodes: readonly LeyVec[]): LeyLine | null {
@@ -14,7 +14,7 @@ export function drawSegment(id: string, a: LeyVec, b: LeyVec, nodes: readonly Le
 
 export function drawArc(id: string, center: LeyVec, start: LeyVec, cursor: LeyVec, nodes: readonly LeyVec[]): LeyLine | null {
   const radius = distance(center, start)
-  if (radius < LEY_RADIUS * 2) return null
+  if (radius <= LEY_GEOMETRY_TOL) return null
   const angle = Math.atan2(start.y - center.y, start.x - center.x)
   let end = Math.atan2(cursor.y - center.y, cursor.x - center.x)
   // Nodes on this radius are exact angular targets. The drawn radius remains fixed.

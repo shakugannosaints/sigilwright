@@ -119,7 +119,9 @@ export function strokeIntersections(a: LeyLine, b: LeyLine): LeyVec[] {
 
 export function tangentStroke(id: string, from: LeyVec, to: LeyVec, side: number): LeyLine | null {
   const d = distance(from, to)
-  if (d <= 2 * LEY_RADIUS + LEY_GEOMETRY_TOL) return null
+  // A tangent exists when the source centre lies outside the target circle.
+  // Occupancy affects settlement, independently of drawing this geometry.
+  if (d <= LEY_RADIUS) return null
   const angle = Math.atan2(to.y - from.y, to.x - from.x) + Math.sign(side || 1) * Math.asin(LEY_RADIUS / d)
   const length = Math.sqrt(d * d - LEY_RADIUS ** 2)
   const line: LeyLine = { id, kind: 'segment', a: polar(from, LEY_RADIUS * 1.4, angle + Math.PI), b: polar(from, length + LEY_RADIUS, angle) }

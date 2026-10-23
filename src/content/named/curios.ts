@@ -551,7 +551,7 @@ curio('peak', 6, ['itri'], f => {
 // ── Ley curios (Chapter V) ───────────────────────────────────────
 function leyCurio(key: 'ltrio' | 'lhub', detect: (m: LeyModel) => boolean): void {
   const id = `c.${key}`
-  defineLeyNamed({ id, nameKey: `ley.named.${id}`, flavorKey: `ley.named.${id}.flavor`, icon: 'junction', order: 100 + (key === 'ltrio' ? 0 : 1), bonus: 1, minor: { tier: 5, reward: BAL.curio[key] }, detect })
+  defineLeyNamed({ id, nameKey: `ley.named.${id}`, flavorKey: `ley.named.${id}.flavor`, icon: 'junction', order: 100 + (key === 'ltrio' ? 0 : 1), weight: 0, minor: { tier: 5, reward: BAL.curio[key] }, detect })
 }
 leyCurio('ltrio', m => {
   const A = m.active

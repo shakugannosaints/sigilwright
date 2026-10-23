@@ -8,15 +8,16 @@ import { applyReset } from '../src/core/economy/reset'
 import { deserialize, serialize } from '../src/core/save/save'
 import { modValue } from '../src/core/stats/stats'
 
-// These historical mastery directions predate coloring. The shared UI branch
-// alone does not imply the same modifier or migration contract.
+// Optional finite studies include the restored mastery directions and leycraft.
+// The shared UI branch alone does not imply the same migration contract.
 const restored = R.research.all().filter(r => r.id.startsWith('r.d.') && !r.campaign && r.branch === 'deepen' && (r.tier ?? 1) >= 2)
 const inventory = (g: Game) => Object.fromEntries(Object.entries(g.state.res).map(([id, n]) => [id, n.toString()]))
 
 describe('optional finite deepening research', () => {
-  it('restores all twenty directions while retired courses and work tuition stay retired', () => {
-    expect(restored).toHaveLength(20)
-    expect([2, 3, 4, 5, 6].map(tier => restored.filter(r => r.tier === tier).length)).toEqual([5, 5, 5, 3, 2])
+  it('includes the twenty restored directions and precise leycraft, retaining retired course status', () => {
+    expect(restored).toHaveLength(21)
+    expect(restored.map(r => r.id)).toContain('r.d.ley.spellcraft')
+    expect([2, 3, 4, 5, 6].map(tier => restored.filter(r => r.tier === tier).length)).toEqual([5, 5, 5, 4, 2])
     for (const r of R.research.all().filter(r => (r.tier ?? 1) >= 2 && /^r\.(course|album)\./.test(r.id)))
       expect(r.retired).toBe(true)
     expect(R.projects.all().flatMap(p => p.goals).some(goal => restored.some(r => r.id === goal.id))).toBe(false)

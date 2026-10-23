@@ -66,12 +66,13 @@ describe('progression feedback contracts', () => {
     const line = [{ id: 'l', a: { x: -1, y: 0 }, b: { x: 1, y: 0 } }]
     const ctx = { tol: 0.02, maxLines: 20, tune: (_k: string, fallback: number) => fallback }
     const run = (p: LeyPoint[]) => analyzeLey(p, line, ctx, R.leyRules.all(), R.leyNamed.all())
-    expect(run(points(1000)).mul.p0).toBe(run(points(5)).mul.p0)
-    const coincident = points(1000).map(p => ({ ...p, x: 0 }))
+    expect(run(points(64)).mul.p0).toBeLessThan(run(points(5)).mul.p0)
+    const coincident = points(64).map(p => ({ ...p, x: 0 }))
     expect(run(coincident).model.active).toHaveLength(0)
     expect(run(coincident).mul.p0).toBe(1)
     const spread = points(3), colocated = [...spread, { ...spread[0], id: 'copy', gen: true }]
-    expect(run(colocated).mul.copy).toBe(run(spread).mul.p0)
+    expect(run(colocated).mul.copy).toBe(run(colocated).mul.p0)
+    expect(run(colocated).mul.copy).toBeLessThan(run(spread).mul.p0)
   })
   it('scalar child quality survives unrelated edits and refreshes when the real child changes', () => {
     const g = advanced()

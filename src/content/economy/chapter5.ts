@@ -2,7 +2,6 @@ import { defineResearch, defineStar, defineStat, defineUpgrade, defineWardTier }
 import type { WardRequirement } from '../../core/economy/types'
 import type { Modifier } from '../../core/stats/stats'
 import { BAL } from './balance'
-import { FMT } from './research'
 
 // Chapter V — ward tier V «Ley»: the ley map. Every blueprint node gets a place on a disk; straight
 // ley lines through three or more nodes multiply generator output, and the mean multiplier of the
@@ -48,9 +47,10 @@ const leyDeepen = (key: keyof typeof C5.deepen, base: number, fmt: (v: number) =
     col, row: 5, tier: T5,
   })
 }
-leyDeepen('line', C5.rules.line, FMT.pct, 0)
-leyDeepen('cross', C5.rules.cross, FMT.mul, 1)
-leyDeepen('ratio', C5.rules.ratio, FMT.pct, 2)
+const supportText = (value: number) => String(Number(value.toPrecision(4)))
+leyDeepen('line', C5.rules.line, value => supportText(value * C5.supportScale.line), 0)
+leyDeepen('cross', C5.rules.cross, value => supportText(value - 1), 1)
+leyDeepen('ratio', C5.rules.ratio, value => supportText(value * C5.supportScale.ratio), 2)
 
 // ── Fifth constellation (stardust, ward tier V) ─────────────────
 const S5 = C5.stars

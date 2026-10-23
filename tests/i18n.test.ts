@@ -55,6 +55,7 @@ function requiredKeys(): Set<string> {
       if (/\.(mp3|woff2|css|png|svg|ts|tsx)$/.test(k)) continue
       if(['dimension.ending','dimension.exampleFolder','dimension.migrated','dimension.notice','dimension.arrivalPending'].includes(k))continue // Persisted flags are not UI labels.
       if (k in PANEL_DEFAULTS) continue // Layout identities are not translation keys.
+      if (k.startsWith('tool.prim.') && R.primitives.has(k.slice('tool.prim.'.length))) continue // Persisted tool unlock flags.
       if (k.startsWith('rule.') && R.rules.get(k.slice(5))) continue
       keys.add(k)
     }

@@ -1,0 +1,127 @@
+{
+  "date": "2026-10-23",
+  "success": true,
+  "testFiles": 22,
+  "tests": 430,
+  "files": [
+    {
+      "file": "tests/bonus-descriptions.test.ts",
+      "tests": 24,
+      "status": "passed"
+    },
+    {
+      "file": "tests/chapter5.test.ts",
+      "tests": 16,
+      "status": "passed"
+    },
+    {
+      "file": "tests/curios.test.ts",
+      "tests": 56,
+      "status": "passed"
+    },
+    {
+      "file": "tests/deepening-restoration.test.ts",
+      "tests": 31,
+      "status": "passed"
+    },
+    {
+      "file": "tests/generator-switch.test.ts",
+      "tests": 18,
+      "status": "passed"
+    },
+    {
+      "file": "tests/i18n.test.ts",
+      "tests": 4,
+      "status": "passed"
+    },
+    {
+      "file": "tests/ley-cache.test.ts",
+      "tests": 12,
+      "status": "passed"
+    },
+    {
+      "file": "tests/ley-line-share.test.ts",
+      "tests": 2,
+      "status": "passed"
+    },
+    {
+      "file": "tests/ley-presets.test.ts",
+      "tests": 6,
+      "status": "passed"
+    },
+    {
+      "file": "tests/ley-snap.test.ts",
+      "tests": 10,
+      "status": "passed"
+    },
+    {
+      "file": "tests/ley-spellcraft.test.ts",
+      "tests": 15,
+      "status": "passed"
+    },
+    {
+      "file": "tests/ley-support.test.ts",
+      "tests": 16,
+      "status": "passed"
+    },
+    {
+      "file": "tests/named-collection-ui.test.tsx",
+      "tests": 7,
+      "status": "passed"
+    },
+    {
+      "file": "tests/named-discovery-save.test.ts",
+      "tests": 19,
+      "status": "passed"
+    },
+    {
+      "file": "tests/named-discovery.test.ts",
+      "tests": 9,
+      "status": "passed"
+    },
+    {
+      "file": "tests/progression-rebalance.test.ts",
+      "tests": 13,
+      "status": "passed"
+    },
+    {
+      "file": "tests/reference-examples.test.ts",
+      "tests": 138,
+      "status": "passed"
+    },
+    {
+      "file": "tests/research-pricing.test.ts",
+      "tests": 6,
+      "status": "passed"
+    },
+    {
+      "file": "tests/sidebar-bonuses.test.ts",
+      "tests": 10,
+      "status": "passed"
+    },
+    {
+      "file": "tests/wiki-content-coverage.test.ts",
+      "tests": 5,
+      "status": "passed"
+    },
+    {
+      "file": "tests/wiki-reference.test.ts",
+      "tests": 7,
+      "status": "passed"
+    },
+    {
+      "file": "tests/wiki-tooltip.test.tsx",
+      "tests": 6,
+      "status": "passed"
+    }
+  ],
+  "build": {
+    "command": "pnpm build",
+    "typecheck": "passed",
+    "vite": "passed",
+    "bundleBudget": "passed",
+    "sharingMetadata": "passed"
+  },
+  "auditCheckJs": "passed",
+  "uiValidation": "Static React rendering in both locales, public drawing APIs and executable Wiki examples."
+}

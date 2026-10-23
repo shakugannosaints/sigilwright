@@ -130,22 +130,23 @@ describe('bonus descriptions follow settlement', () => {
   for (const id of ['ley.line', 'ley.cross', 'ley.ratio']) it.each(locales)(`${id} follows purchased research and stars in %s`, locale => {
     setLocale(locale)
     const g = readyGame(), rule = R.leyRules.must(id), model = leyModel(g, id)
-    const key = id === 'ley.cross' ? 'hub' : 'p0'
     const check = () => {
-      const desc = leyRuleDesc(rule, g.leyCtx())
-      const percents = [...desc.matchAll(/(\d+(?:\.\d+)?)%/g)].map(m => Number(m[1]) / 100)
-      const per = percents[id === 'ley.ratio' ? 1 : 0]
-      // Seven collinear nodes and five crossing lines exceed the support caps;
-      // the four-node spacing case matches just one of two adjacent gap pairs.
-      const count = id === 'ley.line' ? BAL.ch5.supportCap : id === 'ley.cross' ? BAL.ch5.crossCap : .5
-      expect(rule.evaluate(model, g.leyCtx())[key]).toBeCloseTo(1 + per * count)
+      const ctx = g.leyCtx(), desc = leyRuleDesc(rule, ctx), per = rule.params!(ctx).weight
+      expect(desc).toContain(String(Number(per.toPrecision(3))))
+      const proofs = rule.evidence(model.geometry, ctx)
+      expect(proofs.length).toBeGreaterThan(0)
+      if (id === 'ley.ratio') expect(proofs[0].parts!['ley.ratio']).toBeCloseTo(per * .5, 12)
+      else for (const proof of proofs) expect(proof.weight).toBeCloseTo(per * (id === 'ley.line' ? BAL.ch5.supportCap : proof.tracks.length - 1), 12)
       expect(desc).not.toMatch(/\{\w+\}/)
       return per
     }
     const base = check()
+    const research = R.research.must(`r.d.${id}`)
+    expect(Number(research.show!(0).cur)).toBeCloseTo(base, 3)
     buyResearch(g, `r.d.${id}`)
     expect(check()).toBeGreaterThan(base)
     const studied = check()
+    expect(Number(research.show!(g.researchLevel(research.id)).cur)).toBeCloseTo(studied, 3)
     lightStar(g, `s5.${id.split('.')[1]}`)
     expect(check()).toBeGreaterThan(studied)
   })
@@ -159,7 +160,7 @@ describe('bonus descriptions follow settlement', () => {
     try {
       const html = renderToStaticMarkup(createElement(LeyMap))
       for (const r of R.leyRules.all()) expect(html).toContain(`data-search-text="${leyRuleDesc(r, g.leyCtx())}"`)
-      expect(html).not.toMatch(/\{(?:v|cap|tol)\}/)
+      expect(html).not.toMatch(/\{(?:v|cap|tol|weight)\}/)
     } finally { runtime.replaceGame(original) }
   })
 

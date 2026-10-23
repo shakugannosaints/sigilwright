@@ -23,7 +23,7 @@ describe('R7 curios', () => {
       expect(n.sample, n.id).toBeTypeOf('function')
       for (const m of n.bonus) expect(m.stat, n.id).toBe('start.mana')
     }
-    for (const n of R.leyNamed.all().filter(x => x.minor)) expect(n.bonus).toBe(1)
+    for (const n of R.leyNamed.all().filter(x => x.minor)) expect(n.weight).toBe(0)
     // Every curio reward key in the balance table is used by exactly one figure.
     const used = [...minors().map(n => n.id.replace('named.c.', '')), ...R.leyNamed.all().filter(n => n.minor).map(n => n.id.replace('c.', ''))]
     expect(used.sort()).toEqual(Object.keys(BAL.curio).sort())

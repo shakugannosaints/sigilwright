@@ -1,3 +1,4 @@
+import { LEY_SETTLEMENT } from '../../core/ley/support'
 import { PAINT_STARS } from '../../core/paint/stars'
 import { R } from '../../core/registry'
 import { BAL } from '../../content/economy/balance'
@@ -46,9 +47,9 @@ export function wikiText(key: string): string {
     coreNextDelta:Number(((paintCoefficient({version:1,mode:'planar',grade:1,budget:8,colors:[],laws:[],levels:{core:1}},'core')-.15)/1.15*100).toFixed(2)),
     ...(lawKey ? { name: lawKey, description: `${lawKey}.desc` } : {}),
     free: OVERLAP_FREE, retain: OVERLAP_RETAIN, length: inkCoverage(game).toFixed(3), feedReference: INK_FEED_REFERENCE, amplifierInkGain: AMPLIFIER_INK_GAIN,
-    leyLine: BAL.ch5.rules.line * 100, leyCross: (BAL.ch5.rules.cross - 1) * 100,
-    leyRatio: BAL.ch5.rules.ratio * 100, leyRatioTol: BAL.ch5.rules.ratioTol * 100,
-    leySupportCap: BAL.ch5.supportCap, leyCrossCap: BAL.ch5.crossCap,
+    leyLine: Number((BAL.ch5.rules.line * BAL.ch5.supportScale.line).toPrecision(4)), leyCross: BAL.ch5.rules.cross - 1,
+    leyRatio: Number((BAL.ch5.rules.ratio * BAL.ch5.supportScale.ratio).toPrecision(4)), leyRatioTol: BAL.ch5.rules.ratioTol * 100,
+    leySupportCap: BAL.ch5.supportCap, leyRadius: LEY_SETTLEMENT.radius, leyOverlap: LEY_SETTLEMENT.overlap, leyScale: LEY_SETTLEMENT.scale,
     regionGain: REGION_GAIN, processingDensity: REGION_COLOR.density,
     processingReference: PROCESSING.reference, regionPaths: REGION_LIMITS.paths,
     processingGeometry:PROCESSING.methodGeometry,processingColor:PROCESSING.methodColor,

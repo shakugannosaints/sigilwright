@@ -4,9 +4,9 @@ import { MobileSheet } from '../kit/MobileSheet'
 import { placeLabels } from './labels'
 import { memo, useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { R } from '../../core/registry'
-import { fmtMul } from '../../core/math/format'
+import { fmt, fmtMul, fmtPct } from '../../core/math/format'
 import { type LeyLine, type LeyState, type LeyVec } from '../../core/ley/ley'
-import { arcGeometry, LEY_RADIUS, strokePath, strokePoints, tangentStroke, validStroke } from '../../core/ley/geometry'
+import { arcGeometry, LEY_GEOMETRY_TOL, LEY_RADIUS, strokePath, strokePoints, tangentStroke, validStroke } from '../../core/ley/geometry'
 import { analyzeSpellcraft } from '../../core/ley/spellcraft'
 import { LEY_SHARE_LINE_LIMIT } from '../../core/ley/share'
 import { drawArc, drawSegment, moveEndpoint } from './drawing'
@@ -245,7 +245,7 @@ export function LeyMap() {
     if (tool === 'arc') {
       const s = snap(p, ley.lines, pts, false, snapIndex)
       if (!arcCenter) { setArcCenter(clampDisk(s.p)); setPointer(s.p); return }
-      if (!arcStart) { if (d2(arcCenter, s.p) > LEY_RADIUS * 2) setArcStart(s.p); return }
+      if (!arcStart) { if (d2(arcCenter, s.p) > LEY_GEOMETRY_TOL) setArcStart(s.p); return }
       const line = drawArc('draft', arcCenter, arcStart, p, pts)
       if (line) { appendStroke(line); setArcStart(null) }
       return
@@ -372,7 +372,7 @@ export function LeyMap() {
   const preview: LeyLine | null = tool === 'tangent' && from && target && from !== target ? tangentStroke('preview', from, target, tangentSide)
     : tool === 'arc' && arcCenter && arcStart && pointer ? drawArc('preview', arcCenter, arcStart, pointer, pts)
     : drag?.kind === 'draw' && d2(drag.start, drag.cur) > .01 ? drag.finite ? drawSegment('preview', drag.start, drag.cur, pts) : { id: 'preview', a: drag.start, b: drag.cur } : null
-  const previewRelations = preview?.kind ? analyzeSpellcraft(pts, [...ley.lines, preview].slice(0, maxLines), game.leyCtx().spellcraft).relations.length : null
+  const previewRelations = preview ? analyzeSpellcraft(pts, [...ley.lines, preview].slice(0, maxLines), game.leyCtx().spellcraft).relations.length : null
   /** Lines as shown: a moved selection or a dragged handle follows the pointer. */
   const shownLines: LeyLine[] = ley.lines.map(l => {
     if (drag?.kind === 'move' && drag.moved && drag.ids.includes(l.id)) {
@@ -482,7 +482,7 @@ export function LeyMap() {
             const n = nodesById.get(q.id)
             const mul = an.mul[q.id] ?? 1
             const design = n?.type === 'sigil' && n.design ? game.state.designs[n.design] : undefined
-            const on = (an.model.degree.get(q.id) ?? 0) > 0 || (an.spellcraft.bonus[q.id] ?? 0) > 0
+            const on = mul > 1
             return (
               <g key={q.id} className={`ley-node ${q.gen ? 'gen' : 'aux'} ${on ? 'on' : ''} ${hoverNode === q.id ? 'hover' : ''} ${hoverPeers && !hoverPeers.has(q.id) ? 'dim' : ''}`} transform={`translate(${q.x},${-q.y})`}>
                 <circle className="ley-node-ring" r={LEY_RADIUS} />
@@ -600,7 +600,7 @@ export function LeyMap() {
                     <span className="an-name">{t(r.nameKey)}</span>
                     {h && <span className="an-note faint">{t('ley.points', { n: h.points })}</span>}
                     <span className="spacer" />
-                    <span className="an-val mono">{h ? fmtMul(h.mean) : '—'}</span>
+                    <span className="an-val mono">{h ? `+${fmtPct(h.mean - 1)}` : '—'}</span>
                   </div>
                 </Tip>
               )
@@ -612,12 +612,12 @@ export function LeyMap() {
               const collected = game.namedCollected(n.id, true)
               const now = collected && an.named.includes(n.id)
               return (
-                <Tip key={n.id} content={<TipBody title={t(n.nameKey)} body={collected ? n.minor ? curioRewardSummary(n.minor.reward) : t(`${n.nameKey}.desc`) : `${t('named.collection.reward')} ${n.minor ? curioRewardSummary(n.minor.reward) : t('toast.ley.named.body', { m: fmtMul(n.bonus) })} ${t('named.collection.preview')}`} flavor={n.flavorKey ? t(n.flavorKey) : undefined} />}>
+                <Tip key={n.id} content={<TipBody title={t(n.nameKey)} body={collected ? n.minor ? curioRewardSummary(n.minor.reward) : t(`${n.nameKey}.desc`) : `${t('named.collection.reward')} ${n.minor ? curioRewardSummary(n.minor.reward) : t('toast.ley.named.body', { weight: fmt(n.weight) })} ${t('named.collection.preview')}`} flavor={n.flavorKey ? t(n.flavorKey) : undefined} />}>
                   <button data-observed-ley-named={n.id} data-search-title={t(n.nameKey)} className={`an-line named ${now ? 'active' : collected ? '' : 'pending'}`} onClick={() => useUI.getState().focusCodex(`ley:${n.id}`)}>
                     <span className="an-ico"><Icon name={n.icon} size={14} /></span>
                     <span className="an-name">{t(n.nameKey)}</span>
                     <span className="spacer" />
-                    <span className="an-val mono">{collected ? now && !n.minor ? fmtMul(n.bonus) : t('named.collection.collected') : t(game.canCollectNamed(n.id, true) ? 'named.collection.ready' : 'named.collection.locked')}</span>
+                    <span className="an-val mono">{collected ? now && !n.minor ? t('ley.named.participants', { n: an.namedMembers[n.id]?.length ?? 0 }) : t('named.collection.collected') : t(game.canCollectNamed(n.id, true) ? 'named.collection.ready' : 'named.collection.locked')}</span>
                   </button>
                 </Tip>
               )

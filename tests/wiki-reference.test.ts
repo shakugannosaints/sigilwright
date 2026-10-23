@@ -90,11 +90,11 @@ it('documents ley coefficients and caps from the same balance values used by rul
     const text = wikiEntryText(entry)
     for (const id of ['ley.line', 'ley.cross', 'ley.ratio']) {
       const params = R.leyRules.must(id).params!(ctx)
-      expect(text).toContain(`${Number(params.v.toPrecision(3))}%`)
+      expect(text).toContain(`${Number(params.weight.toPrecision(4))}`)
       if (params.cap) expect(text).toContain(`min(${params.cap},`)
     }
     expect(text).toContain(`${BAL.ch5.rules.ratioTol * 100}%`)
-    expect(searchWiki(lang === 'zh-CN' ? '间距对数' : 'adjacent gap pairs').map(e => e.id)).toContain('ley')
+    expect(searchWiki(lang === 'zh-CN' ? '伙伴' : 'partner').map(e => e.id)).toContain('ley')
   }
 })
 it('documents available commands without exposing locked drawing instructions or testing codes', () => {

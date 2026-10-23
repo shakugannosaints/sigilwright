@@ -11,6 +11,8 @@ const P = (id: string, x: number, y: number, gen = true): LeyPoint => ({ id, x, 
 const through = (id: string, a: LeyVec, b: LeyVec): LeyLine => ({ id, a: { x: a.x, y: a.y }, b: { x: b.x, y: b.y } })
 const run = (pts: LeyPoint[], lines: LeyLine[], c = ctx) => analyzeLey(pts, lines, c, R.leyRules.all(), R.leyNamed.all())
 const X = (a: LeyVec, b: LeyVec, c: LeyVec, d: LeyVec) => lineCross(through('', a, b), through('', c, d))!
+// Three well-separated collinear arrays: two equal partner shares, then both roots.
+const threePointMultiplier = (weight: number) => 1 + 3 * (Math.sqrt(1 + 4 * (Math.sqrt(1 + weight / 2) - 1)) - 1)
 
 /** Pappus: A1..A3 on one line, B1..B3 on another; the three cross points are collinear. */
 export function pappus(): { pts: LeyPoint[]; lines: LeyLine[] } {
@@ -32,7 +34,7 @@ describe('ley map geometry', () => {
     const pts = [P('a', -0.5, 0), P('b', 0, 0), P('c', 0.5, 0), P('d', 0, 0.5)]
     const a = run(pts, [through('l', pts[0], pts[2])])
     expect(a.model.active.length).toBe(1)
-    expect(a.mul.a).toBeCloseTo(1.4, 6)
+    expect(a.mul.a).toBeCloseTo(threePointMultiplier(.4 * 14 / 9), 12)
     expect(a.mul.d).toBe(1)
   })
   it('two nodes make a dormant line; lines past the capacity stay dormant', () => {
@@ -50,16 +52,20 @@ describe('ley map geometry', () => {
     const pts = [P('a', -0.6, 0), P('b', -0.2, 0), P('c', 0.6, 0)]
     const a = run(pts, [through('l', pts[0], pts[2])])
     expect(a.hits.map(h => h.rule)).toContain('ley.ratio')
-    expect(a.mul.a).toBeCloseTo(1 + 0.4 + 0.5, 6)
+    expect(a.mul.a).toBeCloseTo(threePointMultiplier(.4 * 14 / 9 + .5 * 8 / 15), 12)
   })
   it('the complete quadrilateral: four lines, six crossing nodes', () => {
-    const L = [through('p', { x: -0.8, y: -0.3 }, { x: 0.8, y: -0.1 }), through('q', { x: -0.6, y: -0.8 }, { x: 0.2, y: 0.8 }), through('r', { x: 0.6, y: -0.8 }, { x: -0.2, y: 0.8 }), through('s', { x: -0.8, y: 0.35 }, { x: 0.8, y: 0.2 })]
+    const L = [0, 50, 100, 150].map((degrees, i) => {
+      const angle = degrees * Math.PI / 180, p = { x: .2 * Math.cos(angle), y: .2 * Math.sin(angle) }
+      return through(`l${i}`, p, { x: p.x - Math.sin(angle), y: p.y + Math.cos(angle) })
+    })
     const pts: LeyPoint[] = []
     for (let i = 0; i < 4; i++) for (let j = i + 1; j < 4; j++) { const c = lineCross(L[i], L[j])!; pts.push(P(`x${i}${j}`, c.x, c.y)) }
     const a = run(pts, L)
     expect(a.model.active.length).toBe(4)
     expect(a.named).toContain('quad')
-    expect(a.mul.x01).toBeCloseTo((1 + 0.4 + 0.4 + 0.5) * 1.3, 6)
+    expect(a.namedMembers.quad).toHaveLength(6)
+    expect(a.mul.x01).toBeGreaterThan(analyzeLey(pts, L, ctx, R.leyRules.all(), []).mul.x01)
   })
   it.each([false, true])('the 3 × 3 well-field survives additional crossings: %s', extraCrossings => {
     const pts: LeyPoint[] = []
@@ -78,11 +84,13 @@ describe('ley map geometry', () => {
     const a = run(pts, lines)
     expect(a.model.active.length).toBe(extraCrossings ? 9 : 8)
     expect([...a.model.degree.values()].filter(n => n >= 2)).toHaveLength(extraCrossings ? 12 : 9)
-    expect(a.named).toEqual(expect.arrayContaining(['quad', 'grid']))
+    expect(a.named).toContain('grid')
     expect(a.named).not.toContain('pappus')
     expect(a.model.degree.get('0,0')).toBe(4)
     const withoutNamed = analyzeLey(pts, lines, ctx, R.leyRules.all(), [])
-    expect(a.mul['0,0'] / withoutNamed.mul['0,0']).toBeCloseTo(R.leyNamed.must('grid').bonus, 6)
+    expect(a.mul['0,0']).toBeGreaterThan(withoutNamed.mul['0,0'])
+    expect(a.namedMembers.grid).toHaveLength(9)
+    if (extraCrossings) expect(a.byFamily['named.grid']['0,0.8']).toBe(0)
     const withoutOneDiagonal = run(pts, lines.filter(l => l.id !== 'd2' && l.id !== 'r4'))
     expect(withoutOneDiagonal.named).not.toContain('grid')
   })
@@ -93,7 +101,8 @@ describe('ley map geometry', () => {
     expect(a.model.active.length).toBe(9)
     for (const p of pts) expect(a.model.degree.get(p.id)).toBe(3)
     expect(a.named).toContain('pappus')
-    expect(a.mean).toBeCloseTo(6.4, 6)
+    expect(a.namedMembers.pappus).toHaveLength(9)
+    expect(a.mean).toBeGreaterThan(analyzeLey(pts, lines, ctx, R.leyRules.all(), []).mean)
   })
   it('Desargues 10₃: two triangles in perspective', () => {
     const O = { x: 0, y: 0.75 }
@@ -129,7 +138,7 @@ describe('ley map in the economy', () => {
     gens.slice(0, 3).forEach((p, i) => { pos[p.id] = { x: -0.5 + 0.5 * i, y: 0 } })
     g.setLey({ pos, lines: [{ id: 'l1', a: { x: -0.5, y: 0 }, b: { x: 0.5, y: 0 } }] })
     expect(g.ley().model.active.length).toBe(1)
-    expect(g.nodeEnv(s.blueprint.nodes.find(n => n.id === gens[0].id)!).ley).toBeCloseTo(1.4, 6)
+    expect(g.nodeEnv(s.blueprint.nodes.find(n => n.id === gens[0].id)!).ley).toBeCloseTo(threePointMultiplier(.4 * 14 / 9), 12)
     g.state.res.insight = g.state.res.insight.max('1e40')
     expect(g.researchReady('r.d.ley.line')).toBe(true)
     expect(g.researchCost('r.d.ley.line').insight.gt(g.state.res.insight)).toBe(true)
@@ -142,7 +151,7 @@ describe('ley map in the economy', () => {
       expect(g.researchN('r.d.ley.line', 1)).toBe(1)
     }
     expect(g.researchLevel('r.d.ley.line')).toBe(levels)
-    expect(g.nodeEnv(s.blueprint.nodes.find(n => n.id === gens[0].id)!).ley).toBeCloseTo(1.8, 6)
+    expect(g.nodeEnv(s.blueprint.nodes.find(n => n.id === gens[0].id)!).ley).toBeCloseTo(threePointMultiplier(.8 * 14 / 9), 12)
     expect(g.flow.produce.mana ?? 0).toBeGreaterThan(Number(before))
     expect(g.leySealFactor()).toBeGreaterThan(1)
   })

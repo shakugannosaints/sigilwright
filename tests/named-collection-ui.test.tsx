@@ -7,6 +7,7 @@ import { NamedAtlas } from '../src/ui/codex/Codex'
 import { codexSearchItems } from '../src/ui/codex/search'
 import { game } from '../src/ui/runtime'
 import { getLocale, setLocale, t } from '../src/i18n'
+import { fmt } from '../src/core/math/format'
 vi.hoisted(() => vi.stubGlobal('localStorage', { getItem: () => null, setItem: () => undefined, removeItem: () => undefined }))
 const previous = game.state, previousLocale = getLocale()
 const id = 'named.c.twelve'
@@ -68,5 +69,6 @@ it('preserves purchase for undiscovered public entries and distinguishes ley dis
  expect(html).toContain('data-atlas-entry="ley:quad"')
  expect(html).toContain('data-collect-named="ley:quad"')
  expect(html).toContain(t('named.collection.ley'))
- expect(html).not.toContain(t('toast.ley.named.body', {m: '×1.25'}))
+ expect(html.replace(/<[^>]*>/g, '')).toContain(t('toast.ley.named.body', {weight: fmt(R.leyNamed.must('quad').weight)}))
+ expect(html).not.toContain('{weight}')
 })

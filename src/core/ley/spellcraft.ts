@@ -1,119 +1,99 @@
-import type { LeyLine, LeyPoint } from './ley'
-import { distance, LEY_ARC_LIMIT, LEY_GEOMETRY_TOL as TOL, LEY_RADIUS as RADIUS, onTrack, physicalTracks, trackDirection, type LeyTrack } from './geometry'
+import { analyzeLey, type LeyLine, type LeyPoint } from './ley'
+import { distance, LEY_GEOMETRY_TOL as TOL, LEY_RADIUS as RADIUS, onTrack } from './geometry'
+import { crossingEvidence, distinct, type LeyEvidence, type LeyGeometry, type LeySettlement } from './support'
 
 export type SpellcraftFamily = 'tangent' | 'orbit' | 'junction'
 export const SPELLCRAFT_FAMILIES: SpellcraftFamily[] = ['tangent', 'orbit', 'junction']
 export interface SpellcraftContext {
   tangent: boolean; orbit: boolean; junction: boolean
-  /** Each family shares the same bounded completion pool. */
   strength: number
   familyStrength: Record<SpellcraftFamily, number>
-  /** Existing line / ratio and crossing coefficients supply a same-ink reference. */
-  strokeValue: number; crossingValue: number
+  /** Existing crossing support is part of an enriched junction proof. */
+  crossingValue: number
 }
 export interface SpellcraftRelation {
   id: string; family: SpellcraftFamily; type: 'tangent' | 'paired' | 'orbit' | 'radial' | 'junction'
-  points: string[]; lines: string[]; tracks: number[]; completion: number
-  /** Points selecting this relation for their bonus; the economy applies role and unlock requirements. */
+  points: string[]; lines: string[]; tracks: number[]; weight: number
   usedBy: string[]
 }
 export interface SpellcraftAnalysis {
   relations: SpellcraftRelation[]
+  /** Allocated share of the final point bonus, after common evidence settlement. */
   bonus: Record<string, number>
-  completion: Record<string, number>
-  support: Record<string, number>
-  blocked: string[]
 }
-export const emptySpellcraft = (): SpellcraftAnalysis => ({ relations: [], bonus: {}, completion: {}, support: {}, blocked: [] })
-const unique = <T,>(xs: T[]): T[] => [...new Set(xs)]
+export const emptySpellcraft = (): SpellcraftAnalysis => ({ relations: [], bonus: {} })
 
-/** Whole, separated array footprints participate; each physical track is counted once. */
-export function analyzeSpellcraft(points: LeyPoint[], lines: LeyLine[], ctx?: SpellcraftContext): SpellcraftAnalysis {
-  const result = emptySpellcraft()
-  if (!ctx || (!ctx.tangent && !ctx.orbit && !ctx.junction) || !lines.some(l => l.kind)) return result
-  const occupied = points.filter(p => points.some(q => q.id !== p.id && distance(p, q) < 2 * RADIUS + TOL))
-  result.blocked = occupied.map(p => p.id)
-  const blocked = new Set(result.blocked), nodes = points.filter(p => !blocked.has(p.id))
-  const tracks = physicalTracks(lines)
-  const members = tracks.map(t => nodes.filter(p => onTrack(t, p)))
-  const traces = tracks.map((_, i) => i).filter(i => members[i].length >= 2)
-  const add = (relation: Omit<SpellcraftRelation, 'lines' | 'usedBy'>) => {
-    result.relations.push({ ...relation, usedBy: [], points: unique(relation.points), tracks: unique(relation.tracks), lines: unique(relation.tracks.flatMap(i => tracks[i].ids)) })
+/** Enumerate geometric proofs; all array roles and occupancies use this provider. */
+export function spellcraftEvidence(g: LeyGeometry, ctx?: SpellcraftContext): LeyEvidence[] {
+  if (!ctx) return []
+  const { points, tracks, members } = g, relations: LeyEvidence[] = []
+  const value = (family: SpellcraftFamily) => ctx[family] ? Math.max(0, ctx.strength * ctx.familyStrength[family]) : 0
+  const add = (family: SpellcraftFamily, type: SpellcraftRelation['type'], receivers: number[], witnesses: number[], ts: number[], weight: number) => {
+    if (weight > 0) relations.push({ family, craft: { family, type }, receivers: distinct(receivers), witnesses: distinct(witnesses), tracks: distinct(ts), weight })
   }
-  if (ctx.tangent) for (const a of nodes) for (const b of nodes) {
-    if (a === b) continue
-    const sides = new Map<number, number>()
-    tracks.forEach((tr, i) => {
-      if (tr.kind !== 'segment' || !onTrack(tr, a, RADIUS)) return
+  if (ctx.tangent) for (let a = 0; a < points.length; a++) for (let b = 0; b < points.length; b++) if (a !== b) {
+    const sides: number[][] = [[], []]
+    tracks.forEach((tr, t) => {
+      if (tr.kind !== 'segment' || !onTrack(tr, points[a], RADIUS)) return
       const u = tr.direction, normal = { x: -u.y, y: u.x }
-      const signed = (b.x - tr.origin.x) * normal.x + (b.y - tr.origin.y) * normal.y
+      const signed = (points[b].x - tr.origin.x) * normal.x + (points[b].y - tr.origin.y) * normal.y
       if (Math.abs(Math.abs(signed) - RADIUS) > TOL) return
-      const q = { x: b.x - signed * normal.x, y: b.y - signed * normal.y }
+      const q = { x: points[b].x - signed * normal.x, y: points[b].y - signed * normal.y }
       if (!onTrack(tr, q, .45 * RADIUS)) return
-      const side = Math.sign((b.x - a.x) * (q.y - a.y) - (b.y - a.y) * (q.x - a.x))
-      const previous = sides.get(side)
-      // Same-side near duplicates are one relationship, independent of draw order.
-      if (previous === undefined || trackSize(tr) < trackSize(tracks[previous])) sides.set(side, i)
+      const side = (points[b].x - points[a].x) * (q.y - points[a].y) - (points[b].y - points[a].y) * (q.x - points[a].x)
+      sides[side < 0 ? 0 : 1].push(t)
+      add('tangent', 'tangent', [a, b], [a, b], [t], value('tangent'))
     })
-    if (sides.size) add({ id: `tangent:${a.id}:${b.id}`, family: 'tangent', type: sides.size > 1 ? 'paired' : 'tangent',
-      points: [a.id, b.id], tracks: [...sides.values()], completion: sides.size > 1 ? .4 : .15 })
+    for (const x of sides[0]) for (const y of sides[1]) add('tangent', 'paired', [a, b], [a, b], [x, y], 3 * value('tangent'))
   }
-  if (ctx.orbit) for (const focus of nodes) {
-    const circles = traces.filter(i => tracks[i].kind === 'arc' && distance(tracks[i].origin, focus) <= TOL)
-      .sort((a, b) => tracks[a].radius - tracks[b].radius)
-    const layers: number[] = []
-    for (const i of circles) if (!layers.length || tracks[i].radius - tracks[layers.at(-1)!].radius >= 2 * RADIUS + TOL) layers.push(i)
-    if (!layers.length) continue
-    // Three clear layers form the full pattern; extra arcs can support other focal arrays.
-    const chosen = layers.slice(0, 3)
-    add({ id: `orbit:${focus.id}`, family: 'orbit', type: 'orbit', points: [focus.id, ...chosen.flatMap(i => members[i].map(p => p.id))],
-      tracks: chosen, completion: chosen.length === 1 ? .2 : chosen.length === 2 ? .8 : .95 })
-    tracks.forEach((tr, i) => {
-      if (tr.kind !== 'segment' || !onTrack(tr, focus, RADIUS)) return
-      for (const side of [-1, 1]) {
-        const aligned = chosen.flatMap(layer => members[layer].filter(p => onTrack(tr, p) &&
-          side * ((p.x - focus.x) * tr.direction.x + (p.y - focus.y) * tr.direction.y) > RADIUS).map(p => ({ layer, p })))
-        const through = unique(aligned.map(p => p.layer))
-        if (through.length >= 2) add({ id: `radial:${focus.id}:${i}:${side}`, family: 'orbit', type: 'radial',
-          points: [focus.id, ...aligned.map(p => p.p.id)], tracks: [i, ...through], completion: through.length === 2 ? .7 : .8 })
-      }
-    })
-  }
-  if (ctx.junction) for (const p of nodes) {
-    const through = traces.filter(i => onTrack(tracks[i], p, RADIUS))
-    const arcs = through.filter(i => tracks[i].kind === 'arc')
-    let best: number[] = []
-    const separated = (a: number, b: number) => {
-      const u = trackDirection(tracks[a], p), v = trackDirection(tracks[b], p)
-      return Math.abs(u.x * v.y - u.y * v.x) >= Math.sin(Math.PI / 12)
+  if (ctx.orbit) for (let focus = 0; focus < points.length; focus++) {
+    const layers = tracks.flatMap((tr, t) => tr.kind === 'arc' && members[t].length >= 2 && distance(tr.origin, points[focus]) <= TOL ? [t] : [])
+    const sets = layers.map(t => [t]), separation = 2 * RADIUS + TOL
+    for (let a = 0; a < layers.length; a++) for (let b = a + 1; b < layers.length; b++) {
+      if (Math.abs(tracks[layers[a]].radius - tracks[layers[b]].radius) < separation) continue
+      sets.push([layers[a], layers[b]])
+      for (let d = b + 1; d < layers.length; d++) if ([a, b].every(k => Math.abs(tracks[layers[k]].radius - tracks[layers[d]].radius) >= separation)) sets.push([layers[a], layers[b], layers[d]])
     }
-    for (const a of arcs) for (const b of through) if (a !== b && separated(a, b)) {
-      if (best.length < 2) best = [a, b]
-      for (const c of through) if (c !== a && c !== b && separated(a, c) && separated(b, c)) { best = [a, b, c]; break }
-      if (best.length === 3) break
+    for (const ls of sets) {
+      const ids = distinct([focus, ...ls.flatMap(t => members[t])])
+      add('orbit', 'orbit', ids, ids, ls, [0, 1.2, 4.8, 5.7][ls.length] * value('orbit'))
+      if (ls.length < 2) continue
+      tracks.forEach((tr, t) => {
+        if (tr.kind !== 'segment' || !onTrack(tr, points[focus], RADIUS)) return
+        for (const side of [-1, 1]) {
+          const aligned = ls.flatMap(layer => members[layer].filter(i => onTrack(tr, points[i]) && side *
+            ((points[i].x - points[focus].x) * tr.direction.x + (points[i].y - points[focus].y) * tr.direction.y) > RADIUS).map(i => ({ layer, i })))
+          const used = distinct(aligned.map(a => a.layer)), alignedIds = distinct([focus, ...aligned.map(a => a.i)])
+          if (used.length >= 2) add('orbit', 'radial', alignedIds, alignedIds, [t, ...used], (used.length === 2 ? 4.2 : 4.8) * value('orbit'))
+        }
+      })
     }
-    if (best.length >= 2) add({ id: `junction:${p.id}`, family: 'junction', type: 'junction', points: [p.id], tracks: best,
-      completion: best.length === 3 ? .35 : .2 })
   }
-  for (const p of nodes) {
-    const relations = result.relations.filter(r => r.points.includes(p.id))
-    const tangents = relations.filter(r => r.family === 'tangent').sort((a, b) => b.completion - a.completion || a.id.localeCompare(b.id)).slice(0, 2)
-    const best = (type: SpellcraftRelation['type']) => relations.filter(r => r.type === type).sort((a, b) => b.completion - a.completion || a.id.localeCompare(b.id)).slice(0, 1)
-    const orbit = [...best('orbit'), ...best('radial')], junction = best('junction')
-    const chosen = [...tangents, ...orbit, ...junction]
-    if (!chosen.length) continue
-    for (const relation of chosen) relation.usedBy.push(p.id)
-    const families = [tangents, orbit, junction].map((rs, i) => rs.reduce((v, r) => v + r.completion, 0) * ctx.familyStrength[SPELLCRAFT_FAMILIES[i]]).sort((a, b) => b - a)
-    // A main structure carries the effect, supporting families refine it. All share a hard ceiling.
-    const completion = Math.min(2.5, (families[0] + .35 * (families[1] + families[2])) * Math.min(1.5, Math.max(0, ctx.strength)))
-    const support = unique(chosen.flatMap(r => r.tracks)).reduce((n, i) => n + trackSize(tracks[i]), 0)
-    const reference = 1 + support * Math.max(0, ctx.strokeValue) + Math.max(0, ctx.crossingValue)
-    result.completion[p.id] = completion
-    result.support[p.id] = support
-    result.bonus[p.id] = reference * completion
+  if (ctx.junction) for (const proof of crossingEvidence(g, count => (count === 2 ? ctx.crossingValue : 2 * ctx.crossingValue) +
+    (count === 2 ? 1.2 : 2.1) * value('junction'))) {
+    const base = (proof.tracks.length - 1) * ctx.crossingValue
+    relations.push({ ...proof, family: 'junction', craft: { family: 'junction', type: 'junction' },
+      parts: { 'ley.cross': base, junction: proof.weight - base } })
+  }
+  return relations
+}
+
+export function spellcraftAnalysis(g: LeyGeometry, evidence: LeyEvidence[], settled: LeySettlement): SpellcraftAnalysis {
+  const result = emptySpellcraft()
+  evidence.forEach((r, k) => {
+    if (!r.craft) return
+    result.relations.push({ id: `${r.craft.type}:${k}`, ...r.craft, points: distinct([...r.receivers, ...r.witnesses]).map(i => g.points[i].id),
+      tracks: r.tracks, lines: distinct(r.tracks.flatMap(t => g.tracks[t].ids)), weight: r.weight,
+      usedBy: r.receivers.filter(i => settled.contributions[k][i] > 0).map(i => g.points[i].id) })
+  })
+  for (let i = 0; i < g.points.length; i++) {
+    const bonus = SPELLCRAFT_FAMILIES.reduce((sum, family) => sum + (settled.familyBonus[family]?.[i] ?? 0), 0)
+    if (bonus > 0) result.bonus[g.points[i].id] = bonus
   }
   return result
 }
 
-/** Splitting/retracing one arc cannot increase its physical drawing allowance. */
-function trackSize(t: LeyTrack): number { return t.kind === 'segment' ? 1 : Math.max(1, Math.ceil((t.hi - t.lo - 1e-7) / LEY_ARC_LIMIT)) }
+/** Drawing previews use the same proof provider and settlement as the full map. */
+export function analyzeSpellcraft(points: LeyPoint[], lines: LeyLine[], ctx?: SpellcraftContext): SpellcraftAnalysis {
+  return analyzeLey(points, lines, { tol: TOL, maxLines: lines.length, tune: (_key, base) => base, spellcraft: ctx }, [], []).spellcraft
+}

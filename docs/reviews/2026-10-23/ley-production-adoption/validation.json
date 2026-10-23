@@ -1,0 +1,13 @@
+{
+  "layouts": 2034,
+  "points": 18885,
+  "nativeGraphs": 540,
+  "branchedGraphs": 132,
+  "legacyGraphs": 108,
+  "maxRelativeError": 3.674619397456154e-13,
+  "maxAnalysisMs": 370.94749999999976,
+  "variant": "r115-p35",
+  "archive": "docs/reviews/2026-10-23/ley-crowding-sweep/audit.json.gz",
+  "archiveSha256": "2479d3b3356fe08b90cb8bad2f67d35e80eaa1977d1cbfe032f92eaa78bc6833",
+  "scope": "Production analysis and native Game flow, with actual ley multipliers and weighted splitter trees. Three spellcraft growth stages in the archived economy; actual-input graphs."
+}

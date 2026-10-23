@@ -1,6 +1,5 @@
 import { GlossaryText } from '../kit/Tip'
 import { R } from '../../core/registry'
-import { useMemo } from 'react'
 import { ELEMENTS, type SigilAnalysis } from '../../core/sigil/types'
 import { fmt, fmtMul, fmtPct } from '../../core/math/format'
 import { modValue, type StatResult } from '../../core/stats/stats'
@@ -140,8 +139,8 @@ export function InstanceBonuses() {
   const nf = useUI(s => s.settings.numberFormat)
   const nodes = game.state.blueprint.nodes.filter(n => n.type === 'sigil' && n.design === designId)
   const layout = nodes.length && game.leyOpen() ? game.ley() : undefined
-  const leyParts = useMemo(() => layout ? R.leyRules.all().map(rule => ({ rule, mul: rule.evaluate(layout.model, game.leyCtx()) })) : [], [layout])
-  const named = layout?.named.map(id => R.leyNamed.must(id)).sort((a, b) => b.bonus - a.bonus)[0]
+  const leyParts = R.leyRules.all().map(rule => ({ id: rule.id, nameKey: rule.nameKey }))
+  const named = (layout?.named ?? []).map(id => ({ id: `named.${id}`, nameKey: R.leyNamed.must(id).nameKey }))
   if (!nodes.length) return null
   const active = game.activeSigilNodes()
   return <details className="an-bonus-section" open>
@@ -153,14 +152,13 @@ export function InstanceBonuses() {
       const amp = a.kind === 'amplifier'
       const eligible = !amp || game.stats.get('ley.lens') >= 1
       const ley = layout && eligible ? layout.mul[node.id] ?? 1 : 1
-      const alias = layout?.model.aliases.get(node.id) ?? node.id
       return <details className="an-bonus" key={node.id}>
         <summary><span>{t('studio.bonuses.instance', { n: i + 1 })}</span><span className={active.has(node.id) ? 'gold' : 'dim'}>{t(active.has(node.id) ? 'studio.bonuses.instance.active' : 'studio.bonuses.instance.inactive')}</span></summary>
         <div className="an-bonus-sources">
           <div><span>{t(amp ? 'studio.bonuses.leyLens' : 'studio.bonuses.ley')}</span><span className="mono">{fmtMul(ley, nf)}</span></div>
-          {eligible && leyParts.filter(p => (p.mul[alias] ?? 1) > 1).map(p => <div key={p.rule.id}><span>{t(p.rule.nameKey)}</span><span className="mono">+{fmtPct(p.mul[alias] - 1)}</span></div>)}
+          {eligible && [...leyParts, ...named].filter(p => (layout?.byFamily[p.id]?.[node.id] ?? 0) > 0).map(p => <div key={p.id}><span>{t(p.nameKey)}</span><span className="mono">+{fmtPct(layout!.byFamily[p.id][node.id])}</span></div>)}
           {eligible && (layout?.spellcraft.bonus[node.id] ?? 0) > 0 && <div><span>{t('ley.spellcraft.title')}</span><span className="mono">+{fmtPct(layout!.spellcraft.bonus[node.id])}</span></div>}
-          {eligible && named && named.bonus > 1 && <div><span>{t(named.nameKey)}</span><span className="mono">{fmtMul(named.bonus, nf)}</span></div>}
+          {layout && eligible && <div><span>{t('ley.occupancy')}</span><span className="mono">{fmtPct(layout.freedom[node.id] ?? 1)}</span></div>}
           {amp && <div><span>{t('studio.amp.m')}</span><span className="mono">{fmtMul(a.m, nf)}</span></div>}
           {amp && <div><span>{t('studio.amp.T')}</span><span className="mono">{fmt(amplifierCapacity(env), nf)}/s</span></div>}
           {amp && (a.economy?.paint?.amplifier?.follow ?? 0) > 0 && <div><span>{t('coating.ampFollow')}</span><span className="mono">+{((a.economy?.paint?.amplifier?.follow ?? 0)*100).toFixed(2)}%</span></div>}

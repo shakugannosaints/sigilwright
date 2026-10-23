@@ -67,6 +67,7 @@ for(const e of referenceExamples().filter(e=>e.counter))for(const rule of e.rule
 })
 for(const e of referenceExamples()){
   if(e.ley)it(`${e.id} satisfies the actual ley predicates`,()=>{
+    for(const p of e.ley!.points)expect(Math.hypot(p.x,p.y)).toBeLessThanOrEqual(.97)
     const a=analyzeLey(e.ley!.points,e.ley!.lines,{tol:.001,maxLines:20,tune:(_k,f)=>f},R.leyRules.all(),R.leyNamed.all())
     for(const rule of e.leyRules??[])expect(a.hits.some(h=>h.rule===rule),rule).toBe(true)
     if(e.leyNamed)expect(a.named).toContain(e.leyNamed)

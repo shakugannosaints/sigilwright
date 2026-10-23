@@ -1875,8 +1875,7 @@ export class Game {
         tangent: this.hasResearch('r.ley.tangent'), orbit: this.hasResearch('r.ley.orbit'), junction: this.hasResearch('r.ley.junction'),
         strength: this.stats.get('ley.spellcraft'),
         familyStrength: { tangent: this.stats.get('ley.spellcraft.tangent'), orbit: this.stats.get('ley.spellcraft.orbit'), junction: this.stats.get('ley.spellcraft.junction') },
-        strokeValue: BAL.ch5.supportCap * ctx.tune('ley.line', BAL.ch5.rules.line) + ctx.tune('ley.ratio', BAL.ch5.rules.ratio),
-        crossingValue: BAL.ch5.crossCap * Math.max(0, ctx.tune('ley.cross', BAL.ch5.rules.cross) - 1),
+        crossingValue: Math.max(0, ctx.tune('ley.cross', BAL.ch5.rules.cross) - 1),
       } }
   }
   peekLey(): LeyAnalysis | undefined { return this._ley }

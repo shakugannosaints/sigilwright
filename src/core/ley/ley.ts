@@ -1,13 +1,11 @@
-import { onStroke } from './geometry'
-import { analyzeSpellcraft } from './spellcraft'
+import { spellcraftAnalysis, spellcraftEvidence } from './spellcraft'
+import { distinct, leyGeometry, settleLey, type LeyEvidence, type LeyGeometry } from './support'
+import { leyWitnesses, type LeyPattern } from './incidence'
 
 /**
  * Ley map (chapter V): a unit disk on which each slot-using facility has a position,
- * crossed by straight ley lines. Pure geometry, no economy imports.
- *
- * A line is *active* when at least three points lie on it (distance ≤ tol).
- * Ley rules turn incidences into per-point multipliers; named configurations
- * (complete quadrilateral, Pappus, Desargues …) grant a bonus to every point.
+ * crossed by straight and circular tracks. Pure geometry, no economy imports.
+ * All local and complete-structure proofs share physical evidence and occupancy.
  */
 
 export interface LeyVec { x: number; y: number }
@@ -54,6 +52,7 @@ export interface LeyModel {
   active: LeyLineInfo[]
   /** Point id → active lines through it. */
   degree: Map<string, number>
+  geometry: LeyGeometry
 }
 
 export interface LeyRuleDef {
@@ -63,8 +62,7 @@ export interface LeyRuleDef {
   order: number
   /** Current coefficients used by the player-facing description. */
   params?(ctx: LeyCtx): Record<string, number>
-  /** Multipliers per point id (1 = neutral). */
-  evaluate(m: LeyModel, ctx: LeyCtx): Record<string, number>
+  evidence(g: LeyGeometry, ctx: LeyCtx): LeyEvidence[]
 }
 
 export interface LeyNamedDef {
@@ -73,30 +71,30 @@ export interface LeyNamedDef {
   flavorKey?: string
   icon: string
   order: number
-  /** Multiplier applied to every point. */
-  bonus: number
-  /** Minor configuration ("curio"): constant-size reward; `bonus` stays 1. */
+  /** Complete proof weight, distributed to its actual participants. */
+  weight: number
+  pattern?: LeyPattern
+  /** Minor configuration ("curio"): collection reward. */
   minor?: import('../sigil/defs').CurioInfo
-  detect(m: LeyModel): boolean
+  detect?(m: LeyModel): boolean
 }
 
 export interface LeyAnalysis {
   model: LeyModel
   /** Final multiplier per point id. */
   mul: Record<string, number>
-  /** Per-rule contribution (geometric mean over generator points, and how many points it touched). */
+  /** Additive shares of the final bonus, indexed by family then blueprint node. */
+  byFamily: Record<string, Record<string, number>>
+  /** Allocated bonus by family, summarized over its participating arrays. */
   hits: { rule: string; mean: number; points: number }[]
   named: string[]
+  /** Blueprint nodes at the actual witness positions, including coincident aliases. */
+  namedMembers: Record<string, string[]>
+  scores: Record<string, number>
+  freedom: Record<string, number>
   /** Geometric mean multiplier across generator points (1 when there are none). */
   mean: number
   spellcraft: import('./spellcraft').SpellcraftAnalysis
-}
-
-const dist = (p: LeyVec, a: LeyVec, b: LeyVec) => {
-  const dx = b.x - a.x, dy = b.y - a.y
-  const L = Math.hypot(dx, dy)
-  if (L < 1e-9) return Math.hypot(p.x - a.x, p.y - a.y)
-  return Math.abs((p.x - a.x) * dy - (p.y - a.y) * dx) / L
 }
 
 export function buildLeyModel(points: LeyPoint[], lines: LeyLine[], ctx: LeyCtx): LeyModel {
@@ -121,57 +119,56 @@ export function buildLeyModel(points: LeyPoint[], lines: LeyLine[], ctx: LeyCtx)
     aliases.set(p.id, unique[first].id)
   }
   points = unique
+  const geometry = leyGeometry(points, lines.slice(0, Math.max(0, ctx.maxLines)))
+  const seen = new Set<number>()
   const infos: LeyLineInfo[] = lines.map((ln, i) => {
-    const dx = ln.b.x - ln.a.x, dy = ln.b.y - ln.a.y
-    const L = Math.hypot(dx, dy) || 1
-    const on = points.filter(p => ln.kind ? ln.kind === 'segment' && onStroke(ln, p, ctx.tol) : dist(p, ln.a, ln.b) <= ctx.tol)
-      .map(p => ({ id: p.id, t: ((p.x - ln.a.x) * dx + (p.y - ln.a.y) * dy) / L }))
-      .sort((u, v) => u.t - v.t)
     const dormant = i >= ctx.maxLines
-    return { id: ln.id, members: on.map(o => o.id), t: on.map(o => o.t), active: !dormant && on.length >= 3, dormant }
+    const index = dormant ? -1 : geometry.tracks.findIndex(t => t.kind === 'segment' && t.ids.includes(ln.id))
+    const track = geometry.tracks[index]
+    const on = track ? geometry.members[index].map(j => ({ id: points[j].id, t: points[j].x * track.direction.x + points[j].y * track.direction.y }))
+      .sort((a, b) => a.t - b.t) : []
+    const active = on.length >= 3 && !seen.has(index)
+    if (active) seen.add(index)
+    return { id: ln.id, members: on.map(o => o.id), t: on.map(o => o.t), active, dormant }
   })
-  // Two lines through the same member set count once (a redrawn line adds nothing).
-  const seen = new Set<string>()
-  for (const l of infos) {
-    if (!l.active) continue
-    const k = [...l.members].sort().join('|')
-    if (seen.has(k)) l.active = false
-    else seen.add(k)
-  }
   const active = infos.filter(l => l.active)
   const degree = new Map<string, number>()
   for (const l of active) for (const id of l.members) degree.set(id, (degree.get(id) ?? 0) + 1)
-  return { points, byId, aliases, lines: infos, active, degree }
+  return { points, byId, aliases, lines: infos, active, degree, geometry }
 }
 
 export function analyzeLey(points: LeyPoint[], lines: LeyLine[], ctx: LeyCtx, rules: readonly LeyRuleDef[], named: readonly LeyNamedDef[]): LeyAnalysis {
   const model = buildLeyModel(points, lines, ctx)
-  const mul: Record<string, number> = {}
-  for (const p of points) mul[p.id] = 1
-  const gens = points.filter(p => p.gen)
-  const hits: LeyAnalysis['hits'] = []
-  for (const r of [...rules].sort((a, b) => a.order - b.order)) {
-    const m = r.evaluate(model, ctx)
-    let logSum = 0, touched = 0
-    for (const p of points) {
-      const v = m[model.aliases.get(p.id) ?? p.id] ?? 1
-      mul[p.id] += v - 1
-      if (p.gen) { logSum += Math.log(v); if (v > 1 + 1e-9) touched++ }
-    }
-    if (touched) hits.push({ rule: r.id, mean: Math.exp(logSum / Math.max(1, gens.length)), points: touched })
+  const g = model.geometry, evidence = [...rules].sort((a, b) => a.order - b.order).flatMap(r => r.evidence(g, ctx))
+  const expand = (ids: string[]) => {
+    const accepted = new Set(ids)
+    return points.filter(p => accepted.has(model.aliases.get(p.id)!)).map(p => p.id)
   }
-  const found: string[] = []
-  let namedBonus = 1
+  evidence.push(...spellcraftEvidence(g, ctx.spellcraft))
+  const found: string[] = [], namedMembers: Record<string, string[]> = {}
+  const indices = g.tracks.flatMap((t, i) => t.kind === 'segment' && g.members[i].length >= 3 ? [i] : [])
   for (const n of [...named].sort((a, b) => a.order - b.order)) {
-    if (!n.detect(model)) continue
+    const proofs = n.pattern ? leyWitnesses(n.pattern, g.points.length, indices.map(i => g.members[i])) : []
+    if (!(n.pattern ? proofs.length : n.detect?.(model))) continue
     found.push(n.id)
-    if (!ctx.namedActive || ctx.namedActive(n.id)) namedBonus = Math.max(namedBonus, n.bonus)
+    namedMembers[n.id] = expand(distinct(proofs.flatMap(p => p.points)).map(i => g.points[i].id))
+    if (ctx.namedActive && !ctx.namedActive(n.id)) continue
+    for (const proof of proofs) evidence.push({ family: `named.${n.id}`, receivers: proof.points, witnesses: proof.points,
+      tracks: proof.tracks.map(i => indices[i]), weight: n.weight })
   }
-  const spellcraft = analyzeSpellcraft(points, lines.slice(0, Math.max(0, ctx.maxLines)), ctx.spellcraft)
-  for (const p of points) mul[p.id] = (mul[p.id] + (spellcraft.bonus[p.id] ?? 0)) * namedBonus
-  let logSum = 0
-  for (const p of gens) logSum += Math.log(mul[p.id])
-  return { model, mul, hits, named: found, mean: gens.length ? Math.exp(logSum / gens.length) : 1, spellcraft }
+  const settled = settleLey(g.points, evidence, points), spellcraft = spellcraftAnalysis(g, evidence, settled)
+  const byId = new Map(g.points.map((p, i) => [p.id, i]))
+  const perPoint = (values: number[]) => Object.fromEntries(points.map(p => [p.id, values[byId.get(model.aliases.get(p.id)!)!]]))
+  const mul = perPoint(settled.mul), scores = perPoint(settled.scores), freedom = perPoint(settled.freedom)
+  const byFamily = Object.fromEntries(Object.entries(settled.familyBonus).map(([family, values]) => [family, perPoint(values)]))
+  for (const [id, canonical] of model.aliases) if (id !== canonical && spellcraft.bonus[canonical]) spellcraft.bonus[id] = spellcraft.bonus[canonical]
+  for (const r of spellcraft.relations) { r.usedBy = expand(r.usedBy); r.points = expand(r.points) }
+  const hits = Object.entries(byFamily).flatMap(([rule, values]) => {
+    const used = Object.values(values).filter(v => v > 1e-12)
+    return used.length ? [{ rule, points: used.length, mean: Math.exp(used.reduce((sum, v) => sum + Math.log1p(v), 0) / used.length) }] : []
+  })
+  const gens = points.filter(p => p.gen), logSum = gens.reduce((sum, p) => sum + Math.log(mul[p.id]), 0)
+  return { model, mul, byFamily, hits, named: found, namedMembers, scores, freedom, mean: gens.length ? Math.exp(logSum / gens.length) : 1, spellcraft }
 }
 
 /** Intersection of two infinite lines (null when parallel). */
