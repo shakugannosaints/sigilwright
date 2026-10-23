@@ -30,15 +30,17 @@ export function fundableResearch(g: Game): ResearchDef[] {
     return currencies
   }
   const reachable = (id: string, amount: Decimal) => {
-    if (amount.lte(g.state.res[id] ?? 0) || g.goalFunding({ [id]: amount }).eta.isFinite()) return true
+    if (amount.lte(g.state.res[id] ?? 0)) return true
     const layer = R.prestige.all().find(p => p.currency === id)
     if (layer) {
       const amountForGain = layer.amountForGain?.(g.state, g.stats, amount.sub(g.state.res[id] ?? 0), g.crystallizationFactor())
       if (!amountForGain?.isFinite()) return false
       const funded = { ...g.state, run: { ...g.state.run, manaTotal: g.state.run.manaTotal.max(amountForGain) } }
-      return Boolean(layer.canReset(funded, g.stats) && (layer.id !== 'unity' || g.unityDesignOk()) && sourceCurrencies().has('mana'))
+      if (!layer.canReset(funded, g.stats) || layer.id === 'unity' && !g.unityDesignOk()) return false
+      const missing = amountForGain.sub(g.state.run.manaTotal).max(0)
+      return missing.eq(0) || g.goalFunding({ mana: g.state.res.mana.add(missing) }).eta.isFinite() || sourceCurrencies().has('mana')
     }
-    return sourceCurrencies().has(id)
+    return g.goalFunding({ [id]: amount }).eta.isFinite() || sourceCurrencies().has(id)
   }
   return R.research.all().filter(r => r.branch !== 'drafting' && r.branch !== 'deepen' && g.researchReady(r.id)
     && Object.entries(g.researchCost(r.id)).every(([id, amount]) => reachable(id, amount)))

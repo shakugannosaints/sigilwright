@@ -26,6 +26,40 @@ function chapterTwoExit() {
 }
 
 describe('simulator research goals', () => {
+  it('checks the crown settlement gate even when native funding estimates finite mana production', () => {
+    const g = new Game(); g.state.ward = 2; g.state.research.push('r.amp.4'); g.invalidate()
+    const id = g.createDesign('sim', fireStack(1))
+    for (let pass = 0; pass < 3; pass++) g.notice(g.analysisFor(id)!)
+    g.setBlueprint({ nodes: [{ id: 'source', type: 'sigil', design: id, x: 0, y: 0 }, { id: 'cond', type: 'condenser', x: 1, y: 0 }],
+      links: [{ id: 'wire', from: 'source', fromPort: 'fire', to: 'cond', toPort: 'in' }] })
+    expect(g.researchReady('r.amp.eff.1')).toBe(true)
+    expect(g.rate('mana').gt(0)).toBe(true)
+    expect(g.canAscend()).toBe(false)
+    expect(g.goalFunding(g.researchCost('r.amp.eff.1')).eta.isFinite()).toBe(true)
+    expect(fundableResearch(g).some(r => r.id === 'r.amp.eff.1')).toBe(false)
+    g.state.stars.push('s2.gate'); g.invalidate()
+    expect(fundableResearch(g).some(r => r.id === 'r.amp.eff.1')).toBe(true)
+    g.state.stars = []; g.state.res.crown = g.researchCost('r.amp.eff.1').crown; g.invalidate()
+    expect(fundableResearch(g).some(r => r.id === 'r.amp.eff.1')).toBe(true)
+  })
+
+  it('requires the actual unity drawing even with finite mana funding', () => {
+    const g = new Game(deserialize(gunzipSync(readFileSync('docs/reviews/2026-10-03/manual-economy-audit/data/checkpoints/before-ward5.txt.gz')).toString()))
+    const id = 'test.research-goal.seal-gate'
+    defineResearch({ id, branch: 'system', nameKey: id, descKey: id, icon: 'research', tier: 4, col: 0, row: 0,
+      cost: { seal: '1e6' }, requires: [], unlocks: {}, requiresFlag: id })
+    g.state.flags[id] = 1; g.state.designs = {}; g.state.designOrder = []; g.state.supplyPlans = {}
+    g.state.res.seal = new Decimal(0); g.invalidate()
+    const source = g.createDesign('sim', fireStack(1))
+    g.setBlueprint({ nodes: [{ id: 'source', type: 'sigil', design: source, x: 0, y: 0 }, { id: 'cond', type: 'condenser', x: 1, y: 0 }],
+      links: [{ id: 'wire', from: 'source', fromPort: 'fire', to: 'cond', toPort: 'in' }] })
+    expect(g.researchReady(id)).toBe(true)
+    expect(g.rate('mana').gt(0)).toBe(true)
+    expect(g.goalFunding(g.researchCost(id)).eta.isFinite()).toBe(true)
+    expect(g.unityDesignOk()).toBe(false)
+    expect(fundableResearch(g).some(r => r.id === id)).toBe(false)
+  })
+
   it('demonstrates a useful subarray through legal saved geometry before selecting its engineering research', () => {
     const g = chapterTwoExit(); g.state.ward = 3
     expect(nestingAbilityDoc(g)).toBeUndefined()
