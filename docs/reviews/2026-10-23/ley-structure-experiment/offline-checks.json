@@ -1,0 +1,10 @@
+{
+  "staticAnalysis": {
+    "tool": "TypeScript checkJs + noUnusedLocals + noUnusedParameters",
+    "files": 6,
+    "diagnostics": 0
+  },
+  "selectorStates": 192,
+  "plottedCards": 2496,
+  "scope": "Offline minimal DOM and JS static analysis; browser layout and pointer interaction separate."
+}

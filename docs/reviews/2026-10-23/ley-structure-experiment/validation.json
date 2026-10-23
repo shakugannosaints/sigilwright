@@ -1,0 +1,21 @@
+{
+  "baselineLayouts": 1260,
+  "geometryChecks": 404,
+  "matcherChecks": 7,
+  "nativeStages": 11328,
+  "nativeGraphs": 120,
+  "cumulativeBaseGraphs": 88,
+  "legacyDepthGraphs": 176,
+  "maxRelativeError": 7.880586258974133e-13,
+  "sourceFingerprints": 7,
+  "matcher": {
+    "evaluations": 320,
+    "searches": 196,
+    "visits": 62431,
+    "proofs": 84,
+    "exhausted": 0
+  },
+  "prefixStates": 188,
+  "prefixDrops": [],
+  "scope": "Geometry-only uses native Game multipliers; cumulative arm uses neutral native carriers plus a separate ledger. Single fire channel and complete chains."
+}

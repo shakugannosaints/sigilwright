@@ -16,7 +16,7 @@ const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y)
 const diminishing = x => 2 * (Math.sqrt(1 + x) - 1)
 
 /** Geometry receives coordinates and coefficients; category, role and names are absent. */
-export function makeUnifiedAnalyzer(geo, chord) {
+export function makeUnifiedAnalyzer(geo, chord, relationProviders = []) {
   const { physicalTracks, onTrack, trackDirection } = geo
   const normalize = lines => lines.map(l => {
     if (l.kind) return l
@@ -99,6 +99,11 @@ export function makeUnifiedAnalyzer(geo, chord) {
           add('crossing', [p], triple.flatMap(t => members[t]), triple, (2 * c.cross + 2.1 * c.junction))
         }
       }
+    }
+    // Extensions emit the same proof records as the built-in geometric relations.
+    // Their weights share the exact same evidence atoms and occupancy settlement.
+    for (const provider of relationProviders) for (const r of provider({ points, tracks, members, coefficients: c })) {
+      add(r.family, r.receivers, r.witnesses, r.tracks, r.weight)
     }
     // Per receiving array, partner and physical track: the strongest explanation
     // occupies the same evidence atom. Shared proof has one numerical contribution.
