@@ -1,0 +1,4370 @@
+{
+  "calibration": [
+    {
+      "rule": "grid",
+      "beforeWeight": 8.642457148403992,
+      "weight": 12.343678823028288,
+      "factor": 1.4282603443753035,
+      "cases": 16,
+      "before": {
+        "limits": [
+          0.6452339048405327,
+          0.887975204916757
+        ],
+        "imbalance": -0.556953843532731,
+        "maxLogError": 0.4381423847618873
+      },
+      "fitted": {
+        "limits": [
+          0.8567037398138756,
+          1.1672646604949781
+        ],
+        "imbalance": -1.3784251517989787e-12,
+        "maxLogError": 0.1546631146500368
+      },
+      "sensitivity": [
+        {
+          "factor": 0.95,
+          "limits": [
+            0.8378635960981216,
+            1.1050467768042043
+          ],
+          "imbalance": -0.07701229887839035,
+          "maxLogError": 0.17689996490164092
+        },
+        {
+          "factor": 1,
+          "limits": [
+            0.8567037398138756,
+            1.1672646604949781
+          ],
+          "imbalance": -1.3784251517989787e-12,
+          "maxLogError": 0.1546631146500368
+        },
+        {
+          "factor": 1.05,
+          "limits": [
+            0.8753559773601242,
+            1.2311207699335265
+          ],
+          "imbalance": 0.07480030547680538,
+          "maxLogError": 0.207924949566017
+        }
+      ]
+    },
+    {
+      "rule": "desargues",
+      "beforeWeight": 72.24745850944782,
+      "weight": 91.37910973615122,
+      "factor": 1.264807255804044,
+      "cases": 18,
+      "before": {
+        "limits": [
+          0.6040413177374698,
+          0.8004740445641174
+        ],
+        "imbalance": -0.726663847637721,
+        "maxLogError": 0.5041126765368484
+      },
+      "fitted": {
+        "limits": [
+          0.9052749409388886,
+          1.1046367846643321
+        ],
+        "imbalance": -4.072922554776426e-12,
+        "maxLogError": 0.09951657927831903
+      },
+      "sensitivity": [
+        {
+          "factor": 0.95,
+          "limits": [
+            0.8321024533634956,
+            1.0301831774207784
+          ],
+          "imbalance": -0.1540630760946745,
+          "maxLogError": 0.18379970468027285
+        },
+        {
+          "factor": 1,
+          "limits": [
+            0.9052749409388886,
+            1.1046367846643321
+          ],
+          "imbalance": -4.072922554776426e-12,
+          "maxLogError": 0.09951657927831903
+        },
+        {
+          "factor": 1.05,
+          "limits": [
+            0.9370699419184252,
+            1.1801130814418725
+          ],
+          "imbalance": 0.10061291061032761,
+          "maxLogError": 0.16561026561640693
+        }
+      ]
+    }
+  ],
+  "baselineChecks": 1324,
+  "unchangedLayouts": 1773,
+  "layouts": 662,
+  "normal": [
+    {
+      "example": "classic-quad",
+      "profile": "base",
+      "actualReference": {
+        "cases": 5,
+        "before": [
+          0.9999999999996705,
+          0.9999999999998352
+        ],
+        "after": [
+          0.9999999999996705,
+          0.9999999999998352
+        ],
+        "within10": 5,
+        "worstLow": {
+          "profile": "base",
+          "amp": "reference",
+          "example": "classic-quad",
+          "depth": 3,
+          "input": "actual",
+          "x": 2.8102219827949293e-12,
+          "plans": {
+            "current": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  3,
+                  5
+                ],
+                [
+                  2,
+                  4
+                ]
+              ],
+              "value": 34.88451794271379
+            },
+            "before": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  3,
+                  5
+                ],
+                [
+                  2,
+                  4
+                ]
+              ],
+              "value": 34.884517942702296
+            },
+            "after": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  3,
+                  5
+                ],
+                [
+                  2,
+                  4
+                ]
+              ],
+              "value": 34.884517942702296
+            }
+          },
+          "beforeOverCurrent": 0.9999999999996705,
+          "afterOverCurrent": 0.9999999999996705,
+          "calibration": false
+        },
+        "worstHigh": {
+          "profile": "base",
+          "amp": "reference",
+          "example": "classic-quad",
+          "depth": 1,
+          "input": "actual",
+          "x": 2.8102219827949293e-12,
+          "plans": {
+            "current": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ]
+              ],
+              "value": 2.377884957779008e-7
+            },
+            "before": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ]
+              ],
+              "value": 2.3778849577786162e-7
+            },
+            "after": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ]
+              ],
+              "value": 2.3778849577786162e-7
+            }
+          },
+          "beforeOverCurrent": 0.9999999999998352,
+          "afterOverCurrent": 0.9999999999998352,
+          "calibration": false
+        }
+      },
+      "all": {
+        "cases": 40,
+        "before": [
+          0.9999999999995783,
+          0.9999999999998589
+        ],
+        "after": [
+          0.9999999999995783,
+          0.9999999999998589
+        ],
+        "within10": 40,
+        "worstLow": {
+          "profile": "base",
+          "amp": "reference",
+          "example": "classic-quad",
+          "depth": 5,
+          "input": "low",
+          "x": 1e-36,
+          "plans": {
+            "current": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              ],
+              "value": 1.355219683760428e-18
+            },
+            "before": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              ],
+              "value": 1.3552196837598566e-18
+            },
+            "after": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              ],
+              "value": 1.3552196837598566e-18
+            }
+          },
+          "beforeOverCurrent": 0.9999999999995783,
+          "afterOverCurrent": 0.9999999999995783,
+          "calibration": false
+        },
+        "worstHigh": {
+          "profile": "base",
+          "amp": "optimized",
+          "example": "classic-quad",
+          "depth": 2,
+          "input": "capacity",
+          "x": 1,
+          "plans": {
+            "current": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  4
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  3
+                ]
+              ],
+              "value": 143593.64198544176
+            },
+            "before": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  4
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  3
+                ]
+              ],
+              "value": 143593.6419854215
+            },
+            "after": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  4
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  3
+                ]
+              ],
+              "value": 143593.6419854215
+            }
+          },
+          "beforeOverCurrent": 0.9999999999998589,
+          "afterOverCurrent": 0.9999999999998589,
+          "calibration": false
+        }
+      }
+    },
+    {
+      "example": "classic-quad",
+      "profile": "middle",
+      "actualReference": {
+        "cases": 5,
+        "before": [
+          1.0137329979818397,
+          1.027654183452198
+        ],
+        "after": [
+          1.0137329979818397,
+          1.027654183452198
+        ],
+        "within10": 5,
+        "worstLow": {
+          "profile": "middle",
+          "amp": "reference",
+          "example": "classic-quad",
+          "depth": 1,
+          "input": "actual",
+          "x": 2.8102219827949293e-12,
+          "plans": {
+            "current": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ]
+              ],
+              "value": 2.377884957779008e-7
+            },
+            "before": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ]
+              ],
+              "value": 2.410540447105234e-7
+            },
+            "after": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ]
+              ],
+              "value": 2.410540447105234e-7
+            }
+          },
+          "beforeOverCurrent": 1.0137329979818397,
+          "afterOverCurrent": 1.0137329979818397,
+          "calibration": false
+        },
+        "worstHigh": {
+          "profile": "middle",
+          "amp": "reference",
+          "example": "classic-quad",
+          "depth": 3,
+          "input": "actual",
+          "x": 2.8102219827949293e-12,
+          "plans": {
+            "current": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  3,
+                  5
+                ],
+                [
+                  2,
+                  4
+                ]
+              ],
+              "value": 34.88451794271379
+            },
+            "before": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  3,
+                  5
+                ],
+                [
+                  2,
+                  4
+                ]
+              ],
+              "value": 35.84922080154309
+            },
+            "after": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  3,
+                  5
+                ],
+                [
+                  2,
+                  4
+                ]
+              ],
+              "value": 35.84922080154309
+            }
+          },
+          "beforeOverCurrent": 1.027654183452198,
+          "afterOverCurrent": 1.027654183452198,
+          "calibration": false
+        }
+      },
+      "all": {
+        "cases": 40,
+        "before": [
+          1.0118026283419645,
+          1.0355262574277155
+        ],
+        "after": [
+          1.0118026283419645,
+          1.0355262574277155
+        ],
+        "within10": 40,
+        "worstLow": {
+          "profile": "middle",
+          "amp": "optimized",
+          "example": "classic-quad",
+          "depth": 2,
+          "input": "capacity",
+          "x": 1,
+          "plans": {
+            "current": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  4
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  3
+                ]
+              ],
+              "value": 143593.64198544176
+            },
+            "before": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  4
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  3
+                ]
+              ],
+              "value": 145288.42437406504
+            },
+            "after": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  4
+                ],
+                [
+                  2,
+                  5
+                ],
+                [
+                  3
+                ]
+              ],
+              "value": 145288.42437406504
+            }
+          },
+          "beforeOverCurrent": 1.0118026283419645,
+          "afterOverCurrent": 1.0118026283419645,
+          "calibration": false
+        },
+        "worstHigh": {
+          "profile": "middle",
+          "amp": "optimized",
+          "example": "classic-quad",
+          "depth": 5,
+          "input": "low",
+          "x": 1e-36,
+          "plans": {
+            "current": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              ],
+              "value": 1.1129190115763871e-20
+            },
+            "before": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              ],
+              "value": 1.1524568588778487e-20
+            },
+            "after": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              ],
+              "value": 1.1524568588778487e-20
+            }
+          },
+          "beforeOverCurrent": 1.0355262574277155,
+          "afterOverCurrent": 1.0355262574277155,
+          "calibration": false
+        }
+      }
+    },
+    {
+      "example": "classic-quad",
+      "profile": "full",
+      "actualReference": {
+        "cases": 5,
+        "before": [
+          1.0722511112875603,
+          1.1497201449017143
+        ],
+        "after": [
+          1.0722511112875603,
+          1.1497201449017143
+        ],
+        "within10": 3,
+        "worstLow": {
+          "profile": "full",
+          "amp": "reference",
+          "example": "classic-quad",
+          "depth": 1,
+          "input": "actual",
+          "x": 2.8102219827949293e-12,
+          "plans": {
+            "current": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ]
+              ],
+              "value": 2.377884957779008e-7
+            },
+            "before": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ]
+              ],
+              "value": 2.549689788492515e-7
+            },
+            "after": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ]
+              ],
+              "value": 2.549689788492515e-7
+            }
+          },
+          "beforeOverCurrent": 1.0722511112875603,
+          "afterOverCurrent": 1.0722511112875603,
+          "calibration": false
+        },
+        "worstHigh": {
+          "profile": "full",
+          "amp": "reference",
+          "example": "classic-quad",
+          "depth": 3,
+          "input": "actual",
+          "x": 2.8102219827949293e-12,
+          "plans": {
+            "current": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  3,
+                  5
+                ],
+                [
+                  2,
+                  4
+                ]
+              ],
+              "value": 34.88451794271379
+            },
+            "before": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  3,
+                  5
+                ],
+                [
+                  2,
+                  4
+                ]
+              ],
+              "value": 40.10743302392335
+            },
+            "after": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  3,
+                  5
+                ],
+                [
+                  2,
+                  4
+                ]
+              ],
+              "value": 40.10743302392335
+            }
+          },
+          "beforeOverCurrent": 1.1497201449017143,
+          "afterOverCurrent": 1.1497201449017143,
+          "calibration": false
+        }
+      },
+      "all": {
+        "cases": 40,
+        "before": [
+          1.0500823533433772,
+          1.1954802060698129
+        ],
+        "after": [
+          1.0500823533433772,
+          1.1954802060698129
+        ],
+        "within10": 14,
+        "worstLow": {
+          "profile": "full",
+          "amp": "reference",
+          "example": "classic-quad",
+          "depth": 1,
+          "input": "capacity",
+          "x": 1,
+          "plans": {
+            "current": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ]
+              ],
+              "value": 84615.55607838719
+            },
+            "before": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ]
+              ],
+              "value": 88853.30225625132
+            },
+            "after": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ]
+              ],
+              "value": 88853.30225625132
+            }
+          },
+          "beforeOverCurrent": 1.0500823533433772,
+          "afterOverCurrent": 1.0500823533433772,
+          "calibration": false
+        },
+        "worstHigh": {
+          "profile": "full",
+          "amp": "optimized",
+          "example": "classic-quad",
+          "depth": 5,
+          "input": "low",
+          "x": 1e-36,
+          "plans": {
+            "current": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              ],
+              "value": 1.1129190115763871e-20
+            },
+            "before": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              ],
+              "value": 1.3304726492983516e-20
+            },
+            "after": {
+              "layout": "classic-quad",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              ],
+              "value": 1.3304726492983516e-20
+            }
+          },
+          "beforeOverCurrent": 1.1954802060698129,
+          "afterOverCurrent": 1.1954802060698129,
+          "calibration": false
+        }
+      }
+    },
+    {
+      "example": "classic-grid",
+      "profile": "base",
+      "actualReference": {
+        "cases": 8,
+        "before": [
+          0.6452339048405327,
+          0.8039803102182874
+        ],
+        "after": [
+          0.8567037398138756,
+          1.0395611817351484
+        ],
+        "within10": 5,
+        "worstLow": {
+          "profile": "base",
+          "amp": "reference",
+          "example": "classic-grid",
+          "depth": 1,
+          "input": "actual",
+          "x": 2.8102219827949293e-12,
+          "plans": {
+            "current": {
+              "layout": "classic-grid",
+              "source": 0,
+              "groups": [
+                [
+                  8
+                ],
+                [
+                  7
+                ],
+                [
+                  6
+                ],
+                [
+                  5
+                ],
+                [
+                  4
+                ],
+                [
+                  3
+                ],
+                [
+                  2
+                ],
+                [
+                  1
+                ]
+              ],
+              "value": 9.005008124133524e-7
+            },
+            "before": {
+              "layout": "classic-grid",
+              "source": 0,
+              "groups": [
+                [
+                  1
+                ],
+                [
+                  3
+                ],
+                [
+                  7
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  8
+                ],
+                [
+                  4
+                ],
+                [
+                  2
+                ]
+              ],
+              "value": 6.668668068255369e-7
+            },
+            "after": {
+              "layout": "classic-grid",
+              "source": 0,
+              "groups": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ]
+              ],
+              "value": 7.714624136999522e-7
+            }
+          },
+          "beforeOverCurrent": 0.7405510329727814,
+          "afterOverCurrent": 0.8567037398138756,
+          "calibration": true
+        },
+        "worstHigh": {
+          "profile": "base",
+          "amp": "reference",
+          "example": "classic-grid",
+          "depth": 4,
+          "input": "actual",
+          "x": 2.8102219827949293e-12,
+          "plans": {
+            "current": {
+              "layout": "classic-grid",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  5,
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 18222.47087059651
+            },
+            "before": {
+              "layout": "classic-grid",
+              "source": 0,
+              "groups": [
+                [
+                  6,
+                  5,
+                  8,
+                  7
+                ],
+                [
+                  4,
+                  3,
+                  2,
+                  1
+                ]
+              ],
+              "value": 14650.507783485888
+            },
+            "after": {
+              "layout": "classic-grid",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  5,
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 18943.373352371626
+            }
+          },
+          "beforeOverCurrent": 0.8039803102182874,
+          "afterOverCurrent": 1.0395611817351484,
+          "calibration": true
+        }
+      },
+      "all": {
+        "cases": 64,
+        "before": [
+          0.5095183488762456,
+          0.9835350253322508
+        ],
+        "after": [
+          0.6852049474962469,
+          1.1412461905770532
+        ],
+        "within10": 28,
+        "worstLow": {
+          "profile": "base",
+          "amp": "reference",
+          "example": "classic-grid",
+          "depth": 5,
+          "input": "capacity",
+          "x": 1,
+          "plans": {
+            "current": {
+              "layout": "classic-grid",
+              "source": 5,
+              "groups": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 14522783437.005646
+            },
+            "before": {
+              "layout": "classic-grid",
+              "source": 5,
+              "groups": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  7,
+                  8,
+                  6
+                ]
+              ],
+              "value": 7428766649.443725
+            },
+            "after": {
+              "layout": "classic-grid",
+              "source": 5,
+              "groups": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 9951083062.452818
+            }
+          },
+          "beforeOverCurrent": 0.5115249897973698,
+          "afterOverCurrent": 0.6852049474962469,
+          "calibration": false
+        },
+        "worstHigh": {
+          "profile": "base",
+          "amp": "optimized",
+          "example": "classic-grid",
+          "depth": 8,
+          "input": "actual",
+          "x": 1.7563887392468298e-13,
+          "plans": {
+            "current": {
+              "layout": "classic-grid",
+              "source": 5,
+              "groups": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 15709.046566259489
+            },
+            "before": {
+              "layout": "classic-grid",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  7,
+                  8,
+                  5,
+                  6
+                ]
+              ],
+              "value": 14281.806723330135
+            },
+            "after": {
+              "layout": "classic-grid",
+              "source": 5,
+              "groups": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 17927.88955134118
+            }
+          },
+          "beforeOverCurrent": 0.9091453553906426,
+          "afterOverCurrent": 1.1412461905770532,
+          "calibration": false
+        }
+      }
+    },
+    {
+      "example": "classic-grid",
+      "profile": "middle",
+      "actualReference": {
+        "cases": 8,
+        "before": [
+          0.6653708042403029,
+          0.8196870060490665
+        ],
+        "after": [
+          0.8698855847244511,
+          1.0575897972005788
+        ],
+        "within10": 6,
+        "worstLow": {
+          "profile": "middle",
+          "amp": "reference",
+          "example": "classic-grid",
+          "depth": 1,
+          "input": "actual",
+          "x": 2.8102219827949293e-12,
+          "plans": {
+            "current": {
+              "layout": "classic-grid",
+              "source": 0,
+              "groups": [
+                [
+                  8
+                ],
+                [
+                  7
+                ],
+                [
+                  6
+                ],
+                [
+                  5
+                ],
+                [
+                  4
+                ],
+                [
+                  3
+                ],
+                [
+                  2
+                ],
+                [
+                  1
+                ]
+              ],
+              "value": 9.005008124133524e-7
+            },
+            "before": {
+              "layout": "classic-grid",
+              "source": 0,
+              "groups": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ]
+              ],
+              "value": 6.787955287995071e-7
+            },
+            "after": {
+              "layout": "classic-grid",
+              "source": 0,
+              "groups": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ]
+              ],
+              "value": 7.833326757510323e-7
+            }
+          },
+          "beforeOverCurrent": 0.7537977972283306,
+          "afterOverCurrent": 0.8698855847244511,
+          "calibration": false
+        },
+        "worstHigh": {
+          "profile": "middle",
+          "amp": "reference",
+          "example": "classic-grid",
+          "depth": 4,
+          "input": "actual",
+          "x": 2.8102219827949293e-12,
+          "plans": {
+            "current": {
+              "layout": "classic-grid",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  5,
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 18222.47087059651
+            },
+            "before": {
+              "layout": "classic-grid",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  5,
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 14936.722590735579
+            },
+            "after": {
+              "layout": "classic-grid",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  5,
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 19271.89927252762
+            }
+          },
+          "beforeOverCurrent": 0.8196870060490665,
+          "afterOverCurrent": 1.0575897972005788,
+          "calibration": false
+        }
+      },
+      "all": {
+        "cases": 64,
+        "before": [
+          0.5293803365656453,
+          0.9895159965694874
+        ],
+        "after": [
+          0.7054252690483985,
+          1.156080354168905
+        ],
+        "within10": 38,
+        "worstLow": {
+          "profile": "middle",
+          "amp": "reference",
+          "example": "classic-grid",
+          "depth": 5,
+          "input": "capacity",
+          "x": 1,
+          "plans": {
+            "current": {
+              "layout": "classic-grid",
+              "source": 5,
+              "groups": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 14522783437.005646
+            },
+            "before": {
+              "layout": "classic-grid",
+              "source": 5,
+              "groups": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 7688075983.752028
+            },
+            "after": {
+              "layout": "classic-grid",
+              "source": 5,
+              "groups": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 10244738413.381334
+            }
+          },
+          "beforeOverCurrent": 0.5293803365656453,
+          "afterOverCurrent": 0.7054252690483985,
+          "calibration": false
+        },
+        "worstHigh": {
+          "profile": "middle",
+          "amp": "optimized",
+          "example": "classic-grid",
+          "depth": 8,
+          "input": "actual",
+          "x": 1.7563887392468298e-13,
+          "plans": {
+            "current": {
+              "layout": "classic-grid",
+              "source": 5,
+              "groups": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 15709.046566259489
+            },
+            "before": {
+              "layout": "classic-grid",
+              "source": 5,
+              "groups": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 14526.22831389158
+            },
+            "after": {
+              "layout": "classic-grid",
+              "source": 5,
+              "groups": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 18160.920117977093
+            }
+          },
+          "beforeOverCurrent": 0.9247046440801561,
+          "afterOverCurrent": 1.156080354168905,
+          "calibration": false
+        }
+      }
+    },
+    {
+      "example": "classic-grid",
+      "profile": "full",
+      "actualReference": {
+        "cases": 8,
+        "before": [
+          0.7534052536553248,
+          0.887975204916757
+        ],
+        "after": [
+          0.9250907351449547,
+          1.1672646604949781
+        ],
+        "within10": 5,
+        "worstLow": {
+          "profile": "full",
+          "amp": "reference",
+          "example": "classic-grid",
+          "depth": 1,
+          "input": "actual",
+          "x": 2.8102219827949293e-12,
+          "plans": {
+            "current": {
+              "layout": "classic-grid",
+              "source": 0,
+              "groups": [
+                [
+                  8
+                ],
+                [
+                  7
+                ],
+                [
+                  6
+                ],
+                [
+                  5
+                ],
+                [
+                  4
+                ],
+                [
+                  3
+                ],
+                [
+                  2
+                ],
+                [
+                  1
+                ]
+              ],
+              "value": 9.005008124133524e-7
+            },
+            "before": {
+              "layout": "classic-grid",
+              "source": 0,
+              "groups": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ]
+              ],
+              "value": 7.287385026883963e-7
+            },
+            "after": {
+              "layout": "classic-grid",
+              "source": 0,
+              "groups": [
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  6
+                ],
+                [
+                  5
+                ],
+                [
+                  4
+                ],
+                [
+                  3
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ]
+              ],
+              "value": 8.33044958554097e-7
+            }
+          },
+          "beforeOverCurrent": 0.80925912852357,
+          "afterOverCurrent": 0.9250907351449547,
+          "calibration": true
+        },
+        "worstHigh": {
+          "profile": "full",
+          "amp": "reference",
+          "example": "classic-grid",
+          "depth": 8,
+          "input": "actual",
+          "x": 2.8102219827949293e-12,
+          "plans": {
+            "current": {
+              "layout": "classic-grid",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 1220250.8158193068
+            },
+            "before": {
+              "layout": "classic-grid",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 998809.7495110586
+            },
+            "after": {
+              "layout": "classic-grid",
+              "source": 1,
+              "groups": [
+                [
+                  0,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  8,
+                  7
+                ]
+              ],
+              "value": 1424355.6542460432
+            }
+          },
+          "beforeOverCurrent": 0.8185282374430808,
+          "afterOverCurrent": 1.1672646604949781,
+          "calibration": true
+        }
+      },
+      "all": {
+        "cases": 64,
+        "before": [
+          0.6080290548514856,
+          1.0143264597647337
+        ],
+        "after": [
+          0.793932291208827,
+          1.2191667616539728
+        ],
+        "within10": 42,
+        "worstLow": {
+          "profile": "full",
+          "amp": "reference",
+          "example": "classic-grid",
+          "depth": 5,
+          "input": "capacity",
+          "x": 1,
+          "plans": {
+            "current": {
+              "layout": "classic-grid",
+              "source": 5,
+              "groups": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 14522783437.005646
+            },
+            "before": {
+              "layout": "classic-grid",
+              "source": 5,
+              "groups": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4
+                ],
+                [
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 8830274287.015352
+            },
+            "after": {
+              "layout": "classic-grid",
+              "source": 5,
+              "groups": [
+                [
+                  0,
+                  2,
+                  1,
+                  3,
+                  4
+                ],
+                [
+                  6,
+                  8,
+                  7
+                ]
+              ],
+              "value": 11530106728.871496
+            }
+          },
+          "beforeOverCurrent": 0.6080290548514856,
+          "afterOverCurrent": 0.793932291208827,
+          "calibration": false
+        },
+        "worstHigh": {
+          "profile": "full",
+          "amp": "optimized",
+          "example": "classic-grid",
+          "depth": 8,
+          "input": "actual",
+          "x": 1.7563887392468298e-13,
+          "plans": {
+            "current": {
+              "layout": "classic-grid",
+              "source": 5,
+              "groups": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 15709.046566259489
+            },
+            "before": {
+              "layout": "classic-grid",
+              "source": 5,
+              "groups": [
+                [
+                  0,
+                  1,
+                  2,
+                  3,
+                  4,
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 15633.386140705505
+            },
+            "after": {
+              "layout": "classic-grid",
+              "source": 5,
+              "groups": [
+                [
+                  0,
+                  2,
+                  1,
+                  3,
+                  4,
+                  6,
+                  8,
+                  7
+                ]
+              ],
+              "value": 19151.947430858043
+            }
+          },
+          "beforeOverCurrent": 0.9951836398705132,
+          "afterOverCurrent": 1.2191667616539728,
+          "calibration": false
+        }
+      }
+    },
+    {
+      "example": "classic-pappus",
+      "profile": "base",
+      "actualReference": {
+        "cases": 8,
+        "before": [
+          1.000000000000005,
+          1.000000000000013
+        ],
+        "after": [
+          1.000000000000005,
+          1.000000000000013
+        ],
+        "within10": 8,
+        "worstLow": {
+          "profile": "base",
+          "amp": "reference",
+          "example": "classic-pappus",
+          "depth": 1,
+          "input": "actual",
+          "x": 2.8102219827949293e-12,
+          "plans": {
+            "current": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ]
+              ],
+              "value": 0.0000012663292674562766
+            },
+            "before": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ]
+              ],
+              "value": 0.000001266329267456283
+            },
+            "after": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ]
+              ],
+              "value": 0.000001266329267456283
+            }
+          },
+          "beforeOverCurrent": 1.000000000000005,
+          "afterOverCurrent": 1.000000000000005,
+          "calibration": false
+        },
+        "worstHigh": {
+          "profile": "base",
+          "amp": "reference",
+          "example": "classic-pappus",
+          "depth": 8,
+          "input": "actual",
+          "x": 2.8102219827949293e-12,
+          "plans": {
+            "current": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 4427791.183051825
+            },
+            "before": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 4427791.183051882
+            },
+            "after": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 4427791.183051882
+            }
+          },
+          "beforeOverCurrent": 1.000000000000013,
+          "afterOverCurrent": 1.000000000000013,
+          "calibration": false
+        }
+      },
+      "all": {
+        "cases": 64,
+        "before": [
+          1.0000000000000024,
+          1.0000000000000147
+        ],
+        "after": [
+          1.0000000000000024,
+          1.0000000000000147
+        ],
+        "within10": 64,
+        "worstLow": {
+          "profile": "base",
+          "amp": "reference",
+          "example": "classic-pappus",
+          "depth": 1,
+          "input": "capacity",
+          "x": 1,
+          "plans": {
+            "current": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ]
+              ],
+              "value": 317050.63166833366
+            },
+            "before": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ]
+              ],
+              "value": 317050.6316683344
+            },
+            "after": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ]
+              ],
+              "value": 317050.6316683344
+            }
+          },
+          "beforeOverCurrent": 1.0000000000000024,
+          "afterOverCurrent": 1.0000000000000024,
+          "calibration": false
+        },
+        "worstHigh": {
+          "profile": "base",
+          "amp": "reference",
+          "example": "classic-pappus",
+          "depth": 8,
+          "input": "low",
+          "x": 1e-36,
+          "plans": {
+            "current": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 8.329618965618857e-14
+            },
+            "before": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 8.329618965618978e-14
+            },
+            "after": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 8.329618965618978e-14
+            }
+          },
+          "beforeOverCurrent": 1.0000000000000147,
+          "afterOverCurrent": 1.0000000000000147,
+          "calibration": false
+        }
+      }
+    },
+    {
+      "example": "classic-pappus",
+      "profile": "middle",
+      "actualReference": {
+        "cases": 8,
+        "before": [
+          1.000000000000005,
+          1.000000000000013
+        ],
+        "after": [
+          1.000000000000005,
+          1.000000000000013
+        ],
+        "within10": 8,
+        "worstLow": {
+          "profile": "middle",
+          "amp": "reference",
+          "example": "classic-pappus",
+          "depth": 1,
+          "input": "actual",
+          "x": 2.8102219827949293e-12,
+          "plans": {
+            "current": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ]
+              ],
+              "value": 0.0000012663292674562766
+            },
+            "before": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ]
+              ],
+              "value": 0.000001266329267456283
+            },
+            "after": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ]
+              ],
+              "value": 0.000001266329267456283
+            }
+          },
+          "beforeOverCurrent": 1.000000000000005,
+          "afterOverCurrent": 1.000000000000005,
+          "calibration": false
+        },
+        "worstHigh": {
+          "profile": "middle",
+          "amp": "reference",
+          "example": "classic-pappus",
+          "depth": 8,
+          "input": "actual",
+          "x": 2.8102219827949293e-12,
+          "plans": {
+            "current": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 4427791.183051825
+            },
+            "before": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 4427791.183051882
+            },
+            "after": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 4427791.183051882
+            }
+          },
+          "beforeOverCurrent": 1.000000000000013,
+          "afterOverCurrent": 1.000000000000013,
+          "calibration": false
+        }
+      },
+      "all": {
+        "cases": 64,
+        "before": [
+          1.0000000000000024,
+          1.0000000000000147
+        ],
+        "after": [
+          1.0000000000000024,
+          1.0000000000000147
+        ],
+        "within10": 64,
+        "worstLow": {
+          "profile": "middle",
+          "amp": "reference",
+          "example": "classic-pappus",
+          "depth": 1,
+          "input": "capacity",
+          "x": 1,
+          "plans": {
+            "current": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ]
+              ],
+              "value": 317050.63166833366
+            },
+            "before": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ]
+              ],
+              "value": 317050.6316683344
+            },
+            "after": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ]
+              ],
+              "value": 317050.6316683344
+            }
+          },
+          "beforeOverCurrent": 1.0000000000000024,
+          "afterOverCurrent": 1.0000000000000024,
+          "calibration": false
+        },
+        "worstHigh": {
+          "profile": "middle",
+          "amp": "reference",
+          "example": "classic-pappus",
+          "depth": 8,
+          "input": "low",
+          "x": 1e-36,
+          "plans": {
+            "current": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 8.329618965618857e-14
+            },
+            "before": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 8.329618965618978e-14
+            },
+            "after": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 8.329618965618978e-14
+            }
+          },
+          "beforeOverCurrent": 1.0000000000000147,
+          "afterOverCurrent": 1.0000000000000147,
+          "calibration": false
+        }
+      }
+    },
+    {
+      "example": "classic-pappus",
+      "profile": "full",
+      "actualReference": {
+        "cases": 8,
+        "before": [
+          1.000000000000005,
+          1.000000000000013
+        ],
+        "after": [
+          1.000000000000005,
+          1.000000000000013
+        ],
+        "within10": 8,
+        "worstLow": {
+          "profile": "full",
+          "amp": "reference",
+          "example": "classic-pappus",
+          "depth": 1,
+          "input": "actual",
+          "x": 2.8102219827949293e-12,
+          "plans": {
+            "current": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ]
+              ],
+              "value": 0.0000012663292674562766
+            },
+            "before": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ]
+              ],
+              "value": 0.000001266329267456283
+            },
+            "after": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ]
+              ],
+              "value": 0.000001266329267456283
+            }
+          },
+          "beforeOverCurrent": 1.000000000000005,
+          "afterOverCurrent": 1.000000000000005,
+          "calibration": false
+        },
+        "worstHigh": {
+          "profile": "full",
+          "amp": "reference",
+          "example": "classic-pappus",
+          "depth": 8,
+          "input": "actual",
+          "x": 2.8102219827949293e-12,
+          "plans": {
+            "current": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 4427791.183051825
+            },
+            "before": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 4427791.183051882
+            },
+            "after": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 4427791.183051882
+            }
+          },
+          "beforeOverCurrent": 1.000000000000013,
+          "afterOverCurrent": 1.000000000000013,
+          "calibration": false
+        }
+      },
+      "all": {
+        "cases": 64,
+        "before": [
+          1.0000000000000024,
+          1.0000000000000147
+        ],
+        "after": [
+          1.0000000000000024,
+          1.0000000000000147
+        ],
+        "within10": 64,
+        "worstLow": {
+          "profile": "full",
+          "amp": "reference",
+          "example": "classic-pappus",
+          "depth": 1,
+          "input": "capacity",
+          "x": 1,
+          "plans": {
+            "current": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ]
+              ],
+              "value": 317050.63166833366
+            },
+            "before": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ]
+              ],
+              "value": 317050.6316683344
+            },
+            "after": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  4
+                ],
+                [
+                  5
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ]
+              ],
+              "value": 317050.6316683344
+            }
+          },
+          "beforeOverCurrent": 1.0000000000000024,
+          "afterOverCurrent": 1.0000000000000024,
+          "calibration": false
+        },
+        "worstHigh": {
+          "profile": "full",
+          "amp": "reference",
+          "example": "classic-pappus",
+          "depth": 8,
+          "input": "low",
+          "x": 1e-36,
+          "plans": {
+            "current": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 8.329618965618857e-14
+            },
+            "before": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 8.329618965618978e-14
+            },
+            "after": {
+              "layout": "classic-pappus",
+              "source": 0,
+              "groups": [
+                [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8
+                ]
+              ],
+              "value": 8.329618965618978e-14
+            }
+          },
+          "beforeOverCurrent": 1.0000000000000147,
+          "afterOverCurrent": 1.0000000000000147,
+          "calibration": false
+        }
+      }
+    },
+    {
+      "example": "classic-desargues",
+      "profile": "base",
+      "actualReference": {
+        "cases": 9,
+        "before": [
+          0.6040413177374698,
+          0.7925263169096142
+        ],
+        "after": [
+          0.9052749409388886,
+          1.0961454623740634
+        ],
+        "within10": 9,
+        "worstLow": {
+          "profile": "base",
+          "amp": "reference",
+          "example": "classic-desargues",
+          "depth": 5,
+          "input": "actual",
+          "x": 2.8102219827949293e-12,
+          "plans": {
+            "current": {
+              "layout": "classic-desargues",
+              "source": 9,
+              "groups": [
+                [
+                  4,
+                  6,
+                  7,
+                  8,
+                  0
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  5
+                ]
+              ],
+              "value": 1501507.4158471958
+            },
+            "before": {
+              "layout": "classic-desargues",
+              "source": 9,
+              "groups": [
+                [
+                  8,
+                  0,
+                  2,
+                  4,
+                  5
+                ],
+                [
+                  6,
+                  7,
+                  1,
+                  3
+                ]
+              ],
+              "value": 924199.0365146474
+            },
+            "after": {
+              "layout": "classic-desargues",
+              "source": 9,
+              "groups": [
+                [
+                  0,
+                  2,
+                  5,
+                  4,
+                  6
+                ],
+                [
+                  7,
+                  8,
+                  1,
+                  3
+                ]
+              ],
+              "value": 1359277.0372003734
+            }
+          },
+          "beforeOverCurrent": 0.6155141338367526,
+          "afterOverCurrent": 0.9052749409388886,
+          "calibration": true
+        },
+        "worstHigh": {
+          "profile": "base",
+          "amp": "reference",
+          "example": "classic-desargues",
+          "depth": 3,
+          "input": "actual",
+          "x": 2.8102219827949293e-12,
+          "plans": {
+            "current": {
+              "layout": "classic-desargues",
+              "source": 9,
+              "groups": [
+                [
+                  4,
+                  6,
+                  7
+                ],
+                [
+                  8,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  3,
+                  5
+                ]
+              ],
+              "value": 10515.140516536732
+            },
+            "before": {
+              "layout": "classic-desargues",
+              "source": 9,
+              "groups": [
+                [
+                  8,
+                  0,
+                  2
+                ],
+                [
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  7,
+                  1,
+                  3
+                ]
+              ],
+              "value": 8333.525585357915
+            },
+            "after": {
+              "layout": "classic-desargues",
+              "source": 9,
+              "groups": [
+                [
+                  0,
+                  2,
+                  5
+                ],
+                [
+                  4,
+                  6,
+                  7
+                ],
+                [
+                  8,
+                  1,
+                  3
+                ]
+              ],
+              "value": 11526.123563427405
+            }
+          },
+          "beforeOverCurrent": 0.7925263169096142,
+          "afterOverCurrent": 1.0961454623740634,
+          "calibration": true
+        }
+      },
+      "all": {
+        "cases": 72,
+        "before": [
+          0.5620879885861734,
+          0.975097290928373
+        ],
+        "after": [
+          0.8309754879381931,
+          1.1439475968747574
+        ],
+        "within10": 56,
+        "worstLow": {
+          "profile": "base",
+          "amp": "reference",
+          "example": "classic-desargues",
+          "depth": 6,
+          "input": "capacity",
+          "x": 1,
+          "plans": {
+            "current": {
+              "layout": "classic-desargues",
+              "source": 0,
+              "groups": [
+                [
+                  9,
+                  4,
+                  6,
+                  7,
+                  8,
+                  1
+                ],
+                [
+                  2,
+                  3,
+                  5
+                ]
+              ],
+              "value": 792186274025.6984
+            },
+            "before": {
+              "layout": "classic-desargues",
+              "source": 0,
+              "groups": [
+                [
+                  9,
+                  8,
+                  2,
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  7,
+                  1,
+                  3
+                ]
+              ],
+              "value": 463706592647.08734
+            },
+            "after": {
+              "layout": "classic-desargues",
+              "source": 4,
+              "groups": [
+                [
+                  9,
+                  0,
+                  2,
+                  5,
+                  6,
+                  7
+                ],
+                [
+                  8,
+                  1,
+                  3
+                ]
+              ],
+              "value": 658287375596.4438
+            }
+          },
+          "beforeOverCurrent": 0.5853504508360678,
+          "afterOverCurrent": 0.8309754879381931,
+          "calibration": false
+        },
+        "worstHigh": {
+          "profile": "base",
+          "amp": "reference",
+          "example": "classic-desargues",
+          "depth": 3,
+          "input": "capacity",
+          "x": 1,
+          "plans": {
+            "current": {
+              "layout": "classic-desargues",
+              "source": 0,
+              "groups": [
+                [
+                  9,
+                  4,
+                  6
+                ],
+                [
+                  7,
+                  8,
+                  1
+                ],
+                [
+                  2,
+                  3,
+                  5
+                ]
+              ],
+              "value": 2090593347.5211236
+            },
+            "before": {
+              "layout": "classic-desargues",
+              "source": 1,
+              "groups": [
+                [
+                  9,
+                  2,
+                  6
+                ],
+                [
+                  8,
+                  4,
+                  7
+                ],
+                [
+                  0,
+                  5,
+                  3
+                ]
+              ],
+              "value": 1879797534.454237
+            },
+            "after": {
+              "layout": "classic-desargues",
+              "source": 1,
+              "groups": [
+                [
+                  9,
+                  0,
+                  2
+                ],
+                [
+                  5,
+                  4,
+                  6
+                ],
+                [
+                  7,
+                  8,
+                  3
+                ]
+              ],
+              "value": 2391529235.939144
+            }
+          },
+          "beforeOverCurrent": 0.8991693849419193,
+          "afterOverCurrent": 1.1439475968747574,
+          "calibration": false
+        }
+      }
+    },
+    {
+      "example": "classic-desargues",
+      "profile": "middle",
+      "actualReference": {
+        "cases": 9,
+        "before": [
+          0.6054496565142479,
+          0.7940228842677028
+        ],
+        "after": [
+          0.9067445279355348,
+          1.0976016650234999
+        ],
+        "within10": 9,
+        "worstLow": {
+          "profile": "middle",
+          "amp": "reference",
+          "example": "classic-desargues",
+          "depth": 5,
+          "input": "actual",
+          "x": 2.8102219827949293e-12,
+          "plans": {
+            "current": {
+              "layout": "classic-desargues",
+              "source": 9,
+              "groups": [
+                [
+                  4,
+                  6,
+                  7,
+                  8,
+                  0
+                ],
+                [
+                  1,
+                  2,
+                  3,
+                  5
+                ]
+              ],
+              "value": 1501507.4158471958
+            },
+            "before": {
+              "layout": "classic-desargues",
+              "source": 8,
+              "groups": [
+                [
+                  9,
+                  0,
+                  2,
+                  4,
+                  5
+                ],
+                [
+                  6,
+                  7,
+                  1,
+                  3
+                ]
+              ],
+              "value": 926307.3637034965
+            },
+            "after": {
+              "layout": "classic-desargues",
+              "source": 8,
+              "groups": [
+                [
+                  9,
+                  0,
+                  2,
+                  5,
+                  4
+                ],
+                [
+                  6,
+                  7,
+                  1,
+                  3
+                ]
+              ],
+              "value": 1361483.6329740703
+            }
+          },
+          "beforeOverCurrent": 0.6169182742136814,
+          "afterOverCurrent": 0.9067445279355348,
+          "calibration": false
+        },
+        "worstHigh": {
+          "profile": "middle",
+          "amp": "reference",
+          "example": "classic-desargues",
+          "depth": 3,
+          "input": "actual",
+          "x": 2.8102219827949293e-12,
+          "plans": {
+            "current": {
+              "layout": "classic-desargues",
+              "source": 9,
+              "groups": [
+                [
+                  4,
+                  6,
+                  7
+                ],
+                [
+                  8,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  3,
+                  5
+                ]
+              ],
+              "value": 10515.140516536732
+            },
+            "before": {
+              "layout": "classic-desargues",
+              "source": 8,
+              "groups": [
+                [
+                  9,
+                  0,
+                  2
+                ],
+                [
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  7,
+                  1,
+                  3
+                ]
+              ],
+              "value": 8349.262201420679
+            },
+            "after": {
+              "layout": "classic-desargues",
+              "source": 8,
+              "groups": [
+                [
+                  9,
+                  0,
+                  2
+                ],
+                [
+                  5,
+                  4,
+                  6
+                ],
+                [
+                  7,
+                  1,
+                  3
+                ]
+              ],
+              "value": 11541.43573890678
+            }
+          },
+          "beforeOverCurrent": 0.7940228842677028,
+          "afterOverCurrent": 1.0976016650234999,
+          "calibration": false
+        }
+      },
+      "all": {
+        "cases": 72,
+        "before": [
+          0.5635095152235121,
+          0.9754440767637633
+        ],
+        "after": [
+          0.8324153916403915,
+          1.1447837315204479
+        ],
+        "within10": 57,
+        "worstLow": {
+          "profile": "middle",
+          "amp": "reference",
+          "example": "classic-desargues",
+          "depth": 6,
+          "input": "capacity",
+          "x": 1,
+          "plans": {
+            "current": {
+              "layout": "classic-desargues",
+              "source": 0,
+              "groups": [
+                [
+                  9,
+                  4,
+                  6,
+                  7,
+                  8,
+                  1
+                ],
+                [
+                  2,
+                  3,
+                  5
+                ]
+              ],
+              "value": 792186274025.6984
+            },
+            "before": {
+              "layout": "classic-desargues",
+              "source": 0,
+              "groups": [
+                [
+                  8,
+                  9,
+                  2,
+                  4,
+                  5,
+                  6
+                ],
+                [
+                  7,
+                  1,
+                  3
+                ]
+              ],
+              "value": 464859817099.36755
+            },
+            "after": {
+              "layout": "classic-desargues",
+              "source": 4,
+              "groups": [
+                [
+                  8,
+                  9,
+                  0,
+                  2,
+                  5,
+                  6
+                ],
+                [
+                  7,
+                  1,
+                  3
+                ]
+              ],
+              "value": 659428047545.2441
+            }
+          },
+          "beforeOverCurrent": 0.5868061999320725,
+          "afterOverCurrent": 0.8324153916403915,
+          "calibration": false
+        },
+        "worstHigh": {
+          "profile": "middle",
+          "amp": "reference",
+          "example": "classic-desargues",
+          "depth": 3,
+          "input": "capacity",
+          "x": 1,
+          "plans": {
+            "current": {
+              "layout": "classic-desargues",
+              "source": 0,
+              "groups": [
+                [
+                  9,
+                  4,
+                  6
+                ],
+                [
+                  7,
+                  8,
+                  1
+                ],
+                [
+                  2,
+                  3,
+                  5
+                ]
+              ],
+              "value": 2090593347.5211236
+            },
+            "before": {
+              "layout": "classic-desargues",
+              "source": 1,
+              "groups": [
+                [
+                  8,
+                  2,
+                  6
+                ],
+                [
+                  9,
+                  4,
+                  7
+                ],
+                [
+                  0,
+                  5,
+                  3
+                ]
+              ],
+              "value": 1881776284.367723
+            },
+            "after": {
+              "layout": "classic-desargues",
+              "source": 1,
+              "groups": [
+                [
+                  8,
+                  2,
+                  6
+                ],
+                [
+                  9,
+                  5,
+                  7
+                ],
+                [
+                  0,
+                  4,
+                  3
+                ]
+              ],
+              "value": 2393277253.4670563
+            }
+          },
+          "beforeOverCurrent": 0.9001158865252293,
+          "afterOverCurrent": 1.1447837315204479,
+          "calibration": false
+        }
+      }
+    },
+    {
+      "example": "classic-desargues",
+      "profile": "full",
+      "actualReference": {
+        "cases": 9,
+        "before": [
+          0.6107745085874756,
+          0.8004740445641174
+        ],
+        "after": [
+          0.912082341164849,
+          1.1046367846643321
+        ],
+        "within10": 8,
+        "worstLow": {
+          "profile": "full",
+          "amp": "reference",
+          "example": "classic-desargues",
+          "depth": 1,
+          "input": "actual",
+          "x": 2.8102219827949293e-12,
+          "plans": {
+            "current": {
+              "layout": "classic-desargues",
+              "source": 9,
+              "groups": [
+                [
+                  4
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ],
+                [
+                  8
+                ],
+                [
+                  0
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ],
+                [
+                  3
+                ],
+                [
+                  5
+                ]
+              ],
+              "value": 0.000003373248409337641
+            },
+            "before": {
+              "layout": "classic-desargues",
+              "source": 8,
+              "groups": [
+                [
+                  7
+                ],
+                [
+                  6
+                ],
+                [
+                  5
+                ],
+                [
+                  4
+                ],
+                [
+                  2
+                ],
+                [
+                  0
+                ],
+                [
+                  3
+                ],
+                [
+                  1
+                ],
+                [
+                  9
+                ]
+              ],
+              "value": 0.0000026249542673560707
+            },
+            "after": {
+              "layout": "classic-desargues",
+              "source": 8,
+              "groups": [
+                [
+                  9
+                ],
+                [
+                  1
+                ],
+                [
+                  3
+                ],
+                [
+                  0
+                ],
+                [
+                  2
+                ],
+                [
+                  5
+                ],
+                [
+                  4
+                ],
+                [
+                  6
+                ],
+                [
+                  7
+                ]
+              ],
+              "value": 0.0000030766803065192787
+            }
+          },
+          "beforeOverCurrent": 0.7781680886856172,
+          "afterOverCurrent": 0.912082341164849,
+          "calibration": true
+        },
+        "worstHigh": {
+          "profile": "full",
+          "amp": "reference",
+          "example": "classic-desargues",
+          "depth": 3,
+          "input": "actual",
+          "x": 2.8102219827949293e-12,
+          "plans": {
+            "current": {
+              "layout": "classic-desargues",
+              "source": 9,
+              "groups": [
+                [
+                  4,
+                  6,
+                  7
+                ],
+                [
+                  8,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  3,
+                  5
+                ]
+              ],
+              "value": 10515.140516536732
+            },
+            "before": {
+              "layout": "classic-desargues",
+              "source": 8,
+              "groups": [
+                [
+                  7,
+                  6,
+                  5
+                ],
+                [
+                  4,
+                  2,
+                  0
+                ],
+                [
+                  3,
+                  1,
+                  9
+                ]
+              ],
+              "value": 8417.09705843218
+            },
+            "after": {
+              "layout": "classic-desargues",
+              "source": 8,
+              "groups": [
+                [
+                  9,
+                  1,
+                  3
+                ],
+                [
+                  0,
+                  2,
+                  5
+                ],
+                [
+                  4,
+                  6,
+                  7
+                ]
+              ],
+              "value": 11615.41101048078
+            }
+          },
+          "beforeOverCurrent": 0.8004740445641174,
+          "afterOverCurrent": 1.1046367846643321,
+          "calibration": true
+        }
+      },
+      "all": {
+        "cases": 72,
+        "before": [
+          0.5688871581442362,
+          0.9766283527797971
+        ],
+        "after": [
+          0.8395850852770029,
+          1.1483358762205211
+        ],
+        "within10": 56,
+        "worstLow": {
+          "profile": "full",
+          "amp": "reference",
+          "example": "classic-desargues",
+          "depth": 6,
+          "input": "capacity",
+          "x": 1,
+          "plans": {
+            "current": {
+              "layout": "classic-desargues",
+              "source": 0,
+              "groups": [
+                [
+                  9,
+                  4,
+                  6,
+                  7,
+                  8,
+                  1
+                ],
+                [
+                  2,
+                  3,
+                  5
+                ]
+              ],
+              "value": 792186274025.6984
+            },
+            "before": {
+              "layout": "classic-desargues",
+              "source": 0,
+              "groups": [
+                [
+                  8,
+                  9,
+                  1,
+                  3,
+                  2,
+                  4
+                ],
+                [
+                  5,
+                  6,
+                  7
+                ]
+              ],
+              "value": 469122982598.98865
+            },
+            "after": {
+              "layout": "classic-desargues",
+              "source": 0,
+              "groups": [
+                [
+                  8,
+                  9,
+                  1,
+                  3,
+                  2,
+                  5
+                ],
+                [
+                  4,
+                  6,
+                  7
+                ]
+              ],
+              "value": 665107780433.1372
+            }
+          },
+          "beforeOverCurrent": 0.592187718950266,
+          "afterOverCurrent": 0.8395850852770029,
+          "calibration": false
+        },
+        "worstHigh": {
+          "profile": "full",
+          "amp": "reference",
+          "example": "classic-desargues",
+          "depth": 3,
+          "input": "capacity",
+          "x": 1,
+          "plans": {
+            "current": {
+              "layout": "classic-desargues",
+              "source": 0,
+              "groups": [
+                [
+                  9,
+                  4,
+                  6
+                ],
+                [
+                  7,
+                  8,
+                  1
+                ],
+                [
+                  2,
+                  3,
+                  5
+                ]
+              ],
+              "value": 2090593347.5211236
+            },
+            "before": {
+              "layout": "classic-desargues",
+              "source": 0,
+              "groups": [
+                [
+                  8,
+                  3,
+                  5
+                ],
+                [
+                  9,
+                  2,
+                  6
+                ],
+                [
+                  1,
+                  4,
+                  7
+                ]
+              ],
+              "value": 1888540617.4005952
+            },
+            "after": {
+              "layout": "classic-desargues",
+              "source": 0,
+              "groups": [
+                [
+                  8,
+                  3,
+                  4
+                ],
+                [
+                  9,
+                  2,
+                  6
+                ],
+                [
+                  1,
+                  5,
+                  7
+                ]
+              ],
+              "value": 2400703343.546462
+            }
+          },
+          "beforeOverCurrent": 0.9033514909247615,
+          "afterOverCurrent": 1.1483358762205211,
+          "calibration": false
+        }
+      }
+    }
+  ],
+  "heldOut": {
+    "cases": 374,
+    "before": [
+      0.5095183488762456,
+      1.0143264597647337
+    ],
+    "after": [
+      0.6852049474962469,
+      1.2191667616539728
+    ],
+    "within10": 250,
+    "worstLow": {
+      "profile": "base",
+      "amp": "reference",
+      "example": "classic-grid",
+      "depth": 5,
+      "input": "capacity",
+      "x": 1,
+      "plans": {
+        "current": {
+          "layout": "classic-grid",
+          "source": 5,
+          "groups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              6,
+              7,
+              8
+            ]
+          ],
+          "value": 14522783437.005646
+        },
+        "before": {
+          "layout": "classic-grid",
+          "source": 5,
+          "groups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              7,
+              8,
+              6
+            ]
+          ],
+          "value": 7428766649.443725
+        },
+        "after": {
+          "layout": "classic-grid",
+          "source": 5,
+          "groups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              6,
+              7,
+              8
+            ]
+          ],
+          "value": 9951083062.452818
+        }
+      },
+      "beforeOverCurrent": 0.5115249897973698,
+      "afterOverCurrent": 0.6852049474962469,
+      "calibration": false
+    },
+    "worstHigh": {
+      "profile": "full",
+      "amp": "optimized",
+      "example": "classic-grid",
+      "depth": 8,
+      "input": "actual",
+      "x": 1.7563887392468298e-13,
+      "plans": {
+        "current": {
+          "layout": "classic-grid",
+          "source": 5,
+          "groups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              6,
+              7,
+              8
+            ]
+          ],
+          "value": 15709.046566259489
+        },
+        "before": {
+          "layout": "classic-grid",
+          "source": 5,
+          "groups": [
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              6,
+              7,
+              8
+            ]
+          ],
+          "value": 15633.386140705505
+        },
+        "after": {
+          "layout": "classic-grid",
+          "source": 5,
+          "groups": [
+            [
+              0,
+              2,
+              1,
+              3,
+              4,
+              6,
+              8,
+              7
+            ]
+          ],
+          "value": 19151.947430858043
+        }
+      },
+      "beforeOverCurrent": 0.9951836398705132,
+      "afterOverCurrent": 1.2191667616539728,
+      "calibration": false
+    }
+  },
+  "comparisons": [
+    {
+      "variant": "before",
+      "cases": 576,
+      "craftedToDense": [
+        0.46077227796804887,
+        33.23422452833967
+      ],
+      "denseWins": 246,
+      "denseToPlain": [
+        0.1549639943356627,
+        1.4274452090989234
+      ]
+    },
+    {
+      "variant": "after",
+      "cases": 576,
+      "craftedToDense": [
+        0.3039694273830959,
+        33.23422452833967
+      ],
+      "denseWins": 246,
+      "denseToPlain": [
+        0.09839557053587637,
+        1.4274452090989234
+      ]
+    }
+  ],
+  "core": [
+    {
+      "variant": "before",
+      "cases": 174,
+      "range": [
+        0.7382763418957283,
+        3.234934430157321
+      ],
+      "arrangedWins": 150
+    },
+    {
+      "variant": "after",
+      "cases": 174,
+      "range": [
+        0.7382763418957283,
+        3.234934430157321
+      ],
+      "arrangedWins": 150
+    }
+  ],
+  "stress": [
+    {
+      "variant": "before",
+      "range": [
+        0.3413171230317892,
+        968.5672097077829
+      ],
+      "actual": [
+        0.38370948447727465,
+        149.070100165282
+      ]
+    },
+    {
+      "variant": "after",
+      "range": [
+        0.16531440240245587,
+        968.5672097077829
+      ],
+      "actual": [
+        0.2426607182651371,
+        149.070100165282
+      ]
+    }
+  ],
+  "matcher": {
+    "evaluations": 4144,
+    "searches": 792,
+    "visits": 162299,
+    "proofs": 472,
+    "exhausted": 0
+  }
+}

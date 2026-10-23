@@ -1,0 +1,9 @@
+{
+  "staticAnalysis": {
+    "tool": "TypeScript checkJs + noUnusedLocals + noUnusedParameters",
+    "files": 5,
+    "diagnostics": 0
+  },
+  "selectorStates": 144,
+  "scope": "Offline DOM scripts and static analysis; graphical browser interaction is separate."
+}

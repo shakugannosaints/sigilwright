@@ -1,0 +1,16 @@
+{
+  "geometry": 102,
+  "nativeStages": 24156,
+  "nativeGraphs": 282,
+  "branchedGraphs": 102,
+  "legacyGraphs": 36,
+  "maxRelativeError": 7.880586258974133e-13,
+  "sourceFingerprints": 10,
+  "baselineLayouts": 1324,
+  "unchangedLayouts": 1773,
+  "changedWeights": [
+    "grid",
+    "desargues"
+  ],
+  "scope": "Native stages and Game blueprints including real weighted splitter trees. Single fire channel; fixed archived economy with three spellcraft growth stages."
+}
