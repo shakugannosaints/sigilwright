@@ -1,0 +1,259 @@
+{
+  "browser": "155.0.4283.62",
+  "checks": [
+    "Full App: seven strokes drawn by mouse, paired tangency, consecutive arcs, radial alignment and junctions",
+    "Endpoint editing, keyboard undo/redo, Escape and camera controls",
+    "Collapsed save/share controls: save, delete, undo-compatible restore and confirmed SWL2 import",
+    "All six array multipliers, every contribution, generator geometric mean, amplifier m and seven supporting strokes match native Game",
+    "Tool hover shows definition and controls; all 33 Wiki example states equal native analysis",
+    "Before Ley Lens: geometric multiplier stays visible with its activation requirement and native m remains at base",
+    "Coincident instances retain separate result rows; slot-limited generators show their actual activation requirement",
+    "Locked drawing tools expose the research requirement on hover",
+    "390px touch: both tangents, two arcs, unoccluded construction steps, pan/zoom, reward drawer and 150% English Wiki"
+  ],
+  "measurements": {
+    "mixed": {
+      "p0": 7.275881521831192,
+      "p1": 4.044567669107913,
+      "p2": 5.446363355631497,
+      "p3": 5.446363355631497,
+      "p4": 6.345217589289103,
+      "p5": 6.345217589289103
+    },
+    "mean": 6.134771287800054
+  },
+  "wikiSteps": [
+    {
+      "id": "beams",
+      "step": 0,
+      "mean": 1,
+      "display": "×1",
+      "relations": 0
+    },
+    {
+      "id": "beams",
+      "step": 1,
+      "mean": 1.4340782225394368,
+      "display": "×1.43",
+      "relations": 1
+    },
+    {
+      "id": "beams",
+      "step": 2,
+      "mean": 1.7877786279924681,
+      "display": "×1.79",
+      "relations": 3
+    },
+    {
+      "id": "beams",
+      "step": 3,
+      "mean": 1.8947560527792162,
+      "display": "×1.89",
+      "relations": 4
+    },
+    {
+      "id": "beams",
+      "step": 4,
+      "mean": 2.052993586714295,
+      "display": "×2.05",
+      "relations": 6
+    },
+    {
+      "id": "beams",
+      "step": 5,
+      "mean": 2.9441533937200997,
+      "display": "×2.94",
+      "relations": 7
+    },
+    {
+      "id": "beams",
+      "step": 6,
+      "mean": 3.670298057733419,
+      "display": "×3.67",
+      "relations": 9
+    },
+    {
+      "id": "beams",
+      "step": 7,
+      "mean": 3.8899220247438233,
+      "display": "×3.89",
+      "relations": 10
+    },
+    {
+      "id": "beams",
+      "step": 8,
+      "mean": 4.214782667090027,
+      "display": "×4.21",
+      "relations": 12
+    },
+    {
+      "id": "orbits",
+      "step": 0,
+      "mean": 1,
+      "display": "×1",
+      "relations": 0
+    },
+    {
+      "id": "orbits",
+      "step": 1,
+      "mean": 1.406636374485548,
+      "display": "×1.41",
+      "relations": 1
+    },
+    {
+      "id": "orbits",
+      "step": 2,
+      "mean": 2.9872068252277777,
+      "display": "×2.99",
+      "relations": 3
+    },
+    {
+      "id": "orbits",
+      "step": 3,
+      "mean": 6.995938947049009,
+      "display": "×7",
+      "relations": 7
+    },
+    {
+      "id": "orbits",
+      "step": 4,
+      "mean": 7.505284768529657,
+      "display": "×7.51",
+      "relations": 14
+    },
+    {
+      "id": "orbits",
+      "step": 5,
+      "mean": 8.036636530285598,
+      "display": "×8.04",
+      "relations": 22
+    },
+    {
+      "id": "orbits",
+      "step": 6,
+      "mean": 8.592140711442344,
+      "display": "×8.59",
+      "relations": 32
+    },
+    {
+      "id": "junctions",
+      "step": 0,
+      "mean": 1,
+      "display": "×1",
+      "relations": 0
+    },
+    {
+      "id": "junctions",
+      "step": 1,
+      "mean": 1,
+      "display": "×1",
+      "relations": 0
+    },
+    {
+      "id": "junctions",
+      "step": 2,
+      "mean": 1,
+      "display": "×1",
+      "relations": 0
+    },
+    {
+      "id": "junctions",
+      "step": 3,
+      "mean": 1.2880926971196651,
+      "display": "×1.29",
+      "relations": 1
+    },
+    {
+      "id": "junctions",
+      "step": 4,
+      "mean": 1.6591827963730132,
+      "display": "×1.66",
+      "relations": 2
+    },
+    {
+      "id": "junctions",
+      "step": 5,
+      "mean": 1.9890712143836062,
+      "display": "×1.99",
+      "relations": 8
+    },
+    {
+      "id": "junctions",
+      "step": 6,
+      "mean": 3.300232739666057,
+      "display": "×3.3",
+      "relations": 10
+    },
+    {
+      "id": "junctions",
+      "step": 7,
+      "mean": 3.748720246182276,
+      "display": "×3.75",
+      "relations": 16
+    },
+    {
+      "id": "junctions",
+      "step": 8,
+      "mean": 4.258155285605367,
+      "display": "×4.26",
+      "relations": 22
+    },
+    {
+      "id": "combined",
+      "step": 0,
+      "mean": 1,
+      "display": "×1",
+      "relations": 0
+    },
+    {
+      "id": "combined",
+      "step": 1,
+      "mean": 1.2716918671791189,
+      "display": "×1.27",
+      "relations": 1
+    },
+    {
+      "id": "combined",
+      "step": 2,
+      "mean": 1.4730217544242172,
+      "display": "×1.47",
+      "relations": 3
+    },
+    {
+      "id": "combined",
+      "step": 3,
+      "mean": 2.0238007906834468,
+      "display": "×2.02",
+      "relations": 4
+    },
+    {
+      "id": "combined",
+      "step": 4,
+      "mean": 4.519032143570104,
+      "display": "×4.52",
+      "relations": 6
+    },
+    {
+      "id": "combined",
+      "step": 5,
+      "mean": 4.8542746246273865,
+      "display": "×4.85",
+      "relations": 9
+    },
+    {
+      "id": "combined",
+      "step": 6,
+      "mean": 5.229858333534717,
+      "display": "×5.23",
+      "relations": 13
+    },
+    {
+      "id": "combined",
+      "step": 7,
+      "mean": 5.723266880916247,
+      "display": "×5.72",
+      "relations": 20
+    }
+  ],
+  "errors": []
+}

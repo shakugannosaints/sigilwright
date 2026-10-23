@@ -85,6 +85,8 @@ export interface LeyAnalysis {
   mul: Record<string, number>
   /** Additive shares of the final bonus, indexed by family then blueprint node. */
   byFamily: Record<string, Record<string, number>>
+  /** Drawn strokes belonging to physical tracks with accepted support. */
+  supportingLines: string[]
   /** Allocated bonus by family, summarized over its participating arrays. */
   hits: { rule: string; mean: number; points: number }[]
   named: string[]
@@ -157,6 +159,8 @@ export function analyzeLey(points: LeyPoint[], lines: LeyLine[], ctx: LeyCtx, ru
       tracks: proof.tracks.map(i => indices[i]), weight: n.weight })
   }
   const settled = settleLey(g.points, evidence, points), spellcraft = spellcraftAnalysis(g, evidence, settled)
+  const supportingLines = distinct(evidence.flatMap((proof, i) => settled.contributions[i].some(value => value > 0)
+    ? proof.tracks.flatMap(t => g.tracks[t].ids) : []))
   const byId = new Map(g.points.map((p, i) => [p.id, i]))
   const perPoint = (values: number[]) => Object.fromEntries(points.map(p => [p.id, values[byId.get(model.aliases.get(p.id)!)!]]))
   const mul = perPoint(settled.mul), scores = perPoint(settled.scores), freedom = perPoint(settled.freedom)
@@ -168,7 +172,7 @@ export function analyzeLey(points: LeyPoint[], lines: LeyLine[], ctx: LeyCtx, ru
     return used.length ? [{ rule, points: used.length, mean: Math.exp(used.reduce((sum, v) => sum + Math.log1p(v), 0) / used.length) }] : []
   })
   const gens = points.filter(p => p.gen), logSum = gens.reduce((sum, p) => sum + Math.log(mul[p.id]), 0)
-  return { model, mul, byFamily, hits, named: found, namedMembers, scores, freedom, mean: gens.length ? Math.exp(logSum / gens.length) : 1, spellcraft }
+  return { model, mul, byFamily, supportingLines, hits, named: found, namedMembers, scores, freedom, mean: gens.length ? Math.exp(logSum / gens.length) : 1, spellcraft }
 }
 
 /** Intersection of two infinite lines (null when parallel). */

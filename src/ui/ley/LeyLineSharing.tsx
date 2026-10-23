@@ -21,8 +21,8 @@ export function LeyLineSharing({onApply}:{onApply:(lines:LeyLine[])=>void}) {
       }})
     }catch {setNote('ley.share.invalid')}
   }
-  return <div className="an-group ley-line-sharing">
-    <div className="an-eyebrow eyebrow">{t('ley.share.title')}</div>
+  return <details className="an-group ley-line-sharing ley-fold">
+    <summary className="an-eyebrow eyebrow">{t('ley.share.title')}</summary>
     <p className="an-sub">{t('ley.share.help',{max:LEY_SHARE_LINE_LIMIT})}</p>
     <textarea ref={field} className="field" rows={3} value={text} maxLength={128*1024} aria-label={t('ley.share.code')} placeholder={t('ley.share.code')} onChange={e=>{setText(e.target.value);setNote('')}}/>
     <div className="ley-preset-actions">
@@ -48,5 +48,5 @@ export function LeyLineSharing({onApply}:{onApply:(lines:LeyLine[])=>void}) {
       }catch {if(mounted.current&&game===owner)setNote('ley.share.invalid')}
     }}/>
     <p className="an-sub" role="status">{note&&t(note)}</p>
-  </div>
+  </details>
 }

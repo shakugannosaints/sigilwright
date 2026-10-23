@@ -181,11 +181,13 @@
 .is-mobile .modal .btn.icon { width: 40px; padding: 0; }
 
 /* ── Ley map: disc fills the width, tools along the bottom ── */
+.is-mobile .m-sheet[data-sheet="ley"].open { height: calc(100% - 8px); }
 .is-mobile .ley-stage { padding: 8px 8px calc(var(--sheet-bar) + 64px); align-items: center; }
 .is-mobile .ley-svg { width: min(100%, calc(100% - 0px)); max-height: 100%; }
 .is-mobile .ley-tools { left: 50%; top: auto; bottom: calc(var(--sheet-bar) + 8px); transform: translateX(-50%); flex-direction: row; flex-wrap: wrap; justify-content: center; width: 244px; max-width: calc(100% - 16px); }
-.is-mobile .ley-stage { padding-bottom: calc(var(--sheet-bar) + 104px); }
-.is-mobile .ley-construction { top: 8px; left: 8px; width: min(330px, calc(100% - 16px)); padding: 8px 10px; font-size: .75rem; }
+.is-mobile .ley-stage { padding-bottom: calc(var(--sheet-bar) + 104px); flex-direction: column; align-items: stretch; }
+.is-mobile .ley-svg { flex: 1; min-height: 0; height: 0; }
+.is-mobile .ley-construction { position: relative; top: auto; left: auto; flex: none; width: 100%; max-height: 40%; overflow-y: auto; padding: 8px 10px; margin-bottom: 8px; font-size: .75rem; }
 .is-mobile .ley-construction p { margin: 5px 0; }
 .is-mobile .ley-tools .tool { width: 44px; height: 44px; }
 .is-mobile .ley-tools .tool-sep { display: none; }

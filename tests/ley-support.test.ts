@@ -20,6 +20,26 @@ const compare = (a: Record<string, number>, b: Record<string, number>) => {
 }
 
 describe('common ley support', () => {
+  it('reports supporting strokes across basic crossings, spellcraft and merged tracks', () => {
+    const example = SPELLCRAFT_EXAMPLES.find(e => e.id === 'combined')!
+    const all = run(example.points, example.strokes)
+    expect(new Set(all.supportingLines)).toEqual(new Set(example.strokes.map(l => l.id)))
+    const limited = run(example.points, example.strokes, { ...ctx, maxLines: 1 })
+    expect(limited.supportingLines).toEqual([example.strokes[0].id])
+
+    const points = [point('c', 0), point('a', .4), point('b', 0, .4)]
+    const strokes: LeyLine[] = [{ id: 'h', a: point('', -.2), b: points[1], kind: 'segment' },
+      { id: 'v', a: point('', 0, -.2), b: points[2], kind: 'segment' }]
+    const crossing = run(points, strokes, { ...ctx, spellcraft: undefined })
+    expect(crossing.model.active).toHaveLength(0)
+    expect(new Set(crossing.supportingLines)).toEqual(new Set(['h', 'v']))
+    const split = run([point('a', -.4), point('b', 0), point('c', .4)], [
+      { id: 'left', kind: 'segment', a: point('', -.6), b: point('', .1) },
+      { id: 'right', kind: 'segment', a: point('', -.1), b: point('', .6) },
+    ])
+    expect(new Set(split.supportingLines)).toEqual(new Set(['left', 'right']))
+  })
+
   it('takes the strongest receiver/partner/track share, then settles both diminishing roots', () => {
     const points = [point('a', -.4), point('b', .4)]
     const result = settleLey(points, [evidence(2, 'basic'), evidence(3, 'named.grid'), evidence(1, 'orbit', [1])])

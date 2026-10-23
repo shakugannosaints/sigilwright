@@ -32,6 +32,8 @@ let ui: typeof import('../src/ui/store')
 let GlobalBonuses: typeof import('../src/ui/studio/GlobalBonuses')['GlobalBonuses']
 let InstanceBonuses: typeof import('../src/ui/studio/GlobalBonuses')['InstanceBonuses']
 let AnalysisPanel: typeof import('../src/ui/studio/AnalysisPanel')['AnalysisPanel']
+let ReactFlowProvider: typeof import('@xyflow/react')['ReactFlowProvider']
+let SigilNode: typeof import('../src/ui/blueprint/nodes')['SigilNode']
 beforeAll(async () => {
   const values = new Map<string, string>()
   vi.stubGlobal('localStorage', { getItem: (k: string) => values.get(k) ?? null, setItem: (k: string, v: string) => { values.set(k, v) }, removeItem: (k: string) => { values.delete(k) } })
@@ -40,6 +42,8 @@ beforeAll(async () => {
   ui = await import('../src/ui/store')
   ;({ GlobalBonuses, InstanceBonuses } = await import('../src/ui/studio/GlobalBonuses'))
   ;({ AnalysisPanel } = await import('../src/ui/studio/AnalysisPanel'))
+  ;({ ReactFlowProvider } = await import('@xyflow/react'))
+  ;({ SigilNode } = await import('../src/ui/blueprint/nodes'))
 })
 beforeEach(() => {
   const g = new Game()
@@ -142,9 +146,7 @@ describe('editor contribution coverage', () => {
     studio.useStudio.getState().set({ designId: undefined })
     expect(instances()).toBe('')
   })
-  it('matches the actual amplifier lens multiplier and throughput in the editor and blueprint', async () => {
-    const { ReactFlowProvider } = await import('@xyflow/react')
-    const { SigilNode } = await import('../src/ui/blueprint/nodes')
+  it('matches the actual amplifier lens multiplier and throughput in the editor and blueprint', () => {
     const g = runtime.game
     g.state.research.push('r.ley', 'r.amplifier')
     g.state.upgrades['rw.lens'] = 1
@@ -177,9 +179,7 @@ describe('editor contribution coverage', () => {
     expect(blueprint()).toContain(fmtMul(g.analysisFor(did)!.m))
     expect(blueprint()).not.toContain(fmtMul(env.analysis!.m))
   })
-  it.each(['scientific', 'standard', 'chinese'] as const)('renders the blueprint capacity and saturated gauge in %s despite a huge element scale', async numberFormat => {
-    const { ReactFlowProvider } = await import('@xyflow/react')
-    const { SigilNode } = await import('../src/ui/blueprint/nodes')
+  it.each(['scientific', 'standard', 'chinese'] as const)('renders the blueprint capacity and saturated gauge in %s despite a huge element scale', numberFormat => {
     const g = runtime.game
     ui.useUI.getState().setSettings({ numberFormat })
     expect(JSON.parse(localStorage.getItem('sigilwright.settings.v1')!).numberFormat).toBe(numberFormat)

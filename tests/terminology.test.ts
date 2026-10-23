@@ -106,7 +106,10 @@ describe('canonical player terminology', () => {
     setLocale(locale)
     for (const keys of [
       ['bp.library', 'bp.sheet.library', 'studio.library'],
-      ['studio.kind.generator', 'trial.rule.generator', 'ley.nodes'],
+      ['studio.kind.generator', 'trial.rule.generator'],
+      ['ley.spellcraft.title', 'wiki.spellcraft.title'],
+      ['ley.spellcraft.orbit', 'ley.relation.orbit'],
+      ['studio.bonuses.ley', 'studio.bonuses.leyLens'],
       ['studio.kind.amplifier', 'trial.rule.amplifier', 'tool.amplifier'],
       ['param.did', 'prim.sub'],
       ['bp.slots', 'stat.slots'],
