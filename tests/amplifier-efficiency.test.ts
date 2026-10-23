@@ -122,7 +122,10 @@ describe('real circuit delivery and player formulas', () => {
       expect(R.research.must(`r.amp.eff.${node.grade}`).levels ?? 1).toBe(1)
       expect(R.projects.must(`project.amp.eff.${node.grade}`).chapter).toBe(node.tier)
     }
-    expect(calculationText('amplifier')).toContain('实际输出 = 输入 × Gₑ^w')
-    expect(calculationText('amplifier')).toContain(`完整深度 D 为 ${BAL.v9.amplifier.fullDepth}`)
+    const text = calculationText('amplifier')
+    expect(text).toContain('本层输出 = 输入 + 处理量 ×（m − 1）')
+    expect(text).toContain('G^[串联效率^max(0, n + 1 − D)]')
+    expect(text).toContain(`新档完整增幅深度 D=${BAL.v9.amplifier.fullDepth}`)
+    expect(text).toContain(`串联效率初始为 ${BAL.v9.amplifier.efficiency * 100}%`)
   })
 })

@@ -16,6 +16,8 @@ type Rates = Record<string, Decimal>
 type SourceShape = Omit<ProductionShape, 'quality'>
 type Source = { id: string; analysis: SourceShape; flow: Rates }
 type Amp = { id: string; analysis: SigilAnalysis }
+/** Arrays follow growthBlueprint's slot-using node order; their sources use base (ley = 1) flow. */
+type GrowthLey = number | readonly number[]
 export interface GrowthPlan {
   main: number; aether: number; mainAmps: number; aetherAmps: number
   insight: number; bank: number; mainDesign: string; aetherDesign?: string; ampDesign?: string
@@ -106,8 +108,9 @@ type GrowthCell = { main:number; aether:number; mainAmps:number; aetherAmps:numb
   fullM:Decimal; fullI:Decimal; rates:Rates }
 const physicalTables = new WeakMap<Game,{stats:Game['stats']; tables:Map<string,GrowthCell[]>}>()
 
-function physicalCells(g:Game,main:Source,ether:Source|undefined,amps:Amp[],ley:number,minimumMain:number,bank:number,
+function physicalCells(g:Game,main:Source,ether:Source|undefined,amps:Amp[],ley:GrowthLey,minimumMain:number,bank:number,
   material:Source|undefined,minimumGenerators:number,cached:boolean):GrowthCell[] {
+  if (typeof ley !== 'number' && ley.length !== g.slotsMax()) throw new Error('Growth ley requires one multiplier per occupied slot')
   const slots = g.slotsMax() - (material ? 1 : 0), altar = g.isUnlocked('node', 'altar'), splitter = g.hasResearch('r.splitter'), fusion = g.hasResearch('r.fusion')
   const depth = Math.max(1, Math.floor(g.stats.get('amp.chain')))
   const efficiency = R.stats.has('amp.efficiency') ? g.stats.get('amp.efficiency') : 1
@@ -122,34 +125,47 @@ function physicalCells(g:Game,main:Source,ether:Source|undefined,amps:Amp[],ley:
   if(hit){memo.tables.delete(key);memo.tables.set(key,hit);return hit}
   const cells:GrowthCell[]=[]
   const pool: (Amp | undefined)[] = [undefined, ...amps]
+  const nodeLey = (index: number) => typeof ley === 'number' ? ley : ley[index] ?? 1
+  // Scalar callers already included ley in each source. Per-instance callers
+  // supply base flows because the source positions depend on the candidate.
+  const sourceWeight = (start: number, count: number) => typeof ley === 'number' ? count
+    : Array.from({ length: count }, (_, i) => nodeLey(start + i)).reduce((sum, value) => sum + value, 0)
   for (const amp of pool) {
     const capacity = g.stats.getD('output.mul').mul(g.stats.getD('ampT.mul')).mul(amp?.analysis.T ?? 0)
-    const multiplier = (amp?.analysis.m ?? 1) * (g.stats.get('ley.lens') >= 1 ? ley : 1)
+    const multiplier = (index: number) => (amp?.analysis.m ?? 1) * (g.stats.get('ley.lens') >= 1 ? nodeLey(index) : 1)
     for (let m = minimumMain; m <= slots; m++) for (let e = 0; e <= (ether ? slots - m : 0); e++) {
       if (m + e + (material ? 1 : 0) < minimumGenerators) continue
       if (!m && !e) continue
       const spare = slots - m - e
       if (spare > depth * (Number(m > 0) + Number(e > 0))) continue
       if (!amp && spare !== 0) continue
-      const f = Object.fromEntries(ELEMENTS.map(id => [id, main.flow[id].mul(m).add(ether?.flow[id].mul(e) ?? 0).add(material?.flow[id] ?? 0)]))
-      let af = f.aether; f.aether = new Decimal(0)
-      const mainFlows = [f], etherFlows = [af], follow = g.stats.get('amp.follow')
-      for (let j = 1; j <= spare; j++) {
-        const previous = mainFlows[j - 1], full = total(previous)
-        const retained = Math.pow(efficiency, Math.max(0, j - fullDepth))
-        const next = full.gt(0) ? capacity.div(full).min(1).mul(multiplier - 1).add(1).pow(retained) : new Decimal(1)
-        mainFlows.push(Object.fromEntries(ELEMENTS.map(id => [id, follow > 0 && previous[id].gt(0)
-          ? previous[id].mul(previous[id].add(previous[id].min(capacity.add(previous[id].mul(follow))).mul(multiplier - 1)).div(previous[id]).pow(retained)) : previous[id].mul(next)])))
-        af = af.gt(0) ? af.mul(af.add(af.min(capacity.add(af.mul(follow))).mul(multiplier - 1)).div(af).pow(retained)) : af
-        etherFlows.push(af)
-      }
+      // Both amplifier chains precede the main, aether and optional material
+      // generators in growthBlueprint. All of them occupy physical ley sites.
+      const mw = sourceWeight(spare, m), ew = sourceWeight(spare + m, e), materialWeight = sourceWeight(spare + m + e, 1)
+      const f = Object.fromEntries(ELEMENTS.map(id => [id, main.flow[id].mul(mw).add(ether?.flow[id].mul(ew) ?? 0).add(material?.flow[id].mul(materialWeight) ?? 0)]))
+      const af = f.aether; f.aether = new Decimal(0)
+      const follow = g.stats.get('amp.follow')
       for (let ma = 0; ma <= spare; ma++) {
         if (ma > depth || spare - ma > depth) continue
         if (!amp && ma || !e && ma !== spare || !m && ma) continue
-        const initial = delivery(g, mainFlows[ma], bank, altar ? .5 * (1 - bank) : 0, fusion)
+        let mainFlow = f, etherFlow = af
+        // Amp 0 is closest to the destination. Traverse each chain from its
+        // largest index down, applying that instance's own gain at its depth.
+        for (let j = 1; j <= ma; j++) {
+          const full = total(mainFlow), gain = multiplier(ma - j) - 1
+          const retained = Math.pow(efficiency, Math.max(0, j - fullDepth))
+          const next = full.gt(0) ? capacity.div(full).min(1).mul(gain).add(1).pow(retained) : new Decimal(1)
+          mainFlow = Object.fromEntries(ELEMENTS.map(id => [id, follow > 0 && mainFlow[id].gt(0)
+            ? mainFlow[id].mul(mainFlow[id].add(mainFlow[id].min(capacity.add(mainFlow[id].mul(follow))).mul(gain)).div(mainFlow[id]).pow(retained)) : mainFlow[id].mul(next)]))
+        }
+        for (let j = 1; j <= spare - ma; j++) {
+          const gain = multiplier(spare - j) - 1, retained = Math.pow(efficiency, Math.max(0, j - fullDepth))
+          etherFlow = etherFlow.gt(0) ? etherFlow.mul(etherFlow.add(etherFlow.min(capacity.add(etherFlow.mul(follow))).mul(gain)).div(etherFlow).pow(retained)) : etherFlow
+        }
+        const initial = delivery(g, mainFlow, bank, altar ? .5 * (1 - bank) : 0, fusion)
         const fullM = initial.mana.div(altar ? (1 - bank) / 2 : 1 - bank)
         const fullI = altar ? initial.insight.div((1 - bank) / 2) : new Decimal(0)
-        const rates = { ...initial, aether: etherFlows[spare - ma] }
+        const rates = { ...initial, aether: etherFlow }
         cells.push({main:m,aether:e,mainAmps:ma,aetherAmps:spare-ma,ampDesign:amp?.id,fullM,fullI,rates})
       }
     }
@@ -159,7 +175,7 @@ function physicalCells(g:Game,main:Source,ether:Source|undefined,amps:Amp[],ley:
 }
 
 export function searchGrowthPlan(g: Game, main: Source, ether: Source | undefined, amps: Amp[], cost: Rates,
-  ley = 1, minimumMain = 1, bank = .1, material?: Source, minimumGenerators = 1, useStock = true, manaReserve = .1,cached=true): GrowthPlan {
+  ley: GrowthLey = 1, minimumMain = 1, bank = .1, material?: Source, minimumGenerators = 1, useStock = true, manaReserve = .1,cached=true): GrowthPlan {
   const altar=g.isUnlocked('node','altar'),splitter=g.hasResearch('r.splitter')
   const gap=(id:string)=>(cost[id]??new Decimal(0)).sub(useStock?g.state.res[id]??0:0).max(0)
   const manaGap=gap('mana'),insightGap=gap('insight'),etherGap=gap('aether')
@@ -227,15 +243,15 @@ export function growthBlueprint(g: Game, p: GrowthPlan): Blueprint {
   return { nodes, links }
 }
 
-function chooseLey(g: Game): { layout?: LeyLayout; multiplier: number } {
+function chooseLey(g: Game): { layout?: LeyLayout; multiplier: GrowthLey } {
   if (!g.leyOpen() || g.slotsMax() < 3) return { multiplier: 1 }
-  // A modest reproducible layout in the real slot budget. Three distinct sites
-  // have equal gain; the remaining active facilities share these sites. More
-  // elaborate heterogeneous placement needs a separate per-node search.
+  // Keep the existing modest layout, including every coincident instance in
+  // occupancy. Generator roles affect the mean, but not individual multipliers.
   const pts = [{ x: -.5, y: 0 }, { x: 0, y: 0 }, { x: .5, y: 0 }]
   const layout: LeyLayout = { id: 'three-point-line', pts, lines: [{ id: 'growth-line', a: pts[0], b: pts[2] }] }
-  const a = analyzeLey(pts.map((p, i) => ({ ...p, id: String(i), gen: true })), layout.lines, g.leyCtx(), R.leyRules.all(), R.leyNamed.all())
-  return { layout, multiplier: a.mul['0'] }
+  const instances = Array.from({ length: g.slotsMax() }, (_, i) => ({ ...pts[i % pts.length], id: String(i), gen: false }))
+  const a = analyzeLey(instances, layout.lines, g.leyCtx(), R.leyRules.all(), R.leyNamed.all())
+  return { layout, multiplier: instances.map(p => a.mul[p.id]) }
 }
 
 export function growthPolicy(config: StrategyConfig, objective?: (g: Game) => Rates, extraAmps?: (g: Game) => SigilDoc[]) {
@@ -305,10 +321,10 @@ export function growthPolicy(config: StrategyConfig, objective?: (g: Game) => Ra
       insightSource?.id, insightSource?.rev,
       resourceSources.map(d => [d.id, d.rev]),
       goal?.id, cost, Object.keys(cost).map(id => need(g, cost, id).gt(0)),
-      ['output.mul', 'aether.mul', 'ampT.mul', 'amp.chain', 'amp.efficiency', 'amp.fullDepth', 'insight.mul', 'condense.mul', ...ELEMENTS.map(e => `${e}.mul`)].map(id => g.stats.getD(id).toString()), ley.multiplier])
+      ['output.mul', 'aether.mul', 'ampT.mul', 'amp.chain', 'amp.efficiency', 'amp.fullDepth', 'amp.follow', 'ley.lens', 'insight.mul', 'condense.mul', ...ELEMENTS.map(e => `${e}.mul`)].map(id => g.stats.getD(id).toString()), ley.multiplier])
     if (!chosen || signature !== lastSignature || g.state.life.playTime >= nextSearch) {
       lastSignature = signature; nextSearch = g.state.life.playTime + config.decisionSeconds
-      const m = source(g, main.id, ley.multiplier), e = g.state.designs['el-aether'] ? source(g, 'el-aether', ley.multiplier) : undefined
+      const m = source(g, main.id, 1), e = g.state.designs['el-aether'] ? source(g, 'el-aether', 1) : undefined
       const bank = g.hasResearch('r.splitter') ? (Object.keys(cost).some(id => !['mana', 'insight', 'aether'].includes(id)) ? .4 : .1) : 0
       const banked = (s: Source) => delivery(g, s.flow, bank, 0, g.hasResearch('r.fusion'))
       const mainMaterials = banked(m)
@@ -316,7 +332,7 @@ export function growthPolicy(config: StrategyConfig, objective?: (g: Game) => Ra
         && (g.state.upgrades[u.id] ?? 0) < (g.state.flags[`rebuild.${u.id}`] ?? 0) && (mainMaterials[u.currency] ?? new Decimal(0)).eq(0)).map(u => u.currency)
       for (const id of Object.keys(cost)) if (!['mana', 'insight', 'aether'].includes(id) && need(g, cost, id).gt(0) && (mainMaterials[id] ?? new Decimal(0)).eq(0)) missing.push(id)
       const alternatives = Object.values(g.state.designs).filter(d => (d.name === 'audit candidate' || resourceSources.includes(d)) && d.doc.shapes.every(s => s.guide || g.isUnlocked('prim', s.prim)))
-        .map(d => source(g, d.id, ley.multiplier)).filter(s => s.analysis.kind === 'generator' && missing.every(id => (banked(s)[id] ?? new Decimal(0)).gt(0)))
+        .map(d => source(g, d.id, 1)).filter(s => s.analysis.kind === 'generator' && missing.every(id => (banked(s)[id] ?? new Decimal(0)).gt(0)))
         .sort((a, b) => {
           if (!missing.length) return total(b.flow).cmp(total(a.flow))
           const seconds = (s: Source) => missing.reduce((eta, id) => eta.max(need(g, cost, id).max(1).div(banked(s)[id])), new Decimal(0))
@@ -326,7 +342,7 @@ export function growthPolicy(config: StrategyConfig, objective?: (g: Game) => Ra
       const minimumGenerators = g.state.ward === 5 && !g.state.flags['ability.ley'] ? 3 : 1
       const minimumMain = material || Object.keys(cost).some(id => id !== 'aether' && need(g, cost, id).gt(0)) ? 1 : 0
       const flows = new Set<string>()
-      const sources = [m, ...(insightSource ? [source(g, insightSource.id, ley.multiplier)] : []),
+      const sources = [m, ...(insightSource ? [source(g, insightSource.id, 1)] : []),
         ...(!material && alternatives.length ? [alternatives[0]] : [])]
         .filter(s => {
           if (s.analysis.kind !== 'generator') return false

@@ -33,7 +33,7 @@ export class SavePartsBuilder {
     for(const key of this.signatures.keys())if((key.startsWith('design:')&&!current.has(key))||(key.startsWith('album:')&&Number(key.slice(6))>=state.album.length))this.signatures.delete(key)
     for (const id of designs) {
       const d = state.designs[id]
-      record(`design:${id}`, d, [d.doc,d.rev,d.name,d.folderId,d.created,d.updated,d.history,d.history.length])
+      record(`design:${id}`, d, [d.doc,d.rev,d.name,d.folderId,d.created,d.updated,d.history,d.history.length,d.unresolved])
     }
     const draft = state.studioDraft
     if(state.heritage)record('heritage', state.heritage, [state.heritage])

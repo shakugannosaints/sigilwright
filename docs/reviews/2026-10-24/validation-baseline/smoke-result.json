@@ -1,0 +1,119 @@
+{
+  "startedAt": "2026-10-23T16:53:31.451Z",
+  "status": "passed",
+  "dist": "D:\\games\\sigilwright\\dist",
+  "output": "F:\\temp\\codex\\sigilwright-smoke-accepted-20261024",
+  "temporaryDirectory": "F:\\temp\\codex\\sigilwright-smoke-accepted-20261024\\browser-temp-VW0O4D",
+  "checks": [
+    {
+      "name": "English title, settings and language preference survive reload"
+    },
+    {
+      "name": "Pointer drawing, solved save, library placement, actual wire and increasing mana",
+      "detail": {
+        "mana": "0.4709644800014019"
+      }
+    },
+    {
+      "name": "Confirmed save reload restores identical work, nodes and wire, with continued production"
+    },
+    {
+      "name": "Chinese knowledge library opens from the production shell"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "01-title-en.png",
+    "02-settings-en.png",
+    "03-title-zh.png",
+    "04-drawn-sigil.png",
+    "05-connected-production.png",
+    "06-restored-production.png",
+    "07-library-zh.png"
+  ],
+  "observations": {
+    "afterDrawing": {
+      "d2": {
+        "id": "d2",
+        "name": "冒烟验证·炎阵",
+        "doc": {
+          "shapes": [
+            {
+              "id": "s1",
+              "seq": 1,
+              "prim": "tri",
+              "p": {
+                "cx": 0,
+                "cy": 0,
+                "R": 0.700000012791161,
+                "rot": 1.5707963267948966
+              }
+            },
+            {
+              "id": "s2",
+              "seq": 2,
+              "prim": "circle",
+              "p": {
+                "cx": 0,
+                "cy": 0,
+                "r": 0.700000012791161
+              }
+            }
+          ],
+          "nextSeq": 3
+        },
+        "rev": 1,
+        "history": [],
+        "created": 1792774417489,
+        "updated": 1792774417489
+      }
+    },
+    "beforeReload": {
+      "mana": "0.4709644800014019",
+      "designId": "d2",
+      "nodes": [
+        {
+          "id": "n1",
+          "type": "condenser",
+          "x": 520,
+          "y": 220
+        },
+        {
+          "id": "n3",
+          "type": "sigil",
+          "x": 373,
+          "y": 23,
+          "design": "d2"
+        }
+      ],
+      "links": [
+        {
+          "id": "l4",
+          "from": "n3",
+          "fromPort": "fire",
+          "to": "n1",
+          "toPort": "in"
+        }
+      ],
+      "storedSequences": [
+        1835801009809408
+      ]
+    },
+    "afterReload": {
+      "mana": "0.989815680001402",
+      "designId": "d2",
+      "nodes": 2,
+      "links": 1
+    }
+  },
+  "build": {
+    "indexSha256": "f9390d03b8e8661f2afb122037b81a43ef584ec7dbeb23bdbd76d7a43a60bd3f",
+    "packageVersion": "0.4.0.6"
+  },
+  "url": "http://127.0.0.1:52627/",
+  "browser": {
+    "channel": "msedge",
+    "version": "155.0.4283.62"
+  },
+  "finishedAt": "2026-10-23T16:53:46.358Z"
+}

@@ -20,7 +20,11 @@
 .st-dot.dirty { background: var(--ley); box-shadow: 0 0 6px var(--ley-a3); }
 .studio-body { flex: 1; display: flex; min-height: 0; }
 .studio-stage { position: relative; flex: 1; min-width: 0; overflow: hidden; }
-.studio-canvas { position: absolute; inset: 0; }
+.studio-canvas { position: absolute; inset: 0; cursor: var(--cursor-default, default); }
+/* Resolve cursor URLs beside this stylesheet, including nested deployments. */
+.studio-canvas[data-cursor="crosshair"] { cursor: var(--cursor-crosshair, crosshair); }
+.studio-canvas[data-cursor="pointer"] { cursor: var(--cursor-pointer, pointer); }
+.studio-canvas[data-cursor="grabbing"] { cursor: var(--cursor-grabbing, grabbing); }
 .rotation-controls { position: absolute; z-index: 5; left: 72px; top: 64px; max-width: calc(100% - 100px); padding: 10px 12px; display: grid; gap: 8px; font-size: .75rem; }
 .rotation-controls small { color: var(--text-deco); }
 .rotation-controls button { padding: 6px 10px; }

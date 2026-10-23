@@ -139,13 +139,19 @@ it.each(['zh-CN','en-US'] as const)('uses one registry for chart names, wiki coe
   if(law&&!star.id.endsWith('.entry'))expect(rows[i][0]).toContain(t('rule.paint.'+law))
  }
 })
-it('keeps main constellation musical keys and ID-based paint pitches stable across ordering and charts',()=>{
- const defs=R.stars.all(),before=new Map(defs.map(s=>[s.id,starPitch(s.x)]))
+it('keeps fixed display-position pitches stable across ordering and charts',()=>{
+ const defs=R.stars.all(),heard=new Map<string,ReturnType<typeof starPitch>>()
  for(const sky of ['I','II','III','IV','V','crown','paintSeal'] as const){
   const a=starField(defs,sky),b=starField([...defs].reverse(),sky)
   for(const star of a){
-   expect(starPitch(star.x)).toEqual(starPitch(b.find(s=>s.id===star.id)!.x))
-   if(sky!=='crown')expect(starPitch(star.x)).toEqual(before.get(star.id))
+   const pitch=starPitch(star.x)
+   expect(pitch).toEqual(starPitch(b.find(s=>s.id===star.id)!.x))
+   if(heard.has(star.id))expect(pitch).toEqual(heard.get(star.id))
+   heard.set(star.id,pitch)
   }
  }
+ // Layout-adjusted stars use the fixed rendered keyboard, including outer octaves.
+ expect(heard.get('s.paintDust.entry')?.note).toBe('F4')
+ expect(heard.get('s4.crown')?.note).toBe('C6')
+ expect(heard.get('s.paintSeal.ampCapacity6')?.note).toBe('A6')
 })

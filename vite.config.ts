@@ -1,4 +1,5 @@
 import { loadEnv } from 'vite'
+import { availableParallelism } from 'node:os'
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 
@@ -31,6 +32,10 @@ export default defineConfig(({ mode }) => {
       ] } } },
       target: ['es2020', 'safari14', 'chrome87', 'firefox78'], assetsInlineLimit: 0, chunkSizeWarningLimit: 4600, sourcemap: false,
     },
-    test: { environment: 'node', include: ['tests/**/*.test.{ts,tsx,mjs}'] },
+    test: {
+      environment: 'node', include: ['tests/**/*.test.{ts,tsx,mjs}'],
+      // Each worker loads the registry and solves geometry; bound concurrent CPU and memory use.
+      maxWorkers: Math.min(4, availableParallelism()),
+    },
   }
 })

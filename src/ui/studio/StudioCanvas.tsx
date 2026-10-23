@@ -893,7 +893,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     st.starVariant, st.curveVariant, st.subDid, st.rotationPhase, st.rotationCenter, st.rotationCandidate, reveal, reduceMotion, cursor, gesture, firstTime, snapKey, locale])
 
   return (
-    <div className="studio-canvas" ref={wrap} onContextMenu={e => e.preventDefault()} style={{ cursor: `var(--cursor-${cursorStyle}, ${cursorStyle})` }}>
+    <div className="studio-canvas" data-cursor={cursorStyle} ref={wrap} onContextMenu={e => e.preventDefault()}>
       {pickInfo && wrap.current && (() => { const r = wrap.current!.getBoundingClientRect(); return <div key={pickInfo.n} className="pick-info mono" style={{ left: pickInfo.x - r.left + 14, top: pickInfo.y - r.top - 26 }}>{pickInfo.text}</div> })()}
       {drawing}
       {tool==='paint'&&painting.notice&&<div className="paint-canvas-notice" role="status">{t(painting.notice)}</div>}

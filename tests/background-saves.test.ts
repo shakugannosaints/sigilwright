@@ -1,7 +1,7 @@
 import Decimal from 'break_eternity.js'
 import { describe,expect,it,vi } from 'vitest'
 import '../src/content'
-import { Game } from '../src/core/economy/game'
+import { Game,completeDesignSolve } from '../src/core/economy/game'
 import { newState } from '../src/core/economy/state'
 import { BackgroundSaves,type SaveTransport } from '../src/core/save/background'
 import { joinSave,journalKey,mergeSave,SavePartsBuilder,type SaveImage,type SavePatch } from '../src/core/save/parts'
@@ -39,6 +39,34 @@ describe('incremental save records',()=>{
     const renamed=b.capture(g.state)
     expect(Object.keys(renamed.records)).toContain(`design:${id}`)
     expect(Object.keys(renamed.records).filter(k=>k.startsWith('step:'))).toHaveLength(1)
+    expect(b.capture(g.state).records).toEqual({})
+  })
+  it('persists completed solves when the saved body and revision are unchanged',()=>{
+    const g=new Game(),id=g.createDesign('待解算阵图',triangle(),undefined,true)
+    const untouched=g.createDesign('另一份草稿',triangle(),undefined,true)
+    const folder=g.createDesignFolder('作品');g.moveDesign(id,folder)
+    const b=new SavePartsBuilder(),initial={...b.capture(g.state),seq:1}
+    expect(JSON.parse(initial.records[`design:${id}`]).unresolved).toBe(true)
+    const saved=g.state.designs[id],doc=saved.doc,expected=JSON.parse(JSON.stringify(saved))
+    delete expected.unresolved
+    const analysis=g.analyzeDoc(doc,id)
+    expect(completeDesignSolve(g,id,doc,analysis,g.geometryContextKey(),g.designsKey())).toBe(true)
+    expect(g.state.designs[id]).toEqual(expected)
+    expect(g.state.designs[id].doc).toBe(doc)
+    const instance=g.addNode('sigil',0,0,id)!
+    g.connect(instance,'fire','n1','in')
+    const patch={...b.capture(g.state),seq:2}
+    expect(Object.keys(patch.records)).toEqual([`design:${id}`])
+    expect(JSON.parse(patch.records[`design:${id}`])).toEqual(expected)
+    const restored=new Game(deserialize(joinSave(mergeSave(initial,patch))!))
+    expect(restored.state.designs).toEqual(g.state.designs)
+    expect(restored.state.designs[untouched].unresolved).toBe(true)
+    expect(restored.state.designFolders).toEqual(g.state.designFolders)
+    expect(restored.state.designOrder).toEqual(g.state.designOrder)
+    expect(restored.state.blueprint).toEqual(g.state.blueprint)
+    expect(restored.designReady(id)).toBe(true)
+    expect(restored.rate('mana').gt(0)).toBe(true)
+    expect(restored.rate('mana').eq(g.rate('mana'))).toBe(true)
     expect(b.capture(g.state).records).toEqual({})
   })
   it('replaces a shorter operation history and rejects missing referenced records',()=>{

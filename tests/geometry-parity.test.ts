@@ -147,8 +147,20 @@ for (const r of R.rules.all()) game.state.rules[r.id] = 'mastered'
 game.invalidate()
 const child = Number(game.createDesign('parity child', circ(poly(emptyDoc(), 'tri', .35), .175)).slice(1))
 const sub = (d: SigilDoc, cy = 0, r = .2) => add(d, 'sub', { did: child, cx: 0, cy, r, rot: 0 })
+function amplifierWheel(orbit: number, radius: number, phase = 0, outlets = false, base = emptyDoc()): SigilDoc {
+  let doc = base
+  for (let i = 0; i < 6; i++) {
+    const a = phase + i * Math.PI / 3
+    doc = circ(doc, radius, orbit * Math.cos(a), orbit * Math.sin(a))
+    if (outlets) doc = add(doc, 'ray', { x: (orbit + radius) * Math.cos(a), y: (orbit + radius) * Math.sin(a), a })
+  }
+  return doc
+}
 const specimens: [string, SigilDoc][] = R.named.all().map(n => [n.id, n.sample!()])
 specimens.push(
+  ['amplifier-petals', amplifierWheel(.52, .38)],
+  ['amplifier-alignment', amplifierWheel(.66, .231, Math.PI / 6, false, amplifierWheel(.28, .098))],
+  ['amplifier-outlets', amplifierWheel(.55, .275, 0, true)],
   ['threefold',postElementDoc('fireEarthWater')],
   ['circle-chain', poly(circ(poly(emptyDoc(), 'tri', .5), .5), 'hex', .5 / Math.cos(Math.PI / 6), 0, 0, 0)],
   ['echo', circ(circ(circ(poly(emptyDoc(), 'tri', .35), .4), .6), .8)],
@@ -165,6 +177,8 @@ function hitSummary(hits: RuleHit[], id: string) {
   return hits.map(h => ({ core: h.core, mul: h.mul === undefined ? undefined : round(h.mul), count: h.count,
     // A symmetric drawing may have several equally valid mirror axes.
     value: h.value === undefined || id === 'gl.mirror' ? undefined : round(h.value), ampMul: h.ampMul, tMul: h.tMul,
+    ampWeightShare: h.ampWeightShare === undefined ? undefined : round(h.ampWeightShare),
+    ampThroughputShare: h.ampThroughputShare === undefined ? undefined : round(h.ampThroughputShare),
     produce: h.produce && Object.fromEntries(Object.entries(h.produce).map(([e, v]) => [e, round(v!)])),
     points: h.points?.map(p => [coord(p.x), coord(p.y)]).sort((a, b) => a[0] - b[0] || a[1] - b[1]),
   })).sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b)))

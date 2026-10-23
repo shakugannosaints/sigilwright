@@ -18,14 +18,14 @@ function deployed() {
   g.state.blueprint.links.push({ id: 'l1', from: 'n2', fromPort: 'out', to: 'n1', toPort: 'in' })
   return g
 }
-function amplified(legacyDisabled = false) {
+function amplified(disabled = false) {
   const g = deployed()
   g.state.research.push('r.amplifier'); g.state.upgrades['u.slots'] = 1
   g.state.designs.d3 = { id: 'd3', name: '增幅', rev: 1, created: 1, updated: 1, history: [],
     doc: { shapes: [{ id: 's1', seq: 1, prim: 'circle', p: { cx: 0, cy: 0, r: .5 } }], nextSeq: 2 } }
   g.state.designOrder.push('d3'); g.state.nextId = 4
   g.state.blueprint.nodes.push({ id: 'n3', type: 'sigil', design: 'd3', x: 100, y: 0,
-    ...(legacyDisabled ? { cfg: { disabled: 1 } } : {}) })
+    ...(disabled ? { cfg: { disabled: 1 } } : {}) })
   g.state.blueprint.links = [
     { id: 'l2', from: 'n2', fromPort: 'out', to: 'n3', toPort: 'in' },
     { id: 'l3', from: 'n3', fromPort: 'out', to: 'n1', toPort: 'in' },
@@ -59,8 +59,8 @@ describe('startup settlement keeps game semantics', () => {
     expect(savedPreview(g, doc, 'd3')?.curveQuality).toEqual(new Game().curveQuality(doc))
   })
 
-  it.each([false, true])('hands off running amplifiers after offline settlement without a manual solve or switch (legacy disabled: %s)', legacyDisabled => {
-    const g = amplified(legacyDisabled), engine = new SaveSimulationEngine(), now = g.state.lastSeen + 3600_000
+  it.each([false, true])('preserves amplifier power and warm caches after offline settlement (disabled: %s)', disabled => {
+    const g = amplified(disabled), engine = new SaveSimulationEngine(), now = g.state.lastSeen + 3600_000
     const expected = new Game(deserialize(serialize(g.state))), expectedGains = expected.simulate(3600)
     let reply = engine.compute({ id: 1, kind: 'begin', raw: serialize(g.state), now, offline: true })
     for (let i = 0; reply.progress && i < 100; i++) reply = engine.compute({ id: i + 2, kind: 'advance', now })
@@ -75,9 +75,10 @@ describe('startup settlement keeps game semantics', () => {
     expect(g.designReady('d3')).toBe(true)
     expect(g.peekAnalysis('d3')?.kind).toBe('amplifier')
     expect(g.peekProductionShape('d3')?.kind).toBe('amplifier')
-    expect(g.generatorEnabled(amp)).toBe(true)
+    expect(amp.cfg?.disabled === 1).toBe(disabled)
+    expect(g.sigilEnabled(amp)).toBe(!disabled)
     expect(amp.cfg?.solveHeld).not.toBe(1)
-    expect(g.flow.nodes.get('n3')?.active).toBe(true)
+    expect(g.flow.nodes.get('n3')?.active).toBe(!disabled)
     expect(g.rate('mana').toString()).toBe(expected.rate('mana').toString())
     g.analysisFor('d3')
     expect(geometry).not.toHaveBeenCalled()

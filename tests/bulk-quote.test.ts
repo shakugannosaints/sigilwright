@@ -22,14 +22,13 @@ function oldQuote(price: (n: number) => Decimal, start: number, have: Decimal, r
   return { k: lo, cost: oldBill(price, start, lo) }
 }
 
-it('matches the original quantities and exact Decimal bills around prefix/tail and price-curve boundaries', () => {
-  const curves = [
-    (n: number) => new Decimal(1.007).pow(n).mul(13).floor(),
-    (n: number) => curveCost({ base: 19, linear: .017, quadratic: .00002, slopes: [{ level: 37, add: .003 }] }, n),
-    (n: number) => new Decimal('1e400').mul(new Decimal(1.1).pow(n)),
-    (n: number) => new Decimal('ee1000').mul(new Decimal(1.1).pow(n)),
-  ]
-  for (const price of curves) for (const count of [0, 1, 31, 1025, 2047, 2048, 2049, 4097]) {
+it.each([
+  { name: 'floored exponential', price: (n: number) => new Decimal(1.007).pow(n).mul(13).floor() },
+  { name: 'piecewise quadratic', price: (n: number) => curveCost({ base: 19, linear: .017, quadratic: .00002, slopes: [{ level: 37, add: .003 }] }, n) },
+  { name: 'large exponential', price: (n: number) => new Decimal('1e400').mul(new Decimal(1.1).pow(n)) },
+  { name: 'layered exponential', price: (n: number) => new Decimal('ee1000').mul(new Decimal(1.1).pow(n)) },
+])('matches original quantities and exact Decimal bills around prefix/tail boundaries: $name', ({ price }) => {
+  for (const count of [0, 1, 31, 1025, 2047, 2048, 2049, 4097]) {
     const start = 17, exact = oldBill(price, start, count)
     for (const have of [exact, exact.sub(1), exact.mul(.999)]) {
       const before = oldQuote(price, start, have, 5000), after = affordableCount(price, start, have, 5000)

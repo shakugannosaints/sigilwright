@@ -1,0 +1,98 @@
+{
+  "date": "2026-10-24",
+  "version": "0.4.0.6",
+  "tests": {
+    "command": "pnpm test --reporter=json --outputFile=<audit>/tests.json",
+    "files": 304,
+    "total": 4311,
+    "passed": 4305,
+    "failed": 0,
+    "skipped": 6,
+    "durationSeconds": 133.7111693,
+    "exitCode": 0,
+    "existingSkippedCases": [
+      {
+        "file": "tests/render.test.ts",
+        "name": "loads and renders the reported save without changing its progress"
+      },
+      {
+        "file": "tests/snapshots.test.ts",
+        "name": "ui snapshots exports simulator states as saves"
+      },
+      {
+        "file": "tests/zz_ch2.test.ts",
+        "name": "make a ch2-end save"
+      },
+      {
+        "file": "tests/zz_long.test.ts",
+        "name": "long sim"
+      },
+      {
+        "file": "tests/zz_sd.test.ts",
+        "name": "stardust loop"
+      },
+      {
+        "file": "tests/zz_seg.test.ts",
+        "name": "segment sim"
+      }
+    ]
+  },
+  "build": {
+    "command": "pnpm build",
+    "exitCode": 0,
+    "durationSeconds": 35.7756226,
+    "initialTransferMiB": 2.22,
+    "javaScriptGzipKiB": 1328.7,
+    "javaScriptBudgetKiB": 2073.5
+  },
+  "typecheck": {
+    "command": "pnpm typecheck",
+    "exitCode": 0
+  },
+  "smoke": {
+    "command": "pnpm smoke",
+    "status": "passed",
+    "checkGroups": 4,
+    "errors": 0,
+    "screenshots": 7,
+    "browser": {
+      "channel": "msedge",
+      "version": "155.0.4283.62"
+    },
+    "indexSha256": "f9390d03b8e8661f2afb122037b81a43ef584ec7dbeb23bdbd76d7a43a60bd3f",
+    "rawEvidence": "F:\\temp\\codex\\sigilwright-smoke-accepted-20261024",
+    "archivedScreenshots": [
+      "05-connected-production.png",
+      "06-restored-production.png"
+    ]
+  },
+  "cursor": {
+    "status": "passed",
+    "checks": 16,
+    "resourceErrors": 0,
+    "rawEvidence": "F:/temp/codex/sigilwright-cursor-review-20261024-4158/cursor-verification.json"
+  },
+  "startupTimeoutInjection": {
+    "started": 1792774303148,
+    "delayedReads": 1,
+    "createdServers": 0,
+    "elapsedMs": 2122,
+    "exitCode": 1
+  },
+  "rawTestAndBuildEvidence": "F:\\temp\\codex\\sigilwright-validation-baseline-20261024",
+  "sourceSha256": {
+    "scripts/smoke.mjs": "971a603ac1b2653dd0295bcb08efebc785979552881fab1309df1f49cbe78c49",
+    "src/core/save/parts.ts": "a83931c9772850ac91a122fae5ea70e307ef93d679f8a6ade75404d6a42ed2aa",
+    "src/ui/studio/StudioCanvas.tsx": "f78be1036e4a1f3d1b3286abae851c87890e6dee5c9505c298c56075222af400",
+    "src/ui/styles/studio.css": "969ad8fbdc4ef2d264ff572d3a576fe7dc9212d9155bfab628c404eca4ec52dc",
+    "tests/amplifier-efficiency.test.ts": "49f8a53dadbcfaa990f64096b56250923ca5013250d8c80505074645adfec45a",
+    "tests/background-saves.test.ts": "664dc2788f6358daea0df1399123a530186789b35e89250de707722e37b88789",
+    "tests/bulk-quote.test.ts": "4cebda412eddde0e75cae00944f8731df028c6451a34b7b7b38a0490bedacca4",
+    "tests/geometry-parity.test.ts": "058bc79f531dda435bfb583ac27c9dfca422419b19837029f2dc9d48eec49cd5",
+    "tests/paint-branches.test.ts": "da403a6c3324354adbbe337da3e5a37fa4b8ccc514356795da2b3cb63f96fe62",
+    "tests/save-simulation.test.ts": "1e5eb72e51aee331e7fb8746a5904d6239fb664e12471eff36e55c927bac10ab",
+    "tests/simulator-growth-search.test.ts": "a54443c66f0e363faafc409670ee53f632e918fa8b8b1ece4c42c6fe5748e7a4",
+    "tools/simulator/growth-search.ts": "bfc2fb3c091b65f2ed2339d091f1f954bb776cb16bb8b9be7d0e835cc01e35d3",
+    "vite.config.ts": "756bd2d4745588927e3c405c2e039e93e6c9eaba605ddc18afb96343cc69d55d"
+  }
+}

@@ -8,13 +8,14 @@ import { deserialize, serialize } from '../src/core/save/save'
 import { R } from '../src/core/registry'
 import { addShape } from '../src/core/sigil/ops'
 import { emptyDoc } from '../src/core/sigil/types'
-import { growthPolicy, growthSource, nextGrowthResearch, searchGrowthPlan } from '../tools/simulator/growth-search'
+import { growthBlueprint, growthPolicy, growthSource, nextGrowthResearch, searchGrowthPlan } from '../tools/simulator/growth-search'
 import { STRATEGIES } from '../tools/simulator/strategy'
-import { GROWTH_BUILDERS, budgetGrowthSearch, fireStack, roseChambers } from '../tools/simulator/growth-designs'
+import { GROWTH_BUILDERS, budgetGrowthSearch, circleAmp, fireStack, roseChambers } from '../tools/simulator/growth-designs'
 import { independentProduction } from '../tools/audits/manual-economy-model'
 import { claimableAlbumReward, runSim } from '../tools/simulator/sim'
 import { clearGeometryCache, memoizedInterstices } from '../tools/simulator/geometry-cache'
 import { findInterstices } from '../src/content/rules/chapter2'
+import { analyzeLey } from '../src/core/ley/ley'
 
 const load = (name: string) => new Game(deserialize(gunzipSync(readFileSync(`docs/reviews/2026-10-03/manual-economy-audit/data/checkpoints/${name}.txt.gz`)).toString()))
 
@@ -160,6 +161,65 @@ describe('goal-directed growth search', () => {
     amps[0].analysis.m=1.3;compare({insight:new Decimal('1e1300')})
     source.flow.fire=source.flow.fire.mul(100);compare({insight:new Decimal('1e1300')})
     g.state.upgrades['u.condense']++;g.invalidate();compare({mana:new Decimal('1e1600')})
+  })
+  it('predicts nonuniform occupied sites through both chains and a mixed material source without reading live rates', () => {
+    const g = new Game()
+    g.state.ward = 5
+    g.state.research.push('r.ley', 'r.amplifier', 'r.splitter', 'r.pent', 'r.square')
+    g.state.rules['core.pent'] = 'mastered'; g.state.rules['core.square'] = 'mastered'
+    g.state.flags.altar = 1; g.state.flags['legacy.ampChain'] = 6
+    g.state.upgrades['u.slots'] = 8; g.state.upgrades['u.capacity'] = 40; g.invalidate()
+    const withAether = (doc: ReturnType<typeof emptyDoc>, r: number) => addShape(doc, 'pent', { cx: 0, cy: 0, R: r, rot: 0 }).doc
+    const main = g.createDesign('mixed main', withAether(fireStack(1), .3))
+    const ether = g.createDesign('mixed aether', addShape(withAether(emptyDoc(), 1), 'tri', { cx: 0, cy: 0, R: .3, rot: 0 }).doc)
+    const material = g.createDesign('mixed material', withAether(addShape(emptyDoc(), 'square', { cx: 0, cy: 0, R: .4, rot: 0 }).doc, .35))
+    const amp = g.createDesign('test amplifier', circleAmp(8))
+    const sites = [{ x: -.5, y: 0 }, { x: 0, y: 0 }, { x: .5, y: 0 }]
+    const lines = [{ id: 'test-line', a: sites[0], b: sites[2] }]
+    let sawBothChains = false
+    const chains: number[][] = []
+    // Reuse one Game/cache while changing occupancy, site order, the lens and
+    // following capacity. Every run retains the same three geometric points.
+    for (const [slots, lens, following] of [[8, 0, false], [9, 1, false], [10, 1, true]] as const) {
+      g.state.upgrades['u.slots'] = slots - 1
+      g.state.upgrades['rw.lens'] = lens
+      if (following) g.state.research.push('r.sub.follow')
+      g.invalidate()
+      const m = growthSource(g, main, 1), e = growthSource(g, ether, 1), extra = growthSource(g, material, 1)
+      expect(m.flow.fire.gt(0) && m.flow.aether.gt(0), JSON.stringify(m.flow)).toBe(true)
+      expect(e.flow.fire.gt(0) && e.flow.aether.gt(0)).toBe(true)
+      expect(extra.flow.earth.gt(0) && extra.flow.aether.gt(0)).toBe(true)
+      const amps = [{ id: amp, analysis: g.analysisFor(amp)! }]
+      const positions = Array.from({ length: slots }, (_, i) => sites[(slots + i) % sites.length])
+      const points = positions.map((p, i) => ({ ...p, id: String(i), gen: true }))
+      const occupied = analyzeLey(points, lines, g.leyCtx(), R.leyRules.all(), R.leyNamed.all())
+      const multipliers = points.map(p => occupied.mul[p.id])
+      const distinct = analyzeLey(sites.map((p, i) => ({ ...p, id: String(i), gen: true })), lines, g.leyCtx(), R.leyRules.all(), R.leyNamed.all())
+      expect(Math.max(...multipliers)).toBeLessThan(Math.max(...Object.values(distinct.mul)))
+      if (slots % 3) expect(new Set(multipliers.map(n => n.toPrecision(12))).size).toBeGreaterThan(1)
+      for (const ratio of [.01, 1, 100]) {
+        // Same physical occupancy, different role-to-site assignment and cache
+        // key, without rebuilding the stats object between searches.
+        positions.reverse(); multipliers.reverse()
+        const cost = { mana: m.flow.fire.mul('1e8'), insight: m.flow.fire.mul('1e7'), aether: e.flow.aether.mul(1e8 * ratio) }
+        const before = serialize(g.state), liveRate = vi.spyOn(g, 'rate').mockImplementation(() => { throw new Error('prediction read live rate') })
+        let plan: ReturnType<typeof searchGrowthPlan>
+        try {
+          plan = searchGrowthPlan(g, m, e, amps, cost, multipliers, 1, .1, extra)
+          expect(plan).toEqual(searchGrowthPlan(g, m, e, amps, cost, multipliers, 1, .1, extra, 1, true, .1, false))
+          expect(serialize(g.state)).toBe(before)
+        } finally { liveRate.mockRestore() }
+        sawBothChains ||= plan.mainAmps >= 2 && plan.aetherAmps >= 2
+        chains.push([plan.main, plan.aether, plan.mainAmps, plan.aetherAmps])
+        const bp = growthBlueprint(g, plan), facilities = bp.nodes.filter(n => R.nodes.must(n.type).usesSlot)
+        expect(facilities).toHaveLength(slots)
+        expect(facilities.at(-1)?.id).toBe('growth-material')
+        g.setBlueprint(bp); g.setLey({ pos: Object.fromEntries(facilities.map((n, i) => [n.id, positions[i]])), lines })
+        for (const id of ['mana', 'insight', 'aether', 'earth'])
+          expect(g.rate(id).sub(plan.rates[id] ?? 0).abs().div(g.rate(id).abs().max(1)).toNumber(), `${slots}/${lens}/${following}/${ratio}/${id}`).toBeLessThan(1e-8)
+      }
+    }
+    expect(sawBothChains, JSON.stringify(chains)).toBe(true)
   })
   it('caches exact interstice geometry across economic and method changes without sharing sort order', () => {
     clearGeometryCache()
