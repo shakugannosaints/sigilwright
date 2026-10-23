@@ -9,8 +9,6 @@ tools/simulator/.audit/
 /playwright-report/
 /blob-report/
 /coverage/
-/native/target/
-/native/userdata/
 /.infinity-baseline-audit/
 
 # Review inputs, reports and curated screenshots remain versioned.
