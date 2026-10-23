@@ -1,0 +1,1725 @@
+{
+  "scope": "fresh-save-through-ward6-entry",
+  "stoppedByUser": true,
+  "clock": "simulated economic growth; drawing and decisions instantaneous",
+  "cohorts": [
+    {
+      "cohort": "ordinary",
+      "chapters": [
+        {
+          "ward": 1,
+          "hours": 0.008333333333333333
+        },
+        {
+          "ward": 2,
+          "hours": 0.9833333333333333
+        },
+        {
+          "ward": 3,
+          "hours": 1.65
+        },
+        {
+          "ward": 4,
+          "hours": 3.0656423371044954
+        },
+        {
+          "ward": 5,
+          "hours": 5.942785283316595
+        },
+        {
+          "ward": 6,
+          "hours": 6.449118500573427
+        }
+      ],
+      "checkpoints": [
+        {
+          "label": "ward4",
+          "t": 11036.312413576183,
+          "ward": 4,
+          "depth": 2,
+          "amplifierDepth": 6,
+          "amplifierEfficiency": 0.56,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 300,
+            "power": 0.25,
+            "coupling": "structure"
+          },
+          "follow": 0,
+          "slots": 11,
+          "capacity": 149,
+          "rates": {
+            "mana": "1.1341153024837383e96",
+            "insight": "1.890151354679082e98",
+            "aether": "3.932875799646269e19"
+          },
+          "errors": {
+            "mana": 6.55031584528801e-14,
+            "insight": 9.814371537685481e-14,
+            "aether": 0
+          },
+          "ley": {
+            "points": [
+              {
+                "id": "s0",
+                "x": 4.4087284769304716e-17,
+                "y": 0.72,
+                "gen": true,
+                "mul": 1
+              },
+              {
+                "id": "s1",
+                "x": 0.38926138856803033,
+                "y": 0.6057025436384503,
+                "gen": true,
+                "mul": 1
+              },
+              {
+                "id": "s2",
+                "x": 0.6549350366552532,
+                "y": 0.2990988093613582,
+                "gen": true,
+                "mul": 1
+              },
+              {
+                "id": "s3",
+                "x": 0.7126714381542716,
+                "y": -0.10246668355676523,
+                "gen": true,
+                "mul": 1
+              },
+              {
+                "id": "s4",
+                "x": 0.544139693535066,
+                "y": -0.4714997284406053,
+                "gen": true,
+                "mul": 1
+              },
+              {
+                "id": "amp5",
+                "x": 0.20284744092582932,
+                "y": -0.6908349410024381,
+                "gen": false,
+                "mul": 1
+              },
+              {
+                "id": "amp6",
+                "x": -0.2028474409258292,
+                "y": -0.6908349410024381,
+                "gen": false,
+                "mul": 1
+              },
+              {
+                "id": "amp7",
+                "x": -0.5441396935350659,
+                "y": -0.47149972844060534,
+                "gen": false,
+                "mul": 1
+              },
+              {
+                "id": "amp8",
+                "x": -0.7126714381542715,
+                "y": -0.10246668355676532,
+                "gen": false,
+                "mul": 1
+              },
+              {
+                "id": "amp9",
+                "x": -0.6549350366552533,
+                "y": 0.29909880936135796,
+                "gen": false,
+                "mul": 1
+              },
+              {
+                "id": "amp10",
+                "x": -0.38926138856803016,
+                "y": 0.6057025436384506,
+                "gen": false,
+                "mul": 1
+              }
+            ],
+            "levels": {
+              "r.ley.tangent": 0,
+              "r.ley.orbit": 0,
+              "r.ley.junction": 0,
+              "r.d.ley.spellcraft": 0
+            },
+            "stars": [],
+            "rewrite": 0
+          },
+          "forecast30m": {
+            "reforge": "4.452815662484879e82",
+            "ascend": "2.110180231539585e38",
+            "unity": "5.544825851552923e19"
+          },
+          "nextPermanent": {
+            "u.law.force": {
+              "level": 0,
+              "cost": "1e22"
+            },
+            "u.law.crown": {
+              "level": 0,
+              "cost": "2.0000000000000004e22"
+            },
+            "u.law.aether": {
+              "level": 0,
+              "cost": "1e22"
+            },
+            "u.crown.force": {
+              "level": 38,
+              "cost": "8.67520348694764e36"
+            }
+          },
+          "stars": [],
+          "wallet": {
+            "stardust": "4.07079693910333e76",
+            "crown": "1.5677438302441398e25",
+            "seal": "0"
+          }
+        },
+        {
+          "label": "ward5",
+          "t": 21394.027019939742,
+          "ward": 5,
+          "depth": 4,
+          "amplifierDepth": 8,
+          "amplifierEfficiency": 0.6,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100000,
+            "power": 0.5,
+            "coupling": "field"
+          },
+          "follow": 0.001,
+          "slots": 12,
+          "capacity": 197,
+          "rates": {
+            "mana": "4.606014102561744e121",
+            "insight": "5.952394066658909e123",
+            "aether": "4.682402143702102e28"
+          },
+          "errors": {
+            "mana": 0,
+            "insight": 3.2640556923978334e-14,
+            "aether": 0
+          },
+          "ley": {
+            "points": [
+              {
+                "id": "s0",
+                "x": 4.4087284769304716e-17,
+                "y": 0.72,
+                "gen": true,
+                "mul": 1
+              },
+              {
+                "id": "s1",
+                "x": 0.35999999999999993,
+                "y": 0.6235382907247958,
+                "gen": true,
+                "mul": 1
+              },
+              {
+                "id": "s2",
+                "x": 0.6235382907247957,
+                "y": 0.36,
+                "gen": true,
+                "mul": 1
+              },
+              {
+                "id": "s3",
+                "x": 0.72,
+                "y": 0,
+                "gen": true,
+                "mul": 1
+              },
+              {
+                "id": "amp4",
+                "x": 0.6235382907247958,
+                "y": -0.3599999999999999,
+                "gen": false,
+                "mul": 1
+              },
+              {
+                "id": "amp5",
+                "x": 0.35999999999999993,
+                "y": -0.6235382907247958,
+                "gen": false,
+                "mul": 1
+              },
+              {
+                "id": "amp6",
+                "x": 4.4087284769304716e-17,
+                "y": -0.72,
+                "gen": false,
+                "mul": 1
+              },
+              {
+                "id": "amp7",
+                "x": -0.3599999999999998,
+                "y": -0.6235382907247958,
+                "gen": false,
+                "mul": 1
+              },
+              {
+                "id": "amp8",
+                "x": -0.6235382907247957,
+                "y": -0.3600000000000002,
+                "gen": false,
+                "mul": 1
+              },
+              {
+                "id": "amp9",
+                "x": -0.72,
+                "y": -8.817456953860943e-17,
+                "gen": false,
+                "mul": 1
+              },
+              {
+                "id": "amp10",
+                "x": -0.6235382907247957,
+                "y": 0.36000000000000004,
+                "gen": false,
+                "mul": 1
+              },
+              {
+                "id": "amp11",
+                "x": -0.3600000000000003,
+                "y": 0.6235382907247957,
+                "gen": false,
+                "mul": 1
+              }
+            ],
+            "levels": {
+              "r.ley.tangent": 0,
+              "r.ley.orbit": 0,
+              "r.ley.junction": 0,
+              "r.d.ley.spellcraft": 0
+            },
+            "stars": [],
+            "rewrite": 0
+          },
+          "forecast30m": {
+            "reforge": "2.5795439176456845e107",
+            "ascend": "5.079509314535896e50",
+            "unity": "1.0699569911475086e29"
+          },
+          "nextPermanent": {
+            "u.law.force": {
+              "level": 2,
+              "cost": "1.2589254117941713e28"
+            },
+            "u.law.crown": {
+              "level": 2,
+              "cost": "2.517850823588343e28"
+            },
+            "u.law.aether": {
+              "level": 2,
+              "cost": "1.2589254117941713e28"
+            },
+            "u.crown.force": {
+              "level": 47,
+              "cost": "8.256948815202284e49"
+            }
+          },
+          "coloring": {
+            "version": 1,
+            "mode": "planar",
+            "tools": [
+              "stroke",
+              "section",
+              "fill"
+            ],
+            "grade": 2,
+            "budget": 12,
+            "colors": [
+              "fire",
+              "earth",
+              "water",
+              "wind"
+            ],
+            "laws": [
+              "core",
+              "ampCapacity",
+              "coreRegion"
+            ],
+            "levels": {
+              "core": 0,
+              "symmetry": 0,
+              "reference": 0,
+              "ampCapacity": 0,
+              "ampFollow": 0,
+              "coreRegion": 0,
+              "fusionRegion": 0,
+              "boundary": 0
+            },
+            "coefficients": {
+              "core": 0.3,
+              "symmetry": 0.05,
+              "reference": 0.01,
+              "ampCapacity": 0.3,
+              "ampFollow": 0.1,
+              "coreRegion": 0.3,
+              "fusionRegion": 0.15,
+              "boundary": 0.1
+            }
+          },
+          "stars": [
+            "s.paintDust.entry",
+            "s.paintDust.earth",
+            "s.paintDust.water",
+            "s.paintDust.ampCapacity1",
+            "s.paintDust.section",
+            "s.paintDust.quota1",
+            "s.paintDust.region",
+            "s.paintDust.source1",
+            "s.paintDust.ampCapacity2",
+            "s.paintDust.wind"
+          ],
+          "wallet": {
+            "stardust": "1.4999634867507332e93",
+            "crown": "225939607917530",
+            "seal": "3.7790880773008952e27"
+          }
+        },
+        {
+          "label": "ward6",
+          "t": 23216.826602064335,
+          "ward": 6,
+          "depth": 6,
+          "amplifierDepth": 12,
+          "amplifierEfficiency": 0.63,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100000000,
+            "power": 1,
+            "coupling": "inscription"
+          },
+          "follow": 0.0012,
+          "slots": 17,
+          "capacity": 293,
+          "rates": {
+            "mana": "2.912250208051798e146",
+            "insight": "2.544503755953839e149",
+            "aether": "9.75110991682001e41"
+          },
+          "errors": {
+            "mana": 0,
+            "insight": 0,
+            "aether": 1.643130076445207e-14
+          },
+          "ley": {
+            "id": "spellcraft-combined",
+            "families": [
+              "tangent",
+              "orbit",
+              "junction"
+            ],
+            "spellcraftRelations": 15,
+            "lines": 7,
+            "budget": 14,
+            "rate": "2.912250208051798e146",
+            "baselineRate": "8.896823552701013e143",
+            "candidatesCount": 8,
+            "nativeEvaluations": 2,
+            "points": [
+              {
+                "id": "s0",
+                "x": -0.35,
+                "y": 0,
+                "gen": true,
+                "mul": 9.792303450296073
+              },
+              {
+                "id": "s1",
+                "x": 0.4,
+                "y": 0,
+                "gen": true,
+                "mul": 4.703825986143707
+              },
+              {
+                "id": "amp2",
+                "x": -0.15498401164064432,
+                "y": 0.27851169505825724,
+                "gen": false,
+                "mul": 7.583512208777878
+              },
+              {
+                "id": "amp3",
+                "x": -0.15498401164064432,
+                "y": -0.27851169505825724,
+                "gen": false,
+                "mul": 7.583512208777878
+              },
+              {
+                "id": "amp4",
+                "x": 0.01708891926466949,
+                "y": 0.5242573083449548,
+                "gen": false,
+                "mul": 8.897510788614849
+              },
+              {
+                "id": "amp5",
+                "x": 0.01708891926466949,
+                "y": -0.5242573083449548,
+                "gen": false,
+                "mul": 8.897510788614849
+              },
+              {
+                "id": "amp6",
+                "x": -0.009999999999999953,
+                "y": -7.549516567451065e-17,
+                "gen": false,
+                "mul": 6.045526111372768
+              },
+              {
+                "id": "amp7",
+                "x": 0.2329528479495525,
+                "y": -0.26413249907481257,
+                "gen": false,
+                "mul": 5.765916240835124
+              },
+              {
+                "id": "amp8",
+                "x": 0.2329528479495525,
+                "y": 0.26413249907481257,
+                "gen": false,
+                "mul": 5.765916240835124
+              },
+              {
+                "id": "amp9",
+                "x": -0.21693651787663393,
+                "y": -0.6260144644696356,
+                "gen": false,
+                "mul": 5.765916240835124
+              },
+              {
+                "id": "amp10",
+                "x": -0.21693651787663393,
+                "y": 0.6260144644696356,
+                "gen": false,
+                "mul": 5.765916240835124
+              },
+              {
+                "id": "amp11",
+                "x": -0.23519567098321575,
+                "y": 0.13413828934043434,
+                "gen": false,
+                "mul": 2.7336346618779155
+              },
+              {
+                "id": "amp12",
+                "x": -0.23519567098321564,
+                "y": -0.1341382893404348,
+                "gen": false,
+                "mul": 2.7336346618779155
+              },
+              {
+                "id": "amp13",
+                "x": 0.14737341533246134,
+                "y": 0.402765050271896,
+                "gen": false,
+                "mul": 5.765916240835124
+              }
+            ],
+            "levels": {
+              "r.ley.tangent": 1,
+              "r.ley.orbit": 1,
+              "r.ley.junction": 1,
+              "r.d.ley.spellcraft": 2
+            },
+            "stars": [
+              "s5.spellcraft.tangent",
+              "s5.spellcraft.orbit",
+              "s5.spellcraft.junction"
+            ],
+            "rewrite": 2
+          },
+          "forecast30m": {
+            "reforge": "1.1444403793697349e133",
+            "ascend": "3.3829578468697106e63",
+            "unity": "4.436333708240841e38"
+          },
+          "nextPermanent": {
+            "u.law.force": {
+              "level": 5,
+              "cost": "1e38"
+            },
+            "u.law.crown": {
+              "level": 5,
+              "cost": "2.0000000000000004e38"
+            },
+            "u.law.aether": {
+              "level": 5,
+              "cost": "1e38"
+            },
+            "u.crown.force": {
+              "level": 54,
+              "cost": "1.3528184938827226e61"
+            }
+          },
+          "coloring": {
+            "version": 1,
+            "mode": "planar",
+            "tools": [
+              "stroke",
+              "section",
+              "fill",
+              "band",
+              "confluence"
+            ],
+            "grade": 3,
+            "budget": 18,
+            "colors": [
+              "fire",
+              "earth",
+              "water",
+              "wind",
+              "steam",
+              "magma",
+              "thunder",
+              "dust"
+            ],
+            "laws": [
+              "core",
+              "reference",
+              "ampCapacity",
+              "coreRegion",
+              "fusionRegion",
+              "boundary"
+            ],
+            "levels": {
+              "core": 0,
+              "symmetry": 0,
+              "reference": 0,
+              "ampCapacity": 0,
+              "ampFollow": 0,
+              "coreRegion": 0,
+              "fusionRegion": 0,
+              "boundary": 0
+            },
+            "coefficients": {
+              "core": 0.6,
+              "symmetry": 0.05,
+              "reference": 0.15,
+              "ampCapacity": 5,
+              "ampFollow": 0.1,
+              "coreRegion": 0.6,
+              "fusionRegion": 0.23333333333333334,
+              "boundary": 0.1
+            }
+          },
+          "stars": [
+            "s.paintDust.entry",
+            "s.paintDust.earth",
+            "s.paintDust.water",
+            "s.paintDust.ampCapacity1",
+            "s.paintDust.section",
+            "s.paintDust.quota1",
+            "s.paintDust.region",
+            "s.paintDust.source1",
+            "s.paintDust.ampCapacity2",
+            "s.paintDust.wind",
+            "s.paintDust.fusion",
+            "s.paintCrown.steam",
+            "s.paintDust.source2",
+            "s.paintCrown.ampCapacity3",
+            "s.paintDust.reference",
+            "s.paintCrown.magma",
+            "s.paintCrown.thunder",
+            "s.paintCrown.fusion1",
+            "s.paintCrown.quota2",
+            "s.paintCrown.boundary",
+            "s.paintCrown.reference1",
+            "s.paintCrown.ampCapacity4",
+            "s.paintCrown.dust",
+            "s.paintCrown.ampCapacity5",
+            "s.paintCrown.source3"
+          ],
+          "wallet": {
+            "stardust": "5020",
+            "crown": "1.6415051773039333e59",
+            "seal": "2.2269715131325776e35"
+          }
+        }
+      ],
+      "sourceComparison": {
+        "files": 183,
+        "mismatches": []
+      },
+      "sourceSHA256": {
+        "src/content/commands.ts": "a28ec09f1a99a4dbd348d696e05eb2c19613433da23e810acef3064681358857",
+        "src/content/constructs/index.ts": "2074bf94be1897179a3c1c64e051687e391e7024f7a314459cdcf7e877f34640",
+        "src/content/drafting.ts": "a29be164ceef5e7e6b2a7739c39de33f266bd3d7970a8bd84c82ceec8dbed68d",
+        "src/content/economy/amplifier-progression.ts": "b9840a91b6ad567b2b40ac39221db2093819c47cb50bd50fa9a9cec4f692a121",
+        "src/content/economy/amplifier-structure.ts": "b37efeefa4129f2e690aef5030f5c89932a1d43c5472451812c6fedda0ece759",
+        "src/content/economy/balance.ts": "022ca73ad4af6e34915ba974cd19446512f0844e173e00ca481834a3ac55403c",
+        "src/content/economy/boundary-research.ts": "b90d70dede36f69b2d1612cdb13c05494beeea3ba265ccd88f44b5173a3cadce",
+        "src/content/economy/chapter2.ts": "0762a9b4d9cca278fa42a21a1efd016a1bae9194e0ba98208006ad6b816c2da1",
+        "src/content/economy/chapter3.ts": "9dcbf7bb28b588665c0ae1ebcf756b513e931c5736a47bfc7d055a6934d23cfe",
+        "src/content/economy/chapter4.ts": "0c60de2b9cd2839daa775ee4cee25d5c137cfc583cc6b1dfc02c56dcf55d6480",
+        "src/content/economy/chapter5.ts": "14c424d76e48494a823d56b0338130dccde2c565290b10f9e0c3c5bb38a33fa9",
+        "src/content/economy/chapter6.ts": "0c7e1d587b7a59b3e3e0f805c162251f6c4c32ec1b36c2809b5f8be04b02a688",
+        "src/content/economy/coating.ts": "f2a0481f4832d572c49270e8536c8eef2c22cfef1d94718a5ce09ba5a114b562",
+        "src/content/economy/ley-spellcraft.ts": "d41757eb37d3f08843b0595b46d8d98cc8410146cdc6afd5a0dc9c032c543175",
+        "src/content/economy/meta.ts": "13f7407e148e2e0e1030e67836dd313c788ad75c30c971e6a74e67985f009c28",
+        "src/content/economy/nodes.ts": "3c3b226e6db5cfe175380d938d178f1e0a93d2a4f8a389e366d452830ae04f7d",
+        "src/content/economy/paint-balance.ts": "3c867e6d3f676cd99dd49726a240c7bd924529952b0b50f7de3fc8a47a55ec15",
+        "src/content/economy/planar-prices.ts": "e358dbea320157c039b8453687e0a05c59d18b8086c7c0633018cbffbcb00597",
+        "src/content/economy/post-elements.ts": "faccf4d8cd5e6e8b82c9ace3db03371bad2097e62503045316f97c6ae70ff192",
+        "src/content/economy/pricing.ts": "8312fd56c49902ce8be2e93344acf6c573e5c6d188b2d66270b508bbedfb7c11",
+        "src/content/economy/progression.ts": "c383c7005d20e437c926d4efba2336a040e04e29089824429842da4b713c2a73",
+        "src/content/economy/project-prices.ts": "d30676189ed29b72bc6d0f1a5813175ca28190ed4baee0d1273447597c42c5a3",
+        "src/content/economy/projects.ts": "e035e28bdab087610ffb5d7b66fe43f2f574e0b49907fba541936c876e32dd35",
+        "src/content/economy/research.ts": "c1a965aa5c29fae34ae98bf24c342a95f21745fd98723cb60a810e2d2d47cf0f",
+        "src/content/economy/resources.ts": "d760f717b76c100d3cfec686ad052d1186ac5c98002a14510278a3c41b1d4260",
+        "src/content/economy/sub-progression.ts": "351e6207cdfd1cd9c8a1726939d00ac6a09cfd1b0ca816da650d58984784bbc1",
+        "src/content/economy/subarray-samples.ts": "579657aa98c96e7129d5b24438a16a64e2eb257dc39c64d3ffcec0039136912e",
+        "src/content/economy/upgrades.ts": "cf0b67785ad8b2fa3fcc79dc824e3e092c6e6813ab23382017b02b7fe3eea6ec",
+        "src/content/guide.ts": "5bdf7043f7d7af264858d62bdca5e693be0c02413608e00aa95adb245d644417",
+        "src/content/index.ts": "283c8f4caad61718ea3ac289a0f7b98f4b97a3d2ed8f26097b52b7bb985280f8",
+        "src/content/inscription/index.ts": "d267496bd983a2ddf2b7b5f6790180017fb60e42e97eb984e441a28c18768552",
+        "src/content/ley/index.ts": "bda87e057d1fc263cd75730af51f52cd4010e26780ceb2ace3f7f9552532227f",
+        "src/content/ley/spellcraft-examples.ts": "41b8315d570f5bf68930148528cefa3d4749c1a1bc1737eee990aad22a4dd811",
+        "src/content/named/curios.ts": "a44f5e5f0dec374dece6e63fc25a3153d1f7fa8af1ccebcd23bacd23a54c1152",
+        "src/content/named/gauss.ts": "aa880602e551b71ec812f1d4dcf372a7f9054451ef0830ce2e8ae30d689ec578",
+        "src/content/named/index.ts": "c85e7a5e49f9fe8b30f67ee14af5b603f9a38dc650234ad219f0b2e59970933f",
+        "src/content/named/samples.ts": "afd0bf5ec562d07236d3acb302f0c1ee0111ed8701dee7f565a9e06bdfebe228",
+        "src/content/primitives/curves.ts": "171c550e248474394ef6e27ab284717dd3dddcfa94baeb6a326c7796c4bdef0c",
+        "src/content/primitives/itri.ts": "6dd99f1b68cc81c1c7471e799fde53837631cf1523bf0e7fcfb6db087d8a65be",
+        "src/content/primitives/lines.ts": "4aa1ce8cc7ce2ec3736e758c39057a97e7dce48ad997618523d1e915e20f9776",
+        "src/content/primitives/shapes.ts": "b2d06d4f4d98c5d8f80e7e68ff5a09f4d6fbe5f047e7311ec023ab8be0130b31",
+        "src/content/primitives/sub.ts": "2592f215932d62adbf1377e95eaba3f135798ae9ffc076bc1c8331adcd9a5b15",
+        "src/content/rules/amplifier.ts": "ffb98380a0fb75f1c2c3449a1c2b7db164140826ddf8616d68fd5bcf63b979e2",
+        "src/content/rules/chapter2.ts": "f680f4f96efbcc81ce67496041421ba454f3781f83c763ecd5d2daedc829e49a",
+        "src/content/rules/chapter3.ts": "99ea9d20388a0dce9043a13f746699723a4bb32f961452c56d075104aef1ec81",
+        "src/content/rules/chapter4.ts": "4b25fd931963505acd06f53d973bae847b5836e321ae01dcfa6ec77f207a2739",
+        "src/content/rules/chapter6.ts": "e5050b59c838ebbc098f609d3ae4c350e39f618792e2d320ea46c7337afa1268",
+        "src/content/rules/cores.ts": "e390fdf61e2141aadd403fc70909a29874385c0600a43385a6247282f4e08638",
+        "src/content/rules/global.ts": "31e5b316254d0c9639324a3a18948576bfce8dd17fc88a96eddc99d6ae73c0eb",
+        "src/content/rules/structure.ts": "bb4852e7f2ddfb51a1a8276566ea48d10a913845986c69a06231810ae6e77982",
+        "src/content/sigil.ts": "5112c2e1e4300dd697acde1b24ae0aa8a44e0b8616b3ae55c82fa31a6ddf8e7b",
+        "src/content/techniques.ts": "acd11ce1cad4eb899531d6b0fd222a10fb7fd117dd26b1f05df071e2b01d14df",
+        "src/content/testing/albumPresets.json": "3e69734b383526cf0c94ca00fb0760a1349e1a5423f3207743e7acfecb595c63",
+        "src/content/testing/albumPresets.ts": "b33d0b2be1ae15cacf82dccc2550e3d1b472cce1ccf728a98a4a496b03362811",
+        "src/content/testing/cheats.ts": "bf473ae044ad582c1c6794c810d7e8a776869c1df53f1839cc26bab41228aa0e",
+        "src/content/testing/graduationPresets.ts": "27690a600e09ded85b9f883fbba7c4cca94062e3a939b8630186880d4dae55f0",
+        "src/content/testing/postElementPresets.ts": "b697b4fc2632ccfe1627dbe7361d15d3fc15e1eaa35a0080d3dbb2107f119d37",
+        "src/content/testing/productionPresets.ts": "497de97f1702f009bb53833fc097b90c3b1f5a95daedb60cf303542febfa8ee1",
+        "src/content/testing/yantra.ts": "fe7195e4d51ce20f05ab1588b9f96f515dbe418cbb4e5bc88d2c9926d7fa09e6",
+        "src/core/commands/paint.ts": "8e4079cc3830ed618cb39d64c87c7fb4ff12cc16634210df4a71eb8e3deedbe5",
+        "src/core/commands/parse.ts": "ae41ed6568bcf6a217055bf1739938d04dbb1e34810b1ee6da09bd827a182cfb",
+        "src/core/commands/script.ts": "048b5736028ac6d9648b06102260425302fae65ef49ab96657bbc4f349d48bb4",
+        "src/core/commands/types.ts": "c9b0698bc2e2151945f8a8776abeaf217458b4414cc719349e7907ec0241b9ad",
+        "src/core/economy/cost.ts": "f7a8762821e147eb64180e5781a99d689f6e2c79bd4c9defaaaee6db8b13829a",
+        "src/core/economy/game.ts": "9851cf26a6a9be571222aa13c9f20fb24f219f7483537c4bb52671d976d3f11c",
+        "src/core/economy/goals.ts": "3888ed25e63b9251751310d74b9b8e398c712e30024252bcd1ee5de3f8942657",
+        "src/core/economy/pin.ts": "0dd3e928bcc8df4bfadf472b17f4753b87bac903a8c66fcd4452ab4c171530b2",
+        "src/core/economy/prestige-ledger.ts": "9678a2d28c24ea9a88615cf2b26741e9e3b0a8ad10ec2bf5a6a8ff6ec26b222e",
+        "src/core/economy/research-discovery.ts": "904093aaadcb5ae402468e9759caf23c97c0bc5a2b28dd5214fc5e0c26b255c8",
+        "src/core/economy/reset.ts": "027d65a45244bc5f718812de1b7538aca80f36652c40943e83b8f33faef6a933",
+        "src/core/economy/speedrun.ts": "2cd5388c1df7470aed94f3209ff1acf64a7e4775ac3ede2a2aa8609785415d42",
+        "src/core/economy/statName.ts": "a54f986b2828891d8bd85278b6aff141773c992b68a68f2959a21226859eeb2f",
+        "src/core/economy/state.ts": "02cc2e764783cf5d9afe05fc25b080cfa178a8a88e4d899c4cfe73110cf75f67",
+        "src/core/economy/supply.ts": "4e3a17ab072b9f1b99955ff4b9bfdb88fd83fe7387b3dcc7eef4fcc3bacd1d9e",
+        "src/core/economy/types.ts": "f4df3a8f916522541e190a4cbf4f987cf3c081f56240ed83a3ef0d819f77a3b8",
+        "src/core/elements.ts": "15c0c3bc55030c1506bfd4ddda294ce66da34936c1591eff0fe08c0c43bb5162",
+        "src/core/events/bus.ts": "2fc8a53a1fa29511b1bbb55b246a6261f930a6f3a81f672cc0f483d5c301376c",
+        "src/core/geometry/circular.ts": "3f2ef8cf66737a3abfaaf1f272c96fbacb6243aa8c645cd3493c73853e6f8c9a",
+        "src/core/geometry/contour.ts": "214324ce2a7c5e1e6ea10129fd8b5f26fedff65b455c0cbbf50293a59e4a0cee",
+        "src/core/geometry/entities.ts": "7b31bef609333c0fa8948d32a07ba6c7b087a62ec7c979244b0b302af63cf335",
+        "src/core/geometry/facts.ts": "45cdceac658a216ba530ad58a1787e4c9df5d4b3c9e4c85a5df47bb5fada685f",
+        "src/core/geometry/intersect.ts": "149bb65a2baed80b6d0b405f4efba1f06a73ccf6010e3764ed0350e91d7c4610",
+        "src/core/geometry/path.ts": "6aa4c2428f3d4d4ccf11aad887cf6e0e62a2ac0cfa9a88d670951ca52c9498f8",
+        "src/core/geometry/polygons.ts": "e9ced63180b0e05f6a15e4173bff4ead66f7f51dda8a431f97d29854ee0ed883",
+        "src/core/geometry/regions.ts": "478be517874d98c1ede2cc84d9a3e0340c6498bf5a28c3d8a48effc2cda33066",
+        "src/core/geometry/straight.ts": "912094b86a20ca989596d089f800d1dace3867afc67d1c74f64660138b374c5f",
+        "src/core/geometry/work-domains.ts": "f20fa6796ff908ea0629f82149cce410c4ebe42bc05c2b3c61ac8e70ec9efba6",
+        "src/core/graph/routing.ts": "c9995d96c434ae4bbe61ca8f66ffe44e5b92bc0b34a1ccf2677161a6197e60b6",
+        "src/core/graph/solve.ts": "f741be71c3e5ae4170691c46f743e5449ada2691eaa5b64370727893b71abaf5",
+        "src/core/graph/types.ts": "88d1082bca45b1d73ba8b95ed28ebd29d48ff3315f37d16331691cfb9ea004e5",
+        "src/core/guide/stages.ts": "a1dd128b2e96a63306191ec0828a9ee91defc9bcfc419cda04299e2ad9eaf88f",
+        "src/core/guide/types.ts": "e2244b972dd82908e0f27c28511837f95d304e756d1b8560f4e1edca7efa9047",
+        "src/core/ink/flow.ts": "e43c981d5068657d73c9045c390166295a891a90504c2d088bfd8601ec899e30",
+        "src/core/ink/paths.ts": "8257cdbc9b14786d783cf3f7c22e3f74f626210f86a793e0e42c4b921a5261ff",
+        "src/core/ink/pigment.ts": "7e81bcf63e8c026a3d97fe24ea469dd4a1b16f4bc05d48f86d7848d463c87969",
+        "src/core/ink/processing-foundation.ts": "60f8d2752d28f77f01bc7f7b78452ab9eb62e0ae5f72b9b64abae4b3184f59e2",
+        "src/core/ink/processing-methods.ts": "56d66423835d48bdd039c912378a5e92b1cf6503426723df86f7ddf089c9372f",
+        "src/core/ink/processing-spatial.ts": "0f9f36633cf887d85d83a3187fc88979636f8a7bd8f4dae26ec277c82493387c",
+        "src/core/ink/processing.ts": "b2f74c278a7480b711855ab0161aa3e88c01732362c61c8f6877b07a07016038",
+        "src/core/ink/production.ts": "067df4857c1075300a58f55c9e1e4263b7e3c5f5bf61d0402dc55f5a3c929ee0",
+        "src/core/ink/progression.ts": "c704ad47c8b623cbdae871e8cf171d807db2ade109d13c84e5613a30432b7bc4",
+        "src/core/ink/region-color.ts": "0d493ef1dc549b0e3d257496f919a20fb7ffda2148add67334dd84e70d4a84c0",
+        "src/core/ink/trials.ts": "700c1aea23edf1252db9bd25c63a3ccadeeb21997c4b06963c263a9c9a06c7c4",
+        "src/core/ink/types.ts": "7f2df37194bb3511f8ed33b3e4a0b8e97844e3d51dc87aca86d9e8a182833777",
+        "src/core/ley/geometry.ts": "e211938dc39fcdfa644edd7a9ee12e7f9a2494f79fcd50152f5a5edbf8cb3af3",
+        "src/core/ley/incidence.ts": "135700c85d9ec44780a650125001d0a88682f20b1d441fcfd9db43bfff2d3f11",
+        "src/core/ley/ley.ts": "f665c47f8ca131acd69ed7e731a7c607dd7150b79cff710e4eb1bd490fee1e31",
+        "src/core/ley/presets.ts": "b506e9939494e05b152f9a2c303047a2b3fceae4e1dedf684593e28037c496eb",
+        "src/core/ley/share.ts": "0cefc965839461bb9d45c28628c6cd262985ba358e56b4c7d52fdcd2b8fb5e0c",
+        "src/core/ley/spellcraft.ts": "17b0c0634ea24b3a955bba5ed7a72188e90c5654eeff8d57ac9b226dfa75f519",
+        "src/core/ley/support.ts": "abcd86537c3e549eb4db66b74ff4898544ccc8fab9908a75634ea0aeba544066",
+        "src/core/math/expr.ts": "dc8814d095cd8e7a883083135dee063d0892fca2f57809e6c5363951cabc8d5e",
+        "src/core/math/format.ts": "ab98a8848488f323e09d62b91092bc0fea6f3ab1036746d8469c0505b4c1ce40",
+        "src/core/math/powerGain.ts": "d5f2c0d74a7c37d116a982052e770f710c6862c76d487567bd1b934e0e85497c",
+        "src/core/math/vec.ts": "7b8c53b8ad941f8898a50215ead03e6540b310f1a8ab675ebfd9f5bd9a2c41bf",
+        "src/core/paint/amplifier.ts": "a478b6cb34285092c2010523ebbeb33170efa63eaaa7e27b9bdae6b079590b6a",
+        "src/core/paint/area-coverage.ts": "467240ef0ca1959c4774d1cc7504086d8b1129735903d2a6298390594f357e36",
+        "src/core/paint/areas.ts": "11470a8a10dcf5b44944deeb420afba9d92c8895710f83ea8f33911a0168874b",
+        "src/core/paint/confluence.ts": "817556a9c82a1c139190fa90b3862f7e03537aaceb577e912fe0f8dfa9c89775",
+        "src/core/paint/details.ts": "8f2e3445627e7f44f33a02c065bd03c53a4da7e35fb781329c7a09f9ec6e0cd4",
+        "src/core/paint/drawing.ts": "f30161cc8932b26caa80619709f9a9ee50d5fe431b57f6d231bbfbc33692ce08",
+        "src/core/paint/edit.ts": "a2ac8984b5c0cee586ee898eb2b39611ed89847aaef4ddb851087bda486842ea",
+        "src/core/paint/field.ts": "bd524918855d04df172758b4afb8529d822921651928d609ef60ac5007a68507",
+        "src/core/paint/geometry.ts": "8623e6ea21f5b4c8aaf217bfecf3f62ca6adff8a34139a6f95fac0657ec85b64",
+        "src/core/paint/legacy-stars.ts": "fe4e54031b3506f229eecd5381c27dbed65be76640b2c491ce1af1cb7b363190",
+        "src/core/paint/overpaint.ts": "c8c13f8507b9d18f274906c9775e79ac8e8e7ceff41c1ac7bf313281969d8240",
+        "src/core/paint/pattern.ts": "df9ab6dd55347c10df35fc0f04827671edd1eff07fbc2983fe7c42a0f1593ed6",
+        "src/core/paint/planar.ts": "d74ad843444bda4f78f1eb40746c1aaa8de4e7b4e0999d0e0a563af292edeaa2",
+        "src/core/paint/profile.ts": "5580a31f3019348d571fa09b5c763a4a6f071c3506e01c875cba9d6172e08349",
+        "src/core/paint/progression.ts": "c94a1a714abf5304b49699b44d695638ab6b864897edabc7d040ad3e5aa46b46",
+        "src/core/paint/quota.ts": "ed32b12c5b8a57c1fa4a717831368c6c76c7499e58580af04a11c8769391abfe",
+        "src/core/paint/regions.ts": "237e98123786765940f19e46a41c7c0b846d2c7ac28fb385261059062aa1c1b0",
+        "src/core/paint/ring.ts": "6d002130a28711606587bba920f4dc7a618307a329bc18be472a8a2c4b337b95",
+        "src/core/paint/scene.ts": "4e2d9cbd0924504e58191ae4533ab9532372c21cc19f59f774becb094eeebe22",
+        "src/core/paint/star-definitions.ts": "26a00feb35c2ca8da024ed0b7c206eaf38852362b8ec90add509a365c7c4e613",
+        "src/core/paint/stars.ts": "6e81e40fc1d798d5326f6da907f6f6ef6e5dd39f60f17f6527874a84c00f6e3c",
+        "src/core/paint/symmetry.ts": "4f1b20ec5e5d61e0f6fd1c92a663ff49878f8a75ce97ea64ddc11188ff0db5a9",
+        "src/core/paint/transform.ts": "7a67a1a8265df1b0917660d2badee58b40b6811f9709b023cebf1a3e503d5c70",
+        "src/core/paint/types.ts": "58c52e033bd6fec34f2ace5137b5798d2f4642f560fa4bc6afd060b1d7207a48",
+        "src/core/paint/vector.ts": "3c1b730ec471aec97ab3618e1b5e4123d5606ebd218bb48b1e012a21f1f6f17d",
+        "src/core/performance.ts": "c73d4ad71185776d5616db0006a95aa73bbc8f3a85dbc457697bed2c01e61a4f",
+        "src/core/registry/index.ts": "888c320f03a0067cdc0c0be7c6cf9425d008a512f5a817917b49753051c0256d",
+        "src/core/registry/registry.ts": "cd8050f0d836abf8af2fec3830f40aab1545a440c8d6505240e56a5030893573",
+        "src/core/save/background.ts": "290dfc889414f47bc74ee640dba3a765f5437cdd227d8d5d95ca14082b585d0c",
+        "src/core/save/chapterMigration.ts": "f160a9e6ccc9a7a34b881e8bbaf444393856b036a92eb18c7b638528eac932d2",
+        "src/core/save/compatibility.ts": "3d3356f227297adbfae0e1bccdeb44553aa8ff654ebd5c13797cc37ba5cc27a3",
+        "src/core/save/designPackage.ts": "06dfb21e792785d31b4132200e0b9f51d6f0506dd6b9aeba5002a056ee136915",
+        "src/core/save/indexed.ts": "b6592a0a28020a8137ee8e0d2fc4be02d08f227552fdbc1817b3d952a1c87ad7",
+        "src/core/save/limits.ts": "f4320910cc33aab087df39998cc694d0fa2aff9933351ac0da8378eb0e1ab5d6",
+        "src/core/save/parts.ts": "a83931c9772850ac91a122fae5ea70e307ef93d679f8a6ade75404d6a42ed2aa",
+        "src/core/save/retiredBackup.ts": "3252892f2f12e09c9f06527ccba3893d7e952aa4704a31545f9d0e11d68ddfc8",
+        "src/core/save/retiredInfinity.ts": "185fa9022002f94e844f9e55883a070ce221d7ca2249686950c925f60782206b",
+        "src/core/save/retiredStage.ts": "bcf64bd240e4f34e81ea05825cc2674f2d41cf51b4ac94ecde4dc7c89ed7f5eb",
+        "src/core/save/save.ts": "568359fd9277db31224ea2ec36f83f4e5d1a80ba10c9c8c3e2d2d41fa100030f",
+        "src/core/save/slots.ts": "5120f1ea95b2d7f050ca5e537907bfcfa6fdcf7172eeae386e3faf55bcf8553a",
+        "src/core/save/storageNames.ts": "d8789cdb6bad1df0ccf8042c7cb850b5a9cd8cd817635e5d8de7cb5c4de97662",
+        "src/core/save/validate.ts": "94e15294480e651621e05163a1274c268da7681f458bd2d83512659f86c8beb3",
+        "src/core/sigil/amplifier-structure.ts": "ef0004b3af2240aa206f1c6f66b131888a60aec192e0d04127509747a6afaa83",
+        "src/core/sigil/analyze.ts": "aab46a35e596c59a47cf182ff335f64ef415dd92ece8511a703592985c29fe05",
+        "src/core/sigil/cache-weight.ts": "1054bd91af0a8e867a56ed43a3700f7ef5aa81d65a7e310a2237d4d5fe6ec044",
+        "src/core/sigil/confluence.ts": "c6af83e59c8bd0496b06820b03437ab8dacf8d04c2ec8d69885167cd3da4651d",
+        "src/core/sigil/defs.ts": "a3a2d79285f90c8d1cc23fc70697cd72c7f381101b48e6461fa627854935b98e",
+        "src/core/sigil/economy.ts": "f7e6949fd5e341c8c1a3ab2d7ca3d60f6dca8b393ecf1ceabf2a83af05934f08",
+        "src/core/sigil/features.ts": "1434725b0192970b0d975bc60b1f4ee15b17a400095b2017a27398fe4fe84e25",
+        "src/core/sigil/inscription-settle.ts": "1046b95af8f6920c8555fc87db0a56b7348087f5b08a4464f0906aadcd611660",
+        "src/core/sigil/inscription.ts": "c010477ff12197ccd595b7f9b1d0d082bfa94bee171778d9533f82e56c1de914",
+        "src/core/sigil/named-visibility.ts": "f178e8e0981519203b4d08bcb5c94e09272b4cf8ad6a0e25b5305b2dc2f0581b",
+        "src/core/sigil/ops.ts": "03902875936c54b64fbc9d59db164655d1b4e3fb38ebf23402e4810875d07417",
+        "src/core/sigil/overlap.ts": "5f64672a026acf899870411af00bf578a0affaa785e06942e3c613fd7396ac35",
+        "src/core/sigil/patterns.ts": "b16a44fe676cceeb271e1bb1d0476d701fba300411338e2f27a04387484f7213",
+        "src/core/sigil/reference-geometry.ts": "eed2ae2a5d30a975544dca21eb2b78378579fb7b2f5a5f5f095470653fd50564",
+        "src/core/sigil/reference-program.ts": "61d0e850f79364409b1b48a75c039fb603d8e33eabe8eb2781b5d8b9d348da39",
+        "src/core/sigil/resonance.ts": "38c2fc681e441f52c5ac884fca28fd8f08a82650621fd79e8cf58695e7806d95",
+        "src/core/sigil/sub-contract.ts": "922213cd21b8859a3008dfb22f1d307ca142077c8f939f37f36d33224ec2074e",
+        "src/core/sigil/sub-inspection.ts": "d263c2c1067a658b9591abeb10ce6940c3bff45a9e6f0821274eeee94ce1b713",
+        "src/core/sigil/symmetry-geometry.ts": "755ee36651e00ebe625988991848d6ba3969228f31402c2907f2526e43b8882d",
+        "src/core/sigil/symmetry-policy.ts": "9b340f7e909343954cc9a368181af95c1dd10a9c56482e0a662497cd9c2e12e4",
+        "src/core/sigil/symmetry.ts": "03bedc339eaea89f50906cd2894a780c04464ebbe06fb5ef2260cf28183a71ae",
+        "src/core/sigil/triconfluence.ts": "294fd99141d6f33e3cd82d62ec7f73c3d4d8936b5bbd99c84144fdc7865cdc8d",
+        "src/core/sigil/types.ts": "f3b106473a194a994dbf1354e19912ae30108697804a83d9ff061486a12d8943",
+        "src/core/sigil/xf.ts": "b6bb9e08074fc52644d43a313412eddce7ece46b72c8f8f62c371c0b30980ead",
+        "src/core/stats/stats.ts": "0d356a7f0f61f157ac9a283c51d4a71d0b745f24510ac4287bf1fccf9207123d",
+        "src/core/steps.ts": "7b85130c1c75a769e2767c686e2bd5a87e659ee9b97bf62afa761dcdba10a60e",
+        "tools/audits/manual-economy-model.ts": "f67e1f1daaf1d0d199f463c863604bb35c89266dbed19e3b8b51ef54f8a4515e",
+        "tools/simulator/growth-designs.ts": "baf07af8b125c0ad561270d17298993dfc0119dceaccb23a2230733d74b2af4b",
+        "tools/simulator/ley_layouts.ts": "a02e2985b286cbfe6b8f8a403a1358be9cc3a3902c5707fa980d0814b53c15fb",
+        "tools/simulator/loader.mjs": "943f9f0362602564d6d6d7b35781e220ec85fb717250308fa3263c32ee6af709",
+        "tools/simulator/geometry-cache.ts": "35fa08f107753b481dac21c773d42ff7a789b4b3aa89b567237e87a5c7f81d9f",
+        "tools/simulator/fast-cluster.ts": "92727e10aeafba25391c9510b90618c19dff900b4ee4ce79d6dd39041c55c984",
+        "tools/simulator/ley-strategy.ts": "c9b1271910e53cddf63611e2801c53119863a231e8588bfe5fda06f3c5a885ea",
+        "tools/audits/ley-campaign-purchases.ts": "9629479a6ca689e8b3e7b24636d1d6e69834e9a1cf963603339f9947434d5fc9",
+        "tools/audits/subarray-route-v5.mjs": "3e299bbd3b10c0ea29e0833b779f8351d24ba44e22a9438946bcf85f497b9143",
+        "tools/audits/post-element-policy.ts": "89820f797a46fe33a5e77d390243d8e62e0a207a46d1d7a8b46665d352ba5d34",
+        "tools/audits/subarray-calibration-policy.ts": "2a4e9b6a470468b75c7f1ec079ccc95a81503d063f116cd300b312fb02bbac74",
+        "tools/audits/planar-color-policy.ts": "6701c951cd82418bb8b7a88c749cefa52382f2c1a8d51b5d32fb33cbf1c47729",
+        "tools/audits/research-price-floors.ts": "f88649c09c38e93a09b69c68d4fb0e938ebb99d556690a810267fbfff53f84e6",
+        "tools/audits/amplifier-campaign-policy.ts": "91bbd15bc854056156b0cc1e10d7ac5092f57ae56ed44dfd26946ca928dffbd8"
+      },
+      "controllerSHA256": "3e299bbd3b10c0ea29e0833b779f8351d24ba44e22a9438946bcf85f497b9143",
+      "files": {
+        "prefix": {
+          "path": "F:/temp/codex/sigilwright-growth-calibration-20261024/ordinary/prefix/ordinary.json",
+          "sha256": "a9fe92424f22e3d0746335cf3bc5e0f4806bb9be4c6b366a4d93530a3bfaa5b7"
+        },
+        "route": {
+          "path": "F:/temp/codex/sigilwright-growth-calibration-20261024/ordinary/route/result.json",
+          "sha256": "5cb5600dbf7308a34251739cdd6cba50da7d251906e111055e78ad8cda1fba0a"
+        },
+        "baseline": {
+          "path": "F:/temp/codex/sigilwright-growth-diagnosis-20261024/ordinary/route/result.json",
+          "sha256": "2a664a88c08889ba1dbe5921f87694ddcd776ee6faa1c69cf301b28cf6b0e07b"
+        }
+      }
+    },
+    {
+      "cohort": "skilled",
+      "chapters": [
+        {
+          "ward": 1,
+          "hours": 0.008333333333333333
+        },
+        {
+          "ward": 2,
+          "hours": 0.7583333333333333
+        },
+        {
+          "ward": 3,
+          "hours": 1.275
+        },
+        {
+          "ward": 4,
+          "hours": 3.6582706024267226
+        },
+        {
+          "ward": 5,
+          "hours": 5.826233331379165
+        },
+        {
+          "ward": 6,
+          "hours": 5.944141427239685
+        }
+      ],
+      "checkpoints": [
+        {
+          "label": "ward4",
+          "t": 13169.774168736201,
+          "ward": 4,
+          "depth": 2,
+          "amplifierDepth": 6,
+          "amplifierEfficiency": 0.56,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 300,
+            "power": 0.25,
+            "coupling": "structure"
+          },
+          "follow": 0,
+          "slots": 11,
+          "capacity": 149,
+          "rates": {
+            "mana": "1.499766636448e95",
+            "insight": "3.2085838146811576e97",
+            "aether": "3.932875799646269e19"
+          },
+          "errors": {
+            "mana": 3.2640556923978334e-14,
+            "insight": 3.2640556923978334e-14,
+            "aether": 0
+          },
+          "ley": {
+            "points": [
+              {
+                "id": "s0",
+                "x": 4.4087284769304716e-17,
+                "y": 0.72,
+                "gen": true,
+                "mul": 1
+              },
+              {
+                "id": "s1",
+                "x": 0.38926138856803033,
+                "y": 0.6057025436384503,
+                "gen": true,
+                "mul": 1
+              },
+              {
+                "id": "s2",
+                "x": 0.6549350366552532,
+                "y": 0.2990988093613582,
+                "gen": true,
+                "mul": 1
+              },
+              {
+                "id": "s3",
+                "x": 0.7126714381542716,
+                "y": -0.10246668355676523,
+                "gen": true,
+                "mul": 1
+              },
+              {
+                "id": "s4",
+                "x": 0.544139693535066,
+                "y": -0.4714997284406053,
+                "gen": true,
+                "mul": 1
+              },
+              {
+                "id": "amp5",
+                "x": 0.20284744092582932,
+                "y": -0.6908349410024381,
+                "gen": false,
+                "mul": 1
+              },
+              {
+                "id": "amp6",
+                "x": -0.2028474409258292,
+                "y": -0.6908349410024381,
+                "gen": false,
+                "mul": 1
+              },
+              {
+                "id": "amp7",
+                "x": -0.5441396935350659,
+                "y": -0.47149972844060534,
+                "gen": false,
+                "mul": 1
+              },
+              {
+                "id": "amp8",
+                "x": -0.7126714381542715,
+                "y": -0.10246668355676532,
+                "gen": false,
+                "mul": 1
+              },
+              {
+                "id": "amp9",
+                "x": -0.6549350366552533,
+                "y": 0.29909880936135796,
+                "gen": false,
+                "mul": 1
+              },
+              {
+                "id": "amp10",
+                "x": -0.38926138856803016,
+                "y": 0.6057025436384506,
+                "gen": false,
+                "mul": 1
+              }
+            ],
+            "levels": {
+              "r.ley.tangent": 0,
+              "r.ley.orbit": 0,
+              "r.ley.junction": 0,
+              "r.d.ley.spellcraft": 0
+            },
+            "stars": [],
+            "rewrite": 0
+          },
+          "forecast30m": {
+            "reforge": "8.693843024111926e80",
+            "ascend": "2.9485369842904854e37",
+            "unity": "1.266015594805118e19"
+          },
+          "nextPermanent": {
+            "u.law.force": {
+              "level": 0,
+              "cost": "1e22"
+            },
+            "u.law.crown": {
+              "level": 0,
+              "cost": "2.0000000000000004e22"
+            },
+            "u.law.aether": {
+              "level": 0,
+              "cost": "1e22"
+            },
+            "u.crown.force": {
+              "level": 37,
+              "cost": "3.9465688084537165e35"
+            }
+          },
+          "stars": [],
+          "wallet": {
+            "stardust": "5.417789558303607e74",
+            "crown": "1.0993822254714976e33",
+            "seal": "0"
+          }
+        },
+        {
+          "label": "ward5",
+          "t": 20974.439992964995,
+          "ward": 5,
+          "depth": 4,
+          "amplifierDepth": 8,
+          "amplifierEfficiency": 0.6,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100000,
+            "power": 0.5,
+            "coupling": "field"
+          },
+          "follow": 0.001,
+          "slots": 12,
+          "capacity": 197,
+          "rates": {
+            "mana": "1.8423323503453357e122",
+            "insight": "2.3817436233842404e124",
+            "aether": "4.682402143702102e28"
+          },
+          "errors": {
+            "mana": 0,
+            "insight": 0,
+            "aether": 0
+          },
+          "ley": {
+            "points": [
+              {
+                "id": "s0",
+                "x": 4.4087284769304716e-17,
+                "y": 0.72,
+                "gen": true,
+                "mul": 1
+              },
+              {
+                "id": "s1",
+                "x": 0.35999999999999993,
+                "y": 0.6235382907247958,
+                "gen": true,
+                "mul": 1
+              },
+              {
+                "id": "s2",
+                "x": 0.6235382907247957,
+                "y": 0.36,
+                "gen": true,
+                "mul": 1
+              },
+              {
+                "id": "s3",
+                "x": 0.72,
+                "y": 0,
+                "gen": true,
+                "mul": 1
+              },
+              {
+                "id": "amp4",
+                "x": 0.6235382907247958,
+                "y": -0.3599999999999999,
+                "gen": false,
+                "mul": 1
+              },
+              {
+                "id": "amp5",
+                "x": 0.35999999999999993,
+                "y": -0.6235382907247958,
+                "gen": false,
+                "mul": 1
+              },
+              {
+                "id": "amp6",
+                "x": 4.4087284769304716e-17,
+                "y": -0.72,
+                "gen": false,
+                "mul": 1
+              },
+              {
+                "id": "amp7",
+                "x": -0.3599999999999998,
+                "y": -0.6235382907247958,
+                "gen": false,
+                "mul": 1
+              },
+              {
+                "id": "amp8",
+                "x": -0.6235382907247957,
+                "y": -0.3600000000000002,
+                "gen": false,
+                "mul": 1
+              },
+              {
+                "id": "amp9",
+                "x": -0.72,
+                "y": -8.817456953860943e-17,
+                "gen": false,
+                "mul": 1
+              },
+              {
+                "id": "amp10",
+                "x": -0.6235382907247957,
+                "y": 0.36000000000000004,
+                "gen": false,
+                "mul": 1
+              },
+              {
+                "id": "amp11",
+                "x": -0.3600000000000003,
+                "y": 0.6235382907247957,
+                "gen": false,
+                "mul": 1
+              }
+            ],
+            "levels": {
+              "r.ley.tangent": 0,
+              "r.ley.orbit": 0,
+              "r.ley.junction": 0,
+              "r.d.ley.spellcraft": 0
+            },
+            "stars": [],
+            "rewrite": 0
+          },
+          "forecast30m": {
+            "reforge": "5.158985155048518e107",
+            "ascend": "7.183023545171356e50",
+            "unity": "1.3874919353276403e29"
+          },
+          "nextPermanent": {
+            "u.law.force": {
+              "level": 2,
+              "cost": "1.2589254117941713e28"
+            },
+            "u.law.crown": {
+              "level": 2,
+              "cost": "2.517850823588343e28"
+            },
+            "u.law.aether": {
+              "level": 2,
+              "cost": "1.2589254117941713e28"
+            },
+            "u.crown.force": {
+              "level": 47,
+              "cost": "8.256948815202284e49"
+            }
+          },
+          "coloring": {
+            "version": 1,
+            "mode": "planar",
+            "tools": [
+              "stroke",
+              "section",
+              "fill"
+            ],
+            "grade": 2,
+            "budget": 12,
+            "colors": [
+              "fire",
+              "earth",
+              "water",
+              "wind"
+            ],
+            "laws": [
+              "core",
+              "ampCapacity",
+              "coreRegion"
+            ],
+            "levels": {
+              "core": 0,
+              "symmetry": 0,
+              "reference": 0,
+              "ampCapacity": 0,
+              "ampFollow": 0,
+              "coreRegion": 0,
+              "fusionRegion": 0,
+              "boundary": 0
+            },
+            "coefficients": {
+              "core": 0.3,
+              "symmetry": 0.05,
+              "reference": 0.01,
+              "ampCapacity": 0.3,
+              "ampFollow": 0.1,
+              "coreRegion": 0.3,
+              "fusionRegion": 0.15,
+              "boundary": 0.1
+            }
+          },
+          "stars": [
+            "s.paintDust.entry",
+            "s.paintDust.earth",
+            "s.paintDust.water",
+            "s.paintDust.ampCapacity1",
+            "s.paintDust.section",
+            "s.paintDust.quota1",
+            "s.paintDust.region",
+            "s.paintDust.source1",
+            "s.paintDust.ampCapacity2",
+            "s.paintDust.wind"
+          ],
+          "wallet": {
+            "stardust": "1.4999634867507332e93",
+            "crown": "225939607917530",
+            "seal": "3.8110052892515074e27"
+          }
+        },
+        {
+          "label": "ward6",
+          "t": 21398.909138062863,
+          "ward": 6,
+          "depth": 6,
+          "amplifierDepth": 12,
+          "amplifierEfficiency": 0.63,
+          "amplifierFullDepth": 3,
+          "transfer": {
+            "reference": 100000000,
+            "power": 1,
+            "coupling": "inscription"
+          },
+          "follow": 0.0012,
+          "slots": 17,
+          "capacity": 293,
+          "rates": {
+            "mana": "2.1484465367124854e145",
+            "insight": "1.1710348989113601e149",
+            "aether": "1.1178187892698261e42"
+          },
+          "errors": {
+            "mana": 0,
+            "insight": 6.55031584528801e-14,
+            "aether": 0
+          },
+          "ley": {
+            "id": "spellcraft-combined",
+            "families": [
+              "tangent",
+              "orbit",
+              "junction"
+            ],
+            "spellcraftRelations": 15,
+            "lines": 7,
+            "budget": 14,
+            "rate": "2.1484465367124854e145",
+            "baselineRate": "4.395259266599881e142",
+            "candidatesCount": 8,
+            "nativeEvaluations": 2,
+            "points": [
+              {
+                "id": "s0",
+                "x": -0.35,
+                "y": 0,
+                "gen": true,
+                "mul": 9.792303450296073
+              },
+              {
+                "id": "s1",
+                "x": 0.4,
+                "y": 0,
+                "gen": true,
+                "mul": 4.703825986143707
+              },
+              {
+                "id": "amp2",
+                "x": -0.15498401164064432,
+                "y": 0.27851169505825724,
+                "gen": false,
+                "mul": 7.583512208777878
+              },
+              {
+                "id": "amp3",
+                "x": -0.15498401164064432,
+                "y": -0.27851169505825724,
+                "gen": false,
+                "mul": 7.583512208777878
+              },
+              {
+                "id": "amp4",
+                "x": 0.01708891926466949,
+                "y": 0.5242573083449548,
+                "gen": false,
+                "mul": 8.897510788614849
+              },
+              {
+                "id": "amp5",
+                "x": 0.01708891926466949,
+                "y": -0.5242573083449548,
+                "gen": false,
+                "mul": 8.897510788614849
+              },
+              {
+                "id": "amp6",
+                "x": -0.009999999999999953,
+                "y": -7.549516567451065e-17,
+                "gen": false,
+                "mul": 6.045526111372768
+              },
+              {
+                "id": "amp7",
+                "x": 0.2329528479495525,
+                "y": -0.26413249907481257,
+                "gen": false,
+                "mul": 5.765916240835124
+              },
+              {
+                "id": "amp8",
+                "x": 0.2329528479495525,
+                "y": 0.26413249907481257,
+                "gen": false,
+                "mul": 5.765916240835124
+              },
+              {
+                "id": "amp9",
+                "x": -0.21693651787663393,
+                "y": -0.6260144644696356,
+                "gen": false,
+                "mul": 5.765916240835124
+              },
+              {
+                "id": "amp10",
+                "x": -0.21693651787663393,
+                "y": 0.6260144644696356,
+                "gen": false,
+                "mul": 5.765916240835124
+              },
+              {
+                "id": "amp11",
+                "x": -0.23519567098321575,
+                "y": 0.13413828934043434,
+                "gen": false,
+                "mul": 2.7336346618779155
+              },
+              {
+                "id": "amp12",
+                "x": -0.23519567098321564,
+                "y": -0.1341382893404348,
+                "gen": false,
+                "mul": 2.7336346618779155
+              },
+              {
+                "id": "amp13",
+                "x": 0.14737341533246134,
+                "y": 0.402765050271896,
+                "gen": false,
+                "mul": 5.765916240835124
+              }
+            ],
+            "levels": {
+              "r.ley.tangent": 1,
+              "r.ley.orbit": 1,
+              "r.ley.junction": 1,
+              "r.d.ley.spellcraft": 2
+            },
+            "stars": [
+              "s5.spellcraft.tangent",
+              "s5.spellcraft.orbit",
+              "s5.spellcraft.junction"
+            ],
+            "rewrite": 2
+          },
+          "forecast30m": {
+            "reforge": "3.1142088784993898e132",
+            "ascend": "1.7647121234069283e63",
+            "unity": "2.7235490380609906e38"
+          },
+          "nextPermanent": {
+            "u.law.force": {
+              "level": 5,
+              "cost": "1e38"
+            },
+            "u.law.crown": {
+              "level": 5,
+              "cost": "2.0000000000000004e38"
+            },
+            "u.law.aether": {
+              "level": 5,
+              "cost": "1e38"
+            },
+            "u.crown.force": {
+              "level": 54,
+              "cost": "1.3528184938827226e61"
+            }
+          },
+          "coloring": {
+            "version": 1,
+            "mode": "planar",
+            "tools": [
+              "stroke",
+              "section",
+              "fill",
+              "band",
+              "confluence"
+            ],
+            "grade": 3,
+            "budget": 18,
+            "colors": [
+              "fire",
+              "earth",
+              "water",
+              "wind",
+              "steam",
+              "magma",
+              "thunder",
+              "dust"
+            ],
+            "laws": [
+              "core",
+              "reference",
+              "ampCapacity",
+              "coreRegion",
+              "fusionRegion",
+              "boundary"
+            ],
+            "levels": {
+              "core": 0,
+              "symmetry": 0,
+              "reference": 0,
+              "ampCapacity": 0,
+              "ampFollow": 0,
+              "coreRegion": 0,
+              "fusionRegion": 0,
+              "boundary": 0
+            },
+            "coefficients": {
+              "core": 0.6,
+              "symmetry": 0.05,
+              "reference": 0.15,
+              "ampCapacity": 5,
+              "ampFollow": 0.1,
+              "coreRegion": 0.6,
+              "fusionRegion": 0.23333333333333334,
+              "boundary": 0.1
+            }
+          },
+          "stars": [
+            "s.paintDust.entry",
+            "s.paintDust.earth",
+            "s.paintDust.water",
+            "s.paintDust.ampCapacity1",
+            "s.paintDust.section",
+            "s.paintDust.quota1",
+            "s.paintDust.region",
+            "s.paintDust.source1",
+            "s.paintDust.ampCapacity2",
+            "s.paintDust.wind",
+            "s.paintDust.fusion",
+            "s.paintCrown.steam",
+            "s.paintDust.source2",
+            "s.paintCrown.ampCapacity3",
+            "s.paintDust.reference",
+            "s.paintCrown.magma",
+            "s.paintCrown.thunder",
+            "s.paintCrown.fusion1",
+            "s.paintCrown.quota2",
+            "s.paintCrown.boundary",
+            "s.paintCrown.reference1",
+            "s.paintCrown.ampCapacity4",
+            "s.paintCrown.dust",
+            "s.paintCrown.ampCapacity5",
+            "s.paintCrown.source3"
+          ],
+          "wallet": {
+            "stardust": "5020",
+            "crown": "3.7011062102607197e59",
+            "seal": "3.8471867993552356e35"
+          }
+        }
+      ],
+      "sourceComparison": {
+        "files": 183,
+        "mismatches": []
+      },
+      "sourceSHA256": {
+        "src/content/commands.ts": "a28ec09f1a99a4dbd348d696e05eb2c19613433da23e810acef3064681358857",
+        "src/content/constructs/index.ts": "2074bf94be1897179a3c1c64e051687e391e7024f7a314459cdcf7e877f34640",
+        "src/content/drafting.ts": "a29be164ceef5e7e6b2a7739c39de33f266bd3d7970a8bd84c82ceec8dbed68d",
+        "src/content/economy/amplifier-progression.ts": "b9840a91b6ad567b2b40ac39221db2093819c47cb50bd50fa9a9cec4f692a121",
+        "src/content/economy/amplifier-structure.ts": "b37efeefa4129f2e690aef5030f5c89932a1d43c5472451812c6fedda0ece759",
+        "src/content/economy/balance.ts": "022ca73ad4af6e34915ba974cd19446512f0844e173e00ca481834a3ac55403c",
+        "src/content/economy/boundary-research.ts": "b90d70dede36f69b2d1612cdb13c05494beeea3ba265ccd88f44b5173a3cadce",
+        "src/content/economy/chapter2.ts": "0762a9b4d9cca278fa42a21a1efd016a1bae9194e0ba98208006ad6b816c2da1",
+        "src/content/economy/chapter3.ts": "9dcbf7bb28b588665c0ae1ebcf756b513e931c5736a47bfc7d055a6934d23cfe",
+        "src/content/economy/chapter4.ts": "0c60de2b9cd2839daa775ee4cee25d5c137cfc583cc6b1dfc02c56dcf55d6480",
+        "src/content/economy/chapter5.ts": "14c424d76e48494a823d56b0338130dccde2c565290b10f9e0c3c5bb38a33fa9",
+        "src/content/economy/chapter6.ts": "0c7e1d587b7a59b3e3e0f805c162251f6c4c32ec1b36c2809b5f8be04b02a688",
+        "src/content/economy/coating.ts": "f2a0481f4832d572c49270e8536c8eef2c22cfef1d94718a5ce09ba5a114b562",
+        "src/content/economy/ley-spellcraft.ts": "d41757eb37d3f08843b0595b46d8d98cc8410146cdc6afd5a0dc9c032c543175",
+        "src/content/economy/meta.ts": "13f7407e148e2e0e1030e67836dd313c788ad75c30c971e6a74e67985f009c28",
+        "src/content/economy/nodes.ts": "3c3b226e6db5cfe175380d938d178f1e0a93d2a4f8a389e366d452830ae04f7d",
+        "src/content/economy/paint-balance.ts": "3c867e6d3f676cd99dd49726a240c7bd924529952b0b50f7de3fc8a47a55ec15",
+        "src/content/economy/planar-prices.ts": "e358dbea320157c039b8453687e0a05c59d18b8086c7c0633018cbffbcb00597",
+        "src/content/economy/post-elements.ts": "faccf4d8cd5e6e8b82c9ace3db03371bad2097e62503045316f97c6ae70ff192",
+        "src/content/economy/pricing.ts": "8312fd56c49902ce8be2e93344acf6c573e5c6d188b2d66270b508bbedfb7c11",
+        "src/content/economy/progression.ts": "c383c7005d20e437c926d4efba2336a040e04e29089824429842da4b713c2a73",
+        "src/content/economy/project-prices.ts": "d30676189ed29b72bc6d0f1a5813175ca28190ed4baee0d1273447597c42c5a3",
+        "src/content/economy/projects.ts": "e035e28bdab087610ffb5d7b66fe43f2f574e0b49907fba541936c876e32dd35",
+        "src/content/economy/research.ts": "c1a965aa5c29fae34ae98bf24c342a95f21745fd98723cb60a810e2d2d47cf0f",
+        "src/content/economy/resources.ts": "d760f717b76c100d3cfec686ad052d1186ac5c98002a14510278a3c41b1d4260",
+        "src/content/economy/sub-progression.ts": "351e6207cdfd1cd9c8a1726939d00ac6a09cfd1b0ca816da650d58984784bbc1",
+        "src/content/economy/subarray-samples.ts": "579657aa98c96e7129d5b24438a16a64e2eb257dc39c64d3ffcec0039136912e",
+        "src/content/economy/upgrades.ts": "cf0b67785ad8b2fa3fcc79dc824e3e092c6e6813ab23382017b02b7fe3eea6ec",
+        "src/content/guide.ts": "5bdf7043f7d7af264858d62bdca5e693be0c02413608e00aa95adb245d644417",
+        "src/content/index.ts": "283c8f4caad61718ea3ac289a0f7b98f4b97a3d2ed8f26097b52b7bb985280f8",
+        "src/content/inscription/index.ts": "d267496bd983a2ddf2b7b5f6790180017fb60e42e97eb984e441a28c18768552",
+        "src/content/ley/index.ts": "bda87e057d1fc263cd75730af51f52cd4010e26780ceb2ace3f7f9552532227f",
+        "src/content/ley/spellcraft-examples.ts": "41b8315d570f5bf68930148528cefa3d4749c1a1bc1737eee990aad22a4dd811",
+        "src/content/named/curios.ts": "a44f5e5f0dec374dece6e63fc25a3153d1f7fa8af1ccebcd23bacd23a54c1152",
+        "src/content/named/gauss.ts": "aa880602e551b71ec812f1d4dcf372a7f9054451ef0830ce2e8ae30d689ec578",
+        "src/content/named/index.ts": "c85e7a5e49f9fe8b30f67ee14af5b603f9a38dc650234ad219f0b2e59970933f",
+        "src/content/named/samples.ts": "afd0bf5ec562d07236d3acb302f0c1ee0111ed8701dee7f565a9e06bdfebe228",
+        "src/content/primitives/curves.ts": "171c550e248474394ef6e27ab284717dd3dddcfa94baeb6a326c7796c4bdef0c",
+        "src/content/primitives/itri.ts": "6dd99f1b68cc81c1c7471e799fde53837631cf1523bf0e7fcfb6db087d8a65be",
+        "src/content/primitives/lines.ts": "4aa1ce8cc7ce2ec3736e758c39057a97e7dce48ad997618523d1e915e20f9776",
+        "src/content/primitives/shapes.ts": "b2d06d4f4d98c5d8f80e7e68ff5a09f4d6fbe5f047e7311ec023ab8be0130b31",
+        "src/content/primitives/sub.ts": "2592f215932d62adbf1377e95eaba3f135798ae9ffc076bc1c8331adcd9a5b15",
+        "src/content/rules/amplifier.ts": "ffb98380a0fb75f1c2c3449a1c2b7db164140826ddf8616d68fd5bcf63b979e2",
+        "src/content/rules/chapter2.ts": "f680f4f96efbcc81ce67496041421ba454f3781f83c763ecd5d2daedc829e49a",
+        "src/content/rules/chapter3.ts": "99ea9d20388a0dce9043a13f746699723a4bb32f961452c56d075104aef1ec81",
+        "src/content/rules/chapter4.ts": "4b25fd931963505acd06f53d973bae847b5836e321ae01dcfa6ec77f207a2739",
+        "src/content/rules/chapter6.ts": "e5050b59c838ebbc098f609d3ae4c350e39f618792e2d320ea46c7337afa1268",
+        "src/content/rules/cores.ts": "e390fdf61e2141aadd403fc70909a29874385c0600a43385a6247282f4e08638",
+        "src/content/rules/global.ts": "31e5b316254d0c9639324a3a18948576bfce8dd17fc88a96eddc99d6ae73c0eb",
+        "src/content/rules/structure.ts": "bb4852e7f2ddfb51a1a8276566ea48d10a913845986c69a06231810ae6e77982",
+        "src/content/sigil.ts": "5112c2e1e4300dd697acde1b24ae0aa8a44e0b8616b3ae55c82fa31a6ddf8e7b",
+        "src/content/techniques.ts": "acd11ce1cad4eb899531d6b0fd222a10fb7fd117dd26b1f05df071e2b01d14df",
+        "src/content/testing/albumPresets.json": "3e69734b383526cf0c94ca00fb0760a1349e1a5423f3207743e7acfecb595c63",
+        "src/content/testing/albumPresets.ts": "b33d0b2be1ae15cacf82dccc2550e3d1b472cce1ccf728a98a4a496b03362811",
+        "src/content/testing/cheats.ts": "bf473ae044ad582c1c6794c810d7e8a776869c1df53f1839cc26bab41228aa0e",
+        "src/content/testing/graduationPresets.ts": "27690a600e09ded85b9f883fbba7c4cca94062e3a939b8630186880d4dae55f0",
+        "src/content/testing/postElementPresets.ts": "b697b4fc2632ccfe1627dbe7361d15d3fc15e1eaa35a0080d3dbb2107f119d37",
+        "src/content/testing/productionPresets.ts": "497de97f1702f009bb53833fc097b90c3b1f5a95daedb60cf303542febfa8ee1",
+        "src/content/testing/yantra.ts": "fe7195e4d51ce20f05ab1588b9f96f515dbe418cbb4e5bc88d2c9926d7fa09e6",
+        "src/core/commands/paint.ts": "8e4079cc3830ed618cb39d64c87c7fb4ff12cc16634210df4a71eb8e3deedbe5",
+        "src/core/commands/parse.ts": "ae41ed6568bcf6a217055bf1739938d04dbb1e34810b1ee6da09bd827a182cfb",
+        "src/core/commands/script.ts": "048b5736028ac6d9648b06102260425302fae65ef49ab96657bbc4f349d48bb4",
+        "src/core/commands/types.ts": "c9b0698bc2e2151945f8a8776abeaf217458b4414cc719349e7907ec0241b9ad",
+        "src/core/economy/cost.ts": "f7a8762821e147eb64180e5781a99d689f6e2c79bd4c9defaaaee6db8b13829a",
+        "src/core/economy/game.ts": "9851cf26a6a9be571222aa13c9f20fb24f219f7483537c4bb52671d976d3f11c",
+        "src/core/economy/goals.ts": "3888ed25e63b9251751310d74b9b8e398c712e30024252bcd1ee5de3f8942657",
+        "src/core/economy/pin.ts": "0dd3e928bcc8df4bfadf472b17f4753b87bac903a8c66fcd4452ab4c171530b2",
+        "src/core/economy/prestige-ledger.ts": "9678a2d28c24ea9a88615cf2b26741e9e3b0a8ad10ec2bf5a6a8ff6ec26b222e",
+        "src/core/economy/research-discovery.ts": "904093aaadcb5ae402468e9759caf23c97c0bc5a2b28dd5214fc5e0c26b255c8",
+        "src/core/economy/reset.ts": "027d65a45244bc5f718812de1b7538aca80f36652c40943e83b8f33faef6a933",
+        "src/core/economy/speedrun.ts": "2cd5388c1df7470aed94f3209ff1acf64a7e4775ac3ede2a2aa8609785415d42",
+        "src/core/economy/statName.ts": "a54f986b2828891d8bd85278b6aff141773c992b68a68f2959a21226859eeb2f",
+        "src/core/economy/state.ts": "02cc2e764783cf5d9afe05fc25b080cfa178a8a88e4d899c4cfe73110cf75f67",
+        "src/core/economy/supply.ts": "4e3a17ab072b9f1b99955ff4b9bfdb88fd83fe7387b3dcc7eef4fcc3bacd1d9e",
+        "src/core/economy/types.ts": "f4df3a8f916522541e190a4cbf4f987cf3c081f56240ed83a3ef0d819f77a3b8",
+        "src/core/elements.ts": "15c0c3bc55030c1506bfd4ddda294ce66da34936c1591eff0fe08c0c43bb5162",
+        "src/core/events/bus.ts": "2fc8a53a1fa29511b1bbb55b246a6261f930a6f3a81f672cc0f483d5c301376c",
+        "src/core/geometry/circular.ts": "3f2ef8cf66737a3abfaaf1f272c96fbacb6243aa8c645cd3493c73853e6f8c9a",
+        "src/core/geometry/contour.ts": "214324ce2a7c5e1e6ea10129fd8b5f26fedff65b455c0cbbf50293a59e4a0cee",
+        "src/core/geometry/entities.ts": "7b31bef609333c0fa8948d32a07ba6c7b087a62ec7c979244b0b302af63cf335",
+        "src/core/geometry/facts.ts": "45cdceac658a216ba530ad58a1787e4c9df5d4b3c9e4c85a5df47bb5fada685f",
+        "src/core/geometry/intersect.ts": "149bb65a2baed80b6d0b405f4efba1f06a73ccf6010e3764ed0350e91d7c4610",
+        "src/core/geometry/path.ts": "6aa4c2428f3d4d4ccf11aad887cf6e0e62a2ac0cfa9a88d670951ca52c9498f8",
+        "src/core/geometry/polygons.ts": "e9ced63180b0e05f6a15e4173bff4ead66f7f51dda8a431f97d29854ee0ed883",
+        "src/core/geometry/regions.ts": "478be517874d98c1ede2cc84d9a3e0340c6498bf5a28c3d8a48effc2cda33066",
+        "src/core/geometry/straight.ts": "912094b86a20ca989596d089f800d1dace3867afc67d1c74f64660138b374c5f",
+        "src/core/geometry/work-domains.ts": "f20fa6796ff908ea0629f82149cce410c4ebe42bc05c2b3c61ac8e70ec9efba6",
+        "src/core/graph/routing.ts": "c9995d96c434ae4bbe61ca8f66ffe44e5b92bc0b34a1ccf2677161a6197e60b6",
+        "src/core/graph/solve.ts": "f741be71c3e5ae4170691c46f743e5449ada2691eaa5b64370727893b71abaf5",
+        "src/core/graph/types.ts": "88d1082bca45b1d73ba8b95ed28ebd29d48ff3315f37d16331691cfb9ea004e5",
+        "src/core/guide/stages.ts": "a1dd128b2e96a63306191ec0828a9ee91defc9bcfc419cda04299e2ad9eaf88f",
+        "src/core/guide/types.ts": "e2244b972dd82908e0f27c28511837f95d304e756d1b8560f4e1edca7efa9047",
+        "src/core/ink/flow.ts": "e43c981d5068657d73c9045c390166295a891a90504c2d088bfd8601ec899e30",
+        "src/core/ink/paths.ts": "8257cdbc9b14786d783cf3f7c22e3f74f626210f86a793e0e42c4b921a5261ff",
+        "src/core/ink/pigment.ts": "7e81bcf63e8c026a3d97fe24ea469dd4a1b16f4bc05d48f86d7848d463c87969",
+        "src/core/ink/processing-foundation.ts": "60f8d2752d28f77f01bc7f7b78452ab9eb62e0ae5f72b9b64abae4b3184f59e2",
+        "src/core/ink/processing-methods.ts": "56d66423835d48bdd039c912378a5e92b1cf6503426723df86f7ddf089c9372f",
+        "src/core/ink/processing-spatial.ts": "0f9f36633cf887d85d83a3187fc88979636f8a7bd8f4dae26ec277c82493387c",
+        "src/core/ink/processing.ts": "b2f74c278a7480b711855ab0161aa3e88c01732362c61c8f6877b07a07016038",
+        "src/core/ink/production.ts": "067df4857c1075300a58f55c9e1e4263b7e3c5f5bf61d0402dc55f5a3c929ee0",
+        "src/core/ink/progression.ts": "c704ad47c8b623cbdae871e8cf171d807db2ade109d13c84e5613a30432b7bc4",
+        "src/core/ink/region-color.ts": "0d493ef1dc549b0e3d257496f919a20fb7ffda2148add67334dd84e70d4a84c0",
+        "src/core/ink/trials.ts": "700c1aea23edf1252db9bd25c63a3ccadeeb21997c4b06963c263a9c9a06c7c4",
+        "src/core/ink/types.ts": "7f2df37194bb3511f8ed33b3e4a0b8e97844e3d51dc87aca86d9e8a182833777",
+        "src/core/ley/geometry.ts": "e211938dc39fcdfa644edd7a9ee12e7f9a2494f79fcd50152f5a5edbf8cb3af3",
+        "src/core/ley/incidence.ts": "135700c85d9ec44780a650125001d0a88682f20b1d441fcfd9db43bfff2d3f11",
+        "src/core/ley/ley.ts": "f665c47f8ca131acd69ed7e731a7c607dd7150b79cff710e4eb1bd490fee1e31",
+        "src/core/ley/presets.ts": "b506e9939494e05b152f9a2c303047a2b3fceae4e1dedf684593e28037c496eb",
+        "src/core/ley/share.ts": "0cefc965839461bb9d45c28628c6cd262985ba358e56b4c7d52fdcd2b8fb5e0c",
+        "src/core/ley/spellcraft.ts": "17b0c0634ea24b3a955bba5ed7a72188e90c5654eeff8d57ac9b226dfa75f519",
+        "src/core/ley/support.ts": "abcd86537c3e549eb4db66b74ff4898544ccc8fab9908a75634ea0aeba544066",
+        "src/core/math/expr.ts": "dc8814d095cd8e7a883083135dee063d0892fca2f57809e6c5363951cabc8d5e",
+        "src/core/math/format.ts": "ab98a8848488f323e09d62b91092bc0fea6f3ab1036746d8469c0505b4c1ce40",
+        "src/core/math/powerGain.ts": "d5f2c0d74a7c37d116a982052e770f710c6862c76d487567bd1b934e0e85497c",
+        "src/core/math/vec.ts": "7b8c53b8ad941f8898a50215ead03e6540b310f1a8ab675ebfd9f5bd9a2c41bf",
+        "src/core/paint/amplifier.ts": "a478b6cb34285092c2010523ebbeb33170efa63eaaa7e27b9bdae6b079590b6a",
+        "src/core/paint/area-coverage.ts": "467240ef0ca1959c4774d1cc7504086d8b1129735903d2a6298390594f357e36",
+        "src/core/paint/areas.ts": "11470a8a10dcf5b44944deeb420afba9d92c8895710f83ea8f33911a0168874b",
+        "src/core/paint/confluence.ts": "817556a9c82a1c139190fa90b3862f7e03537aaceb577e912fe0f8dfa9c89775",
+        "src/core/paint/details.ts": "8f2e3445627e7f44f33a02c065bd03c53a4da7e35fb781329c7a09f9ec6e0cd4",
+        "src/core/paint/drawing.ts": "f30161cc8932b26caa80619709f9a9ee50d5fe431b57f6d231bbfbc33692ce08",
+        "src/core/paint/edit.ts": "a2ac8984b5c0cee586ee898eb2b39611ed89847aaef4ddb851087bda486842ea",
+        "src/core/paint/field.ts": "bd524918855d04df172758b4afb8529d822921651928d609ef60ac5007a68507",
+        "src/core/paint/geometry.ts": "8623e6ea21f5b4c8aaf217bfecf3f62ca6adff8a34139a6f95fac0657ec85b64",
+        "src/core/paint/legacy-stars.ts": "fe4e54031b3506f229eecd5381c27dbed65be76640b2c491ce1af1cb7b363190",
+        "src/core/paint/overpaint.ts": "c8c13f8507b9d18f274906c9775e79ac8e8e7ceff41c1ac7bf313281969d8240",
+        "src/core/paint/pattern.ts": "df9ab6dd55347c10df35fc0f04827671edd1eff07fbc2983fe7c42a0f1593ed6",
+        "src/core/paint/planar.ts": "d74ad843444bda4f78f1eb40746c1aaa8de4e7b4e0999d0e0a563af292edeaa2",
+        "src/core/paint/profile.ts": "5580a31f3019348d571fa09b5c763a4a6f071c3506e01c875cba9d6172e08349",
+        "src/core/paint/progression.ts": "c94a1a714abf5304b49699b44d695638ab6b864897edabc7d040ad3e5aa46b46",
+        "src/core/paint/quota.ts": "ed32b12c5b8a57c1fa4a717831368c6c76c7499e58580af04a11c8769391abfe",
+        "src/core/paint/regions.ts": "237e98123786765940f19e46a41c7c0b846d2c7ac28fb385261059062aa1c1b0",
+        "src/core/paint/ring.ts": "6d002130a28711606587bba920f4dc7a618307a329bc18be472a8a2c4b337b95",
+        "src/core/paint/scene.ts": "4e2d9cbd0924504e58191ae4533ab9532372c21cc19f59f774becb094eeebe22",
+        "src/core/paint/star-definitions.ts": "26a00feb35c2ca8da024ed0b7c206eaf38852362b8ec90add509a365c7c4e613",
+        "src/core/paint/stars.ts": "6e81e40fc1d798d5326f6da907f6f6ef6e5dd39f60f17f6527874a84c00f6e3c",
+        "src/core/paint/symmetry.ts": "4f1b20ec5e5d61e0f6fd1c92a663ff49878f8a75ce97ea64ddc11188ff0db5a9",
+        "src/core/paint/transform.ts": "7a67a1a8265df1b0917660d2badee58b40b6811f9709b023cebf1a3e503d5c70",
+        "src/core/paint/types.ts": "58c52e033bd6fec34f2ace5137b5798d2f4642f560fa4bc6afd060b1d7207a48",
+        "src/core/paint/vector.ts": "3c1b730ec471aec97ab3618e1b5e4123d5606ebd218bb48b1e012a21f1f6f17d",
+        "src/core/performance.ts": "c73d4ad71185776d5616db0006a95aa73bbc8f3a85dbc457697bed2c01e61a4f",
+        "src/core/registry/index.ts": "888c320f03a0067cdc0c0be7c6cf9425d008a512f5a817917b49753051c0256d",
+        "src/core/registry/registry.ts": "cd8050f0d836abf8af2fec3830f40aab1545a440c8d6505240e56a5030893573",
+        "src/core/save/background.ts": "290dfc889414f47bc74ee640dba3a765f5437cdd227d8d5d95ca14082b585d0c",
+        "src/core/save/chapterMigration.ts": "f160a9e6ccc9a7a34b881e8bbaf444393856b036a92eb18c7b638528eac932d2",
+        "src/core/save/compatibility.ts": "3d3356f227297adbfae0e1bccdeb44553aa8ff654ebd5c13797cc37ba5cc27a3",
+        "src/core/save/designPackage.ts": "06dfb21e792785d31b4132200e0b9f51d6f0506dd6b9aeba5002a056ee136915",
+        "src/core/save/indexed.ts": "b6592a0a28020a8137ee8e0d2fc4be02d08f227552fdbc1817b3d952a1c87ad7",
+        "src/core/save/limits.ts": "f4320910cc33aab087df39998cc694d0fa2aff9933351ac0da8378eb0e1ab5d6",
+        "src/core/save/parts.ts": "a83931c9772850ac91a122fae5ea70e307ef93d679f8a6ade75404d6a42ed2aa",
+        "src/core/save/retiredBackup.ts": "3252892f2f12e09c9f06527ccba3893d7e952aa4704a31545f9d0e11d68ddfc8",
+        "src/core/save/retiredInfinity.ts": "185fa9022002f94e844f9e55883a070ce221d7ca2249686950c925f60782206b",
+        "src/core/save/retiredStage.ts": "bcf64bd240e4f34e81ea05825cc2674f2d41cf51b4ac94ecde4dc7c89ed7f5eb",
+        "src/core/save/save.ts": "568359fd9277db31224ea2ec36f83f4e5d1a80ba10c9c8c3e2d2d41fa100030f",
+        "src/core/save/slots.ts": "5120f1ea95b2d7f050ca5e537907bfcfa6fdcf7172eeae386e3faf55bcf8553a",
+        "src/core/save/storageNames.ts": "d8789cdb6bad1df0ccf8042c7cb850b5a9cd8cd817635e5d8de7cb5c4de97662",
+        "src/core/save/validate.ts": "94e15294480e651621e05163a1274c268da7681f458bd2d83512659f86c8beb3",
+        "src/core/sigil/amplifier-structure.ts": "ef0004b3af2240aa206f1c6f66b131888a60aec192e0d04127509747a6afaa83",
+        "src/core/sigil/analyze.ts": "aab46a35e596c59a47cf182ff335f64ef415dd92ece8511a703592985c29fe05",
+        "src/core/sigil/cache-weight.ts": "1054bd91af0a8e867a56ed43a3700f7ef5aa81d65a7e310a2237d4d5fe6ec044",
+        "src/core/sigil/confluence.ts": "c6af83e59c8bd0496b06820b03437ab8dacf8d04c2ec8d69885167cd3da4651d",
+        "src/core/sigil/defs.ts": "a3a2d79285f90c8d1cc23fc70697cd72c7f381101b48e6461fa627854935b98e",
+        "src/core/sigil/economy.ts": "f7e6949fd5e341c8c1a3ab2d7ca3d60f6dca8b393ecf1ceabf2a83af05934f08",
+        "src/core/sigil/features.ts": "1434725b0192970b0d975bc60b1f4ee15b17a400095b2017a27398fe4fe84e25",
+        "src/core/sigil/inscription-settle.ts": "1046b95af8f6920c8555fc87db0a56b7348087f5b08a4464f0906aadcd611660",
+        "src/core/sigil/inscription.ts": "c010477ff12197ccd595b7f9b1d0d082bfa94bee171778d9533f82e56c1de914",
+        "src/core/sigil/named-visibility.ts": "f178e8e0981519203b4d08bcb5c94e09272b4cf8ad6a0e25b5305b2dc2f0581b",
+        "src/core/sigil/ops.ts": "03902875936c54b64fbc9d59db164655d1b4e3fb38ebf23402e4810875d07417",
+        "src/core/sigil/overlap.ts": "5f64672a026acf899870411af00bf578a0affaa785e06942e3c613fd7396ac35",
+        "src/core/sigil/patterns.ts": "b16a44fe676cceeb271e1bb1d0476d701fba300411338e2f27a04387484f7213",
+        "src/core/sigil/reference-geometry.ts": "eed2ae2a5d30a975544dca21eb2b78378579fb7b2f5a5f5f095470653fd50564",
+        "src/core/sigil/reference-program.ts": "61d0e850f79364409b1b48a75c039fb603d8e33eabe8eb2781b5d8b9d348da39",
+        "src/core/sigil/resonance.ts": "38c2fc681e441f52c5ac884fca28fd8f08a82650621fd79e8cf58695e7806d95",
+        "src/core/sigil/sub-contract.ts": "922213cd21b8859a3008dfb22f1d307ca142077c8f939f37f36d33224ec2074e",
+        "src/core/sigil/sub-inspection.ts": "d263c2c1067a658b9591abeb10ce6940c3bff45a9e6f0821274eeee94ce1b713",
+        "src/core/sigil/symmetry-geometry.ts": "755ee36651e00ebe625988991848d6ba3969228f31402c2907f2526e43b8882d",
+        "src/core/sigil/symmetry-policy.ts": "9b340f7e909343954cc9a368181af95c1dd10a9c56482e0a662497cd9c2e12e4",
+        "src/core/sigil/symmetry.ts": "03bedc339eaea89f50906cd2894a780c04464ebbe06fb5ef2260cf28183a71ae",
+        "src/core/sigil/triconfluence.ts": "294fd99141d6f33e3cd82d62ec7f73c3d4d8936b5bbd99c84144fdc7865cdc8d",
+        "src/core/sigil/types.ts": "f3b106473a194a994dbf1354e19912ae30108697804a83d9ff061486a12d8943",
+        "src/core/sigil/xf.ts": "b6bb9e08074fc52644d43a313412eddce7ece46b72c8f8f62c371c0b30980ead",
+        "src/core/stats/stats.ts": "0d356a7f0f61f157ac9a283c51d4a71d0b745f24510ac4287bf1fccf9207123d",
+        "src/core/steps.ts": "7b85130c1c75a769e2767c686e2bd5a87e659ee9b97bf62afa761dcdba10a60e",
+        "tools/audits/manual-economy-model.ts": "f67e1f1daaf1d0d199f463c863604bb35c89266dbed19e3b8b51ef54f8a4515e",
+        "tools/simulator/growth-designs.ts": "baf07af8b125c0ad561270d17298993dfc0119dceaccb23a2230733d74b2af4b",
+        "tools/simulator/ley_layouts.ts": "a02e2985b286cbfe6b8f8a403a1358be9cc3a3902c5707fa980d0814b53c15fb",
+        "tools/simulator/loader.mjs": "943f9f0362602564d6d6d7b35781e220ec85fb717250308fa3263c32ee6af709",
+        "tools/simulator/geometry-cache.ts": "35fa08f107753b481dac21c773d42ff7a789b4b3aa89b567237e87a5c7f81d9f",
+        "tools/simulator/fast-cluster.ts": "92727e10aeafba25391c9510b90618c19dff900b4ee4ce79d6dd39041c55c984",
+        "tools/simulator/ley-strategy.ts": "c9b1271910e53cddf63611e2801c53119863a231e8588bfe5fda06f3c5a885ea",
+        "tools/audits/ley-campaign-purchases.ts": "9629479a6ca689e8b3e7b24636d1d6e69834e9a1cf963603339f9947434d5fc9",
+        "tools/audits/subarray-route-v5.mjs": "3e299bbd3b10c0ea29e0833b779f8351d24ba44e22a9438946bcf85f497b9143",
+        "tools/audits/post-element-policy.ts": "89820f797a46fe33a5e77d390243d8e62e0a207a46d1d7a8b46665d352ba5d34",
+        "tools/audits/subarray-calibration-policy.ts": "2a4e9b6a470468b75c7f1ec079ccc95a81503d063f116cd300b312fb02bbac74",
+        "tools/audits/planar-color-policy.ts": "6701c951cd82418bb8b7a88c749cefa52382f2c1a8d51b5d32fb33cbf1c47729",
+        "tools/audits/research-price-floors.ts": "f88649c09c38e93a09b69c68d4fb0e938ebb99d556690a810267fbfff53f84e6",
+        "tools/audits/amplifier-campaign-policy.ts": "91bbd15bc854056156b0cc1e10d7ac5092f57ae56ed44dfd26946ca928dffbd8"
+      },
+      "controllerSHA256": "3e299bbd3b10c0ea29e0833b779f8351d24ba44e22a9438946bcf85f497b9143",
+      "files": {
+        "prefix": {
+          "path": "F:/temp/codex/sigilwright-growth-calibration-20261024/skilled/prefix/skilled.json",
+          "sha256": "23c250be571a352fc1f9884316ee15a64c90498ac00844fb0af1f64359abf1bd"
+        },
+        "route": {
+          "path": "F:/temp/codex/sigilwright-growth-calibration-20261024/skilled-extended/route/result.json",
+          "sha256": "5d8dce953cc25397e340774e100d8b40fb20f1a8e4a2ff27a9cbf89c0c235439"
+        },
+        "baseline": {
+          "path": "F:/temp/codex/sigilwright-growth-diagnosis-20261024/skilled/route/result.json",
+          "sha256": "43b18fefc7d8fb5711e1b27fdf08add0e5de92c7a7b91f332f1972b463632b6c"
+        }
+      }
+    }
+  ]
+}
