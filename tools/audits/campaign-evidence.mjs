@@ -11,8 +11,8 @@ export function verifyCampaignDebit(receipt) {
     assert.ok(cost.isFinite() && cost.gte(0) && before.isFinite() && after.isFinite(), `Non-finite payment: ${currency}`)
     assert.ok(before.gte(cost) && after.gte(0), `Unfunded payment: ${currency}`)
     const relativeError = after.sub(expected).abs().div(expected.abs().max(1)).toNumber()
-    assert.ok(relativeError <= 1e-12, `Payment arithmetic differs: ${currency}`)
-    return { currency, relativeError, deltaVisible: !before.eq(after) }
+    assert.ok(after.eq(expected), `Payment arithmetic differs: ${currency}`)
+    return { currency, relativeError, deltaVisible: !before.eq(after), expectedDeltaVisible: !before.eq(expected) }
   })
 }
 

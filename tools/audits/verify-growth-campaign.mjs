@@ -14,7 +14,7 @@ const base = resolve(process.argv[2]), out = resolve(process.argv[3] ?? join(bas
 mkdirSync(out, { recursive: true })
 const auditVersion = 3
 const sha = bytes => createHash('sha256').update(bytes).digest('hex')
-const verifierSHA256 = sha(readFileSync(fileURLToPath(import.meta.url)))
+const verifierSHA256 = sha(Buffer.concat([readFileSync(fileURLToPath(import.meta.url)), readFileSync(join(root,'tools/audits/campaign-evidence.mjs'))]))
 const result = { checkedAt:new Date().toISOString(), mode:'read-only native checkpoint validation; no tick, purchase, save or campaign replay', runs:[], errors:[] }
 const output = join(out,'verification.json')
 const persist = () => writeFileSync(output, JSON.stringify(result,null,2)+'\n')

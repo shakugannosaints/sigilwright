@@ -5,6 +5,8 @@ describe('fresh campaign evidence', () => {
   it('checks paid wallets while keeping enormous Decimal rounding explicit', () => {
     expect(verifyCampaignDebit({ cost:{mana:'20'}, before:{mana:'100'}, after:{mana:'80'} })[0].deltaVisible).toBe(true)
     expect(verifyCampaignDebit({ cost:{mana:'20'}, before:{mana:'1e1000'}, after:{mana:'1e1000'} })[0].deltaVisible).toBe(false)
+    expect(verifyCampaignDebit({ cost:{mana:'20'}, before:{mana:'1e1000'}, after:{mana:'1e1000'} })[0].expectedDeltaVisible).toBe(false)
+    expect(() => verifyCampaignDebit({ cost:{mana:'1'}, before:{mana:'1e13'}, after:{mana:'1e13'} })).toThrow('arithmetic')
     expect(() => verifyCampaignDebit({ cost:{mana:'20'}, before:{mana:'100'}, after:{mana:'100'} })).toThrow('arithmetic')
     expect(() => verifyCampaignDebit({ cost:{mana:'20'}, before:{mana:'10'}, after:{mana:'0'} })).toThrow('Unfunded')
     expect(() => verifyCampaignDebit({ cost:{mana:'20'}, before:{mana:'100'} })).toThrow('Non-finite')
