@@ -1,5 +1,5 @@
 /** Fresh, fixed-price paid campaign, followed by receipt/provenance checks.
- * node tools/audits/amplifier-campaign.mjs OUTPUT ordinary|skilled [--summarize-only]
+ * node tools/audits/amplifier-campaign.mjs OUTPUT ordinary|skilled [--summarize-only] [--timeout-ms=7200000]
  * Economic simulation time excludes drawing/decision time; not a speedrun.
  * No compile, quote, max-research or resource-grant paths are used. */
 import { readFileSync, writeFileSync, mkdirSync, openSync, closeSync } from 'node:fs'
@@ -12,6 +12,10 @@ import { verifyCampaignDebit, verifyCampaignEntry, verifyCampaignSources } from 
 
 const out = resolve(process.argv[2]), cohort = process.argv[3] ?? 'ordinary'
 const summarizeOnly = process.argv.includes('--summarize-only')
+// Full currency-scored layout search can exceed the old half-hour wall budget.
+// This limit bounds the process only; the economic simulation clock is separate.
+const timeoutMs = Number(process.argv.find(arg => arg.startsWith('--timeout-ms='))?.slice('--timeout-ms='.length) ?? 7200000)
+assert.ok(Number.isFinite(timeoutMs) && timeoutMs > 0, 'timeout-ms must be positive and finite')
 assert.ok(['ordinary', 'skilled'].includes(cohort))
 mkdirSync(out, { recursive: true })
 const env = { ...process.env }
@@ -20,7 +24,7 @@ Object.assign(env, { SIM_OUT: join(out, 'prefix'), SIM_LABEL: cohort, SIM_DT: '5
   SIM_STOP_WARD: '3', SIM_GENERATIVE: '0', SIM_AMP_STRUCTURES: '1' })
 const run = (script, args, label) => {
   const fd = openSync(join(out, label + '.log'), 'w')
-  const result = spawnSync(process.execPath, [script, ...args], { env, stdio: ['ignore', fd, fd], timeout: 1800000 })
+  const result = spawnSync(process.execPath, [script, ...args], { env, stdio: ['ignore', fd, fd], timeout: timeoutMs })
   closeSync(fd)
   assert.equal(result.status, 0, `${label}: ${result.error ?? result.signal ?? result.status}; see log`)
 }
