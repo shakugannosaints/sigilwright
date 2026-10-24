@@ -1,5 +1,7 @@
 # 技术交接
 
+- 子阵绘图、图库摘要、工坊经济／提示／对照／染色 Worker 的原生错误由客户端调用 `preventDefault()` 后进入各自的本地失败或位图回退。`NestedTileClient` 在构造时接管错误，覆盖首个绘图请求前约 60ms 的等待，并在转移画布前识别启动失败；请求级旧回调仍按序号拒绝过期结果。`window.error` 会进入全局恢复页，因此局部故障的事件消费属于客户端生命周期的一部分。复现、手机尺寸触摸操作及七种故障验证见 [移动端子阵中断核查](reviews/2026-10-24/mobile-subarray-crash/README.md)。
+
 - 验证入口为 `pnpm test`、`pnpm build`、`pnpm smoke`，范围与复现见 [验证基线](reviews/2026-10-24/validation-baseline/README.md)。Vitest 默认最多 4 个 worker，单项超时保持原预算。smoke 使用正式 `dist` 和独立浏览器上下文，通过真实界面绘图、保存、放置、连线并验证刷新恢复；同时核对公开导出与 IndexedDB 正文。它覆盖桌面早期生产闭环，完整战役与窄屏交互另行验收。
 
 - `SavePartsBuilder` 的设计签名须涵盖 `Design.unresolved`。`completeDesignSolve` 可在 `doc`、`rev`、`updated` 与履历均保持原值时移除此门禁；增量保存必须重写对应设计正文，才能在刷新后恢复已解算状态。公开导出读取实时状态，实际保存还应由分片恢复回归及浏览器 IndexedDB 检查验证。

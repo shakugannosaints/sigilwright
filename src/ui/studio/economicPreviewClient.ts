@@ -104,7 +104,8 @@ export class EconomicPreviewClient {
         else finish({ economy: data.economy, inspection: data.inspection, ...(data.baseline ? { baseline: data.baseline } : {}) })
       }
       const worker = this.worker
-      this.worker.onerror = () => {
+      this.worker.onerror = event => {
+        event.preventDefault()
         if (this.worker !== worker) return
         worker.terminate(); this.worker = undefined; this.sentContext = undefined
         if (this.job?.seq === seq) finish({ error: true })

@@ -1,0 +1,315 @@
+{
+  "browser": "155.0.4283.62",
+  "viewport": [
+    390,
+    844
+  ],
+  "dpr": 3,
+  "rows": [
+    {
+      "scenario": "normal",
+      "placed": true,
+      "continued": true,
+      "failed": false,
+      "shapes": 2,
+      "globalErrors": [],
+      "mainSolves": [
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 8.700000000186265
+        },
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 0.7999999998137355
+        },
+        {
+          "shapes": 1,
+          "nested": true,
+          "ms": 10.899999999441206
+        },
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 0
+        },
+        {
+          "shapes": 2,
+          "nested": true,
+          "ms": 0.599999999627471
+        },
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 0.40000000037252903
+        }
+      ],
+      "solveReady": true,
+      "localError": "false",
+      "images": 0,
+      "errors": [],
+      "designsUnchanged": true
+    },
+    {
+      "scenario": "no-offscreen",
+      "placed": true,
+      "continued": true,
+      "failed": false,
+      "shapes": 2,
+      "globalErrors": [],
+      "mainSolves": [
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 7.8999999994412065
+        },
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 0.599999999627471
+        },
+        {
+          "shapes": 1,
+          "nested": true,
+          "ms": 13.899999999441206
+        },
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 0.10000000055879354
+        },
+        {
+          "shapes": 2,
+          "nested": true,
+          "ms": 0.8000000007450581
+        },
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 0.39999999944120646
+        }
+      ],
+      "solveReady": true,
+      "localError": "false",
+      "images": 1,
+      "errors": [],
+      "designsUnchanged": true
+    },
+    {
+      "scenario": "drawing-failure",
+      "placed": true,
+      "continued": true,
+      "failed": false,
+      "shapes": 2,
+      "globalErrors": [],
+      "mainSolves": [
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 9.5
+        },
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 0.6000000005587935
+        },
+        {
+          "shapes": 1,
+          "nested": true,
+          "ms": 17.09999999962747
+        },
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 0
+        },
+        {
+          "shapes": 2,
+          "nested": true,
+          "ms": 0.599999999627471
+        },
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 0.5
+        }
+      ],
+      "solveReady": true,
+      "localError": "false",
+      "images": 1,
+      "errors": [],
+      "designsUnchanged": true
+    },
+    {
+      "scenario": "drawing-load-failure",
+      "placed": true,
+      "continued": true,
+      "failed": false,
+      "shapes": 2,
+      "globalErrors": [],
+      "mainSolves": [
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 7.5
+        },
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 1.699999999254942
+        },
+        {
+          "shapes": 1,
+          "nested": true,
+          "ms": 22.699999999254942
+        },
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 0
+        },
+        {
+          "shapes": 2,
+          "nested": true,
+          "ms": 1.199999999254942
+        },
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 0.900000000372529
+        }
+      ],
+      "solveReady": true,
+      "localError": "false",
+      "images": 1,
+      "errors": [],
+      "designsUnchanged": true
+    },
+    {
+      "scenario": "drawing-runtime-failure",
+      "placed": true,
+      "continued": true,
+      "failed": false,
+      "shapes": 2,
+      "globalErrors": [],
+      "mainSolves": [
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 7.5
+        },
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 0.900000000372529
+        },
+        {
+          "shapes": 1,
+          "nested": true,
+          "ms": 14.600000000558794
+        },
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 0
+        },
+        {
+          "shapes": 2,
+          "nested": true,
+          "ms": 0.599999999627471
+        },
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 0.40000000037252903
+        }
+      ],
+      "solveReady": true,
+      "localError": "false",
+      "images": 1,
+      "errors": [],
+      "designsUnchanged": true
+    },
+    {
+      "scenario": "economy-failure",
+      "placed": true,
+      "continued": true,
+      "failed": false,
+      "shapes": 2,
+      "globalErrors": [],
+      "mainSolves": [
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 8.200000000186265
+        },
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 0.599999999627471
+        },
+        {
+          "shapes": 1,
+          "nested": true,
+          "ms": 14
+        },
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 0
+        },
+        {
+          "shapes": 2,
+          "nested": true,
+          "ms": 1.099999999627471
+        },
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 0.6000000005587935
+        }
+      ],
+      "solveReady": false,
+      "localError": "true",
+      "images": 0,
+      "errors": [],
+      "designsUnchanged": true
+    },
+    {
+      "scenario": "library-failure",
+      "placed": false,
+      "continued": true,
+      "failed": false,
+      "shapes": 1,
+      "globalErrors": [],
+      "mainSolves": [
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 10.799999999813735
+        },
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 1
+        },
+        {
+          "shapes": 1,
+          "nested": false,
+          "ms": 1.1000000005587935
+        },
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 0
+        }
+      ],
+      "solveReady": true,
+      "localError": "false",
+      "images": 0,
+      "errors": [],
+      "designsUnchanged": true
+    }
+  ]
+}

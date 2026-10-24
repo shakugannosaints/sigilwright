@@ -11,7 +11,7 @@ import { librarySummariesFor } from '../src/ui/blueprint/librarySummaryClient'
 class FakeWorker {
   static all: FakeWorker[] = []
   onmessage?: (event: { data: unknown }) => void
-  onerror?: () => void
+  onerror?: (event: ErrorEvent) => void
   postMessage = vi.fn()
   terminate = vi.fn()
   game?: Game
@@ -76,6 +76,21 @@ it('requires explicit retry after timeout and refuses late output', () => {
   respond(worker); expect(cache.current(g, id)).toBeUndefined()
   client.request(); vi.advanceTimersByTime(40); expect(FakeWorker.all).toHaveLength(1)
   client.retry(); vi.advanceTimersByTime(40); respond(FakeWorker.all[1]); expect(cache.current(g, id)).toBeDefined()
+  release(); vi.advanceTimersByTime(100)
+})
+it('contains a library Worker failure and allows an explicit retry', () => {
+  const { client, cache, g, id } = setup(), release = client.watch(), before = serialize(g.state)
+  vi.advanceTimersByTime(40)
+  const worker = FakeWorker.all[0], event = new Event('error', { cancelable: true }) as ErrorEvent
+  worker.onerror?.(event)
+  expect(event.defaultPrevented).toBe(true)
+  expect(client.error).toBe(true)
+  expect(worker.terminate).toHaveBeenCalledOnce()
+  expect(cache.current(g, id)).toBeUndefined()
+  expect(serialize(g.state)).toBe(before)
+  client.retry(); vi.advanceTimersByTime(40); respond(FakeWorker.all[1])
+  expect(client.error).toBe(false)
+  expect(cache.current(g, id)).toBeDefined()
   release(); vi.advanceTimersByTime(100)
 })
 it('keeps the no-Worker fallback sliced and cancels before the next allocation', () => {

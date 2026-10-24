@@ -16,7 +16,7 @@ afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks(
 class FakeWorker {
   static last: FakeWorker
   onmessage?: (event: { data: TileResponse }) => void
-  onerror?: (event: { message: string }) => void
+  onerror?: (event: ErrorEvent) => void
   messages: TileMessage[] = []
   failPost = false
   terminate = vi.fn()
@@ -28,6 +28,7 @@ class FakeWorker {
   renders() { return this.messages.filter((m): m is TileRequest => m.kind === 'render') }
   finish() { this.onmessage?.({ data: { kind: 'done', id: this.renders().at(-1)!.id, stats } }) }
 }
+const workerError = (message: string) => Object.assign(new Event('error', { cancelable: true }), { message }) as ErrorEvent
 
 describe('resident scene client protocol', () => {
   it('presents on a transferred surface and acknowledges disposal before terminating', async () => {
@@ -107,7 +108,7 @@ describe('resident scene client protocol', () => {
     const second = client.render({ ...settings, plan: p, view: { ...view, ppu: 9 } })
     await firstCheck
     expect(worker.renders()[1]).not.toHaveProperty('plan')
-    oldError?.({ message: 'Late error from replaced handler' })
+    oldError?.(workerError('Late error from replaced handler'))
     worker.onmessage?.({ data: { kind: 'error', id: oldId, message: 'Old task' } })
     worker.finish(); await expect(second).resolves.toMatchObject({ stats })
     const abort = new AbortController(), third = client.render({ ...settings, plan: p }, abort.signal)
@@ -129,7 +130,7 @@ describe('resident scene client protocol', () => {
     const result = client.render({ ...settings, plan: p })
     expect(worker.renders().at(-1)!.plan).toBe(p); worker.finish(); await result
     const failure = client.render({ ...settings, plan: p }), checked = expect(failure).rejects.toThrow('Worker failed')
-    worker.onerror?.({ message: 'Worker failed' }); await checked
+    worker.onerror?.(workerError('Worker failed')); await checked
     const retried = client.render({ ...settings, plan: p })
     expect(worker.renders().at(-1)!.plan).toBe(p); worker.finish(); await retried
     client.dispose()

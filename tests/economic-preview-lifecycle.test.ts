@@ -14,7 +14,7 @@ import { ANALYSIS_IDLE_TIMEOUT } from '../src/core/performance'
 class FakeWorker {
   static instances: FakeWorker[] = []
   onmessage?: (event: { data: unknown }) => void
-  onerror?: () => void
+  onerror?: (event: ErrorEvent) => void
   postMessage = vi.fn<(request: EconomicPreviewRequest) => void>()
   terminate = vi.fn()
   constructor() { FakeWorker.instances.push(this) }
@@ -209,11 +209,23 @@ it('times out a stuck job and lets a subsequent edit create a fresh Worker', () 
 it('recovers from a failed obsolete job without losing the latest draft', () => {
   const { g, client, worker } = setup()
   const latest = desired(g, .8); client.request(latest)
-  worker.onerror?.(); vi.advanceTimersByTime(80)
+  const event = new Event('error', { cancelable: true }) as ErrorEvent
+  worker.onerror?.(event); vi.advanceTimersByTime(80)
+  expect(event.defaultPrevented).toBe(true)
   expect(worker.terminate).toHaveBeenCalledOnce()
   expect(client.current(latest.key)).toBeUndefined()
   expect(FakeWorker.instances).toHaveLength(2)
   expect(FakeWorker.instances[1].postMessage.mock.calls[0][0].doc).toEqual(latest.doc)
+})
+
+it('keeps an economic Worker failure local and preserves the player state', () => {
+  const { g, client, want, worker } = setup(), before = serialize(g.state)
+  const event = new Event('error', { cancelable: true }) as ErrorEvent
+  worker.onerror?.(event)
+  expect(event.defaultPrevented).toBe(true)
+  expect(client.current(want.key)?.error).toBe(true)
+  expect(worker.terminate).toHaveBeenCalledOnce()
+  expect(serialize(g.state)).toBe(before)
 })
 
 it('keeps the existing no-Worker fallback read-only and equivalent', () => {

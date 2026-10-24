@@ -1,0 +1,178 @@
+{
+  "browser": "155.0.4283.62",
+  "viewport": [
+    390,
+    844
+  ],
+  "dpr": 3,
+  "rows": [
+    {
+      "scenario": "normal",
+      "placed": true,
+      "continued": true,
+      "failed": false,
+      "shapes": 2,
+      "globalErrors": [],
+      "mainSolves": [
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 6.7999999998137355
+        },
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 1.3999999994412065
+        },
+        {
+          "shapes": 1,
+          "nested": true,
+          "ms": 10.700000000186265
+        },
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 0
+        },
+        {
+          "shapes": 2,
+          "nested": true,
+          "ms": 0.7000000001862645
+        },
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 0.2999999998137355
+        }
+      ],
+      "images": 0,
+      "errors": []
+    },
+    {
+      "scenario": "no-offscreen",
+      "placed": true,
+      "continued": true,
+      "failed": false,
+      "shapes": 2,
+      "globalErrors": [],
+      "mainSolves": [
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 7.1000000005587935
+        },
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 0.599999999627471
+        },
+        {
+          "shapes": 1,
+          "nested": true,
+          "ms": 13.299999999813735
+        },
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 0
+        },
+        {
+          "shapes": 2,
+          "nested": true,
+          "ms": 0.7000000001862645
+        },
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 0.39999999944120646
+        }
+      ],
+      "images": 1,
+      "errors": []
+    },
+    {
+      "scenario": "drawing-failure",
+      "placed": true,
+      "continued": false,
+      "failed": true,
+      "shapes": 1,
+      "globalErrors": [
+        "Uncaught Error: audit drawing-failure"
+      ],
+      "mainSolves": [
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 7.7999999998137355
+        },
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 0.5
+        },
+        {
+          "shapes": 1,
+          "nested": true,
+          "ms": 13
+        },
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 0
+        }
+      ],
+      "images": 0,
+      "errors": [
+        "audit drawing-failure"
+      ]
+    },
+    {
+      "scenario": "economy-failure",
+      "placed": false,
+      "continued": false,
+      "failed": true,
+      "shapes": 0,
+      "globalErrors": [
+        "Uncaught Error: audit economy-failure"
+      ],
+      "mainSolves": [
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 7.2999999998137355
+        },
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 0.40000000037252903
+        }
+      ],
+      "images": 0,
+      "errors": []
+    },
+    {
+      "scenario": "library-failure",
+      "placed": false,
+      "continued": false,
+      "failed": true,
+      "shapes": 0,
+      "globalErrors": [
+        "Uncaught Error: audit library-failure"
+      ],
+      "mainSolves": [
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 6.900000000372529
+        },
+        {
+          "shapes": 0,
+          "nested": false,
+          "ms": 0.40000000037252903
+        }
+      ],
+      "images": 0,
+      "errors": []
+    }
+  ]
+}

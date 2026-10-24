@@ -31,7 +31,7 @@ export function usePaintFaces(doc:SigilDoc,enabled:boolean) {
       try{
         worker=new Worker(new URL('../compute.worker.ts',import.meta.url),{type:'module',name:'paintFaces'})
         worker.onmessage=({data})=>{if(data.key!==key)return;if(data.geometry)accept(data.geometry);else fail()}
-        worker.onerror=fail
+        worker.onerror=event=>{event.preventDefault();fail()}
         worker.postMessage({key,doc:source})
       }catch{fail()}
     },60)

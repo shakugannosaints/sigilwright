@@ -58,6 +58,49 @@ describe('direct nested drawing', () => {
 })
 
 afterEach(() => vi.unstubAllGlobals())
+it('contains native drawing Worker errors, including replies after a job settled', async () => {
+  let worker: FakeWorker
+  class FakeWorker {
+    onerror?: (event: ErrorEvent) => void
+    postMessage() {}
+    terminate() {}
+    constructor() { worker = this }
+  }
+  vi.stubGlobal('Worker', FakeWorker)
+  const client = new NestedTileClient()
+  const request = { plan: { roots: [], definitions: [] }, view: { width: 10, height: 10, ox: 5, oy: 5, ppu: 3, dpr: 1 }, ink: '#ffffff', opacity: 1, stroke: 1 }
+  const waiting = client.render(request), checked = expect(waiting).rejects.toThrow('Drawing unavailable')
+  const error = () => Object.assign(new Event('error', { cancelable: true }), { message: 'Drawing unavailable' }) as ErrorEvent
+  const first = error(); worker!.onerror!(first)
+  await checked
+  expect(first.defaultPrevented).toBe(true)
+  const late = error(); worker!.onerror!(late)
+  expect(late.defaultPrevented).toBe(true)
+  client.dispose()
+})
+
+it('handles a drawing Worker load failure before the debounced first request', async () => {
+  let worker: FakeWorker
+  class FakeWorker {
+    onerror?: (event: ErrorEvent) => void
+    postMessage = vi.fn()
+    terminate = vi.fn()
+    constructor() { worker = this }
+  }
+  vi.stubGlobal('Worker', FakeWorker)
+  const client = new NestedTileClient()
+  const event = Object.assign(new Event('error', { cancelable: true }), { message: 'Drawing module failed to load' }) as ErrorEvent
+  worker!.onerror!(event)
+  expect(event.defaultPrevented).toBe(true)
+  expect(worker!.terminate).toHaveBeenCalledOnce()
+  const canvas = { transferControlToOffscreen: vi.fn() } as unknown as HTMLCanvasElement
+  expect(() => client.attachSurface(canvas)).toThrow('Drawing module failed to load')
+  expect(canvas.transferControlToOffscreen).not.toHaveBeenCalled()
+  await expect(client.render({ plan: { roots: [], definitions: [] }, view: { width: 10, height: 10, ox: 5, oy: 5, ppu: 3, dpr: 1 }, ink: '#ffffff', opacity: 1, stroke: 1 })).rejects.toThrow('Drawing module failed to load')
+  expect(worker!.postMessage).not.toHaveBeenCalled()
+  client.dispose()
+})
+
 it('terminates a stuck painter without affecting the caller event loop', async () => {
   vi.useFakeTimers()
   let terminated=false

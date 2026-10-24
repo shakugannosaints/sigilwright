@@ -11,7 +11,18 @@ export class NestedTileClient {
   private surfaceId = 0
   private uploadedPlan?: PaintPlan
   private stopped = false
+  private failure?: Error
   private reject?: (reason: Error) => void
+  constructor() {
+    // Loading can fail during the debounce before the first drawing request.
+    // Record that failure before transferring a display surface to the Worker.
+    this.worker.onerror = event => {
+      event.preventDefault()
+      this.failure = new Error(event.message || 'Drawing worker unavailable')
+      this.stopped = true; this.uploadedPlan = undefined; this.worker.terminate()
+      this.reject?.(this.failure)
+    }
+  }
   render(request: PaintRequest, signal?: AbortSignal, timeoutMs?: number): Promise<{ tiles: PaintedTile[]; stats: PaintStats }> {
     return this.start(request, signal, timeoutMs)
   }
@@ -21,6 +32,7 @@ export class NestedTileClient {
     return this.start(request, signal, timeoutMs, consume).then(result => result.stats)
   }
   attachSurface(canvas: HTMLCanvasElement): number | undefined {
+    if (this.stopped) throw this.failure ?? new Error('Drawing worker unavailable')
     if (typeof canvas.transferControlToOffscreen !== 'function') return
     const surface = canvas.transferControlToOffscreen(), id = ++this.surfaceId
     this.worker.postMessage({ kind: 'surface', id, canvas: surface } satisfies TileMessage, [surface])
@@ -32,7 +44,7 @@ export class NestedTileClient {
   }
   private start(request: PaintRequest, signal?: AbortSignal, timeoutMs?: number, consume?: (tile: PaintTile, bitmap: ImageBitmap) => void,
     surface?: { id: number; previous?: number; consume: () => void }): Promise<{ tiles: PaintedTile[]; stats: PaintStats }> {
-    if (this.stopped) return Promise.reject(new Error('Drawing worker unavailable'))
+    if (this.stopped) return Promise.reject(this.failure ?? new Error('Drawing worker unavailable'))
     this.cancel()
     const id = ++this.id
     const cacheKey = surface ? frameKey(request) : undefined
@@ -68,9 +80,12 @@ export class NestedTileClient {
         else if (data.kind === 'done') { reportBackgroundPerformance('render', data.stats.ms); cleanup(); resolve({ tiles, stats: data.stats }) }
         else { this.uploadedPlan = undefined; cleanup(); reject(new Error(data.message)) }
       }
-      this.worker.onerror = e => {
+      this.worker.onerror = event => {
+        // Each request owns recovery; idle and superseded handlers also consume
+        // native errors before they reach the page-level fatal-error guard.
+        event.preventDefault()
         if (settled || id !== this.id) return
-        this.uploadedPlan = undefined; cleanup(); reject(new Error(e.message))
+        this.uploadedPlan = undefined; cleanup(); reject(new Error(event.message))
       }
       if (timeoutMs) watchdog = setTimeout(() => {
         cleanup(); this.stopped = true; this.uploadedPlan = undefined; this.worker.terminate(); reject(new Error('Drawing timed out'))
@@ -103,7 +118,7 @@ export class NestedTileClient {
       if ('bitmap' in data) data.bitmap.close()
       if (data.kind === 'disposed') stop()
     }
-    this.worker.onerror = stop
+    this.worker.onerror = event => { event.preventDefault(); stop() }
     try { this.worker.postMessage({ kind: 'dispose', id: ++this.id } satisfies TileMessage) } catch { stop() }
   }
 }

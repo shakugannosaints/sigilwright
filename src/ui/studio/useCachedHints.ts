@@ -41,7 +41,7 @@ export function useCachedHints(source: SigilDoc, selfId: string | undefined, geo
           else if (data.type === 'error') { clearTimeout(timer); worker?.terminate() }
           else renew()
         }
-        worker.onerror = () => { clearTimeout(timer); worker?.terminate() }
+        worker.onerror = event => { event.preventDefault(); clearTimeout(timer); worker?.terminate() }
         renew()
         const base = packPreview(1, geometry)
         worker.postMessage({ id: 1, snapshot: analysisSnapshot(owner), doc, selfId, namedFound: found, base } satisfies PreviewRequest,

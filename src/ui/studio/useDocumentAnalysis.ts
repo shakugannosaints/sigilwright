@@ -30,6 +30,7 @@ export function useDocumentAnalysis(g: Game, doc?: SigilDoc, id?: string, enable
           if (data.type === 'performance') reportBackgroundPerformance('solve', data.ms)
           else if (data.type === 'analysis') complete(unpackPreview(data))
         }
+        worker.onerror = event => { event.preventDefault(); clearTimeout(timer); worker?.terminate() }
         timer = setTimeout(() => worker?.terminate(), ANALYSIS_IDLE_TIMEOUT)
         worker.postMessage({ id: 1, snapshot: analysisSnapshot(g), doc, selfId: id, namedFound: [] })
       } catch { worker?.terminate() }

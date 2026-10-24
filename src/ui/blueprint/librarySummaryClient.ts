@@ -104,7 +104,7 @@ export class LibrarySummaryClient {
           }
           this.timer = setTimeout(fail, ANALYSIS_IDLE_TIMEOUT)
         }
-        worker.onerror = () => { if (this.worker === worker) fail() }
+        worker.onerror = event => { event.preventDefault(); if (this.worker === worker) fail() }
         this.timer = setTimeout(fail, ANALYSIS_IDLE_TIMEOUT)
         const version = `${this.g.geometryContextKey()}|${this.g.economicContextKey()}|${this.g.designsKey()}`
         const snapshot = this.sent?.owner === owner && this.sent.version === version ? undefined : analysisSnapshot(this.g)
