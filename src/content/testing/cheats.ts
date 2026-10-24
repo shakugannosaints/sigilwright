@@ -3,7 +3,7 @@ import { R } from '../../core/registry'
 import { deserialize, serialize } from '../../core/save/save'
 import { BAL } from '../economy/balance'
 import { fillTestAlbum } from './albumPresets'
-import { fillGraduationProduction } from './productionPresets'
+import { fillGraduationProduction, reuseProductionCaches } from './productionPresets'
 import { applyPaintStar, PAINT_STARS } from '../../core/paint/stars'
 
 function discoverAll(g: Game): void {
@@ -90,6 +90,7 @@ export function executeTestCode(g: Game, input: string): boolean {
     const ending = !g.state.flags.ending && next.state.flags.ending
     g.state = next.state
     g.invalidate()
+    reuseProductionCaches(g, next)
     if (ending) g.bus.emit('ending', { at: g.state.life.playTime })
   }
   g.bus.emit('change', undefined)

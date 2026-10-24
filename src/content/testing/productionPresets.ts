@@ -80,6 +80,14 @@ export interface GraduationProduction {
   amplifier: string
 }
 
+/** Carry completed usable production from a temporary installer through native body/context checks. */
+export function reuseProductionCaches(g: Game, prepared: Game): void {
+  const rows = prepared.productionCacheEntries().filter(row => g.designReady(row.id))
+  const ids = new Set(rows.map(row => row.id))
+  for (const row of prepared.geometryCacheEntries()) if (ids.has(row.id)) g.rememberGeometryCache(row)
+  for (const row of rows) g.rememberProductionCache(row)
+}
+
 /** A complete, ordinary blueprint: sources merge before one shared amplifier chain. */
 function productionPlan(sources: string[], amp: string, count: number, currency = ''): SupplyPlan {
   const blueprint: Blueprint = { nodes: [], links: [] }
@@ -172,6 +180,9 @@ function fillSupplyPlans(g: Game, gifts: GraduationProduction): void {
     if (!actual.isFinite() || !actual.gt(0) || actual.div(income).sub(1).abs().gt(1e-8))
       throw new Error(`Graduation supply forecast mismatch: ${currency}`)
   }
+  // The validated plans already solved these exact documents and contexts.
+  // Carry their bounded caches back with the same body checks as Worker handoff.
+  reuseProductionCaches(g, probe)
 }
 
 /** Cheats still supply ordinary editable documents evaluated by the live rules. */

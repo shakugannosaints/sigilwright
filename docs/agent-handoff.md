@@ -1,5 +1,7 @@
 # 技术交接
 
+- 毕业预设的供给搜索及同步安装通过 `content/testing/productionPresets.ts::reuseProductionCaches` 回交已完成、接收端可用的生产缓存和对应几何；保留真实正文、递归依赖与上下文校验及原缓存预算。`player-pan-performance.test.ts` 将完整毕业输入放入 `beforeAll`，磐数值与地脉暖缓存／冷恢复分别检查。分段基准入口为 `tools/audits/player-pan-timing.mjs`，可选 Git ref 只替换两份预设安装器，测量须区分首轮与同进程暖机。
+
 - `pnpm lint` 使用根目录 `eslint.config.mjs` 覆盖源码、测试和开发脚本，零警告作为通过条件；生成媒体、第三方压缩代码与历史报告按产物目录排除。兼容存档的动态输入及测试替身保留明确的类型边界，现有 `_` 参数与解构省略字段沿用项目约定。React Hook 顺序纳入日常检查，`pnpm lint:hooks` 单独输出依赖诊断；Game 的可变状态、locale 及精确几何／版本键须结合调用方审阅。新增根配置同时纳入 `source-package.mjs` 的部署／同步白名单。运行环境使用 Node.js 20.19+、22.13+ 或 24+。
 
 - 子阵绘图、图库摘要、工坊经济／提示／对照／染色 Worker 的原生错误由客户端调用 `preventDefault()` 后进入各自的本地失败或位图回退。`NestedTileClient` 在构造时接管错误，覆盖首个绘图请求前约 60ms 的等待，并在转移画布前识别启动失败；请求级旧回调仍按序号拒绝过期结果。`window.error` 会进入全局恢复页，因此局部故障的事件消费属于客户端生命周期的一部分。复现、手机尺寸触摸操作及七种故障验证见 [移动端子阵中断核查](reviews/2026-10-24/mobile-subarray-crash/README.md)。
@@ -131,7 +133,7 @@
 
 - 当前玩家术语、符号与中英文格式遵循 [术语规范](terminology.md)。阵图库、作品图录、阵位图与阵位分别对应保存集合、作品收录、位置界面和运行名额；界环晋阶与升阶重置须区分。名词浮窗明确指定 `nameKey`、`bodyKey`，禁止按中文原文反查名称键；阶段工程仍经 `localizeText` 匹配字典，改原文时须同步字典。动态名称列表使用 `listSeparator()`，复合分句使用 `clauseSeparator()`；品质数值共用 `fmtQuality()`，负载／承载共用 `fmtLoad()`，占比共用 `fmtPct()`。术语审校回归见 `tests/terminology.test.ts`、`tests/localization.test.ts`、`tests/glossary.test.tsx`。
 
-- `whosyourdaddy` 在真实完成毕业图录后调用 `content/testing/productionPresets.ts`，赠送「毕业生产阵」的五种元素生成阵和同心增幅阵，有限引用依赖放入「毕业基础子阵」。十层有限嵌套用六个分离腔室、每处三种谐比半径及同调，经济负载必须读 `inspectEconomicDoc` 的逐层结算，不能读品质负载。资源供给方案通过一个隔离 Game 复用缓存、实测分配生成／增幅阵位及融合配比；已有玩家方案优先，仅补齐缺失方案或修复失效的赠送方案。只有仅含凝华器且无连线的初始蓝图自动部署全资源配置；已有布局与阵位图保留。重复输入复用标记 ID，不堆积图库或文件夹；删除赠送阵图后可重建。`blacksheepwall` 仍只开研究；两种作弊码都直接授予五项 ℵ₀ 前置；当前 `researchAll` 仅授予未禁用、未退役的普通研究（113项），不再新增64项退役研究，也不补满已有退役研究等级。升级授予遵守 levelCap，旧 a.depth / rw.depth 不新增或提高，历史已付费等级保留。修复前的历史快照撤去五项后，以默认全资源蓝图／使魔与真实重置升级支付，0.1／0.5 秒步长均为 9.5 秒游戏时间；此数值不是修复后的测量。直接启用研究材料供给会切断魔力、阻止上层投资发展，15 分钟对照仍未完成首项。见 [作弊码预设进度核验](reviews/2026-10-12/whos-boundary-pacing/README.md) 与 `tools/audits/whos-boundary-pacing.mjs`。回归见 `tests/graduation-production.test.ts`、`tests/cheats.test.ts`。
+- `whosyourdaddy` 在真实完成毕业图录后调用 `content/testing/productionPresets.ts`，赠送「毕业生产阵」的五种元素生成阵和同心增幅阵，有限引用依赖放入「毕业基础子阵」。十层有限嵌套用六个分离腔室、每处三种谐比半径及同调，经济负载必须读 `inspectEconomicDoc` 的逐层结算，不能读品质负载。资源供给方案通过一个隔离 Game 复用缓存、实测分配生成／增幅阵位及融合配比；已有玩家方案优先，仅补齐缺失方案或修复失效的赠送方案。只有仅含凝华器且无连线的初始蓝图自动部署全资源配置；已有布局与阵位图保留。重复输入复用标记 ID，不堆积图库或文件夹；删除赠送阵图后可重建。`blacksheepwall` 仍只开研究；两种作弊码都直接授予五项 ℵ₀ 前置；当前 `researchAll` 仅授予未禁用、未退役的普通研究（113项），不再新增64项退役研究，也不补满已有退役研究等级。升级授予遵守 levelCap，旧 a.depth / rw.depth 不新增或提高，历史已付费等级保留。修复前的历史快照撤去五项后，以默认全资源蓝图／使魔与真实重置升级支付，0.1／0.5 秒步长均为 9.5 秒游戏时间；此数值不是修复后的测量。直接启用研究材料供给会切断魔力、阻止上层投资发展，15 分钟对照仍未完成首项。见 [作弊码预设进度核验](reviews/2026-10-12/whos-boundary-pacing/README.md) 与 `tools/audits/whos-boundary-pacing.mjs`。回归见 `tests/cheats.test.ts`、`tests/test-production-cache-handoff.test.ts`。
 
 - 修复前的主动归一对照见 [投资与退役研究控制](reviews/2026-10-12/active-boundary-pacing/README.md) 和 tools/audits/active-boundary-pacing.mjs。保留玩家原投资、实际手动归一和继续投资的一组为393秒；向下匹配作弊码起始投资后，玩家14次归一、律印1升16，一小时仍未完成首项；同策略作弊码21.5秒完成。仅从作弊码删除64项退役研究，初始灵感产速下降约2.722e39倍、玄质约4.011e29倍，同策略一小时未完成首项。作弊码不可正常购买的退役权益是重要混杂因素，测试正常成长前应显式排除；本轮未修改权益或收费。
 

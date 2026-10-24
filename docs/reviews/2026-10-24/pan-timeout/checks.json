@@ -1,0 +1,142 @@
+{
+  "date": "2026-10-24",
+  "baseCommit": "85a50ee7",
+  "fixtureSha256": "0c6d6da1a1ba4ac6ef36431ebd029b84c8d2a2dd2027ea671808b6a608e3358e",
+  "method": "Native SSR, fixed Date.now, independent Games, shared realm caches across runs; method timings are inclusive.",
+  "beforePresetSources": {
+    "src/content/testing/cheats.ts": "d674351b6cfd48e1cce7c821d56b9e1f014eeac1cf185577d854117050b15a07",
+    "src/content/testing/productionPresets.ts": "497de97f1702f009bb53833fc097b90c3b1f5a95daedb60cf303542febfa8ee1"
+  },
+  "afterPresetSources": {
+    "src/content/testing/cheats.ts": "5aaebc01a519a5d9b95465cc7de5252382bf6f0874beef7def32b8a4fe65e038",
+    "src/content/testing/productionPresets.ts": "2d17aef6340dd375dcdad299194f60b910f68abe74dcc3c33619636bdc473458"
+  },
+  "unlockedStateSha256": "13d49dbc49c19d50c5e9a4e50296f02b8989e3f7a5ec6e8a4aa7a42c98fad10f",
+  "finalStateSha256": "c61ef87029606fb8a89d0c6ebb17de37ebdf958ec504a6e8255d030b698ed633",
+  "comparison": [
+    {
+      "run": 0,
+      "beforeMs": 2963.7813000000006,
+      "afterMs": 2447.8284999999996,
+      "gainPercent": 17.40859894081931,
+      "beforeStages": {
+        "constructor": 2.044499999999971,
+        "unlock": 1506.2771,
+        "import": 13.673099999999977,
+        "analysis": 202.26119999999992,
+        "economy": 9.841899999999896,
+        "curve": 224.78950000000032,
+        "ley": 524.5976,
+        "leyInvalidations": 0.506800000000112,
+        "restore": 475.77419999999984
+      },
+      "afterStages": {
+        "constructor": 2.532600000000002,
+        "unlock": 1504.3206,
+        "import": 10.565200000000004,
+        "analysis": 201.91219999999976,
+        "economy": 9.591599999999744,
+        "curve": 190.13700000000017,
+        "ley": 1.965400000000045,
+        "leyInvalidations": 0.5320999999999003,
+        "restore": 523.5741000000003
+      },
+      "unlockedStateSame": true,
+      "finalStateSame": true,
+      "beforeLeyGeometryCalls": 6,
+      "afterLeyGeometryCalls": 0
+    },
+    {
+      "run": 1,
+      "beforeMs": 2027.5848999999998,
+      "afterMs": 1581.4575999999997,
+      "gainPercent": 22.002891222952,
+      "beforeStages": {
+        "constructor": 0.30500000000029104,
+        "unlock": 986.5129000000006,
+        "import": 7.040799999999763,
+        "analysis": 20.381800000000112,
+        "economy": 6.122000000000298,
+        "curve": 15.770800000000236,
+        "ley": 524.6003999999994,
+        "leyInvalidations": 0.25610000000051514,
+        "restore": 464.2419
+      },
+      "afterStages": {
+        "constructor": 0.38510000000042055,
+        "unlock": 1034.7784000000001,
+        "import": 8.708999999999833,
+        "analysis": 25.6259,
+        "economy": 6.716099999999642,
+        "curve": 12.875300000000607,
+        "ley": 0.8874999999998181,
+        "leyInvalidations": 0.2080999999998312,
+        "restore": 488.76800000000003
+      },
+      "unlockedStateSame": true,
+      "finalStateSame": true,
+      "beforeLeyGeometryCalls": 6,
+      "afterLeyGeometryCalls": 0
+    },
+    {
+      "run": 2,
+      "beforeMs": 1981.3896000000004,
+      "afterMs": 1532.8797999999997,
+      "gainPercent": 22.636123657861162,
+      "beforeStages": {
+        "constructor": 0.23670000000038272,
+        "unlock": 947.3234000000002,
+        "import": 5.378200000000106,
+        "analysis": 19.644899999999325,
+        "economy": 5.0646999999999025,
+        "curve": 12.665899999999965,
+        "ley": 422.8734999999997,
+        "leyInvalidations": 0.23949999999967986,
+        "restore": 565.3328000000001
+      },
+      "afterStages": {
+        "constructor": 0.3238000000001193,
+        "unlock": 976.5270999999993,
+        "import": 8.13590000000022,
+        "analysis": 24.540999999999258,
+        "economy": 6.823699999999917,
+        "curve": 14.80619999999999,
+        "ley": 0.8840999999993073,
+        "leyInvalidations": 0.22329999999965366,
+        "restore": 496.8739999999998
+      },
+      "unlockedStateSame": true,
+      "finalStateSame": true,
+      "beforeLeyGeometryCalls": 6,
+      "afterLeyGeometryCalls": 0
+    }
+  ],
+  "testTimeoutMs": 5000,
+  "fixtureHookTimeoutMs": 10000,
+  "tests": {
+    "failed": 0,
+    "files": 8,
+    "command": "pnpm test tests/test-production-cache-handoff.test.ts tests/player-pan-performance.test.ts tests/cheats.test.ts tests/test-code-preparation.test.ts tests/online-preparation.test.ts tests/ley-cache.test.ts tests/sub-recompute-cache.test.ts tests/save-simulation.test.ts",
+    "pan": [
+      {
+        "fullName": "settles the supplied Pan with unchanged geometry and economic output",
+        "status": "passed",
+        "duration": 613.6232999999997
+      },
+      {
+        "fullName": "reuses ley roles across ordinary flow invalidations and matches a restored save",
+        "status": "passed",
+        "duration": 791.8065000000001
+      }
+    ],
+    "shuffled": {
+      "seed": 4256,
+      "passed": 2,
+      "failed": 0
+    },
+    "passed": 86
+  },
+  "typecheck": "passed",
+  "eslint": "changed source, tests, and timing tool passed",
+  "artifacts": "F:/temp/codex/sigilwright-quality-20261024"
+}

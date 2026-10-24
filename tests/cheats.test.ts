@@ -44,7 +44,14 @@ describe('hidden console test inputs', () => {
     expect(requests.every(r => used.has(r.id))).toBe(true)
     expect(requests.length).toBe(used.size)
     if (existing) expect(g.productionShape(root)!.economy!.total.gt(0)).toBe(true)
-    else expect(g.rate('mana').gt(0)).toBe(true)
+    else {
+      for (const id of new Set(g.state.blueprint.nodes.flatMap(n => n.design ? [n.design] : []))) {
+        const prepared = g.peekProductionShape(id)
+        expect(prepared, g.state.designs[id].name).toBeDefined()
+        expect(g.productionShape(id)).toBe(prepared)
+      }
+      expect(g.rate('mana').gt(0)).toBe(true)
+    }
   })
   it('never lists test inputs in the registry or autocomplete, and requires an exact input', () => {
     for (const code of ['fkxqsvivo50', 'iseedeadpeople', 'blacksheepwall', 'whosyourdaddy']) {
