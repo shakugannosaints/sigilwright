@@ -32,8 +32,8 @@ async function packRows(version:string, entries:unknown[], budget:number,limit:n
 }
 export async function unpackStoredRegions(version:string, stored:unknown):Promise<RegionCacheEntry[]> {
   const entries=await unpackRows(version,stored,MAX_TEXT_BYTES,64)
-  if(!entries.every((r:any)=>r && typeof r.signature==='string' && Number.isFinite(r.solveMs) && r.solveMs>=0
-    && r.geometry && Array.isArray(r.geometry.edges) && Array.isArray(r.geometry.regions)
+  if(!entries.every(r=>record(r) && typeof r.signature==='string' && nonnegative(r.solveMs)
+    && record(r.geometry) && Array.isArray(r.geometry.edges) && Array.isArray(r.geometry.regions)
     && Array.isArray(r.geometry.relations) && Array.isArray(r.geometry.outlines) && Number.isFinite(r.geometry.area)))return []
   return entries as RegionCacheEntry[]
 }
@@ -85,14 +85,16 @@ function storage(write?:StoredRegions,key='physical'):Promise<unknown> {
   })
 }
 const CURVE_TEXT_BYTES=2*1024*1024
+const record=(value:unknown):value is Record<string,unknown>=>!!value&&typeof value==='object'
+const nonnegative=(value:unknown):value is number=>typeof value==='number'&&Number.isFinite(value)&&value>=0
 export const packStoredCurveProofs=(version:string,rows:CurveProofCacheEntry[])=>packRows(version,rows,CURVE_TEXT_BYTES,256)
 export async function unpackStoredCurveProofs(version:string,stored:unknown):Promise<CurveProofCacheEntry[]> {
   const rows=await unpackRows(version,stored,CURVE_TEXT_BYTES,256)
-  const doc=(d:any)=>d && Array.isArray(d.shapes) && Number.isFinite(d.nextSeq)
-  if(!rows.every((r:any)=>r && typeof r.id==='string' && typeof r.key==='string' && typeof r.context==='string'
-    && Number.isFinite(r.q) && r.q>=0 && doc(r.doc) && r.references && typeof r.references==='object'
+  const doc=(d:unknown)=>record(d) && Array.isArray(d.shapes) && Number.isFinite(d.nextSeq)
+  if(!rows.every(r=>record(r) && typeof r.id==='string' && typeof r.key==='string' && typeof r.context==='string'
+    && nonnegative(r.q) && doc(r.doc) && record(r.references)
     && !Array.isArray(r.references) && Object.values(r.references).every(d=>d===null||doc(d))
-    && r.quality && [r.quality.contribution,r.quality.share,r.quality.total].every(n=>Number.isFinite(n)&&n>=0)
+    && record(r.quality) && [r.quality.contribution,r.quality.share,r.quality.total].every(nonnegative)
     && typeof r.quality.eligible==='boolean' && r.q===(r.quality.eligible?r.quality.contribution:0)))return []
   return rows as CurveProofCacheEntry[]
 }

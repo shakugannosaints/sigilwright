@@ -11,7 +11,7 @@ try {
   const { R } = await server.ssrLoadModule('/src/core/registry/index.ts')
   const { Game } = await server.ssrLoadModule('/src/core/economy/game.ts')
   const { addShape } = await server.ssrLoadModule('/src/core/sigil/ops.ts')
-  const { emptyDoc } = await server.ssrLoadModule('/src/core/sigil/types.ts')
+  await server.ssrLoadModule('/src/core/sigil/types.ts')
   const { settleInscription } = await server.ssrLoadModule('/src/core/sigil/inscription-settle.ts')
   const { analyze } = await server.ssrLoadModule('/src/core/sigil/analyze.ts')
   const { exportDesign, importDesign } = await server.ssrLoadModule('/src/core/save/save.ts')

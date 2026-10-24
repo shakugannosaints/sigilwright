@@ -52,7 +52,7 @@ export class PreviewCache {
   /** One large accepted current drawing, separate from the small history budget. */
   putCurrent(key: string, analysis: SigilAnalysis): void {
     const weight = previewWeight(key, analysis, analysis.features.points.reduce((n, p) => n + 5 + p.ids.length + (p.geometryIds ?? p.ids).length, 0))
-    if (weight <= MAX_ENTRY_WEIGHT) { this.put(key, analysis); return }
+    if (weight <= MAX_ENTRY_WEIGHT) { this.keep(key, analysis, weight); return }
     if (weight <= MAX_CURRENT_WEIGHT) this.current = { key, analysis }
   }
 
@@ -60,6 +60,10 @@ export class PreviewCache {
     const weight = previewWeight(key, analysis, analysis.features.points.reduce((n, p) => n + 5 + p.ids.length + (p.geometryIds ?? p.ids).length, 0))
     // A huge one-off result must not evict every useful recent preview.
     if (weight > MAX_ENTRY_WEIGHT) return
+    this.keep(key, analysis, weight)
+  }
+
+  private keep(key: string, analysis: SigilAnalysis, weight: number): void {
     const old = this.entries.get(key)
     if (old) { this.weight -= old.weight; this.entries.delete(key) }
     this.entries.set(key, { analysis, weight }); this.weight += weight

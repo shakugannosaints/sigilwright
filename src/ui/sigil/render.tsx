@@ -27,7 +27,7 @@ export function curvesPath(curves: Curve[]): string {
   let d = ''
   let last: { x: number; y: number } | null = null
   for (const c of curves) {
-    if (c.t === 'circle') d += `M${f(c.c.x - c.r)},${f(c.c.y)}a${f(c.r)},${f(c.r)} 0 1,0 ${f(2 * c.r)},0a${f(c.r)},${f(c.r)} 0 1,0 ${f(-2 * c.r)},0`, last = null
+    if (c.t === 'circle') d += `M${f(c.c.x - c.r)},${f(c.c.y)}a${f(c.r)},${f(c.r)} 0 1,0 ${f(2 * c.r)},0a${f(c.r)},${f(c.r)} 0 1,0 ${f(-2 * c.r)},0`
     else if (c.t === 'seg') {
       // Consecutive segments of a sampled curve continue one subpath.
       d += last && Math.abs(last.x - c.a.x) < 1e-9 && Math.abs(last.y - c.a.y) < 1e-9 ? `L${f(c.b.x)},${f(c.b.y)}` : `M${f(c.a.x)},${f(c.a.y)}L${f(c.b.x)},${f(c.b.y)}`

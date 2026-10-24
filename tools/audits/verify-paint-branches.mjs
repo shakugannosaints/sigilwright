@@ -23,9 +23,9 @@ const sha=text=>createHash('sha256').update(text).digest('hex')
 try{
  await server.ssrLoadModule('/src/content/index.ts')
  const {Game}=await server.ssrLoadModule('/src/core/economy/game.ts')
- const {deserialize,serialize,exportSave,importSave}=await server.ssrLoadModule('/src/core/save/save.ts')
+ const {deserialize,exportSave,importSave}=await server.ssrLoadModule('/src/core/save/save.ts')
  const {paintContext}=await server.ssrLoadModule('/src/core/paint/progression.ts')
- const {PAINT_LAWS,paintCoefficient}=await server.ssrLoadModule('/src/core/paint/types.ts')
+ const {paintCoefficient}=await server.ssrLoadModule('/src/core/paint/types.ts')
  const {PAINT_STARS}=await server.ssrLoadModule('/src/core/paint/stars.ts')
  const {independentProduction}=await server.ssrLoadModule('/tools/audits/manual-economy-model.ts')
  const Decimal=(await server.ssrLoadModule('break_eternity.js')).default

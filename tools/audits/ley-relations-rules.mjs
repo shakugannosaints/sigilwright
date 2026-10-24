@@ -1,6 +1,6 @@
 /** Fifth-round, isolated whole-array cooperation rules. Geometry is inferred
  * from paid continuous drawings, independent of generator/amplifier identity. */
-import {geometry,resolveCurves,curveDistance,point,svgCurve,loopPath,TAU,dist,mod,constraints} from './ley-structure-geometry.mjs'
+import {geometry,resolveCurves,curveDistance,point,svgCurve,TAU,dist,mod,constraints} from './ley-structure-geometry.mjs'
 export {TAU,dist,mod,point,svgCurve,resolveCurves,curveDistance,constraints}
 export const RULES={clearance:.7,inkCost:.025,tolerance:1e-5,qualityWidth:.55,
   orbit:{gen:.8,m:0,T:0},axis:{gen:.15,m:.30,T:.5},guard:{gen:0,m:.45,T:.2},weave:{gen:.15,m:.12,T:2}}

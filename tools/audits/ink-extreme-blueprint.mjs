@@ -8,7 +8,7 @@ const output=resolve(process.argv[2]??'F:/temp/codex/ink-extreme/blueprint.json'
 const server=await createServer({configFile:false,cacheDir:'F:/temp/codex/ink-extreme/bp-vite',server:{middlewareMode:true,hmr:false,ws:false,watch:null},appType:'custom'})
 try{
   await server.ssrLoadModule('/src/content/index.ts')
-  const {Game}=await server.ssrLoadModule('/src/core/economy/game.ts'),{importSave,serialize,deserialize}=await server.ssrLoadModule('/src/core/save/save.ts')
+  const {Game}=await server.ssrLoadModule('/src/core/economy/game.ts'),{importSave}=await server.ssrLoadModule('/src/core/save/save.ts')
   const state=importSave(readFileSync('docs/reviews/2026-10-11/ink-stage-balance/optimized-save.txt','utf8')),g=new Game(state)
   const original=structuredClone(state.blueprint),amp=original.nodes.find(n=>n.id==='audit-amp-0').design
   const roots=Array.from({length:5},(_,i)=>original.nodes.find(n=>n.id==='audit-gen-'+i).design)

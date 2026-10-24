@@ -4,7 +4,7 @@ import {readFileSync,writeFileSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 import assert from 'node:assert/strict'
 import {profiles} from './ley-structure-profile.mjs'
-import {composition,factorsFor,packModel,SCHEMES,CONTRACTS} from './ley-composition-rules.mjs'
+import {composition,factorsFor,packModel,CONTRACTS} from './ley-composition-rules.mjs'
 import {attachFixed,transform,rng} from './ley-composition-layouts.mjs'
 import {point,dist,resolveCurves,curveDistance,TAU} from './ley-structure-geometry.mjs'
 const dir='docs/reviews/2026-10-22/ley-composition',report=JSON.parse(gunzipSync(readFileSync(`${dir}/search.json.gz`)))

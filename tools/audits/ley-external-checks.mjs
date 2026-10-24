@@ -7,7 +7,7 @@ import {exterior,lineAt} from './ley-external-rules.mjs'
 const dir=resolve(process.argv[2]??'docs/reviews/2026-10-22/ley-external')
 const report=JSON.parse(readFileSync(resolve(dir,'search.json'),'utf8'))
 const fixture=JSON.parse(readFileSync(resolve(dir,'fixture.json'),'utf8'))
-const r=.12,eps=r*.04
+const r=.12
 const point=(x,y,i)=>({id:`p${i}`,x,y,gen:true})
 let checks=0,containmentChecks=0,transformations=0
 function check(value,label){assert.ok(value,label);checks++}

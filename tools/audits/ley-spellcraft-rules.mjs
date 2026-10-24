@@ -1,5 +1,5 @@
 /** Isolated incremental geometry study. Scores are explicit experimental points. */
-import {resolveCurves,curveDistance,point,svgCurve,within,TAU,dist,mod} from './ley-structure-geometry.mjs'
+import {resolveCurves,curveDistance,point,svgCurve,TAU,dist,mod} from './ley-structure-geometry.mjs'
 export {resolveCurves,curveDistance,point,svgCurve,TAU,dist,mod}
 export const POLICY={base:100,ink:2,tolerance:1e-6,tangentSingle:12,tangentPair:32,tangentCapacity:2,tracePerMember:4,traceCap:3,orbitPerLayer:12,orbitCap:3,radialPerLayer:12,crossTwo:16,crossThree:28,minCrossAngle:Math.PI/12}
 export const clone=x=>JSON.parse(JSON.stringify(x))

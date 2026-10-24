@@ -52,8 +52,11 @@ export function paintScene(root: SigilDoc, ctx: PaintContext, lookup: (did:numbe
   return scene
 }
 export function paintLayer(scene: PaintScene, id: string): PaintGeometry | undefined {
-  const prefix = [...scene.layers.keys()].filter(prefix => id.startsWith(prefix)).sort((a,b)=>b.length-a.length)[0]
-  return prefix === undefined ? undefined : scene.layers.get(prefix)
+  let length = -1, layer: PaintGeometry | undefined
+  for (const [prefix, candidate] of scene.layers) if (prefix.length > length && id.startsWith(prefix)) {
+    length = prefix.length; layer = candidate
+  }
+  return layer
 }
 export function inheritedPaint(scene: PaintScene, id: string): Partial<Record<ElementId,number>> {
   const gains: Partial<Record<ElementId,number>> = {}

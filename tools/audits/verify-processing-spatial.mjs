@@ -12,12 +12,12 @@ try{
  page.on('pageerror',error=>errors.push(error.message));
  await page.goto(url,{waitUntil:'networkidle'});
  assert.equal(await page.title(),'加工阵 · 空间构筑试验');
- const data=await page.evaluate(()=>({rows:trial.model.rows.map(r=>({id:r.id,route:r.route,searchId:r.searchId,control:r.control})),routes:[...new Set(trial.model.rows.map(r=>r.route))]}));
+ const data=await page.evaluate(()=>({rows:window.trial.model.rows.map(r=>({id:r.id,route:r.route,searchId:r.searchId,control:r.control})),routes:[...new Set(window.trial.model.rows.map(r=>r.route))]}));
  for(const route of data.routes){
   await page.getByRole('button',{name:route,exact:true}).click();
   for(const r of data.rows.filter(r=>r.route===route)){
    await page.locator('#steps button[data-case="'+r.id+'"]').click();
-   const state=await page.evaluate(()=>({id:trial.state.selected,title:document.getElementById('name').textContent,paths:document.querySelectorAll('#picture path.paint').length,rate:document.getElementById('rate').textContent,overflow:document.documentElement.scrollWidth>innerWidth}));
+   const state=await page.evaluate(()=>({id:window.trial.state.selected,title:document.getElementById('name').textContent,paths:document.querySelectorAll('#picture path.paint').length,rate:document.getElementById('rate').textContent,overflow:document.documentElement.scrollWidth>innerWidth}));
    assert.equal(state.id,r.id);assert.ok(state.title&&state.paths>0&&!state.rate.includes('NaN'));assert.equal(state.overflow,false);checks.push(r.id+' visible desktop');
   }
  }

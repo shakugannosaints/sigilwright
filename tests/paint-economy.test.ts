@@ -72,7 +72,7 @@ describe('planar coloring in the authoritative economic pass', () => {
     const g = game(); unlock(g, true)
     const leaf = triangle(); leaf.shapes[0].paint = color('fire'); leaf.paint = { version: 1, bands: color('fire') }
     const leafId = g.createDesign('Leaf', leaf)
-    let child = addShape(emptyDoc(), 'sub', { cx: 0, cy: 0, r: .6, rot: 0, did: Number(leafId.slice(1)) }).doc
+    const child = addShape(emptyDoc(), 'sub', { cx: 0, cy: 0, r: .6, rot: 0, did: Number(leafId.slice(1)) }).doc
     child.shapes[0].paint = color('fire'); child.paint = { version: 1, bands: color('fire') }
     const childId = g.createDesign('Child', child)
     const root = addShape(emptyDoc(), 'sub', { cx: 0, cy: 0, r: .6, rot: 0, did: Number(childId.slice(1)) }).doc

@@ -25,7 +25,7 @@ function flush() { writeFileSync(join(out, 'result.json'), JSON.stringify(report
 try {
   await server.ssrLoadModule('/src/content/index.ts')
   const { Game, designP } = await server.ssrLoadModule('/src/core/economy/game.ts')
-  const { deserialize, serialize, exportSave } = await server.ssrLoadModule('/src/core/save/save.ts')
+  const { deserialize, exportSave } = await server.ssrLoadModule('/src/core/save/save.ts')
   const { R } = await server.ssrLoadModule('/src/core/registry/index.ts')
   const { analyze } = await server.ssrLoadModule('/src/core/sigil/analyze.ts')
   const { EconomicSigils } = await server.ssrLoadModule('/src/core/sigil/economy.ts')

@@ -61,7 +61,7 @@ export function processingPreparations(g: Game, bounded = true): { id: string; r
   const rows = new Map<string, { id: string; recipe: InkId }>()
   for (const n of g.state.blueprint.nodes) {
     if (!['ink-dyer', 'ink-mixer'].includes(n.type) || !n.design || !g.designReady(n.design)
-      || n.cfg?.auto !== 1 && !(n.cfg?.queued! > 0)) continue
+      || n.cfg?.auto !== 1 && !((n.cfg?.queued ?? 0) > 0)) continue
     const recipe = inkRecipe(n)
     if (recipe && unlocked(g, recipe)) rows.set(`${n.design}:${recipe}`, { id: n.design, recipe })
   }
@@ -139,7 +139,7 @@ export function planInkProduction(g: Game, base: Record<string, Decimal>, second
     const id = inkRecipe(node), feed = id ? realChannel(g.flow.nodes.get(node.id)?.input.in, id, units).max(0) : new Decimal(0)
     const status: InkDeviceProduction = { feed, capacity: new Decimal(0), rate: new Decimal(0) }
     const inactive = !id || !unlocked(g, id) ? 'locked'
-      : node.cfg?.auto !== 1 && !(node.cfg?.queued! > 0) ? 'idle' : !feed.gt(0) ? 'element' : undefined
+      : node.cfg?.auto !== 1 && !((node.cfg?.queued ?? 0) > 0) ? 'idle' : !feed.gt(0) ? 'element' : undefined
     result.devices.set(node.id, status)
     // Authoritative settlement needs no fresh drawing solve for inactive devices.
     // Background blueprint inspection still reports their actual E/Y.

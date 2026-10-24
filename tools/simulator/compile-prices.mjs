@@ -19,7 +19,7 @@ const sourceProfile = readPriceProfile(sourceFlag?.slice('--source-steps='.lengt
 const result = {}, incomplete = []
 for (const [id, sourceRows] of Object.entries(records)) {
   const chapter = /^r\.course\.(\d+)\./.exec(id)?.[1]
-  const index = chapter ? Number(chapter) - 1 : 5, levels = profile[index], oldLevels = sourceProfile[index]
+  const index = chapter ? Number(chapter) - 1 : 5, oldLevels = sourceProfile[index]
   if (sourceRows.length !== oldLevels || sourceRows.some(x => !x)) { incomplete.push(id); continue }
   // Flat groups with continuous logarithmic transitions. Every finer level has
   // a real reward; the whole original grade keeps its complete Decimal bill.

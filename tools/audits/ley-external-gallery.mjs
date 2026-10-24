@@ -16,7 +16,6 @@ for(const c of [...r.finalists].sort((a,b)=>b.score-a.score))if(c.tag.startsWith
   familySeen.add(`${c.profile}/${c.family}`);visible.add(c.id)
 }
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
-const fmt=n=>n<.01||n>=1e6?n.toExponential(2):n.toLocaleString('zh-CN',{maximumFractionDigits:2})
 function svg(c,assetPrefix='',standalone=false){
   const profile=r.profiles.find(p=>p.id===c.profile),radius=profile.radius
   const nodes=fixture.points.map((q,i)=>({...q,...c.geometry.sites[i],...c.external.detail[i],gen:q.gen}))

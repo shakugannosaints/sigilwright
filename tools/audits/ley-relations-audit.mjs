@@ -3,7 +3,7 @@ import {gunzipSync} from 'node:zlib'
 import {createHash} from 'node:crypto'
 import {createServer} from 'vite'
 import assert from 'node:assert/strict'
-import {analyze,bestAllocation,scenarioFrom,groups,axis,clone,TAU,dist,point,RULES} from './ley-relations-rules.mjs'
+import {analyze,bestAllocation,scenarioFrom,clone,TAU,point,RULES} from './ley-relations-rules.mjs'
 import {guardFixture,axisFixture,weaveFixture,polar,rng} from './ley-relations-layouts.mjs'
 const dir='docs/reviews/2026-10-22/ley-relations',data=JSON.parse(gunzipSync(readFileSync(dir+'/search.json.gz'))),byId=new Map(data.candidates.map(c=>[c.id,c])),sceneId='seven-end',s=scenarioFrom(data.scenarios.find(s=>s.id===sceneId)),options={quality:true}
 let checks=0,bruteChecks=0,maxError=0

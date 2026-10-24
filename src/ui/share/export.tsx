@@ -16,6 +16,7 @@ const check = (signal?: AbortSignal) => { if (signal?.aborted) throw new DOMExce
 const yieldTask = async (signal?: AbortSignal) => { await new Promise<void>(resolve => setTimeout(resolve, 0)); check(signal) }
 const xml = (s: string) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;')
 export const shareFilename = (source: ShareSource, style: ShareStyle, extension: string) =>
+  // eslint-disable-next-line no-control-regex -- Strip filename control characters from player-authored names.
   `Sigilwright-${(style.layout === 'card' ? style.title || source.name : source.name).replace(/[<>:"/\\|?*\u0000-\u001f]/g, '_').slice(0, 80) || t('node.sigil')}${style.layout === 'card' ? t('ui.text.f26351f6af') : ''}.${extension}`
 export const shareColors = (style: ShareStyle) => new Map([['--gold', SHARE_PALETTES[style.palette].ink], ['--ley', SHARE_PALETTES[style.palette].guide]])
 

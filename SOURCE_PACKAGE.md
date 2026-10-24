@@ -17,7 +17,7 @@
 
 ## 开发与构建
 
-使用支持 Vite 8 的 Node.js（20.19+ 或 22.12+）与 pnpm 10.18.0。项目使用 TypeScript、React 与 Vite。
+使用 Node.js 20.19+、22.13+ 或 24+ 与 pnpm 10.18.0，覆盖 Vite 8 与 ESLint 10 的运行要求。项目使用 TypeScript、React 与 Vite。
 
 项目已移除 Three.js，部署不需要保留或重新添加该依赖。背景使用 Canvas 2D，复杂二维子阵使用的原生 WebGL2 后端仍需保留。包内 `AGENTS.md`、`README.md` 和 `template.json` 说明当前技术栈，不能沿用旧三维模板的要求。
 
@@ -26,6 +26,7 @@ Windows 上请在 NTFS 目录安装依赖和构建。本机 F 盘为 exFAT，适
 ```powershell
 pnpm install --frozen-lockfile
 pnpm dev
+pnpm lint
 pnpm typecheck
 pnpm build
 ```
@@ -33,6 +34,8 @@ pnpm build
 `pnpm dev` 启动开发服务；`pnpm build` 执行类型检查、Vite 生产构建、包体检查及现有分享元数据生成，输出到 `dist`。该命令不发布到服务器。
 
 `pnpm manus:build-source` 执行类型检查、生产构建和包体检查；`pnpm preview` 在 4173 端口预览构建结果。
+
+源码包包含 `eslint.config.mjs`。`pnpm lint` 检查包内保留的源码与脚本；完整开发仓库另覆盖测试与开发工具。`pnpm lint:hooks` 提供 React 依赖数组的专项诊断。
 
 ## 向已有部署更新
 

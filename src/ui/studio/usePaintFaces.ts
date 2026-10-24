@@ -12,7 +12,7 @@ export function usePaintFaces(doc:SigilDoc,enabled:boolean) {
   const [done,setDone]=useState<{key:string;geometry?:RegionGeometry}>()
   useEffect(()=>{
     if(!enabled)return
-    let active=true,worker:Worker|undefined,timeout:number
+    let active=true,worker:Worker|undefined
     useStudio.getState().set({paintStatus:'pending'})
     const fail=()=>{window.clearTimeout(timeout);if(active){setDone({key});useStudio.getState().set({paintStatus:'error'})}worker?.terminate()}
     const accept=(geometry:RegionGeometry)=>{
@@ -35,7 +35,7 @@ export function usePaintFaces(doc:SigilDoc,enabled:boolean) {
         worker.postMessage({key,doc:source})
       }catch{fail()}
     },60)
-    timeout=window.setTimeout(fail,15000)
+    const timeout=window.setTimeout(fail,15000)
     return ()=>{active=false;window.clearTimeout(timer);window.clearTimeout(timeout);worker?.terminate()}
   },[key,enabled,retry])
   return enabled&&done?.key===key&&!done.geometry?.warning?done.geometry:undefined

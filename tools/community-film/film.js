@@ -10,7 +10,7 @@
   const image = key => images.get(key);
   const load = async (key, src) => { const img = new Image(); img.src = src; await img.decode(); images.set(key, img); };
   const proxy = { time: 0 };
-  const timeline = gsap.timeline({ paused: true });
+  const timeline = window.gsap.timeline({ paused: true });
   timeline.to(proxy, { time: F.duration, duration: F.duration, ease: 'none', onUpdate: () => render(proxy.time) }, 0);
   window.__timelines = { 'community-film': timeline };
 

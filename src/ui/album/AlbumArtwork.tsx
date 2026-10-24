@@ -82,6 +82,7 @@ export function AlbumSnapshotButton({ entry, version }: { entry: AlbumEntry; ver
       const blob = await albumSnapshot(entry, art, colors, abort.signal)
       if (abort.signal.aborted) return
       const url = URL.createObjectURL(blob), link = document.createElement('a')
+      // eslint-disable-next-line no-control-regex -- Strip filename control characters from player-authored names.
       link.href = url; link.download = `Sigilwright-${entry.name.replace(/[<>:"/\\|?*\u0000-\u001f]/g, '_').slice(0, 100) || t('nav.album.short')}.png`
       document.body.append(link); link.click(); link.remove()
       setTimeout(() => URL.revokeObjectURL(url), 1000)

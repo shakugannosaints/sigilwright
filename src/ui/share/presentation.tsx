@@ -21,6 +21,7 @@ export const shareSize = (style: ShareStyle) => style.layout === 'card' ? { widt
 
 /** A bounded text layout shared by the card preview and both file formats. */
 export function cardLines(text: string, columns: number, limit: number): string[] {
+  // eslint-disable-next-line no-control-regex -- Remove XML-incompatible controls while retaining line breaks for card layout.
   const lines: string[] = [], paragraphs = text.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').replaceAll('\r', '').split('\n')
   for (const paragraph of paragraphs) {
     let line = '', width = 0

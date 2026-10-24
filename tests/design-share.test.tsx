@@ -88,7 +88,7 @@ describe('portable artwork and cards', () => {
     expect(source.art.frame.radius).toBeGreaterThan(2.15)
     const defIds = [...svg.matchAll(/ id="([^"]+)"/g)].map(m => m[1])
     expect(new Set(defIds).size).toBe(defIds.length)
-    for (const m of svg.matchAll(/(?:href="#|url\(#)([^"\)]+)/g)) expect(defIds).toContain(m[1])
+    for (const m of svg.matchAll(/(?:href="#|url\(#)([^")]+)/g)) expect(defIds).toContain(m[1])
   })
   it('changes the background without changing source paths or importing artwork settings', () => {
     const { g, id } = setup(), source = captureShare(g.state, { designId: id }), style = shareStyle(source.name)

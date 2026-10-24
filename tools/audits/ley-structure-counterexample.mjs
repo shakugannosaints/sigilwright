@@ -4,7 +4,7 @@ import {readFileSync,writeFileSync} from 'node:fs'
 import {gunzipSync} from 'node:zlib'
 import assert from 'node:assert/strict'
 import {profiles} from './ley-structure-profile.mjs'
-import {geometry,svgCurve,dist} from './ley-structure-geometry.mjs'
+import {geometry,svgCurve} from './ley-structure-geometry.mjs'
 import {settle} from './ley-structure-rules.mjs'
 import {seeds,rng} from './ley-structure-layouts.mjs'
 const random=rng(0x2281ff02),base=seeds(20,random).find(s=>s.family==='modules-5-hub-0')

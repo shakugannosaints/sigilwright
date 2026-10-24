@@ -62,7 +62,7 @@ function Fixture() {
     await draw(contexts[1], svgImage(renderToStaticMarkup(wrap(<BitmapContents layers={layers} />)), colors))
     const bitmapMs = performance.now() - t1
     const frames: number[] = [], longs: number[] = []
-    let raf = 0, last = performance.now()
+    let raf: number, last = performance.now()
     const frame = (at: number) => { frames.push(at - last); last = at; raf = requestAnimationFrame(frame) }
     raf = requestAnimationFrame(frame)
     const observer = new PerformanceObserver(list => longs.push(...list.getEntries().map(e => e.duration)))

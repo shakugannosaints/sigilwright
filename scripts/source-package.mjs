@@ -11,7 +11,7 @@ const modes = ['deploy', 'sync', 'full']
 const sourcePaths = [
   'src', 'scripts', 'docs/releases', 'docs/deployment.md',
   '.gitignore', 'AGENTS.md', 'README.md', 'template.json', 'CHANGELOG.md', 'SOURCE_PACKAGE.md', 'game-sharing.json',
-  'index.html', 'package.json', 'pnpm-lock.yaml', 'tsconfig.json', 'vite.config.ts',
+  'index.html', 'package.json', 'pnpm-lock.yaml', 'tsconfig.json', 'vite.config.ts', 'eslint.config.mjs',
 ]
 const defaultOutput = () => join(process.platform === 'win32' ? 'F:/temp/codex' : tmpdir(), 'sigilwright-packages')
 const sha256 = data => createHash('sha256').update(data).digest('hex')

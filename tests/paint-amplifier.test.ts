@@ -43,7 +43,7 @@ describe('coating throughput for amplifiers', () => {
     expect(painted.total.eq(0)).toBe(true)
     expect(g.analyzeDoc(doc).T).toBe(base.analyzeDoc(doc).T)
     expect(g.analyzeDoc(doc).m).toBe(base.analyzeDoc(doc).m)
-    let more = addShape(doc, 'circle', { cx: 0, cy: 0, r: .6 }).doc
+    const more = addShape(doc, 'circle', { cx: 0, cy: 0, r: .6 }).doc
     more.shapes[3].paint = color('water',.1)
     expect(g.economicForDoc(more)?.paint?.amplifier).toEqual(painted.paint?.amplifier)
     const duplicate = addShape(doc, 'circle', { cx: 0, cy: 0, r: .3 }).doc

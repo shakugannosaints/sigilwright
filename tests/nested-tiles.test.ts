@@ -64,6 +64,7 @@ it('contains native drawing Worker errors, including replies after a job settled
     onerror?: (event: ErrorEvent) => void
     postMessage() {}
     terminate() {}
+    // eslint-disable-next-line @typescript-eslint/no-this-alias -- Expose the constructed Worker for test event injection.
     constructor() { worker = this }
   }
   vi.stubGlobal('Worker', FakeWorker)
@@ -85,6 +86,7 @@ it('handles a drawing Worker load failure before the debounced first request', a
     onerror?: (event: ErrorEvent) => void
     postMessage = vi.fn()
     terminate = vi.fn()
+    // eslint-disable-next-line @typescript-eslint/no-this-alias -- Expose the constructed Worker for test event injection.
     constructor() { worker = this }
   }
   vi.stubGlobal('Worker', FakeWorker)
@@ -119,6 +121,7 @@ it('cancels superseded and aborted jobs, rejects stale results and terminates it
     onerror?: (e: ErrorEvent) => void
     messages: { id: number; kind: string }[] = []
     terminated = false
+    // eslint-disable-next-line @typescript-eslint/no-this-alias -- Expose the constructed Worker for test event injection.
     constructor() { worker = this }
     postMessage(message: { id: number; kind: string }) { this.messages.push(message) }
     terminate() { this.terminated = true }

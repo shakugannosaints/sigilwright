@@ -36,7 +36,7 @@ if (process.argv.includes('--serve')) {
     if (process.argv.includes('--stills')) {
       const p = await page();
       const qa = path.join(output, '验收'); await fs.mkdir(qa, { recursive: true });
-      const times = await p.evaluate(() => FILM.scenes.flatMap(s => s.review));
+      const times = await p.evaluate(() => window.FILM.scenes.flatMap(s => s.review));
       const cells = [];
       for (const time of times) {
         await p.evaluate(t => { window.renderFilm(t); }, time);
@@ -44,15 +44,15 @@ if (process.argv.includes('--serve')) {
         await fs.writeFile(path.join(qa, `frame-${time.toFixed(3)}.png`), png);
         cells.push({ time, png: png.toString('base64') });
       }
-      await p.evaluate(t => renderFilm(t), avatarTime);
+      await p.evaluate(t => window.renderFilm(t), avatarTime);
       const a = await p.screenshot();
-      await p.evaluate(t => { renderFilm(FILM.duration - 5); renderFilm(2); renderFilm(t); }, avatarTime);
+      await p.evaluate(t => { window.renderFilm(window.FILM.duration - 5); window.renderFilm(2); window.renderFilm(t); }, avatarTime);
       const b = await p.screenshot();
       assert.equal(crypto.createHash('sha256').update(a).digest('hex'), crypto.createHash('sha256').update(b).digest('hex'), 'Non-deterministic seek');
-      const stats = await p.evaluate(() => ({ assets: __filmAssets.size, scenes: FILM.scenes.length,
-        titles: FILM.scenes.filter(s => s.displayTitle).map(s => s.displayTitle), authors: FILM.contributors,
-        fonts: ['32px FilmSans', '68px FilmSerif'].map(f => document.fonts.check(f)), canvas: [film.width, film.height] }));
-      await p.evaluate(() => renderCover());
+      const stats = await p.evaluate(() => { const canvas = document.getElementById('film'); return { assets: window.__filmAssets.size, scenes: window.FILM.scenes.length,
+        titles: window.FILM.scenes.filter(s => s.displayTitle).map(s => s.displayTitle), authors: window.FILM.contributors,
+        fonts: ['32px FilmSans', '68px FilmSerif'].map(f => document.fonts.check(f)), canvas: [canvas.width, canvas.height] }; });
+      await p.evaluate(() => window.renderCover());
       await p.screenshot({ path: path.join(output, `${filmName}-封面.png`) });
       const sheet = await p.evaluate(async cells => {
         const c = document.createElement('canvas'); c.width = 1440; c.height = Math.ceil(cells.length / 3) * 296;
@@ -65,10 +65,10 @@ if (process.argv.includes('--serve')) {
         return c.toDataURL('image/jpeg', .9).split(',')[1];
       }, cells);
       await fs.writeFile(path.join(qa, '关键帧总览.jpg'), Buffer.from(sheet, 'base64'));
-      await p.evaluate(t => { document.body.classList.remove('recording'); document.getElementById('controls').style.display = 'none'; document.getElementById('composition').style.width = '640px'; document.getElementById('composition').style.height = '360px'; document.body.style.minHeight = '0'; renderFilm(t); }, thanksTime);
+      await p.evaluate(t => { document.body.classList.remove('recording'); document.getElementById('controls').style.display = 'none'; document.getElementById('composition').style.width = '640px'; document.getElementById('composition').style.height = '360px'; document.body.style.minHeight = '0'; window.renderFilm(t); }, thanksTime);
       await p.setViewportSize({ width: 640, height: 360 });
       await p.screenshot({ path: path.join(qa, '手机尺寸-致谢.png') });
-      await p.evaluate(t => renderFilm(t), avatarTime);
+      await p.evaluate(t => window.renderFilm(t), avatarTime);
       await p.screenshot({ path: path.join(qa, '手机尺寸-头像.png') });
       assert.deepEqual(errors, []);
       await fs.writeFile(path.join(qa, 'browser-check.json'), JSON.stringify({ ...stats, times, deterministicSeek: true, errors }, null, 2));

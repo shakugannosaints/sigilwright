@@ -17,7 +17,6 @@ const maxSeconds = Number(process.argv[4] ?? 600)
 assert.ok(Number.isSafeInteger(maxSeconds) && maxSeconds > 0 && maxSeconds <= 86400)
 const tickSeconds = Number(process.argv[5] ?? .1)
 assert.ok([.1, .5].includes(tickSeconds), 'Tick step must be 0.1 or 0.5 seconds')
-const amounts = values => Object.fromEntries(Object.entries(values).map(([id, n]) => [id, n.toString()]))
 const sha = data => createHash('sha256').update(data).digest('hex')
 const server = await createServer({ configFile: false,
   cacheDir: 'F:/temp/codex/sigilwright-player-pacing-20261012/vite',

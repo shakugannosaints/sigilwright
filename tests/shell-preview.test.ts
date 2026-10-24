@@ -153,6 +153,7 @@ it('defers cold foreground work until body-checked caches arrive without settlin
   class FakeWorker {
     onmessage?: (e: { data: unknown }) => void
     postMessage = vi.fn(); terminate = vi.fn()
+    // eslint-disable-next-line @typescript-eslint/no-this-alias -- Expose the constructed Worker for test event injection.
     constructor() { worker = this }
   }
   vi.stubGlobal('Worker', FakeWorker)
@@ -295,6 +296,7 @@ it('does not release native ticks with production alone while cold curve scores 
 it('retains partial rates until completion, queues latest inventory and rejects an old-owner stage', () => {
   vi.useFakeTimers()
   let worker:{onmessage?:(e:{data:unknown})=>void;postMessage:ReturnType<typeof vi.fn>;terminate:ReturnType<typeof vi.fn>}
+  // eslint-disable-next-line @typescript-eslint/no-this-alias -- Expose the constructed Worker for test event injection.
   class FakeWorker {onmessage?:(e:{data:unknown})=>void;postMessage=vi.fn();terminate=vi.fn();constructor(){worker=this}}
   vi.stubGlobal('Worker',FakeWorker)
   const g=setup(),key=shellPreviewKey(g),engine=new ShellPreviewEngine(Game)
@@ -314,6 +316,7 @@ it('retains partial rates until completion, queues latest inventory and rejects 
 it('keeps the valid early resource display when a later stage fails', () => {
   vi.useFakeTimers()
   let worker:{onmessage?:(e:{data:unknown})=>void;postMessage:ReturnType<typeof vi.fn>;terminate:ReturnType<typeof vi.fn>}
+  // eslint-disable-next-line @typescript-eslint/no-this-alias -- Expose the constructed Worker for test event injection.
   class FakeWorker {onmessage?:(e:{data:unknown})=>void;postMessage=vi.fn();terminate=vi.fn();constructor(){worker=this}}
   vi.stubGlobal('Worker',FakeWorker)
   const g=setup(),key=shellPreviewKey(g),client=new SnapshotPreviewClient(g,{role:'shell',key:shellPreviewKey,unpack:unpackShell<ShellDisplay>,inventory:shellFrame})
@@ -357,6 +360,7 @@ it('round trips legacy JSON Maps and Sets with nested numeric values', () => {
 it('adopts cache-only packets without notifying subscribers or replacing the visible display', () => {
   vi.useFakeTimers()
   let worker:{onmessage?:(e:{data:unknown})=>void;postMessage:ReturnType<typeof vi.fn>}
+  // eslint-disable-next-line @typescript-eslint/no-this-alias -- Expose the constructed Worker for test event injection.
   class FakeWorker {onmessage?:(e:{data:unknown})=>void;postMessage=vi.fn();terminate=vi.fn();constructor(){worker=this}}
   vi.stubGlobal('Worker',FakeWorker)
   const g=setup(),key=shellPreviewKey(g),changed=vi.fn(),adopt=vi.fn(adoptShellCaches)

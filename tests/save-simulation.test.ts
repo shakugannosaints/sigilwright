@@ -267,8 +267,9 @@ it('resumes an unfinished cursor from a saved checkpoint without re-running inte
   const initial=deployed(),raw=serialize(initial.state),now=initial.state.lastSeen+3600_000
   const expected=new Game(deserialize(raw));expected.simulate(3600);expected.state.lastSeen=now
   let clock=0;vi.spyOn(performance,'now').mockImplementation(()=>clock+=101)
-  let engine=new SaveSimulationEngine(),reply=engine.compute({id:1,kind:'begin',raw,now,offline:true})
-  reply=engine.compute({id:2,kind:'advance',now});expect(reply.progress!.done).toBeGreaterThan(0)
+  let engine=new SaveSimulationEngine()
+  engine.compute({id:1,kind:'begin',raw,now,offline:true})
+  let reply=engine.compute({id:2,kind:'advance',now});expect(reply.progress!.done).toBeGreaterThan(0)
   const completed=reply.progress!.done,saved=reply.raw
   engine=new SaveSimulationEngine();reply=engine.compute({id:3,kind:'begin',raw:saved,now:now+5000,offline:true})
   expect(reply.progress!.done).toBe(completed)
@@ -313,8 +314,9 @@ it('keeps completed gains when skipping a restored partial interval and reports 
   const initial=deployed(),now=initial.state.lastSeen+3600_000
   initial.state.rules['core.tri']='mastered'
   let clock=0;vi.spyOn(performance,'now').mockImplementation(()=>clock+=101)
-  let engine=new SaveSimulationEngine(),reply=engine.compute({id:1,kind:'begin',raw:serialize(initial.state),now,offline:true})
-  reply=engine.compute({id:2,kind:'advance',now})
+  let engine=new SaveSimulationEngine()
+  engine.compute({id:1,kind:'begin',raw:serialize(initial.state),now,offline:true})
+  let reply=engine.compute({id:2,kind:'advance',now})
   expect(reply.progress!.done).toBeGreaterThan(0)
   const checkpoint=new Game(deserialize(reply.raw)),pending=checkpoint.state.offlineProgress!,rate=checkpoint.rate('mana')
   engine=new SaveSimulationEngine();engine.compute({id:3,kind:'begin',raw:reply.raw,now,offline:true})

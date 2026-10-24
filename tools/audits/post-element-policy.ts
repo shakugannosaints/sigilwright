@@ -53,7 +53,8 @@ export class PostElementSamples {
       }
       const rights=JSON.stringify(g.ctx().paint)
       for(const [depth,id]of ids.entries())if(this.painted.get(id)!==rights){
-        let doc=this.raw.get(id)!,ctx=g.ctx().paint
+        let doc=this.raw.get(id)!
+        const ctx=g.ctx().paint
         if(depth===0&&ctx){
           // The source shapes keep their real primary colors. Product color
           // is used only after its material study and star were purchased.

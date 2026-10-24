@@ -61,7 +61,7 @@ describe('named diagram discovery saves', () => {
     expect(encoded.futureDiscoveryData).toEqual({ version: 2 })
   })
 
-  it.each([0, -1, null, '100', true, {}, 1e309])('filters invalid timestamps without collecting entries: %s', time => {
+  it.each([0, -1, null, '100', true, {}, Number.POSITIVE_INFINITY])('filters invalid timestamps without collecting entries: %s', time => {
     const raw = JSON.parse(serialize(newState()))
     raw.namedDiscoveries = { [namedId]: time, unknown: 10 }
     raw.leyDiscoveries = { [leyId]: time, unknown: 10 }

@@ -138,6 +138,7 @@ describe('formal topology and geometric methods',()=>{
  it('waits for background processing even without sigil nodes or current element feed',()=>{
   vi.useFakeTimers()
   let worker:{onmessage?:(e:{data:unknown})=>void;postMessage:ReturnType<typeof vi.fn>}
+  // eslint-disable-next-line @typescript-eslint/no-this-alias -- Expose the constructed Worker for test event injection.
   class FakeWorker { onmessage?:(e:{data:unknown})=>void;postMessage=vi.fn();terminate=vi.fn();constructor(){worker=this} }
   vi.stubGlobal('Worker',FakeWorker)
   const g=setup(),n=device(g),id=g.createDesign('warm',drawing('combo-rooms'));g.setInkProcessingDesign(n,id)

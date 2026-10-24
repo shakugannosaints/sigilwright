@@ -106,6 +106,7 @@ function ShareContents({ source }: { source: ShareSource }) {
       {codeError && <p className="warn" role="alert">{codeError}</p>}
       <div className="modal-acts">
         {codeError && <button className="btn" onClick={() => setRetry(n => n + 1)}>{t('analysis.retry')}</button>}
+        {/* eslint-disable-next-line no-control-regex -- Strip filename control characters from player-authored names. */}
         <button className="btn" disabled={!code} onClick={() => downloadText(code, `Sigilwright-${source.name.replace(/[<>:"/\\|?*\u0000-\u001f]/g, '_').slice(0, 80) || t('node.sigil')}.txt`)}><Icon name="export" size={14} />{t('share.export.file')}</button>
         <button className="btn primary" disabled={!code} onClick={() => void copyCode()}><Icon name={copied ? 'check' : 'copy'} size={14} />{t(copied ? 'share.copied' : 'share.copy')}</button>
       </div>

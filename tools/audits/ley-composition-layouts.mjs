@@ -8,7 +8,6 @@ const plus=(a,b)=>({x:a.x+b.x,y:a.y+b.y})
 const circle=(r,centre={x:0,y:0})=>({type:'circle',...centre,r})
 const segment=(a,b)=>({type:'segment',a,b})
 const rotation=(p,a)=>({x:p.x*Math.cos(a)-p.y*Math.sin(a),y:p.x*Math.sin(a)+p.y*Math.cos(a)})
-const membersCentre=(layout,u)=>u.type==='hub'?layout.sites[u.members.find(i=>u.hub===i)??u.members[0]]:u.centre
 
 function unitTemplate(size,type,radius,bulge=0) {
   if(size===1)return {sites:[{x:0,y:0}],curves:[]}
@@ -83,7 +82,7 @@ export function attachFixed(layout,kind,parameters={}) {
   let curves=[]
   if(kind==='ring')curves=[circle(R,centre)]
   if(kind==='axis') {
-    const d=rotation({x:0,y:1},angle),normal=rotation({x:1,y:0},angle),t=p=>(p.x-centre.x)*d.x+(p.y-centre.y)*d.y,foot=p=>plus(centre,{x:t(p)*d.x,y:t(p)*d.y})
+    const d=rotation({x:0,y:1},angle),t=p=>(p.x-centre.x)*d.x+(p.y-centre.y)*d.y,foot=p=>plus(centre,{x:t(p)*d.x,y:t(p)*d.y})
     const lo=Math.min(...ps.map(t)),hi=Math.max(...ps.map(t));curves=[segment(plus(centre,{x:lo*d.x,y:lo*d.y}),plus(centre,{x:hi*d.x,y:hi*d.y})),...ps.filter(p=>dist(p,foot(p))>1e-5).map(p=>segment(foot(p),p))]
   }
   if(kind==='cells') {

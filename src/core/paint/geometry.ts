@@ -44,8 +44,8 @@ function circle(c: V3, r: number, normal: V3, nativeU: V3, bands: readonly Paint
 /** A physical interval has one color. Coincident tools and stroke subdivisions do not add density. */
 function merge(strokes: PaintStroke[]): PaintGeometry {
   if (strokes.length > WORK_LIMIT) return { strokes: [], line: 0, surface: 0, complete: false }
-  const groups = new Map<string, PaintStroke[]>(), out: PaintStroke[] = []
-  let work = 0, line = 0, surface = 0
+  const groups = new Map<string, PaintStroke[]>(), out: PaintStroke[] = [], surface = 0
+  let work = 0, line = 0
   for (const s of strokes) { const xs = groups.get(s.key) ?? []; xs.push(s); groups.set(s.key, xs) }
   for (const xs of groups.values()) {
     const cuts = [...new Set(xs.flatMap(s => [s.from, s.to]))].sort((a, b) => a - b)

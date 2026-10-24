@@ -1,5 +1,5 @@
 /** Fixed rules for allocation + local geometric completion. No global beauty score. */
-import {TAU,dist,mod,point} from './ley-structure-geometry.mjs'
+import {TAU,dist,mod} from './ley-structure-geometry.mjs'
 export const SCHEMES=[{id:'structure',name:'结构分工'},{id:'quality',name:'分工＋局部规整'}]
 export const WEIGHTS={cycle:[5,.15,4],chain:[2.5,.1,3],hub:[2,1.2,.5],room:[2,.25,5]}
 export const RULES={

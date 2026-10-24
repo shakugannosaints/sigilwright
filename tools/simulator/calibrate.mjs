@@ -41,7 +41,7 @@ try {
   const { subSearch } = await server.ssrLoadModule('/tools/simulator/sub-search.ts')
   const { growthPolicy, nextGrowthResearch } = await server.ssrLoadModule('/tools/simulator/growth-search.ts')
   const { campaignAmplifiers } = await server.ssrLoadModule('/tools/audits/amplifier-campaign-policy.ts')
-  const { serialize, deserialize } = await server.ssrLoadModule('/src/core/save/save.ts')
+  const { serialize } = await server.ssrLoadModule('/src/core/save/save.ts')
   const { Game } = await server.ssrLoadModule('/src/core/economy/game.ts')
   const { productionConfiguration, productionBenchmark } = await server.ssrLoadModule('/tools/simulator/benchmark.ts')
   const { ECONOMY_VERSION } = await server.ssrLoadModule('/src/core/economy/state.ts')
@@ -136,7 +136,7 @@ try {
     }
     if (Object.values(peaks).some(rate => !rate.gt(0))) return
     const bill = {}
-    for (const [currency, amount] of Object.entries(original)) {
+    for (const currency of Object.keys(original)) {
       const previous = samples[level - 1]?.[currency] ?? 0
       bill[currency] = peaks[currency].mul(span / Object.keys(original).length).max(new Decimal(previous).mul(1.001)).max(1).floor().toString()
     }

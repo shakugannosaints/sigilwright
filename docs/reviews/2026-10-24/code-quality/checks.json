@@ -1,0 +1,153 @@
+{
+  "date": "2026-10-24",
+  "baseCommit": "062bbe535a12358e9253bc9b13b940bddba49ffa",
+  "node": "v24.15.0",
+  "lint": {
+    "warnings": 0.0,
+    "files": 1254,
+    "errors": 0.0
+  },
+  "hooks": {
+    "warnings": 89.0,
+    "review": "All 89 static dependency diagnostics reviewed against semantic invalidation keys; scheduling preserved.",
+    "errors": 0.0
+  },
+  "panBaseline": {
+    "conclusion": "HEAD also exceeds original 5s budget. Candidate has both passing and failing runs; no evidence of a candidate-specific numerical or functional regression. Most profiled time is graduation-cheat supply-plan setup and cold deployed-production analysis, not the supplied Pan geometry. No solver/cache/budget changes made.",
+    "maxWorkers": 1,
+    "profileStagesMs": {
+      "constructor": 11.6375,
+      "cheatSetup": 5133.2849,
+      "importBundle": 25.827,
+      "analysisFor": 454.5544,
+      "economicForDesign": 17.6571,
+      "curveQuality": 453.1028,
+      "leyWarmInvalidation": 1493.3553,
+      "restoredLey": 1054.8614
+    },
+    "testTimeoutMs": 5000,
+    "testSha256": "6c0301c94b1d5f258252e47aa34bc2059a0304667d61637672c7b628bc10f5f5",
+    "runs": [
+      {
+        "status": "failed",
+        "source": "HEAD 062bbe535a12358e9253bc9b13b940bddba49ffa",
+        "durationMs": 6367.657599999999
+      },
+      {
+        "status": "passed",
+        "source": "working-tree source snapshot",
+        "durationMs": 4781.1177
+      },
+      {
+        "status": "failed",
+        "source": "HEAD 062bbe535a12358e9253bc9b13b940bddba49ffa",
+        "durationMs": 8114.2101999999995
+      },
+      {
+        "status": "failed",
+        "source": "working-tree source snapshot",
+        "durationMs": 6867.4875999999995
+      }
+    ]
+  },
+  "tests": {
+    "command": "pnpm test --maxWorkers=1",
+    "files": 312,
+    "passed": 4365,
+    "failed": 1,
+    "skipped": 6,
+    "elapsedMs": 751616.1540527344,
+    "failures": [
+      {
+        "reason": "Error: Test timed out in 5000ms.",
+        "durationMs": 8863.4461,
+        "name": "settles the supplied Pan and reuses ley roles across ordinary flow invalidations",
+        "file": "tests/player-pan-performance.test.ts"
+      }
+    ],
+    "skips": [
+      {
+        "file": "tests/render.test.ts",
+        "name": "loads and renders the reported save without changing its progress"
+      },
+      {
+        "file": "tests/snapshots.test.ts",
+        "name": "ui snapshots exports simulator states as saves"
+      },
+      {
+        "file": "tests/zz_ch2.test.ts",
+        "name": "make a ch2-end save"
+      },
+      {
+        "file": "tests/zz_long.test.ts",
+        "name": "long sim"
+      },
+      {
+        "file": "tests/zz_sd.test.ts",
+        "name": "stardust loop"
+      },
+      {
+        "file": "tests/zz_seg.test.ts",
+        "name": "segment sim"
+      }
+    ]
+  },
+  "build": {
+    "log": "F:/temp/codex/sigilwright-quality-20261024/build.log",
+    "javascriptGzipKiB": 1328.9,
+    "status": "passed",
+    "command": "pnpm build",
+    "javascriptBudgetKiB": 2073.5,
+    "sharingMetadata": "passed",
+    "typecheck": "passed",
+    "remainingKiB": 744.6
+  },
+  "smoke": {
+    "browser": {
+      "channel": "msedge",
+      "version": "155.0.4283.62"
+    },
+    "screenshots": [
+      "01-title-en.png",
+      "02-settings-en.png",
+      "03-title-zh.png",
+      "04-drawn-sigil.png",
+      "05-connected-production.png",
+      "06-restored-production.png",
+      "07-library-zh.png"
+    ],
+    "build": {
+      "indexSha256": "1e07fbcc9cd1ab4f304a59fec39831d71674588afc09574b082eb10c92548e21",
+      "packageVersion": "0.4.0.6"
+    },
+    "status": "passed",
+    "visualReview": [
+      "04-drawn-sigil.png",
+      "06-restored-production.png"
+    ],
+    "checks": [
+      {
+        "name": "English title, settings and language preference survive reload"
+      },
+      {
+        "name": "Pointer drawing, solved save, library placement, actual wire and increasing mana",
+        "detail": {
+          "mana": "0.3762259200003505"
+        }
+      },
+      {
+        "name": "Confirmed save reload restores identical work, nodes and wire, with continued production"
+      },
+      {
+        "name": "Chinese knowledge library opens from the production shell"
+      }
+    ],
+    "artifacts": "F:/temp/codex/sigilwright-quality-20261024/smoke",
+    "errors": []
+  },
+  "sourceFingerprint": {
+    "algorithm": "SHA-256 of sorted path and SHA-256 pairs, UTF-8 text with LF line endings",
+    "files": 1289,
+    "sha256": "a4af2a64bac486b4be72552836cd7d50ecad8095e8c9ec43e1f1fb0a32a0ab0b"
+  }
+}

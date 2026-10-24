@@ -8,7 +8,7 @@ import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
 import {gzipSync,gunzipSync} from 'node:zlib'
 import {profiles} from './ley-diversity-profile.mjs'
-import {geometry,cost,RADIUS,EPS,BUDGET,loopPath} from './ley-diversity-geometry.mjs'
+import {geometry,RADIUS,EPS,BUDGET,loopPath} from './ley-diversity-geometry.mjs'
 import {LAWS,SCHEMES,lawFacts,settle} from './ley-diversity-rules.mjs'
 import {seeds,template,mutate} from './ley-diversity-layouts.mjs'
 const refineExisting=process.argv.includes('--refine-existing')

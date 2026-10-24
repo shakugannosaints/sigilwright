@@ -20,7 +20,13 @@ export function readSaveSynchronously(raw: string, backupPrepared=false): GameSt
   if(!backupPrepared&&typeof window!=='undefined'&&needsChapterMigrationBackup(JSON.parse(raw)))throw new Error('legacy stage requires durable backup before migration')
   validateSynchronousMigration(JSON.parse(raw))
   saveHeader(raw)
-  try{return new Game(deserialize(raw)).state}catch(error){if(String(error).includes('save.unsupported3d'))throw new Error(t('save.unsupported3d'));throw error}
+  try{return new Game(deserialize(raw)).state}catch(error){
+    if(String(error).includes('save.unsupported3d')){
+      // eslint-disable-next-line preserve-caught-error -- Compatibility consumers receive the established translated sentinel Error.
+      throw new Error(t('save.unsupported3d'))
+    }
+    throw error
+  }
 }
 
 /** Owns migration workers independently from database writes; a stuck job is never retried on the UI thread. */

@@ -259,7 +259,7 @@ function* analyzeFeatureSteps(doc: SigilDoc, f: Features, ctx: AnalyzeContext, o
   let ins: InscriptionResult | undefined
   let fin: ReturnType<typeof settle>
   let capacity = ctx.capacity
-  let geometricFour = 0
+  let geometricFour: number
   const tokens = ctx.ins && doc.ins?.text ? transliterate(doc.ins.text) : []
   if (ctx.ins && tokens.some(t => t.glyph)) {
     const raw = settle(ctx.capacity, false)

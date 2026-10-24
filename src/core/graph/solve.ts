@@ -52,6 +52,12 @@ export function topoOrder(bp: Blueprint): BPNode[] {
 /** True if adding from → to would create a cycle. */
 export function wouldCycle(bp: Blueprint, from: string, to: string): boolean {
   if (from === to) return true
+  const successors = new Map<string, string[]>()
+  for (const link of bp.links) {
+    const targets = successors.get(link.from) ?? []
+    targets.push(link.to)
+    successors.set(link.from, targets)
+  }
   const stack = [to]
   const seen = new Set<string>()
   while (stack.length) {
@@ -59,7 +65,7 @@ export function wouldCycle(bp: Blueprint, from: string, to: string): boolean {
     if (cur === from) return true
     if (seen.has(cur)) continue
     seen.add(cur)
-    for (const l of bp.links) if (l.from === cur) stack.push(l.to)
+    for (const target of successors.get(cur) ?? []) stack.push(target)
   }
   return false
 }

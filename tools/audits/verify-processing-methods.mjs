@@ -12,12 +12,12 @@ const browser=await chromium.launch({headless:true,executablePath:'C:/Program Fi
 try{
   const page=await browser.newPage({viewport:{width:1280,height:950}});page.on('pageerror',e=>errors.push(e.message))
   await page.goto(base+'/docs/reviews/2026-10-11/processing-methods/gallery.html',{waitUntil:'networkidle'})
-  const comparison=await page.evaluate(()=>window.__methodResults.rows.map(row=>({id:row.id,full:values(row,4,''),off:window.__methodResults.methods.map(m=>({method:m.id,...values(row,4,m.id)}))})))
+  const comparison=await page.evaluate(()=>window.__methodResults.rows.map(row=>({id:row.id,full:window.values(row,4,''),off:window.__methodResults.methods.map(m=>({method:m.id,...window.values(row,4,m.id)}))})))
   for(const row of comparison){const r=native.rows.find(r=>r.id===row.id);assert.ok(r)
     assert.ok(Math.abs(row.full.E-r.E)<1e-7&&Math.abs(row.full.Y-r.Y)<1e-7)
     for(const q of row.off){const a=r.ledger.find(m=>m.id===q.method);assert.ok(Math.abs(q.E-a.withoutE)<1e-7&&Math.abs(q.Y-a.withoutY)<1e-7);numeric.push({id:r.id,method:q.method})}
   }
-  for(const gate of native.gates){const actual=await page.evaluate(g=>values(window.__methodResults.rows.find(r=>r.id===g.id),g.stage,''),gate);assert.ok(Math.abs(actual.E-gate.E)<1e-7&&Math.abs(actual.Y-gate.Y)<1e-7);numeric.push({id:gate.id,stage:gate.stage})}
+  for(const gate of native.gates){const actual=await page.evaluate(g=>window.values(window.__methodResults.rows.find(r=>r.id===g.id),g.stage,''),gate);assert.ok(Math.abs(actual.E-gate.E)<1e-7&&Math.abs(actual.Y-gate.Y)<1e-7);numeric.push({id:gate.id,stage:gate.stage})}
   const routes=[...new Set(native.rows.map(r=>r.route))]
   for(const width of [1280,360,320]){
     await page.setViewportSize({width,height:950})
@@ -33,7 +33,7 @@ try{
       await page.locator('#stage').selectOption('4')
       for(const method of ['incircle','partition','spiral']){
         await page.locator('#method').selectOption(method);await page.locator('#off').check()
-        const r=await page.evaluate(()=>{const data=window.__methodResults,method=document.getElementById('method').value;return [...document.querySelectorAll('#drawings article')].every(a=>{const row=data.rows.find(r=>r.id===a.dataset.id),v=values(row,4,method);return a.querySelector('.metrics').textContent.includes(v.E.toFixed(3))&&a.querySelector('.metrics').textContent.includes(v.Y.toFixed(3))})});assert.ok(r)
+        const r=await page.evaluate(()=>{const data=window.__methodResults,method=document.getElementById('method').value;return [...document.querySelectorAll('#drawings article')].every(a=>{const row=data.rows.find(r=>r.id===a.dataset.id),v=window.values(row,4,method);return a.querySelector('.metrics').textContent.includes(v.E.toFixed(3))&&a.querySelector('.metrics').textContent.includes(v.Y.toFixed(3))})});assert.ok(r)
         states.push({width,route,method,off:true});await page.locator('#off').uncheck()
       }
       await page.locator('#method').selectOption('');await page.locator('#drawings details').evaluateAll(ds=>ds.forEach(d=>d.open=true));assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await page.locator('#drawings details').evaluateAll(ds=>ds.forEach(d=>d.open=false))

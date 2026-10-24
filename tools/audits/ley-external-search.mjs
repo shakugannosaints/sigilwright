@@ -19,7 +19,6 @@ const pick=a=>a[Math.floor(rand()*a.length)]
 const clone=x=>JSON.parse(JSON.stringify(x))
 const length=p=>Math.hypot(p.x,p.y)
 const line=(a,b,id='')=>({id,a:{...a},b:{...b}})
-const rot=(p,a)=>({x:p.x*Math.cos(a)-p.y*Math.sin(a),y:p.x*Math.sin(a)+p.y*Math.cos(a)})
 const clamp=(p,limit=.98)=>length(p)>limit?{x:p.x/length(p)*limit,y:p.y/length(p)*limit}:p
 const labelLines=ls=>ls.slice(0,18).map((l,i)=>({...l,id:`l${i}`}))
 const keyOf=g=>JSON.stringify([g.sites.map(p=>[+p.x.toFixed(9),+p.y.toFixed(9)]),g.lines.map(l=>{const n=normal(l);return n?[+n.nx.toFixed(9),+n.ny.toFixed(9),+n.c.toFixed(9)]:null})])

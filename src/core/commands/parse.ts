@@ -32,7 +32,7 @@ export function runCommand(src: string, env: CommandEnv): CommandResult {
   if (!def) return { ok: false, message: { key: 'cmd.msg.unknownVerb', params: { verb: cmd.verb } } }
   try {
     return def.run(cmd, env)
-  } catch (e) {
+  } catch {
     return { ok: false, message: { key: 'cmd.msg.syntax', params: { syntax: def.syntax } } }
   }
 }

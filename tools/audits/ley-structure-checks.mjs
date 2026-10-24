@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync,existsSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {gunzipSync} from 'node:zlib'
-import {geometry,resolveCurves,curveDistance,point,TAU,dist} from './ley-structure-geometry.mjs'
+import {geometry,resolveCurves,curveDistance,point,TAU} from './ley-structure-geometry.mjs'
 import {settle} from './ley-structure-rules.mjs'
 import {seven,seeds,mutate,rng} from './ley-structure-layouts.mjs'
 let checks=0,legalMutations=0,independentContainment=0,maxAreaError=0

@@ -22,6 +22,7 @@ export class StartupBoundary extends Component<{guard:StartupGuard;children:Reac
   render(){return this.state.failed?null:this.props.children}
 }
 export function mountGame(guard:StartupGuard):void {
+  // eslint-disable-next-line prefer-const -- attach() can synchronously stop before the React root is created.
   let root:ReturnType<typeof createRoot>|undefined
   guard.attach({stop(){
     cancelSaveLoading();stopLoop()

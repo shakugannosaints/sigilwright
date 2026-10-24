@@ -20,7 +20,7 @@ afterEach(()=>{vi.useRealTimers();vi.unstubAllGlobals();vi.clearAllMocks()})
 describe('save transport worker fallback',()=>{
   it('times out stalled direct database transactions and permits another attempt',async()=>{
     vi.useFakeTimers()
-    let release:(value:{})=>void=()=>{}
+    let release:(value:unknown)=>void=()=>{}
     indexed.read.mockImplementationOnce(()=>new Promise(resolve=>{release=resolve}))
     const transport=directSaveTransport(),pending=transport.send(),failed=expect(pending).rejects.toThrow('超时')
     await vi.advanceTimersByTimeAsync(SAVE_STORAGE_TIMEOUT_MS)

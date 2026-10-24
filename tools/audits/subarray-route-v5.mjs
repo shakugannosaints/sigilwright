@@ -785,7 +785,7 @@ try {
         const next = R.stars.all().filter(st => st.id.startsWith('s.paint') && st.requiresFlag!=='ending' && g.starReady(st.id))
           .sort((a,b) => (a.tier ?? 1) - (b.tier ?? 1))[0]
         if (!next) break
-        const started = now(), currency = g.starCurrency(next.id), cost = g.starCost(next.id)
+        const started = now(), cost = g.starCost(next.id)
         if(quoteColors){quoteColor(next.id,next.id.endsWith('.entry')?2:/\.(earth|water|wind|steam|magma|thunder|dust)$/.test(next.id)?2:next.tier===4?3:next.tier===5?5:8);continue}
         payColor(next.id)
         emit({ kind:'color-goal', id:next.id, cost, seconds:now()-started, ...summary() })
@@ -1026,7 +1026,7 @@ try {
     optimizingPost=true;sources();checkpoint('post-entry')
     for (const id of ['s.paintSeal.aether','s.paintSeal.quota4','s.paintSeal.source5','s.paintSeal.ampCapacity7']) {
       report.post.target=id
-      const started=now(),cost=g.starCost(id),currency=g.starCurrency(id)
+      const started=now(),cost=g.starCost(id)
       if(quoteColors){quoteColor(id,id.endsWith('aether')?15:id.endsWith('quota4')?30:60);checkpoint(id.split('.').at(-1));continue}
       if (!s.stars.includes(id)) {
         if (!g.starReady(id)) throw Error(`Post-graduation prerequisite ${id}`)

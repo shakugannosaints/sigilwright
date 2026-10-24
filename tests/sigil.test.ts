@@ -25,13 +25,15 @@ describe('sigil analysis — design examples', () => {
   })
 
   it('B: A + incircle = 0.84 × incircle tier', () => {
-    let { doc, id } = tri(emptyDoc())
+    const { doc: initialDoc, id } = tri(emptyDoc())
+    let doc = initialDoc
     doc = applyConstruct(doc, id, 'incircle').doc
     expect(analyze(doc, ctx).output.fire).toBeCloseTo(0.84 * INC, 6)
   })
 
   it('C: hexagram sharing ward and incircle = 2.4 × incircle tier', () => {
-    let { doc, id } = tri(emptyDoc())
+    const { doc: initialDoc, id } = tri(emptyDoc())
+    let doc = initialDoc
     doc = tri(doc, 1, P / 2 + P / 3).doc
     doc = applyConstruct(doc, id, 'incircle').doc
     const a = analyze(doc, ctx)
@@ -124,7 +126,8 @@ describe('sigil analysis — features', () => {
   })
 
   it('seed of life is detected via orbit', () => {
-    let { doc, id } = circle(emptyDoc(), 0.3)
+    const { doc: initialDoc, id } = circle(emptyDoc(), 0.3)
+    let doc = initialDoc
     doc = applyConstruct(doc, id, 'orbit').doc
     const a = analyze(doc, ctx)
     expect(a.named.map(n => n.id)).toContain('named.seed')
@@ -133,14 +136,16 @@ describe('sigil analysis — features', () => {
 
 describe('document ops', () => {
   it('editing a derived circumcircle resizes its source', () => {
-    let { doc, id } = tri(emptyDoc(), 0.5)
+    const { doc: initialDoc, id } = tri(emptyDoc(), 0.5)
+    let doc = initialDoc
     const r = applyConstruct(doc, id, 'circumcircle')
     doc = updateShape(r.doc, r.ids[0], { cx: 0, cy: 0, r: 0.7 })
     expect(doc.shapes.find(s => s.id === id)!.p.R).toBeCloseTo(0.7, 9)
   })
 
   it('rotate copies follow the source and delete as a group', () => {
-    let { doc, id } = tri(emptyDoc(), 0.3, P / 2, 0, 0.5)
+    const { doc: initialDoc, id } = tri(emptyDoc(), 0.3, P / 2, 0, 0.5)
+    let doc = initialDoc
     const r = applyConstruct(doc, id, 'rotate', { n: 3 })
     expect(r.ids.length).toBe(2)
     doc = moveShapes(r.doc, [id], { x: 0, y: 0.1 })

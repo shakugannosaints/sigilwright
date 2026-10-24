@@ -23,20 +23,21 @@ try {
   await page.route('**/encoded-review', route => route.fulfill({ contentType: 'text/html', body:
     '<!doctype html><html><head><style>html,body{margin:0;background:#000;width:100%;height:100%;overflow:hidden}video{display:block;width:100vw;height:100vh;object-fit:contain}</style></head><body><video id="video" playsinline muted src="encoded-film.mp4"></video></body></html>' }));
   await page.goto(url + 'encoded-review');
-  await page.evaluate(async () => { await video.play(); });
+  await page.evaluate(async () => { await document.getElementById('video').play(); });
   const review = path.join(output, '验收', phone ? '手机全片播放' : '成片播放'); await fs.mkdir(review, { recursive: true });
   const samples = [];
   let nextLog = 25;
   const times = [...new Set([...film.scenes.flatMap(s => s.review), film.duration - 1])].filter(t => t > 0 && t <= film.duration - 1).sort((a, b) => a - b);
   for (const t of times) {
-    await page.waitForFunction(t => video.currentTime >= t, t, { timeout: 20000 });
+    await page.waitForFunction(t => document.getElementById('video').currentTime >= t, t, { timeout: 20000 });
     await page.screenshot({ path: path.join(review, `playback-${t.toFixed(1)}.png`) });
-    const sample = await page.evaluate(() => ({ t: video.currentTime, state: video.readyState, error: video.error?.message || null }));
+    const sample = await page.evaluate(() => { const video = document.getElementById('video'); return { t: video.currentTime, state: video.readyState, error: video.error?.message || null }; });
     samples.push(sample); assert.equal(sample.error, null);
     if (t >= nextLog || t === times.at(-1)) { console.log(`Encoded playback reviewed through ${sample.t.toFixed(1)}s`); nextLog += 25; }
   }
-  await page.waitForFunction(() => video.ended, null, { timeout: 10000 });
+  await page.waitForFunction(() => document.getElementById('video').ended, null, { timeout: 10000 });
   const result = await page.evaluate(() => {
+    const video = document.getElementById('video');
     const q = video.getVideoPlaybackQuality();
     return { duration: video.duration, ended: video.ended, width: video.videoWidth, height: video.videoHeight,
       decodedFrames: q.totalVideoFrames, droppedFrames: q.droppedVideoFrames, error: video.error?.message || null };

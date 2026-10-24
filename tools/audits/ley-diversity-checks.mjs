@@ -5,7 +5,7 @@ import {readFileSync,writeFileSync} from 'node:fs'
 import {resolve} from 'node:path'
 import {createHash} from 'node:crypto'
 import {gunzipSync} from 'node:zlib'
-import {arrangement,geometry,circle,line,RADIUS,EPS,TAU,canonical} from './ley-diversity-geometry.mjs'
+import {arrangement,geometry,circle,line,RADIUS,EPS,TAU} from './ley-diversity-geometry.mjs'
 import {lawFacts,settle,SCHEMES} from './ley-diversity-rules.mjs'
 import {template,rotate} from './ley-diversity-layouts.mjs'
 const dir=resolve(process.argv[2]??'docs/reviews/2026-10-22/ley-diversity'),report=JSON.parse(gunzipSync(readFileSync(resolve(dir,'search.json.gz'))).toString())

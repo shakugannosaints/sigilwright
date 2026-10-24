@@ -7,7 +7,7 @@ import { ANALYSIS_IDLE_TIMEOUT } from '../src/core/performance'
 class FakeWorker {
   static instances: FakeWorker[] = []
   onmessage?: (event: { data: unknown }) => void
-  onerror?: () => void
+  onerror?: (event: ErrorEvent) => void
   postMessage = vi.fn()
   terminate = vi.fn()
   constructor() { FakeWorker.instances.push(this) }
@@ -75,6 +75,38 @@ it('ignores queued replies from a disposed game and supports timeout retry', () 
   expect(cache.error).toBe(true)
   expect(FakeWorker.instances[1].terminate).toHaveBeenCalled()
   cache.retry(); expect(FakeWorker.instances).toHaveLength(3)
+  expect(cache.error).toBe(false)
+  cache.dispose()
+})
+
+it('keeps native Worker failures local and ignores replies queued after completion', () => {
+  const { g, cache } = setup()
+  cache.start()
+  const worker = FakeWorker.instances[0], fail = worker.onerror!, message = worker.onmessage!
+  const request = worker.postMessage.mock.calls[0][0].requests[0]
+  message({ data: { result: { ...request, q: 0 }, done: true } })
+  const revision = cache.snapshot()
+  const event = new Event('error', { cancelable: true }) as ErrorEvent
+  fail(event)
+  message({ data: { error: 'late failure' } })
+  expect(event.defaultPrevented).toBe(true)
+  expect(cache.error).toBe(false)
+  expect(cache.snapshot()).toBe(revision)
+  expect(g.pendingCurveScores()).toEqual([])
+  vi.runOnlyPendingTimers()
+  expect(FakeWorker.instances).toHaveLength(1)
+  cache.dispose()
+})
+
+it('consumes a current native Worker error and retries with a fresh job', () => {
+  const { cache } = setup()
+  cache.start()
+  const event = new Event('error', { cancelable: true }) as ErrorEvent
+  FakeWorker.instances[0].onerror!(event)
+  expect(event.defaultPrevented).toBe(true)
+  expect(cache.error).toBe(true)
+  cache.retry()
+  expect(FakeWorker.instances).toHaveLength(2)
   expect(cache.error).toBe(false)
   cache.dispose()
 })

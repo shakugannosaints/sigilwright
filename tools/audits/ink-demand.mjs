@@ -23,7 +23,7 @@ try {
   const { executeTestCode } = await server.ssrLoadModule('/src/content/testing/cheats.ts')
   const { EconomicSigils } = await server.ssrLoadModule('/src/core/sigil/economy.ts')
   const { shapePaths } = await server.ssrLoadModule('/src/core/ink/paths.ts')
-  const { paintInterval, inkBill, colorAffinity } = await server.ssrLoadModule('/src/core/ink/pigment.ts')
+  const { paintInterval, inkBill } = await server.ssrLoadModule('/src/core/ink/pigment.ts')
   const { compressedInkFeed, INK_FEED_RATE, INK_IDLE_RATE } = await server.ssrLoadModule('/src/core/ink/production.ts')
   const { ELEMENTS } = await server.ssrLoadModule('/src/core/sigil/types.ts')
   const g = new Game()

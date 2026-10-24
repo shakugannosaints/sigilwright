@@ -8,7 +8,7 @@ const full=JSON.parse(await fs.readFile(`${temp}/full-results.json`,'utf8'));
 const numeric=JSON.parse(await fs.readFile(`${temp}/browser-numeric-results.json`,'utf8'));
 const render=JSON.parse(await fs.readFile(`${temp}/browser-render-results.json`,'utf8'));
 const csr=JSON.parse(await fs.readFile(`${temp}/browser-csr-results.json`,'utf8'));
-const profile=JSON.parse(await fs.readFile(`${temp}/profile.json`,'utf8'));
+JSON.parse(await fs.readFile(`${temp}/profile.json`,'utf8'));
 const files=await fs.readdir(temp);let maxNumericError=0,checkedSummaries=0;
 function compare(a,b,p=''){
  if(typeof a==='number'&&typeof b==='number'&&/\.center\.[xy]$|\.circumR$/.test(p)){

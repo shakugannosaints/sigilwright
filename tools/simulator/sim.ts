@@ -60,7 +60,7 @@ const polyAt = (d: SigilDoc, prim: string, cx: number, cy: number, R_: number, r
 export const BUILDERS: Builder[] = [
   { id: 'F1', delay: 0, needs: [], build: () => tri(emptyDoc()).doc },
   { id: 'F2', delay: 150, needs: [], build: () => { const t = tri(emptyDoc()); return applyConstruct(t.doc, t.id, 'incircle').doc } },
-  { id: 'F3', delay: 480, needs: [], build: () => { const t = tri(emptyDoc()); let d = tri(t.doc, 1, P / 2 + P / 3).doc; return applyConstruct(d, t.id, 'incircle').doc } },
+  { id: 'F3', delay: 480, needs: [], build: () => { const t = tri(emptyDoc()); const d = tri(t.doc, 1, P / 2 + P / 3).doc; return applyConstruct(d, t.id, 'incircle').doc } },
   {
     // Concentric rings: the echo rule is found by experimenting (delay models the search).
     id: 'F4', delay: 900, needs: [], build: () => {
@@ -610,7 +610,10 @@ export function runSim(opts: SimOpts = {}) {
     }
     if (aetherSlot >= 0 && g.hasResearch('r.arc') && g.state.designs['el-aether'].name !== 'el-aether4') {
       const a4 = AETHER_DOC4()
-      if (new Decimal(rateOf(a4).r.aether ?? 0).gt(rateOf(g.state.designs['el-aether'].doc).r.aether ?? 0)) g.saveDesign('el-aether', a4), g.state.designs['el-aether'].name = 'el-aether4'
+      if (new Decimal(rateOf(a4).r.aether ?? 0).gt(rateOf(g.state.designs['el-aether'].doc).r.aether ?? 0)) {
+        g.saveDesign('el-aether', a4)
+        g.state.designs['el-aether'].name = 'el-aether4'
+      }
     }
     if (opts.expert && aetherSlot >= 0 && evalDue && fullEval) {
       let v = new Decimal(rateOf(g.state.designs['el-aether'].doc).r.aether ?? 0)

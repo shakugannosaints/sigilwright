@@ -19,7 +19,9 @@ export class CurveScores {
   private changed() { this.revision++; for (const listener of this.listeners) listener() }
   pending() { return this.g.state.ward >= 4 && this.g.pendingCurveScores().length > 0 }
   start = () => {
-    if (this.busy || this.error || !this.pending()) return
+    if (this.busy || this.error || this.g.state.ward < 4) return
+    const requests = this.g.pendingCurveScores()
+    if (!requests.length) return
     // Cold production and curve certification otherwise solve the same large
     // deployed drawings concurrently. Let the shell hand off production first;
     // its later curve results can also make this independent job unnecessary.
@@ -27,29 +29,28 @@ export class CurveScores {
       n.type === 'sigil' && !!n.design && this.g.designReady(n.design) && !this.g.peekProductionShape(n.design))) {
       clearTimeout(this.timer); this.timer = setTimeout(this.start, 250); return
     }
-    const requests = this.g.pendingCurveScores()
     const generation = ++this.generation
     this.busy = true
     const finish = () => {
-      if (generation !== this.generation) return
+      if (generation !== this.generation || !this.busy) return
       clearTimeout(this.timer); this.worker?.terminate(); this.worker = undefined; this.busy = false
       this.changed()
       // Edits made while running invalidate individual replies and become the next bounded job.
       if (!this.error) this.timer = setTimeout(this.start, 0)
     }
-    const fail = () => { if (generation === this.generation) { this.error = true; finish() } }
+    const fail = () => { if (generation === this.generation && this.busy) { this.error = true; finish() } }
     if (typeof Worker !== 'undefined') {
       try {
         this.worker = new Worker(new URL('../compute.worker.ts', import.meta.url), { type: 'module', name: 'curve' })
         this.worker.onmessage = ({ data }: MessageEvent<{ result?: CurveScoreResult; done?: boolean; error?: string }>) => {
-          if (generation !== this.generation) return
+          if (generation !== this.generation || !this.busy) return
           clearTimeout(this.timer)
           if (data.error) { fail(); return }
           if (data.result) { this.g.rememberCurveScore(data.result); this.changed() }
           if (data.done) finish()
           else this.timer = setTimeout(fail, ANALYSIS_IDLE_TIMEOUT)
         }
-        this.worker.onerror = fail
+        this.worker.onerror = event => { event.preventDefault(); fail() }
         this.timer = setTimeout(fail, ANALYSIS_IDLE_TIMEOUT)
         this.worker.postMessage({ snapshot: analysisSnapshot(this.g), requests })
       } catch { fail() }

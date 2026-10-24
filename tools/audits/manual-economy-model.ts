@@ -333,8 +333,8 @@ export function independentProduction(g: Game): Record<string, Decimal> {
 
 export interface Plan { main: number; aether: number; mainAmps: number; aetherAmps: number; share: number; amp: string }
 export function planRates(g: Game, mg: DFlow, ag: DFlow, a: ReturnType<Game['analyzeDoc']> | undefined, p: Plan) {
-  let m = merged(scaled(mg, p.main), scaled(ag, p.aether)), ether = zero()
-  ether = oneElement(m, 'aether'); m = assembled(new Map([...history(m)].map(([n, part]) => [n, { ...part, aether: new Decimal(0) }])))
+  let m = merged(scaled(mg, p.main), scaled(ag, p.aether))
+  let ether = oneElement(m, 'aether'); m = assembled(new Map([...history(m)].map(([n, part]) => [n, { ...part, aether: new Decimal(0) }])))
   if (a) {
     for (let j = 0; j < p.mainAmps; j++) m = amplify(g, m, a).flow
     for (let j = 0; j < p.aetherAmps; j++) ether = amplify(g, ether, a).flow
@@ -365,7 +365,7 @@ export function fastestPlan(g: Game, main: ReturnType<Game['analyzeDoc']>, aethe
   const pool = [{ name: '无放大器', a: undefined }, ...amps]
   // Prefixes implement the same hand recurrence once per source count, not per allocation.
   const prefixes = pool.map(amp => Array.from({ length: S + 1 }, (_, m) => Array.from({ length: S + 1 - m }, (_, e) => {
-    let f = merged(scaled(mg, m), scaled(ag, e)), af = zero()
+    const f = merged(scaled(mg, m), scaled(ag, e)), af = zero()
     af.aether = f.aether; f.aether = new Decimal(0)
     const mf = [f], ef = [af]
     for (let j = 1; j <= S; j++) {

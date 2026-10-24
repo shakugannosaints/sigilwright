@@ -7,6 +7,7 @@ export const GAME_SHARING_FILE = 'game-sharing.json'
 export const MAX_SHARE_IMAGE_BYTES = 8 * 1024 * 1024
 const MAX_SNAPSHOT_BYTES = 128 * 1024
 const DIGEST = /^sha256:[a-f0-9]{64}$/
+// eslint-disable-next-line no-control-regex -- Reject control characters in published asset paths.
 const PROJECT_IMAGE = /^assets\/(?!.*(?:^|\/)\.\.?(?:\/|$))[^\\%?#\u0000-\u001f]+\.png$/i
 const PLATFORMS = ['x', 'facebook', 'reddit', 'discord']
 export class GameSharingValidationError extends Error {}
@@ -18,6 +19,7 @@ function exact(value, keys, message = 'Game sharing metadata is invalid') {
   if (!record(value) || Object.keys(value).some(key => !keys.includes(key))) fail(message)
 }
 function text(value, maximum, required = false) {
+  // eslint-disable-next-line no-control-regex -- Reject XML-incompatible controls while retaining tabs and newlines.
   if (typeof value !== 'string' || value.length > maximum || (required && !value.trim()) || /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(value)) fail()
   return value
 }

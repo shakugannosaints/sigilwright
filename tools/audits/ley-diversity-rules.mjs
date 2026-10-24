@@ -1,6 +1,6 @@
 /** Frozen prototype laws, all at full strength. Independent of native drawing
  * internals, colours, blueprint names, and the seed-template family. */
-import {TAU,RADIUS,EPS,dist,mod,angleGap,curveDistance,separatedCount} from './ley-diversity-geometry.mjs'
+import {TAU,RADIUS,EPS,dist,mod,curveDistance,separatedCount} from './ley-diversity-geometry.mjs'
 export const LAWS=[
   {id:'line',name:'共线',g:.45,m:.35,T:0,condition:'至少三处有效阵位穿心共线；支撑从第三处起计，最多三份。'},
   {id:'cross',name:'交汇',g:.15,m:.65,T:0,condition:'两条以上得到阵位支撑的轮廓穿心交汇，方向相隔至少15度；最多三份。'},
@@ -49,7 +49,7 @@ const equallySpaced=sites=>{
 }
 
 export function lawFacts(layout,geom) {
-  const sites=layout.sites,n=sites.length,valid=geom.nodes.filter(p=>p.valid).map(p=>p.i),curves=geom.curves
+  const sites=layout.sites,valid=geom.nodes.filter(p=>p.valid).map(p=>p.i),curves=geom.curves
   const proofs=[],groups=[],centres=[{x:0,y:0,frame:'mother',r:1}]
   for(const c of curves.filter(c=>c.type==='circle').sort((a,b)=>b.r-a.r||a.x-b.x||a.y-b.y))if(!centres.some(p=>dist(p,c)<EPS))centres.push({x:c.x,y:c.y,frame:c.id,r:c.r})
   const add=(law,members,strength=1,complete=true,reference=[])=>{

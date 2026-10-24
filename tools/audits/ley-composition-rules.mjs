@@ -1,6 +1,6 @@
 /** Isolated second-stage experiment. Explicit paid backbone lines join whole local units.
  * Local array analysis and production stay in ley-structure-profile. */
-import {geometry,resolveCurves,curveDistance,within,point,TAU,dist,mod,constraints,svgCurve} from './ley-structure-geometry.mjs'
+import {geometry,resolveCurves,curveDistance,point,TAU,dist,mod,constraints,svgCurve} from './ley-structure-geometry.mjs'
 import {settle} from './ley-structure-rules.mjs'
 
 export const CONTRACTS={

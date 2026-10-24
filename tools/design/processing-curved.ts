@@ -65,7 +65,8 @@ export function outlinesFor(doc:SigilDoc,active:Set<string>):Outline[] {
     for(const e of component)visited.add(e)
     if(component.some(e=>ends[e].some(n=>incident[n].length!==2)))continue
     const curves:Extract<Curve,{t:'seg'}>[]=[],sources:string[]=[],points:V2[]=[]
-    let e=start,n=ends[e][0],first=n
+    let e=start,n=ends[e][0]
+    const first=n
     do{
       const next=ends[e][0]===n?ends[e][1]:ends[e][0]
       points.push(nodes[n]);curves.push({t:'seg',a:nodes[n],b:nodes[next]});sources.push(segments[e].source)

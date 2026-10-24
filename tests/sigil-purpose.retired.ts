@@ -14,7 +14,7 @@ import { settleEconomy } from '../src/core/sigil/economy'
 const ctx = defaultContext({ capacity: 355, precision: .00001, wardTier: 6, ruleState: () => 'mastered',
   ink: { coverage: .1, power: 1, similar: true, opposite: true, geometry: true, processingStage: 6, processingMethods: 4 } })
 function circles() {
-  let d = addShape(emptyDoc(), 'circle', { cx: -.2, cy: 0, r: .5 }).doc
+  const d = addShape(emptyDoc(), 'circle', { cx: -.2, cy: 0, r: .5 }).doc
   return addShape(d, 'circle', { cx: .2, cy: 0, r: .5 }).doc
 }
 function game() {

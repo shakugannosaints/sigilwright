@@ -60,7 +60,7 @@ try {
         nodes: layouts[r.layout].points.length, strokes: layouts[r.layout].lines.length, input: 'actual', sourceOverCapacity: amp.sourceRatio,
         probe: true, winners: { crafted: r.crafted, challenger: r.challenger } }))
       for (const row of [...rows, ...probes]) {
-        for (const [category, plan] of Object.entries(row.winners)) {
+        for (const plan of Object.values(row.winners)) {
           const layout = layouts[plan.layout], analysis = layout.analysis[meta.id][row.variant], mul = analysis.mul
           assert.equal(layout.points.length, row.nodes); assert.equal(layout.lines.length, row.strokes)
           assert.equal(new Set([plan.source, ...plan.groups.flat()]).size, row.nodes)

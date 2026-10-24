@@ -8,11 +8,12 @@
 
 ## 开发
 
-使用 Node.js 20.19+ 或 22.12+ 与 pnpm 10.18.0。Windows 请在 NTFS 目录安装依赖和构建。
+使用 Node.js 20.19+、22.13+ 或 24+ 与 pnpm 10.18.0。Windows 请在 NTFS 目录安装依赖和构建。
 
 ```powershell
 pnpm install --frozen-lockfile
 pnpm dev
+pnpm lint
 pnpm typecheck
 pnpm test
 pnpm build
@@ -22,6 +23,8 @@ pnpm smoke
 开发服务默认使用 3000 端口，可通过 HOST／PORT 环境变量调整。生产构建输出到 dist；本地构建不执行部署。
 
 完整回归默认最多使用 4 个测试 worker，控制几何解算的并行 CPU 与内存开销；可通过 `pnpm test --maxWorkers=1` 限制为一个 worker 复核失败项。单项测试沿用各自的超时预算。
+
+`pnpm lint` 检查游戏源码、测试、脚本及开发工具，采用 ESLint／TypeScript 推荐规则和 React Hook 调用顺序检查。`pnpm lint:hooks` 提供依赖数组专项诊断；审阅时结合 Game 的可变状态、语言切换与几何版本键判断更新时机。规则范围与本轮优化见 [代码质量审计](docs/reviews/2026-10-24/code-quality/README.md)。
 
 `pnpm smoke` 使用已构建的 `dist`，在独立浏览器上下文中验证桌面新档绘图、保存、蓝图生产和刷新恢复，并保存截图与结构化结果。浏览器检查的具体配置及证据范围见 [验证基线](docs/reviews/2026-10-24/validation-baseline/README.md)。
 

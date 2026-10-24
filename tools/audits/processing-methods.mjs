@@ -9,7 +9,9 @@ mkdirSync(temp,{recursive:true})
 const server=await createServer({configFile:false,cacheDir:temp+'/vite',server:{middlewareMode:true,hmr:false,ws:false,watch:null},appType:'custom'})
 try{
   await server.ssrLoadModule('/src/content/index.ts')
-  const m=await server.ssrLoadModule('/tools/design/processing-methods.ts'),c=await server.ssrLoadModule('/tools/design/processing-methods-cases.ts'),b=await server.ssrLoadModule('/tools/design/processing-combinations.ts'),curved=await server.ssrLoadModule('/tools/design/processing-curved.ts')
+  const m=await server.ssrLoadModule('/tools/design/processing-methods.ts'),c=await server.ssrLoadModule('/tools/design/processing-methods-cases.ts')
+  await server.ssrLoadModule('/tools/design/processing-combinations.ts')
+  const curved=await server.ssrLoadModule('/tools/design/processing-curved.ts')
   const {inkBill,pigmentTotals,validInkBands}=await server.ssrLoadModule('/src/core/ink/pigment.ts'),{inkTotal}=await server.ssrLoadModule('/src/core/ink/types.ts'),{shapePaths}=await server.ssrLoadModule('/src/core/ink/paths.ts')
   const {exportDesignPackage,importDesignPackage}=await server.ssrLoadModule('/src/core/save/designPackage.ts')
   const checks=[],rows=[],search=[]

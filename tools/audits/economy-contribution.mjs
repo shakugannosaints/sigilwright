@@ -54,7 +54,7 @@ try {
   await server.ssrLoadModule('/src/content/index.ts')
   const { default: Decimal } = await server.ssrLoadModule('break_eternity.js')
   const { Game } = await server.ssrLoadModule('/src/core/economy/game.ts')
-  const { deserialize, serialize } = await server.ssrLoadModule('/src/core/save/save.ts')
+  const { deserialize } = await server.ssrLoadModule('/src/core/save/save.ts')
   const { R } = await server.ssrLoadModule('/src/core/registry/index.ts')
   const { EconomicSigils } = await server.ssrLoadModule('/src/core/sigil/economy.ts')
   const { ELEMENTS } = await server.ssrLoadModule('/src/core/sigil/types.ts')

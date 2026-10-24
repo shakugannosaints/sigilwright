@@ -2,18 +2,25 @@
 // control is fully on screen and unobstructed, no internal i18n key leaks into
 // visible text, and every button has an accessible name.
 // Usage: LAYOUT_SAVES="early:/tmp/a.txt,late:/tmp/b.txt" node scripts/layout_check.mjs
-import { chromium } from 'playwright'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { assertLayoutCoverage, launchLayoutBrowser, layoutCheckOptions } from './layout-check-options.mjs'
 const URL = process.env.PROBE_URL ?? 'http://127.0.0.1:3000/'
-const OUT = '/tmp/layout'
+const options = layoutCheckOptions()
+const OUT = options.out
+const VIEWPORTS = options.viewports
+const SCALES = options.scales
+const SAVES = options.saves.map(({ name, path }) => {
+  const save = readFileSync(path, 'utf8').trim()
+  if (!save) throw new Error(`LAYOUT_SAVES file is empty: ${path}`)
+  return { name, save }
+})
 mkdirSync(OUT, { recursive: true })
-const VIEWPORTS = (process.env.LAYOUT_VP ?? '1280x720,1366x768,1440x900,1920x1080').split(',').map(s => s.split('x').map(Number))
-const SCALES = (process.env.LAYOUT_SCALES ?? '0.9,1,1.1').split(',').map(Number)
-const SAVES = (process.env.LAYOUT_SAVES ?? '').split(',').filter(Boolean).map(s => { const [name, path] = s.split(':'); return { name, save: readFileSync(path, 'utf8').trim() } })
 const VIEWS = ['studio', 'blueprint', 'codex', 'stars', 'ley', 'album']
-const browser = await chromium.launch({ executablePath: process.env.CHROME ?? '/usr/bin/chromium', args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] })
+const { chromium } = await import('playwright')
+const browser = await launchLayoutBrowser(chromium)
 const failures = []
 let checks = 0
+try {
 for (const { name, save } of SAVES) for (const [w, h] of VIEWPORTS) for (const scale of SCALES) {
   const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 })
   await page.addInitScript(([s, sc]) => {
@@ -77,8 +84,11 @@ for (const { name, save } of SAVES) for (const [w, h] of VIEWPORTS) for (const s
   }
   await page.close()
 }
-await browser.close()
+} finally {
+  await browser.close()
+}
+assertLayoutCoverage(checks)
 writeFileSync(`${OUT}/report.json`, JSON.stringify(failures, null, 1))
 console.log(`checks ${checks}, failing ${failures.length}`)
 for (const f of failures.slice(0, 40)) console.log(f.tag, '\n   ' + f.res.slice(0, 8).join('\n   '))
-process.exit(failures.length ? 1 : 0)
+process.exitCode = failures.length ? 1 : 0

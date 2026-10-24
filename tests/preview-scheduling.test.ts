@@ -3,6 +3,7 @@ import { expect, it, vi } from 'vitest'
 const jobs = vi.hoisted(() => ({ compute: vi.fn(), hintSteps: vi.fn(), passes: [] as number[] }))
 vi.mock('../src/ui/studio/preview', async importOriginal => ({ ...await importOriginal<typeof import('../src/ui/studio/preview')>(), PreviewEngine: class {
   compute = jobs.compute;
+  // eslint-disable-next-line require-yield -- Cached previews complete the generator immediately.
   *computeSteps(request: unknown) { return jobs.compute(request) }
   hintSteps = jobs.hintSteps
 } }))
