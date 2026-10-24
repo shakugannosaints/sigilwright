@@ -59,6 +59,35 @@ WebKit 通过 `PLAYWRIGHT_BROWSERS_PATH` 选择已安装的浏览器目录；`MO
 
 新布局提供更大的画布，像素量随实际容器增加。绘图耗时是单帧记录值；输入分位数来自三轮测量。完整数据见 [性能记录](pan-performance.json)，每帧上限继续为 4,194,304 像素。
 
+## 通关档工具栏边界回归
+
+修复前源码：`9412f643`。
+
+七件毕业作品完成的校准档 `2026-10-20/amplifier-campaign/data/ordinary-graduated.txt.gz` 同时开放染色与对称工具。原布局预算漏算了手机按钮之间的 2 px 间距，并把染色按钮计入了分隔线后的分区，造成分区换列数量偏小。
+
+布局现按前置工具、图元、后置工具分别计算列数，计入边框、内边距和分隔线。390／430 px 手机使用两排，320／360 px 手机在分组折叠后采用三排；触区保持 44×44 px。
+
+| 视口宽度 | 修复前吸附按钮右缘 | 修复后右缘 |
+| --- | --- | --- |
+| 320 px | 353 px | 285 px |
+| 390 px | 399 px | 366 px |
+| 430 px | 445 px | 409 px |
+
+| 390 px 修复前 | 390 px 修复后 | 320 px 修复后 |
+| --- | --- | --- |
+| ![通关档工具栏原布局](toolbar-before-390.png) | ![通关档双排工具栏](toolbar-after-390.png) | ![窄屏三排工具栏](toolbar-after-320.png) |
+
+```powershell
+node tools/audits/studio-toolbar.mjs http://127.0.0.1:5195 F:/temp/codex/sigilwright-toolbar-fix-20261025
+$env:TOOLBAR_ENGINE='webkit'
+node tools/audits/studio-toolbar.mjs http://127.0.0.1:5195 F:/temp/codex/sigilwright-toolbar-fix-20261025
+pnpm exec vitest run tests/toolbar-layout.test.ts
+```
+
+该回归覆盖八种尺寸、中英文、100%／150% 字体，逐一检查工具按钮边界、触区及最右侧吸附按钮点按，并检查折叠菜单和染色返回。WebKit 批量切换尺寸时曾被性能提醒弹窗中断；布局夹具通过现有设置关闭性能提醒，独立执行工具栏检查。播放器及音频上下文沿用统一静音保护。
+
+Edge 与 WebKit 各通过 32 组布局、137 项检查，页面异常均为 0，完整解锁与通关状态通过夹具初始化校验。布局单测 8 项、`pnpm lint` 和 `pnpm build` 通过；布局快照见 [回归记录](toolbar-results.json)，对照测量见 [修复前边界](toolbar-before.json)。
+
 ## 后续实机核验
 
 Safari 真机软键盘与安全区、系统分享面板、Android 文件应用，以及设备温升和长时间内存占用列为后续实机核验项。自动化记录覆盖浏览器实现与可复现交互；新档到毕业的真人流程属于独立验收范围。

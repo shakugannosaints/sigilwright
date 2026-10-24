@@ -111,7 +111,7 @@ function DrawingToolbar() {
   const [stage, setStage] = useState({ w: 10000, h: 10000 })
   const scale = useUI(s => s.settings.uiScale)
   const fontScale = useUI(s => s.settings.fontScale)
-  // Desktop: a vertical rail along the left edge. Phone: one row along the bottom edge.
+  // Desktop: a vertical rail along the left edge. Phone: rows along the bottom edge.
   const mobile = useDevice(d => d.mobile)
   const avail = mobile ? stage.w - 16 : (stage.h - 28) / scale
   const ref = popDis.ref
@@ -127,7 +127,7 @@ function DrawingToolbar() {
   for (const g of groups) if (g.prims.some(p => p.id === st.tool)) lastInGroup[g.id] = st.tool
   const symOn = game.isUnlocked('tool', 'symbrush')
   const paintOn = game.isUnlocked('tool', 'paint')
-  const { lanes, collapsed } = toolbarLayout(groups.map(g => ({ id: g.id, count: g.prims.length })), 4 + Number(paintOn) + Number(symOn), avail, mobile)
+  const { lanes, collapsed } = toolbarLayout(groups.map(g => ({ id: g.id, count: g.prims.length })), 2 + Number(paintOn), 4 + Number(symOn), avail, mobile)
   // Flyouts open beyond the complete rail, then fit the current canvas bounds.
   useLayoutEffect(() => {
     const rail = ref.current

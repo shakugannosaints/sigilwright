@@ -1,0 +1,2279 @@
+{
+  "beforeRevision": "9412f643",
+  "source": "docs/reviews/2026-10-20/amplifier-campaign/data/ordinary-graduated.txt.gz",
+  "sourceSHA256": "b1b5d7fe4ef88c0185bafaab21e8c59fdb2af95b121211bbcc6ddc6c17b9bbab",
+  "engines": [
+    {
+      "engine": "chromium",
+      "version": "156.0.4314.42",
+      "completion": {
+        "graduated": 7,
+        "ending": true,
+        "paint": true,
+        "symmetry": true
+      },
+      "checks": 137,
+      "errors": [],
+      "performanceWarnings": false,
+      "realDevices": 0,
+      "layouts": [
+        {
+          "w": 320,
+          "h": 568,
+          "locale": "zh-CN",
+          "fontScale": 1,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 30,
+            "right": 290,
+            "top": 316,
+            "bottom": 462,
+            "width": 260,
+            "height": 146
+          },
+          "rows": "44px 44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 35,
+            "right": 285
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 241,
+            "right": 285,
+            "top": 367,
+            "bottom": 411,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 320,
+          "h": 568,
+          "locale": "zh-CN",
+          "fontScale": 1.5,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 30,
+            "right": 290,
+            "top": 316,
+            "bottom": 462,
+            "width": 260,
+            "height": 146
+          },
+          "rows": "44px 44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 35,
+            "right": 285
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 241,
+            "right": 285,
+            "top": 367,
+            "bottom": 411,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 320,
+          "h": 568,
+          "locale": "en-US",
+          "fontScale": 1,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 30,
+            "right": 290,
+            "top": 316,
+            "bottom": 462,
+            "width": 260,
+            "height": 146
+          },
+          "rows": "44px 44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 35,
+            "right": 285
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 241,
+            "right": 285,
+            "top": 367,
+            "bottom": 411,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 320,
+          "h": 568,
+          "locale": "en-US",
+          "fontScale": 1.5,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 30,
+            "right": 290,
+            "top": 316,
+            "bottom": 462,
+            "width": 260,
+            "height": 146
+          },
+          "rows": "44px 44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 35,
+            "right": 285
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 241,
+            "right": 285,
+            "top": 367,
+            "bottom": 411,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 360,
+          "h": 800,
+          "locale": "zh-CN",
+          "fontScale": 1,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 50,
+            "right": 310,
+            "top": 548,
+            "bottom": 694,
+            "width": 260,
+            "height": 146
+          },
+          "rows": "44px 44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 55,
+            "right": 305
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 261,
+            "right": 305,
+            "top": 599,
+            "bottom": 643,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 360,
+          "h": 800,
+          "locale": "zh-CN",
+          "fontScale": 1.5,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 50,
+            "right": 310,
+            "top": 548,
+            "bottom": 694,
+            "width": 260,
+            "height": 146
+          },
+          "rows": "44px 44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 55,
+            "right": 305
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 261,
+            "right": 305,
+            "top": 599,
+            "bottom": 643,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 360,
+          "h": 800,
+          "locale": "en-US",
+          "fontScale": 1,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 50,
+            "right": 310,
+            "top": 548,
+            "bottom": 694,
+            "width": 260,
+            "height": 146
+          },
+          "rows": "44px 44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 55,
+            "right": 305
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 261,
+            "right": 305,
+            "top": 599,
+            "bottom": 643,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 360,
+          "h": 800,
+          "locale": "en-US",
+          "fontScale": 1.5,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 50,
+            "right": 310,
+            "top": 548,
+            "bottom": 694,
+            "width": 260,
+            "height": 146
+          },
+          "rows": "44px 44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 55,
+            "right": 305
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 261,
+            "right": 305,
+            "top": 599,
+            "bottom": 643,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 390,
+          "h": 844,
+          "locale": "zh-CN",
+          "fontScale": 1,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 19,
+            "right": 371,
+            "top": 638,
+            "bottom": 738,
+            "width": 352,
+            "height": 100
+          },
+          "rows": "44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 24,
+            "right": 366
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 322,
+            "right": 366,
+            "top": 643,
+            "bottom": 687,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 390,
+          "h": 844,
+          "locale": "zh-CN",
+          "fontScale": 1.5,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 19,
+            "right": 371,
+            "top": 638,
+            "bottom": 738,
+            "width": 352,
+            "height": 100
+          },
+          "rows": "44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 24,
+            "right": 366
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 322,
+            "right": 366,
+            "top": 643,
+            "bottom": 687,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 390,
+          "h": 844,
+          "locale": "en-US",
+          "fontScale": 1,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 19,
+            "right": 371,
+            "top": 638,
+            "bottom": 738,
+            "width": 352,
+            "height": 100
+          },
+          "rows": "44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 24,
+            "right": 366
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 322,
+            "right": 366,
+            "top": 643,
+            "bottom": 687,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 390,
+          "h": 844,
+          "locale": "en-US",
+          "fontScale": 1.5,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 19,
+            "right": 371,
+            "top": 638,
+            "bottom": 738,
+            "width": 352,
+            "height": 100
+          },
+          "rows": "44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 24,
+            "right": 366
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 322,
+            "right": 366,
+            "top": 643,
+            "bottom": 687,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 430,
+          "h": 932,
+          "locale": "zh-CN",
+          "fontScale": 1,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 16,
+            "right": 414,
+            "top": 726,
+            "bottom": 826,
+            "width": 398,
+            "height": 100
+          },
+          "rows": "44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 21,
+            "right": 409
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 365,
+            "right": 409,
+            "top": 731,
+            "bottom": 775,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 430,
+          "h": 932,
+          "locale": "zh-CN",
+          "fontScale": 1.5,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 16,
+            "right": 414,
+            "top": 726,
+            "bottom": 826,
+            "width": 398,
+            "height": 100
+          },
+          "rows": "44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 21,
+            "right": 409
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 365,
+            "right": 409,
+            "top": 731,
+            "bottom": 775,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 430,
+          "h": 932,
+          "locale": "en-US",
+          "fontScale": 1,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 16,
+            "right": 414,
+            "top": 726,
+            "bottom": 826,
+            "width": 398,
+            "height": 100
+          },
+          "rows": "44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 21,
+            "right": 409
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 365,
+            "right": 409,
+            "top": 731,
+            "bottom": 775,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 430,
+          "h": 932,
+          "locale": "en-US",
+          "fontScale": 1.5,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 16,
+            "right": 414,
+            "top": 726,
+            "bottom": 826,
+            "width": 398,
+            "height": 100
+          },
+          "rows": "44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 21,
+            "right": 409
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 365,
+            "right": 409,
+            "top": 731,
+            "bottom": 775,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 844,
+          "h": 390,
+          "locale": "zh-CN",
+          "fontScale": 1,
+          "mobile": true,
+          "short": true,
+          "rail": {
+            "left": 6,
+            "right": 60,
+            "top": 99,
+            "bottom": 340,
+            "width": 54,
+            "height": 241
+          },
+          "rows": "repeat(2, 44px)",
+          "overflow": false,
+          "toolBounds": {
+            "left": 11,
+            "right": 55
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 11,
+            "right": 55,
+            "top": 1076,
+            "bottom": 1120,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 844,
+          "h": 390,
+          "locale": "zh-CN",
+          "fontScale": 1.5,
+          "mobile": true,
+          "short": true,
+          "rail": {
+            "left": 6,
+            "right": 60,
+            "top": 99,
+            "bottom": 340,
+            "width": 54,
+            "height": 241
+          },
+          "rows": "repeat(2, 44px)",
+          "overflow": false,
+          "toolBounds": {
+            "left": 11,
+            "right": 55
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 11,
+            "right": 55,
+            "top": 1076,
+            "bottom": 1120,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 844,
+          "h": 390,
+          "locale": "en-US",
+          "fontScale": 1,
+          "mobile": true,
+          "short": true,
+          "rail": {
+            "left": 6,
+            "right": 60,
+            "top": 99,
+            "bottom": 340,
+            "width": 54,
+            "height": 241
+          },
+          "rows": "repeat(2, 44px)",
+          "overflow": false,
+          "toolBounds": {
+            "left": 11,
+            "right": 55
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 11,
+            "right": 55,
+            "top": 291,
+            "bottom": 335,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 844,
+          "h": 390,
+          "locale": "en-US",
+          "fontScale": 1.5,
+          "mobile": true,
+          "short": true,
+          "rail": {
+            "left": 6,
+            "right": 60,
+            "top": 99,
+            "bottom": 340,
+            "width": 54,
+            "height": 241
+          },
+          "rows": "repeat(2, 44px)",
+          "overflow": false,
+          "toolBounds": {
+            "left": 11,
+            "right": 55
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 11,
+            "right": 55,
+            "top": 291,
+            "bottom": 335,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 820,
+          "h": 1180,
+          "locale": "zh-CN",
+          "fontScale": 1,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 119,
+            "right": 701,
+            "top": 974,
+            "bottom": 1074,
+            "width": 582,
+            "height": 100
+          },
+          "rows": "44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 124,
+            "right": 696
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 652,
+            "right": 696,
+            "top": 979,
+            "bottom": 1023,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 820,
+          "h": 1180,
+          "locale": "zh-CN",
+          "fontScale": 1.5,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 119,
+            "right": 701,
+            "top": 974,
+            "bottom": 1074,
+            "width": 582,
+            "height": 100
+          },
+          "rows": "44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 124,
+            "right": 696
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 652,
+            "right": 696,
+            "top": 979,
+            "bottom": 1023,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 820,
+          "h": 1180,
+          "locale": "en-US",
+          "fontScale": 1,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 119,
+            "right": 701,
+            "top": 974,
+            "bottom": 1074,
+            "width": 582,
+            "height": 100
+          },
+          "rows": "44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 124,
+            "right": 696
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 652,
+            "right": 696,
+            "top": 979,
+            "bottom": 1023,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 820,
+          "h": 1180,
+          "locale": "en-US",
+          "fontScale": 1.5,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 119,
+            "right": 701,
+            "top": 974,
+            "bottom": 1074,
+            "width": 582,
+            "height": 100
+          },
+          "rows": "44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 124,
+            "right": 696
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 652,
+            "right": 696,
+            "top": 979,
+            "bottom": 1023,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 1180,
+          "h": 820,
+          "locale": "zh-CN",
+          "fontScale": 1,
+          "mobile": false,
+          "short": false,
+          "rail": {
+            "left": 14,
+            "right": 100,
+            "top": 275.578125,
+            "bottom": 763.578125,
+            "width": 86,
+            "height": 488
+          },
+          "rows": "36px 36px 9px 36px 36px 36px 36px 36px 36px 36px 9px 36px 36px 36px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 20,
+            "right": 94
+          },
+          "minButtonSize": [
+            36,
+            36
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 20,
+            "right": 56,
+            "top": 721.578125,
+            "bottom": 757.578125,
+            "width": 36,
+            "height": 36
+          }
+        },
+        {
+          "w": 1180,
+          "h": 820,
+          "locale": "zh-CN",
+          "fontScale": 1.5,
+          "mobile": false,
+          "short": false,
+          "rail": {
+            "left": 14,
+            "right": 100,
+            "top": 302.390625,
+            "bottom": 790.390625,
+            "width": 86,
+            "height": 488
+          },
+          "rows": "36px 36px 9px 36px 36px 36px 36px 36px 36px 36px 9px 36px 36px 36px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 20,
+            "right": 94
+          },
+          "minButtonSize": [
+            36,
+            36
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 20,
+            "right": 56,
+            "top": 748.390625,
+            "bottom": 784.390625,
+            "width": 36,
+            "height": 36
+          }
+        },
+        {
+          "w": 1180,
+          "h": 820,
+          "locale": "en-US",
+          "fontScale": 1,
+          "mobile": false,
+          "short": false,
+          "rail": {
+            "left": 14,
+            "right": 100,
+            "top": 294.359375,
+            "bottom": 782.359375,
+            "width": 86,
+            "height": 488
+          },
+          "rows": "36px 36px 9px 36px 36px 36px 36px 36px 36px 36px 9px 36px 36px 36px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 20,
+            "right": 94
+          },
+          "minButtonSize": [
+            36,
+            36
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 20,
+            "right": 56,
+            "top": 740.359375,
+            "bottom": 776.359375,
+            "width": 36,
+            "height": 36
+          }
+        },
+        {
+          "w": 1180,
+          "h": 820,
+          "locale": "en-US",
+          "fontScale": 1.5,
+          "mobile": false,
+          "short": false,
+          "rail": {
+            "left": 14,
+            "right": 100,
+            "top": 378.015625,
+            "bottom": 752.015625,
+            "width": 86,
+            "height": 374
+          },
+          "rows": "36px 36px 9px 36px 36px 36px 36px 9px 36px 36px 36px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 20,
+            "right": 94
+          },
+          "minButtonSize": [
+            36,
+            36
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 20,
+            "right": 56,
+            "top": 710.015625,
+            "bottom": 746.015625,
+            "width": 36,
+            "height": 36
+          }
+        },
+        {
+          "w": 1440,
+          "h": 900,
+          "locale": "zh-CN",
+          "fontScale": 1,
+          "mobile": false,
+          "short": false,
+          "rail": {
+            "left": 14,
+            "right": 100,
+            "top": 315.578125,
+            "bottom": 803.578125,
+            "width": 86,
+            "height": 488
+          },
+          "rows": "36px 36px 9px 36px 36px 36px 36px 36px 36px 36px 9px 36px 36px 36px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 20,
+            "right": 94
+          },
+          "minButtonSize": [
+            36,
+            36
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 20,
+            "right": 56,
+            "top": 761.578125,
+            "bottom": 797.578125,
+            "width": 36,
+            "height": 36
+          }
+        },
+        {
+          "w": 1440,
+          "h": 900,
+          "locale": "zh-CN",
+          "fontScale": 1.5,
+          "mobile": false,
+          "short": false,
+          "rail": {
+            "left": 14,
+            "right": 100,
+            "top": 342.390625,
+            "bottom": 830.390625,
+            "width": 86,
+            "height": 488
+          },
+          "rows": "36px 36px 9px 36px 36px 36px 36px 36px 36px 36px 9px 36px 36px 36px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 20,
+            "right": 94
+          },
+          "minButtonSize": [
+            36,
+            36
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 20,
+            "right": 56,
+            "top": 788.390625,
+            "bottom": 824.390625,
+            "width": 36,
+            "height": 36
+          }
+        },
+        {
+          "w": 1440,
+          "h": 900,
+          "locale": "en-US",
+          "fontScale": 1,
+          "mobile": false,
+          "short": false,
+          "rail": {
+            "left": 14,
+            "right": 100,
+            "top": 315.578125,
+            "bottom": 803.578125,
+            "width": 86,
+            "height": 488
+          },
+          "rows": "36px 36px 9px 36px 36px 36px 36px 36px 36px 36px 9px 36px 36px 36px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 20,
+            "right": 94
+          },
+          "minButtonSize": [
+            36,
+            36
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 20,
+            "right": 56,
+            "top": 761.578125,
+            "bottom": 797.578125,
+            "width": 36,
+            "height": 36
+          }
+        },
+        {
+          "w": 1440,
+          "h": 900,
+          "locale": "en-US",
+          "fontScale": 1.5,
+          "mobile": false,
+          "short": false,
+          "rail": {
+            "left": 14,
+            "right": 100,
+            "top": 342.390625,
+            "bottom": 830.390625,
+            "width": 86,
+            "height": 488
+          },
+          "rows": "36px 36px 9px 36px 36px 36px 36px 36px 36px 36px 9px 36px 36px 36px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 20,
+            "right": 94
+          },
+          "minButtonSize": [
+            36,
+            36
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 20,
+            "right": 56,
+            "top": 788.390625,
+            "bottom": 824.390625,
+            "width": 36,
+            "height": 36
+          }
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "version": "26.6",
+      "completion": {
+        "graduated": 7,
+        "ending": true,
+        "paint": true,
+        "symmetry": true
+      },
+      "checks": 137,
+      "errors": [],
+      "performanceWarnings": false,
+      "realDevices": 0,
+      "layouts": [
+        {
+          "w": 320,
+          "h": 568,
+          "locale": "zh-CN",
+          "fontScale": 1,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 30,
+            "right": 290,
+            "top": 316,
+            "bottom": 462,
+            "width": 260,
+            "height": 146
+          },
+          "rows": "44px 44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 35,
+            "right": 285
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 241,
+            "right": 285,
+            "top": 367,
+            "bottom": 411,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 320,
+          "h": 568,
+          "locale": "zh-CN",
+          "fontScale": 1.5,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 30,
+            "right": 290,
+            "top": 316,
+            "bottom": 462,
+            "width": 260,
+            "height": 146
+          },
+          "rows": "44px 44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 35,
+            "right": 285
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 241,
+            "right": 285,
+            "top": 367,
+            "bottom": 411,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 320,
+          "h": 568,
+          "locale": "en-US",
+          "fontScale": 1,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 30,
+            "right": 290,
+            "top": 316,
+            "bottom": 462,
+            "width": 260,
+            "height": 146
+          },
+          "rows": "44px 44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 35,
+            "right": 285
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 241,
+            "right": 285,
+            "top": 367,
+            "bottom": 411,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 320,
+          "h": 568,
+          "locale": "en-US",
+          "fontScale": 1.5,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 30,
+            "right": 290,
+            "top": 316,
+            "bottom": 462,
+            "width": 260,
+            "height": 146
+          },
+          "rows": "44px 44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 35,
+            "right": 285
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 241,
+            "right": 285,
+            "top": 367,
+            "bottom": 411,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 360,
+          "h": 800,
+          "locale": "zh-CN",
+          "fontScale": 1,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 50,
+            "right": 310,
+            "top": 548,
+            "bottom": 694,
+            "width": 260,
+            "height": 146
+          },
+          "rows": "44px 44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 55,
+            "right": 305
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 261,
+            "right": 305,
+            "top": 599,
+            "bottom": 643,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 360,
+          "h": 800,
+          "locale": "zh-CN",
+          "fontScale": 1.5,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 50,
+            "right": 310,
+            "top": 548,
+            "bottom": 694,
+            "width": 260,
+            "height": 146
+          },
+          "rows": "44px 44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 55,
+            "right": 305
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 261,
+            "right": 305,
+            "top": 599,
+            "bottom": 643,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 360,
+          "h": 800,
+          "locale": "en-US",
+          "fontScale": 1,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 50,
+            "right": 310,
+            "top": 548,
+            "bottom": 694,
+            "width": 260,
+            "height": 146
+          },
+          "rows": "44px 44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 55,
+            "right": 305
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 261,
+            "right": 305,
+            "top": 599,
+            "bottom": 643,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 360,
+          "h": 800,
+          "locale": "en-US",
+          "fontScale": 1.5,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 50,
+            "right": 310,
+            "top": 548,
+            "bottom": 694,
+            "width": 260,
+            "height": 146
+          },
+          "rows": "44px 44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 55,
+            "right": 305
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 261,
+            "right": 305,
+            "top": 599,
+            "bottom": 643,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 390,
+          "h": 844,
+          "locale": "zh-CN",
+          "fontScale": 1,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 19,
+            "right": 371,
+            "top": 638,
+            "bottom": 738,
+            "width": 352,
+            "height": 100
+          },
+          "rows": "44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 24,
+            "right": 366
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 322,
+            "right": 366,
+            "top": 643,
+            "bottom": 687,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 390,
+          "h": 844,
+          "locale": "zh-CN",
+          "fontScale": 1.5,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 19,
+            "right": 371,
+            "top": 638,
+            "bottom": 738,
+            "width": 352,
+            "height": 100
+          },
+          "rows": "44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 24,
+            "right": 366
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 322,
+            "right": 366,
+            "top": 643,
+            "bottom": 687,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 390,
+          "h": 844,
+          "locale": "en-US",
+          "fontScale": 1,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 19,
+            "right": 371,
+            "top": 638,
+            "bottom": 738,
+            "width": 352,
+            "height": 100
+          },
+          "rows": "44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 24,
+            "right": 366
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 322,
+            "right": 366,
+            "top": 643,
+            "bottom": 687,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 390,
+          "h": 844,
+          "locale": "en-US",
+          "fontScale": 1.5,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 19,
+            "right": 371,
+            "top": 638,
+            "bottom": 738,
+            "width": 352,
+            "height": 100
+          },
+          "rows": "44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 24,
+            "right": 366
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 322,
+            "right": 366,
+            "top": 643,
+            "bottom": 687,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 430,
+          "h": 932,
+          "locale": "zh-CN",
+          "fontScale": 1,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 16,
+            "right": 414,
+            "top": 726,
+            "bottom": 826,
+            "width": 398,
+            "height": 100
+          },
+          "rows": "44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 21,
+            "right": 409
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 365,
+            "right": 409,
+            "top": 731,
+            "bottom": 775,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 430,
+          "h": 932,
+          "locale": "zh-CN",
+          "fontScale": 1.5,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 16,
+            "right": 414,
+            "top": 726,
+            "bottom": 826,
+            "width": 398,
+            "height": 100
+          },
+          "rows": "44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 21,
+            "right": 409
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 365,
+            "right": 409,
+            "top": 731,
+            "bottom": 775,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 430,
+          "h": 932,
+          "locale": "en-US",
+          "fontScale": 1,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 16,
+            "right": 414,
+            "top": 726,
+            "bottom": 826,
+            "width": 398,
+            "height": 100
+          },
+          "rows": "44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 21,
+            "right": 409
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 365,
+            "right": 409,
+            "top": 731,
+            "bottom": 775,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 430,
+          "h": 932,
+          "locale": "en-US",
+          "fontScale": 1.5,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 16,
+            "right": 414,
+            "top": 726,
+            "bottom": 826,
+            "width": 398,
+            "height": 100
+          },
+          "rows": "44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 21,
+            "right": 409
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 365,
+            "right": 409,
+            "top": 731,
+            "bottom": 775,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 844,
+          "h": 390,
+          "locale": "zh-CN",
+          "fontScale": 1,
+          "mobile": true,
+          "short": true,
+          "rail": {
+            "left": 391,
+            "right": 453,
+            "top": 99,
+            "bottom": 284,
+            "width": 62,
+            "height": 185
+          },
+          "rows": "repeat(2, 44px)",
+          "overflow": false,
+          "toolBounds": {
+            "left": 396,
+            "right": 440
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 396,
+            "right": 440,
+            "top": 1074,
+            "bottom": 1118,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 844,
+          "h": 390,
+          "locale": "zh-CN",
+          "fontScale": 1.5,
+          "mobile": true,
+          "short": true,
+          "rail": {
+            "left": 6,
+            "right": 68,
+            "top": 99,
+            "bottom": 340,
+            "width": 62,
+            "height": 241
+          },
+          "rows": "repeat(2, 44px)",
+          "overflow": false,
+          "toolBounds": {
+            "left": 11,
+            "right": 55
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 11,
+            "right": 55,
+            "top": 1076,
+            "bottom": 1120,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 844,
+          "h": 390,
+          "locale": "en-US",
+          "fontScale": 1,
+          "mobile": true,
+          "short": true,
+          "rail": {
+            "left": 6,
+            "right": 68,
+            "top": 99,
+            "bottom": 340,
+            "width": 62,
+            "height": 241
+          },
+          "rows": "repeat(2, 44px)",
+          "overflow": false,
+          "toolBounds": {
+            "left": 11,
+            "right": 55
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 11,
+            "right": 55,
+            "top": 291,
+            "bottom": 335,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 844,
+          "h": 390,
+          "locale": "en-US",
+          "fontScale": 1.5,
+          "mobile": true,
+          "short": true,
+          "rail": {
+            "left": 6,
+            "right": 68,
+            "top": 99,
+            "bottom": 340,
+            "width": 62,
+            "height": 241
+          },
+          "rows": "repeat(2, 44px)",
+          "overflow": false,
+          "toolBounds": {
+            "left": 11,
+            "right": 55
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 11,
+            "right": 55,
+            "top": 291,
+            "bottom": 335,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 820,
+          "h": 1180,
+          "locale": "zh-CN",
+          "fontScale": 1,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 119,
+            "right": 701,
+            "top": 974,
+            "bottom": 1074,
+            "width": 582,
+            "height": 100
+          },
+          "rows": "44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 124,
+            "right": 696
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 652,
+            "right": 696,
+            "top": 979,
+            "bottom": 1023,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 820,
+          "h": 1180,
+          "locale": "zh-CN",
+          "fontScale": 1.5,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 119,
+            "right": 701,
+            "top": 974,
+            "bottom": 1074,
+            "width": 582,
+            "height": 100
+          },
+          "rows": "44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 124,
+            "right": 696
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 652,
+            "right": 696,
+            "top": 979,
+            "bottom": 1023,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 820,
+          "h": 1180,
+          "locale": "en-US",
+          "fontScale": 1,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 119,
+            "right": 701,
+            "top": 974,
+            "bottom": 1074,
+            "width": 582,
+            "height": 100
+          },
+          "rows": "44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 124,
+            "right": 696
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 652,
+            "right": 696,
+            "top": 979,
+            "bottom": 1023,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 820,
+          "h": 1180,
+          "locale": "en-US",
+          "fontScale": 1.5,
+          "mobile": true,
+          "short": false,
+          "rail": {
+            "left": 119,
+            "right": 701,
+            "top": 974,
+            "bottom": 1074,
+            "width": 582,
+            "height": 100
+          },
+          "rows": "44px 44px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 124,
+            "right": 696
+          },
+          "minButtonSize": [
+            44,
+            44
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 652,
+            "right": 696,
+            "top": 979,
+            "bottom": 1023,
+            "width": 44,
+            "height": 44
+          }
+        },
+        {
+          "w": 1180,
+          "h": 820,
+          "locale": "zh-CN",
+          "fontScale": 1,
+          "mobile": false,
+          "short": false,
+          "rail": {
+            "left": 14,
+            "right": 100,
+            "top": 294.359375,
+            "bottom": 782.359375,
+            "width": 86,
+            "height": 488
+          },
+          "rows": "36px 36px 9px 36px 36px 36px 36px 36px 36px 36px 9px 36px 36px 36px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 20,
+            "right": 94
+          },
+          "minButtonSize": [
+            36,
+            36
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 20,
+            "right": 56,
+            "top": 740.359375,
+            "bottom": 776.359375,
+            "width": 36,
+            "height": 36
+          }
+        },
+        {
+          "w": 1180,
+          "h": 820,
+          "locale": "zh-CN",
+          "fontScale": 1.5,
+          "mobile": false,
+          "short": false,
+          "rail": {
+            "left": 14,
+            "right": 100,
+            "top": 302.390625,
+            "bottom": 790.390625,
+            "width": 86,
+            "height": 488
+          },
+          "rows": "36px 36px 9px 36px 36px 36px 36px 36px 36px 36px 9px 36px 36px 36px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 20,
+            "right": 94
+          },
+          "minButtonSize": [
+            36,
+            36
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 20,
+            "right": 56,
+            "top": 748.390625,
+            "bottom": 784.390625,
+            "width": 36,
+            "height": 36
+          }
+        },
+        {
+          "w": 1180,
+          "h": 820,
+          "locale": "en-US",
+          "fontScale": 1,
+          "mobile": false,
+          "short": false,
+          "rail": {
+            "left": 14,
+            "right": 100,
+            "top": 294.359375,
+            "bottom": 782.359375,
+            "width": 86,
+            "height": 488
+          },
+          "rows": "36px 36px 9px 36px 36px 36px 36px 36px 36px 36px 9px 36px 36px 36px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 20,
+            "right": 94
+          },
+          "minButtonSize": [
+            36,
+            36
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 20,
+            "right": 56,
+            "top": 740.359375,
+            "bottom": 776.359375,
+            "width": 36,
+            "height": 36
+          }
+        },
+        {
+          "w": 1180,
+          "h": 820,
+          "locale": "en-US",
+          "fontScale": 1.5,
+          "mobile": false,
+          "short": false,
+          "rail": {
+            "left": 14,
+            "right": 100,
+            "top": 376.890625,
+            "bottom": 750.890625,
+            "width": 86,
+            "height": 374
+          },
+          "rows": "36px 36px 9px 36px 36px 36px 36px 9px 36px 36px 36px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 20,
+            "right": 94
+          },
+          "minButtonSize": [
+            36,
+            36
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 20,
+            "right": 56,
+            "top": 708.890625,
+            "bottom": 744.890625,
+            "width": 36,
+            "height": 36
+          }
+        },
+        {
+          "w": 1440,
+          "h": 900,
+          "locale": "zh-CN",
+          "fontScale": 1,
+          "mobile": false,
+          "short": false,
+          "rail": {
+            "left": 14,
+            "right": 100,
+            "top": 315.578125,
+            "bottom": 803.578125,
+            "width": 86,
+            "height": 488
+          },
+          "rows": "36px 36px 9px 36px 36px 36px 36px 36px 36px 36px 9px 36px 36px 36px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 20,
+            "right": 94
+          },
+          "minButtonSize": [
+            36,
+            36
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 20,
+            "right": 56,
+            "top": 761.578125,
+            "bottom": 797.578125,
+            "width": 36,
+            "height": 36
+          }
+        },
+        {
+          "w": 1440,
+          "h": 900,
+          "locale": "zh-CN",
+          "fontScale": 1.5,
+          "mobile": false,
+          "short": false,
+          "rail": {
+            "left": 14,
+            "right": 100,
+            "top": 342.390625,
+            "bottom": 830.390625,
+            "width": 86,
+            "height": 488
+          },
+          "rows": "36px 36px 9px 36px 36px 36px 36px 36px 36px 36px 9px 36px 36px 36px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 20,
+            "right": 94
+          },
+          "minButtonSize": [
+            36,
+            36
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 20,
+            "right": 56,
+            "top": 788.390625,
+            "bottom": 824.390625,
+            "width": 36,
+            "height": 36
+          }
+        },
+        {
+          "w": 1440,
+          "h": 900,
+          "locale": "en-US",
+          "fontScale": 1,
+          "mobile": false,
+          "short": false,
+          "rail": {
+            "left": 14,
+            "right": 100,
+            "top": 334.359375,
+            "bottom": 822.359375,
+            "width": 86,
+            "height": 488
+          },
+          "rows": "36px 36px 9px 36px 36px 36px 36px 36px 36px 36px 9px 36px 36px 36px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 20,
+            "right": 94
+          },
+          "minButtonSize": [
+            36,
+            36
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 20,
+            "right": 56,
+            "top": 780.359375,
+            "bottom": 816.359375,
+            "width": 36,
+            "height": 36
+          }
+        },
+        {
+          "w": 1440,
+          "h": 900,
+          "locale": "en-US",
+          "fontScale": 1.5,
+          "mobile": false,
+          "short": false,
+          "rail": {
+            "left": 14,
+            "right": 100,
+            "top": 342.390625,
+            "bottom": 830.390625,
+            "width": 86,
+            "height": 488
+          },
+          "rows": "36px 36px 9px 36px 36px 36px 36px 36px 36px 36px 9px 36px 36px 36px",
+          "overflow": false,
+          "toolBounds": {
+            "left": 20,
+            "right": 94
+          },
+          "minButtonSize": [
+            36,
+            36
+          ],
+          "snap": {
+            "tool": "snap",
+            "left": 20,
+            "right": 56,
+            "top": 788.390625,
+            "bottom": 824.390625,
+            "width": 36,
+            "height": 36
+          }
+        }
+      ]
+    }
+  ]
+}
