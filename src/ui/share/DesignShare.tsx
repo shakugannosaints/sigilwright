@@ -4,6 +4,7 @@ import { t, useLocale } from '../../i18n'
 import { renderAlbumArtwork } from '../album/artwork'
 import { cachedBitmap, keepBitmap, type Bitmap } from '../sigil/bitmap'
 import { downloadBlob, downloadText } from '../kit/download'
+import { FileShareButton, copyText } from '../kit/FileShareButton'
 import { Icon } from '../kit/Icon'
 import { game, onGameReplaced } from '../runtime'
 import { useUI } from '../store'
@@ -31,6 +32,8 @@ function ShareContents({ source }: { source: ShareSource }) {
   const [code, setCode] = useState(''), [codeError, setCodeError] = useState('')
   const [retry, setRetry] = useState(0)
   const [busy, setBusy] = useState(false), [copied, setCopied] = useState(false), [error, setError] = useState('')
+  const codeField = useRef<HTMLTextAreaElement>(null)
+  const [prepared, setPrepared] = useState<{ blob: Blob; name: string }>()
   const job = useRef<AbortController | undefined>(undefined)
   const size = shareSize(style), c = SHARE_PALETTES[style.palette]
   const colors = useMemo(() => shareColors(style), [style.palette])
@@ -38,7 +41,7 @@ function ShareContents({ source }: { source: ShareSource }) {
   const art = useMemo(() => previews && format !== 'code' ? source.art : undefined, [previews, format === 'code', source])
   const artKey = art ? JSON.stringify(['share', art.identity, size.art, [...colors]]) : 'preview-disabled'
   const bitmap = cachedBitmap(artKey) ?? (rendered?.key === artKey ? rendered.bitmap : undefined)
-  const patch = (value: Partial<ShareStyle>) => { setStyle(s => ({ ...s, ...value })); setCopied(false); setError('') }
+  const patch = (value: Partial<ShareStyle>) => { setPrepared(undefined); setStyle(s => ({ ...s, ...value })); setCopied(false); setError('') }
   useEffect(() => () => job.current?.abort(), [])
   useEffect(() => {
     if (!art) return
@@ -76,7 +79,7 @@ function ShareContents({ source }: { source: ShareSource }) {
         if (!abort.signal.aborted) setCopied(true)
       } else {
         const blob = await pending
-        if (!abort.signal.aborted) downloadBlob(blob, shareFilename(source, style, format))
+        if (!abort.signal.aborted) { const name = shareFilename(source, style, format); setPrepared({ blob, name }); downloadBlob(blob, name) }
       }
     } catch (error) {
       if (!abort.signal.aborted) { console.warn('[share] export', error); setError(t(copyImage ? 'share.image.copy.failed' : 'share.media.failed')) }
@@ -87,8 +90,8 @@ function ShareContents({ source }: { source: ShareSource }) {
   }
   const copyCode = async () => {
     setError('')
-    try { await navigator.clipboard.writeText(code); setCopied(true) }
-    catch { setError(t('share.copy.failed')) }
+    const ok = await copyText(code, codeField.current)
+    if (ok) setCopied(true); else setError(t('share.copy.failed'))
   }
   const canCopyImage = typeof ClipboardItem !== 'undefined' && typeof navigator !== 'undefined' && !!navigator.clipboard?.write
   const drawing = previews && !bitmap && artError !== artKey
@@ -102,12 +105,13 @@ function ShareContents({ source }: { source: ShareSource }) {
       <p className="serif">{source.name}</p>
       <p className="dim">{t('share.design.count', { n: source.bundle.designs.length - 1 })}</p>
       {source.recognition && <p className="dim">{t('share.album.code.help')}</p>}
-      <textarea className="field code" aria-label={t('share.code')} readOnly value={code} placeholder={t(codeError ? 'share.media.failed' : 'share.code.preparing')} onFocus={e => e.target.select()} aria-busy={!code && !codeError} />
+      <textarea ref={codeField} className="field code" aria-label={t('share.code')} readOnly value={code} placeholder={t(codeError ? 'share.media.failed' : 'share.code.preparing')} onFocus={e => e.target.select()} aria-busy={!code && !codeError} />
       {codeError && <p className="warn" role="alert">{codeError}</p>}
       <div className="modal-acts">
         {codeError && <button className="btn" onClick={() => setRetry(n => n + 1)}>{t('analysis.retry')}</button>}
         {/* eslint-disable-next-line no-control-regex -- Strip filename control characters from player-authored names. */}
         <button className="btn" disabled={!code} onClick={() => downloadText(code, `Sigilwright-${source.name.replace(/[<>:"/\\|?*\u0000-\u001f]/g, '_').slice(0, 80) || t('node.sigil')}.txt`)}><Icon name="export" size={14} />{t('share.export.file')}</button>
+        <FileShareButton blob={code ? new Blob([code], { type: 'text/plain' }) : undefined} filename="Sigilwright-design.txt" />
         <button className="btn primary" disabled={!code} onClick={() => void copyCode()}><Icon name={copied ? 'check' : 'copy'} size={14} />{t(copied ? 'share.copied' : 'share.copy')}</button>
       </div>
     </div> : <div className="share-media-layout">
@@ -138,6 +142,7 @@ function ShareContents({ source }: { source: ShareSource }) {
         <span className="share-output-size mono">{format.toUpperCase()} · {size.width} × {size.height}</span>
         {format === 'svg' && <span className="dim">{t('share.svg.help')}</span>}
         <div className="share-save-actions">
+          <FileShareButton blob={prepared?.blob} filename={prepared?.name ?? 'Sigilwright.png'} />
           <button className="btn primary" disabled={busy || previews && format === 'png' && !bitmap} onClick={() => void save()}><Icon name="export" size={14} />{t(busy ? 'share.media.saving' : 'share.media.save', { format: format.toUpperCase() })}</button>
           {format === 'png' && canCopyImage && <button className="btn" disabled={busy || previews && !bitmap} onClick={() => void save(true)}><Icon name={copied ? 'check' : 'copy'} size={14} />{t(copied ? 'share.copied' : 'share.image.copy')}</button>}
         </div>

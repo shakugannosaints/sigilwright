@@ -3,6 +3,7 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import os from 'node:os'
 import path from 'node:path'
 import { chromium } from 'playwright'
+import { silenceBrowserContext } from '../../scripts/browser-test-audio.mjs'
 
 const base = process.argv[2] ?? 'http://127.0.0.1:5184'
 const out = path.resolve(process.argv[3] ?? 'F:/temp/codex/sigilwright-mobile-subarray')
@@ -13,9 +14,10 @@ process.env.TEMP = process.env.TMP = process.env.TMPDIR = temp
 let browser
 const rows = []
 try {
-  browser = await chromium.launch({ channel: 'msedge', headless: true })
+  browser = await chromium.launch({ channel: 'msedge', headless: true, args: ['--mute-audio'] })
   for (const scenario of ['normal', 'no-offscreen', 'drawing-failure', 'drawing-load-failure', 'drawing-runtime-failure', 'economy-failure', 'library-failure']) {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 3 })
+    await silenceBrowserContext(context)
     const page = await context.newPage(), errors = [], globalErrors = []
     page.on('pageerror', error => errors.push(error.message))
     await page.addInitScript(scenario => {

@@ -13,6 +13,7 @@ import { useShellDisplay } from './ShellDisplay'
 import { SearchButton } from '../kit/PageSearch'
 import { LanguagePicker } from './LanguagePicker'
 import { useEffect, useRef } from 'react'
+import { SaveStatusButton } from './SaveStatus'
 
 export function ResGlyph({ id, size = 18 }: { id: string; size?: number }) {
   const def = R.resources.get(id)
@@ -85,6 +86,7 @@ export function TopBar() {
         <span className="tb-name serif">{t('game.title')}</span>
       </div>
       {!mobile && <NavTabs />}
+      {mobile && <SaveStatusButton />}
       <div className="tb-right">
         <SearchButton />
         <SpeedrunBadge />

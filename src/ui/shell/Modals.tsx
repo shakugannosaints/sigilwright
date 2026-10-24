@@ -6,7 +6,7 @@ import { R } from '../../core/registry'
 import { visibleNamed } from '../../core/sigil/named-visibility'
 import { fmt } from '../../core/math/format'
 import { exportSave } from '../../core/save/save'
-import { readSaveCodeInBackground, SAVE_FILE_ACCEPT } from '../saveLoader'
+import { readSaveCodeInBackground, SAVE_FILE_ACCEPT, readTextFile } from '../saveLoader'
 import { buildDesignPackage, DesignPackageError, designDependencies, exportDesignPackage, readDesignShare } from '../../core/save/designPackage'
 import { Game } from '../../core/economy/game'
 import { fmtDuration, t, useLocale } from '../../i18n'
@@ -23,6 +23,8 @@ import { SaveCompatibilityPanel } from './SaveCompatibility'
 import { SpeedrunPanel } from './Speedrun'
 import { PrestigeForecast } from './PrestigeForecast'
 import { useShellDisplay } from './ShellDisplay'
+import { FileShareButton, copyText } from '../kit/FileShareButton'
+import { detectTouch } from '../kit/device'
 import { downloadText } from '../kit/download'
 import { importDesignInBackground, type ImportProgress } from '../studio/designImport'
 import { DesignShare } from '../share/DesignShare'
@@ -40,7 +42,7 @@ export function Shell({ title, children, onClose, wide, className = '', acknowle
     if (el) {
       // first control in the body, else the dialog itself (the close button is a last resort)
       const body = el.querySelector<HTMLElement>('.modal-body [data-autofocus]') ?? el.querySelector<HTMLElement>(`.modal-body ${FOCUSABLE.split(', ').join(', .modal-body ')}`)
-      ;(body ?? el).focus({ preventScroll: true })
+      ;(detectTouch() ? el : body ?? el).focus({ preventScroll: true })
     }
     return () => { if (back && document.contains(back)) back.focus({ preventScroll: true }) }
   }, [])
@@ -106,6 +108,7 @@ function SettingsModal({ onClose, initialTab = 'general' }: { onClose: () => voi
   const [exportText, setExportText] = useState('')
   const [importText, setImportText] = useState('')
   const [importErr, setImportErr] = useState<false | 'invalid' | 'read'>(false)
+  const exportField = useRef<HTMLTextAreaElement>(null)
   const [readingFile, setReadingFile] = useState(false)
   const importFile = useRef<HTMLInputElement>(null)
   const mounted = useRef(true)
@@ -139,7 +142,7 @@ function SettingsModal({ onClose, initialTab = 'general' }: { onClose: () => voi
     setReadingFile(true)
     setImportErr(false)
     try {
-      const text = await file.text()
+      const text = await readTextFile(file)
       if (!mounted.current) return
       setImportText(text)
       await requestImport(text)
@@ -200,10 +203,11 @@ function SettingsModal({ onClose, initialTab = 'general' }: { onClose: () => voi
           <SaveSlotsPanel />
           <div className="eyebrow">{t('settings.export')}</div>
           <div className="set-code">
-            <textarea className="field code" readOnly value={exportText} placeholder={t('settings.export.placeholder')} onFocus={e => e.target.select()} />
+            <textarea ref={exportField} className="field code" readOnly value={exportText} placeholder={t('settings.export.placeholder')} onFocus={e => e.target.select()} />
             <div className="set-code-acts">
-              <button className="btn" disabled={!canPlaySave()} onClick={() => { const c = makeExport(); void navigator.clipboard?.writeText(c).catch(() => undefined); toast({ tone: 'plain', titleKey: 'settings.export.done' }) }}><Icon name="export" size={14} />{t('settings.export.do')}</button>
+              <button className="btn" disabled={!canPlaySave()} onClick={() => { const c = makeExport(); void copyText(c, exportField.current).then(ok => { if (mounted.current) toast({ tone: 'plain', titleKey: ok ? 'settings.export.done' : 'share.copy.failed' }) }) }}><Icon name="export" size={14} />{t('settings.export.do')}</button>
               <button className="btn" disabled={!canPlaySave()} onClick={downloadSave}><Icon name="export" size={14} />{t('settings.export.file')}</button>
+              <FileShareButton blob={exportText ? new Blob([exportText], { type: 'text/plain' }) : undefined} filename={`sigilwright-save-${activeSaveSlot()}.txt`} />
             </div>
           </div>
           <div className="eyebrow">{t('settings.import')}</div>
@@ -293,15 +297,16 @@ function ShareModal({ designId, folderId, onClose }: { designId?: string; folder
   }, [designId, folderId, locale])
   const [copied, setCopied] = useState(false)
   const [copyFailed, setCopyFailed] = useState(false)
+  const copyField = useRef<HTMLTextAreaElement>(null)
   return (
     <Shell title={t(folderId ? 'bp.folder.share' : 'share.title')} onClose={onClose}>
       <p className="serif">{result.name}</p>
       {result.error ? <p className="warn" role="alert">{result.error}</p> : <p>{t('share.package.count', { count: result.roots ?? 0, dependencies: result.dependencies ?? 0 })}</p>}
       {copyFailed && <p className="warn" role="alert">{t('share.copy.failed')}</p>}
-      <textarea className="field code" aria-label={t('share.code')} readOnly value={result.code} onFocus={e => e.target.select()} />
+      <textarea ref={copyField} className="field code" aria-label={t('share.code')} readOnly value={result.code} onFocus={e => e.target.select()} />
       <div className="modal-acts">
         <button className="btn" disabled={!result.code} onClick={() => downloadText(result.code, `sigilwright-${folderId ? 'folder' : 'design'}-${Date.now()}.txt`)}><Icon name="export" size={14} />{t('share.export.file')}</button>
-        <button className="btn primary" disabled={!result.code} onClick={() => { setCopyFailed(false); if (!navigator.clipboard) { setCopyFailed(true); return }; void navigator.clipboard.writeText(result.code).then(() => setCopied(true)).catch(() => setCopyFailed(true)) }}>
+        <button className="btn primary" disabled={!result.code} onClick={() => { void copyText(result.code, copyField.current).then(ok => { setCopied(ok); setCopyFailed(!ok) }) }}>
           <Icon name={copied ? 'check' : 'copy'} size={14} />{t(copied ? 'share.copied' : 'share.copy')}
         </button>
       </div>
@@ -356,7 +361,7 @@ function ImportDesignModal({ onClose }: { onClose: () => void }) {
     setError('')
     setLegacyApproved(false)
     try {
-      const code = await file.text()
+      const code = await readTextFile(file)
       if (!mounted.current) return
       setText(code)
       await importText(code)

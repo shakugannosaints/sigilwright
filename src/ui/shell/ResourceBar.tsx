@@ -9,6 +9,7 @@ import { Tip, TipBody, useTipStore } from '../kit/Tip'
 import { ResGlyph } from './TopBar'
 import { defaultResourceOrder, moveResource, resourceOrder, saveResourceOrder } from './resourceOrder'
 import './resourceBar.css'
+import { useDevice } from '../kit/device'
 import { useShellDisplay } from './ShellDisplay'
 
 function ResourceValue({ id }: { id: string }) {
@@ -46,7 +47,10 @@ export function ResourceBar() {
   useGameChange()
   const { resourceRates } = useShellDisplay()
   const saved = useUI(s => s.settings.resourceOrder)
-  const collapsed = useUI(s => s.settings.resourceBarCollapsed)
+  const savedCollapsed = useUI(s => s.settings.resourceBarCollapsed)
+  const short = useDevice(d => d.mobile && d.short)
+  const [expanded, setExpanded] = useState(false)
+  const collapsed = short ? !expanded : savedCollapsed
   const listId = useId()
   const available = resourceOrder(defaultResourceOrder(game, resourceRates ?? {}), saved)
   const bar = useRef<HTMLElement>(null)
@@ -116,7 +120,8 @@ export function ResourceBar() {
       onKeyDown={e => e.stopPropagation()} onClick={() => {
         finish(true)
         useTipStore.getState().clear()
-        useUI.getState().setSettings({ resourceBarCollapsed: !collapsed })
+        if(short)setExpanded(collapsed)
+        else useUI.getState().setSettings({ resourceBarCollapsed: !collapsed })
       }}>
       <Icon name={collapsed ? 'chevronDown' : 'chevronUp'} size={14} />
       {collapsed && <span>{t('resource.bar')}</span>}

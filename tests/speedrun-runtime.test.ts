@@ -56,6 +56,33 @@ describe('speedrun save creation and offline boundaries', () => {
     const node = runtime.game.addNode('sigil', 0, 0, did)!
     runtime.game.connect(node, 'fire', 'n1', 'in')
   }
+  it('settles a repeated hidden/pagehide sequence once and restores a bfcache entry once', () => {
+    deployed(); ui.useUI.getState().setView('blueprint'); runtime.startLoop()
+    vi.advanceTimersByTime(1000)
+    visibility(true)
+    const before = runtime.game.state.life.playTime
+    vi.advanceTimersByTime(10000)
+    visibility(true); windowEvents.dispatchEvent(new Event('pagehide'))
+    vi.advanceTimersByTime(10000)
+    hidden = false
+    const shown = new Event('pageshow'); Object.defineProperty(shown, 'persisted', { value: true })
+    windowEvents.dispatchEvent(shown)
+    const restored = runtime.game.state.life.playTime
+    expect(restored - before).toBeCloseTo(20, 5)
+    visibility(false); windowEvents.dispatchEvent(shown)
+    expect(runtime.game.state.life.playTime).toBe(restored)
+  })
+  it('suspends pagehide even when the browser still reports a visible document', () => {
+    deployed(); ui.useUI.getState().setView('blueprint'); runtime.startLoop()
+    vi.advanceTimersByTime(1000)
+    windowEvents.dispatchEvent(new Event('pagehide'))
+    const before = runtime.game.state.life.playTime
+    vi.advanceTimersByTime(20000)
+    expect(runtime.game.state.life.playTime).toBe(before)
+    const shown = new Event('pageshow'); Object.defineProperty(shown, 'persisted', { value: true })
+    windowEvents.dispatchEvent(shown)
+    expect(runtime.game.state.life.playTime - before).toBeCloseTo(20, 5)
+  })
   it('excludes a cinematic and its hidden interval from ordinary production and time', () => {
     deployed(); ui.useUI.getState().setView('blueprint'); runtime.startLoop()
     vi.advanceTimersByTime(1000)

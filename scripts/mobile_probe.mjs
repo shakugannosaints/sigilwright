@@ -1,15 +1,18 @@
 // Mobile probe: emulates a phone (touch, DPR 3), loads the app, runs steps, captures screenshots + errors.
 // Usage: node scripts/mobile_probe.mjs [steps...]  env: PROBE_W/PROBE_H (default 390x844), PROBE_SAVE, PROBE_FRESH
 import { chromium, webkit } from 'playwright'
+import { silenceBrowserContext } from './browser-test-audio.mjs'
 import { mkdirSync, writeFileSync } from 'node:fs'
 const URL = process.env.PROBE_URL ?? 'http://127.0.0.1:3000/'
-const OUT = '/tmp/mprobe'
+const OUT = process.env.PROBE_OUT ?? (process.platform === 'win32' ? 'F:/temp/codex/sigilwright-mobile-probe' : '/tmp/mprobe')
 mkdirSync(OUT, { recursive: true })
+if (process.platform === 'win32') process.env.TEMP = process.env.TMP = process.env.TMPDIR = OUT
 const W = Number(process.env.PROBE_W ?? 390), H = Number(process.env.PROBE_H ?? 844)
 const WK = process.env.BROWSER === 'webkit'
-const browser = WK ? await webkit.launch() : await chromium.launch({ executablePath: process.env.CHROME ?? '/usr/bin/chromium', args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'] })
+const browser = WK ? await webkit.launch() : await chromium.launch({ ...(process.env.CHROME ? { executablePath: process.env.CHROME } : process.platform === 'win32' ? { channel: 'msedge' } : { executablePath: '/usr/bin/chromium' }), args: ['--mute-audio', '--use-gl=swiftshader', '--enable-unsafe-swiftshader'] })
 const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 3, isMobile: true, hasTouch: true,
   userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1' })
+await silenceBrowserContext(ctx)
 const page = await ctx.newPage()
 const logs = []
 page.on('console', m => { if (m.type() === 'error' || m.type() === 'warning') logs.push(`[${m.type()}] ${m.text()}`) })

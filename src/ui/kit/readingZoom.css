@@ -2,7 +2,7 @@
 .side-panel-content[data-reading-zoom] { zoom: var(--reading-zoom); width: 100%; height: 100%; }
 .m-sheet-body[data-reading-zoom] { zoom: var(--reading-zoom); }
 .modal[data-reading-zoom] { zoom: calc(var(--ui-scale) * var(--reading-zoom)); max-width: calc((100vw - 32px) / var(--ui-scale) / var(--reading-zoom)); max-height: calc((100dvh - 48px) / var(--ui-scale) / var(--reading-zoom)); }
-.is-mobile .modal[data-reading-zoom] { zoom: var(--reading-zoom); max-width: calc((100vw - 24px) / var(--reading-zoom)); max-height: calc((100dvh - 32px) / var(--reading-zoom)); }
+.is-mobile .modal[data-reading-zoom] { zoom: var(--reading-zoom); max-width: calc((100vw - 24px) / var(--reading-zoom)); max-height: calc((var(--visible-height, 100dvh) - 32px - var(--safe-t, 0px)) / var(--reading-zoom)); }
 .wiki-reader[data-reading-zoom] .wiki-article, .wiki-catalog[data-reading-zoom] { zoom: var(--reading-zoom); }
 .wiki-catalog[data-reading-zoom] { overflow-wrap: anywhere; }
 .title-screen[data-reading-zoom] .ts-layout { zoom: var(--reading-zoom); min-height: 0; overflow: auto; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); }

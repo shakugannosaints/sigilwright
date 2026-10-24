@@ -20,6 +20,13 @@ export function useStarCamera(sky: string, start?: Partial<StarCamera>, bounds=d
   const current = useRef(camera)
   const pointers = useRef(new Map<number, { x: number; y: number; startX: number; startY: number }>())
   const moved = useRef(false)
+  useEffect(() => {
+    const cancel = () => { pointers.current.clear(); moved.current = true }
+    const hidden = () => { if (document.hidden) cancel() }
+    window.addEventListener('blur', cancel); window.addEventListener('pagehide', cancel); window.addEventListener('resize', cancel)
+    document.addEventListener('visibilitychange', hidden)
+    return () => { window.removeEventListener('blur', cancel); window.removeEventListener('pagehide', cancel); window.removeEventListener('resize', cancel); document.removeEventListener('visibilitychange', hidden) }
+  }, [])
   const update = (c: StarCamera) => { current.current = c; setCamera(c) }
   const reset = () => { pointers.current.clear(); moved.current = false; update({...initial(),...start}) }
   useEffect(reset, [sky,start?.x,start?.y,start?.zoom])
@@ -53,6 +60,7 @@ export function useStarCamera(sky: string, start?: Partial<StarCamera>, bounds=d
   }, [])
   const down = (e: PointerEvent<SVGSVGElement>) => {
     if (e.button !== 0) return
+    if (e.pointerType === 'touch' && e.isPrimary) pointers.current.clear()
     if (!pointers.current.size) moved.current = false
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY })
     // Leave taps on their original star; capture only once a drag begins.

@@ -33,29 +33,50 @@ interface DeviceState {
   touch: boolean
   /** Landscape phone: short height, so sheets and bars stay slim. */
   landscape: boolean
+  short: boolean
+  viewport: { width: number; height: number; top: number; left: number; keyboard: boolean }
   setPref(p: LayoutPref): void
   refresh(): void
 }
 
-const resolve = (pref: LayoutPref) => (pref === 'auto' ? detectPhone() : pref === 'mobile')
+const resolve = (pref: LayoutPref) => pref === 'auto'
+  ? detectPhone() || (detectTouch() && typeof window !== 'undefined' && window.innerWidth < 1024)
+  : pref === 'mobile'
+
+export function visibleViewport() {
+  const v = typeof window !== 'undefined' ? window.visualViewport : undefined
+  const width = v?.width ?? (typeof window !== 'undefined' ? window.innerWidth : 800)
+  const height = v?.height ?? (typeof window !== 'undefined' ? window.innerHeight : 600)
+  const editing = typeof document !== 'undefined' && document.activeElement?.matches('input:not([type=range]):not([type=checkbox]), textarea, [contenteditable=true]')
+  const keyboard = !!editing && (window.innerHeight - height > 120 || height < (window.screen?.height ?? height) * .65)
+  return { width, height, top: v?.offsetTop ?? 0, left: v?.offsetLeft ?? 0, keyboard }
+}
 
 export const useDevice = create<DeviceState>((set, get) => ({
   pref: 'auto',
   mobile: resolve('auto'),
   touch: detectTouch(),
   landscape: typeof window !== 'undefined' && window.innerWidth > window.innerHeight,
+  short: typeof window !== 'undefined' && window.innerHeight <= 500,
+  viewport: visibleViewport(),
   setPref: pref => { set({ pref }); get().refresh() },
   refresh: () => {
     const mobile = resolve(get().pref)
     const touch = detectTouch()
-    const landscape = window.innerWidth > window.innerHeight
+    const viewport = visibleViewport()
+    const landscape = viewport.keyboard ? get().landscape : window.innerWidth > window.innerHeight
+    const short = !viewport.keyboard && window.innerHeight <= 500
     const s = get()
-    if (s.mobile !== mobile || s.touch !== touch || s.landscape !== landscape) set({ mobile, touch, landscape })
+    if (s.mobile !== mobile || s.touch !== touch || s.landscape !== landscape || s.short !== short || JSON.stringify(s.viewport) !== JSON.stringify(viewport)) set({ mobile, touch, landscape, short, viewport })
     setTextVariant(mobile ? 'm' : null)
     const root = document.documentElement
     root.classList.toggle('is-mobile', mobile)
     root.classList.toggle('is-touch', touch)
     root.classList.toggle('is-landscape', mobile && landscape)
+    root.classList.toggle('is-short', mobile && short)
+    root.classList.toggle('keyboard-open', viewport.keyboard)
+    root.style.setProperty('--visible-height', `${viewport.height}px`)
+    root.style.setProperty('--visible-top', `${viewport.top}px`)
   },
 }))
 
@@ -70,6 +91,16 @@ export function installDeviceWatch(): void {
   const r = () => useDevice.getState().refresh()
   window.addEventListener('resize', r)
   window.addEventListener('orientationchange', r)
+  window.visualViewport?.addEventListener('resize', r)
+  window.visualViewport?.addEventListener('scroll', r)
+  document.addEventListener('focusin', r)
+  document.addEventListener('focusout', r)
+  const reveal = () => {
+    r()
+    const el = document.activeElement
+    if (useDevice.getState().viewport.keyboard && el instanceof HTMLElement) el.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  }
+  window.visualViewport?.addEventListener('resize', reveal)
   matchMedia('(pointer: coarse)').addEventListener?.('change', r)
   r()
 }

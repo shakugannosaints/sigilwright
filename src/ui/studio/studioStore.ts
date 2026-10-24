@@ -38,6 +38,8 @@ interface StudioState {
   savedName: string
   undo: SigilDoc[]
   redo: SigilDoc[]
+  touchMulti: boolean
+  touchPan: boolean
   selection: string[]
   tool: string
   rotationPhase: 'select' | 'center' | 'turn'
@@ -155,7 +157,7 @@ export const useStudio = create<StudioState>((set, get) => ({
   savedName: '',
   undo: [],
   redo: [],
-  selection: [],
+  selection: [], touchMulti: false, touchPan: false,
   tool: 'tri',
   rotationPhase: 'select',
   starVariant: { n: 5, k: 2 },
@@ -188,7 +190,7 @@ export const useStudio = create<StudioState>((set, get) => ({
     const tool = requestedTool === 'paint' && !game.isUnlocked('tool', 'paint') ? 'select' : requestedTool
     studioLoaded = true
     set({
-      canvasEpoch:(current.canvasEpoch??0)+1,
+      canvasEpoch:(current.canvasEpoch??0)+1, touchMulti: false, touchPan: false,
       planarPaint: openingPaint?{...defaultPaintEditor(),color:current.planarPaint.color,strength:current.planarPaint.strength}:{...defaultPaintEditor(), ...draft?.editor?.planarPaint}, paintStatus: undefined,
       paintOpenDesign:undefined,paintReturn:current.paintReturn?.childId===id?current.paintReturn:undefined,
       solveEnabled: draft?.solveEnabled ?? !d?.unresolved, solveReady: false,
@@ -241,7 +243,7 @@ export const useStudio = create<StudioState>((set, get) => ({
   setTool(tool) {
     if (tool === 'paint' && !game.isUnlocked('tool', 'paint')) return
     const s = get()
-    set({ tool, preview: undefined, showLabels: false, rotationCandidate: undefined,
+    set({ tool, touchPan: false, preview: undefined, showLabels: false, rotationCandidate: undefined,
       ...(tool === 'rotate' ? { rotationPhase: s.selection.length ? 'turn' : 'select', rotationCenter: s.rotationCenter ?? shapesFrame(s.doc, s.selection, 1e-6)?.c }
         : tool !== 'select' && tool !== 'ink' && tool !== 'paint' ? { selection: [] } : {}) })
   },

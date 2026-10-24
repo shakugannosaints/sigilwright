@@ -1,0 +1,863 @@
+{
+  "engine": "webkit",
+  "version": "26.6",
+  "checks": [
+    "Browser audio output disabled before gameplay",
+    "New save: touch drawing, save, library placement and tap-to-connect",
+    "Upgrade drawer is scrollable",
+    "Studio select-all is reachable by touch",
+    "Studio clear selection is reachable by touch",
+    "Second finger cancels a provisional studio drawing",
+    "Touch painting commits a coloured stroke",
+    "Blueprint touch select-all",
+    "Blueprint touch clear selection",
+    "Blueprint explicit box mode",
+    "Ley pinch changes the camera",
+    "Pinch and partial lift preserve ley geometry",
+    "Clipboard denial selects the export for manual copying",
+    "Prepared file share retains user activation and payload",
+    "Keyboard and safe area keep the dialog in the visible viewport",
+    "320x568 zh-CN 1: save visible",
+    "320x568 zh-CN 1: viewport fits",
+    "320x568 zh-CN 1.5: save visible",
+    "320x568 zh-CN 1.5: viewport fits",
+    "320x568 en-US 1: save visible",
+    "320x568 en-US 1: viewport fits",
+    "320x568 en-US 1.5: save visible",
+    "320x568 en-US 1.5: viewport fits",
+    "320x568 blueprint: fits viewport",
+    "320x568 ley: fits viewport",
+    "320x568 codex: fits viewport",
+    "320x568 stars: fits viewport",
+    "320x568 album: fits viewport",
+    "320x568 library: fits viewport",
+    "320x568: painting controls reachable",
+    "390x844 zh-CN 1: save visible",
+    "390x844 zh-CN 1: viewport fits",
+    "390x844 zh-CN 1.5: save visible",
+    "390x844 zh-CN 1.5: viewport fits",
+    "390x844 en-US 1: save visible",
+    "390x844 en-US 1: viewport fits",
+    "390x844 en-US 1.5: save visible",
+    "390x844 en-US 1.5: viewport fits",
+    "390x844 blueprint: fits viewport",
+    "390x844 ley: fits viewport",
+    "390x844 codex: fits viewport",
+    "390x844 stars: fits viewport",
+    "390x844 album: fits viewport",
+    "390x844 library: fits viewport",
+    "390x844: painting controls reachable",
+    "430x932 zh-CN 1: save visible",
+    "430x932 zh-CN 1: viewport fits",
+    "430x932 zh-CN 1.5: save visible",
+    "430x932 zh-CN 1.5: viewport fits",
+    "430x932 en-US 1: save visible",
+    "430x932 en-US 1: viewport fits",
+    "430x932 en-US 1.5: save visible",
+    "430x932 en-US 1.5: viewport fits",
+    "430x932 blueprint: fits viewport",
+    "430x932 ley: fits viewport",
+    "430x932 codex: fits viewport",
+    "430x932 stars: fits viewport",
+    "430x932 album: fits viewport",
+    "430x932 library: fits viewport",
+    "430x932: painting controls reachable",
+    "844x390 zh-CN 1: save visible",
+    "844x390 zh-CN 1: viewport fits",
+    "zh-CN 1: short canvas >=180px",
+    "844x390 zh-CN 1.5: save visible",
+    "844x390 zh-CN 1.5: viewport fits",
+    "zh-CN 1.5: short canvas >=180px",
+    "844x390 en-US 1: save visible",
+    "844x390 en-US 1: viewport fits",
+    "en-US 1: short canvas >=180px",
+    "844x390 en-US 1.5: save visible",
+    "844x390 en-US 1.5: viewport fits",
+    "en-US 1.5: short canvas >=180px",
+    "844x390 blueprint: fits viewport",
+    "844x390 ley: fits viewport",
+    "844x390 codex: fits viewport",
+    "844x390 stars: fits viewport",
+    "844x390 album: fits viewport",
+    "844x390 library: fits viewport",
+    "844x390: painting controls reachable",
+    "820x1180 zh-CN 1: save visible",
+    "820x1180 zh-CN 1: viewport fits",
+    "820x1180 zh-CN 1.5: save visible",
+    "820x1180 zh-CN 1.5: viewport fits",
+    "820x1180 en-US 1: save visible",
+    "820x1180 en-US 1: viewport fits",
+    "820x1180 en-US 1.5: save visible",
+    "820x1180 en-US 1.5: viewport fits",
+    "820x1180 blueprint: fits viewport",
+    "820x1180 ley: fits viewport",
+    "820x1180 codex: fits viewport",
+    "820x1180 stars: fits viewport",
+    "820x1180 album: fits viewport",
+    "820x1180 library: fits viewport",
+    "820x1180: painting controls reachable",
+    "1180x820 zh-CN 1: save visible",
+    "1180x820 zh-CN 1: viewport fits",
+    "1180x820 zh-CN 1.5: save visible",
+    "1180x820 zh-CN 1.5: viewport fits",
+    "1180x820 en-US 1: save visible",
+    "1180x820 en-US 1: viewport fits",
+    "1180x820 en-US 1.5: save visible",
+    "1180x820 en-US 1.5: viewport fits",
+    "1180x820 blueprint: fits viewport",
+    "1180x820 ley: fits viewport",
+    "1180x820 codex: fits viewport",
+    "1180x820 stars: fits viewport",
+    "1180x820 album: fits viewport",
+    "1180x820 library: fits viewport",
+    "1180x820: painting controls reachable",
+    "1440x900 zh-CN 1: save visible",
+    "1440x900 zh-CN 1: viewport fits",
+    "1440x900 zh-CN 1.5: save visible",
+    "1440x900 zh-CN 1.5: viewport fits",
+    "1440x900 en-US 1: save visible",
+    "1440x900 en-US 1: viewport fits",
+    "1440x900 en-US 1.5: save visible",
+    "1440x900 en-US 1.5: viewport fits",
+    "1440x900 blueprint: fits viewport",
+    "1440x900 ley: fits viewport",
+    "1440x900 codex: fits viewport",
+    "1440x900 stars: fits viewport",
+    "1440x900 album: fits viewport",
+    "1440x900 library: fits viewport",
+    "1440x900: painting controls reachable",
+    "No uncaught browser exceptions"
+  ],
+  "layouts": [
+    {
+      "w": 320,
+      "h": 568,
+      "locale": "zh-CN",
+      "fontScale": 1,
+      "stage": {
+        "x": 0,
+        "y": 221.5,
+        "width": 320,
+        "height": 292.5
+      },
+      "rail": {
+        "x": 7,
+        "y": 362,
+        "width": 306,
+        "height": 100
+      },
+      "save": {
+        "x": 258,
+        "y": 174.5,
+        "width": 58,
+        "height": 44
+      },
+      "overflow": false,
+      "mobile": true
+    },
+    {
+      "w": 320,
+      "h": 568,
+      "locale": "zh-CN",
+      "fontScale": 1.5,
+      "stage": {
+        "x": 0,
+        "y": 222.890625,
+        "width": 320,
+        "height": 291.109375
+      },
+      "rail": {
+        "x": 7,
+        "y": 362,
+        "width": 306,
+        "height": 100
+      },
+      "save": {
+        "x": 246,
+        "y": 175.890625,
+        "width": 70,
+        "height": 44
+      },
+      "overflow": false,
+      "mobile": true
+    },
+    {
+      "w": 320,
+      "h": 568,
+      "locale": "en-US",
+      "fontScale": 1,
+      "stage": {
+        "x": 0,
+        "y": 148,
+        "width": 320,
+        "height": 366
+      },
+      "rail": {
+        "x": 7,
+        "y": 362,
+        "width": 306,
+        "height": 100
+      },
+      "save": {
+        "x": 255.265625,
+        "y": 101,
+        "width": 60.734375,
+        "height": 44
+      },
+      "overflow": false,
+      "mobile": true
+    },
+    {
+      "w": 320,
+      "h": 568,
+      "locale": "en-US",
+      "fontScale": 1.5,
+      "stage": {
+        "x": 0,
+        "y": 149.390625,
+        "width": 320,
+        "height": 364.609375
+      },
+      "rail": {
+        "x": 7,
+        "y": 362,
+        "width": 306,
+        "height": 100
+      },
+      "save": {
+        "x": 241.90625,
+        "y": 102.390625,
+        "width": 74.09375,
+        "height": 44
+      },
+      "overflow": false,
+      "mobile": true
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "locale": "zh-CN",
+      "fontScale": 1,
+      "stage": {
+        "x": 0,
+        "y": 221.5,
+        "width": 390,
+        "height": 568.5
+      },
+      "rail": {
+        "x": 19,
+        "y": 638,
+        "width": 352,
+        "height": 100
+      },
+      "save": {
+        "x": 328,
+        "y": 174.5,
+        "width": 58,
+        "height": 44
+      },
+      "overflow": false,
+      "mobile": true
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "locale": "zh-CN",
+      "fontScale": 1.5,
+      "stage": {
+        "x": 0,
+        "y": 222.890625,
+        "width": 390,
+        "height": 567.109375
+      },
+      "rail": {
+        "x": 19,
+        "y": 638,
+        "width": 352,
+        "height": 100
+      },
+      "save": {
+        "x": 316,
+        "y": 175.890625,
+        "width": 70,
+        "height": 44
+      },
+      "overflow": false,
+      "mobile": true
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "locale": "en-US",
+      "fontScale": 1,
+      "stage": {
+        "x": 0,
+        "y": 148,
+        "width": 390,
+        "height": 642
+      },
+      "rail": {
+        "x": 19,
+        "y": 638,
+        "width": 352,
+        "height": 100
+      },
+      "save": {
+        "x": 325.265625,
+        "y": 101,
+        "width": 60.734375,
+        "height": 44
+      },
+      "overflow": false,
+      "mobile": true
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "locale": "en-US",
+      "fontScale": 1.5,
+      "stage": {
+        "x": 0,
+        "y": 149.390625,
+        "width": 390,
+        "height": 640.609375
+      },
+      "rail": {
+        "x": 19,
+        "y": 638,
+        "width": 352,
+        "height": 100
+      },
+      "save": {
+        "x": 311.90625,
+        "y": 102.390625,
+        "width": 74.09375,
+        "height": 44
+      },
+      "overflow": false,
+      "mobile": true
+    },
+    {
+      "w": 430,
+      "h": 932,
+      "locale": "zh-CN",
+      "fontScale": 1,
+      "stage": {
+        "x": 0,
+        "y": 201,
+        "width": 430,
+        "height": 677
+      },
+      "rail": {
+        "x": 16,
+        "y": 726,
+        "width": 398,
+        "height": 100
+      },
+      "save": {
+        "x": 368,
+        "y": 154,
+        "width": 58,
+        "height": 44
+      },
+      "overflow": false,
+      "mobile": true
+    },
+    {
+      "w": 430,
+      "h": 932,
+      "locale": "zh-CN",
+      "fontScale": 1.5,
+      "stage": {
+        "x": 0,
+        "y": 149.390625,
+        "width": 430,
+        "height": 728.609375
+      },
+      "rail": {
+        "x": 16,
+        "y": 726,
+        "width": 398,
+        "height": 100
+      },
+      "save": {
+        "x": 356,
+        "y": 102.390625,
+        "width": 70,
+        "height": 44
+      },
+      "overflow": false,
+      "mobile": true
+    },
+    {
+      "w": 430,
+      "h": 932,
+      "locale": "en-US",
+      "fontScale": 1,
+      "stage": {
+        "x": 0,
+        "y": 148,
+        "width": 430,
+        "height": 730
+      },
+      "rail": {
+        "x": 16,
+        "y": 726,
+        "width": 398,
+        "height": 100
+      },
+      "save": {
+        "x": 365.265625,
+        "y": 101,
+        "width": 60.734375,
+        "height": 44
+      },
+      "overflow": false,
+      "mobile": true
+    },
+    {
+      "w": 430,
+      "h": 932,
+      "locale": "en-US",
+      "fontScale": 1.5,
+      "stage": {
+        "x": 0,
+        "y": 149.390625,
+        "width": 430,
+        "height": 728.609375
+      },
+      "rail": {
+        "x": 16,
+        "y": 726,
+        "width": 398,
+        "height": 100
+      },
+      "save": {
+        "x": 351.90625,
+        "y": 102.390625,
+        "width": 74.09375,
+        "height": 44
+      },
+      "overflow": false,
+      "mobile": true
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "locale": "zh-CN",
+      "fontScale": 1,
+      "stage": {
+        "x": 0,
+        "y": 146,
+        "width": 844,
+        "height": 200
+      },
+      "rail": {
+        "x": 6,
+        "y": 152,
+        "width": 62,
+        "height": 188
+      },
+      "save": {
+        "x": 782,
+        "y": 99,
+        "width": 58,
+        "height": 44
+      },
+      "overflow": false,
+      "mobile": true
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "locale": "zh-CN",
+      "fontScale": 1.5,
+      "stage": {
+        "x": 0,
+        "y": 93,
+        "width": 844,
+        "height": 253
+      },
+      "rail": {
+        "x": 6,
+        "y": 99,
+        "width": 62,
+        "height": 241
+      },
+      "save": {
+        "x": 770,
+        "y": 46,
+        "width": 70,
+        "height": 44
+      },
+      "overflow": false,
+      "mobile": true
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "locale": "en-US",
+      "fontScale": 1,
+      "stage": {
+        "x": 0,
+        "y": 93,
+        "width": 844,
+        "height": 253
+      },
+      "rail": {
+        "x": 6,
+        "y": 99,
+        "width": 62,
+        "height": 241
+      },
+      "save": {
+        "x": 779.265625,
+        "y": 46,
+        "width": 60.734375,
+        "height": 44
+      },
+      "overflow": false,
+      "mobile": true
+    },
+    {
+      "w": 844,
+      "h": 390,
+      "locale": "en-US",
+      "fontScale": 1.5,
+      "stage": {
+        "x": 0,
+        "y": 93,
+        "width": 844,
+        "height": 253
+      },
+      "rail": {
+        "x": 6,
+        "y": 99,
+        "width": 62,
+        "height": 241
+      },
+      "save": {
+        "x": 765.90625,
+        "y": 46,
+        "width": 74.09375,
+        "height": 44
+      },
+      "overflow": false,
+      "mobile": true
+    },
+    {
+      "w": 820,
+      "h": 1180,
+      "locale": "zh-CN",
+      "fontScale": 1,
+      "stage": {
+        "x": 0,
+        "y": 201,
+        "width": 820,
+        "height": 925
+      },
+      "rail": {
+        "x": 142,
+        "y": 974,
+        "width": 536,
+        "height": 100
+      },
+      "save": {
+        "x": 758,
+        "y": 154,
+        "width": 58,
+        "height": 44
+      },
+      "overflow": false,
+      "mobile": true
+    },
+    {
+      "w": 820,
+      "h": 1180,
+      "locale": "zh-CN",
+      "fontScale": 1.5,
+      "stage": {
+        "x": 0,
+        "y": 149.390625,
+        "width": 820,
+        "height": 976.609375
+      },
+      "rail": {
+        "x": 142,
+        "y": 974,
+        "width": 536,
+        "height": 100
+      },
+      "save": {
+        "x": 746,
+        "y": 102.390625,
+        "width": 70,
+        "height": 44
+      },
+      "overflow": false,
+      "mobile": true
+    },
+    {
+      "w": 820,
+      "h": 1180,
+      "locale": "en-US",
+      "fontScale": 1,
+      "stage": {
+        "x": 0,
+        "y": 148,
+        "width": 820,
+        "height": 978
+      },
+      "rail": {
+        "x": 142,
+        "y": 974,
+        "width": 536,
+        "height": 100
+      },
+      "save": {
+        "x": 755.265625,
+        "y": 101,
+        "width": 60.734375,
+        "height": 44
+      },
+      "overflow": false,
+      "mobile": true
+    },
+    {
+      "w": 820,
+      "h": 1180,
+      "locale": "en-US",
+      "fontScale": 1.5,
+      "stage": {
+        "x": 0,
+        "y": 149.390625,
+        "width": 820,
+        "height": 976.609375
+      },
+      "rail": {
+        "x": 142,
+        "y": 974,
+        "width": 536,
+        "height": 100
+      },
+      "save": {
+        "x": 741.90625,
+        "y": 102.390625,
+        "width": 74.09375,
+        "height": 44
+      },
+      "overflow": false,
+      "mobile": true
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "locale": "zh-CN",
+      "fontScale": 1,
+      "stage": {
+        "x": 0,
+        "y": 256.734375,
+        "width": 868,
+        "height": 563.265625
+      },
+      "rail": {
+        "x": 14,
+        "y": 313.359375,
+        "width": 86,
+        "height": 450
+      },
+      "save": {
+        "x": 1093,
+        "y": 217.234375,
+        "width": 73,
+        "height": 30
+      },
+      "overflow": false,
+      "mobile": false
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "locale": "zh-CN",
+      "fontScale": 1.5,
+      "stage": {
+        "x": 0,
+        "y": 272.78125,
+        "width": 868,
+        "height": 547.21875
+      },
+      "rail": {
+        "x": 14,
+        "y": 321.390625,
+        "width": 86,
+        "height": 450
+      },
+      "save": {
+        "x": 1093,
+        "y": 233.28125,
+        "width": 73,
+        "height": 30
+      },
+      "overflow": false,
+      "mobile": false
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "locale": "en-US",
+      "fontScale": 1,
+      "stage": {
+        "x": 0,
+        "y": 294.3125,
+        "width": 868,
+        "height": 525.6875
+      },
+      "rail": {
+        "x": 14,
+        "y": 332.15625,
+        "width": 86,
+        "height": 450
+      },
+      "save": {
+        "x": 1075.578125,
+        "y": 252.1875,
+        "width": 90.4375,
+        "height": 35.25
+      },
+      "overflow": false,
+      "mobile": false
+    },
+    {
+      "w": 1180,
+      "h": 820,
+      "locale": "en-US",
+      "fontScale": 1.5,
+      "stage": {
+        "x": 0,
+        "y": 307.78125,
+        "width": 868,
+        "height": 512.21875
+      },
+      "rail": {
+        "x": 14,
+        "y": 338.890625,
+        "width": 86,
+        "height": 450
+      },
+      "save": {
+        "x": 1090.046875,
+        "y": 271.28125,
+        "width": 75.953125,
+        "height": 30
+      },
+      "overflow": false,
+      "mobile": false
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "locale": "zh-CN",
+      "fontScale": 1,
+      "stage": {
+        "x": 0,
+        "y": 256.734375,
+        "width": 1128,
+        "height": 643.265625
+      },
+      "rail": {
+        "x": 14,
+        "y": 353.359375,
+        "width": 86,
+        "height": 450
+      },
+      "save": {
+        "x": 1353,
+        "y": 217.234375,
+        "width": 73,
+        "height": 30
+      },
+      "overflow": false,
+      "mobile": false
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "locale": "zh-CN",
+      "fontScale": 1.5,
+      "stage": {
+        "x": 0,
+        "y": 272.78125,
+        "width": 1128,
+        "height": 627.21875
+      },
+      "rail": {
+        "x": 14,
+        "y": 361.390625,
+        "width": 86,
+        "height": 450
+      },
+      "save": {
+        "x": 1353,
+        "y": 233.28125,
+        "width": 73,
+        "height": 30
+      },
+      "overflow": false,
+      "mobile": false
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "locale": "en-US",
+      "fontScale": 1,
+      "stage": {
+        "x": 0,
+        "y": 294.3125,
+        "width": 1128,
+        "height": 605.6875
+      },
+      "rail": {
+        "x": 14,
+        "y": 372.15625,
+        "width": 86,
+        "height": 450
+      },
+      "save": {
+        "x": 1335.5625,
+        "y": 252.1875,
+        "width": 90.4375,
+        "height": 35.25
+      },
+      "overflow": false,
+      "mobile": false
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "locale": "en-US",
+      "fontScale": 1.5,
+      "stage": {
+        "x": 0,
+        "y": 272.78125,
+        "width": 1128,
+        "height": 627.21875
+      },
+      "rail": {
+        "x": 14,
+        "y": 361.390625,
+        "width": 86,
+        "height": 450
+      },
+      "save": {
+        "x": 1350.0625,
+        "y": 233.28125,
+        "width": 75.953125,
+        "height": 30
+      },
+      "overflow": false,
+      "mobile": false
+    }
+  ],
+  "errors": [],
+  "realDevices": 0
+}

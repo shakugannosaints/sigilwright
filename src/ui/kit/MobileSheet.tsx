@@ -37,16 +37,20 @@ export function MobileSheet({ id, peek, children, tabs, className = '' }: {
   const reading = useReadingZoom(`sheet.${id}`)
   const mobile = useDevice(d => d.mobile)
   const open = useSheets(s => s.open[id] ?? null)
-  const swipe = useRef<{ y: number; used: boolean } | null>(null)
+  const swipe = useRef<{ id: number; y: number; used: boolean } | null>(null)
   if (!mobile) return <>{tabs ? tabs.map(tb => <Frag key={tb.id}>{tb.content}</Frag>) : children}</>
 
   const list = tabs ?? [{ id: 'main', label: peek, content: children }]
   const active = list.find(x => x.id === open) ?? null
   const toggle = (tab: string) => { sfx('soft'); openSheet(id, open === tab ? null : tab) }
-  const onDown = (e: React.PointerEvent) => { swipe.current = { y: e.clientY, used: false } }
+  const onDown = (e: React.PointerEvent) => {
+    if (!e.isPrimary || e.button !== 0) { swipe.current = null; return }
+    swipe.current = { id: e.pointerId, y: e.clientY, used: false }
+    e.currentTarget.setPointerCapture(e.pointerId)
+  }
   const onUp = (e: React.PointerEvent, tab: string) => {
     const s = swipe.current
-    if (!s) return
+    if (!s || s.id !== e.pointerId) return
     const dy = e.clientY - s.y
     if (dy < -SWIPE_PX && !open) { s.used = true; sfx('soft'); openSheet(id, tab) }
     else if (dy > SWIPE_PX && open) { s.used = true; sfx('soft'); openSheet(id, null) }
@@ -58,13 +62,13 @@ export function MobileSheet({ id, peek, children, tabs, className = '' }: {
         <i className="m-grip" aria-hidden="true" />
         {list.map(tb => (
           <button key={tb.id} data-guide={tb.guide} className={`m-sheet-tab ${active?.id === tb.id ? 'on' : ''}`} aria-expanded={active?.id === tb.id}
-            onPointerDown={onDown} onPointerUp={e => onUp(e, tb.id)} onClick={() => onClick(tb.id)}>
+            aria-controls={`sheet-${id}-${tb.id}`} onPointerDown={onDown} onPointerUp={e => onUp(e, tb.id)} onPointerCancel={() => { swipe.current = null }} onClick={() => onClick(tb.id)}>
             {tb.label}
           </button>
         ))}
       </div>
       <div className="m-sheet-body" {...reading}>
-        {list.map(tb => <div key={tb.id} className="m-sheet-page" data-sheet-tab={tb.id} hidden={active?.id !== tb.id}>
+        {list.map(tb => <div key={tb.id} id={`sheet-${id}-${tb.id}`} className="m-sheet-page" data-sheet-tab={tb.id} hidden={active?.id !== tb.id}>
           <DisplayActivity active={active?.id === tb.id}>{tb.content}</DisplayActivity>
         </div>)}
       </div>

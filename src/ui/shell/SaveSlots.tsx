@@ -5,7 +5,7 @@ import { fmtDuration, t, useLocale } from '../../i18n'
 import type { SaveSlotInfo } from '../../core/save/slots'
 import { activeSaveSlot, canCreateActiveSave, canPlaySave, deleteSaveSlotPersisted, exportSlotSavePersisted, game, readCompatibilitySource, renameSaveSlot, replaceSaveSlotPersisted, saveIsBusy, saveSlotInfos, switchSaveSlotPersisted } from '../runtime'
 import { Game } from '../../core/economy/game'
-import { readSaveCodeInBackground, SAVE_FILE_ACCEPT } from '../saveLoader'
+import { readSaveCodeInBackground, SAVE_FILE_ACCEPT, readTextFile } from '../saveLoader'
 import { downloadText } from '../kit/download'
 import { readRetiredBackups, downloadRetiredBackup } from '../../core/save/retiredBackup'
 import { downloadRawSave } from './SaveStatus'
@@ -73,7 +73,7 @@ function SlotCard({ info }: { info: SaveSlotInfo }) {
         if(!file)return
         setReading(true)
         try {
-          const text=await file.text()
+          const text=await readTextFile(file)
           if(!mounted.current)return
           const next=new Game(await readSaveCodeInBackground(text.trim()))
           if(!mounted.current)return
@@ -82,7 +82,7 @@ function SlotCard({ info }: { info: SaveSlotInfo }) {
             toast({tone:ok?'gold':'plain',titleKey:ok?'settings.import.done':'settings.slots.storage'})
             if(ok&&!active)manage({kind:'settings',tab:'save'})
           }})
-        } catch {if(mounted.current){try{const text=await file.text();manage({kind:'save-compatibility',raw:text,sourceSlot:info.id})}catch{setMessage('save.restore.invalid')}}}
+        } catch {if(mounted.current){try{const text=await readTextFile(file);manage({kind:'save-compatibility',raw:text,sourceSlot:info.id})}catch{setMessage('save.restore.invalid')}}}
         finally {if(mounted.current)setReading(false)}
       }}/><button className="btn ghost sm" disabled={reading||saveIsBusy()} onClick={()=>fileInput.current?.click()}><Icon name="import" size={14}/>{t('save.restore.file')}</button></>}
       {info.exists && <button className="btn ghost sm save-slot-delete" disabled={saveIsBusy()} onClick={() => manage({

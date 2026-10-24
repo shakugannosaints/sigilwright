@@ -25,6 +25,7 @@ import { sfx } from '../audio/sfx'
 import { guideFact, clearGuideFact } from '../guide/facts'
 import { summariesFor } from './librarySummaries'
 import { BlueprintDisplayProvider, useBlueprintDisplay } from './BlueprintDisplay'
+import { TouchSelection } from '../kit/TouchSelection'
 
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x))
 const GRID: [number, number] = [28, 28]
@@ -181,6 +182,11 @@ function Palette({ state, onClose }: { state: PaletteState; onClose: () => void 
 function Canvas() {
   useLocale()
   useGameChange()
+  const touch = useDevice(d => d.touch)
+  const [multi, setMulti] = useState(false)
+  const [boxSelect, setBoxSelect] = useState(false)
+  const multiRef = useRef(false)
+  multiRef.current = touch && multi && !boxSelect
   const rf = useReactFlow()
   const openStudio = useUI(s => s.openStudio)
   const resumeStudio = useUI(s => s.resumeStudio)
@@ -213,6 +219,24 @@ function Canvas() {
   const connectEndAt = useRef(0)
   const clipboard = useRef<string[]>([])
   const dragging = useRef(false)
+  const touchContacts = useRef(new Set<number>())
+  const touchNavigating = useRef(false)
+  const touchBase = useRef<{ owner: typeof game; positions: { id: string; x: number; y: number }[] } | undefined>(undefined)
+  const cancelTouchMove = () => {
+    const base = touchBase.current
+    touchNavigating.current = true; dragging.current = false; touchBase.current = undefined
+    if (base?.owner === game) {
+      for (const p of base.positions) game.moveNode(p.id, p.x, p.y)
+      setNodes(toNodes(selRef.current))
+    }
+  }
+  useEffect(() => {
+    const cancel = () => { if (touchContacts.current.size) cancelTouchMove(); touchContacts.current.clear() }
+    const hidden = () => { if (document.hidden) cancel() }
+    window.addEventListener('blur', cancel); window.addEventListener('pagehide', cancel, true); window.addEventListener('resize', cancel)
+    document.addEventListener('visibilitychange', hidden, true)
+    return () => { window.removeEventListener('blur', cancel); window.removeEventListener('pagehide', cancel, true); window.removeEventListener('resize', cancel); document.removeEventListener('visibilitychange', hidden, true) }
+  }, [])
 
   // Sync from game state (positions stay local while dragging).
   const version = game.state.blueprint
@@ -226,6 +250,8 @@ function Canvas() {
   const edges = toEdges(sel)
 
   const onNodesChange = useCallback((changes: NodeChange[]) => {
+    if (touchNavigating.current) changes = changes.filter(c => c.type !== 'position')
+    if (multiRef.current) changes = changes.filter(c => c.type !== 'select')
     setNodes(ns => applyNodeChanges(changes, ns))
     let selChanged = false
     const next = new Set(selRef.current)
@@ -251,6 +277,7 @@ function Canvas() {
     !!c.source && !!c.target && game.canConnect(c.source, c.sourceHandle ?? '', c.target, c.targetHandle ?? ''), [])
 
   const onConnect = useCallback((c: Connection) => {
+    if (touchNavigating.current) return
     record()
     const id = game.connect(c.source, c.sourceHandle ?? '', c.target, c.targetHandle ?? '')
     if (!id) return
@@ -259,6 +286,7 @@ function Canvas() {
   }, [])
 
   const onConnectEnd = useCallback((e: MouseEvent | TouchEvent, st: FinalConnectionState) => {
+    if (touchNavigating.current) { connectFrom.current = null; return }
     const from = connectFrom.current
     connectFrom.current = null
     if (st.isValid || !from || from.handleType !== 'source' || !from.nodeId || !from.handleId) return
@@ -394,8 +422,17 @@ function Canvas() {
         const x = e.clientX, y = e.clientY
         onRightClick(() => openPaletteAt(x, y), e.nativeEvent)
       }}
-      onPointerDownCapture={e => { if (e.button === 2) { rbtn.current = { x: e.clientX, y: e.clientY, down: true, moved: false }; pendingCtx.current = null } }}
+      onPointerDownCapture={e => {
+        if (e.pointerType !== 'touch' && !touchContacts.current.size) touchNavigating.current = false
+        if (e.pointerType === 'touch') {
+          if (e.isPrimary) { touchContacts.current.clear(); touchNavigating.current = false; touchBase.current = { owner: game, positions: game.state.blueprint.nodes.map(({ id, x, y }) => ({ id, x, y })) } }
+          touchContacts.current.add(e.pointerId)
+          if (touchContacts.current.size === 2) cancelTouchMove()
+        }
+        if (e.button === 2) { rbtn.current = { x: e.clientX, y: e.clientY, down: true, moved: false }; pendingCtx.current = null }
+      }}
       onPointerUpCapture={e => {
+        if (e.pointerType === 'touch') { touchContacts.current.delete(e.pointerId); if (!touchContacts.current.size) touchBase.current = undefined }
         const r = rbtn.current
         if (e.button !== 2 || !r) return
         r.down = false
@@ -403,7 +440,7 @@ function Canvas() {
         pendingCtx.current = null
         if (f && !r.moved) f()
       }}
-      onPointerCancelCapture={() => { rbtn.current = null; pendingCtx.current = null; dragging.current = false }}
+      onPointerCancelCapture={() => { if (touchContacts.current.size) cancelTouchMove(); touchContacts.current.clear(); rbtn.current = null; pendingCtx.current = null; dragging.current = false }}
       onPointerMove={e => {
         lastMouse.current = { x: e.clientX, y: e.clientY }
         const r = rbtn.current
@@ -432,9 +469,16 @@ function Canvas() {
         onEdgeMouseEnter={(_, edge) => edgeHover.enter(edge.id)} onEdgeMouseLeave={(_, edge) => edgeHover.leave(edge.id)}
         onNodeContextMenu={(e, n) => { e.preventDefault(); const x = e.clientX, y = e.clientY; onRightClick(() => nodeMenu(n.id, x, y), e.nativeEvent) }}
         onNodeDragStart={() => setPalette(null)}
+        onNodeClick={(_, node) => {
+          if (!multiRef.current) return
+          const next = new Set(selRef.current)
+          if (next.has(node.id)) next.delete(node.id); else next.add(node.id)
+          setSel(next); setNodes(toNodes(next))
+        }}
         onNodeDoubleClick={(_, n) => { const bn = game.state.blueprint.nodes.find(x => x.id === n.id); if (bn) editNode(bn) }}
         onPaneClick={() => { if (performance.now() - connectEndAt.current > 350) setPalette(null) }}
-        panOnDrag={mobile ? true : [1, 2]} selectionOnDrag={!mobile} panActivationKeyCode="Space" selectionKeyCode={null} multiSelectionKeyCode={['Shift', 'Meta', 'Control']}
+        panOnDrag={touch ? !boxSelect : mobile ? true : [1, 2]} selectionOnDrag={touch ? boxSelect : !mobile} nodesDraggable={!boxSelect}
+        selectNodesOnDrag={!multi} connectOnClick panActivationKeyCode="Space" selectionKeyCode={null} multiSelectionKeyCode={['Shift', 'Meta', 'Control']}
         deleteKeyCode={['Delete', 'Backspace']} zoomOnDoubleClick={false} minZoom={0.3} maxZoom={2}
         zoomOnScroll={false} panOnScroll zoomActivationKeyCode={['Control', 'Meta']} panOnScrollSpeed={1}
         fitView fitViewOptions={{ padding: fitPad(), minZoom: FIT_MIN_ZOOM, maxZoom: 1.15 }}
@@ -446,6 +490,12 @@ function Canvas() {
           <ControlButton title={t('bp.snap.help')} aria-label={t('bp.snap')} aria-pressed={snap} onClick={toggleSnap}><Icon name="snap" size={16} /></ControlButton>
         </Controls>
       </ReactFlow>
+      {touch && <div className="bp-touch-controls" data-longpress="off">
+        <TouchSelection enabled={multi} count={sel.size} onToggle={() => { setMulti(!multi); setBoxSelect(false) }}
+          onAll={() => { const next = new Set(game.state.blueprint.nodes.map(n => n.id)); setSel(next); setNodes(toNodes(next)) }}
+          onClear={() => { setSel(new Set()); setNodes(toNodes(new Set())) }} />
+        <button className={`btn ghost ${boxSelect ? 'on' : ''}`} aria-pressed={boxSelect} onClick={() => { setBoxSelect(!boxSelect); setMulti(false) }}>{t('touch.box')}</button>
+      </div>}
       {palette && <Palette state={palette} onClose={() => setPalette(null)} />}
       {sel.size > 0 && game.state.ward >= 3 && <div className="bp-batch panel">
         <label>{t('ui.text.b6e1099fcc')}<input aria-label={t('ui.text.a542a2d2dc')} type="number" min={1} value={copyCount} onChange={e => setCopyCount(Math.max(1, Math.floor(Number(e.target.value) || 1)))} /></label>

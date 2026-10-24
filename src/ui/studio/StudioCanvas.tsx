@@ -84,10 +84,10 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   const [paintInset,setPaintInset]=useState(0)
   const [paintLeftInset,setPaintLeftInset]=useState(0)
   useLayoutEffect(()=>{
-    if(tool!=='paint'){setPaintInset(0);setPaintLeftInset(0);return}
-    const canvas=wrap.current,toolbar=canvas?.closest('.studio-stage')?.querySelector('.paint-toolbar')
+    if(!mobile && tool!=='paint'){setPaintInset(0);setPaintLeftInset(0);return}
+    const canvas=wrap.current,toolbar=canvas?.closest('.studio-stage')?.querySelector('.studio-tools')
     if(!canvas||!toolbar)return
-    const fit=()=>{const a=canvas.getBoundingClientRect(),b=toolbar.getBoundingClientRect();setPaintInset(mobile&&b.height?Math.max(0,Math.min(a.height-1,a.bottom-b.top+8)):0);setPaintLeftInset(!mobile&&b.width?Math.max(0,Math.min(a.width-1,b.right-a.left+8)):0)}
+    const fit=()=>{const a=canvas.getBoundingClientRect(),b=toolbar.getBoundingClientRect();setPaintInset(mobile&&b.height&&b.width>a.width*.4?Math.max(0,Math.min(a.height-1,a.bottom-b.top+8)):0);setPaintLeftInset((!mobile||b.width<=a.width*.4)&&b.width?Math.max(0,Math.min(a.width-1,b.right-a.left+8)):0)}
     fit();const observer=new ResizeObserver(fit);observer.observe(canvas);observer.observe(toolbar)
     return()=>observer.disconnect()
   },[tool,mobile])
@@ -379,7 +379,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
       if (touchPts.current.size > 2 || pinch.current) return
     }
     const w = toWorld(e.clientX, e.clientY)
-    if (e.button === 1 || e.button === 2 || (e.button === 0 && space.current)) {
+    if (e.button === 1 || e.button === 2 || (e.button === 0 && (space.current || st.touchPan))) {
       const ng: Gesture = { kind: 'pan', sx: e.clientX, sy: e.clientY, px: view.px, py: view.py, moved: false }
       g.current = ng; setGesture(ng); return
     }
@@ -413,7 +413,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
       g.current = ng; setGesture(ng); return
     }
     // Whole-selection transform knobs
-    const mode = selectionMode(e)
+    const mode = e.pointerType === 'touch' && st.touchMulti ? 'add' : selectionMode(e)
     const xf = mode === 'replace' ? xfFrame() : null
     if (xf) {
       const mode = dist(w, xf.scale) <= px(HANDLE_PX * tk.current) ? 'scale' : dist(w, xf.turn) <= px(HANDLE_PX * tk.current) ? 'turn' : null
@@ -449,7 +449,8 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     if (hit && all.length > 1 && mode === 'replace' && !selection.includes(hit)) setPickInfo({ text: `1/${all.length}`, x: e.clientX, y: e.clientY, n: Date.now() })
     if (hit) {
       let sel = selection
-      if (mode !== 'replace') sel = combineSelection(selection, [hit], mode)
+      if (e.pointerType === 'touch' && st.touchMulti) sel = selection.includes(hit) ? selection.filter(id => id !== hit) : [...selection, hit]
+      else if (mode !== 'replace') sel = combineSelection(selection, [hit], mode)
       else if (!selection.includes(hit)) sel = [hit]
       st.select(sel)
       sfx('select')
@@ -680,12 +681,16 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     document.addEventListener('pointerup', up, true)
     document.addEventListener('pointercancel', cancel, true)
     window.addEventListener('blur', blur)
-    document.addEventListener('visibilitychange', visibility)
+    window.addEventListener('pagehide', blur, true)
+    window.addEventListener('resize', blur)
+    document.addEventListener('visibilitychange', visibility, true)
     return () => {
       document.removeEventListener('pointerup', up, true)
       document.removeEventListener('pointercancel', cancel, true)
       window.removeEventListener('blur', blur)
-      document.removeEventListener('visibilitychange', visibility)
+      window.removeEventListener('pagehide', blur, true)
+      window.removeEventListener('resize', blur)
+      document.removeEventListener('visibilitychange', visibility, true)
     }
   }, [])
   // Markup and nested bitmap jobs depend on geometry and interaction, not inscription text.

@@ -4,13 +4,13 @@
 .view.studio { display: flex; flex-direction: column; }
 .studio-missing-references { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 6px 14px; max-height: 112px; overflow: auto; color: var(--warn); border-bottom: 1px solid var(--line-soft); font-size: .8125rem; }
 .studio-top {
-  flex: none; height: 48px; display: flex; align-items: center; gap: 8px; padding: 0 14px;
+  flex: none; min-height: 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 4px 14px;
   border-bottom: 1px solid var(--line-soft); background: rgba(11, 14, 26, 0.5);
 }
-.studio-controls { display: flex; align-items: center; gap: 8px; flex: none; }
+.studio-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; flex: none; max-width: 100%; margin-left: auto; }
 .st-sep { width: 1px; height: 18px; background: var(--line-soft); margin: 0 4px; }
 .st-name {
-  width: 220px; height: 30px; padding: 0 8px; border: 1px solid transparent; border-radius: var(--r-1);
+  width: 220px; min-width: 50px; max-width: 220px; flex: 1 1 100px; height: 30px; padding: 0 8px; border: 1px solid transparent; border-radius: var(--r-1);
   background: none; outline: none; font-size: .9375rem; letter-spacing: 0.1em; color: var(--text-0);
 }
 .st-name:hover { border-color: var(--line-soft); }

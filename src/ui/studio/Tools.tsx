@@ -515,9 +515,11 @@ function PropsWindow({children}:{children:ReactNode}) {
     const rail=stage.querySelector<HTMLElement>('[data-panel="studio.left"]')?.getBoundingClientRect()
     const toolbar=stage.querySelector(mobile?'.action-bar':'.studio-tools')?.getBoundingClientRect()
     const tools=stage.querySelector('.studio-tools')?.getBoundingClientRect()
-    const maxHeight=mobile?Math.max(60,((tools?.top??bounds.bottom)-(toolbar?.bottom??bounds.top+50))/zoom-20):undefined
+    const viewport=window.visualViewport
+    const bottom=Math.min(bounds.bottom,(viewport?.offsetTop??0)+(viewport?.height??window.innerHeight),tools&&tools.width>bounds.width*.4?tools.top:Infinity)
+    const maxHeight=mobile?Math.max(60,(bottom-(toolbar?.bottom??bounds.top+50))/zoom-20):undefined
     const value=next??{x:mobile?6:((rail?.right??bounds.left)-bounds.left)/zoom+12,y:mobile?((toolbar?.bottom??bounds.top+50)-bounds.top)/zoom+10:(bounds.height-box.height)/zoom-64}
-    const x=Math.max(6,Math.min(value.x,(bounds.width-box.width)/zoom-6)),y=Math.max(6,Math.min(value.y,(bounds.height-box.height)/zoom-6))
+    const x=Math.max(6,Math.min(value.x,(bounds.width-box.width)/zoom-6)),y=Math.max(6,Math.min(value.y,(bottom-bounds.top-Math.min(box.height,maxHeight??box.height))/zoom-6))
     setPosition(old=>old?.x===x&&old.y===y&&old.maxHeight===maxHeight?old:{x,y,maxHeight})
   }
   useLayoutEffect(()=>{
@@ -529,7 +531,8 @@ function PropsWindow({children}:{children:ReactNode}) {
     watchTools()
     // The action bar mounts only after a selection exists; boundary paint controls mount earlier.
     const children=new MutationObserver(()=>{watchTools();fit()});children.observe(stage,{childList:true})
-    fit();return()=>{observer.disconnect();children.disconnect()}
+    window.visualViewport?.addEventListener('resize',fit);window.visualViewport?.addEventListener('scroll',fit)
+    fit();return()=>{observer.disconnect();children.disconnect();window.visualViewport?.removeEventListener('resize',fit);window.visualViewport?.removeEventListener('scroll',fit)}
   },[mobile,scale])
   const finish=(cancel=false)=>{const state=drag.current;drag.current=undefined;if(cancel&&state){moved.current=!!state.before;locate(state.before)}}
   return <div ref={host} className="studio-props panel" style={position?{left:position.x,top:position.y,maxHeight:position.maxHeight,bottom:'auto',right:'auto'}:undefined}>

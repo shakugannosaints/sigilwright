@@ -6,6 +6,15 @@ import { activeSaveSlot, cancelSaveLoading, canPlaySave, game, onSaveStatusChang
 import { useUI } from '../store'
 import { downloadText } from '../kit/download'
 import './saveSlots.css'
+import { useDevice } from '../kit/device'
+import { Icon } from '../kit/Icon'
+
+export function SaveStatusButton() {
+  useLocale()
+  const status = useSyncExternalStore(onSaveStatusChanged, saveStatus)
+  return <button className="btn ghost icon save-status-button" aria-label={t(`save.status.${status.phase}`)} title={t(`save.status.${status.phase}`)}
+    onClick={() => useUI.getState().setModal({ kind: 'settings', tab: 'save' })}><Icon name="save" size={17} /></button>
+}
 
 export async function downloadRawSave(id:SaveSlotId):Promise<boolean> {
   const backup=await rawSaveBackup(id)
@@ -28,6 +37,9 @@ export function SaveStatusBar() {
   },[status.phase,status.detail,slot,modal,manage])
   const warn=status.phase==='error'||status.phase==='blocked'
   const pending=status.phase==='saving'
+  const mobile=useDevice(d=>d.mobile)
+  const view=useUI(s=>s.view)
+  if(mobile&&view!=='title'&&(status.phase==='saved'||pending))return null
   return <div className={`save-health ${warn?'warn':''}`} role={warn?'alert':'status'}>
     <span>{t(status.phase==='saved'&&!status.lastSaved?'save.status.empty':`save.status.${status.phase}`)}{status.lastSaved>0&&` · ${t('save.status.last',{time:new Date(status.lastSaved).toLocaleTimeString('zh-CN')})}`}</span>
     {pending&&<span className="save-health-note">{t('save.status.pending')}</span>}

@@ -25,6 +25,8 @@ import { buildLeySnapIndex, LEY_DISK_LIMIT as LIMIT, snap } from './snap'
 import { leyRuleDesc } from '../kit/ruleText'
 import { wheelGesture } from '../kit/wheelGesture'
 import { LeyLineSharing } from './LeyLineSharing'
+import { TouchSelection } from '../kit/TouchSelection'
+import { TouchNavigation } from '../kit/touchNavigation'
 
 type Tool = 'move' | 'line' | 'segment' | 'tangent' | 'arc' | 'pan'
 const clone = (s: LeyState): LeyState => JSON.parse(JSON.stringify(s))
@@ -75,12 +77,29 @@ export function LeyMap() {
   const [focusRelation, setFocusRelation] = useState<string | null>(null)
   const [showToolsGuide, setShowToolsGuide] = useState(() => !game.state.seen.includes('help.ley.tools'))
   const [sel, setSel] = useState<string[]>([])
+  const [multi, setMulti] = useState(false)
   const [drag, setDrag] = useState<Drag | null>(null)
   const [hoverNode, setHoverNode] = useState<string | null>(null)
   const undo = useRef<LeyState[]>([])
   const redo = useRef<LeyState[]>([])
   const svg = useRef<SVGSVGElement>(null)
   const [view, setView] = useState({ x: 0, y: 0, k: 1 })
+  const navigation = useRef(new TouchNavigation<typeof view>())
+  const gestureSelection = useRef<string[]>([])
+  const cancelInput = () => { navigation.current.cancel(); setDrag(null); setArcCenter(null); setArcStart(null); setTangentFrom(null); setPointer(null) }
+  useEffect(() => {
+    const hide = () => { if (document.hidden) cancelInput() }
+    window.addEventListener('blur', cancelInput)
+    window.addEventListener('pagehide', cancelInput, true)
+    window.addEventListener('resize', cancelInput)
+    document.addEventListener('visibilitychange', hide, true)
+    return () => {
+      window.removeEventListener('blur', cancelInput)
+      window.removeEventListener('pagehide', cancelInput, true)
+      window.removeEventListener('resize', cancelInput)
+      document.removeEventListener('visibilitychange', hide, true)
+    }
+  }, [])
   const [thumbSize, setThumbSize] = useState(40)
   const [presetId, setPresetId] = useState('')
   const [presetName, setPresetName] = useState('')
@@ -222,7 +241,7 @@ export function LeyMap() {
     return best
   }
 
-  const capture = (e: React.PointerEvent) => svg.current?.setPointerCapture?.(e.pointerId)
+  const capture = (e: React.PointerEvent) => { try { svg.current?.setPointerCapture?.(e.pointerId) } catch { /* A cancelled contact may already be released. */ } }
   const pinAll = (next: LeyState) => { for (const q of pts) next.pos[q.id] = next.pos[q.id] ?? { x: q.x, y: q.y } }
 
   const onDown = (e: React.PointerEvent) => {
@@ -259,8 +278,8 @@ export function LeyMap() {
       return
     }
     // Select tool on empty space: box selection (Shift adds to the current selection).
-    setDrag({ kind: 'box', from: p, cur: p, base: e.shiftKey ? sel : [] })
-    if (!e.shiftKey) setSel([])
+    setDrag({ kind: 'box', from: p, cur: p, base: e.shiftKey || e.pointerType === 'touch' && multi ? sel : [] })
+    if (!e.shiftKey && !(e.pointerType === 'touch' && multi)) setSel([])
   }
   const onLineDown = (e: React.PointerEvent, id: string) => {
     if (e.button === 2 && tool === 'move') { e.stopPropagation(); removeLines(sel.includes(id) ? sel : [id]); return }
@@ -268,7 +287,7 @@ export function LeyMap() {
     e.stopPropagation()
     capture(e)
     let ids = sel
-    if (e.shiftKey) { ids = sel.includes(id) ? sel.filter(x => x !== id) : [...sel, id]; setSel(ids); return }
+    if (e.shiftKey || e.pointerType === 'touch' && multi) { ids = sel.includes(id) ? sel.filter(x => x !== id) : [...sel, id]; setSel(ids); return }
     if (!sel.includes(id)) { ids = [id]; setSel(ids) }
     const p = toUnit(e)
     setDrag({ kind: 'move', ids, from: p, cur: p, moved: false })
@@ -402,6 +421,7 @@ export function LeyMap() {
   return (
     <div className="ley-view" data-panel-layout="ley" style={panelStyle}>
       <div className="ley-tools panel">
+        <TouchSelection enabled={multi} count={sel.length} onToggle={() => { chooseTool('move'); setMulti(!multi) }} onAll={() => setSel(ley.lines.map(l => l.id))} onClear={() => setSel([])} />
         <Tip content={<TipBody title={t('ley.tool.move')} body={t('ley.tool.move.help')} />}>
           <button className={`tool ${tool === 'move' ? 'on' : ''}`} aria-label={t('ley.tool.move')} aria-pressed={tool === 'move'} onClick={() => chooseTool('move')}><Icon name="select" /></button>
         </Tip>
@@ -455,7 +475,26 @@ export function LeyMap() {
           <button className="btn sm" onClick={() => { game.markSeen(['help.ley.tools']); saveNow(); setShowToolsGuide(false) }}>{t('guide.ack')}</button>
         </aside>}
         <svg ref={svg} data-longpress="off" className={`ley-svg tool-${tool}`} viewBox={`${view.x - 1.12 / view.k} ${view.y - 1.12 / view.k} ${2.24 / view.k} ${2.24 / view.k}`}
-          onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => setDrag(null)} onPointerLeave={() => setHoverNode(null)}
+          onPointerDownCapture={e => {
+            if (e.pointerType !== 'touch') return
+            const nav = navigation.current
+            if (!nav.points.size || e.isPrimary) gestureSelection.current = sel
+            if (nav.down(e, view)) { clearDraft(); setSel(gestureSelection.current) }
+            if (nav.active) { e.preventDefault(); e.stopPropagation(); capture(e) }
+          }}
+          onPointerMoveCapture={e => {
+            const nav = navigation.current, next = nav.move(e), start = nav.start
+            if (!nav.active) return
+            e.preventDefault(); e.stopPropagation()
+            if (!next || !start) return
+            const r = svg.current!.getBoundingClientRect(), unit = Math.min(r.width, r.height) / 2.24
+            const k = Math.min(8, Math.max(.35, start.view.k * next.distance / start.distance))
+            const ax = start.view.x + (start.x - r.left - r.width / 2) / (unit * start.view.k)
+            const ay = start.view.y + (start.y - r.top - r.height / 2) / (unit * start.view.k)
+            setView({ k, x: ax - (next.x - r.left - r.width / 2) / (unit * k), y: ay - (next.y - r.top - r.height / 2) / (unit * k) })
+          }}
+          onPointerDown={onDown} onPointerMove={onMove} onPointerUp={e => { const active = navigation.current.active; navigation.current.up(e.pointerId); if (!active) onUp() }}
+          onPointerCancel={cancelInput} onLostPointerCapture={e => { if (navigation.current.points.has(e.pointerId)) cancelInput() }} onPointerLeave={() => setHoverNode(null)}
           onContextMenu={e => e.preventDefault()}>
           <defs>
             <clipPath id={`${thumbPrefix}-art`} clipPathUnits="userSpaceOnUse"><rect x={-0.044} y={-0.044} width={0.088} height={0.088} /></clipPath>

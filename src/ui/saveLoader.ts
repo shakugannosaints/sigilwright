@@ -3,7 +3,7 @@ import { Game } from '../core/economy/game'
 import { cloneSaveState, deserialize, restoreSaveSnapshot, unpack } from '../core/save/save'
 import { saveHeader } from '../core/save/slots'
 import { validateSynchronousMigration } from '../core/save/validate'
-import { checkSaveText, SYNCHRONOUS_SAVE_LIMIT } from '../core/save/limits'
+import { checkSaveText, SAVE_TEXT_LIMIT, SYNCHRONOUS_SAVE_LIMIT } from '../core/save/limits'
 import type { SavePatch } from '../core/save/parts'
 import { t } from '../i18n'
 import { backupRetiredStage } from '../core/save/retiredBackup'
@@ -12,6 +12,14 @@ import { recoverSave, type RecoveryMode } from '../core/save/compatibility'
 
 export const SAVE_LOAD_TIMEOUT_MS = 10_000
 export const SAVE_FILE_ACCEPT = '.txt,.json,.save,text/plain,application/json,application/octet-stream'
+export async function readTextFile(file: Pick<File, 'size' | 'text'>): Promise<string> {
+  // UTF-8 may use three bytes per UTF-16 unit in historical JSON saves.
+  // Keep their established text limit while bounding allocation before reading.
+  if (file.size > SAVE_TEXT_LIMIT * 3) throw new Error('save file exceeds loading limit')
+  const text = await file.text()
+  checkSaveText(text)
+  return text
+}
 
 /** The synchronous compatibility path is bounded even when Worker construction is denied. */
 export function readSaveSynchronously(raw: string, backupPrepared=false): GameState {

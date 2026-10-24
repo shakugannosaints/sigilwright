@@ -1,4 +1,6 @@
 import { SidePanel, usePanelLayout } from '../kit/SidePanel'
+import { useDevice } from '../kit/device'
+import { TouchSelection } from '../kit/TouchSelection'
 import { useDismiss } from '../kit/useDismiss'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { R } from '../../core/registry'
@@ -225,6 +227,7 @@ function InsertMenu() {
 }
 
 function PlanarStudio() {
+  const mobile = useDevice(d => d.mobile)
   const panelStyle = usePanelLayout('studio')
   useLocale()
   const solveEnabled = useStudio(s => s.solveEnabled)
@@ -377,15 +380,33 @@ function PlanarStudio() {
     }
     useUI.getState().toast({ tone: n ? 'gold' : 'plain', titleKey: n ? 'studio.cleanup.done' : 'studio.cleanup.none', params: { n } })
   }
+  const secondary = <>
+          <Tip content={t('studio.solve.help') + (dependenciesReady ? '' : '\n' + t('studio.solve.dependencies'))}>
+            <button type="button" className={`btn sm ${solveEnabled ? 'active' : 'ghost'}`} role="switch" aria-checked={solveEnabled}
+              aria-label={t('studio.solve')} onClick={() => st.set({ solveEnabled: !solveEnabled })}>
+              <Icon name="power" size={15} />{t(solveEnabled ? 'studio.solve.on' : 'studio.solve.off')}
+            </button>
+          </Tip>
+          <Tip content={<TipBody title={t('studio.cleanup')} body={t('studio.cleanup.help')} />}>
+            <button className="btn ghost sm studio-cleanup" aria-label={t('studio.cleanup')} disabled={st.doc.shapes.length < 2} onClick={clean}>
+              <Icon name="cleanup" size={15} /><span className="studio-cleanup-label">{t('studio.cleanup')}</span>
+            </button>
+          </Tip>
+          {exists && <Tip content={t('share.title')}><button className="btn ghost icon" onClick={() => setModal({ kind: 'share', designId: st.designId! })}><Icon name="share" /></button></Tip>}
+          <Tip content={<TipBody title={t('studio.copyDesign')} body={t('studio.copyDesign.help')} />}><button aria-label={t('studio.copyDesign')} className="btn ghost icon" disabled={!hasDrawing(st.doc)} onClick={copyStudioDesign}><Icon name="duplicate" /></button></Tip>
+          {exists && <Tip content={t('bp.delete.title')}><button aria-label={t('bp.delete.title')} className="btn ghost icon danger" onClick={() => deleteStudioDesign(st.designId!)}><Icon name="trash" /></button></Tip>}
+  </>
   return (
     // Derive this from the same tool state as Toolbar. A descendant :has()
     // would invalidate the whole editor when hover overlays add/remove SVG nodes.
     <div className="view studio" data-panel-layout="studio" data-paint-mode={st.tool === 'paint'} style={panelStyle}>
       <div className="studio-top">
+        {!mobile && <>
         <DesignMenu onPick={id => useUI.getState().openStudio(id)} />
         <InsertMenu />
         <InscriptionMenu analysis={analysis} />
         <span className="st-sep" />
+        </>}
         <input className="st-name serif" value={st.name} spellCheck={false} maxLength={24}
           onChange={e => st.set({ name: e.target.value })} onKeyDown={e => { e.stopPropagation(); if (e.key === 'Enter') (e.target as HTMLInputElement).blur() }} />
         <Tip content={t(dirty ? 'studio.state.dirty' : exists ? 'studio.state.saved' : 'studio.state.new')}>
@@ -396,23 +417,13 @@ function PlanarStudio() {
         )}
         <span className="spacer" />
         <div className="studio-controls">
-          <Tip content={t('studio.solve.help') + (dependenciesReady ? '' : '\n' + t('studio.solve.dependencies'))}>
-            <button type="button" className={`btn sm ${solveEnabled ? 'active' : 'ghost'}`} role="switch" aria-checked={solveEnabled}
-              aria-label={t('studio.solve')} onClick={() => st.set({ solveEnabled: !solveEnabled })}>
-              <Icon name="power" size={15} />{t(solveEnabled ? 'studio.solve.on' : 'studio.solve.off')}
-            </button>
-          </Tip>
+          {!mobile && secondary}
           <Tip content={<>{t('studio.undo')} <span className="kbd">Ctrl Z</span></>}><button data-guide="undo" data-studio-action="undo" className="btn ghost icon" disabled={!st.undo.length} onClick={st.undoAct}><Icon name="undo" /></button></Tip>
           <Tip content={<>{t('studio.redo')} <span className="kbd">Ctrl ⇧ Z</span></>}><button data-studio-action="redo" className="btn ghost icon" disabled={!st.redo.length} onClick={st.redoAct}><Icon name="redo" /></button></Tip>
           <Tip content={<>{t('studio.fit')} <span className="kbd">F</span></>}><button data-studio-action="fit" className="btn ghost icon" onClick={() => setFitTick(x => x + 1)}><Icon name="fit" /></button></Tip>
-          <Tip content={<TipBody title={t('studio.cleanup')} body={t('studio.cleanup.help')} />}>
-            <button className="btn ghost sm studio-cleanup" aria-label={t('studio.cleanup')} disabled={st.doc.shapes.length < 2} onClick={clean}>
-              <Icon name="cleanup" size={15} /><span className="studio-cleanup-label">{t('studio.cleanup')}</span>
-            </button>
-          </Tip>
-          {exists && <Tip content={t('share.title')}><button className="btn ghost icon" onClick={() => setModal({ kind: 'share', designId: st.designId! })}><Icon name="share" /></button></Tip>}
-          <Tip content={<TipBody title={t('studio.copyDesign')} body={t('studio.copyDesign.help')} />}><button aria-label={t('studio.copyDesign')} className="btn ghost icon" disabled={!hasDrawing(st.doc)} onClick={copyStudioDesign}><Icon name="duplicate" /></button></Tip>
-          {exists && <Tip content={t('bp.delete.title')}><button aria-label={t('bp.delete.title')} className="btn ghost icon danger" onClick={() => deleteStudioDesign(st.designId!)}><Icon name="trash" /></button></Tip>}
+          {mobile && <details className="studio-more"><summary className="btn ghost icon" aria-label={t('touch.more')}><Icon name="chevronDown" /></summary>
+            <div className="studio-more-body panel"><DesignMenu onPick={id => useUI.getState().openStudio(id)} /><InsertMenu /><InscriptionMenu analysis={analysis} />{secondary}</div>
+          </details>}
           <Tip content={<>{t(exists ? 'studio.save' : 'studio.saveNew')} <span className="kbd">Ctrl S</span></>}>
             <button data-guide="save" className="btn primary" disabled={!hasDrawing(st.doc) || (exists && !dirty)} onClick={() => saveCurrent()}>
               <Icon name="save" size={15} />{t(exists ? 'studio.save' : 'studio.saveNew')}
@@ -431,6 +442,10 @@ function PlanarStudio() {
           {st.trial && <TrialBar id={st.trial} res={solving ? trialRes : undefined} pending={pending || !solving} />}
           <div className="studio-stage" data-geometry-pending={pending} data-economy-pending={economic.pending} data-solve-error={!!(result.error || economic.error)}>
             <StudioCanvas key={`canvas:${st.canvasEpoch}`} analysis={result.geometry} inscriptionAnalysis={analysis} fitTick={fitTick} unscored={!solving || analysis.kind === 'processing' && game.hasResearch('r.ink.processing')} />
+            <div className="studio-touch-controls">
+              <TouchSelection enabled={st.touchMulti} count={st.selection.length} onToggle={() => { st.setTool('select'); st.set({ touchMulti: !st.touchMulti }) }} onAll={() => { st.setTool('select'); st.select(st.doc.shapes.map(s => s.id)) }} onClear={() => st.select([])} />
+              {mobile && <button className={`btn ghost ${st.touchPan ? 'on' : ''}`} aria-pressed={st.touchPan} onClick={() => st.set({ touchPan: !st.touchPan })}>{t('touch.pan')}</button>}
+            </div>
             <BackgroundWorkStatus key={`work:${nonce}`} pending={solving && (pending || economic.pending) && !economic.error} failed={solving && !!(result.error || economic.error)} />
             <SidePanel id="studio.left" title={t('layout.tools')}><Toolbar paint={economic.economy?.paint}/></SidePanel>
             {st.tool !== 'rotate' && st.tool !== 'paint' && <ActionBar analysis={analysis} economic={economic} />}

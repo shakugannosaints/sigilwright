@@ -1,0 +1,26 @@
+{
+  "engine": "webkit",
+  "version": "26.6",
+  "checks": [
+    "Browser audio output disabled before gameplay",
+    "New save: touch drawing, save, library placement and tap-to-connect",
+    "Upgrade drawer is scrollable",
+    "Studio select-all is reachable by touch",
+    "Studio clear selection is reachable by touch",
+    "Second finger cancels a provisional studio drawing",
+    "Touch painting commits a coloured stroke",
+    "Blueprint touch select-all",
+    "Blueprint touch clear selection",
+    "Blueprint explicit box mode",
+    "Mouse dragging resumes after a touch navigation sequence",
+    "Ley pinch changes the camera",
+    "Pinch and partial lift preserve ley geometry",
+    "Clipboard denial selects the export for manual copying",
+    "Prepared file share retains user activation and payload",
+    "Keyboard and safe area keep the dialog in the visible viewport",
+    "No uncaught browser exceptions"
+  ],
+  "layouts": [],
+  "errors": [],
+  "realDevices": 0
+}

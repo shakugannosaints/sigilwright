@@ -719,7 +719,7 @@ export function startLoop(): void {
   hiddenAt = clockHidden ? Date.now() : 0
   loopId = window.setInterval(() => {
     const now = performance.now()
-    if (cinematicPaused || game.state.flags['ink.entryPending'] || awaitingEntry || loadBlocked || saveStorageBlocked || saveLoading || saveTransition || document.hidden || (game.state.speedrun && speedrunPaused)) { last = now; return }
+    if (cinematicPaused || game.state.flags['ink.entryPending'] || awaitingEntry || loadBlocked || saveStorageBlocked || saveLoading || saveTransition || clockHidden || document.hidden || (game.state.speedrun && speedrunPaused)) { last = now; return }
     if (clockHolds.size) { onlinePreparing = true; return }
     if(titleActive&&typeof Worker!=='undefined') {
       if(simulationWork||simulationPaused)return
@@ -746,21 +746,32 @@ export function startLoop(): void {
   saveId = window.setInterval(saveNow, 15000)
   window.addEventListener('beforeunload', saveNow)
   document.addEventListener('visibilitychange', onVisibilityChange)
+  window.addEventListener('pagehide', onPageHide)
+  window.addEventListener('pageshow', onPageShow)
 }
 
+function onPageHide(): void {
+  if (wiping || cinematicPaused || game.state.flags['ink.entryPending'] || awaitingEntry || loadBlocked || saveStorageBlocked || saveLoading || saveTransition) { saveNow(); return }
+  if (!clockHidden) suspendPage(); else saveNow()
+}
+function onPageShow(event: PageTransitionEvent): void { if (event.persisted && !document.hidden) onVisibilityChange() }
+function suspendPage(): void {
+  if (clockHidden) return
+  if (!(game.state.speedrun && speedrunPaused)) {
+    const elapsed = Math.max(0, (performance.now() - last) / 1000)
+    if(titleActive&&typeof Worker!=='undefined')queueTitleInterval(Math.min(5,elapsed),elapsed)
+    else game.tick(Math.min(5, elapsed), elapsed)
+    onlinePreparationFor(game).dispose()
+    onlinePreparing = false
+  }
+  clockHidden = true
+  hiddenAt = Date.now()
+  saveNow()
+}
 function onVisibilityChange(): void {
   if(cinematicPaused || game.state.flags['ink.entryPending'] || awaitingEntry || loadBlocked || saveStorageBlocked || saveLoading || saveTransition){last=performance.now();hiddenAt=0;clockHidden=document.hidden;return}
   if (document.visibilityState === 'hidden') {
-    if (!clockHidden && !(game.state.speedrun && speedrunPaused)) {
-      const elapsed = Math.max(0, (performance.now() - last) / 1000)
-      if(titleActive&&typeof Worker!=='undefined')queueTitleInterval(Math.min(5,elapsed),elapsed)
-      else game.tick(Math.min(5, elapsed), elapsed)
-      onlinePreparationFor(game).dispose()
-      onlinePreparing = false
-    }
-    clockHidden = true
-    hiddenAt = Date.now()
-    saveNow()
+    suspendPage()
     return
   }
   clockHidden = false
@@ -787,6 +798,8 @@ export function stopLoop(): void {
   if (saveId !== undefined) window.clearInterval(saveId)
   window.removeEventListener('beforeunload', saveNow)
   document.removeEventListener('visibilitychange', onVisibilityChange)
+  window.removeEventListener('pagehide', onPageHide)
+  window.removeEventListener('pageshow', onPageShow)
   loopId = saveId = undefined
 }
 

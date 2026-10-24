@@ -23,6 +23,10 @@ export function installLongPress(): void {
   let swallowClickUntil = 0
 
   const cancel = () => { if (press) window.clearTimeout(press.timer); press = null }
+  const suspend = () => { cancel(); swallowClickUntil = 0 }
+  window.addEventListener('blur', suspend)
+  window.addEventListener('pagehide', suspend)
+  document.addEventListener('visibilitychange', () => { if (document.hidden) suspend() })
   const fire = () => {
     const p = press
     if (!p) return

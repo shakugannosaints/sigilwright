@@ -6,6 +6,7 @@ import { game } from '../runtime'
 import { SIGIL_COLOR_TOKENS } from '../sigil/appearance'
 import { cachedBitmap, keepBitmap, type Bitmap } from '../sigil/bitmap'
 import { useDisplayActive } from '../kit/DisplayActivity'
+import { FileShareButton } from '../kit/FileShareButton'
 import { Icon } from '../kit/Icon'
 import { useUI } from '../store'
 import { albumArtwork, albumSnapshot, renderAlbumArtwork } from './artwork'
@@ -68,9 +69,10 @@ function VisibleArtwork({doc,version,name}:{doc:SigilDoc;version:string;name:str
 export function AlbumSnapshotButton({ entry, version }: { entry: AlbumEntry; version: string }) {
   useLocale()
   const [busy, setBusy] = useState(false), [failed, setFailed] = useState(false)
+  const [prepared, setPrepared] = useState<{ blob: Blob; name: string }>()
   const current = useRef<AbortController | undefined>(undefined)
   useEffect(() => {
-    setBusy(false); setFailed(false)
+    setBusy(false); setFailed(false); setPrepared(undefined)
     return () => { current.current?.abort(); current.current = undefined }
   }, [entry, version])
   const save = async () => {
@@ -84,6 +86,7 @@ export function AlbumSnapshotButton({ entry, version }: { entry: AlbumEntry; ver
       const url = URL.createObjectURL(blob), link = document.createElement('a')
       // eslint-disable-next-line no-control-regex -- Strip filename control characters from player-authored names.
       link.href = url; link.download = `Sigilwright-${entry.name.replace(/[<>:"/\\|?*\u0000-\u001f]/g, '_').slice(0, 100) || t('nav.album.short')}.png`
+      setPrepared({ blob, name: link.download })
       document.body.append(link); link.click(); link.remove()
       setTimeout(() => URL.revokeObjectURL(url), 1000)
     } catch (error) {
@@ -94,6 +97,7 @@ export function AlbumSnapshotButton({ entry, version }: { entry: AlbumEntry; ver
   }
   return <div className="al-snapshot-actions">
     <button className="btn sm" disabled={busy} onClick={() => void save()}><Icon name="export" size={14} />{t(busy ? 'album.snapshot.saving' : 'album.snapshot.save')}</button>
+    <FileShareButton blob={prepared?.blob} filename={prepared?.name ?? 'Sigilwright.png'} />
     <span className="an-sub mono">PNG · 2048 × 2048</span>
     {failed && <span className="warn" role="alert">{t('album.snapshot.failed')}</span>}
   </div>

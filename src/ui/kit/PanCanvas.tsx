@@ -139,6 +139,15 @@ export function PanCanvas({ children, fill = false, resetKey, focus, pad = 28, m
   // Two fingers: pinch to zoom around their midpoint, while the midpoint pans.
   const touches = useRef(new Map<number, { x: number; y: number }>())
   const pinch = useRef<{ d: number; mx: number; my: number; v: View } | null>(null)
+  const cancelInput = () => { touches.current.clear(); pinch.current = null; drag.current = null; suppressClick.current = false; setGrabbing(false) }
+  useEffect(() => {
+    const hidden = () => { if (document.hidden) cancelInput() }
+    window.addEventListener('blur', cancelInput)
+    window.addEventListener('resize', cancelInput)
+    window.addEventListener('pagehide', cancelInput)
+    document.addEventListener('visibilitychange', hidden)
+    return () => { window.removeEventListener('blur', cancelInput); window.removeEventListener('resize', cancelInput); window.removeEventListener('pagehide', cancelInput); document.removeEventListener('visibilitychange', hidden) }
+  }, [])
   const pinchStart = () => {
     const [a, b] = [...touches.current.values()]
     const rect = vp.current!.getBoundingClientRect()
@@ -150,9 +159,10 @@ export function PanCanvas({ children, fill = false, resetKey, focus, pad = 28, m
   }
   const onPointerDown = (e: React.PointerEvent) => {
     if (e.pointerType === 'touch') {
+      if (e.isPrimary && touches.current.size) cancelInput()
       touches.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
       if (touches.current.size === 2) { vp.current?.setPointerCapture(e.pointerId); pinchStart(); return }
-      if (touches.current.size > 2) return
+      if (touches.current.size > 2 || pinch.current) return
     }
     if (e.button !== 0 && e.button !== 1) return
     const tag = (e.target as HTMLElement).closest('input, textarea, select, [contenteditable="true"]')
@@ -194,7 +204,7 @@ export function PanCanvas({ children, fill = false, resetKey, focus, pad = 28, m
     if (e.pointerType === 'touch') {
       touches.current.delete(e.pointerId)
       if (pinch.current) {
-        if (touches.current.size < 2) { pinch.current = null; drag.current = null; setGrabbing(false) }
+        if (touches.current.size === 0) { pinch.current = null; drag.current = null; setGrabbing(false) }
         return
       }
     }
@@ -212,7 +222,8 @@ export function PanCanvas({ children, fill = false, resetKey, focus, pad = 28, m
   const shown = clamp(view)
   return (
     <div ref={vp} className={`pan-canvas ${grabbing ? 'grabbing' : ''} ${className}`}
-      onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={endDrag} onPointerCancel={endDrag}
+      onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={endDrag} onPointerCancel={cancelInput}
+      onLostPointerCapture={e => { if (touches.current.has(e.pointerId) || drag.current?.id === e.pointerId) cancelInput() }}
       onClickCapture={onClickCapture} onAuxClick={e => e.button === 1 && e.preventDefault()}>
       <div ref={ct} className="pan-content"
         style={{ width: fill ? Math.max(0, size.vw - 2 * pad) : 'max-content', transform: `translate(${shown.x}px, ${shown.y}px) scale(${shown.k})` }}>

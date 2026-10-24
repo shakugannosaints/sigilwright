@@ -1,5 +1,9 @@
 # 技术交接
 
+- 移动端自动布局将触屏且可用宽度小于 1024 px 的窄平板纳入抽屉布局，保留 `LayoutPref` 手动覆盖。`useDevice.viewport` 发布可见视口与键盘状态，弹窗阅读缩放须同时使用 `--visible-height`、`--visible-top` 与阅读比例。工坊常用操作直接显示，其他操作在“更多操作”；矮屏采用侧边工具带，解析收起为入口。触屏多选和平移属于临时编辑状态，绘图第二指加入时先回退未提交内容，再进入相机操作；导航序列持续到全部抬指。`pagehide` 与可见性共用挂起边界，`pageshow.persisted` 恢复同一份离线间隔。移动端回归入口为 `tools/audits/mobile-experience.mjs`，验证记录见 [移动端体验](reviews/2026-10-25/mobile-experience/README.md)。
+
+- 浏览器玩法测试在每个独立 context 的首个导航前调用 `scripts/browser-test-audio.mjs::silenceBrowserContext`，Chromium 同时加 `--mute-audio`。初始化设置、HTML 媒体与 Web Audio 输出共同静音，测试内重置设置后仍保持静音。玩家正常游玩的声音继续使用设置页偏好。文件读取先按 UTF-8 每个 UTF-16 单元最多三字节检查分配边界，再执行原有 32 MiB 文本限额；文件分享在数据准备完成后通过下一次点按调用系统接口，以保留用户激活状态。
+
 - 毕业预设的供给搜索及同步安装通过 `content/testing/productionPresets.ts::reuseProductionCaches` 回交已完成、接收端可用的生产缓存和对应几何；保留真实正文、递归依赖与上下文校验及原缓存预算。`player-pan-performance.test.ts` 将完整毕业输入放入 `beforeAll`，磐数值与地脉暖缓存／冷恢复分别检查。分段基准入口为 `tools/audits/player-pan-timing.mjs`，可选 Git ref 只替换两份预设安装器，测量须区分首轮与同进程暖机。
 
 - `pnpm lint` 使用根目录 `eslint.config.mjs` 覆盖源码、测试和开发脚本，零警告作为通过条件；生成媒体、第三方压缩代码与历史报告按产物目录排除。兼容存档的动态输入及测试替身保留明确的类型边界，现有 `_` 参数与解构省略字段沿用项目约定。React Hook 顺序纳入日常检查，`pnpm lint:hooks` 单独输出依赖诊断；Game 的可变状态、locale 及精确几何／版本键须结合调用方审阅。新增根配置同时纳入 `source-package.mjs` 的部署／同步白名单。运行环境使用 Node.js 20.19+、22.13+ 或 24+。

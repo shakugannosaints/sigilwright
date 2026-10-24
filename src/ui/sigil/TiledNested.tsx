@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { SIGIL_APPEARANCE as A } from './appearance'
 import { NestedTileClient } from './tile-client'
 import { tileLayout, type PaintPlan, type PaintStats, type PaintView } from './tile-plan'
+import { useDisplayActive } from '../kit/DisplayActivity'
 
 interface Frame { view: PaintView; ratio: number; canvas: HTMLCanvasElement; stats: PaintStats; surface?: number }
 function release(frame: Frame, client?: NestedTileClient | null) {
@@ -26,12 +27,14 @@ export function TiledNested({ plan, view, ink, onError, renderer = 'worker', tim
   const [frame, setFrame] = useState<Frame>()
   const [pending, setPending] = useState(false)
   const [failed, setFailed] = useState(false)
+  const active = useDisplayActive()
   const viewKey = JSON.stringify(view)
   useEffect(() => {
     try { client.current = new NestedTileClient() } catch { onError() }
     return () => { owned.current.forEach(frame => release(frame, client.current)); owned.current.clear(); client.current?.dispose(); client.current = null }
   }, [onError])
   useEffect(() => {
+    if (!active) return
     const abort = new AbortController()
     let next: Frame | undefined, published = false
     setPending(true)
@@ -104,7 +107,7 @@ export function TiledNested({ plan, view, ink, onError, renderer = 'worker', tim
       window.clearTimeout(timer); abort.abort()
       if (!published && next) { release(next, client.current); owned.current.delete(next) }
     }
-  }, [plan, viewKey, ink, onError, timeoutMs])
+  }, [plan, viewKey, ink, onError, timeoutMs, active])
   useEffect(() => {
     // React may batch away a published intermediate frame. Reclaim it too,
     // while preserving the latest in-flight buffer awaiting its first tile.
