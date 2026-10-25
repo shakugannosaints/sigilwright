@@ -1,6 +1,6 @@
 export interface WikiSearchCandidate { text: string; heading?: boolean; concealed?: boolean }
 interface TextRange { start: number; end: number }
-const normal = (text: string) => text.normalize('NFKC').toLocaleLowerCase()
+const normal = (text: string) => text.normalize('NFKC').toLowerCase()
 const phraseFor = (query: string) => normal(query).trim().replace(/\s+/g, ' ')
 const wordsFor = (query: string) => [...new Set(normal(query).trim().split(/\s+/).filter(Boolean))]
 

@@ -33,7 +33,7 @@ export function usePageSearchSource(source: SearchSource, enabled = true) {
   }, [source, enabled])
 }
 
-const normal = (s: string) => s.normalize('NFKC').toLocaleLowerCase()
+const normal = (s: string) => s.normalize('NFKC').toLowerCase()
 const indexText = new WeakMap<SearchItem, { label: string; text: string }>()
 export function searchItems(items: SearchItem[], query: string): SearchItem[] {
   const words = normal(query).trim().split(/\s+/).filter(Boolean)

@@ -91,7 +91,7 @@ export function wikiEntryText(entry: WikiEntry): string {
   return [wikiText(entry.title), wikiText(entry.intro),
     ...entry.sections.flatMap(section => [wikiText(section.title), ...section.blocks.map(wikiBlockText)])].join(' ')
 }
-const normal = (s: string) => s.normalize('NFKC').toLocaleLowerCase()
+const normal = (s: string) => s.normalize('NFKC').toLowerCase()
 export function searchWiki(query: string): WikiEntry[] {
   const words = normal(query).trim().split(/\s+/).filter(Boolean)
   if (!words.length) return WIKI_ENTRIES

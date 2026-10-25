@@ -45,7 +45,7 @@ export async function launchLayoutBrowser(chromium, env = process.env) {
   for (const choice of choices) {
     try {
       return await chromium.launch({ headless: true, timeout: 30000,
-        args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader'], ...choice })
+        args: ['--use-gl=swiftshader', '--enable-unsafe-swiftshader', '--mute-audio'], ...choice })
     } catch (error) { failures.push(error instanceof Error ? error.message : String(error)) }
   }
   throw new Error(`No usable Chromium browser. Set EDGE_PATH if needed.\n${failures.join('\n')}`)

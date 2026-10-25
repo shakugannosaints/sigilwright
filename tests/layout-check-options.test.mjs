@@ -47,6 +47,7 @@ describe('layout check browser selection', () => {
     expect(await launchLayoutBrowser({ launch }, { EDGE_PATH: 'edge.exe', CHROME: 'chrome.exe' })).toBe(browser)
     expect(launch).toHaveBeenCalledOnce()
     expect(launch.mock.calls[0][0].executablePath).toBe('edge.exe')
+    expect(launch.mock.calls[0][0].args).toContain('--mute-audio')
   })
 
   it('falls back from bundled Chromium to installed Edge and Chrome', async () => {

@@ -10,6 +10,7 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { inflateSync } from 'node:zlib'
 import { chromium } from 'playwright'
+import { silenceBrowserContext } from './browser-test-audio.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.resolve(process.env.SMOKE_DIST ?? path.join(root, 'dist'))
@@ -63,7 +64,7 @@ async function launchBrowser() {
     ensureActive()
     try {
       const remaining = Math.max(1, timeoutMs - (Date.now() - started))
-      const launched = await chromium.launch({ headless: true, timeout: Math.min(30000, remaining), downloadsPath: temp, ...choice })
+      const launched = await chromium.launch({ headless: true, timeout: Math.min(30000, remaining), downloadsPath: temp, args: ['--mute-audio'], ...choice })
       if (stopping) { await launched.close(); throw new Error('Smoke cancelled during browser launch') }
       result.browser = { ...choice, version: launched.version() }
       return launched
@@ -75,6 +76,7 @@ async function openPage(url, locale) {
   const context = await browser.newContext({ viewport: { width: 1600, height: 1000 }, locale, reducedMotion: 'reduce', acceptDownloads: true })
   if (stopping) { await context.close(); throw new Error('Smoke cancelled during context creation') }
   contexts.push(context)
+  await silenceBrowserContext(context)
   const page = await context.newPage()
   current = page
   page.setDefaultTimeout(15000)
@@ -178,7 +180,7 @@ async function run() {
   await shot(en, '01-title-en')
   await en.locator('.ts-settings').click()
   assert.equal(await en.locator('.modal-title').innerText(), 'Settings')
-  assert.equal(await en.locator('.set-tabs button').count(), 4)
+  assert.equal(await en.locator('.set-tabs button').count(), 6)
   await shot(en, '02-settings-en')
   await closeModal(en)
   await en.reload({ waitUntil: 'load' })

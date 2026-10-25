@@ -4,6 +4,7 @@
 // Usage: LAYOUT_SAVES="early:/tmp/a.txt,late:/tmp/b.txt" node scripts/layout_check.mjs
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { assertLayoutCoverage, launchLayoutBrowser, layoutCheckOptions } from './layout-check-options.mjs'
+import { silenceBrowserContext } from './browser-test-audio.mjs'
 const URL = process.env.PROBE_URL ?? 'http://127.0.0.1:3000/'
 const options = layoutCheckOptions()
 const OUT = options.out
@@ -15,14 +16,17 @@ const SAVES = options.saves.map(({ name, path }) => {
   return { name, save }
 })
 mkdirSync(OUT, { recursive: true })
-const VIEWS = ['studio', 'blueprint', 'codex', 'stars', 'ley', 'album']
+const VIEWS = ['studio', 'blueprint', 'codex', 'stars', 'ley', 'album', 'library']
 const { chromium } = await import('playwright')
 const browser = await launchLayoutBrowser(chromium)
 const failures = []
 let checks = 0
 try {
 for (const { name, save } of SAVES) for (const [w, h] of VIEWPORTS) for (const scale of SCALES) {
-  const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 })
+  const touch = w < 1024
+  const context = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, isMobile: touch, hasTouch: touch })
+  await silenceBrowserContext(context)
+  const page = await context.newPage()
   await page.addInitScript(([s, sc]) => {
     if (sessionStorage.getItem('lc')) return
     localStorage.clear()
@@ -32,9 +36,19 @@ for (const { name, save } of SAVES) for (const [w, h] of VIEWPORTS) for (const s
   }, [save, scale])
   await page.goto(URL, { waitUntil: 'networkidle' })
   await page.waitForTimeout(600)
+  await page.waitForFunction(() => {
+    const button = document.querySelector('.title-screen button.primary, .title button.primary')
+    return !button || !button.disabled
+  }, null, { timeout: 10000 })
   const cont = page.locator('.title-screen button.primary, .title button.primary').first()
   if (await cont.count()) { await cont.click(); await page.waitForTimeout(700) }
   for (let i = 0; i < 3; i++) { await page.keyboard.press('Escape'); await page.waitForTimeout(120) }
+  const offline = page.locator('.modal-back').filter({ hasText: '离线期间' })
+  if (await offline.count()) {
+    const close = offline.locator('button[aria-label="关闭"]')
+    if (await close.count()) await close.click()
+    await offline.waitFor({ state: 'detached' })
+  }
   for (const view of VIEWS) {
     const tab = page.locator(`[data-guide="nav-${view}"]`)
     if (!(await tab.count())) continue
@@ -82,7 +96,7 @@ for (const { name, save } of SAVES) for (const [w, h] of VIEWPORTS) for (const s
       await page.screenshot({ path: `${OUT}/${tag}.png` })
     }
   }
-  await page.close()
+  await context.close()
 }
 } finally {
   await browser.close()

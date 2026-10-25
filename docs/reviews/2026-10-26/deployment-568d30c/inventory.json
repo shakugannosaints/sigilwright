@@ -1,0 +1,128 @@
+{
+  "archive": "D:/downloads/sigilwright-0.4.0.7-source-deploy-568d30c.zip",
+  "sha256": "055b5ab21e7689c75448b37c48cececcd48b4b8d8f0bea50190ecf4f1e2705ff",
+  "archiveBytes": 14959994,
+  "comment": "568d30cc09d8959e6ac803ec9cf75c1a4dd81450",
+  "head": "b7ad64ff7f6565404ac612591e9f8e855da18f1e",
+  "baselineCommit": "b7ad64ff7f6565404ac612591e9f8e855da18f1e",
+  "version": "0.4.0.7",
+  "fileCount": 539,
+  "totalBytes": 18925581,
+  "equal": 522,
+  "changed": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 1731,
+      "blob": "f32a622f7b9bd21e9dc7b62cec84ac7216a5d897",
+      "localBlob": "5b2e0f07dbdc780aecc9c2d1f76900886e95c016",
+      "lineEndingsOnly": false
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 101487,
+      "blob": "96848f3b09aacccdd10728ba4594b6c26370df92",
+      "localBlob": "6feb091a6d4b7c9069e00d69e3dd91334a3a09d1",
+      "lineEndingsOnly": false
+    },
+    {
+      "path": "README.md",
+      "bytes": 3099,
+      "blob": "9e7255003609bb5bec82e254d608949243566782",
+      "localBlob": "74a777900a293121759d65ab32b3d1b6746d1260",
+      "lineEndingsOnly": false
+    },
+    {
+      "path": "SOURCE_PACKAGE.md",
+      "bytes": 4109,
+      "blob": "fc852ef2ef318ba333fd94582ac65a44e52f7583",
+      "localBlob": "54e790c5212a87b5ae93fdcb251bbe61a049a3b8",
+      "lineEndingsOnly": false
+    },
+    {
+      "path": "docs/deployment.md",
+      "bytes": 4735,
+      "blob": "04a6b91bc498b19c372a38031dc0076651ccf2c7",
+      "localBlob": "95401f531138dbd65b2d8e53e105174f9f8578b6",
+      "lineEndingsOnly": false
+    },
+    {
+      "path": "docs/releases/0.4.0.7.md",
+      "bytes": 2771,
+      "blob": "58b2f280a282efaab60978703a85f9d374d04141",
+      "localBlob": "af42d23ea69365f2fc67d32e96154210566b65e7",
+      "lineEndingsOnly": false
+    },
+    {
+      "path": "scripts/layout_check.mjs",
+      "bytes": 6149,
+      "blob": "2795a28a034292754756bba7d5ff1b4b7017884b",
+      "localBlob": "0cb64aa6e54ec22396f99d971ece71221ac587da",
+      "lineEndingsOnly": false
+    },
+    {
+      "path": "scripts/smoke.mjs",
+      "bytes": 19571,
+      "blob": "ff998f19e370e4ea6323f1e5a5a6f05c9ffa5316",
+      "localBlob": "3309b1383a3c0129eb4cb9e5a27a91307ba8c673",
+      "lineEndingsOnly": false
+    },
+    {
+      "path": "src/core/paint/legacy-stars.ts",
+      "bytes": 3731,
+      "blob": "625ccbc650082e4ef1229b59ab08197c258df70b",
+      "localBlob": "7bd6e79e249d391225e6d5f2a4103f87c44c7008",
+      "lineEndingsOnly": false
+    },
+    {
+      "path": "src/ui/codex/wikiSearch.ts",
+      "bytes": 5096,
+      "blob": "6ebdec0c7f5fa05e17b36589d898fa209520316c",
+      "localBlob": "ad4a988363bc3d7b13441713bc43b3b1a6206913",
+      "lineEndingsOnly": false
+    },
+    {
+      "path": "src/ui/kit/touchNavigation.ts",
+      "bytes": 1628,
+      "blob": "92eab723c8cfc5ab0b5f8494208438bb5128bda4",
+      "localBlob": "3012916460fa637c42879ed61fa02bc553ff35fc",
+      "lineEndingsOnly": false
+    },
+    {
+      "path": "src/ui/styles/mobile.css",
+      "bytes": 26138,
+      "blob": "2b9306a2792eae800a5bc39055fbc8fb520c66fe",
+      "localBlob": "51924d2aa391c9cabbba16dce1c7943af9af419f",
+      "lineEndingsOnly": false
+    },
+    {
+      "path": "template.json",
+      "bytes": 366,
+      "blob": "2159cef659b6d830dc8ca0317f973d1861bc34a6",
+      "localBlob": "4e764848312992625ec046bcedcc742bed516b18",
+      "lineEndingsOnly": false
+    }
+  ],
+  "added": [
+    {
+      "path": "docs/releases/0.3.0.0.md",
+      "bytes": 2100,
+      "blob": "ed30e36261e5eabbca26558c044ff1516aadd763"
+    },
+    {
+      "path": "docs/releases/0.3.1.0.md",
+      "bytes": 2739,
+      "blob": "1163688e995cef0d335b516251af0d73da15e480"
+    },
+    {
+      "path": "docs/releases/1.1.0.md",
+      "bytes": 11846,
+      "blob": "83c36f844b212446372777089e9385e1ceb59155"
+    },
+    {
+      "path": "docs/releases/1.1.1.md",
+      "bytes": 10057,
+      "blob": "8501840b5d54cd45a50303b991799730ecbe66e1"
+    }
+  ],
+  "missing": []
+}

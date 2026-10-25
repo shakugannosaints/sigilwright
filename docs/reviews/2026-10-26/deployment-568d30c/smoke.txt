@@ -1,0 +1,9 @@
+
+> sigilwright@0.4.0.7 smoke D:\games\sigilwright
+> node scripts/smoke.mjs
+
+smoke: PASS English title, settings and language preference survive reload
+smoke: PASS Pointer drawing, solved save, library placement, actual wire and increasing mana
+smoke: PASS Confirmed save reload restores identical work, nodes and wire, with continued production
+smoke: PASS Chinese knowledge library opens from the production shell
+smoke: PASSED — F:\temp\codex\sigilwright-deployment-review-568d30c\smoke

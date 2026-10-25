@@ -1,0 +1,36 @@
+{
+  "realDevices": 0,
+  "engine": "Edge Chromium",
+  "sizes": [
+    [
+      390,
+      844
+    ],
+    [
+      844,
+      390
+    ]
+  ],
+  "checks": [
+    "390: two fingers navigate",
+    "390: changing the pair after a third contact keeps the camera frozen",
+    "390: partial lifts keep edit input blocked",
+    "390: a fresh gesture resumes after all contacts lift",
+    "390: navigation preserves the map document",
+    "390: host casing is simulated with Turkish rules",
+    "390: local results and source highlights use the same casing",
+    "390: global search reaches a matching passage",
+    "390: searching keeps reference solutions concealed",
+    "844: two fingers navigate",
+    "844: changing the pair after a third contact keeps the camera frozen",
+    "844: partial lifts keep edit input blocked",
+    "844: a fresh gesture resumes after all contacts lift",
+    "844: navigation preserves the map document",
+    "844: host casing is simulated with Turkish rules",
+    "844: local results and source highlights use the same casing",
+    "844: global search reaches a matching passage",
+    "844: searching keeps reference solutions concealed",
+    "no uncaught page exceptions"
+  ],
+  "errors": []
+}
