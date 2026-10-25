@@ -30,8 +30,8 @@ const NAV: { view: View; icon: string; key: string; visible: () => boolean }[] =
   { view: 'ley', icon: 'ley', key: 'nav.ley', visible: () => game.leyOpen() },
   { view: 'album', icon: 'album', key: 'nav.album', visible: () => game.state.ward >= 6 },
   { view: 'codex', icon: 'codex', key: 'nav.codex', visible: () => !!game.state.flags.altar || game.state.life.reforges > 0 },
-  { view: 'library', icon: 'codex', key: 'nav.library', visible: () => true },
   { view: 'stars', icon: 'stars', key: 'nav.stars', visible: () => game.state.life.reforges > 0 || game.state.run.manaTotal.gte(1e5) },
+  { view: 'library', icon: 'codex', key: 'nav.library', visible: () => true },
 ]
 
 /** View tabs: in the top bar on desktop, in the bottom bar on phones. */
