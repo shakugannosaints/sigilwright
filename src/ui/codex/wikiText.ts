@@ -79,7 +79,7 @@ export function wikiBlockText(block: WikiBlock): string {
     case 'commands': return wikiCommands().map(c => `${c.verbs.join(' ')} ${c.syntax} ${t(c.descKey)}`).join(' ')
     case 'glossary': return wikiGlossary(block.ids).map(entry => `${entry.name} ${entry.body} ${calculationText(entry.id) ?? ''}`).join(' ')
     case 'reference': return mechanismReferences(block.source).map(entry=>[entry.name,entry.description,...entry.facts,entry.id.startsWith('rule-')?t(exampleForRule(entry.id.slice(5))?.note??'wiki.example.method'):''].join(' ')).join(' ')
-    case 'example': {const example=referenceExamples().find(e=>e.id===block.id);return example?[t(example.note),example.script,example.counter??''].join(' '):''}
+    case 'example': {const example=referenceExamples().find(e=>e.id===block.id);return example?t(example.note):''}
     case 'leySpellcraft': return `${t(`wiki.spellcraft.example.${block.id}`)} ${t(`wiki.spellcraft.example.caption.${block.id}`)}`
     case 'recommendation': return t('recommend.help')
     case 'recipes': return fusionRecipeRows().flat().join(' ')

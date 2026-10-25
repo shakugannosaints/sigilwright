@@ -20,6 +20,7 @@ import { Help, Tip, TipBody } from '../kit/Tip'
 import { Icon } from '../kit/Icon'
 import { LeyThumbDef } from './LeyThumb'
 import { curioRewardSummary } from '../curio'
+import { referenceTargetForNamed } from '../codex/wikiReference'
 import { sfx } from '../audio/sfx'
 import { buildLeySnapIndex, LEY_DISK_LIMIT as LIMIT, snap } from './snap'
 import { leyRuleDesc } from '../kit/ruleText'
@@ -636,7 +637,7 @@ export function LeyMap() {
               const h = an.hits.find(x => x.rule === r.id)
               const desc = leyRuleDesc(r)
               return (
-                <Tip key={r.id} content={() => <TipBody title={t(r.nameKey)} body={leyRuleDesc(r)} />}>
+                <Tip key={r.id} content={() => <TipBody title={t(r.nameKey)} body={leyRuleDesc(r)} target={{id:'ley',section:'ley-'+r.id}} />}>
                   <div data-search-title={t(r.nameKey)} data-search-text={desc} className={`an-line ${h ? 'active' : ''}`}>
                     <span className="an-ico"><Icon name={r.icon} size={14} /></span>
                     <span className="an-name">{t(r.nameKey)}</span>
@@ -649,12 +650,12 @@ export function LeyMap() {
             })}
           </div>
           <div className="an-group">
-            <div className="an-eyebrow eyebrow">{t('ley.named')}</div>
+            <div className="an-eyebrow eyebrow">{t('ley.named')} <Help title={t('ley.named')} article="ley" section="laws">{t('wiki.named.leyIntro')}</Help></div>
             {namedAll.filter(n => game.namedCollected(n.id, true) || game.namedDiscovered(n.id, true) || an.named.includes(n.id)).map(n => {
               const collected = game.namedCollected(n.id, true)
               const now = collected && an.named.includes(n.id)
               return (
-                <Tip key={n.id} content={<TipBody title={t(n.nameKey)} body={collected ? n.minor ? curioRewardSummary(n.minor.reward) : t(`${n.nameKey}.desc`) : `${t('named.collection.reward')} ${n.minor ? curioRewardSummary(n.minor.reward) : t('toast.ley.named.body', { weight: fmt(n.weight) })} ${t('named.collection.preview')}`} flavor={n.flavorKey ? t(n.flavorKey) : undefined} />}>
+                <Tip key={n.id} content={<TipBody title={t(n.nameKey)} body={t(`${n.nameKey}.desc`)} target={referenceTargetForNamed(n.id,true)} facts={n.minor?curioRewardSummary(n.minor.reward):t('wiki.named.leyWeight',{weight:fmt(n.weight)})} />}>
                   <button data-observed-ley-named={n.id} data-search-title={t(n.nameKey)} className={`an-line named ${now ? 'active' : collected ? '' : 'pending'}`} onClick={() => useUI.getState().focusCodex(`ley:${n.id}`)}>
                     <span className="an-ico"><Icon name={n.icon} size={14} /></span>
                     <span className="an-name">{t(n.nameKey)}</span>

@@ -22,6 +22,7 @@ import { Icon } from '../kit/Icon'
 import { ResGlyph } from '../shell/TopBar'
 import { ruleDesc } from '../kit/ruleText'
 import { namedBonusText } from '../curio'
+import { referenceTargetForNamed } from '../codex/wikiReference'
 import type { ResonanceHint } from '../../core/sigil/resonance'
 import { GlobalBonuses } from './GlobalBonuses'
 import { designP } from '../../core/economy/game'
@@ -474,7 +475,7 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
               const collected = game.namedCollected(n.id)
               const ready = game.canCollectNamed(n.id)
               return (
-                <Tip key={n.id} content={<TipBody title={t(def.nameKey)} body={collected ? namedBonusText(def.id) : `${t('named.collection.reward')} ${namedBonusText(def.id)}${clauseSeparator()}${t('named.collection.preview')}`} flavor={t(def.flavorKey)} />}>
+                <Tip key={n.id} content={<TipBody title={t(def.nameKey)} body={t(def.descKey)} target={referenceTargetForNamed(def.id)} facts={collected ? namedBonusText(def.id) : `${t('named.collection.reward')} ${namedBonusText(def.id)}${clauseSeparator()}${t('named.collection.preview')}`} />}>
                   <button className={`an-line named ${collected ? 'active' : 'pending'}`} data-observed-named={n.id} onClick={() => useUI.getState().focusCodex(n.id)}>
                     <span className="an-ico"><Icon name="stars" size={15} /></span><span className="an-name serif">{t(def.nameKey)}</span><span className="spacer" />
                     <span className="dim">{t(collected ? 'named.collection.collected' : ready ? 'named.collection.ready' : 'named.collection.locked')}</span>

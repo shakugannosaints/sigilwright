@@ -2,7 +2,8 @@ import { useEffect } from 'react'
 import { R } from '../../core/registry'
 import { fmt, fmtQuality } from '../../core/math/format'
 import { listSeparator, t, useLocale } from '../../i18n'
-import { curioGrantText, curioRewardSummary } from '../curio'
+import { curioGrantText, curioRewardSummary, namedBonusText } from '../curio'
+import { openWiki, referenceTargetForNamed } from '../codex/wikiReference'
 import { game, onGameReplaced } from '../runtime'
 import { useUI } from '../store'
 import { Icon } from '../kit/Icon'
@@ -57,8 +58,8 @@ export function useGameToasts(): void {
         }),
         game.bus.on('named:found', ({ id, reward }) => {
           const n = R.named.get(id)
-          if (n?.minor) ui().toast({ tone: 'gold', titleKey: 'toast.curio', bodyKey: 'toast.curio.body', params: { name: n.nameKey, r: reward ? curioGrantText(reward) : curioRewardSummary(n.minor.reward) }, ttl: 8000, action: { labelKey: 'toast.view', run: () => ui().focusCodex(n.id) } })
-          else ui().toast({ tone: 'gold', titleKey: 'toast.named', bodyKey: n?.bonusKey, params: { name: n?.nameKey ?? id }, ttl: 8000 })
+          if (n?.minor) ui().toast({ tone: 'gold', titleKey: 'toast.curio', bodyKey: 'toast.curio.body', params: { name: n.nameKey, r: reward ? curioGrantText(reward) : curioRewardSummary(n.minor.reward) }, ttl: 8000, action: { labelKey: 'wiki.ui.read', run: () => openWiki(referenceTargetForNamed(n.id)) } })
+          else ui().toast({ tone: 'gold', titleKey: 'toast.named', bodyKey: 'toast.named.reward', params: { name: n?.nameKey ?? id, reward: namedBonusText(id) }, ttl: 8000, action:{labelKey:'wiki.ui.read',run:()=>openWiki(referenceTargetForNamed(id))} })
           sfx('star')
         }),
         game.bus.on('unlock', ({ what }) => {
@@ -68,8 +69,8 @@ export function useGameToasts(): void {
         game.bus.on('ending', () => { sfx('star'); ui().setModal({ kind: 'ending' }) }),
         game.bus.on('ley:named', ({ id, reward }) => {
           const n = R.leyNamed.get(id as string)
-          if (n?.minor) ui().toast({ tone: 'gold', titleKey: 'toast.curio', bodyKey: 'toast.curio.body', params: { name: t(n.nameKey), r: reward ? curioGrantText(reward) : curioRewardSummary(n.minor.reward) }, ttl: 8000 })
-          else ui().toast({ tone: 'gold', titleKey: 'toast.ley.named', bodyKey: 'toast.ley.named.body', params: { name: n ? t(n.nameKey) : String(id), weight: n ? fmt(n.weight) : '' }, ttl: 8000 })
+          if (n?.minor) ui().toast({ tone: 'gold', titleKey: 'toast.curio', bodyKey: 'toast.curio.body', params: { name: t(n.nameKey), r: reward ? curioGrantText(reward) : curioRewardSummary(n.minor.reward) }, ttl: 8000, action:{labelKey:'wiki.ui.read',run:()=>openWiki(referenceTargetForNamed(id,true))} })
+          else ui().toast({ tone: 'gold', titleKey: 'toast.ley.named', bodyKey: 'toast.ley.named.body', params: { name: n ? t(n.nameKey) : String(id), weight: n ? fmt(n.weight) : '' }, ttl: 8000, action:{labelKey:'wiki.ui.read',run:()=>openWiki(referenceTargetForNamed(id,true))} })
           sfx('star')
         }),
         game.bus.on('trial:record', ({ id, score }) => {

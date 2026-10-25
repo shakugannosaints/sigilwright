@@ -103,6 +103,7 @@ try {
   await button('阅读构造示例').click(); await page.locator('[data-ley-example="beams"]').waitFor()
   for (const id of ['beams', 'orbits', 'junctions', 'combined']) {
     const card = page.locator(`[data-ley-example="${id}"]`), next = card.getByRole('button', { name: '下一笔', exact: true })
+    await card.locator('.wiki-example-reveal>summary').click()
     while (!(await next.isDisabled())) await next.click()
   }
   await page.locator('[data-ley-example="combined"]').scrollIntoViewIfNeeded(); await shot('wiki-steps-zh')
@@ -138,6 +139,7 @@ try {
   const overflow = await mobile.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)
   assert.equal(overflow, false)
   await mobile.locator('[data-fixture="wiki"]').tap(); await mobile.locator('[data-ley-example="beams"]').waitFor()
+  await mobile.locator('[data-ley-example="beams"] .wiki-example-reveal>summary').tap()
   await mobile.locator('[data-fixture="en"]').tap(); await mobile.locator('[data-fixture="large"]').tap()
   await mobile.locator('[data-ley-example="beams"] h3').getByText('Tangent sigil', { exact: true }).waitFor()
   await mobile.locator('[data-ley-example="beams"]').scrollIntoViewIfNeeded(); await mobile.screenshot({ path: path.join(out, 'mobile-wiki-large-en.png') })

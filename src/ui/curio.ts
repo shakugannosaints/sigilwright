@@ -1,6 +1,8 @@
 import { R } from '../core/registry'
 import type { CurioReward, CurioGrantResult } from '../core/sigil/defs'
-import { fmt, fmtPct } from '../core/math/format'
+import { fmt, fmtMul, fmtPct } from '../core/math/format'
+import { modValue } from '../core/stats/stats'
+import { statNameParts } from '../core/economy/statName'
 import { clauseSeparator, t } from '../i18n'
 
 /** Concrete wording of a curio reward, e.g. "墨质精炼发现时提升 1 级；每次重置后从 2 级开始". */
@@ -65,5 +67,13 @@ export function curioGrantText(r: CurioGrantResult): string {
 export function namedBonusText(id: string): string {
   const d = R.named.get(id)
   if (!d) return ''
-  return d.minor ? curioRewardSummary(d.minor.reward) : t(d.bonusKey)
+  if (d.minor) return curioRewardSummary(d.minor.reward)
+  if (!d.bonus.length) return t(d.bonusKey)
+  return d.bonus.map(m => {
+    const stat = statNameParts(m.stat), name = t(stat.key, stat.rule ? { rule: t(stat.rule) } : {})
+    const value = modValue(m)
+    const amount = m.op === 'mul' ? fmtMul(value)
+      : `${m.op === 'add' ? value.lt(0) ? '' : '+' : m.op === 'pow' ? '^' : '='}${fmt(value)}`
+    return `${name} ${amount}`
+  }).join(clauseSeparator())
 }

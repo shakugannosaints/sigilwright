@@ -1,0 +1,60 @@
+{
+  "engine": "webkit",
+  "realDevices": 0,
+  "sizes": [
+    [
+      390,
+      844,
+      true,
+      "zh-CN",
+      1
+    ],
+    [
+      320,
+      568,
+      true,
+      "en-US",
+      1.5
+    ]
+  ],
+  "checks": [
+    "390: Atlas opens the exact curio entry",
+    "390: named article initially mounts text only",
+    "390: hidden examples do not construct native samples",
+    "390: one confirmation mounts the curio drawing and code",
+    "390: full console code copies",
+    "390: collapse unmounts drawing and copy controls",
+    "390: ley hint or touch Atlas route opens exact configuration",
+    "390: ley article initially mounts text only",
+    "390: shared strokes reproduce the native Desargues predicate",
+    "390: confirmation touch height",
+    "390: expanded content preserves reading width",
+    "390: named term keyboard link retains the exact destination",
+    "390: existing console examples start hidden",
+    "390: clipboard denial selects the complete code",
+    "390: step examples wait for confirmation",
+    "390: confirmed step example has controls and SWL2 code",
+    "390: returning to an article resets example consent",
+    "390: reading and copying preserve game progression",
+    "320: Atlas opens the exact curio entry",
+    "320: named article initially mounts text only",
+    "320: hidden examples do not construct native samples",
+    "320: one confirmation mounts the curio drawing and code",
+    "320: full console code copies",
+    "320: collapse unmounts drawing and copy controls",
+    "320: ley hint or touch Atlas route opens exact configuration",
+    "320: ley article initially mounts text only",
+    "320: shared strokes reproduce the native Desargues predicate",
+    "320: confirmation touch height",
+    "320: expanded content preserves reading width",
+    "320: named term keyboard link retains the exact destination",
+    "320: existing console examples start hidden",
+    "320: clipboard denial selects the complete code",
+    "320: step examples wait for confirmation",
+    "320: confirmed step example has controls and SWL2 code",
+    "320: returning to an article resets example consent",
+    "320: reading and copying preserve game progression",
+    "no uncaught browser exceptions"
+  ],
+  "errors": []
+}

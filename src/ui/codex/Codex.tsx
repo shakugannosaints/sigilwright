@@ -38,7 +38,7 @@ import { codexSearchItems, ruleKnown, ruleStateKey } from './search'
 import { researchLayout, unifiedResearchNodes } from './researchLayout'
 import { researchExplanationAvailable, ruleHintAvailable, ruleRevealed } from '../kit/contentVisibility'
 import { researchFlagText,researchDescription } from '../kit/researchRequirements'
-import { openWiki, referenceTargetForResearch, referenceTargetForRule } from './wikiReference'
+import { openWiki, referenceTargetForResearch, referenceTargetForRule, referenceTargetForNamed } from './wikiReference'
 
 type Tab = 'research' | 'rules' | 'techniques' | 'named' | 'trials'
 const TABS: ('research' | 'rules' | 'techniques' | 'named')[] = ['research', 'rules', 'techniques', 'named']
@@ -494,7 +494,7 @@ export function NamedAtlas({ fresh }: { fresh: Set<string> }) {
   const shown = curios
   return (
     <div className="cx-atlas">
-      <div className="cx-atlas-head"><span className="eyebrow">{t('codex.named.major')}</span><Help title={t('codex.named.purchase')}>{t('codex.named.purchase.help')}</Help></div>
+      <div className="cx-atlas-head"><span className="eyebrow">{t('codex.named.major')}</span><Help title={t('codex.named.purchase')} article="named-reference" section="collection">{t('codex.named.purchase.help')}</Help></div>
       <div className="cx-named">
       {major.map(n => {
         const found = game.namedCollected(n.id)
@@ -510,6 +510,7 @@ export function NamedAtlas({ fresh }: { fresh: Set<string> }) {
               {!found && <span>{t('named.collection.reward')} </span>}<GlossaryText>{namedBonusText(n.id)}</GlossaryText>
             </div> : <div className="dim">{'★'.repeat(n.difficulty)}</div>}
             <p className="cx-flavor serif">{dusty && !discovered ? lock : t(discovered && !back ? n.flavorKey : `${n.flavorKey}.riddle`)}</p>
+            <button className="btn ghost sm" data-wiki-named={n.id} onClick={()=>openWiki(referenceTargetForNamed(n.id))}><Icon name="codex" size={14}/>{t('wiki.ui.mechanism')}</button>
             {found && <span className="cx-collection-state">{t('named.collection.collected')}</span>}
             {discovered && <button className="btn sm ghost" aria-pressed={back} onClick={() => flip(n.id)}>{t(back ? 'codex.named.flip.front' : 'codex.named.flip.riddle')}</button>}
             {!found && <NamedPurchase id={n.id} />}
@@ -517,7 +518,7 @@ export function NamedAtlas({ fresh }: { fresh: Set<string> }) {
         )
       })}
       </div>
-      <div className="cx-atlas-head"><span className="eyebrow">{t('codex.named.curio')}</span><Help title={t('codex.named.curio')}>{t('codex.named.curio.help')}</Help></div>
+      <div className="cx-atlas-head"><span className="eyebrow">{t('codex.named.curio')}</span><Help title={t('codex.named.curio')} article="named-reference" section="collection">{t('codex.named.curio.help')}</Help></div>
       <div className="cx-curios">
         {shown.map(c => {
           const ley = c.key.startsWith('ley:')
@@ -530,6 +531,7 @@ export function NamedAtlas({ fresh }: { fresh: Set<string> }) {
               <div className="cx-curio-name serif">{discovered ? t(c.name) : dusty ? t('codex.named.dust', { name: t('codex.named.curio.unknown') }) : c.found ? t(c.name) : t('codex.named.curio.unknown')}<span className="mono dim cx-curio-tier">{ROMAN[c.tier - 1]}</span>{fresh.has(c.key) && <i className="new-dot" />}</div>
               {discovered && !back && <div className={c.found ? 'cx-curio-reward' : 'cx-collection-preview'}>{!c.found && <span>{t('named.collection.reward')} </span>}<GlossaryText>{c.reward ? curioRewardSummary(c.reward) : t('toast.ley.named.body', { weight: fmt(R.leyNamed.must(c.id).weight) })}</GlossaryText></div>}
               <p className="cx-curio-verse serif">{dusty && !discovered ? lock : t(discovered && !back ? c.flavor : `${c.flavor}.riddle`)}</p>
+              <button className="btn ghost sm" data-wiki-named={ley?undefined:c.id} data-wiki-ley-named={ley?c.id:undefined} onClick={()=>openWiki(referenceTargetForNamed(c.id,ley))}><Icon name="codex" size={14}/>{t('wiki.ui.mechanism')}</button>
               {c.found && <span className="cx-collection-state">{t('named.collection.collected')}</span>}
               {discovered && <button className="btn sm ghost" aria-pressed={back} onClick={() => flip(c.key)}>{t(back ? 'codex.named.flip.front' : 'codex.named.flip.riddle')}</button>}
               {!c.found && <NamedPurchase id={c.id} ley={ley} />}

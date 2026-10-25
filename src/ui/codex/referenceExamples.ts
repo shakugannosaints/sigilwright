@@ -5,6 +5,7 @@ import { ELEMENTS, emptyDoc, type SigilDoc } from '../../core/sigil/types'
 import { PAINT_LAWS, type PaintContext } from '../../core/paint/types'
 import { binduY } from '../../content/testing/yantra'
 import { lineCross,type LeyPoint,type LeyLine,type LeyVec } from '../../core/ley/ley'
+import { strokePoints } from '../../core/ley/geometry'
 
 export interface ReferenceExample {
   id:string; dimension:2; rules:string[]; script:string; note:string
@@ -123,7 +124,7 @@ add('overlap',[],tri+'\n'+tri)
 add('amplifier',[],'circle r=0.4\ncircle r=0.7')
 function leyExample(id:string,points:LeyVec[],pairs:[number,number][],leyRules:string[]=[],leyNamed?:string){
   const ps=points.map((p,i)=>({...p,id:String(i+1),gen:true})),lines=pairs.map(([a,b],i)=>({id:'l'+i,a:ps[a],b:ps[b]}))
-  const script=[...ps.map(p=>`circle x=${n(p.x)} y=${n(p.y)} r=0.018`),...lines.map(l=>`line x1=${n(l.a.x)} y1=${n(l.a.y)} x2=${n(l.b.x)} y2=${n(l.b.y)}`)].join('\n')
+  const script=[...ps.map(p=>`circle x=${n(p.x)} y=${n(p.y)} r=0.018`),...lines.map(l=>{const [a,b]=strokePoints(l);return `line x1=${n(a.x)} y1=${n(a.y)} x2=${n(b.x)} y2=${n(b.y)}`})].join('\n')
   add(id,[],script,{ley:{points:ps,lines},leyRules,leyNamed,setup:'wiki.example.leySetup'})
 }
 leyExample('ley-line',[{x:-.5,y:0},{x:0,y:0},{x:.5,y:0}],[[0,2]],['ley.line'])
@@ -142,9 +143,11 @@ leyExample('ley-grid',grid,[[0,2],[3,5],[6,8],[0,6],[1,7],[2,8],[0,8],[2,6]],[],
 const A=[{x:-.6,y:-.45},{x:-.1,y:-.5},{x:.5,y:-.56}],B=[{x:-.5,y:.5},{x:.05,y:.45},{x:.6,y:.4}]
 const pp=[...A,...B,cross(A[1],B[2],A[2],B[1]),cross(A[0],B[2],A[2],B[0]),cross(A[0],B[1],A[1],B[0])]
 leyExample('ley-pappus',pp,[[0,2],[3,5],[0,4],[1,3],[0,5],[2,3],[1,5],[2,4],[6,8]],[],'pappus')
-const O={x:0,y:.75},D=[{x:-.55,y:-.35},{x:.05,y:-.6},{x:.6,y:-.3}]
-const D2=D.map((p,i)=>({x:O.x+(p.x-O.x)*[.55,.4,.7][i],y:O.y+(p.y-O.y)*[.55,.4,.7][i]}))
-const dp=[O,...D,...D2,cross(D[0],D[1],D2[0],D2[1]),cross(D[1],D[2],D2[1],D2[2]),cross(D[2],D[0],D2[2],D2[0])],ds=.85/Math.max(...dp.map(p=>Math.hypot(p.x,p.y)))
+// Unequal signed perspectives spread the ten witnesses across the ward and
+// keep their occupancy discs separate, while preserving every incidence.
+const O={x:-.4,y:0},D=[{x:-.35,y:.55},{x:.35,y:.7},{x:0,y:-.3}]
+const D2=D.map((p,i)=>({x:O.x+(p.x-O.x)*[-1.4,.5,2.15][i],y:O.y+(p.y-O.y)*[-1.4,.5,2.15][i]}))
+const dp=[O,...D,...D2,cross(D[0],D[1],D2[0],D2[1]),cross(D[1],D[2],D2[1],D2[2]),cross(D[2],D[0],D2[2],D2[0])],ds=.86/Math.max(...dp.map(p=>Math.hypot(p.x,p.y)))
 leyExample('ley-desargues',dp.map(p=>({x:p.x*ds,y:p.y*ds})),[[0,1],[0,2],[0,3],[1,2],[4,5],[2,3],[5,6],[3,1],[6,4],[7,8]],[],'desargues')
 leyExample('ley-trio',[{x:-.5,y:-.4},{x:.5,y:-.4},{x:0,y:.5},{x:0,y:-.4},{x:.25,y:.05},{x:-.25,y:.05}],[[0,1],[1,2],[2,0]],[],'c.ltrio')
 const hp=[{x:0,y:0},...Array.from({length:10},(_,i)=>({x:.7*Math.cos(i*Math.PI/5),y:.7*Math.sin(i*Math.PI/5)}))]
@@ -160,7 +163,7 @@ export function referenceExamples():readonly ReferenceExample[]{
       const shapes=original.shapes.filter(s=>{const b=s.p.ay+Math.sin(s.p.rot)*s.p.h;return y>Math.min(b,s.p.ay)&&y<Math.max(b,s.p.ay)}).slice(0,5)
       return drawingCommands({...original,shapes})+`\nsub did=1 r=0.06 y=${n(y)} rot=0`
     })
-    for(const named of R.named.all())if(named.sample){add('named-'+named.id,[],'',{note:'wiki.example.named',named:named.id});lazy(examples.at(-1)!,()=>drawingCommands(named.sample!()))}
+    for(const named of R.named.all())if(named.sample){add('named-'+named.id,[],'',{note:'wiki.example.named',named:named.id,dependency:named.progress.primitives.includes('sub')?child:undefined});lazy(examples.at(-1)!,()=>drawingCommands(named.sample!()))}
     ready=true
   }
   return examples

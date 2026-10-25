@@ -172,7 +172,7 @@ export function Album() {
             <div className="al-label">{t('album.sig')}</div>
             <Sig ids={opened.sig} />
             {opened.named.length > 0 && (
-              <div className="al-sig">{opened.named.map(n => <span key={n} className="chip gold"><Icon name="star" size={12} />{t(R.named.get(n)?.nameKey ?? n)}</span>)}</div>
+              <div className="al-sig">{opened.named.map(n => <span key={n} className="chip gold"><Icon name="star" size={12} /><GlossaryText>{t(R.named.get(n)?.nameKey ?? n)}</GlossaryText></span>)}</div>
             )}
             {opened.methodShare !== undefined && opened.slot !== undefined && opened.slot < GRADUATION_TASKS.length && <div className="an-sub mono">{t('album.method.share')} {fmtPct(opened.methodShare)}</div>}
             {savedCheck && <>

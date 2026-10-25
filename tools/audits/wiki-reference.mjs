@@ -2,12 +2,15 @@
 import { chromium } from 'playwright'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { silenceBrowserContext } from '../../scripts/browser-test-audio.mjs'
 
 const base = process.argv[2] ?? 'http://127.0.0.1:4182'
 const output = resolve(process.argv[3] ?? 'F:/temp/codex/wiki-reference')
 mkdirSync(output, { recursive: true })
-const browser = await chromium.launch({ channel: 'msedge', headless: true })
-const page = await browser.newPage({ viewport: { width: 1440, height: 960 } })
+const browser = await chromium.launch({ channel: 'msedge', headless: true, args: ['--mute-audio'] })
+const context = await browser.newContext({ viewport: { width: 1440, height: 960 } })
+await silenceBrowserContext(context)
+const page = await context.newPage()
 const reports = [], errors = []
 page.on('pageerror', e => errors.push(e.message))
 const check = (label, ok, detail) => { reports.push({ label, ok, detail }); if (!ok) throw new Error(`${label}: ${JSON.stringify(detail)}`) }
@@ -45,7 +48,11 @@ try {
   await settle()
   check('Great Library is a top-level view', await page.locator('.app-root.view-library').count() === 1 && await page.locator('.cx-tabs').count() === 0)
   const ids = await page.locator('[data-wiki-entry]').evaluateAll(items => items.map(e => e.dataset.wikiEntry))
-  check('40 articles in seven shelves', ids.length === 40 && await page.locator('.wiki-nav-group').count() === 7, ids)
+  const catalog = await page.evaluate(async () => {
+    const { WIKI_ENTRIES, WIKI_GROUPS } = await import('/src/ui/codex/wikiCatalog.ts')
+    return { ids: WIKI_ENTRIES.map(entry => entry.id), groups: WIKI_GROUPS.length }
+  })
+  check('catalog exposes all registered articles and shelves', ids.length === catalog.ids.length && catalog.ids.every(id => ids.includes(id)) && await page.locator('.wiki-nav-group').count() === catalog.groups, ids)
   for (const id of ids) {
     await select(id)
     check(`article ${id}`, await page.locator(`#calculation-${id}`).count() === 1 && !/wiki\.[\w.-]+|\{(?:iterations|commands|shapes|free|retain|feedReference)\}/.test(await page.locator('.wiki-article').innerText()))
@@ -108,6 +115,7 @@ try {
   await page.locator('.wiki-toc a').last().click()
   check('article contents scrolls reader', await page.locator('.wiki-reader').evaluate(e => e.scrollTop) > 0)
   await select('console-loop')
+  await page.locator('#calculation-console-loop .wiki-example-reveal>summary').first().click()
   check('tutorial code has real newlines', (await page.locator('.wiki-code code').first().innerText()).includes('\n'))
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write'])
   await page.locator('.wiki-code button').first().click()

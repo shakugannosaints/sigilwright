@@ -28,6 +28,8 @@ export function researchExplanationAvailable(g: Game, id: string): boolean {
 
 /** Share one policy between tooltip definitions, WIKI rendering and search indexing. */
 export function glossaryAvailable(g: Game, entry: { nameKey: string }): boolean {
+  const named = R.named.all().find(n => n.nameKey === entry.nameKey)
+  if (named) return !named.hidden || g.namedDiscovered(named.id)
   const rule = R.rules.all().find(r => r.nameKey === entry.nameKey)
   if (rule) return ruleRevealed(g, rule.id)
   const primitive = R.primitives.all().find(p => p.nameKey === entry.nameKey)

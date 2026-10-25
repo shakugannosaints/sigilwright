@@ -16,17 +16,11 @@ import { LeySpellcraftExample } from './LeySpellcraftExample'
 import { exampleForRule,exampleForTool,referenceExamples } from './referenceExamples'
 import { selectWikiArticle, wikiContextMenu } from './wikiCopy'
 import { Recommendation } from './Recommendation'
+import { ExampleReveal } from './ExampleReveal'
+import { WikiCode } from './WikiCode'
 
 function CodeExample({ value }: { value: string }) {
-  const [notice, setNotice] = useState<'copied' | 'copyError'>()
-  return <div className="wiki-code">
-    <div className="wiki-code-bar"><span className="mono">{t('wiki.ui.code')}</span>
-      <button type="button" className="btn ghost sm" onClick={async () => {
-        try { await navigator.clipboard.writeText(value); setNotice('copied') } catch { setNotice('copyError') }
-      }}>{t('wiki.ui.copy')}</button></div>
-    <pre tabIndex={0}><code>{value}</code></pre>
-    {notice && <span className="wiki-copy-status" role="status">{t(`wiki.ui.${notice}`)}</span>}
-  </div>
+  return <WikiCode value={value}/>
 }
 function Block({ block }: { block: WikiBlock }) {
   switch (block.kind) {
@@ -34,7 +28,7 @@ function Block({ block }: { block: WikiBlock }) {
     case 'note': return <aside className="wiki-note"><Icon name="codex" size={15} /><p><GlossaryText>{wikiBlockText(block)}</GlossaryText></p></aside>
     case 'formula': return <pre className="wiki-formula" tabIndex={0}>{wikiBlockText(block)}</pre>
     case 'calculation': return <div className="wiki-calculation"><p><GlossaryText>{wikiBlockText(block)}</GlossaryText></p></div>
-    case 'code': return <CodeExample value={block.value} />
+    case 'code': return <ExampleReveal id="console">{()=> <CodeExample value={block.value}/>}</ExampleReveal>
     case 'steps': return <ol className="wiki-steps">{block.items.map(key => <li key={key}><GlossaryText>{wikiText(key)}</GlossaryText></li>)}</ol>
     case 'table': return <div className="wiki-table-wrap" tabIndex={0}><table className="wiki-table">
       <thead><tr>{block.headers.map(key => <th key={key} scope="col">{wikiText(key)}</th>)}</tr></thead>
@@ -59,7 +53,7 @@ function Block({ block }: { block: WikiBlock }) {
       {item.related?.map(target=><button key={target.section??target.id} className="btn ghost sm" onClick={()=>openWiki(target)}>{t('wiki.ui.mechanism')} · {t('rule.'+target.section?.replace('rule-',''))}</button>)}
       {item.available!==false&&item.id.startsWith('rule-')&&exampleForRule(item.id.slice(5))&&<WikiExample id={exampleForRule(item.id.slice(5))!.id} code={value=><CodeExample value={value}/>}/>}
       {item.id.startsWith('tool-')&&exampleForTool(item.id.slice(5))&&<WikiExample id={exampleForTool(item.id.slice(5))!} code={value=><CodeExample value={value}/>}/>}
-      {referenceExamples().filter(e=>item.id==='named-'+e.named||e.leyRules?.some(r=>item.id==='ley-'+r)||item.id==='ley-named-'+e.leyNamed).map(e=><WikiExample key={e.id} id={e.id} code={value=><CodeExample value={value}/>}/>)}
+      {item.available!==false&&referenceExamples().filter(e=>item.id==='named-'+e.named||e.leyRules?.some(r=>item.id==='ley-'+r)||item.id==='ley-named-'+e.leyNamed).map(e=><WikiExample key={e.id} id={e.id} code={value=><CodeExample value={value}/>}/>)}
     </section>)}</div>
     case 'example': return <WikiExample id={block.id} code={value=><CodeExample value={value}/>}/>
     case 'leySpellcraft': return <LeySpellcraftExample id={block.id}/>

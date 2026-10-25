@@ -69,6 +69,7 @@ try {
   await page.keyboard.press('Escape')
   await page.evaluate(() => window.__wheelAudit.openWiki({ id: 'console-reference' }))
   await page.waitForSelector('#calculation-console-reference')
+  await page.locator('#calculation-console-reference .wiki-example-reveal>summary').first().click()
   const code = page.locator('.wiki-code pre').first()
   await code.scrollIntoViewIfNeeded()
   await code.evaluate(el => { el.style.maxWidth = '240px'; el.scrollLeft = 0 })

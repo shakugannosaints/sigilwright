@@ -123,6 +123,7 @@ try {
   await button(page, '阅读构造示例').click(); await page.locator('[data-ley-example="beams"]').waitFor()
   for (const id of ['beams', 'orbits', 'junctions', 'combined']) {
     const card = page.locator(`[data-ley-example="${id}"]`), next = card.getByRole('button', { name: '下一笔', exact: true })
+    await card.locator('.wiki-example-reveal>summary').click()
     let step = 0
     for (;;) {
       const expected = await page.evaluate(async ({ id, step }) => {
@@ -184,6 +185,7 @@ try {
   await mobile.locator('[data-ley-node="p1"] .ley-node-detail').scrollIntoViewIfNeeded(); await shot(mobile, 'mobile-rewards')
   assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false)
   await button(mobile, '阅读构造示例').tap(); await mobile.locator('[data-ley-example="beams"]').waitFor()
+  await mobile.locator('[data-ley-example="beams"] .wiki-example-reveal>summary').tap()
   await mobile.evaluate(async () => { const { useUI } = await import('/src/ui/store.ts'); useUI.getState().setSettings({ locale: 'en-US', fontScale: 1.5 }) })
   await mobile.locator('[data-ley-example="beams"]').scrollIntoViewIfNeeded(); await shot(mobile, 'mobile-wiki-large-en')
   assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false)

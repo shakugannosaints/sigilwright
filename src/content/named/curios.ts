@@ -220,7 +220,7 @@ function curio(key: keyof typeof BAL.curio, tier: number, primitives: string[], 
   uncachedCurios.set(id, detect)
   const reward = BAL.curio[key] as CurioReward
   defineNamedSigil({
-    id, nameKey: id, descKey: 'named.curio.desc', flavorKey: `flavor.${id}`, difficulty: tier,
+    id, nameKey: id, descKey: `${id}.desc`, flavorKey: `flavor.${id}`, difficulty: tier,
     progress: { primitives },
     bonusKey: 'named.curio.reward',
     bonus: reward.startMana ? [{ stat: 'start.mana', op: 'add', value: reward.startMana, source: id }] : [],

@@ -10,7 +10,7 @@ import { ResearchDetail,RuleDetail } from '../src/ui/codex/Codex'
 import { mechanismReferences } from '../src/ui/codex/mechanismReference'
 import * as exampleModule from '../src/ui/codex/referenceExamples'
 import { exampleDrawing } from '../src/ui/codex/referenceExamples'
-import { WikiExample } from '../src/ui/codex/WikiExample'
+import { WikiExample, WikiExampleContent } from '../src/ui/codex/WikiExample'
 import { referenceTargetForResearch,referenceTargetForRule,useWikiReference } from '../src/ui/codex/wikiReference'
 import { setSigilPreviews } from '../src/ui/kit/PreviewPolicy'
 import { game } from '../src/ui/runtime'
@@ -25,7 +25,8 @@ function unlocked(){
   game.invalidate()
 }
 it('keeps the illustrated ring colors visible above the uncolored outlines',()=>{
-  const html=renderToStaticMarkup(<WikiExample id="paint-amplifier" code={value=><pre>{value}</pre>}/>)
+  const example=exampleModule.referenceExamples().find(e=>e.id==='paint-amplifier')!
+  const html=renderToStaticMarkup(<WikiExampleContent example={example} code={value=><pre>{value}</pre>}/>)
   const strokes=[...html.matchAll(/<path\b[^>]*>/g)].map(m=>m[0].match(/stroke="([^"]+)"/)?.[1])
   const color=(hex:string)=>pigmentAppearance([1,3,5].map(i=>parseInt(hex.slice(i,i+2),16))).body
   expect(strokes).toContain(color(ELEMENT_COLORS.fire))
@@ -48,11 +49,11 @@ it.each(['zh-CN','en-US'] as const)('links every active research and law detail 
     expect(rules.has(referenceTargetForRule(r.id).section!),r.id).toBe(true)
   }
 })
-it('does no drawing or command construction for disabled previews and a closed drawing method',()=>{
-  setSigilPreviews(false)
+it('waits for confirmation before drawing or exposing commands, including enabled previews',()=>{
   const drawing=vi.spyOn(exampleModule,'exampleDrawing')
   const html=renderToStaticMarkup(<WikiExample id="paint-amplifier" code={value=><pre>{value}</pre>}/>)
-  expect(html).toContain('data-sigil-preview="disabled"');expect(html).not.toContain('data-wiki-diagram')
+  expect(html).toContain('data-wiki-reveal');expect(html).not.toContain('data-wiki-diagram')
+  expect(html).not.toContain('<pre')
   expect(drawing).not.toHaveBeenCalled()
   expect(html).not.toContain('solid kind=')
   expect(exampleDrawing).toBe(drawing)

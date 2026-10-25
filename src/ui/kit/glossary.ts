@@ -19,6 +19,8 @@ export const LEY_REWARD_TERMS: readonly GlossaryEntry[] = [
 export const LEY_TOOL_TERMS: readonly GlossaryEntry[] = ['line', 'segment', 'tangent', 'arc']
   .map(id => entry(`leyTool.${id}`, `ley.tool.${id}`, `ley.tool.${id}.help`))
 export const GLOSSARY: readonly GlossaryEntry[] = [
+  ...R.named.all().map(n => entry(n.id, n.nameKey, n.descKey)),
+  ...R.leyNamed.all().map(n => entry('leyNamed.' + n.id, n.nameKey, n.nameKey + '.desc')),
   ...LEY_REWARD_TERMS,
   ...LEY_TOOL_TERMS,
   entry('leySpellcraft', 'ley.spellcraft.title', 'ley.spellcraft.help'),

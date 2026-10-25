@@ -18,7 +18,7 @@ function Sources({ parts }: { parts: StatResult['parts'] }) {
   useLocale()
   const nf = useUI(s => s.settings.numberFormat)
   return parts.length ? <div className="an-bonus-sources">{parts.map((p, i) => (
-    <div key={`${p.source}:${i}`}><span>{bonusSourceName(p.source)}</span><span className="mono">{
+    <div key={`${p.source}:${i}`}><span><GlossaryText>{bonusSourceName(p.source)}</GlossaryText></span><span className="mono">{
       p.op === 'mul' ? fmtMul(p.d, nf) : `${p.op === 'add' ? (p.d.lt(0) ? '' : '+') : p.op === 'pow' ? '^' : '='}${fmt(p.d, nf)}`
     }</span></div>
   ))}</div> : <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.base')}</GlossaryText></p>

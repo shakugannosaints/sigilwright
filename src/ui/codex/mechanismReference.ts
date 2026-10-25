@@ -10,6 +10,9 @@ import type { PaintLaw } from '../../core/paint/types'
 import { PAINT_STARS, paintLawStar, paintStarParams } from '../../core/paint/stars'
 import { researchFlagText,researchDescription } from '../kit/researchRequirements'
 import { referenceTargetForRule, useWikiReference, type WikiTarget } from './wikiReference'
+import { visibleNamed } from '../../core/sigil/named-visibility'
+import { curioRewardText, namedBonusText } from '../curio'
+import { fmt } from '../../core/math/format'
 
 export type ReferenceSource = 'rules' | 'research' | 'upgrades' | 'stars' | 'familiars' | 'named' | 'ley' | 'nodes' | 'editorFunctions'
 export interface MechanismReference { id: string; name: string; description: string; facts: string[]; related?: WikiTarget[]; available?:boolean }
@@ -27,10 +30,24 @@ export function mechanismReferences(source: ReferenceSource): MechanismReference
     facts:[t('wiki.catalog.group',{name:t('stars.sky.'+(s.sky??'I'))}),t('wiki.catalog.currency',{name:t('res.'+game.starCurrency(s.id))})],
   }))
   if(source==='familiars')return R.familiars.all().filter(f=>game.hasGrant(f.grant)).map(f=>({id:'familiar-'+f.id,name:t(f.nameKey),description:t(f.descKey),facts:[]}))
-  if(source==='named')return R.named.all().filter(n=>game.namedDiscovered(n.id)||game.namedCollected(n.id)).map(n=>({id:'named-'+n.id,name:t(n.nameKey),description:t(n.descKey),facts:[]}))
+  if(source==='named')return visibleNamed({...game.state.namedDiscoveries,...game.state.named}).map(n=>({
+    id:'named-'+n.id,name:t(n.nameKey),description:t(n.descKey),facts:[
+      ...(!n.minor?[t('wiki.named.detail.'+n.id)]:[]),
+      t('wiki.named.category',{name:t(n.minor?'codex.named.curio':'codex.named.major')}),
+      t('wiki.named.tools',{names:n.progress.primitives.map(p=>t(R.primitives.must(p).nameKey)).join(listSeparator())}),
+      t('wiki.named.reward',{reward:n.minor?curioRewardText(n.minor.reward):namedBonusText(n.id)}),
+      t(game.namedCollected(n.id)?'named.collection.collected':game.namedDiscovered(n.id)?'wiki.named.discovered':'wiki.named.unobserved'),
+    ],
+  }))
   if(source==='ley')return [
     ...R.leyRules.all().map(r=>({id:'ley-'+r.id,name:t(r.nameKey),description:t(r.nameKey+'.desc',r.params?.(game.leyCtx())),facts:[]})),
-    ...R.leyNamed.all().filter(r=>game.namedDiscovered(r.id,true)||game.namedCollected(r.id,true)).map(r=>({id:'ley-named-'+r.id,name:t(r.nameKey),description:t(r.flavorKey??r.nameKey),facts:[]})),
+    ...R.leyNamed.all().map(r=>({id:'ley-named-'+r.id,name:t(r.nameKey),description:t(r.nameKey+'.desc'),facts:[
+      t('wiki.named.category',{name:t(r.minor?'wiki.named.leyCurio':'wiki.named.leyFigure')}),
+      t('wiki.named.leyTools'),
+      ...(r.pattern?[t('wiki.named.leyPattern',{points:r.pattern.pointCount,lines:r.pattern.memberships.length})]:[]),
+      r.minor?t('wiki.named.reward',{reward:curioRewardText(r.minor.reward)}):t('wiki.named.leyWeight',{weight:fmt(r.weight)}),
+      t(game.namedCollected(r.id,true)?'named.collection.collected':game.namedDiscovered(r.id,true)?'wiki.named.discovered':'wiki.named.unobserved'),
+    ]})),
   ]
   if(source==='research')return R.research.all().filter(r=>!r.disabled&&!r.retired&&(game.researchVisible(r.id)||game.researchDiscovered(r.id)||requested('research-reference','research-',r.id))).map(r=>!game.researchVisible(r.id)&&!game.researchDiscovered(r.id)?{
     id:'research-'+r.id,name:t(r.gateRule?'codex.veiled.rule':'codex.veiled'),description:t(r.gateRule?'codex.veiled.rule.help':'codex.veiled.help'),facts:[],available:false,

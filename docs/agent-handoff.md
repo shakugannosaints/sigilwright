@@ -1,5 +1,7 @@
 # 技术交接
 
+- Wiki 的参考图、控制台示例、地脉逐笔示例共用 `codex/ExampleReveal`，默认折叠，children 工厂在显式展开后挂载，收起／离开文章卸载，返回文章重新确认。检索仅读取参考说明，避免访问 `ReferenceExample.script` 的懒生成 getter；`WikiExampleContent` 保留独立的已确认呈现入口用于绘图测试。`mechanismReferences` 给公开具名阵、36 种拾遗和 6 种地脉构型提供原生条件、工具要求、收藏状态及实际奖励；高斯沿用发现后的可见边界。`referenceTargetForNamed` 统一精确锚点，名词、图谱卡片、工坊／阵位图浮窗及收藏通知复用它。地脉图使用原生 `strokePath` 呈现贯盘线范围，并以节点编号对应坐标表和 SWL 分享码；工坊位置示意指令单列。示例正文和分享线条使用临时几何，探索与收藏仍由正式玩家图稿结算。验证入口 `tools/audits/wiki-examples.mjs`，记录见 [Wiki 资料与示例展开](reviews/2026-10-25/wiki-examples/README.md)。
+
 - 大书库的「法阵推荐」为独立二维参考构图搜索，入口／文档同属 `recommendation` Wiki 条目。`recommendationEngine` 复用 `Game.inspectEconomicDocSteps`、`generatorRates` 与 `amplifierCapacity`，保留真实重叠、超载、铭文和收入倍率；多元素以正产出通道的几何平均排序，增幅以额外倍率乘吞吐平方根排序。快照省去图库及蓝图，保留提供生产／能力加成的图录和进度数据；扩展内容修饰器时同步检查这份快照的依赖。候选为独立图稿，能力键覆盖原生经济上下文、图元权限和生产倍率。后台角色 `recommendation` 共用 compute 打包但创建独立线程，最多 96 稿／每稿 80 图元，8 秒协作预算及 30 秒客户端兜底；取消、隐藏、离开和失败均释放线程，缺少 Worker 时提供能力提示。只有显式复制经 `Game.createDesign` 创建作品，复制前复核当前能力。后续子阵、染色、曲线或蓝图推荐扩展须补充相应依赖和评价口径。验证入口 `tools/audits/recommendation.mjs`，边界检查加 `RECOMMEND_BOUNDARIES=1` 并先构建，记录见 [法阵推荐](reviews/2026-10-25/sigil-recommendation/README.md)。
 
 - 移动端自动布局将触屏且可用宽度小于 1024 px 的窄平板纳入抽屉布局，保留 `LayoutPref` 手动覆盖。`useDevice.viewport` 发布可见视口与键盘状态，弹窗阅读缩放须同时使用 `--visible-height`、`--visible-top` 与阅读比例。工坊常用操作直接显示，其他操作在“更多操作”；矮屏采用侧边工具带，解析收起为入口。触屏多选和平移属于临时编辑状态，绘图第二指加入时先回退未提交内容，再进入相机操作；导航序列持续到全部抬指。`pagehide` 与可见性共用挂起边界，`pageshow.persisted` 恢复同一份离线间隔。移动端回归入口为 `tools/audits/mobile-experience.mjs`，验证记录见 [移动端体验](reviews/2026-10-25/mobile-experience/README.md)。

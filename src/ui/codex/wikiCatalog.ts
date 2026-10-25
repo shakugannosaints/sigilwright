@@ -83,7 +83,10 @@ export const WIKI_ENTRIES: WikiEntry[] = [
   {id:'research-reference',group:'progress',title:'wiki.catalog.research.title',intro:'wiki.catalog.research.intro',sections:[{id:'entries',title:'wiki.catalog.research.title',blocks:[{kind:'reference',source:'research'}]}],related:['research','law-reference']},
   {id:'upgrade-reference',group:'progress',title:'wiki.catalog.upgrades.title',intro:'wiki.catalog.upgrades.intro',sections:[{id:'entries',title:'wiki.catalog.upgrades.title',blocks:[{kind:'reference',source:'upgrades'}]}],related:['pricing','automation']},
   {id:'star-reference',group:'progress',title:'wiki.catalog.stars.title',intro:'wiki.catalog.stars.intro',sections:[{id:'entries',title:'wiki.catalog.stars.title',blocks:[{kind:'reference',source:'stars'}]}],related:['stars','coating','automation']},
-  {id:'named-reference',group:'geometry',title:'wiki.example.namedTitle',intro:'wiki.example.named',sections:[{id:'entries',title:'wiki.example.namedTitle',blocks:[{kind:'reference',source:'named'}]}],related:['geometry','trial','ley']},
+  {id:'named-reference',group:'geometry',title:'wiki.example.namedTitle',intro:'wiki.named.intro',sections:[
+    {id:'collection',title:'wiki.named.collection',blocks:['recognition','eligibility','rewards','examples'].map(key=>({kind:'text',key:'wiki.named.'+key}))},
+    {id:'entries',title:'wiki.example.namedTitle',blocks:[{kind:'reference',source:'named'}]},
+  ],related:['geometry','trial','ley']},
   { id: 'term-index', group: 'start', title: 'wiki.term-index.title', intro: 'wiki.term-index.intro',
     sections: [{ id: 'definitions', title: 'wiki.term-index.definitions', blocks: [{ kind: 'glossary' }] }], related: ['terms', 'phases', 'console-reference'] },
   {

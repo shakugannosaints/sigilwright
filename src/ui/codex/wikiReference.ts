@@ -8,6 +8,7 @@ export interface WikiTarget { id: string; term?: string; section?: string }
 export interface WikiDetail { title: ReactNode; content: ReactNode; related?: string[] }
 export const referenceTargetForResearch=(id:string):WikiTarget=>({id:'research-reference',section:'research-'+id})
 export const referenceTargetForRule=(id:string):WikiTarget=>({id:'law-reference',section:'rule-'+id})
+export const referenceTargetForNamed=(id:string,ley=false):WikiTarget=>({id:ley?'ley':'named-reference',section:(ley?'ley-named-':'named-')+id})
 const topics: Record<string, string> = {
   regionFill:'painting',strokePaint:'painting',
   studio:'orientation',
@@ -22,7 +23,7 @@ const topics: Record<string, string> = {
   condenser: 'condenser', mana: 'condenser', altar: 'altar', insight: 'altar',
   sub: 'sub', subcore: 'sub', embedded: 'sub', embedEfficiency: 'sub', embedDepth: 'sub-transfer',
   inscription: 'inscription', insring: 'inscription', insletter: 'inscription', insslot: 'inscription', inscap: 'inscription', inssystem: 'inscription',
-  ley: 'ley', leychart: 'ley', catalog: 'album', named: 'trial', curio: 'trial', trial: 'trial',
+  ley: 'ley', leychart: 'ley', catalog: 'album', named: 'named-reference', curio: 'named-reference', trial: 'trial',
   efficiency: 'efficiency', budget: 'efficiency', load: 'efficiency',
   routing: 'routing', blueprint: 'blueprint', slot: 'blueprint', node: 'blueprint', flow: 'blueprint',
   familiar: 'automation', offline: 'offline', chart: 'stars', sky: 'stars', star: 'stars',
@@ -30,15 +31,20 @@ const topics: Record<string, string> = {
   sigil: 'orientation', design: 'orientation', workshop: 'orientation',
 }
 export function topicForTerm(id: string): string {
+  if (id.startsWith('named.')) return 'named-reference'
+  if (id.startsWith('leyNamed.')) return 'ley'
   if (id.startsWith('leySpellcraft') || id.startsWith('leyTool.')) return 'ley-spellcraft'
   if (id.startsWith('ley.')) return 'ley'
   if(id.startsWith('paint.'))return 'coating'
-  if(id.startsWith('curio.'))return 'trial'
+  if(id.startsWith('curio.'))return 'named-reference'
   if(topics[id])return topics[id]
   return GLOSSARY.find(e=>e.id===id)?.nameKey.startsWith('rule.')?'law-reference':'term-index'
 }
 export function referenceTargetForTerm(id: string): WikiTarget {
   const topic=topicForTerm(id),entry=GLOSSARY.find(e=>e.id===id)
+  if (id.startsWith('named.')) return referenceTargetForNamed(id)
+  if (id.startsWith('leyNamed.')) return referenceTargetForNamed(id.slice('leyNamed.'.length),true)
+  if (topic==='named-reference') return {id:topic,section:'collection'}
   if(id.startsWith('ley.'))return {id:topic,section:'settlement'}
   if(id.startsWith('leyTool.'))return {id:topic,section:'tools'}
   if(id.startsWith('leySpellcraft'))return {id:topic,section:'relationships'}
