@@ -465,6 +465,8 @@
   "大书库新增法阵推荐。选择一种或多种已掌握的元素，或选择增幅阵，按当前图元、研究、承载、精度、铭文和生产倍率寻找合适的参考构图。": "The Grand Library now offers sigil recommendations. Choose one or more elements you have mastered, or choose an amplifier, to find reference designs using your current primitives, research, capacity, precision, inscriptions and production multipliers.",
   "比较方案并直接复制": "Compare and copy designs",
   "查看单阵参考产出、增幅倍率与吞吐，比较不同布局，再点击“复制到阵图库”保存独立作品。复制后可在阵图工坊继续编辑，或放入生产蓝图。": "Compare reference output for a single sigil, amplification and throughput across different layouts, then select Copy to sigil library to save an independent work. Continue editing it in the Sigil Studio or place it in a Production Blueprint.",
+  "按承载扩展推荐": "Scale recommendations to capacity",
+  "生成阵随当前承载扩展阵核、分室与导流，增幅阵调整圆组规模，再按真实产出、负载和超载效率评估。高承载角色可获得更完整的参考构图。": "Generators scale their cores, chambers, and conducting rays to your capacity, while amplifiers adjust their ring counts. Candidates are evaluated using actual output, load, and overload efficiency, giving advanced characters more complete reference designs.",
   "随着成长更新方案": "Refresh designs as you progress",
   "研究、升级和星位改变当前能力后，可重新生成方案。参考构图提供上手起点，后续可继续安排子阵、染色、曲线和蓝图搭配。": "Generate new recommendations after research, upgrades or stars change your capabilities. Reference designs provide a starting point for further work with sub-sigils, paint, curves and blueprint combinations.",
   "Wiki 与悬浮说明": "Wiki and tooltips",

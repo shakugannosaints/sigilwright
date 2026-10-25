@@ -1,0 +1,2 @@
+{"width":390,"height":844,"locale":"zh-CN","fontScale":1,"checks":26}
+{"engine":"chromium","checks":27,"errors":[],"out":"F:\\temp\\codex\\sigilwright-recommendation-capacity-20261026\\browser"}

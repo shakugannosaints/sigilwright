@@ -1,0 +1,410 @@
+[
+  {
+    "name": "new-fire",
+    "capacity": 8,
+    "tested": 12,
+    "elapsedMs": 57.609300000000076,
+    "unchanged": true,
+    "candidates": [
+      {
+        "load": 6,
+        "capacity": 8,
+        "utilization": 0.75,
+        "efficiency": 1,
+        "shapes": 5,
+        "rates": {
+          "fire": "1.68"
+        },
+        "m": 1,
+        "throughput": "0",
+        "score": 0.22530928172586284,
+        "family": "nested"
+      },
+      {
+        "load": 10.5,
+        "capacity": 8,
+        "utilization": 1.3125,
+        "efficiency": 0.5804988662131518,
+        "shapes": 9,
+        "rates": {
+          "fire": "1.4628571428571426"
+        },
+        "m": 1,
+        "throughput": "0",
+        "score": 0.16520191662555506,
+        "family": "chambers"
+      },
+      {
+        "load": 7,
+        "capacity": 8,
+        "utilization": 0.875,
+        "efficiency": 1,
+        "shapes": 6,
+        "rates": {
+          "fire": "1.2"
+        },
+        "m": 1,
+        "throughput": "0",
+        "score": 0.07918124604762482,
+        "family": "chambers"
+      }
+    ]
+  },
+  {
+    "name": "capacity24-fire",
+    "capacity": 24,
+    "tested": 48,
+    "elapsedMs": 144.36139999999978,
+    "unchanged": true,
+    "candidates": [
+      {
+        "load": 15.918,
+        "capacity": 24,
+        "utilization": 0.66325,
+        "efficiency": 1,
+        "shapes": 19,
+        "rates": {
+          "fire": "2607.682094235648"
+        },
+        "m": 1,
+        "throughput": "0",
+        "score": 3.416254644907006,
+        "family": "nested"
+      },
+      {
+        "load": 10.878,
+        "capacity": 24,
+        "utilization": 0.45325,
+        "efficiency": 1,
+        "shapes": 13,
+        "rates": {
+          "fire": "2089.287461044224"
+        },
+        "m": 1,
+        "throughput": "0",
+        "score": 3.3199981978340367,
+        "family": "nested"
+      },
+      {
+        "load": 16.778,
+        "capacity": 24,
+        "utilization": 0.6990833333333333,
+        "efficiency": 1,
+        "shapes": 21,
+        "rates": {
+          "fire": "1973.37655296"
+        },
+        "m": 1,
+        "throughput": "0",
+        "score": 3.295209963746412,
+        "family": "chambers"
+      }
+    ]
+  },
+  {
+    "name": "ward3-fire-water",
+    "capacity": 80,
+    "tested": 60,
+    "elapsedMs": 414.79279999999926,
+    "unchanged": true,
+    "candidates": [
+      {
+        "load": 27.71,
+        "capacity": 80,
+        "utilization": 0.346375,
+        "efficiency": 1,
+        "shapes": 30,
+        "rates": {
+          "fire": "3452729478868397",
+          "water": "2071637687321037.8"
+        },
+        "m": 1,
+        "throughput": "0",
+        "score": 15.427238177929611,
+        "family": "chambers"
+      },
+      {
+        "load": 24.77,
+        "capacity": 80,
+        "utilization": 0.309625,
+        "efficiency": 1,
+        "shapes": 24,
+        "rates": {
+          "fire": "2766343498129499",
+          "water": "1659806098877699"
+        },
+        "m": 1,
+        "throughput": "0",
+        "score": 15.330981730856642,
+        "family": "chambers"
+      },
+      {
+        "load": 23.72,
+        "capacity": 80,
+        "utilization": 0.2965,
+        "efficiency": 1,
+        "shapes": 21,
+        "rates": {
+          "fire": "2192374268925759.2",
+          "water": "1315424561355455.2"
+        },
+        "m": 1,
+        "throughput": "0",
+        "score": 15.229990321470504,
+        "family": "chambers"
+      }
+    ]
+  },
+  {
+    "name": "ward6-magma",
+    "capacity": 160,
+    "tested": 60,
+    "elapsedMs": 273.8191999999999,
+    "unchanged": true,
+    "candidates": [
+      {
+        "load": 15.586,
+        "capacity": 160,
+        "utilization": 0.0974125,
+        "efficiency": 1,
+        "shapes": 20,
+        "rates": {
+          "fire": "2.069235292396609e33",
+          "earth": "1.655388233917261e33",
+          "magma": "1.9988427349038544e33"
+        },
+        "m": 1,
+        "throughput": "0",
+        "score": 33.300778626008956,
+        "family": "confluence"
+      },
+      {
+        "load": 12.246,
+        "capacity": 160,
+        "utilization": 0.07653750000000001,
+        "efficiency": 1,
+        "shapes": 14,
+        "rates": {
+          "fire": "1.5997100152061954e33",
+          "earth": "1.2797680121649568e33",
+          "magma": "1.5452900661405373e33"
+        },
+        "m": 1,
+        "throughput": "0",
+        "score": 33.18901001275774,
+        "family": "confluence"
+      },
+      {
+        "load": 10.616,
+        "capacity": 160,
+        "utilization": 0.06634999999999999,
+        "efficiency": 1,
+        "shapes": 11,
+        "rates": {
+          "fire": "1.3502952137922908e33",
+          "earth": "1.080236171033833e33",
+          "magma": "1.3043600155003012e33"
+        },
+        "m": 1,
+        "throughput": "0",
+        "score": 33.115397477259236,
+        "family": "confluence"
+      }
+    ]
+  },
+  {
+    "name": "graduated-fire",
+    "capacity": 355,
+    "tested": 60,
+    "elapsedMs": 346.9369000000006,
+    "unchanged": true,
+    "candidates": [
+      {
+        "load": 11.834,
+        "capacity": 355,
+        "utilization": 0.033335211267605636,
+        "efficiency": 1,
+        "shapes": 15,
+        "rates": {
+          "fire": "8.68688006066276e143"
+        },
+        "m": 1,
+        "throughput": "0",
+        "score": 143.93886382527126,
+        "family": "nested"
+      },
+      {
+        "load": 17.174,
+        "capacity": 355,
+        "utilization": 0.048377464788732394,
+        "efficiency": 1,
+        "shapes": 21,
+        "rates": {
+          "fire": "7.8731777022905485e143"
+        },
+        "m": 1,
+        "throughput": "0",
+        "score": 143.8961500538367,
+        "family": "nested"
+      },
+      {
+        "load": 10.364,
+        "capacity": 355,
+        "utilization": 0.0291943661971831,
+        "efficiency": 1,
+        "shapes": 12,
+        "rates": {
+          "fire": "4.5950960958738305e143"
+        },
+        "m": 1,
+        "throughput": "0",
+        "score": 143.66229459808804,
+        "family": "nested"
+      }
+    ]
+  },
+  {
+    "name": "graduated-fire-water",
+    "capacity": 355,
+    "tested": 60,
+    "elapsedMs": 349.72530000000006,
+    "unchanged": true,
+    "candidates": [
+      {
+        "load": 27.49,
+        "capacity": 355,
+        "utilization": 0.07743661971830985,
+        "efficiency": 1,
+        "shapes": 30,
+        "rates": {
+          "fire": "3.6526426395829636e143",
+          "water": "8.017096956987148e142"
+        },
+        "m": 1,
+        "throughput": "0",
+        "score": 143.23331216024462,
+        "family": "nested"
+      },
+      {
+        "load": 23.65,
+        "capacity": 355,
+        "utilization": 0.06661971830985915,
+        "efficiency": 1,
+        "shapes": 24,
+        "rates": {
+          "fire": "2.393967500749802e143",
+          "water": "5.218371249477942e142"
+        },
+        "m": 1,
+        "throughput": "0",
+        "score": 143.0483266115696,
+        "family": "nested"
+      },
+      {
+        "load": 22.69,
+        "capacity": 355,
+        "utilization": 0.06391549295774648,
+        "efficiency": 1,
+        "shapes": 26,
+        "rates": {
+          "fire": "1.8501416180372323e143",
+          "water": "4.340244733264835e142"
+        },
+        "m": 1,
+        "throughput": "0",
+        "score": 142.95235959562686,
+        "family": "nested"
+      }
+    ]
+  },
+  {
+    "name": "graduated-amplifier",
+    "capacity": 355,
+    "tested": 52,
+    "elapsedMs": 222.87810000000172,
+    "unchanged": true,
+    "candidates": [
+      {
+        "load": 71.57,
+        "capacity": 355,
+        "utilization": 0.20160563380281687,
+        "efficiency": 1,
+        "shapes": 60,
+        "rates": {},
+        "m": 212.06951434812854,
+        "throughput": "3.648997376879611e171",
+        "score": 88.10551228645433,
+        "family": "rings"
+      },
+      {
+        "load": 48,
+        "capacity": 355,
+        "utilization": 0.1352112676056338,
+        "efficiency": 1,
+        "shapes": 48,
+        "rates": {},
+        "m": 469.6881015433865,
+        "throughput": "5.2128533955423855e170",
+        "score": 88.02942168392161,
+        "family": "rings"
+      },
+      {
+        "load": 36,
+        "capacity": 355,
+        "utilization": 0.10140845070422536,
+        "efficiency": 1,
+        "shapes": 36,
+        "rates": {},
+        "m": 352.5160761575398,
+        "throughput": "5.2128533955423855e170",
+        "score": 87.90448294731331,
+        "family": "rings"
+      }
+    ]
+  },
+  {
+    "name": "capacity240-amplifier",
+    "capacity": 240,
+    "tested": 52,
+    "elapsedMs": 146.6249000000007,
+    "unchanged": true,
+    "candidates": [
+      {
+        "load": 76.97,
+        "capacity": 240,
+        "utilization": 0.3207083333333333,
+        "efficiency": 1,
+        "shapes": 60,
+        "rates": {},
+        "m": 112.99306239999997,
+        "throughput": "2.3488102400000086e33",
+        "score": 18.734615086202815,
+        "family": "rings"
+      },
+      {
+        "load": 59.21,
+        "capacity": 240,
+        "utilization": 0.24670833333333334,
+        "efficiency": 1,
+        "shapes": 48,
+        "rates": {},
+        "m": 84.99479679999997,
+        "throughput": "2.3488102400000086e33",
+        "score": 18.609676349594515,
+        "family": "rings"
+      },
+      {
+        "load": 41.45,
+        "capacity": 240,
+        "utilization": 0.17270833333333335,
+        "efficiency": 1,
+        "shapes": 36,
+        "rates": {},
+        "m": 56.99653119999999,
+        "throughput": "2.3488102400000086e33",
+        "score": 18.433585090538834,
+        "family": "rings"
+      }
+    ]
+  }
+]

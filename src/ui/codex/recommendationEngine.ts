@@ -3,6 +3,7 @@ import { Game } from '../../core/economy/game'
 import { elementBases, elementResearch, TERNARY_FUSIONS } from '../../core/elements'
 import { R } from '../../core/registry'
 import { deserialize, serialize } from '../../core/save/save'
+import { EPS } from '../../core/math/vec'
 import { addShape } from '../../core/sigil/ops'
 import { ELEMENTS, emptyDoc, type ElementId, type SigilDoc } from '../../core/sigil/types'
 import { amplifierCapacity, generatorRates } from '../../content/economy/nodes'
@@ -18,7 +19,7 @@ export interface Recommendation {
 export interface RecommendationResult {
   context: string; target: RecommendationTarget; candidates: Recommendation[]; tested: number; elapsedMs: number
 }
-export const RECOMMENDATION_LIMIT = 96, RECOMMENDATION_SHAPES = 80
+export const RECOMMENDATION_LIMIT = 96, RECOMMENDATION_SHAPES = 512
 const DIRECT = {
   fire: { prim: 'tri', rule: 'core.tri', sides: 3, word: 'ABC' },
   earth: { prim: 'square', rule: 'core.square', sides: 4, word: 'GHI' },
@@ -68,6 +69,7 @@ function drawing() {
   return {
     put(prim: string, p: Record<string, number>) { doc = addShape(doc, prim, p).doc },
     circle(c: Point, r: number) {
+      if (Math.hypot(c.x, c.y) < 1e-9 && Math.abs(r - 1) < 1e-9) return
       const key = [c.x, c.y, r].map(x => Math.round(x * 1e9)).join(':')
       if (!circles.has(key)) { circles.add(key); doc = addShape(doc, 'circle', { cx: c.x, cy: c.y, r }).doc }
     },
@@ -77,7 +79,7 @@ function drawing() {
 type Drawing = ReturnType<typeof drawing>
 const origin = { x: 0, y: 0 }, TAU = Math.PI * 2
 const point = (c: Point, r: number, a: number) => ({ x: c.x + r * Math.cos(a), y: c.y + r * Math.sin(a) })
-function core(d: Drawing, e: DirectElement, c: Point, r: number, layers: number, rings: boolean, rot: number) {
+function core(d: Drawing, e: DirectElement, c: Point, r: number, layers: number, rings: boolean | 'circum', rot: number) {
   const spec = DIRECT[e]
   if (e === 'wind') {
     const arms = Math.min(12, layers * 3 + 3)
@@ -91,10 +93,10 @@ function core(d: Drawing, e: DirectElement, c: Point, r: number, layers: number,
   for (let i = 0; i < layers; i++) {
     const radius = r * Math.cos(Math.PI / spec.sides) ** i
     d.put(spec.prim, { cx: c.x, cy: c.y, R: radius, rot })
-    if (rings) { d.circle(c, radius); d.circle(c, radius * Math.cos(Math.PI / spec.sides)) }
+    if (rings) { d.circle(c, radius); if (rings === true) d.circle(c, radius * Math.cos(Math.PI / spec.sides)) }
   }
 }
-function unit(d: Drawing, e: ElementId, c: Point, r: number, layers: number, rings: boolean, rot: number) {
+function unit(d: Drawing, e: ElementId, c: Point, r: number, layers: number, rings: boolean | 'circum', rot: number) {
   if (direct(e)) { core(d, e, c, r, layers, rings, rot); return }
   const sources = elementBases(e)!
   const count = sources.length, radius = r * .6
@@ -127,6 +129,40 @@ function amplifier(circles: number, rays: number, chambers: boolean): SigilDoc {
   }
   leads(d, rays)
   return { ...d.doc, purpose: 'amplifier' }
+}
+
+/** A hexagonal lattice keeps productive cells separate as the drawing grows. */
+function cells(count: number) {
+  const side = Math.ceil(Math.sqrt(count)), points: Point[] = []
+  for (let y = -side; y <= side; y++) for (let x = -side; x <= side; x++) points.push({ x: x + y / 2, y: y * Math.sqrt(3) / 2 })
+  points.sort((a, b) => a.x * a.x + a.y * a.y - b.x * b.x - b.y * b.y || Math.atan2(a.y, a.x) - Math.atan2(b.y, b.x))
+  const chosen = points.slice(0, count), scale = .94 / (Math.max(...chosen.map(p => Math.hypot(p.x, p.y))) + .46)
+  return chosen.map(p => ({ c: { x: p.x * scale, y: p.y * scale }, r: .46 * scale, rot: Math.atan2(p.y, p.x) + Math.PI / 2 }))
+}
+function packedGenerator(target: Extract<RecommendationTarget, { kind: 'generator' }>, copies: number, layers: number, incircle: boolean): SigilDoc {
+  const d = drawing(), elements = Array.from({ length: copies }, () => target.elements).flat()
+  cells(elements.length).forEach(({ c, r, rot }, i) => unit(d, elements[i], c,
+    elements.length === 1 && elements[i] !== 'wind' ? 1 : r, layers, incircle ? true : 'circum', rot))
+  return d.doc
+}
+function packedAmplifier(count: number): SigilDoc {
+  const d = drawing()
+  for (const { c, r } of cells(count)) d.circle(c, r)
+  return { ...d.doc, purpose: 'amplifier' }
+}
+function withRays(doc: SigilDoc, count: number): SigilDoc {
+  const d = drawing()
+  for (const shape of doc.shapes) if (shape.prim !== 'ray') d.put(shape.prim, shape.p)
+  leads(d, count)
+  return { ...d.doc, ins: doc.ins, purpose: doc.purpose }
+}
+/** Optional rings/layers below the player's precision must not discard a usable layout. */
+function preciseDrawing(g: Game, doc: SigilDoc): SigilDoc {
+  const precision = g.ctx().precision
+  return { ...doc, shapes: doc.shapes.filter(shape => {
+    const geom = R.primitives.must(shape.prim).geom(shape.p)
+    return geom.size >= precision - 1e-9 && geom.extent <= 1 + 2 * EPS
+  }) }
 }
 function* templates(g: Game, target: RecommendationTarget): Generator<{ doc: SigilDoc; family: Recommendation['family'] }> {
   const ray = g.isUnlocked('prim', 'ray'), rays = ray ? [0, 3, 6, 12] : [0]
@@ -178,28 +214,99 @@ export function* recommendSigils(g: Game, requested: RecommendationTarget, progr
   budget = { candidates: RECOMMENDATION_LIMIT, ms: 8_000 }): Generator<void, RecommendationResult> {
   const target = normalizeTarget(g, requested), context = recommendationContext(g), start = performance.now()
   let tested = 0
-  const found: Recommendation[] = [], seen = new Set<string>()
+  const found: Recommendation[] = [], seen = new Map<string, Recommendation | undefined>()
   const exhausted = () => tested >= budget.candidates || performance.now() - start >= budget.ms
-  function* consider(doc: SigilDoc, family: Recommendation['family']): Generator<void> {
+  function* consider(doc: SigilDoc, family: Recommendation['family']): Generator<void, Recommendation | undefined> {
+    if (doc.shapes.length > RECOMMENDATION_SHAPES) return
+    doc = preciseDrawing(g, doc)
     const key = JSON.stringify(doc)
-    if (seen.has(key) || exhausted()) return
-    seen.add(key); tested++
+    if (seen.has(key)) return seen.get(key)
+    if (exhausted()) return
+    tested++
     const candidate = yield* measureRecommendation(g, target, doc, family)
+    seen.set(key, candidate)
     if (candidate) found.push(candidate)
     progress?.(tested)
     yield
+    return candidate
   }
   for (const { doc, family } of templates(g, target)) {
     if (exhausted()) break
     yield* consider(doc, family)
   }
   const compare = (a: Recommendation, b: Recommendation) => b.score - a.score || a.doc.shapes.length - b.doc.shapes.length
+  const texts = inscriptions(g, target)
+  // Fit useful construction counts against native load, including contact load,
+  // anchoring discounts and the current inscription's capacity effect.
+  function* fit(build: (count: number) => SigilDoc, family: Recommendation['family'], guess: number, max: number): Generator<void> {
+    if (max < 1) return
+    let lower = 0, upper = max + 1, count = Math.max(1, Math.min(max, Math.round(guess)))
+    const visited = new Set<number>()
+    for (let step = 0; step < 7 && !exhausted() && !visited.has(count); step++) {
+      visited.add(count)
+      const doc = build(count)
+      // Include production inscriptions before expensive capacity fitting so
+      // even a time-limited search retains fully equipped candidates.
+      const candidate = yield* consider(!doc.ins && texts.length ? { ...doc, ins: { text: texts[0], layout: 'ring' } } : doc, family)
+      if (!candidate) { upper = Math.min(upper, count) }
+      else {
+        const ratio = candidate.load / candidate.capacity
+        if (Math.abs(1 - ratio) < .002) break
+        if (ratio < 1) lower = count; else upper = count
+        const estimate = ratio < 1 ? Math.max(count + 1, Math.round(count / Math.max(.01, ratio)))
+          : Math.min(count - 1, Math.round(count / ratio))
+        if (estimate > lower && estimate < upper && !visited.has(estimate)) { count = estimate; continue }
+      }
+      if (upper - lower <= 1) break
+      count = Math.floor((lower + upper) / 2)
+    }
+  }
+  function* fitRays(seed: Recommendation): Generator<void> {
+    const base = yield* consider(withRays(seed.doc, 0), seed.family)
+    const rays = seed.doc.shapes.filter(s => s.prim === 'ray').length
+    const per = base && rays ? Math.max(.5, (seed.load - base.load) / rays) : 1.5
+    yield* fit(n => withRays(seed.doc, n), seed.family,
+      (seed.capacity - (base?.load ?? seed.load)) / per, RECOMMENDATION_SHAPES - seed.doc.shapes.filter(s => s.prim !== 'ray').length)
+  }
+  if (target.kind === 'amplifier') {
+    for (const rays of [0, ...(g.isUnlocked('prim', 'ray') ? [12] : [])])
+      yield* fit(n => amplifier(n, rays, false), 'rings', g.ctx().capacity, RECOMMENDATION_SHAPES - rays)
+    yield* fit(packedAmplifier, 'chambers', g.ctx().capacity, RECOMMENDATION_SHAPES)
+  } else {
+    if (g.isUnlocked('prim', 'ray')) {
+      const seeds = [...found].sort(compare).slice(0, 2)
+      for (const seed of seeds) yield* fitRays(seed)
+    }
+    for (const layers of [1, 2]) {
+      const build = (copies: number) => packedGenerator(target, copies, layers, mastered(g, 'st.incircle'))
+      const sample = build(2), perCopy = sample.shapes.reduce((n, shape) => n + R.primitives.must(shape.prim).load(shape.p), 0) / 2
+      yield* fit(build, 'chambers', g.ctx().capacity / perCopy,
+        Math.max(1, Math.floor(RECOMMENDATION_SHAPES / (sample.shapes.length / 2))))
+    }
+  }
   // Refine a small shortlist with the player's current inscription slots.
-  const seeds = [...found].sort(compare).slice(0, 4)
-  for (const seed of seeds) for (const text of inscriptions(g, target)) {
+  const seeds = [...found].sort(compare).slice(0, 3)
+  for (const seed of seeds) for (const text of texts) {
     if (exhausted()) break
     yield* consider({ ...seed.doc, ins: { text, layout: 'ring' } }, seed.family)
   }
+  // Spend small residual budgets on additional producing cores, reusing the
+  // existing circle and mirrored orientation rather than adding decoration.
+  if (target.kind === 'generator') {
+    const seeds = [...found].sort(compare).filter(c => c.load < c.capacity).slice(0, 2)
+    for (const seed of seeds) {
+      const cores = seed.doc.shapes.filter(s => target.elements.some(e => direct(e) && DIRECT[e].prim === s.prim))
+        .filter(s => s.prim !== 'segment').sort((a, b) => a.p.R - b.p.R)
+      for (const index of new Set([0, Math.floor(cores.length / 2), cores.length - 1])) {
+        if (exhausted()) break
+        const shape = cores[index], spec = shape && Object.values(DIRECT).find(spec => spec.prim === shape.prim)
+        if (spec) yield* consider(addShape(seed.doc, shape.prim, { ...shape.p, rot: shape.p.rot + Math.PI / spec.sides }).doc, seed.family)
+      }
+    }
+  }
+  // Capacity inscriptions can open new room after the first fitting pass.
+  if (target.kind === 'generator' && g.isUnlocked('prim', 'ray'))
+    for (const seed of [...found].sort(compare).slice(0, 2).filter(c => c.load < c.capacity * .98)) yield* fitRays(seed)
   found.sort(compare)
   // Keep three readable alternatives, including the strongest measured candidate.
   const candidates: Recommendation[] = []

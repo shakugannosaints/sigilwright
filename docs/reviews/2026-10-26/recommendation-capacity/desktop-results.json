@@ -1,0 +1,109 @@
+{
+  "engine": "chromium",
+  "realDevices": 0,
+  "sizes": [
+    [
+      1440,
+      1000,
+      false,
+      "zh-CN",
+      1
+    ]
+  ],
+  "checks": [
+    "1440: library tools fit the sidebar",
+    "1440: new-player targets",
+    "1440 new-fire: read-only search",
+    "1440 new-fire: resolved values",
+    "1440 new-fire: native capacity is substantially used",
+    "1440: copies one independent design",
+    "1440: repeated copy replaced by explicit actions",
+    "1440: opens saved drawing for editing",
+    "1440: progressed element targets",
+    "1440 graduated-fire-water: read-only search",
+    "1440 graduated-fire-water: resolved values",
+    "1440 graduated-fire-water: native capacity is substantially used",
+    "1440: no horizontal reading overflow",
+    "1440: copy touch area",
+    "1440: capacity-sized drawing opens intact in the studio",
+    "1440 graduated-amplifier: read-only search",
+    "1440 graduated-amplifier: resolved values",
+    "1440 graduated-amplifier: native capacity is substantially used",
+    "1440: stale result blocks copying",
+    "1440: cancellation terminates worker",
+    "1440: navigation terminates search",
+    "1440: Worker failure offers retry without a result",
+    "no uncaught browser exceptions"
+  ],
+  "errors": [],
+  "measurements": [
+    {
+      "width": 1440,
+      "height": 1000,
+      "locale": "zh-CN",
+      "fontScale": 1,
+      "label": "new-fire",
+      "elapsedMs": 375,
+      "metrics": "方案 1\n同心构图\n炎\n炎\n2.7 /s\n负载 / 承载\n8.85 / 8.00\n承载效率\n81.71%\n图元数\n7\n复制到阵图库",
+      "best": {
+        "tested": 22,
+        "engineMs": 57.70000000298023,
+        "load": 8.85,
+        "capacity": 8,
+        "utilization": 1.10625,
+        "efficiency": 0.8171342845287114,
+        "shapes": 7,
+        "rates": {
+          "fire": "2.74557119601647"
+        },
+        "m": 1,
+        "throughput": "0"
+      }
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "locale": "zh-CN",
+      "fontScale": 1,
+      "label": "graduated-fire-water",
+      "elapsedMs": 2494,
+      "metrics": "方案 1\n同心构图\n炎\n炎\n1.71e145 /s\n潮\n潮\n3.78e144 /s\n负载 / 承载\n352.07 / 355.00\n承载效率\n100%\n图元数\n512\n复制到阵图库",
+      "best": {
+        "tested": 61,
+        "engineMs": 1776.6000000014901,
+        "load": 352.07,
+        "capacity": 355,
+        "utilization": 0.9917464788732394,
+        "efficiency": 1,
+        "shapes": 512,
+        "rates": {
+          "fire": "1.7073225017679117e145",
+          "water": "3.7798824865064016e144"
+        },
+        "m": 1,
+        "throughput": "0"
+      }
+    },
+    {
+      "width": 1440,
+      "height": 1000,
+      "locale": "zh-CN",
+      "fontScale": 1,
+      "label": "graduated-amplifier",
+      "elapsedMs": 1464,
+      "metrics": "方案 1\n共鸣圆组\n增幅倍率\n×3467\n吞吐量\n5.21e170 /s\n负载 / 承载\n355.00 / 355.00\n承载效率\n100%\n图元数\n355\n复制到阵图库",
+      "best": {
+        "tested": 51,
+        "engineMs": 900.6000000014901,
+        "load": 355,
+        "capacity": 355,
+        "utilization": 1,
+        "efficiency": 1,
+        "shapes": 355,
+        "rates": {},
+        "m": 3467.3390843312964,
+        "throughput": "5.2128533955423855e170"
+      }
+    }
+  ]
+}

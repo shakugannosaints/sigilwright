@@ -18,7 +18,7 @@ const check = (label, ok) => { assert.ok(ok, label); checks.push(label) }
 const sizes = boundaries ? [[390, 844, true, 'zh-CN', 1]] : engine === 'webkit' ? [[390, 844, true, 'zh-CN', 1], [320, 568, true, 'en-US', 1.5]] : [
   [1440, 1000, false, 'zh-CN', 1], [390, 844, true, 'zh-CN', 1], [320, 568, true, 'en-US', 1.5],
   [430, 932, true, 'zh-CN', 1.5], [844, 390, true, 'en-US', 1], [820, 1180, true, 'en-US', 1.5], [1180, 820, true, 'zh-CN', 1],
-]
+].filter(([width]) => !process.env.RECOMMEND_WIDTH || width === Number(process.env.RECOMMEND_WIDTH))
 try {
   for (const [width, height, touch, locale, fontScale] of sizes) {
     const context = await browser.newContext({ viewport: { width, height }, hasTouch: touch, isMobile: touch, reducedMotion: 'reduce' })
@@ -33,6 +33,8 @@ try {
           super(url, options)
           if (tracked) {
             window.recommendWorkers.active++; window.recommendWorkers.started++
+            window.recommendWorkers.result = undefined
+            this.addEventListener('message', ({ data }) => { if (data.result) window.recommendWorkers.result = data.result })
             let closed = false
             const terminate = this.terminate.bind(this)
             this.terminate = () => { if (!closed) { closed = true; window.recommendWorkers.active-- }; terminate() }
@@ -75,7 +77,13 @@ try {
       check(`${width} ${label}: read-only search`, before === await page.evaluate(() => window.recommendState()))
       const text = await page.locator('[data-recommend-result="0"]').innerText()
       check(`${width} ${label}: resolved values`, !/recommend\.|NaN|undefined/.test(text))
-      measurements.push({ width, height, locale, fontScale, label, elapsedMs: Date.now() - start, metrics: text })
+      const best = await page.evaluate(() => {
+        const r = window.recommendWorkers.result, c = r?.candidates[0]
+        return c && { tested: r.tested, engineMs: r.elapsedMs, load: c.load, capacity: c.capacity, utilization: c.load / c.capacity,
+          efficiency: c.efficiency, shapes: c.doc.shapes.length, rates: c.rates, m: c.m, throughput: c.throughput }
+      })
+      check(`${width} ${label}: native capacity is substantially used`, !!best && best.utilization >= (label === 'new-fire' ? .9 : .98))
+      measurements.push({ width, height, locale, fontScale, label, elapsedMs: Date.now() - start, metrics: text, best })
     }
     await run('new-fire')
     const oldCount = await page.evaluate(() => window.recommendQA.runtime.game.state.designOrder.length)
@@ -118,6 +126,16 @@ try {
     check(`${width}: copy touch area`, !!button && button.width >= 44 && button.height >= 44)
     await page.locator('[data-recommend-result="0"]').scrollIntoViewIfNeeded()
     await page.screenshot({ path: path.join(out, `${engine}-${width}-${locale}-${fontScale}-generator.png`) })
+    await page.locator('[data-recommend-copy="0"]').click()
+    await page.locator('.recommend-card-actions .btn').first().click()
+    await page.locator('.studio-stage').waitFor()
+    check(`${width}: capacity-sized drawing opens intact in the studio`, await page.evaluate(async () => {
+      const { useStudio } = await import('/src/ui/studio/studioStore.ts')
+      const state = useStudio.getState(), result = window.recommendWorkers.result
+      return state.doc.shapes.length === result.candidates[0].doc.shapes.length && state.doc.shapes.length > 80
+    }))
+    await page.evaluate(() => window.recommendQA.useUI.getState().setView('library'))
+    await page.locator('[data-recommend-entry]').click()
     await page.locator('.recommend-modes button').nth(1).click()
     await run('graduated-amplifier')
     await page.locator('[data-recommend-result="0"]').scrollIntoViewIfNeeded()
@@ -175,6 +193,13 @@ try {
     console.log(JSON.stringify({ width, height, locale, fontScale, checks: checks.length }))
   }
   check('no uncaught browser exceptions', errors.length === 0)
+} catch (error) {
+  const page = browser.contexts().at(-1)?.pages().at(-1)
+  if (page) {
+    await page.screenshot({ path: path.join(out, `${engine}-failure.png`) }).catch(() => {})
+    await writeFile(path.join(out, `${engine}-failure.txt`), await page.locator('body').innerText().catch(() => 'Page unavailable'))
+  }
+  throw error
 } finally {
   await writeFile(path.join(out, `${engine}${boundaries ? '-boundaries' : ''}-results.json`), JSON.stringify({ engine, realDevices: 0, sizes, checks, errors, measurements }, null, 2))
   await browser.close()
