@@ -16,7 +16,7 @@ import { fmt } from '../../core/math/format'
 
 export type ReferenceSource = 'rules' | 'research' | 'upgrades' | 'stars' | 'familiars' | 'named' | 'ley' | 'nodes' | 'editorFunctions'
 export interface MechanismReference { id: string; name: string; description: string; facts: string[]; related?: WikiTarget[]; available?:boolean }
-export const EDITOR_FUNCTION_KEYS = [['settings.sigilPreviews','settings.sigilPreviews.help'],['studio.solve','studio.solve.help']]
+export const EDITOR_FUNCTION_KEYS = [['settings.sigilPreviews','settings.sigilPreviews.help'],['settings.wikiPreviews','settings.wikiPreviews.help'],['studio.solve','studio.solve.help']]
 
 /** Definitions and search use the same registry data as the live controls. Never solve drawings here. */
 export function mechanismReferences(source: ReferenceSource): MechanismReference[] {

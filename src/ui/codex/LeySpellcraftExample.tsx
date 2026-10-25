@@ -9,6 +9,7 @@ import { fmtMul } from '../../core/math/format'
 import { ExampleReveal } from './ExampleReveal'
 import { WikiCode } from './WikiCode'
 import { exportLeyLines } from '../../core/ley/share'
+import { PreviewPlaceholder, useWikiPreviews } from '../kit/PreviewPolicy'
 
 const base = BAL.ch5
 const context: LeyCtx = { tol: base.tol, maxLines: 24, tune: (_key, fallback) => fallback, namedActive: () => false,
@@ -24,11 +25,20 @@ export function LeySpellcraftExample({ id }: { id: string }) {
 }
 function LeySpellcraftDrawing({ id }: { id: string }) {
   const e = SPELLCRAFT_EXAMPLES.find(e => e.id === id)!
+  const previews = useWikiPreviews()
+  return <>
+    {previews ? <LeySpellcraftPreview example={e}/> : <PreviewPlaceholder size={180}/>}
+    <p>{t('wiki.example.leyShare')}</p>
+    <WikiCode title={t('wiki.example.leyCode')} value={exportLeyLines(e.strokes)}/>
+    <div className="wiki-table-wrap"><table className="wiki-table"><thead><tr><th>{t('wiki.example.node')}</th><th>X</th><th>Y</th></tr></thead><tbody>{e.points.map((p,i)=><tr key={p.id}><td>{i+1}</td><td>{Number(p.x.toFixed(6))}</td><td>{Number(p.y.toFixed(6))}</td></tr>)}</tbody></table></div>
+  </>
+}
+function LeySpellcraftPreview({ example: e }: { example: typeof SPELLCRAFT_EXAMPLES[number] }) {
   const [step, setStep] = useState(0)
   const lines = useMemo(() => e.strokes.slice(0, step), [e, step])
   const analysis = useMemo(() => analyzeLey(e.points, lines, context, R.leyRules.all(), R.leyNamed.all()), [e, lines])
   return <>
-    <svg viewBox="-1.04 -1.04 2.08 2.08" role="img" aria-label={t(`wiki.spellcraft.example.${id}`)}>
+    <svg viewBox="-1.04 -1.04 2.08 2.08" role="img" aria-label={t(`wiki.spellcraft.example.${e.id}`)}>
       <g transform="scale(1,-1)">{lines.map((l, i) => <path key={l.id} d={strokePath(l)} className={i === step - 1 ? 'latest' : ''} />)}</g>
       {e.points.map((p, i) => <g key={p.id} transform={`translate(${p.x} ${-p.y})`}>
         <circle r={LEY_RADIUS} /><path className="array-mark" d="M0 -.032L.028 .016L-.028 .016ZM-.028 -.016L.028 -.016L0 .032Z" />
@@ -41,8 +51,5 @@ function LeySpellcraftDrawing({ id }: { id: string }) {
       <button className="btn sm" disabled={step === e.strokes.length} onClick={() => setStep(step + 1)}>{t('wiki.spellcraft.next')}</button>
     </div>
     <p className="mono">{t('wiki.spellcraft.example.measure', { value: fmtMul(analysis.mean), n: analysis.spellcraft.relations.length })}</p>
-    <p>{t('wiki.example.leyShare')}</p>
-    <WikiCode title={t('wiki.example.leyCode')} value={exportLeyLines(e.strokes)}/>
-    <div className="wiki-table-wrap"><table className="wiki-table"><thead><tr><th>{t('wiki.example.node')}</th><th>X</th><th>Y</th></tr></thead><tbody>{e.points.map((p,i)=><tr key={p.id}><td>{i+1}</td><td>{Number(p.x.toFixed(6))}</td><td>{Number(p.y.toFixed(6))}</td></tr>)}</tbody></table></div>
   </>
 }

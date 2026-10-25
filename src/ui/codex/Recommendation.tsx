@@ -7,6 +7,7 @@ import { Help } from '../kit/Tip'
 import { Icon } from '../kit/Icon'
 import { game } from '../runtime'
 import { SigilVector } from '../sigil/render'
+import { PreviewPlaceholder, useWikiPreviews } from '../kit/PreviewPolicy'
 import { useGameChange, useUI } from '../store'
 import { ResGlyph } from '../shell/TopBar'
 import { requestRecommendation } from './recommendationClient'
@@ -15,6 +16,7 @@ import './recommendation.css'
 
 export function Recommendation() {
   useLocale(); useGameChange()
+  const previews = useWikiPreviews()
   const active = useDisplayActive(), nf = useUI(s => s.settings.numberFormat)
   const available = recommendationElements(game), context = recommendationContext(game)
   const [kind, setKind] = useState<RecommendationTarget['kind']>('generator')
@@ -80,7 +82,7 @@ export function Recommendation() {
         const saved = copies[index] && game.state.designs[copies[index]] ? copies[index] : undefined
         return <section className="recommend-card" key={index} data-recommend-result={index}>
           <header><h3 className="serif">{t('recommend.option', { n: index + 1 })}</h3><span>{t('recommend.family.' + candidate.family)}</span></header>
-          <div className="recommend-preview"><SigilVector doc={candidate.doc} size={240} /></div>
+          <div className="recommend-preview">{previews ? <SigilVector doc={candidate.doc} size={240} /> : <PreviewPlaceholder size={180}/>}</div>
           <dl className="recommend-metrics">
             {result.target.kind === 'generator' ? result.target.elements.map(e => <div key={e}><dt><ResGlyph id={e} size={14} />{t('res.' + e)}</dt><dd className="mono">{fmt(candidate.rates[e] ?? '0', nf)} /s</dd></div>)
               : <><div><dt>{t('recommend.multiplier')}</dt><dd className="mono">{fmtMul(candidate.m)}</dd></div><div><dt>{t('recommend.throughput')}</dt><dd className="mono">{fmt(candidate.throughput, nf)} /s</dd></div></>}

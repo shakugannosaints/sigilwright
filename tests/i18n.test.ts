@@ -41,7 +41,7 @@ function requiredKeys(): Set<string> {
     ['codex.branch.', ['form', 'system', 'drafting', 'deepen', 'boundary', 'form.help', 'system.help', 'drafting.help', 'deepen.help', 'boundary.help']],
     ['codex.state.', ['unknown', 'aware', 'mastered']],
     ['codex.rule.hint.', ['core', 'structure', 'global', 'load']],
-    ['settings.tab.', ['general', 'save', 'stats']],
+    ['settings.tab.', ['general', 'visuals', 'play', 'save', 'stats', 'about', 'speedrun']],
     ['snap.', ['center', 'vertex', 'mid', 'intersection', 'tangent', 'equal', 'curve', 'polar']],
     ['toast.unlock.', ['altar', 'altar.body']],
   ]

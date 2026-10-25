@@ -35,6 +35,7 @@ export const GLOSSARY: readonly GlossaryEntry[] = [
   entry('referencedContent','glossary.reference.name','glossary.reference.body'),
   entry('solve','studio.solve','glossary.solve.body'),
   entry('sigilPreviews','settings.sigilPreviews','settings.sigilPreviews.help'),
+  entry('wikiPreviews','settings.wikiPreviews','settings.wikiPreviews.help'),
   entry('researchUnlock','codex.tab.research','glossary.research.body'),
   ...PAINT_LAWS.map(law=>entry('paint.'+law,'rule.paint.'+law,'rs.coating.law.'+law+'.desc')),
   ...['wheel', 'petals', 'tangent', 'align', 'outlets'].map(law => entry(`amp.${law}`, `rule.amp.${law}`, `rule.amp.${law}.desc`)),

@@ -1,4 +1,4 @@
-import { setSigilPreviews } from './kit/PreviewPolicy'
+import { setSigilPreviews, setWikiPreviews } from './kit/PreviewPolicy'
 import { isMobile, type LayoutPref } from './kit/device'
 import { create } from 'zustand'
 import { useEffect, useReducer, useRef } from 'react'
@@ -15,7 +15,7 @@ import { normalizePanels, type PanelPreferences } from './kit/panelLayout'
 import { normalizeReadingZoom, type ReadingZoom } from './kit/wheelGesture'
 
 export type View = 'title' | 'blueprint' | 'studio' | 'ley' | 'album' | 'codex' | 'library' | 'stars'
-export type SettingsTab = 'general' | 'save' | 'stats' | 'about' | 'speedrun'
+export type SettingsTab = 'general' | 'visuals' | 'play' | 'save' | 'stats' | 'about' | 'speedrun'
 export type Modal = null | { kind:'save-compatibility';raw:string;sourceSlot?:import('../core/save/slots').SaveSlotId } | { kind: 'save-recovery' } | { kind: 'settings'; tab?: SettingsTab } | { kind: 'speedrun' } | { kind: 'offline' } | { kind: 'confirm'; titleKey: string; bodyKey: string; params?: Record<string, string | number>; confirmKey: string; danger?: boolean; deleteDesignId?: string; deleteDesignIds?: string[]; prestige?: ResetLayer; onConfirm: () => void; suppress?: 'promptKindChange' } | { kind: 'share'; designId: string } | { kind: 'share-album'; albumId: string } | { kind: 'share-folder'; folderId: string } | { kind: 'import-design' } | { kind: 'ending' } | {kind:'world-ending'} | { kind: 'ink-entry' } | { kind: 'keys' }
 
 export interface Settings {
@@ -37,6 +37,8 @@ export interface Settings {
   performanceWarnings: boolean
   /** Passive drawing previews only; editor and authoritative production remain active. */
   sigilPreviews: boolean
+  /** Illustrations in the Great Library, independent of passive page thumbnails. */
+  wikiPreviews: boolean
   /** Interface layout: follow the device, or force desktop / phone. */
   layout: LayoutPref
   /** Rendering: follow the device, full effects, or power saving. */
@@ -76,14 +78,14 @@ const normalizeFontScale = (v: unknown): number => typeof v === 'number' && FONT
 export const MAX_TOASTS = 3
 /** Phones keep the stack short so the canvas stays in view. */
 export const MAX_TOASTS_PHONE = 2
-const defaults: Settings = { locale: 'zh-CN', music: 0.55, sfx: 0.7, reduceMotion: false, cursorStyle: 'sigil', uiScale: 1, fontScale: 1, numberFormat: 'scientific', geometrySound: true, guide: true, promptKindChange: true, performanceWarnings: true, sigilPreviews: true, layout: 'auto', perf: 'auto', buyQty: 1, buyLevel: '10', blueprintSnap: false, resourceOrder: [], resourceBarCollapsed: false, panels: {}, readingZoom: {} }
+const defaults: Settings = { locale: 'zh-CN', music: 0.55, sfx: 0.7, reduceMotion: false, cursorStyle: 'sigil', uiScale: 1, fontScale: 1, numberFormat: 'scientific', geometrySound: true, guide: true, promptKindChange: true, performanceWarnings: true, sigilPreviews: true, wikiPreviews: true, layout: 'auto', perf: 'auto', buyQty: 1, buyLevel: '10', blueprintSnap: false, resourceOrder: [], resourceBarCollapsed: false, panels: {}, readingZoom: {} }
 
 function loadSettings(): Settings {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY)
     if (raw) {
       const parsed = JSON.parse(raw)
-      return { ...defaults, ...parsed, locale: normalizeLocale(parsed.locale), cursorStyle: parsed.cursorStyle === 'system' ? 'system' : 'sigil', fontScale: normalizeFontScale(parsed.fontScale), resourceBarCollapsed: parsed.resourceBarCollapsed === true, panels: normalizePanels(parsed.panels), readingZoom: normalizeReadingZoom(parsed.readingZoom) }
+      return { ...defaults, ...parsed, locale: normalizeLocale(parsed.locale), cursorStyle: parsed.cursorStyle === 'system' ? 'system' : 'sigil', fontScale: normalizeFontScale(parsed.fontScale), wikiPreviews: parsed.wikiPreviews !== false, resourceBarCollapsed: parsed.resourceBarCollapsed === true, panels: normalizePanels(parsed.panels), readingZoom: normalizeReadingZoom(parsed.readingZoom) }
     }
   } catch { /* defaults */ }
   const prefersReduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -221,5 +223,9 @@ onGameReplaced(() => {
   }))
 })
 
-setSigilPreviews(useUI.getState().settings.sigilPreviews !== false)
-useUI.subscribe(s => setSigilPreviews(s.settings.sigilPreviews !== false))
+const syncPreviews = (settings: Settings) => {
+  setSigilPreviews(settings.sigilPreviews !== false)
+  setWikiPreviews(settings.wikiPreviews !== false)
+}
+syncPreviews(useUI.getState().settings)
+useUI.subscribe(s => syncPreviews(s.settings))

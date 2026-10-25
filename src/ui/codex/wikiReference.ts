@@ -12,7 +12,7 @@ export const referenceTargetForNamed=(id:string,ley=false):WikiTarget=>({id:ley?
 const topics: Record<string, string> = {
   regionFill:'painting',strokePaint:'painting',
   studio:'orientation',
-  coating:'coating',paintQuota:'coating',researchUnlock:'research',solve:'solve',sigilPreviews:'solve',secondary:'node-reference',fusion:'node-reference',furnace:'node-reference',
+  coating:'coating',paintQuota:'coating',researchUnlock:'research',solve:'solve',sigilPreviews:'solve',wikiPreviews:'solve',secondary:'node-reference',fusion:'node-reference',furnace:'node-reference',
   reforge: 'stardust', ascend: 'crown', unity: 'seal', stardust: 'stardust', crown: 'crown', seal: 'seal',
   generator: 'generator', resonance: 'generator', k: 'generator', quality: 'workshop-analysis', basefour: 'generator',
   coreOverlap: 'overlap', core: 'workshop-analysis', curveContribution: 'workshop-analysis', speedrun: 'speedrun',
@@ -42,6 +42,7 @@ export function topicForTerm(id: string): string {
 }
 export function referenceTargetForTerm(id: string): WikiTarget {
   const topic=topicForTerm(id),entry=GLOSSARY.find(e=>e.id===id)
+  if (id==='wikiPreviews'||id==='sigilPreviews') return {id:topic,section:'previews'}
   if (id.startsWith('named.')) return referenceTargetForNamed(id)
   if (id.startsWith('leyNamed.')) return referenceTargetForNamed(id.slice('leyNamed.'.length),true)
   if (topic==='named-reference') return {id:topic,section:'collection'}

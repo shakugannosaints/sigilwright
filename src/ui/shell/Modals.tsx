@@ -1,6 +1,6 @@
 import { GlossaryText } from '../kit/Tip'
 import { EDIT_ACTIONS } from '../studio/actions'
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
 import { APP_VERSION } from '../about'
 import { R } from '../../core/registry'
 import { visibleNamed } from '../../core/sigil/named-visibility'
@@ -71,17 +71,17 @@ export function Shell({ title, children, onClose, wide, className = '', acknowle
     </div>
   )
 }
-function Slider({ value, onChange }: { value: number; onChange: (v: number) => void }) {
+function Slider({ value, onChange, label }: { value: number; onChange: (v: number) => void; label: string }) {
   return (
     <div className="slider">
-      <input type="range" min={0} max={1} step={0.01} value={value} onChange={e => onChange(Number(e.target.value))} style={{ ['--v' as string]: `${value * 100}%` }} />
+      <input type="range" aria-label={label} min={0} max={1} step={0.01} value={value} onChange={e => onChange(Number(e.target.value))} style={{ ['--v' as string]: `${value * 100}%` }} />
       <span className="mono dim">{Math.round(value * 100)}</span>
     </div>
   )
 }
 
-function Toggle({ on, onChange }: { on: boolean; onChange: (v: boolean) => void }) {
-  return <button className={`toggle ${on ? 'on' : ''}`} onClick={() => { onChange(!on); sfx('toggle') }}><i /></button>
+function Toggle({ on, onChange, label }: { on: boolean; onChange: (v: boolean) => void; label: string }) {
+  return <button type="button" role="switch" aria-checked={on} aria-label={label} className={`toggle ${on ? 'on' : ''}`} onClick={() => { onChange(!on); sfx('toggle') }}><i /></button>
 }
 
 function Seg<T extends string | number>({ value, options, onChange }: { value: T; options: { v: T; label: string }[]; onChange: (v: T) => void }) {
@@ -93,7 +93,8 @@ function Seg<T extends string | number>({ value, options, onChange }: { value: T
 }
 
 function Row({ label, children }: { label: ReactNode; children: ReactNode }) {
-  return <div className="set-row"><span className="set-label">{label}</span><span className="set-ctrl">{children}</span></div>
+  const id = useId()
+  return <div className="set-row"><span className="set-label" id={id}>{label}</span><span className="set-ctrl" role="group" aria-labelledby={id}>{children}</span></div>
 }
 
 function SettingsModal({ onClose, initialTab = 'general' }: { onClose: () => void; initialTab?: SettingsTab }) {
@@ -105,6 +106,9 @@ function SettingsModal({ onClose, initialTab = 'general' }: { onClose: () => voi
   const toast = useUI(x => x.toast)
   const [tab, setTab] = useState<SettingsTab>(initialTab)
   useEffect(() => { setTab(initialTab) }, [initialTab])
+  const content = useRef<HTMLDivElement>(null)
+  useEffect(() => { content.current?.scrollTo({ top: 0 }) }, [tab])
+  const tabs: SettingsTab[] = ['general', 'visuals', 'play', 'save', 'stats', 'about', ...(game.state.speedrun ? ['speedrun' as const] : [])]
   const [exportText, setExportText] = useState('')
   const [importText, setImportText] = useState('')
   const [importErr, setImportErr] = useState<false | 'invalid' | 'read'>(false)
@@ -153,27 +157,27 @@ function SettingsModal({ onClose, initialTab = 'general' }: { onClose: () => voi
   const L = game.state.life
   const p = (k: Partial<Settings>) => set(k)
   return (
-    <Shell title={t('settings.title')} onClose={onClose} wide>
-      <div className="set-tabs">
-        {(['general', 'save', 'stats', 'about'] as const).map(k => <button key={k} className={`tab ${tab === k ? 'on' : ''}`} onClick={() => setTab(k)}>{t(`settings.tab.${k}`)}</button>)}
-        {game.state.speedrun && <button className={`tab ${tab === 'speedrun' ? 'on' : ''}`} onClick={() => setTab('speedrun')}>{t('settings.tab.speedrun')}</button>}
-      </div>
+    <Shell title={t('settings.title')} onClose={onClose} wide className="settings-modal">
+      <div className="set-layout">
+        <nav className="set-tabs set-nav" role="tablist" aria-label={t('settings.category')} aria-orientation="vertical" onKeyDown={event => {
+          if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return
+          event.preventDefault()
+          const index = tabs.indexOf(tab)
+          const next = tabs[event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + (event.key === 'ArrowDown' ? 1 : -1) + tabs.length) % tabs.length]
+          setTab(next); document.getElementById('settings-tab-' + next)?.focus()
+        }}>
+          {tabs.map(k => <button type="button" role="tab" key={k} id={'settings-tab-' + k} aria-selected={tab === k} aria-controls="settings-panel" tabIndex={tab === k ? 0 : -1} data-settings-tab={k} className={`tab ${tab === k ? 'on' : ''}`} onClick={() => setTab(k)}>{t(`settings.tab.${k}`)}</button>)}
+        </nav>
+        <label className="set-category"><span>{t('settings.category')}</span><select className="field" aria-label={t('settings.category')} value={tab} onChange={event => setTab(event.target.value as SettingsTab)}>
+          {tabs.map(k => <option key={k} value={k}>{t(`settings.tab.${k}`)}</option>)}
+        </select></label>
+        <div className="set-content" id="settings-panel" role="tabpanel" aria-label={t(`settings.tab.${tab}`)} data-settings-panel={tab} ref={content}>
       {tab === 'speedrun' && <SpeedrunPanel />}
       {tab === 'general' && (
         <div className="set-sec">
-          <div className="eyebrow">{t('settings.audio')}</div>
-          <Row label={t('settings.music')}><Slider value={s.music} onChange={v => p({ music: v })} /></Row>
-          <Row label={t('settings.sfx')}><Slider value={s.sfx} onChange={v => p({ sfx: v })} /></Row>
-          <Row label={t('settings.geometrySound')}><Toggle on={s.geometrySound} onChange={v => p({ geometrySound: v })} /></Row>
-          <div className="eyebrow">{t('settings.guide.section')}</div>
-          <Row label={t('settings.guide')}><Toggle on={s.guide} onChange={v => p({ guide: v })} /></Row>
-          <div className="eyebrow">{t('settings.prompts')}</div>
-          <Row label={t('settings.promptKindChange')}><Toggle on={s.promptKindChange} onChange={v => p({ promptKindChange: v })} /></Row>
-          <Row label={t('settings.guide.restart')}>
-            <button className="btn sm" disabled={!game.state.guide.done.length} onClick={() => { game.state.guide.done = []; p({ guide: true }); game.bus.emit('change', undefined) }}>{t('settings.guide.restart.go')}</button>
-          </Row>
-          <Row label={t('keys.title')}><button className="btn sm" onClick={() => useUI.getState().setModal({ kind: 'keys' })}>{t('keys.open')} <span className="kbd">?</span></button></Row>
           <div className="eyebrow">{t('settings.display')}</div>
+          <Row label={t('settings.layout')}><Seg value={s.layout} options={(['auto', 'desktop', 'mobile'] as const).map(v => ({ v, label: t(`settings.layout.${v}`) }))} onChange={v => p({ layout: v })} /></Row>
+          <Row label={t('settings.uiScale')}><Seg value={s.uiScale} options={[0.9, 1, 1.1, 1.25].map(v => ({ v, label: `${Math.round(v * 100)}%` }))} onChange={v => p({ uiScale: v })} /></Row>
           <Row label={t('settings.cursor')}><Seg value={s.cursorStyle} options={[{ v: 'sigil', label: t('settings.cursor.sigil') }, { v: 'system', label: t('settings.cursor.system') }]} onChange={v => p({ cursorStyle: v })} /></Row>
           <Row label={t('settings.fontScale')}>
             <select className="field set-font-size" aria-label={t('settings.fontScale')} value={s.fontScale} onChange={e => p({ fontScale: Number(e.target.value) })}>
@@ -183,20 +187,32 @@ function SettingsModal({ onClose, initialTab = 'general' }: { onClose: () => voi
           <Row label={<>{t('settings.readingZoom')} <Help>{t('settings.readingZoom.help')}</Help></>}>
             <button className="btn sm" onClick={() => p({ readingZoom: {} })}>{t('settings.readingZoom.reset')}</button>
           </Row>
-          <Row label={t('settings.reduceMotion')}><Toggle on={s.reduceMotion} onChange={v => p({ reduceMotion: v })} /></Row>
-          <Row label={<>{t('settings.perf')} <Help>{t('settings.perf.help')}</Help></>}><Seg value={s.perf} options={(['auto', 'full', 'saver'] as const).map(v => ({ v, label: t(`settings.perf.${v}`) }))} onChange={v => p({ perf: v })} /></Row>
-          <Row label={t('settings.performanceWarnings')}><Toggle on={s.performanceWarnings} onChange={v => p({ performanceWarnings: v })} /></Row>
-          <Row label={<>{t('settings.sigilPreviews')} <Help>{t('settings.sigilPreviews.help')}</Help></>}><Toggle on={s.sigilPreviews !== false} onChange={v => p({ sigilPreviews: v })} /></Row>
-          <Row label={t('settings.layout')}><Seg value={s.layout} options={(['auto', 'desktop', 'mobile'] as const).map(v => ({ v, label: t(`settings.layout.${v}`) }))} onChange={v => p({ layout: v })} /></Row>
-          <Row label={t('settings.uiScale')}><Seg value={s.uiScale} options={[0.9, 1, 1.1, 1.25].map(v => ({ v, label: `${Math.round(v * 100)}%` }))} onChange={v => p({ uiScale: v })} /></Row>
           <Row label={t('settings.numberFormat')}>
             <Seg value={s.numberFormat} options={[{ v: 'standard', label: t('settings.nf.standard') }, { v: 'scientific', label: t('settings.nf.scientific') }, { v: 'chinese', label: t('settings.nf.chinese') }]} onChange={v => p({ numberFormat: v })} />
           </Row>
-          <div className="set-foot">
-            <button className="btn" onClick={() => { saveNow(); onClose(); setView('title') }}><Icon name="moon" size={14} />{t('settings.toTitle')}</button>
-          </div>
         </div>
       )}
+      {tab === 'visuals' && <div className="set-sec">
+        <div className="eyebrow">{t('settings.previews')}</div>
+        <Row label={<>{t('settings.sigilPreviews')} <Help article="solve" section="previews">{t('settings.sigilPreviews.help')}</Help></>}><Toggle label={t('settings.sigilPreviews')} on={s.sigilPreviews !== false} onChange={v => p({ sigilPreviews: v })} /></Row>
+        <Row label={<>{t('settings.wikiPreviews')} <Help article="solve" section="previews">{t('settings.wikiPreviews.help')}</Help></>}><Toggle label={t('settings.wikiPreviews')} on={s.wikiPreviews !== false} onChange={v => p({ wikiPreviews: v })} /></Row>
+        <div className="eyebrow">{t('settings.performance')}</div>
+        <Row label={<>{t('settings.perf')} <Help>{t('settings.perf.help')}</Help></>}><Seg value={s.perf} options={(['auto', 'full', 'saver'] as const).map(v => ({ v, label: t(`settings.perf.${v}`) }))} onChange={v => p({ perf: v })} /></Row>
+        <Row label={t('settings.reduceMotion')}><Toggle label={t('settings.reduceMotion')} on={s.reduceMotion} onChange={v => p({ reduceMotion: v })} /></Row>
+        <Row label={t('settings.performanceWarnings')}><Toggle label={t('settings.performanceWarnings')} on={s.performanceWarnings} onChange={v => p({ performanceWarnings: v })} /></Row>
+      </div>}
+      {tab === 'play' && <div className="set-sec">
+        <div className="eyebrow">{t('settings.audio')}</div>
+        <Row label={t('settings.music')}><Slider label={t('settings.music')} value={s.music} onChange={v => p({ music: v })} /></Row>
+        <Row label={t('settings.sfx')}><Slider label={t('settings.sfx')} value={s.sfx} onChange={v => p({ sfx: v })} /></Row>
+        <Row label={t('settings.geometrySound')}><Toggle label={t('settings.geometrySound')} on={s.geometrySound} onChange={v => p({ geometrySound: v })} /></Row>
+        <div className="eyebrow">{t('settings.guide.section')}</div>
+        <Row label={t('settings.guide')}><Toggle label={t('settings.guide')} on={s.guide} onChange={v => p({ guide: v })} /></Row>
+        <Row label={t('settings.guide.restart')}><button className="btn sm" disabled={!game.state.guide.done.length} onClick={() => { game.state.guide.done = []; p({ guide: true }); game.bus.emit('change', undefined) }}>{t('settings.guide.restart.go')}</button></Row>
+        <div className="eyebrow">{t('settings.prompts')}</div>
+        <Row label={t('settings.promptKindChange')}><Toggle label={t('settings.promptKindChange')} on={s.promptKindChange} onChange={v => p({ promptKindChange: v })} /></Row>
+        <Row label={t('keys.title')}><button className="btn sm" onClick={() => useUI.getState().setModal({ kind: 'keys' })}>{t('keys.open')} <span className="kbd">?</span></button></Row>
+      </div>}
       {tab === 'save' && (
         <div className="set-sec">
           <div className="eyebrow">{t('settings.slots.title')}</div>
@@ -253,6 +269,9 @@ function SettingsModal({ onClose, initialTab = 'general' }: { onClose: () => voi
           <p className="set-flavor serif">{t('flavor.about')}</p>
         </div>
       )}
+        </div>
+      </div>
+      <div className="set-footer"><button className="btn" onClick={() => { saveNow(); onClose(); setView('title') }}><Icon name="moon" size={14} />{t('settings.toTitle')}</button></div>
     </Shell>
   )
 }

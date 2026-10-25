@@ -1,0 +1,161 @@
+{
+  "checks": [
+    {
+      "name": "zh-CN/1440: saved progress present",
+      "ok": true
+    },
+    {
+      "name": "zh-CN/1440: no title delete button",
+      "ok": true
+    },
+    {
+      "name": "zh-CN/1440: management opens settings save tab",
+      "ok": true
+    },
+    {
+      "name": "zh-CN/1440: import and export present",
+      "ok": true
+    },
+    {
+      "name": "zh-CN/1440: exactly one dialog",
+      "ok": true
+    },
+    {
+      "name": "zh-CN/1440: normal settings opens interface tab",
+      "ok": true
+    },
+    {
+      "name": "zh-CN/1440: same save controls from settings",
+      "ok": true
+    },
+    {
+      "name": "zh-CN/1440: slot deletion still asks confirmation",
+      "ok": true
+    },
+    {
+      "name": "zh-CN/1440: cancelling deletion retains progress",
+      "ok": true
+    },
+    {
+      "name": "deleting inactive slot returns to settings save tab",
+      "ok": true
+    },
+    {
+      "name": "active slot retained after other slot deletion",
+      "ok": true
+    },
+    {
+      "name": "zh-CN/390: saved progress present",
+      "ok": true
+    },
+    {
+      "name": "zh-CN/390: no title delete button",
+      "ok": true
+    },
+    {
+      "name": "zh-CN/390: management opens settings save tab",
+      "ok": true
+    },
+    {
+      "name": "zh-CN/390: import and export present",
+      "ok": true
+    },
+    {
+      "name": "zh-CN/390: exactly one dialog",
+      "ok": true
+    },
+    {
+      "name": "zh-CN/390: normal settings opens interface tab",
+      "ok": true
+    },
+    {
+      "name": "zh-CN/390: same save controls from settings",
+      "ok": true
+    },
+    {
+      "name": "zh-CN/390: slot deletion still asks confirmation",
+      "ok": true
+    },
+    {
+      "name": "zh-CN/390: cancelling deletion retains progress",
+      "ok": true
+    },
+    {
+      "name": "en-US/1440: saved progress present",
+      "ok": true
+    },
+    {
+      "name": "en-US/1440: no title delete button",
+      "ok": true
+    },
+    {
+      "name": "en-US/1440: management opens settings save tab",
+      "ok": true
+    },
+    {
+      "name": "en-US/1440: import and export present",
+      "ok": true
+    },
+    {
+      "name": "en-US/1440: exactly one dialog",
+      "ok": true
+    },
+    {
+      "name": "en-US/1440: normal settings opens interface tab",
+      "ok": true
+    },
+    {
+      "name": "en-US/1440: same save controls from settings",
+      "ok": true
+    },
+    {
+      "name": "en-US/1440: slot deletion still asks confirmation",
+      "ok": true
+    },
+    {
+      "name": "en-US/1440: cancelling deletion retains progress",
+      "ok": true
+    },
+    {
+      "name": "en-US/390: saved progress present",
+      "ok": true
+    },
+    {
+      "name": "en-US/390: no title delete button",
+      "ok": true
+    },
+    {
+      "name": "en-US/390: management opens settings save tab",
+      "ok": true
+    },
+    {
+      "name": "en-US/390: import and export present",
+      "ok": true
+    },
+    {
+      "name": "en-US/390: exactly one dialog",
+      "ok": true
+    },
+    {
+      "name": "en-US/390: normal settings opens interface tab",
+      "ok": true
+    },
+    {
+      "name": "en-US/390: same save controls from settings",
+      "ok": true
+    },
+    {
+      "name": "en-US/390: slot deletion still asks confirmation",
+      "ok": true
+    },
+    {
+      "name": "en-US/390: cancelling deletion retains progress",
+      "ok": true
+    },
+    {
+      "name": "no browser errors",
+      "ok": true
+    }
+  ],
+  "errors": []
+}

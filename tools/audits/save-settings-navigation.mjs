@@ -3,15 +3,18 @@ import assert from 'node:assert/strict'
 import { chromium } from 'playwright'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { silenceBrowserContext } from '../../scripts/browser-test-audio.mjs'
 const base = process.argv[2] ?? 'http://127.0.0.1:4208'
 const output = resolve(process.argv[3] ?? 'F:/temp/codex/save-settings-navigation-20261009')
 mkdirSync(output, { recursive: true })
-const browser = await chromium.launch({ channel: 'msedge', headless: true })
+const browser = await chromium.launch({ channel: 'msedge', headless: true, args: ['--mute-audio'] })
 const checks = [], errors = []
 const check = (name, ok) => { checks.push({ name, ok }); assert.ok(ok, name) }
 try {
   for (const locale of ['zh-CN', 'en-US']) for (const width of [1440, 390]) {
-    const page = await browser.newPage({ viewport: { width, height: 1000 } })
+    const context = await browser.newContext({ viewport: { width, height: 1000 }, hasTouch: width < 600 })
+    await silenceBrowserContext(context)
+    const page = await context.newPage()
     page.on('pageerror', e => errors.push(e.message))
     await page.goto(`${base}/tests/fixtures/save-slots.html`)
     await page.waitForSelector('.title-screen')
@@ -29,13 +32,14 @@ try {
     check(`${prefix}: no title delete button`, await page.locator('.ts-foot button').count() === 0)
     await page.locator('.save-health button').last().click()
     await page.locator('.save-slots').waitFor()
-    check(`${prefix}: management opens settings save tab`, await page.locator('.set-tabs .on').innerText() === (locale === 'zh-CN' ? '存档' : 'Saves'))
+    check(`${prefix}: management opens settings save tab`, await page.locator('[data-settings-panel]').getAttribute('data-settings-panel') === 'save')
     check(`${prefix}: import and export present`, await page.locator('.set-code textarea').count() === 2)
     check(`${prefix}: exactly one dialog`, await page.locator('[role=dialog]').count() === 1)
     await page.keyboard.press('Escape')
     await page.locator('.ts-settings').click()
-    check(`${prefix}: normal settings opens general tab`, await page.locator('.set-tabs .on').innerText() === (locale === 'zh-CN' ? '通用' : 'General'))
-    await page.locator('.set-tabs button').nth(1).click()
+    check(`${prefix}: normal settings opens interface tab`, await page.locator('[data-settings-panel]').getAttribute('data-settings-panel') === 'general')
+    if (await page.locator('.set-category select').isVisible()) await page.locator('.set-category select').selectOption('save')
+    else await page.locator('[data-settings-tab=save]').click()
     check(`${prefix}: same save controls from settings`, await page.locator('.save-slot').count() === 3 && await page.locator('.set-code textarea').count() === 2)
     await page.locator('.save-slot-delete').first().click()
     check(`${prefix}: slot deletion still asks confirmation`, await page.locator('.modal-acts .danger').count() === 1)
@@ -52,7 +56,7 @@ try {
       await page.locator('.save-slot').nth(1).locator('.save-slot-delete').click()
       await page.locator('.modal-acts .danger').click()
       await page.locator('.save-slots').waitFor()
-      check('deleting inactive slot returns to settings save tab', await page.locator('.set-tabs .on').innerText() === '存档')
+      check('deleting inactive slot returns to settings save tab', await page.locator('[data-settings-panel]').getAttribute('data-settings-panel') === 'save')
       check('active slot retained after other slot deletion', await page.evaluate(async () => {
         const runtime = await import('/src/ui/runtime.ts')
         return runtime.activeSaveSlot() === 1 && runtime.game.state.life.playTime >= 60
@@ -62,7 +66,7 @@ try {
       await page.locator('.save-slots').waitFor()
     }
     await page.screenshot({ path: resolve(output, `${locale}-${width}.png`) })
-    await page.close()
+    await context.close()
   }
   check('no browser errors', errors.length === 0)
 } finally {

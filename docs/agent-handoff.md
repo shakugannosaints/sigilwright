@@ -1,5 +1,7 @@
 # 技术交接
 
+- 预览偏好通过 `kit/PreviewPolicy` 的 `sigil`／`wiki` 独立订阅通道发布，`store` 负责同步；渲染器继续避免导入 UI store，保持运行时依赖方向。旧本机设置缺少 `wikiPreviews` 时默认开启，沿用已有 `sigilPreviews`；两者仅写本机偏好。Wiki 参考／对照图、地脉逐笔图及推荐结果图共用 Wiki 开关，手动展开和代码复制继续独立；逐笔预览关闭时卸载图形与测量，重新开启从首步开始，推荐搜索与结果数值保留。设置使用界面、画面与预览、声音与引导、存档、统计、关于分类，`SettingsTab.general` 保留为界面入口，直接 `save` 跳转延续；桌面侧栏和窄／矮屏分类选择器共用面板，正文在 `set-content` 中滚动。验证入口 `tools/audits/wiki-preview-settings.mjs`，记录见 [独立 Wiki 预览与设置分类](reviews/2026-10-25/wiki-preview-settings/README.md)。
+
 - Wiki 搜索通过临时 `WikiTarget.search` 将查询传到文章挂载后的定位阶段；侧栏和 `PageSearch` 共用该流程，后者的 `SearchItem.select` 接收可选查询参数。`codex/wikiSearch.ts` 优先匹配完整短语和标题，再按正文命中词数定位，通过原文偏移构造 Range；CSS Highlight 高亮及段落标记保持 React 文本结构完整，普通导航、语言切换和卸载负责清理。折叠示例只定位展开入口，沿用显式展示约定。验证入口 `tools/audits/wiki-search.mjs`，记录见 [Wiki 搜索定位](reviews/2026-10-25/wiki-search/README.md)。
 
 - Wiki 的参考图、控制台示例、地脉逐笔示例共用 `codex/ExampleReveal`，默认折叠，children 工厂在显式展开后挂载，收起／离开文章卸载，返回文章重新确认。检索仅读取参考说明，避免访问 `ReferenceExample.script` 的懒生成 getter；`WikiExampleContent` 保留独立的已确认呈现入口用于绘图测试。`mechanismReferences` 给公开具名阵、36 种拾遗和 6 种地脉构型提供原生条件、工具要求、收藏状态及实际奖励；高斯沿用发现后的可见边界。`referenceTargetForNamed` 统一精确锚点，名词、图谱卡片、工坊／阵位图浮窗及收藏通知复用它。地脉图使用原生 `strokePath` 呈现贯盘线范围，并以节点编号对应坐标表和 SWL 分享码；工坊位置示意指令单列。示例正文和分享线条使用临时几何，探索与收藏仍由正式玩家图稿结算。验证入口 `tools/audits/wiki-examples.mjs`，记录见 [Wiki 资料与示例展开](reviews/2026-10-25/wiki-examples/README.md)。

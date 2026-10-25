@@ -1,7 +1,7 @@
 import {SigilVector} from '../sigil/render'
 import { useMemo,type ReactNode } from 'react'
 import { t } from '../../i18n'
-import { PreviewPlaceholder, useSigilPreviews } from '../kit/PreviewPolicy'
+import { PreviewPlaceholder, useWikiPreviews } from '../kit/PreviewPolicy'
 import { GlossaryText } from '../kit/Tip'
 import { exampleDrawing, referenceExamples, type ReferenceExample } from './referenceExamples'
 import { ExampleReveal } from './ExampleReveal'
@@ -30,7 +30,7 @@ export function WikiExample({id,code}:{id:string;code:(value:string)=>ReactNode}
 }
 /** Confirmed content is separate so even command parsing waits for the disclosure. */
 export function WikiExampleContent({example,code}:{example:ReferenceExample;code:(value:string)=>ReactNode}){
-  const previews=useSigilPreviews()
+  const previews=useWikiPreviews()
   return <>
     <div className="wiki-example-figures">
       <figure>{previews?<Drawing example={example} counter={false}/>:<PreviewPlaceholder size={180}/>}<figcaption>{t('wiki.example.reference')}</figcaption></figure>

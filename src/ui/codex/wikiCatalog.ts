@@ -250,7 +250,11 @@ export const WIKI_ENTRIES: WikiEntry[] = [
             "key": "wiki.solve.gate.2"
           }
         ]
-      }
+      },
+      { id: 'previews', title: 'wiki.solve.previews.title', blocks: [
+        { kind: 'text', key: 'wiki.solve.previews.0' },
+        { kind: 'text', key: 'wiki.solve.previews.1' },
+      ] }
     ],
     "related": [
       "console-start",
