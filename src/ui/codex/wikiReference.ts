@@ -4,7 +4,7 @@ import { useUI } from '../store'
 import { GLOSSARY } from '../kit/glossary'
 import { PAINT_LAWS } from '../../core/paint/types'
 
-export interface WikiTarget { id: string; term?: string; section?: string }
+export interface WikiTarget { id: string; term?: string; section?: string; search?: string }
 export interface WikiDetail { title: ReactNode; content: ReactNode; related?: string[] }
 export const referenceTargetForResearch=(id:string):WikiTarget=>({id:'research-reference',section:'research-'+id})
 export const referenceTargetForRule=(id:string):WikiTarget=>({id:'law-reference',section:'rule-'+id})

@@ -24,7 +24,7 @@ function Drawing({example,counter}:{example:ReferenceExample;counter:boolean}){
 export function WikiExample({id,code}:{id:string;code:(value:string)=>ReactNode}){
   const example=referenceExamples().find(e=>e.id===id)
   if(!example)return null
-  return <section className="wiki-example" data-wiki-example={id}>
+  return <section className="wiki-example" data-wiki-example={id} data-wiki-search-text={t(example.note)}>
     <ExampleReveal key={id} id={id}>{()=> <WikiExampleContent example={example} code={code}/>}</ExampleReveal>
   </section>
 }

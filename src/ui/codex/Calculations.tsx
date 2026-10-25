@@ -18,6 +18,7 @@ import { selectWikiArticle, wikiContextMenu } from './wikiCopy'
 import { Recommendation } from './Recommendation'
 import { ExampleReveal } from './ExampleReveal'
 import { WikiCode } from './WikiCode'
+import { focusWikiSearch } from './wikiSearch'
 
 function CodeExample({ value }: { value: string }) {
   return <WikiCode value={value}/>
@@ -28,7 +29,7 @@ function Block({ block }: { block: WikiBlock }) {
     case 'note': return <aside className="wiki-note"><Icon name="codex" size={15} /><p><GlossaryText>{wikiBlockText(block)}</GlossaryText></p></aside>
     case 'formula': return <pre className="wiki-formula" tabIndex={0}>{wikiBlockText(block)}</pre>
     case 'calculation': return <div className="wiki-calculation"><p><GlossaryText>{wikiBlockText(block)}</GlossaryText></p></div>
-    case 'code': return <ExampleReveal id="console">{()=> <CodeExample value={block.value}/>}</ExampleReveal>
+    case 'code': return <ExampleReveal id="console" searchText={block.value}>{()=> <CodeExample value={block.value}/>}</ExampleReveal>
     case 'steps': return <ol className="wiki-steps">{block.items.map(key => <li key={key}><GlossaryText>{wikiText(key)}</GlossaryText></li>)}</ol>
     case 'table': return <div className="wiki-table-wrap" tabIndex={0}><table className="wiki-table">
       <thead><tr>{block.headers.map(key => <th key={key} scope="col">{wikiText(key)}</th>)}</tr></thead>
@@ -78,15 +79,20 @@ export function Calculations() {
   const [catalogOpen, setCatalogOpen] = useState(false)
   const catalogVisible = catalogOpen || !!query.trim()
   const reader = useRef<HTMLDivElement>(null), heading = useRef<HTMLHeadingElement>(null)
+  const searchCleanup = useRef<(() => void) | undefined>(undefined)
+  const clearSearch = useCallback(() => { searchCleanup.current?.(); searchCleanup.current = undefined }, [])
+  useEffect(() => clearSearch, [clearSearch, locale])
   const entry = selected === 'context' && detail
     ? { id: 'context', group: 'start', title: 'wiki.ui.context', intro: 'wiki.ui.contextIntro', sections: [], related: detail.related ?? ['term-index', 'terms'] }
     : WIKI_ENTRIES.find(e => e.id === selected) ?? WIKI_ENTRIES[0]
   const group = WIKI_GROUPS.find(g => g.id === entry.group)!
   const matches = useMemo(() => searchWiki(query), [query, locale, progress])
   const navigate = useCallback((id: string) => {
+    clearSearch()
+    useWikiReference.setState({ target: undefined })
     setSelected(id); setCatalogOpen(false)
     requestAnimationFrame(() => { reader.current?.scrollTo({ top: 0 }); heading.current?.focus({ preventScroll: true }) })
-  }, [])
+  }, [clearSearch])
   useEffect(() => {
     if (!target) return
     setQuery(''); setCatalogOpen(false)
@@ -95,20 +101,26 @@ export function Calculations() {
     if (selected !== target.id) { setSelected(target.id); return }
     const frame = requestAnimationFrame(() => {
       if (useWikiReference.getState().nonce !== nonce) return
-      const term = target.term && document.getElementById(`wiki-term-${target.term}`)
-      const section = target.section && (document.getElementById(`wiki-${target.section}`) ?? document.getElementById(`wiki-${target.id}-${target.section}`))
+      clearSearch()
+      const term = target.term ? document.getElementById(`wiki-term-${target.term}`) : null
+      const section = target.section ? (document.getElementById(`wiki-${target.section}`) ?? document.getElementById(`wiki-${target.id}-${target.section}`)) : null
       const destination = term || section
-      if (destination) { destination.scrollIntoView({ block: 'start' }); destination.focus({ preventScroll: true }) }
-      else { reader.current?.scrollTo({ top: 0 }); heading.current?.focus({ preventScroll: true }) }
+      const article = reader.current?.querySelector<HTMLElement>('.wiki-article')
+      const scope = destination?.closest<HTMLElement>('.wiki-definition, .wiki-section') ?? article
+      if (target.search && reader.current && scope) searchCleanup.current = focusWikiSearch(reader.current, scope, target.search)
+      if (!searchCleanup.current) {
+        if (destination) { destination.scrollIntoView({ block: 'start' }); destination.focus({ preventScroll: true }) }
+        else { reader.current?.scrollTo({ top: 0 }); heading.current?.focus({ preventScroll: true }) }
+      }
       useWikiReference.setState({ target: undefined })
     })
     return () => { cancelAnimationFrame(frame) }
-  }, [target, nonce, selected])
+  }, [target, nonce, selected, clearSearch])
   const source = useMemo(() => ({ view: 'library' as const, scope: 'library', title: t('wiki.ui.title'),
     items: [...WIKI_ENTRIES.map(e => ({ id: `wiki:${e.id}`, label: wikiText(e.title), detail: wikiText(WIKI_GROUPS.find(g => g.id === e.group)!.title),
-      text: wikiEntryText(e), select: () => navigate(e.id) })),
+      text: wikiEntryText(e), select: (search?: string) => openWiki({ id: e.id, search }) })),
       ...wikiGlossary().map(term => ({ id: `wiki:term:${term.id}`, label: term.name, detail: t('wiki.term-index.title'),
-        text: `${term.body} ${calculationText(term.id) ?? ''}`, select: () => openWiki({ id: 'term-index', term: term.id }) }))],
+        text: `${term.body} ${calculationText(term.id) ?? ''}`, select: (search?: string) => openWiki({ id: 'term-index', term: term.id, search }) }))],
   }), [locale, navigate, progress])
   usePageSearchSource(source)
   return <div className="wiki-library" onContextMenu={wikiContextMenu} onKeyDown={event => {
@@ -119,7 +131,9 @@ export function Calculations() {
   }}>
     <aside className="wiki-sidebar" data-open={catalogVisible}>
       <div className="wiki-search"><Icon name="search" size={15} /><input type="search" value={query} maxLength={160}
-        aria-label={t('wiki.ui.search')} placeholder={t('wiki.ui.search')} onChange={e => setQuery(e.target.value)} />
+        aria-label={t('wiki.ui.search')} placeholder={t('wiki.ui.search')} onChange={e => setQuery(e.target.value)} onKeyDown={event => {
+          if (event.key === 'Enter' && !event.nativeEvent.isComposing && query.trim() && matches[0]) { event.preventDefault(); openWiki({ id: matches[0].id, search: query }) }
+        }} />
         {query && <button type="button" className="btn ghost icon" aria-label={t('wiki.ui.clear')} onClick={() => setQuery('')}><Icon name="close" size={13} /></button>}</div>
       <div className="wiki-library-tools"><button type="button" className="wiki-recommend-entry" aria-label={t('recommend.title')} onClick={() => { setQuery(''); navigate('recommendation') }} data-recommend-entry><Icon name="studio" size={16} /><span>{t('recommend.entry')}</span></button>
       <button type="button" className="wiki-catalog-toggle" aria-expanded={catalogVisible} aria-controls="wiki-catalog" onClick={() => {
@@ -131,7 +145,8 @@ export function Calculations() {
         {detail && !query.trim() && <button type="button" className={`wiki-nav-entry ${entry.id === 'context' ? 'on' : ''}`} onClick={() => navigate('context')}>{t('wiki.ui.context')}</button>}
         {query.trim() ? <div className="wiki-search-results"><div className="wiki-nav-caption mono" role="status">{t('wiki.ui.count', { count: matches.length })}</div>
           {matches.length ? matches.map(e => <button type="button" key={e.id} className={`wiki-nav-entry ${entry.id === e.id ? 'on' : ''}`} aria-current={entry.id === e.id ? 'page' : undefined}
-            onClick={() => { setQuery(''); navigate(e.id) }}>{wikiText(e.title)}<span>{wikiText(WIKI_GROUPS.find(g => g.id === e.group)!.title)}</span></button>)
+            data-wiki-result={e.id}
+            onClick={() => openWiki({ id: e.id, search: query })}>{wikiText(e.title)}<span>{wikiText(WIKI_GROUPS.find(g => g.id === e.group)!.title)}</span></button>)
             : <p className="wiki-empty">{t('wiki.ui.empty')}</p>}</div>
           : WIKI_GROUPS.map((g, index) => <section key={g.id} className="wiki-nav-group"><h2><span className="mono">{String(index + 1).padStart(2, '0')}</span><Icon name={g.icon} size={13} />{wikiText(g.title)}</h2>
             {WIKI_ENTRIES.filter(e => e.group === g.id).map(e => <button type="button" key={e.id} className={`wiki-nav-entry ${entry.id === e.id ? 'on' : ''}`}
@@ -147,7 +162,7 @@ export function Calculations() {
         {entry.id === 'context' && <div className="wiki-section wiki-context">{detail?.content}</div>}
         {entry.sections.length > 0 && <nav className="wiki-toc" aria-label={t('wiki.ui.contents')}><span>{t('wiki.ui.contents')}</span>
           {entry.sections.map(section => <a key={section.id} href={`#wiki-${entry.id}-${section.id}`} onClick={event => {
-            event.preventDefault(); const target = document.getElementById(`wiki-${entry.id}-${section.id}`)
+            event.preventDefault(); clearSearch(); const target = document.getElementById(`wiki-${entry.id}-${section.id}`)
             target?.scrollIntoView({ block: 'start', behavior: 'auto' }); target?.focus({ preventScroll: true })
           }}>{wikiText(section.title)}</a>)}</nav>}
         {entry.sections.map((section, index) => <section key={`${entry.id}:${section.id}`} className="wiki-section">

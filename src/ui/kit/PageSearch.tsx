@@ -12,7 +12,7 @@ export interface SearchItem {
   label: string
   detail?: string
   text?: string
-  select(): void
+  select(query?: string): void
 }
 export interface SearchSource {
   view: View
@@ -139,7 +139,7 @@ export function PageSearch() {
   const pick = (item: SearchItem | undefined) => {
     if (!item) return
     // Do not restore the old focus after navigation has chosen a new target.
-    useSearch.setState({ open: false }); item.select()
+    useSearch.setState({ open: false }); item.select(query)
   }
   return <div ref={host} className="page-search panel" role="dialog" aria-label={t('search.title', { page: current?.title ?? t(`nav.${view}`) })} {...reading}
     onKeyDown={e => {
