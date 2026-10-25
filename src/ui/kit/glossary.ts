@@ -72,6 +72,7 @@ export const GLOSSARY: readonly GlossaryEntry[] = [
   entry('ward', 'ui.text.5f877afaaa', 'ui.text.153cadf8a2'),
   entry('primitive', 'codex.branch.form', 'ui.text.c45dfed866'),
   entry('core', 'studio.phase.core', 'ui.text.b0d6db26fb'),
+  entry('coreOverlap', 'studio.overlap.title', 'studio.overlap.brief'),
   entry('derived', 'ui.text.0a39f70218', 'ui.text.a61550b437', 'ui.text.72313eb6bd'),
   entry('subcore', 'ui.text.303c56ea2d', 'ui.text.0f802534a2'),
   entry('sub', 'prim.sub', 'ui.text.61bf3841bb', '子法阵'),

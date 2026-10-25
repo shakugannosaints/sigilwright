@@ -5,6 +5,7 @@ import { t, useLocale } from '../../i18n'
 import { game } from '../runtime'
 import { downloadText } from '../kit/download'
 import { useUI } from '../store'
+import { Help } from '../kit/Tip'
 
 export function LeyLineSharing({onApply}:{onApply:(lines:LeyLine[])=>void}) {
   useLocale()
@@ -22,8 +23,7 @@ export function LeyLineSharing({onApply}:{onApply:(lines:LeyLine[])=>void}) {
     }catch {setNote('ley.share.invalid')}
   }
   return <details className="an-group ley-line-sharing ley-fold">
-    <summary className="an-eyebrow eyebrow">{t('ley.share.title')}</summary>
-    <p className="an-sub">{t('ley.share.help',{max:LEY_SHARE_LINE_LIMIT})}</p>
+    <summary className="an-eyebrow eyebrow">{t('ley.share.title')} <Help title={t('ley.share.title')} article="ley" section="sharing">{t('ley.share.help',{max:LEY_SHARE_LINE_LIMIT})}</Help></summary>
     <textarea ref={field} className="field" rows={3} value={text} maxLength={128*1024} aria-label={t('ley.share.code')} placeholder={t('ley.share.code')} onChange={e=>{setText(e.target.value);setNote('')}}/>
     <div className="ley-preset-actions">
       <button className="btn sm" disabled={!game.state.ley.lines.length} onClick={()=>{try {generate()}catch{setNote('ley.share.invalid')}}}>{t('ley.share.export')}</button>

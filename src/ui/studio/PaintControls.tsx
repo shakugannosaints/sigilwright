@@ -79,15 +79,14 @@ export function PaintAnalysis({ result, highlight }: { result?: PaintResult; hig
   if (!result) return <p className="dim">{t('coating.unresolved')}</p>
   const source=paintContributionSummary(result,'source'),fusion=paintContributionSummary(result,'fusion')
   return <section className="paint-analysis" data-paint-analysis>
-    <h4>{t('coating.title')}<Help article="coating">{t('coating.help')}</Help></h4>
+    <h4>{t('coating.title')}<Help title={t('coating.title')} article="coating">{t('coating.help')}</Help></h4>
     <p className="mono">{result.regionsComplete===false?t('coating.unresolved'):t('coating.quota', { used: result.used.toFixed(2), budget: result.budget })}</p>
     {result.dilution < 1 && <p>{t('coating.dilution', { n: pct(result.dilution) })}</p>}
     {!result.complete ? <p role="alert">{t('coating.unfinished')}</p> : result.regionsComplete===false ? <p role="status" className="dim">{t('coating.regionsPending')}</p> : <>
       {result.linesTruncated && <p className="dim">{t('coating.detailsLimited')}</p>}
       {result.usage&&<details className="paint-usage" data-paint-usage>
-        <summary>{t('coating.usage')}</summary>
+        <summary>{t('coating.usage')} <Help title={t('coating.usage')} article="coating" section="quota">{t('coating.usage.note')}</Help></summary>
         {Object.entries(result.usage).map(([law,used])=><p key={law}><span>{t('rule.paint.'+law)}</span><span className="mono">{used.toFixed(2)}</span></p>)}
-        <small className="dim">{t('coating.usage.note')}</small>
       </details>}
       <div className="paint-applied-summary">
         {source.count!=='0'&&<p>{t('coating.sourceSummary',{n:source.count,range:range([source.min,source.max],n=>'×'+n.toFixed(3))})}</p>}
@@ -95,7 +94,7 @@ export function PaintAnalysis({ result, highlight }: { result?: PaintResult; hig
         {result.amplifier&&<p>{t('coating.amplifierApplied',{n:result.amplifier.capacity.toFixed(3),p:pct(result.amplifier.follow)})}</p>}
       </div>
       <div className="paint-law-groups">{groups.map(lines=><PaintLawGroup key={lines[0].law} lines={lines} highlight={highlight}/>)}</div>
-      <p className="dim paint-analysis-note">{t('coating.marginal')}</p>
+      <div className="an-eyebrow-row">{t('coating.marginal.button')}<Help title={t('coating.marginal.button')} article="coating" section="refine">{t('coating.marginal.brief')}</Help></div>
     </>}
   </section>
 }

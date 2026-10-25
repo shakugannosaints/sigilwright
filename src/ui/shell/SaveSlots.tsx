@@ -1,4 +1,4 @@
-import { GlossaryText } from '../kit/Tip'
+import { GlossaryText, Help } from '../kit/Tip'
 import { useEffect, useRef, useState } from 'react'
 import { fmtDuration, t, useLocale } from '../../i18n'
 
@@ -107,7 +107,7 @@ export function SaveSlotsPanel() {
   return <div className="save-slots">
     <SaveHeritagePanel/>
     {backup&&<button className="btn ghost sm" onClick={()=>void downloadRetiredBackup().catch(()=>useUI.getState().toast({tone:'plain',titleKey:'settings.slots.storage'}))}>{t('settings.slots.retiredBackup')}</button>}
-    <p className="save-slots-help dim"><GlossaryText>{t('settings.slots.help')}</GlossaryText></p>
+    <div className="save-slots-help an-eyebrow-row">{t('settings.slots.title')}<Help title={t('settings.slots.title')} article="saves" section="slots">{t('settings.slots.help')}</Help></div>
     {saveSlotInfos().map(info => <SlotCard key={info.id} info={info} />)}
   </div>
 }

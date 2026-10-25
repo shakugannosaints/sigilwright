@@ -13,7 +13,8 @@ const topics: Record<string, string> = {
   studio:'orientation',
   coating:'coating',paintQuota:'coating',researchUnlock:'research',solve:'solve',sigilPreviews:'solve',secondary:'node-reference',fusion:'node-reference',furnace:'node-reference',
   reforge: 'stardust', ascend: 'crown', unity: 'seal', stardust: 'stardust', crown: 'crown', seal: 'seal',
-  generator: 'generator', resonance: 'generator', k: 'generator', quality: 'generator', basefour: 'generator',
+  generator: 'generator', resonance: 'generator', k: 'generator', quality: 'workshop-analysis', basefour: 'generator',
+  coreOverlap: 'overlap', core: 'workshop-analysis', curveContribution: 'workshop-analysis', speedrun: 'speedrun',
   amplifier: 'amplifier', multiplier: 'amplifier', throughput: 'amplifier',
   ampWeight:'amplifier',ampThroughput:'amplifier',ampScore:'amplifier',ampStrokeCost:'amplifier',ampParticipation:'amplifier',
   ampBaseThroughput:'amplifier',ampGeometricThroughput:'amplifier',ampFollow:'amplifier',
@@ -41,6 +42,8 @@ export function referenceTargetForTerm(id: string): WikiTarget {
   if(id.startsWith('ley.'))return {id:topic,section:'settlement'}
   if(id.startsWith('leyTool.'))return {id:topic,section:'tools'}
   if(id.startsWith('leySpellcraft'))return {id:topic,section:'relationships'}
+  if(topic==='workshop-analysis')return {id:topic,section:id==='curveContribution'?'curves':id==='core'?'cores':'quality'}
+  if(id==='coreOverlap')return {id:topic,section:'counting'}
   if(topic==='amplifier')return {id:topic,section:['ampChain','ampEfficiency','ampFullDepth','ampFollow'].includes(id)?'progression'
     :['throughput','ampPaintFollow'].includes(id)?'calculation':'parameters'}
   if(topic==='law-reference'&&entry)return {id:topic,section:'rule-'+entry.nameKey.slice(5)}

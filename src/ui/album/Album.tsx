@@ -136,7 +136,7 @@ export function Album() {
           <Icon name="album" size={15} />
           <span>{t('album.title')}</span>
           <span className="spacer" />
-          <Help title={t('album.title')}>{t('album.help')}</Help>
+          <Help title={t('album.title')} article="album">{t('album.help')}</Help>
         </div>
         <div className="an-head">
           <Tip content={<TipBody title={t('album.mul')} body={t('album.mul.help')} />}>
@@ -154,10 +154,10 @@ export function Album() {
           <div className="an-sub mono">{t(`album.stage.${nextStage}`)} · P ≥ {fmt(albumThreshold(slot, nextStage), nf)}</div>
           {task && <>
             <div className="an-sub"><GlossaryText>{t(`album.task.${task.id}.desc`)}</GlossaryText></div>
-            <Help title={t('album.method.share')}>{t('album.method.help', { n: Math.round(BAL.ch6.album.methodShare * 100) })}</Help>
+            <Help title={t('album.method.share')} article="album" section="requirements">{t('album.method.help', { n: Math.round(BAL.ch6.album.methodShare * 100) })}</Help>
             <div className="an-sub gold">{t('album.review.reward', { m: BAL.ch6.album.stageOutput, a: BAL.ch6.album.stageAether, s: BAL.ch6.album.stageSeal })}</div>
           </>}
-          {task && <p className="an-sub">{t('album.review.direct')}</p>}
+          {task && <Help title={t(`album.stage.${nextStage}`)} article="album" section="payment">{t('album.review.brief')}</Help>}
         </div>
         {opened ? (
           <div className="al-detail">
@@ -253,7 +253,7 @@ export function Album() {
         )}
         {legacy.length > 0 && <div className="al-archive">
           <div className="al-label">{t('album.legacy.title')}</div>
-          <div className="an-sub"><GlossaryText>{t('album.legacy.help')}</GlossaryText></div>
+          <Help title={t('album.title')} article="album" section="payment">{t('album.legacy.help')}</Help>
           {legacy.map(e => <button key={e.id} data-search-title={e.name} className={`al-row ${open === e.id ? 'on' : ''}`} onClick={() => setOpen(open === e.id ? null : e.id)}>
             <span className="al-row-name">{e.name}</span><span className="spacer" /><span className="mono">P {fmtQuality(e.P, nf)}</span>
           </button>)}

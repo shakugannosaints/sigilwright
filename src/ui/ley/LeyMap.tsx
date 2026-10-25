@@ -469,9 +469,7 @@ export function LeyMap() {
         </div>}
         {selectedArc && <div className="ley-arc-readout panel mono">{t('ley.draw.arc.measure', { radius: selectedArc.radius.toFixed(3), angle: Math.round(Math.abs(selectedArc.sweep) * 180 / Math.PI) })}</div>}
         {showToolsGuide && (tool === 'move' || tool === 'line') && <aside className="ley-tools-guide panel" aria-label={t('ley.tools.guide.title')}>
-          <strong className="serif">{t('ley.tools.guide.title')}</strong>
-          <p>{t('ley.tools.guide.move')}</p>
-          <p>{t('ley.tools.guide.line')}</p>
+          <strong className="serif">{t('ley.tools.guide.title')}</strong><Help title={t('ley.tools.guide.title')} article="ley" section="controls">{t('ley.tools.guide.move')}</Help>
           <button className="btn sm" onClick={() => { game.markSeen(['help.ley.tools']); saveNow(); setShowToolsGuide(false) }}>{t('guide.ack')}</button>
         </aside>}
         <svg ref={svg} data-longpress="off" className={`ley-svg tool-${tool}`} viewBox={`${view.x - 1.12 / view.k} ${view.y - 1.12 / view.k} ${2.24 / view.k} ${2.24 / view.k}`}
@@ -615,18 +613,19 @@ export function LeyMap() {
                 <summary data-search-title={nodeLabel(q.id)} className={`an-line ${hoverNode === q.id ? 'focus' : ''} ${(an.mul[q.id] ?? 1) > 1.0001 ? 'active' : ''}`}
                   onPointerEnter={() => setHoverNode(q.id)} onPointerLeave={() => setHoverNode(null)} onFocus={() => setHoverNode(q.id)} onBlur={() => setHoverNode(null)}>
                   <span className="an-ico"><Icon name={amplifiers.has(q.id) ? 'amplifier' : 'sigil'} size={14} /></span>
-                  <span className="an-name">{nodeLabel(q.id)}</span>
+                  <span className="an-name">{nodeLabel(q.id)}</span><Help title={t('studio.bonuses.ley')} article="ley" section="settlement">{t('studio.bonuses.ley.sum')}</Help>
                   <span className="spacer" />
                   <span className="an-val mono">{fmtMul(an.mul[q.id] ?? 1)}</span>
                   <Icon name="chevronRight" size={12} />
                 </summary>
                 <div className="ley-node-detail">
-                  <p><GlossaryText>{t(!activeNodes.has(q.id) ? 'studio.bonuses.instance.inactive.help' : !amplifiers.has(q.id) ? 'ley.node.generator.help' : beneficiaries.has(q.id) ? 'ley.node.amplifier.help' : 'ley.node.lens.help')}</GlossaryText></p>
+                  {!activeNodes.has(q.id) && <div className="dim">{t('studio.bonuses.instance.inactive')}</div>}
+                  <div className="an-eyebrow-row">{t(amplifiers.has(q.id) ? 'studio.kind.amplifier' : 'studio.kind.generator')}<Help title={t('studio.bonuses.ley')} article="ley" section="settlement">{t(!activeNodes.has(q.id) ? 'studio.bonuses.instance.inactive.help' : !amplifiers.has(q.id) ? 'ley.node.generator.help' : beneficiaries.has(q.id) ? 'ley.node.amplifier.help' : 'ley.node.lens.help')}</Help></div>
                   {contributions.filter(c => (an.byFamily[c.id]?.[q.id] ?? 0) > 0).map(c => <div key={c.id} className="ley-contribution" data-ley-family={c.id}>
                     <span><GlossaryText>{t(c.nameKey)}</GlossaryText></span><span className="mono">+{fmtPct(an.byFamily[c.id][q.id])}</span>
                   </div>)}
                   <div className="ley-contribution"><span>{t('ley.occupancy')} <Help title={t('ley.occupancy')} article="ley" section="terms">{t('ley.occupancy.help')}</Help></span><span className="mono">{fmtPct(an.freedom[q.id] ?? 1)}</span></div>
-                  <p><GlossaryText>{t('studio.bonuses.ley.sum')}</GlossaryText></p>
+
                 </div>
               </details>
             ))}
@@ -670,7 +669,7 @@ export function LeyMap() {
 
           <LeyLineSharing onApply={lines=>{commit({...game.state.ley,lines});setSel([]);setDrag(null)}}/>
           <details className="an-group ley-presets ley-fold">
-            <summary className="an-eyebrow eyebrow">{t('ley.presets')}</summary>
+            <summary className="an-eyebrow eyebrow">{t('ley.presets')} <Help title={t('ley.presets')} article="ley" section="layouts">{t('ley.preset.help', { n: LEY_PRESET_LIMIT })}</Help></summary>
             <select className="field" aria-label={t('ley.presets')} value={presetId} onChange={e => {
               const id = e.target.value
               setPresetId(id)
@@ -700,7 +699,7 @@ export function LeyMap() {
                 setPresetId(''); setPresetName(''); setPresetNote(''); sfx('tap')
               }}>{t('ley.preset.delete')}</button>
             </div>
-            <div className="an-sub"><GlossaryText>{presetNote || t('ley.preset.help', { n: LEY_PRESET_LIMIT })}</GlossaryText></div>
+            {presetNote && <div className="an-sub" role="status">{presetNote}</div>}
           </details>
         </div>
         <div className="ley-foot">

@@ -1,3 +1,4 @@
+import { Help } from '../kit/Tip'
 import { SidePanel, usePanelLayout } from '../kit/SidePanel'
 import { noteMenuOpened } from '../kit/touch'
 import { isMobile, useDevice } from '../kit/device'
@@ -152,7 +153,7 @@ function Palette({ state, onClose }: { state: PaletteState; onClose: () => void 
   }
   return (
     <div ref={box} className="palette panel" role="dialog" aria-label={t(state.replace?'bp.replace':'bp.palette.search')} style={{ left: pos.x, top: pos.y }} onPointerDown={e => e.stopPropagation()}>
-      {state.replace&&<div className="pal-replace-head"><strong>{t('bp.replace')}</strong><button className="btn ghost sm" onClick={onClose}>{t('common.close')}</button><p>{t('bp.replace.help')}</p></div>}
+      {state.replace&&<div className="pal-replace-head"><strong>{t('bp.replace')}</strong><Help title={t('bp.replace')} article="blueprint" section="editing">{t('bp.replace.help')}</Help><button className="btn ghost sm" onClick={onClose}>{t('common.close')}</button></div>}
       <button className="pal-row" aria-pressed={snap} onClick={toggleSnap}><Icon name="snap" size={16} /><span>{t('bp.snap')}</span><span className="pal-tag">{t(snap ? 'bp.snap.on' : 'bp.snap.off')}</span></button>
       <div className="pal-search"><Icon name="search" size={14} />
         <input autoFocus className="pal-input" value={q} placeholder={t('bp.palette.search')}

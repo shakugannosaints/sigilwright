@@ -5,6 +5,7 @@ import type { InspectionEdge, InspectionLayer, SubInspection } from '../../core/
 import { listSeparator, t, useLocale } from '../../i18n'
 import { CoreOverlapBreakdown } from './CoreOverlapBreakdown'
 import { InkBreakdown } from './InkBreakdown'
+import { Help } from '../kit/Tip'
 
 type NumberFormat = NonNullable<Parameters<typeof fmt>[1]>
 interface Props {
@@ -45,7 +46,6 @@ function Layer({ layer, level, incoming, incomingLoad, incomingArea, highlight, 
       {t('studio.sub.references', { total: refs.total, effective: refs.effective, merged: refs.merged })}
       {refs.inactive > 0 && <span className="dim"> · {t('studio.sub.inactive', { n: refs.inactive })}</span>}
     </button>}
-    {!level && refs.merged > 0 && <p className="an-sub-note dim">{t('studio.sub.mergedHelp')}</p>}
     {nest.instances > 0 && <p className="an-sub-note">
       {t('studio.sub.nest', { instances: nest.instances, channels: nest.channelHits })}
       <span className="dim"> · {nest.channels.map(e => t(`res.${e}`)).join(listSeparator())}</span>
@@ -91,10 +91,10 @@ export function SubarrayBreakdown(props: Props) {
         <span>{inspection.self && `${t('studio.sub.containsSelf')} · `}{t('studio.sub.depth', { n: inspection.used })}</span>
         <span className="mono">{t('studio.sub.budget', { n: inspection.limit, used: inspection.used, limit: inspection.limit })}</span>
       </span>
+      <Help title={t('studio.sub.title')} article="sub-transfer" section="inspection">{t('studio.sub.brief')}</Help>
     </summary>
     {pending && <p className="an-sub-note dim">{t('studio.sub.updating')}</p>}
     {open && <>
-      <p className="an-sub-note dim">{t('studio.sub.help')}</p>
       <Layer {...props} layer={inspection.nodes[0]} level={0} />
     </>}
   </details>

@@ -4,7 +4,7 @@ import { overlapHighlights } from '../../core/sigil/overlap'
 import type { SigilAnalysis } from '../../core/sigil/types'
 import { fmtPct } from '../../core/math/format'
 import { t, useLocale } from '../../i18n'
-import { overlapHelpText } from '../kit/calculations'
+import { Help } from '../kit/Tip'
 
 export function CoreOverlapBreakdown({ overlap, analysis, pending, focus }: {
   overlap: CoreOverlap; analysis?: SigilAnalysis; pending: boolean; focus: (ids?: string[]) => void
@@ -17,9 +17,9 @@ export function CoreOverlapBreakdown({ overlap, analysis, pending, focus }: {
     onToggle={e => { if (e.target === e.currentTarget) { setOpen(e.currentTarget.open); if (!e.currentTarget.open) focus() } }}>
     <summary className="eyebrow an-eyebrow">{t('studio.overlap.title')}
       <span className="mono">{t('studio.overlap.summary', { n: overlap.taxed, total: overlap.cores.length })}</span>
+      <Help title={t('studio.overlap.title')} article="overlap" section="counting">{t('studio.overlap.brief')}</Help>
     </summary>
     {open && <>
-      <p className="an-sub-note dim">{overlapHelpText()}</p>
       <div className="an-bonus-sources">
         {overlap.cores.slice(current * 20, (current + 1) * 20).map((core, i) => {
           const highlight = () => { if (!pending) focus(analysis ? overlapHighlights(analysis.cores.map(c => c.core), core.coreIds) : core.shapeIds) }

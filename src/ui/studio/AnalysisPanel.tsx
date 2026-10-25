@@ -90,7 +90,7 @@ function SinceSave({ a, production, detail, baseline, pending, changed }: {
     <div className="an-delta">
       <div className="an-delta-row">
         <span className="eyebrow">{t('studio.delta')}</span>
-        <Help title={t('studio.delta')}>{t('studio.delta.help')}</Help>
+        <Help title={t('studio.delta')} article="workshop-analysis" section="comparison">{t('studio.delta.help')}</Help>
         <span className="spacer" />
         {generator && <span className={`mono ${actual.output.same ? '' : actual.output.b.gte(actual.output.a) ? 'gold' : 'warn'}`}>{t('studio.delta.output')} {pctDelta(actual.output.a, actual.output.b, nf)}</span>}
       </div>
@@ -248,9 +248,8 @@ function CoreBreakdown({ a, nf }: { a: SigilAnalysis; nf: NonNullable<Parameters
   return <details ref={section} className="an-bonus-section" onToggle={e => {
     if (e.target === e.currentTarget) setOpen(e.currentTarget.open)
   }}>
-    <summary className="eyebrow an-eyebrow">{t('studio.geometry.coreBreakdown')}</summary>
+    <summary className="eyebrow an-eyebrow">{t('studio.geometry.coreBreakdown')} <Help title={t('studio.geometry.coreBreakdown')} article="workshop-analysis" section="cores">{t('studio.geometry.coreBrief')}</Help></summary>
     {open && <>
-      <p className="an-bonus-note dim">{t('studio.geometry.coreLocateHelp')}</p>
       {pages > 1 && <div className="an-bonus-sources">
         <button className="btn sm" disabled={current === 0} onClick={() => setPage(current - 1)}>{t('studio.geometry.previousPage')}</button>
         <span className="mono">{current + 1} / {pages}</span>
@@ -269,7 +268,6 @@ function CoreBreakdown({ a, nf }: { a: SigilAnalysis; nf: NonNullable<Parameters
           <div><span>{t('studio.geometry.globalFactor')}</span><span className="mono">{fmtMul(c.core.kind === 'sub' ? 1 : a.factors?.global ?? 1, nf)}</span></div>
           <div><span>{t('studio.efficiency')}</span><span className="mono">{fmtPct(a.eta)}</span></div>
         </div>
-        <p className="an-bonus-note"><GlossaryText>{t(c.core.kind === 'sub' ? 'studio.geometry.coreSub.help' : 'studio.geometry.coreBreakdown.help')}</GlossaryText></p>
       </details>)}
     </>}
   </details>
@@ -351,7 +349,7 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
         <span>{t('studio.analysis')}</span>
         <span className="spacer" />
         <span className="an-updating dim" role="status">{pending ? t('studio.analyzing') : ''}</span>
-        <Help title={t('studio.analysis')}>{t('studio.analysis.help')}</Help>
+        <Help title={t('studio.analysis')} article="workshop-analysis">{t('studio.analysis.help')}</Help>
       </div>
       <div className="an-head">
         <div className="an-kind">
@@ -390,7 +388,7 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
       <div className="an-load">
         <div className="an-load-row">
           <span>{t(trial ? 'studio.load' : 'studio.sub.localLoad')}</span>
-          <Help title={t(trial ? 'studio.load' : 'studio.sub.localLoad')}>{t(trial ? 'studio.load.help' : 'studio.sub.loadHelp')}</Help>
+          <Help title={t(trial ? 'studio.load' : 'studio.sub.localLoad')} article={trial ? 'efficiency' : 'sub-transfer'} section={trial ? 'calculation' : 'inspection'}>{t(trial ? 'studio.load.help' : 'studio.sub.loadHelp')}</Help>
           <span className="spacer" />
           <span className={`mono ${over ? 'warn' : ''}`}>{pending ? '…' : fmtLoad(load, capacity)}</span>
         </div>
@@ -409,10 +407,9 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
           name={id => game.state.designs[id]?.name ?? useStudio.getState().name}
           focus={ids => useStudio.getState().set({ focusShapes: pending ? undefined : ids })} />}
         {!empty && <details className="an-geometry">
-          <summary className="an-load-row"><span>{t('studio.sub.qualityTitle')}</span><span className="spacer" /><span className="mono">P {pending ? '…' : fmtQuality(designP(geometry), nf)}</span></summary>
-          <p className="an-sub-note dim">{t(trial ? 'studio.bonuses.trial' : 'studio.sub.qualityHelp')}</p>
+          <summary className="an-load-row"><span>{t('studio.sub.qualityTitle')}</span><Help title={t('studio.sub.qualityTitle')} article="workshop-analysis" section="quality">{t('studio.sub.qualityBrief')}</Help><span className="spacer" /><span className="mono">P {pending ? '…' : fmtQuality(designP(geometry), nf)}</span></summary>
           {a.kind === 'generator' && a.curveQuality && <div className="an-curve">
-            <div className="an-load-row"><span>{t('studio.curve.contribution')}</span><Help title={t('studio.curve.contribution')}>{t('studio.curve.benchmark')}</Help><span className="spacer" /><span className="mono">{pending ? '…' : fmtQuality(a.curveQuality.contribution, nf)}</span></div>
+            <div className="an-load-row"><span>{t('studio.curve.contribution')}</span><Help title={t('studio.curve.contribution')} article="workshop-analysis" section="curves">{t('studio.curve.brief')}</Help><span className="spacer" /><span className="mono">{pending ? '…' : fmtQuality(a.curveQuality.contribution, nf)}</span></div>
             <div className="an-load-row"><span>{t('studio.curve.share')}</span><span className="spacer" /><span className="mono">{pending ? '…' : fmtPct(a.curveQuality.share)}</span></div>
             <p className={`an-bonus-note ${a.curveQuality.eligible && a.curveQuality.contribution >= game.stats.get('unity.designP') ? 'gold' : 'dim'}`}><GlossaryText>
               {t(a.curveQuality.eligible && a.curveQuality.contribution >= game.stats.get('unity.designP') ? 'studio.curve.pass' : 'studio.curve.need', { requirements: curveRequirementText(game.stats.get('unity.designP'), nf) })}
@@ -431,7 +428,7 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
           </details>
           {a.kind === 'generator' && a.cores.length > 0 && <CoreBreakdown a={a} nf={nf} />}
           {a.kind === 'amplifier' && a.factors && <details className="an-bonus-section">
-            <summary className="eyebrow an-eyebrow">{t('studio.geometry.ampBreakdown')}</summary>
+            <summary className="eyebrow an-eyebrow">{t('studio.geometry.ampBreakdown')} <Help title={t('studio.geometry.ampBreakdown')} article="amplifier" section="parameters">{t('studio.geometry.ampBrief')}</Help></summary>
             <div className="an-bonus-sources">
               <div><span>{t('studio.geometry.ampCoefficient')}</span><span className="mono">{fmt(a.factors.ampK, nf)}</span></div>
               <div><span>{t('studio.geometry.weight')}</span><span className="mono">{fmt(a.weight, nf)}</span></div>
@@ -442,7 +439,6 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
               <div><span>{t('studio.geometry.throughputFactor')}</span><span className="mono">{fmtMul(a.factors.throughput, nf)}</span></div>
               {!!a.factors.structureThroughput && <div><span>{t('studio.geometry.structureThroughput')}</span><span className="mono">+{fmt(a.factors.structureThroughput, nf)}</span></div>}
             </div>
-            <p className="an-bonus-note"><GlossaryText>{t('studio.geometry.ampBreakdown.help')}</GlossaryText></p>
           </details>}
         </details>}
         {PHASES.map(ph => {

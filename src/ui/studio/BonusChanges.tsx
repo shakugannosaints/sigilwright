@@ -8,6 +8,7 @@ import { game } from '../runtime'
 import { useStudio } from './studioStore'
 import { ruleChanges, type RuleChange } from './ruleChanges'
 import { changeText } from './changeText'
+import { Help } from '../kit/Tip'
 
 function incoming(inspection?: SubInspection) {
   const paths = new Map<number, Set<string>>([[0, new Set()]])
@@ -65,8 +66,7 @@ export function RuleChanges({ before, after, saved, doc, baseline, inspection }:
   }, [active, groups])
   useEffect(() => { pin(undefined); hover(undefined) }, [doc, saved])
   return <details className="an-delta-details" open={open} onToggle={e => { setOpen(e.currentTarget.open); if (!e.currentTarget.open) { pin(undefined); hover(undefined) } }}>
-    <summary>{copy.details} <span className="dim">{groups.reduce((n, g) => n + g.changes.length, 0)}</span></summary>
-    <div className="dim an-delta-help">{copy.help}</div>
+    <summary>{copy.details} <span className="dim">{groups.reduce((n, g) => n + g.changes.length, 0)}</span> <Help title={copy.details} article="workshop-analysis" section="comparison">{copy.help}</Help></summary>
     {!groups.length && <div className="dim">{copy.noRules}</div>}
     {groups.map(group => <div key={group.key} className="an-delta-group">
       <div className="eyebrow">{group.label}</div>

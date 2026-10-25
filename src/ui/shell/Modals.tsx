@@ -301,7 +301,7 @@ function ShareModal({ designId, folderId, onClose }: { designId?: string; folder
   return (
     <Shell title={t(folderId ? 'bp.folder.share' : 'share.title')} onClose={onClose}>
       <p className="serif">{result.name}</p>
-      {result.error ? <p className="warn" role="alert">{result.error}</p> : <p>{t('share.package.count', { count: result.roots ?? 0, dependencies: result.dependencies ?? 0 })}</p>}
+      {result.error ? <p className="warn" role="alert">{result.error}</p> : <div className="an-eyebrow-row"><span className="mono">{t('share.package.summary', { count: result.roots ?? 0, dependencies: result.dependencies ?? 0 })}</span><Help title={t('share.title')} article="sharing" section="code">{t('share.package.brief')}</Help></div>}
       {copyFailed && <p className="warn" role="alert">{t('share.copy.failed')}</p>}
       <textarea ref={copyField} className="field code" aria-label={t('share.code')} readOnly value={result.code} onFocus={e => e.target.select()} />
       <div className="modal-acts">

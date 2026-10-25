@@ -20,6 +20,8 @@ import { game } from '../runtime'
 import { commandAvailable, glossaryAvailable } from '../kit/contentVisibility'
 import { mechanismReferences, fusionRecipeRows, paintProgressRows, paintBranchRows } from './mechanismReference'
 import { PAINT_COEFFICIENTS, paintCoefficient } from '../../core/paint/types'
+import { LEY_SHARE_LINE_LIMIT } from '../../core/ley/share'
+import { LEY_PRESET_LIMIT } from '../../core/ley/presets'
 import { exampleForRule, referenceExamples } from './referenceExamples'
 
 export const wikiGlossary = (ids?: readonly string[]) => GLOSSARY.filter(entry => (!ids || ids.includes(entry.id)) && glossaryAvailable(game, entry))
@@ -46,7 +48,11 @@ export function wikiText(key: string): string {
     coreNextRate:Number((100*(1+paintCoefficient({version:1,mode:'planar',grade:1,budget:8,colors:[],laws:[],levels:{core:1}},'core'))).toFixed(3)),
     coreNextDelta:Number(((paintCoefficient({version:1,mode:'planar',grade:1,budget:8,colors:[],laws:[],levels:{core:1}},'core')-.15)/1.15*100).toFixed(2)),
     ...(lawKey ? { name: lawKey, description: `${lawKey}.desc` } : {}),
-    free: OVERLAP_FREE, retain: OVERLAP_RETAIN, length: inkCoverage(game).toFixed(3), feedReference: INK_FEED_REFERENCE, amplifierInkGain: AMPLIFIER_INK_GAIN,
+    free: OVERLAP_FREE, from: OVERLAP_FREE + 1, retain: OVERLAP_RETAIN,
+    overlapNext: OVERLAP_FREE + 2, freeGroup: OVERLAP_FREE + 1, taxedGroup: OVERLAP_FREE + 2,
+    overlapRetain: fmtPct(OVERLAP_RETAIN), overlapNextRetain: fmtPct(OVERLAP_RETAIN ** 2),
+    ...(key === 'ley.share.help' ? { max: LEY_SHARE_LINE_LIMIT } : key === 'ley.preset.help' ? { n: LEY_PRESET_LIMIT } : {}),
+    length: inkCoverage(game).toFixed(3), feedReference: INK_FEED_REFERENCE, amplifierInkGain: AMPLIFIER_INK_GAIN,
     leyLine: Number((BAL.ch5.rules.line * BAL.ch5.supportScale.line).toPrecision(4)), leyCross: BAL.ch5.rules.cross - 1,
     leyRatio: Number((BAL.ch5.rules.ratio * BAL.ch5.supportScale.ratio).toPrecision(4)), leyRatioTol: BAL.ch5.rules.ratioTol * 100,
     leySupportCap: BAL.ch5.supportCap, leyRadius: LEY_SETTLEMENT.radius, leyOverlap: LEY_SETTLEMENT.overlap, leyScale: LEY_SETTLEMENT.scale,

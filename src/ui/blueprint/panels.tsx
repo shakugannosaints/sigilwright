@@ -457,7 +457,7 @@ function BuyBar({ ids }: { ids: string[] }) {
         <span>{t('up.qty.level')}</span>
         <input className="field mono" aria-label={t('up.qty.level')} type="text" inputMode="numeric" value={level}
           onChange={e => setSettings({ buyLevel: e.target.value })} />
-        <span className="dim">{t('up.qty.target.help')}</span>
+        <Help title={t('up.qty.target')} article="automation" section="goals">{t('up.qty.target.help')}</Help>
       </label>}
     </div>
   )

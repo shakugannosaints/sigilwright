@@ -1,0 +1,81 @@
+{
+  "engine": "webkit",
+  "version": "26.6",
+  "checks": [
+    "390 zh-CN 1: overlap contains data without the paragraph",
+    "390: overlap/counting keeps the disclosure unchanged",
+    "390: overlap/counting preserves the document",
+    "390 zh-CN 1: complete overlap rules",
+    "390 zh-CN 1: wiki reading fits",
+    "390: workshop-analysis/attributes keeps the disclosure unchanged",
+    "390: workshop-analysis/attributes preserves the document",
+    "390: painting/precision keeps the disclosure unchanged",
+    "390: painting/precision preserves the document",
+    "390 zh-CN 1.5: overlap contains data without the paragraph",
+    "390: overlap/counting keeps the disclosure unchanged",
+    "390: overlap/counting preserves the document",
+    "390 zh-CN 1.5: complete overlap rules",
+    "390 zh-CN 1.5: wiki reading fits",
+    "390: workshop-analysis/attributes keeps the disclosure unchanged",
+    "390: workshop-analysis/attributes preserves the document",
+    "390: painting/precision keeps the disclosure unchanged",
+    "390: painting/precision preserves the document",
+    "390 en-US 1: overlap contains data without the paragraph",
+    "390: overlap/counting keeps the disclosure unchanged",
+    "390: overlap/counting preserves the document",
+    "390 en-US 1: complete overlap rules",
+    "390 en-US 1: wiki reading fits",
+    "390: workshop-analysis/attributes keeps the disclosure unchanged",
+    "390: workshop-analysis/attributes preserves the document",
+    "390: painting/precision keeps the disclosure unchanged",
+    "390: painting/precision preserves the document",
+    "390 en-US 1.5: overlap contains data without the paragraph",
+    "390: overlap/counting keeps the disclosure unchanged",
+    "390: overlap/counting preserves the document",
+    "390 en-US 1.5: complete overlap rules",
+    "390 en-US 1.5: wiki reading fits",
+    "390: workshop-analysis/attributes keeps the disclosure unchanged",
+    "390: workshop-analysis/attributes preserves the document",
+    "390: painting/precision keeps the disclosure unchanged",
+    "390: painting/precision preserves the document",
+    "390: saves/slots keeps the disclosure unchanged",
+    "390: saves/slots preserves the document",
+    "390: save help closes the blocking dialog",
+    "390: sharing/images keeps the disclosure unchanged",
+    "390: sharing/images preserves the document",
+    "390: sharing help closes the blocking dialog",
+    "No uncaught browser exceptions"
+  ],
+  "cases": [
+    {
+      "w": 390,
+      "h": 844,
+      "locale": "zh-CN",
+      "fontScale": 1,
+      "touch": true
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "locale": "zh-CN",
+      "fontScale": 1.5,
+      "touch": true
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "locale": "en-US",
+      "fontScale": 1,
+      "touch": true
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "locale": "en-US",
+      "fontScale": 1.5,
+      "touch": true
+    }
+  ],
+  "errors": [],
+  "realDevices": 0
+}

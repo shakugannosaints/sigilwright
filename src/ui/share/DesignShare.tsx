@@ -1,3 +1,4 @@
+import { Help } from '../kit/Tip'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { DesignPackageError } from '../../core/save/designPackage'
 import { t, useLocale } from '../../i18n'
@@ -100,11 +101,11 @@ function ShareContents({ source }: { source: ShareSource }) {
       {(['png', 'svg', 'code'] as const).map(f => <button key={f} className={`btn ${format === f ? 'gold' : 'ghost'}`} aria-pressed={format === f}
         disabled={busy} onClick={() => { setFormat(f); setCopied(false); setError('') }}>{t(`share.format.${f}`)}</button>)}
     </div>
-    <p className="share-description">{t(format === 'code' ? 'share.code.help' : 'share.media.help')}</p>
+    <div className="share-description an-eyebrow-row">{t(`share.format.${format}`)}<Help title={t(`share.format.${format}`)} article="sharing" section={format === 'code' ? 'code' : 'images'}>{t(format === 'code' ? 'share.code.help' : 'share.media.help')}</Help></div>
     {format === 'code' ? <div className="share-code-body">
       <p className="serif">{source.name}</p>
       <p className="dim">{t('share.design.count', { n: source.bundle.designs.length - 1 })}</p>
-      {source.recognition && <p className="dim">{t('share.album.code.help')}</p>}
+      {source.recognition && <Help title={t('album.title')} article="sharing" section="code">{t('share.album.code.help')}</Help>}
       <textarea ref={codeField} className="field code" aria-label={t('share.code')} readOnly value={code} placeholder={t(codeError ? 'share.media.failed' : 'share.code.preparing')} onFocus={e => e.target.select()} aria-busy={!code && !codeError} />
       {codeError && <p className="warn" role="alert">{codeError}</p>}
       <div className="modal-acts">
@@ -140,7 +141,7 @@ function ShareContents({ source }: { source: ShareSource }) {
           </>}
         </fieldset>
         <span className="share-output-size mono">{format.toUpperCase()} · {size.width} × {size.height}</span>
-        {format === 'svg' && <span className="dim">{t('share.svg.help')}</span>}
+        {format === 'svg' && <Help title="SVG" article="sharing" section="images">{t('share.svg.help')}</Help>}
         <div className="share-save-actions">
           <FileShareButton blob={prepared?.blob} filename={prepared?.name ?? 'Sigilwright.png'} />
           <button className="btn primary" disabled={busy || previews && format === 'png' && !bitmap} onClick={() => void save()}><Icon name="export" size={14} />{t(busy ? 'share.media.saving' : 'share.media.save', { format: format.toUpperCase() })}</button>

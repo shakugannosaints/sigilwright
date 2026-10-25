@@ -289,8 +289,8 @@ export function Help({ title, children, article, section }: { title?: ReactNode;
   const open = () => { useTipStore.getState().clear(); openWiki(target, detail) }
   const body = <TipBody title={detail.title} body={explanationSummary(textOf(children))} target={target} detail={detail} />
   return <Tip content={body}>
-    <span className="help" role="button" tabIndex={0} aria-label={labelOf(title) ? `${labelOf(title)} · ?` : '?'}
-      onClick={e => { e.stopPropagation(); open() }}
+    <span className="help" role="button" tabIndex={0} aria-label={labelOf(title) ? `${labelOf(title)} · ?` : '?'} data-wiki-article={target.id} data-wiki-section={target.section}
+      onClick={e => { e.preventDefault(); e.stopPropagation(); open() }}
       onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); open() } }}>?</span>
   </Tip>
 }

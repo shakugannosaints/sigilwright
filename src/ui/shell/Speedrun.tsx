@@ -1,4 +1,4 @@
-import { GlossaryText } from '../kit/Tip'
+import { GlossaryText, Help } from '../kit/Tip'
 import { useState } from 'react'
 import { R } from '../../core/registry'
 import { speedrunTime, type SpeedrunAction } from '../../core/economy/speedrun'
@@ -73,8 +73,7 @@ export function SpeedrunPanel() {
   return <div className="speedrun-panel">
     <div className="speedrun-summary"><span className="chip gold">{t(run.finishedAt === undefined ? 'speedrun.paused' : 'speedrun.finished')}</span><strong className="mono">{speedrunTime(run.finishedAt ?? run.elapsed)}</strong><span className="dim">{t('speedrun.steps', { n: run.steps.length })}</span></div>
     <p className="speedrun-help dim">{t('speedrun.economy', { n: run.economyVersion ?? 1 })}</p>
-    <p className="speedrun-help dim"><GlossaryText>{t('speedrun.help')}</GlossaryText></p>
-    <p className="speedrun-help dim"><GlossaryText>{t('speedrun.scope')}</GlossaryText></p>
+    <div className="an-eyebrow-row">{t('speedrun.name')}<Help title={t('speedrun.name')} article="speedrun" section="timing">{t('speedrun.brief')}</Help></div>
     <button className="btn sm" onClick={download}>{t('speedrun.export')}</button>
     <div className="speedrun-pages">
       <button className="btn ghost sm" disabled={current === 0} onClick={() => jump(current - 1)}>{t('speedrun.prev')}</button>

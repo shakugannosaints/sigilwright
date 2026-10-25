@@ -1,4 +1,4 @@
-import { GlossaryText } from '../kit/Tip'
+import { GlossaryText, Help } from '../kit/Tip'
 import { R } from '../../core/registry'
 import { ELEMENTS, type SigilAnalysis } from '../../core/sigil/types'
 import { fmt, fmtMul, fmtPct } from '../../core/math/format'
@@ -50,17 +50,14 @@ export function GlobalBonuses({ analysis: a, pending }: { analysis: SigilAnalysi
       return <details className="an-bonus" key={id}>
         <summary><span>{ELEMENTS.some(e => id === `${e}.mul`) ? t('studio.bonuses.element', { name: `res.${id.slice(0, -4)}` }) : statName(id)}</span><span className="mono gold">{id === 'k' ? fmt(result.d, nf) : fmtMul(result.d, nf)}</span></summary>
         <p className="an-bonus-note"><GlossaryText>{t(trial ? 'studio.bonuses.trial.reserve' : relevant ? 'studio.bonuses.applies' : 'studio.bonuses.reserve')}</GlossaryText></p>
-        {a.kind === 'generator' && (id === 'output.mul' || id === 'k') ? <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.four')}</GlossaryText></p> : null}
         <Sources parts={result.parts} />
       </details>
   }
   return <div className="an-lines an-bonuses scroll" role="tabpanel" id="studio-global-panel" aria-labelledby="studio-global-tab" aria-busy={pending}>
     <div className="an-bonuses-status dim" role="status">{pending ? t('studio.analyzing') : ''}</div>
-    <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.help')}</GlossaryText></p>
-    {trial && <p className="an-bonus-note ley"><GlossaryText>{t('studio.bonuses.trial')}</GlossaryText></p>}
+    <div className="an-eyebrow-row"><span>{t('studio.bonuses.tab.global')}</span><Help title={t('studio.bonuses.tab.global')} article="workshop-analysis" section="attributes">{t(trial ? 'studio.bonuses.trial' : 'studio.bonuses.help')}</Help></div>
     {!trial && a.kind === 'generator' && ELEMENTS.some(e => new Decimal(output[e]).gt(0)) && <>
-      <div className="eyebrow an-eyebrow">{t('studio.bonuses.effective')}</div>
-      <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.effective.help')}</GlossaryText></p>
+      <div className="eyebrow an-eyebrow">{t('studio.bonuses.effective')} <Help title={t('studio.bonuses.effective')} article="workshop-analysis" section="attributes">{t('studio.bonuses.effective.help')}</Help></div>
       <div className="an-bonus-sources">{ELEMENTS.filter(e => new Decimal(output[e]).gt(0)).map(e => <div key={e}><span>{t(`res.${e}`)}</span><span className="mono gold">{fmtMul(rates[e].div(output[e]), nf)}</span></div>)}</div>
       {ELEMENTS.some(e => e !== 'aether' && new Decimal(output[e]).gt(0)) && <div className="an-bonus-sources">
         <div><span>{t('studio.bonuses.resonance')}</span><span className="mono gold">{fmtMul(new Decimal(a.economy?.geometricFour ?? a.geometricFour).div(10).add(1).log2().mul(Math.max(0, game.stats.get('k') - 1)).add(1), nf)}</span></div>
@@ -68,14 +65,14 @@ export function GlobalBonuses({ analysis: a, pending }: { analysis: SigilAnalysi
       </div>}
     </>}
     <details className="an-bonus-section">
-    <summary className="eyebrow an-eyebrow">{t('studio.bonuses.conditions')}</summary>
+    <summary className="eyebrow an-eyebrow">{t('studio.bonuses.conditions')} <Help title={t('studio.bonuses.conditions')} article="workshop-analysis" section="attributes">{t(trial ? 'studio.bonuses.conditions.trial' : 'studio.bonuses.conditions.help')}</Help></summary>
     {conditions.filter(id => !id.startsWith('amp.') || a.kind === 'amplifier').filter(id => !id.startsWith('ins.') || ctx.ins || game.stats.result(id).parts.length).filter(id => id !== 'precision.keep' || game.stats.get(id) > 0).map(id => {
       const result = game.stats.result(id)
       const key = `studio.bonuses.condition.${id}`
       const effective = id === 'precision' ? ctx.precision : id === 'capacity' ? a.capacity : id === 'symCap' ? ctx.symCap : id === 'junctionCap' ? ctx.junctionCap : result.value
       return <details className="an-bonus" key={id}>
         <summary><span>{hasKey(key) ? t(key) : statName(id)}</span><span className="mono gold">{['precision', 'ins.a', 'ins.capRatio', 'amp.efficiency'].includes(id) ? fmtPct(effective) : fmt(effective, nf)}</span></summary>
-        <p className="an-bonus-note"><GlossaryText>{t(trial ? 'studio.bonuses.conditions.trial' : id.startsWith('ins.') && !ctx.ins ? 'studio.bonuses.ins.reserve' : 'studio.bonuses.conditions.help')}</GlossaryText></p>
+        {id.startsWith('ins.') && !ctx.ins && <span className="dim">{t('studio.bonuses.ins.reserve')}</span>}
         {id === 'precision' && !trial && effective < result.value && <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.precisionBest', { v: fmtPct(game.state.life.precisionBest) })}</GlossaryText></p>}
         {id === 'capacity' && a.ins && a.ins.capacityMul !== 1 && <div className="an-bonus-sources"><div><span>{t('studio.bonuses.insCapacity')}</span><span className="mono">{fmtMul(a.ins.capacityMul, nf)}</span></div></div>}
         <Sources parts={result.parts} />
@@ -90,15 +87,13 @@ export function GlobalBonuses({ analysis: a, pending }: { analysis: SigilAnalysi
       {stats.filter(id => !isRelevant(id)).map(renderStat)}
     </details>
     <details className="an-bonus-section" open>
-      <summary className="eyebrow an-eyebrow">{t('studio.bonuses.final')}</summary>
-      <p className="an-bonus-note"><GlossaryText>{t(trial ? 'studio.bonuses.final.trial' : 'studio.bonuses.final.help')}</GlossaryText></p>
+      <summary className="eyebrow an-eyebrow">{t('studio.bonuses.final')} <Help title={t('studio.bonuses.final')} article="workshop-analysis" section="attributes">{t(trial ? 'studio.bonuses.final.trial' : 'studio.bonuses.final.help')}</Help></summary>
       {a.lines.filter(l => l.active).map(l => {
         const rule = R.rules.get(l.rule)
         if (!rule || !rule.params) return null
         const params = ruleParams(rule, ctx)
         return <details className="an-bonus" key={l.rule}>
-          <summary><span>{t(rule.nameKey)}</span></summary>
-          <p className="an-bonus-note"><GlossaryText>{ruleDesc(rule, a.kind, ctx)}</GlossaryText></p>
+          <summary><span>{t(rule.nameKey)}</span><Help title={t(rule.nameKey)} article="law-reference" section={'rule-' + rule.id}>{ruleDesc(rule, a.kind, ctx)}</Help></summary>
           <div className="an-bonus-sources">{Object.entries(params).map(([key, value]) => <div key={key}><span>{t(key === 'v' && t(rule.descKey).includes('{v}%') ? 'studio.parameter.percent' : `studio.parameter.${key}`)}</span><span className="mono">{fmt(value, nf)}</span></div>)}</div>
         </details>
       })}
@@ -110,19 +105,17 @@ export function GlobalBonuses({ analysis: a, pending }: { analysis: SigilAnalysi
         <Sources parts={tunes.filter(m => m.stat === id).map(m => ({ ...m, value: modValue(m).toNumber(), d: modValue(m) }))} />
       </details>)}
     </>}
-    <div className="eyebrow an-eyebrow">{t('studio.bonuses.gates')}</div>
-    <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.gates.help', { tier })}</GlossaryText></p>
+    <div className="eyebrow an-eyebrow">{t('studio.bonuses.gates')} <Help title={t('studio.bonuses.gates')} article="workshop-analysis" section="attributes">{t('studio.bonuses.gates.brief')}</Help></div>
+    <div className="an-sub mono">{t('studio.bonuses.analysisTier', { tier })}</div>
     {gates.map(({ rule, locked, active }) => <details className={`an-bonus ${locked ? 'locked' : ''}`} key={rule.id}>
-      <summary><span>{t(rule.nameKey)}</span><span className={`an-bonus-state ${locked ? 'ley' : active && !pending ? 'gold' : 'dim'}`}>{t(locked ? 'studio.bonuses.locked' : active && !pending ? 'studio.bonuses.active' : 'studio.bonuses.ready', { tier: rule.tier! })}</span></summary>
-      <p className="an-bonus-note"><GlossaryText>{ruleDesc(rule, a.kind, ctx)}</GlossaryText></p>
+      <summary><span>{t(rule.nameKey)}</span><Help title={t(rule.nameKey)} article="law-reference" section={'rule-' + rule.id}>{ruleDesc(rule, a.kind, ctx)}</Help><span className={`an-bonus-state ${locked ? 'ley' : active && !pending ? 'gold' : 'dim'}`}>{t(locked ? 'studio.bonuses.locked' : active && !pending ? 'studio.bonuses.active' : 'studio.bonuses.ready', { tier: rule.tier! })}</span></summary>
       <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.require', { name: R.wardTiers.all().find(w => w.tier === rule.tier)?.nameKey ?? `ward.${rule.tier}` })}</GlossaryText></p>
       <button className="btn sm" onClick={() => focusCodex(rule.id)}>{t('studio.bonuses.codex')}</button>
     </details>)}
     <details className="an-bonus-section">
     <summary className="eyebrow an-eyebrow">{t('studio.bonuses.future')}</summary>
     {futureStars.length ? futureStars.map(star => <details className="an-bonus" key={star.id}>
-      <summary><span>{t(star.nameKey)}</span><span className="an-bonus-state ley">{t('studio.bonuses.unpurchased')}</span></summary>
-      <p className="an-bonus-note"><GlossaryText>{t(star.descKey)}</GlossaryText></p>
+      <summary><span>{t(star.nameKey)}</span><Help title={t(star.nameKey)} article="star-reference" section={'star-' + star.id}>{t(star.descKey)}</Help><span className="an-bonus-state ley">{t('studio.bonuses.unpurchased')}</span></summary>
       <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.star.cost', { cost: fmt(star.cost, nf), currency: `res.${game.starCurrency(star.id)}` })}</GlossaryText></p>
       <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.star.sky', { sky: `stars.sky.${star.sky ?? 'I'}` })}</GlossaryText></p>
       {(star.tier ?? 1) > 1 && <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.require', { name: `ward.${star.tier}` })}</GlossaryText></p>}
@@ -144,8 +137,7 @@ export function InstanceBonuses() {
   if (!nodes.length) return null
   const active = game.activeSigilNodes()
   return <details className="an-bonus-section" open>
-    <summary className="eyebrow an-eyebrow">{t('studio.bonuses.instances')}</summary>
-    <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.instances.help')}</GlossaryText></p>
+    <summary className="eyebrow an-eyebrow">{t('studio.bonuses.instances')} <Help title={t('studio.bonuses.instances')} article="workshop-analysis" section="instances">{t('studio.bonuses.instances.help')}</Help></summary>
     {nodes.map((node, i) => {
       const env = game.nodeEnv(node), a = env.analysis
       if (!a) return null
@@ -155,7 +147,7 @@ export function InstanceBonuses() {
       return <details className="an-bonus" key={node.id}>
         <summary><span>{t('studio.bonuses.instance', { n: i + 1 })}</span><span className={active.has(node.id) ? 'gold' : 'dim'}>{t(active.has(node.id) ? 'studio.bonuses.instance.active' : 'studio.bonuses.instance.inactive')}</span></summary>
         <div className="an-bonus-sources">
-          <div><span>{t(amp ? 'studio.bonuses.leyLens' : 'studio.bonuses.ley')}</span><span className="mono">{fmtMul(ley, nf)}</span></div>
+          <div><span>{t(amp ? 'studio.bonuses.leyLens' : 'studio.bonuses.ley')} <Help title={t('studio.bonuses.ley')} article="ley" section="settlement">{t('studio.bonuses.ley.sum')}</Help></span><span className="mono">{fmtMul(ley, nf)}</span></div>
           {eligible && [...leyParts, ...named].filter(p => (layout?.byFamily[p.id]?.[node.id] ?? 0) > 0).map(p => <div key={p.id}><span>{t(p.nameKey)}</span><span className="mono">+{fmtPct(layout!.byFamily[p.id][node.id])}</span></div>)}
           {eligible && (layout?.spellcraft.bonus[node.id] ?? 0) > 0 && <div><span>{t('ley.spellcraft.title')}</span><span className="mono">+{fmtPct(layout!.spellcraft.bonus[node.id])}</span></div>}
           {layout && eligible && <div><span>{t('ley.occupancy')}</span><span className="mono">{fmtPct(layout.freedom[node.id] ?? 1)}</span></div>}
@@ -163,9 +155,6 @@ export function InstanceBonuses() {
           {amp && <div><span>{t('studio.amp.T')}</span><span className="mono">{fmt(amplifierCapacity(env), nf)}/s</span></div>}
           {amp && (a.economy?.paint?.amplifier?.follow ?? 0) > 0 && <div><span>{t('coating.ampFollow')}</span><span className="mono">+{((a.economy?.paint?.amplifier?.follow ?? 0)*100).toFixed(2)}%</span></div>}
         </div>
-        {!amp && <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.ley.help')}</GlossaryText></p>}
-        {layout && eligible && <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.ley.sum')}</GlossaryText></p>}
-        {!active.has(node.id) && <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.instance.inactive.help')}</GlossaryText></p>}
       </details>
     })}
   </details>

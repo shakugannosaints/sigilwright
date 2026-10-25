@@ -1549,3 +1549,48 @@ WIKI_ENTRIES.push({id:'post-elements',group:'geometry',title:'wiki.postElements.
  {id:'geometry',title:'wiki.postElements.geometry.title',blocks:[{kind:'text',key:'wiki.postElements.geometry.0'},{kind:'formula',key:'wiki.postElements.formula'},{kind:'example',id:'threefold'}]},
  {id:'paint',title:'wiki.postElements.paint.title',blocks:[{kind:'text',key:'wiki.postElements.paint.0'},{kind:'example',id:'paint-threefold'}]},
 ],related:['phases','coating','node-reference']})
+
+
+// Canonical destinations for concise interface help; full explanations stay searchable here.
+WIKI_ENTRIES.push({ id: 'workshop-analysis', group: 'geometry', title: 'wiki.analysis.title', intro: 'wiki.analysis.intro', sections: [
+  { id: 'quality', title: 'studio.sub.qualityTitle', blocks: [{ kind: 'text', key: 'studio.sub.qualityHelp' }, { kind: 'text', key: 'studio.bonuses.trial' }, { kind: 'text', key: 'wiki.analysis.quality.0' }] },
+  { id: 'cores', title: 'studio.geometry.coreBreakdown', blocks: ['studio.geometry.coreBreakdown.help', 'studio.geometry.coreSub.help', 'studio.geometry.coreLocateHelp'].map(key => ({ kind: 'text' as const, key })) },
+  { id: 'curves', title: 'studio.curve.contribution', blocks: [{ kind: 'text', key: 'studio.curve.benchmark' }, { kind: 'text', key: 'wiki.analysis.curves.0' }] },
+  { id: 'comparison', title: 'studio.delta', blocks: [{ kind: 'text', key: 'studio.delta.help' }, { kind: 'text', key: 'wiki.analysis.comparison.0' }] },
+  { id: 'attributes', title: 'studio.bonuses.tab.global', blocks: ['studio.bonuses.help', 'studio.bonuses.effective.help', 'studio.bonuses.four', 'studio.bonuses.conditions.help', 'studio.bonuses.conditions.trial', 'studio.bonuses.final.help', 'studio.bonuses.final.trial', 'wiki.analysis.attributes.0'].map(key => ({ kind: 'text' as const, key })) },
+  { id: 'instances', title: 'studio.bonuses.instances', blocks: ['studio.bonuses.instances.help', 'studio.bonuses.instance.inactive.help', 'studio.bonuses.ley.help', 'studio.bonuses.ley.sum'].map(key => ({ kind: 'text' as const, key })) },
+], related: ['generator', 'amplifier', 'overlap', 'sub-transfer', 'efficiency', 'trial', 'law-reference'] })
+WIKI_ENTRIES.push({ id: 'sharing', group: 'start', title: 'wiki.sharing.title', intro: 'wiki.sharing.intro', sections: [
+  { id: 'code', title: 'share.format.code', blocks: ['share.code.help', 'wiki.sharing.code.0', 'share.album.code.help', 'wiki.sharing.code.1'].map(key => ({ kind: 'text' as const, key })) },
+  { id: 'images', title: 'wiki.sharing.images.title', blocks: ['share.media.help', 'share.svg.help', 'wiki.sharing.images.0', 'wiki.sharing.images.1'].map(key => ({ kind: 'text' as const, key })) },
+], related: ['saves', 'album', 'sub-transfer', 'ley'] })
+WIKI_ENTRIES.push({ id: 'saves', group: 'start', title: 'settings.slots.title', intro: 'wiki.saves.intro', sections: [
+  { id: 'slots', title: 'settings.slots.title', blocks: [{ kind: 'text', key: 'settings.slots.help' }, { kind: 'text', key: 'wiki.saves.slots.0' }] },
+  { id: 'files', title: 'wiki.saves.files.title', blocks: [{ kind: 'text', key: 'wiki.saves.files.0' }, { kind: 'text', key: 'wiki.saves.files.1' }] },
+], related: ['sharing', 'offline', 'speedrun'] })
+WIKI_ENTRIES.push({ id: 'speedrun', group: 'progress', title: 'speedrun.name', intro: 'speedrun.brief', sections: [
+  { id: 'timing', title: 'wiki.speedrun.timing.title', blocks: [{ kind: 'text', key: 'speedrun.help' }] },
+  { id: 'records', title: 'wiki.speedrun.records.title', blocks: [{ kind: 'text', key: 'speedrun.scope' }, { kind: 'text', key: 'wiki.speedrun.records.0' }] },
+], related: ['offline', 'saves', 'album'] })
+const overlapArticle = WIKI_ENTRIES.find(e => e.id === 'overlap')!
+overlapArticle.sections.unshift({ id: 'counting', title: 'wiki.overlap.counting.title', blocks: [0, 1, 2, 3].map(i => ({ kind: 'text' as const, key: 'wiki.overlap.counting.' + i })) })
+overlapArticle.sections.push({ id: 'inspection', title: 'wiki.overlap.inspection.title', blocks: [{ kind: 'text', key: 'wiki.overlap.inspection.0' }] })
+overlapArticle.sections.find(s => s.id === 'retention')!.blocks.push({ kind: 'text', key: 'wiki.overlap.example' })
+WIKI_ENTRIES.find(e => e.id === 'sub-transfer')!.sections.push({ id: 'inspection', title: 'studio.sub.title', blocks: ['studio.sub.help', 'studio.sub.mergedHelp', 'wiki.sub.inspection.0'].map(key => ({ kind: 'text' as const, key })) })
+WIKI_ENTRIES.find(e => e.id === 'painting')!.sections.push({ id: 'precision', title: 'paint.editor.details', blocks: ['paint.editor.symmetricHint', 'paint.editor.preciseHint', 'paint.editor.economyHint'].map(key => ({ kind: 'text' as const, key })) })
+WIKI_ENTRIES.find(e => e.id === 'painting')!.sections.find(s => s.id === 'strokes')!.blocks.push(...['whole', 'section', 'range'].map(id => ({ kind: 'text' as const, key: 'paint.editor.hint.' + id })))
+WIKI_ENTRIES.find(e => e.id === 'painting')!.sections.find(s => s.id === 'regions')!.blocks.push(...['fill', 'band', 'confluence'].map(id => ({ kind: 'text' as const, key: 'paint.editor.hint.' + id })))
+WIKI_ENTRIES.find(e => e.id === 'painting')!.sections.find(s => s.id === 'workflow')!.blocks.push({ kind: 'text', key: 'paint.editor.hint.picker' })
+WIKI_ENTRIES.find(e => e.id === 'coating')!.sections.find(s => s.id === 'quota')!.blocks.push({ kind: 'text', key: 'coating.usage.note' })
+WIKI_ENTRIES.find(e => e.id === 'coating')!.sections.find(s => s.id === 'refine')!.blocks.push({ kind: 'text', key: 'coating.marginal' }, { kind: 'text', key: 'wiki.coating.preview.0' })
+WIKI_ENTRIES.find(e => e.id === 'coating')!.sections.find(s => s.id === 'law-core')!.blocks.push({ kind: 'text', key: 'wiki.coating.windCoverage' })
+WIKI_ENTRIES.find(e => e.id === 'ley')!.sections.find(s => s.id === 'settlement')!.blocks.push(...['studio.bonuses.ley.sum', 'studio.bonuses.ley.help', 'ley.node.generator.help', 'ley.node.amplifier.help', 'ley.node.lens.help'].map(key => ({ kind: 'text' as const, key })))
+WIKI_ENTRIES.find(e => e.id === 'ley')!.sections.push(
+  { id: 'layouts', title: 'ley.presets', blocks: [{ kind: 'text', key: 'ley.preset.help' }, { kind: 'text', key: 'wiki.ley.layouts.0' }] },
+  { id: 'sharing', title: 'ley.share.title', blocks: [{ kind: 'text', key: 'ley.share.help' }, { kind: 'text', key: 'wiki.ley.sharing.0' }] },
+  { id: 'controls', title: 'ley.tools.guide.title', blocks: ['ley.tools.guide.move', 'ley.tools.guide.line', 'wiki.ley.controls.0'].map(key => ({ kind: 'text' as const, key })) },
+)
+WIKI_ENTRIES.find(e => e.id === 'blueprint')!.sections.push({ id: 'editing', title: 'bp.replace', blocks: [{ kind: 'text', key: 'bp.replace.help' }, { kind: 'text', key: 'wiki.blueprint.editing.0' }] })
+WIKI_ENTRIES.find(e => e.id === 'album')!.sections.find(s => s.id === 'payment')!.blocks.push({ kind: 'text', key: 'album.review.direct' }, { kind: 'text', key: 'album.legacy.help' })
+
+WIKI_ENTRIES.find(e => e.id === 'automation')!.sections.find(s => s.id === 'goals')!.blocks.push({ kind: 'text', key: 'up.qty.target.help' })

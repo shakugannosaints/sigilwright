@@ -46,7 +46,7 @@ export function PaintToolbar({result}:{result?:PaintResult}) {
   return <section className="studio-tools paint-toolbar panel" data-paint-toolbar aria-label={t('paint.editor.title')}>
     <header className="paint-mode-head">
       <button className="btn ghost sm" data-paint-draw onClick={()=>st.setTool('select')}><Icon name="select" size={14}/>{t('paint.editor.draw')}</button>
-      <strong>{t('paint.editor.title')}</strong><span className="paint-mobile-current" style={{color}}>{t('res.'+p.color)}</span><Help article="painting">{t('paint.editor.help')}</Help>
+      <strong>{t('paint.editor.title')}</strong><span className="paint-mobile-current" style={{color}}>{t('res.'+p.color)}</span><Help title={t('paint.editor.title')} article="painting">{t('paint.editor.help')}</Help>
       <button className="btn ghost sm" data-paint-stars onClick={()=>{useUI.setState({starSky:'paintDust',starFocus:'s.paintDust.entry'});useUI.getState().setView('stars')}}>{t('coating.starLink')}</button>
     </header>
     <div className="paint-owner" title={st.name}><span>{t('paint.editor.editing')}</span><strong>{st.name}</strong>{st.designId&&<span className="mono">#{st.designId.slice(1)}</span>}</div>
@@ -70,7 +70,7 @@ export function PaintToolbar({result}:{result?:PaintResult}) {
       {(['region','band','confluence'] as const).map(range=><button key={range} className={range===(p.fillRange??'region')?'on':''} data-paint-fill-range={range} disabled={!canPaintTool(context,range==='region'?'fill':range)} aria-pressed={range===(p.fillRange??'region')} onClick={()=>set({fillRange:range})}>{t('paint.editor.fillRange.'+range)}</button>)}
     </div>}
     <div className="paint-options-body" data-open={options}>
-    <p className="paint-operation-hint">{t(p.mode==='picker'?'paint.editor.hint.picker':p.target==='fill'?p.fillRange==='band'||p.fillRange==='confluence'?'paint.editor.hint.'+p.fillRange:'paint.editor.hint.fill':'paint.editor.hint.'+p.range)}</p>
+    <div className="paint-operation-hint an-eyebrow-row">{t('paint.editor.'+(p.mode==='picker'?'picker':p.target))}<Help title={t('paint.editor.'+(p.mode==='picker'?'picker':p.target))} article="painting" section={p.mode==='picker'?'workflow':p.target==='fill'?'regions':'strokes'}>{t(p.mode==='picker'?'paint.editor.hint.picker':p.target==='fill'?p.fillRange==='band'||p.fillRange==='confluence'?'paint.editor.hint.'+p.fillRange:'paint.editor.hint.fill':'paint.editor.hint.'+p.range)}</Help></div>
     {p.target==='fill'&&p.fillRange==='confluence'&&p.mode!=='picker'&&<label className="paint-band-width">{t('paint.editor.bandWidth')}<input className="field" type="number" min="1" max="80" aria-label={t('paint.editor.bandWidth')} value={Math.round((p.fusionWidth??.2)*100)} onChange={e=>{const n=Number(e.target.value);if(n>=1&&n<=80)set({fusionWidth:n/100})}}/></label>}
     <div className="paint-quick-options">
       <label><input type="checkbox" checked={p.selectedOnly} onChange={e=>set({selectedOnly:e.target.checked})}/>{t('paint.editor.selectedOnly')}</label>
@@ -82,7 +82,7 @@ export function PaintToolbar({result}:{result?:PaintResult}) {
       <label><input type="checkbox" checked={p.mirror} onChange={e=>set({mirror:e.target.checked})}/>{t('paint.editor.mirror')}</label>
     </div>
     <details className="paint-editor-details">
-      <summary>{t('paint.editor.details')}</summary>
+      <summary>{t('paint.editor.details')} <Help title={t('paint.editor.details')} article="painting" section="precision">{t('paint.editor.preciseBrief')}</Help></summary>
       <div className="paint-fields">
         <label>{t('coating.strength')}<input className="field" aria-label={t('coating.strength')} type="number" min="1" max="100" value={Math.round(p.strength*100)} onChange={e=>{const n=Number(e.target.value);if(n>=1&&n<=100)set({strength:n/100})}}/></label>
         <label>{t('paint.editor.axis')}<input className="field" type="number" aria-label={t('paint.editor.axis')} value={p.axis} onChange={e=>set({axis:Number(e.target.value)||0})}/></label>
@@ -90,8 +90,6 @@ export function PaintToolbar({result}:{result?:PaintResult}) {
         {(['rangeFrom','rangeTo'] as const).map((key,i)=><label key={key}>{t(i?'coating.to':'coating.from')}<input className="field" aria-label={t(i?'coating.to':'coating.from')} type="number" min="0" max="100" step=".1" value={Math.round(p[key]*1000)/10} onChange={e=>{const n=Number(e.target.value);if(n>=0&&n<=100)set({[key]:n/100})}}/></label>)}
       </div>
       <div className="paint-actions"><button className="btn ghost sm" onClick={()=>set({cx:0,cy:0})}>{t('paint.editor.origin')}</button><button className="btn ghost sm" disabled={!selected.length} onClick={()=>{const f=shapesFrame(st.doc,st.selection);if(f)set({cx:f.c.x,cy:f.c.y})}}>{t('paint.editor.selectionCenter')}</button></div>
-      <p>{t('paint.editor.symmetricHint')}</p>
-      <p>{t('paint.editor.preciseHint')}</p>
       <div className="paint-actions"><button className="btn sm" disabled={!selected.length||p.rangeFrom===p.rangeTo} onClick={()=>{try{
         assertPaintEdit(context,p.rangeFrom===0&&p.rangeTo===1?'stroke':'section',p.erase?undefined:p.color)
         let next=st.doc
@@ -103,7 +101,7 @@ export function PaintToolbar({result}:{result?:PaintResult}) {
       }catch(error){useUI.getState().toast({tone:'plain',titleKey:error instanceof Error?error.message:'paint.invalid'})}}}>{t('paint.editor.applySelected',{n:selected.length})}</button>
         <button className="btn ghost sm" disabled={!st.doc.areaPaint?.fills.length&&!st.doc.paint?.bands.length&&!st.doc.shapes.some(s=>s.paint?.length||s.ink?.length)} onClick={clear}>{t('paint.editor.clearAll')}</button></div>
       <div className="paint-replace"><label>{t('paint.editor.replaceFrom')}<select className="field" value={replaceFrom} aria-label={t('paint.editor.replaceFrom')} onChange={e=>setReplaceFrom(e.target.value as ElementId)}>{ELEMENTS.map(e=><option key={e} value={e}>{t('res.'+e)}</option>)}</select></label><span>→ {t('res.'+p.color)}</span><button className="btn ghost sm" disabled={replaceFrom===p.color} onClick={()=>{try{assertPaintEdit(context,'stroke',p.color);st.commit(replaceDrawingColor(st.doc,replaceFrom,p.color),st.selection)}catch(error){useUI.getState().toast({tone:'plain',titleKey:error instanceof Error?error.message:'paint.invalid'})}}}>{t('paint.editor.replaceAll')}</button></div>
-      <p>{t('paint.editor.economyHint')}</p>
+      <div className="an-eyebrow-row">{t('coating.title')}<Help title={t('coating.title')} article="coating" section="reading">{t('paint.editor.economyHint')}</Help></div>
       {nextRefinement&&<PaintRefinement id={nextRefinement.id}/>}
     </details>
     </div>
