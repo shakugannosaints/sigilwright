@@ -15,6 +15,7 @@ import { WikiExample } from './WikiExample'
 import { LeySpellcraftExample } from './LeySpellcraftExample'
 import { exampleForRule,exampleForTool,referenceExamples } from './referenceExamples'
 import { selectWikiArticle, wikiContextMenu } from './wikiCopy'
+import { Recommendation } from './Recommendation'
 
 function CodeExample({ value }: { value: string }) {
   const [notice, setNotice] = useState<'copied' | 'copyError'>()
@@ -62,6 +63,7 @@ function Block({ block }: { block: WikiBlock }) {
     </section>)}</div>
     case 'example': return <WikiExample id={block.id} code={value=><CodeExample value={value}/>}/>
     case 'leySpellcraft': return <LeySpellcraftExample id={block.id}/>
+    case 'recommendation': return <Recommendation />
     case 'recipes': case 'paintProgress': case 'paintBranches': {
       const headers=block.kind==='paintBranches'?['wiki.coating.branches.star','wiki.coating.branches.stage','wiki.coating.branches.effect','wiki.coating.branches.requires']:block.kind==='recipes'?['wiki.catalog.recipes.input','wiki.catalog.recipes.output','wiki.catalog.recipes.ability']:['wiki.coating.progress.stage','wiki.coating.progress.level','wiki.coating.progress.source','wiki.coating.progress.fusion','wiki.coating.progress.reference']
       const rows=block.kind==='paintBranches'?paintBranchRows():block.kind==='recipes'?fusionRecipeRows():paintProgressRows()
@@ -125,11 +127,12 @@ export function Calculations() {
       <div className="wiki-search"><Icon name="search" size={15} /><input type="search" value={query} maxLength={160}
         aria-label={t('wiki.ui.search')} placeholder={t('wiki.ui.search')} onChange={e => setQuery(e.target.value)} />
         {query && <button type="button" className="btn ghost icon" aria-label={t('wiki.ui.clear')} onClick={() => setQuery('')}><Icon name="close" size={13} /></button>}</div>
+      <div className="wiki-library-tools"><button type="button" className="wiki-recommend-entry" aria-label={t('recommend.title')} onClick={() => { setQuery(''); navigate('recommendation') }} data-recommend-entry><Icon name="studio" size={16} /><span>{t('recommend.entry')}</span></button>
       <button type="button" className="wiki-catalog-toggle" aria-expanded={catalogVisible} aria-controls="wiki-catalog" onClick={() => {
         if (query.trim()) setQuery('')
         setCatalogOpen(!catalogVisible)
       }}>
-        <Icon name="album" size={15} />{t('wiki.ui.catalog')}<Icon name={catalogVisible ? 'chevronUp' : 'chevronDown'} size={13} /></button>
+        <Icon name="album" size={15} />{t('wiki.ui.catalog')}<Icon name={catalogVisible ? 'chevronUp' : 'chevronDown'} size={13} /></button></div>
       <nav id="wiki-catalog" className="wiki-catalog" aria-label={t('wiki.ui.catalog')} {...catalogReading}>
         {detail && !query.trim() && <button type="button" className={`wiki-nav-entry ${entry.id === 'context' ? 'on' : ''}`} onClick={() => navigate('context')}>{t('wiki.ui.context')}</button>}
         {query.trim() ? <div className="wiki-search-results"><div className="wiki-nav-caption mono" role="status">{t('wiki.ui.count', { count: matches.length })}</div>
@@ -143,7 +146,7 @@ export function Calculations() {
       </nav>
     </aside>
     <div className="wiki-reader" ref={reader} {...reading}>
-      <article className="wiki-article" data-selectable-text id={`calculation-${entry.id}`}>
+      <article className={`wiki-article ${entry.id === 'recommendation' ? 'wiki-recommend-article' : ''}`} data-selectable-text id={`calculation-${entry.id}`}>
         <div className="wiki-breadcrumb"><button type="button" onClick={() => navigate('orientation')}>{t('wiki.ui.title')}</button><span>/</span><span>{wikiText(group.title)}</span></div>
         <header className="wiki-article-head"><div className="wiki-entry-mark mono"><Icon name={group.icon} size={14} />{t('wiki.ui.reference')}</div>
           <h1 ref={heading} tabIndex={-1} className="serif">{entry.id === 'context' ? detail?.title : wikiText(entry.title)}</h1><p><GlossaryText>{wikiText(entry.intro)}</GlossaryText></p></header>

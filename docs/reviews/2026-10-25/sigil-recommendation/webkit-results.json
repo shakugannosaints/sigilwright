@@ -1,0 +1,116 @@
+{
+  "engine": "webkit",
+  "realDevices": 0,
+  "sizes": [
+    [
+      390,
+      844,
+      true,
+      "zh-CN",
+      1
+    ],
+    [
+      320,
+      568,
+      true,
+      "en-US",
+      1.5
+    ]
+  ],
+  "checks": [
+    "390: library tools fit the sidebar",
+    "390: new-player targets",
+    "390 new-fire: read-only search",
+    "390 new-fire: resolved values",
+    "390: copies one independent design",
+    "390: repeated copy replaced by explicit actions",
+    "390: opens saved drawing for editing",
+    "390: progressed element targets",
+    "390 graduated-fire-water: read-only search",
+    "390 graduated-fire-water: resolved values",
+    "390: no horizontal reading overflow",
+    "390: copy touch area",
+    "390 graduated-amplifier: read-only search",
+    "390 graduated-amplifier: resolved values",
+    "390: stale result blocks copying",
+    "390: cancellation terminates worker",
+    "390: navigation terminates search",
+    "390: Worker failure offers retry without a result",
+    "320: library tools fit the sidebar",
+    "320: new-player targets",
+    "320 new-fire: read-only search",
+    "320 new-fire: resolved values",
+    "320: copies one independent design",
+    "320: repeated copy replaced by explicit actions",
+    "320: opens saved drawing for editing",
+    "320: progressed element targets",
+    "320 graduated-fire-water: read-only search",
+    "320 graduated-fire-water: resolved values",
+    "320: no horizontal reading overflow",
+    "320: copy touch area",
+    "320 graduated-amplifier: read-only search",
+    "320 graduated-amplifier: resolved values",
+    "320: stale result blocks copying",
+    "320: cancellation terminates worker",
+    "320: navigation terminates search",
+    "320: Worker failure offers retry without a result",
+    "no uncaught browser exceptions"
+  ],
+  "errors": [],
+  "measurements": [
+    {
+      "width": 390,
+      "height": 844,
+      "locale": "zh-CN",
+      "fontScale": 1,
+      "label": "new-fire",
+      "elapsedMs": 1011,
+      "metrics": "方案 1\n同心构图\n炎\n炎\n1.7 /s\n负载 / 承载\n6.00 / 8.00\n承载效率\n100%\n图元数\n5\n复制到阵图库"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "locale": "zh-CN",
+      "fontScale": 1,
+      "label": "graduated-fire-water",
+      "elapsedMs": 1774,
+      "metrics": "方案 1\n同心构图\n炎\n炎\n3.65e143 /s\n潮\n潮\n8.02e142 /s\n负载 / 承载\n27.49 / 355.00\n承载效率\n100%\n图元数\n30\n复制到阵图库"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "locale": "zh-CN",
+      "fontScale": 1,
+      "label": "graduated-amplifier",
+      "elapsedMs": 1909,
+      "metrics": "方案 1\n共鸣圆组\n增幅倍率\n×212\n吞吐量\n3.65e171 /s\n负载 / 承载\n71.57 / 355.00\n承载效率\n100%\n图元数\n60\n复制到阵图库"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "locale": "en-US",
+      "fontScale": 1.5,
+      "label": "new-fire",
+      "elapsedMs": 501,
+      "metrics": "Design 1\nConcentric\n炎\nFire\n1.7 /s\nLoad / capacity\n6.00 / 8.00\nCapacity efficiency\n100%\nShapes\n5\nCopy to sigil library"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "locale": "en-US",
+      "fontScale": 1.5,
+      "label": "graduated-fire-water",
+      "elapsedMs": 1711,
+      "metrics": "Design 1\nConcentric\n炎\nFire\n3.65e143 /s\n潮\nWater\n8.02e142 /s\nLoad / capacity\n27.49 / 355.00\nCapacity efficiency\n100%\nShapes\n30\nCopy to sigil library"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "locale": "en-US",
+      "fontScale": 1.5,
+      "label": "graduated-amplifier",
+      "elapsedMs": 1054,
+      "metrics": "Design 1\nResonance rings\nAmplification\n×212\nThroughput\n3.65e171 /s\nLoad / capacity\n71.57 / 355.00\nCapacity efficiency\n100%\nShapes\n60\nCopy to sigil library"
+    }
+  ]
+}

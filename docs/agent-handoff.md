@@ -1,5 +1,7 @@
 # 技术交接
 
+- 大书库的「法阵推荐」为独立二维参考构图搜索，入口／文档同属 `recommendation` Wiki 条目。`recommendationEngine` 复用 `Game.inspectEconomicDocSteps`、`generatorRates` 与 `amplifierCapacity`，保留真实重叠、超载、铭文和收入倍率；多元素以正产出通道的几何平均排序，增幅以额外倍率乘吞吐平方根排序。快照省去图库及蓝图，保留提供生产／能力加成的图录和进度数据；扩展内容修饰器时同步检查这份快照的依赖。候选为独立图稿，能力键覆盖原生经济上下文、图元权限和生产倍率。后台角色 `recommendation` 共用 compute 打包但创建独立线程，最多 96 稿／每稿 80 图元，8 秒协作预算及 30 秒客户端兜底；取消、隐藏、离开和失败均释放线程，缺少 Worker 时提供能力提示。只有显式复制经 `Game.createDesign` 创建作品，复制前复核当前能力。后续子阵、染色、曲线或蓝图推荐扩展须补充相应依赖和评价口径。验证入口 `tools/audits/recommendation.mjs`，边界检查加 `RECOMMEND_BOUNDARIES=1` 并先构建，记录见 [法阵推荐](reviews/2026-10-25/sigil-recommendation/README.md)。
+
 - 移动端自动布局将触屏且可用宽度小于 1024 px 的窄平板纳入抽屉布局，保留 `LayoutPref` 手动覆盖。`useDevice.viewport` 发布可见视口与键盘状态，弹窗阅读缩放须同时使用 `--visible-height`、`--visible-top` 与阅读比例。工坊常用操作直接显示，其他操作在“更多操作”；矮屏采用侧边工具带，解析收起为入口。触屏多选和平移属于临时编辑状态，绘图第二指加入时先回退未提交内容，再进入相机操作；导航序列持续到全部抬指。`pagehide` 与可见性共用挂起边界，`pageshow.persisted` 恢复同一份离线间隔。移动端回归入口为 `tools/audits/mobile-experience.mjs`，验证记录见 [移动端体验](reviews/2026-10-25/mobile-experience/README.md)。
 
 - 浏览器玩法测试在每个独立 context 的首个导航前调用 `scripts/browser-test-audio.mjs::silenceBrowserContext`，Chromium 同时加 `--mute-audio`。初始化设置、HTML 媒体与 Web Audio 输出共同静音，测试内重置设置后仍保持静音。玩家正常游玩的声音继续使用设置页偏好。文件读取先按 UTF-8 每个 UTF-16 单元最多三字节检查分配边界，再执行原有 32 MiB 文本限额；文件分享在数据准备完成后通过下一次点按调用系统接口，以保留用户激活状态。
@@ -163,7 +165,7 @@
 
 - 蓝图显示只读解耦见 [验收与边界](reviews/2026-10-12/blueprint-display-decoupling/README.md)。BlueprintDisplayProvider 共用一个 BlueprintPreviewClient 与 compute.worker 的 blueprint 角色；渲染不得调用 flow / analysisFor / productionShape / productionFor 来补缓存。普通蓝图已有权威流缓存时用 peekFlow / peekLey 复用视图，冷缓存由后台计算；主线程不采用显示DTO为权威流图（不含 FLOW_DEPTHS）。键与实际 state 归属拒绝旧回包，Worker 也验证快照键；库存3Hz只发余额与队列小包，暖线程复用完整文档。隐藏取消、超时和失败重试无同步重算回退。只读显示 DTO 不参与经济记账；当前在线 tick／自动化 Worker 独立于此路径，见文首「自动操作与作弊准备」，手动购买／重置仍走原 API。
 
-- 十三类解算任务统一由 `ui/compute.worker.ts` 打包，创建时用 `WorkerOptions.name` 同步选择原处理器。每个客户端仍创建独立 Worker，缓存、取消、看门狗及消息格式不变；不能改为单线程任务池。处理器模块只导出安装函数，禁止在导入时创建引擎、监听性能或设置 `self.onmessage`。新任务若依赖完整 Game／几何注册表，应接入这个入口，避免再次把同一运行时打包多份；图录绘图、保存压缩、分享码仍有独立的小型入口。预算继续统计全部 JS 资产的 gzip 大小，构建显示余量和主要文件；原有上限保持不变。原生线程输入夹具在 `tests/fixtures/compute-workers.ts`，包体检查回归见 `tests/bundle-size.test.mjs`。
+- 十四类解算任务统一由 `ui/compute.worker.ts` 打包，创建时用 `WorkerOptions.name` 同步选择原处理器。每个客户端仍创建独立 Worker，缓存、取消、看门狗及消息格式不变；不能改为单线程任务池。处理器模块只导出安装函数，禁止在导入时创建引擎、监听性能或设置 `self.onmessage`。新任务若依赖完整 Game／几何注册表，应接入这个入口，避免再次把同一运行时打包多份；图录绘图、保存压缩、分享码仍有独立的小型入口。预算继续统计全部 JS 资产的 gzip 大小，构建显示余量和主要文件；原有上限保持不变。原生线程输入夹具在 `tests/fixtures/compute-workers.ts`，包体检查回归见 `tests/bundle-size.test.mjs`。
 
 - 新公告的英文译文在 `ui/title/releases.en.json`，由 `releaseText.ts` 和公告页面加载；历史译文继续回退到通用字典。公告数据保持独立 chunk，避免进入解算 Worker 的通用字典；新增公告检查 JavaScript 包体报告。中英文完整公告回归见 `tests/release-notes.test.tsx`。
 

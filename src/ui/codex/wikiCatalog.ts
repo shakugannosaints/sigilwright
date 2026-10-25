@@ -15,6 +15,7 @@ export type WikiBlock =
   | { kind: 'recipes' | 'paintProgress' | 'paintBranches' }
   | { kind:'example';id:string }
   | { kind:'leySpellcraft';id:string }
+  | { kind: 'recommendation' }
 export interface WikiSection { id: string; title: string; blocks: WikiBlock[] }
 export interface WikiEntry { id: string; group: string; title: string; intro: string; sections: WikiSection[]; related: string[] }
 export interface WikiGroup { id: string; title: string; icon: string }
@@ -53,6 +54,12 @@ export const WIKI_GROUPS: WikiGroup[] = [
 ]
 
 export const WIKI_ENTRIES: WikiEntry[] = [
+  { id: 'recommendation', group: 'start', title: 'recommend.title', intro: 'wiki.recommendation.intro', related: ['generator', 'amplifier', 'overlap', 'sharing'], sections: [
+    { id: 'solver', title: 'wiki.recommendation.solver', blocks: [{ kind: 'recommendation' }] },
+    { id: 'workflow', title: 'wiki.recommendation.workflow', blocks: [{ kind: 'steps', items: [1, 2, 3].map(i => 'wiki.recommendation.step.' + i) }] },
+    { id: 'method', title: 'wiki.recommendation.method', blocks: ['scope', 'conditions', 'generator', 'amplifier', 'budget', 'limits'].map(key => ({ kind: 'text', key: 'wiki.recommendation.' + key })) },
+    { id: 'metrics', title: 'wiki.recommendation.metrics', blocks: ['rates', 'load', 'refresh'].map(key => ({ kind: 'text', key: 'wiki.recommendation.' + key })) },
+  ] },
   { id: 'ley-spellcraft', group: 'flow', title: 'wiki.spellcraft.title', intro: 'wiki.spellcraft.intro', related: ['ley', 'research', 'stars', 'seal'], sections: [
     { id: 'start', title: 'wiki.spellcraft.start.title', blocks: [{ kind: 'steps', items: [1, 2, 3, 4].map(i => `wiki.spellcraft.start.${i}`) }] },
     { id: 'relationships', title: 'wiki.spellcraft.rules.title', blocks: [{ kind: 'table', headers: ['wiki.spellcraft.rules.kind', 'wiki.spellcraft.rules.shape', 'wiki.spellcraft.rules.value'], rows: [

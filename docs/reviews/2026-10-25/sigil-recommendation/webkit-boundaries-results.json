@@ -1,0 +1,68 @@
+{
+  "engine": "webkit",
+  "realDevices": 0,
+  "sizes": [
+    [
+      390,
+      844,
+      true,
+      "zh-CN",
+      1
+    ]
+  ],
+  "checks": [
+    "390: library tools fit the sidebar",
+    "390: new-player targets",
+    "390 new-fire: read-only search",
+    "390 new-fire: resolved values",
+    "390: copies one independent design",
+    "390: repeated copy replaced by explicit actions",
+    "copied recommendation produces an ordinary SWDP1 share code",
+    "clipboard refusal leaves the full share code selected",
+    "390: opens saved drawing for editing",
+    "390: progressed element targets",
+    "390 graduated-fire-water: read-only search",
+    "390 graduated-fire-water: resolved values",
+    "390: no horizontal reading overflow",
+    "390: copy touch area",
+    "390 graduated-amplifier: read-only search",
+    "390 graduated-amplifier: resolved values",
+    "390: stale result blocks copying",
+    "390: cancellation terminates worker",
+    "390: navigation terminates search",
+    "390: Worker failure offers retry without a result",
+    "simulated page hiding cancels the pending search",
+    "production compute Worker returns usable suggestions for the native context",
+    "no uncaught browser exceptions"
+  ],
+  "errors": [],
+  "measurements": [
+    {
+      "width": 390,
+      "height": 844,
+      "locale": "zh-CN",
+      "fontScale": 1,
+      "label": "new-fire",
+      "elapsedMs": 451,
+      "metrics": "方案 1\n同心构图\n炎\n炎\n1.7 /s\n负载 / 承载\n6.00 / 8.00\n承载效率\n100%\n图元数\n5\n复制到阵图库"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "locale": "zh-CN",
+      "fontScale": 1,
+      "label": "graduated-fire-water",
+      "elapsedMs": 1037,
+      "metrics": "方案 1\n同心构图\n炎\n炎\n3.65e143 /s\n潮\n潮\n8.02e142 /s\n负载 / 承载\n27.49 / 355.00\n承载效率\n100%\n图元数\n30\n复制到阵图库"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "locale": "zh-CN",
+      "fontScale": 1,
+      "label": "graduated-amplifier",
+      "elapsedMs": 1047,
+      "metrics": "方案 1\n共鸣圆组\n增幅倍率\n×212\n吞吐量\n3.65e171 /s\n负载 / 承载\n71.57 / 355.00\n承载效率\n100%\n图元数\n60\n复制到阵图库"
+    }
+  ]
+}

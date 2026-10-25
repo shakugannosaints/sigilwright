@@ -93,6 +93,7 @@ describe('i18n', () => {
     for(const key of ['bp.delete.body','bp.delete.dependencies.help','studio.delete.body','studio.sub.missing.help','studio.sub.missing.summary'])operational.add(key)
     operational.add('processing.limit')
     operational.add('game.prepare.failed') // A real Worker failure status includes the retry action.
+    for (const key of ['recommend.empty', 'recommend.error', 'recommend.unsupported', 'recommend.copyError']) operational.add(key)
     operational.add('processing.warning.empty')
     operational.add('save.restore.invalid') // File-read failures must state the actual cause and supported backup types.
     for(const key of Object.keys(dict))if(key.startsWith('spatial.issue.'))operational.add(key)
