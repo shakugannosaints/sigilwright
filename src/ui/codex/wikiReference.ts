@@ -12,9 +12,9 @@ export const referenceTargetForNamed=(id:string,ley=false):WikiTarget=>({id:ley?
 const topics: Record<string, string> = {
   regionFill:'painting',strokePaint:'painting',
   studio:'orientation',
-  coating:'coating',paintQuota:'coating',researchUnlock:'research',solve:'solve',sigilPreviews:'solve',wikiPreviews:'solve',secondary:'node-reference',fusion:'node-reference',furnace:'node-reference',
+  coating:'coating',paintQuota:'coating',researchUnlock:'research',solve:'solve',sigilPreviews:'solve',wikiPreviews:'solve',secondary:'node-reference',tertiary:'node-reference',fusion:'node-reference',furnace:'node-reference',
   reforge: 'stardust', ascend: 'crown', unity: 'seal', stardust: 'stardust', crown: 'crown', seal: 'seal',
-  generator: 'generator', resonance: 'generator', k: 'generator', quality: 'workshop-analysis', basefour: 'generator',
+  generator: 'generator', resonance: 'generator', resonanceBase: 'generator', productionBase: 'generator', k: 'generator', quality: 'workshop-analysis', basefour: 'generator',
   coreOverlap: 'overlap', core: 'workshop-analysis', curveContribution: 'workshop-analysis', speedrun: 'speedrun',
   amplifier: 'amplifier', multiplier: 'amplifier', throughput: 'amplifier',
   ampWeight:'amplifier',ampThroughput:'amplifier',ampScore:'amplifier',ampStrokeCost:'amplifier',ampParticipation:'amplifier',
@@ -28,7 +28,7 @@ const topics: Record<string, string> = {
   routing: 'routing', blueprint: 'blueprint', slot: 'blueprint', node: 'blueprint', flow: 'blueprint',
   familiar: 'automation', offline: 'offline', chart: 'stars', sky: 'stars', star: 'stars',
   research: 'research', forge: 'pricing', rewrite: 'pricing', ink: 'pricing', ward: 'research',
-  sigil: 'orientation', design: 'orientation', workshop: 'orientation',
+  sigil: 'orientation', design: 'orientation', workshop: 'upgrade-reference',
 }
 export function topicForTerm(id: string): string {
   if (id.startsWith('named.')) return 'named-reference'
@@ -42,6 +42,10 @@ export function topicForTerm(id: string): string {
 }
 export function referenceTargetForTerm(id: string): WikiTarget {
   const topic=topicForTerm(id),entry=GLOSSARY.find(e=>e.id===id)
+  if (id==='studio') return {id:topic,section:'route'}
+  if (id==='resonanceBase'||id==='productionBase') return {id:topic,section:'calculation'}
+  if (id==='secondary'||id==='tertiary') return {id:topic,section:'elements'}
+  if (id==='furnace') return {id:topic,section:'recipes'}
   if (id==='wikiPreviews'||id==='sigilPreviews') return {id:topic,section:'previews'}
   if (id.startsWith('named.')) return referenceTargetForNamed(id)
   if (id.startsWith('leyNamed.')) return referenceTargetForNamed(id.slice('leyNamed.'.length),true)

@@ -1,5 +1,7 @@
 # 技术交接
 
+- Wiki 术语以注册名称和原生结算为依据：绘图页面为“阵图工坊 / Sigil Studio”，资源升级为“工坊 / Workshop”；熔合炉名词复用节点 `descKey`，地脉阵律复用 `leyRuleDesc`，配色共同简介复用研究定义。二级元素有六种、三级有四种，配方读取 `FUSION_RECIPES`；共鸣基数含四元及熔合元素，分别解释生产结算基数、几何品质 P 和固定吞吐 T，保留 `geometricFour` 内部字段及原算法。具名阵区分发现、工具资格与收藏领奖，墨色星位购买与前置研究分别说明。扩展词条时同步中英文、`referenceTargetForTerm` 和语义回归；`tests/wiki-terminology-audit.test.ts` 对照实际配方、共鸣、收藏及共用释义，`tools/audits/wiki-terminology.mjs` 在新档／通关夹具中检查词条往返、别名冲突、章节目标、示例延迟生成和游戏状态。记录见 [Wiki 术语核查](reviews/2026-10-26/wiki-terminology/README.md)。
+
 - 预览偏好通过 `kit/PreviewPolicy` 的 `sigil`／`wiki` 独立订阅通道发布，`store` 负责同步；渲染器继续避免导入 UI store，保持运行时依赖方向。旧本机设置缺少 `wikiPreviews` 时默认开启，沿用已有 `sigilPreviews`；两者仅写本机偏好。Wiki 参考／对照图、地脉逐笔图及推荐结果图共用 Wiki 开关，手动展开和代码复制继续独立；逐笔预览关闭时卸载图形与测量，重新开启从首步开始，推荐搜索与结果数值保留。设置使用界面、画面与预览、声音与引导、存档、统计、关于分类，`SettingsTab.general` 保留为界面入口，直接 `save` 跳转延续；桌面侧栏和窄／矮屏分类选择器共用面板，正文在 `set-content` 中滚动。验证入口 `tools/audits/wiki-preview-settings.mjs`，记录见 [独立 Wiki 预览与设置分类](reviews/2026-10-25/wiki-preview-settings/README.md)。
 
 - Wiki 搜索通过临时 `WikiTarget.search` 将查询传到文章挂载后的定位阶段；侧栏和 `PageSearch` 共用该流程，后者的 `SearchItem.select` 接收可选查询参数。`codex/wikiSearch.ts` 优先匹配完整短语和标题，再按正文命中词数定位，通过原文偏移构造 Range；CSS Highlight 高亮及段落标记保持 React 文本结构完整，普通导航、语言切换和卸载负责清理。折叠示例只定位展开入口，沿用显式展示约定。验证入口 `tools/audits/wiki-search.mjs`，记录见 [Wiki 搜索定位](reviews/2026-10-25/wiki-search/README.md)。

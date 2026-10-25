@@ -61,7 +61,7 @@ export function GlobalBonuses({ analysis: a, pending }: { analysis: SigilAnalysi
       <div className="an-bonus-sources">{ELEMENTS.filter(e => new Decimal(output[e]).gt(0)).map(e => <div key={e}><span>{t(`res.${e}`)}</span><span className="mono gold">{fmtMul(rates[e].div(output[e]), nf)}</span></div>)}</div>
       {ELEMENTS.some(e => e !== 'aether' && new Decimal(output[e]).gt(0)) && <div className="an-bonus-sources">
         <div><span>{t('studio.bonuses.resonance')}</span><span className="mono gold">{fmtMul(new Decimal(a.economy?.geometricFour ?? a.geometricFour).div(10).add(1).log2().mul(Math.max(0, game.stats.get('k') - 1)).add(1), nf)}</span></div>
-        <div><span>{a.economy ? t('ui.text.608a3ab2c0') : t('studio.bonuses.resonanceBase')}</span><span className="mono">{fmt(a.economy?.geometricFour ?? a.geometricFour, nf)}{a.economy ? '' : ' P'}</span></div>
+        <div><span><GlossaryText>{a.economy ? t('ui.text.608a3ab2c0') : t('studio.bonuses.resonanceBase')}</GlossaryText></span><span className="mono">{fmt(a.economy?.geometricFour ?? a.geometricFour, nf)}</span></div>
       </div>}
     </>}
     <details className="an-bonus-section">

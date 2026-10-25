@@ -375,6 +375,8 @@ export const WIKI_ENTRIES: WikiEntry[] = [
         "id": "calculation",
         "title": "wiki.generator.calculation.title",
         "blocks": [
+          { "kind": "text", "key": "glossary.productionBase.body" },
+          { "kind": "text", "key": "glossary.resonanceBase.body" },
           {
             "kind": "calculation",
             "id": "generator"
@@ -1509,7 +1511,7 @@ WIKI_ENTRIES.push({id:'law-reference',group:'geometry',title:'wiki.catalog.rules
  {id:'rules',title:'wiki.catalog.rules.title',blocks:[{kind:'reference',source:'rules'}]},
 ],related:['phases','term-index','research']})
 WIKI_ENTRIES.push({id:'node-reference',group:'flow',title:'wiki.catalog.nodes.title',intro:'wiki.catalog.nodes.intro',sections:[
- {id:'elements',title:'wiki.catalog.elements.title',blocks:[{kind:'text',key:'wiki.catalog.elements.0'},{kind:'table',headers:['wiki.catalog.elements.name','wiki.catalog.elements.reading'],rows:ELEMENTS.map(id=>['res.'+id,'res.'+id+'.reading'])}]},
+ {id:'elements',title:'wiki.catalog.elements.title',blocks:[{kind:'text',key:'wiki.catalog.elements.0'},{kind:'glossary',ids:['secondary','tertiary']},{kind:'table',headers:['wiki.catalog.elements.name','wiki.catalog.elements.reading'],rows:ELEMENTS.map(id=>['res.'+id,'res.'+id+'.reading'])}]},
  {id:'nodes',title:'wiki.catalog.nodes.title',blocks:[{kind:'reference',source:'nodes'}]},
  {id:'recipes',title:'wiki.catalog.recipes.title',blocks:[{kind:'text',key:'wiki.catalog.recipes.0'},{kind:'recipes'}]},
  {id:'production',title:'wiki.catalog.production.title',blocks:[{kind:'text',key:'wiki.catalog.production.0'}]},
@@ -1519,7 +1521,8 @@ WIKI_ENTRIES.push({id:'painting',group:'geometry',title:'wiki.painting.title',in
  {id:'examples',title:'wiki.painting.examples.title',blocks:[{kind:'example',id:'paint-region'}]},
 ],related:['geometry','sub-transfer','coating','console-reference']})
 const planarWikiLaws=['coreRegion','core','fusionRegion','boundary','ampCapacity','reference','symmetry','ampFollow'] as const
-const paintWikiSections=(laws:readonly string[])=>laws.map(law=>({id:'law-'+law,title:'rule.paint.'+law,blocks:[{kind:'text' as const,key:'wiki.coating.law.'+law+'.0'},{kind:'formula' as const,key:'wiki.coating.law.'+law+'.1'},{kind:'text' as const,key:'wiki.coating.law.'+law+'.2'}]}))
+const sharedPaintIntroductions=new Set(['core','coreRegion','ampCapacity','ampFollow','symmetry'])
+const paintWikiSections=(laws:readonly string[])=>laws.map(law=>({id:'law-'+law,title:'rule.paint.'+law,blocks:[{kind:'text' as const,key:sharedPaintIntroductions.has(law)?'rs.coating.law.'+law+'.desc':'wiki.coating.law.'+law+'.0'},{kind:'formula' as const,key:'wiki.coating.law.'+law+'.1'},{kind:'text' as const,key:'wiki.coating.law.'+law+'.2'}]}))
 WIKI_ENTRIES.push({id:'coating',group:'geometry',title:'wiki.coating.title',intro:'coating.overview',sections:[
  {id:'progression',title:'wiki.coating.progression.title',blocks:[{kind:'text',key:'wiki.coating.refine.0'},{kind:'paintBranches'},{kind:'text',key:'wiki.coating.refine.2'}]},
  {id:'quota',title:'wiki.coating.quota.title',blocks:[{kind:'text',key:'wiki.coating.quota.0'},{kind:'formula',key:'wiki.coating.quota.1'},{kind:'text',key:'wiki.coating.quota.2'},{kind:'example',id:'paint-decoration'}]},

@@ -23,8 +23,10 @@ export function calculationText(id: string): string | undefined {
       return t('ui.text.3f569e338c', { p0: BAL.v5.prestige.crownDiv, p1: 0.5 })
     case 'seal': case 'unity':
       return t('ui.text.27669f6c5f', { p0: BAL.v5.prestige.sealDiv, p1: 0.75 })
-    case 'generator': case 'resonance': case 'k':
+    case 'generator': case 'resonance': case 'resonanceBase': case 'productionBase': case 'k':
       return t('ui.text.fda33bfe43')
+    case 'furnace': case 'fusion':
+      return t('calculation.furnace')
     case 'amplifier': case 'capacity': case 'throughput':
       return t('ui.text.d80b2c2fa1', { p0: BAL.v9.amplifier.fullDepth, p1: BAL.v9.amplifier.efficiency * 100 })
     case 'condenser': case 'mana':

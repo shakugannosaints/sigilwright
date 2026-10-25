@@ -2,7 +2,7 @@ import { R } from '../../core/registry'
 import { t,listSeparator } from '../../i18n'
 import { game } from '../runtime'
 import { ruleRevealed,ruleHintAvailable,researchExplanationAvailable } from '../kit/contentVisibility'
-import { ruleDesc } from '../kit/ruleText'
+import { leyRuleDesc, ruleDesc } from '../kit/ruleText'
 import { calculationText } from '../kit/calculations'
 import { FUSION_RECIPES } from '../../core/elements'
 import { PLANAR_PAINT_CAPS } from '../../core/paint/types'
@@ -40,7 +40,7 @@ export function mechanismReferences(source: ReferenceSource): MechanismReference
     ],
   }))
   if(source==='ley')return [
-    ...R.leyRules.all().map(r=>({id:'ley-'+r.id,name:t(r.nameKey),description:t(r.nameKey+'.desc',r.params?.(game.leyCtx())),facts:[]})),
+    ...R.leyRules.all().map(r=>({id:'ley-'+r.id,name:t(r.nameKey),description:leyRuleDesc(r),facts:[]})),
     ...R.leyNamed.all().map(r=>({id:'ley-named-'+r.id,name:t(r.nameKey),description:t(r.nameKey+'.desc'),facts:[
       t('wiki.named.category',{name:t(r.minor?'wiki.named.leyCurio':'wiki.named.leyFigure')}),
       t('wiki.named.leyTools'),
