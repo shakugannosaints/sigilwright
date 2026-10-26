@@ -1,4 +1,5 @@
 import { Game } from '../../core/economy/game'
+import { CommandError } from '../../core/commands/types'
 import { R } from '../../core/registry'
 import { deserialize, serialize } from '../../core/save/save'
 import { BAL } from '../economy/balance'
@@ -79,11 +80,15 @@ function unlockAll(g: Game): void {
 export function executeTestCode(g: Game, input: string): boolean {
   const code = input.trim().toLowerCase()
   if (!['fkxqsvivo50', 'iseedeadpeople', 'blacksheepwall', 'whosyourdaddy'].includes(code)) return false
-  g.recordAction('test-tool', { tool: code })
-  if (code === 'fkxqsvivo50') g.simulate(50 * 60)
+  if (code === 'fkxqsvivo50') {
+    if (g.state.speedrun) throw new CommandError({ key: 'cmd.msg.normalModeOnly' })
+    g.recordAction('test-tool', { tool: code })
+    g.simulate(50 * 60)
+  }
   else {
     // Stage bulk changes so an invalid preset cannot leave a half-unlocked live save.
     const next = new Game(deserialize(serialize(g.state)))
+    next.recordAction('test-tool', { tool: code })
     if (code === 'iseedeadpeople') discoverAll(next)
     else if (code === 'blacksheepwall') researchAll(next)
     else unlockAll(next)

@@ -975,6 +975,7 @@
  "cmd.msg.added": "Added #{seq}",
  "cmd.msg.constructed": "Constructed {count} shapes",
  "cmd.msg.failed": "Execution failed. Please retry.",
+ "cmd.msg.normalModeOnly": "Time advance is available in normal saves. Speedrun saves advance during foreground play.",
  "cmd.for": "Draw over an inclusive integer range",
  "cmd.msg.loopDone": "Completed {count} iterations. Undo the loop in one step.",
  "studio.cmd.cancel": "Stop",

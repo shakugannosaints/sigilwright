@@ -357,6 +357,7 @@
  "cmd.msg.added": "已添加 #{seq}",
  "cmd.msg.constructed": "已构造 {count} 个图元",
  "cmd.msg.failed": "执行遇到异常，请重试。",
+ "cmd.msg.normalModeOnly": "时间推进适用于普通存档。速通存档按前台游玩时间运行。",
  "cmd.for": "按整数范围循环绘图（包含两端）",
  "cmd.msg.loopDone": "已完成 {count} 次循环，可一次撤销。",
  "studio.cmd.cancel": "停止",

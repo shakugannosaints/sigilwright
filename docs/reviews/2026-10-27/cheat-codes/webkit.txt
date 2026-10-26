@@ -1,0 +1,37 @@
+PASS hidden inputs remain absent from autocomplete
+PASS invalid inputs and loop effects preserve player content
+PASS ordinary save advances fifty minutes
+PASS time advance preserves preview preference
+PASS all named figures and ley configurations are discovered
+PASS all exploration rules and techniques are granted
+PASS discovery retains chapter and research
+PASS repeating discovery preserves resources and upgrade rewards
+PASS all current research is fully granted
+PASS research retains chapter and excludes retired branches
+PASS full unlock completes real graduation and current stars
+PASS full unlock installs a usable production blueprint
+PASS all deployed recursive dependencies remain solved
+PASS successful preparation releases its Worker and pauses previews
+PASS repeated full unlock reuses library identities
+PASS graduated time advance keeps the main thread responsive
+PASS fifty-minute simulation also works with graduated automation
+PASS save reload retains unlock and all gifted library works
+PASS speedrun restriction explains the supported mode
+PASS restricted time advance preserves content and test-tool log
+PASS full unlock works and records the actual operation in speedrun mode
+PASS construct: correct success or intact failed state
+PASS construct: all preparation workers are released
+PASS runtime: correct success or intact failed state
+PASS runtime: all preparation workers are released
+PASS malformed: correct success or intact failed state
+PASS malformed: all preparation workers are released
+PASS hold: correct success or intact failed state
+PASS hold: all preparation workers are released
+PASS hold-time: correct success or intact failed state
+PASS hold-time: all preparation workers are released
+PASS leave-time: correct success or intact failed state
+PASS leave-time: all preparation workers are released
+PASS unsupported: correct success or intact failed state
+PASS unsupported: all preparation workers are released
+PASS no uncaught page exceptions
+{"engine":"webkit","checks":36,"errors":[],"status":"passed","out":"F:\\temp\\codex\\sigilwright-cheat-codes-20261027\\webkit"}

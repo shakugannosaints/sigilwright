@@ -1,0 +1,146 @@
+{
+  "engine": "chromium",
+  "clientDate": "2026-10-27",
+  "version": "0.4.0.7",
+  "checks": [
+    "hidden inputs remain absent from autocomplete",
+    "invalid inputs and loop effects preserve player content",
+    "ordinary save advances fifty minutes",
+    "time advance preserves preview preference",
+    "all named figures and ley configurations are discovered",
+    "all exploration rules and techniques are granted",
+    "discovery retains chapter and research",
+    "repeating discovery preserves resources and upgrade rewards",
+    "all current research is fully granted",
+    "research retains chapter and excludes retired branches",
+    "full unlock completes real graduation and current stars",
+    "full unlock installs a usable production blueprint",
+    "all deployed recursive dependencies remain solved",
+    "successful preparation releases its Worker and pauses previews",
+    "repeated full unlock reuses library identities",
+    "graduated time advance keeps the main thread responsive",
+    "fifty-minute simulation also works with graduated automation",
+    "save reload retains unlock and all gifted library works",
+    "speedrun restriction explains the supported mode",
+    "restricted time advance preserves content and test-tool log",
+    "full unlock works and records the actual operation in speedrun mode",
+    "construct: correct success or intact failed state",
+    "construct: all preparation workers are released",
+    "runtime: correct success or intact failed state",
+    "runtime: all preparation workers are released",
+    "malformed: correct success or intact failed state",
+    "malformed: all preparation workers are released",
+    "hold: correct success or intact failed state",
+    "hold: all preparation workers are released",
+    "hold-time: correct success or intact failed state",
+    "hold-time: all preparation workers are released",
+    "leave-time: correct success or intact failed state",
+    "leave-time: all preparation workers are released",
+    "unsupported: correct success or intact failed state",
+    "unsupported: all preparation workers are released",
+    "no uncaught page exceptions"
+  ],
+  "timings": [
+    {
+      "source": "whosyourdaddy extra",
+      "elapsedMs": 38,
+      "expectedSuccess": false,
+      "mainThreadBeats": 1
+    },
+    {
+      "source": "thereisnospoon",
+      "elapsedMs": 23,
+      "expectedSuccess": false,
+      "mainThreadBeats": 0
+    },
+    {
+      "source": "for i=0..1 { tri; whosyourdaddy }",
+      "elapsedMs": 36,
+      "expectedSuccess": false,
+      "mainThreadBeats": 0
+    },
+    {
+      "source": "FKXQSVIVO50",
+      "elapsedMs": 110,
+      "expectedSuccess": true,
+      "mainThreadBeats": 2
+    },
+    {
+      "source": "ISEEDEADPEOPLE",
+      "elapsedMs": 36,
+      "expectedSuccess": true,
+      "mainThreadBeats": 1
+    },
+    {
+      "source": "iseedeadpeople",
+      "elapsedMs": 25,
+      "expectedSuccess": true,
+      "mainThreadBeats": 0
+    },
+    {
+      "source": "BLACKSHEEPWALL",
+      "elapsedMs": 57,
+      "expectedSuccess": true,
+      "mainThreadBeats": 1
+    },
+    {
+      "source": "WHOSYOURDADDY",
+      "elapsedMs": 1682,
+      "expectedSuccess": true,
+      "mainThreadBeats": 31
+    },
+    {
+      "source": "whosyourdaddy",
+      "elapsedMs": 1084,
+      "expectedSuccess": true,
+      "mainThreadBeats": 22
+    },
+    {
+      "source": "fkxqsvivo50",
+      "elapsedMs": 9890,
+      "expectedSuccess": true,
+      "mainThreadBeats": 197
+    },
+    {
+      "source": "fkxqsvivo50",
+      "elapsedMs": 34,
+      "expectedSuccess": false,
+      "mainThreadBeats": 1
+    },
+    {
+      "source": "whosyourdaddy",
+      "elapsedMs": 1799,
+      "expectedSuccess": true,
+      "mainThreadBeats": 34
+    },
+    {
+      "source": "whosyourdaddy",
+      "elapsedMs": 25,
+      "expectedSuccess": false,
+      "mainThreadBeats": 0
+    },
+    {
+      "source": "whosyourdaddy",
+      "elapsedMs": 54,
+      "expectedSuccess": false,
+      "mainThreadBeats": 1
+    },
+    {
+      "source": "whosyourdaddy",
+      "elapsedMs": 54,
+      "expectedSuccess": false,
+      "mainThreadBeats": 1
+    },
+    {
+      "source": "whosyourdaddy",
+      "elapsedMs": 1820,
+      "expectedSuccess": true,
+      "mainThreadBeats": 5
+    }
+  ],
+  "errors": [],
+  "production": true,
+  "realDevices": 0,
+  "indexSha256": "2f8c6f95ad675b3a6aaaa2118402843cd0c26f955898a80456c27fe9f601773f",
+  "status": "passed"
+}

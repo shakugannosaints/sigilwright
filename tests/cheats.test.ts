@@ -11,6 +11,7 @@ import * as albumPresets from '../src/content/testing/albumPresets'
 import * as productionPresets from '../src/content/testing/productionPresets'
 import { albumMethodShare, albumSignature, albumThreshold, endingReached, GRADUATION_TASKS } from '../src/content/economy/chapter6'
 import { BAL } from '../src/content/economy/balance'
+import { newSpeedrun } from '../src/core/economy/speedrun'
 import { LibrarySummaries } from '../src/ui/blueprint/librarySummaries'
 
 const run = (g: Game, code: string) => runCommand(code, {
@@ -75,6 +76,14 @@ describe('hidden console test inputs', () => {
     for (const id of Object.keys(expected.state.res)) expect(g.state.res[id].eq(expected.state.res[id])).toBe(true)
     expect(g.state.res.mana.gt(0)).toBe(true)
   })
+  it('reports the time-advance restriction in speedrun mode without changing the save or its log', () => {
+    const g = new Game()
+    g.state.speedrun = newSpeedrun()
+    const before = serialize(g.state), result = run(g, 'fkxqsvivo50')
+    expect(result.ok).toBe(false)
+    expect(result.message?.key).toBe('cmd.msg.normalModeOnly')
+    expect(serialize(g.state)).toBe(before)
+  })
   it('discovers every figure, ley configuration, exploration rule and technique only once', () => {
     const g = new Game(), blueprint = JSON.stringify(g.state.blueprint)
     expect(run(g, 'iseedeadpeople').ok).toBe(true)
@@ -104,16 +113,20 @@ describe('hidden console test inputs', () => {
     expect(Object.values(g.state.res).every(v => v.eq(0))).toBe(true)
     expect(g.state.designOrder).toEqual([])
   })
-  it('keeps the live save intact if preset validation fails', () => {
-    const g = new Game(), before = serialize(g.state)
+  it.each([false, true])('keeps the live save intact if preset validation fails, speedrun=%s', speedrun => {
+    const g = new Game()
+    if (speedrun) g.state.speedrun = newSpeedrun()
+    const before = serialize(g.state)
     const preset = vi.spyOn(albumPresets, 'fillTestAlbum').mockImplementationOnce(() => { throw new Error('invalid preset') })
     try {
       expect(run(g, 'whosyourdaddy').ok).toBe(false)
       expect(serialize(g.state)).toBe(before)
     } finally { preset.mockRestore() }
   })
-  it('keeps the live save intact if production preset installation fails', () => {
-    const g = new Game(), before = serialize(g.state)
+  it.each([false, true])('keeps the live save intact if production preset installation fails, speedrun=%s', speedrun => {
+    const g = new Game()
+    if (speedrun) g.state.speedrun = newSpeedrun()
+    const before = serialize(g.state)
     const preset = vi.spyOn(productionPresets, 'fillGraduationProduction').mockImplementationOnce(() => { throw new Error('invalid production') })
     try {
       expect(run(g, 'whosyourdaddy').ok).toBe(false)

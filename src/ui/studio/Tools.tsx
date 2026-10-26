@@ -599,21 +599,24 @@ export function runStudioTestCode(code: string): boolean {
   return true
 }
 export async function runStudioTestCodeAsync(code: string, signal?: AbortSignal): Promise<boolean> {
-  if (code.trim().toLowerCase() !== 'whosyourdaddy') return false
-  if (typeof Worker === 'undefined') return runStudioTestCode(code)
+  const input = code.trim().toLowerCase()
+  if (input !== 'whosyourdaddy' && input !== 'fkxqsvivo50') return false
+  if (typeof Worker === 'undefined' || input === 'fkxqsvivo50' && game.state.speedrun) return runStudioTestCode(code)
   const owner = game, view = useUI.getState().view, release = holdOnlineClock()
   try {
     let prepared = false
     // A finishing editor analysis can legitimately discover a rule while the
     // first snapshot is in flight. Rebase once; never overwrite those changes.
     for (let attempt = 0; attempt < 2 && !prepared; attempt++) {
-      prepared = await prepareTestCode(owner, signal, () => game === owner && useUI.getState().view === view)
+      prepared = await prepareTestCode(owner, signal, () => game === owner && useUI.getState().view === view, input)
       if (game !== owner || useUI.getState().view !== view || signal?.aborted) break
     }
     if (!prepared) throw new Error('Test preparation input changed')
-    useUI.getState().setSettings({ sigilPreviews: false })
-    const current = useStudio.getState()
-    if (!current.designId || !owner.designReady(current.designId)) current.set({ solveEnabled: false })
+    if (input === 'whosyourdaddy') {
+      useUI.getState().setSettings({ sigilPreviews: false })
+      const current = useStudio.getState()
+      if (!current.designId || !owner.designReady(current.designId)) current.set({ solveEnabled: false })
+    }
     saveNow()
     return true
   } finally { release() }

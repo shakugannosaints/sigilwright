@@ -1,5 +1,5 @@
 import { R } from '../registry'
-import type { CommandEnv, CommandResult, ParsedCommand } from './types'
+import { CommandError, type CommandEnv, type CommandResult, type ParsedCommand } from './types'
 import { MAX_LOOP_SHAPES, parseScript } from './script'
 
 export function parseCommand(src: string): ParsedCommand | null {
@@ -23,8 +23,8 @@ export function findCommand(verb: string) {
 export function runCommand(src: string, env: CommandEnv): CommandResult {
   try {
     if (env.runTestCode?.(src)) return { ok: true }
-  } catch {
-    return { ok: false, message: { key: 'cmd.msg.failed' } }
+  } catch (error) {
+    return { ok: false, message: error instanceof CommandError ? error.feedback : { key: 'cmd.msg.failed' } }
   }
   const cmd = parseCommand(src)
   if (!cmd) return { ok: false }
@@ -88,8 +88,9 @@ export async function runCommands(src: string, getEnv: () => CommandEnv, apply: 
       const env = getEnv()
       try {
         last = await env.runTestCodeAsync?.(statement.source) ? { ok: true } : runCommand(statement.source, env)
-      } catch {
-        last = { ok: false, message: { key: options.cancelled?.() ? 'cmd.msg.cancelled' : 'cmd.msg.failed' } }
+      } catch (error) {
+        last = { ok: false, message: options.cancelled?.() ? { key: 'cmd.msg.cancelled' }
+          : error instanceof CommandError ? error.feedback : { key: 'cmd.msg.failed' } }
       }
       if (last.ok) apply(last)
     }

@@ -8,6 +8,7 @@ import { prepareTestCode, type TestCodeReply, type TestCodeRequest } from '../sr
 import { computeTestCode } from '../src/ui/studio/testCode.worker'
 import { runCommands } from '../src/core/commands/parse'
 import { emptyDoc } from '../src/core/sigil/types'
+import { addShape } from '../src/core/sigil/ops'
 
 class FakeWorker {
   static all: FakeWorker[] = []
@@ -23,6 +24,62 @@ class FakeWorker {
 }
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals() })
 function fake() { FakeWorker.all = []; vi.stubGlobal('Worker', FakeWorker) }
+
+it('prepares fifty-minute production with the same native settlement and installs it once', async () => {
+  fake(); vi.spyOn(Date, 'now').mockReturnValue(1700000000000)
+  const g = new Game(), id = g.createDesign('fire', addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: .8, rot: 0 }).doc)
+  g.connect(g.addNode('sigil', 0, 0, id)!, 'fire', 'n1', 'in')
+  const before = serialize(g.state), expected = new Game(restoreSaveSnapshot(before))
+  executeTestCode(expected, 'fkxqsvivo50')
+  const pending = prepareTestCode(g, undefined, () => true, 'fkxqsvivo50')
+  expect(serialize(g.state)).toBe(before)
+  expect(FakeWorker.all[0].request.code).toBe('fkxqsvivo50')
+  FakeWorker.all[0].complete()
+  expect(await pending).toBe(true)
+  expect(serialize(g.state)).toBe(serialize(expected.state))
+  expect(g.state.life.playTime).toBe(3000)
+  FakeWorker.all[0].complete()
+  expect(serialize(g.state)).toBe(serialize(expected.state))
+})
+
+it('cancels time advancement and ignores a late completed result', async () => {
+  fake()
+  const g = new Game(), before = serialize(g.state), abort = new AbortController()
+  const pending = prepareTestCode(g, abort.signal, () => true, 'fkxqsvivo50').catch(error => error.name)
+  abort.abort()
+  expect(await pending).toBe('AbortError')
+  FakeWorker.all[0].complete()
+  expect(serialize(g.state)).toBe(before)
+  expect(FakeWorker.all[0].stopped).toBe(true)
+})
+
+it('retains an autosave checkpoint without discarding a completed time advance', async () => {
+  fake()
+  const g = new Game(), pending = prepareTestCode(g, undefined, () => true, 'fkxqsvivo50')
+  const checkpoint = g.state.lastSeen + 1234
+  g.state.lastSeen = checkpoint
+  FakeWorker.all[0].complete()
+  expect(await pending).toBe(true)
+  expect(g.state.life.playTime).toBe(3000)
+  expect(g.state.lastSeen).toBe(checkpoint)
+})
+
+it('advances the exact live state while preserving gifted star history and historical paid rights', async () => {
+  fake()
+  const g = new Game()
+  g.state.stars = ['s.dawn']; g.state.starHistory = []
+  g.state.upgrades['a.depth'] = 2; g.state.upgrades['rw.depth'] = 1
+  g.invalidate()
+  const expected = Game.fromPreparedSave(restoreSaveSnapshot(serialize(g.state)))
+  executeTestCode(expected, 'fkxqsvivo50')
+  const pending = prepareTestCode(g, undefined, () => true, 'fkxqsvivo50')
+  FakeWorker.all[0].complete()
+  expect(await pending).toBe(true)
+  expect(serialize(g.state)).toBe(serialize(expected.state))
+  expect(g.state.starHistory).toEqual([])
+  expect(g.state.upgrades['a.depth']).toBe(2)
+  expect(g.state.upgrades['rw.depth']).toBe(1)
+})
 
 it.each([false, true])('installs the same complete unlock as the original API only after worker success, speedrun=%s', speedrun => {
   return (async () => {
@@ -55,6 +112,17 @@ it('leaves live input untouched on cancellation, bad replies and failure, with n
   const bad = prepareTestCode(g).catch(error => error.message)
   FakeWorker.all[2].complete({ raw: 'invalid' }); expect(await bad).toBeTruthy()
   expect(serialize(g.state)).toBe(before)
+})
+it.each([null, undefined, 42, 'invalid', {}, { raw: 42 }])('rejects malformed Worker envelopes without throwing from the message handler: %j', async reply => {
+  fake()
+  const g = new Game(), before = serialize(g.state), abort = new AbortController()
+  const pending = prepareTestCode(g, abort.signal).catch(error => error.message)
+  try {
+    expect(() => FakeWorker.all[0].onmessage?.({ data: reply as unknown as TestCodeReply })).not.toThrow()
+    expect(await pending).toContain('Invalid test preparation')
+    expect(FakeWorker.all[0].stopped).toBe(true)
+    expect(serialize(g.state)).toBe(before)
+  } finally { abort.abort() }
 })
 it('restores the exact current snapshot without normalizing gifted star history or running save migrations', () => {
   const g = new Game(); g.state.stars = ['s.dawn']; g.state.starHistory = []

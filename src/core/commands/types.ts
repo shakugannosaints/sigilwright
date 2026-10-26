@@ -31,6 +31,11 @@ export interface CommandResult {
   action?: 'save' | 'undo' | 'redo' | 'fit' | 'clear'
 }
 
+/** A command handler can explain an expected restriction through localized feedback. */
+export class CommandError extends Error {
+  constructor(readonly feedback: NonNullable<CommandResult['message']>) { super(feedback.key) }
+}
+
 export interface CommandDef {
   id: string
   verbs: string[]
