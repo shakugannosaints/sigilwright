@@ -1,0 +1,47 @@
+{
+  "checks": [],
+  "events": [
+    {
+      "type": "pointerdown",
+      "id": 2,
+      "target": "cx-node ready     ",
+      "dragging": false
+    },
+    {
+      "type": "gotpointercapture",
+      "id": 2,
+      "target": "cx-node ready     ",
+      "dragging": false
+    },
+    {
+      "type": "lostpointercapture",
+      "id": 2,
+      "target": "cx-node ready     ",
+      "dragging": true
+    },
+    {
+      "type": "gotpointercapture",
+      "id": 2,
+      "target": "pan-canvas grabbing cx-body cx-research-canvas",
+      "dragging": true
+    }
+  ],
+  "errors": [],
+  "drag": {
+    "before": {
+      "x": -378,
+      "y": -2255.5,
+      "k": 1
+    },
+    "first": {
+      "x": -390,
+      "y": -2263.5,
+      "k": 1
+    },
+    "second": {
+      "x": -390,
+      "y": -2263.5,
+      "k": 1
+    }
+  }
+}

@@ -223,7 +223,11 @@ export function PanCanvas({ children, fill = false, resetKey, focus, pad = 28, m
   return (
     <div ref={vp} className={`pan-canvas ${grabbing ? 'grabbing' : ''} ${className}`}
       onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={endDrag} onPointerCancel={cancelInput}
-      onLostPointerCapture={e => { if (touches.current.has(e.pointerId) || drag.current?.id === e.pointerId) cancelInput() }}
+      onLostPointerCapture={e => {
+        // Touch starts with implicit capture on the card under the finger. Its
+        // loss bubbles here when dragging transfers capture to this frame.
+        if (e.target === e.currentTarget && (touches.current.has(e.pointerId) || drag.current?.id === e.pointerId)) cancelInput()
+      }}
       onClickCapture={onClickCapture} onAuxClick={e => e.button === 1 && e.preventDefault()}>
       <div ref={ct} className="pan-content"
         style={{ width: fill ? Math.max(0, size.vw - 2 * pad) : 'max-content', transform: `translate(${shown.x}px, ${shown.y}px) scale(${shown.k})` }}>

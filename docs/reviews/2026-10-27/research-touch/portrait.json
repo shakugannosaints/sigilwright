@@ -1,0 +1,302 @@
+{
+  "caseIndex": 0,
+  "checks": [
+    "card-origin touch drag continues after capture transfers to canvas",
+    "drag preserves research, funds and goal",
+    "drag does not open research drawer",
+    "release ends grabbing",
+    "fresh tap still opens research details",
+    "two fingers zoom research tree",
+    "remaining finger does not jump after pinch",
+    "pinch releases cleanly",
+    "actual canvas capture loss cancels drag",
+    "native touch cancellation ends grabbing",
+    "window blur cancels active drag",
+    "desktop mouse drag remains functional",
+    "no browser errors"
+  ],
+  "events": [
+    {
+      "type": "pointerdown",
+      "id": 2,
+      "target": "cx-cost",
+      "dragging": false
+    },
+    {
+      "type": "gotpointercapture",
+      "id": 2,
+      "target": "cx-cost",
+      "dragging": false
+    },
+    {
+      "type": "lostpointercapture",
+      "id": 2,
+      "target": "cx-cost",
+      "dragging": true
+    },
+    {
+      "type": "gotpointercapture",
+      "id": 2,
+      "target": "pan-canvas grabbing cx-body cx-research-canvas",
+      "dragging": true
+    },
+    {
+      "type": "pointerup",
+      "id": 2,
+      "target": "pan-canvas grabbing cx-body cx-research-canvas",
+      "dragging": true
+    },
+    {
+      "type": "lostpointercapture",
+      "id": 2,
+      "target": "pan-canvas  cx-body cx-research-canvas",
+      "dragging": false
+    },
+    {
+      "type": "pointerdown",
+      "id": 3,
+      "target": "cx-node ready     ",
+      "dragging": false
+    },
+    {
+      "type": "gotpointercapture",
+      "id": 3,
+      "target": "cx-node ready     ",
+      "dragging": false
+    },
+    {
+      "type": "pointerup",
+      "id": 3,
+      "target": "cx-node ready     ",
+      "dragging": false
+    },
+    {
+      "type": "lostpointercapture",
+      "id": 3,
+      "target": "cx-node ready     ",
+      "dragging": false
+    },
+    {
+      "type": "pointerdown",
+      "id": 4,
+      "target": "cx-node ready afford     ",
+      "dragging": false
+    },
+    {
+      "type": "pointerdown",
+      "id": 5,
+      "target": "cx-tree",
+      "dragging": false
+    },
+    {
+      "type": "gotpointercapture",
+      "id": 5,
+      "target": "pan-canvas grabbing cx-body cx-research-canvas",
+      "dragging": true
+    },
+    {
+      "type": "gotpointercapture",
+      "id": 4,
+      "target": "cx-node ready afford     ",
+      "dragging": true
+    },
+    {
+      "type": "pointerup",
+      "id": 4,
+      "target": "cx-node ready afford     ",
+      "dragging": true
+    },
+    {
+      "type": "lostpointercapture",
+      "id": 4,
+      "target": "cx-node ready afford     ",
+      "dragging": true
+    },
+    {
+      "type": "pointerdown",
+      "id": 6,
+      "target": "cx-node ready afford     ",
+      "dragging": true
+    },
+    {
+      "type": "gotpointercapture",
+      "id": 6,
+      "target": "pan-canvas grabbing cx-body cx-research-canvas",
+      "dragging": true
+    },
+    {
+      "type": "pointerup",
+      "id": 6,
+      "target": "pan-canvas grabbing cx-body cx-research-canvas",
+      "dragging": true
+    },
+    {
+      "type": "lostpointercapture",
+      "id": 6,
+      "target": "pan-canvas grabbing cx-body cx-research-canvas",
+      "dragging": true
+    },
+    {
+      "type": "pointerup",
+      "id": 5,
+      "target": "pan-canvas grabbing cx-body cx-research-canvas",
+      "dragging": true
+    },
+    {
+      "type": "lostpointercapture",
+      "id": 5,
+      "target": "pan-canvas  cx-body cx-research-canvas",
+      "dragging": false
+    },
+    {
+      "type": "pointerdown",
+      "id": 7,
+      "target": "cx-node ready afford     ",
+      "dragging": false
+    },
+    {
+      "type": "gotpointercapture",
+      "id": 7,
+      "target": "cx-node ready afford     ",
+      "dragging": false
+    },
+    {
+      "type": "lostpointercapture",
+      "id": 7,
+      "target": "cx-node ready afford     ",
+      "dragging": true
+    },
+    {
+      "type": "gotpointercapture",
+      "id": 7,
+      "target": "pan-canvas grabbing cx-body cx-research-canvas",
+      "dragging": true
+    },
+    {
+      "type": "lostpointercapture",
+      "id": 7,
+      "target": "pan-canvas grabbing cx-body cx-research-canvas",
+      "dragging": true
+    },
+    {
+      "type": "pointercancel",
+      "id": 7,
+      "target": "cx-node ready afford     ",
+      "dragging": false
+    },
+    {
+      "type": "pointerdown",
+      "id": 8,
+      "target": "cx-node ready afford     ",
+      "dragging": false
+    },
+    {
+      "type": "gotpointercapture",
+      "id": 8,
+      "target": "cx-node ready afford     ",
+      "dragging": false
+    },
+    {
+      "type": "lostpointercapture",
+      "id": 8,
+      "target": "cx-node ready afford     ",
+      "dragging": true
+    },
+    {
+      "type": "gotpointercapture",
+      "id": 8,
+      "target": "pan-canvas grabbing cx-body cx-research-canvas",
+      "dragging": true
+    },
+    {
+      "type": "pointercancel",
+      "id": 8,
+      "target": "pan-canvas grabbing cx-body cx-research-canvas",
+      "dragging": true
+    },
+    {
+      "type": "lostpointercapture",
+      "id": 8,
+      "target": "pan-canvas  cx-body cx-research-canvas",
+      "dragging": false
+    },
+    {
+      "type": "pointerdown",
+      "id": 9,
+      "target": "cx-cost",
+      "dragging": false
+    },
+    {
+      "type": "gotpointercapture",
+      "id": 9,
+      "target": "cx-cost",
+      "dragging": false
+    },
+    {
+      "type": "lostpointercapture",
+      "id": 9,
+      "target": "cx-cost",
+      "dragging": false
+    },
+    {
+      "type": "gotpointercapture",
+      "id": 9,
+      "target": "pan-canvas  cx-body cx-research-canvas",
+      "dragging": false
+    },
+    {
+      "type": "pointerup",
+      "id": 9,
+      "target": "pan-canvas  cx-body cx-research-canvas",
+      "dragging": false
+    },
+    {
+      "type": "lostpointercapture",
+      "id": 9,
+      "target": "pan-canvas  cx-body cx-research-canvas",
+      "dragging": false
+    },
+    {
+      "type": "pointerdown",
+      "id": 1,
+      "target": "cx-node ready     ",
+      "dragging": false
+    },
+    {
+      "type": "gotpointercapture",
+      "id": 1,
+      "target": "pan-canvas grabbing cx-body cx-research-canvas",
+      "dragging": true
+    },
+    {
+      "type": "pointerup",
+      "id": 1,
+      "target": "pan-canvas grabbing cx-body cx-research-canvas",
+      "dragging": true
+    },
+    {
+      "type": "lostpointercapture",
+      "id": 1,
+      "target": "pan-canvas  cx-body cx-research-canvas",
+      "dragging": false
+    }
+  ],
+  "errors": [],
+  "drag": {
+    "before": {
+      "x": -378,
+      "y": -2255.5,
+      "k": 1
+    },
+    "first": {
+      "x": -390,
+      "y": -2263.5,
+      "k": 1
+    },
+    "second": {
+      "x": -450,
+      "y": -2303.5,
+      "k": 1
+    }
+  }
+}
