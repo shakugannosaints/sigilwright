@@ -491,5 +491,12 @@
   "三指介入后的手势衔接": "Navigation after a third contact",
   "当前多指序列完整结束后即可开始新的双指导航，保持触屏平移与缩放连续顺畅。": "A fresh two-finger gesture can begin once all contacts in the current sequence have lifted, keeping touch navigation responsive.",
   "跨系统语言的 Wiki 搜索": "Wiki search across system locales",
-  "英文关键词使用一致的大小写归一化，系统语言设置变化时仍可定位对应词句。": "English keywords use consistent case normalization, so changing the system locale preserves matching passages."
+  "英文关键词使用一致的大小写归一化，系统语言设置变化时仍可定位对应词句。": "English keywords use consistent case normalization, so changing the system locale preserves matching passages.",
+  "研究卡片拖动恢复": "Research card dragging restored",
+  "修复手机上从研究卡片起拖时画布只移动一点便停止的问题，持续拖动、双指缩放和松手后的点击恢复正常。": "Fixed the research canvas stopping after a small movement when dragging from a card on a phone. Continuous dragging, pinch zoom and tapping after release now work correctly.",
+  "测试工具修复": "Test tool fixes",
+  "时间推进在后台计算": "Time advance runs in the background",
+  "普通存档的时间推进使用后台线程，计算期间可取消或离开页面；速通存档显示适用模式提示。": "Time advance in normal saves runs in a background worker and can be cancelled or left by navigating away. Speedrun saves display a mode restriction message.",
+  "测试操作完整提交": "Test operations commit together",
+  "修复解锁准备失败时遗留速通操作记录的问题，并完善后台异常回复与存档状态校验。准备完成后统一提交结果。": "Fixed failed unlock preparation leaving an action in the speedrun log. Improved handling of invalid worker replies and save-state validation. Results are committed together once preparation succeeds."
 }
