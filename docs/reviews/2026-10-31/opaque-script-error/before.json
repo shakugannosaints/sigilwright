@@ -1,0 +1,44 @@
+{
+  "inputSha256": "f007a98c7a65abd1aed14a0b889e35f96e499ec1e107264989a6838592960644",
+  "checks": [
+    "all compressed records decode",
+    "complete manifest joins",
+    "native deserializer preserves all designs and progress",
+    "supplied save reaches enabled continue button",
+    "save runs without a fatal recovery screen",
+    "loaded save retains all eleven works",
+    "browser delivers exact opaque Script error envelope",
+    "original recovery file remains byte-identical"
+  ],
+  "nativeErrors": [
+    {
+      "message": "Script error.",
+      "filename": "",
+      "lineno": 0,
+      "colno": 0,
+      "hasError": false
+    }
+  ],
+  "pageErrors": [
+    "isolated external script exception"
+  ],
+  "save": {
+    "schema": 18,
+    "economyVersion": 17,
+    "ward": 4,
+    "designs": 11,
+    "blueprintNodes": 27,
+    "blueprintLinks": 65,
+    "draft": true,
+    "heritage": true
+  },
+  "loaded": {
+    "canPlay": true,
+    "status": {
+      "phase": "saved",
+      "lastSaved": 1793446521020
+    },
+    "ward": 4,
+    "designs": 11
+  }
+}

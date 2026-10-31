@@ -15,7 +15,7 @@ class Element {
   focus(){}
 }
 class Script extends Element {src='';type='';constructor(){super('script')}}
-class ScriptError {constructor(readonly filename:string,readonly error:Error|null,readonly message=error?.message??''){}}
+class ScriptError {constructor(readonly filename:string,readonly error:Error|null,readonly message=error?.message??'',readonly lineno=0,readonly colno=0){}}
 let panel:Element,host:Element,listeners:Map<string,(event:unknown)=>void>
 const stop=vi.fn()
 beforeEach(()=>{
@@ -34,6 +34,33 @@ const resourceError=(src:string,type='')=>{const target=new Script();target.src=
 const diagnostic=()=>JSON.parse(panel.children.find(child=>child.tag==='textarea')!.value)
 
 describe('startup recovery and hosting scripts',()=>{
+  it.each(['Script error.','Script error'])('keeps an opaque cross-origin notice nonfatal: %s',message=>{
+    const guard=createStartupGuard();guard.attach({stop,backup:async()=>({})})
+    listeners.get('error')!(new ScriptError('',null,message))
+    expect(guard.failed).toBe(false)
+    guard.ready();listeners.get('error')!(new ScriptError('',null,message))
+    expect(guard.failed).toBe(false);expect(panel.hidden).toBe(true);expect(host.hidden).toBe(false);expect(stop).not.toHaveBeenCalled()
+  })
+  it.each([
+    new ScriptError('https://sigilwright.manus.game/assets/game.js',null,'Script error.'),
+    new ScriptError('',new Error('Script error.')),
+    new ScriptError('',null,'Script error.',12,0),
+    new ScriptError('',null,'Script error.',0,8),
+  ])('retains fatal handling when a Script error has source details: %j',event=>{
+    const guard=createStartupGuard();guard.attach({stop,backup:async()=>({})});guard.ready()
+    listeners.get('error')!(event)
+    expect(guard.failed).toBe(true);expect(stop).toHaveBeenCalledOnce()
+  })
+  it('still times out when an opaque notice precedes an unfinished startup',()=>{
+    const guard=createStartupGuard();listeners.get('error')!(new ScriptError('',null,'Script error.'))
+    vi.advanceTimersByTime(STARTUP_TIMEOUT_MS);expect(guard.failed).toBe(true)
+  })
+  it.each(['explicit','rejection'])('retains recovery for a %s Script error value',kind=>{
+    const guard=createStartupGuard()
+    if(kind==='explicit')guard.fail('Script error.')
+    else listeners.get('unhandledrejection')!({reason:'Script error.'})
+    expect(guard.failed).toBe(true)
+  })
   it('shows the exact warning and cancels clearing without touching storage',()=>{
     const guard=createStartupGuard();guard.fail(new Error('fixture'))
     const danger=panel.children.find(child=>child.tag==='section')!

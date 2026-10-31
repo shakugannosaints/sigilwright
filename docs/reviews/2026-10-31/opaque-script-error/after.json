@@ -1,0 +1,53 @@
+{
+  "inputSha256": "f007a98c7a65abd1aed14a0b889e35f96e499ec1e107264989a6838592960644",
+  "checks": [
+    "all compressed records decode",
+    "complete manifest joins",
+    "native deserializer preserves all designs and progress",
+    "supplied save reaches enabled continue button",
+    "save runs without a fatal recovery screen",
+    "loaded save retains all eleven works",
+    "loading supplied save emits no uncaught game errors",
+    "browser delivers exact opaque Script error envelope",
+    "opaque external error keeps loaded game running",
+    "research navigation remains interactive after opaque error",
+    "real game exception still stops and exposes recovery",
+    "original recovery file remains byte-identical"
+  ],
+  "nativeErrors": [
+    {
+      "message": "Script error.",
+      "filename": "",
+      "lineno": 0,
+      "colno": 0,
+      "hasError": false
+    }
+  ],
+  "pageErrors": [
+    "isolated external script exception",
+    "isolated real game exception"
+  ],
+  "save": {
+    "schema": 18,
+    "economyVersion": 17,
+    "ward": 4,
+    "designs": 11,
+    "blueprintNodes": 27,
+    "blueprintLinks": 65,
+    "draft": true,
+    "heritage": true
+  },
+  "loaded": {
+    "canPlay": true,
+    "status": {
+      "phase": "saved",
+      "lastSaved": 1793446550873.5
+    },
+    "ward": 4,
+    "designs": 11
+  },
+  "finalInterface": {
+    "title": false,
+    "alert": "{\n  \"at\": \"2026-10-31T11:36:04.850Z\",\n  \"url\": \"http://127.0.0.1:3214/\",\n  \"browser\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36 Edg/156.0.0.0\",\n  \"error\": \"Error: isolated real game exception\\n    at eval (eval at evaluate (:311:30), <anonymous>:1:34)\",\n  \"startup\": {\n    \"elapsedMs\": 43744,\n    \"phases\": [\n      {\n        \"name\": \"loading-game-module\",\n        \"afterMs\": 1\n      },\n      {\n        \"name\": \"game-module-loaded\",\n        \"afterMs\": 1645\n      },\n      {\n        \"name\": \"runtime-attached\",\n        \"afterMs\": 1645\n      },\n      {\n        \"name\": \"render-requested\",\n        \"afterMs\": 1650\n      },\n      {\n        \"name\": \"interface-mounted\",\n        \"afterMs\": 1875\n      }\n    ],\n    \"saveReaderAvailable\": true,\n    \"readyState\": \"complete\",\n    \"resources\": [\n      {\n        \"url\": \"http://127.0.0.1:3214/src/core/sigil/analyze.ts\",\n        \"type\": \"script\",\n        \"durationMs\": 578,\n        \"transferBytes\": 51695\n      },\n      {\n        \"url\": \"http://127.0.0.1:3214/src/core/events/bus.ts\",\n        \"type\": \"script\",\n        \"durationMs\": 578,\n        \"transferBytes\": 2672\n      },\n      {\n        \"url\": \"http://127.0.0.1:3214/src/core/steps.ts\",\n        \"type\": \"script\",\n        \"durationMs\": 579,\n        \"transferBytes\": 5628\n      },\n      {\n        \"url\": \"http://127.0.0.1:3214/src/core/sigil/sub-contract.ts\",\n        \"type\": \"script\",\n        \"durationMs\": 580,\n        \"transferBytes\": 20924\n      },\n      {\n        \"url\": \"http://127.0.0.1:3214/src/core/sigil/economy.ts\",\n        \"type\": \"script\",\n        \"durationMs\": 591,\n        \"transferBytes\": 91010\n      },\n      {\n        \"url\": \"http://127.0.0.1:3214/src/core/sigil/sub-inspection.ts\",\n        \"type\": \"script\",\n        \"durationMs\": 594,\n        \"transferBytes\": 12313\n      },\n      {\n        \"url\": \"http://127.0.0.1:3214/src/core/sigil/reference-geometry.ts\",\n        \"type\": \"script\",\n        \"durationMs\": 596,\n        \"transferBytes\": 7746\n      },\n      {\n        \"url\": \"http://127.0.0.1:3214/src/core/sigil/cache-weight.ts\",\n        \"type\": \"script\",\n        \"durationMs\": 597,\n        \"transferBytes\": 4096\n      },\n      {\n        \"url\": \"http://127.0.0.1:3214/src/core/economy/cost.ts\",\n        \"type\": \"script\",\n        \"durationMs\": 597,\n        \"transferBytes\": 11863\n      },\n      {\n        \"url\": \"http://127.0.0.1:3214/src/core/economy/research-discovery.ts\",\n        \"type\": \"script\",\n        \"durationMs\": 598,\n        \"transferBytes\": 4586\n      },\n      {\n        \"url\": \"http://127.0.0.1:3214/src/core/economy/goals.ts\",\n        \"type\": \"script\",\n        \"durationMs\": 600,\n        \"transferBytes\": 14993\n      },\n      {\n        \"url\": \"http://127.0.0.1:3214/src/core/graph/solve.ts\",\n        \"type\": \"script\",\n        \"durationMs\": 602,\n        \"transferBytes\": 13255\n      },\n      {\n        \"url\": \"http://127.0.0.1:3214/src/core/graph/types.ts\",\n        \"type\": \"script\",\n        \"durationMs\": 604,\n        \"transferBytes\": 23581\n      },\n      {\n        \"url\": \"http://127.0.0.1:3214/src/core/graph/routing.ts\",\n        \"type\": \"script\",\n        \"durationMs\": 604,\n        \"transferBytes\": 2172\n      },\n      {\n        \"url\": \"http://127.0.0.1:3214/src/core/save/retiredInfinity.ts\",\n        \"type\": \"script\",\n        \"durationMs\": 611,\n        \"transferBytes\": 8532\n      },\n      {\n        \"url\": \"http://127.0.0.1:3214/src/core/save/retiredStage.ts\",\n        \"type\": \"script\",\n        \"durationMs\": 613,\n        \"transferBytes\": 10466\n      },\n      {\n        \"url\": \"http://127.0.0.1:3214/src/core/economy/reset.ts\",\n        \"type\": \"script\",\n        \"durationMs\": 614,\n        \"transferBytes\": 10637\n      },\n      {\n        \"url\": \"http://127.0.0.1:3214/src/core/economy/prestige-ledger.ts\",\n        \"type\": \"script\",\n        \"durationMs\": 616,\n        \"transferBytes\": 12520\n      },\n      {\n        \"url\": \"http://127.0.0.1:3214/src/core/economy/supply.ts\",\n        \"type\": \"script\",\n        \"durationMs\": 617,\n        \"transferBytes\": 25561\n      },\n      {\n        \"url\": \"http://127.0.0.1:3214/src/core/economy/speedrun.ts\",\n        \"type\": \"script\",\n        \"durationMs\": 617,\n        \"transferBytes\": 14225\n      },\n      {\n        \"url\": \"http://127.0.0.1:3214/src/core/ink/progression.ts\",\n        \"type\": \"script\",\n        \"durationMs\": 626,\n        \"transferBytes\": 5492\n      },\n      {\n        \"url\": \"http://127.0.0.1:3214/src/core/ink/types.ts\",\n        \"type\": \"script\",\n        \"durationMs\": 629,\n        \"transferBytes\": 3184\n      },\n      {\n        \"url\": \"http://127.0.0.1:3214/src/core/ink/processing.ts\",\n        \"type\": \"script\",\n        \"durationMs\": 630,\n        \"transferBytes\": 15689\n      },\n      {\n        \"url\": \"http://127.0.0.1:3214/src/core/ink/pigment.ts\",\n        \"type\": \"script\",\n        \"durationMs\": 632,\n        \"transferBytes\": 33665\n      },\n      {\n        \"url\": \"http://127.0.0.1:3214/src/core/economy/types.ts\",\n        \"type\": \"script\",\n        \"durationMs\": 633,\n        \"transferBytes\": 24362\n      },\n      {\n        \"url\": \"http://127.0.0.1:3214/src/core/paint/profile.ts\",\n        \"type\": \"script\",\n        \"durationMs\": 635,\n        \"transferBytes\": 14308\n      },\n      {\n        \"url\": \"http://127.0.0.1:3214/src/core/ink/trials.ts\",\n        \"type\": \"script\",\n        \"durationMs\": 635,\n        \"transferBytes\": 10075\n      },\n      {\n        \"url\": \"http://127.0.0.1:3214/src/core/save/limits.ts\",\n        \"type\": \"script\",\n        \"durationMs\": 643,\n        \"transferBytes\": 4141\n      },\n      {\n        \"url\": \"http://127.0.0.1:3214/src/core/paint/drawing.ts\",\n        \"type\": \"script\",\n        \"durationMs\": 649,\n        \"transferBytes\": 28189\n      },\n      {\n        \"url\": \"http://127.0.0.1:3214/src/core/sigil/inscription.ts\",\n        \"type\": \"script\",\n        \"durationMs\": 651,\n        \"transferBytes\": 23036\n      },\n      {\n        \"url\": \"http://127.0.0.1:3214/src/core/save/validate.ts\",\n        \"type\": \"script\",\n        \"durationMs\": 651,\n        \"transferBytes\": 37604\n      },\n      {\n        \"url\": \"http://127.0.0.1:3214/src/core/save/chapterMigration.ts\",\n        \"type\": \"script\",\n        \"durationMs\": 651,\n        \"transferBytes\": 1529\n      }\n    ],\n    \"preloads\": []\n  }\n}"
+  }
+}

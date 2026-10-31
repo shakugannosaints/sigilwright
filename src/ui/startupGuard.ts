@@ -76,6 +76,10 @@ export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
   const onError=(event:ErrorEvent|Event)=>{
     if(event instanceof ErrorEvent){
       if(isExtensionFailure(event.error,event.filename))return
+      // Cross-origin classic scripts without CORS expose only this opaque
+      // browser notice. It cannot identify a game exception; keep native error
+      // reporting and the startup watchdog, rather than stopping a healthy app.
+      if(event.error==null&&!event.filename&&!event.lineno&&!event.colno&&(event.message==='Script error.'||event.message==='Script error'))return
       // Browser delivery notices defer unfinished layout observations to another
       // frame; they are not thrown callback exceptions. Keep native reporting,
       // but never unmount the game for these two exact notices without a thrown
