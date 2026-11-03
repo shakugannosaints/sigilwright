@@ -15,13 +15,12 @@ function statusText(status: ReturnType<typeof saveStatus>) {
 
 export function SaveStatusButton() {
   useLocale()
-  const status = useSyncExternalStore(onSaveStatusChanged, saveStatus)
-  const label=statusText(status)+(status.phase==='saving'?` · ${t('save.status.pending')}`:'')
-  return <button className="btn ghost icon save-status-button" data-save-phase={status.phase} aria-label={label} title={label}
+  const label=t('settings.slots.title')
+  return <button className="btn ghost icon save-status-button" aria-label={label} title={label}
     onClick={() => useUI.getState().setModal({ kind: 'settings', tab: 'save' })}><Icon name="save" size={17} /></button>
 }
 
-/** Detailed write confirmation is available from the stable save entry. */
+/** Write details are shown only when the player opens save management. */
 export function SaveStatusDetails() {
   useLocale()
   const status=useSyncExternalStore(onSaveStatusChanged,saveStatus)

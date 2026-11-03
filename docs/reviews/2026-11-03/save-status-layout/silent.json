@@ -1,0 +1,329 @@
+{
+  "stable": true,
+  "cases": [
+    {
+      "width": 390,
+      "height": 844,
+      "touch": true,
+      "locale": "zh-CN",
+      "fontScale": 1,
+      "journal": {
+        "phases": [
+          {
+            "phase": "journal",
+            "lastSaved": 1793693853587,
+            "at": 5263.4000000003725
+          },
+          {
+            "phase": "saved",
+            "lastSaved": 1793693853587,
+            "at": 5864.9000000003725
+          }
+        ],
+        "yShift": 0,
+        "heightShift": 0,
+        "framesByPhase": {
+          "journal": {
+            "phase": "journal",
+            "y": 99,
+            "height": 691,
+            "bar": 0
+          },
+          "saved": {
+            "phase": "saved",
+            "y": 99,
+            "height": 691,
+            "bar": 0
+          }
+        },
+        "frameCount": 61
+      },
+      "database-only": {
+        "phases": [
+          {
+            "phase": "saving",
+            "lastSaved": 1793693853587,
+            "at": 6295.9000000003725
+          },
+          {
+            "phase": "saved",
+            "lastSaved": 1793693854617,
+            "at": 6896.9000000003725
+          }
+        ],
+        "yShift": 0,
+        "heightShift": 0,
+        "framesByPhase": {
+          "saving": {
+            "phase": "saving",
+            "y": 99,
+            "height": 691,
+            "bar": 0
+          },
+          "saved": {
+            "phase": "saved",
+            "y": 99,
+            "height": 691,
+            "bar": 0
+          }
+        },
+        "frameCount": 61
+      }
+    },
+    {
+      "width": 900,
+      "height": 700,
+      "touch": false,
+      "locale": "en-US",
+      "fontScale": 1.5,
+      "journal": {
+        "phases": [
+          {
+            "phase": "journal",
+            "lastSaved": 1793693860650,
+            "at": 3875.0999999996275
+          },
+          {
+            "phase": "saved",
+            "lastSaved": 1793693860650,
+            "at": 4477
+          }
+        ],
+        "yShift": 0,
+        "heightShift": 0,
+        "framesByPhase": {
+          "journal": {
+            "phase": "journal",
+            "y": 140.390625,
+            "height": 559.609375,
+            "bar": 0
+          },
+          "saved": {
+            "phase": "saved",
+            "y": 140.390625,
+            "height": 559.609375,
+            "bar": 0
+          }
+        },
+        "frameCount": 61
+      },
+      "database-only": {
+        "phases": [
+          {
+            "phase": "saving",
+            "lastSaved": 1793693860650,
+            "at": 4907.5999999996275
+          },
+          {
+            "phase": "saved",
+            "lastSaved": 1793693861575.6,
+            "at": 5509.4000000003725
+          }
+        ],
+        "yShift": 0,
+        "heightShift": 0,
+        "framesByPhase": {
+          "saving": {
+            "phase": "saving",
+            "y": 140.390625,
+            "height": 559.609375,
+            "bar": 0
+          },
+          "saved": {
+            "phase": "saved",
+            "y": 140.390625,
+            "height": 559.609375,
+            "bar": 0
+          }
+        },
+        "frameCount": 60
+      }
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "touch": true,
+      "locale": "en-US",
+      "fontScale": 1.5,
+      "journal": {
+        "phases": [
+          {
+            "phase": "journal",
+            "lastSaved": 1793693867685,
+            "at": 3817.60000000149
+          },
+          {
+            "phase": "saved",
+            "lastSaved": 1793693867685,
+            "at": 4419.700000001118
+          }
+        ],
+        "yShift": 0,
+        "heightShift": 0,
+        "framesByPhase": {
+          "journal": {
+            "phase": "journal",
+            "y": 44,
+            "height": 302,
+            "bar": 0
+          },
+          "saved": {
+            "phase": "saved",
+            "y": 44,
+            "height": 302,
+            "bar": 0
+          }
+        },
+        "frameCount": 60
+      },
+      "database-only": {
+        "phases": [
+          {
+            "phase": "saving",
+            "lastSaved": 1793693867685,
+            "at": 4839.9000000003725
+          },
+          {
+            "phase": "saved",
+            "lastSaved": 1793693868705,
+            "at": 5441.700000001118
+          }
+        ],
+        "yShift": 0,
+        "heightShift": 0,
+        "framesByPhase": {
+          "saving": {
+            "phase": "saving",
+            "y": 44,
+            "height": 302,
+            "bar": 0
+          },
+          "saved": {
+            "phase": "saved",
+            "y": 44,
+            "height": 302,
+            "bar": 0
+          }
+        },
+        "frameCount": 61
+      }
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "touch": false,
+      "locale": "zh-CN",
+      "fontScale": 1,
+      "journal": {
+        "phases": [
+          {
+            "phase": "journal",
+            "lastSaved": 1793693874645.2,
+            "at": 3954.699999999255
+          },
+          {
+            "phase": "saved",
+            "lastSaved": 1793693874645.2,
+            "at": 4556
+          }
+        ],
+        "yShift": 0,
+        "heightShift": 0,
+        "framesByPhase": {
+          "journal": {
+            "phase": "journal",
+            "y": 96.578125,
+            "height": 803.421875,
+            "bar": 0
+          },
+          "saved": {
+            "phase": "saved",
+            "y": 96.578125,
+            "height": 803.421875,
+            "bar": 0
+          }
+        },
+        "frameCount": 61
+      },
+      "database-only": {
+        "phases": [
+          {
+            "phase": "saving",
+            "lastSaved": 1793693874645.2,
+            "at": 4977
+          },
+          {
+            "phase": "saved",
+            "lastSaved": 1793693875646,
+            "at": 5578
+          }
+        ],
+        "yShift": 0,
+        "heightShift": 0,
+        "framesByPhase": {
+          "saving": {
+            "phase": "saving",
+            "y": 96.578125,
+            "height": 803.421875,
+            "bar": 0
+          },
+          "saved": {
+            "phase": "saved",
+            "y": 96.578125,
+            "height": 803.421875,
+            "bar": 0
+          }
+        },
+        "frameCount": 61
+      }
+    }
+  ],
+  "errors": [],
+  "checks": [
+    "390/zh-CN/journal: no automatic save indicator change",
+    "390/zh-CN/journal: save acknowledged",
+    "390/zh-CN/journal: no automatic saved confirmation",
+    "390/zh-CN/journal: no playfield layout shift",
+    "390/zh-CN/database-only: no automatic save indicator change",
+    "390/zh-CN/database-only: save acknowledged",
+    "390/zh-CN/database-only: no automatic saved confirmation",
+    "390/zh-CN/database-only: no playfield layout shift",
+    "390: stable save entry remains visible",
+    "390: detailed confirmation remains accessible",
+    "390: genuine storage failure remains visible",
+    "900/en-US/journal: no automatic save indicator change",
+    "900/en-US/journal: save acknowledged",
+    "900/en-US/journal: no automatic saved confirmation",
+    "900/en-US/journal: no playfield layout shift",
+    "900/en-US/database-only: no automatic save indicator change",
+    "900/en-US/database-only: save acknowledged",
+    "900/en-US/database-only: no automatic saved confirmation",
+    "900/en-US/database-only: no playfield layout shift",
+    "900: stable save entry remains visible",
+    "900: detailed confirmation remains accessible",
+    "900: genuine storage failure remains visible",
+    "844/en-US/journal: no automatic save indicator change",
+    "844/en-US/journal: save acknowledged",
+    "844/en-US/journal: no automatic saved confirmation",
+    "844/en-US/journal: no playfield layout shift",
+    "844/en-US/database-only: no automatic save indicator change",
+    "844/en-US/database-only: save acknowledged",
+    "844/en-US/database-only: no automatic saved confirmation",
+    "844/en-US/database-only: no playfield layout shift",
+    "844: stable save entry remains visible",
+    "844: detailed confirmation remains accessible",
+    "844: genuine storage failure remains visible",
+    "1440/zh-CN/journal: no automatic save indicator change",
+    "1440/zh-CN/journal: save acknowledged",
+    "1440/zh-CN/journal: no automatic saved confirmation",
+    "1440/zh-CN/journal: no playfield layout shift",
+    "1440/zh-CN/database-only: no automatic save indicator change",
+    "1440/zh-CN/database-only: save acknowledged",
+    "1440/zh-CN/database-only: no automatic saved confirmation",
+    "1440/zh-CN/database-only: no playfield layout shift",
+    "1440: stable save entry remains visible",
+    "1440: detailed confirmation remains accessible",
+    "1440: genuine storage failure remains visible",
+    "no unhandled browser errors"
+  ]
+}

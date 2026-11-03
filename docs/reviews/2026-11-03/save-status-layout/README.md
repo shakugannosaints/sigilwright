@@ -28,3 +28,9 @@ Edge 无头浏览器、隔离存档，真实 `saveNow → 恢复日志 → Worke
 `tests/background-saves.test.ts`、`tests/save-transport.test.ts`、`tests/save-recovery-runtime.test.ts` 共 49 项通过；`pnpm lint`、`pnpm build` 通过。
 
 复现：`node tools/audits/save-status-layout.mjs http://127.0.0.1:3221 F:/temp/codex/save-status-layout`；设置 `EXPECT_STABLE=1` 验证修复后的四种尺寸及故障路径。本次只验证本地 Edge，Safari／Android 真机待验证，未部署，版本号保持 0.4.0.7。
+
+## 后续调整：取消普通自动保存提示
+
+按用户要求将普通自动保存改为完全静默。存档管理入口使用固定名称和图标，不再订阅保存状态，其颜色、悬浮文字与辅助名称也不随每次保存改变。玩家主动打开存档管理时可查看详细状态；真正的写入失败、阻塞和加载信息继续提供必要反馈。
+
+新增保存中和保存后入口完整 DOM 保持不变的断言，四种尺寸共 45 项浏览器检查通过，画布位移保持为 0。见 [静默保存验证](silent.json)。

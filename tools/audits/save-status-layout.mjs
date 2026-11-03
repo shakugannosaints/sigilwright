@@ -51,13 +51,17 @@ try {
     const row = { width, height, touch, locale, fontScale }
     report.cases.push(row)
     const observe = async mode => {
+      const entryBefore = stable ? await page.locator('.save-status-button').evaluate(el => el.outerHTML) : null
       await page.evaluate(mode => { const a = window.saveAudit; a.frames = []; a.phases = []; a.watching = true; a.denyJournal = mode === 'database-only'; a.runtime.saveNow() }, mode)
-      await page.waitForTimeout(1000)
+      await page.waitForTimeout(150)
+      if (stable) check(`${width}/${locale}/${mode}: no automatic save indicator change`, await page.locator('.save-status-button').evaluate(el => el.outerHTML) === entryBefore)
+      await page.waitForTimeout(850)
       const samples = await page.evaluate(() => { window.saveAudit.watching = false; return { frames: window.saveAudit.frames, phases: window.saveAudit.phases } })
       const ys = samples.frames.map(f => f.y), hs = samples.frames.map(f => f.height)
       const result = { ...samples, yShift: Math.max(...ys) - Math.min(...ys), heightShift: Math.max(...hs) - Math.min(...hs) }
       row[mode] = result
       check(`${width}/${locale}/${mode}: save acknowledged`, samples.phases.some(p => p.phase === 'saved'))
+      if (stable) check(`${width}/${locale}/${mode}: no automatic saved confirmation`, await page.locator('.save-status-button').evaluate(el => el.outerHTML) === entryBefore && await page.locator('.save-health').count() === 0)
       if (stable) check(`${width}/${locale}/${mode}: no playfield layout shift`, result.yShift < .5 && result.heightShift < .5)
     }
     // Save again for a screenshot while the recovery journal awaits its database.
