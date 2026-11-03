@@ -86,7 +86,7 @@ export function TopBar() {
         <span className="tb-name serif">{t('game.title')}</span>
       </div>
       {!mobile && <NavTabs />}
-      {mobile && <SaveStatusButton />}
+      <SaveStatusButton />
       <div className="tb-right">
         <SearchButton />
         <SpeedrunBadge />

@@ -1,0 +1,151 @@
+{
+  "stable": false,
+  "cases": [
+    {
+      "width": 390,
+      "height": 844,
+      "touch": true,
+      "locale": "zh-CN",
+      "fontScale": 1,
+      "journal": {
+        "phases": [
+          {
+            "phase": "journal",
+            "lastSaved": 1793693483340.1,
+            "at": 12620.200000001118
+          },
+          {
+            "phase": "saved",
+            "lastSaved": 1793693483340.1,
+            "at": 13222.60000000149
+          }
+        ],
+        "yShift": 73.5,
+        "heightShift": 73.5,
+        "framesByPhase": {
+          "journal": {
+            "phase": "journal",
+            "y": 172.5,
+            "height": 617.5,
+            "bar": 73.5
+          },
+          "saved": {
+            "phase": "saved",
+            "y": 99,
+            "height": 691,
+            "bar": 0
+          }
+        },
+        "frameCount": 60
+      },
+      "database-only": {
+        "phases": [
+          {
+            "phase": "saving",
+            "lastSaved": 1793693483340.1,
+            "at": 13633.5
+          },
+          {
+            "phase": "saved",
+            "lastSaved": 1793693484340.3,
+            "at": 14234.5
+          }
+        ],
+        "yShift": 0,
+        "heightShift": 0,
+        "framesByPhase": {
+          "saving": {
+            "phase": "saving",
+            "y": 99,
+            "height": 691,
+            "bar": 0
+          },
+          "saved": {
+            "phase": "saved",
+            "y": 99,
+            "height": 691,
+            "bar": 0
+          }
+        },
+        "frameCount": 60
+      }
+    },
+    {
+      "width": 900,
+      "height": 700,
+      "touch": false,
+      "locale": "en-US",
+      "fontScale": 1.5,
+      "journal": {
+        "phases": [
+          {
+            "phase": "journal",
+            "lastSaved": 1793693490099,
+            "at": 4399
+          },
+          {
+            "phase": "saved",
+            "lastSaved": 1793693490099,
+            "at": 5001
+          }
+        ],
+        "yShift": 0,
+        "heightShift": 0,
+        "framesByPhase": {
+          "journal": {
+            "phase": "journal",
+            "y": 177.390625,
+            "height": 522.609375,
+            "bar": 37
+          },
+          "saved": {
+            "phase": "saved",
+            "y": 177.390625,
+            "height": 522.609375,
+            "bar": 37
+          }
+        },
+        "frameCount": 60
+      },
+      "database-only": {
+        "phases": [
+          {
+            "phase": "saving",
+            "lastSaved": 1793693490099,
+            "at": 5408.0999999996275
+          },
+          {
+            "phase": "saved",
+            "lastSaved": 1793693491105,
+            "at": 6009.200000001118
+          }
+        ],
+        "yShift": 28.75,
+        "heightShift": 28.75,
+        "framesByPhase": {
+          "saving": {
+            "phase": "saving",
+            "y": 206.140625,
+            "height": 493.859375,
+            "bar": 65.75
+          },
+          "saved": {
+            "phase": "saved",
+            "y": 177.390625,
+            "height": 522.609375,
+            "bar": 37
+          }
+        },
+        "frameCount": 61
+      }
+    }
+  ],
+  "errors": [],
+  "checks": [
+    "390/zh-CN/journal: save acknowledged",
+    "390/zh-CN/database-only: save acknowledged",
+    "900/en-US/journal: save acknowledged",
+    "900/en-US/database-only: save acknowledged",
+    "no unhandled browser errors"
+  ]
+}

@@ -6,14 +6,29 @@ import { activeSaveSlot, cancelSaveLoading, canPlaySave, game, onSaveStatusChang
 import { useUI } from '../store'
 import { downloadText } from '../kit/download'
 import './saveSlots.css'
-import { useDevice } from '../kit/device'
 import { Icon } from '../kit/Icon'
+
+function statusText(status: ReturnType<typeof saveStatus>) {
+  return t(status.phase==='saved'&&!status.lastSaved?'save.status.empty':`save.status.${status.phase}`)+
+    (status.lastSaved>0?` · ${t('save.status.last',{time:new Date(status.lastSaved).toLocaleTimeString('zh-CN')})}`:'')
+}
 
 export function SaveStatusButton() {
   useLocale()
   const status = useSyncExternalStore(onSaveStatusChanged, saveStatus)
-  return <button className="btn ghost icon save-status-button" aria-label={t(`save.status.${status.phase}`)} title={t(`save.status.${status.phase}`)}
+  const label=statusText(status)+(status.phase==='saving'?` · ${t('save.status.pending')}`:'')
+  return <button className="btn ghost icon save-status-button" data-save-phase={status.phase} aria-label={label} title={label}
     onClick={() => useUI.getState().setModal({ kind: 'settings', tab: 'save' })}><Icon name="save" size={17} /></button>
+}
+
+/** Detailed write confirmation is available from the stable save entry. */
+export function SaveStatusDetails() {
+  useLocale()
+  const status=useSyncExternalStore(onSaveStatusChanged,saveStatus)
+  return <div className="save-status-details">
+    <p>{statusText(status)}</p>
+    {status.phase==='saving'&&<><p className="save-health-note">{t('save.status.pending')}</p><button className="btn ghost sm" onClick={()=>downloadText(exportSave(game.state),`sigilwright-save-${activeSaveSlot()}-${Date.now()}.txt`)}>{t('save.backup.current')}</button></>}
+  </div>
 }
 
 export async function downloadRawSave(id:SaveSlotId):Promise<boolean> {
@@ -37,16 +52,15 @@ export function SaveStatusBar() {
   },[status.phase,status.detail,slot,modal,manage])
   const warn=status.phase==='error'||status.phase==='blocked'
   const pending=status.phase==='saving'
-  const mobile=useDevice(d=>d.mobile)
-  const view=useUI(s=>s.view)
-  if(mobile&&view!=='title'&&(status.phase==='saved'||pending))return null
+  // Ordinary writes use the fixed-size entry. Only recovery/loading states
+  // occupy shell space; journal acknowledgement must not flash a new row.
+  if(status.phase==='saved'||status.phase==='journal'||pending)return null
   return <div className={`save-health ${warn?'warn':''}`} role={warn?'alert':'status'}>
-    <span>{t(status.phase==='saved'&&!status.lastSaved?'save.status.empty':`save.status.${status.phase}`)}{status.lastSaved>0&&` · ${t('save.status.last',{time:new Date(status.lastSaved).toLocaleTimeString('zh-CN')})}`}</span>
-    {pending&&<span className="save-health-note">{t('save.status.pending')}</span>}
+    <span>{statusText(status)}</span>
     {warn&&status.detail&&<details className="save-health-cause"><summary>{t('save.damaged.cause')}</summary><code>{status.detail}</code></details>}
     <span className="spacer" />
     {(status.phase==='loading'||status.phase==='preparing')&&<button className="btn ghost sm" onClick={cancelSaveLoading}>{t('save.load.cancel')}</button>}
-    {(warn||pending)&&canPlaySave()&&<button className="btn ghost sm" onClick={()=>downloadText(exportSave(game.state),`sigilwright-save-${activeSaveSlot()}-${Date.now()}.txt`)}>{t('save.backup.current')}</button>}
+    {warn&&canPlaySave()&&<button className="btn ghost sm" onClick={()=>downloadText(exportSave(game.state),`sigilwright-save-${activeSaveSlot()}-${Date.now()}.txt`)}>{t('save.backup.current')}</button>}
     {warn&&<button className="btn ghost sm" disabled={busy} onClick={async()=>{setBusy(true);try {await retrySave()} finally {setBusy(false)}}}>{t('save.retry')}</button>}
     {warn&&<button className="btn ghost sm" onClick={()=>manage({kind:'save-recovery'})}>{t('save.recovery.title')}</button>}
     <button className="btn ghost sm" onClick={()=>manage({kind:'settings',tab:'save'})}>{t('settings.slots.title')}</button>

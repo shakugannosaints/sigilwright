@@ -19,6 +19,8 @@
 .save-health { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; flex-shrink: 0; padding: 4px 16px; background: var(--bg); border-bottom: 1px solid var(--line); font-size: .6875rem; color: var(--text-2); z-index: 10; }
 .save-health.warn { color: var(--gold); background: var(--gold-a1); }
 .save-health-note { color: var(--gold); }
+.save-status-button[data-save-phase='saving'], .save-status-button[data-save-phase='error'], .save-status-button[data-save-phase='blocked'] { color: var(--gold); }
+.save-status-details { margin-bottom: 12px; font-size: .875rem; overflow-wrap: anywhere; }
 .save-health .btn { min-height: 28px; padding: 4px 8px; }
 .save-health-cause code { display: block; overflow-wrap: anywhere; max-width: 600px; }
 .save-slot-cause { font-size: .6875rem; margin: 6px 0 12px; line-height: 1.6; }

@@ -8,7 +8,7 @@ import { Game } from '../../core/economy/game'
 import { readSaveCodeInBackground, SAVE_FILE_ACCEPT, readTextFile } from '../saveLoader'
 import { downloadText } from '../kit/download'
 import { readRetiredBackups, downloadRetiredBackup } from '../../core/save/retiredBackup'
-import { downloadRawSave } from './SaveStatus'
+import { downloadRawSave, SaveStatusDetails } from './SaveStatus'
 import { speedrunTime } from '../../core/economy/speedrun'
 import { useSaveSlotsChange, useUI } from '../store'
 import { Icon } from '../kit/Icon'
@@ -105,6 +105,7 @@ export function SaveSlotsPanel() {
   const [backup,setBackup]=useState(false)
   useEffect(()=>{let mounted=true;void readRetiredBackups().then(rows=>{if(mounted)setBackup(rows.length>0)}).catch(()=>{});return()=>{mounted=false}},[])
   return <div className="save-slots">
+    <SaveStatusDetails/>
     <SaveHeritagePanel/>
     {backup&&<button className="btn ghost sm" onClick={()=>void downloadRetiredBackup().catch(()=>useUI.getState().toast({tone:'plain',titleKey:'settings.slots.storage'}))}>{t('settings.slots.retiredBackup')}</button>}
     <div className="save-slots-help an-eyebrow-row">{t('settings.slots.title')}<Help title={t('settings.slots.title')} article="saves" section="slots">{t('settings.slots.help')}</Help></div>

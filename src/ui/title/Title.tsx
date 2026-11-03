@@ -12,6 +12,7 @@ import { SpeedrunBadge } from '../shell/Speedrun'
 import { LanguagePicker } from '../shell/LanguagePicker'
 import { useReadingZoom } from '../kit/readingZoom'
 import { OtherGames } from './OtherGames'
+import { SaveStatusButton } from '../shell/SaveStatus'
 
 const TAU = Math.PI * 2
 const S = 200
@@ -84,6 +85,7 @@ export function Title() {
     <><div className="view title-screen" {...reading}>
       <div className="ts-top">
         <LanguagePicker />
+        <SaveStatusButton />
         <button className="btn ghost ts-settings" onClick={() => setModal({ kind: 'settings' })}><Icon name="settings" size={16} />{t('settings.title')}</button>
       </div>
       <div className="ts-layout">
