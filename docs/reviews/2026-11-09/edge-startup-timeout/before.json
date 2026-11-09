@@ -1,0 +1,17 @@
+{
+  "expectGrace": false,
+  "indexSha256": "ac9e1cdcab9c93207d8c4a0b978e319f4c8a896e2dd689bc6774c2528dc1fa3b",
+  "checks": [
+    "no save is read or written while game module is pending",
+    "old build permanently fails after 30s",
+    "late module cannot start the old failed build"
+  ],
+  "errors": [],
+  "browser": "157.0.4341.42",
+  "beforeRelease": "游戏启动未完成\n\n仅在你没有其他办法时删除网站数据。请先下载备份；反馈时请附上诊断详情与存档备份。\n\n重新载入下载诊断详情备份原始存档\n\n存档读取模块尚不可用。诊断详情不包含存档。\n\n存档位 \n1\n2\n3\n使用此存档位重新载入\n该功能会彻底删除你的所有存档数据\n\n此操作会删除法阵工学的全部存档位、浏览器内备份、设置及几何缓存，保留其他网站数据和 Service Worker。请先导出备份并关闭其他游戏标签页，清除后将重新载入。\n\n清除游戏数据",
+  "diagnostic": "{\n  \"at\": \"2026-11-09T05:56:02.624Z\",\n  \"url\": \"http://127.0.0.1:60086/\",\n  \"browser\": \"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0\",\n  \"error\": \"Error: 启动超时，30 秒内未显示可用界面。\\n    at http://127.0.0.1:60086/assets/index-f8Ym07VL.js:3:3618\",\n  \"startup\": {\n    \"elapsedMs\": 30001,\n    \"phases\": [\n      {\n        \"name\": \"loading-game-module\",\n        \"afterMs\": 0\n      }\n    ],\n    \"saveReaderAvailable\": false,\n    \"readyState\": \"complete\",\n    \"resources\": [\n      {\n        \"url\": \"http://127.0.0.1:60086/assets/index-f8Ym07VL.js\",\n        \"type\": \"script\",\n        \"durationMs\": 7,\n        \"transferBytes\": 13760\n      },\n      {\n        \"url\": \"http://127.0.0.1:60086/assets/rolldown-runtime-CbXtAM7H.js\",\n        \"type\": \"script\",\n        \"durationMs\": 8,\n        \"transferBytes\": 889\n      },\n      {\n        \"url\": \"http://127.0.0.1:60086/assets/vendor-DEZXoyij.js\",\n        \"type\": \"script\",\n        \"durationMs\": 13,\n        \"transferBytes\": 672929\n      },\n      {\n        \"url\": \"http://127.0.0.1:60086/assets/vendor-BYFogzPE.css\",\n        \"type\": \"link\",\n        \"durationMs\": 7,\n        \"transferBytes\": 11906\n      },\n      {\n        \"url\": \"http://127.0.0.1:60086/assets/releases-CLmCPbod.js\",\n        \"type\": \"script\",\n        \"durationMs\": 11,\n        \"transferBytes\": 201661\n      },\n      {\n        \"url\": \"http://127.0.0.1:60086/assets/mount-D5-e8-XT.css\",\n        \"type\": \"link\",\n        \"durationMs\": 10,\n        \"transferBytes\": 194339\n      },\n      {\n        \"url\": \"http://127.0.0.1:60086/share/b73d0a293d0471635aebdd1217269a00c1c814b7326e6a8a71620eb27ae6835e.png\",\n        \"type\": \"other\",\n        \"durationMs\": 2,\n        \"transferBytes\": 44477\n      }\n    ],\n    \"preloads\": [\n      {\n        \"url\": \"http://127.0.0.1:60086/assets/mount-DllEs4AL.js\",\n        \"rel\": \"modulepreload\"\n      },\n      {\n        \"url\": \"http://127.0.0.1:60086/assets/rolldown-runtime-CbXtAM7H.js\",\n        \"rel\": \"modulepreload\"\n      },\n      {\n        \"url\": \"http://127.0.0.1:60086/assets/vendor-DEZXoyij.js\",\n        \"rel\": \"modulepreload\"\n      },\n      {\n        \"url\": \"http://127.0.0.1:60086/assets/vendor-BYFogzPE.css\",\n        \"rel\": \"stylesheet\",\n        \"stylesheetAvailable\": true\n      },\n      {\n        \"url\": \"http://127.0.0.1:60086/assets/releases-CLmCPbod.js\",\n        \"rel\": \"modulepreload\"\n      },\n      {\n        \"url\": \"http://127.0.0.1:60086/assets/mount-D5-e8-XT.css\",\n        \"rel\": \"stylesheet\",\n        \"stylesheetAvailable\": true\n      }\n    ]\n  }\n}",
+  "afterRelease": {
+    "title": 0,
+    "recovery": 1
+  }
+}

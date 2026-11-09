@@ -2,6 +2,7 @@
 import { clearSiteData, SiteDataClearError } from './clearSiteData'
 interface RecoveryHandlers { stop():void; backup():Promise<unknown>; beforeClear?():void }
 export const STARTUP_TIMEOUT_MS=30_000
+export const GAME_MODULE_TIMEOUT_MS=120_000
 export interface StartupGuard {
   readonly failed:boolean
   phase(name:string):void
@@ -30,13 +31,13 @@ function isExtensionFailure(error:unknown,filename=''):boolean {
   }catch{return false}
 }
 export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
-  let failed=false,mounted=false,erasing=false,handlers:RecoveryHandlers|undefined
+  let failed=false,mounted=false,erasing=false,slowModule=false,handlers:RecoveryHandlers|undefined
   const started=Date.now(),phases:Array<{name:string;afterMs:number}>=[]
   let backupControl:HTMLButtonElement|undefined,backupNote:HTMLParagraphElement|undefined
   let en=false
   try {en=JSON.parse(localStorage.getItem('sigilwright.settings.v1')??'{}').locale==='en-US'} catch {/* Recovery also works when storage is denied. */}
   const words=en?{
-    loading:'Starting the game…',title:'The game could not finish starting',runtimeTitle:'The game stopped unexpectedly',
+    loading:'Starting the game…',slowLoading:'Game resources are still loading. Keep waiting or reload the page.',moduleTimeout:'Game resource loading timed out after 120 seconds. Reload the page or try another network.',title:'The game could not finish starting',runtimeTitle:'The game stopped unexpectedly',
     help:'Only delete website data when you have no other options. Download a backup first; include diagnostic details and the backup when reporting this problem.',
     clear:'Clear game data',clearWarning:'This feature will permanently delete all your save data',
     clearHelp:'This removes all Sigilwright save slots, browser backups, settings and geometry cache. Other website data and Service Workers are kept. Export backups and close other game tabs first. The page reloads after clearing.',
@@ -47,7 +48,7 @@ export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
     unavailable:'The save reader is unavailable. Diagnostic details do not contain your save.',timeout:'Startup timed out. No usable interface appeared within 30 seconds.',
     pending:'Preparing backup…',backupFailed:'Backup failed. Copy the diagnostic details below. Only delete website data when you have no other options.',
   }:{
-    loading:'正在启动游戏…',title:'游戏启动未完成',runtimeTitle:'游戏运行中断',
+    loading:'正在启动游戏…',slowLoading:'游戏资源仍在加载，可以继续等待或重新载入页面。',moduleTimeout:'游戏资源加载超时（120 秒），请重新载入或切换网络后重试。',title:'游戏启动未完成',runtimeTitle:'游戏运行中断',
     help:'仅在你没有其他办法时删除网站数据。请先下载备份；反馈时请附上诊断详情与存档备份。',
     clear:'清除游戏数据',clearWarning:'该功能会彻底删除你的所有存档数据',
     clearHelp:'此操作会删除法阵工学的全部存档位、浏览器内备份、设置及几何缓存，保留其他网站数据和 Service Worker。请先导出备份并关闭其他游戏标签页，清除后将重新载入。',
@@ -72,7 +73,16 @@ export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
     b.style.cssText='margin:8px 10px 8px 0;padding:10px 16px;border:1px solid #bca577;border-radius:6px;color:#eee7d8;background:#1b2135;cursor:pointer;font:inherit;'
     b.addEventListener('click',run);parent.append(b);controls.push(b);return b
   }
-  const timer=setTimeout(()=>guard.fail(new Error(words.timeout)),timeout)
+  // A pending download is not a failed renderer. Keep a bounded grace period
+  // so a late module can still mount, without starting any save work early.
+  let timer=setTimeout(()=>{
+    if(!failed&&!mounted&&!handlers&&phases[phases.length-1]?.name==='loading-game-module'){
+      slowModule=true;panel.replaceChildren()
+      const note=document.createElement('p');note.textContent=words.slowLoading;panel.append(note)
+      button(words.retry,()=>location.reload())
+      timer=setTimeout(()=>guard.fail(new Error(words.moduleTimeout)),Math.max(0,GAME_MODULE_TIMEOUT_MS-timeout))
+    }else guard.fail(new Error(words.timeout))
+  },timeout)
   const onError=(event:ErrorEvent|Event)=>{
     if(event instanceof ErrorEvent){
       if(isExtensionFailure(event.error,event.filename))return
@@ -98,7 +108,14 @@ export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
   window.addEventListener('error',onError,true);window.addEventListener('unhandledrejection',onRejection)
   const guard:StartupGuard={
     get failed(){return failed},
-    phase(name){if(!failed&&phases.length<16)phases.push({name,afterMs:Date.now()-started})},
+    phase(name){
+      if(failed)return
+      if(name==='game-module-loaded'){
+        clearTimeout(timer);timer=setTimeout(()=>guard.fail(new Error(words.timeout)),timeout)
+        if(slowModule)panel.textContent=words.loading
+      }
+      if(phases.length<16)phases.push({name,afterMs:Date.now()-started})
+    },
     attach(next){handlers=next;guard.phase('runtime-attached');if(erasing)next.beforeClear?.();if(backupControl){backupControl.disabled=erasing;if(backupNote)backupNote.textContent=''};if(failed)next.stop()},
     ready(){if(failed)return;mounted=true;guard.phase('interface-mounted');clearTimeout(timer);panel.hidden=true},
     fail(error){
@@ -111,7 +128,7 @@ export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
       panel.hidden=false;panel.setAttribute('role','alert');panel.replaceChildren()
       const heading=document.createElement('h1');heading.textContent=mounted?words.runtimeTitle:words.title;panel.append(heading)
       const help=document.createElement('p');help.textContent=words.help;panel.append(help)
-      const startup={elapsedMs:Date.now()-started,phases,saveReaderAvailable:!!handlers,readyState:document.readyState,resources:[] as unknown[],preloads:[] as unknown[]}
+      const startup={elapsedMs:Date.now()-started,phases,saveReaderAvailable:!!handlers,moduleLoadGraceUsed:slowModule,readyState:document.readyState,resources:[] as unknown[],preloads:[] as unknown[]}
       try {
         const safeUrl=(src:string)=>{const u=new URL(src,location.href);return u.origin+u.pathname}
         startup.resources=performance.getEntriesByType('resource').slice(-32).map(entry=>{const r=entry as PerformanceResourceTiming;return {url:safeUrl(r.name),type:r.initiatorType,durationMs:Math.round(r.duration),transferBytes:r.transferSize}})

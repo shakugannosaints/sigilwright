@@ -1,0 +1,20 @@
+{
+  "expectGrace": true,
+  "indexSha256": "badd845e1aeb1dd03a1cbfe8851df146557e4a691a8f80ef377904d66301f5f1",
+  "checks": [
+    "no save is read or written while game module is pending",
+    "slow module retains a waiting surface",
+    "waiting surface provides reload without clear-data controls",
+    "late module proceeds to actual title interface",
+    "title settings remain interactive",
+    "no unhandled browser errors"
+  ],
+  "errors": [],
+  "browser": "157.0.4341.42",
+  "beforeRelease": "游戏资源仍在加载，可以继续等待或重新载入页面。\n\n重新载入",
+  "diagnostic": null,
+  "afterRelease": {
+    "title": 1,
+    "recovery": 0
+  }
+}

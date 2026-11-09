@@ -1,0 +1,191 @@
+{
+  "browser": "157.0.4341.42",
+  "proxy": "local proxy; separate from player network",
+  "runs": [
+    {
+      "mode": "cold",
+      "title": true,
+      "elapsedMs": 2786,
+      "assets": [
+        {
+          "url": "https://sigilwright.manus.game/assets/index-BXBxHHkG.js",
+          "type": "script",
+          "ms": 318
+        },
+        {
+          "url": "https://sigilwright.manus.game/assets/mount-ZO3PX-Up.js",
+          "type": "script",
+          "ms": 412
+        },
+        {
+          "url": "https://sigilwright.manus.game/assets/rolldown-runtime-CbXtAM7H.js",
+          "type": "script",
+          "ms": 319
+        },
+        {
+          "url": "https://sigilwright.manus.game/assets/vendor-DEZXoyij.js",
+          "type": "script",
+          "ms": 329
+        },
+        {
+          "url": "https://sigilwright.manus.game/assets/vendor-BYFogzPE.css",
+          "type": "link",
+          "ms": 334
+        },
+        {
+          "url": "https://sigilwright.manus.game/assets/releases-CLmCPbod.js",
+          "type": "script",
+          "ms": 334
+        },
+        {
+          "url": "https://sigilwright.manus.game/assets/mount-CLjWBgTx.css",
+          "type": "link",
+          "ms": 338
+        },
+        {
+          "url": "https://sigilwright.manus.game/assets/NotoSansSC.subset-BseqMSAR.woff2",
+          "type": "css",
+          "ms": 444
+        },
+        {
+          "url": "https://sigilwright.manus.game/assets/JetBrainsMono.subset-Dp18aKBt.woff2",
+          "type": "css",
+          "ms": 393
+        },
+        {
+          "url": "https://sigilwright.manus.game/assets/NotoSerifSC.subset-yBOpA1dc.woff2",
+          "type": "css",
+          "ms": 425
+        },
+        {
+          "url": "https://sigilwright.manus.game/assets/Cormorant.subset-B6sKmZAL.woff2",
+          "type": "css",
+          "ms": 404
+        },
+        {
+          "url": "https://sigilwright.manus.game/assets/needle-BiU9Xa0L.svg",
+          "type": "css",
+          "ms": 295
+        },
+        {
+          "url": "https://sigilwright.manus.game/assets/activate-CSA_ghBz.svg",
+          "type": "css",
+          "ms": 290
+        },
+        {
+          "url": "https://sigilwright.manus.game/assets/read-DGdk1Pfo.svg",
+          "type": "css",
+          "ms": 302
+        },
+        {
+          "url": "https://sigilwright.manus.game/assets/help-DlcQ32hX.svg",
+          "type": "css",
+          "ms": 304
+        },
+        {
+          "url": "https://sigilwright.manus.game/assets/text-DJ2nluX2.svg",
+          "type": "css",
+          "ms": 291
+        },
+        {
+          "url": "https://sigilwright.manus.game/assets/save.worker-DV2LAoOZ.js",
+          "type": "other",
+          "ms": -3
+        }
+      ]
+    },
+    {
+      "mode": "warm",
+      "title": true,
+      "elapsedMs": 553,
+      "assets": [
+        {
+          "url": "https://sigilwright.manus.game/assets/index-BXBxHHkG.js",
+          "type": "script",
+          "ms": 0
+        },
+        {
+          "url": "https://sigilwright.manus.game/assets/mount-ZO3PX-Up.js",
+          "type": "script",
+          "ms": 0
+        },
+        {
+          "url": "https://sigilwright.manus.game/assets/rolldown-runtime-CbXtAM7H.js",
+          "type": "script",
+          "ms": 0
+        },
+        {
+          "url": "https://sigilwright.manus.game/assets/vendor-DEZXoyij.js",
+          "type": "script",
+          "ms": 0
+        },
+        {
+          "url": "https://sigilwright.manus.game/assets/vendor-BYFogzPE.css",
+          "type": "link",
+          "ms": 0
+        },
+        {
+          "url": "https://sigilwright.manus.game/assets/releases-CLmCPbod.js",
+          "type": "script",
+          "ms": 0
+        },
+        {
+          "url": "https://sigilwright.manus.game/assets/mount-CLjWBgTx.css",
+          "type": "link",
+          "ms": 0
+        },
+        {
+          "url": "https://sigilwright.manus.game/assets/NotoSansSC.subset-BseqMSAR.woff2",
+          "type": "css",
+          "ms": 0
+        },
+        {
+          "url": "https://sigilwright.manus.game/assets/NotoSerifSC.subset-yBOpA1dc.woff2",
+          "type": "css",
+          "ms": 0
+        },
+        {
+          "url": "https://sigilwright.manus.game/assets/Cormorant.subset-B6sKmZAL.woff2",
+          "type": "css",
+          "ms": 0
+        },
+        {
+          "url": "https://sigilwright.manus.game/assets/JetBrainsMono.subset-Dp18aKBt.woff2",
+          "type": "css",
+          "ms": 0
+        },
+        {
+          "url": "https://sigilwright.manus.game/assets/needle-BiU9Xa0L.svg",
+          "type": "css",
+          "ms": 0
+        },
+        {
+          "url": "https://sigilwright.manus.game/assets/activate-CSA_ghBz.svg",
+          "type": "css",
+          "ms": 0
+        },
+        {
+          "url": "https://sigilwright.manus.game/assets/read-DGdk1Pfo.svg",
+          "type": "css",
+          "ms": 0
+        },
+        {
+          "url": "https://sigilwright.manus.game/assets/help-DlcQ32hX.svg",
+          "type": "css",
+          "ms": 0
+        },
+        {
+          "url": "https://sigilwright.manus.game/assets/text-DJ2nluX2.svg",
+          "type": "css",
+          "ms": 0
+        },
+        {
+          "url": "https://sigilwright.manus.game/assets/save.worker-DV2LAoOZ.js",
+          "type": "other",
+          "ms": -10
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

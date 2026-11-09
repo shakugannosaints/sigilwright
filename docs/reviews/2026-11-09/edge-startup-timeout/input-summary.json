@@ -1,0 +1,18 @@
+{
+  "sha256": "0af5c5981c8e147644f18c390335b7c9a8b015f4a6b67b280bbbc8d402eff76b",
+  "at": "2026-11-09T00:45:34.670Z",
+  "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36 Edg/157.0.0.0",
+  "error": "Error: 启动超时，30 秒内未显示可用界面。\n    at https://sigilwright.manus.game/assets/index-BXBxHHkG.js:3:3618",
+  "elapsedMs": 30012,
+  "phases": [
+    {
+      "name": "loading-game-module",
+      "afterMs": 0
+    }
+  ],
+  "saveReaderAvailable": false,
+  "missingCompletedCoreScripts": [
+    "mount-ZO3PX-Up.js",
+    "vendor-DEZXoyij.js"
+  ]
+}

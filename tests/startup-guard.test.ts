@@ -34,6 +34,32 @@ const resourceError=(src:string,type='')=>{const target=new Script();target.src=
 const diagnostic=()=>JSON.parse(panel.children.find(child=>child.tag==='textarea')!.value)
 
 describe('startup recovery and hosting scripts',()=>{
+  it('continues waiting for a slow game module after the initial watchdog',()=>{
+    const guard=createStartupGuard();guard.phase('loading-game-module')
+    vi.advanceTimersByTime(STARTUP_TIMEOUT_MS)
+    expect(guard.failed).toBe(false);expect(panel.hidden).toBe(false)
+    expect(panel.children.some(child=>child.textContent.includes('资源仍在加载'))).toBe(true)
+    expect(stop).not.toHaveBeenCalled()
+    vi.advanceTimersByTime(5000);guard.phase('game-module-loaded');guard.attach({stop,backup:async()=>({})});guard.ready()
+    vi.advanceTimersByTime(120_000)
+    expect(guard.failed).toBe(false);expect(panel.hidden).toBe(true);expect(stop).not.toHaveBeenCalled()
+  })
+  it('still stops a game module that never finishes loading',()=>{
+    const guard=createStartupGuard();guard.phase('loading-game-module')
+    vi.advanceTimersByTime(120_000)
+    expect(guard.failed).toBe(true);expect(diagnostic().startup.elapsedMs).toBe(120_000)
+  })
+  it('keeps rendering bounded after slow module loading',()=>{
+    const guard=createStartupGuard();guard.phase('loading-game-module')
+    vi.advanceTimersByTime(35_000);guard.phase('game-module-loaded');guard.attach({stop,backup:async()=>({})})
+    vi.advanceTimersByTime(STARTUP_TIMEOUT_MS)
+    expect(guard.failed).toBe(true);expect(stop).toHaveBeenCalledOnce()
+  })
+  it('reports an explicit module failure immediately during the grace period',()=>{
+    const guard=createStartupGuard();guard.phase('loading-game-module')
+    vi.advanceTimersByTime(35_000);guard.fail(new Error('fixture module fetch failed'))
+    expect(guard.failed).toBe(true);expect(diagnostic().error).toContain('fixture module fetch failed')
+  })
   it.each(['Script error.','Script error'])('keeps an opaque cross-origin notice nonfatal: %s',message=>{
     const guard=createStartupGuard();guard.attach({stop,backup:async()=>({})})
     listeners.get('error')!(new ScriptError('',null,message))
@@ -140,9 +166,9 @@ describe('startup recovery and hosting scripts',()=>{
     const guard=createStartupGuard();guard.phase('loading-game-module')
     listeners.get('error')!(new ScriptError('',null,'ResizeObserver loop completed with undelivered notifications.'))
     vi.spyOn(performance,'getEntriesByType').mockImplementation(()=>{throw new Error('unavailable')})
-    vi.advanceTimersByTime(STARTUP_TIMEOUT_MS)
+    vi.advanceTimersByTime(120_000)
     expect(guard.failed).toBe(true)
-    expect(diagnostic().startup).toMatchObject({elapsedMs:STARTUP_TIMEOUT_MS,saveReaderAvailable:false,phases:[{name:'loading-game-module',afterMs:0}]})
+    expect(diagnostic().startup).toMatchObject({elapsedMs:120_000,saveReaderAvailable:false,phases:[{name:'loading-game-module',afterMs:0}]})
     expect(panel.attributes.get('role')).toBe('alert')
   })
   it('keeps game exceptions fatal while ignoring browser extension exceptions',()=>{
