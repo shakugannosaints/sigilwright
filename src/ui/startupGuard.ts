@@ -1,5 +1,8 @@
 /** This recovery surface must not import React, content, or any save decoder. */
 import { clearSiteData, SiteDataClearError } from './clearSiteData'
+import { createStartupDiagnostics, diagnosticUrl } from './startupDiagnostics'
+import { createStartupPresentation } from './startupPresentation'
+import { APP_VERSION } from './about'
 interface RecoveryHandlers { stop():void; backup():Promise<unknown>; beforeClear?():void }
 export const STARTUP_TIMEOUT_MS=30_000
 export const GAME_MODULE_TIMEOUT_MS=120_000
@@ -32,13 +35,16 @@ function isExtensionFailure(error:unknown,filename=''):boolean {
 }
 export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
   let failed=false,mounted=false,erasing=false,slowModule=false,handlers:RecoveryHandlers|undefined
-  const started=Date.now(),phases:Array<{name:string;afterMs:number}>=[]
+  const phases:Array<{name:string;afterMs:number}>=[]
+  const observations=createStartupDiagnostics()
+  let failureReport:ReturnType<typeof observations.snapshot>['errors'][number]|undefined
+  let observedFailure=false,settings:Record<string,unknown>={}
   let backupControl:HTMLButtonElement|undefined,backupNote:HTMLParagraphElement|undefined
   let en=false
-  try {en=JSON.parse(localStorage.getItem('sigilwright.settings.v1')??'{}').locale==='en-US'} catch {/* Recovery also works when storage is denied. */}
+  try {settings=JSON.parse(localStorage.getItem('sigilwright.settings.v1')??'{}')??{};en=settings.locale==='en-US'} catch(error){observations.record(error,'settings-read',undefined,'settings-unavailable')}
   const words=en?{
     loading:'Starting the game…',slowLoading:'Game resources are still loading. Keep waiting or reload the page.',moduleTimeout:'Game resource loading timed out after 120 seconds. Reload the page or try another network.',title:'The game could not finish starting',runtimeTitle:'The game stopped unexpectedly',
-    help:'Only delete website data when you have no other options. Download a backup first; include diagnostic details and the backup when reporting this problem.',
+    help:'Download a save backup and diagnostic details when reporting this problem.',resourceHelp:'Reload the page or try another network. Include diagnostic details when reporting the problem.',advanced:'Advanced recovery',manual:'The download could not start. Copy the diagnostic details below.',
     clear:'Clear game data',clearWarning:'This feature will permanently delete all your save data',
     clearHelp:'This removes all Sigilwright save slots, browser backups, settings and geometry cache. Other website data and Service Workers are kept. Export backups and close other game tabs first. The page reloads after clearing.',
     clearing:'Clearing game data…',clearWaiting:'Clearing has not finished. A database deletion request is still pending and may complete later. Close other game tabs and wait. Do not import or create saves yet.',
@@ -49,7 +55,7 @@ export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
     pending:'Preparing backup…',backupFailed:'Backup failed. Copy the diagnostic details below. Only delete website data when you have no other options.',
   }:{
     loading:'正在启动游戏…',slowLoading:'游戏资源仍在加载，可以继续等待或重新载入页面。',moduleTimeout:'游戏资源加载超时（120 秒），请重新载入或切换网络后重试。',title:'游戏启动未完成',runtimeTitle:'游戏运行中断',
-    help:'仅在你没有其他办法时删除网站数据。请先下载备份；反馈时请附上诊断详情与存档备份。',
+    help:'请先下载存档备份，反馈时附上诊断详情与备份。',resourceHelp:'可以重新载入或切换网络，反馈时请附上诊断详情。',advanced:'高级恢复',manual:'下载未能发起，请复制下方诊断详情。',
     clear:'清除游戏数据',clearWarning:'该功能会彻底删除你的所有存档数据',
     clearHelp:'此操作会删除法阵工学的全部存档位、浏览器内备份、设置及几何缓存，保留其他网站数据和 Service Worker。请先导出备份并关闭其他游戏标签页，清除后将重新载入。',
     clearing:'正在清除游戏数据…',clearWaiting:'清理尚未结束：仍有数据库删除请求等待完成，之后仍可能删除该数据库。请关闭其他游戏标签页并等待，待删除请求结束后再导入或新建存档。',
@@ -60,51 +66,90 @@ export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
     pending:'正在准备备份…',backupFailed:'备份未完成，请复制下方诊断详情。仅在你没有其他办法时删除网站数据。',
   }
   const panel=document.getElementById('startup-status')??document.body.appendChild(document.createElement('section'))
-  panel.id='startup-status';panel.setAttribute('role','status')
-  panel.style.cssText='position:fixed;inset:0;z-index:100000;overflow:auto;box-sizing:border-box;padding:clamp(20px,6vw,70px);background:#0b0e1a;color:#eee7d8;font:16px/1.6 system-ui;'
-  panel.textContent=words.loading
+  panel.id='startup-status'
+  const fontScale=typeof settings.fontScale==='number'&&Number.isFinite(settings.fontScale)?settings.fontScale:1
+  const presentation=createStartupPresentation(panel,en?'en':'zh',fontScale,settings.reduceMotion===true)
+  let surface:HTMLElement=presentation.footer
+  const update=()=>{if(!failed&&!mounted&&!document.hidden)presentation.update(phases[phases.length-1]?.name??'',observations.assets(),observations.elapsedMs(),slowModule)}
+  update()
+  const visualTimer=setInterval(update,1000)
   const download=(value:unknown,name:string)=>{
     const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json;charset=utf-8'}))
-    const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+    try{const a=document.createElement('a');a.href=url;a.download=name;a.click()}finally{setTimeout(()=>URL.revokeObjectURL(url),1000)}
   }
   const controls:HTMLButtonElement[]=[]
-  const button=(label:string,run:()=>void,parent:HTMLElement=panel)=>{
+  const button=(label:string,run:()=>void,parent:HTMLElement=surface)=>{
     const b=document.createElement('button');b.textContent=label;b.type='button'
-    b.style.cssText='margin:8px 10px 8px 0;padding:10px 16px;border:1px solid #bca577;border-radius:6px;color:#eee7d8;background:#1b2135;cursor:pointer;font:inherit;'
+    b.className='startup-button'
     b.addEventListener('click',run);parent.append(b);controls.push(b);return b
   }
+  const makeDiagnostic=()=>{
+    const extra=observations.snapshot()
+    const capturedAfterMs=observations.elapsedMs(),elapsedMs=failed?(failureReport?.atMs??capturedAfterMs):capturedAfterMs
+    const startup={elapsedMs,capturedAfterMs,phases:phases.map((phase,i)=>({...phase,durationMs:Math.max(0,(phases[i+1]?.afterMs??elapsedMs)-phase.afterMs)})),
+      saveReaderAvailable:!!handlers,moduleLoadGraceUsed:slowModule,moduleLoadTimeoutMs:GAME_MODULE_TIMEOUT_MS,mountTimeoutMs:timeout,interfaceMounted:mounted,readyState:document.readyState,
+      resources:[...extra.assets,...extra.otherResources].filter(a=>a.confirmedBy==='resource-timing').map(a=>({...a,type:a.kind})),
+      preloads:extra.assets.filter(a=>a.kind!=='script').map(a=>({url:a.url,rel:a.kind,state:a.state,stylesheetAvailable:a.kind==='stylesheet'?a.state==='loaded':undefined})),...extra}
+    return {format:'sigilwright-startup-v2',version:APP_VERSION,at:new Date().toISOString(),url:diagnosticUrl(location.href),browser:navigator.userAgent,status:failed?'failed':mounted?'ready':'loading',
+      error:failed?(failureReport?.stack??failureReport?.message??'Unknown failure'):undefined,failure:failureReport,startup}
+  }
+  const reportControls=()=>{
+    const report=document.createElement('details');report.className='startup-report'
+    const summary=document.createElement('summary');summary.textContent=en?'Diagnostic details':'诊断详情'
+    const text=document.createElement('textarea');text.readOnly=true;text.setAttribute('aria-label',summary.textContent)
+    report.append(summary,text);surface.append(report)
+    const refresh=()=>{text.value=JSON.stringify(makeDiagnostic(),null,2)}
+    report.addEventListener('toggle',()=>{if(report.open)refresh()});refresh()
+    const note=document.createElement('p');note.className='startup-footnote';note.hidden=true;surface.append(note)
+    const control=button(words.diagnostic,()=>{
+      try{download(makeDiagnostic(),`sigilwright-startup-${Date.now()}.json`)}
+      catch{refresh();report.open=true;note.hidden=false;note.textContent=words.manual;text.focus();text.select()}
+    });control.className+=' primary'
+    return {report,text}
+  }
+  button(words.retry,()=>location.reload())
+  reportControls()
+  window.addEventListener('load',observations.resourceEvent,true)
+  window.addEventListener('securitypolicyviolation',observations.policyViolation)
   // A pending download is not a failed renderer. Keep a bounded grace period
   // so a late module can still mount, without starting any save work early.
   let timer=setTimeout(()=>{
     if(!failed&&!mounted&&!handlers&&phases[phases.length-1]?.name==='loading-game-module'){
-      slowModule=true;panel.replaceChildren()
-      const note=document.createElement('p');note.textContent=words.slowLoading;panel.append(note)
-      button(words.retry,()=>location.reload())
+      slowModule=true;update()
       timer=setTimeout(()=>guard.fail(new Error(words.moduleTimeout)),Math.max(0,GAME_MODULE_TIMEOUT_MS-timeout))
     }else guard.fail(new Error(words.timeout))
   },timeout)
   const onError=(event:ErrorEvent|Event)=>{
+    observations.resourceEvent(event)
     if(event instanceof ErrorEvent){
-      if(isExtensionFailure(event.error,event.filename))return
+      if(isExtensionFailure(event.error,event.filename)){observations.record(event.error??event.message,'window-error',event,'browser-extension');return}
       // Cross-origin classic scripts without CORS expose only this opaque
       // browser notice. It cannot identify a game exception; keep native error
       // reporting and the startup watchdog, rather than stopping a healthy app.
-      if(event.error==null&&!event.filename&&!event.lineno&&!event.colno&&(event.message==='Script error.'||event.message==='Script error'))return
+      if(event.error==null&&!event.filename&&!event.lineno&&!event.colno&&(event.message==='Script error.'||event.message==='Script error')){observations.record(event.message,'window-error',event,'opaque-cross-origin');return}
       // Browser delivery notices defer unfinished layout observations to another
       // frame; they are not thrown callback exceptions. Keep native reporting,
       // but never unmount the game for these two exact notices without a thrown
       // value. Chromium may populate filename with the document URL.
-      if(!event.error&&(event.message==='ResizeObserver loop completed with undelivered notifications.'||event.message==='ResizeObserver loop limit exceeded'))return
-      guard.fail(event.error??event.message)
+      if(!event.error&&(event.message==='ResizeObserver loop completed with undelivered notifications.'||event.message==='ResizeObserver loop limit exceeded')){observations.record(event.message,'window-error',event,'resize-observer-delivery');return}
+      observations.record(event.error??event.message,'window-error',event);observedFailure=true
+      try{guard.fail(event.error??event.message)}finally{observedFailure=false}
     }
     // Hosting services inject optional classic scripts (e.g. Cloudflare analytics).
     // Their resource errors must never stop a healthy game. Dynamic game imports
     // and CSS preload failures already reject the entry's import promise.
     else if(event.target instanceof HTMLScriptElement && event.target.type==='module'){
       try {if(new URL(event.target.src,location.href).origin===location.origin)guard.fail(new Error(`Script load failed: ${event.target.src}`))}catch{/* Ignore unrelated or invalid resource URLs. */}
+    }else {
+      const target=event.target as {src?:string;href?:string}|null,src=target?.src||target?.href
+      if(src)observations.record(`Resource request failed: ${src}`,'resource-error',undefined,'optional-or-preload-resource')
     }
   }
-  const onRejection=(event:PromiseRejectionEvent)=>{if(!isExtensionFailure(event.reason))guard.fail(event.reason)}
+  const onRejection=(event:PromiseRejectionEvent)=>{
+    if(isExtensionFailure(event.reason)){observations.record(event.reason,'promise-rejection',undefined,'browser-extension');return}
+    observations.record(event.reason,'promise-rejection');observedFailure=true
+    try{guard.fail(event.reason)}finally{observedFailure=false}
+  }
   window.addEventListener('error',onError,true);window.addEventListener('unhandledrejection',onRejection)
   const guard:StartupGuard={
     get failed(){return failed},
@@ -112,34 +157,27 @@ export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
       if(failed)return
       if(name==='game-module-loaded'){
         clearTimeout(timer);timer=setTimeout(()=>guard.fail(new Error(words.timeout)),timeout)
-        if(slowModule)panel.textContent=words.loading
       }
-      if(phases.length<16)phases.push({name,afterMs:Date.now()-started})
+      if(phases.length<16)phases.push({name,afterMs:observations.elapsedMs()})
+      update()
     },
     attach(next){handlers=next;guard.phase('runtime-attached');if(erasing)next.beforeClear?.();if(backupControl){backupControl.disabled=erasing;if(backupNote)backupNote.textContent=''};if(failed)next.stop()},
-    ready(){if(failed)return;mounted=true;guard.phase('interface-mounted');clearTimeout(timer);panel.hidden=true},
+    ready(){if(failed)return;guard.phase('interface-mounted');mounted=true;clearTimeout(timer);clearInterval(visualTimer);observations.stopBootTracking();panel.hidden=true},
     fail(error){
       if(failed)return
-      failed=true;clearTimeout(timer)
+      if(!observedFailure)observations.record(error,'explicit-failure')
+      const recorded=observations.snapshot().errors;failureReport=recorded[recorded.length-1]
+      failed=true;clearTimeout(timer);clearInterval(visualTimer);observations.stopBootTracking()
       const host=document.getElementById('ui')
       if(host){host.hidden=true;host.inert=true;host.setAttribute('aria-hidden','true')}
       try {handlers?.stop()} catch {/* A broken app cannot break the recovery controls. */}
       console.error('[startup]',error)
-      panel.hidden=false;panel.setAttribute('role','alert');panel.replaceChildren()
-      const heading=document.createElement('h1');heading.textContent=mounted?words.runtimeTitle:words.title;panel.append(heading)
-      const help=document.createElement('p');help.textContent=words.help;panel.append(help)
-      const startup={elapsedMs:Date.now()-started,phases,saveReaderAvailable:!!handlers,moduleLoadGraceUsed:slowModule,readyState:document.readyState,resources:[] as unknown[],preloads:[] as unknown[]}
-      try {
-        const safeUrl=(src:string)=>{const u=new URL(src,location.href);return u.origin+u.pathname}
-        startup.resources=performance.getEntriesByType('resource').slice(-32).map(entry=>{const r=entry as PerformanceResourceTiming;return {url:safeUrl(r.name),type:r.initiatorType,durationMs:Math.round(r.duration),transferBytes:r.transferSize}})
-        startup.preloads=Array.from(document.querySelectorAll<HTMLLinkElement>('link[rel="modulepreload"],link[rel="stylesheet"]')).slice(-24).map(link=>({url:safeUrl(link.href),rel:link.rel,stylesheetAvailable:link.rel==='stylesheet'?!!link.sheet:undefined}))
-      }catch{/* Diagnostic APIs must not prevent the recovery panel from appearing. */}
-      const diagnostic={at:new Date().toISOString(),url:location.origin+location.pathname,browser:navigator.userAgent,error:error instanceof Error?error.stack??error.message:String(error),startup}
-      const details=document.createElement('textarea');details.readOnly=true;details.setAttribute('aria-label',en?'Diagnostic details':'诊断详情');details.value=JSON.stringify(diagnostic,null,2)
-      details.style.cssText='display:block;box-sizing:border-box;width:100%;height:180px;padding:12px;background:#111827;color:#eee7d8;border:1px solid #555;font:13px/1.5 monospace;'
-      panel.append(details)
+      panel.hidden=false;panel.setAttribute('role','alert');surface=presentation.fail(phases[phases.length-1]?.name??'',failureReport?.atMs??observations.elapsedMs());controls.length=0
+      const heading=document.createElement('h1');heading.textContent=mounted?words.runtimeTitle:words.title;surface.append(heading)
+      const help=document.createElement('p');help.textContent=handlers?words.help:words.resourceHelp;surface.append(help)
+      const cause=document.createElement('p');cause.className='startup-cause';cause.textContent=failureReport?.message.slice(0,240)??'';surface.append(cause)
       button(words.retry,()=>location.reload())
-      button(words.diagnostic,()=>download(diagnostic,`sigilwright-startup-${Date.now()}.json`))
+      reportControls()
       const note=document.createElement('p');note.setAttribute('role','status')
       const backup=button(words.backup,()=>{
         if(!handlers)return
@@ -150,16 +188,18 @@ export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
       })
       backupControl=backup;backupNote=note
       backup.disabled=!handlers;if(!handlers)note.textContent=words.unavailable
-      panel.append(note)
+      surface.append(note)
       const label=document.createElement('label');label.textContent=words.slot+' '
       const select=document.createElement('select');select.setAttribute('aria-label',words.slot)
       for(const id of [1,2,3]){const option=document.createElement('option');option.value=String(id);option.textContent=String(id);select.append(option)}
       try {const id=localStorage.getItem('sigilwright.save.active.v1');select.value=id&&['1','2','3'].includes(id)?id:'1'} catch {/* Keep an explicit choice available. */}
-      label.append(select);panel.append(label)
+      label.append(select);surface.append(label)
       button(words.switch,()=>{try{localStorage.setItem('sigilwright.save.active.v1',select.value);location.reload()}catch(e){note.textContent=String(e)}})
-      const danger=document.createElement('section');danger.style.cssText='border:2px solid #ee8888;background:#351b25;padding:16px;margin-top:24px;border-radius:6px;'
-      const warning=document.createElement('strong');warning.textContent=words.clearWarning;warning.style.cssText='display:block;color:#ffaaaa;font-size:20px;';danger.append(warning)
-      const clearHelp=document.createElement('p');clearHelp.textContent=words.clearHelp;danger.append(clearHelp);panel.append(danger)
+      const advanced=document.createElement('details');advanced.className='startup-advanced'
+      const advancedTitle=document.createElement('summary');advancedTitle.textContent=words.advanced;advanced.append(advancedTitle);surface.append(advanced)
+      const danger=document.createElement('section');advanced.append(danger)
+      const warning=document.createElement('strong');warning.textContent=words.clearWarning;danger.append(warning)
+      const clearHelp=document.createElement('p');clearHelp.textContent=words.clearHelp;danger.append(clearHelp)
       const clearNote=document.createElement('p');clearNote.setAttribute('role','status')
       const clear=button(words.clear,()=>{
         if(!window.confirm(words.clearWarning+'\n'+words.clearHelp))return
@@ -169,7 +209,7 @@ export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
           for(const control of controls)control.disabled=false;select.disabled=false;backup.disabled=!handlers
         })
       },danger)
-      clear.style.cssText+='border-color:#ee8888;background:#702c3b;font-weight:bold;';danger.append(clearNote)
+      clear.style.cssText='border-color:#d8908077;color:#e9aaa0;';danger.append(clearNote)
       heading.tabIndex=-1;heading.focus()
     },
   }

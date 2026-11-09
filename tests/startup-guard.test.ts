@@ -4,14 +4,17 @@ import { clearSiteData } from '../src/ui/clearSiteData'
 vi.mock('../src/ui/clearSiteData', async original => ({ ...await original<typeof import('../src/ui/clearSiteData')>(), clearSiteData: vi.fn() }))
 
 class Element {
-  style={cssText:''};hidden=false;inert=false;textContent='';value=''
+  style={cssText:'',setProperty:()=>{}};hidden=false;inert=false;textContent='';value=''
+  className='';innerHTML='';open=false
+  get tagName(){return this.tag.toUpperCase()}
   children:Element[]=[];attributes=new Map<string,string>()
   listeners=new Map<string,()=>void>()
   constructor(readonly tag:string){}
   setAttribute(key:string,value:string){this.attributes.set(key,value)}
+  removeAttribute(key:string){this.attributes.delete(key)}
   addEventListener(name:string,handler:()=>void){this.listeners.set(name,handler)}
   append(...children:Element[]){this.children.push(...children)}
-  replaceChildren(){this.children=[]}
+  replaceChildren(...children:Element[]){this.children=[...children]}
   focus(){}
 }
 class Script extends Element {src='';type='';constructor(){super('script')}}
@@ -23,7 +26,7 @@ beforeEach(()=>{
   vi.stubGlobal('HTMLScriptElement',Script);vi.stubGlobal('ErrorEvent',ScriptError)
   vi.mocked(clearSiteData).mockReset().mockResolvedValue()
   vi.stubGlobal('window',{confirm:vi.fn(()=>false),addEventListener:(name:string,listener:(event:unknown)=>void)=>listeners.set(name,listener)})
-  vi.stubGlobal('document',{readyState:'complete',getElementById:(id:string)=>id==='ui'?host:panel,createElement:(tag:string)=>new Element(tag),querySelectorAll:()=>[]})
+  vi.stubGlobal('document',{readyState:'complete',visibilityState:'visible',hidden:false,head:new Element('head'),getElementById:(id:string)=>id==='ui'?host:id==='startup-status'?panel:null,createElement:(tag:string)=>new Element(tag),querySelectorAll:()=>[]})
   vi.stubGlobal('localStorage',{getItem:()=>null})
   vi.stubGlobal('location',{origin:'https://sigilwright.manus.game',href:'https://sigilwright.manus.game/',pathname:'/',reload:vi.fn()})
   vi.stubGlobal('navigator',{userAgent:'test browser'})
@@ -31,14 +34,15 @@ beforeEach(()=>{
 })
 afterEach(()=>{vi.useRealTimers();vi.unstubAllGlobals();vi.restoreAllMocks()})
 const resourceError=(src:string,type='')=>{const target=new Script();target.src=src;target.type=type;listeners.get('error')!({target})}
-const diagnostic=()=>JSON.parse(panel.children.find(child=>child.tag==='textarea')!.value)
+const descendants=(el:Element):Element[]=>el.children.flatMap(child=>[child,...descendants(child)])
+const diagnostic=()=>JSON.parse(descendants(panel).find(child=>child.tag==='textarea')!.value)
 
 describe('startup recovery and hosting scripts',()=>{
   it('continues waiting for a slow game module after the initial watchdog',()=>{
     const guard=createStartupGuard();guard.phase('loading-game-module')
     vi.advanceTimersByTime(STARTUP_TIMEOUT_MS)
     expect(guard.failed).toBe(false);expect(panel.hidden).toBe(false)
-    expect(panel.children.some(child=>child.textContent.includes('资源仍在加载'))).toBe(true)
+    expect(descendants(panel).some(child=>child.textContent.includes('资源仍在加载'))).toBe(true)
     expect(stop).not.toHaveBeenCalled()
     vi.advanceTimersByTime(5000);guard.phase('game-module-loaded');guard.attach({stop,backup:async()=>({})});guard.ready()
     vi.advanceTimersByTime(120_000)
@@ -59,6 +63,23 @@ describe('startup recovery and hosting scripts',()=>{
     const guard=createStartupGuard();guard.phase('loading-game-module')
     vi.advanceTimersByTime(35_000);guard.fail(new Error('fixture module fetch failed'))
     expect(guard.failed).toBe(true);expect(diagnostic().error).toContain('fixture module fetch failed')
+  })
+  it('retains the original failure after later ignored hosting errors',()=>{
+    const guard=createStartupGuard();guard.fail(new Error('original game failure'))
+    listeners.get('error')!(new ScriptError('',null,'Script error.'))
+    // Opening details refreshes the report while preserving the first fatal cause.
+    const report=descendants(panel).find(child=>child.tag==='details'&&child.className==='startup-report')!
+    report.open=true;report.listeners.get('toggle')!()
+    expect(diagnostic().error).toContain('original game failure')
+    expect(diagnostic().startup.errors.at(-1).ignored).toBe('opaque-cross-origin')
+  })
+  it('freezes failure phase duration while recording later diagnostic capture time',()=>{
+    const guard=createStartupGuard();guard.phase('loading-game-module')
+    vi.advanceTimersByTime(5000);guard.fail(new Error('fixture failure'))
+    vi.advanceTimersByTime(10000)
+    const report=descendants(panel).find(child=>child.tag==='details'&&child.className==='startup-report')!
+    report.open=true;report.listeners.get('toggle')!()
+    expect(diagnostic().startup).toMatchObject({elapsedMs:5000,capturedAfterMs:15000,phases:[{name:'loading-game-module',afterMs:0,durationMs:5000}]})
   })
   it.each(['Script error.','Script error'])('keeps an opaque cross-origin notice nonfatal: %s',message=>{
     const guard=createStartupGuard();guard.attach({stop,backup:async()=>({})})
@@ -89,9 +110,9 @@ describe('startup recovery and hosting scripts',()=>{
   })
   it('shows the exact warning and cancels clearing without touching storage',()=>{
     const guard=createStartupGuard();guard.fail(new Error('fixture'))
-    const danger=panel.children.find(child=>child.tag==='section')!
+    const danger=descendants(panel).find(child=>child.tag==='section')!
     expect(danger.children.find(child=>child.tag==='strong')!.textContent).toBe('该功能会彻底删除你的所有存档数据')
-    expect(panel.children.find(child=>child.tag==='p')!.textContent).toContain('仅在你没有其他办法时删除网站数据')
+    expect(descendants(panel).find(child=>child.tag==='p')!.textContent).toContain('诊断详情')
     danger.children.find(child=>child.tag==='button')!.listeners.get('click')!()
     expect(window.confirm).toHaveBeenCalled();expect(clearSiteData).not.toHaveBeenCalled();expect(location.reload).not.toHaveBeenCalled()
   })
@@ -99,14 +120,14 @@ describe('startup recovery and hosting scripts',()=>{
     vi.mocked(window.confirm).mockReturnValue(true)
     const beforeClear=vi.fn(),guard=createStartupGuard()
     guard.attach({stop,backup:async()=>({}),beforeClear});guard.fail(new Error('fixture'))
-    panel.children.find(child=>child.tag==='section')!.children.find(child=>child.tag==='button')!.listeners.get('click')!()
+    descendants(panel).find(child=>child.tag==='section')!.children.find(child=>child.tag==='button')!.listeners.get('click')!()
     await vi.waitFor(()=>expect(location.reload).toHaveBeenCalledOnce())
     expect(beforeClear.mock.invocationCallOrder[0]).toBeLessThan(vi.mocked(clearSiteData).mock.invocationCallOrder[0])
   })
   it('keeps recovery visible when clearing fails, including without a save reader',async()=>{
     vi.mocked(window.confirm).mockReturnValue(true);vi.mocked(clearSiteData).mockRejectedValue(new Error('denied'))
     const guard=createStartupGuard();guard.fail(new Error('fixture'))
-    const danger=panel.children.find(child=>child.tag==='section')!
+    const danger=descendants(panel).find(child=>child.tag==='section')!
     danger.children.find(child=>child.tag==='button')!.listeners.get('click')!()
     await vi.waitFor(()=>expect(danger.children.filter(child=>child.tag==='p').at(-1)!.textContent).toContain('清除未完成'))
     expect(location.reload).not.toHaveBeenCalled();expect(panel.hidden).toBe(false)
@@ -116,7 +137,7 @@ describe('startup recovery and hosting scripts',()=>{
     let finish!:()=>void
     vi.mocked(clearSiteData).mockImplementation(onPending=>{onPending?.();return new Promise<void>((_resolve,reject)=>{finish=()=>reject(new Error('partial clear'))})})
     const guard=createStartupGuard();guard.fail(new Error('fixture'))
-    const danger=panel.children.find(child=>child.tag==='section')!
+    const danger=descendants(panel).find(child=>child.tag==='section')!
     const control=danger.children.find(child=>child.tag==='button')! as Element&{disabled:boolean}
     control.listeners.get('click')!()
     await vi.waitFor(()=>expect(danger.children.filter(child=>child.tag==='p').at(-1)!.textContent).toContain('清理尚未结束'))
@@ -134,7 +155,7 @@ describe('startup recovery and hosting scripts',()=>{
     const guard=createStartupGuard();guard.attach({stop,backup:async()=>({})});guard.ready()
     listeners.get('error')!(new ScriptError('',new Error('ResizeObserver loop completed with undelivered notifications.')))
     expect(guard.failed).toBe(true);expect(stop).toHaveBeenCalledOnce()
-    expect(panel.children.find(child=>child.tag==='h1')?.textContent).toBe('游戏运行中断')
+    expect(descendants(panel).find(child=>child.tag==='h1')?.textContent).toBe('游戏运行中断')
   })
   it('does not stop startup when the observed Cloudflare analytics download fails',()=>{
     const guard=createStartupGuard();guard.attach({stop,backup:async()=>({})})

@@ -46,13 +46,23 @@ try {
   console.log('Holding actual mount chunk past 30s watchdog')
   await page.waitForTimeout(31_000)
   report.beforeRelease = await page.locator('#startup-status').innerText()
+  if(await page.locator('.startup-report').count())await page.locator('.startup-report').evaluate(el=>{el.open=true})
+  await page.waitForTimeout(50)
   report.diagnostic = await page.locator('#startup-status textarea').count() ? await page.locator('#startup-status textarea').inputValue() : null
   const alert = await page.locator('#startup-status[role="alert"]').count()
   check('no save is read or written while game module is pending', await page.evaluate(() => window.saveDatabaseOpens === 0 && localStorage.getItem('sigilwright.save.v1') === null && localStorage.getItem('sigilwright.save.backend.v1') === null))
   if (expectGrace) {
     check('slow module retains a waiting surface', alert === 0 && /资源仍在加载/.test(report.beforeRelease))
     check('waiting surface provides reload without clear-data controls', /重新载入/.test(report.beforeRelease) && !/清除游戏数据/.test(report.beforeRelease))
+    if(await page.locator('.startup-meter').count()){
+      const diagnostic=JSON.parse(report.diagnostic)
+      check('production diagnostic identifies pending main chunk',diagnostic.startup.assets.some(a=>/\/mount-.*\.js$/.test(a.url)&&a.state==='pending'))
+      check('production loading meter remains available before game code arrives',await page.locator('.startup-meter').count()===1)
+      check('startup theme is inline and independent of game stylesheet',await page.locator('#startup-theme').count()===1)
+    }
   } else check('old build permanently fails after 30s', alert === 1 && /启动超时/.test(report.diagnostic ?? ''))
+  if(await page.locator('.startup-report').count())await page.locator('.startup-report').evaluate(el=>{el.open=false})
+  await page.locator('#startup-status').evaluate(el=>{el.scrollTop=0})
   await page.screenshot({ path: path.join(out, 'waiting.png') })
   release()
   await page.waitForTimeout(3000)
