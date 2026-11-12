@@ -1,0 +1,6787 @@
+{
+  "baselineCommit": "954b2c7b0137066e5ab414efe158a13424e7c088",
+  "checks": [
+    "petals: amp.wheel",
+    "petals: amp.petals",
+    "petals: amp.outlets",
+    "petals: !amp.tangent",
+    "frames: amp.wheel",
+    "frames: amp.petals",
+    "frames: amp.outlets",
+    "guide: amp.wheel",
+    "guide: amp.petals",
+    "guide: amp.outlets",
+    "inside: !amp.wheel",
+    "inside: !amp.petals",
+    "inside: !amp.outlets",
+    "nested: amp.wheel",
+    "nested: !amp.petals",
+    "nested: !amp.outlets",
+    "near-clearance: !amp.wheel",
+    "outside-clearance: amp.wheel",
+    "frame-cross: amp.wheel",
+    "junction-one: !amp.wheel",
+    "junction-one: !amp.petals",
+    "junction-one: !amp.outlets",
+    "junction-two: !amp.wheel",
+    "junction-two: !amp.petals",
+    "junction-two: !amp.outlets",
+    "hole-filling: amp.wheel",
+    "hole-filling: amp.petals",
+    "hole-filling: amp.outlets",
+    "extra-rays: amp.wheel",
+    "extra-rays: amp.petals",
+    "extra-rays: amp.outlets",
+    "missing-outlet: amp.wheel",
+    "missing-outlet: amp.petals",
+    "missing-outlet: !amp.outlets",
+    "oblique-outlets: !amp.wheel",
+    "oblique-outlets: !amp.petals",
+    "oblique-outlets: !amp.outlets",
+    "inward: !amp.wheel",
+    "inward: !amp.petals",
+    "inward: !amp.outlets",
+    "tangent: amp.wheel",
+    "tangent: amp.tangent",
+    "tangent: amp.outlets",
+    "tangent: !amp.petals",
+    "aligned: amp.wheel",
+    "aligned: amp.align",
+    "aligned: amp.outlets",
+    "inner-ports-aligned: amp.wheel",
+    "inner-ports-aligned: !amp.align",
+    "inner-ports-aligned: amp.outlets",
+    "inner-ports-offset: amp.wheel",
+    "inner-ports-offset: amp.align",
+    "inner-ports-offset: amp.outlets",
+    "interleaved-layers: amp.wheel",
+    "interleaved-layers: !amp.align",
+    "interleaved circular layers both remain wheels",
+    "six-petal-layers: !amp.align",
+    "compact-nine-boundary: amp.wheel",
+    "compact-nine-boundary: amp.petals",
+    "compact-nine: amp.wheel",
+    "compact-nine: amp.petals",
+    "compact-nine: amp.align",
+    "compact ninefold layers have complete petals",
+    "mixed-branches: amp.wheel",
+    "mixed-branches: amp.petals",
+    "mixed-branches: amp.tangent",
+    "mixed-branches: amp.outlets",
+    "all-five: amp.wheel",
+    "all-five: amp.petals",
+    "all-five: amp.tangent",
+    "all-five: amp.align",
+    "all-five: amp.outlets",
+    "central-paint: amp.wheel",
+    "central-paint: amp.petals",
+    "central-paint: amp.outlets",
+    "generator: !amp.wheel",
+    "generator: !amp.petals",
+    "generator: !amp.outlets",
+    "core switches document to generator",
+    "processing does not settle amplifier rewards",
+    "guides preserve Q",
+    "empty-space filling dilutes Q without invalidation",
+    "nested small wheel is much weaker than original",
+    "six-petal overlapping pair has no aligned layers",
+    "tenfold full-petal layers coexist",
+    "all archived candidates remain within the common load budget",
+    "archived native outputs match current production code"
+  ],
+  "profile": {
+    "source": "docs/reviews/2026-10-17/planar-color-calibration/data/optimized-post-final.txt.gz",
+    "sourceSha256": "6e8a5fbbc15109b12caf61aee24e60ffd2b732abf9d3078b0687581db844c99e",
+    "basis": "Earned post-graduation optimized checkpoint, migrated by current deserialize. All current ordinary-world research and visible bounded upgrades set to registered caps, respecting legacy levelCap; all current paint stars enabled. Paid unbounded upgrades and reset history retained. Synthetic research-complete comparison, not a new paid playthrough. Ink-world research belongs to a separate mode.",
+    "researchCount": 130,
+    "addedResearch": [
+      "r.d.vesica",
+      "r.amp.wheel",
+      "r.amp.petals",
+      "r.amp.tangent",
+      "r.amp.align",
+      "r.amp.outlets",
+      "r.ley.tangent",
+      "r.ley.orbit",
+      "r.ley.junction",
+      "r.d.ley.spellcraft",
+      "r.elements.fireWind",
+      "r.elements.sample.fireWind",
+      "r.elements.earthWater",
+      "r.elements.sample.earthWater",
+      "r.elements.fireEarthWater",
+      "r.elements.sample.fireEarthWater",
+      "r.elements.fireEarthWind",
+      "r.elements.sample.fireEarthWind",
+      "r.elements.fireWaterWind",
+      "r.elements.sample.fireWaterWind",
+      "r.elements.earthWaterWind",
+      "r.elements.sample.earthWaterWind",
+      "r.elements.threefold"
+    ],
+    "researchLevels": {
+      "r.square": 1,
+      "r.hex": 1,
+      "r.segment": 1,
+      "r.ray": 1,
+      "r.star": 1,
+      "r.merger": 1,
+      "r.routing": 1,
+      "r.splitter": 1,
+      "r.amplifier": 1,
+      "r.symcap": 1,
+      "r.d.rotation": 6,
+      "r.d.incircle": 6,
+      "r.d.echo": 6,
+      "r.d.vesica": 6,
+      "r.d.anchor": 6,
+      "r.d.junction": 6,
+      "r.d.lead": 6,
+      "r.d.starglow": 6,
+      "r.fusion": 1,
+      "r.symcap2": 1,
+      "r.junction2": 1,
+      "r.d.interstice": 8,
+      "r.d.chamber": 8,
+      "r.d.chain": 8,
+      "r.d.concord": 8,
+      "r.d.confluence": 8,
+      "r.pent": 1,
+      "r.sub": 1,
+      "r.symcap3": 1,
+      "r.d.pent": 8,
+      "r.d.harmony": 8,
+      "r.d.pentad": 8,
+      "r.d.nest": 8,
+      "r.d.sub": 8,
+      "r.arc": 1,
+      "r.rose": 1,
+      "r.cycloid": 1,
+      "r.spiral": 1,
+      "r.d.stream": 8,
+      "r.d.width": 8,
+      "r.d.petal": 8,
+      "r.d.lock": 8,
+      "r.d.growth": 8,
+      "r.ley": 1,
+      "r.ley2": 1,
+      "r.d.ley.line": 8,
+      "r.d.ley.cross": 8,
+      "r.d.ley.ratio": 8,
+      "r.itri": 1,
+      "r.d.concur": 12,
+      "r.d.coaxis": 12,
+      "r.course.1.1": 1,
+      "r.course.1.2": 1,
+      "r.course.1.3": 1,
+      "r.course.1.4": 1,
+      "r.sub.structure": 1,
+      "r.sub.bandwidth": 1,
+      "r.sub.depth2": 1,
+      "r.sub.curve": 1,
+      "r.sub.resonance": 1,
+      "r.sub.depth3": 1,
+      "r.sub.cycle": 1,
+      "r.sub.follow": 1,
+      "r.sub.inscription": 1,
+      "r.sub.flux": 1,
+      "r.sub.follow2": 1,
+      "r.sub.full": 1,
+      "r.sub.depth5": 1,
+      "r.sub.follow3": 1,
+      "r.sub.follow4": 1,
+      "r.amp.eff.1": 1,
+      "r.amp.eff.2": 1,
+      "r.amp.eff.3": 1,
+      "r.amp.eff.4": 1,
+      "r.amp.eff.5": 1,
+      "r.amp.2": 1,
+      "r.amp.3": 1,
+      "r.amp.4": 1,
+      "r.amp.5": 1,
+      "r.amp.6": 1,
+      "r.amp.7": 1,
+      "r.amp.8": 1,
+      "r.amp.9": 1,
+      "r.amp.10": 1,
+      "r.amp.11": 1,
+      "r.amp.12": 1,
+      "r.amp.13": 1,
+      "r.amp.14": 1,
+      "r.amp.15": 1,
+      "r.amp.16": 1,
+      "r.forge.expand": 1,
+      "r.fusion.control": 1,
+      "r.matrix.composite": 1,
+      "r.crown.integration": 1,
+      "r.amp.wheel": 5,
+      "r.amp.petals": 5,
+      "r.amp.tangent": 5,
+      "r.amp.align": 5,
+      "r.amp.outlets": 5,
+      "r.ins": 1,
+      "r.ins2": 1,
+      "r.ins3": 1,
+      "r.ins4": 1,
+      "r.ins.layout": 1,
+      "r.ins.free": 1,
+      "r.div6": 1,
+      "r.div12": 1,
+      "r.div5": 1,
+      "r.div10": 1,
+      "r.div7": 1,
+      "r.div16": 1,
+      "r.div24": 1,
+      "r.precision": 3,
+      "r.ley.tangent": 1,
+      "r.ley.orbit": 1,
+      "r.ley.junction": 1,
+      "r.d.ley.spellcraft": 5,
+      "r.elements.fireWind": 1,
+      "r.elements.sample.fireWind": 1,
+      "r.elements.earthWater": 1,
+      "r.elements.sample.earthWater": 1,
+      "r.elements.fireEarthWater": 1,
+      "r.elements.sample.fireEarthWater": 1,
+      "r.elements.fireEarthWind": 1,
+      "r.elements.sample.fireEarthWind": 1,
+      "r.elements.fireWaterWind": 1,
+      "r.elements.sample.fireWaterWind": 1,
+      "r.elements.earthWaterWind": 1,
+      "r.elements.sample.earthWaterWind": 1,
+      "r.elements.threefold": 1
+    },
+    "upgrades": {
+      "u.capacity": 24,
+      "u.slots": 5,
+      "u.junction": 5,
+      "u.capacity2": 10,
+      "f.cap": 12,
+      "a.eff": 12,
+      "a.cap": 10,
+      "u.law.force": 14,
+      "u.law.crown": 14,
+      "u.law.aether": 14,
+      "rw.ins.cap": 3,
+      "rw.stream": 1,
+      "rw.k": 3,
+      "rw.echo": 1,
+      "rw.cap": 3,
+      "rw.lines": 3,
+      "rw.lens": 1,
+      "u.crown.force": 79,
+      "u.crown.dust": 78,
+      "u.crown.yield": 78,
+      "u.ink": 194,
+      "u.aff.earth": 60,
+      "u.aff.fire": 66,
+      "u.condense": 191,
+      "u.aff.water": 63,
+      "u.insight": 204,
+      "u.ink2": 164,
+      "u.ampT": 204,
+      "u.aff.wind": 60,
+      "f.fire": 103,
+      "f.k": 10,
+      "u.steam": 68,
+      "u.magma": 65,
+      "u.thunder": 63,
+      "u.dust": 65,
+      "a.k": 10,
+      "rw.harmony": 1,
+      "rw.petal": 1,
+      "rw.lock": 1,
+      "rw.keep": 1,
+      "rw.fine": 1,
+      "rw.seal": 2,
+      "rw.ins.slots": 1,
+      "rw.ins.deep": 1,
+      "rw.spellcraft": 3
+    },
+    "boundedUpgrades": {
+      "rw.harmony": {
+        "before": 0,
+        "after": 1
+      },
+      "rw.petal": {
+        "before": 0,
+        "after": 1
+      },
+      "rw.lock": {
+        "before": 0,
+        "after": 1
+      },
+      "rw.keep": {
+        "before": 0,
+        "after": 1
+      },
+      "rw.fine": {
+        "before": 0,
+        "after": 1
+      },
+      "rw.seal": {
+        "before": 0,
+        "after": 2
+      },
+      "rw.lines": {
+        "before": 1,
+        "after": 3
+      },
+      "rw.ins.slots": {
+        "before": 0,
+        "after": 1
+      },
+      "rw.ins.cap": {
+        "before": 2,
+        "after": 3
+      },
+      "rw.ins.deep": {
+        "before": 0,
+        "after": 1
+      },
+      "rw.spellcraft": {
+        "before": 0,
+        "after": 3
+      }
+    },
+    "paintStars": 56,
+    "capacity": 355,
+    "precision": 0.02,
+    "symCap": 30,
+    "junctionCap": 77,
+    "wardTier": 6,
+    "inscription": {
+      "slots": 42,
+      "cap": 4,
+      "a": 0.08,
+      "p": 0.7,
+      "capRatio": 0.25
+    },
+    "tuning": {
+      "amp.k": 0.3,
+      "amp.T": 2,
+      "ld.anchor.mul": 0.78,
+      "gl.rotation.k": 0.38,
+      "gl.junction.per": 0.045,
+      "gl.lead.amp": 0.5,
+      "gl.lead.gen": 0.13
+    },
+    "stats": {
+      "output.mul": "2.5653731283873493e133",
+      "ampT.mul": "2.2135927568172593e40",
+      "amp.chain": "16",
+      "amp.efficiency": "0.67",
+      "amp.fullDepth": "3",
+      "amp.follow": "0.0018",
+      "fire.mul": "66266075.033597365",
+      "k": "2.53"
+    }
+  },
+  "geometryCases": 28,
+  "controlledComparisons": 42,
+  "layerLimits": [
+    {
+      "n": 3,
+      "q": 0.49504950495049505,
+      "ratio": 3,
+      "align": true,
+      "maxLens": 0,
+      "laws": [
+        "amp.wheel",
+        "amp.align"
+      ]
+    },
+    {
+      "n": 4,
+      "q": 0.49504950495049505,
+      "ratio": 3,
+      "align": true,
+      "maxLens": 0,
+      "laws": [
+        "amp.wheel",
+        "amp.align"
+      ]
+    },
+    {
+      "n": 5,
+      "q": 0.49504950495049505,
+      "ratio": 3,
+      "align": true,
+      "maxLens": 0,
+      "laws": [
+        "amp.wheel",
+        "amp.align"
+      ]
+    },
+    {
+      "n": 6,
+      "q": 0.49504950495049505,
+      "ratio": 3,
+      "align": true,
+      "maxLens": 0,
+      "laws": [
+        "amp.wheel",
+        "amp.align"
+      ]
+    },
+    {
+      "n": 7,
+      "q": 0.49504950495049505,
+      "ratio": 3,
+      "align": true,
+      "maxLens": 0.2557857935230043,
+      "laws": [
+        "amp.wheel",
+        "amp.petals",
+        "amp.align"
+      ]
+    },
+    {
+      "n": 8,
+      "q": 0.49504950495049505,
+      "ratio": 3,
+      "align": true,
+      "maxLens": 0.6264910356304408,
+      "laws": [
+        "amp.wheel",
+        "amp.petals",
+        "amp.align"
+      ]
+    },
+    {
+      "n": 9,
+      "q": 0.49504950495049505,
+      "ratio": 3,
+      "align": true,
+      "maxLens": 0.9823191039405502,
+      "laws": [
+        "amp.wheel",
+        "amp.petals",
+        "amp.align"
+      ]
+    },
+    {
+      "n": 10,
+      "q": 0.49504950495049505,
+      "ratio": 3,
+      "align": true,
+      "maxLens": 1,
+      "laws": [
+        "amp.wheel",
+        "amp.petals",
+        "amp.align"
+      ]
+    },
+    {
+      "n": 12,
+      "q": 0.48919607843137247,
+      "ratio": 3,
+      "align": true,
+      "maxLens": 1,
+      "laws": [
+        "amp.wheel",
+        "amp.petals",
+        "amp.align"
+      ]
+    },
+    {
+      "n": 16,
+      "q": 0.3741798356520488,
+      "ratio": 3,
+      "align": true,
+      "maxLens": 1,
+      "laws": [
+        "amp.wheel",
+        "amp.petals",
+        "amp.align"
+      ]
+    },
+    {
+      "n": 31,
+      "q": 0.19635149028300006,
+      "ratio": 3,
+      "align": true,
+      "maxLens": 1,
+      "laws": [
+        "amp.wheel",
+        "amp.petals",
+        "amp.align"
+      ]
+    }
+  ],
+  "partialResearch": [
+    {
+      "profile": "old",
+      "strength": {},
+      "case": "frames",
+      "kind": "amplifier",
+      "load": 12.2,
+      "weight": 8,
+      "capacity": 24,
+      "eta": 1,
+      "m": 7.2784,
+      "T": 8,
+      "relationTolerance": 0.001,
+      "symmetry": 6,
+      "junctions": 6,
+      "leads": 6,
+      "global": 2.616,
+      "structureWeight": 0,
+      "structureThroughput": 0,
+      "laws": {},
+      "wheels": [
+        {
+          "n": 6,
+          "d": 0.5,
+          "r": 0.375,
+          "phase": 0,
+          "Q": 0.6588826559293657,
+          "lens": 1,
+          "tangent": false,
+          "ports": 6,
+          "frames": 2
+        }
+      ],
+      "outputs": {
+        "1": {
+          "ratio": 7.2784,
+          "added": "6.2784"
+        },
+        "100": {
+          "ratio": 1.502272,
+          "added": "50.22720000000001"
+        },
+        "10000": {
+          "ratio": 1.00502272,
+          "added": "50.22719999999936"
+        }
+      }
+    },
+    {
+      "profile": "old",
+      "strength": {},
+      "case": "junction-two",
+      "kind": "amplifier",
+      "load": 14.2,
+      "weight": 10,
+      "capacity": 24,
+      "eta": 1,
+      "m": 9.28,
+      "T": 8,
+      "relationTolerance": 0.001,
+      "symmetry": 6,
+      "junctions": 10,
+      "leads": 6,
+      "global": 2.76,
+      "structureWeight": 0,
+      "structureThroughput": 0,
+      "laws": {},
+      "wheels": [],
+      "outputs": {
+        "1": {
+          "ratio": 9.28,
+          "added": "8.28"
+        },
+        "100": {
+          "ratio": 1.6623999999999999,
+          "added": "66.23999999999998"
+        },
+        "10000": {
+          "ratio": 1.006624,
+          "added": "66.23999999999978"
+        }
+      }
+    },
+    {
+      "profile": "old",
+      "strength": {},
+      "case": "tangent",
+      "kind": "amplifier",
+      "load": 11.9,
+      "weight": 8,
+      "capacity": 24,
+      "eta": 1,
+      "m": 7.2784,
+      "T": 8,
+      "relationTolerance": 0.001,
+      "symmetry": 6,
+      "junctions": 6,
+      "leads": 6,
+      "global": 2.616,
+      "structureWeight": 0,
+      "structureThroughput": 0,
+      "laws": {},
+      "wheels": [
+        {
+          "n": 6,
+          "d": 0.55,
+          "r": 0.275,
+          "phase": 0,
+          "Q": 0.45375000000000004,
+          "lens": 0,
+          "tangent": true,
+          "ports": 6,
+          "frames": 2
+        }
+      ],
+      "outputs": {
+        "1": {
+          "ratio": 7.2784,
+          "added": "6.2784"
+        },
+        "100": {
+          "ratio": 1.502272,
+          "added": "50.22720000000001"
+        },
+        "10000": {
+          "ratio": 1.00502272,
+          "added": "50.22719999999936"
+        }
+      }
+    },
+    {
+      "profile": "wheel-only-1",
+      "strength": {
+        "wheel": 1
+      },
+      "case": "frames",
+      "kind": "amplifier",
+      "load": 12.2,
+      "weight": 8,
+      "capacity": 24,
+      "eta": 1,
+      "m": 9.264029856153726,
+      "T": 8,
+      "relationTolerance": 0.001,
+      "symmetry": 6,
+      "junctions": 6,
+      "leads": 6,
+      "global": 2.616,
+      "structureWeight": 2.5301093987687646,
+      "structureThroughput": 0,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.6588826559293657,
+          "weight": 0.10542122494869853,
+          "throughput": 0
+        }
+      },
+      "wheels": [
+        {
+          "n": 6,
+          "d": 0.5,
+          "r": 0.375,
+          "phase": 0,
+          "Q": 0.6588826559293657,
+          "lens": 1,
+          "tangent": false,
+          "ports": 6,
+          "frames": 2
+        }
+      ],
+      "outputs": {
+        "1": {
+          "ratio": 9.264029856153726,
+          "added": "8.264029856153726"
+        },
+        "100": {
+          "ratio": 1.661122388492298,
+          "added": "66.11223884922981"
+        },
+        "10000": {
+          "ratio": 1.006611223884923,
+          "added": "66.11223884922947"
+        }
+      }
+    },
+    {
+      "profile": "wheel-only-1",
+      "strength": {
+        "wheel": 1
+      },
+      "case": "junction-two",
+      "kind": "amplifier",
+      "load": 14.2,
+      "weight": 10,
+      "capacity": 24,
+      "eta": 1,
+      "m": 9.28,
+      "T": 8,
+      "relationTolerance": 0.001,
+      "symmetry": 6,
+      "junctions": 10,
+      "leads": 6,
+      "global": 2.76,
+      "structureWeight": 0,
+      "structureThroughput": 0,
+      "laws": {},
+      "wheels": [],
+      "outputs": {
+        "1": {
+          "ratio": 9.28,
+          "added": "8.28"
+        },
+        "100": {
+          "ratio": 1.6623999999999999,
+          "added": "66.23999999999998"
+        },
+        "10000": {
+          "ratio": 1.006624,
+          "added": "66.23999999999978"
+        }
+      }
+    },
+    {
+      "profile": "wheel-only-1",
+      "strength": {
+        "wheel": 1
+      },
+      "case": "tangent",
+      "kind": "amplifier",
+      "load": 11.9,
+      "weight": 8,
+      "capacity": 24,
+      "eta": 1,
+      "m": 8.64583552,
+      "T": 8,
+      "relationTolerance": 0.001,
+      "symmetry": 6,
+      "junctions": 6,
+      "leads": 6,
+      "global": 2.616,
+      "structureWeight": 1.7424000000000006,
+      "structureThroughput": 0,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.45375000000000004,
+          "weight": 0.07260000000000003,
+          "throughput": 0
+        }
+      },
+      "wheels": [
+        {
+          "n": 6,
+          "d": 0.55,
+          "r": 0.275,
+          "phase": 0,
+          "Q": 0.45375000000000004,
+          "lens": 0,
+          "tangent": true,
+          "ports": 6,
+          "frames": 2
+        }
+      ],
+      "outputs": {
+        "1": {
+          "ratio": 8.64583552,
+          "added": "7.64583552"
+        },
+        "100": {
+          "ratio": 1.6116668416,
+          "added": "61.16668415999999"
+        },
+        "10000": {
+          "ratio": 1.006116668416,
+          "added": "61.16668415999811"
+        }
+      }
+    },
+    {
+      "profile": "wheel-only-5",
+      "strength": {
+        "wheel": 5
+      },
+      "case": "frames",
+      "kind": "amplifier",
+      "load": 12.2,
+      "weight": 8,
+      "capacity": 24,
+      "eta": 1,
+      "m": 17.20654928076863,
+      "T": 8,
+      "relationTolerance": 0.001,
+      "symmetry": 6,
+      "junctions": 6,
+      "leads": 6,
+      "global": 2.616,
+      "structureWeight": 12.650546993843822,
+      "structureThroughput": 0,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.6588826559293657,
+          "weight": 0.5271061247434926,
+          "throughput": 0
+        }
+      },
+      "wheels": [
+        {
+          "n": 6,
+          "d": 0.5,
+          "r": 0.375,
+          "phase": 0,
+          "Q": 0.6588826559293657,
+          "lens": 1,
+          "tangent": false,
+          "ports": 6,
+          "frames": 2
+        }
+      ],
+      "outputs": {
+        "1": {
+          "ratio": 17.20654928076863,
+          "added": "16.20654928076863"
+        },
+        "100": {
+          "ratio": 2.2965239424614907,
+          "added": "129.65239424614907"
+        },
+        "10000": {
+          "ratio": 1.0129652394246151,
+          "added": "129.65239424615174"
+        }
+      }
+    },
+    {
+      "profile": "wheel-only-5",
+      "strength": {
+        "wheel": 5
+      },
+      "case": "junction-two",
+      "kind": "amplifier",
+      "load": 14.2,
+      "weight": 10,
+      "capacity": 24,
+      "eta": 1,
+      "m": 9.28,
+      "T": 8,
+      "relationTolerance": 0.001,
+      "symmetry": 6,
+      "junctions": 10,
+      "leads": 6,
+      "global": 2.76,
+      "structureWeight": 0,
+      "structureThroughput": 0,
+      "laws": {},
+      "wheels": [],
+      "outputs": {
+        "1": {
+          "ratio": 9.28,
+          "added": "8.28"
+        },
+        "100": {
+          "ratio": 1.6623999999999999,
+          "added": "66.23999999999998"
+        },
+        "10000": {
+          "ratio": 1.006624,
+          "added": "66.23999999999978"
+        }
+      }
+    },
+    {
+      "profile": "wheel-only-5",
+      "strength": {
+        "wheel": 5
+      },
+      "case": "tangent",
+      "kind": "amplifier",
+      "load": 11.9,
+      "weight": 8,
+      "capacity": 24,
+      "eta": 1,
+      "m": 14.115577600000003,
+      "T": 8,
+      "relationTolerance": 0.001,
+      "symmetry": 6,
+      "junctions": 6,
+      "leads": 6,
+      "global": 2.616,
+      "structureWeight": 8.712000000000002,
+      "structureThroughput": 0,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.45375000000000004,
+          "weight": 0.36300000000000004,
+          "throughput": 0
+        }
+      },
+      "wheels": [
+        {
+          "n": 6,
+          "d": 0.55,
+          "r": 0.275,
+          "phase": 0,
+          "Q": 0.45375000000000004,
+          "lens": 0,
+          "tangent": true,
+          "ports": 6,
+          "frames": 2
+        }
+      ],
+      "outputs": {
+        "1": {
+          "ratio": 14.115577600000003,
+          "added": "13.115577600000003"
+        },
+        "100": {
+          "ratio": 2.0492462080000005,
+          "added": "104.92462080000004"
+        },
+        "10000": {
+          "ratio": 1.01049246208,
+          "added": "104.92462080000041"
+        }
+      }
+    },
+    {
+      "profile": "chapter2-level1",
+      "strength": {
+        "wheel": 1,
+        "petals": 1,
+        "tangent": 1
+      },
+      "case": "frames",
+      "kind": "amplifier",
+      "load": 12.2,
+      "weight": 8,
+      "capacity": 24,
+      "eta": 1,
+      "m": 17.20654928076863,
+      "T": 8,
+      "relationTolerance": 0.001,
+      "symmetry": 6,
+      "junctions": 6,
+      "leads": 6,
+      "global": 2.616,
+      "structureWeight": 12.650546993843822,
+      "structureThroughput": 0,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.6588826559293657,
+          "weight": 0.10542122494869853,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.6588826559293657,
+          "weight": 0.4216848997947941,
+          "throughput": 0
+        }
+      },
+      "wheels": [
+        {
+          "n": 6,
+          "d": 0.5,
+          "r": 0.375,
+          "phase": 0,
+          "Q": 0.6588826559293657,
+          "lens": 1,
+          "tangent": false,
+          "ports": 6,
+          "frames": 2
+        }
+      ],
+      "outputs": {
+        "1": {
+          "ratio": 17.20654928076863,
+          "added": "16.20654928076863"
+        },
+        "100": {
+          "ratio": 2.2965239424614907,
+          "added": "129.65239424614907"
+        },
+        "10000": {
+          "ratio": 1.0129652394246151,
+          "added": "129.65239424615174"
+        }
+      }
+    },
+    {
+      "profile": "chapter2-level1",
+      "strength": {
+        "wheel": 1,
+        "petals": 1,
+        "tangent": 1
+      },
+      "case": "junction-two",
+      "kind": "amplifier",
+      "load": 14.2,
+      "weight": 10,
+      "capacity": 24,
+      "eta": 1,
+      "m": 9.28,
+      "T": 8,
+      "relationTolerance": 0.001,
+      "symmetry": 6,
+      "junctions": 10,
+      "leads": 6,
+      "global": 2.76,
+      "structureWeight": 0,
+      "structureThroughput": 0,
+      "laws": {},
+      "wheels": [],
+      "outputs": {
+        "1": {
+          "ratio": 9.28,
+          "added": "8.28"
+        },
+        "100": {
+          "ratio": 1.6623999999999999,
+          "added": "66.23999999999998"
+        },
+        "10000": {
+          "ratio": 1.006624,
+          "added": "66.23999999999978"
+        }
+      }
+    },
+    {
+      "profile": "chapter2-level1",
+      "strength": {
+        "wheel": 1,
+        "petals": 1,
+        "tangent": 1
+      },
+      "case": "tangent",
+      "kind": "amplifier",
+      "load": 11.9,
+      "weight": 8,
+      "capacity": 24,
+      "eta": 1,
+      "m": 8.64583552,
+      "T": 40.67,
+      "relationTolerance": 0.001,
+      "symmetry": 6,
+      "junctions": 6,
+      "leads": 6,
+      "global": 2.616,
+      "structureWeight": 1.7424000000000006,
+      "structureThroughput": 32.67,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.45375000000000004,
+          "weight": 0.07260000000000003,
+          "throughput": 0
+        },
+        "amp.tangent": {
+          "Q": 0.45375000000000004,
+          "weight": 0,
+          "throughput": 0.680625
+        }
+      },
+      "wheels": [
+        {
+          "n": 6,
+          "d": 0.55,
+          "r": 0.275,
+          "phase": 0,
+          "Q": 0.45375000000000004,
+          "lens": 0,
+          "tangent": true,
+          "ports": 6,
+          "frames": 2
+        }
+      ],
+      "outputs": {
+        "1": {
+          "ratio": 8.64583552,
+          "added": "7.64583552"
+        },
+        "100": {
+          "ratio": 4.109561305984,
+          "added": "310.9561305984"
+        },
+        "10000": {
+          "ratio": 1.03109561305984,
+          "added": "310.9561305984007"
+        }
+      }
+    },
+    {
+      "profile": "chapter2-level5",
+      "strength": {
+        "wheel": 5,
+        "petals": 5,
+        "tangent": 5
+      },
+      "case": "frames",
+      "kind": "amplifier",
+      "load": 12.2,
+      "weight": 8,
+      "capacity": 24,
+      "eta": 1,
+      "m": 56.91914640384317,
+      "T": 8,
+      "relationTolerance": 0.001,
+      "symmetry": 6,
+      "junctions": 6,
+      "leads": 6,
+      "global": 2.616,
+      "structureWeight": 63.25273496921912,
+      "structureThroughput": 0,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.6588826559293657,
+          "weight": 0.5271061247434926,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.6588826559293657,
+          "weight": 2.1084244989739704,
+          "throughput": 0
+        }
+      },
+      "wheels": [
+        {
+          "n": 6,
+          "d": 0.5,
+          "r": 0.375,
+          "phase": 0,
+          "Q": 0.6588826559293657,
+          "lens": 1,
+          "tangent": false,
+          "ports": 6,
+          "frames": 2
+        }
+      ],
+      "outputs": {
+        "1": {
+          "ratio": 56.91914640384317,
+          "added": "55.91914640384317"
+        },
+        "100": {
+          "ratio": 5.473531712307454,
+          "added": "447.3531712307454"
+        },
+        "10000": {
+          "ratio": 1.0447353171230744,
+          "added": "447.3531712307449"
+        }
+      }
+    },
+    {
+      "profile": "chapter2-level5",
+      "strength": {
+        "wheel": 5,
+        "petals": 5,
+        "tangent": 5
+      },
+      "case": "junction-two",
+      "kind": "amplifier",
+      "load": 14.2,
+      "weight": 10,
+      "capacity": 24,
+      "eta": 1,
+      "m": 9.28,
+      "T": 8,
+      "relationTolerance": 0.001,
+      "symmetry": 6,
+      "junctions": 10,
+      "leads": 6,
+      "global": 2.76,
+      "structureWeight": 0,
+      "structureThroughput": 0,
+      "laws": {},
+      "wheels": [],
+      "outputs": {
+        "1": {
+          "ratio": 9.28,
+          "added": "8.28"
+        },
+        "100": {
+          "ratio": 1.6623999999999999,
+          "added": "66.23999999999998"
+        },
+        "10000": {
+          "ratio": 1.006624,
+          "added": "66.23999999999978"
+        }
+      }
+    },
+    {
+      "profile": "chapter2-level5",
+      "strength": {
+        "wheel": 5,
+        "petals": 5,
+        "tangent": 5
+      },
+      "case": "tangent",
+      "kind": "amplifier",
+      "load": 11.9,
+      "weight": 8,
+      "capacity": 24,
+      "eta": 1,
+      "m": 14.115577600000003,
+      "T": 171.35000000000002,
+      "relationTolerance": 0.001,
+      "symmetry": 6,
+      "junctions": 6,
+      "leads": 6,
+      "global": 2.616,
+      "structureWeight": 8.712000000000002,
+      "structureThroughput": 163.35000000000002,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.45375000000000004,
+          "weight": 0.36300000000000004,
+          "throughput": 0
+        },
+        "amp.tangent": {
+          "Q": 0.45375000000000004,
+          "weight": 0,
+          "throughput": 3.403125
+        }
+      },
+      "wheels": [
+        {
+          "n": 6,
+          "d": 0.55,
+          "r": 0.275,
+          "phase": 0,
+          "Q": 0.45375000000000004,
+          "lens": 0,
+          "tangent": true,
+          "ports": 6,
+          "frames": 2
+        }
+      ],
+      "outputs": {
+        "1": {
+          "ratio": 14.115577600000003,
+          "added": "13.115577600000003"
+        },
+        "100": {
+          "ratio": 14.115577600000003,
+          "added": "1311.5577600000004"
+        },
+        "10000": {
+          "ratio": 1.224735422176,
+          "added": "2247.3542217600007"
+        }
+      }
+    }
+  ],
+  "boundaryDiagnostic": {
+    "ratio": 2.9999999999999996,
+    "ratioPass": true,
+    "radialGap": -2.7755575615628914e-17,
+    "radialRequirement": 0,
+    "radialPass": false
+  },
+  "endgameCases": [
+    {
+      "case": "frames",
+      "kind": "amplifier",
+      "load": 11.84,
+      "weight": 8,
+      "capacity": 355,
+      "eta": 1,
+      "m": 1252.1180968979509,
+      "T": 124.95167142746241,
+      "relationTolerance": 0.001,
+      "symmetry": 6,
+      "junctions": 6,
+      "leads": 6,
+      "global": 4.4196,
+      "structureWeight": 935.6133714196994,
+      "structureThroughput": 116.95167142746241,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.6588826559293657,
+          "weight": 0.5271061247434926,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.6588826559293657,
+          "weight": 2.1084244989739704,
+          "throughput": 0
+        },
+        "amp.outlets": {
+          "Q": 0.6588826559293657,
+          "weight": 0,
+          "throughput": 0.16472066398234142
+        }
+      },
+      "wheels": [
+        {
+          "n": 6,
+          "d": 0.5,
+          "r": 0.375,
+          "phase": 0,
+          "Q": 0.6588826559293657,
+          "lens": 1,
+          "tangent": false,
+          "ports": 6,
+          "frames": 2
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "ratio": 1252.1180968980248,
+          "added": "5.590430213253255e166"
+        },
+        "middle": {
+          "ratio": 1.3333779665801035,
+          "added": "5.722788296907375e177"
+        },
+        "last": {
+          "ratio": 1.009165662982052,
+          "added": "4.009256154174044e176"
+        }
+      }
+    },
+    {
+      "case": "junction-one",
+      "kind": "amplifier",
+      "load": 12.84,
+      "weight": 9,
+      "capacity": 355,
+      "eta": 1,
+      "m": 15.46984,
+      "T": 8,
+      "relationTolerance": 0.001,
+      "symmetry": 6,
+      "junctions": 12,
+      "leads": 6,
+      "global": 5.3592,
+      "structureWeight": 0,
+      "structureThroughput": 0,
+      "laws": {},
+      "wheels": [],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "ratio": 15.469839999999689,
+          "added": "6.465627099272702e164"
+        },
+        "middle": {
+          "ratio": 1.0039823458631778,
+          "added": "6.836121335137974e175"
+        },
+        "last": {
+          "ratio": 1.0001490007484262,
+          "added": "6.517610005668885e174"
+        }
+      }
+    },
+    {
+      "case": "junction-two",
+      "kind": "amplifier",
+      "load": 13.84,
+      "weight": 10,
+      "capacity": 355,
+      "eta": 1,
+      "m": 19.8964,
+      "T": 8,
+      "relationTolerance": 0.001,
+      "symmetry": 6,
+      "junctions": 18,
+      "leads": 6,
+      "global": 6.2988,
+      "structureWeight": 0,
+      "structureThroughput": 0,
+      "laws": {},
+      "wheels": [],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "ratio": 19.896399999999613,
+          "added": "8.44356785691443e164"
+        },
+        "middle": {
+          "ratio": 1.0051806495246007,
+          "added": "8.893137352147201e175"
+        },
+        "last": {
+          "ratio": 1.0001937896540538,
+          "added": "8.47677210750466e174"
+        }
+      }
+    },
+    {
+      "case": "hole-filling",
+      "kind": "amplifier",
+      "load": 23.84,
+      "weight": 20,
+      "capacity": 355,
+      "eta": 1,
+      "m": 311.26398541522127,
+      "T": 34.75076038321919,
+      "relationTolerance": 0.001,
+      "symmetry": 6,
+      "junctions": 6,
+      "leads": 6,
+      "global": 4.4196,
+      "structureWeight": 214.00608306575353,
+      "structureThroughput": 26.75076038321919,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.15070850920123488,
+          "weight": 0.1205668073609879,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.15070850920123488,
+          "weight": 0.4822672294439516,
+          "throughput": 0
+        },
+        "amp.outlets": {
+          "Q": 0.15070850920123488,
+          "weight": 0,
+          "throughput": 0.03767712730030872
+        }
+      },
+      "wheels": [
+        {
+          "n": 6,
+          "d": 0.5,
+          "r": 0.375,
+          "phase": 0,
+          "Q": 0.15070850920123488,
+          "lens": 1,
+          "tangent": false,
+          "ports": 6,
+          "frames": 2
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "ratio": 311.2639854152233,
+          "added": "1.3863672521804085e166"
+        },
+        "middle": {
+          "ratio": 1.0916940051189061,
+          "added": "1.57402537658397e177"
+        },
+        "last": {
+          "ratio": 1.0029083417543836,
+          "added": "1.2721706111206663e176"
+        }
+      }
+    },
+    {
+      "case": "extra-rays",
+      "kind": "amplifier",
+      "load": 15.14,
+      "weight": 8,
+      "capacity": 355,
+      "eta": 1,
+      "m": 777.4327434931228,
+      "T": 86.19975634042322,
+      "relationTolerance": 0.001,
+      "symmetry": 6,
+      "junctions": 6,
+      "leads": 12,
+      "global": 4.4196,
+      "structureWeight": 577.5980507233858,
+      "structureThroughput": 72.19975634042322,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.40675919065027166,
+          "weight": 0.32540735252021735,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.40675919065027166,
+          "weight": 1.3016294100808694,
+          "throughput": 0
+        },
+        "amp.outlets": {
+          "Q": 0.40675919065027166,
+          "weight": 0,
+          "throughput": 0.10168979766256792
+        }
+      },
+      "wheels": [
+        {
+          "n": 6,
+          "d": 0.5,
+          "r": 0.375,
+          "phase": 0,
+          "Q": 0.40675919065027166,
+          "lens": 1,
+          "tangent": false,
+          "ports": 6,
+          "frames": 2
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "ratio": 777.4327434931453,
+          "added": "3.469371179703274e166"
+        },
+        "middle": {
+          "ratio": 1.2292172298745534,
+          "added": "3.9347581786285755e177"
+        },
+        "last": {
+          "ratio": 1.0065106758045088,
+          "added": "2.8479082296799034e176"
+        }
+      }
+    },
+    {
+      "case": "tangent",
+      "kind": "amplifier",
+      "load": 11.54,
+      "weight": 8,
+      "capacity": 355,
+      "eta": 1,
+      "m": 182.4665662,
+      "T": 2504.759375,
+      "relationTolerance": 0.001,
+      "symmetry": 6,
+      "junctions": 6,
+      "leads": 6,
+      "global": 4.4196,
+      "structureWeight": 128.865,
+      "structureThroughput": 2496.759375,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.45375000000000004,
+          "weight": 0.36300000000000004,
+          "throughput": 0
+        },
+        "amp.tangent": {
+          "Q": 0.45375000000000004,
+          "weight": 0,
+          "throughput": 3.403125
+        },
+        "amp.outlets": {
+          "Q": 0.45375000000000004,
+          "weight": 0,
+          "throughput": 0.11343750000000001
+        }
+      },
+      "wheels": [
+        {
+          "n": 6,
+          "d": 0.55,
+          "r": 0.275,
+          "phase": 0,
+          "Q": 0.45375000000000004,
+          "lens": 0,
+          "tangent": true,
+          "ports": 6,
+          "frames": 2
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "ratio": 182.46656619999905,
+          "added": "8.108556473566358e165"
+        },
+        "middle": {
+          "ratio": 1.458432582468532,
+          "added": "7.86948413173428e177"
+        },
+        "last": {
+          "ratio": 1.0109026046232696,
+          "added": "4.769031412999191e176"
+        }
+      }
+    },
+    {
+      "case": "central-paint",
+      "kind": "amplifier",
+      "load": 14.84,
+      "weight": 11,
+      "capacity": 355,
+      "eta": 1,
+      "m": 781.4103834931227,
+      "T": 80.19975634042322,
+      "relationTolerance": 0.001,
+      "symmetry": 6,
+      "junctions": 6,
+      "leads": 6,
+      "global": 4.4196,
+      "structureWeight": 577.5980507233858,
+      "structureThroughput": 72.19975634042322,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.40675919065027166,
+          "weight": 0.32540735252021735,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.40675919065027166,
+          "weight": 1.3016294100808694,
+          "throughput": 0
+        },
+        "amp.outlets": {
+          "Q": 0.40675919065027166,
+          "weight": 0,
+          "throughput": 0.10168979766256792
+        }
+      },
+      "wheels": [
+        {
+          "n": 6,
+          "d": 0.5,
+          "r": 0.375,
+          "phase": 0,
+          "Q": 0.40675919065027166,
+          "lens": 1,
+          "tangent": false,
+          "ports": 6,
+          "frames": 2
+        }
+      ],
+      "paint": {
+        "capacity": 14,
+        "follow": 1.3
+      },
+      "runtime": {
+        "first": {
+          "ratio": 781.410383493119,
+          "added": "3.4871446567943303e166"
+        },
+        "middle": {
+          "ratio": 1.6012822132098026,
+          "added": "1.0321650372382518e178"
+        },
+        "last": {
+          "ratio": 1.0149871380745035,
+          "added": "6.555693317146914e176"
+        }
+      }
+    },
+    {
+      "case": "all-five",
+      "kind": "amplifier",
+      "load": 42.48,
+      "weight": 33,
+      "capacity": 355,
+      "eta": 1,
+      "m": 965.0665670512992,
+      "T": 446.75939961686055,
+      "relationTolerance": 0.001,
+      "symmetry": 6,
+      "junctions": 12,
+      "leads": 12,
+      "global": 5.3592,
+      "structureWeight": 566.6333825019276,
+      "structureThroughput": 432.75939961686055,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.1625736076306416,
+          "weight": 0.1300588861045133,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.1625736076306416,
+          "weight": 0.5202355444180532,
+          "throughput": 0
+        },
+        "amp.tangent": {
+          "Q": 0.00018177514792899407,
+          "weight": 0,
+          "throughput": 0.0013633136094674556
+        },
+        "amp.align": {
+          "Q": 0.47292797136115,
+          "weight": 0.9458559427223,
+          "throughput": 0.56751356563338
+        },
+        "amp.outlets": {
+          "Q": 0.1625736076306416,
+          "weight": 0,
+          "throughput": 0.0406434019076604
+        }
+      },
+      "wheels": [
+        {
+          "n": 6,
+          "d": 0.05999999999999999,
+          "r": 0.03,
+          "phase": 0,
+          "Q": 0.00022721893491124259,
+          "lens": 0,
+          "tangent": true,
+          "ports": 0,
+          "frames": 2
+        },
+        {
+          "n": 12,
+          "d": 0.23999999999999996,
+          "r": 0.096,
+          "phase": 0.2617993877991494,
+          "Q": 0.01086030177933072,
+          "lens": 1,
+          "tangent": false,
+          "ports": 0,
+          "frames": 2
+        },
+        {
+          "n": 12,
+          "d": 0.65,
+          "r": 0.26,
+          "phase": 0,
+          "Q": 0.1625736076306416,
+          "lens": 1,
+          "tangent": false,
+          "ports": 12,
+          "frames": 2
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "ratio": 965.0665670513121,
+          "added": "4.307784275036713e166"
+        },
+        "middle": {
+          "ratio": 1.4657804473760059,
+          "added": "7.995618068332069e177"
+        },
+        "last": {
+          "ratio": 1.0116876714169314,
+          "added": "5.112436345090735e176"
+        }
+      }
+    }
+  ],
+  "familyResults": {
+    "stack": {
+      "first": {
+        "id": "5-1-none",
+        "load": 355,
+        "m": 3959.5586108194098,
+        "T": 2,
+        "ratio": 3959.5586108194602,
+        "laws": {}
+      },
+      "middle": {
+        "id": "7614-1-both",
+        "load": 354.6,
+        "m": 3145.5451500030235,
+        "T": 134,
+        "ratio": 2.0491445585750743,
+        "laws": {}
+      },
+      "last": {
+        "id": "7614-1-both",
+        "load": 354.6,
+        "m": 3145.5451500030235,
+        "T": 134,
+        "ratio": 1.0246253356614157,
+        "laws": {}
+      }
+    },
+    "previous": {
+      "first": {
+        "id": "7694-7-none",
+        "load": 41.35,
+        "m": 10853.914890861572,
+        "T": 907.1080985503908,
+        "ratio": 10853.914890861888,
+        "laws": {
+          "amp.wheel": {
+            "Q": 0.2797293850090183,
+            "weight": 0.22378350800721464,
+            "throughput": 0
+          },
+          "amp.petals": {
+            "Q": 0.2797293850090183,
+            "weight": 0.8951340320288586,
+            "throughput": 0
+          },
+          "amp.align": {
+            "Q": 0.8927272640614545,
+            "weight": 1.785454528122909,
+            "throughput": 1.0712727168737455
+          },
+          "amp.outlets": {
+            "Q": 0.2797293850090183,
+            "weight": 0,
+            "throughput": 0.06993234625225457
+          }
+        }
+      },
+      "middle": {
+        "id": "7694-29-none",
+        "load": 41.35,
+        "m": 10408.3379502432,
+        "T": 994.7781629709734,
+        "ratio": 2.2156095833913145,
+        "laws": {
+          "amp.wheel": {
+            "Q": 0.2797293850090183,
+            "weight": 0.22378350800721464,
+            "throughput": 0
+          },
+          "amp.petals": {
+            "Q": 0.2797293850090183,
+            "weight": 0.8951340320288586,
+            "throughput": 0
+          },
+          "amp.align": {
+            "Q": 0.8927272640614545,
+            "weight": 1.785454528122909,
+            "throughput": 1.0712727168737455
+          },
+          "amp.outlets": {
+            "Q": 0.2797293850090183,
+            "weight": 0,
+            "throughput": 0.06993234625225457
+          }
+        }
+      },
+      "last": {
+        "id": "7694-27-none",
+        "load": 41.35,
+        "m": 10477.154953713878,
+        "T": 987.8257889106205,
+        "ratio": 1.0280070115832922,
+        "laws": {
+          "amp.wheel": {
+            "Q": 0.2797293850090183,
+            "weight": 0.22378350800721464,
+            "throughput": 0
+          },
+          "amp.petals": {
+            "Q": 0.2797293850090183,
+            "weight": 0.8951340320288586,
+            "throughput": 0
+          },
+          "amp.align": {
+            "Q": 0.8927272640614545,
+            "weight": 1.785454528122909,
+            "throughput": 1.0712727168737455
+          },
+          "amp.outlets": {
+            "Q": 0.2797293850090183,
+            "weight": 0,
+            "throughput": 0.06993234625225457
+          }
+        }
+      }
+    },
+    "layers": {
+      "first": {
+        "id": "4335-3-none",
+        "load": 243.06,
+        "m": 27091.208379343374,
+        "T": 410.8341895786925,
+        "ratio": 27091.208379344964,
+        "laws": {
+          "amp.wheel": {
+            "Q": 0.07685916841475685,
+            "weight": 0.06148733473180548,
+            "throughput": 0
+          },
+          "amp.petals": {
+            "Q": 0.07685916841475685,
+            "weight": 0.24594933892722193,
+            "throughput": 0
+          },
+          "amp.align": {
+            "Q": 0.32409666475881793,
+            "weight": 0.6481933295176359,
+            "throughput": 0.3889159977105815
+          },
+          "amp.outlets": {
+            "Q": 0.07685916841475685,
+            "weight": 0,
+            "throughput": 0.01921479210368921
+          }
+        }
+      },
+      "middle": {
+        "id": "4554-27-both",
+        "load": 84.84,
+        "m": 22193.110426521995,
+        "T": 805.7824469045219,
+        "ratio": 3.382936299228798,
+        "laws": {
+          "amp.wheel": {
+            "Q": 0.18205275930381293,
+            "weight": 0.14564220744305034,
+            "throughput": 0
+          },
+          "amp.petals": {
+            "Q": 0.18205275930381293,
+            "weight": 0.5825688297722014,
+            "throughput": 0
+          },
+          "amp.align": {
+            "Q": 0.719076714769235,
+            "weight": 1.43815342953847,
+            "throughput": 0.862892057723082
+          },
+          "amp.outlets": {
+            "Q": 0.18205275930381293,
+            "weight": 0,
+            "throughput": 0.04551318982595323
+          }
+        }
+      },
+      "last": {
+        "id": "4554-27-both",
+        "load": 84.84,
+        "m": 22193.110426521995,
+        "T": 805.7824469045219,
+        "ratio": 1.0454046481584875,
+        "laws": {
+          "amp.wheel": {
+            "Q": 0.18205275930381293,
+            "weight": 0.14564220744305034,
+            "throughput": 0
+          },
+          "amp.petals": {
+            "Q": 0.18205275930381293,
+            "weight": 0.5825688297722014,
+            "throughput": 0
+          },
+          "amp.align": {
+            "Q": 0.719076714769235,
+            "weight": 1.43815342953847,
+            "throughput": 0.862892057723082
+          },
+          "amp.outlets": {
+            "Q": 0.18205275930381293,
+            "weight": 0,
+            "throughput": 0.04551318982595323
+          }
+        }
+      }
+    },
+    "tangent": {
+      "first": {
+        "id": "7248-1-none",
+        "load": 308.8,
+        "m": 12540.837324428809,
+        "T": 274.3157458344458,
+        "ratio": 12540.837324428967,
+        "laws": {
+          "amp.wheel": {
+            "Q": 0.02768118961098515,
+            "weight": 0.02214495168878812,
+            "throughput": 0
+          },
+          "amp.tangent": {
+            "Q": 0.02768118961098515,
+            "weight": 0,
+            "throughput": 0.20760892208238862
+          },
+          "amp.outlets": {
+            "Q": 0.02768118961098515,
+            "weight": 0,
+            "throughput": 0.0069202974027462874
+          }
+        }
+      },
+      "middle": {
+        "id": "3767-7-both",
+        "load": 188.8,
+        "m": 6978.868814354541,
+        "T": 578.748401926422,
+        "ratio": 2.7683048157981367,
+        "laws": {
+          "amp.wheel": {
+            "Q": 0.07556075198159272,
+            "weight": 0.06044860158527418,
+            "throughput": 0
+          },
+          "amp.tangent": {
+            "Q": 0.07556075198159272,
+            "weight": 0,
+            "throughput": 0.5667056398619454
+          },
+          "amp.outlets": {
+            "Q": 0.07556075198159272,
+            "weight": 0,
+            "throughput": 0.01889018799539818
+          }
+        }
+      },
+      "last": {
+        "id": "3767-5-both",
+        "load": 188.8,
+        "m": 7041.177689497914,
+        "T": 573.5744332487578,
+        "ratio": 1.0369523132903151,
+        "laws": {
+          "amp.wheel": {
+            "Q": 0.07556075198159272,
+            "weight": 0.06044860158527418,
+            "throughput": 0
+          },
+          "amp.tangent": {
+            "Q": 0.07556075198159272,
+            "weight": 0,
+            "throughput": 0.5667056398619454
+          },
+          "amp.outlets": {
+            "Q": 0.07556075198159272,
+            "weight": 0,
+            "throughput": 0.01889018799539818
+          }
+        }
+      }
+    },
+    "petals": {
+      "first": {
+        "id": "7111-5-none",
+        "load": 77.32,
+        "m": 21745.98963058794,
+        "T": 124.23567239374852,
+        "ratio": 21745.989630587497,
+        "laws": {
+          "amp.wheel": {
+            "Q": 0.3850714020208167,
+            "weight": 0.3080571216166534,
+            "throughput": 0
+          },
+          "amp.petals": {
+            "Q": 0.3850714020208167,
+            "weight": 1.2322284864666135,
+            "throughput": 0
+          },
+          "amp.outlets": {
+            "Q": 0.3850714020208167,
+            "weight": 0,
+            "throughput": 0.09626785050520417
+          }
+        }
+      },
+      "middle": {
+        "id": "7269-19-same",
+        "load": 78.32,
+        "m": 20877.375009021755,
+        "T": 127.28664851596783,
+        "ratio": 2.6243262245121075,
+        "laws": {
+          "amp.wheel": {
+            "Q": 0.3747343866634281,
+            "weight": 0.2997875093307425,
+            "throughput": 0
+          },
+          "amp.petals": {
+            "Q": 0.3747343866634281,
+            "weight": 1.19915003732297,
+            "throughput": 0
+          },
+          "amp.outlets": {
+            "Q": 0.3747343866634281,
+            "weight": 0,
+            "throughput": 0.09368359666585703
+          }
+        }
+      },
+      "last": {
+        "id": "7269-19-same",
+        "load": 78.32,
+        "m": 20877.375009021755,
+        "T": 127.28664851596783,
+        "ratio": 1.0348974600365073,
+        "laws": {
+          "amp.wheel": {
+            "Q": 0.3747343866634281,
+            "weight": 0.2997875093307425,
+            "throughput": 0
+          },
+          "amp.petals": {
+            "Q": 0.3747343866634281,
+            "weight": 1.19915003732297,
+            "throughput": 0
+          },
+          "amp.outlets": {
+            "Q": 0.3747343866634281,
+            "weight": 0,
+            "throughput": 0.09368359666585703
+          }
+        }
+      }
+    },
+    "mutated": {
+      "first": {
+        "id": "7341-5-none",
+        "load": 79.32,
+        "m": 20756.583008378046,
+        "T": 120.32922634422862,
+        "ratio": 20756.583008377962,
+        "laws": {
+          "amp.wheel": {
+            "Q": 0.36480808913225465,
+            "weight": 0.2918464713058037,
+            "throughput": 0
+          },
+          "amp.petals": {
+            "Q": 0.36480808913225465,
+            "weight": 1.1673858852232148,
+            "throughput": 0
+          },
+          "amp.outlets": {
+            "Q": 0.36480808913225465,
+            "weight": 0,
+            "throughput": 0.09120202228306366
+          }
+        }
+      },
+      "middle": {
+        "id": "7341-19-both",
+        "load": 79.32,
+        "m": 20396.99483488378,
+        "T": 125.23941107083374,
+        "ratio": 2.610926950242828,
+        "laws": {
+          "amp.wheel": {
+            "Q": 0.36480808913225465,
+            "weight": 0.2918464713058037,
+            "throughput": 0
+          },
+          "amp.petals": {
+            "Q": 0.36480808913225465,
+            "weight": 1.1673858852232148,
+            "throughput": 0
+          },
+          "amp.outlets": {
+            "Q": 0.36480808913225465,
+            "weight": 0,
+            "throughput": 0.09120202228306366
+          }
+        }
+      },
+      "last": {
+        "id": "7341-19-both",
+        "load": 79.32,
+        "m": 20396.99483488378,
+        "T": 125.23941107083374,
+        "ratio": 1.034695191855521,
+        "laws": {
+          "amp.wheel": {
+            "Q": 0.36480808913225465,
+            "weight": 0.2918464713058037,
+            "throughput": 0
+          },
+          "amp.petals": {
+            "Q": 0.36480808913225465,
+            "weight": 1.1673858852232148,
+            "throughput": 0
+          },
+          "amp.outlets": {
+            "Q": 0.36480808913225465,
+            "weight": 0,
+            "throughput": 0.09120202228306366
+          }
+        }
+      }
+    },
+    "microstack": {
+      "first": {
+        "id": "7446-1-none",
+        "load": 337.6,
+        "m": 3022.8855874142537,
+        "T": 2,
+        "ratio": 3022.885587414204,
+        "laws": {}
+      },
+      "middle": {
+        "id": "7446-1-none",
+        "load": 337.6,
+        "m": 3022.8855874142537,
+        "T": 2,
+        "ratio": 1.2912104669851987,
+        "laws": {}
+      },
+      "last": {
+        "id": "7446-1-none",
+        "load": 337.6,
+        "m": 3022.8855874142537,
+        "T": 2,
+        "ratio": 1.0103300386188128,
+        "laws": {}
+      }
+    }
+  },
+  "archivedCandidates": [
+    {
+      "id": "5-1-none",
+      "family": "stack",
+      "stage": "naive",
+      "parameters": {
+        "family": "stack",
+        "n": 355,
+        "rays": 0
+      },
+      "kind": "amplifier",
+      "load": 355,
+      "weight": 355,
+      "capacity": 355,
+      "eta": 1,
+      "m": 3959.5586108194098,
+      "T": 2,
+      "relationTolerance": 0.001,
+      "symmetry": null,
+      "junctions": 0,
+      "leads": 0,
+      "global": 14.424,
+      "structureWeight": 0,
+      "structureThroughput": 0,
+      "laws": {},
+      "wheels": [],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "1.7692683163927676e167",
+          "ratio": 3959.5586108194602,
+          "added": "1.7688214816592773e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "2.287554305247438e178",
+          "ratio": 1.3326025062591942,
+          "added": "5.709476693579947e177"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.425048178399222e178",
+          "ratio": 1.0116215757460651,
+          "added": "5.0835246912687495e176"
+        }
+      }
+    },
+    {
+      "id": "2-29-none",
+      "family": "previous",
+      "stage": "extreme",
+      "parameters": {
+        "family": "previous",
+        "n": 6,
+        "extent": 0.9,
+        "ports": true,
+        "frames": 1,
+        "previousId": "c60-2"
+      },
+      "kind": "amplifier",
+      "load": 10.54,
+      "weight": 7,
+      "capacity": 428.3972243746597,
+      "eta": 1,
+      "m": 430.410917675567,
+      "T": 2899.6812645289515,
+      "relationTolerance": 0.001,
+      "symmetry": 6,
+      "junctions": 0,
+      "leads": 6,
+      "global": 3.48,
+      "structureWeight": 185.0676009298529,
+      "structureThroughput": 2891.6812645289515,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.5399999999999997,
+          "weight": 0.4319999999999998,
+          "throughput": 0
+        },
+        "amp.tangent": {
+          "Q": 0.4319999999999998,
+          "weight": 0,
+          "throughput": 3.2399999999999984
+        },
+        "amp.outlets": {
+          "Q": 0.5399999999999997,
+          "weight": 0,
+          "throughput": 0.13499999999999993
+        }
+      },
+      "wheels": [
+        {
+          "n": 6,
+          "d": 0.6,
+          "r": 0.29999999999999993,
+          "phase": 0,
+          "Q": 0.5399999999999997,
+          "lens": 0,
+          "tangent": true,
+          "ports": 6,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "1.923225476678458e166",
+          "ratio": 430.41091767558873,
+          "added": "1.9187571293440515e166"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "2.8520693132097166e178",
+          "ratio": 1.6614577000816158,
+          "added": "1.1354626773202465e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.443995496332698e178",
+          "ratio": 1.015953170533573,
+          "added": "6.978256484616533e176"
+        }
+      }
+    },
+    {
+      "id": "3549-3-none",
+      "family": "layers",
+      "stage": "optimized",
+      "parameters": {
+        "family": "layers",
+        "n": 90,
+        "extent": 1,
+        "q": 0.06281909406450174,
+        "layers": true,
+        "ratio": 2.3,
+        "phase": 1,
+        "ports": true,
+        "frames": 1,
+        "paintRings": false
+      },
+      "kind": "amplifier",
+      "load": 243.1,
+      "weight": 181,
+      "capacity": 380.80218074228696,
+      "eta": 1,
+      "m": 23547.77158186563,
+      "T": 335.10697087577825,
+      "relationTolerance": 0.001,
+      "symmetry": 90,
+      "junctions": 77,
+      "leads": 90,
+      "global": 64.40316,
+      "structureWeight": 306.5387085056715,
+      "structureThroughput": 243.10697087577825,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.07617913632539358,
+          "weight": 0.060943309060314865,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.07617913632539358,
+          "weight": 0.24377323624125946,
+          "throughput": 0
+        },
+        "amp.align": {
+          "Q": 0.2501324745242214,
+          "weight": 0.5002649490484428,
+          "throughput": 0.30015896942906567
+        },
+        "amp.outlets": {
+          "Q": 0.07617913632539358,
+          "weight": 0,
+          "throughput": 0.019044784081348395
+        }
+      },
+      "wheels": [
+        {
+          "n": 90,
+          "d": 0.40908430336241736,
+          "r": 0.025698305333234864,
+          "phase": 0.03490658503988659,
+          "Q": 0.006447410771189934,
+          "lens": 1,
+          "tangent": false,
+          "ports": 0,
+          "frames": 1
+        },
+        {
+          "n": 90,
+          "d": 0.9408938977335598,
+          "r": 0.05910610226644018,
+          "phase": 0,
+          "Q": 0.07617913632539358,
+          "lens": 1,
+          "tangent": false,
+          "ports": 90,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "1.0521962237812403e168",
+          "ratio": 23547.77158186475,
+          "added": "1.0521515403079138e168"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "3.7150942488329317e178",
+          "ratio": 2.1642082531668576,
+          "added": "1.998487612943536e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.495343901962036e178",
+          "ratio": 1.027692060805631,
+          "added": "1.2113097047549861e177"
+        }
+      }
+    },
+    {
+      "id": "2892-27-both",
+      "family": "layers",
+      "stage": "optimized",
+      "parameters": {
+        "family": "layers",
+        "n": 30,
+        "extent": 1,
+        "q": 0.18815123388177624,
+        "layers": true,
+        "ratio": 2.3,
+        "phase": 1,
+        "ports": true,
+        "frames": 0,
+        "paintRings": true
+      },
+      "kind": "amplifier",
+      "load": 82.2,
+      "weight": 63,
+      "capacity": 425.35115742096565,
+      "eta": 1,
+      "m": 18635.942842260116,
+      "T": 649.2626229751164,
+      "relationTolerance": 0.001,
+      "symmetry": 30,
+      "junctions": 30,
+      "leads": 30,
+      "global": 33.89639999999999,
+      "structureWeight": 781.2072461585142,
+      "structureThroughput": 617.2626229751164,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.17505977356996633,
+          "weight": 0.14004781885597306,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.17505977356996633,
+          "weight": 0.5601912754238922,
+          "throughput": 0
+        },
+        "amp.align": {
+          "Q": 0.5681890462764024,
+          "weight": 1.1363780925528049,
+          "throughput": 0.6818268555316829
+        },
+        "amp.outlets": {
+          "Q": 0.17505977356996633,
+          "weight": 0,
+          "throughput": 0.04376494339249158
+        }
+      },
+      "wheels": [
+        {
+          "n": 30,
+          "d": 0.36593204324266526,
+          "r": 0.06885056545298697,
+          "phase": 0.10471975511965975,
+          "Q": 0.015029288274478863,
+          "lens": 1,
+          "tangent": false,
+          "ports": 0,
+          "frames": 1
+        },
+        {
+          "n": 30,
+          "d": 0.84164369945813,
+          "r": 0.15835630054187003,
+          "phase": 0,
+          "Q": 0.17505977356996633,
+          "lens": 1,
+          "tangent": false,
+          "ports": 30,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 14,
+        "follow": 1.3
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "8.32718655226396e167",
+          "ratio": 18635.942842259763,
+          "added": "8.32673971753053e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "5.509762028531042e178",
+          "ratio": 3.2096823543247033,
+          "added": "3.7931553926416894e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.563120131379876e178",
+          "ratio": 1.0431865578681707,
+          "added": "1.8890719989334117e177"
+        }
+      }
+    },
+    {
+      "id": "4335-3-none",
+      "family": "layers",
+      "stage": "extreme",
+      "parameters": {
+        "family": "layers",
+        "n": 98,
+        "extent": 1,
+        "q": 0.06281909406450174,
+        "layers": true,
+        "ratio": 1.3784614835865794,
+        "phase": 1,
+        "ports": true,
+        "frames": 1,
+        "paintRings": false
+      },
+      "kind": "amplifier",
+      "load": 243.06,
+      "weight": 197,
+      "capacity": 380.80218074228696,
+      "eta": 1,
+      "m": 27091.208379343374,
+      "T": 410.8341895786925,
+      "relationTolerance": 0.001,
+      "symmetry": 98,
+      "junctions": 77,
+      "leads": 98,
+      "global": 64.40316,
+      "structureWeight": 363.905989192432,
+      "structureThroughput": 310.8341895786925,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.07685916841475685,
+          "weight": 0.06148733473180548,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.07685916841475685,
+          "weight": 0.24594933892722193,
+          "throughput": 0
+        },
+        "amp.align": {
+          "Q": 0.32409666475881793,
+          "weight": 0.6481933295176359,
+          "throughput": 0.3889159977105815
+        },
+        "amp.outlets": {
+          "Q": 0.07685916841475685,
+          "weight": 0,
+          "throughput": 0.01921479210368921
+        }
+      },
+      "wheels": [
+        {
+          "n": 98,
+          "d": 0.68256814494771,
+          "r": 0.042878312502902666,
+          "phase": 0.0320570678937734,
+          "Q": 0.018098949497696658,
+          "lens": 1,
+          "tangent": false,
+          "ports": 0,
+          "frames": 1
+        },
+        {
+          "n": 98,
+          "d": 0.9408938977335597,
+          "r": 0.05910610226644018,
+          "phase": 0,
+          "Q": 0.07685916841475685,
+          "lens": 1,
+          "tangent": false,
+          "ports": 98,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "1.2105292874664506e168",
+          "ratio": 27091.208379344964,
+          "added": "1.2104846039930692e168"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "3.8775181837976858e178",
+          "ratio": 2.258827446387322,
+          "added": "2.160911547908249e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.502416490926642e178",
+          "ratio": 1.0293089434483793,
+          "added": "1.282035594401081e177"
+        }
+      }
+    },
+    {
+      "id": "4554-27-both",
+      "family": "layers",
+      "stage": "extreme",
+      "parameters": {
+        "family": "layers",
+        "n": 31,
+        "extent": 1,
+        "q": 0.1965337861269424,
+        "layers": true,
+        "ratio": 1.4970601663924752,
+        "phase": 1,
+        "ports": true,
+        "frames": 0,
+        "paintRings": true
+      },
+      "kind": "amplifier",
+      "load": 84.84,
+      "weight": 65,
+      "capacity": 425.35115742096565,
+      "eta": 1,
+      "m": 22193.110426521995,
+      "T": 805.7824469045219,
+      "relationTolerance": 0.001,
+      "symmetry": 31,
+      "junctions": 31,
+      "leads": 31,
+      "global": 34.54548,
+      "structureWeight": 921.4656333293485,
+      "structureThroughput": 772.7824469045219,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.18205275930381293,
+          "weight": 0.14564220744305034,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.18205275930381293,
+          "weight": 0.5825688297722014,
+          "throughput": 0
+        },
+        "amp.align": {
+          "Q": 0.719076714769235,
+          "weight": 1.43815342953847,
+          "throughput": 0.862892057723082
+        },
+        "amp.outlets": {
+          "Q": 0.18205275930381293,
+          "weight": 0,
+          "throughput": 0.04551318982595323
+        }
+      },
+      "wheels": [
+        {
+          "n": 31,
+          "d": 0.5582590587339518,
+          "r": 0.10971676645264665,
+          "phase": 0.10134169850289654,
+          "Q": 0.03686646473260223,
+          "lens": 1,
+          "tangent": false,
+          "ports": 0,
+          "frames": 1
+        },
+        {
+          "n": 31,
+          "d": 0.8357473993583564,
+          "r": 0.16425260064164354,
+          "phase": 0,
+          "Q": 0.18205275930381293,
+          "lens": 1,
+          "tangent": false,
+          "ports": 31,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 14,
+        "follow": 1.3
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "9.916652581567968e167",
+          "ratio": 22193.110426522635,
+          "added": "9.916205746834352e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "5.807170900047435e178",
+          "ratio": 3.382936299228798,
+          "added": "4.090564264158056e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.572822530610985e178",
+          "ratio": 1.0454046481584875,
+          "added": "1.9860959912445555e177"
+        }
+      }
+    },
+    {
+      "id": "7614-1-both",
+      "family": "stack",
+      "stage": "extreme",
+      "parameters": {
+        "family": "stack",
+        "n": 282,
+        "extent": 0.3912378490320407,
+        "q": 0.7653643462434412,
+        "layers": false,
+        "ratio": 2.8428200248279607,
+        "phase": 1,
+        "ports": true,
+        "frames": 0,
+        "paintRings": true,
+        "rays": 132,
+        "rayStart": 0.98
+      },
+      "kind": "amplifier",
+      "load": 354.6,
+      "weight": 282,
+      "capacity": 355,
+      "eta": 1,
+      "m": 3145.5451500030235,
+      "T": 134,
+      "relationTolerance": 0.001,
+      "symmetry": 132,
+      "junctions": 0,
+      "leads": 132,
+      "global": 14.424,
+      "structureWeight": 0,
+      "structureThroughput": 0,
+      "laws": {},
+      "wheels": [],
+      "paint": {
+        "capacity": 14,
+        "follow": 1.3
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "1.4055388286149366e167",
+          "ratio": 3145.5451500030717,
+          "added": "1.4050919938814934e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "3.517575147146719e178",
+          "ratio": 2.0491445585750743,
+          "added": "1.8009685112572351e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.481929393178895e178",
+          "ratio": 1.0246253356614157,
+          "added": "1.077164616923635e177"
+        }
+      }
+    },
+    {
+      "id": "7248-1-none",
+      "family": "tangent",
+      "stage": "extreme",
+      "parameters": {
+        "family": "tangent",
+        "n": 120,
+        "extent": 1,
+        "ports": true,
+        "frames": 1,
+        "paintRings": true,
+        "filler": 120
+      },
+      "kind": "amplifier",
+      "load": 308.8,
+      "weight": 244,
+      "capacity": 355,
+      "eta": 1,
+      "m": 12540.837324428809,
+      "T": 274.3157458344458,
+      "relationTolerance": 0.001,
+      "symmetry": 120,
+      "junctions": 77,
+      "leads": 120,
+      "global": 64.40316,
+      "structureWeight": 7.861457849519782,
+      "structureThroughput": 152.3157458344458,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.02768118961098515,
+          "weight": 0.02214495168878812,
+          "throughput": 0
+        },
+        "amp.tangent": {
+          "Q": 0.02768118961098515,
+          "weight": 0,
+          "throughput": 0.20760892208238862
+        },
+        "amp.outlets": {
+          "Q": 0.02768118961098515,
+          "weight": 0,
+          "throughput": 0.0069202974027462874
+        }
+      },
+      "wheels": [
+        {
+          "n": 120,
+          "d": 0.9744908045819602,
+          "r": 0.02550919541803969,
+          "phase": 0,
+          "Q": 0.02768118961098515,
+          "lens": 0,
+          "tangent": true,
+          "ports": 120,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "5.603681702935072e167",
+          "ratio": 12540.837324428967,
+          "added": "5.603234868201566e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "3.3366541370013674e178",
+          "ratio": 1.9437499932956448,
+          "added": "1.6200475011119155e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.476664074992706e178",
+          "ratio": 1.0234216178112199,
+          "added": "1.0245114350617102e177"
+        }
+      }
+    },
+    {
+      "id": "3767-7-both",
+      "family": "tangent",
+      "stage": "optimized",
+      "parameters": {
+        "family": "tangent",
+        "n": 120,
+        "extent": 1,
+        "ports": true,
+        "frames": 1,
+        "paintRings": true
+      },
+      "kind": "amplifier",
+      "load": 188.8,
+      "weight": 124,
+      "capacity": 389.98604515134116,
+      "eta": 1,
+      "m": 6978.868814354541,
+      "T": 578.748401926422,
+      "relationTolerance": 0.001,
+      "symmetry": 120,
+      "junctions": 77,
+      "leads": 120,
+      "global": 64.40316,
+      "structureWeight": 23.57411106717017,
+      "structureThroughput": 456.74840192642205,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.07556075198159272,
+          "weight": 0.06044860158527418,
+          "throughput": 0
+        },
+        "amp.tangent": {
+          "Q": 0.07556075198159272,
+          "weight": 0,
+          "throughput": 0.5667056398619454
+        },
+        "amp.outlets": {
+          "Q": 0.07556075198159272,
+          "weight": 0,
+          "throughput": 0.01889018799539818
+        }
+      },
+      "wheels": [
+        {
+          "n": 120,
+          "d": 0.9744908045819602,
+          "r": 0.02550919541803969,
+          "phase": 0,
+          "Q": 0.07556075198159272,
+          "lens": 0,
+          "tangent": true,
+          "ports": 120,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 14,
+        "follow": 1.3
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "3.118400986352348e167",
+          "ratio": 6978.868814354704,
+          "added": "3.1179541516189313e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "4.752090416963789e178",
+          "ratio": 2.7683048157981367,
+          "added": "3.0354837810744266e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.535848693670521e178",
+          "ratio": 1.0369519647798804,
+          "added": "1.6163576218399212e177"
+        }
+      }
+    },
+    {
+      "id": "3767-5-both",
+      "family": "tangent",
+      "stage": "optimized",
+      "parameters": {
+        "family": "tangent",
+        "n": 120,
+        "extent": 1,
+        "ports": true,
+        "frames": 1,
+        "paintRings": true
+      },
+      "kind": "amplifier",
+      "load": 188.8,
+      "weight": 124,
+      "capacity": 385.5683491641656,
+      "eta": 1,
+      "m": 7041.177689497914,
+      "T": 573.5744332487578,
+      "relationTolerance": 0.001,
+      "symmetry": 120,
+      "junctions": 77,
+      "leads": 120,
+      "global": 64.40316,
+      "structureWeight": 23.30706752251653,
+      "structureThroughput": 451.5744332487578,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.07556075198159272,
+          "weight": 0.06044860158527418,
+          "throughput": 0
+        },
+        "amp.tangent": {
+          "Q": 0.07556075198159272,
+          "weight": 0,
+          "throughput": 0.5667056398619454
+        },
+        "amp.outlets": {
+          "Q": 0.07556075198159272,
+          "weight": 0,
+          "throughput": 0.01889018799539818
+        }
+      },
+      "wheels": [
+        {
+          "n": 120,
+          "d": 0.9744908045819602,
+          "r": 0.02550919541803969,
+          "phase": 0,
+          "Q": 0.07556075198159272,
+          "lens": 0,
+          "tangent": true,
+          "ports": 120,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 14,
+        "follow": 1.3
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "3.1462427559676023e167",
+          "ratio": 7041.177689497676,
+          "added": "3.145795921234235e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "4.752071135334265e178",
+          "ratio": 2.768293583388148,
+          "added": "3.0354644994447435e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.535850218129371e178",
+          "ratio": 1.0369523132903151,
+          "added": "1.6163728664283354e177"
+        }
+      }
+    },
+    {
+      "id": "7111-5-none",
+      "family": "petals",
+      "stage": "extreme",
+      "parameters": {
+        "family": "petals",
+        "n": 48,
+        "extent": 1,
+        "q": 0.12846685511769762,
+        "ports": true,
+        "frames": 1,
+        "paintRings": false
+      },
+      "kind": "amplifier",
+      "load": 77.32,
+      "weight": 49,
+      "capacity": 385.5683491641656,
+      "eta": 1,
+      "m": 21745.98963058794,
+      "T": 124.23567239374852,
+      "relationTolerance": 0.001,
+      "symmetry": 48,
+      "junctions": 48,
+      "leads": 48,
+      "global": 45.57984,
+      "structureWeight": 593.8853791499882,
+      "structureThroughput": 74.23567239374852,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.3850714020208167,
+          "weight": 0.3080571216166534,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.3850714020208167,
+          "weight": 1.2322284864666135,
+          "throughput": 0
+        },
+        "amp.outlets": {
+          "Q": 0.3850714020208167,
+          "weight": 0,
+          "throughput": 0.09626785050520417
+        }
+      },
+      "wheels": [
+        {
+          "n": 48,
+          "d": 0.8861580607927569,
+          "r": 0.113841939207243,
+          "phase": 0,
+          "Q": 0.3850714020208167,
+          "lens": 1,
+          "tangent": false,
+          "ports": 48,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "9.716863479902257e167",
+          "ratio": 21745.989630587497,
+          "added": "9.716416645169053e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "3.3102270835532215e178",
+          "ratio": 1.9283550548772384,
+          "added": "1.5936204476637696e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.479056403549406e178",
+          "ratio": 1.0239685341580396,
+          "added": "1.0484347206287405e177"
+        }
+      }
+    },
+    {
+      "id": "7269-19-same",
+      "family": "petals",
+      "stage": "extreme",
+      "parameters": {
+        "family": "petals",
+        "n": 48,
+        "extent": 1,
+        "q": 0.12846685511769762,
+        "ports": true,
+        "frames": 1,
+        "paintRings": false,
+        "filler": 1
+      },
+      "kind": "amplifier",
+      "load": 78.32,
+      "weight": 50,
+      "capacity": 412.4876246565741,
+      "eta": 1,
+      "m": 20877.375009021755,
+      "T": 127.28664851596783,
+      "relationTolerance": 0.001,
+      "symmetry": 48,
+      "junctions": 48,
+      "leads": 48,
+      "global": 45.57984,
+      "structureWeight": 618.2931881277426,
+      "structureThroughput": 77.28664851596783,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.3747343866634281,
+          "weight": 0.2997875093307425,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.3747343866634281,
+          "weight": 1.19915003732297,
+          "throughput": 0
+        },
+        "amp.outlets": {
+          "Q": 0.3747343866634281,
+          "weight": 0,
+          "throughput": 0.09368359666585703
+        }
+      },
+      "wheels": [
+        {
+          "n": 48,
+          "d": 0.8861580607927569,
+          "r": 0.113841939207243,
+          "phase": 0,
+          "Q": 0.3747343866634281,
+          "lens": 1,
+          "tangent": false,
+          "ports": 48,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 14,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "9.32873629701546e167",
+          "ratio": 20877.37500902133,
+          "added": "9.328289462282298e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "4.504935811736177e178",
+          "ratio": 2.6243262245121075,
+          "added": "2.7883291758467696e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.526861852454258e178",
+          "ratio": 1.0348974600365073,
+          "added": "1.5264892096772746e177"
+        }
+      }
+    },
+    {
+      "id": "7341-5-none",
+      "family": "mutated",
+      "stage": "extreme",
+      "parameters": {
+        "family": "mutated",
+        "source": "7114-19-both",
+        "n": 99
+      },
+      "kind": "amplifier",
+      "load": 79.32,
+      "weight": 51,
+      "capacity": 385.5683491641656,
+      "eta": 1,
+      "m": 20756.583008378046,
+      "T": 120.32922634422862,
+      "relationTolerance": 0.001,
+      "symmetry": 48,
+      "junctions": 48,
+      "leads": 48,
+      "global": 45.57984,
+      "structureWeight": 562.6338107538289,
+      "structureThroughput": 70.32922634422862,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.36480808913225465,
+          "weight": 0.2918464713058037,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.36480808913225465,
+          "weight": 1.1673858852232148,
+          "throughput": 0
+        },
+        "amp.outlets": {
+          "Q": 0.36480808913225465,
+          "weight": 0,
+          "throughput": 0.09120202228306366
+        }
+      },
+      "wheels": [
+        {
+          "n": 48,
+          "d": 0.8861580607927569,
+          "r": 0.113841939207243,
+          "phase": 0,
+          "Q": 0.36480808913225465,
+          "lens": 1,
+          "tangent": false,
+          "ports": 48,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "9.274762235606687e167",
+          "ratio": 20756.583008377962,
+          "added": "9.274315400873068e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "3.279918469545945e178",
+          "ratio": 1.9106989341483491,
+          "added": "1.5633118336565046e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.477566199657741e178",
+          "ratio": 1.0236278548369808,
+          "added": "1.0335326817121144e177"
+        }
+      }
+    },
+    {
+      "id": "7341-19-both",
+      "family": "mutated",
+      "stage": "extreme",
+      "parameters": {
+        "family": "mutated",
+        "source": "7114-19-both",
+        "n": 99
+      },
+      "kind": "amplifier",
+      "load": 79.32,
+      "weight": 51,
+      "capacity": 412.4876246565741,
+      "eta": 1,
+      "m": 20396.99483488378,
+      "T": 125.23941107083374,
+      "relationTolerance": 0.001,
+      "symmetry": 48,
+      "junctions": 48,
+      "leads": 48,
+      "global": 45.57984,
+      "structureWeight": 601.9152885666699,
+      "structureThroughput": 75.23941107083374,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.36480808913225465,
+          "weight": 0.2918464713058037,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.36480808913225465,
+          "weight": 1.1673858852232148,
+          "throughput": 0
+        },
+        "amp.outlets": {
+          "Q": 0.36480808913225465,
+          "weight": 0,
+          "throughput": 0.09120202228306366
+        }
+      },
+      "wheels": [
+        {
+          "n": 48,
+          "d": 0.8861580607927569,
+          "r": 0.113841939207243,
+          "phase": 0,
+          "Q": 0.36480808913225465,
+          "lens": 1,
+          "tangent": false,
+          "ports": 48,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 14,
+        "follow": 1.3
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "9.114085749956239e167",
+          "ratio": 20396.99483488342,
+          "added": "9.113638915223017e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "4.481934528609429e178",
+          "ratio": 2.610926950242828,
+          "added": "2.7653278927199794e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.525977088361359e178",
+          "ratio": 1.034695191855521,
+          "added": "1.517641568748306e177"
+        }
+      }
+    },
+    {
+      "id": "7446-1-none",
+      "family": "microstack",
+      "stage": "extreme",
+      "parameters": {
+        "family": "microstack",
+        "n": 90,
+        "rings": 3,
+        "scale": 0.08
+      },
+      "kind": "amplifier",
+      "load": 337.6,
+      "weight": 271,
+      "capacity": 355,
+      "eta": 1,
+      "m": 3022.8855874142537,
+      "T": 2,
+      "relationTolerance": 0.001,
+      "symmetry": 90,
+      "junctions": 0,
+      "leads": 0,
+      "global": 14.424,
+      "structureWeight": 0,
+      "structureThroughput": 0,
+      "laws": {},
+      "wheels": [],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "1.3507302756620696e167",
+          "ratio": 3022.885587414204,
+          "added": "1.3502834409286162e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "2.2165004559567008e178",
+          "ratio": 1.2912104669851987,
+          "added": "4.998938200672683e177"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.4193987199957e178",
+          "ratio": 1.0103300386188128,
+          "added": "4.518578850916699e176"
+        }
+      }
+    },
+    {
+      "id": "7694-7-none",
+      "family": "previous",
+      "stage": "extreme",
+      "parameters": {
+        "family": "previous",
+        "n": 15,
+        "extent": 1,
+        "q": 0.38,
+        "layers": true,
+        "ratio": 2.3,
+        "phase": 1,
+        "ports": true,
+        "frames": 1,
+        "previousId": "c60-7852"
+      },
+      "kind": "amplifier",
+      "load": 41.35,
+      "weight": 31,
+      "capacity": 389.98604515134116,
+      "eta": 1,
+      "m": 10853.914890861572,
+      "T": 907.1080985503908,
+      "relationTolerance": 0.001,
+      "symmetry": 15,
+      "junctions": 15,
+      "leads": 15,
+      "global": 12.703199999999997,
+      "structureWeight": 1132.6645765093429,
+      "structureThroughput": 890.1080985503908,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.2797293850090183,
+          "weight": 0.22378350800721464,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.2797293850090183,
+          "weight": 0.8951340320288586,
+          "throughput": 0
+        },
+        "amp.align": {
+          "Q": 0.8927272640614545,
+          "weight": 1.785454528122909,
+          "throughput": 1.0712727168737455
+        },
+        "amp.outlets": {
+          "Q": 0.2797293850090183,
+          "weight": 0,
+          "throughput": 0.06993234625225457
+        }
+      },
+      "wheels": [
+        {
+          "n": 15,
+          "d": 0.315059861373661,
+          "r": 0.11972274732199122,
+          "phase": 0.2094395102393195,
+          "Q": 0.024512446526046547,
+          "lens": 1,
+          "tangent": false,
+          "ports": 0,
+          "frames": 1
+        },
+        {
+          "n": 15,
+          "d": 0.7246376811594203,
+          "r": 0.27536231884057977,
+          "phase": 0,
+          "Q": 0.2797293850090183,
+          "lens": 1,
+          "tangent": false,
+          "ports": 15,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "4.849906167003624e167",
+          "ratio": 10853.914890861888,
+          "added": "4.8494593322701665e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "3.780186738578497e178",
+          "ratio": 2.202127534372385,
+          "added": "2.0635801026890883e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.495766072762187e178",
+          "ratio": 1.0277885743514423,
+          "added": "1.2155314127565466e177"
+        }
+      }
+    },
+    {
+      "id": "7694-29-none",
+      "family": "previous",
+      "stage": "extreme",
+      "parameters": {
+        "family": "previous",
+        "n": 15,
+        "extent": 1,
+        "q": 0.38,
+        "layers": true,
+        "ratio": 2.3,
+        "phase": 1,
+        "ports": true,
+        "frames": 1,
+        "previousId": "c60-7852"
+      },
+      "kind": "amplifier",
+      "load": 41.35,
+      "weight": 31,
+      "capacity": 428.3972243746597,
+      "eta": 1,
+      "m": 10408.3379502432,
+      "T": 994.7781629709734,
+      "relationTolerance": 0.001,
+      "symmetry": 15,
+      "junctions": 15,
+      "leads": 15,
+      "global": 12.703199999999997,
+      "structureWeight": 1244.2249325505977,
+      "structureThroughput": 977.7781629709734,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.2797293850090183,
+          "weight": 0.22378350800721464,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.2797293850090183,
+          "weight": 0.8951340320288586,
+          "throughput": 0
+        },
+        "amp.align": {
+          "Q": 0.8927272640614545,
+          "weight": 1.785454528122909,
+          "throughput": 1.0712727168737455
+        },
+        "amp.outlets": {
+          "Q": 0.2797293850090183,
+          "weight": 0,
+          "throughput": 0.06993234625225457
+        }
+      },
+      "wheels": [
+        {
+          "n": 15,
+          "d": 0.315059861373661,
+          "r": 0.11972274732199122,
+          "phase": 0.2094395102393195,
+          "Q": 0.024512446526046547,
+          "lens": 1,
+          "tangent": false,
+          "ports": 0,
+          "frames": 1
+        },
+        {
+          "n": 15,
+          "d": 0.7246376811594203,
+          "r": 0.27536231884057977,
+          "phase": 0,
+          "Q": 0.2797293850090183,
+          "lens": 1,
+          "tangent": false,
+          "ports": 15,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "4.650806913516701e167",
+          "ratio": 10408.337950243196,
+          "added": "4.650360078783213e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "3.8033301133897783e178",
+          "ratio": 2.2156095833913145,
+          "added": "2.086723477500351e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.496710841394339e178",
+          "ratio": 1.0280045603235362,
+          "added": "1.2249790990780711e177"
+        }
+      }
+    },
+    {
+      "id": "7694-27-none",
+      "family": "previous",
+      "stage": "extreme",
+      "parameters": {
+        "family": "previous",
+        "n": 15,
+        "extent": 1,
+        "q": 0.38,
+        "layers": true,
+        "ratio": 2.3,
+        "phase": 1,
+        "ports": true,
+        "frames": 1,
+        "previousId": "c60-7852"
+      },
+      "kind": "amplifier",
+      "load": 41.35,
+      "weight": 31,
+      "capacity": 425.35115742096565,
+      "eta": 1,
+      "m": 10477.154953713878,
+      "T": 987.8257889106205,
+      "relationTolerance": 0.001,
+      "symmetry": 15,
+      "junctions": 15,
+      "leads": 15,
+      "global": 12.703199999999997,
+      "structureWeight": 1235.3780207725467,
+      "structureThroughput": 970.8257889106205,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.2797293850090183,
+          "weight": 0.22378350800721464,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.2797293850090183,
+          "weight": 0.8951340320288586,
+          "throughput": 0
+        },
+        "amp.align": {
+          "Q": 0.8927272640614545,
+          "weight": 1.785454528122909,
+          "throughput": 1.0712727168737455
+        },
+        "amp.outlets": {
+          "Q": 0.2797293850090183,
+          "weight": 0,
+          "throughput": 0.06993234625225457
+        }
+      },
+      "wheels": [
+        {
+          "n": 15,
+          "d": 0.315059861373661,
+          "r": 0.11972274732199122,
+          "phase": 0.2094395102393195,
+          "Q": 0.024512446526046547,
+          "lens": 1,
+          "tangent": false,
+          "ports": 0,
+          "frames": 1
+        },
+        {
+          "n": 15,
+          "d": 0.7246376811594203,
+          "r": 0.27536231884057977,
+          "phase": 0,
+          "Q": 0.2797293850090183,
+          "lens": 1,
+          "tangent": false,
+          "ports": 15,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "4.68155674091849e167",
+          "ratio": 10477.154953713989,
+          "added": "4.681109906184975e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "3.8033004728215265e178",
+          "ratio": 2.2155923164370614,
+          "added": "2.0866938369321026e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.496721563726463e178",
+          "ratio": 1.0280070115832922,
+          "added": "1.2250863223992776e177"
+        }
+      }
+    },
+    {
+      "id": "1-1-none",
+      "family": "stack",
+      "stage": "naive",
+      "parameters": {
+        "family": "stack",
+        "n": 12,
+        "rays": 8
+      },
+      "kind": "amplifier",
+      "load": 17.73,
+      "weight": 12,
+      "capacity": 355,
+      "eta": 1,
+      "m": 43.57776696717019,
+      "T": 10,
+      "relationTolerance": 0.001,
+      "symmetry": 8,
+      "junctions": 1,
+      "leads": 8,
+      "global": 4.58964,
+      "structureWeight": 0,
+      "structureThroughput": 0,
+      "laws": {},
+      "wheels": [],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "1.9472059886545698e165",
+          "ratio": 43.57776696717169,
+          "added": "1.9025225153108867e165"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "1.736852047968223e178",
+          "ratio": 1.0117938563532862,
+          "added": "2.0245412078778173e176"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.376107046850262e178",
+          "ratio": 1.0004330185551997,
+          "added": "1.8941153637282009e175"
+        }
+      }
+    },
+    {
+      "id": "1-1-both",
+      "family": "stack",
+      "stage": "naive",
+      "parameters": {
+        "family": "stack",
+        "n": 12,
+        "rays": 8
+      },
+      "kind": "amplifier",
+      "load": 17.73,
+      "weight": 12,
+      "capacity": 355,
+      "eta": 1,
+      "m": 43.57776696717019,
+      "T": 10,
+      "relationTolerance": 0.001,
+      "symmetry": 8,
+      "junctions": 1,
+      "leads": 8,
+      "global": 4.58964,
+      "structureWeight": 0,
+      "structureThroughput": 0,
+      "laws": {},
+      "wheels": [],
+      "paint": {
+        "capacity": 14,
+        "follow": 1.3
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "1.9472059886545698e165",
+          "ratio": 43.57776696717169,
+          "added": "1.9025225153108867e165"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "1.9503126625135887e178",
+          "ratio": 1.1361441938636403,
+          "added": "2.337060266241457e177"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.395794704987985e178",
+          "ratio": 1.0049338644093206,
+          "added": "2.158177350145192e176"
+        }
+      }
+    },
+    {
+      "id": "2-86-none",
+      "family": "previous",
+      "stage": "extreme",
+      "parameters": {
+        "family": "previous",
+        "n": 6,
+        "extent": 0.9,
+        "ports": true,
+        "frames": 1,
+        "previousId": "c60-2"
+      },
+      "kind": "amplifier",
+      "load": 10.54,
+      "weight": 7,
+      "capacity": 355,
+      "eta": 1,
+      "m": 467.0606513249052,
+      "T": 2404.2499999999986,
+      "relationTolerance": 0.001,
+      "symmetry": 6,
+      "junctions": 0,
+      "leads": 6,
+      "global": 3.48,
+      "structureWeight": 153.35999999999993,
+      "structureThroughput": 2396.2499999999986,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.5399999999999997,
+          "weight": 0.4319999999999998,
+          "throughput": 0
+        },
+        "amp.tangent": {
+          "Q": 0.4319999999999998,
+          "weight": 0,
+          "throughput": 3.2399999999999984
+        },
+        "amp.outlets": {
+          "Q": 0.5399999999999997,
+          "weight": 0,
+          "throughput": 0.13499999999999993
+        }
+      },
+      "wheels": [
+        {
+          "n": 6,
+          "d": 0.6,
+          "r": 0.29999999999999993,
+          "phase": 0,
+          "Q": 0.5399999999999997,
+          "lens": 0,
+          "tangent": true,
+          "ports": 6,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "2.086989216335601e166",
+          "ratio": 467.06065132489056,
+          "added": "2.082520869001275e166"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "2.814131178944732e178",
+          "ratio": 1.639357043197386,
+          "added": "1.0975245430553067e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.441791258054883e178",
+          "ratio": 1.0154492539862214,
+          "added": "6.757832656834954e176"
+        }
+      }
+    },
+    {
+      "id": "3-86-none",
+      "family": "previous",
+      "stage": "extreme",
+      "parameters": {
+        "family": "previous",
+        "n": 6,
+        "q": 0.7,
+        "extent": 0.9,
+        "ports": true,
+        "frames": 1,
+        "previousId": "c60-3"
+      },
+      "kind": "amplifier",
+      "load": 10.84,
+      "weight": 7,
+      "capacity": 355,
+      "eta": 1,
+      "m": 2548.4892644349748,
+      "T": 128.62852248921786,
+      "relationTolerance": 0.001,
+      "symmetry": 6,
+      "junctions": 0,
+      "leads": 6,
+      "global": 3.48,
+      "structureWeight": 869.5283601683074,
+      "structureThroughput": 120.62852248921786,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.6795973097984105,
+          "weight": 0.5436778478387284,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.5955305670647524,
+          "weight": 1.9056978146072077,
+          "throughput": 0
+        },
+        "amp.outlets": {
+          "Q": 0.6795973097984105,
+          "weight": 0,
+          "throughput": 0.16989932744960262
+        }
+      },
+      "wheels": [
+        {
+          "n": 6,
+          "d": 0.5294117647058824,
+          "r": 0.3705882352941176,
+          "phase": 0,
+          "Q": 0.6795973097984105,
+          "lens": 0.8762991825871193,
+          "tangent": false,
+          "ports": 6,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "1.1387535211402835e167",
+          "ratio": 2548.48926443502,
+          "added": "1.1383066864068296e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "2.504844345955518e178",
+          "ratio": 1.4591836554666788,
+          "added": "7.882377100660476e177"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.429388905587441e178",
+          "ratio": 1.0126139204846978,
+          "added": "5.517597410090765e176"
+        }
+      }
+    },
+    {
+      "id": "3-23-none",
+      "family": "previous",
+      "stage": "extreme",
+      "parameters": {
+        "family": "previous",
+        "n": 6,
+        "q": 0.7,
+        "extent": 0.9,
+        "ports": true,
+        "frames": 1,
+        "previousId": "c60-3"
+      },
+      "kind": "amplifier",
+      "load": 10.84,
+      "weight": 7,
+      "capacity": 419.06847024645936,
+      "eta": 1,
+      "m": 2405.0758146878866,
+      "T": 150.3989025004145,
+      "relationTolerance": 0.001,
+      "symmetry": 6,
+      "junctions": 0,
+      "leads": 6,
+      "global": 3.48,
+      "structureWeight": 1026.4561119201264,
+      "structureThroughput": 142.3989025004145,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.6795973097984105,
+          "weight": 0.5436778478387284,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.5955305670647524,
+          "weight": 1.9056978146072077,
+          "throughput": 0
+        },
+        "amp.outlets": {
+          "Q": 0.6795973097984105,
+          "weight": 0,
+          "throughput": 0.16989932744960262
+        }
+      },
+      "wheels": [
+        {
+          "n": 6,
+          "d": 0.5294117647058824,
+          "r": 0.3705882352941176,
+          "phase": 0,
+          "Q": 0.6795973097984105,
+          "lens": 0.8762991825871193,
+          "tangent": false,
+          "ports": 6,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "1.0746714105512758e167",
+          "ratio": 2405.0758146878857,
+          "added": "1.0742245758178097e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "2.5222214688523668e178",
+          "ratio": 1.4693066053222492,
+          "added": "8.056148329629394e177"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.42983358741165e178",
+          "ratio": 1.0127155803332635,
+          "added": "5.562065592511829e176"
+        }
+      }
+    },
+    {
+      "id": "3-19-none",
+      "family": "previous",
+      "stage": "extreme",
+      "parameters": {
+        "family": "previous",
+        "n": 6,
+        "q": 0.7,
+        "extent": 0.9,
+        "ports": true,
+        "frames": 1,
+        "previousId": "c60-3"
+      },
+      "kind": "amplifier",
+      "load": 10.84,
+      "weight": 7,
+      "capacity": 412.4876246565741,
+      "eta": 1,
+      "m": 2427.3832889767305,
+      "T": 148.16274002087212,
+      "relationTolerance": 0.001,
+      "symmetry": 6,
+      "junctions": 0,
+      "leads": 6,
+      "global": 3.48,
+      "structureWeight": 1010.3371488939468,
+      "structureThroughput": 140.16274002087212,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.6795973097984105,
+          "weight": 0.5436778478387284,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.5955305670647524,
+          "weight": 1.9056978146072077,
+          "throughput": 0
+        },
+        "amp.outlets": {
+          "Q": 0.6795973097984105,
+          "weight": 0,
+          "throughput": 0.16989932744960262
+        }
+      },
+      "wheels": [
+        {
+          "n": 6,
+          "d": 0.5294117647058824,
+          "r": 0.3705882352941176,
+          "phase": 0,
+          "Q": 0.6795973097984105,
+          "lens": 0.8762991825871193,
+          "tangent": false,
+          "ports": 6,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "1.0846391648787583e167",
+          "ratio": 2427.3832889766836,
+          "added": "1.084192330145286e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "2.5216626711734067e178",
+          "ratio": 1.4689810807278099,
+          "added": "8.050560352839685e177"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.429865726314421e178",
+          "ratio": 1.0127229276899823,
+          "added": "5.565279482788967e176"
+        }
+      }
+    },
+    {
+      "id": "4-7-none",
+      "family": "layers",
+      "stage": "naive",
+      "parameters": {
+        "family": "layers",
+        "n": 8,
+        "q": 0.28,
+        "extent": 0.9,
+        "layers": true,
+        "ratio": 2.3,
+        "phase": 1,
+        "frames": 1,
+        "ports": true
+      },
+      "kind": "amplifier",
+      "load": 21.32,
+      "weight": 17,
+      "capacity": 389.98604515134116,
+      "eta": 1,
+      "m": 1102.6450918515227,
+      "T": 378.25591697141897,
+      "relationTolerance": 0.001,
+      "symmetry": 8,
+      "junctions": 0,
+      "leads": 8,
+      "global": 4.392,
+      "structureWeight": 324.6440998427572,
+      "structureThroughput": 368.25591697141897,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.11882812500000002,
+          "weight": 0.09506250000000002,
+          "throughput": 0
+        },
+        "amp.align": {
+          "Q": 0.3686940276465029,
+          "weight": 0.7373880552930058,
+          "throughput": 0.44243283317580345
+        },
+        "amp.outlets": {
+          "Q": 0.11882812500000002,
+          "weight": 0,
+          "throughput": 0.029707031250000005
+        }
+      },
+      "wheels": [
+        {
+          "n": 8,
+          "d": 0.30570652173913043,
+          "r": 0.08559782608695654,
+          "phase": 0.3926990816987242,
+          "Q": 0.010766186200378074,
+          "lens": 0,
+          "tangent": false,
+          "ports": 0,
+          "frames": 1
+        },
+        {
+          "n": 8,
+          "d": 0.703125,
+          "r": 0.19687500000000002,
+          "phase": 0,
+          "Q": 0.11882812500000002,
+          "lens": 0,
+          "tangent": false,
+          "ports": 8,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "4.927001256928272e166",
+          "ratio": 1102.645091851507,
+          "added": "4.922532909593984e166"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "2.5118328452964405e178",
+          "ratio": 1.4632547683208483,
+          "added": "7.952262094069764e177"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.4255284501272305e178",
+          "ratio": 1.0117313718935166,
+          "added": "5.131551864069742e176"
+        }
+      }
+    },
+    {
+      "id": "4-27-none",
+      "family": "layers",
+      "stage": "naive",
+      "parameters": {
+        "family": "layers",
+        "n": 8,
+        "q": 0.28,
+        "extent": 0.9,
+        "layers": true,
+        "ratio": 2.3,
+        "phase": 1,
+        "frames": 1,
+        "ports": true
+      },
+      "kind": "amplifier",
+      "load": 21.32,
+      "weight": 17,
+      "capacity": 425.35115742096565,
+      "eta": 1,
+      "m": 1062.3527476863935,
+      "T": 411.6504755961866,
+      "relationTolerance": 0.001,
+      "symmetry": 8,
+      "junctions": 0,
+      "leads": 8,
+      "global": 4.392,
+      "structureWeight": 354.0838071896056,
+      "structureThroughput": 401.6504755961866,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.11882812500000002,
+          "weight": 0.09506250000000002,
+          "throughput": 0
+        },
+        "amp.align": {
+          "Q": 0.3686940276465029,
+          "weight": 0.7373880552930058,
+          "throughput": 0.44243283317580345
+        },
+        "amp.outlets": {
+          "Q": 0.11882812500000002,
+          "weight": 0,
+          "throughput": 0.029707031250000005
+        }
+      },
+      "wheels": [
+        {
+          "n": 8,
+          "d": 0.30570652173913043,
+          "r": 0.08559782608695654,
+          "phase": 0.3926990816987242,
+          "Q": 0.010766186200378074,
+          "lens": 0,
+          "tangent": false,
+          "ports": 0,
+          "frames": 1
+        },
+        {
+          "n": 8,
+          "d": 0.703125,
+          "r": 0.19687500000000002,
+          "phase": 0,
+          "Q": 0.11882812500000002,
+          "lens": 0,
+          "tangent": false,
+          "ports": 8,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "4.746961068282469e166",
+          "ratio": 1062.35274768635,
+          "added": "4.7424927209481424e166"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "2.5237015215817316e178",
+          "ratio": 1.4701688021112058,
+          "added": "8.07094885692292e177"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.426070920379835e178",
+          "ratio": 1.0118553874046727,
+          "added": "5.1857988893303295e176"
+        }
+      }
+    },
+    {
+      "id": "4-23-none",
+      "family": "layers",
+      "stage": "naive",
+      "parameters": {
+        "family": "layers",
+        "n": 8,
+        "q": 0.28,
+        "extent": 0.9,
+        "layers": true,
+        "ratio": 2.3,
+        "phase": 1,
+        "frames": 1,
+        "ports": true
+      },
+      "kind": "amplifier",
+      "load": 21.32,
+      "weight": 17,
+      "capacity": 419.06847024645936,
+      "eta": 1,
+      "m": 1075.1050446260886,
+      "T": 405.71786145458435,
+      "relationTolerance": 0.001,
+      "symmetry": 8,
+      "junctions": 0,
+      "leads": 8,
+      "global": 4.392,
+      "structureWeight": 348.8537807624556,
+      "structureThroughput": 395.71786145458435,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.11882812500000002,
+          "weight": 0.09506250000000002,
+          "throughput": 0
+        },
+        "amp.align": {
+          "Q": 0.3686940276465029,
+          "weight": 0.7373880552930058,
+          "throughput": 0.44243283317580345
+        },
+        "amp.outlets": {
+          "Q": 0.11882812500000002,
+          "weight": 0,
+          "throughput": 0.029707031250000005
+        }
+      },
+      "wheels": [
+        {
+          "n": 8,
+          "d": 0.30570652173913043,
+          "r": 0.08559782608695654,
+          "phase": 0.3926990816987242,
+          "Q": 0.010766186200378074,
+          "lens": 0,
+          "tangent": false,
+          "ports": 0,
+          "frames": 1
+        },
+        {
+          "n": 8,
+          "d": 0.703125,
+          "r": 0.19687500000000002,
+          "phase": 0,
+          "Q": 0.11882812500000002,
+          "lens": 0,
+          "tangent": false,
+          "ports": 8,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "4.803942760320096e166",
+          "ratio": 1075.1050446260622,
+          "added": "4.799474412985703e166"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "2.5234230122023917e178",
+          "ratio": 1.4700065579642259,
+          "added": "8.068163763129466e177"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.426094597058524e178",
+          "ratio": 1.0118608001907123,
+          "added": "5.188166557199123e176"
+        }
+      }
+    },
+    {
+      "id": "5-1-both",
+      "family": "stack",
+      "stage": "naive",
+      "parameters": {
+        "family": "stack",
+        "n": 355,
+        "rays": 0
+      },
+      "kind": "amplifier",
+      "load": 355,
+      "weight": 355,
+      "capacity": 355,
+      "eta": 1,
+      "m": 3959.5586108194098,
+      "T": 2,
+      "relationTolerance": 0.001,
+      "symmetry": null,
+      "junctions": 0,
+      "leads": 0,
+      "global": 14.424,
+      "structureWeight": 0,
+      "structureThroughput": 0,
+      "laws": {},
+      "wheels": [],
+      "paint": {
+        "capacity": 14,
+        "follow": 1.3
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "1.7692683163927676e167",
+          "ratio": 3959.5586108194602,
+          "added": "1.7688214816592773e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "2.429298814210026e178",
+          "ratio": 1.4151750106402834,
+          "added": "7.126921783205853e177"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.431795672975157e178",
+          "ratio": 1.0131641377295857,
+          "added": "5.758274148862223e176"
+        }
+      }
+    },
+    {
+      "id": "7692-7-none",
+      "family": "previous",
+      "stage": "extreme",
+      "parameters": {
+        "family": "previous",
+        "n": 8,
+        "q": 0.28,
+        "extent": 0.9,
+        "layers": true,
+        "ratio": 2.3,
+        "phase": 1,
+        "frames": 1,
+        "ports": true,
+        "previousId": "c60-4"
+      },
+      "kind": "amplifier",
+      "load": 21.32,
+      "weight": 17,
+      "capacity": 389.98604515134116,
+      "eta": 1,
+      "m": 1102.6450918515227,
+      "T": 378.25591697141897,
+      "relationTolerance": 0.001,
+      "symmetry": 8,
+      "junctions": 0,
+      "leads": 8,
+      "global": 4.392,
+      "structureWeight": 324.6440998427572,
+      "structureThroughput": 368.25591697141897,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.11882812500000002,
+          "weight": 0.09506250000000002,
+          "throughput": 0
+        },
+        "amp.align": {
+          "Q": 0.3686940276465029,
+          "weight": 0.7373880552930058,
+          "throughput": 0.44243283317580345
+        },
+        "amp.outlets": {
+          "Q": 0.11882812500000002,
+          "weight": 0,
+          "throughput": 0.029707031250000005
+        }
+      },
+      "wheels": [
+        {
+          "n": 8,
+          "d": 0.30570652173913043,
+          "r": 0.08559782608695654,
+          "phase": 0.3926990816987242,
+          "Q": 0.010766186200378074,
+          "lens": 0,
+          "tangent": false,
+          "ports": 0,
+          "frames": 1
+        },
+        {
+          "n": 8,
+          "d": 0.703125,
+          "r": 0.19687500000000002,
+          "phase": 0,
+          "Q": 0.11882812500000002,
+          "lens": 0,
+          "tangent": false,
+          "ports": 8,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "4.927001256928272e166",
+          "ratio": 1102.645091851507,
+          "added": "4.922532909593984e166"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "2.5118328452964405e178",
+          "ratio": 1.4632547683208483,
+          "added": "7.952262094069764e177"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.4255284501272305e178",
+          "ratio": 1.0117313718935166,
+          "added": "5.131551864069742e176"
+        }
+      }
+    },
+    {
+      "id": "7692-27-none",
+      "family": "previous",
+      "stage": "extreme",
+      "parameters": {
+        "family": "previous",
+        "n": 8,
+        "q": 0.28,
+        "extent": 0.9,
+        "layers": true,
+        "ratio": 2.3,
+        "phase": 1,
+        "frames": 1,
+        "ports": true,
+        "previousId": "c60-4"
+      },
+      "kind": "amplifier",
+      "load": 21.32,
+      "weight": 17,
+      "capacity": 425.35115742096565,
+      "eta": 1,
+      "m": 1062.3527476863935,
+      "T": 411.6504755961866,
+      "relationTolerance": 0.001,
+      "symmetry": 8,
+      "junctions": 0,
+      "leads": 8,
+      "global": 4.392,
+      "structureWeight": 354.0838071896056,
+      "structureThroughput": 401.6504755961866,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.11882812500000002,
+          "weight": 0.09506250000000002,
+          "throughput": 0
+        },
+        "amp.align": {
+          "Q": 0.3686940276465029,
+          "weight": 0.7373880552930058,
+          "throughput": 0.44243283317580345
+        },
+        "amp.outlets": {
+          "Q": 0.11882812500000002,
+          "weight": 0,
+          "throughput": 0.029707031250000005
+        }
+      },
+      "wheels": [
+        {
+          "n": 8,
+          "d": 0.30570652173913043,
+          "r": 0.08559782608695654,
+          "phase": 0.3926990816987242,
+          "Q": 0.010766186200378074,
+          "lens": 0,
+          "tangent": false,
+          "ports": 0,
+          "frames": 1
+        },
+        {
+          "n": 8,
+          "d": 0.703125,
+          "r": 0.19687500000000002,
+          "phase": 0,
+          "Q": 0.11882812500000002,
+          "lens": 0,
+          "tangent": false,
+          "ports": 8,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "4.746961068282469e166",
+          "ratio": 1062.35274768635,
+          "added": "4.7424927209481424e166"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "2.5237015215817316e178",
+          "ratio": 1.4701688021112058,
+          "added": "8.07094885692292e177"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.426070920379835e178",
+          "ratio": 1.0118553874046727,
+          "added": "5.1857988893303295e176"
+        }
+      }
+    },
+    {
+      "id": "7692-23-none",
+      "family": "previous",
+      "stage": "extreme",
+      "parameters": {
+        "family": "previous",
+        "n": 8,
+        "q": 0.28,
+        "extent": 0.9,
+        "layers": true,
+        "ratio": 2.3,
+        "phase": 1,
+        "frames": 1,
+        "ports": true,
+        "previousId": "c60-4"
+      },
+      "kind": "amplifier",
+      "load": 21.32,
+      "weight": 17,
+      "capacity": 419.06847024645936,
+      "eta": 1,
+      "m": 1075.1050446260886,
+      "T": 405.71786145458435,
+      "relationTolerance": 0.001,
+      "symmetry": 8,
+      "junctions": 0,
+      "leads": 8,
+      "global": 4.392,
+      "structureWeight": 348.8537807624556,
+      "structureThroughput": 395.71786145458435,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.11882812500000002,
+          "weight": 0.09506250000000002,
+          "throughput": 0
+        },
+        "amp.align": {
+          "Q": 0.3686940276465029,
+          "weight": 0.7373880552930058,
+          "throughput": 0.44243283317580345
+        },
+        "amp.outlets": {
+          "Q": 0.11882812500000002,
+          "weight": 0,
+          "throughput": 0.029707031250000005
+        }
+      },
+      "wheels": [
+        {
+          "n": 8,
+          "d": 0.30570652173913043,
+          "r": 0.08559782608695654,
+          "phase": 0.3926990816987242,
+          "Q": 0.010766186200378074,
+          "lens": 0,
+          "tangent": false,
+          "ports": 0,
+          "frames": 1
+        },
+        {
+          "n": 8,
+          "d": 0.703125,
+          "r": 0.19687500000000002,
+          "phase": 0,
+          "Q": 0.11882812500000002,
+          "lens": 0,
+          "tangent": false,
+          "ports": 8,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "4.803942760320096e166",
+          "ratio": 1075.1050446260622,
+          "added": "4.799474412985703e166"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "2.5234230122023917e178",
+          "ratio": 1.4700065579642259,
+          "added": "8.068163763129466e177"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.426094597058524e178",
+          "ratio": 1.0118608001907123,
+          "added": "5.188166557199123e176"
+        }
+      }
+    },
+    {
+      "id": "1816-86-none",
+      "family": "previous",
+      "stage": "extreme",
+      "parameters": {
+        "family": "previous",
+        "n": 12,
+        "extent": 1,
+        "q": 0.4270514244191592,
+        "ports": true,
+        "frames": 1,
+        "previousId": "c24-6404"
+      },
+      "kind": "amplifier",
+      "load": 20.08,
+      "weight": 13,
+      "capacity": 355,
+      "eta": 1,
+      "m": 8905.786102313074,
+      "T": 151.6055799270483,
+      "relationTolerance": 0.001,
+      "symmetry": 12,
+      "junctions": 12,
+      "leads": 12,
+      "global": 9.57264,
+      "structureWeight": 1100.8446394163864,
+      "structureThroughput": 137.6055799270483,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.7752427038143567,
+          "weight": 0.6201941630514853,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.7752427038143567,
+          "weight": 2.4807766522059413,
+          "throughput": 0
+        },
+        "amp.outlets": {
+          "Q": 0.7752427038143567,
+          "weight": 0,
+          "throughput": 0.19381067595358917
+        }
+      },
+      "wheels": [
+        {
+          "n": 12,
+          "d": 0.7007455953502316,
+          "r": 0.2992544046497682,
+          "phase": 0,
+          "Q": 0.7752427038143567,
+          "lens": 1,
+          "tangent": false,
+          "ports": 12,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "3.979414559071875e167",
+          "ratio": 8905.786102312964,
+          "added": "3.978967724338399e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "2.9948192158646356e178",
+          "ratio": 1.7446158911723513,
+          "added": "1.2782125799751884e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.459998070524632e178",
+          "ratio": 1.019611559926724,
+          "added": "8.578513903809961e176"
+        }
+      }
+    },
+    {
+      "id": "1816-23-none",
+      "family": "previous",
+      "stage": "extreme",
+      "parameters": {
+        "family": "previous",
+        "n": 12,
+        "extent": 1,
+        "q": 0.4270514244191592,
+        "ports": true,
+        "frames": 1,
+        "previousId": "c24-6404"
+      },
+      "kind": "amplifier",
+      "load": 20.08,
+      "weight": 13,
+      "capacity": 419.06847024645936,
+      "eta": 1,
+      "m": 8399.74188973908,
+      "T": 176.43988697860573,
+      "relationTolerance": 0.001,
+      "symmetry": 12,
+      "junctions": 12,
+      "leads": 12,
+      "global": 9.57264,
+      "structureWeight": 1299.5190958288458,
+      "structureThroughput": 162.43988697860573,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.7752427038143567,
+          "weight": 0.6201941630514853,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.7752427038143567,
+          "weight": 2.4807766522059413,
+          "throughput": 0
+        },
+        "amp.outlets": {
+          "Q": 0.7752427038143567,
+          "weight": 0,
+          "throughput": 0.19381067595358917
+        }
+      },
+      "wheels": [
+        {
+          "n": 12,
+          "d": 0.7007455953502316,
+          "r": 0.2992544046497682,
+          "phase": 0,
+          "Q": 0.7752427038143567,
+          "lens": 1,
+          "tangent": false,
+          "ports": 12,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "3.753296428239207e167",
+          "ratio": 8399.741889739085,
+          "added": "3.752849593505875e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "3.016910524379995e178",
+          "ratio": 1.7574850646064346,
+          "added": "1.3003038884905134e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.46055838634576e178",
+          "ratio": 1.0197396551589186,
+          "added": "8.634545485922391e176"
+        }
+      }
+    },
+    {
+      "id": "1816-19-none",
+      "family": "previous",
+      "stage": "extreme",
+      "parameters": {
+        "family": "previous",
+        "n": 12,
+        "extent": 1,
+        "q": 0.4270514244191592,
+        "ports": true,
+        "frames": 1,
+        "previousId": "c24-6404"
+      },
+      "kind": "amplifier",
+      "load": 20.08,
+      "weight": 13,
+      "capacity": 412.4876246565741,
+      "eta": 1,
+      "m": 8478.097420175962,
+      "T": 173.889010714362,
+      "relationTolerance": 0.001,
+      "symmetry": 12,
+      "junctions": 12,
+      "leads": 12,
+      "global": 9.57264,
+      "structureWeight": 1279.112085714896,
+      "structureThroughput": 159.889010714362,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.7752427038143567,
+          "weight": 0.6201941630514853,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.7752427038143567,
+          "weight": 2.4807766522059413,
+          "throughput": 0
+        },
+        "amp.outlets": {
+          "Q": 0.7752427038143567,
+          "weight": 0,
+          "throughput": 0.19381067595358917
+        }
+      },
+      "wheels": [
+        {
+          "n": 12,
+          "d": 0.7007455953502316,
+          "r": 0.2992544046497682,
+          "phase": 0,
+          "Q": 0.7752427038143567,
+          "lens": 1,
+          "tangent": false,
+          "ports": 12,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "3.788308400795355e167",
+          "ratio": 8478.097420176164,
+          "added": "3.7878615660618773e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "3.0161786132830106e178",
+          "ratio": 1.7570586937176809,
+          "added": "1.2995719773935945e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.460585894053068e178",
+          "ratio": 1.019745943766204,
+          "added": "8.637296256653306e176"
+        }
+      }
+    },
+    {
+      "id": "7693-7-none",
+      "family": "previous",
+      "stage": "extreme",
+      "parameters": {
+        "family": "previous",
+        "n": 10,
+        "extent": 1,
+        "q": 0.38,
+        "layers": true,
+        "ratio": 2.3,
+        "phase": 1,
+        "ports": false,
+        "frames": 1,
+        "previousId": "c24-5392"
+      },
+      "kind": "amplifier",
+      "load": 24,
+      "weight": 21,
+      "capacity": 389.98604515134116,
+      "eta": 1,
+      "m": 3223.423224400537,
+      "T": 766.397945414262,
+      "relationTolerance": 0.001,
+      "symmetry": 10,
+      "junctions": 0,
+      "leads": 0,
+      "global": 5.303999999999999,
+      "structureWeight": 806.510696001462,
+      "structureThroughput": 764.397945414262,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.1884564516818571,
+          "weight": 0.15076516134548568,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.0887179975035617,
+          "weight": 0.28389759201139747,
+          "throughput": 0
+        },
+        "amp.align": {
+          "Q": 0.8166936942551619,
+          "weight": 1.6333873885103238,
+          "throughput": 0.9800324331061943
+        }
+      },
+      "wheels": [
+        {
+          "n": 10,
+          "d": 0.315059861373661,
+          "r": 0.11972274732199122,
+          "phase": 0.3141592653589793,
+          "Q": 0.03562503812511478,
+          "lens": 0.4707612645351676,
+          "tangent": false,
+          "ports": 0,
+          "frames": 1
+        },
+        {
+          "n": 10,
+          "d": 0.7246376811594203,
+          "r": 0.27536231884057977,
+          "phase": 0,
+          "Q": 0.1884564516818571,
+          "lens": 0.47076126453516726,
+          "tangent": false,
+          "ports": 0,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "1.4403374572288907e167",
+          "ratio": 3223.4232244005234,
+          "added": "1.4398906224954693e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "3.1443564341373165e178",
+          "ratio": 1.8317279966170559,
+          "added": "1.4277497982478518e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.462871324185828e178",
+          "ratio": 1.020268421791064,
+          "added": "8.86583926992932e176"
+        }
+      }
+    },
+    {
+      "id": "7693-29-none",
+      "family": "previous",
+      "stage": "extreme",
+      "parameters": {
+        "family": "previous",
+        "n": 10,
+        "extent": 1,
+        "q": 0.38,
+        "layers": true,
+        "ratio": 2.3,
+        "phase": 1,
+        "ports": false,
+        "frames": 1,
+        "previousId": "c24-5392"
+      },
+      "kind": "amplifier",
+      "load": 24,
+      "weight": 21,
+      "capacity": 428.3972243746597,
+      "eta": 1,
+      "m": 3091.474197110395,
+      "T": 841.6863482796759,
+      "relationTolerance": 0.001,
+      "symmetry": 10,
+      "junctions": 0,
+      "leads": 0,
+      "global": 5.303999999999999,
+      "structureWeight": 885.9469406435326,
+      "structureThroughput": 839.6863482796759,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.1884564516818571,
+          "weight": 0.15076516134548568,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.0887179975035617,
+          "weight": 0.28389759201139747,
+          "throughput": 0
+        },
+        "amp.align": {
+          "Q": 0.8166936942551619,
+          "weight": 1.6333873885103238,
+          "throughput": 0.9800324331061943
+        }
+      },
+      "wheels": [
+        {
+          "n": 10,
+          "d": 0.315059861373661,
+          "r": 0.11972274732199122,
+          "phase": 0.3141592653589793,
+          "Q": 0.03562503812511478,
+          "lens": 0.4707612645351676,
+          "tangent": false,
+          "ports": 0,
+          "frames": 1
+        },
+        {
+          "n": 10,
+          "d": 0.7246376811594203,
+          "r": 0.27536231884057977,
+          "phase": 0,
+          "Q": 0.1884564516818571,
+          "lens": 0.47076126453516726,
+          "tangent": false,
+          "ports": 0,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "1.3813780487924663e167",
+          "ratio": 3091.4741971103967,
+          "added": "1.3809312140590022e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "3.163707065900633e178",
+          "ratio": 1.8430006034908433,
+          "added": "1.4471004300111954e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.463780041279731e178",
+          "ratio": 1.0204761659288404,
+          "added": "8.956710979319809e176"
+        }
+      }
+    },
+    {
+      "id": "7693-27-none",
+      "family": "previous",
+      "stage": "extreme",
+      "parameters": {
+        "family": "previous",
+        "n": 10,
+        "extent": 1,
+        "q": 0.38,
+        "layers": true,
+        "ratio": 2.3,
+        "phase": 1,
+        "ports": false,
+        "frames": 1,
+        "previousId": "c24-5392"
+      },
+      "kind": "amplifier",
+      "load": 24,
+      "weight": 21,
+      "capacity": 425.35115742096565,
+      "eta": 1,
+      "m": 3111.8837837516526,
+      "T": 835.7158594636096,
+      "relationTolerance": 0.001,
+      "symmetry": 10,
+      "junctions": 0,
+      "leads": 0,
+      "global": 5.303999999999999,
+      "structureWeight": 879.6475214478086,
+      "structureThroughput": 833.7158594636096,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.1884564516818571,
+          "weight": 0.15076516134548568,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.0887179975035617,
+          "weight": 0.28389759201139747,
+          "throughput": 0
+        },
+        "amp.align": {
+          "Q": 0.8166936942551619,
+          "weight": 1.6333873885103238,
+          "throughput": 0.9800324331061943
+        }
+      },
+      "wheels": [
+        {
+          "n": 10,
+          "d": 0.315059861373661,
+          "r": 0.11972274732199122,
+          "phase": 0.3141592653589793,
+          "Q": 0.03562503812511478,
+          "lens": 0.4707612645351676,
+          "tangent": false,
+          "ports": 0,
+          "frames": 1
+        },
+        {
+          "n": 10,
+          "d": 0.7246376811594203,
+          "r": 0.27536231884057977,
+          "phase": 0,
+          "Q": 0.1884564516818571,
+          "lens": 0.47076126453516726,
+          "tangent": false,
+          "ports": 0,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "1.3904977609988638e167",
+          "ratio": 3111.8837837516467,
+          "added": "1.3900509262654084e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "3.1636636574175654e178",
+          "ratio": 1.8429753161115683,
+          "added": "1.4470570215281655e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.463791340788954e178",
+          "ratio": 1.0204787491385288,
+          "added": "8.957840930242055e176"
+        }
+      }
+    },
+    {
+      "id": "1814-86-none",
+      "family": "previous",
+      "stage": "extreme",
+      "parameters": {
+        "family": "previous",
+        "n": 12,
+        "extent": 1,
+        "ports": true,
+        "frames": 1,
+        "previousId": "c24-6399"
+      },
+      "kind": "amplifier",
+      "load": 19.48,
+      "weight": 13,
+      "capacity": 355,
+      "eta": 1,
+      "m": 1256.6964598632667,
+      "T": 2805.3040688854435,
+      "relationTolerance": 0.001,
+      "symmetry": 12,
+      "junctions": 12,
+      "leads": 12,
+      "global": 9.57264,
+      "structureWeight": 144.06730678118421,
+      "structureThroughput": 2791.3040688854435,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.5072792492295218,
+          "weight": 0.4058233993836175,
+          "throughput": 0
+        },
+        "amp.tangent": {
+          "Q": 0.5072792492295218,
+          "weight": 0,
+          "throughput": 3.8045943692214137
+        },
+        "amp.outlets": {
+          "Q": 0.5072792492295218,
+          "weight": 0,
+          "throughput": 0.12681981230738046
+        }
+      },
+      "wheels": [
+        {
+          "n": 12,
+          "d": 0.7943953532404316,
+          "r": 0.2056046467595682,
+          "phase": 0,
+          "Q": 0.5072792492295218,
+          "lens": 0,
+          "tangent": true,
+          "ports": 12,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "5.615356276539244e166",
+          "ratio": 1256.6964598632517,
+          "added": "5.610887929204765e166"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "3.27555020647247e178",
+          "ratio": 1.908154225895365,
+          "added": "1.5589435705830756e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.468542309184486e178",
+          "ratio": 1.0215648801682584,
+          "added": "9.432937769795213e176"
+        }
+      }
+    },
+    {
+      "id": "1814-29-none",
+      "family": "previous",
+      "stage": "extreme",
+      "parameters": {
+        "family": "previous",
+        "n": 12,
+        "extent": 1,
+        "ports": true,
+        "frames": 1,
+        "previousId": "c24-6399"
+      },
+      "kind": "amplifier",
+      "load": 19.48,
+      "weight": 13,
+      "capacity": 428.3972243746597,
+      "eta": 1,
+      "m": 1150.1400583087423,
+      "T": 3382.4138464682196,
+      "relationTolerance": 0.001,
+      "symmetry": 12,
+      "junctions": 12,
+      "leads": 12,
+      "global": 9.57264,
+      "structureWeight": 173.8536178822307,
+      "structureThroughput": 3368.4138464682196,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.5072792492295218,
+          "weight": 0.4058233993836175,
+          "throughput": 0
+        },
+        "amp.tangent": {
+          "Q": 0.5072792492295218,
+          "weight": 0,
+          "throughput": 3.8045943692214137
+        },
+        "amp.outlets": {
+          "Q": 0.5072792492295218,
+          "weight": 0,
+          "throughput": 0.12681981230738046
+        }
+      },
+      "wheels": [
+        {
+          "n": 12,
+          "d": 0.7943953532404316,
+          "r": 0.2056046467595682,
+          "phase": 0,
+          "Q": 0.5072792492295218,
+          "lens": 0,
+          "tangent": true,
+          "ports": 12,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "5.139225263693258e166",
+          "ratio": 1150.1400583087238,
+          "added": "5.134756916358871e166"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "3.317561070228106e178",
+          "ratio": 1.932627429527057,
+          "added": "1.6009544343387012e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.470712624055922e178",
+          "ratio": 1.0220610413989597,
+          "added": "9.649969256938899e176"
+        }
+      }
+    },
+    {
+      "id": "1814-27-none",
+      "family": "previous",
+      "stage": "extreme",
+      "parameters": {
+        "family": "previous",
+        "n": 12,
+        "extent": 1,
+        "ports": true,
+        "frames": 1,
+        "previousId": "c24-6399"
+      },
+      "kind": "amplifier",
+      "load": 19.48,
+      "weight": 13,
+      "capacity": 425.35115742096565,
+      "eta": 1,
+      "m": 1158.113467558064,
+      "T": 3358.463144828942,
+      "relationTolerance": 0.001,
+      "symmetry": 12,
+      "junctions": 12,
+      "leads": 12,
+      "global": 9.57264,
+      "structureWeight": 172.6174526363325,
+      "structureThroughput": 3344.463144828942,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.5072792492295218,
+          "weight": 0.4058233993836175,
+          "throughput": 0
+        },
+        "amp.tangent": {
+          "Q": 0.5072792492295218,
+          "weight": 0,
+          "throughput": 3.8045943692214137
+        },
+        "amp.outlets": {
+          "Q": 0.5072792492295218,
+          "weight": 0,
+          "throughput": 0.12681981230738046
+        }
+      },
+      "wheels": [
+        {
+          "n": 12,
+          "d": 0.7943953532404316,
+          "r": 0.2056046467595682,
+          "phase": 0,
+          "Q": 0.5072792492295218,
+          "lens": 0,
+          "tangent": true,
+          "ports": 12,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "5.174853225658444e166",
+          "ratio": 1158.1134675580804,
+          "added": "5.170384878323983e166"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "3.317526126324121e178",
+          "ratio": 1.9326070731429823,
+          "added": "1.6009194904346804e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.47071477118644e178",
+          "ratio": 1.022061532259956,
+          "added": "9.650183969990419e176"
+        }
+      }
+    },
+    {
+      "id": "5283-86-none",
+      "family": "previous",
+      "stage": "extreme",
+      "parameters": {
+        "family": "previous",
+        "n": 12,
+        "extent": 1,
+        "q": 0.4906960784313725,
+        "ports": true,
+        "frames": 1,
+        "previousId": "c60-10706"
+      },
+      "kind": "amplifier",
+      "load": 20.08,
+      "weight": 13,
+      "capacity": 355,
+      "eta": 1,
+      "m": 9536.98029403334,
+      "T": 161.47460231007545,
+      "relationTolerance": 0.001,
+      "symmetry": 12,
+      "junctions": 12,
+      "leads": 12,
+      "global": 9.57264,
+      "structureWeight": 1179.7968184806039,
+      "structureThroughput": 147.47460231007545,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.8308428299159181,
+          "weight": 0.6646742639327345,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.8308428299159181,
+          "weight": 2.658697055730938,
+          "throughput": 0
+        },
+        "amp.outlets": {
+          "Q": 0.8308428299159181,
+          "weight": 0,
+          "throughput": 0.20771070747897952
+        }
+      },
+      "wheels": [
+        {
+          "n": 12,
+          "d": 0.6708275512821354,
+          "r": 0.32917244871786433,
+          "phase": 0,
+          "Q": 0.8308428299159181,
+          "lens": 1,
+          "tangent": false,
+          "ports": 12,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "4.261454047476013e167",
+          "ratio": 9536.980294033183,
+          "added": "4.261007212742693e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "3.041068451656211e178",
+          "ratio": 1.7715581357289278,
+          "added": "1.324461815766784e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.4624221451258075e178",
+          "ratio": 1.020165733817923,
+          "added": "8.820921363927724e176"
+        }
+      }
+    },
+    {
+      "id": "5283-23-none",
+      "family": "previous",
+      "stage": "extreme",
+      "parameters": {
+        "family": "previous",
+        "n": 12,
+        "extent": 1,
+        "q": 0.4906960784313725,
+        "ports": true,
+        "frames": 1,
+        "previousId": "c60-10706"
+      },
+      "kind": "amplifier",
+      "load": 20.08,
+      "weight": 13,
+      "capacity": 419.06847024645936,
+      "eta": 1,
+      "m": 8996.130524600001,
+      "T": 188.0900168740515,
+      "relationTolerance": 0.001,
+      "symmetry": 12,
+      "junctions": 12,
+      "leads": 12,
+      "global": 9.57264,
+      "structureWeight": 1392.720134992412,
+      "structureThroughput": 174.0900168740515,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.8308428299159181,
+          "weight": 0.6646742639327345,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.8308428299159181,
+          "weight": 2.658697055730938,
+          "throughput": 0
+        },
+        "amp.outlets": {
+          "Q": 0.8308428299159181,
+          "weight": 0,
+          "throughput": 0.20771070747897952
+        }
+      },
+      "wheels": [
+        {
+          "n": 12,
+          "d": 0.6708275512821354,
+          "r": 0.32917244871786433,
+          "phase": 0,
+          "Q": 0.8308428299159181,
+          "lens": 1,
+          "tangent": false,
+          "ports": 12,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "4.019783584922021e167",
+          "ratio": 8996.130524600047,
+          "added": "4.019336750188517e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "3.0645843033523494e178",
+          "ratio": 1.785257169161799,
+          "added": "1.3479776674628705e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.463055595391222e178",
+          "ratio": 1.0203105485023787,
+          "added": "8.884266390468934e176"
+        }
+      }
+    },
+    {
+      "id": "5283-19-none",
+      "family": "previous",
+      "stage": "extreme",
+      "parameters": {
+        "family": "previous",
+        "n": 12,
+        "extent": 1,
+        "q": 0.4906960784313725,
+        "ports": true,
+        "frames": 1,
+        "previousId": "c60-10706"
+      },
+      "kind": "amplifier",
+      "load": 20.08,
+      "weight": 13,
+      "capacity": 412.4876246565741,
+      "eta": 1,
+      "m": 9079.954920284317,
+      "T": 185.35619268748152,
+      "relationTolerance": 0.001,
+      "symmetry": 12,
+      "junctions": 12,
+      "leads": 12,
+      "global": 9.57264,
+      "structureWeight": 1370.8495414998524,
+      "structureThroughput": 171.35619268748152,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.8308428299159181,
+          "weight": 0.6646742639327345,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.8308428299159181,
+          "weight": 2.658697055730938,
+          "throughput": 0
+        },
+        "amp.outlets": {
+          "Q": 0.8308428299159181,
+          "weight": 0,
+          "throughput": 0.20771070747897952
+        }
+      },
+      "wheels": [
+        {
+          "n": 12,
+          "d": 0.6708275512821354,
+          "r": 0.32917244871786433,
+          "phase": 0,
+          "Q": 0.8308428299159181,
+          "lens": 1,
+          "tangent": false,
+          "ports": 12,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "4.057239236423194e167",
+          "ratio": 9079.954920284526,
+          "added": "4.056792401689702e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "3.0637430385091067e178",
+          "ratio": 1.784767094833963,
+          "added": "1.3471364026196182e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.4630764247401835e178",
+          "ratio": 1.0203153103530904,
+          "added": "8.886349325364849e176"
+        }
+      }
+    },
+    {
+      "id": "7695-7-none",
+      "family": "previous",
+      "stage": "extreme",
+      "parameters": {
+        "family": "previous",
+        "n": 10,
+        "extent": 1,
+        "q": 0.38549709286540745,
+        "layers": true,
+        "ratio": 2.2800562349148095,
+        "phase": 1,
+        "ports": false,
+        "frames": 1,
+        "previousId": "c24-9258"
+      },
+      "kind": "amplifier",
+      "load": 24,
+      "weight": 21,
+      "capacity": 389.98604515134116,
+      "eta": 1,
+      "m": 3305.854465326134,
+      "T": 777.0978662568613,
+      "relationTolerance": 0.001,
+      "symmetry": 10,
+      "junctions": 0,
+      "leads": 0,
+      "global": 5.303999999999999,
+      "structureWeight": 827.6788445655893,
+      "structureThroughput": 775.0978662568613,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.1905621151392677,
+          "weight": 0.15244969211141418,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.09800887832062533,
+          "weight": 0.31362841062600105,
+          "throughput": 0
+        },
+        "amp.align": {
+          "Q": 0.8281256426710415,
+          "weight": 1.656251285342083,
+          "throughput": 0.9937507712052498
+        }
+      },
+      "wheels": [
+        {
+          "n": 10,
+          "d": 0.31655474126805316,
+          "r": 0.12203093249159574,
+          "phase": 0.3141592653589793,
+          "Q": 0.036656031716052084,
+          "lens": 0.5143146015617946,
+          "tangent": false,
+          "ports": 0,
+          "frames": 1
+        },
+        {
+          "n": 10,
+          "d": 0.7217626115200689,
+          "r": 0.27823738847993107,
+          "phase": 0,
+          "Q": 0.1905621151392677,
+          "lens": 0.5143146015617948,
+          "tangent": false,
+          "ports": 0,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "1.4771705987947827e167",
+          "ratio": 3305.854465326212,
+          "added": "1.4767237640613524e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "3.160438903396465e178",
+          "ratio": 1.84109675293135,
+          "added": "1.4438322675070159e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.463754107991303e178",
+          "ratio": 1.0204702372534802,
+          "added": "8.954117650477134e176"
+        }
+      }
+    },
+    {
+      "id": "7695-29-none",
+      "family": "previous",
+      "stage": "extreme",
+      "parameters": {
+        "family": "previous",
+        "n": 10,
+        "extent": 1,
+        "q": 0.38549709286540745,
+        "layers": true,
+        "ratio": 2.2800562349148095,
+        "phase": 1,
+        "ports": false,
+        "frames": 1,
+        "previousId": "c24-9258"
+      },
+      "kind": "amplifier",
+      "load": 24,
+      "weight": 21,
+      "capacity": 428.3972243746597,
+      "eta": 1,
+      "m": 3170.7104077808344,
+      "T": 853.4401442090129,
+      "relationTolerance": 0.001,
+      "symmetry": 10,
+      "junctions": 0,
+      "leads": 0,
+      "global": 5.303999999999999,
+      "structureWeight": 909.2000190620269,
+      "structureThroughput": 851.4401442090129,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.1905621151392677,
+          "weight": 0.15244969211141418,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.09800887832062533,
+          "weight": 0.31362841062600105,
+          "throughput": 0
+        },
+        "amp.align": {
+          "Q": 0.8281256426710415,
+          "weight": 1.656251285342083,
+          "throughput": 0.9937507712052498
+        }
+      },
+      "wheels": [
+        {
+          "n": 10,
+          "d": 0.31655474126805316,
+          "r": 0.12203093249159574,
+          "phase": 0.3141592653589793,
+          "Q": 0.036656031716052084,
+          "lens": 0.5143146015617946,
+          "tangent": false,
+          "ports": 0,
+          "frames": 1
+        },
+        {
+          "n": 10,
+          "d": 0.7217626115200689,
+          "r": 0.27823738847993107,
+          "phase": 0,
+          "Q": 0.1905621151392677,
+          "lens": 0.5143146015617948,
+          "tangent": false,
+          "ports": 0,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "1.416783539865929e167",
+          "ratio": 3170.7104077808303,
+          "added": "1.4163367051325166e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "3.1799546559275806e178",
+          "ratio": 1.8524655500238787,
+          "added": "1.4633480200381654e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.464669143450127e178",
+          "ratio": 1.020679425848813,
+          "added": "9.045621196359322e176"
+        }
+      }
+    },
+    {
+      "id": "7695-27-none",
+      "family": "previous",
+      "stage": "extreme",
+      "parameters": {
+        "family": "previous",
+        "n": 10,
+        "extent": 1,
+        "q": 0.38549709286540745,
+        "layers": true,
+        "ratio": 2.2800562349148095,
+        "phase": 1,
+        "ports": false,
+        "frames": 1,
+        "previousId": "c24-9258"
+      },
+      "kind": "amplifier",
+      "load": 24,
+      "weight": 21,
+      "capacity": 425.35115742096565,
+      "eta": 1,
+      "m": 3191.630049501919,
+      "T": 847.3860814402605,
+      "relationTolerance": 0.001,
+      "symmetry": 10,
+      "junctions": 0,
+      "leads": 0,
+      "global": 5.303999999999999,
+      "structureWeight": 902.7352616481443,
+      "structureThroughput": 845.3860814402605,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.1905621151392677,
+          "weight": 0.15244969211141418,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.09800887832062533,
+          "weight": 0.31362841062600105,
+          "throughput": 0
+        },
+        "amp.align": {
+          "Q": 0.8281256426710415,
+          "weight": 1.656251285342083,
+          "throughput": 0.9937507712052498
+        }
+      },
+      "wheels": [
+        {
+          "n": 10,
+          "d": 0.31655474126805316,
+          "r": 0.12203093249159574,
+          "phase": 0.3141592653589793,
+          "Q": 0.036656031716052084,
+          "lens": 0.5143146015617946,
+          "tangent": false,
+          "ports": 0,
+          "frames": 1
+        },
+        {
+          "n": 10,
+          "d": 0.7217626115200689,
+          "r": 0.27823738847993107,
+          "phase": 0,
+          "Q": 0.1905621151392677,
+          "lens": 0.5143146015617948,
+          "tangent": false,
+          "ports": 0,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "1.4261311623979878e167",
+          "ratio": 3191.630049501972,
+          "added": "1.4256843276645452e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "3.179906767261627e178",
+          "ratio": 1.8524376527380637,
+          "added": "1.4633001313721925e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.46468006590274e178",
+          "ratio": 1.0206819228586255,
+          "added": "9.04671344162046e176"
+        }
+      }
+    },
+    {
+      "id": "7696-7-none",
+      "family": "previous",
+      "stage": "extreme",
+      "parameters": {
+        "family": "previous",
+        "n": 9,
+        "extent": 1,
+        "q": 0.3420201433256687,
+        "ports": true,
+        "frames": 0,
+        "layers": true,
+        "ratio": 2.0623988637447037,
+        "phase": 1,
+        "previousId": "c24-10199"
+      },
+      "kind": "amplifier",
+      "load": 22.86,
+      "weight": 18,
+      "capacity": 389.98604515134116,
+      "eta": 1,
+      "m": 3235.4847448223945,
+      "T": 1712.6201769078475,
+      "relationTolerance": 0.001,
+      "symmetry": 9,
+      "junctions": 9,
+      "leads": 9,
+      "global": 6.81144,
+      "structureWeight": 628.7861689006343,
+      "structureThroughput": 1701.6201769078475,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.21044097751897173,
+          "weight": 0.1683527820151774,
+          "throughput": 0
+        },
+        "amp.tangent": {
+          "Q": 0.1683527820151774,
+          "weight": 0,
+          "throughput": 1.2626458651138304
+        },
+        "amp.align": {
+          "Q": 0.7219885688906846,
+          "weight": 1.4439771377813693,
+          "throughput": 0.8663862826688216
+        },
+        "amp.outlets": {
+          "Q": 0.21044097751897173,
+          "weight": 0,
+          "throughput": 0.05261024437974293
+        }
+      },
+      "wheels": [
+        {
+          "n": 9,
+          "d": 0.36130028549855214,
+          "r": 0.12357197542981986,
+          "phase": 0.34906585039886584,
+          "Q": 0.02198884768074433,
+          "lens": 0,
+          "tangent": true,
+          "ports": 0,
+          "frames": 0
+        },
+        {
+          "n": 9,
+          "d": 0.745145298282851,
+          "r": 0.2548547017171489,
+          "phase": 0,
+          "Q": 0.21044097751897173,
+          "lens": 0,
+          "tangent": true,
+          "ports": 9,
+          "frames": 0
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "1.445726963491441e167",
+          "ratio": 3235.4847448223973,
+          "added": "1.4452801287580403e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "3.4862074406069836e178",
+          "ratio": 2.030871469164883,
+          "added": "1.7696008047175273e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.480180892756801e178",
+          "ratio": 1.0242256065102564,
+          "added": "1.059679612702695e177"
+        }
+      }
+    },
+    {
+      "id": "7696-29-none",
+      "family": "previous",
+      "stage": "extreme",
+      "parameters": {
+        "family": "previous",
+        "n": 9,
+        "extent": 1,
+        "q": 0.3420201433256687,
+        "ports": true,
+        "frames": 0,
+        "layers": true,
+        "ratio": 2.0623988637447037,
+        "phase": 1,
+        "previousId": "c24-10199"
+      },
+      "kind": "amplifier",
+      "load": 22.86,
+      "weight": 18,
+      "capacity": 428.3972243746597,
+      "eta": 1,
+      "m": 3102.358120293383,
+      "T": 1880.2190907609258,
+      "relationTolerance": 0.001,
+      "symmetry": 9,
+      "junctions": 9,
+      "leads": 9,
+      "global": 6.81144,
+      "structureWeight": 690.7176624170582,
+      "structureThroughput": 1869.2190907609258,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.21044097751897173,
+          "weight": 0.1683527820151774,
+          "throughput": 0
+        },
+        "amp.tangent": {
+          "Q": 0.1683527820151774,
+          "weight": 0,
+          "throughput": 1.2626458651138304
+        },
+        "amp.align": {
+          "Q": 0.7219885688906846,
+          "weight": 1.4439771377813693,
+          "throughput": 0.8663862826688216
+        },
+        "amp.outlets": {
+          "Q": 0.21044097751897173,
+          "weight": 0,
+          "throughput": 0.05261024437974293
+        }
+      },
+      "wheels": [
+        {
+          "n": 9,
+          "d": 0.36130028549855214,
+          "r": 0.12357197542981986,
+          "phase": 0.34906585039886584,
+          "Q": 0.02198884768074433,
+          "lens": 0,
+          "tangent": true,
+          "ports": 0,
+          "frames": 0
+        },
+        {
+          "n": 9,
+          "d": 0.745145298282851,
+          "r": 0.2548547017171489,
+          "phase": 0,
+          "Q": 0.21044097751897173,
+          "lens": 0,
+          "tangent": true,
+          "ports": 9,
+          "frames": 0
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "1.3862413637066746e167",
+          "ratio": 3102.358120293366,
+          "added": "1.3857945289732463e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "3.5090327961088033e178",
+          "ratio": 2.0441682577386917,
+          "added": "1.7924261602194091e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.481263760043867e178",
+          "ratio": 1.0244731635688695,
+          "added": "1.070508285573312e177"
+        }
+      }
+    },
+    {
+      "id": "5285-86-none",
+      "family": "previous",
+      "stage": "extreme",
+      "parameters": {
+        "family": "previous",
+        "n": 12,
+        "extent": 1,
+        "q": 0.4906960784313725,
+        "ports": true,
+        "frames": 1,
+        "layers": true,
+        "ratio": 2.9674669002290703,
+        "phase": 1,
+        "previousId": "c60-10708"
+      },
+      "kind": "amplifier",
+      "load": 33.28,
+      "weight": 25,
+      "capacity": 355,
+      "eta": 1,
+      "m": 8995.599296759454,
+      "T": 857.6641425740469,
+      "relationTolerance": 0.001,
+      "symmetry": 12,
+      "junctions": 12,
+      "leads": 12,
+      "global": 9.57264,
+      "structureWeight": 1100.0788166367665,
+      "structureThroughput": 843.6641425740469,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.3121064116541586,
+          "weight": 0.24968512932332687,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.3121064116541586,
+          "weight": 0.9987405172933075,
+          "throughput": 0
+        },
+        "amp.align": {
+          "Q": 0.9251939606871288,
+          "weight": 1.8503879213742576,
+          "throughput": 1.1102327528245546
+        },
+        "amp.outlets": {
+          "Q": 0.3121064116541586,
+          "weight": 0,
+          "throughput": 0.07802660291353965
+        }
+      },
+      "wheels": [
+        {
+          "n": 12,
+          "d": 0.2260606685218129,
+          "r": 0.110927083531228,
+          "phase": 0.26179938779914935,
+          "Q": 0.016592446514396057,
+          "lens": 1,
+          "tangent": false,
+          "ports": 0,
+          "frames": 1
+        },
+        {
+          "n": 12,
+          "d": 0.6708275512821354,
+          "r": 0.32917244871786433,
+          "phase": 0,
+          "Q": 0.3121064116541586,
+          "lens": 1,
+          "tangent": false,
+          "ports": 12,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "4.01954621387135e167",
+          "ratio": 8995.599296759172,
+          "added": "4.019099379138018e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "3.6597515113983086e178",
+          "ratio": 2.1319686379413536,
+          "added": "1.9431448755088498e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.489991153481286e178",
+          "ratio": 1.0264683552922989,
+          "added": "1.1577822199475114e177"
+        }
+      }
+    },
+    {
+      "id": "5285-29-none",
+      "family": "previous",
+      "stage": "extreme",
+      "parameters": {
+        "family": "previous",
+        "n": 12,
+        "extent": 1,
+        "q": 0.4906960784313725,
+        "ports": true,
+        "frames": 1,
+        "layers": true,
+        "ratio": 2.9674669002290703,
+        "phase": 1,
+        "previousId": "c60-10708"
+      },
+      "kind": "amplifier",
+      "load": 33.28,
+      "weight": 25,
+      "capacity": 428.3972243746597,
+      "eta": 1,
+      "m": 8318.947105737294,
+      "T": 1032.0940196708418,
+      "relationTolerance": 0.001,
+      "symmetry": 12,
+      "junctions": 12,
+      "leads": 12,
+      "global": 9.57264,
+      "structureWeight": 1327.5231313818338,
+      "structureThroughput": 1018.0940196708418,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.3121064116541586,
+          "weight": 0.24968512932332687,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.3121064116541586,
+          "weight": 0.9987405172933075,
+          "throughput": 0
+        },
+        "amp.align": {
+          "Q": 0.9251939606871288,
+          "weight": 1.8503879213742576,
+          "throughput": 1.1102327528245546
+        },
+        "amp.outlets": {
+          "Q": 0.3121064116541586,
+          "weight": 0,
+          "throughput": 0.07802660291353965
+        }
+      },
+      "wheels": [
+        {
+          "n": 12,
+          "d": 0.2260606685218129,
+          "r": 0.110927083531228,
+          "phase": 0.26179938779914935,
+          "Q": 0.016592446514396057,
+          "lens": 1,
+          "tangent": false,
+          "ports": 0,
+          "frames": 1
+        },
+        {
+          "n": 12,
+          "d": 0.6708275512821354,
+          "r": 0.32917244871786433,
+          "phase": 0,
+          "Q": 0.3121064116541586,
+          "lens": 1,
+          "tangent": false,
+          "ports": 12,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "3.7171945124665258e167",
+          "ratio": 8318.947105736937,
+          "added": "3.7167476777331374e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "3.707720922642906e178",
+          "ratio": 2.159912961493233,
+          "added": "1.9911142867534146e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.492021033580606e178",
+          "ratio": 1.0269324113707554,
+          "added": "1.178081020940731e177"
+        }
+      }
+    },
+    {
+      "id": "5285-27-none",
+      "family": "previous",
+      "stage": "extreme",
+      "parameters": {
+        "family": "previous",
+        "n": 12,
+        "extent": 1,
+        "q": 0.4906960784313725,
+        "ports": true,
+        "frames": 1,
+        "layers": true,
+        "ratio": 2.9674669002290703,
+        "phase": 1,
+        "previousId": "c60-10708"
+      },
+      "kind": "amplifier",
+      "load": 33.28,
+      "weight": 25,
+      "capacity": 425.35115742096565,
+      "eta": 1,
+      "m": 8373.599076161225,
+      "T": 1024.8549845589787,
+      "relationTolerance": 0.001,
+      "symmetry": 12,
+      "junctions": 12,
+      "leads": 12,
+      "global": 9.57264,
+      "structureWeight": 1318.0839377767181,
+      "structureThroughput": 1010.8549845589787,
+      "laws": {
+        "amp.wheel": {
+          "Q": 0.3121064116541586,
+          "weight": 0.24968512932332687,
+          "throughput": 0
+        },
+        "amp.petals": {
+          "Q": 0.3121064116541586,
+          "weight": 0.9987405172933075,
+          "throughput": 0
+        },
+        "amp.align": {
+          "Q": 0.9251939606871288,
+          "weight": 1.8503879213742576,
+          "throughput": 1.1102327528245546
+        },
+        "amp.outlets": {
+          "Q": 0.3121064116541586,
+          "weight": 0,
+          "throughput": 0.07802660291353965
+        }
+      },
+      "wheels": [
+        {
+          "n": 12,
+          "d": 0.2260606685218129,
+          "r": 0.110927083531228,
+          "phase": 0.26179938779914935,
+          "Q": 0.016592446514396057,
+          "lens": 1,
+          "tangent": false,
+          "ports": 0,
+          "frames": 1
+        },
+        {
+          "n": 12,
+          "d": 0.6708275512821354,
+          "r": 0.32917244871786433,
+          "phase": 0,
+          "Q": 0.3121064116541586,
+          "lens": 1,
+          "tangent": false,
+          "ports": 12,
+          "frames": 1
+        }
+      ],
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "runtime": {
+        "first": {
+          "input": "4.4683473343676665e163",
+          "output": "3.7416149111030204e167",
+          "ratio": 8373.599076161592,
+          "added": "3.7411680763694894e167"
+        },
+        "middle": {
+          "input": "1.7166066358894447e178",
+          "output": "3.707653024615316e178",
+          "ratio": 2.1598734078609847,
+          "added": "1.991046388725839e178"
+        },
+        "last": {
+          "input": "4.374212931486533e178",
+          "output": "4.49202949776668e178",
+          "ratio": 1.0269343463899705,
+          "added": "1.1781656628014834e177"
+        }
+      }
+    }
+  ],
+  "maxRelativeError": 0,
+  "nativeArchivedComparisons": 153,
+  "chains": {
+    "old": {
+      "output": "7.40813776874089e179",
+      "stages": [
+        {
+          "stage": 1,
+          "id": "5-1-none",
+          "ratio": 3959.5586108194602
+        },
+        {
+          "stage": 2,
+          "id": "5-1-none",
+          "ratio": 3959.5586108194602
+        },
+        {
+          "stage": 3,
+          "id": "5-1-none",
+          "ratio": 3959.5586108194602
+        },
+        {
+          "stage": 4,
+          "id": "5-1-both",
+          "ratio": 257.29025646865625
+        },
+        {
+          "stage": 5,
+          "id": "7614-1-both",
+          "ratio": 37.16342226093713
+        },
+        {
+          "stage": 6,
+          "id": "7614-1-both",
+          "ratio": 4.365263073383015
+        },
+        {
+          "stage": 7,
+          "id": "7614-1-both",
+          "ratio": 2.068990941631461
+        },
+        {
+          "stage": 8,
+          "id": "7614-1-both",
+          "ratio": 1.5173855659523252
+        },
+        {
+          "stage": 9,
+          "id": "7614-1-both",
+          "ratio": 1.2933310880399274
+        },
+        {
+          "stage": 10,
+          "id": "7614-1-both",
+          "ratio": 1.1787726994407866
+        },
+        {
+          "stage": 11,
+          "id": "7614-1-both",
+          "ratio": 1.1131335780781173
+        },
+        {
+          "stage": 12,
+          "id": "7614-1-both",
+          "ratio": 1.073140598380224
+        },
+        {
+          "stage": 13,
+          "id": "7614-1-both",
+          "ratio": 1.0478956545758116
+        },
+        {
+          "stage": 14,
+          "id": "7614-1-both",
+          "ratio": 1.0316158774622217
+        },
+        {
+          "stage": 15,
+          "id": "7614-1-both",
+          "ratio": 1.0209764094742273
+        },
+        {
+          "stage": 16,
+          "id": "7614-1-both",
+          "ratio": 1.013963541488707
+        }
+      ]
+    },
+    "all": {
+      "output": "3.007618359006454e182",
+      "stages": [
+        {
+          "stage": 1,
+          "id": "4335-3-none",
+          "ratio": 27091.208379344964
+        },
+        {
+          "stage": 2,
+          "id": "4335-3-none",
+          "ratio": 27091.208379344964
+        },
+        {
+          "stage": 3,
+          "id": "4335-3-none",
+          "ratio": 27091.208379344964
+        },
+        {
+          "stage": 4,
+          "id": "4554-27-both",
+          "ratio": 816.5187774427262
+        },
+        {
+          "stage": 5,
+          "id": "4554-27-both",
+          "ratio": 11.668738007618227
+        },
+        {
+          "stage": 6,
+          "id": "4554-27-both",
+          "ratio": 3.409543617292357
+        },
+        {
+          "stage": 7,
+          "id": "4335-3-none",
+          "ratio": 2.1995248088159087
+        },
+        {
+          "stage": 8,
+          "id": "4335-3-none",
+          "ratio": 1.6951965949459824
+        },
+        {
+          "stage": 9,
+          "id": "4335-3-none",
+          "ratio": 1.4241156730634041
+        },
+        {
+          "stage": 10,
+          "id": "4335-3-none",
+          "ratio": 1.2672610482775464
+        },
+        {
+          "stage": 11,
+          "id": "4335-3-none",
+          "ratio": 1.171971897116378
+        },
+        {
+          "stage": 12,
+          "id": "4335-3-none",
+          "ratio": 1.1121756679163854
+        },
+        {
+          "stage": 13,
+          "id": "4335-3-none",
+          "ratio": 1.0738304765572428
+        },
+        {
+          "stage": 14,
+          "id": "4335-3-none",
+          "ratio": 1.048882291689336
+        },
+        {
+          "stage": 15,
+          "id": "4335-3-none",
+          "ratio": 1.0324923614182402
+        },
+        {
+          "stage": 16,
+          "id": "4335-3-none",
+          "ratio": 1.0216547402169909
+        }
+      ]
+    }
+  },
+  "chainRelative": 405.9884485001469,
+  "fingerprints": {
+    "tools/audits/amplifier-exclusivity.mjs": "f46fcca9b8e47af93e156d303140285c8ebf1c1386d2ccc16f120cec84572e79",
+    "src/core/sigil/amplifier-structure.ts": "ef0004b3af2240aa206f1c6f66b131888a60aec192e0d04127509747a6afaa83",
+    "src/core/sigil/analyze.ts": "d0ff878f51e3224b45cc5ca826a2ccd84fea60658cdee1e3b82e6e9667d890c6",
+    "src/content/rules/amplifier.ts": "ffb98380a0fb75f1c2c3449a1c2b7db164140826ddf8616d68fd5bcf63b979e2",
+    "src/content/rules/global.ts": "31e5b316254d0c9639324a3a18948576bfce8dd17fc88a96eddc99d6ae73c0eb",
+    "src/content/economy/nodes.ts": "3c3b226e6db5cfe175380d938d178f1e0a93d2a4f8a389e366d452830ae04f7d",
+    "src/core/paint/amplifier.ts": "a478b6cb34285092c2010523ebbeb33170efa63eaaa7e27b9bdae6b079590b6a"
+  }
+}
