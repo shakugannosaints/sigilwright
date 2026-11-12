@@ -1,0 +1,1394 @@
+{
+  "baselineCommit": "6e415daedc676e2f67293c7e44da70502196a9ca",
+  "scope": "All current finite research, visible bounded upgrades and paint stars at their registered caps. Unbounded upgrades held at the same earned post-graduation levels. Best known archived candidates, not a global optimum.",
+  "profile": {
+    "source": "docs/reviews/2026-10-17/planar-color-calibration/data/optimized-post-final.txt.gz",
+    "sourceSha256": "6e8a5fbbc15109b12caf61aee24e60ffd2b732abf9d3078b0687581db844c99e",
+    "basis": "Earned post-graduation optimized checkpoint, migrated by current deserialize. All current ordinary-world research and visible bounded upgrades set to registered caps, respecting legacy levelCap; all current paint stars enabled. Paid unbounded upgrades and reset history retained. Synthetic research-complete comparison, not a new paid playthrough. Ink-world research belongs to a separate mode.",
+    "researchCount": 130,
+    "addedResearch": [
+      "r.d.vesica",
+      "r.amp.wheel",
+      "r.amp.petals",
+      "r.amp.tangent",
+      "r.amp.align",
+      "r.amp.outlets",
+      "r.ley.tangent",
+      "r.ley.orbit",
+      "r.ley.junction",
+      "r.d.ley.spellcraft",
+      "r.elements.fireWind",
+      "r.elements.sample.fireWind",
+      "r.elements.earthWater",
+      "r.elements.sample.earthWater",
+      "r.elements.fireEarthWater",
+      "r.elements.sample.fireEarthWater",
+      "r.elements.fireEarthWind",
+      "r.elements.sample.fireEarthWind",
+      "r.elements.fireWaterWind",
+      "r.elements.sample.fireWaterWind",
+      "r.elements.earthWaterWind",
+      "r.elements.sample.earthWaterWind",
+      "r.elements.threefold"
+    ],
+    "researchLevels": {
+      "r.square": 1,
+      "r.hex": 1,
+      "r.segment": 1,
+      "r.ray": 1,
+      "r.star": 1,
+      "r.merger": 1,
+      "r.routing": 1,
+      "r.splitter": 1,
+      "r.amplifier": 1,
+      "r.symcap": 1,
+      "r.d.rotation": 6,
+      "r.d.incircle": 6,
+      "r.d.echo": 6,
+      "r.d.vesica": 6,
+      "r.d.anchor": 6,
+      "r.d.junction": 6,
+      "r.d.lead": 6,
+      "r.d.starglow": 6,
+      "r.fusion": 1,
+      "r.symcap2": 1,
+      "r.junction2": 1,
+      "r.d.interstice": 8,
+      "r.d.chamber": 8,
+      "r.d.chain": 8,
+      "r.d.concord": 8,
+      "r.d.confluence": 8,
+      "r.pent": 1,
+      "r.sub": 1,
+      "r.symcap3": 1,
+      "r.d.pent": 8,
+      "r.d.harmony": 8,
+      "r.d.pentad": 8,
+      "r.d.nest": 8,
+      "r.d.sub": 8,
+      "r.arc": 1,
+      "r.rose": 1,
+      "r.cycloid": 1,
+      "r.spiral": 1,
+      "r.d.stream": 8,
+      "r.d.width": 8,
+      "r.d.petal": 8,
+      "r.d.lock": 8,
+      "r.d.growth": 8,
+      "r.ley": 1,
+      "r.ley2": 1,
+      "r.d.ley.line": 8,
+      "r.d.ley.cross": 8,
+      "r.d.ley.ratio": 8,
+      "r.itri": 1,
+      "r.d.concur": 12,
+      "r.d.coaxis": 12,
+      "r.course.1.1": 1,
+      "r.course.1.2": 1,
+      "r.course.1.3": 1,
+      "r.course.1.4": 1,
+      "r.sub.structure": 1,
+      "r.sub.bandwidth": 1,
+      "r.sub.depth2": 1,
+      "r.sub.curve": 1,
+      "r.sub.resonance": 1,
+      "r.sub.depth3": 1,
+      "r.sub.cycle": 1,
+      "r.sub.follow": 1,
+      "r.sub.inscription": 1,
+      "r.sub.flux": 1,
+      "r.sub.follow2": 1,
+      "r.sub.full": 1,
+      "r.sub.depth5": 1,
+      "r.sub.follow3": 1,
+      "r.sub.follow4": 1,
+      "r.amp.eff.1": 1,
+      "r.amp.eff.2": 1,
+      "r.amp.eff.3": 1,
+      "r.amp.eff.4": 1,
+      "r.amp.eff.5": 1,
+      "r.amp.2": 1,
+      "r.amp.3": 1,
+      "r.amp.4": 1,
+      "r.amp.5": 1,
+      "r.amp.6": 1,
+      "r.amp.7": 1,
+      "r.amp.8": 1,
+      "r.amp.9": 1,
+      "r.amp.10": 1,
+      "r.amp.11": 1,
+      "r.amp.12": 1,
+      "r.amp.13": 1,
+      "r.amp.14": 1,
+      "r.amp.15": 1,
+      "r.amp.16": 1,
+      "r.forge.expand": 1,
+      "r.fusion.control": 1,
+      "r.matrix.composite": 1,
+      "r.crown.integration": 1,
+      "r.amp.wheel": 5,
+      "r.amp.petals": 5,
+      "r.amp.tangent": 5,
+      "r.amp.align": 5,
+      "r.amp.outlets": 5,
+      "r.ins": 1,
+      "r.ins2": 1,
+      "r.ins3": 1,
+      "r.ins4": 1,
+      "r.ins.layout": 1,
+      "r.ins.free": 1,
+      "r.div6": 1,
+      "r.div12": 1,
+      "r.div5": 1,
+      "r.div10": 1,
+      "r.div7": 1,
+      "r.div16": 1,
+      "r.div24": 1,
+      "r.precision": 3,
+      "r.ley.tangent": 1,
+      "r.ley.orbit": 1,
+      "r.ley.junction": 1,
+      "r.d.ley.spellcraft": 5,
+      "r.elements.fireWind": 1,
+      "r.elements.sample.fireWind": 1,
+      "r.elements.earthWater": 1,
+      "r.elements.sample.earthWater": 1,
+      "r.elements.fireEarthWater": 1,
+      "r.elements.sample.fireEarthWater": 1,
+      "r.elements.fireEarthWind": 1,
+      "r.elements.sample.fireEarthWind": 1,
+      "r.elements.fireWaterWind": 1,
+      "r.elements.sample.fireWaterWind": 1,
+      "r.elements.earthWaterWind": 1,
+      "r.elements.sample.earthWaterWind": 1,
+      "r.elements.threefold": 1
+    },
+    "upgrades": {
+      "u.capacity": 24,
+      "u.slots": 5,
+      "u.junction": 5,
+      "u.capacity2": 10,
+      "f.cap": 12,
+      "a.eff": 12,
+      "a.cap": 10,
+      "u.law.force": 14,
+      "u.law.crown": 14,
+      "u.law.aether": 14,
+      "rw.ins.cap": 3,
+      "rw.stream": 1,
+      "rw.k": 3,
+      "rw.echo": 1,
+      "rw.cap": 3,
+      "rw.lines": 3,
+      "rw.lens": 1,
+      "u.crown.force": 79,
+      "u.crown.dust": 78,
+      "u.crown.yield": 78,
+      "u.ink": 194,
+      "u.aff.earth": 60,
+      "u.aff.fire": 66,
+      "u.condense": 191,
+      "u.aff.water": 63,
+      "u.insight": 204,
+      "u.ink2": 164,
+      "u.ampT": 204,
+      "u.aff.wind": 60,
+      "f.fire": 103,
+      "f.k": 10,
+      "u.steam": 68,
+      "u.magma": 65,
+      "u.thunder": 63,
+      "u.dust": 65,
+      "a.k": 10,
+      "rw.harmony": 1,
+      "rw.petal": 1,
+      "rw.lock": 1,
+      "rw.keep": 1,
+      "rw.fine": 1,
+      "rw.seal": 2,
+      "rw.ins.slots": 1,
+      "rw.ins.deep": 1,
+      "rw.spellcraft": 3
+    },
+    "boundedUpgrades": {
+      "rw.harmony": {
+        "before": 0,
+        "after": 1
+      },
+      "rw.petal": {
+        "before": 0,
+        "after": 1
+      },
+      "rw.lock": {
+        "before": 0,
+        "after": 1
+      },
+      "rw.keep": {
+        "before": 0,
+        "after": 1
+      },
+      "rw.fine": {
+        "before": 0,
+        "after": 1
+      },
+      "rw.seal": {
+        "before": 0,
+        "after": 2
+      },
+      "rw.lines": {
+        "before": 1,
+        "after": 3
+      },
+      "rw.ins.slots": {
+        "before": 0,
+        "after": 1
+      },
+      "rw.ins.cap": {
+        "before": 2,
+        "after": 3
+      },
+      "rw.ins.deep": {
+        "before": 0,
+        "after": 1
+      },
+      "rw.spellcraft": {
+        "before": 0,
+        "after": 3
+      }
+    },
+    "paintStars": 56,
+    "capacity": 355,
+    "precision": 0.02,
+    "symCap": 30,
+    "junctionCap": 77,
+    "wardTier": 6,
+    "inscription": {
+      "slots": 42,
+      "cap": 4,
+      "a": 0.08,
+      "p": 0.7,
+      "capRatio": 0.25
+    },
+    "tuning": {
+      "amp.k": 0.3,
+      "amp.T": 2,
+      "ld.anchor.mul": 0.78,
+      "gl.rotation.k": 0.38,
+      "gl.junction.per": 0.045,
+      "gl.lead.amp": 0.5,
+      "gl.lead.gen": 0.13
+    },
+    "stats": {
+      "output.mul": "2.5653731283873493e133",
+      "ampT.mul": "2.2135927568172593e40",
+      "amp.chain": "16",
+      "amp.efficiency": "0.67",
+      "amp.fullDepth": "3",
+      "amp.follow": "0.0018",
+      "fire.mul": "66266075.033597365",
+      "k": "2.53"
+    }
+  },
+  "positions": {
+    "first": {
+      "input": {
+        "raw": "4.4683473343676665e163",
+        "normalized": 7.868621551825677e-11,
+        "depth": 0
+      },
+      "best": {
+        "stack": {
+          "id": "5-1-none",
+          "family": "stack",
+          "load": 355,
+          "m": 3959.5586108194098,
+          "T": 2,
+          "output": "1.7692683163927676e167",
+          "ratio": 3959.5586108194602,
+          "added": "1.7688214816592773e167",
+          "totalRelativeToOld": 1,
+          "addedRelativeToOld": 1
+        },
+        "tangent": {
+          "id": "7248-1-none",
+          "family": "tangent",
+          "load": 308.8,
+          "m": 12540.837324428809,
+          "T": 274.3157458344458,
+          "output": "5.603681702935072e167",
+          "ratio": 12540.837324428967,
+          "added": "5.603234868201566e167",
+          "totalRelativeToOld": 3.167231137875125,
+          "addedRelativeToOld": 3.1677786177411424
+        },
+        "petals": {
+          "id": "7111-5-none",
+          "family": "petals",
+          "load": 77.32,
+          "m": 21745.98963058794,
+          "T": 124.23567239374852,
+          "output": "9.716863479902257e167",
+          "ratio": 21745.989630587497,
+          "added": "9.716416645169053e167",
+          "totalRelativeToOld": 5.492023674347632,
+          "addedRelativeToOld": 5.493158436799316
+        },
+        "layers": {
+          "id": "4335-3-none",
+          "family": "layers",
+          "load": 243.06,
+          "m": 27091.208379343374,
+          "T": 410.8341895786925,
+          "output": "1.2105292874664506e168",
+          "ratio": 27091.208379344964,
+          "added": "1.2104846039930692e168",
+          "totalRelativeToOld": 6.841976857046254,
+          "addedRelativeToOld": 6.843452640893708
+        }
+      }
+    },
+    "middle": {
+      "input": {
+        "raw": "1.7166066358894447e178",
+        "normalized": 30228.912303385507,
+        "depth": 7
+      },
+      "best": {
+        "stack": {
+          "id": "7614-1-both",
+          "family": "stack",
+          "load": 354.6,
+          "m": 3145.5451500030235,
+          "T": 134,
+          "output": "3.517575147146719e178",
+          "ratio": 2.0491445585750743,
+          "added": "1.8009685112572351e178",
+          "totalRelativeToOld": 1,
+          "addedRelativeToOld": 1
+        },
+        "tangent": {
+          "id": "3767-7-both",
+          "family": "tangent",
+          "load": 188.8,
+          "m": 6978.868814354541,
+          "T": 578.748401926422,
+          "output": "4.752090416963789e178",
+          "ratio": 2.7683048157981367,
+          "added": "3.0354837810744266e178",
+          "totalRelativeToOld": 1.3509563316133972,
+          "addedRelativeToOld": 1.6854729897277554
+        },
+        "petals": {
+          "id": "7269-19-same",
+          "family": "petals",
+          "load": 78.32,
+          "m": 20877.375009021755,
+          "T": 127.28664851596783,
+          "output": "4.504935811736177e178",
+          "ratio": 2.6243262245121075,
+          "added": "2.7883291758467696e178",
+          "totalRelativeToOld": 1.2806935525998229,
+          "addedRelativeToOld": 1.5482387162339504
+        },
+        "layers": {
+          "id": "4554-27-both",
+          "family": "layers",
+          "load": 84.84,
+          "m": 22193.110426521995,
+          "T": 805.7824469045219,
+          "output": "5.807170900047435e178",
+          "ratio": 3.382936299228798,
+          "added": "4.090564264158056e178",
+          "totalRelativeToOld": 1.6509017311990963,
+          "addedRelativeToOld": 2.271313595206795
+        }
+      }
+    },
+    "last": {
+      "input": {
+        "raw": "4.374212931486533e178",
+        "normalized": 77028.53777780522,
+        "depth": 15
+      },
+      "best": {
+        "stack": {
+          "id": "7614-1-both",
+          "family": "stack",
+          "load": 354.6,
+          "m": 3145.5451500030235,
+          "T": 134,
+          "output": "4.481929393178895e178",
+          "ratio": 1.0246253356614157,
+          "added": "1.077164616923635e177",
+          "totalRelativeToOld": 1,
+          "addedRelativeToOld": 1
+        },
+        "tangent": {
+          "id": "3767-5-both",
+          "family": "tangent",
+          "load": 188.8,
+          "m": 7041.177689497914,
+          "T": 573.5744332487578,
+          "output": "4.535850218129371e178",
+          "ratio": 1.0369523132903151,
+          "added": "1.6163728664283354e177",
+          "totalRelativeToOld": 1.0120307171800922,
+          "addedRelativeToOld": 1.5005811006350682
+        },
+        "petals": {
+          "id": "7269-19-same",
+          "family": "petals",
+          "load": 78.32,
+          "m": 20877.375009021755,
+          "T": 127.28664851596783,
+          "output": "4.526861852454258e178",
+          "ratio": 1.0348974600365073,
+          "added": "1.5264892096772746e177",
+          "totalRelativeToOld": 1.0100252492472879,
+          "addedRelativeToOld": 1.4171364206493455
+        },
+        "layers": {
+          "id": "4554-27-both",
+          "family": "layers",
+          "load": 84.84,
+          "m": 22193.110426521995,
+          "T": 805.7824469045219,
+          "output": "4.572822530610985e178",
+          "ratio": 1.0454046481584875,
+          "added": "1.9860959912445555e177",
+          "totalRelativeToOld": 1.0202799128362938,
+          "addedRelativeToOld": 1.8438184470975576
+        }
+      }
+    }
+  },
+  "sameGeometry": [
+    {
+      "case": "frames",
+      "load": 11.84,
+      "m": 1252.1180968979509,
+      "T": 124.95167142746241,
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "outputs": {
+        "first": {
+          "output": "5.594898560587804e166",
+          "ratio": 1252.1180968980248,
+          "added": "5.590430213253255e166"
+        },
+        "middle": {
+          "output": "2.2888854655801802e178",
+          "ratio": 1.3333779665801035,
+          "added": "5.722788296907375e177"
+        },
+        "last": {
+          "output": "4.414305493028273e178",
+          "ratio": 1.009165662982052,
+          "added": "4.009256154174044e176"
+        }
+      }
+    },
+    {
+      "case": "junction-one",
+      "load": 12.84,
+      "m": 15.46984,
+      "T": 8,
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "outputs": {
+        "first": {
+          "output": "6.912461832709291e164",
+          "ratio": 15.469839999999689,
+          "added": "6.465627099272702e164"
+        },
+        "middle": {
+          "output": "1.7234427572245825e178",
+          "ratio": 1.0039823458631778,
+          "added": "6.836121335137974e175"
+        },
+        "last": {
+          "output": "4.3748646924871e178",
+          "ratio": 1.0001490007484262,
+          "added": "6.517610005668885e174"
+        }
+      }
+    },
+    {
+      "case": "junction-two",
+      "load": 13.84,
+      "m": 19.8964,
+      "T": 8,
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "outputs": {
+        "first": {
+          "output": "8.89040259035111e164",
+          "ratio": 19.896399999999613,
+          "added": "8.44356785691443e164"
+        },
+        "middle": {
+          "output": "1.725499773241592e178",
+          "ratio": 1.0051806495246007,
+          "added": "8.893137352147201e175"
+        },
+        "last": {
+          "output": "4.375060608697283e178",
+          "ratio": 1.0001937896540538,
+          "added": "8.47677210750466e174"
+        }
+      }
+    },
+    {
+      "case": "central-paint",
+      "load": 14.84,
+      "m": 781.4103834931227,
+      "T": 80.19975634042322,
+      "paint": {
+        "capacity": 14,
+        "follow": 1.3
+      },
+      "outputs": {
+        "first": {
+          "output": "3.4916130041286944e166",
+          "ratio": 781.410383493119,
+          "added": "3.4871446567943303e166"
+        },
+        "middle": {
+          "output": "2.7487716731276834e178",
+          "ratio": 1.6012822132098026,
+          "added": "1.0321650372382518e178"
+        },
+        "last": {
+          "output": "4.439769864658e178",
+          "ratio": 1.0149871380745035,
+          "added": "6.555693317146914e176"
+        }
+      }
+    },
+    {
+      "case": "tangent",
+      "load": 11.54,
+      "m": 182.4665662,
+      "T": 2504.759375,
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "outputs": {
+        "first": {
+          "output": "8.15323994690987e165",
+          "ratio": 182.46656619999905,
+          "added": "8.108556473566358e165"
+        },
+        "middle": {
+          "output": "2.503555049062862e178",
+          "ratio": 1.458432582468532,
+          "added": "7.86948413173428e177"
+        },
+        "last": {
+          "output": "4.421903245616524e178",
+          "ratio": 1.0109026046232696,
+          "added": "4.769031412999191e176"
+        }
+      }
+    },
+    {
+      "case": "all-five",
+      "load": 42.48,
+      "m": 965.0665670512992,
+      "T": 446.75939961686055,
+      "paint": {
+        "capacity": 1,
+        "follow": 0
+      },
+      "outputs": {
+        "first": {
+          "output": "4.312252622371085e166",
+          "ratio": 965.0665670513121,
+          "added": "4.307784275036713e166"
+        },
+        "middle": {
+          "output": "2.516168442722651e178",
+          "ratio": 1.4657804473760059,
+          "added": "7.995618068332069e177"
+        },
+        "last": {
+          "output": "4.42533729493744e178",
+          "ratio": 1.0116876714169314,
+          "added": "5.112436345090735e176"
+        }
+      }
+    }
+  ],
+  "flowSweep": [
+    {
+      "normalizedInput": 1e-8,
+      "rawInput": "5.678691375531869e165",
+      "depth": 0,
+      "best": {
+        "stack": {
+          "id": "5-1-none",
+          "family": "stack",
+          "parameters": {
+            "family": "stack",
+            "n": 355,
+            "rays": 0
+          },
+          "output": "2.2485111334173418e169",
+          "ratio": 3959.5586108194602,
+          "added": "2.2479432642797206e169"
+        },
+        "tangent": {
+          "id": "7248-1-none",
+          "family": "tangent",
+          "parameters": {
+            "family": "tangent",
+            "n": 120,
+            "extent": 1,
+            "ports": true,
+            "frames": 1,
+            "paintRings": true,
+            "filler": 120
+          },
+          "output": "7.121554475618294e169",
+          "ratio": 12540.837324428967,
+          "added": "7.1209866064806535e169"
+        },
+        "petals": {
+          "id": "7111-5-none",
+          "family": "petals",
+          "parameters": {
+            "family": "petals",
+            "n": 48,
+            "extent": 1,
+            "q": 0.12846685511769762,
+            "ports": true,
+            "frames": 1,
+            "paintRings": false
+          },
+          "output": "1.2348876376762268e170",
+          "ratio": 21745.989630587497,
+          "added": "1.2348308507625012e170"
+        },
+        "layers": {
+          "id": "4335-3-none",
+          "family": "layers",
+          "parameters": {
+            "family": "layers",
+            "n": 98,
+            "extent": 1,
+            "q": 0.06281909406450174,
+            "layers": true,
+            "ratio": 1.3784614835865794,
+            "phase": 1,
+            "ports": true,
+            "frames": 1,
+            "paintRings": false
+          },
+          "output": "1.5384261137652295e170",
+          "ratio": 27091.208379344964,
+          "added": "1.5383693268514265e170"
+        }
+      }
+    },
+    {
+      "normalizedInput": 1,
+      "rawInput": "5.678691375531869e173",
+      "depth": 0,
+      "best": {
+        "stack": {
+          "id": "5-1-none",
+          "family": "stack",
+          "parameters": {
+            "family": "stack",
+            "n": 355,
+            "rays": 0
+          },
+          "output": "2.2485111334173418e177",
+          "ratio": 3959.5586108194602,
+          "added": "2.2479432642797206e177"
+        },
+        "tangent": {
+          "id": "7248-1-none",
+          "family": "tangent",
+          "parameters": {
+            "family": "tangent",
+            "n": 120,
+            "extent": 1,
+            "ports": true,
+            "frames": 1,
+            "paintRings": true,
+            "filler": 120
+          },
+          "output": "7.121554475618294e177",
+          "ratio": 12540.837324428967,
+          "added": "7.1209866064806535e177"
+        },
+        "petals": {
+          "id": "7111-5-none",
+          "family": "petals",
+          "parameters": {
+            "family": "petals",
+            "n": 48,
+            "extent": 1,
+            "q": 0.12846685511769762,
+            "ports": true,
+            "frames": 1,
+            "paintRings": false
+          },
+          "output": "1.2348876376762268e178",
+          "ratio": 21745.989630587497,
+          "added": "1.2348308507625012e178"
+        },
+        "layers": {
+          "id": "4335-3-none",
+          "family": "layers",
+          "parameters": {
+            "family": "layers",
+            "n": 98,
+            "extent": 1,
+            "q": 0.06281909406450174,
+            "layers": true,
+            "ratio": 1.3784614835865794,
+            "phase": 1,
+            "ports": true,
+            "frames": 1,
+            "paintRings": false
+          },
+          "output": "1.5384261137652295e178",
+          "ratio": 27091.208379344964,
+          "added": "1.5383693268514265e178"
+        }
+      }
+    },
+    {
+      "normalizedInput": 100,
+      "rawInput": "5.678691375531869e175",
+      "depth": 0,
+      "best": {
+        "stack": {
+          "id": "7614-1-both",
+          "family": "stack",
+          "parameters": {
+            "family": "stack",
+            "n": 282,
+            "extent": 0.3912378490320407,
+            "q": 0.7653643462434412,
+            "layers": false,
+            "ratio": 2.8428200248279607,
+            "phase": 1,
+            "ports": true,
+            "frames": 0,
+            "paintRings": true,
+            "rays": 132,
+            "rayStart": 0.98
+          },
+          "output": "1.7862580114668543e179",
+          "ratio": 3145.5451500030717,
+          "added": "1.7856901423292928e179"
+        },
+        "tangent": {
+          "id": "7248-1-none",
+          "family": "tangent",
+          "parameters": {
+            "family": "tangent",
+            "n": 120,
+            "extent": 1,
+            "ports": true,
+            "frames": 1,
+            "paintRings": true,
+            "filler": 120
+          },
+          "output": "7.121554475618294e179",
+          "ratio": 12540.837324428967,
+          "added": "7.1209866064806535e179"
+        },
+        "petals": {
+          "id": "7111-5-none",
+          "family": "petals",
+          "parameters": {
+            "family": "petals",
+            "n": 48,
+            "extent": 1,
+            "q": 0.12846685511769762,
+            "ports": true,
+            "frames": 1,
+            "paintRings": false
+          },
+          "output": "1.2348876376762268e180",
+          "ratio": 21745.989630587497,
+          "added": "1.2348308507625012e180"
+        },
+        "layers": {
+          "id": "4335-3-none",
+          "family": "layers",
+          "parameters": {
+            "family": "layers",
+            "n": 98,
+            "extent": 1,
+            "q": 0.06281909406450174,
+            "layers": true,
+            "ratio": 1.3784614835865794,
+            "phase": 1,
+            "ports": true,
+            "frames": 1,
+            "paintRings": false
+          },
+          "output": "1.5384261137652295e180",
+          "ratio": 27091.208379344964,
+          "added": "1.5383693268514265e180"
+        }
+      }
+    },
+    {
+      "normalizedInput": 1000,
+      "rawInput": "5.678691375531869e176",
+      "depth": 0,
+      "best": {
+        "stack": {
+          "id": "7614-1-both",
+          "family": "stack",
+          "parameters": {
+            "family": "stack",
+            "n": 282,
+            "extent": 0.3912378490320407,
+            "q": 0.7653643462434412,
+            "layers": false,
+            "ratio": 2.8428200248279607,
+            "phase": 1,
+            "ports": true,
+            "frames": 0,
+            "paintRings": true,
+            "rays": 132,
+            "rayStart": 0.98
+          },
+          "output": "1.7862580114668543e180",
+          "ratio": 3145.5451500030717,
+          "added": "1.7856901423292928e180"
+        },
+        "tangent": {
+          "id": "3767-5-both",
+          "family": "tangent",
+          "parameters": {
+            "family": "tangent",
+            "n": 120,
+            "extent": 1,
+            "ports": true,
+            "frames": 1,
+            "paintRings": true
+          },
+          "output": "3.9984675018937863e180",
+          "ratio": 7041.177689497676,
+          "added": "3.9978996327563214e180"
+        },
+        "petals": {
+          "id": "7269-19-same",
+          "family": "petals",
+          "parameters": {
+            "family": "petals",
+            "n": 48,
+            "extent": 1,
+            "q": 0.12846685511769762,
+            "ports": true,
+            "frames": 1,
+            "paintRings": false,
+            "filler": 1
+          },
+          "output": "1.18556169407474e181",
+          "ratio": 20877.37500902133,
+          "added": "1.1855049071610197e181"
+        },
+        "layers": {
+          "id": "4554-27-both",
+          "family": "layers",
+          "parameters": {
+            "family": "layers",
+            "n": 31,
+            "extent": 1,
+            "q": 0.1965337861269424,
+            "layers": true,
+            "ratio": 1.4970601663924752,
+            "phase": 1,
+            "ports": true,
+            "frames": 0,
+            "paintRings": true
+          },
+          "output": "1.2602782477532048e181",
+          "ratio": 22193.110426522635,
+          "added": "1.2602214608394269e181"
+        }
+      }
+    },
+    {
+      "normalizedInput": 10000,
+      "rawInput": "5.678691375531869e177",
+      "depth": 0,
+      "best": {
+        "stack": {
+          "id": "7614-1-both",
+          "family": "stack",
+          "parameters": {
+            "family": "stack",
+            "n": 282,
+            "extent": 0.3912378490320407,
+            "q": 0.7653643462434412,
+            "layers": false,
+            "ratio": 2.8428200248279607,
+            "phase": 1,
+            "ports": true,
+            "frames": 0,
+            "paintRings": true,
+            "rays": 132,
+            "rayStart": 0.98
+          },
+          "output": "3.3951581197354397e180",
+          "ratio": 597.8768514105853,
+          "added": "3.3894794283598175e180"
+        },
+        "tangent": {
+          "id": "3767-7-both",
+          "family": "tangent",
+          "parameters": {
+            "family": "tangent",
+            "n": 120,
+            "extent": 1,
+            "ports": true,
+            "frames": 1,
+            "paintRings": true
+          },
+          "output": "3.2190586320840913e181",
+          "ratio": 5668.66275908962,
+          "added": "3.2184907629466255e181"
+        },
+        "petals": {
+          "id": "7269-19-same",
+          "family": "petals",
+          "parameters": {
+            "family": "petals",
+            "n": 48,
+            "extent": 1,
+            "q": 0.12846685511769762,
+            "ports": true,
+            "frames": 1,
+            "paintRings": false,
+            "filler": 1
+          },
+          "output": "2.134492207511057e181",
+          "ratio": 3758.77480630146,
+          "added": "2.1339243383734785e181"
+        },
+        "layers": {
+          "id": "4554-27-both",
+          "family": "layers",
+          "parameters": {
+            "family": "layers",
+            "n": 31,
+            "extent": 1,
+            "q": 0.1965337861269424,
+            "layers": true,
+            "ratio": 1.4970601663924752,
+            "phase": 1,
+            "ports": true,
+            "frames": 0,
+            "paintRings": true
+          },
+          "output": "1.2602782477532048e182",
+          "ratio": 22193.110426522635,
+          "added": "1.2602214608394269e182"
+        }
+      }
+    },
+    {
+      "normalizedInput": 30000,
+      "rawInput": "1.7036074126595613e178",
+      "depth": 0,
+      "best": {
+        "stack": {
+          "id": "7614-1-both",
+          "family": "stack",
+          "parameters": {
+            "family": "stack",
+            "n": 282,
+            "extent": 0.3912378490320407,
+            "q": 0.7653643462434412,
+            "layers": false,
+            "ratio": 2.8428200248279607,
+            "phase": 1,
+            "ports": true,
+            "frames": 0,
+            "paintRings": true,
+            "rays": 132,
+            "rayStart": 0.98
+          },
+          "output": "3.4855649451865935e180",
+          "ratio": 204.5990713168567,
+          "added": "3.468528871060056e180"
+        },
+        "tangent": {
+          "id": "3767-7-both",
+          "family": "tangent",
+          "parameters": {
+            "family": "tangent",
+            "n": 120,
+            "extent": 1,
+            "ports": true,
+            "frames": 1,
+            "paintRings": true
+          },
+          "output": "3.235935888961082e181",
+          "ratio": 1899.461028940552,
+          "added": "3.234232281548337e181"
+        },
+        "petals": {
+          "id": "7269-19-same",
+          "family": "petals",
+          "parameters": {
+            "family": "petals",
+            "n": 48,
+            "extent": 1,
+            "q": 0.12846685511769762,
+            "ports": true,
+            "frames": 1,
+            "paintRings": false,
+            "filler": 1
+          },
+          "output": "2.178306122443803e181",
+          "ratio": 1278.6432521112201,
+          "added": "2.17660251503116e181"
+        },
+        "layers": {
+          "id": "4554-27-both",
+          "family": "layers",
+          "parameters": {
+            "family": "layers",
+            "n": 31,
+            "extent": 1,
+            "q": 0.1965337861269424,
+            "layers": true,
+            "ratio": 1.4970601663924752,
+            "phase": 1,
+            "ports": true,
+            "frames": 0,
+            "paintRings": true
+          },
+          "output": "1.4288470908928224e182",
+          "ratio": 8387.1852181143,
+          "added": "1.4286767301515835e182"
+        }
+      }
+    },
+    {
+      "normalizedInput": 100000,
+      "rawInput": "5.678691375531869e178",
+      "depth": 0,
+      "best": {
+        "stack": {
+          "id": "7614-1-both",
+          "family": "stack",
+          "parameters": {
+            "family": "stack",
+            "n": 282,
+            "extent": 0.3912378490320407,
+            "q": 0.7653643462434412,
+            "layers": false,
+            "ratio": 2.8428200248279607,
+            "phase": 1,
+            "ports": true,
+            "frames": 0,
+            "paintRings": true,
+            "rays": 132,
+            "rayStart": 0.98
+          },
+          "output": "3.801988834266033e180",
+          "ratio": 66.95184828405887,
+          "added": "3.745201920510799e180"
+        },
+        "tangent": {
+          "id": "3767-5-both",
+          "family": "tangent",
+          "parameters": {
+            "family": "tangent",
+            "n": 120,
+            "extent": 1,
+            "ports": true,
+            "frames": 1,
+            "paintRings": true
+          },
+          "output": "3.295353406014471e181",
+          "ratio": 580.3015497925041,
+          "added": "3.289674714638887e181"
+        },
+        "petals": {
+          "id": "7269-19-same",
+          "family": "petals",
+          "parameters": {
+            "family": "petals",
+            "n": 48,
+            "extent": 1,
+            "q": 0.12846685511769762,
+            "ports": true,
+            "frames": 1,
+            "paintRings": false,
+            "filler": 1
+          },
+          "output": "2.3316548247090263e181",
+          "ratio": 410.5972081447449,
+          "added": "2.3259761333334485e181"
+        },
+        "layers": {
+          "id": "4554-27-both",
+          "family": "layers",
+          "parameters": {
+            "family": "layers",
+            "n": 31,
+            "extent": 1,
+            "q": 0.1965337861269424,
+            "layers": true,
+            "ratio": 1.4970601663924752,
+            "phase": 1,
+            "ports": true,
+            "frames": 0,
+            "paintRings": true
+          },
+          "output": "1.4456401506108878e182",
+          "ratio": 2545.7276245717585,
+          "added": "1.4450722814733388e182"
+        }
+      }
+    },
+    {
+      "normalizedInput": 1000000,
+      "rawInput": "5.678691375531869e179",
+      "depth": 0,
+      "best": {
+        "stack": {
+          "id": "7614-1-both",
+          "family": "stack",
+          "parameters": {
+            "family": "stack",
+            "n": 282,
+            "extent": 0.3912378490320407,
+            "q": 0.7653643462434412,
+            "layers": false,
+            "ratio": 2.8428200248279607,
+            "phase": 1,
+            "ports": true,
+            "frames": 0,
+            "paintRings": true,
+            "rays": 132,
+            "rayStart": 0.98
+          },
+          "output": "7.870295979574699e180",
+          "ratio": 13.859347971411044,
+          "added": "7.302426842021622e180"
+        },
+        "tangent": {
+          "id": "3767-5-both",
+          "family": "tangent",
+          "parameters": {
+            "family": "tangent",
+            "n": 120,
+            "extent": 1,
+            "ports": true,
+            "frames": 1,
+            "paintRings": true
+          },
+          "output": "4.06056205799435e181",
+          "ratio": 71.50524283623417,
+          "added": "4.003775144239031e181"
+        },
+        "petals": {
+          "id": "7269-19-same",
+          "family": "petals",
+          "parameters": {
+            "family": "petals",
+            "n": 48,
+            "extent": 1,
+            "q": 0.12846685511769762,
+            "ports": true,
+            "frames": 1,
+            "paintRings": false,
+            "filler": 1
+          },
+          "output": "4.303280996689705e181",
+          "ratio": 75.77944832909074,
+          "added": "4.246494082934274e181"
+        },
+        "layers": {
+          "id": "4554-27-both",
+          "family": "layers",
+          "parameters": {
+            "family": "layers",
+            "n": 31,
+            "extent": 1,
+            "q": 0.1965337861269424,
+            "layers": true,
+            "ratio": 1.4970601663924752,
+            "phase": 1,
+            "ports": true,
+            "frames": 0,
+            "paintRings": true
+          },
+          "output": "1.6615509184142074e182",
+          "ratio": 292.59398134813864,
+          "added": "1.6558722270386947e182"
+        }
+      }
+    },
+    {
+      "normalizedInput": 100000000,
+      "rawInput": "5.678691375531869e181",
+      "depth": 0,
+      "best": {
+        "stack": {
+          "id": "5-1-both",
+          "family": "stack",
+          "parameters": {
+            "family": "stack",
+            "n": 355,
+            "rays": 0
+          },
+          "output": "5.353026316189911e182",
+          "ratio": 9.426513895885995,
+          "added": "4.7851571786367e182"
+        },
+        "tangent": {
+          "id": "7248-1-none",
+          "family": "tangent",
+          "parameters": {
+            "family": "tangent",
+            "n": 120,
+            "extent": 1,
+            "ports": true,
+            "frames": 1,
+            "paintRings": true,
+            "filler": 120
+          },
+          "output": "1.3405179016739144e183",
+          "ratio": 23.606105932255577,
+          "added": "1.2837309879185734e183"
+        },
+        "petals": {
+          "id": "7111-5-none",
+          "family": "petals",
+          "parameters": {
+            "family": "petals",
+            "n": 48,
+            "extent": 1,
+            "q": 0.12846685511769762,
+            "ports": true,
+            "frames": 1,
+            "paintRings": false
+          },
+          "output": "2.281016545538137e183",
+          "ratio": 40.167996369137,
+          "added": "2.2242296317828005e183"
+        },
+        "layers": {
+          "id": "4335-3-none",
+          "family": "layers",
+          "parameters": {
+            "family": "layers",
+            "n": 98,
+            "extent": 1,
+            "q": 0.06281909406450174,
+            "layers": true,
+            "ratio": 1.3784614835865794,
+            "phase": 1,
+            "ports": true,
+            "frames": 1,
+            "paintRings": false
+          },
+          "output": "2.832171849244402e183",
+          "ratio": 49.87367092086668,
+          "added": "2.775384935488995e183"
+        }
+      }
+    },
+    {
+      "normalizedInput": 10000000000,
+      "rawInput": "5.678691375531869e183",
+      "depth": 0,
+      "best": {
+        "stack": {
+          "id": "5-1-both",
+          "family": "stack",
+          "parameters": {
+            "family": "stack",
+            "n": 355,
+            "rays": 0
+          },
+          "output": "5.3524031863172725e184",
+          "ratio": 9.425416583439462,
+          "added": "4.784534048764235e184"
+        },
+        "tangent": {
+          "id": "7248-1-none",
+          "family": "tangent",
+          "parameters": {
+            "family": "tangent",
+            "n": 120,
+            "extent": 1,
+            "ports": true,
+            "frames": 1,
+            "paintRings": true,
+            "filler": 120
+          },
+          "output": "1.3385840369093542e185",
+          "ratio": 23.57205117145465,
+          "added": "1.2817971231540588e185"
+        },
+        "petals": {
+          "id": "7111-5-none",
+          "family": "petals",
+          "parameters": {
+            "family": "petals",
+            "n": 48,
+            "extent": 1,
+            "q": 0.12846685511769762,
+            "ports": true,
+            "frames": 1,
+            "paintRings": false
+          },
+          "output": "2.279497786131863e185",
+          "ratio": 40.14125148539815,
+          "added": "2.2227108723765556e185"
+        },
+        "layers": {
+          "id": "4335-3-none",
+          "family": "layers",
+          "parameters": {
+            "family": "layers",
+            "n": 98,
+            "extent": 1,
+            "q": 0.06281909406450174,
+            "layers": true,
+            "ratio": 1.3784614835865794,
+            "phase": 1,
+            "ports": true,
+            "frames": 1,
+            "paintRings": false
+          },
+          "output": "2.8259149035594335e185",
+          "ratio": 49.76348804119958,
+          "added": "2.7691279898041405e185"
+        }
+      }
+    }
+  ],
+  "nodeChecks": 681,
+  "maxArchivedRelativeError": 0,
+  "fingerprints": {
+    "tools/audits/amplifier-maxed-comparison.mjs": "945c8fee44468a72268e383fab18aa3963f24a396248fec4f565b4c92f5a0a92",
+    "src/core/sigil/amplifier-structure.ts": "ef0004b3af2240aa206f1c6f66b131888a60aec192e0d04127509747a6afaa83",
+    "src/core/sigil/analyze.ts": "d0ff878f51e3224b45cc5ca826a2ccd84fea60658cdee1e3b82e6e9667d890c6",
+    "src/core/sigil/economy.ts": "f7e6949fd5e341c8c1a3ab2d7ca3d60f6dca8b393ecf1ceabf2a83af05934f08",
+    "src/content/economy/nodes.ts": "3c3b226e6db5cfe175380d938d178f1e0a93d2a4f8a389e366d452830ae04f7d"
+  }
+}
