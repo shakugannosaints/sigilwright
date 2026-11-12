@@ -81,6 +81,7 @@ describe('i18n', () => {
     const operational = new Set(['named.collection.locked', 'named.collection.reward', 'research.discovery.status', 'studio.solve.help', 'studio.solve.dependencies', 'studio.solve.saved', 'studio.solve.unresolved', 'album.snapshot.failed', 'save.status.error', 'save.status.blocked', 'save.status.pending', 'save.backup.partial', 'save.damaged.cause', 'save.unavailable', 'save.unavailable.help', 'studio.delta.help', 'studio.sub.inactive', 'studio.sub.mergedHelp', 'studio.sub.structureLocked', 'studio.sub.stop.unresolved', 'studio.sub.stop.no-output', 'studio.sub.help', 'stars.needCurrency', 'bp.folder.empty', 'share.error.invalid', 'share.copy.failed', 'share.legacy.sub', 'settings.slots.storage', 'settings.import.file.bad', 'performance.warning.body', 'performance.warning.suppress'])
     for(const key of ['world.empty','world.error','world.plans.help','world.package.invalid','world.routeManual','world.slots','world.imported','world.plan.preview'])operational.add(key)
     operational.add('cmd.msg.loopFailed')
+    operational.add('studio.cmd.pasteFailed') // Clipboard denial needs a precise manual-paste fallback.
     for(const key of ['save.compatibility.intro','save.compatibility.failed','save.compatibility.archive.help'])operational.add(key)
     operational.add('save.recovery.clear.waiting') // Pending destructive work needs an explicit protective warning.
     // These mechanics explain precise eligibility and coverage boundaries.

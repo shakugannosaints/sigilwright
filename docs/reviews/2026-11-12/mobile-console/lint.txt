@@ -1,0 +1,3 @@
+
+> sigilwright@0.4.0.7 lint D:\games\sigilwright
+> eslint . --max-warnings 0

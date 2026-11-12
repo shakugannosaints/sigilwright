@@ -240,6 +240,7 @@ function PlanarStudio() {
   const setModal = useUI(s => s.setModal)
   const settings = useUI(s => s.settings)
   const [fitTick, setFitTick] = useState(0)
+  const [commandOpen, setCommandOpen] = useState(false)
 
   const dependenciesReady = designDependenciesReady(game, st.doc, st.designId)
   const solving = solveEnabled
@@ -422,7 +423,14 @@ function PlanarStudio() {
           <Tip content={<>{t('studio.redo')} <span className="kbd">Ctrl ⇧ Z</span></>}><button data-studio-action="redo" className="btn ghost icon" disabled={!st.redo.length} onClick={st.redoAct}><Icon name="redo" /></button></Tip>
           <Tip content={<>{t('studio.fit')} <span className="kbd">F</span></>}><button data-studio-action="fit" className="btn ghost icon" onClick={() => setFitTick(x => x + 1)}><Icon name="fit" /></button></Tip>
           {mobile && <details className="studio-more"><summary className="btn ghost icon" aria-label={t('touch.more')}><Icon name="chevronDown" /></summary>
-            <div className="studio-more-body panel"><DesignMenu onPick={id => useUI.getState().openStudio(id)} /><InsertMenu /><InscriptionMenu analysis={analysis} />{secondary}</div>
+            <div className="studio-more-body panel">
+              <button type="button" className="btn sm" data-studio-action="commands" aria-haspopup="dialog" onClick={e => {
+                const menu = e.currentTarget.closest('details')
+                if (menu) { menu.open = false; menu.querySelector('summary')?.focus({ preventScroll: true }) }
+                setCommandOpen(true)
+              }}><Icon name="command" size={15} />{t('studio.cmd.title')}</button>
+              <DesignMenu onPick={id => useUI.getState().openStudio(id)} /><InsertMenu /><InscriptionMenu analysis={analysis} />{secondary}
+            </div>
           </details>}
           <Tip content={<>{t(exists ? 'studio.save' : 'studio.saveNew')} <span className="kbd">Ctrl S</span></>}>
             <button data-guide="save" className="btn primary" disabled={!hasDrawing(st.doc) || (exists && !dirty)} onClick={() => saveCurrent()}>
@@ -451,7 +459,7 @@ function PlanarStudio() {
             {st.tool !== 'rotate' && st.tool !== 'paint' && <ActionBar analysis={analysis} economic={economic} />}
             <ConstructionMenu />
             {st.tool !== 'rotate' && st.tool !== 'paint' && <PropsPanel/>}
-            <CommandBar onAction={onAction} />
+            <CommandBar onAction={onAction} mobileOpen={commandOpen} onMobileOpenChange={setCommandOpen} />
           </div>
         </div>
         <SidePanel id="studio.right" title={t('studio.analysis')}>{solving ? <AnalysisPanel analysis={analysis} pending={pending} economic={economic} compare={compare} /> : (

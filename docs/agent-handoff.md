@@ -14,6 +14,8 @@
 
 - 移动端自动布局将触屏且可用宽度小于 1024 px 的窄平板纳入抽屉布局，保留 `LayoutPref` 手动覆盖。`useDevice.viewport` 发布可见视口与键盘状态，弹窗阅读缩放须同时使用 `--visible-height`、`--visible-top` 与阅读比例。工坊常用操作直接显示，其他操作在“更多操作”；矮屏采用侧边工具带，解析收起为入口。触屏多选和平移属于临时编辑状态，绘图第二指加入时先回退未提交内容，再进入相机操作；导航序列持续到全部抬指。`pagehide` 与可见性共用挂起边界，`pageshow.persisted` 恢复同一份离线间隔。移动端回归入口为 `tools/audits/mobile-experience.mjs`，验证记录见 [移动端体验](reviews/2026-10-25/mobile-experience/README.md)。
 
+- 工坊移动端从“更多操作 → 指令栏”打开独立编辑面板，与桌面共用 `CommandBar` 和原指令执行器。手机回车换行、点运行执行，外接键盘 Ctrl／Command + 回车执行；桌面沿用回车执行与 Shift + 回车换行。面板按 `useDevice.viewport` 与安全区定位，正文滚动、页脚操作固定；打开时聚焦面板，避免自动唤起键盘。草稿与最近 40 条历史按 Game 暂存于 WeakMap，仅在当前会话保留；关闭、离开、切后台和 pagehide 请求取消，循环仍原子回退，已完成的普通命令保留。按钮点击中调用剪贴板读取，拒绝后提供系统长按粘贴说明，关闭或执行后忽略迟到读取。保留焦点使用 `mousedown.preventDefault`，不要取消触摸 `pointerdown`，否则 WebKit 会吞掉后续点击；移动端补全列表独立于输入框焦点，允许先展开再点选。原生 dialog 提供遮罩和焦点隔离，旧浏览器提供同区域回退；教程按钮转到 `console-start`，返回工坊保留指令草稿。验证入口 `tools/audits/mobile-console.mjs`，记录见 [移动端指令栏](reviews/2026-11-12/mobile-console/README.md)。
+
 - 浏览器玩法测试在每个独立 context 的首个导航前调用 `scripts/browser-test-audio.mjs::silenceBrowserContext`，Chromium 同时加 `--mute-audio`。初始化设置、HTML 媒体与 Web Audio 输出共同静音，测试内重置设置后仍保持静音。玩家正常游玩的声音继续使用设置页偏好。文件读取先按 UTF-8 每个 UTF-16 单元最多三字节检查分配边界，再执行原有 32 MiB 文本限额；文件分享在数据准备完成后通过下一次点按调用系统接口，以保留用户激活状态。
 
 - 毕业预设的供给搜索及同步安装通过 `content/testing/productionPresets.ts::reuseProductionCaches` 回交已完成、接收端可用的生产缓存和对应几何；保留真实正文、递归依赖与上下文校验及原缓存预算。`player-pan-performance.test.ts` 将完整毕业输入放入 `beforeAll`，磐数值与地脉暖缓存／冷恢复分别检查。分段基准入口为 `tools/audits/player-pan-timing.mjs`，可选 Git ref 只替换两份预设安装器，测量须区分首轮与同进程暖机。

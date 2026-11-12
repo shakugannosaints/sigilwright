@@ -1,4 +1,6 @@
 import { useDevice } from '../kit/device'
+import { createPortal } from 'react-dom'
+import { openWiki } from '../codex/wikiReference'
 import { useDismiss } from '../kit/useDismiss'
 import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { R } from '../../core/registry'
@@ -622,12 +624,25 @@ export async function runStudioTestCodeAsync(code: string, signal?: AbortSignal)
   } finally { release() }
 }
 
-export function CommandBar({ onAction }: { onAction: (a: 'save' | 'undo' | 'redo' | 'fit' | 'clear') => void }) {
+// Session-only command drafts never enter player saves or settings.
+const commandDrafts = new WeakMap<object, { text: string; history: string[] }>()
+
+export function CommandBar({ onAction, mobileOpen, onMobileOpenChange }: {
+  onAction: (a: 'save' | 'undo' | 'redo' | 'fit' | 'clear') => void
+  mobileOpen: boolean; onMobileOpenChange: (open: boolean) => void
+}) {
   useLocale()
   const st = useEditorState()
-  const [text, setText] = useState('')
+  const mobile = useDevice(s => s.mobile)
+  const [draft] = useState(() => {
+    let value = commandDrafts.get(game)
+    if (!value) { value = { text: '', history: [] }; commandDrafts.set(game, value) }
+    return value
+  })
+  const [text, setText] = useState(draft.text)
+  const updateText = (value: string) => { draft.text = value; setText(value) }
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null)
-  const [hist, setHist] = useState<string[]>([])
+  const [hist, setHist] = useState<string[]>(draft.history)
   const [hi, setHi] = useState(-1)
   const [focus, setFocus] = useState(false)
   const [caret, setCaret] = useState(0)
@@ -635,21 +650,36 @@ export function CommandBar({ onAction }: { onAction: (a: 'save' | 'undo' | 'redo
   const busy = useRef(false)
   const cancelled = useRef(false)
   const testAbort = useRef<AbortController | undefined>(undefined)
-  useEffect(() => () => testAbort.current?.abort(), [])
+  const pasteEpoch = useRef(0)
+  const selection = useRef({ start: 0, end: 0 })
+  useEffect(() => {
+    const stop = () => { cancelled.current = true; testAbort.current?.abort(); pasteEpoch.current++ }
+    const hide = () => { if (document.hidden) stop() }
+    window.addEventListener('pagehide', stop); document.addEventListener('visibilitychange', hide)
+    return () => { stop(); window.removeEventListener('pagehide', stop); document.removeEventListener('visibilitychange', hide) }
+  }, [])
+  useEffect(() => { if (!mobile) onMobileOpenChange(false) }, [mobile, onMobileOpenChange])
   const ref = useRef<HTMLTextAreaElement>(null)
+  useLayoutEffect(() => {
+    if (mobile && mobileOpen) ref.current?.setSelectionRange(selection.current.start, selection.current.end)
+  }, [mobile, mobileOpen])
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.isComposing && !useUI.getState().modal && !editingText(e.target)) { e.preventDefault(); ref.current?.focus() }
+      if (e.key === '/' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.isComposing && !useUI.getState().modal && !editingText(e.target)) {
+        e.preventDefault()
+        if (mobile) onMobileOpenChange(true)
+        requestAnimationFrame(() => ref.current?.focus())
+      }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [])
+  }, [mobile, onMobileOpenChange])
   const active = commandAt(text, caret)
-  const sug = focus && active.text.trim() && !running ? suggest(active.text).filter(c => commandAvailable(game, c.descKey)).slice(0, 6) : []
+  const sug = (focus || mobile && mobileOpen) && active.text.trim() && !running ? suggest(active.text).filter(c => commandAvailable(game, c.descKey)).slice(0, 6) : []
   const complete = (value: string) => {
     const next = text.slice(0, active.start) + value + text.slice(active.end)
     const pos = active.start + value.length
-    setText(next); setCaret(pos)
+    updateText(next); setCaret(pos); selection.current = { start: pos, end: pos }
     requestAnimationFrame(() => { ref.current?.focus(); ref.current?.setSelectionRange(pos, pos) })
   }
   const run = async () => {
@@ -657,6 +687,8 @@ export function CommandBar({ onAction }: { onAction: (a: 'save' | 'undo' | 'redo
     if (!src || busy.current) return
     busy.current = true; cancelled.current = false; setRunning(true)
     testAbort.current = new AbortController()
+    pasteEpoch.current++
+    const owner = game
     let changed = false
     try {
       const result = await runCommands(src, () => {
@@ -677,50 +709,121 @@ export function CommandBar({ onAction }: { onAction: (a: 'save' | 'undo' | 'redo
         if (r.doc) { current.commit(r.doc, r.select ?? current.selection); changed = true }
         else if (r.select) current.select(r.select)
         if (r.action) onAction(r.action)
-      }, () => new Promise(resolve => window.setTimeout(resolve, 0)), { cancelled: () => cancelled.current })
+      }, () => new Promise(resolve => window.setTimeout(resolve, 0)), { cancelled: () => cancelled.current || game !== owner })
       if (changed) sfx('place', { tone: 5 })
       const ok = result.completed === result.total
       const detail = result.last?.message ? t(result.last.message.key, result.last.message.params) : t('cmd.msg.failed')
       setMsg(result.total > 1
         ? { ok, text: ok ? t('cmd.msg.batchDone', { count: result.completed }) : t('cmd.msg.batchFailed', { n: result.completed + 1, count: result.completed, detail }) }
         : result.last?.message ? { ok, text: detail } : null)
-      setHist(h => [src, ...h.filter(x => x !== src)].slice(0, 40))
+      draft.history = [src, ...draft.history.filter(x => x !== src)].slice(0, 40)
+      setHist(draft.history)
       setHi(-1)
-      setText(result.remaining); setCaret(0)
+      updateText(result.remaining); setCaret(0); selection.current = { start: 0, end: 0 }
+    } catch (error) {
+      console.warn('[command]', error)
+      setMsg({ ok: false, text: t('cmd.msg.failed') })
     } finally { busy.current = false; testAbort.current = undefined; setRunning(false) }
   }
-  return (
-    <div className={`cmdbar ${focus ? 'focus' : ''}`}>
-      {sug.length > 0 && (
-        <div className="cmd-sug panel">
+  const stop = () => { cancelled.current = true; testAbort.current?.abort() }
+  const close = () => { stop(); pasteEpoch.current++; setFocus(false); st.set({ showLabels: false }); onMobileOpenChange(false) }
+  const paste = async () => {
+    const field = ref.current, epoch = ++pasteEpoch.current
+    if (!field || busy.current) return
+    try {
+      const value = await navigator.clipboard.readText()
+      if (pasteEpoch.current !== epoch || !field.isConnected || busy.current) return
+      field.setRangeText(value, field.selectionStart, field.selectionEnd, 'end')
+      updateText(field.value); setCaret(field.selectionStart)
+      selection.current = { start: field.selectionStart, end: field.selectionEnd }
+      setMsg(null); field.focus({ preventScroll: true })
+    } catch {
+      if (pasteEpoch.current !== epoch || !field.isConnected) return
+      setMsg({ ok: false, text: t('studio.cmd.pasteFailed') }); field.focus({ preventScroll: true })
+    }
+  }
+  const suggestions = sug.length > 0 && <div className="cmd-sug panel">
           {sug.map(s => (
-            <button key={s.verb} className="cmd-sug-row" onMouseDown={e => { e.preventDefault(); complete(s.syntax) }}>
+            <button type="button" key={s.verb} className="cmd-sug-row" onMouseDown={e => e.preventDefault()} onClick={() => complete(s.syntax)}>
               <span className="mono">{s.syntax}</span><span className="dim">{t(s.descKey)}</span>
             </button>
           ))}
         </div>
-      )}
-      <Icon name="command" size={15} />
-      <textarea ref={ref} className="cmd-input mono" value={text} rows={Math.min(6, text.split('\n').length)} readOnly={running} spellCheck={false} aria-label={t('studio.cmd.title')} placeholder={t('studio.cmd.placeholder')}
+  const field = <textarea ref={ref} className={`cmd-input mono${mobile ? ' mobile-command-input' : ''}`} value={text} rows={mobile ? 8 : Math.min(6, text.split('\n').length)} readOnly={running} spellCheck={false} autoCapitalize="off" autoCorrect="off" autoComplete="off" enterKeyHint={mobile ? 'enter' : 'send'} aria-label={t('studio.cmd.title')} placeholder={t(mobile ? 'studio.cmd.placeholder.m' : 'studio.cmd.placeholder')}
         onFocus={() => { setFocus(true); st.set({ showLabels: true }) }}
         onBlur={() => { setFocus(false); st.set({ showLabels: false }) }}
-        onChange={e => { setText(e.target.value); setCaret(e.target.selectionStart); setMsg(null) }}
-        onSelect={e => setCaret(e.currentTarget.selectionStart)}
+        onChange={e => { updateText(e.target.value); setCaret(e.target.selectionStart); setMsg(null) }}
+        onSelect={e => { setCaret(e.currentTarget.selectionStart); selection.current = { start: e.currentTarget.selectionStart, end: e.currentTarget.selectionEnd } }}
         onKeyDown={e => {
           e.stopPropagation()
           if (e.nativeEvent.isComposing || e.keyCode === 229) return
-          if (running) { e.preventDefault(); return }
+          if (e.key === 'Escape') { if (mobile) { e.preventDefault(); close() } else ref.current?.blur(); return }
+          if (running) return // readOnly preserves selection, copying and focus navigation.
           const singleLine = !text.includes('\n')
-          if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); void run() }
-          else if (e.key === 'Escape') ref.current?.blur()
+          if (e.key === 'Enter' && (!mobile && !e.shiftKey || mobile && (e.ctrlKey || e.metaKey))) { e.preventDefault(); void run() }
           else if (e.key === 'Tab' && sug[0]) { e.preventDefault(); complete(sug[0].verb + ' ') }
-          else if (e.key === 'ArrowUp' && hist.length && (singleLine || e.ctrlKey)) { e.preventDefault(); const n = Math.min(hist.length - 1, hi + 1); setHi(n); setText(hist[n]); setCaret(hist[n].length) }
-          else if (e.key === 'ArrowDown' && (singleLine || e.ctrlKey)) { e.preventDefault(); const n = hi - 1; setHi(Math.max(-1, n)); const value = n >= 0 ? hist[n] : ''; setText(value); setCaret(value.length) }
+          else if (e.key === 'ArrowUp' && hist.length && (!mobile && singleLine || e.ctrlKey)) { e.preventDefault(); const n = Math.min(hist.length - 1, hi + 1); setHi(n); updateText(hist[n]); setCaret(hist[n].length) }
+          else if (e.key === 'ArrowDown' && (!mobile && singleLine || e.ctrlKey)) { e.preventDefault(); const n = hi - 1; setHi(Math.max(-1, n)); const value = n >= 0 ? hist[n] : ''; updateText(value); setCaret(value.length) }
         }} />
-      <button className="btn sm" disabled={running || !text.trim()} onClick={() => void run()}>{t('studio.cmd.run')}</button>
-      {running && <button className="btn sm" onClick={() => { cancelled.current = true; testAbort.current?.abort() }}>{t('studio.cmd.cancel')}</button>}
-      {msg && <span title={msg.text} className={`cmd-msg ${msg.ok ? '' : 'bad'}`} role="status">{msg.text}</span>}
+  const controls = <>
+    <button type="button" className={`btn ${mobile ? 'primary' : 'sm'}`} disabled={running || !text.trim()} onMouseDown={e => e.preventDefault()} onClick={() => void run()}>{t('studio.cmd.run')}</button>
+    {running && <button type="button" className={`btn${mobile ? '' : ' sm'}`} onClick={stop}>{t('studio.cmd.cancel')}</button>}
+  </>
+  const status = msg && <span title={msg.text} className={`cmd-msg ${msg.ok ? '' : 'bad'}`} role="status">{msg.text}</span>
+  if (mobile) return mobileOpen ? <MobileCommandDialog onClose={close}>
+    <header className="mobile-command-head"><Icon name="command" /><span className="serif">{t('studio.cmd.title')}</span><span className="spacer" />
+      <button type="button" className="btn ghost icon" aria-label={t('studio.cmd.tutorial')} onClick={() => { close(); openWiki({ id: 'console-start' }) }}><span aria-hidden="true">?</span></button>
+      <button type="button" className="btn ghost icon" aria-label={t('common.close')} onClick={close}><Icon name="close" /></button>
+    </header>
+    <div className="mobile-command-body">
+      <div className="mobile-command-edit-actions">
+        <button type="button" className="btn" disabled={running} onMouseDown={e => e.preventDefault()} onClick={() => void paste()}>{t('wiki.ui.paste')}</button>
+        <button type="button" className="btn" aria-label={t('studio.cmd.selectAll')} disabled={running || !text} onMouseDown={e => e.preventDefault()} onClick={() => { ref.current?.focus({ preventScroll: true }); ref.current?.select() }}>{t('touch.all')}</button>
+        <select className="field" aria-label={t('studio.cmd.history')} value="" disabled={running || !hist.length} onChange={e => {
+          if (!e.target.value) return
+          const n = Number(e.target.value); if (!Number.isInteger(n) || !hist[n]) return
+          updateText(hist[n]); setCaret(hist[n].length); setHi(n); setMsg(null)
+          selection.current = { start: hist[n].length, end: hist[n].length }
+          requestAnimationFrame(() => { ref.current?.focus(); ref.current?.setSelectionRange(hist[n].length, hist[n].length) })
+        }}><option value="">{t('studio.cmd.history')}</option>{hist.map((item, i) => <option key={i} value={i}>{i + 1}. {item.replace(/\s+/g, ' ').slice(0, 70)}</option>)}</select>
+      </div>
+      {field}
+      {status}
+      <p className="mobile-command-hint dim">{t('studio.cmd.mobileHint')}</p>
+      {suggestions && <details className="mobile-command-suggestions"><summary>{t('studio.cmd.suggestions')}</summary>{suggestions}</details>}
+    </div>
+    <footer className="mobile-command-footer">{controls}<button type="button" className="btn ghost" onClick={close}>{t('common.close')}</button></footer>
+  </MobileCommandDialog> : null
+  return <div className={`cmdbar ${focus ? 'focus' : ''}`}>
+      {suggestions}<Icon name="command" size={15} />{field}{controls}{status}
       <Help title={t('studio.cmd.title')} article="console-start">{t('studio.cmd.help')}</Help>
     </div>
-  )
+}
+
+function MobileCommandDialog({ children, onClose }: { children: ReactNode; onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null)
+  const viewport = useDevice(s => s.viewport)
+  useEffect(() => {
+    const el = ref.current!, back = document.activeElement as HTMLElement | null
+    if (typeof el.showModal === 'function') el.showModal()
+    else { el.parentElement?.classList.add('legacy'); el.setAttribute('open', '') }
+    el.focus({ preventScroll: true })
+    return () => { el.close?.(); if (back?.isConnected && back.getClientRects().length) back.focus({ preventScroll: true }) }
+  }, [])
+  return createPortal(<div className="mobile-command-back" onPointerDown={e => { if (e.target === e.currentTarget) onClose() }}><dialog ref={ref} tabIndex={-1} className="mobile-command-dialog panel" aria-label={t('studio.cmd.title')} aria-modal="true"
+    style={{ '--cmd-width': `${viewport.width}px`, '--cmd-left': `${viewport.left}px`, '--cmd-height': `${viewport.height}px`, '--cmd-top': `${viewport.top}px` } as CSSProperties}
+    onCancel={e => { e.preventDefault(); onClose() }} onKeyDown={e => {
+      e.stopPropagation()
+      if (e.key === 'Escape') { e.preventDefault(); onClose() }
+      if (e.key === 'Tab') {
+        const items = [...e.currentTarget.querySelectorAll<HTMLElement>('button:not(:disabled),textarea,select:not(:disabled)')]
+        const first = items[0], last = items.at(-1)
+        if (e.shiftKey && (document.activeElement === first || document.activeElement === e.currentTarget)) { e.preventDefault(); last?.focus() }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first?.focus() }
+      }
+    }} onPointerDown={e => {
+      if (e.target !== e.currentTarget) return
+      const r = e.currentTarget.getBoundingClientRect()
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) onClose()
+    }}>{children}</dialog></div>, document.body)
 }
