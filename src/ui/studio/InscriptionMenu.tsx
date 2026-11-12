@@ -74,9 +74,9 @@ export function InscriptionMenu({ analysis }: { analysis: SigilAnalysis }) {
   )
   let gi = 0
   return (
-    <div className="design-menu ins-menu" {...dis}>
+    <div className={`design-menu ins-menu${open ? ' is-open' : ''}`} {...dis}>
       <Tip content={<TipBody title={t('ins.title')} body={t('ins.help')} />}>
-        <button data-guide="inscription" className={`btn ghost sm ${spec.text ? 'on' : ''}`} onClick={() => { setOpen(!open); if (!open) setTimeout(() => input.current?.focus(), 0) }}>
+        <button data-guide="inscription" aria-expanded={open} className={`btn ghost sm ${spec.text ? 'on' : ''}`} onClick={() => { setOpen(!open); if (!open) setTimeout(() => input.current?.focus(), 0) }}>
           <Icon name="ins" size={14} />{t('ins.button')}<Icon name="chevronDown" size={12} />
         </button>
       </Tip>
@@ -124,7 +124,7 @@ export function InscriptionMenu({ analysis }: { analysis: SigilAnalysis }) {
             </div>
           )}
           <div className="ins-tools">
-            <button className={`btn ghost sm ${palette ? 'on' : ''}`} onClick={() => setPalette(!palette)}><Icon name="ins" size={13} />{t('ins.palette')}</button>
+            <button className={`btn ghost sm ${palette ? 'on' : ''}`} aria-expanded={palette} onClick={() => setPalette(!palette)}><Icon name="ins" size={13} />{t('ins.palette')}</button>
             <span className="spacer" />
             {spec.text && <button className="btn ghost sm" onClick={() => commit({ text: '' })}><Icon name="trash" size={13} />{t('ins.clear')}</button>}
           </div>
@@ -135,12 +135,12 @@ export function InscriptionMenu({ analysis }: { analysis: SigilAnalysis }) {
                   <span className="ins-pal-mark" style={{ color: h.color }}>{h.mark}</span>
                   {R.glyphs.all().filter(g => g.house === h.id).sort((a, b) => a.mode - b.mode).map(g => (
                     <Tip key={g.id} content={glyphLabel(g.id)}>
-                      <button className="ins-pal-btn" onClick={() => append(g.latin[0])}><GlyphIcon id={g.id} size={23} /></button>
+                      <button className="ins-pal-btn" aria-label={glyphLabel(g.id)} onClick={() => append(g.latin[0])}><GlyphIcon id={g.id} size={23} /></button>
                     </Tip>
                   ))}
                 </div>
               ))}
-              <Tip content={t('ins.divider')}><button className="ins-pal-btn ins-pal-div" onClick={() => append(' ')}><GlyphIcon size={23} color="var(--text-1)" /></button></Tip>
+              <Tip content={t('ins.divider')}><button className="ins-pal-btn ins-pal-div" aria-label={t('ins.divider')} onClick={() => append(' ')}><GlyphIcon size={23} color="var(--text-1)" /></button></Tip>
             </div>
           )}
           {layoutOn && (

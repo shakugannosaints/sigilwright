@@ -1,0 +1,38 @@
+{
+  "engine": "webkit",
+  "browser": "26.6",
+  "baseline": false,
+  "checks": [
+    "820/1180/en/1.5: all content stays inside inscription background",
+    "820/1180/en/1.5: no horizontal overflow",
+    "820/1180/en/1.5: menu stays inside visible screen",
+    "820/1180/en/1.5: one outer scrolling surface",
+    "820/1180/en/1.5: touch roots at least 44px",
+    "820/1180/en/1.5: input at least 16px",
+    "820/1180/en/1.5: glyph tap appends to current text",
+    "820/1180/en/1.5: layout control reachable",
+    "820/1180/en/1.5: calibration slider reachable",
+    "820/1180/en/1.5: palette collapses without stale overflow",
+    "820/1180/en/1.5: keyboard keeps menu and input reachable",
+    "820/1180/en/1.5: long glyph strip remains contained",
+    "820/1180/en/1.5: erase is reachable and removes inscription",
+    "No unhandled browser errors"
+  ],
+  "layouts": [
+    {
+      "label": "820/1180/en/1.5",
+      "panelHeight": 1039,
+      "panelBottom": 1340.390625,
+      "paletteBottom": 953.390625,
+      "panelWidth": 292,
+      "panelScrollWidth": 292,
+      "panelScrollHeight": 1037,
+      "menuWidth": 310,
+      "menuScrollWidth": 310,
+      "menuHeight": 1021,
+      "menuScrollHeight": 1299,
+      "childrenContained": true
+    }
+  ],
+  "errors": []
+}

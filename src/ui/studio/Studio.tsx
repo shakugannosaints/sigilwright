@@ -2,7 +2,7 @@ import { SidePanel, usePanelLayout } from '../kit/SidePanel'
 import { useDevice } from '../kit/device'
 import { TouchSelection } from '../kit/TouchSelection'
 import { useDismiss } from '../kit/useDismiss'
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { R } from '../../core/registry'
 import { cleanOverlaps, deleteShapes, duplicateShapes, moveShapes, sameDoc, withoutShapeNames } from '../../core/sigil/ops'
 import { copySelection, cutSelection, hasClip, insertable, insertDesign, pasteClip, useClip } from './clipboard'
@@ -241,6 +241,17 @@ function PlanarStudio() {
   const settings = useUI(s => s.settings)
   const [fitTick, setFitTick] = useState(0)
   const [commandOpen, setCommandOpen] = useState(false)
+  const topRef = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    if (!mobile) return
+    const top = topRef.current!
+    const update = () => top.style.setProperty('--studio-menu-top', `${top.getBoundingClientRect().bottom}px`)
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(top); observer.observe(top.parentElement!)
+    window.addEventListener('scroll', update, true)
+    return () => { observer.disconnect(); window.removeEventListener('scroll', update, true); top.style.removeProperty('--studio-menu-top') }
+  }, [mobile])
 
   const dependenciesReady = designDependenciesReady(game, st.doc, st.designId)
   const solving = solveEnabled
@@ -401,7 +412,7 @@ function PlanarStudio() {
     // Derive this from the same tool state as Toolbar. A descendant :has()
     // would invalidate the whole editor when hover overlays add/remove SVG nodes.
     <div className="view studio" data-panel-layout="studio" data-paint-mode={st.tool === 'paint'} style={panelStyle}>
-      <div className="studio-top">
+      <div className="studio-top" ref={topRef}>
         {!mobile && <>
         <DesignMenu onPick={id => useUI.getState().openStudio(id)} />
         <InsertMenu />

@@ -1,0 +1,26 @@
+{
+  "engine": "chromium",
+  "browser": "157.0.4341.46",
+  "baseline": true,
+  "checks": [
+    "Reported overflow reproduced",
+    "No unhandled browser errors"
+  ],
+  "layouts": [
+    {
+      "label": "390/844/zh/1",
+      "panelHeight": 240,
+      "panelBottom": 490,
+      "paletteBottom": 584,
+      "panelWidth": 318,
+      "panelScrollWidth": 318,
+      "panelScrollHeight": 419,
+      "menuWidth": 318,
+      "menuScrollWidth": 336,
+      "menuHeight": 400,
+      "menuScrollHeight": 522,
+      "childrenContained": false
+    }
+  ],
+  "errors": []
+}
