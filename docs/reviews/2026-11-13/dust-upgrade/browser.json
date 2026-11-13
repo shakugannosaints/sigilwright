@@ -1,0 +1,16 @@
+{
+  "browser": "157.0.4341.46",
+  "before": {
+    "level": 0,
+    "multiplier": "1",
+    "dust": "100"
+  },
+  "after": {
+    "level": 1,
+    "multiplier": "1.15",
+    "dust": "0",
+    "ratio": 1.15
+  },
+  "errors": [],
+  "passed": true
+}

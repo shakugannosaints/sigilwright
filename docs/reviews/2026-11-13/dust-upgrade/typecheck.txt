@@ -1,0 +1,3 @@
+
+> sigilwright@0.4.0.7 typecheck D:\games\sigilwright
+> tsc --noEmit
