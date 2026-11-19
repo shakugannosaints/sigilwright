@@ -1,3 +1,4 @@
+import { Tip } from '../kit/Tip'
 import { useId, useRef, useState } from 'react'
 import { t, useLocale, type Locale } from '../../i18n'
 import { useUI } from '../store'
@@ -19,10 +20,12 @@ export function LanguagePicker() {
   return <div className="language-picker" {...dismiss} onKeyDown={e => {
     if (e.key === 'Escape') { e.stopPropagation(); setOpen(false); trigger.current?.focus() }
   }}>
-    <button ref={trigger} type="button" className="btn ghost icon language-toggle"
-      aria-label={t('settings.language')} title={t('settings.language')}
-      aria-expanded={open} aria-controls={open ? id : undefined}
-      onClick={() => setOpen(v => !v)}><Icon name="globe" size={18} /></button>
+    <Tip content={t('settings.language')}>
+      <button ref={trigger} type="button" className="btn ghost icon language-toggle"
+        aria-label={t('settings.language')}
+        aria-expanded={open} aria-controls={open ? id : undefined}
+        onClick={() => setOpen(v => !v)}><Icon name="globe" size={18} /></button>
+    </Tip>
     {open && <div id={id} className="language-menu panel" role="group" aria-label={t('settings.language')}>
       {languages.map(language => <button key={language.value} type="button"
         lang={language.value} className={`language-option ${locale === language.value ? 'on' : ''}`}

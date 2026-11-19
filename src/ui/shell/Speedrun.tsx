@@ -1,4 +1,4 @@
-import { GlossaryText, Help } from '../kit/Tip'
+import { GlossaryText, Help, Tip } from '../kit/Tip'
 import { useState } from 'react'
 import { R } from '../../core/registry'
 import { speedrunTime, type SpeedrunAction } from '../../core/economy/speedrun'
@@ -16,9 +16,9 @@ export function SpeedrunBadge() {
   const open = useUI(s => s.setModal)
   const run = game.state.speedrun
   if (!run) return null
-  return <button className="btn ghost sm speedrun-badge mono" onClick={() => open({ kind: 'speedrun' })} title={t('speedrun.open')} aria-label={t('speedrun.open')}>
+  return <Tip content={t('speedrun.open')}><button className="btn ghost sm speedrun-badge mono" onClick={() => open({ kind: 'speedrun' })} aria-label={t('speedrun.open')}>
     {t('speedrun.name')} · {speedrunTime(run.finishedAt ?? run.elapsed)}
-  </button>
+  </button></Tip>
 }
 
 function actionText(action: SpeedrunAction): string {

@@ -92,40 +92,43 @@ export function ResourceBar() {
     }} onPointerUp={() => finish()} onPointerCancel={() => finish(true)} onLostPointerCapture={() => finish(true)}>
     <ol id={listId} className="resource-list" hidden={collapsed}>
       {!collapsed && order.map(id => <li key={id} className={`resource-cell ${active === id ? 'dragging' : ''}`} data-resource={id} data-res={id}>
-        <button type="button" className="resource-grip" aria-label={t('resource.order.drag', { name: t(`res.${id}`) })}
-          title={t('resource.order.help')} aria-pressed={active === id}
-          onPointerDown={e => {
-            if (e.button !== 0) return
-            e.preventDefault(); e.stopPropagation()
-            e.currentTarget.focus()
-            useTipStore.getState().clear()
-            drag.current = { id, pointer: e.pointerId, order: [...available], x: e.clientX, y: e.clientY, moved: false }
-            setPreview([...available]); setActive(id)
-            bar.current!.setPointerCapture(e.pointerId)
-          }} onKeyDown={e => {
-            const index = order.indexOf(id)
-            const target = e.key === 'Home' ? 0 : e.key === 'End' ? order.length - 1
-              : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? index - 1 : e.key === 'ArrowRight' || e.key === 'ArrowDown' ? index + 1 : undefined
-            if (target === undefined) return
-            e.preventDefault(); e.stopPropagation()
-            write(moveResource(order, id, target), id)
-          }}><Icon name="grip" size={12} /></button>
+        <Tip content={t('resource.order.help')}>
+          <button type="button" className="resource-grip" aria-label={t('resource.order.drag', { name: t(`res.${id}`) })} aria-pressed={active === id}
+            onPointerDown={e => {
+              if (e.button !== 0) return
+              e.preventDefault(); e.stopPropagation()
+              e.currentTarget.focus()
+              useTipStore.getState().clear()
+              drag.current = { id, pointer: e.pointerId, order: [...available], x: e.clientX, y: e.clientY, moved: false }
+              setPreview([...available]); setActive(id)
+              bar.current!.setPointerCapture(e.pointerId)
+            }} onKeyDown={e => {
+              const index = order.indexOf(id)
+              const target = e.key === 'Home' ? 0 : e.key === 'End' ? order.length - 1
+                : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? index - 1 : e.key === 'ArrowRight' || e.key === 'ArrowDown' ? index + 1 : undefined
+              if (target === undefined) return
+              e.preventDefault(); e.stopPropagation()
+              write(moveResource(order, id, target), id)
+            }}><Icon name="grip" size={12} /></button>
+        </Tip>
         <ResourceValue id={id} />
       </li>)}
     </ol>
-    {!collapsed && <button type="button" className="resource-reset btn ghost icon sm" disabled={!Array.isArray(saved) || !saved.length} title={t('settings.resourceOrder.reset')}
-      aria-label={t('settings.resourceOrder.reset')} onClick={() => useUI.getState().setSettings({ resourceOrder: [] })}><Icon name="undo" size={14} /></button>}
-    <button type="button" className="resource-toggle" aria-expanded={!collapsed} aria-controls={listId}
-      aria-label={t(collapsed ? 'resource.bar.expand' : 'resource.bar.collapse')} title={t(collapsed ? 'resource.bar.expand' : 'resource.bar.collapse')}
-      onKeyDown={e => e.stopPropagation()} onClick={() => {
-        finish(true)
-        useTipStore.getState().clear()
-        if(short)setExpanded(collapsed)
-        else useUI.getState().setSettings({ resourceBarCollapsed: !collapsed })
-      }}>
-      <Icon name={collapsed ? 'chevronDown' : 'chevronUp'} size={14} />
-      {collapsed && <span>{t('resource.bar')}</span>}
-    </button>
+    {!collapsed && <Tip content={t('settings.resourceOrder.reset')}><button type="button" className="resource-reset btn ghost icon sm" disabled={!Array.isArray(saved) || !saved.length}
+      aria-label={t('settings.resourceOrder.reset')} onClick={() => useUI.getState().setSettings({ resourceOrder: [] })}><Icon name="undo" size={14} /></button></Tip>}
+    <Tip content={t(collapsed ? 'resource.bar.expand' : 'resource.bar.collapse')}>
+      <button type="button" className="resource-toggle" aria-expanded={!collapsed} aria-controls={listId}
+        aria-label={t(collapsed ? 'resource.bar.expand' : 'resource.bar.collapse')}
+        onKeyDown={e => e.stopPropagation()} onClick={() => {
+          finish(true)
+          useTipStore.getState().clear()
+          if(short)setExpanded(collapsed)
+          else useUI.getState().setSettings({ resourceBarCollapsed: !collapsed })
+        }}>
+        <Icon name={collapsed ? 'chevronDown' : 'chevronUp'} size={14} />
+        {collapsed && <span>{t('resource.bar')}</span>}
+      </button>
+    </Tip>
     <span className="sr-only" role="status">{announcement}</span>
   </section>
 }

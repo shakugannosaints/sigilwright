@@ -6,7 +6,7 @@ import { BOUNDARY_PAINT_ID, editPaint } from '../../core/paint/edit'
 import { paintContext } from '../../core/paint/progression'
 import { game } from '../runtime'
 import { t, useLocale } from '../../i18n'
-import { GlossaryText, Help } from '../kit/Tip'
+import { GlossaryText, Help, Tip } from '../kit/Tip'
 import { ELEMENT_COLORS } from '../../core/elements'
 import './paint.css'
 
@@ -54,13 +54,13 @@ function PaintLawGroup({lines,highlight}:{lines:PaintLine[];highlight?:(ids:stri
       {reason&&<small className="dim">{t('coating.reason.'+reason)}</small>}
     </summary>
     {open&&<div className="paint-law-details">
-      {lines.slice(current*PAGE_SIZE,(current+1)*PAGE_SIZE).map((line,i)=><button className="paint-evidence" key={current*PAGE_SIZE+i} disabled={!highlight||!line.ids.length} onClick={()=>highlight?.(line.ids)} title={t('coating.select')}>
+      {lines.slice(current*PAGE_SIZE,(current+1)*PAGE_SIZE).map((line,i)=><Tip key={current*PAGE_SIZE+i} content={t('coating.select')}><button className="paint-evidence" disabled={!highlight||!line.ids.length} onClick={()=>highlight?.(line.ids)}>
         <span>{t('coating.relation',{n:current*PAGE_SIZE+i+1})}{line.element?' · '+t('res.'+line.element):''}</span>
         <small>{t('coating.score',{n:pct(line.score)})} · {t('coating.potential',{n:pct(line.gain)})}</small>
         {line.correspondence&&<small>{t('coating.correspondence',{units:pct(line.correspondence.units),ring:pct(line.correspondence.ring)})}</small>}
         {line.fusionCoverage&&<small>{t('coating.fusionCoverage',{area:pct(line.fusionCoverage.area),band:pct(line.fusionCoverage.band)})}</small>}
         {line.reason&&<small className="dim">{t('coating.reason.'+line.reason)}</small>}
-      </button>)}
+      </button></Tip>)}
       {last>0&&<nav className="paint-pages" aria-label={t('coating.details')}>
         <button className="btn ghost sm" disabled={!current} onClick={()=>setPage(current-1)}>{t('studio.geometry.previousPage')}</button>
         <span className="mono">{current+1}/{last+1}</span>

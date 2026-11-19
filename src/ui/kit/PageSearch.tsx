@@ -1,3 +1,4 @@
+import { Tip } from './Tip'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { create } from 'zustand'
 import { t, useLocale } from '../../i18n'
@@ -90,9 +91,9 @@ function pageItems(): SearchItem[] {
 
 export function SearchButton() {
   useLocale()
-  return <button className="btn ghost icon" aria-label={t('search.open')} title={`${t('search.open')} · Ctrl+F`} onClick={openPageSearch}>
+  return <Tip content={`${t('search.open')} · Ctrl+F`}><button className="btn ghost icon" aria-label={t('search.open')} onClick={openPageSearch}>
     <Icon name="search" />
-  </button>
+  </button></Tip>
 }
 
 export function PageSearch() {

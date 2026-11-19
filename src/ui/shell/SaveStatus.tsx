@@ -1,3 +1,4 @@
+import { Tip } from '../kit/Tip'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { t, useLocale } from '../../i18n'
 import { exportSave } from '../../core/save/save'
@@ -16,8 +17,8 @@ function statusText(status: ReturnType<typeof saveStatus>) {
 export function SaveStatusButton() {
   useLocale()
   const label=t('settings.slots.title')
-  return <button className="btn ghost icon save-status-button" aria-label={label} title={label}
-    onClick={() => useUI.getState().setModal({ kind: 'settings', tab: 'save' })}><Icon name="save" size={17} /></button>
+  return <Tip content={label}><button className="btn ghost icon save-status-button" aria-label={label}
+    onClick={() => useUI.getState().setModal({ kind: 'settings', tab: 'save' })}><Icon name="save" size={17} /></button></Tip>
 }
 
 /** Write details are shown only when the player opens save management. */

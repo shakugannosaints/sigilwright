@@ -114,7 +114,7 @@ export function Tip({ content, children, delay = 320, label }: { content: ReactN
   const inside = useRef(false)
   const anchor = useRef<TipPoint | undefined>(undefined)
   useEffect(() => () => { window.clearTimeout(timer.current); useTipStore.getState().hide(owner) }, [owner])
-  if (!isValidElement(children)) return children
+  if (!content || !isValidElement(children)) return children
   const resolve = () => {
     const resolved = typeof content === 'function' ? (content as () => ReactNode)() : content
     return typeof resolved === 'string' && (resolved.length > 120 || resolved.includes('\n'))
@@ -221,7 +221,7 @@ function TipWindowView({ window: w, pinned, order }: { window: TipWindow; pinned
     onPointerEnter={holdTip} onPointerLeave={e => { if (!pinned) leaveTip(w.owner, { x: e.clientX, y: e.clientY }, e.currentTarget.getBoundingClientRect()) }}
     onKeyDown={e => { e.stopPropagation(); if (e.key === 'Escape') { e.preventDefault(); useTipStore.getState().close(w.id) } }}>
     <div className="tip-actions">
-      {pinned ? <span className="tip-pin-label">{t('glossary.pinned')}</span> : <button type="button" className="btn ghost sm tip-pin" aria-label={t('glossary.pin')} title={t('glossary.pin')} onClick={() => { holdTip(); useTipStore.getState().pin(w.id, pos.left, pos.top) }}><Icon name="pin" size={14} />{t('glossary.pin.short')}</button>}
+      {pinned ? <span className="tip-pin-label">{t('glossary.pinned')}</span> : <Tip content={t('glossary.pin')}><button type="button" className="btn ghost sm tip-pin" aria-label={t('glossary.pin')} onClick={() => { holdTip(); useTipStore.getState().pin(w.id, pos.left, pos.top) }}><Icon name="pin" size={14} />{t('glossary.pin.short')}</button></Tip>}
       <button type="button" className="btn ghost sm" aria-label={t('glossary.close')} onClick={() => useTipStore.getState().close(w.id)}><Icon name="close" size={14} /></button>
     </div>
     <div className="tip-content">{w.content}</div>

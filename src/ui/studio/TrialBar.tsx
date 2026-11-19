@@ -67,7 +67,7 @@ export function TrialBar({ id, res, pending = false }: { id: string; res?: Trial
           <span className="eyebrow">{statName(def.reward.stat)}</span>
           <span className="mono tr-num">{fmtMul(rewardNow)}{better && <><span className="dim"> → </span><span className="gold">{fmtMul(rewardNext)}</span></>}{rewardNow >= (def.reward.cap ?? 3) && <> {t('trial.reward.capped')}</>}</span>
         </div>
-        <button className="btn primary tr-go" disabled={pending || !better} title={pending ? t('studio.analyzing') : undefined} onClick={submit}>{t('trial.submit')}</button>
+        <Tip content={pending ? t('studio.analyzing') : undefined}><button className="btn primary tr-go" disabled={pending || !better} onClick={submit}>{t('trial.submit')}</button></Tip>
       </div>
       {res?.processing && <div className="tr-rules tr-production mono" data-trial-production>
         {res.processing.rows.map(row => <span className="chip" key={row.recipe}>{t(`res.ink.${row.recipe}`)} · E {fmtMul(row.E)} · Y {fmtMul(row.Y)}</span>)}

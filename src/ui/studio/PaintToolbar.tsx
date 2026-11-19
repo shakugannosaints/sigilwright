@@ -8,7 +8,7 @@ import { shapesFrame } from '../../core/sigil/ops'
 import { t, useLocale } from '../../i18n'
 import { game } from '../runtime'
 import { useUI } from '../store'
-import { Help } from '../kit/Tip'
+import { Help, Tip } from '../kit/Tip'
 import { Icon } from '../kit/Icon'
 import { useEditorState } from './studioStore'
 import type { PaintResult } from '../../core/paint/types'
@@ -49,17 +49,17 @@ export function PaintToolbar({result}:{result?:PaintResult}) {
       <strong>{t('paint.editor.title')}</strong><span className="paint-mobile-current" style={{color}}>{t('res.'+p.color)}</span><Help title={t('paint.editor.title')} article="painting">{t('paint.editor.help')}</Help>
       <button className="btn ghost sm" data-paint-stars onClick={()=>{useUI.setState({starSky:'paintDust',starFocus:'s.paintDust.entry'});useUI.getState().setView('stars')}}>{t('coating.starLink')}</button>
     </header>
-    <div className="paint-owner" title={st.name}><span>{t('paint.editor.editing')}</span><strong>{st.name}</strong>{st.designId&&<span className="mono">#{st.designId.slice(1)}</span>}</div>
+    <Tip content={st.name}><div className="paint-owner"><span>{t('paint.editor.editing')}</span><strong>{st.name}</strong>{st.designId&&<span className="mono">#{st.designId.slice(1)}</span>}</div></Tip>
     {st.paintReturn&&<button className="btn ghost sm paint-return" onClick={()=>{st.set({paintOpenDesign:st.paintReturn!.id});useUI.getState().openStudio(st.paintReturn!.id)}}>{t('paint.editor.returnParent',{name:st.paintReturn.name})}</button>}
     <div className="paint-tool-buttons" role="group" aria-label={t('paint.editor.tools')}>
-      {(['fill','stroke','picker'] as const).map((mode,i)=><button key={mode} className={`paint-tool ${p.mode===mode&&!p.erase?'on':''}`} data-paint-tool={mode} disabled={mode==='fill'&&!canPaintTool(context,'fill')} aria-pressed={p.mode===mode&&!p.erase} onClick={()=>choose(mode)} title={t('paint.editor.'+mode)}><Icon name={['bucket','brush','eyedropper'][i]} size={18}/><span>{t('paint.editor.'+mode)}</span></button>)}
-      <button className={`paint-tool ${p.erase?'on':''}`} data-paint-tool="erase" aria-pressed={p.erase} onClick={()=>set({mode:p.target,erase:!p.erase})} title={t('paint.editor.erase')}><Icon name="eraser" size={18}/><span>{t('paint.editor.erase')}</span></button>
+      {(['fill','stroke','picker'] as const).map((mode,i)=><Tip key={mode} content={t('paint.editor.'+mode)}><button className={`paint-tool ${p.mode===mode&&!p.erase?'on':''}`} data-paint-tool={mode} disabled={mode==='fill'&&!canPaintTool(context,'fill')} aria-pressed={p.mode===mode&&!p.erase} onClick={()=>choose(mode)}><Icon name={['bucket','brush','eyedropper'][i]} size={18}/><span>{t('paint.editor.'+mode)}</span></button></Tip>)}
+      <Tip content={t('paint.editor.erase')}><button className={`paint-tool ${p.erase?'on':''}`} data-paint-tool="erase" aria-pressed={p.erase} onClick={()=>set({mode:p.target,erase:!p.erase})}><Icon name="eraser" size={18}/><span>{t('paint.editor.erase')}</span></button></Tip>
     </div>
     <div className="paint-color-heading"><span className="paint-current-dot" style={{background:color}}/><strong style={{color}}>{t('res.'+p.color)}</strong><span className="dim">{t(p.erase?'paint.editor.erasing.'+p.target:'paint.editor.current')}</span></div>
     {context?<><small className="paint-quota mono">{result?.complete&&result.regionsComplete!==false?t('coating.quota',{used:result.used.toFixed(2),budget:result.budget}):t('coating.unresolved')}{result?.complete&&result.dilution<1?' · '+t('coating.effective',{n:Math.round(result.dilution*1000)/10}):''}</small>
       {!context.colors.includes(p.color)&&<small className="dim">{t('paint.editor.colorLocked')}</small>}</>:<small className="dim">{t('paint.editor.studyRequired')}</small>}
     <div className="paint-swatches" role="group" aria-label={t('coating.color')}>
-      {(more&&game.state.flags.ending?[...basic,...ELEMENTS.filter(e=>!basic.includes(e))]:basic).map(e=><button key={e} className={`paint-swatch ${e===p.color?'on':''}`} style={{'--paint-color':ELEMENT_COLORS[e]} as React.CSSProperties} data-paint-color={e} disabled={!context?.colors.includes(e)} aria-label={t('res.'+e)} aria-pressed={e===p.color} title={t('res.'+e)} onClick={()=>set({color:e,erase:false,mode:p.target})}><i/><span>{t('res.'+e)}</span></button>)}
+      {(more&&game.state.flags.ending?[...basic,...ELEMENTS.filter(e=>!basic.includes(e))]:basic).map(e=><Tip key={e} content={t('res.'+e)}><button className={`paint-swatch ${e===p.color?'on':''}`} style={{'--paint-color':ELEMENT_COLORS[e]} as React.CSSProperties} data-paint-color={e} disabled={!context?.colors.includes(e)} aria-label={t('res.'+e)} aria-pressed={e===p.color} onClick={()=>set({color:e,erase:false,mode:p.target})}><i/><span>{t('res.'+e)}</span></button></Tip>)}
       <button className="paint-more" aria-expanded={more} onClick={()=>setMore(!more)}>{t(more?'paint.editor.fewerColors':'paint.editor.moreColors')}</button>
     </div>
     {p.target==='stroke'&&p.mode!=='picker'&&<div className="paint-range-buttons" role="group" aria-label={t('paint.editor.range')}>

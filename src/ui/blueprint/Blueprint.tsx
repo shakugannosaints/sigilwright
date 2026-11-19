@@ -1,4 +1,4 @@
-import { Help } from '../kit/Tip'
+import { Help, Tip } from '../kit/Tip'
 import { SidePanel, usePanelLayout } from '../kit/SidePanel'
 import { noteMenuOpened } from '../kit/touch'
 import { isMobile, useDevice } from '../kit/device'
@@ -6,7 +6,7 @@ import { MobileSheet } from '../kit/MobileSheet'
 import { openContextMenu, type MenuEntry } from '../kit/ContextMenu'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import {
-  Background, BackgroundVariant, ControlButton, Controls, ReactFlow, ReactFlowProvider, applyNodeChanges, useReactFlow,
+  Background, BackgroundVariant, ControlButton, Controls, ReactFlow, ReactFlowProvider, applyNodeChanges, useReactFlow, useStore,
   type Connection, type Edge, type FinalConnectionState, type Node, type NodeChange, type OnConnectStartParams,
 } from '@xyflow/react'
 import { R } from '../../core/registry'
@@ -486,9 +486,7 @@ function Canvas() {
       >
         {/* Dots are centered in a pattern tile by default; offset their centers to the snap origin. */}
         <Background variant={BackgroundVariant.Dots} gap={GRID} offset={[(1 - GRID[0]) / 2, (1 - GRID[1]) / 2]} size={1} color={snap ? 'rgba(232,196,122,0.3)' : 'rgba(232,196,122,0.11)'} />
-        <Controls showInteractive={false} position="bottom-right" fitViewOptions={{ padding: fitPad(), minZoom: FIT_MIN_ZOOM, maxZoom: 1.15, duration: 300 }}>
-          <ControlButton title={t('bp.snap.help')} aria-label={t('bp.snap')} aria-pressed={snap} onClick={toggleSnap}><Icon name="snap" size={16} /></ControlButton>
-        </Controls>
+        <BlueprintControls snap={snap} toggleSnap={toggleSnap} />
       </ReactFlow>
       {touch && <div className="bp-touch-controls" data-longpress="off">
         <TouchSelection enabled={multi} count={sel.size} onToggle={() => { setMulti(!multi); setBoxSelect(false) }}
@@ -542,6 +540,26 @@ function fitPad(extra = 36): number | { left: `${number}px`; right: `${number}px
   return { left: q(left + extra), right: q(right + extra), top: q(extra), bottom: q(extra + 24) }
 }
 export const FIT_MIN_ZOOM = 0.65
+
+function BlueprintControls({ snap, toggleSnap }: { snap: boolean; toggleSnap: () => void }) {
+  const { zoomIn, zoomOut, fitView } = useReactFlow()
+  const minZoomReached = useStore(s => s.transform[2] <= s.minZoom)
+  const maxZoomReached = useStore(s => s.transform[2] >= s.maxZoom)
+  return <Controls showZoom={false} showFitView={false} showInteractive={false} position="bottom-right" aria-label={t('bp.camera')}>
+    <Tip content={t('bp.zoom.in')}>
+      <ControlButton className="react-flow__controls-zoomin" disabled={maxZoomReached} onClick={() => void zoomIn()}><Icon name="plus" size={16} /></ControlButton>
+    </Tip>
+    <Tip content={t('bp.zoom.out')}>
+      <ControlButton className="react-flow__controls-zoomout" disabled={minZoomReached} onClick={() => void zoomOut()}>−</ControlButton>
+    </Tip>
+    <Tip content={t('studio.fit')}>
+      <ControlButton className="react-flow__controls-fitview" onClick={() => void fitView({ padding: fitPad(), minZoom: FIT_MIN_ZOOM, maxZoom: 1.15, duration: 300 })}><Icon name="fit" size={16} /></ControlButton>
+    </Tip>
+    <Tip content={t('bp.snap.help')}>
+      <ControlButton aria-label={t('bp.snap')} aria-pressed={snap} onClick={toggleSnap}><Icon name="snap" size={16} /></ControlButton>
+    </Tip>
+  </Controls>
+}
 
 export function Blueprint() {
   const mobile = useDevice(d => d.mobile)

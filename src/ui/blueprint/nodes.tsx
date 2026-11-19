@@ -126,18 +126,26 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
             <>
               <div className="bpn-stat"><span className="dim">m</span><span className="mono">{multiplier === undefined ? '…' : fmtMul(multiplier)}</span></div>
               {ELEMENTS.filter(e => new Decimal(flow?.info[`in.${e}`] ?? 0).gt(0) && Number(flow?.info[`m.${e}`] ?? 1) > Number(flow?.info.m ?? 1) * (1 + 1e-10)).map(e =>
-                <div key={e} className="bpn-stat" title={t('studio.ink.amp.help')} data-amplifier-element={e}>
-                  <span className="dim">{t('studio.ink.amp.element', { element: t(`res.${e}`) })}</span><span className="mono">{fmtMul(flow!.info[`m.${e}`], nf)}</span>
-                </div>)}
+                <Tip key={e} content={t('studio.ink.amp.help')}>
+                  <div className="bpn-stat" data-amplifier-element={e}>
+                    <span className="dim">{t('studio.ink.amp.element', { element: t(`res.${e}`) })}</span><span className="mono">{fmtMul(flow!.info[`m.${e}`], nf)}</span>
+                  </div>
+                </Tip>)}
               <div className="bpn-stat"><span className="dim">T</span><span className="mono">{fmt(game.unitD(flow?.info.T ?? 0), nf, true)}/s</span></div>
               {Number(flow?.info.paintFollow ?? 0) > 0 && <div className="bpn-stat"><span className="dim">{t('coating.ampFollow')}</span><span className="mono">+{(Number(flow?.info.paintFollow)*100).toFixed(2)}%</span></div>}
               <div className="gauge thin"><i style={{ width: `${Number(flow?.info.util ?? 0) * 100}%` }} /></div>
-              <div className="bpn-stat" title={t('bp.amp.chain.help')}><span className="dim">{t('stat.amp.chain')}</span>
-                <span className="mono">{Number(flow?.info.chainDepth ?? 1)} / {Number(flow?.info.chainLimit ?? game.stats.get('amp.chain'))}</span></div>
-              <div className="bpn-stat" title={t('bp.amp.efficiency.help', { d: Number(flow?.info.chainFullDepth ?? game.stats.get('amp.fullDepth')) })}><span className="dim">{t('bp.amp.effective')}</span>
-                <span className="mono">{fmtMul(flow?.info.effectiveM ?? 1)}</span></div>
-              <div className="bpn-stat" title={t('bp.amp.efficiency.help', { d: Number(flow?.info.chainFullDepth ?? game.stats.get('amp.fullDepth')) })}><span className="dim">{t('stat.amp.efficiency')}</span>
-                <span className="mono">{Math.round(Number(flow?.info.chainEfficiency ?? game.stats.get('amp.efficiency')) * 100)}%</span></div>
+              <Tip content={t('bp.amp.chain.help')}>
+                <div className="bpn-stat"><span className="dim">{t('stat.amp.chain')}</span>
+                  <span className="mono">{Number(flow?.info.chainDepth ?? 1)} / {Number(flow?.info.chainLimit ?? game.stats.get('amp.chain'))}</span></div>
+              </Tip>
+              <Tip content={t('bp.amp.efficiency.help', { d: Number(flow?.info.chainFullDepth ?? game.stats.get('amp.fullDepth')) })}>
+                <div className="bpn-stat"><span className="dim">{t('bp.amp.effective')}</span>
+                  <span className="mono">{fmtMul(flow?.info.effectiveM ?? 1)}</span></div>
+              </Tip>
+              <Tip content={t('bp.amp.efficiency.help', { d: Number(flow?.info.chainFullDepth ?? game.stats.get('amp.fullDepth')) })}>
+                <div className="bpn-stat"><span className="dim">{t('stat.amp.efficiency')}</span>
+                  <span className="mono">{Math.round(Number(flow?.info.chainEfficiency ?? game.stats.get('amp.efficiency')) * 100)}%</span></div>
+              </Tip>
               {Number(flow?.info.chainFullDepth ?? game.stats.get('amp.fullDepth')) > 3 && <div className="bpn-note">{t('bp.amp.legacy', { n: Number(flow?.info.chainFullDepth ?? game.stats.get('amp.fullDepth')) })}</div>}
               {new Decimal(flow?.info.chainBlocked ?? 0).gt(0) && <div className="bpn-note">{t('bp.amp.chain.blocked')}</div>}
               {separate && outs.map(p => <div key={p.id} className="bpn-out">
@@ -252,7 +260,7 @@ function RoutingControls({ nodeId, n, max }: { nodeId: string; n: number; max: n
   useLocale()
   const connected = game.state.blueprint.links.some(l => l.from === nodeId && l.fromPort === `o${n}`)
   return <div className="nodrag">
-    <button className="btn sm ghost" disabled={n <= 2 || connected} title={connected ? t('bp.routing.disconnect') : undefined} onClick={() => game.setNodeCfg(nodeId, { n: n - 1 })}>−</button>
+    <Tip content={connected ? t('bp.routing.disconnect') : undefined}><button className="btn sm ghost" disabled={n <= 2 || connected} onClick={() => game.setNodeCfg(nodeId, { n: n - 1 })}>−</button></Tip>
     <span className="mono"> {n} {t('bp.splitter.port')} </span>
     <button className="btn sm ghost" disabled={n >= max} onClick={() => game.setNodeCfg(nodeId, { n: n + 1 })}>+</button>
   </div>

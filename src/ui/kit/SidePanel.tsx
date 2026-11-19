@@ -1,3 +1,4 @@
+import { Tip } from './Tip'
 import { useCallback, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react'
 import { t, useLocale } from '../../i18n'
 import { useUI, type View } from '../store'
@@ -63,20 +64,21 @@ export function SidePanel({ id, title, children }: { id: PanelId; title: string;
     write(state.next)
   }
   if (mobile) return <>{children}</>
+  const toggleLabel = t(pref.collapsed ? 'layout.panel.expand' : 'layout.panel.collapse', { name: title })
   return <div ref={host} className={`side-panel-shell side-${side}`} data-panel={id} data-collapsed={pref.collapsed}>
     <div className="side-panel-content" hidden={pref.collapsed} inert={blueprint && pref.collapsed} {...(id === 'studio.left' ? {} : reading)}>
       <DisplayActivity active={!pref.collapsed}>{children}</DisplayActivity>
     </div>
-    <button className="side-panel-toggle" aria-label={t(pref.collapsed ? 'layout.panel.expand' : 'layout.panel.collapse', { name: title })}
-      title={t(pref.collapsed ? 'layout.panel.expand' : 'layout.panel.collapse', { name: title })} aria-expanded={!pref.collapsed} data-guide-panel={title}
-      onKeyDown={e => e.stopPropagation()}
-      onClick={() => write(pref.width, !pref.collapsed)}>
-      <Icon name={(side === 'left') !== pref.collapsed ? 'chevronLeft' : 'chevronRight'} size={14} />
-      {pref.collapsed && <span>{title}</span>}
-    </button>
-    {!pref.collapsed && spec.min !== spec.max && <div className="side-panel-resize" role="separator" tabIndex={0} aria-orientation="vertical"
-      aria-label={t('layout.panel.resize', { name: title })} aria-valuemin={spec.min} aria-valuemax={spec.max} aria-valuenow={pref.width}
-      title={t('layout.panel.resizeHelp')} onDoubleClick={() => write(spec.width)}
+    <Tip content={toggleLabel}>
+      <button className="side-panel-toggle" aria-expanded={!pref.collapsed} data-guide-panel={title}
+        onKeyDown={e => e.stopPropagation()}
+        onClick={() => write(pref.width, !pref.collapsed)}>
+        <Icon name={(side === 'left') !== pref.collapsed ? 'chevronLeft' : 'chevronRight'} size={14} />
+        {pref.collapsed && <span>{title}</span>}
+      </button>
+    </Tip>
+    {!pref.collapsed && spec.min !== spec.max && <Tip content={t('layout.panel.resizeHelp')}><div className="side-panel-resize" role="separator" tabIndex={0} aria-orientation="vertical"
+      aria-label={t('layout.panel.resize', { name: title })} aria-valuemin={spec.min} aria-valuemax={spec.max} aria-valuenow={pref.width} onDoubleClick={() => write(spec.width)}
       onKeyDown={e => {
         const direction = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0
         if (direction) { e.preventDefault(); e.stopPropagation(); write(Math.max(spec.min, Math.min(spec.max, pref.width + direction * (side === 'left' ? 10 : -10)))) }
@@ -99,6 +101,6 @@ export function SidePanel({ id, title, children }: { id: PanelId; title: string;
         const width = state.width + (e.clientX - state.x) / state.scale * (side === 'left' ? 1 : -1)
         state.next = Math.round(Math.max(state.min, Math.min(state.max, width)))
         state.root.style.setProperty(`--dock-${side}-width`, `${state.next}px`)
-      }} onPointerUp={commitDrag} onPointerCancel={releaseDrag} onLostPointerCapture={releaseDrag} />}
+      }} onPointerUp={commitDrag} onPointerCancel={releaseDrag} onLostPointerCapture={releaseDrag} /></Tip>}
   </div>
 }

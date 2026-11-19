@@ -171,14 +171,14 @@ function DrawingToolbar() {
   const subTargetLabel = (popup: string) => {
     if (st.tool !== 'sub' || pop) return null
     const target = subarrayTarget(st.subDid, st.designId)
-    return <button className="sub-tool-target panel" title={target ? subarrayLabel(target.did, st.designId, st.name) : undefined}
+    return <Tip content={target ? subarrayLabel(target.did, st.designId, st.name) : undefined}><button className="sub-tool-target panel"
       aria-label={`${t('studio.sub.choose')}${target ? `: ${subarrayLabel(target.did, st.designId, st.name)}` : ''}`} onClick={() => setPop(popup)}>
       <span className="dim">{t('studio.sub.target')}</span>
       <span className="sub-tool-name">{target ? target.id === st.designId ? st.name : target.name : t('studio.sub.choose')}</span>
       {target && <span className="dim">#{target.did}</span>}
       {target?.id === st.designId && <span className="sub-self-badge">{t('studio.sub.self')}</span>}
       <Icon name="chevronDown" size={12} />
-    </button>
+    </button></Tip>
   }
   const flatTool = (p: Prim) => (
     <div key={p.id} className="tool-wrap">
@@ -409,19 +409,20 @@ function SubPicker({ inline, onPick }: { inline?: boolean; onPick: () => void })
         const a = subAnalysis(d.id)
         const rate = subarrayRate(d.id)
         return (
-          <button key={d.id} className={`sub-pick-row ${selected?.did === d.did ? 'on' : ''}`} aria-pressed={selected?.did === d.did}
-            title={subarrayLabel(d.did, st.designId, st.name)}
-            onClick={() => { st.set({ subDid: d.did, tool: 'sub' }); onPick(); sfx('tap') }}>
-            <SigilThumb doc={game.state.designs[d.id].doc} analysis={a} size={30} />
-            <span className="sub-pick-info">
-              <span className="sub-pick-name">{d.id === st.designId ? st.name : d.name}</span>
-              <span className="sub-pick-meta">
-                <span>{t('studio.sub.designId', { n: d.did })}</span>
-                {d.id === st.designId && <span className="sub-self-badge">{t('studio.sub.current')}</span>}
-                <span className="sub-pick-rate mono">{rate ? fmtRate(rate, numberFormat()) : t(a ? 'studio.sub.ratePending' : 'studio.solve.unresolved')}</span>
+          <Tip key={d.id} content={subarrayLabel(d.did, st.designId, st.name)}>
+            <button className={`sub-pick-row ${selected?.did === d.did ? 'on' : ''}`} aria-pressed={selected?.did === d.did}
+              onClick={() => { st.set({ subDid: d.did, tool: 'sub' }); onPick(); sfx('tap') }}>
+              <SigilThumb doc={game.state.designs[d.id].doc} analysis={a} size={30} />
+              <span className="sub-pick-info">
+                <span className="sub-pick-name">{d.id === st.designId ? st.name : d.name}</span>
+                <span className="sub-pick-meta">
+                  <span>{t('studio.sub.designId', { n: d.did })}</span>
+                  {d.id === st.designId && <span className="sub-self-badge">{t('studio.sub.current')}</span>}
+                  <span className="sub-pick-rate mono">{rate ? fmtRate(rate, numberFormat()) : t(a ? 'studio.sub.ratePending' : 'studio.solve.unresolved')}</span>
+                </span>
               </span>
-            </span>
-          </button>
+            </button>
+          </Tip>
         )
       })}
     </div>
@@ -538,13 +539,15 @@ function PropsWindow({children}:{children:ReactNode}) {
   },[mobile,scale])
   const finish=(cancel=false)=>{const state=drag.current;drag.current=undefined;if(cancel&&state){moved.current=!!state.before;locate(state.before)}}
   return <div ref={host} className="studio-props panel" style={position?{left:position.x,top:position.y,maxHeight:position.maxHeight,bottom:'auto',right:'auto'}:undefined}>
-    <button type="button" className="props-drag-handle" aria-label={t('studio.props.move')} title={t('studio.props.move')} onDoubleClick={()=>{moved.current=false;locate()}}
-      onKeyDown={e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(e.key))return;e.preventDefault();e.stopPropagation();if(e.key==='Home'){moved.current=false;locate();return}moved.current=true;const step=e.shiftKey?24:8;locate({x:(position?.x??6)+(e.key==='ArrowRight'?step:e.key==='ArrowLeft'?-step:0),y:(position?.y??6)+(e.key==='ArrowDown'?step:e.key==='ArrowUp'?-step:0)})}}
-      onPointerDown={e=>{if(e.button!==0)return;e.preventDefault();e.stopPropagation();const box=host.current!.getBoundingClientRect(),bounds=host.current!.closest('.studio-stage')!.getBoundingClientRect(),zoom=box.width/host.current!.offsetWidth||1;drag.current={x:e.clientX,y:e.clientY,left:(box.left-bounds.left)/zoom,top:(box.top-bounds.top)/zoom,scale:zoom,before:moved.current?position:undefined};e.currentTarget.setPointerCapture(e.pointerId)}}
-      onPointerMove={e=>{const d=drag.current;if(!d)return;e.preventDefault();e.stopPropagation();moved.current=true;locate({x:d.left+(e.clientX-d.x)/d.scale,y:d.top+(e.clientY-d.y)/d.scale})}}
-      onPointerUp={()=>finish()} onPointerCancel={()=>finish(true)} onLostPointerCapture={()=>finish()}>
-      <Icon name="move" size={13}/><span>{t('studio.props')}</span><span className="props-grip" aria-hidden>⠿</span>
-    </button>
+    <Tip content={t('studio.props.move')}>
+      <button type="button" className="props-drag-handle" aria-label={t('studio.props.move')} onDoubleClick={()=>{moved.current=false;locate()}}
+        onKeyDown={e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home'].includes(e.key))return;e.preventDefault();e.stopPropagation();if(e.key==='Home'){moved.current=false;locate();return}moved.current=true;const step=e.shiftKey?24:8;locate({x:(position?.x??6)+(e.key==='ArrowRight'?step:e.key==='ArrowLeft'?-step:0),y:(position?.y??6)+(e.key==='ArrowDown'?step:e.key==='ArrowUp'?-step:0)})}}
+        onPointerDown={e=>{if(e.button!==0)return;e.preventDefault();e.stopPropagation();const box=host.current!.getBoundingClientRect(),bounds=host.current!.closest('.studio-stage')!.getBoundingClientRect(),zoom=box.width/host.current!.offsetWidth||1;drag.current={x:e.clientX,y:e.clientY,left:(box.left-bounds.left)/zoom,top:(box.top-bounds.top)/zoom,scale:zoom,before:moved.current?position:undefined};e.currentTarget.setPointerCapture(e.pointerId)}}
+        onPointerMove={e=>{const d=drag.current;if(!d)return;e.preventDefault();e.stopPropagation();moved.current=true;locate({x:d.left+(e.clientX-d.x)/d.scale,y:d.top+(e.clientY-d.y)/d.scale})}}
+        onPointerUp={()=>finish()} onPointerCancel={()=>finish(true)} onLostPointerCapture={()=>finish()}>
+        <Icon name="move" size={13}/><span>{t('studio.props')}</span><span className="props-grip" aria-hidden>⠿</span>
+      </button>
+    </Tip>
     {children}
   </div>
 }
@@ -769,7 +772,7 @@ export function CommandBar({ onAction, mobileOpen, onMobileOpenChange }: {
     <button type="button" className={`btn ${mobile ? 'primary' : 'sm'}`} disabled={running || !text.trim()} onMouseDown={e => e.preventDefault()} onClick={() => void run()}>{t('studio.cmd.run')}</button>
     {running && <button type="button" className={`btn${mobile ? '' : ' sm'}`} onClick={stop}>{t('studio.cmd.cancel')}</button>}
   </>
-  const status = msg && <span title={msg.text} className={`cmd-msg ${msg.ok ? '' : 'bad'}`} role="status">{msg.text}</span>
+  const status = msg && <Tip content={msg.text}><span className={`cmd-msg ${msg.ok ? '' : 'bad'}`} role="status">{msg.text}</span></Tip>
   if (mobile) return mobileOpen ? <MobileCommandDialog onClose={close}>
     <header className="mobile-command-head"><Icon name="command" /><span className="serif">{t('studio.cmd.title')}</span><span className="spacer" />
       <button type="button" className="btn ghost icon" aria-label={t('studio.cmd.tutorial')} onClick={() => { close(); openWiki({ id: 'console-start' }) }}><span aria-hidden="true">?</span></button>

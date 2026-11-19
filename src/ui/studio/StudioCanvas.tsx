@@ -1,4 +1,5 @@
 import { SIGIL_APPEARANCE as A } from '../sigil/appearance'
+import { Tip } from '../kit/Tip'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { InscriptionRing } from '../sigil/InscriptionRing'
@@ -834,8 +835,8 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
                 <circle cx={c.x} cy={c.y} r={ringPx} className="xf-guide" />
                 <circle cx={c.x} cy={c.y} r={2.5} className="xf-pivot" />
                 <line x1={top.x} y1={top.y} x2={tn.x} y2={tn.y} className="xf-guide" />
-                <circle cx={tn.x} cy={tn.y} r={5} className="handle xf-turn"><title>{t('studio.xf.turn')}</title></circle>
-                <rect x={sc.x - 4.5} y={sc.y - 4.5} width={9} height={9} className="handle xf-scale"><title>{t('studio.xf.scale')}</title></rect>
+                <Tip content={t('studio.xf.turn')}><circle cx={tn.x} cy={tn.y} r={5} className="handle xf-turn" /></Tip>
+                <Tip content={t('studio.xf.scale')}><rect x={sc.x - 4.5} y={sc.y - 4.5} width={9} height={9} className="handle xf-scale" /></Tip>
                 {gesture?.kind === 'xform' && gesture.label && <text x={c.x + 12} y={c.y - 10} className="dim-label">{gesture.label}</text>}
               </g>
             )
