@@ -10,7 +10,7 @@ const out = path.resolve(process.argv[3] ?? 'F:/temp/codex/research-touch')
 const caseIndex = Number(process.env.RESEARCH_CASE ?? 0)
 await mkdir(out, { recursive: true })
 process.env.TEMP = process.env.TMP = process.env.TMPDIR = out
-const browser = await chromium.launch({ channel: 'msedge', headless: true, args: ['--mute-audio'] })
+const browser = await chromium.launch({ channel: 'msedge', headless: true, ignoreDefaultArgs: ['--hide-scrollbars'], args: ['--mute-audio'] })
 const report = { caseIndex, checks: [], events: [], errors: [] }
 const check = (name, ok) => { assert.ok(ok, name); report.checks.push(name); console.log('PASS ' + name) }
 let page
@@ -126,6 +126,17 @@ try {
   await page.mouse.up()
   const mouseAfter = await camera()
   check('desktop mouse drag remains functional', Math.abs(mouseAfter.x - mouseBefore.x) > 30 || Math.abs(mouseAfter.y - mouseBefore.y) > 20)
+  await page.locator('.cx-inspector-switch [data-guide="stage-projects"]').click()
+  const projectsPane = page.locator('.cx-projects'), listToggle = projectsPane.locator('.stage-projects > summary')
+  const textArea = () => projectsPane.evaluate(el => ({ width: el.clientWidth, overflows: el.scrollHeight > el.clientHeight }))
+  const folded = await textArea()
+  await listToggle.click()
+  await projectsPane.locator('.project-card').first().waitFor()
+  const expanded = await textArea()
+  check('opening a scrollable project list preserves text width', !folded.overflows && expanded.overflows && expanded.width === folded.width)
+  await listToggle.click()
+  await projectsPane.locator('.project-card').first().waitFor({ state: 'detached' })
+  assert.deepEqual(await textArea(), folded)
   check('no browser errors', report.errors.length === 0)
 } finally {
   if (page) report.events = await page.evaluate(() => window.touchEvents).catch(() => report.events)
