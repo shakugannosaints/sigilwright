@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>法阵工学 / 阵图工坊样式对照</title>
+  <!-- Open directly for the offline comparison. In Vite, workshop.html?finish=brass,
+       cyanotype or obsidian renders the isolated live studio used for the plates. -->
+  <style>
+    @font-face { font-family: Saira; src: url('./font/Saira.woff') format('woff'); font-weight: 100 900; font-stretch: 50% 125%; font-display: swap; }
+    :root { --ink:#242724; --muted:#535950; --rule:#b7baad; --paper:#efefe7; --accent:#d6e97d; font-family:Saira,'Microsoft YaHei','PingFang SC',sans-serif; color:var(--ink); background:var(--paper); }
+    * { box-sizing:border-box; }
+    body { margin:0; }
+    button, a { font:inherit; color:inherit; }
+    button { padding:0; border:0; background:none; cursor:pointer; }
+    button:focus-visible, a:focus-visible { outline:3px solid currentColor; outline-offset:3px; }
+    button:focus-visible { outline-offset:-4px; }
+    .wrap { max-width:2040px; margin:auto; padding:clamp(22px,3.6vw,70px); }
+    .mast { display:flex; flex-wrap:wrap; justify-content:space-between; gap:20px 30px; align-items:end; border-bottom:2px solid var(--ink); padding-bottom:23px; }
+    .en { font-size:11px; line-height:1.4; letter-spacing:.15em; font-weight:680; font-stretch:125%; }
+    .mast h1 { margin:6px 0 7px; font:760 clamp(28px,2.8vw,53px)/1.2 Saira,'Microsoft YaHei',sans-serif; }
+    .mast p, .notes p { margin:0; color:var(--muted); font-size:14px; line-height:1.7; }
+    .actions, .seg, .switches { display:flex; align-items:center; flex-wrap:wrap; gap:4px; }
+    .actions { gap:10px; }
+    .seg { gap:0; border:1px solid var(--ink); }
+    .seg button, .open-original, .viewer-controls button, .file-link { min-height:44px; padding:8px 14px; font-size:14px; font-weight:650; }
+    .seg button[aria-pressed=true] { color:#f5f5ed; background:var(--ink); }
+    .open-original { border-bottom:1px solid var(--ink); }
+    .open-original:hover, .file-link:hover { background:#dce0d2; }
+    .candidates { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(16px,1.7vw,32px); margin:30px 0 0; }
+    .candidate { min-width:0; border-top:1px solid var(--rule); }
+    .sample-title { display:flex; align-items:center; gap:14px; margin:15px 0 14px; }
+    .index { font-stretch:120%; font-weight:700; font-size:17px; width:36px; height:36px; display:grid; place-items:center; background:var(--ink); color:#fff; }
+    .sample-title .en { color:var(--muted); font-size:10px; }
+    .sample-title h2 { font-size:clamp(19px,1.5vw,26px); margin:0; line-height:1.28; }
+    .material { margin:4px 0 0; font-size:12px; font-weight:550; color:var(--muted); }
+    .shot { display:block; position:relative; width:100%; background:#d5d6cc; border:1px solid var(--rule); }
+    .shot img { display:block; width:100%; aspect-ratio:16/9; object-fit:contain; }
+    .shot:hover, .shot:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+    .device-phone .shot img { aspect-ratio:390/844; height:clamp(360px,50vh,600px); width:100%; }
+    .swatch { display:flex; gap:2px; margin-left:auto; }
+    .swatch i { width:12px; height:20px; background:var(--sw); }
+    .notes { padding-top:12px; }
+    .open-study { display:inline-flex; align-items:center; gap:12px; min-height:44px; font-size:13px; font-weight:700; border-bottom:1px solid var(--ink); }
+    .open-study:hover { background:var(--accent); }
+    .detail { margin-top:23px; border-top:1px solid var(--rule); padding-top:12px; }
+    .detail h3 { color:var(--muted); font-size:12px; font-weight:600; margin:0 0 8px; }
+    .detail-strip { background-color:#d5d6cc; background-repeat:no-repeat; border:1px solid var(--rule); height:clamp(110px,12vw,224px); }
+    .device-phone .detail { display:none; }
+    .viewer { position:fixed; inset:0; margin:0; width:100%; height:100dvh; max-width:none; max-height:none; border:0; padding:0; background:#171a19; color:#eef0e9; }
+    .viewer[open] { display:flex; flex-direction:column; }
+    .viewer::backdrop { background:#171a19; }
+    .viewer-controls { padding:6px clamp(8px,1.4vw,24px); min-height:55px; display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:5px 15px; border-bottom:1px solid #535851; background:#242825; }
+    .viewer-controls button, .file-link { border:0; background:none; color:inherit; text-decoration:none; min-width:44px; }
+    .viewer-controls button[aria-pressed=true] { color:#192018; background:var(--accent); font-weight:750; clip-path:polygon(0 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%); }
+    .viewer-controls button:hover, .viewer-controls .file-link:hover { color:#171a19; background:#d4dacb; }
+    .viewer-end { display:flex; align-items:center; gap:4px; }
+    .viewer-controls .close { border-left:1px solid #6b7067; margin-left:3px; }
+    .frame { margin:0; min-height:0; flex:1; display:flex; align-items:center; justify-content:center; overflow:auto; padding:6px; }
+    .frame img { display:block; max-width:100%; max-height:100%; object-fit:contain; width:auto; height:auto; }
+    .viewer-foot { display:flex; align-items:center; justify-content:space-between; gap:15px; min-height:35px; padding:6px 20px; font-size:12px; color:#c5ccc1; }
+    .key-hint { font-size:11px; }
+    @media (max-width:990px) { .wrap {padding:26px 18px;} .candidates {gap:14px;} .swatch {display:none;} .notes p {font-size:13px;} }
+    @media (max-width:720px) {
+      .wrap {padding:24px 16px;} .mast {padding-bottom:16px;} .candidates {grid-template-columns:1fr; gap:28px; margin-top:22px;}
+      .sample-title {margin-block:12px;} .swatch {display:flex;} .detail {display:none;} .viewer-controls {justify-content:center;}
+      .viewer-controls button,.file-link {padding-inline:8px; font-size:12px;} .key-hint {display:none;} .viewer-foot {justify-content:center;}
+    }
+    @media (prefers-reduced-motion:reduce) { *, *::after, *::before {scroll-behavior:auto;transition:none;animation:none;} }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="mast">
+      <div>
+        <div class="en" lang="en">SIGILWRIGHT / SIGIL STUDIO</div>
+        <h1>阵图工坊样式对照</h1>
+        <p>同一张「六瓣曲线阵」，同一组工坊读数。点开画面可在三个方向和现行界面之间切换。</p>
+      </div>
+      <div class="actions">
+        <div class="seg" role="group" aria-label="画面尺寸">
+          <button data-device="desktop" aria-pressed="true">桌面</button>
+          <button data-device="phone" aria-pressed="false">手机</button>
+        </div>
+        <button class="open-original" data-open="original">查看现行界面 ↗</button>
+      </div>
+    </header>
+    <section class="candidates" aria-label="三个样式方向"></section>
+  </main>
+  <dialog class="viewer" aria-label="阵图工坊画面对照">
+    <div class="viewer-controls">
+      <div class="switches" role="group" aria-label="对照版本"></div>
+      <div class="viewer-end">
+        <a class="file-link" target="_blank" rel="noopener">打开原图 ↗</a>
+        <button class="close" aria-label="关闭画面对照">关闭 ✕</button>
+      </div>
+    </div>
+    <figure class="frame"><img alt=""></figure>
+    <div class="viewer-foot"><span id="caption" aria-live="polite"></span><span class="key-hint">← → 切换　 /　 Esc 关闭</span></div>
+  </dialog>
+  <script>
+    const studies = [
+      {id:'original',key:'0',title:'现行界面',en:'CURRENT',alt:'游戏当前的深蓝金线工坊'},
+      {id:'brass',key:'A',title:'黄铜星盘',en:'BRASS ASTROLABE',material:'暖纸 / 琥珀色选中 / 7 px 切角',colors:['#e9e5d7','#514632','#f2c252'],text:'黄铜分度环托住铭文，浅排线沿六瓣阵形展开，每个阵核各自留白。',alt:'暖白画布中的黄铜星盘，玫瑰线花瓣带有细排线'},
+      {id:'cyanotype',key:'B',title:'靛蓝晒图',en:'CYANOTYPE',material:'靛蓝方格 / 冰青色选中 / 4 px 切角',colors:['#e7edf0','#213e5c','#93e5ed'],text:'白色阵线落在蓝色方格上，界环直径标在图外，解析读数印在浅色纸面。',alt:'连续的靛蓝方格纸、白色法阵线条和浅色解析栏'},
+      {id:'obsidian',key:'C',title:'黑曜刻印',en:'OBSIDIAN INTAGLIO',material:'石墨台面 / 淡紫色选中 / 10 px 切角',colors:['#242329','#dcd8d2','#d0bafa'],text:'深色台面托起银灰印盘。花瓣用密排线压暗，外圈留给反白的游戏铭文。',alt:'石墨黑工坊中的银灰印盘，六瓣刻纹与反白铭文'}
+    ]
+    const candidates = document.querySelector('.candidates')
+    const viewer = document.querySelector('.viewer')
+    const frame = document.querySelector('.frame img')
+    const switches = document.querySelector('.switches')
+    let device = 'desktop'
+    let chosen = studies[1]
+    function imageFile(id) { return 'plates/' + id + (device === 'phone' ? '-phone' : '') + '.png' }
+    for (const s of studies.slice(1)) {
+      const card = document.createElement('article')
+      card.className = 'candidate'
+      card.innerHTML = `<header class="sample-title"><span class="index">${s.key}</span><div><div class="en" lang="en">${s.en}</div><h2>${s.title}</h2><p class="material">${s.material}</p></div><span class="swatch" aria-hidden="true">${s.colors.map(c=>'<i style="--sw:'+c+'"></i>').join('')}</span></header>
+        <button class="shot" data-open="${s.id}" aria-label="放大${s.title}"><img data-plate="${s.id}" alt="${s.alt}"></button>
+        <div class="notes"><p>${s.text}</p><button class="open-study" data-open="${s.id}" aria-label="打开${s.title}画面对照">放大对照 <span aria-hidden="true">↗</span></button></div>
+        <div class="detail"><h3>盘缘与铭文 / 同一处局部</h3><div class="detail-strip" aria-hidden="true"></div></div>`
+      const strip = card.querySelector('.detail-strip')
+      strip.style.backgroundImage = `url("plates/${s.id}.png")`
+      strip.style.backgroundSize = '1536px 864px'
+      strip.style.backgroundPosition = 'calc(50% + 149px) -148px'
+      candidates.append(card)
+    }
+    for (const s of studies) {
+      const button = document.createElement('button')
+      button.dataset.choose = s.id
+      button.textContent = (s.key === '0' ? '' : s.key + ' / ') + s.title
+      switches.append(button)
+    }
+    function showStudy(id) {
+      chosen = studies.find(s => s.id === id)
+      frame.src = imageFile(id)
+      frame.alt = chosen.alt
+      document.querySelector('.file-link').href = frame.src
+      document.querySelector('#caption').textContent = chosen.title + '　/　' + (device === 'phone' ? '390 × 844' : '1920 × 1080')
+      switches.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.choose === id)))
+    }
+    function setDevice(next) {
+      device = next
+      document.body.classList.toggle('device-phone', next === 'phone')
+      document.querySelectorAll('[data-device]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.device === next)))
+      document.querySelectorAll('[data-plate]').forEach(img => img.src = imageFile(img.dataset.plate))
+    }
+    document.addEventListener('click', event => {
+      const button = event.target.closest('button')
+      if (!button) return
+      if (button.dataset.device) setDevice(button.dataset.device)
+      if (button.dataset.open) {
+        showStudy(button.dataset.open)
+        viewer.showModal()
+        switches.querySelector('[aria-pressed="true"]').focus()
+      }
+      if (button.dataset.choose) showStudy(button.dataset.choose)
+      if (button.classList.contains('close')) viewer.close()
+    })
+    viewer.addEventListener('keydown', event => {
+      const step = { ArrowLeft:-1, ArrowRight:1 }[event.key]
+      if (!step) return
+      event.preventDefault()
+      showStudy(studies[(studies.indexOf(chosen) + step + studies.length) % studies.length].id)
+      switches.querySelector('[aria-pressed="true"]').focus()
+    })
+    setDevice('desktop')
+  </script>
+</body>
+</html>

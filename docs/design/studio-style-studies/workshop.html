@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>法阵工学 · 阵图工坊小样</title>
+  <script>
+    // This page uses the game's editor against an in-memory save slot.
+    const memory = new Map()
+    Object.defineProperty(window, 'localStorage', { value: {
+      getItem: key => memory.get(key) ?? null,
+      setItem: (key, value) => memory.set(key, String(value)),
+      removeItem: key => memory.delete(key),
+    } })
+    Object.defineProperty(window, 'indexedDB', { value: undefined })
+    const finish = new URLSearchParams(location.search).get('finish')
+    if (['brass', 'cyanotype', 'obsidian'].includes(finish)) {
+      document.documentElement.dataset.finish = finish
+      // Use the editor's vector drawing path for the three ink treatments.
+      Object.defineProperty(window, 'OffscreenCanvas', { value: undefined })
+    }
+  </script>
+</head>
+<body>
+  <canvas id="game" aria-hidden="true"></canvas><div id="ui"></div>
+  <script type="module" src="./scene.tsx"></script>
+</body>
+</html>
