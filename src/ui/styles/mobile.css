@@ -237,20 +237,22 @@
 .is-mobile .cx-tabs .tab { flex: none; }
 .is-mobile .cx-body { padding-bottom: var(--sheet-bar); }
 /* The tree's measured frame must exclude the resting detail drawer. */
+.is-mobile .cx-research-view { --sheet-bar: max(46px, 2.5rem); }
 .is-mobile .cx-research-workspace { margin-bottom: calc(var(--sheet-bar) + 2px); }
 .is-mobile .cx-research-canvas { padding-bottom: 0; }
 .is-mobile .cx-tools { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
 .is-mobile .project-research-link, .is-mobile .cx-projects :is(summary, .btn) { min-height: 44px; }
 .is-mobile .cx-research-view .m-sheet-bar { padding-top: 2px; }
-.is-mobile .cx-research-view .m-sheet-tab { border-radius: 0; }
+.is-mobile .cx-research-view .m-sheet-tab { flex: auto; border-radius: 0; padding: 0 .35rem; gap: .25rem; line-height: 1.15; letter-spacing: normal; }
 .is-mobile .cx-research-view .m-sheet-tab.on { box-shadow: inset 0 -2px var(--ley); }
+.is-mobile .cx-research-view .cx-quick-research { align-self: center; min-height: 44px; min-width: 4rem; max-width: 38%; padding: .2rem .65rem; }
 /* Short landscape screens share one control row; the closed detail toggle
    belongs in that row instead of reserving another strip below the tree. */
 @media (max-height: 480px) {
-  .is-landscape .cx-research-view { --codex-drawer-width: clamp(10rem, 24vw, 14rem); }
+  .is-landscape .cx-research-view { --codex-drawer-width: min(45%, clamp(15rem, 34vw, 20rem)); }
   .is-landscape .cx-research-view .cx-main {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) var(--codex-drawer-width);
-    grid-template-rows: auto minmax(0, 1fr);
+    grid-template-rows: minmax(var(--sheet-bar), auto) minmax(0, 1fr);
   }
   .is-landscape .cx-research-view .cx-research-workspace { grid-column: 1 / -1; margin-bottom: 0; }
   .is-landscape .cx-research-view .m-sheet:not(.open) { top: 6px; bottom: auto; left: auto; right: 6px; width: var(--codex-drawer-width); }

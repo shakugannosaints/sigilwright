@@ -13,15 +13,22 @@ import { wheelGesture } from './wheelGesture'
  * Changing `resetKey` returns the view home; changing `focus` (a CSS selector) centres that element.
  */
 interface View { x: number; y: number; k: number }
+const transformOf = (v: View) => `translate(${v.x}px, ${v.y}px) scale(${v.k})`
+function displayedView(el: HTMLElement): View {
+  const matrix = new DOMMatrixReadOnly(getComputedStyle(el).transform)
+  return { x: matrix.e, y: matrix.f, k: matrix.a }
+}
 const MARGIN = 48
 const K_MIN = 0.5, K_MAX = 1.6
 const DRAG_PX = 4
 
-export function PanCanvas({ children, fill = false, resetKey, focus, pad = 28, minZoom = K_MIN, className = '' }: {
+export function PanCanvas({ children, fill = false, resetKey, focus, smoothFocus = false, pad = 28, minZoom = K_MIN, className = '' }: {
   children: ReactNode
   fill?: boolean
   resetKey?: unknown
   focus?: { sel: string; nonce: number; align?: 'center' | 'start'; fit?: boolean }
+  /** Animate navigation after the initial focus. */
+  smoothFocus?: boolean
   pad?: number
   minZoom?: number
   className?: string
@@ -35,6 +42,16 @@ export function PanCanvas({ children, fill = false, resetKey, focus, pad = 28, m
   const [moved, setMoved] = useState(false)
   const [grabbing, setGrabbing] = useState(false)
   const focusTracking = useRef({ nonce: undefined as number | undefined, follow: true, zoom: 1 })
+  const motion = useRef<{ animation: Animation; destination: View } | null>(null)
+  const stopMotion = useCallback(() => { motion.current?.animation.cancel(); motion.current = null }, [])
+  const interruptMotion = useCallback(() => {
+    if (!motion.current || !ct.current) return
+    const current = displayedView(ct.current)
+    stopMotion()
+    setView(current)
+    focusTracking.current.follow = false
+    return current
+  }, [stopMotion])
 
   const clamp = useCallback((v: View): View => {
     const { vw, vh, cw, ch } = sizeRef.current
@@ -63,36 +80,48 @@ export function PanCanvas({ children, fill = false, resetKey, focus, pad = 28, m
   useLayoutEffect(() => { setView(v => clamp(v)) }, [size, clamp])
 
   // Home view on reset.
-  useLayoutEffect(() => { measureNow(); setView(clamp({ x: pad, y: pad, k: 1 })); setMoved(false) }, [resetKey]) // eslint-disable-line react-hooks/exhaustive-deps
+  useLayoutEffect(() => {
+    focusTracking.current = { nonce: undefined, follow: true, zoom: 1 }
+    measureNow(); setView(clamp({ x: pad, y: pad, k: 1 })); setMoved(false)
+    return stopMotion
+  }, [resetKey]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Centre a focused element.
-  useEffect(() => {
-    if (!focus || !ct.current) return
-    const requested = focusTracking.current.nonce !== focus.nonce
-    if (requested) focusTracking.current = { nonce: focus.nonce, follow: true, zoom: focusTracking.current.follow ? focusTracking.current.zoom : view.k }
-    // Keep an explicitly fitted target visible while headers/panels settle or resize.
-    // Manual camera movement ends tracking until the next navigation request.
-    if (!focusTracking.current.follow || !requested && !focus.fit) return
-    const el = ct.current.querySelector<HTMLElement>(focus.sel)
-    if (!el) return
-    measureNow()
-    const c = ct.current.getBoundingClientRect(), r = el.getBoundingClientRect()
-    // Normalize using the transform actually measured in the DOM. A queued
-    // resize clamp can change v.k before the updater runs; it is not the scale
-    // of these rectangles. This also accounts for an outer CSS zoom.
-    const scale = c.width / ct.current.offsetWidth
-    if (!(scale > 0) || !r.width || !r.height) return
-    const target = { x: (r.left - c.left) / scale, y: (r.top - c.top) / scale, w: r.width / scale, h: r.height / scale }
-    setView(v => {
-      const { vw, vh } = sizeRef.current
-      const k = focus.fit ? Math.min(focusTracking.current.zoom, Math.max(minZoom, Math.min((vw - 2 * pad) / target.w, (vh - 2 * pad) / target.h))) : v.k
-      if (focus.align === 'start') {
-        return clamp({ k, x: pad - target.x * k, y: pad - target.y * k })
-      }
-      const cx = target.x + target.w / 2, cy = target.y + target.h / 2
-      return clamp({ k, x: vw / 2 - cx * k, y: vh / 2 - cy * k })
+  const centerOn = useCallback((el: Element, animate: boolean, fitZoom?: number, align: 'center' | 'start' = 'center') => {
+    const content = ct.current!
+    const { vw, vh } = measureNow()
+    const c = content.getBoundingClientRect(), r = el.getBoundingClientRect()
+    const scale = c.width / content.offsetWidth // Includes outer CSS zoom and any in-flight canvas transform.
+    if (!(scale > 0) || !r.width || !r.height || !vw || !vh) return
+    const from = displayedView(content)
+    const x = (r.left - c.left) / scale, y = (r.top - c.top) / scale, w = r.width / scale, h = r.height / scale
+    const k = fitZoom === undefined ? from.k : Math.min(fitZoom, Math.max(minZoom, Math.min((vw - 2 * pad) / w, (vh - 2 * pad) / h)))
+    const to = clamp(align === 'start' ? { k, x: pad - x * k, y: pad - y * k }
+      : { k, x: vw / 2 - (x + w / 2) * k, y: vh / 2 - (y + h / 2) * k })
+    const smooth = smoothFocus && animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const ongoing = motion.current?.destination
+    if (smooth && ongoing && Math.abs(ongoing.x - to.x) < 0.5 && Math.abs(ongoing.y - to.y) < 0.5 && Math.abs(ongoing.k - to.k) < 0.001) return
+    stopMotion()
+    setView(to)
+    const distance = Math.hypot(to.x - from.x, to.y - from.y, (to.k - from.k) * Math.min(vw, vh))
+    if (!smooth || distance < 2) return
+    const animation = content.animate([{ transform: transformOf(from) }, { transform: transformOf(to) }], {
+      duration: Math.min(620, 210 + 0.17 * distance), easing: 'cubic-bezier(.42, 0, .24, 1)',
     })
-  }, [focus?.nonce, size]) // eslint-disable-line react-hooks/exhaustive-deps
+    motion.current = { animation, destination: to }
+    animation.onfinish = () => { if (motion.current?.animation === animation) motion.current = null }
+  }, [clamp, minZoom, pad, smoothFocus, stopMotion])
+
+  useLayoutEffect(() => {
+    if (!focus || !ct.current) return
+    const previous = focusTracking.current
+    const requested = previous.nonce !== focus.nonce
+    // An explicit fit follows resizing until the player takes the camera.
+    if (!requested && !(previous.follow && focus.fit)) return
+    const el = ct.current.querySelector(focus.sel)
+    if (!el) return
+    if (requested) focusTracking.current = { nonce: focus.nonce, follow: true, zoom: previous.follow ? previous.zoom : displayedView(ct.current).k }
+    centerOn(el, requested ? previous.nonce !== undefined : !!motion.current, focus.fit ? focusTracking.current.zoom : undefined, focus.align)
+  }, [focus, size, centerOn])
 
   useEffect(() => {
     const frame = vp.current
@@ -101,13 +130,11 @@ export function PanCanvas({ children, fill = false, resetKey, focus, pad = 28, m
       if (!ct.current?.contains(el)) return
       event.preventDefault(); event.stopPropagation()
       focusTracking.current.follow = false
-      measureNow()
-      const c = ct.current.getBoundingClientRect(), r = el.getBoundingClientRect()
-      setView(v => clamp({ k: v.k, x: sizeRef.current.vw / 2 - (r.left - c.left + r.width / 2), y: sizeRef.current.vh / 2 - (r.top - c.top + r.height / 2) }))
+      centerOn(el, true)
     }
     frame?.addEventListener('sw:search-focus', center)
     return () => frame?.removeEventListener('sw:search-focus', center)
-  }, [clamp])
+  }, [centerOn])
 
   // Wheel: pan, or zoom around the cursor with Ctrl / ⌘ (native listener so it can prevent page zoom).
   useEffect(() => {
@@ -115,6 +142,7 @@ export function PanCanvas({ children, fill = false, resetKey, focus, pad = 28, m
     if (!el) return
     const onWheel = (e: WheelEvent) => {
       e.preventDefault()
+      interruptMotion()
       focusTracking.current.follow = false
       const wheel = wheelGesture(e, el.clientHeight)
       if (wheel.zoom) {
@@ -131,7 +159,7 @@ export function PanCanvas({ children, fill = false, resetKey, focus, pad = 28, m
     }
     el.addEventListener('wheel', onWheel, { passive: false })
     return () => el.removeEventListener('wheel', onWheel)
-  }, [clamp])
+  }, [clamp, interruptMotion, minZoom])
 
   // Drag to pan; a press that travels less than DRAG_PX remains a click.
   const drag = useRef<{ id: number; sx: number; sy: number; vx: number; vy: number; live: boolean } | null>(null)
@@ -141,34 +169,36 @@ export function PanCanvas({ children, fill = false, resetKey, focus, pad = 28, m
   const pinch = useRef<{ d: number; mx: number; my: number; v: View } | null>(null)
   const cancelInput = () => { touches.current.clear(); pinch.current = null; drag.current = null; suppressClick.current = false; setGrabbing(false) }
   useEffect(() => {
-    const hidden = () => { if (document.hidden) cancelInput() }
-    window.addEventListener('blur', cancelInput)
+    const leave = () => { interruptMotion(); cancelInput() }
+    const hidden = () => { if (document.hidden) leave() }
+    window.addEventListener('blur', leave)
     window.addEventListener('resize', cancelInput)
-    window.addEventListener('pagehide', cancelInput)
+    window.addEventListener('pagehide', leave)
     document.addEventListener('visibilitychange', hidden)
-    return () => { window.removeEventListener('blur', cancelInput); window.removeEventListener('resize', cancelInput); window.removeEventListener('pagehide', cancelInput); document.removeEventListener('visibilitychange', hidden) }
-  }, [])
-  const pinchStart = () => {
+    return () => { window.removeEventListener('blur', leave); window.removeEventListener('resize', cancelInput); window.removeEventListener('pagehide', leave); document.removeEventListener('visibilitychange', hidden) }
+  }, [interruptMotion])
+  const pinchStart = (current: View) => {
     const [a, b] = [...touches.current.values()]
     const rect = vp.current!.getBoundingClientRect()
-    pinch.current = { d: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)), mx: (a.x + b.x) / 2 - rect.left, my: (a.y + b.y) / 2 - rect.top, v: clamp(view) }
+    pinch.current = { d: Math.max(1, Math.hypot(a.x - b.x, a.y - b.y)), mx: (a.x + b.x) / 2 - rect.left, my: (a.y + b.y) / 2 - rect.top, v: clamp(current) }
     drag.current = null
     suppressClick.current = true
     focusTracking.current.follow = false
     setGrabbing(true)
   }
   const onPointerDown = (e: React.PointerEvent) => {
+    const current = interruptMotion() ?? view
     if (e.pointerType === 'touch') {
       if (e.isPrimary && touches.current.size) cancelInput()
       touches.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
-      if (touches.current.size === 2) { vp.current?.setPointerCapture(e.pointerId); pinchStart(); return }
+      if (touches.current.size === 2) { vp.current?.setPointerCapture(e.pointerId); pinchStart(current); return }
       if (touches.current.size > 2 || pinch.current) return
     }
     if (e.button !== 0 && e.button !== 1) return
     const tag = (e.target as HTMLElement).closest('input, textarea, select, [contenteditable="true"]')
     if (tag) return
     if (e.button === 1) e.preventDefault()
-    drag.current = { id: e.pointerId, sx: e.clientX, sy: e.clientY, vx: view.x, vy: view.y, live: false }
+    drag.current = { id: e.pointerId, sx: e.clientX, sy: e.clientY, vx: current.x, vy: current.y, live: false }
     suppressClick.current = false
   }
   const onPointerMove = (e: React.PointerEvent) => {
@@ -218,7 +248,7 @@ export function PanCanvas({ children, fill = false, resetKey, focus, pad = 28, m
     if (suppressClick.current) { e.stopPropagation(); e.preventDefault(); suppressClick.current = false }
   }
 
-  const home = () => { focusTracking.current.follow = false; setView(clamp({ x: pad, y: pad, k: 1 })); setMoved(false) }
+  const home = () => { stopMotion(); focusTracking.current.follow = false; setView(clamp({ x: pad, y: pad, k: 1 })); setMoved(false) }
   const shown = clamp(view)
   return (
     <div ref={vp} className={`pan-canvas ${grabbing ? 'grabbing' : ''} ${className}`}
@@ -230,7 +260,7 @@ export function PanCanvas({ children, fill = false, resetKey, focus, pad = 28, m
       }}
       onClickCapture={onClickCapture} onAuxClick={e => e.button === 1 && e.preventDefault()}>
       <div ref={ct} className="pan-content"
-        style={{ width: fill ? Math.max(0, size.vw - 2 * pad) : 'max-content', transform: `translate(${shown.x}px, ${shown.y}px) scale(${shown.k})` }}>
+        style={{ width: fill ? Math.max(0, size.vw - 2 * pad) : 'max-content', transform: transformOf(shown) }}>
         {children}
       </div>
       {(moved || shown.k !== 1) && (

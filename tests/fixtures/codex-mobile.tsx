@@ -23,7 +23,7 @@ seeded.state.research = ['r.square', 'r.hex', 'r.segment', 'r.ray', 'r.splitter'
 for (const rule of R.rules.all()) seeded.state.rules[rule.id] = 'mastered'
 for (const res of ['mana', 'insight', 'wind']) seeded.state.res[res] = new Decimal(1e8)
 replaceGame(seeded)
-useUI.setState(s => ({ view: 'codex', codexFocus: 'r.d.lead', settings: { ...s.settings, guide: false, reduceMotion: true, geometrySound: false, music: 0, sfx: 0, uiScale: 1 } }))
+useUI.setState(s => ({ view: 'codex', codexFocus: 'r.d.lead', settings: { ...s.settings, guide: false, reduceMotion: !new URLSearchParams(location.search).has('motion'), geometrySound: false, music: 0, sfx: 0, uiScale: 1 } }))
 
 const cases = [
   { label: '竖屏 390×640', w: 390, h: 640, mobile: true },

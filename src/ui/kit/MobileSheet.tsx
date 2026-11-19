@@ -25,13 +25,14 @@ export const openSheet = (id: string, tab: string | null = 'main') => useSheets.
 
 const SWIPE_PX = 24
 
-export function MobileSheet({ id, peek, children, tabs, readingId, className = '' }: {
+export function MobileSheet({ id, peek, children, tabs, barAction, readingId, className = '' }: {
   id: string
   /** Summary shown in the resting bar (single-panel drawers). */
   peek?: ReactNode
   children?: ReactNode
   /** Several panels sharing the drawer. */
   tabs?: SheetTab[]
+  barAction?: ReactNode
   readingId?: string
   className?: string
 }) {
@@ -67,6 +68,7 @@ export function MobileSheet({ id, peek, children, tabs, readingId, className = '
             {tb.label}
           </button>
         ))}
+        {!active && barAction}
       </div>
       <div className="m-sheet-body" {...reading}>
         {list.map(tb => <div key={tb.id} id={`sheet-${id}-${tb.id}`} className="m-sheet-page" data-sheet-tab={tb.id}

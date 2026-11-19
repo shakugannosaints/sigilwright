@@ -54,9 +54,11 @@ function evaluate(ctx: GuideCtx): { step?: GuideStepDef; index: number; total: n
 }
 
 function findAnchor(name: string): HTMLElement | null {
-  // A chosen research on a phone is acted on in its detail drawer.
-  const action = name.startsWith('res-') && document.querySelector<HTMLElement>(`.m-sheet.open [data-research="${CSS.escape(name.slice(4))}"]`)
-  if (action && action.getBoundingClientRect().width > 0) return action
+  if (name.startsWith('res-')) {
+    const id = CSS.escape(name.slice(4))
+    const action = document.querySelector<HTMLElement>(`[data-quick-research="${id}"], .m-sheet.open [data-research="${id}"]`)
+    if (action && action.getBoundingClientRect().width > 0) return action
+  }
   const all = document.querySelectorAll<HTMLElement>(`[data-guide="${CSS.escape(name)}"]`)
   for (const el of all) {
     if (el.closest('[hidden]')) continue

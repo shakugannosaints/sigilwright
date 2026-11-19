@@ -8,7 +8,7 @@ import { MobileSheet, openSheet, useSheets } from '../kit/MobileSheet'
 import { isMobile, useDevice } from '../kit/device'
 import { openContextMenu } from '../kit/ContextMenu'
 import type Decimal from 'break_eternity.js'
-import { useEffect, useId, useMemo, useState } from 'react'
+import { Fragment, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { R } from '../../core/registry'
 import { fmt, fmtMul, fmtQuality, tidyNums } from '../../core/math/format'
 import type { ResearchDef } from '../../core/economy/types'
@@ -41,12 +41,14 @@ import { openWiki, referenceTargetForResearch, referenceTargetForRule, reference
 type Tab = 'research' | 'rules' | 'techniques' | 'named' | 'trials'
 const TABS: ('research' | 'rules' | 'techniques' | 'named')[] = ['research', 'rules', 'techniques', 'named']
 const BRANCHES: ResearchDef['branch'][] = ['form', 'system', 'drafting', 'deepen', 'boundary']
-function Cost({ cost }: { cost: Record<string, number | { toString(): string }> }) {
+function Cost({ cost, compact = false }: { cost: Record<string, Decimal | number>; compact?: boolean }) {
   const nf = useUI(s => s.settings.numberFormat)
   return (
     <span className="cx-cost">
       {Object.entries(cost).map(([k, v]) => (
-        <span key={k} className={`cx-cost-item mono ${game.state.res[k]?.gte(v as number) ? '' : 'short'}`}><ResGlyph id={k} size={13} />{R.resources.get(k)?.resetOn==='never'&&<span>{t('res.'+k)}</span>}{fmt(v as number, nf)}</span>
+        <span key={k} className={`cx-cost-item mono ${game.state.res[k]?.gte(v) ? '' : 'short'}`} title={compact ? t('res.' + k) : undefined}>
+          <ResGlyph id={k} size={13} />{!compact && R.resources.get(k)?.resetOn === 'never' && <span>{t('res.' + k)}</span>}{fmt(v, nf)}
+        </span>
       ))}
     </span>
   )
@@ -73,6 +75,22 @@ function CostTable({ cost }: { cost: Record<string, Decimal | number> }) {
 }
 
 const levelsOf = (r: ResearchDef) => r.levels ?? 1
+
+/** A single explicit purchase, shared by the selected card and the phone's resting bar. */
+function ResearchAction({ research }: { research: ResearchDef }) {
+  useLocale()
+  useTicker(4)
+  const { id } = research
+  if (game.researchMaxed(id) || !game.researchVisible(id) && !game.researchDiscovered(id)) return null
+  const ready = game.researchReady(id)
+  const missing = ready ? costBalanceRows(game, game.researchCost(id)).find(row => row.gap.gt(0)) : undefined
+  const label = !ready ? t('codex.quick.locked') : missing ? t('codex.quick.need', { resource: t(R.resources.must(missing.res).nameKey) })
+    : t(game.researchLevel(id) > 0 ? 'codex.quick.deepen' : 'codex.research')
+  const disabled = !ready || !!missing
+  return <button type="button" className={`btn sm cx-quick-research ${disabled ? '' : 'primary'}`} data-quick-research={id}
+    aria-label={t('codex.quick.action', { name: t(research.nameKey), action: label })} disabled={disabled}
+    onClick={() => { if (game.research(id)) sfx('research') }}>{label}</button>
+}
 const successorsOf = (id?: string) => id ? R.research.all().filter(r => !r.retired && !r.disabled && r.requires.includes(id) && (!r.visibleAfter || game.researchVisible(r.id) || game.researchDiscovered(r.id))) : []
 /** Research entry that deepens a rule, if any. */
 const unlockResearchOf = (rule: string) => R.research.all().find(r => !r.retired && !r.disabled && r.branch !== 'deepen' && ((r.unlocks.rules ?? []).includes(rule) || R.rules.get(rule)?.research === r.id))
@@ -82,6 +100,7 @@ function Branch({ branch, onPick, picked, fresh, onlyReady, focused, related, on
   useLocale()
   const markerId = useId()
   const fontScale = useUI(s => s.settings.fontScale)
+  const mobile = useDevice(s => s.mobile)
   // Ink studies have separate normal-currency and pigment bills. Leave room
   // for all payment rows, including wrapped English names at large font sizes.
   const CW = 188 * fontScale, CH = (branch === 'ink' ? 112 : 86) * fontScale
@@ -127,37 +146,44 @@ function Branch({ branch, onPick, picked, fresh, onlyReady, focused, related, on
           const connected = related.has(r.id)
           const muted = onlyReady && r.id !== focused && r.id !== picked && !connected && !(visible && ready && !maxed)
           const pinned = game.state.pin === r.id
+          const quick = !mobile && picked === r.id && known && !maxed
+          const price = known && !maxed && (discounted ? <span className="cx-discovery-badge">{t('codex.discovery.badge')}</span> : <Cost cost={cost} compact={quick} />)
           return (
-            <button key={r.id} data-guide={`res-${r.id}`} className={`cx-node ${cls} ${L > 0 && !maxed ? 'partial' : ''} ${picked === r.id ? 'picked' : ''} ${connected ? 'related' : ''} ${muted ? 'muted' : ''} ${pinned ? 'pinned' : ''}`} style={{ left: p.x, top: p.y, width: CW, height: CH }}
-              onMouseEnter={() => onFocus(r.id)} onMouseLeave={() => onFocus()} onFocus={() => onFocus(r.id)} onBlur={() => onFocus()}
-              onClick={() => { if (picked === r.id && afford && game.research(r.id)) sfx('research'); else onPick(r.id) }}
-              onContextMenu={e => {
-                e.preventDefault()
-                if (!known) return
-                onPick(r.id)
-                const max = r.levels ?? 1
-                if (maxed) return
-                openContextMenu(e.clientX, e.clientY, [
-                  { label: t(max > 1 && L > 0 ? 'codex.deepen' : 'codex.research'), icon: 'deepen', disabled: !afford, onSelect: () => { if (game.research(r.id)) sfx('research') } },
-                  { label: t(pinned ? 'codex.unpin' : 'codex.pin'), icon: 'goal', onSelect: () => togglePin(game, r.id) },
-                ], t(r.nameKey))
-              }}>
-              {known ? (
-                <>
-                  <div className="cx-node-head">
-                    <Icon name={r.icon} size={16} /><span className="serif">{t(r.nameKey)}</span>
-                    {max > 1 && <span className="cx-lv mono">{L}/{max}</span>}
-                    {maxed && max === 1 && <Icon name="check" size={14} className="cx-check" />}
-                    {pinned && <Icon name="goal" size={12} className="cx-pin-mark" />}
-                    {L === 0 && fresh.has(`r:${r.id}`) && <i className="new-dot" />}
-                  </div>
-                  {!maxed && (discounted ? <span className="cx-discovery-badge">{t('codex.discovery.badge')}</span> : <Cost cost={cost} />)}
-                  {maxed && <span className="cx-done-label">{t(max > 1 ? 'codex.maxed' : 'codex.researched')}</span>}
-                </>
-              ) : (
-                <div className="cx-veil"><span className="serif">？</span><span className="dim">{t(r.gateRule ? 'codex.veiled.rule' : 'codex.veiled')}</span></div>
-              )}
-            </button>
+            <Fragment key={r.id}>
+              <button data-guide={`res-${r.id}`} className={`cx-node ${cls} ${L > 0 && !maxed ? 'partial' : ''} ${picked === r.id ? 'picked' : ''} ${connected ? 'related' : ''} ${muted ? 'muted' : ''} ${pinned ? 'pinned' : ''}`} style={{ left: p.x, top: p.y, width: CW, height: CH }} aria-pressed={picked === r.id}
+                onMouseEnter={() => onFocus(r.id)} onMouseLeave={() => onFocus()} onFocus={() => onFocus(r.id)} onBlur={() => onFocus()}
+                onClick={() => onPick(r.id)}
+                onContextMenu={e => {
+                  e.preventDefault()
+                  if (!known) return
+                  onPick(r.id)
+                  const max = r.levels ?? 1
+                  if (maxed) return
+                  openContextMenu(e.clientX, e.clientY, [
+                    { label: t(max > 1 && L > 0 ? 'codex.deepen' : 'codex.research'), icon: 'deepen', disabled: !afford, onSelect: () => { if (game.research(r.id)) sfx('research') } },
+                    { label: t(pinned ? 'codex.unpin' : 'codex.pin'), icon: 'goal', onSelect: () => togglePin(game, r.id) },
+                  ], t(r.nameKey))
+                }}>
+                {known ? (
+                  <>
+                    <div className="cx-node-head">
+                      <Icon name={r.icon} size={16} /><span className="serif" title={t(r.nameKey)}>{t(r.nameKey)}</span>
+                      {max > 1 && <span className="cx-lv mono">{L}/{max}</span>}
+                      {maxed && max === 1 && <Icon name="check" size={14} className="cx-check" />}
+                      {pinned && <Icon name="goal" size={12} className="cx-pin-mark" />}
+                      {L === 0 && fresh.has(`r:${r.id}`) && <i className="new-dot" />}
+                    </div>
+                    {!quick && price}
+                    {maxed && <span className="cx-done-label">{t(max > 1 ? 'codex.maxed' : 'codex.researched')}</span>}
+                  </>
+                ) : (
+                  <div className="cx-veil"><span className="serif">？</span><span className="dim">{t(r.gateRule ? 'codex.veiled.rule' : 'codex.veiled')}</span></div>
+                )}
+              </button>
+              {quick && <div className="cx-node-footer" style={{ left: p.x, top: p.y + CH, width: CW }}>
+                {price}<ResearchAction research={r} />
+              </div>}
+            </Fragment>
           )
         })}
       </div>
@@ -569,6 +595,8 @@ function ResearchTools({ onJump, onlyReady, setOnlyReady }: { onJump: (b: Resear
 export function Codex() {
   const panelStyle = usePanelLayout('codex')
   const mobile = useDevice(s => s.mobile)
+  const reduceMotion = useUI(s => s.settings.reduceMotion)
+  const wasResearch = useRef(false)
   const projectsSelected = useSheets(s => s.open.codex === 'projects')
   useEffect(() => () => {
     if (useSheets.getState().open.codex === 'projects') openSheet('codex', null)
@@ -584,6 +612,7 @@ export function Codex() {
     openSheet('codex', isMobile() && openDetails ? 'main' : null)
   }
   const [focusOn, setFocusOn] = useState<{ sel: string; nonce: number; align?: 'center' | 'start'; fit?: boolean } | undefined>(() => {
+    if (focus) return undefined
     const first = researchTarget()
     return first ? { sel: `[data-guide="res-${first.id}"]`, nonce: 0, fit: true } : undefined
   })
@@ -594,7 +623,7 @@ export function Codex() {
   }
   const showResearch = (id: string, mode: 'details' | 'locate' | 'passive' = 'details') => {
     setTab('research')
-    if (mode === 'passive') { setPicked(undefined); openSheet('codex', null) } else pickEntry(id, mode === 'details')
+    if (mode === 'passive') { setPicked(undefined); openSheet('codex', null) } else pickEntry(id, mode === 'details' && !wasResearch.current)
     setFocusOn(f => ({ sel: `[data-guide="res-${id}"]`, nonce: (f?.nonce ?? 0) + 1, fit: true }))
   }
   const showRule = (id: string) => { setTab('rules'); pickEntry(id); setFocusOn(f => ({ sel: `[data-rule="${id}"]`, nonce: (f?.nonce ?? 0) + 1 })) }
@@ -602,7 +631,7 @@ export function Codex() {
     items: codexSearchItems(game, tab, id => tab === 'named' ? useUI.getState().focusCodex(id) : showResearch(id), showRule),
   }), [tab, gv, locale])
   usePageSearchSource(searchSource)
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!focus) return
     const rule = R.rules.get(focus)
     if (rule) {
@@ -620,6 +649,8 @@ export function Codex() {
     } else if (R.techniques.get(focus)) { setTab('techniques'); setPicked(undefined) }
     useUI.setState({ codexFocus: undefined, codexFocusPassive: false })
   }, [focus, passiveFocus])
+  // A deep link on entry may open phone details. Later links keep the moving tree in view.
+  useEffect(() => { wasResearch.current = tab === 'research' }, [tab])
   // Opening the codex clears the navigation badge. Entries that were new during this
   // visit stay marked until the codex closes; tab dots lead to the tabs holding them.
   const [fresh, setFresh] = useState<Set<string>>(() => new Set())
@@ -653,8 +684,8 @@ export function Codex() {
         </div>
         {tab === 'research' && <ResearchTools onJump={jumpResearch} onlyReady={onlyReady} setOnlyReady={setOnlyReady} />}
         {tab === 'research' ? <div className="cx-research-workspace">
-          <PanCanvas className="cx-body cx-research-canvas" resetKey={tab} focus={focusOn} pad={12} minZoom={0.25}>
-            <ResearchTree onPick={pickEntry} picked={projectsOpen ? undefined : picked} fresh={fresh} onlyReady={onlyReady} />
+          <PanCanvas className="cx-body cx-research-canvas" resetKey={tab} focus={focusOn} smoothFocus={!reduceMotion} pad={12} minZoom={0.25}>
+            <ResearchTree onPick={id => pickEntry(id, false)} picked={projectsOpen ? undefined : picked} fresh={fresh} onlyReady={onlyReady} />
           </PanCanvas>
         </div> : <PanCanvas className="cx-body" fill resetKey={tab} focus={focusOn}>
           {tab === 'rules' && <RuleCards onPick={pickEntry} picked={picked} fresh={fresh} />}
@@ -665,7 +696,8 @@ export function Codex() {
       </div>
       {side && (
         <SidePanel id="codex.right" title={t(projectsOpen ? 'projects.title' : 'codex.detail')} readingId={projectsOpen ? 'projects' : undefined}>
-          {mobile && tab === 'research' ? <MobileSheet id="codex" readingId={projectsOpen ? 'projects' : undefined} tabs={[
+          {mobile && tab === 'research' ? <MobileSheet id="codex" readingId={projectsOpen ? 'projects' : undefined}
+            barAction={picked && <ResearchAction research={R.research.must(picked)} />} tabs={[
             { id: 'main', label: t('codex.detail'), content: <aside className="cx-side panel">{details}</aside> },
             { id: 'projects', label: projectLabel, guide: 'stage-projects', content: projects },
           ]} /> : <MobileSheet id="codex" peek={<span className="m-peek-title">{t('codex.detail')}</span>}>

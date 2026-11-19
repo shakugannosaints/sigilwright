@@ -51,6 +51,25 @@ it('shows the first research at the start of the connected tree, even before it 
   expect(html).not.toContain('cx-chapter-label')
 })
 
+it('offers a single explicit action on a known unfinished selection, with its current funding state', () => {
+  game.state = new Game().state
+  game.state.flags.altar = 1
+  game.invalidate()
+  expect(tree()).not.toContain('data-quick-research')
+  expect(tree('r.sub')).not.toContain('data-quick-research')
+  const quick = () => tree('r.hex').match(/data-quick-research="r.hex"[^>]*>[^<]*<\/button>/)![0]
+  expect(quick()).toContain(t('codex.quick.locked'))
+  game.state.research.push('r.square')
+  game.invalidate()
+  expect(quick()).toContain(t('codex.quick.need', { resource: t('res.insight') }))
+  expect(quick()).toContain('disabled=""')
+  for (const [id, amount] of Object.entries(game.researchCost('r.hex'))) game.state.res[id] = amount
+  expect(quick()).not.toContain('disabled=""')
+  expect(tree('r.hex').match(/data-quick-research=/g)).toHaveLength(1)
+  expect(game.research('r.hex')).toBe(true)
+  expect(tree('r.hex')).not.toContain('data-quick-research')
+})
+
 it('keeps geometric studies together while coloring purchases move to the star chart', () => {
   game.state = new Game().state
   game.state.flags.altar = 1

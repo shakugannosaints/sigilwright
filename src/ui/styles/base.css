@@ -218,7 +218,7 @@ input, textarea, select { font: inherit; color: inherit; }
 .pan-canvas { position: relative; overflow: hidden; cursor: var(--cursor-grab, grab); touch-action: none; }
 .pan-canvas.grabbing { cursor: var(--cursor-grabbing, grabbing); user-select: none; }
 .pan-canvas.grabbing * { cursor: var(--cursor-grabbing, grabbing) !important; }
-.pan-content { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.pan-content { position: absolute; left: 0; top: 0; transform-origin: 0 0; transition-property: none; will-change: transform; }
 .pan-home { position: absolute; right: 14px; bottom: 14px; gap: 6px; background: var(--glass); border: 1px solid var(--line); backdrop-filter: blur(6px); }
 
 /* ══ R13 · power saving (html.power-saver): still background, flat glass, no idle loops ══ */
