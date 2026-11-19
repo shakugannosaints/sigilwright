@@ -120,10 +120,12 @@ const world = (page, point) => page.locator('[data-studio-layer="geometry"] > g'
   return { x: screen.x, y: screen.y }
 }, point)
 async function waitSaved(page) {
-  await page.waitForFunction(() => document.querySelector('.save-health')?.textContent?.includes('存档已保存'), null, { timeout: 20000 })
+  await page.locator('.save-status-button:visible').click()
+  await page.locator('.save-status-details').getByText(/存档已保存/).waitFor({ timeout: 20000 })
+  await closeModal(page)
 }
 async function exportThroughUI(page, name, requireSolved = false) {
-  await page.locator('.save-health > button').last().click()
+  await page.locator('.save-status-button:visible').click()
   let code, save
   const until = Date.now() + 15000
   do {
@@ -285,7 +287,7 @@ async function run() {
   result.observations.afterReload = { mana: after.res.mana, designId, nodes: after.blueprint.nodes.length, links: after.blueprint.links.length }
   check('Confirmed save reload restores identical work, nodes and wire, with continued production')
   await page.locator('[data-guide="nav-library"]').click()
-  await page.waitForFunction(() => document.querySelector('[data-guide="nav-library"]')?.getAttribute('aria-current') === 'page')
+  await page.locator('.wiki-library').waitFor()
   await shot(page, '07-library-zh')
   check('Chinese knowledge library opens from the production shell')
   assert.deepEqual(result.errors, [], 'browser errors and failed resources are release blockers')

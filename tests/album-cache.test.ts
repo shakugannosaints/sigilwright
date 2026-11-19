@@ -46,11 +46,19 @@ describe('album facts and content identity reuse', () => {
     expect(sameCheck(g, g.state.designOrder[0], 0, 3).geometryOk).toBe(false)
   })
 
-  it('uses one identity pool for all candidates and keeps wallet and renames out of geometry work', () => {
+  it.each([false, true])('uses one identity pool across renames and wallet changes (legacy ID: %s)', legacy => {
     const g = setup()
     for (let i = 0; i < 32; i++) g.createDesign(`candidate ${i}`, circle(.1 + i / 100))
+    if (legacy) {
+      const id = g.createDesign('legacy alias of first candidate', g.state.designs[g.state.designOrder[0]].doc)
+      g.state.designs['el-fire'] = { ...g.state.designs[id], id: 'el-fire' }
+      delete g.state.designs[id]
+      g.state.designOrder = g.state.designOrder.map(did => did === id ? 'el-fire' : did)
+      g.invalidate('flow')
+    }
     g.state.album.push(snapshot(g, g.state.designOrder[0]))
     for (const id of g.state.designOrder) sameCheck(g, id)
+    if (legacy) expect(sameCheck(g, 'el-fire').clash).toHaveLength(1)
     const solve = vi.spyOn(g, 'analysisFor'), geom = vi.spyOn(R.primitives.must('circle'), 'geom')
     g.renameDesign(g.state.designOrder[1], 'renamed')
     g.state.res.insight = new Decimal('1e20')

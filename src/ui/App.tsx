@@ -1,9 +1,7 @@
 import { useLocale } from '../i18n'
 import { ContextMenuHost, useSuppressNativeMenu } from './kit/ContextMenu'
 import { PinPill } from './codex/PinPill'
-import { LeyMap } from './ley/LeyMap'
-import { Album } from './album/Album'
-import { useEffect, useLayoutEffect, useSyncExternalStore } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect, useSyncExternalStore } from 'react'
 import { ELEMENT_COLORS } from '../core/elements'
 import { R } from '../core/registry'
 import { useUI } from './store'
@@ -18,10 +16,7 @@ import { WardRite } from './shell/WardRite'
 import { TipLayer, useTipStore } from './kit/Tip'
 import { Guide } from './guide/Guide'
 import { Title } from './title/Title'
-import { Blueprint } from './blueprint/Blueprint'
 import { Studio } from './studio/Studio'
-import { Codex } from './codex/Codex'
-import { Stars } from './stars/Stars'
 import { createBackground, type Background } from './bg/background'
 import { playTrack, setMusicVolume } from './audio/music'
 import { setSfxVolume } from './audio/sfx'
@@ -34,9 +29,17 @@ import { EntryProgress } from './shell/EntryProgress'
 import { getEntryProgress, onEntryProgress } from './runtime'
 import { t } from '../i18n'
 import { PageSearch } from './kit/PageSearch'
-import { Calculations } from './codex/Calculations'
 import { useReadingWheel } from './kit/readingZoom'
 import { onlinePreparationFor } from './onlinePreparationClient'
+
+let blueprintModule: Promise<typeof import('./blueprint/Blueprint')> | undefined
+const loadBlueprint = () => blueprintModule ??= import('./blueprint/Blueprint')
+const Blueprint = lazy(() => loadBlueprint().then(({ Blueprint }) => ({ default: Blueprint })))
+const LeyMap = lazy(() => import('./ley/LeyMap').then(({ LeyMap }) => ({ default: LeyMap })))
+const Album = lazy(() => import('./album/Album').then(({ Album }) => ({ default: Album })))
+const Codex = lazy(() => import('./codex/Codex').then(({ Codex }) => ({ default: Codex })))
+const Calculations = lazy(() => import('./codex/Calculations').then(({ Calculations }) => ({ default: Calculations })))
+const Stars = lazy(() => import('./stars/Stars').then(({ Stars }) => ({ default: Stars })))
 
 if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__sw = runtime
 
@@ -125,6 +128,11 @@ export function App() {
   const inkTransition = useUI(s => s.inkTransition)
   const cinematic=inkTransition
   const progress=useSyncExternalStore(onEntryProgress,getEntryProgress)
+  const preparingBlueprint = view === 'blueprint' && progress !== null && progress.phase !== 'error'
+  useEffect(() => {
+    // Continue from a save can download the view in parallel with offline preparation.
+    if (preparingBlueprint) void loadBlueprint().catch(() => {}) // The lazy render reports a failed import.
+  }, [preparingBlueprint])
   const online=onlinePreparationFor(runtime.game)
   const onlineError=useSyncExternalStore(online.subscribe,online.error)
   useShellBounds(`${view}:${!!progress}:${mobile}`)
@@ -135,14 +143,16 @@ export function App() {
       {onlineError && <div className="save-health warn" role="alert"><span>{t('game.prepare.failed')}</span><button className="btn ghost sm" onClick={online.retry}>{t('save.retry')}</button></div>}
       <main className="app-main" key={`view-${gameNonce}`}>
         {progress?<div className="entry-placeholder"><span className="serif">{t('game.title')}</span><span>{t('save.entry.title')}</span></div>:<DisplayActivity active={!modal && !cinematic}>
-        {view === 'title' && <Title />}
-        {view === 'blueprint' && <Blueprint />}
-        {view === 'studio' && <Studio />}
-        {view === 'ley' && <LeyMap />}
-        {view === 'album' && <Album />}
-        {view === 'codex' && <Codex />}
-        {view === 'library' && <div className="library-view"><Calculations /></div>}
-        {view === 'stars' && <Stars />}
+          <Suspense fallback={<div className="entry-placeholder" role="status">{t('nav.loading')}</div>}>
+            {view === 'title' && <Title />}
+            {view === 'blueprint' && <Blueprint />}
+            {view === 'studio' && <Studio />}
+            {view === 'ley' && <LeyMap />}
+            {view === 'album' && <Album />}
+            {view === 'codex' && <Codex />}
+            {view === 'library' && <div className="library-view"><Calculations /></div>}
+            {view === 'stars' && <Stars />}
+          </Suspense>
         </DisplayActivity>}
       </main>
       {mobile && !progress && view !== 'title' && <BottomNav />}

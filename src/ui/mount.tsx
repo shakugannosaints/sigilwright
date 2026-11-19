@@ -1,5 +1,6 @@
 import { Component, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
+import '@xyflow/react/dist/base.css'
 import './styles/base.css'
 import './styles/cursors.css'
 import './styles/shell.css'

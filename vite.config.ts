@@ -28,7 +28,6 @@ export default defineConfig(({ mode }) => {
       // Keep release data together for gzip reuse, without pulling in UI/solver dependencies.
       rolldownOptions: { output: { codeSplitting: { groups: [
         { name: 'releases', test: /\/src\/ui\/title\/(?:release\d+\.ts|releases\.en\.json)$/, includeDependenciesRecursively: false },
-        { name: 'vendor', test: /node_modules/ },
       ] } } },
       target: ['es2020', 'safari14', 'chrome87', 'firefox78'], assetsInlineLimit: 0, chunkSizeWarningLimit: 4600, sourcemap: false,
     },

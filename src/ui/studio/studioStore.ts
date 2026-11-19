@@ -1,6 +1,6 @@
 import {t} from '../../i18n'
 import { create } from 'zustand'
-import { useShallow } from 'zustand/react/shallow'
+import { shallow } from 'zustand/shallow'
 import type { ResonanceHint } from '../../core/sigil/resonance'
 import { emptyDoc, type SigilDoc } from '../../core/sigil/types'
 import { cloneDoc, sameDoc, shareDoc, shapesFrame } from '../../core/sigil/ops'
@@ -284,12 +284,24 @@ export const useStudio = create<StudioState>((set, get) => ({
   },
 }))
 
-/** Editor controls follow edits, not camera, hover, hint or discovery overlays. */
+function editorFields(s: StudioState) {
+  const { focusRule, focusShapes, changeFocus, coreHover, coreTarget, hoverShape, hints, reveal, planarView, ...editor } = s
+  return editor
+}
+let editorSource: StudioState | undefined
+let editorSnapshot: ReturnType<typeof editorFields> | undefined
+
+/** Editor controls share one projection per state update and skip overlay-only changes. */
+function selectEditorState(state: StudioState) {
+  if (editorSource === state && editorSnapshot) return editorSnapshot
+  const fields = editorFields(state)
+  editorSource = state
+  if (!editorSnapshot || !shallow(editorSnapshot, fields)) editorSnapshot = fields
+  return editorSnapshot
+}
+
 export function useEditorState() {
-  return useStudio(useShallow(s => {
-    const { focusRule, focusShapes, changeFocus, coreHover, coreTarget, hoverShape, hints, reveal, planarView, ...editor } = s
-    return editor
-  }))
+  return useStudio(selectEditorState)
 }
 
 // Persist both content and lightweight editing preferences; never transient previews or undo history.

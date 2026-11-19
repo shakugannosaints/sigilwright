@@ -248,15 +248,26 @@ function albumClashes(g: Game, did: string, others: AlbumEntry[]): AlbumEntry[] 
   let cached = albumIdentityCache.get(g)
   if (!cached || cached.state !== g.state || cached.library !== g.state.designs || cached.version !== version || cached.snapshots !== snapshots) {
     const docs = { ...g.state.designs } as Record<string, { doc: SigilDoc }>
-    // Public documents may contain negative / noncanonical references. Keep the old
-    // candidate-alias semantics there; valid saved IDs use the shared pool below.
-    const shared = Object.keys(docs).every(id => /^d(?:0|[1-9]\d*)$/.test(id) && Number.isSafeInteger(Number(id.slice(1))))
+    const designIds = Object.keys(docs)
+    // Negative references or occupied aliases depend on which snapshots the
+    // candidate is compared against. Keep the per-candidate resolution there.
+    const shared = designIds.every(id => !/^d-\d+$/.test(id))
       && [...Object.values(docs), ...g.state.album].every(d => d.doc.shapes.every(s => s.prim !== 'sub' || s.p.did >= 0))
     const saved = new Map<string, string>(), recognized: string[] = []
     if (shared) {
       g.state.album.forEach((entry, i) => { docs[`d${-2 - i}`] = { doc: entry.doc } })
+      // Old libraries can contain opaque IDs such as el-fire. Add roots to
+      // the same intern pool while preserving every original reference target.
+      let nextAlias = -2 - g.state.album.length
+      const roots = designIds.map(id => {
+        const numeric = Number(id.slice(1))
+        if (Number.isSafeInteger(numeric) && numeric >= 0 && id === `d${numeric}`) return numeric
+        const alias = nextAlias--
+        docs[`d${alias}`] = docs[id]
+        return alias
+      })
       const ids = designIdentities(docs)
-      for (const id of Object.keys(g.state.designs)) saved.set(id, ids.identity(Number(id.slice(1))))
+      designIds.forEach((id, i) => saved.set(id, ids.identity(roots[i])))
       g.state.album.forEach((_, i) => recognized.push(ids.identity(-2 - i)))
     }
     cached = { state: g.state, library: g.state.designs, version, snapshots, saved, recognized, shared }

@@ -160,7 +160,9 @@ function pointSnap(p: V2, idx: SnapIndex, radius: number, compareIntersections =
   let best: Snap | undefined
   let bestD = Infinity
   const consider = (q: V2, kind: SnapKind) => {
-    const d = dist(p, q)
+    const dx = p.x - q.x, dy = p.y - q.y
+    if (Math.abs(dx) > radius || Math.abs(dy) > radius) return
+    const d = Math.hypot(dx, dy)
     if (d > radius) return
     // Discrete points compete by distance; type only breaks coincident ties.
     // Otherwise a nearby center can make an edge midpoint impossible to acquire.

@@ -9,7 +9,6 @@ import {
   Background, BackgroundVariant, ControlButton, Controls, ReactFlow, ReactFlowProvider, applyNodeChanges, useReactFlow,
   type Connection, type Edge, type FinalConnectionState, type Node, type NodeChange, type OnConnectStartParams,
 } from '@xyflow/react'
-import '@xyflow/react/dist/base.css'
 import { R } from '../../core/registry'
 import type { BPNode } from '../../core/graph/types'
 import type { GameState } from '../../core/economy/types'

@@ -202,7 +202,11 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   const selectedIds = useMemo(() => new Set(selection), [selection])
   const coreIndex = st.coreHover || st.coreTarget ? analysis.cores.findIndex(c => c.core.id === (st.coreHover ?? st.coreTarget?.id)) : -1
   const shownCore = analysis.cores[coreIndex]?.core
-  const snapIdx = useMemo(() => st.snap ? buildSnapIndex(doc, undefined, geoms) : undefined, [doc.shapes, geoms, st.snap])
+  const getSnapIndex = useMemo(() => {
+    // Live edits use the index captured at pointer-down, with the moving shapes excluded.
+    let index: SnapIndex | undefined
+    return () => index ??= buildSnapIndex(doc, undefined, geoms)
+  }, [doc.shapes, geoms])
   const junctionDots = useMemo(() => {
     if (workerPaint) return ['', '']
     return junctionPaths(paintJunctions(analysis.features.points), { width: size.w, height: size.h, ox, oy, ppu: base, dpr: 1 })
@@ -308,7 +312,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   }
   const snapAt = (w: V2, o: { origin?: V2; idx?: SnapIndex; radial?: { center: V2; tangent: boolean }; prev?: Snap } = {}): Snap => {
     if (!st.snap) return { p: w, kind: 'free' }
-    return snapPoint(w, (o.idx ?? snapIdx)!, { radius: px(SNAP_PX * tk.current), angles, origin: o.origin, radial: o.radial, prev: o.prev })
+    return snapPoint(w, o.idx ?? getSnapIndex(), { radius: px(SNAP_PX * tk.current), angles, origin: o.origin, radial: o.radial, prev: o.prev })
   }
   /** A soft tick each time the pointer locks onto a new target. */
   const feel = (sn?: Snap) => {

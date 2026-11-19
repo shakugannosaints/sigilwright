@@ -183,6 +183,7 @@
 - 十四类解算任务统一由 `ui/compute.worker.ts` 打包，创建时用 `WorkerOptions.name` 同步选择原处理器。每个客户端仍创建独立 Worker，缓存、取消、看门狗及消息格式不变；不能改为单线程任务池。处理器模块只导出安装函数，禁止在导入时创建引擎、监听性能或设置 `self.onmessage`。新任务若依赖完整 Game／几何注册表，应接入这个入口，避免再次把同一运行时打包多份；图录绘图、保存压缩、分享码仍有独立的小型入口。预算继续统计全部 JS 资产的 gzip 大小，构建显示余量和主要文件；原有上限保持不变。原生线程输入夹具在 `tests/fixtures/compute-workers.ts`，包体检查回归见 `tests/bundle-size.test.mjs`。
 
 - 新公告的英文译文在 `ui/title/releases.en.json`，由 `releaseText.ts` 和公告页面加载；历史译文继续回退到通用字典。公告数据保持独立 chunk，避免进入解算 Worker 的通用字典；新增公告检查 JavaScript 包体报告。中英文完整公告回归见 `tests/release-notes.test.tsx`。
+- 标题和新档进入的工坊同步可用，蓝图、图录、阵位图、阵律典、星图及大书库按需加载；继续已有存档时，蓝图下载与离线结算并行。Vite 按实际依赖为页面拆分第三方 JS，React Flow 的基础样式仍在应用入口先于本地样式加载，保持蓝图的覆盖顺序。生产冒烟验证须等待页面内容挂载。
 
 - 子阵生产负载按 `锚定倍率 × (外环负载 + 半径² × 子体已结算生产负载)` 逐层传递，基础继承比例为 100%；内部减负先在子体结算，本层锚定再减轻整份引用负载。`AnalyzeContext.localSubLoad` 标记生产口径，`subLoad` 独立提供子体负载，避免无产出／增幅子体被 `SubInfo` 的生成阵筛选漏收费；`resolvedContext` 必须把此回调换成只读已结算子体，不能保留求值程序闭包。近似重合仍取原始来源成本上界，多元素只收一次引用成本，辅助／越界／精度不足图元不收费；有限深度边界和未开放回环仍按外环处理。品质 P、固定试炼与解锁认证保留原几何展开复杂度口径，品质锚定只减外环，不跟随生产负载变化。经济缓存键带 `sub-area-load:1`，不能接纳旧生产口径的暖缓存。展开明细记录实际引用成本及解析后的面积／子体，不重新解算；各层负载已包含下层，不能再次求和。回归见 `tests/sub-area-load.test.ts`。
 
@@ -295,7 +296,7 @@
 - 解析与绘图分离：`studio/usePreview.ts` / `preview.worker.ts` 负责后台解析；`sigil/nested.worker.ts` 只读取有限引用 DAG 和矢量路径，负责大阵的可见区域栅格化。
 - 工坊预览把主阵几何与铭文结算拆开：`core/sigil/inscription-settle.ts` 接收无铭文的分析结果，复算承载、效率和 derive 阶段，保持与完整 `analyze` 一致。新增 derive 规则或改变结算顺序时须同步检查该路径；`tests/inscription-settle.test.ts` 覆盖普通分析与 Worker 数据传输后的等价结果。
 - 铭文 SVG 为独立覆盖层，共用主阵的视图变换；主阵 JSX、吸附索引和子阵位图依赖 `doc.shapes`。`shareDoc` 保留未变化的 shapes 数组引用，不能在铭文编辑时重建该数组，否则几何缓存和位图任务会失效。SVG 事件通过当前回调引用处理，避免保留旧铭文草稿。
-- 工坊主体与编辑控件使用 `useEditorState()`，以浅比较排除悬停、高亮、提示和发现覆盖层状态；需要高亮的画布与分析行直接订阅对应字段。避免恢复控件的 `useStudio()` 全状态订阅，否则悬停会联动整个工坊重新渲染。`tests/fixtures/analysis-hover.html` 可检查编辑订阅、解析请求和组件挂载计数。
+- 工坊主体与编辑控件使用 `useEditorState()`，每次状态更新共用一份浅比较后的编辑字段；需要高亮的画布与分析行直接订阅对应覆盖层字段。避免恢复控件的 `useStudio()` 全状态订阅，否则悬停会联动整个工坊重新渲染。`tests/fixtures/analysis-hover.html` 可检查编辑订阅、解析请求和组件挂载计数。拖动与手柄调整沿用按下时排除活动图元的固定吸附索引；全图索引只在当前操作实际需要时构建。
 - 法阵分析的摘要、保存对比、负载和规则共用 `.an-sigil-page.scroll`，上方标签固定；不能把可展开的保存对比移回滚动区外，否则规则区会被挤成零高度。手机横屏的分析抽屉以整个工坊为定位边界，可覆盖工具栏来保留内容空间。`changeFocus` 与其他高亮字段一样必须从 `useEditorState()` 排除，否则明细高亮的 Effect 会反馈到父级并重复渲染。真实回归为 `node tools/audits/verify-analysis-scroll.mjs`，使用内存存档。
 - Firefox / Zen 的悬停卡顿可能发生在绘制交易等待阶段，即使主线程没有长任务也会停帧。玩家录制中有 695 ms 的内容帧延迟和 50 次 `waiting for paint`，同期约 90% 主线程采样为 Idle；缺少 SceneBuilder / RenderBackend / WrWorker 线程，尚未确定具体后台瓶颈。悬停会更新高亮、淡化和绘图计划，需在真实复杂法阵上补录 Graphics 线程再验收；加载阶段的缩略图 `toDataURL` 同步读取阻塞须分开归因，不能仅凭替换 `toBlob` 宣称消除等待。见 [Firefox 悬停录制分析](reviews/2026-10-08/firefox-hover-profile/README.md)。
 - 通用悬停优化：`TiledNested` 同视角更新复用可见画布，只有视角／尺寸／DPR 变化才分配并复制旧帧；复用时保持已发布所有权，逐瓦片清除后绘制，取消／错误不能释放可见帧。高亮仍使用既有线宽、颜色、透明度和交点覆盖层，去掉逐路径 SVG 模糊阴影。绘图请求仍真实更新，未取消高亮或解析；软件像素对照和六个实际条目已验证，未取得 Firefox 硬件合成验收。见 [优化与验证](reviews/2026-10-08/firefox-hover-profile/optimization.md)。
@@ -429,7 +430,7 @@
 - 显示侧使用 `DisplayActivity` 暂停隐藏抽屉／遮挡页面的 `useTicker`、`useGameChange`，恢复时补一次版本刷新，组件状态仍保留；Studio 根协调器必须 `useGameChange(true)`，因为预览接受后还会执行 `notice` 发现与奖励。不要把这条订阅当作纯渲染移除。Guide 从已完成预览取早期几何事实，跨页有需求时才启独立 Worker，付款、模拟 tick 与发现入口均保持权威流程。
 - 平面交融现按完成组数优先、组数相同再比较整组收益；`sigil/confluence.ts` 按共享来源分组，先按固定几何顺序找更多合法组，再搜索收益，允许重新分配旧占用。保留每核一次／每圆对一组，未分配核仍有自身产出，配色倍率不应抢占组数搜索顺序。候选缓存每分组 8,192 项，递归至多 64 圆对，组数与收益搜索各 65,536 次工作；超限保留最佳有效分配，不把缓存截断当资格缺失、不清零，也不承诺密集图全局最优。玩家原图“交融花”与三个合成样例已由 7／7／7／6 组修复为八组，均匹配独立穷举；原图旧七组略高收益不构成保留漏配的理由。85 项相关测试与类型检查通过，原图分享码不含玩家经济上下文，绝对数值不能代表实际存档。证据与复现见 [交融分配核查与修复](reviews/2026-10-17/planar-confluence-allocation/README.md)。
 
-- 图录的小型几何摘要与内容身份池不能缓存钱包／认可决定；必须区分 Game、state、图库修订和冻结作品快照。经济预览复用 Game/Worker 上下文但草稿仍走 self overlay，saved engine 同时检查 state/designs 身份。渲染 Worker 只复用不可变 PaintPlan 与 Path2D，不合并有透明度的重复绘制；地脉索引按已提交线数组失效并保持原同距顺序。验收和已存在的五项全量测试失败见 [性能修复](reviews/2026-10-06/render-solve-performance/implementation.md)。惰性对称候选 generator 在配对测试变慢，已撤回，不能仅凭减少数组分配重新引入。
+- 图录的小型几何摘要与内容身份池不能缓存钱包／认可决定；必须区分 Game、state、图库修订和冻结作品快照。旧档的 `el-fire` 等作品 ID 通过独立索引别名共用图录查重池，含负引用或已有负编号的图库仍按候选计算。经济预览复用 Game/Worker 上下文但草稿仍走 self overlay，saved engine 同时检查 state/designs 身份。渲染 Worker 只复用不可变 PaintPlan 与 Path2D，不合并有透明度的重复绘制；地脉索引按已提交线数组失效并保持原同距顺序。验收和已存在的五项全量测试失败见 [性能修复](reviews/2026-10-06/render-solve-performance/implementation.md)。惰性对称候选 generator 在配对测试变慢，已撤回，不能仅凭减少数组分配重新引入。
 
 Shell 显示的准备与需求边界见 [分段与需求基准](reviews/2026-10-12/shell-demand/README.md)：`ShellDisplayProvider` 在普通页面请求 `base`，星空页面请求 `full`，重置确认只请求对应层级。需求进入显示键，通用 `display` 在切换时只能沿用同 owner／经济上下文的资源产速，不能借用旧确认预估启用按钮；资源栏的展示保留策略独立于该确认通道。`ShellPreviewEngine.evaluateSteps` 在 Worker 首次冷快照先返回收益；新几何缓存按图稿独立交接，暖编辑的缓存也分批交接，但后续库存与预估显示完整返回，避免预估短暂消失、恢复 Worker 重启和额外渲染。客户端接受有效 partial，但保持任务占用、续期看门狗并等待最终回复；后段失败保留有效产速并要求重试，旧 owner／key／seq 仍拒收。同步 `evaluate` 只用于兼容完整结果的调用者。
 
