@@ -14,7 +14,33 @@
 .side-panel-resize:hover, .side-panel-resize:focus-visible { background: var(--ley-a2); }
 [data-panel='blueprint.left'] { position: absolute; left: 12px; top: 12px; bottom: 12px; z-index: 5; }
 [data-panel='blueprint.right'], [data-panel='studio.right'] { margin: 12px 12px 12px 0; }
-.view.blueprint .react-flow { left: calc((var(--dock-left-width) + 24px) * var(--ui-scale)); }
+.blueprint .side-panel-content { display: flex; }
+.blueprint .side-panel-content[hidden] { display: none; opacity: 0; }
+.blueprint .side-left .side-panel-content { justify-content: flex-end; }
+.blueprint .side-left .side-panel-content > .panel { flex: none; width: calc(var(--bp-left-content-width) / var(--reading-zoom)); }
+.blueprint .side-right .side-panel-content > .panel { flex: none; width: calc(var(--bp-right-content-width) / var(--reading-zoom)); }
+.blueprint .side-panel-toggle { min-height: 0; overflow: clip; }
+.blueprint .side-panel-shell[data-collapsed=true] > .side-panel-toggle { position: absolute; top: 0; }
+.blueprint .side-left[data-collapsed=true] > .side-panel-toggle { right: 0; }
+.blueprint .side-right[data-collapsed=true] > .side-panel-toggle { left: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(html:not(.reduce-motion)) .blueprint:not([data-panel-resizing]) .side-panel-shell { transition: width var(--bp-dock-motion); }
+  :where(html:not(.reduce-motion)) .blueprint:not([data-panel-resizing]) .bp-canvas:not(.has-empty) > .react-flow { transition: left var(--bp-dock-motion); }
+  :where(html:not(.reduce-motion)) .blueprint:not([data-panel-resizing]) .bp-canvas.has-empty { transition: grid-template-columns var(--bp-dock-motion); }
+  :where(html:not(.reduce-motion)) .blueprint .side-panel-content {
+    transition: opacity 110ms linear, display var(--bp-dock-motion) allow-discrete;
+  }
+  :where(html:not(.reduce-motion)) .blueprint .side-panel-toggle {
+    interpolate-size: allow-keywords;
+    transition-property: top, left, right, width, height, min-height;
+    transition-duration: 120ms;
+    transition-timing-function: var(--ease);
+  }
+  @starting-style {
+    :where(html:not(.reduce-motion)) .blueprint .side-panel-content:not([hidden]) { opacity: 0; }
+  }
+}
 .side-panel-shell[data-panel='studio.left'] { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: auto; z-index: 8; }
 [data-panel='studio.left'] .studio-tools { position: static; transform: none; margin: 0; width: max-content; height: auto; zoom: 1; }
 [data-panel='ley.right'], [data-panel='album.right'] { position: absolute; right: 14px; top: 14px; bottom: 14px; }
@@ -25,4 +51,3 @@
 [data-panel='stars.right'] .ward-panel { height: auto; }
 .is-mobile .al-view .al-grid { padding-right: 12px; }
 .is-mobile .ley-view .ley-stage { padding-right: 8px; }
-.is-mobile .view.blueprint .react-flow { left: 0; }

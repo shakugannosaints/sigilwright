@@ -68,7 +68,8 @@ export function MobileSheet({ id, peek, children, tabs, className = '' }: {
         ))}
       </div>
       <div className="m-sheet-body" {...reading}>
-        {list.map(tb => <div key={tb.id} id={`sheet-${id}-${tb.id}`} className="m-sheet-page" data-sheet-tab={tb.id} hidden={active?.id !== tb.id}>
+        {list.map(tb => <div key={tb.id} id={`sheet-${id}-${tb.id}`} className="m-sheet-page" data-sheet-tab={tb.id}
+          hidden={active?.id !== tb.id} inert={id === 'bp' && active?.id !== tb.id}>
           <DisplayActivity active={active?.id === tb.id}>{tb.content}</DisplayActivity>
         </div>)}
       </div>

@@ -166,6 +166,15 @@
 .is-mobile .palette { max-width: calc(100vw - 16px); }
 .is-mobile .lib-item { min-height: 58px; }
 .is-mobile .m-sheet[data-sheet="bp"].open:has(.m-sheet-tab[data-guide="sheet-library"].on) { height: calc(100% - 8px); }
+.m-sheet[data-sheet="bp"] { overflow: clip; transition: none; }
+.m-sheet[data-sheet="bp"]:not(.open) { height: calc(var(--sheet-bar) + 1px); }
+@media (prefers-reduced-motion: no-preference) {
+  :where(html:not(.reduce-motion)) .m-sheet[data-sheet="bp"] { transition: height var(--bp-dock-motion); }
+  /* Keep the outgoing page painted while its drawer closes. Tab switches stay immediate. */
+  :where(html:not(.reduce-motion)) .m-sheet[data-sheet="bp"]:not(.open) :is(.m-sheet-body, .m-sheet-page[hidden]) {
+    transition: display var(--bp-dock-motion) allow-discrete;
+  }
+}
 .is-mobile .lib-element { min-height: 32px; }
 .is-mobile .lib-filter-selects select { min-height: 34px; }
 .is-mobile .lib-acts { opacity: 1; }

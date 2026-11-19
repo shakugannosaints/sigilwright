@@ -59,6 +59,7 @@ function findAnchor(name: string): HTMLElement | null {
   if (action && action.getBoundingClientRect().width > 0) return action
   const all = document.querySelectorAll<HTMLElement>(`[data-guide="${CSS.escape(name)}"]`)
   for (const el of all) {
+    if (el.closest('[hidden]')) continue
     const r = el.getBoundingClientRect()
     if (r.width > 0 && r.height > 0) return el
   }

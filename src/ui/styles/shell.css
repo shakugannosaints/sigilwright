@@ -6,8 +6,18 @@
     radial-gradient(900px 500px at 50% 120%, rgba(232, 196, 122, 0.035), transparent 70%);
 }
 .app-main { position: relative; flex: 1; min-height: 0; }
-.view { position: absolute; inset: 0; animation: view-in 260ms var(--ease); }
+.view { position: absolute; inset: 0; }
+.title-screen { animation: view-in 260ms var(--ease); }
 @keyframes view-in { from { opacity: 0; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(html:not(.reduce-motion) .app-main) > :is(.view:not(.title-screen), .ley-view, .al-view, .library-view) {
+    animation: workspace-in 120ms var(--ease);
+  }
+  :where(html:not(.reduce-motion)) .tb-tab.on::after { animation: nav-ink-in 140ms var(--ease); }
+}
+@keyframes workspace-in { from { opacity: .86; } }
+@keyframes nav-ink-in { from { opacity: .55; transform: scaleX(.32); } }
 .spacer { flex: 1; }
 .panel, .topbar, .modal, .toasts { zoom: var(--ui-scale); }
 .palette, .panel .panel, .toasts .panel, .topbar .panel { zoom: 1; }

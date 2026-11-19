@@ -533,8 +533,8 @@ function fitPad(extra = 36): number | { left: `${number}px`; right: `${number}px
     const q = (n: number) => `${Math.round(n)}px` as const
     return { left: q(16), right: q(16), top: q(24), bottom: q(64) }
   }
-  const lib = document.querySelector('.bp-library')?.getBoundingClientRect()
-  const up = document.querySelector('.bp-upgrades')?.getBoundingClientRect()
+  const lib = document.querySelector('[data-panel="blueprint.left"]')?.getBoundingClientRect()
+  const up = document.querySelector('[data-panel="blueprint.right"]')?.getBoundingClientRect()
   if (!flow) return 0.25
   const left = lib?.width ? Math.max(0, lib.right - flow.left) : 0
   const right = up?.width ? Math.max(0, flow.right - up.left) : 0

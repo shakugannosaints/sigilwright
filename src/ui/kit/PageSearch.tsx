@@ -79,8 +79,9 @@ export function focusSearchElement(element: Element | null, revealSheet = true) 
 function pageItems(): SearchItem[] {
   const root = document.querySelector('.app-main') ?? document.querySelector('[data-page-search-root]')
   if (!root) return []
+  // Collapsed panels stay searchable, including while their outgoing contents are inert.
   return [...root.querySelectorAll<HTMLElement>('[data-search-title], .bp-node')].filter(el =>
-    !el.closest('[inert]') && (!el.closest('[hidden]') || el.closest('[hidden]')!.matches('.m-sheet-page, .side-panel-content')) &&
+    !el.closest(':is([inert], [hidden]):not(.side-panel-content[hidden], .m-sheet-page[hidden])') &&
     !!(el.dataset.searchTitle || el.querySelector('.bpn-title')?.textContent)).map((el, i) => ({
     id: `page:${el.dataset.searchId ?? i}`, label: el.dataset.searchTitle || el.querySelector('.bpn-title')!.textContent!, detail: el.dataset.searchKind,
     text: el.dataset.searchText ?? el.textContent ?? '', select: () => focusSearchElement(el),
