@@ -42,6 +42,7 @@
 .bpn-toggle[aria-checked="true"] { color: var(--gold); border-color: var(--gold-a3); background: var(--gold-a1); }
 .bpn-toggle:hover { border-color: var(--gold-a3); color: var(--gold); }
 .bpn-toggle:focus-visible { outline: 2px solid var(--ley); outline-offset: 2px; }
+.bpn-toggle:disabled { pointer-events: none; }
 .is-mobile .bpn-toggle { position: relative; width: 44px; height: 44px; }
 /* The canvas fit can scale cards to 65%; keep a 44px touch target at that scale. */
 .is-mobile .bpn-toggle::after { content: ''; position: absolute; inset: -12px; }

@@ -67,7 +67,11 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
   if (!game.designReady(d.id)) return (
     <Frame kind="sigil" selected={selected} inactive onDoubleClick={() => openStudio(d.id)}>
       <div className="bpn-head"><span className="bpn-title serif">{d.name}</span><span className="bpn-kind">{t('studio.solve.unresolved')}</span>
-        <button className="bpn-toggle nodrag nopan" type="button" disabled role="switch" aria-checked={false} aria-label={t('bp.generator.switch', { name: d.name })} title={t('studio.solve.saved')}><Icon name="power" size={16} /></button>
+        <Tip content={t('studio.solve.saved')}>
+          <span className="nodrag nopan" onDoubleClick={e => e.stopPropagation()}>
+            <button className="bpn-toggle" type="button" disabled role="switch" aria-checked={false} aria-label={t('bp.generator.switch', { name: d.name })}><Icon name="power" size={16} /></button>
+          </span>
+        </Tip>
       </div>
       <div className="bpn-body"><SigilThumb doc={d.doc} size={78} glow={false} />
         <button className="btn sm ghost nodrag nopan" onClick={() => openStudio(d.id)}>{t('studio.solve.open')}</button>
@@ -101,16 +105,19 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
       <div className="bpn-head">
         <span className="bpn-title serif">{d.name}</span>
         <span className={`bpn-kind ${amp ? 'ley' : ''}`}>{t(`studio.kind.${a.kind}`)}</span>
-        {(a.kind==='generator' || amp || node.cfg?.solveHeld === 1) && <button type="button" className="bpn-toggle nodrag nopan" role="switch" aria-checked={enabled}
-          aria-label={t(amp ? 'bp.amplifier.switch' : 'bp.generator.switch', { name: d.name })}
-          title={t(full ? 'bp.generator.full' : enabled ? amp ? 'bp.amplifier.turnOff' : 'bp.generator.turnOff' : amp ? 'bp.amplifier.turnOn' : 'bp.generator.turnOn')}
-          onPointerDown={e => e.stopPropagation()} onDoubleClick={e => e.stopPropagation()}
-          onClick={e => {
-            e.stopPropagation()
-            if (full) { useUI.getState().toast({ tone: 'plain', titleKey: 'bp.generator.full' }); return }
-            nodeActions.beforeEdit()
-            if (game.setSigilEnabled(nodeId, !enabled)) { saveNow(); sfx('tap') }
-          }}><Icon name="power" size={16} /></button>}
+        {(a.kind==='generator' || amp || node.cfg?.solveHeld === 1) && (
+          <Tip content={t(full ? 'bp.generator.full' : enabled ? amp ? 'bp.amplifier.turnOff' : 'bp.generator.turnOff' : amp ? 'bp.amplifier.turnOn' : 'bp.generator.turnOn')}>
+            <button type="button" className="bpn-toggle nodrag nopan" role="switch" aria-checked={enabled}
+              aria-label={t(amp ? 'bp.amplifier.switch' : 'bp.generator.switch', { name: d.name })}
+              onPointerDown={e => e.stopPropagation()} onDoubleClick={e => e.stopPropagation()}
+              onClick={e => {
+                e.stopPropagation()
+                if (full) { useUI.getState().toast({ tone: 'plain', titleKey: 'bp.generator.full' }); return }
+                nodeActions.beforeEdit()
+                if (game.setSigilEnabled(nodeId, !enabled)) { saveNow(); sfx('tap') }
+              }}><Icon name="power" size={16} /></button>
+          </Tip>
+        )}
       </div>
       <div className="bpn-body">
         <SigilThumb doc={d.doc} analysis={a} size={78} glow={active && a.kind !== 'processing'} />
