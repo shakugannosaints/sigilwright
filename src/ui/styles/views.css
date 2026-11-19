@@ -5,12 +5,14 @@
 .cx-tabs .tab, .cx-tabs .help { flex: none; white-space: nowrap; }
 .cx-body { flex: 1; min-height: 0; }
 .cx-scroll { overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; padding: 16px; }
-.cx-research-workspace { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
-.cx-projects { flex: none; min-height: 0; max-height: 34%; overflow: auto; overscroll-behavior: contain; }
-.cx-projects .stage-projects { margin: 6px 12px; padding: 6px 12px; }
-.cx-projects .stage-projects summary { font-size: .875rem; }
-@media (max-width: 600px) { .cx-project-caption { display: none; } }
+.cx-research-workspace { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .cx-side { flex: none; width: 320px; min-height: 0; display: flex; flex-direction: column; overflow: auto; }
+.cx-inspector-switch { flex: none; display: grid; grid-template-columns: 1fr 1fr; padding: 0 12px; border-bottom: 1px solid var(--line); }
+.cx-inspector-switch button { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; padding: 6px 4px; border-bottom: 2px solid transparent; color: var(--text-2); font-size: .8125rem; }
+.cx-inspector-switch button[aria-pressed=true] { color: var(--text-0); border-bottom-color: var(--ley); font-weight: 600; }
+.cx-inspector-switch button:hover { color: var(--text-0); }
+.cx-inspector-switch svg, .project-research-link svg { flex: none; }
+.cx-inspector-switch button:focus-visible, .cx-projects :is(button, summary, select):focus-visible { outline: 2px solid var(--ley); outline-offset: -2px; }
 
 .cx-tree { position: relative; }
 .cx-links { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }
@@ -495,17 +497,42 @@ body.has-goal .pin-pill { top: calc(var(--guide-bar-bottom, calc(var(--topbar-h)
 .cx-curio-name { font-size: .875rem; letter-spacing: 0.16em; color: var(--text-0); display: flex; align-items: center; gap: 8px; }
 .cx-curio-tier { font-size: .625rem; letter-spacing: 0; }
 .cx-curio-reward { font-size: .75rem; color: var(--gold); line-height: 1.5; }
-.stage-projects { margin: 12px; padding: 12px; border: 1px solid var(--line); background: var(--glass); max-width: 1080px; }
-.stage-projects summary, .project-queue summary { cursor: var(--cursor-pointer, pointer); color: var(--gold); padding: 6px; }
-.project-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(230px,1fr)); gap: 10px; margin: 12px 0; }
-.project-card { padding: 12px; border: 1px solid var(--line); }
+.cx-projects { flex: 1; min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; overflow-wrap: anywhere; }
+.project-overview { padding: 20px 20px 18px; }
+.project-chapter-line { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; font-size: .8125rem; }
+.project-chapter-line strong { font-weight: 600; color: var(--text-1); }
+.project-chapter-line > span { color: var(--text-2); font-size: .75rem; font-variant-numeric: tabular-nums; }
+.project-chapter-line .project-chapter { max-width: 100%; padding: 3px 6px; font-size: inherit; }
+.project-steps { display: flex; gap: 4px; margin: 9px 0 24px; }
+.project-steps i { flex: 1; height: 4px; background: var(--line); }
+.project-steps .current { background: transparent; border: 1px solid var(--ley); }
+.project-steps .done { background: var(--ley); }
+.project-kicker { font-size: .75rem; letter-spacing: .08em; color: var(--text-2); }
+.project-title { display: flex; align-items: center; gap: 8px; margin: 4px 0 0; font-size: 1.45rem; font-weight: 600; line-height: 1.4; letter-spacing: .045em; color: var(--text-0); }
+.project-facts { display: grid; grid-template-columns: fit-content(40%) minmax(0, 1fr); align-items: baseline; gap: 6px 12px; margin: 16px 0 0; line-height: 1.6; }
+.project-facts dt { color: var(--text-2); font-size: .75rem; }
+.project-facts dd { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; min-width: 0; margin: 0; color: var(--text-0); font-size: .8125rem; }
+.project-research-link { display: inline-flex; align-items: center; gap: 3px; max-width: 100%; min-height: 26px; padding: 0; text-align: start; font: inherit; color: var(--ley); }
+.project-research-link:hover { text-decoration: underline; text-underline-offset: .2em; }
+.project-note { margin: 12px 0 0; font-size: .8125rem; line-height: 1.7; color: var(--text-1); }
+.cx-projects > details { margin: 0 20px; padding: 0; border-top: 1px solid var(--line); }
+.stage-projects > summary, .cx-projects .project-queue > summary { padding: 12px 0; color: var(--text-1); font-size: .8125rem; }
+.stage-projects > summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; list-style: none; cursor: var(--cursor-pointer, pointer); }
+.stage-projects > summary::-webkit-details-marker { display: none; }
+.stage-projects[open] > summary svg { transform: rotate(180deg); }
+.project-card { padding: 12px 0; border-top: 1px solid var(--line-soft); }
 .project-card > div:first-child { display: flex; justify-content: space-between; gap: 12px; }
-.project-card.complete { opacity: .65; }
-.project-card progress { width: 100%; accent-color: var(--gold); }
+.project-card strong { font-size: .875rem; }
+.project-card .mono { font-size: .8125rem; color: var(--text-2); }
+.project-card.complete strong { color: var(--text-2); }
+.project-card progress { display: block; width: 100%; height: 3px; margin-top: 8px; accent-color: var(--ley); }
 .project-card p { font-size: .75rem; line-height: 1.6; margin: 8px 0; }
 .project-actions, .project-cost { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .project-cost { font-size: .6875rem; }
 .project-queue { padding: 8px; font-size: .75rem; }
+.project-queue summary { cursor: var(--cursor-pointer, pointer); color: var(--gold); padding: 6px; }
+.cx-projects .project-queue .field { max-width: 100%; }
+.cx-projects .btn { max-width: 100%; height: auto; white-space: normal; }
 .project-queue-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding: 6px 0; }
 .project-queue-row > span:first-child { flex: 1; }
 .bp-batch { position: absolute; z-index: 5; bottom: 24px; left: 50%; transform: translateX(-50%); padding: 8px; display: flex; gap: 8px; }

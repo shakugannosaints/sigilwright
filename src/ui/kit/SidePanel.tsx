@@ -34,8 +34,8 @@ export function usePanelLayout(view: View): CSSProperties {
 }
 
 /** Desktop chrome; mobile keeps the existing drawers and their touch gestures. */
-export function SidePanel({ id, title, children }: { id: PanelId; title: string; children: ReactNode }) {
-  const reading = useReadingZoom(`panel.${id}`)
+export function SidePanel({ id, title, children, readingId }: { id: PanelId; title: string; children: ReactNode; readingId?: string }) {
+  const reading = useReadingZoom(readingId ?? `panel.${id}`)
   useLocale()
   const mobile = useDevice(s => s.mobile)
   const saved = useUI(s => s.settings.panels)

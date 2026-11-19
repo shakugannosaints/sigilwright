@@ -4,12 +4,11 @@ import { PreviewPlaceholder, useSigilPreviews } from '../kit/PreviewPolicy'
 import { PaintRefinement } from '../studio/PaintRefinement'
 import { SidePanel, usePanelLayout } from '../kit/SidePanel'
 import { GlossaryText } from '../kit/Tip'
-import { MobileSheet } from '../kit/MobileSheet'
-import { openSheet } from '../kit/MobileSheet'
-import { isMobile } from '../kit/device'
+import { MobileSheet, openSheet, useSheets } from '../kit/MobileSheet'
+import { isMobile, useDevice } from '../kit/device'
 import { openContextMenu } from '../kit/ContextMenu'
 import type Decimal from 'break_eternity.js'
-import { useEffect, useId, useMemo, useRef, useState } from 'react'
+import { useEffect, useId, useMemo, useState } from 'react'
 import { R } from '../../core/registry'
 import { fmt, fmtMul, fmtQuality, tidyNums } from '../../core/math/format'
 import type { ResearchDef } from '../../core/economy/types'
@@ -32,7 +31,6 @@ import { curioRewardSummary, namedBonusText } from '../curio'
 import { visibleNamed } from '../../core/sigil/named-visibility'
 import type { NamedProgress } from '../../core/sigil/defs'
 import { costBalanceRows, togglePin } from '../../core/economy/pin'
-import { useReadingZoom } from '../kit/readingZoom'
 import { usePageSearchSource, type SearchSource } from '../kit/PageSearch'
 import { codexSearchItems, ruleKnown, ruleStateKey } from './search'
 import { researchLayout, unifiedResearchNodes } from './researchLayout'
@@ -569,16 +567,22 @@ function ResearchTools({ onJump, onlyReady, setOnlyReady }: { onJump: (b: Resear
 }
 
 export function Codex() {
-  const projectReading = useReadingZoom('projects')
   const panelStyle = usePanelLayout('codex')
+  const mobile = useDevice(s => s.mobile)
+  const projectsSelected = useSheets(s => s.open.codex === 'projects')
+  useEffect(() => () => {
+    if (useSheets.getState().open.codex === 'projects') openSheet('codex', null)
+  }, [])
   const locale = useLocale()
   const gv = useGameChange()
   const focus = useUI(s => s.codexFocus)
   const passiveFocus = useUI(s => s.codexFocusPassive)
   const [tab, setTab] = useState<Tab>('research')
   const [picked, setPicked] = useState<string | undefined>()
-  const pickEntry = (id: string, openDetails = true) => { setPicked(id); if (isMobile()) openSheet('codex', openDetails ? 'main' : null) }
-  const projectPanel = useRef<HTMLDivElement>(null)
+  const pickEntry = (id: string, openDetails = true) => {
+    setPicked(id)
+    openSheet('codex', isMobile() && openDetails ? 'main' : null)
+  }
   const [focusOn, setFocusOn] = useState<{ sel: string; nonce: number; align?: 'center' | 'start'; fit?: boolean } | undefined>(() => {
     const first = researchTarget()
     return first ? { sel: `[data-guide="res-${first.id}"]`, nonce: 0, fit: true } : undefined
@@ -590,12 +594,8 @@ export function Codex() {
   }
   const showResearch = (id: string, mode: 'details' | 'locate' | 'passive' = 'details') => {
     setTab('research')
-    if (mode === 'passive') setPicked(undefined); else pickEntry(id, mode === 'details')
+    if (mode === 'passive') { setPicked(undefined); openSheet('codex', null) } else pickEntry(id, mode === 'details')
     setFocusOn(f => ({ sel: `[data-guide="res-${id}"]`, nonce: (f?.nonce ?? 0) + 1, fit: true }))
-  }
-  const showProjectResearch = (id: string) => {
-    projectPanel.current?.scrollTo({ top: 0 })
-    showResearch(id, 'locate')
   }
   const showRule = (id: string) => { setTab('rules'); pickEntry(id); setFocusOn(f => ({ sel: `[data-rule="${id}"]`, nonce: (f?.nonce ?? 0) + 1 })) }
   const searchSource = useMemo<SearchSource>(() => ({ view: 'codex', scope: `codex.${tab}`, title: t(`codex.tab.${tab}`),
@@ -635,12 +635,16 @@ export function Codex() {
   }, [gv])
   useEffect(() => setUnvisited(u => { if (!u.has(tab)) return u; const n = new Set(u); n.delete(tab); return n }), [tab])
   const side = tab === 'research' || tab === 'rules'
+  const projectsOpen = tab === 'research' && projectsSelected
+  const details = tab === 'research' ? <ResearchDetail id={picked} onRule={showRule} onResearch={showResearch} /> : <RuleDetail id={picked} onResearch={showResearch} />
+  const projects = projectsOpen && <Projects onPick={id => showResearch(id, 'locate')} />
+  const projectLabel = <><Icon name="goal" size={15} />{t('projects.title')}</>
   return (
     <div className={`view codex ${tab === 'research' ? 'cx-research-view' : ''}`} data-panel-layout="codex" style={panelStyle}>
       <div className="cx-main">
         <div className="cx-tabs">
           {[...TABS, ...(R.trials.all().some(x => game.trialOpen(x.id)) ? ['trials' as Tab] : [])].map(k => (
-            <button key={k} className={`tab ${tab === k ? 'on' : ''}`} onClick={() => { setTab(k); setPicked(undefined); if (k === 'research') jumpResearch(); sfx('tap') }}>
+            <button key={k} className={`tab ${tab === k ? 'on' : ''}`} onClick={() => { setTab(k); setPicked(undefined); openSheet('codex', null); if (k === 'research') jumpResearch(); sfx('tap') }}>
               {t(`codex.tab.${k}`)}{k !== tab && unvisited.has(k) && <i className="tb-dot" />}
             </button>
           ))}
@@ -649,9 +653,8 @@ export function Codex() {
         </div>
         {tab === 'research' && <ResearchTools onJump={jumpResearch} onlyReady={onlyReady} setOnlyReady={setOnlyReady} />}
         {tab === 'research' ? <div className="cx-research-workspace">
-          <div className="cx-projects" ref={projectPanel} {...projectReading}><Projects onPick={showProjectResearch} /></div>
           <PanCanvas className="cx-body cx-research-canvas" resetKey={tab} focus={focusOn} pad={12} minZoom={0.25}>
-            <ResearchTree onPick={pickEntry} picked={picked} fresh={fresh} onlyReady={onlyReady} />
+            <ResearchTree onPick={pickEntry} picked={projectsOpen ? undefined : picked} fresh={fresh} onlyReady={onlyReady} />
           </PanCanvas>
         </div> : <PanCanvas className="cx-body" fill resetKey={tab} focus={focusOn}>
           {tab === 'rules' && <RuleCards onPick={pickEntry} picked={picked} fresh={fresh} />}
@@ -661,9 +664,20 @@ export function Codex() {
         </PanCanvas>}
       </div>
       {side && (
-        <SidePanel id="codex.right" title={t('codex.detail')}><MobileSheet id="codex" peek={<span className="m-peek"><span className="m-peek-title">{t('codex.detail')}</span></span>}><aside className="cx-side panel">
-          {tab === 'research' ? <ResearchDetail id={picked} onRule={showRule} onResearch={showResearch} /> : <RuleDetail id={picked} onResearch={showResearch} />}
-        </aside></MobileSheet></SidePanel>
+        <SidePanel id="codex.right" title={t(projectsOpen ? 'projects.title' : 'codex.detail')} readingId={projectsOpen ? 'projects' : undefined}>
+          {mobile && tab === 'research' ? <MobileSheet id="codex" readingId={projectsOpen ? 'projects' : undefined} tabs={[
+            { id: 'main', label: t('codex.detail'), content: <aside className="cx-side panel">{details}</aside> },
+            { id: 'projects', label: projectLabel, guide: 'stage-projects', content: projects },
+          ]} /> : <MobileSheet id="codex" peek={<span className="m-peek-title">{t('codex.detail')}</span>}>
+            <aside className="cx-side panel">
+              {tab === 'research' && <div className="cx-inspector-switch" role="group" aria-label={t('codex.tab.research')}>
+                <button type="button" aria-pressed={!projectsOpen} onClick={() => openSheet('codex', null)}>{t('projects.details')}</button>
+                <button type="button" aria-pressed={projectsOpen} data-guide="stage-projects" onClick={() => openSheet('codex', 'projects')}>{projectLabel}</button>
+              </div>}
+              {projectsOpen ? projects : details}
+            </aside>
+          </MobileSheet>}
+        </SidePanel>
       )}
     </div>
   )

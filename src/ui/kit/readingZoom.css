@@ -14,7 +14,6 @@
 .al-grid[data-reading-zoom] { zoom: var(--reading-zoom); grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
 .al-view .al-grid[data-reading-zoom] { padding-right: calc((var(--dock-right-width) + 34px) * var(--ui-scale) / var(--reading-zoom)); }
 .is-mobile .al-view .al-grid[data-reading-zoom] { padding-right: 12px; }
-.cx-projects[data-reading-zoom] .stage-projects { zoom: var(--reading-zoom); }
 .view.stars { overflow-y: auto; }
 .view.stars .st-chart { min-height: calc(240px * var(--ui-scale)); }
 .st-panels[data-reading-zoom] { flex-wrap: wrap; align-items: flex-start; }

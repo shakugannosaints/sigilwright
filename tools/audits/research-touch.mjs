@@ -34,6 +34,17 @@ try {
   })
   const canvas = page.locator('.cx-research-canvas'), content = canvas.locator('.pan-content')
   const camera = () => content.evaluate(el => { const m = new DOMMatrix(getComputedStyle(el).transform); return { x: m.e, y: m.f, k: m.a } })
+  const restingFrame = await canvas.boundingBox(), restingCamera = await camera()
+  const projects = page.locator('.m-sheet-tab[data-guide="stage-projects"]')
+  await projects.tap()
+  await page.locator('.m-sheet.open [data-sheet-tab="projects"] .project-title').waitFor()
+  check('stage projects leave the research workspace free', await page.locator('.cx-main .cx-projects').count() === 0)
+  assert.deepEqual(await canvas.boundingBox(), restingFrame)
+  assert.deepEqual(await camera(), restingCamera)
+  await projects.tap()
+  await page.locator('.m-sheet.open').waitFor({ state: 'detached' })
+  check('closing stage projects preserves the research frame and camera', JSON.stringify(await canvas.boundingBox()) === JSON.stringify(restingFrame)
+    && JSON.stringify(await camera()) === JSON.stringify(restingCamera))
   const nodePoint = () => canvas.locator('.cx-node').evaluateAll(nodes => {
     const f = document.querySelector('.cx-research-canvas').getBoundingClientRect()
     for (const node of [...nodes].sort((a, b) => Number(a.classList.contains('picked')) - Number(b.classList.contains('picked')))) {

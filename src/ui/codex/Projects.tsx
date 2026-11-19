@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { R } from '../../core/registry'
 import { goalComplete, goalProgress, goalStatus } from '../../core/economy/goals'
 import type { ProgressGoal } from '../../core/economy/goals'
+import type { StageProjectDef } from '../../core/economy/types'
 import { projectProgress } from '../../content/economy/projects'
 import { albumCommission } from '../../content/economy/chapter6'
 import { createSubarraySample, subarrayReferences, type SubarraySample } from '../../content/economy/subarray-samples'
@@ -11,6 +12,8 @@ import { game, saveNow } from '../runtime'
 import { useGameChange, useTicker } from '../store'
 import { useLibrarySummaries } from '../blueprint/useLibrarySummaries'
 import { guideFact } from '../guide/facts'
+import { useDisplayActive } from '../kit/DisplayActivity'
+import { Icon } from '../kit/Icon'
 
 const goalName = (goal: ProgressGoal) => goal.kind === 'research' ? t(R.research.get(goal.id)?.nameKey ?? goal.id)
   : goal.kind === 'upgrade' ? t(R.upgrades.get(goal.id)?.nameKey ?? goal.id)
@@ -98,63 +101,83 @@ export function Projects({ onPick }: { onPick: (id: string) => void }) {
   useTicker(4); useGameChange()
   const [selected, setSelected] = useState<number>()
   const [expanded, setExpanded] = useState(false)
-  const viewResearch = (id: string) => { setExpanded(false); onPick(id) }
+  const visible = useDisplayActive()
+  useEffect(() => { if (visible) guideFact('projects-open') }, [visible])
   const chapter = selected ?? game.state.ward
-  const rows = R.projects.all().filter(p => p.chapter === chapter)
-  const done = rows.filter(p => projectProgress(game, p).complete).length
+  const rows = R.projects.all().filter(p => p.chapter === chapter).map(project => ({ project, progress: projectProgress(game, project) }))
+  const done = rows.filter(row => row.progress.complete).length
   const priority = game.activeGoal()
-  const matchesPriority = (goal: typeof priority) => !!goal && !!priority && goal.kind === priority.kind && goal.id === priority.id
+  const matchesPriority = (goal: ProgressGoal) => !!priority && goal.kind === priority.kind && goal.id === priority.id
     && (goal.kind !== 'album' || priority.kind === 'album' && goal.slot === priority.slot)
-  const prioritized = rows.find(p => !projectProgress(game, p).complete && p.goals.some(matchesPriority))
-  const active = prioritized ?? rows.find(p => !projectProgress(game, p).complete)
-  const next = (prioritized && active?.goals.find(matchesPriority)) ?? active?.goals.find(goal => !goalComplete(game, goal))
-  // Research plans show earned reviews and materials; certify drawings on the album page.
-  const status = next && next.kind !== 'album' ? goalStatus(game, next) : undefined
-  const investmentName = next?.kind === 'research' ? t(R.research.get(next.id)?.nameKey ?? next.id)
-    : next?.kind === 'upgrade' ? t(R.upgrades.get(next.id)?.nameKey ?? next.id) : undefined
-  return <>
-    <details className="stage-projects" open={expanded} onToggle={e => {
-      const open = e.currentTarget.open
-      setExpanded(open)
-      if (open) guideFact('projects-open')
-    }}>
-    <summary data-guide="stage-projects">{t('ui.text.5f986f2542')}{done}/{rows.length}{active && <span className="cx-project-caption"> · {localizeText(active.title)}</span>}</summary>
-    {expanded && <>
-    <select className="field" aria-label={t('ui.text.bd71a456cf')} value={chapter} onChange={e => setSelected(Number(e.target.value))}>
-      {Array.from({ length: game.state.ward }, (_, i) => <option value={i + 1} key={i}>{t('codex.chapter', { n: i + 1 })}</option>)}
-    </select>
-    <div className="project-cards">
-      {rows.map(p => {
-        const status = projectProgress(game, p), next = p.goals.find(g => !goalComplete(game, g))
-        const researchGoals = p.goals.filter(g => g.kind === 'research' && R.research.has(g.id))
-        const research = researchGoals.find(g => !goalComplete(game, g)) ?? researchGoals[0]
-        const cost = next?.kind === 'album' ? albumCommission(game, next.slot, next.stage) : next ? goalProgress(game, next).cost : {}
-        return <article key={p.id} data-search-title={localizeText(p.title)} data-search-text={localizeText(p.description)} className={`project-card ${status.complete ? 'complete' : ''}`}>
-          <div><strong>{localizeText(p.title)}</strong><span className="mono">{Math.round(status.fraction * 100)}%</span></div>
-          <progress max={1} value={status.fraction} /><p className="dim">{localizeText(p.description)}</p>
-          {next && <div className="project-cost">{Object.entries(cost).map(([id, n]) => <span key={id}>{t(R.resources.must(id).nameKey)} {fmt(game.state.res[id])}/{fmt(n)}</span>)}</div>}
-          <div className="project-actions">
-            {research && <button className="btn small" onClick={() => viewResearch(research.id)}>{t('ui.text.d249df5abf')}</button>}
-            {!status.complete && game.hasGrant('automation.queue') && <button className="btn small" onClick={() => p.goals.forEach(goal => { if (!goalComplete(game, goal)) game.enqueueGoal(goal) })}>{t('ui.text.14ecd45d83')}</button>}
-            {!status.complete && !next && <span className="dim">{t('ui.text.7b713d775f')}</span>}
-          </div>
-        </article>
-      })}
-    </div><GoalQueue /></>}
+  const prioritized = rows.find(({ project, progress }) => !progress.complete && project.goals.some(matchesPriority))
+  const active = (prioritized ?? rows.find(row => !row.progress.complete))?.project
+  const next = prioritized?.project.goals.find(matchesPriority) ?? active?.goals.find(goal => !goalComplete(game, goal))
+  const research = next?.kind === 'research' ? R.research.must(next.id) : undefined
+  const revealed = research && (game.researchVisible(research.id) || game.researchDiscovered(research.id))
+  const missing = revealed ? research.requires.filter(id => !game.hasResearch(id) || game.researchLevel(id) < (research.requiresLevels?.[id] ?? 1)) : []
+  // Album certification belongs in the album. Only forecast funding for a purchase.
+  const status = next && next.kind !== 'album' && next.kind !== 'milestone' && !missing.length ? goalStatus(game, next) : undefined
+  const title = active ? localizeText(active.title) : t('projects.chapterComplete')
+  return <section className="cx-projects" aria-label={t('projects.title')}>
+    <div className="project-overview">
+      <div className="project-chapter-line">
+        {game.state.ward > 1 ? <select className="field project-chapter" aria-label={t('ui.text.bd71a456cf')} value={chapter} onChange={e => setSelected(Number(e.target.value))}>
+          {Array.from({ length: game.state.ward }, (_, i) => <option value={i + 1} key={i}>{t('codex.chapter', { n: i + 1 })}</option>)}
+        </select> : <strong>{t('codex.chapter', { n: chapter })}</strong>}
+        <span>{t('projects.completed', { done, total: rows.length })}</span>
+      </div>
+      <div className="project-steps" aria-hidden="true">
+        {rows.map(({ project, progress }) => <i key={project.id} className={progress.complete ? 'done' : project === active ? 'current' : undefined} />)}
+      </div>
+      {active && <div className="project-kicker">{t(prioritized ? 'ui.text.575bf963d9' : 'ui.text.0f0217a59d')}</div>}
+      <h2 className="project-title serif">{!active && <Icon name="check" size={20} />}{title}</h2>
+      {next && <dl className="project-facts">
+        {research ? <><dt>{t('projects.researchTarget')}</dt><dd>{revealed
+          ? <button className="project-research-link" onClick={() => onPick(research.id)}>{t(research.nameKey) === title ? t('ui.text.d249df5abf') : t(research.nameKey)}<Icon name="chevronRight" size={13} /></button>
+          : t(research.gateRule ? 'codex.veiled.rule' : 'codex.veiled')}</dd></>
+          : <><dt>{t('projects.objective')}</dt><dd>{goalName(next)}</dd></>}
+        {missing.length > 0 && <><dt>{t('projects.prerequisite')}</dt><dd>{missing.map(id => {
+          const def = R.research.must(id)
+          if (!game.researchVisible(id) && !game.researchDiscovered(id)) return <span key={id}>{t(def.gateRule ? 'codex.veiled.rule' : 'codex.veiled')}</span>
+          const level = research?.requiresLevels?.[id]
+          const name = level ? t('ui.text.4b6aec69f0', { p0: t(def.nameKey), p1: level }) : t(def.nameKey)
+          return <button key={id} className="project-research-link" onClick={() => onPick(id)}>{name}<Icon name="chevronRight" size={13} /></button>
+        })}</dd></>}
+        {status && <><dt>{t('projects.fundingStatus')}</dt><dd>{!status.ready ? t('ui.text.135a4ea311') : game.canAfford(status.cost) ? t('ui.text.4c63a4d1c6')
+          : status.missing.length ? t('ui.text.0e40534a38', { p0: status.missing.map(id => t(R.resources.must(id).nameKey)).join(listSeparator()) })
+          : Number.isFinite(status.seconds) ? t('ui.text.ea92a3d101', { p0: fmtDuration(status.seconds * 1000) }) : t('ui.text.02d23af216', { p0: fmt(status.eta.div(3600)) })}</dd></>}
+      </dl>}
+      {next?.kind === 'album' && <p className="project-note">{t('projects.albumAction')}</p>}
+      {active && next?.kind === 'milestone' && <p className="project-note">{localizeText(active.description)}</p>}
+      {status?.ready && status.seconds > 3600 && <p className="project-note">{t('ui.text.22ae6ec54d')}</p>}
+    </div>
+    <details className="stage-projects" onToggle={e => setExpanded(e.currentTarget.open)}>
+      <summary>{t('projects.chapterList')}<Icon name="chevronDown" size={14} /></summary>
+      {expanded && rows.map(({ project, progress }) => <ProjectRow key={project.id} project={project} progress={progress} onPick={onPick} />)}
     </details>
-    {active && <div className="project-queue">
-      <strong>{prioritized ? t('ui.text.575bf963d9') : t('ui.text.0f0217a59d')} · {localizeText(active.title)}</strong>
-      <span className="dim"> · {Math.round(projectProgress(game, active).fraction * 100)}%</span>
-      {investmentName && investmentName !== localizeText(active.title) && <span className="dim">{t('ui.text.15e2b9d01a')}{investmentName}</span>}
-      {status && <span className="dim"> · {!status.ready ? t('ui.text.135a4ea311') : game.canAfford(status.cost) ? t('ui.text.4c63a4d1c6')
-        : status.missing.length ? t('ui.text.0e40534a38', { p0: status.missing.map(id => t(R.resources.must(id).nameKey)).join(listSeparator()) })
-          : Number.isFinite(status.seconds) ? t('ui.text.ea92a3d101', { p0: fmtDuration(status.seconds * 1000) }) : t('ui.text.02d23af216', { p0: fmt(status.eta.div(3600)) })}</span>}
-      {next?.kind === 'research' && <button className="btn small" onClick={() => viewResearch(next.id)}>{t('ui.text.468f8162a9')}</button>}
-      {next?.kind === 'album' && <span className="dim">{t('ui.text.700b8188ae')}</span>}
-      {status?.ready && status.seconds > 3600 && <p className="dim">{t('ui.text.22ae6ec54d')}</p>}
-    </div>}
+    <GoalQueue />
     {game.hasResearch('r.sub') && <SubarrayWorkbench />}
-  </>
+  </section>
+}
+
+function ProjectRow({ project, progress, onPick }: {
+  project: StageProjectDef; progress: ReturnType<typeof projectProgress>; onPick: (id: string) => void
+}) {
+  const next = project.goals.find(goal => !goalComplete(game, goal))
+  const researchGoals = project.goals.filter(goal => goal.kind === 'research' && R.research.has(goal.id))
+  const research = researchGoals.find(goal => !goalComplete(game, goal)) ?? researchGoals[0]
+  const cost = next?.kind === 'album' ? albumCommission(game, next.slot, next.stage) : next ? goalProgress(game, next).cost : {}
+  const title = localizeText(project.title), description = localizeText(project.description)
+  return <article data-search-title={title} data-search-text={description} className={`project-card ${progress.complete ? 'complete' : ''}`}>
+    <div><strong>{title}</strong><span className="mono">{Math.round(progress.fraction * 100)}%</span></div>
+    <progress aria-label={title} max={1} value={progress.fraction} /><p className="dim">{description}</p>
+    {next && <div className="project-cost">{Object.entries(cost).map(([id, n]) => <span key={id}>{t(R.resources.must(id).nameKey)} {fmt(game.state.res[id])}/{fmt(n)}</span>)}</div>}
+    <div className="project-actions">
+      {research && <button className="btn small" onClick={() => onPick(research.id)}>{t('ui.text.d249df5abf')}</button>}
+      {!progress.complete && game.hasGrant('automation.queue') && <button className="btn small" onClick={() => project.goals.forEach(goal => { if (!goalComplete(game, goal)) game.enqueueGoal(goal) })}>{t('ui.text.14ecd45d83')}</button>}
+      {!progress.complete && !next && <span className="dim">{t('ui.text.7b713d775f')}</span>}
+    </div>
+  </article>
 }
 
 function SubarrayWorkbench() {

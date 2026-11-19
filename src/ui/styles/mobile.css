@@ -240,18 +240,22 @@
 .is-mobile .cx-research-workspace { margin-bottom: calc(var(--sheet-bar) + 2px); }
 .is-mobile .cx-research-canvas { padding-bottom: 0; }
 .is-mobile .cx-tools { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
-.is-mobile .cx-projects .stage-projects { margin: 0 6px; padding: 2px 4px; }
-.is-mobile .cx-projects .stage-projects summary { padding: 2px; }
+.is-mobile .project-research-link, .is-mobile .cx-projects :is(summary, .btn) { min-height: 44px; }
+.is-mobile .cx-research-view .m-sheet-bar { padding-top: 2px; }
+.is-mobile .cx-research-view .m-sheet-tab { border-radius: 0; }
+.is-mobile .cx-research-view .m-sheet-tab.on { box-shadow: inset 0 -2px var(--ley); }
 /* Short landscape screens share one control row; the closed detail toggle
    belongs in that row instead of reserving another strip below the tree. */
 @media (max-height: 480px) {
+  .is-landscape .cx-research-view { --codex-drawer-width: clamp(10rem, 24vw, 14rem); }
   .is-landscape .cx-research-view .cx-main {
-    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 6rem;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) var(--codex-drawer-width);
     grid-template-rows: auto minmax(0, 1fr);
   }
   .is-landscape .cx-research-view .cx-research-workspace { grid-column: 1 / -1; margin-bottom: 0; }
-  .is-landscape .cx-research-view .m-sheet:not(.open) { top: 6px; bottom: auto; left: auto; right: 6px; width: 6rem; border-radius: 8px; }
-  .is-landscape .cx-research-view .m-sheet-bar { height: calc(24px * var(--font-scale) + 8px); padding: 4px; }
+  .is-landscape .cx-research-view .m-sheet:not(.open) { top: 6px; bottom: auto; left: auto; right: 6px; width: var(--codex-drawer-width); }
+  .is-landscape .cx-research-view .m-sheet-bar { min-height: 44px; height: auto; padding: 0 4px; }
+  .is-landscape .cx-research-view .m-sheet-tab { min-height: 44px; padding: 2px 4px; gap: 4px; line-height: 1.15; letter-spacing: normal; }
   .is-landscape .cx-research-view .m-grip { display: none; }
 }
 /* Long descriptions scroll inside the drawer; its actions stay above the navigation. */

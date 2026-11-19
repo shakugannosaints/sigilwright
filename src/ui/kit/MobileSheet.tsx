@@ -25,16 +25,17 @@ export const openSheet = (id: string, tab: string | null = 'main') => useSheets.
 
 const SWIPE_PX = 24
 
-export function MobileSheet({ id, peek, children, tabs, className = '' }: {
+export function MobileSheet({ id, peek, children, tabs, readingId, className = '' }: {
   id: string
   /** Summary shown in the resting bar (single-panel drawers). */
   peek?: ReactNode
   children?: ReactNode
   /** Several panels sharing the drawer. */
   tabs?: SheetTab[]
+  readingId?: string
   className?: string
 }) {
-  const reading = useReadingZoom(`sheet.${id}`)
+  const reading = useReadingZoom(readingId ?? `sheet.${id}`)
   const mobile = useDevice(d => d.mobile)
   const open = useSheets(s => s.open[id] ?? null)
   const swipe = useRef<{ id: number; y: number; used: boolean } | null>(null)
