@@ -13,7 +13,8 @@
 .side-left > .side-panel-resize { right: -4px; }
 .side-panel-resize:hover, .side-panel-resize:focus-visible { background: var(--ley-a2); }
 [data-panel='blueprint.left'] { position: absolute; left: 12px; top: 12px; bottom: 12px; z-index: 5; }
-[data-panel='blueprint.right'], [data-panel='studio.right'] { margin: 12px 12px 12px 0; }
+[data-panel='blueprint.right'] { position: absolute; right: 12px; top: 12px; bottom: 12px; z-index: 5; }
+[data-panel='studio.right'] { margin: 12px 12px 12px 0; }
 .blueprint .side-panel-content { display: flex; }
 .blueprint .side-panel-content[hidden] { display: none; opacity: 0; }
 .blueprint .side-left .side-panel-content { justify-content: flex-end; }
@@ -26,8 +27,8 @@
 
 @media (prefers-reduced-motion: no-preference) {
   :where(html:not(.reduce-motion)) .blueprint:not([data-panel-resizing]) .side-panel-shell { transition: width var(--bp-dock-motion); }
-  :where(html:not(.reduce-motion)) .blueprint:not([data-panel-resizing]) .bp-canvas:not(.has-empty) > .react-flow { transition: left var(--bp-dock-motion); }
-  :where(html:not(.reduce-motion)) .blueprint:not([data-panel-resizing]) .bp-canvas.has-empty { transition: grid-template-columns var(--bp-dock-motion); }
+  :where(html:not(.reduce-motion)) .blueprint:not([data-panel-resizing]) .bp-graph-row > .react-flow { transition: clip-path var(--bp-dock-motion); }
+  :where(html:not(.reduce-motion)) .blueprint:not([data-panel-resizing]) .bp-workarea { transition: left var(--bp-dock-motion), right var(--bp-dock-motion); }
   :where(html:not(.reduce-motion)) .blueprint .side-panel-content {
     transition: opacity 110ms linear, display var(--bp-dock-motion) allow-discrete;
   }

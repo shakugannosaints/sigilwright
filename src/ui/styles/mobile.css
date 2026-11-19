@@ -157,12 +157,11 @@
 .is-mobile .an-sigil-page > .an-lines { overflow: visible; min-height: auto; }
 
 /* ── Blueprint ── */
-.is-mobile .bp-canvas .react-flow { left: 0; }
+.is-mobile .view.blueprint { --bp-library-gutter: 0px; --bp-upgrade-gutter: 0px; }
 .is-mobile .react-flow__controls { bottom: calc(var(--sheet-bar) + 6px) !important; right: 6px !important; }
 .is-mobile .react-flow__controls-button { width: 34px; height: 34px; }
 .is-mobile .bp-canvas.has-empty { grid-template-columns: minmax(0, 1fr); }
-.is-mobile .bp-canvas.has-empty > .react-flow, .is-mobile .bp-empty { grid-column: 1; }
-.is-mobile .bp-empty { padding: 48px 16px 16px; gap: 8px; text-align: center; }
+.is-mobile .bp-empty { grid-column: 1; padding: 48px 16px 16px; gap: 8px; text-align: center; }
 .is-mobile .palette { max-width: calc(100vw - 16px); }
 .is-mobile .lib-item { min-height: 58px; }
 .is-mobile .m-sheet[data-sheet="bp"].open:has(.m-sheet-tab[data-guide="sheet-library"].on) { height: calc(100% - 8px); }

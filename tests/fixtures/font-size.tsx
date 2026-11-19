@@ -3,6 +3,7 @@ import Decimal from 'break_eternity.js'
 import { App } from '../../src/ui/App'
 import { Game } from '../../src/core/economy/game'
 import { R } from '../../src/core/registry'
+import { deserialize, serialize } from '../../src/core/save/save'
 import { emptyDoc } from '../../src/core/sigil/types'
 import { addShape } from '../../src/core/sigil/ops'
 import { initializeSaves, replaceGame } from '../../src/ui/runtime'
@@ -43,6 +44,7 @@ if (compact) {
   g.state.pin = 'r.ray'
   g.invalidate()
 }
-replaceGame(g)
+// Enter with the same normalized unlocks and flags that the preview worker will read.
+replaceGame(new Game(deserialize(serialize(g.state))))
 useUI.setState(s => ({ view: compact ? 'blueprint' : 'codex', settings: { ...s.settings, guide: compact, perf: 'saver', reduceMotion: true, performanceWarnings: false, music: 0, sfx: 0 } }))
 createRoot(document.getElementById('ui')!).render(<App />)

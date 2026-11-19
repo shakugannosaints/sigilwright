@@ -172,6 +172,7 @@
 - 资源显示由独立的 `shell/ResourceBar` 承担，位于导航下方，保留原有出现条件、数量／速率及说明；不再使用 +N 弹层或隐藏测量副本。桌面通常换行，窄窗口或大字号采用两行横向滚动，手机单行滑动，避免挤占画布。手柄支持鼠标、触屏及方向键排序，松手后才写入既有 `settings.resourceOrder`，拖动取消不保存，尚未出现的资源偏好保留；设置页不再编辑资源顺序。 `useShellDisplay().resourceRates` 仅供资源栏，在同一个 Game 的自动重铸、编辑或重试等待期间保留最后一份有效产速，钱包仍读取当前权威状态；首次未解算仍显示省略号，换 Game／存档立即清空。通用 `display`、确认预估和按钮资格仍遵守 owner／经济上下文校验，不得使用这份保留值。回归入口为 `node tools/audits/resource-refresh.mjs <Vite地址> <输出目录>`。
 
 - 桌面侧栏使用 `kit/SidePanel`，`settings.panels` 按页面／侧别保存偏好宽度与收起状态，旧设置保持原默认；手机仍使用 `MobileSheet`。宽度以未缩放 CSS 像素保存，拖动考虑实际 zoom 并只在松手时写入偏好；窄窗口限制实际宽度、保留画布空间，不覆盖已保存宽度。收起时保留 DOM 和编辑状态，用 `DisplayActivity` 暂停显示订阅，不能暂停游戏或影响解算。教程目标隐藏时先指向展开按钮，展开后恢复原目标；搜索命中隐藏侧栏时先展开再定位。工具栏观察实际 `.studio-stage`，浮出菜单按有效缩放计算，不能重新假设工具栏直属父节点就是画布。交互回归为 `tools/audits/panel-layout.mjs`，字体／窗口回归为 `tools/audits/font-layout.mjs`；两者只读取内存测试存档。
+- 生产蓝图的相机覆盖整行。两侧栏通过裁剪露出画布，展开、收起和拖宽均保留节点的屏幕位置。适应视图、放置节点和相机按钮共用两栏之间的 `.bp-workarea`。动画反向和空蓝图的节点定位回归见 `tools/audits/blueprint-motion.mjs`。
 
 - 全局经济显示解耦及整页 benchmark 见 [记录](reviews/2026-10-12/shell-display-decoupling/README.md)。ShellDisplayProvider 统一资源产速、重置预览、晋升条件与研究追踪；恢复预测用 owner/semantic token，不能通过 g.flow 为 UI 请求准备上下文。蓝图与 shell 共用 SnapshotPreviewClient 的单任务、暖帧和过期保护。后台仅通过既有 body/context 校验导入不可变生产、打包几何与曲线缓存，不导入显示流图或模拟状态。runtime 前台 tick 在冷缓存时等待后台准备并保留 last；等待期间保存的 lastSeen 不标记未结算时间，替换 Game 与停止循环释放旧订阅。本段为显示解耦的原始边界；当前在线自动操作的权威 Worker 路径见文首「自动操作与作弊准备」，手动购买／重置仍沿用原 API。缩略图PNG用toBlob／FileReader保留自包含data URL；并不保证浏览器把所有绘图成本移到后台。首屏准备与缩略图长任务仍需后续优化。
 

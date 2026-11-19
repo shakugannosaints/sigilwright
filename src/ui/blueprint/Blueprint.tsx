@@ -203,6 +203,11 @@ function Canvas() {
   const [dropTarget,setDropTarget]=useState<string>()
   const shownNodes=useMemo(()=>nodes.map(n=>({...n,className:n.id===dropTarget?'bp-replace-target':undefined})),[nodes,dropTarget])
   const wrap = useRef<HTMLDivElement>(null)
+  const workarea = useRef<HTMLDivElement>(null)
+  const fit = useCallback((nodes?: { id: string }[], duration = 300) => {
+    // React Flow can dispatch its deferred onInit after this view has closed.
+    if (workarea.current) void rf.fitView({ padding: fitPad(workarea.current), minZoom: FIT_MIN_ZOOM, maxZoom: 1.15, duration, nodes })
+  }, [rf])
   useEffect(() => {
     const root = wrap.current
     if (!root) return
@@ -210,11 +215,11 @@ function Canvas() {
       const id = (event.target as Element).closest<HTMLElement>('.react-flow__node')?.dataset.id
       if (!id) return
       event.preventDefault(); event.stopPropagation()
-      void rf.fitView({ padding: fitPad(), minZoom: FIT_MIN_ZOOM, maxZoom: 1.15, duration: 300, nodes: [{ id }] })
+      fit([{ id }])
     }
     root.addEventListener('sw:search-focus', focus)
     return () => root.removeEventListener('sw:search-focus', focus)
-  }, [rf])
+  }, [fit])
   const connectFrom = useRef<OnConnectStartParams | null>(null)
   const connectEndAt = useRef(0)
   const clipboard = useRef<string[]>([])
@@ -319,12 +324,11 @@ function Canvas() {
   }
 
   const place = (designId: string, pos?: { x: number; y: number }) => {
-    const p = pos ?? rf.screenToFlowPosition({ x: (wrap.current!.getBoundingClientRect().left + wrap.current!.clientWidth / 2), y: wrap.current!.getBoundingClientRect().top + wrap.current!.clientHeight / 2 }, { snapToGrid: false })
+    const pane = workarea.current!.getBoundingClientRect()
+    const p = pos ?? rf.screenToFlowPosition({ x: pane.left + pane.width / 2, y: pane.top + pane.height / 2 }, { snapToGrid: false })
     record()
-    // The node lands fully inside the visible working area (the library floats
-    // over the left edge), beside rather than on top of existing nodes.
+    // Keep the new node between the open panels and clear of other nodes.
     const W = 230, H = 150, M = 18
-    const pane = wrap.current!.querySelector('.react-flow')?.getBoundingClientRect() ?? wrap.current!.getBoundingClientRect()
     const tl = rf.screenToFlowPosition({ x: pane.left, y: pane.top }, { snapToGrid: false })
     const br = rf.screenToFlowPosition({ x: pane.right, y: pane.bottom }, { snapToGrid: false })
     const clampX = (x: number) => Math.round(Math.max(tl.x + M, Math.min(x, Math.max(tl.x + M, br.x - W - M))))
@@ -392,11 +396,11 @@ function Canvas() {
         return
       }
       if (e.key === 'Tab') { e.preventDefault(); openPaletteAt(lastMouse.current.x, lastMouse.current.y); return }
-      if (k === 'f' && !ctrl) { rf.fitView({ padding: fitPad(), minZoom: FIT_MIN_ZOOM, maxZoom: 1.15, duration: 300, nodes: selRef.current.size ? [...selRef.current].map(id => ({ id })) : undefined }); return }
+      if (k === 'f' && !ctrl) { fit(selRef.current.size ? [...selRef.current].map(id => ({ id })) : undefined); return }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [rf])
+  }, [rf, fit])
 
   const empty = game.state.designOrder.length === 0
   // Right button: a click acts (cut / palette), a drag pans. Some platforms fire
@@ -411,7 +415,7 @@ function Canvas() {
     else if (!r || !r.moved) fn()
   }
   return (
-    <div className={`bp-canvas${empty ? ' has-empty' : ''}`} ref={wrap} data-guide="blueprint-canvas"
+    <div className={`bp-canvas${empty ? ' has-empty' : ''}`} ref={wrap}
       onContextMenuCapture={e => {
         const target = e.target as Element
         // React Flow suppresses the pane's native menu when right-drag pans,
@@ -457,37 +461,39 @@ function Canvas() {
         if(target){if(!replaceNode(target,game.designNodeType(id),id))useUI.getState().toast({tone:'plain',titleKey:'bp.replace.unavailable'});return}
         place(id, rf.screenToFlowPosition({ x: e.clientX, y: e.clientY }, { snapToGrid: false }))
       }}>
-      <ReactFlow
-        snapToGrid={snap} snapGrid={GRID}
-        nodeDragThreshold={3}
-        nodes={shownNodes} edges={edges} nodeTypes={nodeTypes} edgeTypes={edgeTypes}
-        onNodesChange={onNodesChange} onEdgesChange={onEdgesChange as never}
-        onConnect={onConnect} onConnectStart={(_, p) => { connectFrom.current = p }} onConnectEnd={onConnectEnd}
-        isValidConnection={isValidConnection} onDelete={({ nodes: ns, edges: es }) => onDelete(ns, es)}
-        onEdgeClick={(e, edge) => { if (e.altKey) edgeActions.cut(edge.id) }}
-        onEdgeContextMenu={(e, edge) => { e.preventDefault(); onRightClick(() => edgeActions.cut(edge.id), e.nativeEvent) }}
-        onEdgeMouseEnter={(_, edge) => edgeHover.enter(edge.id)} onEdgeMouseLeave={(_, edge) => edgeHover.leave(edge.id)}
-        onNodeContextMenu={(e, n) => { e.preventDefault(); const x = e.clientX, y = e.clientY; onRightClick(() => nodeMenu(n.id, x, y), e.nativeEvent) }}
-        onNodeDragStart={() => setPalette(null)}
-        onNodeClick={(_, node) => {
-          if (!multiRef.current) return
-          const next = new Set(selRef.current)
-          if (next.has(node.id)) next.delete(node.id); else next.add(node.id)
-          setSel(next); setNodes(toNodes(next))
-        }}
-        onNodeDoubleClick={(_, n) => { const bn = game.state.blueprint.nodes.find(x => x.id === n.id); if (bn) editNode(bn) }}
-        onPaneClick={() => { if (performance.now() - connectEndAt.current > 350) setPalette(null) }}
-        panOnDrag={touch ? !boxSelect : mobile ? true : [1, 2]} selectionOnDrag={touch ? boxSelect : !mobile} nodesDraggable={!boxSelect}
-        selectNodesOnDrag={!multi} connectOnClick panActivationKeyCode="Space" selectionKeyCode={null} multiSelectionKeyCode={['Shift', 'Meta', 'Control']}
-        deleteKeyCode={['Delete', 'Backspace']} zoomOnDoubleClick={false} minZoom={0.3} maxZoom={2}
-        zoomOnScroll={false} panOnScroll zoomActivationKeyCode={['Control', 'Meta']} panOnScrollSpeed={1}
-        fitView fitViewOptions={{ padding: fitPad(), minZoom: FIT_MIN_ZOOM, maxZoom: 1.15 }}
-        defaultEdgeOptions={{ type: 'flow' }} connectionRadius={28}
-      >
-        {/* Dots are centered in a pattern tile by default; offset their centers to the snap origin. */}
-        <Background variant={BackgroundVariant.Dots} gap={GRID} offset={[(1 - GRID[0]) / 2, (1 - GRID[1]) / 2]} size={1} color={snap ? 'var(--skin-line, rgba(232,196,122,0.3))' : 'var(--skin-hairline, rgba(232,196,122,0.11))'} />
-        <BlueprintControls snap={snap} toggleSnap={toggleSnap} />
-      </ReactFlow>
+      <div className="bp-graph-row">
+        <ReactFlow
+          snapToGrid={snap} snapGrid={GRID}
+          nodeDragThreshold={3}
+          nodes={shownNodes} edges={edges} nodeTypes={nodeTypes} edgeTypes={edgeTypes}
+          onNodesChange={onNodesChange} onEdgesChange={onEdgesChange as never}
+          onConnect={onConnect} onConnectStart={(_, p) => { connectFrom.current = p }} onConnectEnd={onConnectEnd}
+          isValidConnection={isValidConnection} onDelete={({ nodes: ns, edges: es }) => onDelete(ns, es)}
+          onEdgeClick={(e, edge) => { if (e.altKey) edgeActions.cut(edge.id) }}
+          onEdgeContextMenu={(e, edge) => { e.preventDefault(); onRightClick(() => edgeActions.cut(edge.id), e.nativeEvent) }}
+          onEdgeMouseEnter={(_, edge) => edgeHover.enter(edge.id)} onEdgeMouseLeave={(_, edge) => edgeHover.leave(edge.id)}
+          onNodeContextMenu={(e, n) => { e.preventDefault(); const x = e.clientX, y = e.clientY; onRightClick(() => nodeMenu(n.id, x, y), e.nativeEvent) }}
+          onNodeDragStart={() => setPalette(null)}
+          onNodeClick={(_, node) => {
+            if (!multiRef.current) return
+            const next = new Set(selRef.current)
+            if (next.has(node.id)) next.delete(node.id); else next.add(node.id)
+            setSel(next); setNodes(toNodes(next))
+          }}
+          onNodeDoubleClick={(_, n) => { const bn = game.state.blueprint.nodes.find(x => x.id === n.id); if (bn) editNode(bn) }}
+          onPaneClick={() => { if (performance.now() - connectEndAt.current > 350) setPalette(null) }}
+          panOnDrag={touch ? !boxSelect : mobile ? true : [1, 2]} selectionOnDrag={touch ? boxSelect : !mobile} nodesDraggable={!boxSelect}
+          selectNodesOnDrag={!multi} connectOnClick panActivationKeyCode="Space" selectionKeyCode={null} multiSelectionKeyCode={['Shift', 'Meta', 'Control']}
+          deleteKeyCode={['Delete', 'Backspace']} zoomOnDoubleClick={false} minZoom={0.3} maxZoom={2}
+          zoomOnScroll={false} panOnScroll zoomActivationKeyCode={['Control', 'Meta']} panOnScrollSpeed={1}
+          onInit={() => fit(undefined, 0)}
+          defaultEdgeOptions={{ type: 'flow' }} connectionRadius={28}
+        >
+          {/* Dots are centered in a pattern tile by default; offset their centers to the snap origin. */}
+          <Background variant={BackgroundVariant.Dots} gap={GRID} offset={[(1 - GRID[0]) / 2, (1 - GRID[1]) / 2]} size={1} color={snap ? 'var(--skin-line, rgba(232,196,122,0.3))' : 'var(--skin-hairline, rgba(232,196,122,0.11))'} />
+        </ReactFlow>
+        <div ref={workarea} className="bp-workarea" data-guide="blueprint-canvas"><BlueprintControls snap={snap} toggleSnap={toggleSnap} onFit={() => fit()} /></div>
+      </div>
       {touch && <div className="bp-touch-controls" data-longpress="off">
         <TouchSelection enabled={multi} count={sel.size} onToggle={() => { setMulti(!multi); setBoxSelect(false) }}
           onAll={() => { const next = new Set(game.state.blueprint.nodes.map(n => n.id)); setSel(next); setNodes(toNodes(next)) }}
@@ -524,25 +530,18 @@ function LibraryDock({ onPlace }: { onPlace: (id: string) => void }) {
   )
 }
 
-/** Fit padding in px: leave the library (left) and upgrade panel (right) uncovered. */
-function fitPad(extra = 36): number | { left: `${number}px`; right: `${number}px`; top: `${number}px`; bottom: `${number}px` } {
-  const flow = document.querySelector('.react-flow')?.getBoundingClientRect()
-  if (isMobile()) {
-    const q = (n: number) => `${Math.round(n)}px` as const
-    return { left: q(16), right: q(16), top: q(24), bottom: q(64) }
-  }
-  const lib = document.querySelector('[data-panel="blueprint.left"]')?.getBoundingClientRect()
-  const up = document.querySelector('[data-panel="blueprint.right"]')?.getBoundingClientRect()
-  if (!flow) return 0.25
-  const left = lib?.width ? Math.max(0, lib.right - flow.left) : 0
-  const right = up?.width ? Math.max(0, flow.right - up.left) : 0
-  const q = (n: number) => `${Math.round(n)}px` as const
-  return { left: q(left + extra), right: q(right + extra), top: q(extra), bottom: q(extra + 24) }
+/** Fit the graph between the docks only on entry or when the player requests it. */
+function fitPad(area: HTMLElement) {
+  const px = (n: number) => `${Math.round(n)}px` as const
+  const visible = area.getBoundingClientRect(), flow = area.parentElement!.querySelector('.react-flow')!.getBoundingClientRect()
+  const mobile = isMobile(), margin = mobile ? 16 : 36
+  return { left: px(visible.left - flow.left + margin), right: px(flow.right - visible.right + margin),
+    top: px(visible.top - flow.top + (mobile ? 24 : 36)), bottom: px(mobile ? 64 : 60) }
 }
 export const FIT_MIN_ZOOM = 0.65
 
-function BlueprintControls({ snap, toggleSnap }: { snap: boolean; toggleSnap: () => void }) {
-  const { zoomIn, zoomOut, fitView } = useReactFlow()
+function BlueprintControls({ snap, toggleSnap, onFit }: { snap: boolean; toggleSnap: () => void; onFit: () => void }) {
+  const { zoomIn, zoomOut } = useReactFlow()
   const minZoomReached = useStore(s => s.transform[2] <= s.minZoom)
   const maxZoomReached = useStore(s => s.transform[2] >= s.maxZoom)
   return <Controls showZoom={false} showFitView={false} showInteractive={false} position="bottom-right" aria-label={t('bp.camera')}>
@@ -553,7 +552,7 @@ function BlueprintControls({ snap, toggleSnap }: { snap: boolean; toggleSnap: ()
       <ControlButton className="react-flow__controls-zoomout" disabled={minZoomReached} onClick={() => void zoomOut()}>−</ControlButton>
     </Tip>
     <Tip content={t('studio.fit')}>
-      <ControlButton className="react-flow__controls-fitview" onClick={() => void fitView({ padding: fitPad(), minZoom: FIT_MIN_ZOOM, maxZoom: 1.15, duration: 300 })}><Icon name="fit" size={16} /></ControlButton>
+      <ControlButton className="react-flow__controls-fitview" onClick={onFit}><Icon name="fit" size={16} /></ControlButton>
     </Tip>
     <Tip content={t('bp.snap.help')}>
       <ControlButton aria-label={t('bp.snap')} aria-pressed={snap} onClick={toggleSnap}><Icon name="snap" size={16} /></ControlButton>
