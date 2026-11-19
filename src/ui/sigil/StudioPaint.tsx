@@ -1,9 +1,10 @@
 import { measureMainThread } from '../../core/performance'
 import { t, useLocale } from '../../i18n'
 import { coloredPaths } from './inkDrawing'
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useContext, useMemo, useState } from 'react'
+import { SkinContext } from '../skin'
 import { TiledNested } from './TiledNested'
-import { SIGIL_APPEARANCE as A } from './appearance'
+import { SIGIL_APPEARANCE as A, insideWard, studioColor } from './appearance'
 import { curvesPath, polyPath, rayFadeRange, type RayFade } from './render'
 import { R } from '../../core/registry'
 import type { ShapeDef, ShapeGeom, SigilAnalysis } from '../../core/sigil/types'
@@ -43,7 +44,9 @@ export function studioPaintPlan(geoms: {s: ShapeDef; g: ShapeGeom}[], analysis: 
       const f=rayFadeRange(g.curves,fade)
       extent=Math.max(extent,g.extent,f?.to??0)
       const sel=selected.has(s.id),hi=emphasis.has(s.id)
-      paths.push({d,fade:f,ink:sel?colors.ley:s.guide?colors.ley:colors.gold,opacity:direct.has(s.id)?0:s.guide?A.guideOpacity:sel?1:!unscored&&!active.has(s.id)?A.inactiveOpacity:hi?1:dim?.28:A.activeOpacity,width:hi||sel?A.selectedStroke:A.studioStroke,dash:s.guide?[3,5]:unscored||active.has(s.id)?undefined:[2,4]})
+      const onFace = colors.faceInk && insideWard(g)
+      const ink = sel || s.guide ? (onFace ? colors.faceSelect : colors.ley) : (onFace ? colors.faceInk : colors.gold)
+      paths.push({d,fade:f,ink,opacity:direct.has(s.id)?0:s.guide?A.guideOpacity:sel?1:!unscored&&!active.has(s.id)?A.inactiveOpacity:hi?1:dim?.28:A.activeOpacity,width:hi||sel?A.selectedStroke:A.studioStroke,dash:s.guide?[3,5]:unscored||active.has(s.id)?undefined:[2,4]})
       paths.push(...coloredPaths(s, { opacity: direct.has(s.id) ? 0 : sel || hi ? 1 : !unscored && !active.has(s.id) ? A.inactiveOpacity : dim ? .28 : 1 }))
     }
     return {roots:[{id:'studio',ref:'studio',c:{x:0,y:0},r:1,rot:0}],definitions:[{key:'studio',depth:0,paths,extent,children:[]}],junctions:paintJunctions(analysis.features.points)}
@@ -55,7 +58,14 @@ export function StudioPaint({geoms,analysis,fade,view,emphasis,dim,selected,dire
   useLocale()
   const [failed,setFailed]=useState(false), [attempt,setAttempt]=useState(0)
   const onError=useCallback(()=>setFailed(true),[])
-  const colors=useMemo(()=>{const css=getComputedStyle(document.documentElement); return Object.fromEntries(['gold','ley',...R.resources.all().map(r=>r.id)].map(k=>[k,css.getPropertyValue(`--${k}`).trim()||A.fallbackInk]))},[])
+  const skin = useContext(SkinContext)
+  const colors = useMemo(() => {
+    const css = getComputedStyle(document.documentElement)
+    const palette = Object.fromEntries(['gold', 'ley', ...R.resources.all().map(r => r.id)].map(k => [k, studioColor(css, `--${k}`) || A.fallbackInk]))
+    palette.faceInk = css.getPropertyValue('--skin-face-ink').trim()
+    palette.faceSelect = css.getPropertyValue('--skin-face-select').trim()
+    return palette
+  }, [skin])
   const plan=useMemo(()=>studioPaintPlan(geoms,analysis,fade,colors,emphasis,dim,selected,direct,unscored),[unscored,geoms,analysis,fade.from,fade.span,colors,emphasis,dim,selected,direct])
   return <><TiledNested key={attempt} plan={plan} view={view} ink={colors.gold} onError={onError} renderer="studio-worker" timeoutMs={15000}/>{failed&&<g transform={`translate(${-view.ox/view.ppu} ${view.oy/view.ppu}) scale(${1/view.ppu} ${-1/view.ppu})`}><foreignObject x={80} y={65} width={240} height={72}><div style={{color:'var(--text-1)',background:'var(--bg-1)',padding:8,fontSize:'.75rem'}}>{t('ui.text.bc153546f9')}<button className="btn sm" onClick={()=>{setFailed(false);setAttempt(x=>x+1)}}>{t('ui.text.e41b32e21f')}</button></div></foreignObject></g>}</>
 }

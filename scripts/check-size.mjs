@@ -22,7 +22,7 @@ const files = walk('dist').map(path => {
 })
 const sum = pred => files.filter(pred).reduce((n, f) => n + f.wire, 0)
 const js = sum(f => f.path.endsWith('.js'))
-const fonts = sum(f => f.path.endsWith('.woff2'))
+const fonts = sum(f => /\.woff2?$/.test(f.path))
 const isAudio = f => /[\\/]audio[\\/]/.test(f.path)
 const audio = sum(isAudio)
 const transfer = sum(f => !f.path.endsWith('.txt') && !isAudio(f))

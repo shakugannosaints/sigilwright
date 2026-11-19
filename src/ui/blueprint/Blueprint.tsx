@@ -485,7 +485,7 @@ function Canvas() {
         defaultEdgeOptions={{ type: 'flow' }} connectionRadius={28}
       >
         {/* Dots are centered in a pattern tile by default; offset their centers to the snap origin. */}
-        <Background variant={BackgroundVariant.Dots} gap={GRID} offset={[(1 - GRID[0]) / 2, (1 - GRID[1]) / 2]} size={1} color={snap ? 'rgba(232,196,122,0.3)' : 'rgba(232,196,122,0.11)'} />
+        <Background variant={BackgroundVariant.Dots} gap={GRID} offset={[(1 - GRID[0]) / 2, (1 - GRID[1]) / 2]} size={1} color={snap ? 'var(--skin-line, rgba(232,196,122,0.3))' : 'var(--skin-hairline, rgba(232,196,122,0.11))'} />
         <BlueprintControls snap={snap} toggleSnap={toggleSnap} />
       </ReactFlow>
       {touch && <div className="bp-touch-controls" data-longpress="off">

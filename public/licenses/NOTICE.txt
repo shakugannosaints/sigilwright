@@ -6,6 +6,8 @@ Fonts (SIL Open Font License 1.1, https://openfontlicense.org), subset by tools/
 - Cormorant Garamond — Copyright 2015 The Cormorant Project Authors.
 - JetBrains Mono — Copyright 2020 The JetBrains Mono Project Authors.
 
+Optional interface skins use Saira — Copyright 2020 The Saira Project Authors. See Saira-OFL.txt.
+
 Music: two original loops generated for this project (public/audio).
 Sound effects: synthesized at runtime with WebAudio (src/ui/audio/sfx.ts).
 Libraries: see package.json (React, @xyflow/react, zustand, break_eternity.js, fflate).

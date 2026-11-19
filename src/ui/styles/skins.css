@@ -1,0 +1,186 @@
+@font-face {
+  font-family: 'SW Saira';
+  src: url('./fonts/Saira.woff') format('woff');
+  font-weight: 100 900; font-stretch: 50% 125%; font-display: swap;
+}
+
+/* The first-paint palette lives in index.html. These roles also reach lazy views and portals. */
+html[data-skin] {
+  --bg-0: var(--skin-ground); --bg-1: var(--skin-paper); --bg-2: var(--skin-board);
+  --glass: var(--skin-board); --glass-2: var(--skin-paper); --glass-hi: var(--skin-chip);
+  --gold: var(--skin-ink); --gold-2: var(--skin-muted); --ley: var(--skin-trace);
+  --gold-a1: rgba(var(--skin-tone), .08); --gold-a2: rgba(var(--skin-tone), .16);
+  --gold-a3: rgba(var(--skin-tone), .42); --gold-a4: var(--skin-trace);
+  --ley-a1: rgba(var(--skin-tone), .09); --ley-a2: rgba(var(--skin-tone), .18); --ley-a3: var(--skin-trace);
+  --text-0: var(--skin-ink); --text-1: var(--skin-ink); --text-2: var(--skin-muted);
+  --text-3: var(--skin-muted); --text-deco: rgba(var(--skin-tone), .62); --text-dim: var(--skin-muted);
+  --line: var(--skin-line); --line-2: var(--skin-line); --line-soft: var(--skin-hairline);
+  --r-1: 0px; --r-2: 0px; --r-3: 0px; --shadow: none;
+  --f-sans: 'SW Saira','SW Sans','Microsoft YaHei',system-ui,sans-serif;
+  --f-serif: var(--f-sans); --f-latin: var(--f-sans);
+  --ease: cubic-bezier(.2,.7,.2,1); --t-fast: 100ms; --t-med: 160ms;
+  --skin-button: polygon(0 0,100% 0,100% calc(100% - var(--skin-cut)),calc(100% - var(--skin-cut)) 100%,0 100%);
+  --skin-scrim: rgba(20,23,27,.49); font-variant-numeric: tabular-nums;
+}
+html:is([data-skin="brass"],[data-skin="blueprint"]) {
+  --ok:#35644b; --warn:#7b541a; --clash:var(--skin-danger);
+  --mana:var(--skin-trace); --insight:#654e84; --stardust:#505363; --crown:#795719;
+  --resource-fire:#913f24; --resource-earth:#596018; --resource-water:#2a629b; --resource-wind:#286854;
+  --resource-steam:#705954; --resource-magma:#865423; --resource-thunder:#416482; --resource-dust:#506541;
+  --resource-aether:#665385; --resource-mana:var(--mana); --resource-insight:var(--insight);
+  --resource-stardust:var(--stardust); --resource-crown:var(--crown);
+}
+html[data-skin="obsidian"] { --ok:#accdb2; --warn:#dfc399; --clash:var(--skin-danger); --skin-scrim:rgba(12,11,15,.64) }
+html[data-skin] .app-root { background-color:var(--skin-ground); background-image:var(--skin-grain); background-size:var(--skin-repeat) }
+html[data-skin] #game { display:none }
+
+/* One row of labelled swatches in the existing display settings. */
+.skin-options { display:flex; flex-wrap:wrap; gap:4px; max-width:100% }
+.skin-options button {
+  display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:32px; padding:3px 9px;
+  color:var(--text-1); border:1px solid var(--line-2); border-radius:var(--r-1); font-size:var(--fs-func);
+}
+.skin-options button[aria-pressed="true"] { color:var(--gold); background:var(--gold-a1); border-color:var(--gold); box-shadow:inset 0 -2px var(--gold) }
+.skin-options button i {
+  width:17px; height:14px; flex:none; border:1px solid var(--line-2);
+  background:linear-gradient(120deg,var(--skin-field) 50%,var(--skin-accent) 50%);
+}
+.skin-options [data-choice="default"] { --skin-field:#0b0e1a; --skin-accent:#e8c47a }
+.is-touch .skin-options button { min-height:44px }
+
+html[data-skin] :is(.panel,.modal,.tip,.cmdbar,.m-sheet,.m-nav,.topbar,.resource-bar,.guide-tip) {
+  border-radius:0; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none;
+}
+html[data-skin] :is(.panel,.modal,.tip,.guide-tip,.m-sheet,.m-sheet-head,.language-menu,.lib-acts,.page-search) { background:var(--skin-board) }
+html[data-skin] :is(.panel-title,.eyebrow,.tb-name,.tb-tab-label,.st-name,.ts-name,.an-group>.an-eyebrow) {
+  font-family:var(--f-sans); font-weight:700; letter-spacing:.035em;
+}
+html[data-skin] :is(.eyebrow,.ts-eyebrow,.mono) { font-family:var(--f-sans); font-variant-numeric:tabular-nums }
+html[data-skin] .eyebrow { font-stretch:118%; letter-spacing:.12em }
+html[data-skin] .panel-title { border-top:2px solid var(--skin-line) }
+html[data-skin] :is(.btn,.tool,.side-panel-toggle,.resource-toggle,.tb-tab) { clip-path:var(--skin-button); border-radius:0 }
+html[data-skin] .btn { background:var(--skin-chip); font-weight:600; text-shadow:none }
+html[data-skin] .btn.ghost { background:transparent }
+html[data-skin] .btn.primary { background:var(--skin-ink); color:var(--skin-board); border-color:transparent }
+html[data-skin] :is(.tool.on,.tb-tab.on,.btn.active,.studio-touch-controls .btn.on,.seg button.on,.btn.primary:hover) {
+  background:var(--skin-accent); color:#202426; border-color:transparent;
+}
+html[data-skin] .tool.on :is(.tool-badge,.tool-more) { color:#202426 }
+html[data-skin] :is(.btn,.tool,.tb-tab,.skin-options button):focus-visible { outline:2px solid currentColor; outline-offset:-4px }
+html[data-skin] .btn.danger { color:var(--skin-danger) }
+html[data-skin] :is(.btn:disabled,.tool:disabled) { opacity:.48 }
+html[data-skin] :is(.field,.st-name:focus,.ins-input,.toggle) { background:var(--skin-paper) }
+html[data-skin] :is(.chip,.help,.kbd,.gauge,.gauge i,.tool-badge,.res-glyph) { border-radius:0 }
+html[data-skin] :is(.gauge,.m-grip) { background:var(--skin-chip) }
+html[data-skin] .gauge i { background-color:var(--skin-trace) }
+html[data-skin] .gauge.over i { background-color:var(--warn) }
+html[data-skin] :is(.modal-back,.al-art-overlay,.mobile-command-back.legacy) { background:var(--skin-scrim) }
+html[data-skin] .mobile-command-dialog::backdrop { background:var(--skin-scrim) }
+html[data-skin] .save-recovery-danger { border-color:var(--skin-danger); background:var(--skin-paper) }
+html[data-skin] .save-recovery-danger>strong { color:var(--skin-danger) }
+
+/* Command bar and device navigation. Menus open on their own reading surface. */
+html[data-skin] .topbar { background:var(--skin-nav); border-color:var(--skin-line) }
+html[data-skin] .tb-brand,html[data-skin] .topbar .tb-tab:not(.on),html[data-skin] .tb-right>.btn,
+html[data-skin] .topbar :is(.language-toggle,.save-status-button,.speedrun-badge) { color:#eeeef0 }
+html[data-skin] .tb-brand :is(.tb-name,.tb-mark) { color:inherit }
+html[data-skin] .topbar .btn:not(.primary):not(:hover) { background:transparent }
+html[data-skin] .tb-right>.btn.primary { color:#202426; background:var(--skin-accent) }
+html[data-skin] .topbar .btn:hover { color:var(--skin-ink); background:var(--skin-board) }
+html[data-skin] .topbar .tb-tab.on { align-self:center; height:80% }
+html[data-skin] .tb-tab.on::after { display:none }
+html[data-skin] :is(.tb-dot,.new-dot) { box-shadow:none; border-radius:0; background:var(--skin-trace) }
+html[data-skin] .topbar .tb-dot { background:var(--skin-accent) }
+html[data-skin] :is(.studio-top,.resource-bar,.m-nav,.cmdbar,.cmdbar.focus) { background:var(--skin-paper); border-color:var(--skin-line) }
+html[data-skin] .resource-cell { border-inline-end:1px solid var(--skin-hairline) }
+html[data-skin] .res-amt { font-weight:680 }
+html[data-skin] :is(.resource-toggle,.side-panel-toggle) { background:var(--skin-chip); color:var(--skin-ink) }
+html[data-skin] .m-nav .tb-tab.on { background:var(--skin-accent); color:#202426 }
+html[data-skin] .release-notes { background:var(--skin-board); border-radius:0; border-top:3px solid var(--skin-trace); box-shadow:none }
+html[data-skin] .ts-name { font-weight:770; letter-spacing:.13em; margin-right:-.13em }
+html[data-skin] .ts-eyebrow { font-weight:650; font-stretch:125%; letter-spacing:.38em; margin-right:-.38em }
+html[data-skin] .emblem { --gold:var(--skin-draw) }
+html[data-skin="blueprint"] .emblem { background-color:var(--skin-field); background-image:var(--skin-grain); background-size:var(--skin-repeat) }
+html[data-skin="obsidian"] .em-bezel { --gold:var(--skin-imprint) }
+html[data-skin="obsidian"] .emblem { --gold:#453e4c }
+html[data-skin] .em-ward { stroke-width:1.8 }
+html[data-skin] .em-fine { stroke-opacity:.6 }
+html[data-skin] .em-tick { stroke-opacity:.7 }
+
+/* Graph paper, archive pages, live maps and their fixed-colour SVG outlines. */
+html[data-skin] :is(.bp-node,.cx-node,.cx-rule,.al-rite,.wr-name,.ward-rite) { background:var(--skin-board); box-shadow:none }
+html[data-skin] .bp-node.sel,html[data-skin] .cx-node.picked { outline:2px solid var(--skin-trace) }
+html[data-skin] :is(.cx-node.done,.cx-node.discovered) { background:var(--skin-paper); border-color:var(--skin-trace) }
+html[data-skin] .cx-node.veiled { background:var(--skin-chip) }
+html[data-skin] .cx-link-mask { stroke:var(--skin-ground) }
+html[data-skin] .ley-disk { fill:var(--skin-paper) }
+html[data-skin] .ley-node-ring { fill:var(--skin-board) }
+html[data-skin] .ley-handle .vis { stroke:var(--skin-ink) }
+html[data-skin] .ley-label { stroke:var(--skin-paper) }
+html[data-skin] .ley-box { fill:var(--ley-a1) }
+html[data-skin] .st-link { stroke:var(--line-2) }
+html[data-skin] .st-link.half { stroke:var(--gold-a3) }
+html[data-skin] .st-link.on,html[data-skin] .st-star:is(:focus-visible,.playing) .st-core { stroke:var(--skin-trace) }
+html[data-skin] .st-far circle { fill:var(--text-deco) }
+html[data-skin] .st-far line,html[data-skin] .st-grid :is(circle,line,ellipse,path) { stroke:var(--gold-a1) }
+html[data-skin] .rf-num.seal { color:var(--skin-trace) }
+html[data-skin] .bp-edge-first { stroke:var(--skin-trace); filter:none }
+html[data-skin] .bp-edge-cut:hover { color:var(--skin-danger) }
+html[data-skin] .share-preview { background-color:var(--skin-chip) }
+html[data-skin] .ink-frozen { background:var(--skin-ground) }
+html[data-skin] .ink-transition-skip { background:var(--skin-board); color:var(--skin-ink); border:1px solid var(--skin-line); border-radius:0 }
+html[data-skin] .ink-transition-skip kbd { color:var(--skin-muted) }
+html[data-skin] .ink-transition-caption,html[data-skin] .ink-transition-caption small { color:var(--skin-accent); text-shadow:none }
+
+/* Printed dials and stage readouts use different inks from the surrounding panel. */
+html[data-skin] .studio-canvas { background-color:var(--skin-field); background-image:var(--skin-grain); background-size:var(--skin-repeat) }
+html[data-skin] [data-studio-layer="geometry"],html[data-skin] .studio-core-layer {
+  --gold:var(--skin-draw); --ley:var(--skin-select); --text-0:var(--skin-draw); --text-deco:var(--skin-imprint);
+}
+html[data-skin] .studio-inscription-layer { --gold:var(--skin-glyph) }
+html[data-skin="obsidian"] [data-on-face] { --gold:var(--skin-face-ink); --ley:var(--skin-face-select) }
+/* White cuts a dark line on the silver face and a light one on the graphite rim. */
+html[data-skin="obsidian"] .studio-canvas { isolation:isolate }
+html[data-skin="obsidian"] .studio-inscription-layer { --gold:#fff; mix-blend-mode:difference }
+html[data-skin] .coord-readout { color:var(--skin-imprint) }
+.sheet-legend { position:absolute; inset:5% auto 5% max(80px,5.6%); display:flex; flex-direction:column; justify-content:space-between; pointer-events:none; color:var(--skin-imprint) }
+.sheet-legend span { display:block; border-top:2px solid currentColor; padding-top:5px; font-size:var(--fs-micro); font-weight:650; letter-spacing:.11em }
+.sheet-legend b { display:block; font-size:2.2rem; line-height:1.2; font-stretch:116%; font-weight:630 }
+.sheet-parts { margin-top:auto; min-width:85px }
+.sheet-parts dl { margin:5px 0 0; font-size:var(--fs-func) }
+.sheet-parts dl>div { display:flex; justify-content:space-between; gap:14px }
+.sheet-parts dd { margin:0; font-weight:700 }
+.is-mobile .plate-measure,.is-mobile .sheet-legend { display:none }
+html[data-skin] .handle { fill:var(--skin-accent); stroke:#2d3032 }
+html[data-skin] .an-head { background:var(--skin-paper); border-bottom:1px solid var(--skin-line) }
+html[data-skin] .an-big .mono { font-size:2.55rem; font-weight:680; font-stretch:115%; letter-spacing:-.045em }
+html[data-skin] .an-name,html[data-skin] .an-val { font-weight:620 }
+html[data-skin] .an-line { border-bottom:1px solid var(--skin-hairline) }
+html[data-skin="blueprint"] .an-head { border-left:3px solid var(--skin-trace) }
+html[data-skin="obsidian"] .an-head { background:var(--skin-nav) }
+html[data-skin] .reveal-stroke { stroke:var(--skin-select); filter:none }
+html[data-skin] .ins-head .warn { color:var(--warn) }
+html[data-skin] .an-els,html[data-skin] .bpn-ports {
+  --fire:var(--resource-fire,#e48b62); --earth:var(--resource-earth,#bcc27e);
+  --water:var(--resource-water,#72a9e4); --wind:var(--resource-wind,#9fd9c8);
+}
+@media (hover:hover) {
+  html[data-skin] :is(.tool,.tb-tab,.side-panel-toggle,.resource-toggle):enabled:hover { background:var(--skin-accent); color:#202426 }
+  html[data-skin] .topbar .tb-tab:not(.on):hover { color:#202426 }
+}
+@media (min-width:1440px) {
+  html[data-skin]:lang(zh) .tb-name::before,html[data-skin]:lang(zh) .tb-tab-label::before {
+    display:block; font-size:.6rem; font-weight:650; font-stretch:120%; letter-spacing:.13em; line-height:1.3; text-align:left;
+  }
+  html[data-skin]:lang(zh) .tb-name::before { content:'SIGILWRIGHT' }
+  html[data-skin]:lang(zh) .tb-nav [data-guide="nav-blueprint"] .tb-tab-label::before { content:'BLUEPRINT' }
+  html[data-skin]:lang(zh) .tb-nav [data-guide="nav-studio"] .tb-tab-label::before { content:'SIGIL STUDIO' }
+  html[data-skin]:lang(zh) .tb-nav [data-guide="nav-ley"] .tb-tab-label::before { content:'LEY MAP' }
+  html[data-skin]:lang(zh) .tb-nav [data-guide="nav-album"] .tb-tab-label::before { content:'ALBUM' }
+  html[data-skin]:lang(zh) .tb-nav [data-guide="nav-codex"] .tb-tab-label::before { content:'CODEX' }
+  html[data-skin]:lang(zh) .tb-nav [data-guide="nav-stars"] .tb-tab-label::before { content:'STAR CHART' }
+  html[data-skin]:lang(zh) .tb-nav [data-guide="nav-library"] .tb-tab-label::before { content:'LIBRARY' }
+}
+@media (max-width:700px) {
+  html[data-skin] .an-big .mono { font-size:2rem }
+}

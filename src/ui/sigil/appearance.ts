@@ -1,3 +1,5 @@
+import type { ShapeGeom } from '../../core/sigil/types'
+
 /** One paint contract for the studio, vector export, worker and cached images.
  * Bump version when a stroke, opacity or colour changes. */
 export const SIGIL_APPEARANCE = Object.freeze({
@@ -38,3 +40,12 @@ export const SIGIL_APPEARANCE = Object.freeze({
 })
 
 export const SIGIL_COLOR_TOKENS = ['--gold', '--ley', '--fire', '--earth', '--water', '--wind', '--steam', '--magma', '--thunder', '--dust', '--aether']
+
+/** In the editor the face and selection inks can differ from the surrounding paper. */
+export function studioColor(css: CSSStyleDeclaration, token: string): string {
+  const face = token === '--gold' ? '--skin-draw' : token === '--ley' ? '--skin-select' : token
+  return css.getPropertyValue(face).trim() || css.getPropertyValue(token).trim()
+}
+
+/** The silver plate supports dark engraving. Rays and protruding strokes also cross graphite. */
+export const insideWard = (g: ShapeGeom) => g.extent <= 1 && g.family !== 'ray'

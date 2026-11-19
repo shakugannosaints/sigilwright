@@ -10,18 +10,18 @@ input:not([type]), input[type=""], input[type="text"], input[type="number"], inp
 /* A connected mouse also works on a touch device; touch itself has no cursor. */
 @media (any-hover: hover) and (any-pointer: fine) {
   html[data-cursor="sigil"] {
-    --cursor-default: url('./cursors/needle.svg') 3 3, default;
-    --cursor-pointer: url('./cursors/activate.svg') 3 3, pointer;
-    --cursor-pressed: url('./cursors/pressed.svg') 3 3, pointer;
-    --cursor-reading: url('./cursors/read.svg') 3 3, default;
-    --cursor-text: url('./cursors/text.svg') 14 14, text;
-    --cursor-crosshair: url('./cursors/draw.svg') 14 14, crosshair;
-    --cursor-grab: url('./cursors/grab.svg') 14 13, grab;
-    --cursor-grabbing: url('./cursors/grabbing.svg') 14 13, grabbing;
-    --cursor-move: url('./cursors/move.svg') 14 14, move;
-    --cursor-nwse-resize: url('./cursors/resize-diagonal.svg') 14 14, nwse-resize;
-    --cursor-col-resize: url('./cursors/resize-horizontal.svg') 14 14, col-resize;
-    --cursor-help: url('./cursors/help.svg') 3 3, help;
+    --cursor-default: var(--skin-cursor-needle, url('./cursors/needle.svg')) 3 3, default;
+    --cursor-pointer: var(--skin-cursor-activate, url('./cursors/activate.svg')) 3 3, pointer;
+    --cursor-pressed: var(--skin-cursor-pressed, url('./cursors/pressed.svg')) 3 3, pointer;
+    --cursor-reading: var(--skin-cursor-read, url('./cursors/read.svg')) 3 3, default;
+    --cursor-text: var(--skin-cursor-text, url('./cursors/text.svg')) 14 14, text;
+    --cursor-crosshair: var(--skin-cursor-draw, url('./cursors/draw.svg')) 14 14, crosshair;
+    --cursor-grab: var(--skin-cursor-grab, url('./cursors/grab.svg')) 14 13, grab;
+    --cursor-grabbing: var(--skin-cursor-grabbing, url('./cursors/grabbing.svg')) 14 13, grabbing;
+    --cursor-move: var(--skin-cursor-move, url('./cursors/move.svg')) 14 14, move;
+    --cursor-nwse-resize: var(--skin-cursor-resize-diagonal, url('./cursors/resize-diagonal.svg')) 14 14, nwse-resize;
+    --cursor-col-resize: var(--skin-cursor-resize-horizontal, url('./cursors/resize-horizontal.svg')) 14 14, col-resize;
+    --cursor-help: var(--skin-cursor-help, url('./cursors/help.svg')) 3 3, help;
   }
   /* Keep press feedback in CSS, following the browser's active gesture. */
   html[data-cursor="sigil"]:active {

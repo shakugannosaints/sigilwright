@@ -1,7 +1,8 @@
-import { memo, useCallback, useEffect, useId, useMemo, useRef, useState, type ReactNode, type SVGProps } from 'react'
+import { memo, useCallback, useContext, useEffect, useId, useMemo, useRef, useState, type ReactNode, type SVGProps } from 'react'
+import { SkinContext } from '../skin'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { PreviewPlaceholder, useSigilPreviews } from '../kit/PreviewPolicy'
-import { SIGIL_APPEARANCE as A, SIGIL_COLOR_TOKENS } from './appearance'
+import { SIGIL_APPEARANCE as A, SIGIL_COLOR_TOKENS, studioColor } from './appearance'
 import { coloredPaths, coloredBoundaryPaths, InkOverlay } from './inkDrawing'
 import { INS_VIEW_R, InscriptionRing } from './InscriptionRing'
 import { TiledNested } from './TiledNested'
@@ -156,7 +157,7 @@ export const LegacyNestedBitmapContents = memo(function LegacyNestedBitmapConten
   const version = designVersion()
   const plan = useMemo(() => buildNestedDrawing(shapes, designLookup), [shapes, version])
   const css = typeof document === 'undefined' ? undefined : getComputedStyle(document.documentElement)
-  const colors = new Map(SIGIL_COLOR_TOKENS.map(k => [k, css?.getPropertyValue(k).trim() ?? '']))
+  const colors = new Map(SIGIL_COLOR_TOKENS.map(k => [k, css ? studioColor(css, k) : '']))
   // Position and rotation are live SVG transforms, not raster content. Ordinary
   // shapes cannot invalidate these images, and zoom/scale keeps the last pixels.
   const key = JSON.stringify(['studio', A.version, selfId, version, ppu, [...colors],
@@ -242,6 +243,7 @@ export function packNestedPaint(plan: ReturnType<typeof buildNestedDrawing>): Pa
 export const NestedBitmapContents = memo(function NestedBitmapContents({ shapes, selfId, ppu, viewport }: {
   shapes: ShapeDef[]; selfId?: string; ppu: number; viewport?: Omit<PaintView, 'ppu' | 'dpr'>
 }) {
+  const skin = useContext(SkinContext)
   const version = designVersion()
   const plan = useMemo(() => buildNestedDrawing(shapes, designLookup), [shapes, version])
   const packed = useMemo(() => packNestedPaint(plan), [plan])
@@ -250,9 +252,9 @@ export const NestedBitmapContents = memo(function NestedBitmapContents({ shapes,
   if (!plan.roots.length) return null
   if (expandedPaths(packed) <= SMALL_VECTOR_PATHS) return <g data-nested-renderer="vector"><NestedContents shapes={shapes} /></g>
   if (!viewport || failed || typeof Worker === 'undefined' || typeof OffscreenCanvas === 'undefined') {
-    return <LegacyNestedBitmapContents shapes={shapes} selfId={selfId} ppu={ppu} />
+    return <LegacyNestedBitmapContents key={skin} shapes={shapes} selfId={selfId} ppu={ppu} />
   }
-  const ink = getComputedStyle(document.documentElement).getPropertyValue(A.inkToken).trim() || A.fallbackInk
+  const ink = studioColor(getComputedStyle(document.documentElement), A.inkToken) || A.fallbackInk
   return <TiledNested key={selfId ?? 'draft'} plan={packed} view={{ ...viewport, ppu, dpr: window.devicePixelRatio || 1 }} ink={ink} onError={fail} />
 })
 
@@ -345,10 +347,11 @@ function observeThumb(element: Element, change: (visible: boolean) => void) {
  * Images have a shared byte budget; stale work is cancelled on revision / unmount.
  */
 export const SigilThumb = memo(function SigilThumb(props: SigilThumbProps) {
+  const skin = useContext(SkinContext)
   const enabled = useSigilPreviews()
   if (!enabled) return <PreviewPlaceholder size={props.size} className={props.className}/>
   if (props.draw || typeof document === 'undefined') return <SigilVector {...props} />
-  return <CachedThumb {...props} />
+  return <CachedThumb key={skin} {...props} />
 })
 
 function CachedThumb(props: SigilThumbProps) {

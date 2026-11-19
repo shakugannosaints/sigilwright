@@ -1,4 +1,5 @@
-import { memo, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { memo, useContext, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { SkinContext } from '../skin'
 import type { AlbumEntry } from '../../core/economy/types'
 import type { SigilDoc } from '../../core/sigil/types'
 import { t, useLocale } from '../../i18n'
@@ -25,40 +26,42 @@ export const AlbumArtworkImage = memo(function AlbumArtworkImage({ doc, version,
 })
 function VisibleArtwork({doc,version,name}:{doc:SigilDoc;version:string;name:string}) {
   useLocale()
+  const skin = useContext(SkinContext)
   const host = useRef<HTMLDivElement>(null), active = useDisplayActive()
   const [pixels, setPixels] = useState(256)
   const art = useMemo(() => albumArtwork(doc, id => game.state.designs[id]?.doc), [doc, version])
   const colors = palette(), key = JSON.stringify([art.identity, pixels, [...colors]])
-  const [loaded, setLoaded] = useState<{ key: string; bitmap: Bitmap }>()
+  const [loaded, setLoaded] = useState<{ key: string; bitmap: Bitmap; skin: typeof skin }>()
   const [error, setError] = useState<string>()
   const bitmap = cachedBitmap(key) ?? (loaded?.key === key ? loaded.bitmap : undefined)
   useEffect(() => {
-    if (!active || !host.current) return
+    const element = host.current
+    if (!active || !element) return
     const update = () => {
-      const rect = host.current!.getBoundingClientRect()
+      const rect = element.getBoundingClientRect()
       const side = Math.min(rect.width, rect.height)
       if (side > 0) setPixels(Math.max(128, Math.min(1024, Math.ceil(side * Math.min(2, window.devicePixelRatio || 1) / 32) * 32)))
     }
     const observer = new ResizeObserver(update)
-    observer.observe(host.current); window.addEventListener('resize', update); update()
+    observer.observe(element); window.addEventListener('resize', update); update()
     return () => { observer.disconnect(); window.removeEventListener('resize', update) }
   }, [active])
   useEffect(() => {
     if (!active) return
     setError(undefined)
     const hit = cachedBitmap(key)
-    if (hit) { setLoaded({ key, bitmap: hit }); return }
+    if (hit) { setLoaded({ key, bitmap: hit, skin }); return }
     const abort = new AbortController()
     // Let layout settle before creating a job at the initial resolution.
     const timer = window.setTimeout(() => {
       void renderAlbumArtwork(art, pixels, colors, abort.signal).then(bitmap => {
-        if (!abort.signal.aborted) { keepBitmap(key, bitmap); setLoaded({ key, bitmap }) }
+        if (!abort.signal.aborted) { keepBitmap(key, bitmap); setLoaded({ key, bitmap, skin }) }
       }).catch(error => { if (!abort.signal.aborted) { console.warn('[album] artwork', error); setError(key) } })
     }, 40)
     return () => { clearTimeout(timer); abort.abort() }
-  }, [key, active])
+  }, [key, active, skin])
   // A complete previous revision remains visible while its replacement paints.
-  const shown = bitmap ?? loaded?.bitmap
+  const shown = bitmap ?? (loaded?.skin === skin ? loaded.bitmap : undefined)
   return <div className="al-art" ref={host} data-art-pixels={bitmap?.pixels ?? 0}
     data-art-status={bitmap ? 'ready' : error === key ? 'error' : 'painting'} aria-busy={!bitmap && error !== key}>
     {shown ? <img src={shown.href} alt={name} /> : <svg viewBox="-1.2 -1.2 2.4 2.4" aria-hidden><circle r="1" fill="none" stroke="var(--gold)" strokeWidth=".008" opacity=".3" /></svg>}

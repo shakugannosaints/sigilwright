@@ -18,6 +18,8 @@ import { Guide } from './guide/Guide'
 import { Title } from './title/Title'
 import { Studio } from './studio/Studio'
 import { createBackground, type Background } from './bg/background'
+import { SkinContext } from './skin'
+import { installSkinCursors } from './styles/skinCursors'
 import { playTrack, setMusicVolume } from './audio/music'
 import { setSfxVolume } from './audio/sfx'
 import { detectLowPower, installDeviceWatch, useDevice } from './kit/device'
@@ -61,7 +63,8 @@ function useShellEffects() {
 
   useLayoutEffect(() => {
     document.documentElement.dataset.cursor = settings.cursorStyle
-  }, [settings.cursorStyle])
+    if (settings.cursorStyle === 'sigil' && settings.skin !== 'default') return installSkinCursors()
+  }, [settings.cursorStyle, settings.skin])
 
   useLayoutEffect(() => {
     // CSS fallbacks cover standalone drawings; the live UI uses the pigment model.
@@ -69,22 +72,25 @@ function useShellEffects() {
   }, [])
 
   useEffect(() => {
-    const canvas = document.getElementById('game') as HTMLCanvasElement | null
-    if (canvas && !bg) bg = createBackground(canvas)
     startLoop()
     // Read first; deferred entry later publishes the completed offline report.
     const offR = onOfflineReport(showReport)
     void initializeSaves()
     const offSave=onSaveFailure(()=>useUI.getState().toast({tone:'plain',titleKey:'settings.slots.storage'}))
     const offReplace = onGameReplaced(() => { pendingReport = null; setOfflineReport(null); useTipStore.getState().clear() })
-    return () => { offR(); offReplace(); offSave(); bg?.dispose();bg=null }
+    return () => { offR(); offReplace(); offSave() }
   }, [])
 
   useEffect(() => {
     if (view !== 'title' && pendingReport) { const r = pendingReport; pendingReport = null; showReport(r) }
   }, [view])
 
-  useEffect(() => { bg?.setIntensity(INTENSITY[view] ?? 0.4) }, [view])
+  useEffect(() => {
+    const canvas = document.getElementById('game') as HTMLCanvasElement | null
+    if (canvas && settings.skin === 'default') bg = createBackground(canvas)
+    return () => { bg?.dispose(); bg = null }
+  }, [settings.skin])
+  useEffect(() => { bg?.setIntensity(INTENSITY[view] ?? 0.4) }, [view, settings.skin])
   useEffect(() => { if (view === 'stars') playTrack('stars'); else if (view !== 'title') playTrack('workshop') }, [view])
   useEffect(() => {
     bg?.setMotion(!settings.reduceMotion)
@@ -110,7 +116,7 @@ function useShellEffects() {
     for (const e of evs) window.addEventListener(e, wake, { passive: true })
     wake()
     return () => { for (const e of evs) window.removeEventListener(e, wake); window.clearTimeout(timer); if (idle) quiet(false) }
-  }, [settings.perf, mobile])
+  }, [settings.perf, mobile, settings.skin])
 }
 
 export function App() {
@@ -121,6 +127,7 @@ export function App() {
   useReadingWheel()
   useShellEffects()
   useGameToasts()
+  const skin = useUI(s => s.settings.skin)
   const view = useUI(s => s.view)
   const gameNonce = useUI(s => s.gameNonce)
   const mobile = useDevice(d => d.mobile)
@@ -137,7 +144,7 @@ export function App() {
   const onlineError=useSyncExternalStore(online.subscribe,online.error)
   useShellBounds(`${view}:${!!progress}:${mobile}`)
   return (
-    <ShellDisplayProvider enabled={view !== 'title' && !progress && !cinematic}><div className={`app-root view-${view}`} inert={cinematic} aria-hidden={cinematic || undefined}>
+    <SkinContext.Provider value={skin}><ShellDisplayProvider enabled={view !== 'title' && !progress && !cinematic}><div className={`app-root view-${view}`} inert={cinematic} aria-hidden={cinematic || undefined}>
       {view !== 'title'&&!progress && <><TopBar /><ResourceBar /></>}
       <SaveStatusBar />
       {onlineError && <div className="save-health warn" role="alert"><span>{t('game.prepare.failed')}</span><button className="btn ghost sm" onClick={online.retry}>{t('save.retry')}</button></div>}
@@ -164,6 +171,6 @@ export function App() {
       {progress?<EntryProgress progress={progress}/>:<Modals />}
       {!progress&&<PageSearch />}
       <TipLayer />
-    </div></ShellDisplayProvider>
+    </div></ShellDisplayProvider></SkinContext.Provider>
   )
 }

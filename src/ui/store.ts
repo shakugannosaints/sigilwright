@@ -13,6 +13,7 @@ import { useDisplayActive } from './kit/DisplayActivity'
 import { setLocale, normalizeLocale, type Locale } from '../i18n'
 import { normalizePanels, type PanelPreferences } from './kit/panelLayout'
 import { normalizeReadingZoom, type ReadingZoom } from './kit/wheelGesture'
+import { applySkin, normalizeSkin, SETTINGS_KEY, type Skin } from './skin'
 
 export type View = 'title' | 'blueprint' | 'studio' | 'ley' | 'album' | 'codex' | 'library' | 'stars'
 export type SettingsTab = 'general' | 'visuals' | 'play' | 'save' | 'stats' | 'about' | 'speedrun'
@@ -20,6 +21,7 @@ export type Modal = null | { kind:'save-compatibility';raw:string;sourceSlot?:im
 
 export interface Settings {
   locale: Locale
+  skin: Skin
   music: number
   sfx: number
   reduceMotion: boolean
@@ -71,21 +73,20 @@ export interface Toast {
   ttl: number
 }
 
-const SETTINGS_KEY = 'sigilwright.settings.v1'
 export const FONT_SCALES: readonly number[] = [1, 1.15, 1.3, 1.5]
 const normalizeFontScale = (v: unknown): number => typeof v === 'number' && FONT_SCALES.includes(v) ? v : 1
 /** At most this many notifications are on screen at once; the oldest yields. */
 export const MAX_TOASTS = 3
 /** Phones keep the stack short so the canvas stays in view. */
 export const MAX_TOASTS_PHONE = 2
-const defaults: Settings = { locale: 'zh-CN', music: 0.55, sfx: 0.7, reduceMotion: false, cursorStyle: 'sigil', uiScale: 1, fontScale: 1, numberFormat: 'scientific', geometrySound: true, guide: true, promptKindChange: true, performanceWarnings: true, sigilPreviews: true, wikiPreviews: true, layout: 'auto', perf: 'auto', buyQty: 1, buyLevel: '10', blueprintSnap: false, resourceOrder: [], resourceBarCollapsed: false, panels: {}, readingZoom: {} }
+const defaults: Settings = { locale: 'zh-CN', skin: 'default', music: 0.55, sfx: 0.7, reduceMotion: false, cursorStyle: 'sigil', uiScale: 1, fontScale: 1, numberFormat: 'scientific', geometrySound: true, guide: true, promptKindChange: true, performanceWarnings: true, sigilPreviews: true, wikiPreviews: true, layout: 'auto', perf: 'auto', buyQty: 1, buyLevel: '10', blueprintSnap: false, resourceOrder: [], resourceBarCollapsed: false, panels: {}, readingZoom: {} }
 
 function loadSettings(): Settings {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY)
     if (raw) {
       const parsed = JSON.parse(raw)
-      return { ...defaults, ...parsed, locale: normalizeLocale(parsed.locale), cursorStyle: parsed.cursorStyle === 'system' ? 'system' : 'sigil', fontScale: normalizeFontScale(parsed.fontScale), wikiPreviews: parsed.wikiPreviews !== false, resourceBarCollapsed: parsed.resourceBarCollapsed === true, panels: normalizePanels(parsed.panels), readingZoom: normalizeReadingZoom(parsed.readingZoom) }
+      return { ...defaults, ...parsed, skin: normalizeSkin(parsed.skin), locale: normalizeLocale(parsed.locale), cursorStyle: parsed.cursorStyle === 'system' ? 'system' : 'sigil', fontScale: normalizeFontScale(parsed.fontScale), wikiPreviews: parsed.wikiPreviews !== false, resourceBarCollapsed: parsed.resourceBarCollapsed === true, panels: normalizePanels(parsed.panels), readingZoom: normalizeReadingZoom(parsed.readingZoom) }
     }
   } catch { /* defaults */ }
   const prefersReduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -151,7 +152,12 @@ export const useUI = create<UIState>((set, get) => ({
   setModal: m => set({ modal: m }),
   setSettings: p => {
     const settings = { ...get().settings, ...p, locale: normalizeLocale(p.locale ?? get().settings.locale), fontScale: normalizeFontScale(p.fontScale ?? get().settings.fontScale), panels: normalizePanels(p.panels ?? get().settings.panels), readingZoom: normalizeReadingZoom(p.readingZoom ?? get().settings.readingZoom) }
-    localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings))
+    try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)) }
+    catch (error) {
+      if (!(error instanceof DOMException) || !['QuotaExceededError', 'SecurityError'].includes(error.name)) throw error
+      get().toast({ tone: 'plain', titleKey: 'settings.deviceWriteFailed' })
+    }
+    if (settings.skin !== get().settings.skin) applySkin(settings.skin)
     setLocale(settings.locale)
     set({ settings })
   },
@@ -217,7 +223,9 @@ export const numberFormat = () => useUI.getState().settings.numberFormat
 onGameReplaced(() => {
   clearGuideFacts()
   useUI.setState(s => ({
-    view: 'title', prevView: 'blueprint', modal: null, inkTransition: false, toasts: [],
+    // The title settings are already interactive while the first save is opening.
+    view: 'title', prevView: 'blueprint', modal: s.gameNonce === 0 && s.view === 'title' && s.modal?.kind === 'settings' ? s.modal : null,
+    inkTransition: false, toasts: [],
     studioDesign: undefined, studioResume: true, studioNonce: s.studioNonce + 1, starSky: undefined,starFocus:undefined,
     gameNonce: s.gameNonce + 1, codexFocus: undefined, codexFocusPassive: false, libraryQuery: defaultLibraryQuery(),
   }))

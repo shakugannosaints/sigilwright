@@ -12,6 +12,7 @@ import { Game } from '../../core/economy/game'
 import { fmtDuration, t, useLocale } from '../../i18n'
 import { activeSaveSlot, canPlaySave, game, onGameReplaced, replaceGamePersisted, saveNow, saveSlotName, type OfflineReport } from '../runtime'
 import { FONT_SCALES, useUI, useTicker, type Settings, type SettingsTab } from '../store'
+import { SKINS } from '../skin'
 import { Icon } from '../kit/Icon'
 import { useReadingZoom } from '../kit/readingZoom'
 import { Help } from '../kit/Tip'
@@ -176,6 +177,13 @@ function SettingsModal({ onClose, initialTab = 'general' }: { onClose: () => voi
       {tab === 'general' && (
         <div className="set-sec">
           <div className="eyebrow">{t('settings.display')}</div>
+          <Row label={t('settings.skin')}>
+            <div className="skin-options" role="group" aria-label={t('settings.skin')}>
+              {SKINS.map(skin => <button key={skin} type="button" data-choice={skin} aria-pressed={s.skin === skin} onClick={() => p({ skin })}>
+                <i aria-hidden="true" />{t(`settings.skin.${skin}`)}
+              </button>)}
+            </div>
+          </Row>
           <Row label={t('settings.layout')}><Seg value={s.layout} options={(['auto', 'desktop', 'mobile'] as const).map(v => ({ v, label: t(`settings.layout.${v}`) }))} onChange={v => p({ layout: v })} /></Row>
           <Row label={t('settings.uiScale')}><Seg value={s.uiScale} options={[0.9, 1, 1.1, 1.25].map(v => ({ v, label: `${Math.round(v * 100)}%` }))} onChange={v => p({ uiScale: v })} /></Row>
           <Row label={t('settings.cursor')}><Seg value={s.cursorStyle} options={[{ v: 'sigil', label: t('settings.cursor.sigil') }, { v: 'system', label: t('settings.cursor.system') }]} onChange={v => p({ cursorStyle: v })} /></Row>

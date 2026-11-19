@@ -209,7 +209,7 @@ export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
           for(const control of controls)control.disabled=false;select.disabled=false;backup.disabled=!handlers
         })
       },danger)
-      clear.style.cssText='border-color:#d8908077;color:#e9aaa0;';danger.append(clearNote)
+      clear.className='startup-button danger';danger.append(clearNote)
       heading.tabIndex=-1;heading.focus()
     },
   }

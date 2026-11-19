@@ -11,12 +11,61 @@
     <title>法阵工学 · Sigilwright</title>
     <meta name="description" content="绘制真实几何的魔法阵，搭建地脉节点网络，让几何优化与数值成长彼此放大。浏览器单机增量游戏。" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <!-- Shared by the first HTML frame, the recovery guard and the game. -->
+    <style id="skin-palettes">
+      html[data-skin="brass"], .skin-options [data-choice="brass"] {
+        --skin-scheme:light; --skin-paper:#f6f3e9; --skin-board:#fbf9f0; --skin-ground:#e9e5d7; --skin-chip:#e3dfd1;
+        --skin-field:#e9e5d7; --skin-nav:#282a24; --skin-ink:#282a23; --skin-muted:#59594d;
+        --skin-line:#b6b19d; --skin-hairline:#d6d3c4; --skin-accent:#f2c252; --skin-trace:#75551c;
+        --skin-draw:#4b402d; --skin-select:#955000; --skin-glyph:#403522; --skin-imprint:#585342;
+        --skin-tone:94,76,40; --skin-danger:#913b30; --skin-cut:7px;
+        --skin-grain:radial-gradient(ellipse at 2px 3px,rgba(107,94,62,.16) .6px,transparent .9px); --skin-repeat:10px 10px;
+      }
+      html[data-skin="blueprint"], .skin-options [data-choice="blueprint"] {
+        --skin-scheme:light; --skin-paper:#e7edf0; --skin-board:#f5f8f9; --skin-ground:#dce6eb; --skin-chip:#d4e1e6;
+        --skin-field:#213e5c; --skin-nav:#132b3a; --skin-ink:#172d3b; --skin-muted:#455e6b;
+        --skin-line:#9bafb9; --skin-hairline:#c5d3da; --skin-accent:#93e5ed; --skin-trace:#225b75;
+        --skin-draw:#eef5f6; --skin-select:#71ecff; --skin-glyph:#dce8ec; --skin-imprint:#d9e7ef;
+        --skin-tone:39,81,104; --skin-danger:#963c37; --skin-cut:4px;
+        --skin-grain:linear-gradient(90deg,rgba(100,140,165,.15) 1px,transparent 1px),linear-gradient(rgba(100,140,165,.15) 1px,transparent 1px); --skin-repeat:32px 32px;
+      }
+      html[data-skin="obsidian"], .skin-options [data-choice="obsidian"] {
+        --skin-scheme:dark; --skin-paper:#29282f; --skin-board:#302e36; --skin-ground:#242329; --skin-chip:#3c3943;
+        --skin-field:#242329; --skin-nav:#17171c; --skin-ink:#eeeaf0; --skin-muted:#beb8c2;
+        --skin-line:#686470; --skin-hairline:#48454e; --skin-accent:#d0bafa; --skin-trace:#d0bafa;
+        --skin-draw:#7c7080; --skin-select:#955fac; --skin-glyph:#eee6f3; --skin-imprint:#d1cbd6;
+        --skin-face-ink:#453e4c; --skin-face-select:#743896;
+        --skin-tone:206,195,221; --skin-danger:#f3aaa3; --skin-cut:9px;
+        --skin-grain:linear-gradient(0deg,rgba(220,214,231,.05) 1px,transparent 1px); --skin-repeat:8px 8px;
+      }
+      html[data-skin] { color-scheme:var(--skin-scheme); background:var(--skin-ground) }
+    </style>
+    <script id="skin-before-paint">
+      // Classic script: the selected paper is visible even if the game module never loads.
+      try {
+        const skin = JSON.parse(localStorage.getItem('sigilwright.settings.v1') || '{}')?.skin
+        if (['brass', 'blueprint', 'obsidian'].includes(skin)) {
+          const root = document.documentElement
+          root.dataset.skin = skin
+          const palette = getComputedStyle(root)
+          document.querySelector('meta[name="theme-color"]').content = palette.getPropertyValue('--skin-paper').trim()
+          document.querySelector('meta[name="color-scheme"]').content = palette.getPropertyValue('--skin-scheme').trim()
+        }
+      } catch { /* Storage can be unavailable before startup diagnostics run. */ }
+    </script>
     <style id="startup-initial-theme">
       #startup-status{position:fixed;inset:0;z-index:100000;overflow:auto;box-sizing:border-box;padding:clamp(20px,6vw,70px);background:radial-gradient(ellipse at 30% 40%,#21202a,transparent 56%),#0b0e1a;color:#ede7d8;font:16px/1.65 system-ui,sans-serif}
       .startup-initial{box-sizing:border-box;max-width:760px;margin:10vh auto;padding:clamp(24px,5vw,48px);border:1px solid #e8c47a33;border-radius:16px;background:#12172c99}
       .startup-initial-brand{color:#e8c47a;letter-spacing:.18em;font:14px/1.6 Georgia,serif}.startup-initial h1{font:400 clamp(26px,4vw,36px)/1.4 Georgia,'Songti SC',SimSun,serif;letter-spacing:.05em}.startup-initial p{color:#c4c0b6;font-size:14px}
       .startup-initial-bar{height:6px;background:#e8c47a19;margin:24px 0}.startup-initial-bar::after{content:'';display:block;width:25%;height:100%;background:#e8c47a88}
       .startup-initial a{display:inline-block;min-height:44px;box-sizing:border-box;padding:9px 16px;border:1px solid #e8c47a55;border-radius:7px;color:#e8c47a;text-decoration:none}.startup-initial a:focus-visible{outline:2px solid #6fe3ff;outline-offset:3px}
+      html[data-skin] #startup-status{background-color:var(--skin-ground);background-image:var(--skin-grain);background-size:var(--skin-repeat);color:var(--skin-ink)}
+      [data-skin] .startup-initial{border:1px solid var(--skin-line);border-top:4px solid var(--skin-trace);border-radius:0;background:var(--skin-board)}
+      [data-skin] .startup-initial-brand,[data-skin] .startup-initial h1{color:var(--skin-ink);font-family:system-ui,sans-serif;font-weight:650}
+      [data-skin] .startup-initial p{color:var(--skin-muted)}
+      [data-skin] .startup-initial-bar{background:var(--skin-chip)}[data-skin] .startup-initial-bar::after{background:var(--skin-trace)}
+      [data-skin] .startup-initial a{border-radius:0;border-color:var(--skin-trace);background:var(--skin-accent);color:#202426}
+      [data-skin] .startup-initial a:focus-visible{outline-color:var(--skin-trace)}
     </style>
   </head>
   <body>

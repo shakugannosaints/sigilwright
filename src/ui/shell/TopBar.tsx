@@ -17,8 +17,9 @@ import { SaveStatusButton } from './SaveStatus'
 
 export function ResGlyph({ id, size = 18 }: { id: string; size?: number }) {
   const def = R.resources.get(id)
+  const color = def && `var(--resource-${id}, ${def.color})`
   return (
-    <span className="res-glyph" style={{ width: size, height: size, fontSize: size * (def?.glyph&&def.glyph.length>1?.85/def.glyph.length:.6), color: def?.color, borderColor: def?.color }}>
+    <span className="res-glyph" style={{ width: size, height: size, fontSize: size * (def?.glyph&&def.glyph.length>1?.85/def.glyph.length:.6), color, borderColor: color }}>
       {def?.glyph}
     </span>
   )

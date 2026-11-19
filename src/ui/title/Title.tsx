@@ -12,6 +12,7 @@ import { SpeedrunBadge } from '../shell/Speedrun'
 import { LanguagePicker } from '../shell/LanguagePicker'
 import { useReadingZoom } from '../kit/readingZoom'
 import { OtherGames } from './OtherGames'
+import { InstrumentPlate } from '../studio/InstrumentPlate'
 import { SaveStatusButton } from '../shell/SaveStatus'
 
 const TAU = Math.PI * 2
@@ -24,6 +25,7 @@ const pathOf = (pts: readonly (readonly [number, number])[]) => 'M' + pts.map(p 
 
 /** The emblem: hexagram double ring, drawn stroke by stroke. */
 function Emblem() {
+  const skin = useUI(s => s.settings.skin)
   const parts = useMemo(() => {
     const R = 150
     return [
@@ -42,6 +44,7 @@ function Emblem() {
   const verts = polyPts(6, 150, -Math.PI / 2)
   return (
     <svg className="emblem" viewBox="0 0 400 400">
+      {skin !== 'default' && <g transform="translate(200 200) scale(150 -150)"><InstrumentPlate skin={skin} /></g>}
       <g className="em-bezel"><circle cx={S} cy={S} r={186} className="em-fine" /><path d={ticks} className="em-tick" /></g>
       {parts.map((p, i) => (
         <path key={i} d={p.d} className={`em-draw ${p.cls}`} style={{ strokeDasharray: p.len, strokeDashoffset: p.len, animationDelay: `${0.25 + i * 0.45}s` }} />

@@ -1,4 +1,4 @@
-import { SIGIL_APPEARANCE as A } from '../sigil/appearance'
+import { SIGIL_APPEARANCE as A, insideWard } from '../sigil/appearance'
 import { Tip } from '../kit/Tip'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
@@ -21,6 +21,8 @@ import { buildAngles, buildSnapIndex, snapArcBulge, snapMove, snapPoint, type Sn
 import { useStudio } from './studioStore'
 import { REVEAL_STEP_MS, revealTargets } from './reveal'
 import { useUI } from '../store'
+import { InstrumentPlate, SheetLegend } from './InstrumentPlate'
+import { SMALL_VECTOR_PATHS } from '../sigil/tile-plan'
 import { sfx } from '../audio/sfx'
 import { t, useLocale } from '../../i18n'
 import { game } from '../runtime'
@@ -256,6 +258,12 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   const directPaint = useMemo(()=>paintEmphasis.size<=8?paintEmphasis:new Set<string>(),[paintEmphasis])
   const reveal = useStudio(s => s.reveal)
   const reduceMotion = useUI(s => s.settings.reduceMotion)
+  const skin = useUI(s => s.settings.skin)
+  const engraving = useMemo(() => {
+    if (skin === 'default' || skin === 'blueprint' || doc.areaPaint?.fills.length || tool === 'paint' || visibleGeoms.length > SMALL_VECTOR_PATHS) return
+    const rose = visibleGeoms.find(({ s }) => !s.guide && s.prim === 'rose' && s.p.cx === 0 && s.p.cy === 0)
+    if (rose) return { rose: curvesPath(rose.g.curves), openings: visibleGeoms.filter(({ s }) => !s.guide && s.prim === 'circle').map(({ g }) => curvesPath(g.curves)).join('') }
+  }, [skin, visibleGeoms, doc.areaPaint, tool])
   const revealT = useMemo(() => (reveal && !reduceMotion ? revealTargets(analysis, reveal, doc.shapes.map(x => x.id)) : undefined), [reveal, reduceMotion, analysis, doc.shapes])
   const lastClick = useRef<{ x: number; y: number } | null>(null)
   const [pickInfo, setPickInfo] = useState<{ text: string; x: number; y: number; n: number } | null>(null)
@@ -704,6 +712,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
         onLostPointerCapture={e => { if (pointers.current.has(e.pointerId)) drawingEvents.current.cancelGesture() }}
         onPointerLeave={() => { if (!g.current) { setCursor(null); painting.hover(); st.set({ hoverShape: undefined }) } }}>
         <g transform={`translate(${ox} ${oy}) scale(${base} ${-base})`} fill="none" strokeLinecap="round" strokeLinejoin="round">
+          {skin !== 'default' && <InstrumentPlate skin={skin} engraving={engraving} />}
           {st.planarPaint.showAreas && <AreaOverlay doc={doc} />}
           {/* polar grid */}
           <g stroke="var(--text-0)" strokeOpacity={A.gridOpacity} strokeWidth={sw}>
@@ -760,6 +769,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
             const op = s.guide ? A.guideOpacity : sel ? 1 : !active ? A.inactiveOpacity : dimmed ? 0.28 : hi ? 1 : A.activeOpacity
             return (
               <FadedPath key={s.id} curves={geom.curves} fade={rayFade} viewport={pathViewport} stroke={color} strokeOpacity={op} strokeWidth={hi || sel ? A.selectedStroke : A.studioStroke}
+                data-on-face={skin === 'obsidian' && insideWard(geom) || undefined}
                 strokeDasharray={s.guide ? '3 5' : !active ? '2 4' : undefined} vectorEffect="non-scaling-stroke"
                 className={hi && !sel ? 'shape-hi' : undefined} />
             )
@@ -900,12 +910,13 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
       </svg>
   ), [doc.shapes, doc.areaPaint, doc.paint, painting.mark, st.planarPaint, paintInset, paintLeftInset, analysis, unscored, size.w, size.h, view.zoom, view.px, view.py, selection, tool, preview, shiftGuide, st.guideMode,
     focusRule, focusShapes, st.changeFocus, hoverShape, showLabels, st.showGuides, st.snap, st.symN, st.designId,
-    st.starVariant, st.curveVariant, st.subDid, st.rotationPhase, st.rotationCenter, st.rotationCandidate, reveal, reduceMotion, cursor, gesture, firstTime, snapKey, locale])
+    st.starVariant, st.curveVariant, st.subDid, st.rotationPhase, st.rotationCenter, st.rotationCandidate, reveal, reduceMotion, skin, engraving, cursor, gesture, firstTime, snapKey, locale])
 
   return (
     <div className="studio-canvas" data-cursor={cursorStyle} ref={wrap} onContextMenu={e => e.preventDefault()}>
       {pickInfo && wrap.current && (() => { const r = wrap.current!.getBoundingClientRect(); return <div key={pickInfo.n} className="pick-info mono" style={{ left: pickInfo.x - r.left + 14, top: pickInfo.y - r.top - 26 }}>{pickInfo.text}</div> })()}
       {drawing}
+      {skin !== 'default' && size.w >= 960 && size.h >= 440 && <SheetLegend id={st.designId} shapes={doc.shapes} />}
       {tool==='paint'&&painting.notice&&<div className="paint-canvas-notice" role="status">{t(painting.notice)}</div>}
       {tool === 'rotate' && <RotationControls />}
       {doc.ins?.text && <svg className="studio-inscription-layer" data-studio-layer="inscription" width={size.w} height={size.h} aria-hidden="true">
