@@ -322,7 +322,7 @@ export function Stars() {
           {all.map(st => {
             const on = lit.has(st.id)
             const labels = captions.get(st.id)!,label=labelsById.get(st.id)!
-            const {degree,octave,note}=starPitch(st.x)
+            const {degree,octave}=starPitch(st.x)
             const activate = () => {
               if (on) music.play(st.id, degree,octave)
               else { music.reset(); if (game.lightStar(st.id)) sfx('star') }
@@ -342,10 +342,10 @@ export function Stars() {
             ] : []
             return (
               <Tip key={st.id} content={() => <TipBody title={t(st.nameKey)} body={t(st.descKey,paintStarParams(st.id))}
-                extra={!on ? <div style={{ marginTop: 6 }}><div className="mono"><ResGlyph id={cur} size={12} /> {fmt(cost, nf)}</div>
+                extra={!on && <div style={{ marginTop: 6 }}><div className="mono"><ResGlyph id={cur} size={12} /> {fmt(cost, nf)}</div>
                   {conditions.map(text => <div key={text} className="dim">{text}</div>)}
-                </div> : <div className="mono">{t('stars.note', { note })}</div>} />}>
-                <g role="button" tabIndex={0} aria-label={on ? `${t(st.nameKey)} · ${note}` : t(st.nameKey)} aria-disabled={!on && !afford}
+                </div>} />}>
+                <g role="button" tabIndex={0} aria-label={t(st.nameKey)} aria-disabled={!on && !afford}
                   data-note={on ? STAR_NOTES[degree] : undefined} data-octave={on?5+octave:undefined} data-paint-star={st.paint||undefined} data-search-title={t(st.nameKey)} data-search-text={t(st.descKey,paintStarParams(st.id))} data-guide={`star-${st.id}`} className={`st-star ${on ? 'on' : ready ? (afford ? 'ready afford' : 'ready') : 'locked'}${music.playing === st.id ? ' playing' : ''}`}
                   onClick={activate} onKeyDown={e => { if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) { e.preventDefault(); activate() } }}>
                   <circle cx={st.x} cy={st.y} r={30} className="st-hit" />
