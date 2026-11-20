@@ -226,12 +226,14 @@ html:not(.is-mobile) .studio-stage:has([data-panel='studio.left'][data-collapsed
 .an-big small { font-size: .75rem; color: var(--text-2); }
 .an-amp { display: flex; align-items: baseline; gap: 14px; }
 .an-sub { font-size: .75rem; color: var(--ley); }
-.an-els { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 6px; font-size: var(--fs-func); }
+.an-els { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.8rem), 1fr)); gap: 4px 12px; margin-top: 10px; font-size: var(--fs-func); }
+.an-el { min-width: 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 4px; padding-block: 3px; border-bottom: 1px solid var(--line-soft); color: var(--text-1); }
+.an-el-name { display: inline-flex; align-items: center; gap: 4px; }
 .an-p { color: var(--text-3); margin-left: auto; }
 .an-load { padding: 12px 16px; border-bottom: 1px solid var(--line-soft); }
 .an-load-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; font-size: .75rem; color: var(--text-1); }
 .an-load-row .mono { font-size: .75rem; }
-.an-eta { margin-top: 6px; font-size: var(--fs-func); color: var(--text-2); }
+.an-eta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 8px; margin-top: 6px; font-size: var(--fs-func); color: var(--text-2); }
 .an-eta.warn { color: var(--warn); }
 .an-lines { flex: 1; min-height: 0; padding: 6px 8px 10px; }
 .an-group { margin-top: 6px; }

@@ -342,7 +342,7 @@ function UpgradeRow({ id }: { id: string }) {
           <span className="up-ico"><Icon name={u.icon} size={16} /></span>
           <div className="up-text">
             <span className="up-name">{t(u.nameKey)} <span className="up-lv mono">{L > 0 ? t('codex.lv', { l: L }) : ''}</span></span>
-            <span className="up-eff mono">{maxed ? tidyNums(show.cur, nf) : <>{tidyNums(show.cur, nf)} <span className="dim">→</span> {tidyNums(after, nf)}</>}</span>
+            <span className="up-eff mono">{tidyNums(show.cur, nf)}{!maxed && <> <span>→</span> <strong>{tidyNums(after, nf)}</strong></>}</span>
             {locked && u.lockedKey && <span className="dim">{t(u.lockedKey)}</span>}
           </div>
         </div>
@@ -442,12 +442,12 @@ function BuyBar({ ids }: { ids: string[] }) {
   })
   return (
     <div className="up-buybar">
+      <span className="up-buy-label">{t('up.qty')}</span>
       <Tip content={<TipBody title={t('up.qty')} body={t('up.qty.help')} />}>
-        <div className="seg">
-          {QTYS.filter(q => q !== 'milestone' || game.state.life.reforges > 0).map(q => <button key={q} className={qty === q ? 'on' : ''} onClick={() => { setSettings({ buyQty: q }); sfx('toggle') }}>{q === 'max' ? t('up.qty.max') : q === 'milestone' ? t('ui.text.972d25d089') : q === 'target' ? t('up.qty.target') : `×${q}`}</button>)}
+        <div className="seg" role="group" aria-label={t('up.qty')}>
+          {QTYS.filter(q => q !== 'milestone' || game.state.life.reforges > 0).map(q => <button key={q} className={qty === q ? 'on' : ''} aria-pressed={qty === q} onClick={() => { setSettings({ buyQty: q }); sfx('toggle') }}>{q === 'max' ? t('up.qty.max') : q === 'milestone' ? t('ui.text.972d25d089') : q === 'target' ? t('up.qty.target') : `×${q}`}</button>)}
         </div>
       </Tip>
-      <span className="spacer" />
       {capped.length > 0 && (
         <Tip content={<TipBody title={t('up.fill')} body={t('up.fill.help')} />}>
           <button className="btn small" onClick={() => { if (game.buyCapped(ids)) sfx('buy') }}><Icon name="check" size={13} />{t('up.fill')}</button>
@@ -489,10 +489,10 @@ export function Upgrades() {
         <span className="spacer" />
         <Help title={t(cur === 'workshop' || cur === 'element' ? 'up.title' : `up.tab.${cur}`)}>{t(cur === 'workshop' || cur === 'element' ? 'up.help' : `up.${cur}.help`)}</Help>
       </div>
+      <BuyBar ids={groups[cur].map(u => u.id)} />
       <div className="up-list scroll">
         {groups[cur].map(u => <UpgradeRow key={u.id} id={u.id} />)}
       </div>
-      <BuyBar ids={groups[cur].map(u => u.id)} />
       {fams.length > 0 && (
         <div className="up-fams">
           <span className="eyebrow">{t('up.familiars')} <Help>{t('up.familiars.help')}</Help></span>

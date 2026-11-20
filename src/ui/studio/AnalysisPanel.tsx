@@ -347,7 +347,7 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
       </div> : tab === 'global' ? <GlobalBonuses analysis={a} pending={pending} /> : <div className="an-sigil-page scroll" role="tabpanel" id="studio-sigil-panel" aria-labelledby="studio-sigil-tab">
       <>
       <div className="panel-title">
-        <span>{t('studio.analysis')}</span>
+        <span>{t(a.kind === 'processing' ? 'studio.analysis' : a.kind === 'amplifier' ? 'studio.amp.m' : trial ? 'studio.trial.quality' : 'studio.output.total')}</span>
         <span className="spacer" />
         <span className="an-updating dim" role="status">{pending ? t('studio.analyzing') : ''}</span>
         <Help title={t('studio.analysis')} article="workshop-analysis">{t('studio.analysis.help')}</Help>
@@ -355,7 +355,6 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
       <div className="an-head">
         <div className="an-kind">
           {empty ? <span className="chip">{t('studio.state.new')}</span> : <SigilPurpose kind={a.kind} switchable={a.purposeSwitchable} pending={pending} />}
-          {a.kind === 'generator' && ELEMENTS.filter(e => a.output[e] > 0).map(e => <ResGlyph key={e} id={e} size={16} />)}
         </div>
         {a.kind==='processing'?<div className="ink-help-label dim"><span>{explanationSummary(t('processing.discovery'))}</span><Help title={t('studio.kind.processing')} article="ink-processing">{t('processing.help')}</Help></div>:a.kind === 'generator' || empty ? (
           <Tip content={<TipBody title={t(trial ? 'studio.trial.quality' : 'studio.output')} body={trial ? t('studio.bonuses.trial') : t('studio.output.help', { p: fmt(a.economy?.total ?? a.total, nf), k: k.toFixed(2) })} />}>
@@ -377,8 +376,11 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
         )}
         {a.kind === 'generator' && !empty && (
           <div className="an-els">
-            {ELEMENTS.filter(e => rates[e].gt(0)).map(e => (
-              <span key={e} className="an-el mono" style={{ color: `var(--${e})` }}>{t(`res.${e}`)} {trial ? `P ${fmtQuality(rates[e], nf)}` : `${fmt(rates[e], nf, true)}/s`}</span>
+            {ELEMENTS.filter(e => a.output[e] > 0 || rates[e].gt(0)).map(e => (
+              <div key={e} className="an-el">
+                <span className="an-el-name"><span aria-hidden="true"><ResGlyph id={e} size={14} /></span>{t(`res.${e}`)}</span>
+                <span className="mono">{trial ? `P ${fmtQuality(rates[e], nf)}` : `${fmt(rates[e], nf, true)}/s`}</span>
+              </div>
             ))}
           </div>
         )}
@@ -394,7 +396,7 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
           <span className={`mono ${over ? 'warn' : ''}`}>{pending ? '…' : fmtLoad(load, capacity)}</span>
         </div>
         <div className={`gauge ${over ? 'over' : ''}`}><i style={{ width: `${pct * 100}%` }} /></div>
-        <div className={`an-eta mono ${over ? 'warn' : ''}`}>{t(trial ? 'studio.efficiency' : 'studio.sub.localEfficiency')} {pending ? '…' : fmtPct(eta)}</div>
+        <div className={`an-eta ${over ? 'warn' : ''}`}><span>{t(trial ? 'studio.efficiency' : 'studio.sub.localEfficiency')}</span><span className="mono">{pending ? '…' : fmtPct(eta)}</span></div>
       </div>
 
       <div className="an-lines">

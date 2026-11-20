@@ -61,15 +61,17 @@ function CostTable({ cost }: { cost: Record<string, Decimal | number> }) {
   const rows = costBalanceRows(game, cost)
   return (
     <div className="cx-costs">
-      <div className="cx-costs-row head"><span /><span>{t('codex.cost.have')}</span><span>{t('codex.cost.need')}</span><span>{t('codex.cost.gap')}</span></div>
-      {rows.map(r => (
-        <div key={r.res} className={`cx-costs-row mono ${r.gap.lte(0) ? 'ok' : ''}`}>
-          <span className="cx-costs-res"><ResGlyph id={r.res} size={13} />{t(`res.${r.res}`)}</span>
-          <span>{fmt(r.have, nf)}</span>
-          <span>{fmt(r.need, nf)}</span>
-          <span className="gap">{r.gap.lte(0) ? <Icon name="check" size={12} /> : fmt(r.gap, nf)}</span>
-        </div>
-      ))}
+      <table>
+        <caption>{t('codex.cost.title')}</caption>
+        <thead><tr>{['resource', 'have', 'need', 'gap'].map(key => <th scope="col" key={key}>{t(`codex.cost.${key}`)}</th>)}</tr></thead>
+        <tbody>{rows.map(r => (
+          <tr key={r.res} className={`cx-costs-row mono ${r.gap.lte(0) ? 'ok' : ''}`}>
+            <th scope="row"><span className="cx-costs-res"><span aria-hidden="true"><ResGlyph id={r.res} size={13} /></span>{t(`res.${r.res}`)}</span></th>
+            <td>{fmt(r.have, nf)}</td><td>{fmt(r.need, nf)}</td>
+            <td className="gap">{r.gap.lte(0) && <Icon name="check" size={12} />}{fmt(r.gap, nf)}</td>
+          </tr>
+        ))}</tbody>
+      </table>
     </div>
   )
 }
@@ -240,9 +242,10 @@ export function ResearchDetail({ id, onRule, onResearch }: { id?: string; onRule
   return (
     <div className="cx-detail cx-detail-layout">
       <div className="cx-d-content">
-        <div className="eyebrow">{t(`codex.branch.${r.branch}`)}</div>
+        <div className="cx-d-meta"><span className="eyebrow">{t(`codex.branch.${r.branch}`)}</span>
+          <button className="btn ghost sm" data-wiki-research={id} onClick={()=>openWiki(referenceTargetForResearch(id))}><Icon name="codex" size={14}/>{t('wiki.ui.mechanism')}</button>
+        </div>
         <div className="cx-d-title serif">{t(r.nameKey)}</div>
-        <button className="btn ghost sm" data-wiki-research={id} onClick={()=>openWiki(referenceTargetForResearch(id))}><Icon name="codex" size={14}/>{t('wiki.ui.mechanism')}</button>
         <p className="cx-d-desc"><GlossaryText>{explain ? researchDescription(r.id) : t('codex.description.locked')}</GlossaryText></p>
         {r.levelCap && <p className="dim" role="status">{t('coating.phaseLimit',{n:game.researchLimit(id),max})}</p>}
         {id.startsWith('r.coating.refine.')&&<PaintRefinement id={id}/>}

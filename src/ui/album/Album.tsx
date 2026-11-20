@@ -140,7 +140,7 @@ export function Album() {
         </div>
         <div className="an-head">
           <Tip content={<TipBody title={t('album.mul')} body={t('album.mul.help')} />}>
-            <div className="an-big"><span className="mono">{fmtMul(mul)}</span></div>
+            <div className="an-big al-multiplier"><span>{t('album.mul')}</span><span className="mono">{fmtMul(mul)}</span></div>
           </Tip>
           <div className="an-sub mono">{t('album.slots', { n: album.filter(e => e.slot !== undefined).length, max: openSlots })}</div>
           <div className={`an-sub ${endingReached(album) ? 'gold' : ''}`}>{t('album.goal', { n: graduationCount(album), max: GRADUATION_TASKS.length })}</div>
@@ -153,22 +153,26 @@ export function Album() {
           <div className="serif">{String(slot + 1).padStart(2, '0')} · {taskName(slot)}</div>
           <div className="an-sub mono">{t(`album.stage.${nextStage}`)} · P ≥ {fmt(albumThreshold(slot, nextStage), nf)}</div>
           {task && <>
-            <div className="an-sub"><GlossaryText>{t(`album.task.${task.id}.desc`)}</GlossaryText></div>
-            <Help title={t('album.method.share')} article="album" section="requirements">{t('album.method.help', { n: Math.round(BAL.ch6.album.methodShare * 100) })}</Help>
-            <div className="an-sub gold">{t('album.review.reward', { m: BAL.ch6.album.stageOutput, a: BAL.ch6.album.stageAether, s: BAL.ch6.album.stageSeal })}</div>
+            <div className="al-assignment-row"><span className="an-sub"><GlossaryText>{t(`album.task.${task.id}.desc`)}</GlossaryText></span>
+              <Help title={t('album.method.share')} article="album" section="requirements">{t('album.method.help', { n: Math.round(BAL.ch6.album.methodShare * 100) })}</Help>
+            </div>
+            <div className="al-assignment-row"><span className="an-sub gold">{t('album.review.reward', { m: BAL.ch6.album.stageOutput, a: BAL.ch6.album.stageAether, s: BAL.ch6.album.stageSeal })}</span>
+              <Help title={t(`album.stage.${nextStage}`)} article="album" section="payment">{t('album.review.brief')}</Help>
+            </div>
           </>}
-          {task && <Help title={t(`album.stage.${nextStage}`)} article="album" section="payment">{t('album.review.brief')}</Help>}
         </div>
         {opened ? (
           <div className="al-detail">
+            <div className="al-detail-name serif">{opened.name}</div>
+            <div className="al-work-meta"><span className="mono">P {fmtQuality(opened.P)}</span> · {t('album.at', { t: fmtDuration(opened.at * 1000) })}</div>
             <button className="al-detail-thumb al-art-open" aria-label={t('album.snapshot.view')} onClick={() => setArtwork(opened.id)}>
               <AlbumArtworkImage doc={opened.doc} version={drawingVersion} name={opened.name} />
+              <span className="al-zoom-label"><Icon name="search" size={13} />{t('album.snapshot.view')}</span>
             </button>
-            <button className="btn sm ghost" onClick={() => setArtwork(opened.id)}>{t('album.snapshot.view')}</button>
-            <button className="btn sm" onClick={() => useUI.getState().setModal({ kind: 'share-album', albumId: opened.id })}><Icon name="share" size={14} />{t('album.share')}</button>
-            <AlbumSnapshotButton key={opened.id} entry={opened} version={drawingVersion} />
-            <div className="al-detail-name serif">{opened.name}</div>
-            <div className="an-sub mono">P {fmtQuality(opened.P)} · {t('album.at', { t: fmtDuration(opened.at * 1000) })}</div>
+            <div className="al-work-actions">
+              <button className="btn sm" onClick={() => useUI.getState().setModal({ kind: 'share-album', albumId: opened.id })}><Icon name="share" size={14} />{t('album.share')}</button>
+              <AlbumSnapshotButton key={opened.id} entry={opened} version={drawingVersion} />
+            </div>
             <div className="al-label">{t('album.sig')}</div>
             <Sig ids={opened.sig} />
             {opened.named.length > 0 && (

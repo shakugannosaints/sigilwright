@@ -11,7 +11,19 @@
 .al-slot.work { gap: 4px; }
 .al-work-head { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px; min-height: 24px; margin-left: 20px; max-width: calc(100% - 20px); }
 .al-work-head .al-task-name { padding-top: 0; }
-.al-detail .al-art-open { width: 240px; height: 240px; flex: none; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.al-detail .al-art-open { width: min(240px, 100%); height: auto; display: grid; justify-items: center; gap: 4px; flex: none; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.al-art-open .al-art { width: 100%; height: auto; aspect-ratio: 1; }
+.al-zoom-label { display: inline-flex; align-items: center; gap: 5px; color: var(--text-1); font-size: .75rem; }
+.al-art-open:is(:hover, :focus-visible) .al-zoom-label { color: var(--ley); }
+.al-panel .al-multiplier { justify-content: space-between; margin: 0 0 6px; align-items: center; }
+.al-multiplier > :first-child { font-size: .8125rem; color: var(--text-1); }
+.al-panel .an-head > .an-sub:not(.gold), .al-assignment .an-sub:not(.gold) { color: var(--text-1); }
+.al-assignment-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 6px; margin-top: 4px; }
+.al-assignment .gold { color: var(--gold); }
+.al-detail .al-detail-name { margin: 4px 12px 0; text-align: center; overflow-wrap: anywhere; font-size: 1.125rem; color: var(--text-0); }
+.al-work-meta, .al-work-actions .al-snapshot-actions .an-sub { font-size: .75rem; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.al-work-actions { display: flex; justify-content: center; align-items: flex-start; flex-wrap: wrap; gap: 8px; margin: 8px 12px 0; }
+.al-detail .al-work-actions .btn { margin: 0; }
 .al-art-open:focus-visible { outline: 1px solid var(--ley); outline-offset: 4px; }
 .al-snapshot-actions { display: flex; flex-direction: column; align-items: center; gap: 6px; }
 .al-art-overlay { position: fixed; inset: 0; z-index: 800; background: rgba(5, 7, 14, .82); }
