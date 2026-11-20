@@ -7,18 +7,19 @@ import { SIGIL_APPEARANCE as A } from '../sigil/appearance'
 import { bitmapIdentity, BitmapContents, nestedBitmaps, rasterSvg, svgImage, type Bitmap } from '../sigil/bitmap'
 import { INS_BAND, INS_VIEW_R, InscriptionRing } from '../sigil/InscriptionRing'
 import { buildNestedDrawing } from '../sigil/nested'
-import { curvesPath, packNestedPaint, rayFadeRange, shapeGeom, SigilVector, STUDIO_RAY_FADE } from '../sigil/render'
+import { curvesPath, packAreaPaint, packNestedPaint, rayFadeRange, shapeGeom, SigilVector, STUDIO_RAY_FADE } from '../sigil/render'
 import { NestedTileClient } from '../sigil/tile-client'
 import type { PaintPath, PaintPlan } from '../sigil/tile-plan'
-import { coloredPaths } from '../sigil/inkDrawing'
+import { coloredBoundaryPaths, coloredPaths } from '../sigil/inkDrawing'
 
 export const ALBUM_EXPORT_PIXELS = 2048
-const ART_VERSION = 'album-art-2'
+const ART_VERSION = 'album-art-3'
 const check = (signal?: AbortSignal) => { if (signal?.aborted) throw new DOMException('Artwork cancelled', 'AbortError') }
 
 /** Capture a finite drawing DAG before asynchronous work; no analysis or save writes. */
-export function albumArtwork(doc: SigilDoc, lookup: (id: string) => SigilDoc | undefined) {
-  const nested = buildNestedDrawing(doc.shapes, lookup), packed = packNestedPaint(nested)
+export function albumArtwork(doc: SigilDoc, lookup: (id: string) => SigilDoc | undefined, paper = false) {
+  const nested = buildNestedDrawing(doc.shapes, lookup), packed = packNestedPaint(nested, paper)
+  const face = packAreaPaint(doc, paper)
   let extent = doc.ins?.text ? Math.max(INS_VIEW_R, INS_BAND.outer + Math.abs(doc.ins.offset ?? 0) + INS_BAND.h * (doc.ins.size ?? 1) * 1.5) : 1
   const paths: PaintPath[] = [{ d: curvesPath([{ t: 'circle', c: { x: 0, y: 0 }, r: 1 }]), fade: null,
     ink: A.inkToken, opacity: A.thumbWardOpacity, width: A.thumbWardStroke }]
@@ -31,16 +32,18 @@ export function albumArtwork(doc: SigilDoc, lookup: (id: string) => SigilDoc | u
       opacity: s.guide ? A.thumbGuideOpacity : A.thumbActiveOpacity, width: 1, ...(s.guide ? { dash: [.04, .04] } : {}) })
     paths.push(...coloredPaths(s))
   }
+  paths.push(...coloredBoundaryPaths(doc))
+  extent = Math.max(extent, face.extent)
   const defs = new Map(packed.definitions.map(d => [d.key, d]))
   for (const n of packed.roots) extent = Math.max(extent, Math.hypot(n.c.x, n.c.y) + Math.abs(n.r) * (defs.get(n.ref)?.extent ?? 0))
   // Padding is outside the complete ray fade and all finite geometry.
   const frame = { radius: extent * 1.07 + .04, rayFade: STUDIO_RAY_FADE }
   const root = 'album-root'
   const plan: PaintPlan = { roots: [{ id: root, ref: root, c: { x: 0, y: 0 }, r: 1, rot: 0 }, ...packed.roots],
-    definitions: [{ key: root, depth: 0, paths, extent, children: [] }, ...packed.definitions] }
-  const identity = JSON.stringify([ART_VERSION, A.version, bitmapIdentity(doc), ...nested.definitions.map(d => [d.key, bitmapIdentity(d.doc)])])
+    definitions: [{ key: root, depth: 0, paths, areas: face.areas, areaOpacity: A.areaOpacity, extent, children: [] }, ...packed.definitions] }
+  const identity = JSON.stringify([ART_VERSION, A.version, paper, bitmapIdentity(doc), ...nested.definitions.map(d => [d.key, bitmapIdentity(d.doc)])])
   const captured=new Map<string,SigilDoc>()
-  return { doc, nested, plan, frame, identity,lookup:(id:string)=>captured.get(id) }
+  return { doc, nested, plan, frame, identity, paper,lookup:(id:string)=>captured.get(id) }
 }
 export type AlbumArtwork = ReturnType<typeof albumArtwork>
 
@@ -58,8 +61,8 @@ export function renderAlbumArtwork(art: AlbumArtwork, pixels: number, colors: Ma
     const stroke = Math.max(1, pixels / 640 * 1.6), ppu = pixels / (2 * art.frame.radius)
     // Older browsers keep the finite bitmap DAG rather than expanding a live SVG.
     if (typeof Worker === 'undefined' || typeof OffscreenCanvas === 'undefined' || typeof OffscreenCanvas.prototype.transferToImageBitmap !== 'function') {
-      const layers = await nestedBitmaps(art.nested, colors, { ppu, stroke, opacity: A.nestedThumbOpacity, signal, version: art.identity, scalingStroke: true })
-      return rasterSvg(renderToStaticMarkup(<SigilVector doc={art.doc} size={pixels} stroke={stroke} frame={art.frame}
+      const layers = await nestedBitmaps(art.nested, colors, { ppu, stroke, opacity: A.nestedThumbOpacity, signal, version: art.identity, scalingStroke: true, paper: art.paper })
+      return rasterSvg(renderToStaticMarkup(<SigilVector doc={art.doc} size={pixels} stroke={stroke} frame={art.frame} paper={art.paper}
         nestedContent={<BitmapContents layers={layers} />} drawingLookup={art.lookup} drawingVersion={art.identity} />), pixels, colors, signal)
     }
     const ink = colors.get(A.inkToken) || A.fallbackInk

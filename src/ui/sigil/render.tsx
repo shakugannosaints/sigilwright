@@ -17,6 +17,7 @@ import { useDisplayActive } from '../kit/DisplayActivity'
 import { AreaOverlay } from './AreaOverlay'
 import { resolveFill } from '../../core/paint/areas'
 import { ELEMENT_COLORS } from '../../core/elements'
+import { fillStrength, lightPaintGround } from './paintFinish'
 
 export const ELEMENT_COLOR: Record<string, string> = Object.fromEntries(ELEMENTS.map(e => [e, `var(--${e})`]))
 
@@ -117,7 +118,7 @@ export function setDesignLookup(fn: (id: string) => SigilDoc | undefined, versio
 }
 
 /** Shared nested geometry; cycles and depth retain the original drawing rules. */
-export function NestedContents({ shapes, opacity = A.nestedOpacity, width = 1, lookup = designLookup }: { shapes: ShapeDef[]; opacity?: number; width?: number; lookup?:(id:string)=>SigilDoc|undefined }) {
+export function NestedContents({ shapes, opacity = A.nestedOpacity, width = 1, lookup = designLookup, paper = false }: { shapes: ShapeDef[]; opacity?: number; width?: number; lookup?:(id:string)=>SigilDoc|undefined; paper?: boolean }) {
   const prefix = `nest${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   const plan = buildNestedDrawing(shapes, lookup)
   const ids = new Map(plan.definitions.map((d, i) => [d.key, `${prefix}-${i}`]))
@@ -129,7 +130,7 @@ export function NestedContents({ shapes, opacity = A.nestedOpacity, width = 1, l
       <defs>
         {plan.definitions.map(d => (
           <g key={d.key} id={ids.get(d.key)}>
-            <AreaOverlay doc={d.doc} opacity={opacity * A.nestedDepthOpacity ** d.depth} />
+            <AreaOverlay doc={d.doc} opacity={opacity * A.nestedDepthOpacity ** d.depth} paper={paper} />
             {d.doc.shapes.filter(s => !s.guide).map(s => {
               const g = shapeGeom(s.prim, s.p)
               return g && <FadedPath key={s.id} curves={g.curves} stroke={A.ink} strokeOpacity={opacity * A.nestedDepthOpacity ** d.depth}
@@ -154,19 +155,20 @@ export function NestedContent({ shape, ...props }: { shape: ShapeDef; stack?: st
 export const LegacyNestedBitmapContents = memo(function LegacyNestedBitmapContents({ shapes, selfId, ppu }: {
   shapes: ShapeDef[]; selfId?: string; ppu: number
 }) {
+  const paper = lightPaintGround(useContext(SkinContext), 'studio')
   const version = designVersion()
   const plan = useMemo(() => buildNestedDrawing(shapes, designLookup), [shapes, version])
   const css = typeof document === 'undefined' ? undefined : getComputedStyle(document.documentElement)
   const colors = new Map(SIGIL_COLOR_TOKENS.map(k => [k, css ? studioColor(css, k) : '']))
   // Position and rotation are live SVG transforms, not raster content. Ordinary
   // shapes cannot invalidate these images, and zoom/scale keeps the last pixels.
-  const key = JSON.stringify(['studio', A.version, selfId, version, ppu, [...colors],
+  const key = JSON.stringify(['studio', A.version, selfId, version, ppu, paper, [...colors],
     plan.roots.map(n => [n.id, n.ref, n.r]), plan.definitions.map(d => [d.key, bitmapIdentity(d.doc)])])
   const [loaded, setLoaded] = useState<{ selfId?: string; layers: { n: NestedUse; bitmap: Bitmap }[] }>()
   useEffect(() => {
     const abort = new AbortController()
     const timer = window.setTimeout(() => {
-      void nestedBitmaps(plan, colors, { ppu, opacity: A.nestedOpacity, version, signal: abort.signal })
+      void nestedBitmaps(plan, colors, { ppu, opacity: A.nestedOpacity, version, paper, signal: abort.signal })
         .then(layers => { if (!abort.signal.aborted) setLoaded({ selfId, layers }) })
         .catch(error => { if (!abort.signal.aborted) console.warn('[preview] nested bitmap', error) })
     }, 60)
@@ -186,21 +188,28 @@ export const LegacyNestedBitmapContents = memo(function LegacyNestedBitmapConten
   })}</g>
 })
 
-/** Pack original curves once per saved document; instance DAGs remain finite. */
-const paintPaths = new WeakMap<SigilDoc, { paths: PaintPath[]; extent: number; areas: NonNullable<PaintDefinition['areas']> }>()
+export function packAreaPaint(doc: SigilDoc, paper: boolean) {
+  let extent = 0
+  const areas = (doc.areaPaint?.fills ?? []).map(fill => {
+    const area = resolveFill(doc, fill)
+    for (const loop of area.points) for (const p of loop) extent = Math.max(extent, Math.hypot(p.x, p.y))
+    return { d: area.d, color: fill.color ? ELEMENT_COLORS[fill.color] : undefined, opacity: fillStrength(fill.strength, paper) }
+  })
+  return { areas, extent }
+}
+type PackedDrawing = ReturnType<typeof packAreaPaint> & { paths: PaintPath[] }
+const darkPaintPaths = new WeakMap<SigilDoc, PackedDrawing>()
+const lightPaintPaths = new WeakMap<SigilDoc, PackedDrawing>()
 const paintDocuments = new WeakMap<SigilDoc, number>()
 let paintDocumentSequence = 0
-export function packNestedPaint(plan: ReturnType<typeof buildNestedDrawing>): PaintPlan {
+/** Pack original curves once per document and drawing ground; instance DAGs remain finite. */
+export function packNestedPaint(plan: ReturnType<typeof buildNestedDrawing>, paper = false): PaintPlan {
+  const paintPaths = paper ? lightPaintPaths : darkPaintPaths
   const defs = new Map<string, PaintDefinition>()
   for (const d of plan.definitions) {
     let own = paintPaths.get(d.doc)
     if (!own) {
-      own = { paths: [], extent: 0, areas: [] }
-      for (const f of d.doc.areaPaint?.fills ?? []) {
-        const area = resolveFill(d.doc, f)
-        own.areas.push({ d: area.d, color: f.color ? ELEMENT_COLORS[f.color] : undefined, opacity:f.strength })
-        for (const loop of area.points) for (const p of loop) own.extent = Math.max(own.extent, Math.hypot(p.x,p.y))
-      }
+      own = { paths: [], ...packAreaPaint(d.doc, paper) }
       for (const s of d.doc.shapes) if (!s.guide) {
         const g = shapeGeom(s.prim, s.p)
         if (!g) continue
@@ -228,7 +237,7 @@ export function packNestedPaint(plan: ReturnType<typeof buildNestedDrawing>): Pa
   // IDs without retaining the documents in the bounded completed-frame pool.
   let cacheKey: string | undefined
   if (plan.roots.length + plan.definitions.reduce((n, d) => n + d.children.length, 0) <= 512) {
-    cacheKey = JSON.stringify([plan.roots, plan.definitions.map(d => {
+    cacheKey = JSON.stringify([paper, plan.roots, plan.definitions.map(d => {
       let token = paintDocuments.get(d.doc)
       if (token === undefined) { token = ++paintDocumentSequence; paintDocuments.set(d.doc, token) }
       return [d.key, token, d.depth, d.children]
@@ -246,11 +255,12 @@ export const NestedBitmapContents = memo(function NestedBitmapContents({ shapes,
   const skin = useContext(SkinContext)
   const version = designVersion()
   const plan = useMemo(() => buildNestedDrawing(shapes, designLookup), [shapes, version])
-  const packed = useMemo(() => packNestedPaint(plan), [plan])
+  const paper = lightPaintGround(skin, 'studio')
+  const packed = useMemo(() => packNestedPaint(plan, paper), [plan, paper])
   const [failed, setFailed] = useState(false)
   const fail = useCallback(() => setFailed(true), [])
   if (!plan.roots.length) return null
-  if (expandedPaths(packed) <= SMALL_VECTOR_PATHS) return <g data-nested-renderer="vector"><NestedContents shapes={shapes} /></g>
+  if (expandedPaths(packed) <= SMALL_VECTOR_PATHS) return <g data-nested-renderer="vector"><NestedContents shapes={shapes} paper={paper} /></g>
   if (!viewport || failed || typeof Worker === 'undefined' || typeof OffscreenCanvas === 'undefined') {
     return <LegacyNestedBitmapContents key={skin} shapes={shapes} selfId={selfId} ppu={ppu} />
   }
@@ -259,6 +269,7 @@ export const NestedBitmapContents = memo(function NestedBitmapContents({ shapes,
 })
 
 export interface SigilThumbProps {
+  paper?: boolean
   drawingLookup?: (id:string)=>SigilDoc|undefined
   doc: SigilDoc
   /** Exact reachable drawing revisions, when the caller already tracks them. */
@@ -280,7 +291,7 @@ export interface SigilThumbProps {
 }
 
 /** Vector renderer, also retained for tracing ceremonies and DOM-free exports. */
-export const SigilVector = memo(function SigilVector({ doc, analysis, size = 64, ward = true, glow = false, stroke = 1, className, draw, inscription = true, nestedContent, frame, drawingLookup }: SigilThumbProps) {
+export const SigilVector = memo(function SigilVector({ doc, analysis, size = 64, ward = true, glow = false, stroke = 1, className, draw, inscription = true, nestedContent, frame, drawingLookup, paper = false }: SigilThumbProps) {
   const clipId = useMemo(() => `swc${++clipSeq}`, [])
   const byId = useMemo(() => {
     const m = new Map<string, { id: string; active: boolean }>()
@@ -302,7 +313,7 @@ export const SigilVector = memo(function SigilVector({ doc, analysis, size = 64,
         <clipPath id={clipId}><circle cx="0" cy="0" r={vr - 0.02} /></clipPath>
       </defs>
       <g transform="scale(1,-1)" clipPath={frame ? undefined : `url(#${clipId})`} fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <AreaOverlay doc={doc} />
+        <AreaOverlay doc={doc} paper={paper} />
         {cores.map(c => c.core.kind === 'polygon' && (
           <path key={c.core.id} d={polyPath(c.core.vertices)} fill={ELEMENT_COLOR[c.core.element]} fillOpacity={0.07} stroke="none" />
         ))}
@@ -322,7 +333,7 @@ export const SigilVector = memo(function SigilVector({ doc, analysis, size = 64,
           )
         })}
         <InkOverlay doc={doc} stroke={stroke} shapeOpacity={s => !analysis || byId.get(s.id)?.active ? 1 : A.thumbInactiveOpacity} />
-        {nestedContent === undefined ? <NestedContents shapes={doc.shapes} opacity={A.nestedThumbOpacity} width={stroke} lookup={drawingLookup} /> : nestedContent}
+        {nestedContent === undefined ? <NestedContents shapes={doc.shapes} opacity={A.nestedThumbOpacity} width={stroke} lookup={drawingLookup} paper={paper} /> : nestedContent}
         {ins && <InscriptionRing spec={ins} counted={analysis?.ins?.counted} detail={size >= 120} stroke={stroke * 0.9} />}
       </g>
     </svg>
@@ -350,8 +361,9 @@ export const SigilThumb = memo(function SigilThumb(props: SigilThumbProps) {
   const skin = useContext(SkinContext)
   const enabled = useSigilPreviews()
   if (!enabled) return <PreviewPlaceholder size={props.size} className={props.className}/>
-  if (props.draw || typeof document === 'undefined') return <SigilVector {...props} />
-  return <CachedThumb key={skin} {...props} />
+  const paper = lightPaintGround(skin, 'preview')
+  if (props.draw || typeof document === 'undefined') return <SigilVector {...props} paper={paper} />
+  return <CachedThumb key={skin} {...props} paper={paper} />
 })
 
 function CachedThumb(props: SigilThumbProps) {
@@ -365,7 +377,7 @@ function CachedThumb(props: SigilThumbProps) {
   const version = doc.shapes.some(s => R.primitives.get(s.prim)?.nested) ? props.drawingVersion ?? designVersion() : ''
   const css = getComputedStyle(document.documentElement)
   const colors = new Map(THUMB_COLORS.map(k => [k, css.getPropertyValue(k).trim()]))
-  const key = JSON.stringify(['thumb', A.version, bitmapIdentity(doc), thumbAnalysisKey(analysis), version, size, ward, glow, stroke, inscription, props.frame, [...colors.values()]])
+  const key = JSON.stringify(['thumb', A.version, bitmapIdentity(doc), thumbAnalysisKey(analysis), version, size, ward, glow, stroke, inscription, props.frame, props.paper, [...colors.values()]])
   const hit = cachedBitmap(key)
   const [loaded, setLoaded] = useState<{ key: string; href: string }>()
   // A failed / cancelled raster keeps this finite immediate drawing. It never

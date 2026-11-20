@@ -220,7 +220,7 @@ async function render({ request: job, scene }: Job) {
             if(!area.color||(area.opacity??1)<1){colorCtx.globalCompositeOperation='destination-out';colorCtx.globalAlpha=1;colorCtx.fillStyle='#000';colorCtx.fill(paths.get(area.d)!,'evenodd');stats.paths++}
             if(area.color){colorCtx.globalCompositeOperation='source-over';colorCtx.globalAlpha=area.opacity??1;colorCtx.fillStyle=area.color;colorCtx.fill(paths.get(area.d)!,'evenodd');stats.paths++}
           }
-          ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=A.areaOpacity*job.opacity*A.nestedDepthOpacity**d.depth;ctx.drawImage(colorLayer,0,0);ctx.restore()
+          ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=d.areaOpacity ?? (A.areaOpacity*job.opacity*A.nestedDepthOpacity**d.depth);ctx.drawImage(colorLayer,0,0);ctx.restore()
         }
         // Gradient coordinates capture the current transform. Share only
         // within this placement; children and other tiles get their own brush.

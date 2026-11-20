@@ -4,6 +4,7 @@ import type { AlbumEntry } from '../../core/economy/types'
 import type { SigilDoc } from '../../core/sigil/types'
 import { t, useLocale } from '../../i18n'
 import { game } from '../runtime'
+import { lightPaintGround } from '../sigil/paintFinish'
 import { SIGIL_COLOR_TOKENS } from '../sigil/appearance'
 import { cachedBitmap, keepBitmap, type Bitmap } from '../sigil/bitmap'
 import { useDisplayActive } from '../kit/DisplayActivity'
@@ -29,7 +30,8 @@ function VisibleArtwork({doc,version,name}:{doc:SigilDoc;version:string;name:str
   const skin = useContext(SkinContext)
   const host = useRef<HTMLDivElement>(null), active = useDisplayActive()
   const [pixels, setPixels] = useState(256)
-  const art = useMemo(() => albumArtwork(doc, id => game.state.designs[id]?.doc), [doc, version])
+  const paper = lightPaintGround(skin, 'preview')
+  const art = useMemo(() => albumArtwork(doc, id => game.state.designs[id]?.doc, paper), [doc, version, paper])
   const colors = palette(), key = JSON.stringify([art.identity, pixels, [...colors]])
   const [loaded, setLoaded] = useState<{ key: string; bitmap: Bitmap; skin: typeof skin }>()
   const [error, setError] = useState<string>()
@@ -71,17 +73,18 @@ function VisibleArtwork({doc,version,name}:{doc:SigilDoc;version:string;name:str
 
 export function AlbumSnapshotButton({ entry, version }: { entry: AlbumEntry; version: string }) {
   useLocale()
+  const skin = useContext(SkinContext)
   const [busy, setBusy] = useState(false), [failed, setFailed] = useState(false)
   const [prepared, setPrepared] = useState<{ blob: Blob; name: string }>()
   const current = useRef<AbortController | undefined>(undefined)
   useEffect(() => {
     setBusy(false); setFailed(false); setPrepared(undefined)
     return () => { current.current?.abort(); current.current = undefined }
-  }, [entry, version])
+  }, [entry, version, skin])
   const save = async () => {
     if (busy) return
     const abort = new AbortController(); current.current = abort
-    const art = albumArtwork(entry.doc, id => game.state.designs[id]?.doc), colors = palette()
+    const art = albumArtwork(entry.doc, id => game.state.designs[id]?.doc, lightPaintGround(skin, 'preview')), colors = palette()
     setBusy(true); setFailed(false)
     try {
       const blob = await albumSnapshot(entry, art, colors, abort.signal)

@@ -9,7 +9,10 @@ import { SigilVector } from '../src/ui/sigil/render'
 import { expandedPaths } from '../src/ui/sigil/tile-plan'
 import { nestedPattern } from './fixtures/nested-pattern'
 import { paintInterval } from '../src/core/ink/pigment'
-import { coloredPaths } from '../src/ui/sigil/inkDrawing'
+import { coloredBoundaryPaths, coloredPaths } from '../src/ui/sigil/inkDrawing'
+import { PAINT_BOUNDARY, faceAt, fillArea, paintFaces, regionFill } from '../src/core/paint/areas'
+import { editStroke } from '../src/core/paint/drawing'
+import { SIGIL_APPEARANCE } from '../src/ui/sigil/appearance'
 
 describe('album artwork framing', () => {
   it('includes the root pigment layers in the PNG worker plan without recoloring the source', () => {
@@ -18,6 +21,27 @@ describe('album artwork framing', () => {
     const before = JSON.stringify(doc), art = albumArtwork(doc, () => undefined)
     expect(art.plan.definitions[0].paths.filter(p => p.ink?.startsWith('rgb(')||p.ink==='var(--gold)')).toEqual(coloredPaths(doc.shapes[0]))
     expect(JSON.stringify(doc)).toBe(before)
+  })
+  it('includes root fills and boundary ink at exhibition opacity on both grounds', () => {
+    const plain = addShape(emptyDoc(), 'circle', { cx: 0, cy: 0, r: .7 }).doc
+    const faces = paintFaces(plain), region = regionFill(faces, faceAt(faces, { x: 0, y: 0 })!)
+    const doc = editStroke(fillArea(plain, region, 'wind', .3), [PAINT_BOUNDARY], [{ from: .1, to: .3 }], 'water')
+    const dark = albumArtwork(doc, () => undefined).plan.definitions[0]
+    const light = albumArtwork(doc, () => undefined, true).plan.definitions[0]
+    expect(dark.areas).toHaveLength(1)
+    expect(dark.areas![0]).toMatchObject({ color: '#9FD9C8', opacity: .3 })
+    expect(light.areas![0].d).toBe(dark.areas![0].d)
+    expect(light.areas![0].color).toBe(dark.areas![0].color)
+    expect(light.areas![0].opacity).toBeGreaterThan(.3)
+    for (const root of [dark, light]) {
+      expect(root.areaOpacity).toBe(SIGIL_APPEARANCE.areaOpacity)
+      expect(root.paths).toEqual(expect.arrayContaining(coloredBoundaryPaths(doc)))
+    }
+    expect(doc.areaPaint!.fills[0].strength).toBe(.3)
+    const solid = fillArea(plain, region, 'wind', 1)
+    const fullOnPaper = albumArtwork(solid, () => undefined, true).plan.definitions[0].areas
+    expect(fullOnPaper).toEqual(albumArtwork(solid, () => undefined).plan.definitions[0].areas)
+    expect(fullOnPaper![0]).toMatchObject({ color: '#9FD9C8', opacity: 1 })
   })
   it('keeps the full ray fade outside the ward, including an external ray origin', () => {
     let doc = addShape(emptyDoc(), 'ray', { x: 0, y: 0, a: 0 }).doc

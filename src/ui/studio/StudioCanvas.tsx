@@ -38,6 +38,7 @@ import { wheelGesture } from '../kit/wheelGesture'
 import { AreaOverlay } from '../sigil/AreaOverlay'
 import { usePlanarPaint } from './usePlanarPaint'
 import { ELEMENT_COLORS } from '../../core/elements'
+import { lightPaintGround } from '../sigil/paintFinish'
 import { useDevice } from '../kit/device'
 import { useStudioCamera } from './camera'
 
@@ -259,6 +260,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   const reveal = useStudio(s => s.reveal)
   const reduceMotion = useUI(s => s.settings.reduceMotion)
   const skin = useUI(s => s.settings.skin)
+  const paper = lightPaintGround(skin, 'studio')
   const engraving = useMemo(() => {
     if (skin === 'default' || skin === 'blueprint' || doc.areaPaint?.fills.length || tool === 'paint' || visibleGeoms.length > SMALL_VECTOR_PATHS) return
     const rose = visibleGeoms.find(({ s }) => !s.guide && s.prim === 'rose' && s.p.cx === 0 && s.p.cy === 0)
@@ -713,7 +715,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
         onPointerLeave={() => { if (!g.current) { setCursor(null); painting.hover(); st.set({ hoverShape: undefined }) } }}>
         <g transform={`translate(${ox} ${oy}) scale(${base} ${-base})`} fill="none" strokeLinecap="round" strokeLinejoin="round">
           {skin !== 'default' && <InstrumentPlate skin={skin} engraving={engraving} />}
-          {st.planarPaint.showAreas && <AreaOverlay doc={doc} />}
+          {st.planarPaint.showAreas && <AreaOverlay doc={doc} paper={paper} />}
           {/* polar grid */}
           <g stroke="var(--text-0)" strokeOpacity={A.gridOpacity} strokeWidth={sw}>
             {[0.25, 0.5, 0.75].map(r => <circle key={r} r={r} vectorEffect="non-scaling-stroke" />)}

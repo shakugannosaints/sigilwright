@@ -5,7 +5,11 @@ export interface PaintPath {
   /** Pigment layers inherit their host's stroke width and depth opacity. */
   relativeStyle?: boolean
 }
-export interface PaintDefinition { key: string; depth: number; paths: PaintPath[]; areas?: {d:string;color?:string;opacity?:number}[]; extent: number; children: NestedUse[] }
+export interface PaintDefinition {
+  key: string; depth: number; paths: PaintPath[]; areas?: {d:string;color?:string;opacity?:number}[]; extent: number; children: NestedUse[]
+  /** Absolute layer opacity for the exhibited root. Embedded drawings inherit their depth opacity. */
+  areaOpacity?: number
+}
 export interface PaintJunctions { xy: Float64Array; strong: Uint8Array }
 export interface PaintPlan { roots: NestedUse[]; definitions: PaintDefinition[]; junctions?: PaintJunctions; cacheKey?: string }
 export interface PaintView { width: number; height: number; ox: number; oy: number; ppu: number; dpr: number }

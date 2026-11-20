@@ -46,7 +46,7 @@ export function PaintToolbar({result}:{result?:PaintResult}) {
   return <section className="studio-tools paint-toolbar panel" data-paint-toolbar aria-label={t('paint.editor.title')}>
     <header className="paint-mode-head">
       <button className="btn ghost sm" data-paint-draw onClick={()=>st.setTool('select')}><Icon name="select" size={14}/>{t('paint.editor.draw')}</button>
-      <strong>{t('paint.editor.title')}</strong><span className="paint-mobile-current" style={{color}}>{t('res.'+p.color)}</span><Help title={t('paint.editor.title')} article="painting">{t('paint.editor.help')}</Help>
+      <strong>{t('paint.editor.title')}</strong><span className="paint-mobile-current"><i className="paint-current-dot" aria-hidden style={{background:color}}/>{t('res.'+p.color)}</span><Help title={t('paint.editor.title')} article="painting">{t('paint.editor.help')}</Help>
       <button className="btn ghost sm" data-paint-stars onClick={()=>{useUI.setState({starSky:'paintDust',starFocus:'s.paintDust.entry'});useUI.getState().setView('stars')}}>{t('coating.starLink')}</button>
     </header>
     <Tip content={st.name}><div className="paint-owner"><span>{t('paint.editor.editing')}</span><strong>{st.name}</strong>{st.designId&&<span className="mono">#{st.designId.slice(1)}</span>}</div></Tip>
@@ -55,7 +55,7 @@ export function PaintToolbar({result}:{result?:PaintResult}) {
       {(['fill','stroke','picker'] as const).map((mode,i)=><Tip key={mode} content={t('paint.editor.'+mode)}><button className={`paint-tool ${p.mode===mode&&!p.erase?'on':''}`} data-paint-tool={mode} disabled={mode==='fill'&&!canPaintTool(context,'fill')} aria-pressed={p.mode===mode&&!p.erase} onClick={()=>choose(mode)}><Icon name={['bucket','brush','eyedropper'][i]} size={18}/><span>{t('paint.editor.'+mode)}</span></button></Tip>)}
       <Tip content={t('paint.editor.erase')}><button className={`paint-tool ${p.erase?'on':''}`} data-paint-tool="erase" aria-pressed={p.erase} onClick={()=>set({mode:p.target,erase:!p.erase})}><Icon name="eraser" size={18}/><span>{t('paint.editor.erase')}</span></button></Tip>
     </div>
-    <div className="paint-color-heading"><span className="paint-current-dot" style={{background:color}}/><strong style={{color}}>{t('res.'+p.color)}</strong><span className="dim">{t(p.erase?'paint.editor.erasing.'+p.target:'paint.editor.current')}</span></div>
+    <div className="paint-color-heading"><span className="paint-current-dot" style={{background:color}}/><strong>{t('res.'+p.color)}</strong><span className="dim">{t(p.erase?'paint.editor.erasing.'+p.target:'paint.editor.current')}</span></div>
     {context?<><small className="paint-quota mono">{result?.complete&&result.regionsComplete!==false?t('coating.quota',{used:result.used.toFixed(2),budget:result.budget}):t('coating.unresolved')}{result?.complete&&result.dilution<1?' · '+t('coating.effective',{n:Math.round(result.dilution*1000)/10}):''}</small>
       {!context.colors.includes(p.color)&&<small className="dim">{t('paint.editor.colorLocked')}</small>}</>:<small className="dim">{t('paint.editor.studyRequired')}</small>}
     <div className="paint-swatches" role="group" aria-label={t('coating.color')}>
