@@ -1,10 +1,10 @@
-import { memo, useEffect } from 'react'
+import { memo, useEffect, type ComponentProps } from 'react'
 import { create } from 'zustand'
-import { BaseEdge, EdgeLabelRenderer, Handle, Position, getBezierPath, useUpdateNodeInternals, type EdgeProps, type NodeProps } from '@xyflow/react'
+import { BaseEdge, EdgeLabelRenderer, Handle as FlowHandle, Position, getBezierPath, useNodeId, useUpdateNodeInternals, type EdgeProps, type NodeProps } from '@xyflow/react'
 import { R } from '../../core/registry'
 import { ELEMENTS, type ElementId } from '../../core/sigil/types'
 import { ELEMENT_COLORS, FUSION_RECIPES } from '../../core/elements'
-import { type Flow, type PortDef } from '../../core/graph/types'
+import { type BPLink, type Flow, type PortDef } from '../../core/graph/types'
 import Decimal from 'break_eternity.js'
 import { fmt, fmtMul, fmtPct } from '../../core/math/format'
 import { t, useLocale } from '../../i18n'
@@ -38,6 +38,28 @@ function useNode(id: string) {
   useTicker(3)
   const display = useBlueprintDisplay()
   return { node: game.state.blueprint.nodes.find(n => n.id === id), flow: display?.nodes.get(id), display }
+}
+
+const useEdgeUI = create<{ hover?: string; first?: string; trace?: BPLink }>(() => ({}))
+
+export function clearPortTrace() {
+  if (useEdgeUI.getState().trace) useEdgeUI.setState({ trace: undefined })
+}
+
+function Handle(props: ComponentProps<typeof FlowHandle>) {
+  const node = useNodeId()
+  const source = props.type === 'source'
+  const traced = useEdgeUI(({ trace }) => !!trace && (source
+    ? trace.from === node && trace.fromPort === props.id
+    : trace.to === node && trace.toPort === props.id))
+  return <FlowHandle {...props} data-traced={traced || undefined}
+    onPointerEnter={source ? e => {
+      if (e.pointerType === 'touch' || e.buttons || useUI.getState().settings.skin !== 'default') return
+      const trace = game.state.blueprint.links.find(l => l.from === node && l.fromPort === props.id)
+      if (trace) useEdgeUI.setState({ trace })
+    } : undefined}
+    onPointerLeave={source ? clearPortTrace : undefined}
+    onPointerDownCapture={source ? clearPortTrace : undefined} />
 }
 
 function Frame({ selected, inactive, kind, guide, children, onDoubleClick }: { selected?: boolean; inactive?: boolean; kind: string; guide?: string; children: React.ReactNode; onDoubleClick?: () => void }) {
@@ -342,8 +364,6 @@ export const FusionNode = memo(function FusionNode({ data, selected }: NodeProps
 export const nodeTypes = { sigil: SigilNode, condenser: CondenserNode, altar: AltarNode, splitter: SplitterNode, merger: MergerNode, fusion: FusionNode }
 
 // ── Edge hover + cut ─────────────────────────────────────────────
-const useEdgeUI = create<{ hover?: string; first?: string }>(() => ({}))
-
 /** Game flag set once the player's first link carries energy. */
 export const DEPLOY_FLAG = 'fx.deploy'
 /** Links made this session that may carry the first-deploy light. */
@@ -370,6 +390,7 @@ export function FlowEdge({ id, sourceX, sourceY, targetX, targetY, sourcePositio
   const nf = useUI(s => s.settings.numberFormat)
   const reduce = useUI(s => s.settings.reduceMotion)
   const hover = useEdgeUI(s => s.hover === id)
+  const traced = useEdgeUI(s => s.trace?.id === id)
   const show = hover || !!selected
   const f = useBlueprintDisplay()?.links.get(id)
   const total = game.flowTotalD(f)
@@ -394,7 +415,7 @@ export function FlowEdge({ id, sourceX, sourceY, targetX, targetY, sourcePositio
   const speed = Math.max(0.6, 3.2 - lg * 0.5)
   return (
     <>
-      <BaseEdge id={id} path={path} interactionWidth={24} style={{ stroke: color, strokeOpacity: show ? 0.95 : 0.45, strokeWidth: width }} />
+      <BaseEdge id={id} path={path} className={traced ? 'bp-edge-traced' : undefined} interactionWidth={24} style={{ stroke: color, strokeOpacity: show ? 0.95 : 0.45, strokeWidth: width }} />
       {live && !reduce && <path d={path} className="bp-edge-flow" style={{ stroke: color, animationDuration: `${speed}s`, animationTimingFunction: `steps(${Math.max(6, Math.round(speed * 20))})` }} />}
       {first && !reduce && <path d={path} pathLength={1} className="bp-edge-first" style={{ animationDuration: `${deployFx.arriveMs}ms` }} />}
       <EdgeLabelRenderer>

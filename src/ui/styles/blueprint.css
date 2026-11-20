@@ -239,3 +239,54 @@
 .up-auto-target select, .up-auto-target input { min-width: 0; max-width: 100%; flex: 1; background: var(--bg-1); color: var(--text-0); border: 1px solid var(--line-2); padding: 4px; }
 .bp-upgrades .panel-title { flex-wrap: wrap; }
 .rf-forecast { padding: 8px 14px 12px; font-size: .75rem; line-height: 1.65; border-top: 1px solid var(--line-soft); }
+
+/* Default drafting desk: cool metal framing, warm figures, live ley paths. */
+:root:not([data-skin]) {
+  & :is(.bp-library, .bp-upgrades) {
+    background: #101526;
+    border-color: #30394b;
+    box-shadow: 0 3px 12px #06091145;
+  }
+  & :is(.bp-library, .bp-upgrades) > .panel-title {
+    color: var(--text-0);
+    background: #151b2c;
+    border-bottom-color: #303849;
+  }
+  & .lib-sub { color: #bcb3a2; }
+  & .up-buybar, & .up-fams { border-color: #2b3344; }
+  & .up-row.afford .up-ico { color: #d6c39e; border-color: #3b4251; }
+  & .up-row.afford .up-cost { color: #f0e8d7; background: #202638; border-color: #51576a; }
+  & .up-row.afford .up-cost:hover { background: #2d3040; border-color: var(--gold); }
+  & .up-cost:disabled { color: #9b9ca7; }
+  & .up-eff > strong { color: var(--text-0); }
+  & .up-lv { color: #bcb3a2; }
+
+  & .bp-node {
+    background: #111729;
+    border-color: #414859;
+    box-shadow: 0 4px 14px #06081260;
+  }
+  & .bp-node:hover { border-color: #697080; }
+  & .bp-node.sel { border-color: var(--ley); box-shadow: 0 0 0 1px var(--ley-a2); }
+  & .bpn-head { background: #1a2032; border-color: #30394c; border-radius: inherit; border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+  & .bpn-title { font-weight: 600; letter-spacing: .065em; }
+  & .bpn-kind:not(.ley) { color: #bdb29b; }
+  & .bpn-out .mono, & .bpn-split-row > .mono:last-child {
+    color: #f0e8d7;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  & .bpn-big { font-size: 1.375rem; font-weight: 550; line-height: 1.875rem; font-variant-numeric: tabular-nums; }
+  & :is(.bpn-out, .bpn-sys) > .dim { color: #bdb7ae; font-size: var(--fs-func); }
+  & .bp-handle[data-traced] {
+    background: #c1f5fc !important;
+    border-color: var(--ley) !important;
+    box-shadow: 0 0 0 2px #101526, 0 0 0 3.5px #6fe3ff;
+  }
+  & .react-flow__edge path.bp-edge-traced {
+    stroke: var(--ley) !important;
+    stroke-opacity: 1 !important;
+    stroke-width: 2.3px !important;
+  }
+  & .bp-edge-traced ~ .bp-edge-flow { stroke: #daffff !important; }
+}

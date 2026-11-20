@@ -98,7 +98,16 @@ const successorsOf = (id?: string) => id ? R.research.all().filter(r => !r.retir
 const unlockResearchOf = (rule: string) => R.research.all().find(r => !r.retired && !r.disabled && r.branch !== 'deepen' && ((r.unlocks.rules ?? []).includes(rule) || R.rules.get(rule)?.research === r.id))
 const deepeningOf = (rule: string) => R.research.all().find(r => !r.retired && !r.disabled && r.branch === 'deepen' && r.gateRule === rule)
 
-function Branch({ branch, onPick, picked, fresh, onlyReady, focused, related, onFocus }: { branch: ResearchDef['branch']; onPick: (id: string) => void; picked?: string; fresh: Set<string>; onlyReady: boolean; focused?: string; related: ReadonlySet<string>; onFocus: (id?: string) => void }) {
+function ResearchArrival({ link }: { link: ReturnType<typeof researchLayout>['links'][number] }) {
+  const [visible, setVisible] = useState(() => {
+    const { skin, reduceMotion } = useUI.getState().settings
+    return skin === 'default' && !reduceMotion && !matchMedia('(prefers-reduced-motion: reduce)').matches
+  })
+  return visible && <path className="cx-link-arrival" d={link.d} pathLength={1}
+    data-prerequisite={link.prerequisite} data-dependent={link.dependent} onAnimationEnd={() => setVisible(false)} />
+}
+
+function Branch({ branch, onPick, picked, selection, fresh, onlyReady, focused, related, onFocus }: { branch: ResearchDef['branch']; onPick: (id: string) => void; picked?: string; selection?: string; fresh: Set<string>; onlyReady: boolean; focused?: string; related: ReadonlySet<string>; onFocus: (id?: string) => void }) {
   useLocale()
   const markerId = useId()
   const fontScale = useUI(s => s.settings.fontScale)
@@ -131,6 +140,8 @@ function Branch({ branch, onPick, picked, fresh, onlyReady, focused, related, on
               <path className="cx-link-stroke" d={link.d} markerEnd={`url(#${markerId}-${tone})`} />
             </g>
           })}
+          {/* Hover reorders the resting links. Keep an in-flight selection on its own layer. */}
+          {selection && links.filter(link => link.dependent === selection).map(link => <ResearchArrival key={link.key} link={link} />)}
         </svg>
         {all.map(r => {
           const p = positions.get(r.id)!
@@ -193,7 +204,7 @@ function Branch({ branch, onPick, picked, fresh, onlyReady, focused, related, on
   )
 }
 
-export function ResearchTree(props: { onPick: (id: string) => void; picked?: string; fresh: Set<string>; onlyReady: boolean }) {
+export function ResearchTree(props: { onPick: (id: string) => void; picked?: string; selection?: string; fresh: Set<string>; onlyReady: boolean }) {
   useTicker(4)
   const [hovered, setHovered] = useState<string>()
   const focused = hovered ?? props.picked
@@ -688,7 +699,7 @@ export function Codex() {
         {tab === 'research' && <ResearchTools onJump={jumpResearch} onlyReady={onlyReady} setOnlyReady={setOnlyReady} />}
         {tab === 'research' ? <div className="cx-research-workspace">
           <PanCanvas className="cx-body cx-research-canvas" resetKey={tab} focus={focusOn} smoothFocus={!reduceMotion} pad={12} minZoom={0.25}>
-            <ResearchTree onPick={id => pickEntry(id, false)} picked={projectsOpen ? undefined : picked} fresh={fresh} onlyReady={onlyReady} />
+            <ResearchTree onPick={id => pickEntry(id, false)} picked={projectsOpen ? undefined : picked} selection={picked} fresh={fresh} onlyReady={onlyReady} />
           </PanCanvas>
         </div> : <PanCanvas className="cx-body" fill resetKey={tab} focus={focusOn}>
           {tab === 'rules' && <RuleCards onPick={pickEntry} picked={picked} fresh={fresh} />}

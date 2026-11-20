@@ -17,7 +17,7 @@ import { useStudio } from '../studio/studioStore'
 import { t, useLocale } from '../../i18n'
 import { game, saveNow } from '../runtime'
 import { useGameChange, useUI } from '../store'
-import { DEPLOY_FLAG, deployFx, edgeActions, edgeHover, edgeTypes, nodeActions, nodeTypes, type BPData } from './nodes'
+import { DEPLOY_FLAG, clearPortTrace, deployFx, edgeActions, edgeHover, edgeTypes, nodeActions, nodeTypes, type BPData } from './nodes'
 import { DND_TYPE, Library, Upgrades } from './panels'
 import { Icon } from '../kit/Icon'
 import { SigilThumb } from '../sigil/render'
@@ -197,6 +197,7 @@ function Canvas() {
       ? inkRecipe(node) : undefined })
   }
   const snap = useUI(s => s.settings.blueprintSnap)
+  const defaultSkin = useUI(s => s.settings.skin === 'default')
   const [sel, setSel] = useState<Set<string>>(new Set())
   const [nodes, setNodes] = useState<Node[]>(() => toNodes(new Set()))
   const [palette, setPalette] = useState<PaletteState | null>(null)
@@ -246,9 +247,12 @@ function Canvas() {
   // Sync from game state (positions stay local while dragging).
   const version = game.state.blueprint
   useEffect(() => {
-    const off = game.bus.on('blueprint:change', () => { if (!dragging.current) setNodes(toNodes(selRef.current)) })
-    return off
-  }, [])
+    const off = game.bus.on('blueprint:change', () => {
+      clearPortTrace()
+      if (!dragging.current) setNodes(toNodes(selRef.current))
+    })
+    return () => { off(); clearPortTrace() }
+  }, [game, defaultSkin])
   const selRef = useRef(sel)
   selRef.current = sel
   useEffect(() => { setNodes(toNodes(sel)) }, [version]) // game replaced
