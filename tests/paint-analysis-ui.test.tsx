@@ -1,12 +1,15 @@
 import {renderToStaticMarkup} from 'react-dom/server'
-import {afterEach,expect,it} from 'vitest'
+import {afterEach,expect,it,vi} from 'vitest'
 import '../src/content'
 import {PaintAnalysis} from '../src/ui/studio/PaintControls'
 import type {PaintResult} from '../src/core/paint/types'
 import {getLocale,setLocale,t} from '../src/i18n'
+import * as tips from '../src/ui/kit/Tip'
+import {WIKI_ENTRIES} from '../src/ui/codex/wikiCatalog'
+import {wikiBlockText} from '../src/ui/codex/wikiText'
 
 const locale=getLocale()
-afterEach(()=>setLocale(locale))
+afterEach(()=>{vi.restoreAllMocks();setLocale(locale)})
 it.each(['zh-CN','en-US'] as const)('summarizes hundreds of contributions by law without mounting hidden evidence in %s',locale=>{
   setLocale(locale)
   const result:PaintResult={version:1,complete:true,used:0,budget:48,dilution:1,
@@ -42,13 +45,20 @@ it('withholds provisional applied multipliers while coloring is deferred',()=>{
   expect(html).toContain(t('coating.regionsPending'))
   expect(html).not.toContain('paint-law-group');expect(html).not.toContain('×4.000')
 })
-it.each(['zh-CN','en-US'] as const)('explains shared functional costs and the unused alternative in %s',locale=>{
+it.each(['zh-CN','en-US'] as const)('links shared cost help to the quota section and shows the unused alternative in %s',locale=>{
   setLocale(locale)
+  const help = vi.spyOn(tips, 'Help')
   const result:PaintResult={version:1,complete:true,used:8,budget:8,dilution:1,source:{c:1.15},fusion:{},usage:{core:8},
     lines:[{law:'coreRegion',score:1,gain:0,active:true,reason:'alternative',ids:['s1']}]}
   const html=renderToStaticMarkup(<PaintAnalysis result={result}/>)
+  const note = t('coating.usage.note')
   expect(html).toContain('data-paint-usage')
-  expect(html).toContain(t('coating.usage.note'))
+  expect(html).toContain('data-wiki-section="quota"')
+  expect(help.mock.calls.map(([props]) => props)).toContainEqual(expect.objectContaining({
+    title: t('coating.usage'), article: 'coating', section: 'quota', children: note,
+  }))
+  const quota = WIKI_ENTRIES.find(entry => entry.id === 'coating')?.sections.find(section => section.id === 'quota')
+  expect(quota?.blocks.map(wikiBlockText).join('\n')).toContain(note)
   expect(html).toContain(t('coating.reason.alternative'))
   expect(html).not.toContain('coating.reason.alternative<')
 })
