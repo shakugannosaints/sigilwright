@@ -11,6 +11,15 @@ it('keeps a preferred side when it has room', () => {
   expect(p.height).toBe(100)
 })
 
+it('places a full-work-area hint inside the canvas below notifications', () => {
+  const rect = { l: 280, t: 74, w: 620, h: 646 }
+  const size = { w: 288, h: 88 }
+  expect(placeGuideTip(rect, size, { w: 1280, h: 720, minTop: 248 }, 'inside')).toMatchObject({
+    side: 'inside', x: 446, y: 248, height: 88,
+  })
+  expect(placeGuideTip(rect, size, { w: 1280, h: 720, minTop: 122 }, 'inside').y).toBe(122)
+})
+
 it('caps a narrow-screen tutorial above the target instead of covering it', () => {
   const rect = { l: 22, t: 509, w: 338, h: 132 }
   const p = placeGuideTip(rect, { w: 288, h: 240 }, { w: 390, h: 760, minTop: 330 }, 'right')

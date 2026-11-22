@@ -90,7 +90,7 @@ defineGuideStep({
   done: c => c.game.state.blueprint.nodes.some(n => n.type === 'altar') || c.game.state.res.insight.gt(0) || c.game.researchCount() > 0,
   tip: c => c.fact('altar-palette')
     ? { anchor: 'add-altar', key: 'guide.tip.pickAltar', placement: 'right' }
-    : { anchor: 'blueprint-canvas', key: 'guide.tip.addAltar', placement: 'bottom' },
+    : { anchor: 'blueprint-canvas', key: 'guide.tip.addAltar', placement: 'inside' },
 })
 
 defineGuideStep({

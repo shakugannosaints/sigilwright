@@ -5,7 +5,8 @@ export interface GuideTip {
   anchor: string
   key: string
   params?: Record<string, string | number>
-  placement?: 'top' | 'bottom' | 'left' | 'right'
+  /** Use inside when the anchor is a work area rather than a single control. */
+  placement?: 'top' | 'bottom' | 'left' | 'right' | 'inside'
   /** Overrides the step's acknowledge button for this tip. */
   ack?: boolean
 }

@@ -84,9 +84,15 @@ type Rect = { l: number; t: number; w: number; h: number; panel?: string }
 type Side = 'top' | 'bottom' | 'left' | 'right'
 
 /** Keep the target actionable even when enlarged copy cannot fit beside it. */
-export function placeGuideTip(rect: Rect, size: { w: number; h: number }, viewport: { w: number; h: number; minTop: number }, pref: Side = 'bottom') {
+export function placeGuideTip(rect: Rect, size: { w: number; h: number }, viewport: { w: number; h: number; minTop: number }, pref: NonNullable<GuideTip['placement']> = 'bottom') {
   const gap = 12, m = 8
   const { w: vw, h: vh, minTop } = viewport
+  if (pref === 'inside') {
+    const x = Math.max(m, Math.min(rect.l + (rect.w - size.w) / 2, vw - size.w - m))
+    const y = Math.max(minTop, rect.t + gap)
+    const maxHeight = Math.max(0, Math.min(rect.t + rect.h, vh) - y - m)
+    return { side: pref, x, y, maxHeight, height: Math.min(size.h, maxHeight) }
+  }
   const topRoom = Math.max(0, rect.t - gap - minTop)
   const bottomRoom = Math.max(0, vh - m - Math.max(minTop, rect.t + rect.h + gap))
   const fits = (sd: Side) => sd === 'right' ? rect.l + rect.w + gap + size.w <= vw - m
@@ -103,31 +109,33 @@ export function placeGuideTip(rect: Rect, size: { w: number; h: number }, viewpo
   return { side, x, y, maxHeight, height }
 }
 
-function useAnchorRect(name: string | undefined): Rect | null {
-  const [rect, setRect] = useState<Rect | null>(null)
+function useAnchorRect(name: string, avoidNotices: boolean) {
+  const [anchor, setAnchor] = useState<{ rect: Rect; noticeBottom: number } | null>(null)
   useEffect(() => {
-    if (!name) { setRect(null); return }
     let raf = 0
     let last = ''
     const loop = () => {
       const el = findAnchor(name)
       const r = el?.getBoundingClientRect()
-      const key = r ? `${Math.round(r.left)},${Math.round(r.top)},${Math.round(r.width)},${Math.round(r.height)},${el?.dataset.guidePanel ?? ''}` : ''
+      const notices = avoidNotices ? document.querySelector('.toasts')?.getBoundingClientRect() : undefined
+      const noticeBottom = notices?.height ? Math.ceil(notices.bottom) + 8 : 0
+      const key = r ? `${Math.round(r.left)},${Math.round(r.top)},${Math.round(r.width)},${Math.round(r.height)},${el?.dataset.guidePanel ?? ''},${noticeBottom}` : ''
       if (key !== last) {
         last = key
-        setRect(r ? { l: r.left, t: r.top, w: r.width, h: r.height, panel: el?.dataset.guidePanel } : null)
+        setAnchor(r ? { rect: { l: r.left, t: r.top, w: r.width, h: r.height, panel: el?.dataset.guidePanel }, noticeBottom } : null)
       }
       raf = requestAnimationFrame(loop)
     }
     loop()
     return () => cancelAnimationFrame(raf)
-  }, [name])
-  return rect
+  }, [name, avoidNotices])
+  return anchor
 }
 
 function TipBubble({ tip, ack, onAck, onHide }: { tip: GuideTip; ack: boolean; onAck: () => void; onHide: () => void }) {
   useLocale()
-  const rect = useAnchorRect(tip.anchor)
+  const inside = tip.placement === 'inside'
+  const anchor = useAnchorRect(tip.anchor, inside)
   const box = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState({ w: 280, h: 72 })
   useLayoutEffect(() => {
@@ -137,14 +145,17 @@ function TipBubble({ tip, ack, onAck, onHide }: { tip: GuideTip; ack: boolean; o
     const height = el ? el.scrollHeight + el.offsetHeight - el.clientHeight : 0
     if (el && (el.offsetWidth !== size.w || height !== size.h)) setSize({ w: el.offsetWidth, h: height })
   })
-  if (!rect) return null
+  if (!anchor) return null
+  const { rect, noticeBottom } = anchor
   const m = 8
   const vw = window.innerWidth
   const vh = window.innerHeight
   // Header and sidebar tips also stay below the goal, including wrapped resource rows.
   const reserved = document.querySelector('.guide-bar')?.getBoundingClientRect()
-  const minTop = reserved ? reserved.bottom + 8 : m
+  const minTop = Math.max(reserved ? reserved.bottom + 8 : m, noticeBottom)
   const { side, x, y, maxHeight, height } = placeGuideTip(rect, size, { w: vw, h: vh, minTop }, tip.placement)
+  // Wait for a tall notification stack to recede when there is room for only a fragment.
+  const obscured = inside && height < Math.min(size.h, 64)
   const cx = rect.l + rect.w / 2
   const cy = rect.t + rect.h / 2
   const arrow = side === 'left' || side === 'right'
@@ -156,8 +167,8 @@ function TipBubble({ tip, ack, onAck, onHide }: { tip: GuideTip; ack: boolean; o
   return createPortal(
     <>
       <div className="guide-halo" style={{ left: rect.l - pad, top: hTop, width: rect.w + pad * 2, height: hBottom - hTop }} />
-      <div ref={box} className={`guide-tip panel side-${side}`} style={{ left: x, top: y, maxHeight, overflowY: height < size.h ? 'auto' : undefined }} role="dialog">
-        <i className="gt-arrow" style={arrow} />
+      <div ref={box} className={`guide-tip panel side-${side}`} style={{ left: x, top: y, maxHeight, visibility: obscured ? 'hidden' : undefined, overflowY: height < size.h ? 'auto' : undefined }} role="dialog">
+        {!inside && <i className="gt-arrow" style={arrow} />}
         <button className="gt-close" onClick={onHide} aria-label={t('guide.hideTip')}><Icon name="close" size={11} /></button>
         <div className="gt-text"><GlossaryText>{rect.panel ? t('guide.panel.expand', { name: rect.panel }) : t(tip.key, tip.params)}</GlossaryText></div>
         {ack && <div className="gt-foot"><button className="btn sm primary" onClick={onAck}>{t('guide.ack')}</button></div>}
