@@ -11,6 +11,7 @@ import { fmtDuration, t, useLocale } from '../../i18n'
 import { game, saveNow } from '../runtime'
 import { useGameChange, useTicker, useUI } from '../store'
 import { Help, Tip, TipBody } from '../kit/Tip'
+import { referenceTargetForRule } from '../codex/wikiReference'
 import { Icon } from '../kit/Icon'
 import { SigilThumb } from '../sigil/render'
 import { sfx } from '../audio/sfx'
@@ -27,7 +28,7 @@ function Sig({ ids, hot = [] }: { ids: string[]; hot?: string[] }) {
   return (
     <div className="al-sig">
       {ids.map(id => (
-        <Tip key={id} content={() => <TipBody title={ruleName(id)} body={R.rules.has(id) ? ruleDesc(R.rules.must(id)) : ''} />}>
+        <Tip key={id} content={() => <TipBody title={ruleName(id)} body={R.rules.has(id) ? ruleDesc(R.rules.must(id)) : ''} target={R.rules.has(id) ? referenceTargetForRule(id) : undefined} />}>
           <span className={`chip ${hot.includes(id) ? 'clash' : ''}`}><Icon name={R.rules.get(id)?.icon ?? 'codex'} size={12} />{ruleName(id)}</span>
         </Tip>
       ))}

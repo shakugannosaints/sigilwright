@@ -1,8 +1,8 @@
 import { afterEach, expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import '../src/content'
-import { TipBody } from '../src/ui/kit/Tip'
-import { explanationSummary, openWiki, topicForTerm, useWikiReference } from '../src/ui/codex/wikiReference'
+import { GlossaryText, Help, TipBody } from '../src/ui/kit/Tip'
+import { definitionTargetForTerm, explanationSummary, openWiki, topicForTerm, useWikiReference } from '../src/ui/codex/wikiReference'
 import { GLOSSARY } from '../src/ui/kit/glossary'
 import { WIKI_ENTRIES } from '../src/ui/codex/wikiCatalog'
 import { useUI } from '../src/ui/store'
@@ -59,4 +59,17 @@ it('uses canonical interface terms in the reference notation', () => {
 it('links reference explanations to existing mechanism articles', () => {
   const ids = new Set(WIKI_ENTRIES.map(entry => entry.id))
   for (const term of GLOSSARY) expect(ids.has(topicForTerm(term.id)), term.id).toBe(true)
+})
+
+it('uses exact local term anchors and keeps category terms on a definition', () => {
+  expect(definitionTargetForTerm('ampChain')).toEqual({ id: 'amplifier', section: 'progression', term: 'ampChain' })
+  expect(definitionTargetForTerm('paint.retention')).toEqual({ id: 'coating', section: 'reading', term: 'paint.retention' })
+  expect(definitionTargetForTerm('curio.instant')).toEqual({ id: 'term-index', term: 'curio.instant' })
+  const html = renderToStaticMarkup(<GlossaryText>{zh['glossary.paint.retention.name']}</GlossaryText>)
+  expect(html).toContain('data-wiki-article="coating"')
+  expect(html).toContain('data-wiki-section="reading"')
+})
+
+it('keeps retired help readable when its standalone article has been removed', () => {
+  expect(renderToStaticMarkup(<Help title="加工阵" article="ink-processing">加工说明</Help>)).toContain('data-wiki-article="context"')
 })

@@ -144,7 +144,7 @@
 - 自动操作仅检查前置／价格时使用 `goalProgress`，不要为了读成本调用含筹资预测的 `goalStatus`；足额资源的目标 ETA 为零，重置保护和实际供给预测仍保留原判据。跳过后的普通自动研究可能改变几何上下文，必要的在线预测／生产重算仍存在主线程长停顿；不能复用旧上下文掩盖。玩家存档验收报告记录了该限制。历史 v2／v5 产速金标已在 [遗留测试核查](reviews/2026-10-13/legacy-test-audit/README.md) 复核：早于当前阵核重叠减益与有限引用面积负载，不能作为永久收入下限；回归仍须验证完整钱包、实付升级、legacy 传递参数、原稿、幂等性与当前独立配送。
 
 
-- 悬停说明使用 `TipBody` 的首句摘要，完整定义／公式在知识库中阅读；`facts` 默认保留当前费用、速率或暂停原因，可传 `null` 将推导明细移到正文。名词点击或 Enter／空格通过 `openWiki` 定位 `term-index` 下的稳定 `wiki-term-{id}` 锚点；所有问号使用 `Help`，`article` 可指定已有主题，否则完整说明在临时的 `context` 文章展示。上下文保留源位置的原文及点击时数值快照，按名词关联到机制文章；只存 UI 内存，换存档清理，打开时关闭阻挡弹窗。术语索引从 `GLOSSARY` 读取定义及 `calculationText`，Ctrl+F 还索引每个独立释义。避免重新在悬停加入公式／长韵笔，或用不可点击的裸问号；回归为 `tests/wiki-tooltip.test.tsx` 及扩展的 `wiki-reference.mjs` 浏览器核验，含触屏定位。
+- 悬停说明使用 `TipBody` 的首句摘要，`facts` 显示当前费用、速率或暂停原因。名词和 `TermTipBody` 共用 `definitionTargetForTerm`，优先定位机制文章里的逐条定义或注册条目，其余定位到名词释义索引的 `wiki-term-{id}`。逐条定义由 Wiki 局部 `glossary` 块注册。所有问号使用 `Help`，可指定已有文章及章节，也可在临时的 `context` 文章展示完整说明。上下文只存 UI 内存，切换存档时清理。术语索引从 `GLOSSARY` 读取定义及 `calculationText`，Ctrl+F 索引每个独立释义。回归入口为 `tests/wiki-tooltip.test.tsx` 和 `tools/audits/wiki-terminology.mjs`。
 
 - 面板中的静态规则解释通过名词或标题旁的 `Help` 展示一句摘要，当前数值、条件、操作结果和风险提示直接显示。新问号指定实际 `article`／`section`；完整说明进入对应 Wiki 并参与全文检索，避免只删掉界面文案。工坊评分、对比与全局属性的统一入口为 `workshop-analysis`，分享、存档位和速通分别为 `sharing`、`saves`、`speedrun`；重叠规则仍在 `overlap`，参数与示例读取 `OVERLAP_FREE`／`OVERLAP_RETAIN`。`Help` 在原生明细标题内拦截默认折叠行为。回归入口为 `tests/interface-help.test.tsx` 与静音浏览器脚本 `tools/audits/interface-help.mjs`；注入测试状态前使用新启动的 Vite，防止热更新产生的模块实例与 UI 所持 store 不一致。
 

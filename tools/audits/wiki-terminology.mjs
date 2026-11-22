@@ -21,11 +21,20 @@ try {
   await page.locator('.studio-stage').waitFor()
   await page.evaluate(async()=>{await(await import('/src/ui/runtime.ts')).initializeSaves()})
   await page.waitForFunction(async()=>!(await import('/src/ui/runtime.ts')).saveIsBusy())
+  await page.locator('.resource-value').filter({hasText:'魔力'}).hover()
+  await page.locator('.tip .tip-reference-link').click()
+  await page.waitForFunction(()=>document.activeElement?.id==='wiki-term-mana')
+  check('resource bar opens the Mana definition',await page.locator('#wiki-term-mana').isVisible())
+  await page.locator('[data-guide="nav-studio"]').click()
+  await page.locator('[data-guide="tool-circle"]').hover()
+  await page.locator('.tip .tip-reference-link').click()
+  await page.waitForFunction(()=>document.activeElement?.id==='wiki-cmd.circle')
+  check('drawing toolbar opens the circle command',await page.locator('#calculation-console-reference').isVisible())
   result = await page.evaluate(async()=>{
     const runtime=await import('/src/ui/runtime.ts'),{Game}=await import('/src/core/economy/game.ts'),{R}=await import('/src/core/registry/index.ts')
     const {useUI}=await import('/src/ui/store.ts'),{setLocale,t}=await import('/src/i18n/index.ts')
     const {WIKI_ENTRIES}=await import('/src/ui/codex/wikiCatalog.ts'),{wikiEntryText,wikiBlockText,wikiGlossary}=await import('/src/ui/codex/wikiText.ts')
-    const {GLOSSARY,glossaryParts}=await import('/src/ui/kit/glossary.ts'),{referenceTargetForTerm}=await import('/src/ui/codex/wikiReference.ts')
+    const {GLOSSARY,glossaryParts}=await import('/src/ui/kit/glossary.ts'),{definitionTargetForTerm,referenceTargetForTerm}=await import('/src/ui/codex/wikiReference.ts')
     const {mechanismReferences}=await import('/src/ui/codex/mechanismReference.ts'),{serialize}=await import('/src/core/save/save.ts')
     const {PAINT_STARS,applyPaintStar}=await import('/src/core/paint/stars.ts')
     runtime.stopLoop()
@@ -49,7 +58,7 @@ try {
       const before=serialize(g.state)
       for(const locale of ['zh-CN','en-US']){
         setLocale(locale)
-        const terms=wikiGlossary().map(entry=>({id:entry.id,nameKey:entry.nameKey,bodyKey:entry.bodyKey,name:entry.name,aliases:entry.aliases,body:entry.body,target:referenceTargetForTerm(entry.id)}))
+        const terms=wikiGlossary().map(entry=>({id:entry.id,nameKey:entry.nameKey,bodyKey:entry.bodyKey,name:entry.name,aliases:entry.aliases,body:entry.body,target:referenceTargetForTerm(entry.id),definition:definitionTargetForTerm(entry.id)}))
         const articles=WIKI_ENTRIES.map(entry=>({id:entry.id,title:t(entry.title),text:wikiEntryText(entry),sections:entry.sections.map(section=>({
           id:section.id,title:t(section.title),blocks:section.blocks.map(block=>({kind:block.kind,key:'key'in block?block.key:undefined,
             text:wikiBlockText(block),entries:block.kind==='reference'?mechanismReferences(block.source):undefined,
@@ -60,6 +69,9 @@ try {
           if(JSON.stringify(actual)!==JSON.stringify([term.id]))findings.push({phase,locale,kind:'roundtrip',id:term.id,name:term.name,actual})
           const article=articles.find(article=>article.id===term.target.id)
           if(!article||term.target.section&&!article.sections.some(section=>section.id===term.target.section||section.blocks.some(block=>block.entries?.some(e=>e.id===term.target.section))))findings.push({phase,locale,kind:'target',id:term.id,target:term.target})
+          const definition=articles.find(article=>article.id===term.definition.id)
+          const exact=definition?.sections.some(section=>(!term.definition.section||section.id===term.definition.section)&&section.blocks.some(block=>block.terms?.includes(term.id)))
+          if(term.definition.term&&!exact)findings.push({phase,locale,kind:'definition',id:term.id,target:term.definition})
           if(/\{[\w-]+\}/.test(term.body))findings.push({phase,locale,kind:'unresolved',id:term.id,body:term.body})
         }
         const aliasMap=new Map()
@@ -86,7 +98,7 @@ try {
       ])])]
     await writeFile(path.join(out,`${item.phase}-${item.locale}.md`),lines.join('\n'))
   }
-  for(const [width,height,locale,fontScale] of [[1440,1000,'zh-CN',1],[390,844,'zh-CN',1],[320,568,'en-US',1.5]]){
+  for(const [width,height,locale,fontScale] of [[1920,1080,'zh-CN',1],[390,844,'zh-CN',1],[320,568,'en-US',1.5]]){
     await page.setViewportSize({width,height})
     const labels=await page.evaluate(async({locale,fontScale})=>{
       const {useUI}=await import('/src/ui/store.ts'),{t}=await import('/src/i18n/index.ts')
@@ -99,24 +111,39 @@ try {
       await page.locator('#calculation-'+id).waitFor()
       await page.waitForFunction(async()=>!(await import('/src/ui/codex/wikiReference.ts')).useWikiReference.getState().target)
     }
-    for(const [term,source] of [['studio','orientation'],['workshop','generator'],['furnace','node-reference'],['resonanceBase','generator'],['productionBase','generator'],['secondary','node-reference'],['tertiary','node-reference']]){
+    async function checkVisibleAnchor(anchor){
+      await page.waitForFunction(id=>document.activeElement?.id===id,anchor)
+      const bounds=await page.evaluate(()=>{
+        const heading=document.activeElement.getBoundingClientRect(), reader=document.querySelector('.wiki-reader').getBoundingClientRect()
+        return {top:heading.top,bottom:heading.bottom,readerTop:reader.top,readerBottom:reader.bottom,height:innerHeight}
+      })
+      check(`${width}: ${anchor} is already visible`,bounds.top>=Math.max(0,bounds.readerTop)-1&&bounds.bottom<=Math.min(bounds.height,bounds.readerBottom)+1,bounds)
+    }
+    for(const [term,source] of [['studio','orientation'],['workshop','generator'],['furnace','node-reference'],['resonanceBase','generator'],['productionBase','generator'],['secondary','node-reference'],['tertiary','node-reference'],['ampChain','amplifier'],['paint.retention','coating'],['ley.share','ley']]){
       await open(source)
-      await page.locator(`[data-glossary-term="${term}"]`).first().click()
-      const definition=page.locator('#wiki-term-'+term).locator('..')
-      await definition.waitFor()
-      await page.waitForFunction(term=>document.activeElement?.id==='wiki-term-'+term,term)
       const expected=await page.evaluate(async term=>{
-        const {GLOSSARY}=await import('/src/ui/kit/glossary.ts'),{referenceTargetForTerm}=await import('/src/ui/codex/wikiReference.ts')
-        return {body:GLOSSARY.find(entry=>entry.id===term).body,target:referenceTargetForTerm(term)}
+        const {GLOSSARY}=await import('/src/ui/kit/glossary.ts'),{definitionTargetForTerm,referenceTargetForTerm,explanationSummary}=await import('/src/ui/codex/wikiReference.ts')
+        const body=GLOSSARY.find(entry=>entry.id===term).body
+        return {body,summary:explanationSummary(body),definition:definitionTargetForTerm(term),target:referenceTargetForTerm(term)}
       },term)
+      const trigger=page.locator(`[data-glossary-term="${term}"]`).first()
+      if(width===1920){
+        await trigger.hover()
+        const tip=page.locator('.tip').last()
+        await tip.locator('.tip-summary').waitFor()
+        check(`${width}: ${term} hover uses canonical summary`,await tip.locator('.tip-summary').textContent()===expected.summary)
+        await tip.locator('.tip-reference-link').click()
+      }else{
+        await trigger.press('Enter')
+      }
+      const definition=page.locator(`#calculation-${expected.definition.id} [id="wiki-term-${term}"]`).locator('..')
+      await checkVisibleAnchor('wiki-term-'+term)
       check(`${width}: ${term} opens its canonical definition`,(await definition.textContent()).includes(expected.body))
-      await definition.getByRole('button',{name:labels.mechanism,exact:true}).click()
-      await page.locator('#calculation-'+expected.target.id).waitFor()
-      await page.waitForFunction(async()=>!(await import('/src/ui/codex/wikiReference.ts')).useWikiReference.getState().target)
-      const anchor=expected.target.section?'wiki-'+expected.target.id+'-'+expected.target.section:undefined
-      if(anchor)await page.waitForFunction(id=>document.activeElement?.id===id,anchor)
-      const active=await page.evaluate(()=>document.activeElement?.id)
-      check(`${width}: ${term} reaches its mechanism`,!anchor||active===anchor,{expected:anchor,active})
+      if(expected.definition.id==='term-index'){
+        await definition.getByRole('button',{name:labels.mechanism,exact:true}).click()
+        await page.locator('#calculation-'+expected.target.id).waitFor()
+        if(expected.target.section)await checkVisibleAnchor('wiki-'+expected.target.id+'-'+expected.target.section)
+      }
       check(`${width}: ${term} navigation preserves example consent`,await page.locator('.wiki-code,[data-wiki-diagram]').count()===0)
     }
     for(const article of ['generator','node-reference']){
@@ -126,6 +153,17 @@ try {
       await page.screenshot({path:path.join(out,`${locale}-${width}-${article}.png`)})
     }
   }
+  const touch = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
+  touch.on('pageerror',error=>errors.push(error.message))
+  try {
+    await touch.goto(`${base}/tests/fixtures/font-size.html`)
+    await touch.locator('[data-guide="nav-library"]').tap()
+    await touch.locator('.wiki-catalog-toggle').tap()
+    await touch.locator('[data-wiki-entry="generator"]').tap()
+    await touch.locator('[data-glossary-term="resonanceBase"]').first().tap()
+    await touch.waitForFunction(()=>document.activeElement?.id==='wiki-term-resonanceBase')
+    check('touch opens the resonance base at its generator article definition',await touch.locator('#calculation-generator #wiki-term-resonanceBase').isVisible())
+  } finally { await touch.close() }
   console.log(JSON.stringify({out,counts:result.inventory.map(i=>({phase:i.phase,locale:i.locale,terms:i.terms.length,articles:i.articles.length})),checks:checks.length,findings:result.findings,samples:result.samples,errors}))
   assert.equal(errors.length,0,'uncaught browser errors')
   assert.equal(result.samples,0,'indexing must preserve example consent')

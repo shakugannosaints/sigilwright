@@ -17,7 +17,7 @@ import { ELEMENTS } from '../../core/sigil/types'
 import { defaultLibraryQuery, queryLibrary, scopeLibrary, type LibraryQuery } from './libraryQuery'
 import { useLibrarySummaries } from './useLibrarySummaries'
 import { Icon } from '../kit/Icon'
-import { Help, Tip, TipBody } from '../kit/Tip'
+import { Help, TermTipBody, Tip, TipBody } from '../kit/Tip'
 import { ResGlyph } from '../shell/TopBar'
 import { designRates } from '../studio/metrics'
 import { sfx } from '../audio/sfx'
@@ -148,7 +148,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
         <span>{t('bp.library')}</span>
         {summaries.error ? <button className="btn sm" onClick={summaries.retry}>{t('ui.text.9439b96d51')}</button> : summaries.pending && <span className="dim" style={{fontSize:'.6875rem'}}>{t('ui.text.711389be2e')}</span>}
         <span className="spacer" />
-        <Tip content={<TipBody title={t('bp.slots')} body={t('bp.slots.help')} />}>
+        <Tip content={<TermTipBody id="slot" />}>
           <span className={`chip ${used !== undefined && used >= max ? 'gold' : ''}`}><Icon name="slots" size={12} /> <span className="mono">{used ?? '…'}/{max}</span></span>
         </Tip>
       </div>
@@ -337,7 +337,7 @@ function UpgradeRow({ id }: { id: string }) {
   }
   return (
     <div data-search-title={t(u.nameKey)} data-search-text={t(u.descKey)} data-guide={`upg-${id}`} className={`up-row ${afford && !maxed ? 'afford' : ''} ${maxed ? 'maxed' : ''}`}>
-      <Tip content={<TipBody title={t(u.nameKey)} body={t(u.descKey)} extra={<div className="dim" style={{ marginTop: 6 }}>{t('up.shiftHint')}</div>} />}>
+      <Tip content={<TipBody title={t(u.nameKey)} body={t(u.descKey)} target={{ id: 'upgrade-reference', section: 'upgrade-' + u.id }} extra={<div className="dim" style={{ marginTop: 6 }}>{t('up.shiftHint')}</div>} />}>
         <div className="up-main">
           <span className="up-ico"><Icon name={u.icon} size={16} /></span>
           <div className="up-text">
@@ -368,7 +368,7 @@ function FamiliarButton({ id, wide = false }: { id: string; wide?: boolean }) {
   const on = game.familiarEnabled(id)
   const pause = game.familiarPauseReason(id)
   return (
-    <Tip content={<TipBody title={t(f.nameKey)} body={t(f.descKey)} extra={pause ? <div className="dim">{t(pause)}</div> : undefined} />}>
+    <Tip content={<TipBody title={t(f.nameKey)} body={t(f.descKey)} target={{ id: 'automation', section: 'familiar-' + f.id }} extra={pause ? <div className="dim">{t(pause)}</div> : undefined} />}>
       <button className={`up-fam ${wide ? 'wide' : ''} ${on ? 'on' : ''} ${pause ? 'paused' : ''}`} aria-label={t(f.nameKey)} aria-pressed={on}
         onClick={() => { game.setFamiliarEnabled(id, !on); sfx('toggle') }}>
         <Icon name="moon" size={13} />

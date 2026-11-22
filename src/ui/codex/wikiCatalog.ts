@@ -67,7 +67,7 @@ export const WIKI_ENTRIES: WikiEntry[] = [
       ['ley.spellcraft.orbit', 'wiki.spellcraft.rules.orbit', 'wiki.spellcraft.rules.orbit.value'],
       ['ley.relation.radial', 'ley.spellcraft.radial.help', 'wiki.spellcraft.rules.radial.value'],
       ['ley.spellcraft.junction', 'wiki.spellcraft.rules.junction', 'wiki.spellcraft.rules.junction.value'],
-    ] }, { kind: 'text', key: 'wiki.spellcraft.rules.space' }] },
+    ] }, { kind: 'glossary', ids: ['leySpellcraft', 'leySpellcraft.tangent', 'leySpellcraft.orbit', 'leySpellcraft.radial', 'leySpellcraft.junction'] }, { kind: 'text', key: 'wiki.spellcraft.rules.space' }] },
     { id: 'examples', title: 'wiki.spellcraft.examples.title', blocks: [{ kind: 'text', key: 'wiki.spellcraft.examples.intro' },
       ...['beams', 'orbits', 'junctions', 'combined'].map(id => ({ kind: 'leySpellcraft' as const, id }))] },
     { id: 'rewards', title: 'wiki.spellcraft.reward.title', blocks: [
@@ -375,8 +375,7 @@ export const WIKI_ENTRIES: WikiEntry[] = [
         "id": "calculation",
         "title": "wiki.generator.calculation.title",
         "blocks": [
-          { "kind": "text", "key": "glossary.productionBase.body" },
-          { "kind": "text", "key": "glossary.resonanceBase.body" },
+          { "kind": "glossary", "ids": ["productionBase", "resonanceBase"] },
           {
             "kind": "calculation",
             "id": "generator"
@@ -429,6 +428,7 @@ export const WIKI_ENTRIES: WikiEntry[] = [
         "id": "calculation",
         "title": "wiki.amplifier.calculation.title",
         "blocks": [
+          { "kind": "glossary", "ids": ["multiplier", "throughput", "ampPaintFollow"] },
           {
             "kind": "calculation",
             "id": "amplifier"
@@ -439,6 +439,7 @@ export const WIKI_ENTRIES: WikiEntry[] = [
         "id": "parameters",
         "title": "wiki.amplifier.parameters.title",
         "blocks": [
+          { "kind": "glossary", "ids": ["ampScore", "ampStrokeCost", "ampParticipation", "ampWeight", "ampThroughput", "ampBaseThroughput", "ampGeometricThroughput"] },
           { "kind": "text", "key": "wiki.amplifier.parameters.0" },
           { "kind": "text", "key": "wiki.amplifier.parameters.1" },
           { "kind": "text", "key": "wiki.amplifier.parameters.2" }
@@ -448,6 +449,7 @@ export const WIKI_ENTRIES: WikiEntry[] = [
         "id": "progression",
         "title": "wiki.amplifier.progression.title",
         "blocks": [
+          { "kind": "glossary", "ids": ["ampChain", "ampFullDepth", "ampEfficiency", "ampFollow"] },
           { "kind": "text", "key": "wiki.amplifier.progression.0" },
           { "kind": "text", "key": "wiki.amplifier.progression.1" }
         ]
@@ -1511,7 +1513,7 @@ WIKI_ENTRIES.push({id:'law-reference',group:'geometry',title:'wiki.catalog.rules
  {id:'rules',title:'wiki.catalog.rules.title',blocks:[{kind:'reference',source:'rules'}]},
 ],related:['phases','term-index','research']})
 WIKI_ENTRIES.push({id:'node-reference',group:'flow',title:'wiki.catalog.nodes.title',intro:'wiki.catalog.nodes.intro',sections:[
- {id:'elements',title:'wiki.catalog.elements.title',blocks:[{kind:'text',key:'wiki.catalog.elements.0'},{kind:'glossary',ids:['secondary','tertiary']},{kind:'table',headers:['wiki.catalog.elements.name','wiki.catalog.elements.reading'],rows:ELEMENTS.map(id=>['res.'+id,'res.'+id+'.reading'])}]},
+ {id:'elements',title:'wiki.catalog.elements.title',blocks:[{kind:'text',key:'wiki.catalog.elements.0'},{kind:'glossary',ids:['secondary','tertiary',...ELEMENTS]},{kind:'table',headers:['wiki.catalog.elements.name','wiki.catalog.elements.reading'],rows:ELEMENTS.map(id=>['res.'+id,'res.'+id+'.reading'])}]},
  {id:'nodes',title:'wiki.catalog.nodes.title',blocks:[{kind:'reference',source:'nodes'}]},
  {id:'recipes',title:'wiki.catalog.recipes.title',blocks:[{kind:'text',key:'wiki.catalog.recipes.0'},{kind:'recipes'}]},
  {id:'production',title:'wiki.catalog.production.title',blocks:[{kind:'text',key:'wiki.catalog.production.0'}]},
@@ -1525,14 +1527,14 @@ const sharedPaintIntroductions=new Set(['core','coreRegion','ampCapacity','ampFo
 const paintWikiSections=(laws:readonly string[])=>laws.map(law=>({id:'law-'+law,title:'rule.paint.'+law,blocks:[{kind:'text' as const,key:sharedPaintIntroductions.has(law)?'rs.coating.law.'+law+'.desc':'wiki.coating.law.'+law+'.0'},{kind:'formula' as const,key:'wiki.coating.law.'+law+'.1'},{kind:'text' as const,key:'wiki.coating.law.'+law+'.2'}]}))
 WIKI_ENTRIES.push({id:'coating',group:'geometry',title:'wiki.coating.title',intro:'coating.overview',sections:[
  {id:'progression',title:'wiki.coating.progression.title',blocks:[{kind:'text',key:'wiki.coating.refine.0'},{kind:'paintBranches'},{kind:'text',key:'wiki.coating.refine.2'}]},
- {id:'quota',title:'wiki.coating.quota.title',blocks:[{kind:'text',key:'wiki.coating.quota.0'},{kind:'formula',key:'wiki.coating.quota.1'},{kind:'text',key:'wiki.coating.quota.2'},{kind:'example',id:'paint-decoration'}]},
- {id:'palette',title:'wiki.coating.palette.title',blocks:[{kind:'text',key:'wiki.coating.palette.0'}]},
+ {id:'quota',title:'wiki.coating.quota.title',blocks:[{kind:'glossary',ids:['paintQuota']},{kind:'text',key:'wiki.coating.quota.0'},{kind:'formula',key:'wiki.coating.quota.1'},{kind:'text',key:'wiki.coating.quota.2'},{kind:'example',id:'paint-decoration'}]},
+ {id:'palette',title:'wiki.coating.palette.title',blocks:[{kind:'glossary',ids:['paint.color']},{kind:'text',key:'wiki.coating.palette.0'}]},
  {id:'laws',title:'wiki.coating.laws.title',blocks:planarWikiLaws.map(law=>({kind:'text' as const,key:'rs.coating.law.'+law+'.desc'}))},
  ...paintWikiSections(planarWikiLaws),
  {id:'structure',title:'wiki.coating.structure.title',blocks:[{kind:'text',key:'wiki.coating.structure.0'},{kind:'example',id:'paint-core-choice'},{kind:'text',key:'wiki.coating.structure.1'},{kind:'example',id:'paint-pattern'},{kind:'text',key:'wiki.coating.structure.ring'},{kind:'example',id:'paint-ring'},{kind:'example',id:'paint-ring-fill'},{kind:'text',key:'wiki.coating.structure.scope'}]},
  {id:'refine',title:'wiki.coating.refine.title',blocks:[{kind:'text',key:'wiki.coating.refine.0'},{kind:'formula',key:'wiki.coating.refine.1'},{kind:'text',key:'wiki.coating.refine.2'},{kind:'text',key:'wiki.coating.refine.upgradeExample'},{kind:'paintProgress'}]},
  {id:'amplifier',title:'wiki.amplifier.title',blocks:[{kind:'text',key:'wiki.coating.amplifier.0'},{kind:'text',key:'wiki.coating.amplifier.example'}]},
- {id:'reading',title:'wiki.coating.reading.title',blocks:[{kind:'text',key:'wiki.coating.reading.0'},{kind:'formula',key:'wiki.coating.reading.1'},{kind:'text',key:'wiki.coating.refine.example'}]},
+ {id:'reading',title:'wiki.coating.reading.title',blocks:[{kind:'glossary',ids:['paint.strength','paint.retention','paint.effective','paint.coverage','paint.score','paint.contribution']},{kind:'formula',key:'wiki.coating.reading.1'},{kind:'text',key:'wiki.coating.refine.example'}]},
  {id:'editing',title:'wiki.coating.editing.title',blocks:[{kind:'text',key:'wiki.coating.editing.0'}]},
 ],related:['amplifier','sub','confluence','research']})
 const currentWikiIds=new Set(WIKI_ENTRIES.map(e=>e.id))
@@ -1552,6 +1554,8 @@ WIKI_ENTRIES.find(e=>e.id==='ley')!.sections.push({id:'laws',title:'wiki.example
 WIKI_ENTRIES.find(e=>e.id==='ley')!.sections.push({id:'spellcraft',title:'wiki.spellcraft.title',blocks:[{kind:'text',key:'wiki.ley.spellcraft.link'}]})
 WIKI_ENTRIES.find(e=>e.id==='ley')!.related.push('ley-spellcraft')
 WIKI_ENTRIES.find(e=>e.id==='automation')!.sections.push({id:'familiars',title:'up.familiars',blocks:[{kind:'reference',source:'familiars'}]})
+WIKI_ENTRIES.find(e => e.id === 'painting')!.sections.find(s => s.id === 'regions')!.blocks.unshift({ kind: 'glossary', ids: ['regionFill'] })
+WIKI_ENTRIES.find(e => e.id === 'painting')!.sections.find(s => s.id === 'strokes')!.blocks.unshift({ kind: 'glossary', ids: ['strokePaint'] })
 WIKI_ENTRIES.find(e=>e.id==='pricing')!.related.push('upgrade-reference')
 WIKI_ENTRIES.find(e=>e.id==='stars')!.related.push('star-reference')
 WIKI_ENTRIES.find(e=>e.id==='amplifier')!.related.push('research-reference','law-reference')

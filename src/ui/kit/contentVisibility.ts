@@ -28,6 +28,7 @@ export function researchExplanationAvailable(g: Game, id: string): boolean {
 
 /** Share one policy between tooltip definitions, WIKI rendering and search indexing. */
 export function glossaryAvailable(g: Game, entry: { nameKey: string }): boolean {
+  if (entry.nameKey === 'node.splitter' || entry.nameKey === 'node.merger') return g.isUnlocked('node', entry.nameKey.slice(5))
   const named = R.named.all().find(n => n.nameKey === entry.nameKey)
   if (named) return !named.hidden || g.namedDiscovered(named.id)
   const rule = R.rules.all().find(r => r.nameKey === entry.nameKey)

@@ -341,7 +341,7 @@ export function Stars() {
               ...(!(s.res[cur]?.gte(cost) ?? false) ? [t('stars.needCurrency', { name: t(`res.${cur}`) })] : []),
             ] : []
             return (
-              <Tip key={st.id} content={() => <TipBody title={t(st.nameKey)} body={t(st.descKey,paintStarParams(st.id))}
+              <Tip key={st.id} content={() => <TipBody title={t(st.nameKey)} body={t(st.descKey,paintStarParams(st.id))} target={{id:'star-reference',section:'star-'+st.id}}
                 extra={!on && <div style={{ marginTop: 6 }}><div className="mono"><ResGlyph id={cur} size={12} /> {fmt(cost, nf)}</div>
                   {conditions.map(text => <div key={text} className="dim">{text}</div>)}
                 </div>} />}>

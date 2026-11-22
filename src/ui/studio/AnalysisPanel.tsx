@@ -16,13 +16,12 @@ import { useStudio } from './studioStore'
 import { SigilPurpose } from './SigilPurpose'
 import { designRates, productionAnalysis, type ProductionAnalysis } from './metrics'
 import { useUI } from '../store'
-import { Help, Tip, TipBody } from '../kit/Tip'
-import { explanationSummary } from '../codex/wikiReference'
+import { Help, TermTipBody, Tip, TipBody } from '../kit/Tip'
+import { explanationSummary, referenceTargetForNamed, referenceTargetForRule } from '../codex/wikiReference'
 import { Icon } from '../kit/Icon'
 import { ResGlyph } from '../shell/TopBar'
 import { ruleDesc } from '../kit/ruleText'
 import { namedBonusText } from '../curio'
-import { referenceTargetForNamed } from '../codex/wikiReference'
 import type { ResonanceHint } from '../../core/sigil/resonance'
 import { GlobalBonuses } from './GlobalBonuses'
 import { designP } from '../../core/economy/game'
@@ -166,7 +165,7 @@ function Line({ l, kind, ctx, nest, quality = false }: { l: AnalysisLine; kind: 
     : l.ampWeightShare !== undefined ? t(l.rule === 'amp.align' ? 'studio.line.structureLayers' : 'studio.line.structureGroup', { n: l.count ?? 0 })
     : l.phase === 'global' && l.value !== undefined && l.rule === 'gl.rotation' ? t('studio.line.order', { n: Number.isFinite(l.value) ? l.value : '∞' }) : l.count && l.count > 1 ? t('studio.line.count', { n: l.count }) : ''
   return (
-    <Tip content={() => <TipBody title={t(rule.nameKey)} body={ruleDesc(rule, kind, ctx)} flavor={rule.flavorKey ? t(rule.flavorKey) : undefined}
+    <Tip content={() => <TipBody title={t(rule.nameKey)} body={ruleDesc(rule, kind, ctx)} target={referenceTargetForRule(rule.id)} flavor={rule.flavorKey ? t(rule.flavorKey) : undefined}
           extra={pending ? <div style={{ marginTop: 6, color: 'var(--ley)' }}>{t('studio.line.pending')}</div> : nest ? <p>{t('studio.sub.nestHelp')}{!nest.applied && ` ${t('studio.sub.structureLocked')}`}</p> : undefined} />}>
       <div className={`an-line ${nest ? 'has-subcount' : ''} ${l.active || fresh ? 'active' : ''} ${pending ? 'pending' : ''} ${fresh ? 'fresh' : ''} ${focused ? 'focus' : ''} ${flash ? 'changed' : ''} ${revealed ? 'revealed' : ''}`}
         onPointerEnter={() => set({ focusRule: l.rule })} onPointerLeave={() => set({ focusRule: undefined })}
@@ -364,11 +363,11 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
           </Tip>
         ) : (
           <div className="an-amp">
-            <Tip content={<TipBody title={t('studio.amp.m')} body={t('studio.amp.m.help')} />}>
+            <Tip content={<TermTipBody id="multiplier" />}>
               <div><div className="an-big"><span className="mono">{fmtMul(a.m)}</span></div>
                 {!trial && economy?.amplifierInk && <div className="an-sub dim">{t('studio.ink.amp.base')}</div>}</div>
             </Tip>
-            <Tip content={<TipBody title={t('studio.amp.T')} body={t(!trial && game.stats.get('amp.follow') > 0 ? 'studio.amp.follow.help' : 'studio.amp.T.help', { p: game.stats.get('amp.follow') * 100 })} />}>
+            <Tip content={<TermTipBody id="throughput" facts={!trial && game.stats.get('amp.follow') > 0 ? t('studio.amp.follow.help', { p: game.stats.get('amp.follow') * 100 }) : undefined} />}>
               <div className="an-sub mono">T {fmt(trial ? new Decimal(a.T) : amplifierCapacity({ stats: game.stats, analysis: a }), nf, true)}/s</div>
             </Tip>
             {!trial && (a.economy?.paint?.amplifier?.follow ?? 0) > 0 && <div className="an-sub mono">{t('coating.ampFollow')} +{((a.economy?.paint?.amplifier?.follow ?? 0)*100).toFixed(2)}%</div>}

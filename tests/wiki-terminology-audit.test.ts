@@ -31,6 +31,18 @@ it.each(['zh-CN', 'en-US'] as const)('distinguishes the drawing studio and upgra
   expect(glossaryParts(term('workshop').name).flatMap(part=>part.entry?[part.entry.id]:[])).toEqual(['workshop'])
 })
 
+it.each(['zh-CN', 'en-US'] as const)('shares resource, slot and node definitions with interface tooltips in %s', locale => {
+  setLocale(locale)
+  for (const id of [...ELEMENTS, 'mana', 'insight', 'stardust', 'crown', 'seal']) {
+    expect(term(id).bodyKey).toBe(`res.${id}.desc`)
+    expect(term(id).body, id).not.toBe(term(id).bodyKey)
+  }
+  expect(term('slot').bodyKey).toBe('bp.slots.help')
+  for (const id of ['condenser', 'altar', 'splitter', 'merger', 'furnace']) {
+    expect(term(id).bodyKey).toBe(R.nodes.must(id === 'furnace' ? 'fusion' : id).descKey)
+  }
+})
+
 it.each(['zh-CN', 'en-US'] as const)('documents every native secondary and tertiary product and uses the node definition in %s', locale => {
   setLocale(locale)
   for (const [id, elements] of [['secondary', SECONDARY_ELEMENTS], ['tertiary', TERNARY_ELEMENTS]] as const) {

@@ -101,6 +101,12 @@ function toolTip(p: Prim) {
   return <>{t(p.nameKey)} {p.hotkey && <span className="kbd">{p.hotkey}</span>}</>
 }
 
+function PrimitiveTip({ primitive, facts }: { primitive: Prim; facts?: string }) {
+  const command = R.commands.must(`cmd.${primitive.id}`)
+  return <TipBody title={toolTip(primitive)} body={t(command.descKey)} facts={facts}
+    target={{ id: 'console-reference', section: command.id }} />
+}
+
 export function Toolbar({paint}:{paint?:PaintResult}={}) {
   const painting=useStudio(s=>s.tool==='paint')
   return painting?<PaintToolbar result={paint}/>:<DrawingToolbar/>
@@ -182,7 +188,7 @@ function DrawingToolbar() {
   }
   const flatTool = (p: Prim) => (
     <div key={p.id} className="tool-wrap">
-      <Tip content={toolTip(p)}>
+      <Tip content={<PrimitiveTip primitive={p} />} label={t(p.nameKey)}>
         <button data-tool={p.id} data-guide={`tool-${p.id}`} className={`tool ${st.tool === p.id ? 'on' : ''}`} onClick={() => { pick(p.id); if (hasVariants(p.id)) setPop(pop === p.id ? null : p.id) }}>
           <Icon name={p.icon} />
           <VariantBadge id={p.id} />
@@ -198,7 +204,7 @@ function DrawingToolbar() {
     const open = pop === `g:${g.id}`
     return (
       <div key={g.id} className="tool-wrap">
-        <Tip content={<TipBody title={toolTip(cur)} body={t('studio.tool.group', { n: g.prims.length })} />} label={t(cur.nameKey)}>
+        <Tip content={<PrimitiveTip primitive={cur} facts={t('studio.tool.group', { n: g.prims.length })} />} label={t(cur.nameKey)}>
           <button data-tool={`group-${g.id}`} data-guide={`tool-${cur.id}`} className={`tool group ${active ? 'on' : ''}`} aria-expanded={open}
             onClick={() => { if (!active) pick(cur.id); setPop(open ? null : `g:${g.id}`) }}>
             <Icon name={cur.icon} />
@@ -211,7 +217,7 @@ function DrawingToolbar() {
           <div className="tool-pop panel tool-group-pop">
             <div className="tool-pop-row">
               {g.prims.map(p => (
-                <Tip key={p.id} content={toolTip(p)}>
+                <Tip key={p.id} content={<PrimitiveTip primitive={p} />} label={t(p.nameKey)}>
                   <button data-tool={p.id} className={`tool ${st.tool === p.id ? 'on' : ''}`} onClick={() => { pick(p.id); setPop(hasVariants(p.id) ? `g:${g.id}` : null) }}>
                     <Icon name={p.icon} />
                     <VariantBadge id={p.id} />

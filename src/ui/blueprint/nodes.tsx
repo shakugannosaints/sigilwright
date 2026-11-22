@@ -12,7 +12,8 @@ import { game, saveNow } from '../runtime'
 import { useTicker, useUI } from '../store'
 import { SigilThumb } from '../sigil/render'
 import { Icon } from '../kit/Icon'
-import { Tip, TipBody } from '../kit/Tip'
+import { TermTipBody, Tip, TipBody } from '../kit/Tip'
+import { referenceTargetForNode } from '../codex/wikiReference'
 import { ResGlyph } from '../shell/TopBar'
 import { sfx } from '../audio/sfx'
 import { routingCount, routingLimit } from '../../content/economy/nodes'
@@ -207,7 +208,7 @@ export const CondenserNode = memo(function CondenserNode({ data, selected }: Nod
   const def = R.nodes.must('condenser')
   return (
     <Frame kind="system condenser" guide="node-condenser" selected={selected}>
-      <Tip content={<TipBody title={t(def.nameKey)} body={t(def.descKey)} />}>
+      <Tip content={<TipBody title={t(def.nameKey)} body={t(def.descKey)} target={referenceTargetForNode(def.id)} />}>
         <div className="bpn-head"><Icon name="condenser" size={15} /><span className="bpn-title serif">{t(def.nameKey)}</span></div>
       </Tip>
       <div className="bpn-sys">
@@ -228,7 +229,7 @@ export const AltarNode = memo(function AltarNode({ data, selected }: NodeProps) 
   const kinds = flow?.info.kinds ?? 0
   return (
     <Frame kind="system altar" guide="node-altar" selected={selected}>
-      <Tip content={<TipBody title={t(def.nameKey)} body={t(def.descKey)} />}>
+      <Tip content={<TipBody title={t(def.nameKey)} body={t(def.descKey)} target={referenceTargetForNode(def.id)} />}>
         <div className="bpn-head"><Icon name="altar" size={15} /><span className="bpn-title serif">{t(def.nameKey)}</span></div>
       </Tip>
       <div className="bpn-sys">
@@ -257,7 +258,7 @@ export const SplitterNode = memo(function SplitterNode({ data, selected }: NodeP
   const setW = (i: number, v: number) => { game.setNodeCfg(node.id, { [`w${i + 1}`]: Math.max(0, Math.min(9, v)) }); sfx('tap') }
   return (
     <Frame kind="system splitter" selected={selected}>
-      <Tip content={<TipBody title={t(def.nameKey)} body={t(def.descKey)} />}>
+      <Tip content={<TipBody title={t(def.nameKey)} body={t(def.descKey)} target={referenceTargetForNode(def.id)} />}>
         <div className="bpn-head"><Icon name="splitter" size={15} /><span className="bpn-title serif">{t(def.nameKey)}</span></div>
       </Tip>
       <div className="bpn-split">
@@ -303,7 +304,7 @@ export const MergerNode = memo(function MergerNode({ data, selected }: NodeProps
   const canMerge = !wires.length || (wires.length === ports.length && new Set(wires.map(l => l.fromPort)).size === ports.length
     && new Set(wires.map(l => `${l.to}:${l.toPort}`)).size === 1)
   return <Frame kind="system splitter" selected={selected}>
-    <Tip content={<TipBody title={t(def.nameKey)} body={t(def.descKey)} />}><div className="bpn-head"><Icon name={def.icon} size={15} /><span className="bpn-title serif">{t(def.nameKey)}</span></div></Tip>
+    <Tip content={<TipBody title={t(def.nameKey)} body={t(def.descKey)} target={referenceTargetForNode(def.id)} />}><div className="bpn-head"><Icon name={def.icon} size={15} /><span className="bpn-title serif">{t(def.nameKey)}</span></div></Tip>
     <div className="bpn-split">
       <Tip content={t(separate && !canMerge ? 'bp.merger.merge.help' : 'bp.merger.output.help')}>
         <button className="btn sm ghost nodrag" disabled={separate && !canMerge} onClick={() => {
@@ -337,12 +338,12 @@ export const FusionNode = memo(function FusionNode({ data, selected }: NodeProps
   const recipeText=(r:typeof selectedRecipe)=>r.ingredients.map(x=>t('res.'+x.element)).join(' + ')+' → '+t('res.'+r.product)
   return (
     <Frame kind="system fusion" selected={selected}>
-      <Tip content={<TipBody title={t(def.nameKey)} body={t(def.descKey)} />}>
+      <Tip content={<TipBody title={t(def.nameKey)} body={t(def.descKey)} target={referenceTargetForNode(def.id)} />}>
         <div className="bpn-head"><Icon name="fusion" size={15} /><span className="bpn-title serif">{t(def.nameKey)}</span></div>
       </Tip>
       <div className="bpn-recipes nodrag">
         {products.map(e => (
-          <Tip key={e} content={<TipBody title={t(`res.${e}`)} body={recipeText(recipes.find(r=>r.product===e)!)} />}>
+          <Tip key={e} content={<TermTipBody id={e} facts={recipeText(recipes.find(r=>r.product===e)!)} />}>
             <button className={`bpn-recipe ${e === recipe ? 'on' : ''}`} onClick={() => { game.setNodeCfg(node.id, { recipe: recipes.find(r=>r.product===e)!.index }); sfx('tap') }}><ResGlyph id={e} size={14} /></button>
           </Tip>
         ))}

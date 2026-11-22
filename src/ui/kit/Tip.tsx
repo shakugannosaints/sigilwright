@@ -5,7 +5,8 @@ import { t, useLocale } from '../../i18n'
 import { Icon } from './Icon'
 import { useReadingZoom } from './readingZoom'
 import { GLOSSARY, glossaryParts, type GlossaryEntry } from './glossary'
-import { explanationSummary, openWiki, topicForTerm, referenceTargetForTerm, type WikiDetail, type WikiTarget } from '../codex/wikiReference'
+import { definitionTargetForTerm, explanationSummary, openWiki, topicForTerm, type WikiDetail, type WikiTarget } from '../codex/wikiReference'
+import { WIKI_ENTRIES } from '../codex/wikiCatalog'
 import { inTipRect, inTipTransit, type TipPoint, type TipRect } from './tipTransit'
 import { glossaryAvailable } from './contentVisibility'
 import { game } from '../runtime'
@@ -173,8 +174,8 @@ export function Tip({ content, children, delay = 320, label }: { content: ReactN
 function Term({ entry, children }: { entry: GlossaryEntry; children: string }) {
   useLocale()
   if (!glossaryAvailable(game, entry)) return children
-  const target = topicForTerm(entry.id)==='named-reference' || entry.id.startsWith('leyNamed.') ? referenceTargetForTerm(entry.id) : { id: 'term-index', term: entry.id }
-  const body = <TipBody title={entry.name} body={explanationSummary(entry.body)} target={target} exclude={[entry.id]} />
+  const target = definitionTargetForTerm(entry.id)
+  const body = <TermTipBody id={entry.id} />
   const open = () => { useTipStore.getState().clear(); openWiki(target) }
   return <Tip content={body} label={entry.name}>
     <span className="glossary-term" role="button" tabIndex={0} aria-label={t('glossary.explain', { term: entry.name })} data-glossary-term={entry.id} data-wiki-article={target.id} data-wiki-section={target.section}
@@ -284,7 +285,7 @@ export function TipLayer() {
 
 /** The '?' shows a summary on hover and opens the full reference on activation. */
 export function Help({ title, children, article, section }: { title?: ReactNode; children: ReactNode; article?: string; section?: string }) {
-  const target = article ? { id: article, section } : { id: 'context' }
+  const target = article && WIKI_ENTRIES.some(entry => entry.id === article) ? { id: article, section } : { id: 'context' }
   const detail = { title: title ?? t('wiki.ui.context'), content: <GlossaryText>{children}</GlossaryText>, related: referenceTopics(title) }
   const open = () => { useTipStore.getState().clear(); openWiki(target, detail) }
   const body = <TipBody title={detail.title} body={explanationSummary(textOf(children))} target={target} detail={detail} />
@@ -303,7 +304,8 @@ function textOf(node: ReactNode): string {
 }
 function referenceTopics(title: ReactNode): string[] {
   const term = typeof title === 'string' && GLOSSARY.find(term => term.aliases.includes(title))
-  return term ? [topicForTerm(term.id), 'term-index'] : ['term-index', 'terms']
+  const topic = term && topicForTerm(term.id)
+  return topic && topic !== 'term-index' ? [topic, 'term-index'] : ['term-index', 'terms']
 }
 export function TipBody({ title, body, flavor, extra, facts = extra, target, detail, exclude = [] }: { title: ReactNode; body?: ReactNode; flavor?: ReactNode; extra?: ReactNode; facts?: ReactNode; target?: WikiTarget; detail?: WikiDetail; exclude?: readonly string[] }) {
   useLocale()
@@ -315,4 +317,10 @@ export function TipBody({ title, body, flavor, extra, facts = extra, target, det
     {summary && <div className="tip-summary"><GlossaryText exclude={target?.term ? [...exclude, target.term] : exclude}>{summary}</GlossaryText></div>}
     <div className="tip-facts">{facts}</div>
     <button className="tip-reference-link" onClick={e => { e.stopPropagation(); open() }}>{t('wiki.ui.read')} <Icon name="chevronRight" size={12} /></button></>
+}
+
+export function TermTipBody({ id, facts }: { id: string; facts?: ReactNode }) {
+  useLocale()
+  const entry = GLOSSARY.find(term => term.id === id)!
+  return <TipBody title={entry.name} body={entry.body} target={definitionTargetForTerm(id)} exclude={[id]} facts={facts} />
 }

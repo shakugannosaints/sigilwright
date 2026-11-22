@@ -8,7 +8,7 @@ import { searchWiki, wikiBlockText, wikiEntryText, wikiText, wikiCommands, wikiG
 import './wiki.css'
 import { useGameChange } from '../store'
 import { calculationText } from '../kit/calculations'
-import { openWiki, useWikiReference, referenceTargetForTerm, topicForTerm } from './wikiReference'
+import { openWiki, useWikiReference, definitionTargetForTerm, referenceTargetForTerm, topicForTerm } from './wikiReference'
 import { useReadingZoom } from '../kit/readingZoom'
 import { mechanismReferences, fusionRecipeRows, paintProgressRows, paintBranchRows } from './mechanismReference'
 import { WikiExample } from './WikiExample'
@@ -37,15 +37,19 @@ function Block({ block }: { block: WikiBlock }) {
     </table></div>
     case 'commands': return <div className="wiki-table-wrap" tabIndex={0}><table className="wiki-table wiki-commands">
       <thead><tr><th scope="col">{t('wiki.ui.command')}</th><th scope="col">{t('wiki.ui.syntax')}</th></tr></thead>
-      <tbody>{wikiCommands().map(command => <tr key={command.id}><td><code>{command.verbs[0]}</code>
+      <tbody>{wikiCommands().map(command => <tr key={command.id} id={`wiki-${command.id}`} tabIndex={-1}><td><code>{command.verbs[0]}</code>
         {command.verbs.length > 1 && <span className="wiki-alias mono">{command.verbs.slice(1).join(' / ')}</span>}</td>
         <td><code>{command.syntax}</code><p>{t(command.descKey)}</p></td></tr>)}</tbody>
     </table></div>
     case 'glossary': return <div className="wiki-definitions">{wikiGlossary(block.ids).map(entry => <section key={entry.id} className="wiki-definition">
       <h3 className="serif" tabIndex={-1} id={`wiki-term-${entry.id}`}>{entry.name}</h3>
       <p><GlossaryText exclude={[entry.id]}>{entry.body}</GlossaryText></p>
-      {calculationText(entry.id) && <div className="wiki-calculation"><p><GlossaryText exclude={[entry.id]}>{calculationText(entry.id)}</GlossaryText></p></div>}
-      {!block.ids&&topicForTerm(entry.id)!=='term-index'&&<button className="btn ghost sm" onClick={()=>openWiki(referenceTargetForTerm(entry.id))}>{t('wiki.ui.mechanism')}</button>}
+      {!block.ids && calculationText(entry.id) && <div className="wiki-calculation"><p><GlossaryText exclude={[entry.id]}>{calculationText(entry.id)}</GlossaryText></p></div>}
+      {!block.ids && (definitionTargetForTerm(entry.id).id !== 'term-index' || topicForTerm(entry.id) !== 'term-index') &&
+        <button className="btn ghost sm" onClick={() => {
+          const definition = definitionTargetForTerm(entry.id)
+          openWiki(definition.id === 'term-index' ? referenceTargetForTerm(entry.id) : definition)
+        }}>{t('wiki.ui.mechanism')}</button>}
     </section>)}</div>
     case 'reference': return <div className="wiki-definitions">{mechanismReferences(block.source).map(item=><section key={item.id} className="wiki-definition">
       <h3 className="serif" tabIndex={-1} id={'wiki-'+item.id}>{item.name}</h3>
@@ -102,10 +106,11 @@ export function Calculations() {
     const frame = requestAnimationFrame(() => {
       if (useWikiReference.getState().nonce !== nonce) return
       clearSearch()
-      const term = target.term ? document.getElementById(`wiki-term-${target.term}`) : null
-      const section = target.section ? (document.getElementById(`wiki-${target.section}`) ?? document.getElementById(`wiki-${target.id}-${target.section}`)) : null
-      const destination = term || section
       const article = reader.current?.querySelector<HTMLElement>('.wiki-article')
+      const anchor = (id: string) => article?.querySelector<HTMLElement>(`#${CSS.escape(id)}`)
+      const term = target.term ? anchor(`wiki-term-${target.term}`) : null
+      const section = target.section ? (anchor(`wiki-${target.section}`) ?? anchor(`wiki-${target.id}-${target.section}`)) : null
+      const destination = term || section
       const scope = destination?.closest<HTMLElement>('.wiki-definition, .wiki-section') ?? article
       if (target.search && reader.current && scope) searchCleanup.current = focusWikiSearch(reader.current, scope, target.search)
       if (!searchCleanup.current) {

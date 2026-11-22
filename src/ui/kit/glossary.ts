@@ -1,5 +1,6 @@
 import { getLocale, hasKey, t } from '../../i18n'
 import { PAINT_LAWS } from '../../core/paint/types'
+import { ELEMENTS } from '../../core/sigil/types'
 import { R } from '../../core/registry'
 import { ruleDesc } from './ruleText'
 /** Player-facing definitions. Keep these concrete; numbers and current bonuses belong in the live panels. */
@@ -66,13 +67,15 @@ export const GLOSSARY: readonly GlossaryEntry[] = [
   entry('workshop', 'up.title', 'ui.text.b455f6f21d'),
   entry('generator', 'studio.kind.generator', 'ui.text.bc49cae891'),
   entry('amplifier', 'studio.kind.amplifier', 'ui.text.689921f20c'),
-  entry('slot', 'stat.slots', 'ui.text.d308e0cf0d'),
+  entry('slot', 'stat.slots', 'bp.slots.help'),
   entry('node', 'ui.text.e840cd6f1e', 'ui.text.b228692c1f'),
-  entry('condenser', 'node.condenser', 'ui.text.c11539a871'),
-  entry('altar', 'node.altar', 'ui.text.bcf2724ac9'),
+  entry('condenser', 'node.condenser', 'node.condenser.desc'),
+  entry('altar', 'node.altar', 'node.altar.desc'),
   entry('furnace', 'node.fusion', 'node.fusion.desc'),
   entry('flow', 'ui.text.e305fcd73e', 'ui.text.61f5683b52'),
-  entry('routing', 'ui.text.0907636c7a', 'ui.text.86d5642cb7', 'node.splitter', 'node.merger'),
+  entry('routing', 'ui.text.0907636c7a', 'ui.text.86d5642cb7'),
+  entry('splitter', 'node.splitter', 'node.splitter.desc'),
+  entry('merger', 'node.merger', 'node.merger.desc'),
   entry('ward', 'ui.text.5f877afaaa', 'ui.text.153cadf8a2'),
   entry('primitive', 'codex.branch.form', 'ui.text.c45dfed866'),
   entry('core', 'studio.phase.core', 'ui.text.b0d6db26fb'),
@@ -93,24 +96,11 @@ export const GLOSSARY: readonly GlossaryEntry[] = [
   entry('productionBase', 'glossary.productionBase.name', 'glossary.productionBase.body'),
   entry('k', 'ui.text.eb343a170a', 'ui.text.638e3d0b3e', 'stat.k'),
   entry('basefour', 'ui.text.bea940cb87', 'ui.text.c12f9d45b9', 'ui.text.ea8b9bbc4f', 'glossary.elements.primary.name'),
-  entry('fire', 'res.fire', 'ui.text.77bed79f4b'),
-  entry('earth', 'res.earth', 'ui.text.686d3361e7'),
-  entry('water', 'res.water', 'ui.text.4e7c432d93'),
-  entry('wind', 'res.wind', 'ui.text.fdee2bed30'),
-  entry('magma', 'res.magma', 'ui.text.2cedbbde24'),
-  entry('steam', 'res.steam', 'ui.text.31cb2dc8c2'),
-  entry('thunder', 'res.thunder', 'ui.text.8ccaae2f40'),
-  entry('dust', 'res.dust', 'ui.text.86b7d9a21c'),
-  ...['fireWind','earthWater','fireEarthWater','fireEarthWind','fireWaterWind','earthWaterWind'].map(e=>entry(e,'res.'+e,'rs.elements.'+e+'.desc')),
+  ...ELEMENTS.map(id => entry(id, `res.${id}`, `res.${id}.desc`)),
   entry('fusion', 'ui.text.302fdbe7a2', 'ui.text.71dc97d730', 'ui.text.e05ec749bb'),
   entry('secondary','ui.text.6f91728b24','glossary.elements.secondary.body'),
   entry('tertiary','glossary.elements.tertiary.name','glossary.elements.tertiary.body'),
-  entry('mana', 'res.mana', 'ui.text.a3635961dd'),
-  entry('insight', 'res.insight', 'ui.text.97753f67a9'),
-  entry('aether', 'res.aether', 'ui.text.6868625711'),
-  entry('stardust', 'res.stardust', 'ui.text.65c2570267'),
-  entry('crown', 'res.crown', 'ui.text.e58296266b'),
-  entry('seal', 'res.seal', 'ui.text.55ffa4d8ca'),
+  ...['mana', 'insight', 'stardust', 'crown', 'seal'].map(id => entry(id, `res.${id}`, `res.${id}.desc`)),
   entry('reforge', 'reforge.name', 'ui.text.3c8d8cbf7a'),
   entry('ascend', 'ascend.name', 'ui.text.3ec8572192'),
   entry('unity', 'unity.name', 'ui.text.a7264a94ac'),
@@ -132,7 +122,7 @@ export const GLOSSARY: readonly GlossaryEntry[] = [
   entry('inssystem', 'ui.text.a75a443f53', 'ui.text.18b20d8254'),
   entry('inscap', 'stat.ins.cap', 'ui.text.88815489ee'),
   entry('embedEfficiency', 'ui.text.7867b759df', 'ui.text.f537e6a1f0'),
-  entry('embedDepth', 'ui.text.3a1f396973', 'ui.text.1f05a2fee2'),
+  entry('embedDepth', 'glossary.subNesting.name', 'ui.text.1f05a2fee2'),
   entry('geometry', 'ui.text.7fb36620ff', 'ui.text.277b7ca500'),
   entry('structure', 'ui.text.98d454a1dd', 'ui.text.a4e402229d'),
   entry('global', 'ui.text.902bf7bc8b', 'ui.text.4e6d2c696f'),
@@ -188,8 +178,8 @@ export const GLOSSARY: readonly GlossaryEntry[] = [
   entry('concur', 'rule.st.concur', 'ui.text.36e8ade069'),
   entry('bindu', 'rule.st.bindu', 'ui.text.937efd8dc9'),
   entry('ratio', 'ui.text.a97f36906f', 'ui.text.ae593defc4'),
-  entry('throughput', 'ui.text.e75779ba03', 'ui.text.c0b2acb38b', 'ui.text.e6cc7b522e', 'T', 'ui.text.7c6740a371', 'glossary.amp.fixedThroughput.name', 'studio.amp.T'),
-  entry('multiplier', 'ui.text.371f725618', 'ui.text.d646ac3a67', 'm'),
+  entry('throughput', 'studio.amp.T', 'ui.text.c0b2acb38b', 'ui.text.e75779ba03', 'ui.text.e6cc7b522e', 'T', 'ui.text.7c6740a371', 'glossary.amp.fixedThroughput.name'),
+  entry('multiplier', 'ui.text.371f725618', 'ui.text.d646ac3a67', 'studio.amp.m', 'm'),
 ]
 
 export interface GlossaryPart { text: string; entry?: GlossaryEntry }

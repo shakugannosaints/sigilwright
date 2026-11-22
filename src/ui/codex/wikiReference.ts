@@ -3,12 +3,14 @@ import type { ReactNode } from 'react'
 import { useUI } from '../store'
 import { GLOSSARY } from '../kit/glossary'
 import { PAINT_LAWS } from '../../core/paint/types'
+import { WIKI_ENTRIES } from './wikiCatalog'
 
 export interface WikiTarget { id: string; term?: string; section?: string; search?: string }
 export interface WikiDetail { title: ReactNode; content: ReactNode; related?: string[] }
 export const referenceTargetForResearch=(id:string):WikiTarget=>({id:'research-reference',section:'research-'+id})
 export const referenceTargetForRule=(id:string):WikiTarget=>({id:'law-reference',section:'rule-'+id})
 export const referenceTargetForNamed=(id:string,ley=false):WikiTarget=>({id:ley?'ley':'named-reference',section:(ley?'ley-named-':'named-')+id})
+export const referenceTargetForNode = (id: string): WikiTarget => ({ id: 'node-reference', section: 'node-' + id })
 const topics: Record<string, string> = {
   regionFill:'painting',strokePaint:'painting',
   studio:'orientation',
@@ -25,7 +27,7 @@ const topics: Record<string, string> = {
   inscription: 'inscription', insring: 'inscription', insletter: 'inscription', insslot: 'inscription', inscap: 'inscription', inssystem: 'inscription',
   ley: 'ley', leychart: 'ley', catalog: 'album', named: 'named-reference', curio: 'named-reference', trial: 'trial',
   efficiency: 'efficiency', budget: 'efficiency', load: 'efficiency',
-  routing: 'routing', blueprint: 'blueprint', slot: 'blueprint', node: 'blueprint', flow: 'blueprint',
+  routing: 'routing', splitter: 'node-reference', merger: 'node-reference', blueprint: 'blueprint', slot: 'blueprint', node: 'blueprint', flow: 'blueprint',
   familiar: 'automation', offline: 'offline', chart: 'stars', sky: 'stars', star: 'stars',
   research: 'research', forge: 'pricing', rewrite: 'pricing', ink: 'pricing', ward: 'research',
   sigil: 'orientation', design: 'orientation', workshop: 'upgrade-reference',
@@ -42,6 +44,7 @@ export function topicForTerm(id: string): string {
 }
 export function referenceTargetForTerm(id: string): WikiTarget {
   const topic=topicForTerm(id),entry=GLOSSARY.find(e=>e.id===id)
+  if (id === 'splitter' || id === 'merger') return referenceTargetForNode(id)
   if (id==='studio') return {id:topic,section:'route'}
   if (id==='resonanceBase'||id==='productionBase') return {id:topic,section:'calculation'}
   if (id==='secondary'||id==='tertiary') return {id:topic,section:'elements'}
@@ -60,6 +63,23 @@ export function referenceTargetForTerm(id: string): WikiTarget {
   if(topic==='law-reference'&&entry)return {id:topic,section:'rule-'+entry.nameKey.slice(5)}
   if(topic==='coating')return {id:topic,section:id==='paintQuota'?'quota':PAINT_LAWS.includes(id.slice(6) as typeof PAINT_LAWS[number])?'law-'+id.slice(6):'reading'}
   return topic==='term-index'?{id:topic,term:id}:{id:topic}
+}
+const definitionsInArticles = new Map<string, WikiTarget>()
+for (const article of WIKI_ENTRIES) {
+  for (const section of article.sections) {
+    for (const block of section.blocks) {
+      if (block.kind === 'glossary') {
+        for (const term of block.ids ?? []) definitionsInArticles.set(term, { id: article.id, section: section.id, term })
+      }
+    }
+  }
+}
+
+/** Land on the definition itself when an article includes it. */
+export function definitionTargetForTerm(id: string): WikiTarget {
+  if (id.startsWith('named.') || id.startsWith('leyNamed.') || id === 'splitter' || id === 'merger' ||
+    topicForTerm(id) === 'law-reference' || PAINT_LAWS.some(law => id === 'paint.' + law)) return referenceTargetForTerm(id)
+  return definitionsInArticles.get(id) ?? { id: 'term-index', term: id }
 }
 /** Ephemeral reading context, never written to a game save or display preferences. */
 export const useWikiReference = create<{ target?: WikiTarget; reading?:WikiTarget; detail?: WikiDetail; nonce: number }>(() => ({ nonce: 0 }))
