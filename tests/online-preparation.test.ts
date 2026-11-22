@@ -101,7 +101,7 @@ class FakeWorker {
   onerror?: () => void
   onmessageerror?: () => void
   stopped = false
-  messages: { id: number; raw: string; kind?: 'tick'; horizon: number; onlineSeconds?: number }[] = []
+  messages: { id: number; raw: string; kind?: 'tick'; horizon: number; onlineSeconds?: number; reuseDesigns?: boolean }[] = []
   constructor() { FakeWorker.all.push(this) }
   postMessage(message: FakeWorker['messages'][number]) { this.messages.push(message) }
   terminate() { this.stopped = true }
@@ -137,6 +137,30 @@ it('rejects a stale authoritative tick and only commits once, advancing the cloc
   const after = serialize(g.state)
   expect(client.settle(.1, .1, 400)).toBeUndefined()
   expect(serialize(g.state)).toBe(after)
+  client.dispose()
+})
+it('reuses published drawings for consecutive ticks and rejects a replaced body before committing', () => {
+  vi.spyOn(Date, 'now').mockReturnValue(1700000000000)
+  vi.stubGlobal('Worker', FakeWorker); FakeWorker.all = []
+  const g = source(), client = new OnlinePreparationClient(g), engine = new OnlinePreparationEngine()
+  const d = g.state.designs[g.state.designOrder[0]]
+  const expected = new Game(deserialize(serialize(g.state)))
+  client.settle(.5, .5, 100)
+  const worker = FakeWorker.all[0]
+  const finish = () => worker.onmessage?.({ data: engine.prepare(worker.messages.at(-1)!) })
+  finish(); expect(client.settle(.5, .5, 101)).toBe(100)
+  client.settle(.5, .5, 200)
+  expect(worker.messages.at(-1)?.reuseDesigns).toBe(true)
+  expect(JSON.parse(worker.messages.at(-1)!.raw).designs).toEqual({})
+  finish(); expect(client.settle(.5, .5, 201)).toBe(200)
+  expected.tick(.5, .5); expected.tick(.5, .5)
+  expect(JSON.parse(serialize(g.state))).toEqual(JSON.parse(serialize(expected.state)))
+  client.settle(.5, .5, 300); finish()
+  d.doc = addShape(d.doc, 'square', { cx: 0, cy: 0, R: .4, rot: 0 }).doc
+  expect(client.settle(.5, .5, 400)).toBeUndefined()
+  expect(JSON.parse(worker.messages.at(-1)!.raw).designs[d.id].doc).toEqual(d.doc)
+  client.dispose(); client.settle(.5, .5, 500)
+  expect(FakeWorker.all[1].messages[0].reuseDesigns).toBe(false)
   client.dispose()
 })
 it('reports failure without running live settlement, allows retry, and releases timeout resources', () => {

@@ -1,19 +1,20 @@
 import type { Game, ProductionCacheEntry } from '../core/economy/game'
 import { serialize } from '../core/save/save'
 import { shellCacheSeed } from './shell/shellPreview'
-import { applyOnlineTick, onlineTickKey, unpackOnlinePreparation, type OnlinePreparationReply } from './onlinePreparation'
+import { applyOnlineTick, onlineDesignKey, onlineTickKey, unpackOnlinePreparation, type OnlinePreparationReply } from './onlinePreparation'
 
 export const ONLINE_PREPARATION_TIMEOUT = 60_000
 /** One speculative job; edits wait for its response rather than restarting a busy Worker. */
 export class OnlinePreparationClient {
   private worker?: Worker
+  private workerDesigns?: string
   private job?: { id: number; owner: Game['state']; revision: number }
   private result?: { owner: Game['state']; revision: number; rows: ProductionCacheEntry[] }
   private timer?: ReturnType<typeof setTimeout>
   private seq = 0
   private listeners = new Set<() => void>()
   private failure?: string
-  private completedTick?: { owner: Game['state']; revision: number; key: string; draft: string; at: number; reply: OnlinePreparationReply }
+  private completedTick?: { owner: Game['state']; revision: number; key: string; designs: string; draft: string; at: number; reply: OnlinePreparationReply }
   constructor(private g: Game) {}
   subscribe = (fn: () => void) => { this.listeners.add(fn); return () => { this.listeners.delete(fn) } }
   error = () => this.failure
@@ -36,7 +37,8 @@ export class OnlinePreparationClient {
     const completed = this.completedTick
     if (completed) {
       this.completedTick = undefined
-      if (this.g.state === completed.owner && this.g.revision === completed.revision && onlineTickKey(this.g.state) === completed.key) {
+      if (this.g.state === completed.owner && this.g.revision === completed.revision &&
+          onlineDesignKey(this.g.state.designs) === completed.designs && onlineTickKey(this.g.state) === completed.key) {
         try {
           const rows = unpackOnlinePreparation(completed.reply.wire!)
           // Any economic edit cancels the patch. A concurrent editor-only change
@@ -53,7 +55,9 @@ export class OnlinePreparationClient {
     return undefined
   }
   private start(horizon: number, tick?: { onlineSeconds: number; at: number }) {
-    const { state: owner, revision } = this.g, key = tick ? onlineTickKey(owner) : '', draft = JSON.stringify(owner.studioDraft)
+    const { state: owner, revision } = this.g, key = tick ? onlineTickKey(owner) : '', draft = tick ? JSON.stringify(owner.studioDraft) : ''
+    const designs = onlineDesignKey(owner.designs)
+    const reuseDesigns = !!this.worker && designs === this.workerDesigns
     const id = ++this.seq
     this.job = { id, owner, revision }
     try {
@@ -62,12 +66,13 @@ export class OnlinePreparationClient {
       worker.onmessage = ({ data }: MessageEvent<OnlinePreparationReply>) => {
         if (this.worker !== worker || this.job?.id !== data.id) return
         clearTimeout(this.timer); this.timer = undefined; this.job = undefined
+        this.workerDesigns = !data.error && typeof data.wire === 'string' ? designs : undefined
         if (this.g.state !== owner || this.g.revision !== revision) { this.changed(); return }
-        if (tick && onlineTickKey(this.g.state) !== key) { this.changed(); return }
+        if (tick && (onlineTickKey(this.g.state) !== key || onlineDesignKey(this.g.state.designs) !== designs)) { this.changed(); return }
         if (data.error || typeof data.wire !== 'string') { this.fail(data.error ?? 'Invalid online preparation'); return }
         if (tick) {
           if (typeof data.tick !== 'string') { this.fail('Invalid tick preparation'); return }
-          this.completedTick = { owner, revision, key, draft, at: tick.at, reply: data }; this.changed(); return
+          this.completedTick = { owner, revision, key, designs, draft, at: tick.at, reply: data }; this.changed(); return
         }
         if (this.g.state === owner && this.g.revision === revision) {
           try { this.result = { owner, revision, rows: unpackOnlinePreparation(data.wire) } }
@@ -79,7 +84,7 @@ export class OnlinePreparationClient {
       worker.onmessageerror = () => { if (this.worker === worker) this.fail('Invalid online preparation message') }
       this.timer = setTimeout(() => this.fail('Online preparation timed out'), ONLINE_PREPARATION_TIMEOUT)
       const seed = shellCacheSeed(this.g, 'base')
-      worker.postMessage({ id, raw: serialize(owner), horizon: tick ? horizon : Math.min(5, Math.max(1, horizon)), seed: seed.fields.seed.wire,
+      worker.postMessage({ id, raw: serialize(reuseDesigns ? { ...owner, designs: {} } : owner), reuseDesigns, horizon: tick ? horizon : Math.min(5, Math.max(1, horizon)), seed: seed.fields.seed.wire,
         kind: tick ? 'tick' : undefined, onlineSeconds: tick?.onlineSeconds }, seed.transfers)
     } catch (error) { this.fail(error) }
   }

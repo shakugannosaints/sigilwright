@@ -2,19 +2,33 @@ import { Game, PREPARED_PRODUCTION_BYTES, type ProductionCacheEntry } from '../c
 import { restoreSaveSnapshot } from '../core/save/save'
 import { serialize } from '../core/save/save'
 import type { GameState } from '../core/economy/types'
+import type { SigilDoc } from '../core/sigil/types'
 import type { SpeedrunState } from '../core/economy/speedrun'
 import { adoptShellCaches, packShell, unpackShell, type ShellDisplay, type ShellPayload } from './shell/shellPreview'
 
-export interface OnlinePreparationRequest { id: number; raw: string; horizon: number; seed?: ShellPayload; kind?: 'tick'; onlineSeconds?: number }
+export interface OnlinePreparationRequest { id: number; raw: string; horizon: number; seed?: ShellPayload; kind?: 'tick'; onlineSeconds?: number; reuseDesigns?: boolean }
 export interface OnlinePreparationReply { id: number; wire?: string; ms?: number; error?: string; tick?: string }
 interface TickPatch {
   changed: Record<string, unknown>; removed: string[]; events: { type: string; payload: unknown }[]
   invalidate?: 'stats' | 'flow'
   speedrun?: { start: number; meta: Omit<SpeedrunState, 'steps'>; steps: SpeedrunState['steps'] }
 }
-/** Saving and editor selection may change during a job; neither is an economic input. */
+const documentIds = new WeakMap<SigilDoc, number>()
+let nextDocumentId = 0
+function documentId(doc: SigilDoc): number {
+  let id = documentIds.get(doc)
+  if (id === undefined) { id = ++nextDocumentId; documentIds.set(doc, id) }
+  return id
+}
+/** Published drawing bodies are immutable. Include metadata and historical editions,
+ * including a replaced body whose numeric revision happens to match. */
+export function onlineDesignKey(designs: GameState['designs']): string {
+  return JSON.stringify(Object.entries(designs).map(([id, { doc, history, ...metadata }]) =>
+    [id, metadata, documentId(doc), history.map(({ doc, rev, at }) => [documentId(doc), rev, at])]))
+}
+/** Drawings are checked separately. Saving and editor selection may change during a job. */
 export function onlineTickKey(state: GameState): string {
-  const { lastSeen: _lastSeen, studioDraft: _studioDraft, ...input } = state
+  const { lastSeen: _lastSeen, studioDraft: _studioDraft, designs: _designs, ...input } = state
   return serialize(Object.fromEntries(Object.entries(input).sort(([a], [b]) => a.localeCompare(b))) as unknown as GameState)
 }
 export function applyOnlineTick(g: Game, wire: string, rows: ProductionCacheEntry[], beforeEvents?: () => void): void {
@@ -50,10 +64,19 @@ export function onlinePreparationWire(rows: ProductionCacheEntry[], budget = PRE
  * production, pays purchases, records events and chooses every action itself. */
 export class OnlinePreparationEngine {
   private previous?: Game
+  private savedDesigns?: string
   prepare(request: OnlinePreparationRequest): OnlinePreparationReply {
     if (!Number.isFinite(request.horizon) || request.horizon <= 0 || request.horizon > 5) throw new Error('Invalid preparation interval')
     const start = performance.now(), g = new Game()
-    g.state = restoreSaveSnapshot(request.raw); g.invalidate()
+    g.state = restoreSaveSnapshot(request.raw)
+    if (request.reuseDesigns) {
+      if (!this.savedDesigns) throw new Error('Missing online drawing library')
+      g.state.designs = JSON.parse(this.savedDesigns)
+    } else {
+      // Keep the original input even if automation edits the speculative Game.
+      this.savedDesigns = JSON.stringify(g.state.designs)
+    }
+    g.invalidate()
     if (this.previous) g.reuseAnalysisCaches(this.previous)
     if (request.seed) adoptShellCaches(g, unpackShell<ShellDisplay>(request.seed))
     if (request.kind === 'tick') return this.tick(g, request, start)
@@ -64,7 +87,8 @@ export class OnlinePreparationEngine {
   }
   private tick(g: Game, request: OnlinePreparationRequest, start: number): OnlinePreparationReply {
     if (!Number.isFinite(request.onlineSeconds) || request.onlineSeconds! < 0) throw new Error('Invalid online clock')
-    const before = new Map(Object.entries(g.state).map(([key, value]) => [key, packShell(value)]))
+    const fieldKey = (key: string, value: unknown) => key === 'designs' ? onlineDesignKey(g.state.designs) : packShell(value)
+    const before = new Map(Object.entries(g.state).map(([key, value]) => [key, fieldKey(key, value)]))
     const initialRun = g.state.speedrun, initialSteps = initialRun?.steps.length ?? 0
     const events: TickPatch['events'] = [], emit = g.bus.emit.bind(g.bus), invalidate = g.invalidate.bind(g)
     let invalidation: TickPatch['invalidate']
@@ -72,7 +96,7 @@ export class OnlinePreparationEngine {
     g.invalidate = (what = 'stats', notify = true) => { if (what === 'stats' || !invalidation) invalidation = what; return invalidate(what, notify) }
     const rows = g.collectProductionCaches(() => { g.tick(request.horizon, request.onlineSeconds); void g.produce })
     const changed: TickPatch['changed'] = {}, removed = [...before.keys()].filter(key => key !== 'lastSeen' && !(key in g.state))
-    for (const [key, value] of Object.entries(g.state)) if (key !== 'lastSeen' && before.get(key) !== packShell(value)) changed[key] = value
+    for (const [key, value] of Object.entries(g.state)) if (key !== 'lastSeen' && before.get(key) !== fieldKey(key, value)) changed[key] = value
     let speedrun: TickPatch['speedrun']
     if (initialRun && g.state.speedrun && g.state.speedrun.steps.length >= initialSteps) {
       const { steps, ...meta } = g.state.speedrun

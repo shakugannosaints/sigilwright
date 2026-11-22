@@ -56,8 +56,9 @@ export function setSfxVolume(v: number): void {
 interface Voice { hz: number; t?: number; dur?: number; gain?: number; type?: OscillatorType; fm?: number; wet?: number }
 
 function voice(v: Voice): void {
+  if (volume <= 0) return
   const ac = audioContext()
-  if (!ac || !master || !wet || volume <= 0) return
+  if (!ac || !master || !wet) return
   const t0 = ac.currentTime + (v.t ?? 0)
   const dur = v.dur ?? 0.6
   const g = ac.createGain()
