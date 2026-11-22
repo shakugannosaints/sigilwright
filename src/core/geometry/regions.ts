@@ -266,13 +266,15 @@ export function regionRotations(g: RegionGeometry): { relations: GeometryRelatio
     && other.regions.length>r.regions.length&&r.regions.every(id=>other.regions.includes(id))))
   rotationCache.set(g,empty); return empty
 }
+export function regionPaths(f: Features): InkPath[] {
+  return unique(f.active.flatMap(s => f.aliases?.get(s.id) ?? [s.id])).flatMap(id => {
+    const shape = f.paint?.get(id) ?? f.src.get(id); return shape ? shapePaths(shape) : []
+  })
+}
 function buildRegions(f: Features, axes: number[]): RegionGeometry {
   const outlineKey = (o: BoundaryEntity) => `${o.geom.family}:${key(o.geom.center ?? { x: 0, y: 0 })}:${quant(o.geom.size)}:` +
     o.contactCurves.map(c => c.t === 'circle' ? `c:${circleKey(c)}` : c.t === 'seg' ? [key(c.a), key(c.b)].sort().join(':') : '').sort().join('|')
-  const paths = unique(f.active.flatMap(s => f.aliases?.get(s.id) ?? [s.id])).flatMap(id => {
-    const shape = f.paint?.get(id) ?? f.src.get(id); return shape ? shapePaths(shape) : []
-  })
-  return buildFaces(paths, [...boundaryIndex(f).outlines].sort((a,b) => outlineKey(a).localeCompare(outlineKey(b))), axes, true)
+  return buildFaces(regionPaths(f), [...boundaryIndex(f).outlines].sort((a,b) => outlineKey(a).localeCompare(outlineKey(b))), axes, true)
 }
 /** The editor needs physical faces, without progression, quality, symmetry proofs or rewards. */
 export function boundedFaces(paths: InkPath[]): RegionGeometry { return buildFaces(paths, [], [], false) }

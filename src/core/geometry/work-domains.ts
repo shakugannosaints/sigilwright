@@ -1,7 +1,7 @@
 /** Closed physical contours and their native work domains. Research, pigment
  * and device assignments never determine these geometric facts. */
 import { contour, covered, sameContour, INK_EPS } from './contour'
-import { regionGeometry, type RegionGeometry } from './regions'
+import { boundedFaces, regionGeometry, regionPaths, type RegionGeometry } from './regions'
 import { shapePaths } from '../ink/paths'
 import type { Curve, SigilDoc, Features } from '../sigil/types'
 import type { V2 } from '../math/vec'
@@ -93,9 +93,11 @@ export function outlinesFor(doc:SigilDoc,active:Set<string>):Outline[] {
   outlines.forEach((o,i)=>o.id=`work-outline:${i}`)
   return outlines
 }
-export function domainGeometry(f:Features){
+export function domainGeometry(f:Features, facesOnly = false){
   const hit=domainCache.get(f); if(hit)return hit
-  const native=regionGeometry(f)
+  // Interweaves use face areas and crossing angles. Only processing methods
+  // need full outline relations, including rotational contour correspondence.
+  const native=facesOnly ? boundedFaces(regionPaths(f)) : regionGeometry(f)
   const empty={g:{...native,edges:[],regions:[],relations:[],area:0,warning:'limit' as const},os:[] as Outline[],inside:[] as number[][],directions:[] as number[][]}
   if(native.warning||native.edges.length>DOMAIN_LIMITS.edges||native.regions.length>DOMAIN_LIMITS.faces)return empty
   const os=workContours(f)
@@ -112,7 +114,9 @@ export function domainGeometry(f:Features){
     const yes=boundary.length?boundary.some(e=>(directions[e][i]>0?g.edges[e].left:g.edges[e].right)===r.id):contains(o,r.probe)
     return yes?[i]:[]
   }))
-  const result={g,os,inside,directions}; domainCache.set(f,result); return result
+  const result={g,os,inside,directions}
+  if (!facesOnly) domainCache.set(f,result)
+  return result
 }
 
 /** Both exclusive interiors, a shared interior and a transverse crossing are
@@ -128,7 +132,7 @@ export function interweaves(f:Features):Interweave[] {
   if(contours.length<2||contours.length>DOMAIN_LIMITS.outlines||contours.every(o=>o.circle)&&!contours.some((a,i)=>contours.slice(i+1).some(b=>{
     const d=distance(a.center,b.center);return d>Math.abs(a.radius-b.radius)+INK_EPS&&d<a.radius+b.radius-INK_EPS
   }))) {const none:Interweave[]=[];interweaveCache.set(f,none);return none}
-  const {g,os,inside}=domainGeometry(f),pairs:Interweave[]=[]
+  const {g,os,inside}=domainGeometry(f,true),pairs:Interweave[]=[]
   const area=(test:(ids:number[])=>boolean)=>g.regions.reduce((sum,r)=>sum+(test(inside[r.id])?r.area:0),0)
   const totals=os.map((_,i)=>area(ids=>ids.includes(i)))
   const outlineEdges=os.map(o=>g.edges.filter(e=>e.outlines.includes(o.id)))

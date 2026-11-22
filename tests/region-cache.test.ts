@@ -2,7 +2,8 @@ import {expect,it} from 'vitest'
 import '../src/content'
 import {analyze,defaultContext} from '../src/core/sigil/analyze'
 import {buildFeatures} from '../src/core/sigil/features'
-import {regionGeometry,inRegion,type Region} from '../src/core/geometry/regions'
+import {regionCacheStats,regionGeometry,inRegion,type Region} from '../src/core/geometry/regions'
+import {domainGeometry,interweaves} from '../src/core/geometry/work-domains'
 import {emptyDoc,type SigilDoc} from '../src/core/sigil/types'
 import {addShape} from '../src/core/sigil/ops'
 import {paintInterval} from '../src/core/ink/pigment'
@@ -10,6 +11,18 @@ import {symmetryGeometry} from '../src/core/sigil/symmetry-geometry'
 const ctx=defaultContext({precision:0,wardTier:6,capacity:100})
 const drawing=()=>addShape(addShape(emptyDoc(),'circle',{cx:0,cy:0,r:.79}).doc,'tri',{cx:0,cy:0,R:.27,rot:.1}).doc
 const inspect=(doc:SigilDoc)=>regionGeometry(buildFeatures(doc,ctx))
+
+it('classifies crossing circles without solving outline relations and preserves the full processing result',()=>{
+  const doc=addShape(addShape(emptyDoc(),'circle',{cx:-.2,cy:0,r:.4}).doc,'circle',{cx:.2,cy:0,r:.4}).doc
+  const geometry=buildFeatures(doc,ctx),before=regionCacheStats()
+  const pairs=interweaves(geometry)
+  expect(pairs).toHaveLength(1)
+  expect(regionCacheStats()).toEqual(before)
+  expect(domainGeometry(geometry).g.relations.length).toBeGreaterThan(0)
+  const reference=buildFeatures(doc,ctx)
+  domainGeometry(reference)
+  expect(interweaves(reference)).toEqual(pairs)
+})
 
 it('keeps exact containment at boundaries, holes and concave shapes after bounds pruning',()=>{
   const polygon=(p:{x:number;y:number},vs:{x:number;y:number}[])=>{
