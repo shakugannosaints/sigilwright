@@ -126,6 +126,7 @@ async function waitSaved(page) {
 }
 async function exportThroughUI(page, name, requireSolved = false) {
   await page.locator('.save-status-button:visible').click()
+  await page.locator('.save-transfer > summary').click()
   let code, save
   const until = Date.now() + 15000
   do {

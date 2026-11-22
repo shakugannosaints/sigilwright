@@ -1,0 +1,117 @@
+const { app, BrowserWindow, Menu, dialog, ipcMain, net, powerMonitor, protocol, screen, shell } = require('electron')
+const { mkdirSync, readFileSync, writeFileSync } = require('node:fs')
+const { isAbsolute, join, relative, resolve } = require('node:path')
+const { pathToFileURL } = require('node:url')
+
+const origin = 'sigilwright://game/'
+const root = join(__dirname, '..', 'dist')
+app.setName('Sigilwright')
+const profileArg = process.argv.find(arg => arg.startsWith('--user-data-dir='))
+const profile = profileArg ? resolve(profileArg.slice('--user-data-dir='.length)) : join(app.getPath('appData'), 'Sigilwright')
+mkdirSync(profile, { recursive: true })
+app.setPath('userData', profile)
+app.setAppUserModelId('Sigilwright')
+protocol.registerSchemesAsPrivileged([{ scheme: 'sigilwright', privileges: {
+  standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, stream: true,
+} }])
+
+function setting(path) {
+  try { return JSON.parse(readFileSync(path, 'utf8')) }
+  catch (error) { if (error.code === 'ENOENT' || error instanceof SyntaxError) return {}; throw error }
+}
+
+if (!app.requestSingleInstanceLock()) app.quit()
+else app.whenReady().then(async () => {
+  protocol.handle('sigilwright', request => {
+    const url = new URL(request.url)
+    if (url.host !== 'game') return new Response(null, { status: 404 })
+    let pathname
+    try { pathname = decodeURIComponent(url.pathname) } catch { return new Response(null, { status: 400 }) }
+    if (pathname.includes('\\') || pathname.includes(':') || pathname.includes('\0')) return new Response(null, { status: 400 })
+    const file = resolve(root, '.' + (pathname === '/' ? '/index.html' : pathname))
+    const subpath = relative(root, file)
+    if (subpath.startsWith('..') || isAbsolute(subpath)) return new Response(null, { status: 404 })
+    return net.fetch(pathToFileURL(file).href)
+  })
+  const settingsPath = join(profile, 'window.json')
+  const saved = setting(settingsPath)
+  const area = screen.getDisplayMatching(saved.bounds ?? screen.getPrimaryDisplay().workArea).workArea
+  const width = Math.min(area.width, Math.max(840, saved.bounds?.width ?? 1440))
+  const height = Math.min(area.height, Math.max(540, saved.bounds?.height ?? 900))
+  const x = Math.max(area.x, Math.min(saved.bounds?.x ?? area.x + Math.floor((area.width - width) / 2), area.x + area.width - width))
+  const y = Math.max(area.y, Math.min(saved.bounds?.y ?? area.y + Math.floor((area.height - height) / 2), area.y + area.height - height))
+  Menu.setApplicationMenu(null)
+  const win = new BrowserWindow({ width, height, x, y, minWidth: Math.min(840, width), minHeight: Math.min(540, height),
+    title: 'Sigilwright', backgroundColor: '#0b0e1a', show: false,
+    icon: join(__dirname, 'icon.png'), webPreferences: {
+      preload: join(__dirname, 'preload.cjs'), sandbox: true, contextIsolation: true, nodeIntegration: false,
+    },
+  })
+  const contents = win.webContents
+  const trusted = event => event.sender === contents && event.senderFrame?.url.startsWith(origin)
+  let closing = false, closedCleanly = false, rendererReady = false, request = 0, settle
+  win.once('ready-to-show', () => {
+    if (saved.maximized) win.maximize()
+    if (saved.fullscreen) win.setFullScreen(true)
+    win.show()
+  })
+  app.on('second-instance', () => { if (win.isMinimized()) win.restore(); win.focus() })
+  contents.on('will-navigate', (event, url) => { if (!url.startsWith(origin)) event.preventDefault() })
+  contents.setWindowOpenHandler(({ url }) => {
+    if (url.startsWith('https://')) void shell.openExternal(url).catch(console.error)
+    return { action: 'deny' }
+  })
+  contents.on('before-input-event', (event, input) => {
+    if (input.key === 'F5' || (input.control && ['r', '+', '-', '=','0'].includes(input.key.toLowerCase()))) event.preventDefault()
+  })
+  contents.session.on('will-download', (_event, item, source) => {
+    if (source === contents) item.setSaveDialogOptions({ defaultPath: item.getFilename() })
+  })
+  ipcMain.handle('game:fullscreen', (event, enabled) => {
+    if (!trusted(event) || typeof enabled !== 'boolean') return false
+    win.setFullScreen(enabled)
+    return win.isFullScreen()
+  })
+  ipcMain.handle('game:is-fullscreen', event => trusted(event) && win.isFullScreen())
+  ipcMain.on('game:quit', event => { if (trusted(event)) win.close() })
+  ipcMain.on('game:ready', event => { if (trusted(event)) rendererReady = true })
+  for (const state of ['suspend', 'resume']) powerMonitor.on(state, () => {
+    if (rendererReady && !contents.isDestroyed()) contents.send('game:power', state)
+  })
+  ipcMain.on('game:flushed', (event, id, ok) => { if (id === request && trusted(event)) settle?.(ok === true) })
+  contents.on('did-start-loading', () => { rendererReady = false })
+  contents.on('render-process-gone', () => { rendererReady = false; settle?.(false) })
+  win.on('close', async event => {
+    if (closedCleanly) return
+    event.preventDefault()
+    if (closing) return
+    closing = true
+    try {
+      if (rendererReady) {
+        let timer
+        const ok = await new Promise(resolve => {
+          settle = resolve
+          timer = setTimeout(() => resolve(false), 10000)
+          contents.send('game:flush', ++request)
+        }).finally(() => { clearTimeout(timer); settle = undefined })
+        if (!ok) {
+          const zh = app.getLocale().startsWith('zh')
+          const result = await dialog.showMessageBox(win, { type: 'warning',
+            message: zh ? '未能确认存档已写入' : 'Could not confirm that the save was written',
+            buttons: zh ? ['返回游戏', '仍然退出'] : ['Return to game', 'Exit anyway'], defaultId: 0, cancelId: 0 })
+          if (result.response === 0) return
+        }
+      }
+      try { writeFileSync(settingsPath, JSON.stringify({ bounds: win.getNormalBounds(), maximized: win.isMaximized(), fullscreen: win.isFullScreen() })) }
+      catch (error) { console.error(error) }
+      closedCleanly = true
+      win.close()
+    } finally { closing = false }
+  })
+  await win.loadURL(origin)
+}).catch(error => {
+  dialog.showErrorBox('Sigilwright', String(error))
+  app.quit()
+})
+
+app.on('window-all-closed', () => app.quit())

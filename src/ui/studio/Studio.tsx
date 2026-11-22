@@ -361,7 +361,11 @@ function PlanarStudio() {
       if (ctrl) return
       if (e.altKey && e.key !== 'Alt') return
       if (e.key === 'Delete' || e.key === 'Backspace') { if (s.selection.length) { s.commit(deleteShapes(s.doc, s.selection), []); sfx('delete') } return }
-      if (e.key === 'Escape') { if (s.preview) s.set({ preview: undefined }); else if (s.selection.length) s.select([]); else s.setTool('select'); return }
+      if (e.key === 'Escape' && (s.preview || s.selection.length || s.tool !== 'select')) {
+        e.preventDefault()
+        if (s.preview) s.set({ preview: undefined }); else if (s.selection.length) s.select([]); else s.setTool('select')
+        return
+      }
       if (e.key === 'Alt') { e.preventDefault(); s.set({ showLabels: s.tool !== 'select' && !(s.tool === 'rotate' && s.rotationPhase === 'select') }); return }
       if (k === 'v') { s.setTool('select'); return }
       if (k === 'g') { e.preventDefault(); s.setTool('paint'); return }

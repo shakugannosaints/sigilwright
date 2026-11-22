@@ -3,6 +3,7 @@ import { clearSiteData, SiteDataClearError } from './clearSiteData'
 import { createStartupDiagnostics, diagnosticUrl } from './startupDiagnostics'
 import { createStartupPresentation } from './startupPresentation'
 import { APP_VERSION } from './about'
+import { desktop } from './desktop'
 interface RecoveryHandlers { stop():void; backup():Promise<unknown>; beforeClear?():void }
 export const STARTUP_TIMEOUT_MS=30_000
 export const GAME_MODULE_TIMEOUT_MS=120_000
@@ -65,6 +66,23 @@ export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
     unavailable:'存档读取模块尚不可用。诊断详情不包含存档。',timeout:'启动超时，30 秒内未显示可用界面。',
     pending:'正在准备备份…',backupFailed:'备份未完成，请复制下方诊断详情。仅在你没有其他办法时删除网站数据。',
   }
+  if (desktop) Object.assign(words, en ? {
+    slowLoading:'The game is still starting.', moduleTimeout:'The game could not load its local resources.',
+    resourceHelp:'Try starting the game again. Save the diagnostic report if the error persists.',
+    retry:'Retry startup', switch:'Restart with this slot', diagnostic:'Save diagnostic report',
+    clear:'Reset local game data', clearHelp:'This deletes every local save slot, local backup, setting and geometry cache for Sigilwright. Export your backups first.',
+    clearWaiting:'A local database deletion is pending. Wait for it to finish before importing or creating saves.',
+    clearFailed:'The reset did not finish. Check that the game can write to its local data folder.',
+    backupFailed:'The backup could not be prepared. Copy the diagnostic details below.',
+  } : {
+    slowLoading:'游戏仍在启动。', moduleTimeout:'无法加载本地游戏资源。',
+    resourceHelp:'请重试启动。如果问题持续，请保存诊断报告。',
+    retry:'重试启动', switch:'使用此存档位重启', diagnostic:'保存诊断报告',
+    clear:'重置本机游戏数据', clearHelp:'此操作会删除法阵工学的全部本机存档位、备份、设置和几何缓存。请先导出备份。',
+    clearWaiting:'本机数据仍在清理。请等待完成后再导入或新建存档。',
+    clearFailed:'重置未完成。请检查游戏能否写入本机数据目录。',
+    backupFailed:'备份未完成，请复制下方诊断详情。',
+  })
   const panel=document.getElementById('startup-status')??document.body.appendChild(document.createElement('section'))
   panel.id='startup-status'
   const fontScale=typeof settings.fontScale==='number'&&Number.isFinite(settings.fontScale)?settings.fontScale:1

@@ -754,6 +754,10 @@ function onPageHide(): void {
   if (wiping || cinematicPaused || game.state.flags['ink.entryPending'] || awaitingEntry || loadBlocked || saveStorageBlocked || saveLoading || saveTransition) { saveNow(); return }
   if (!clockHidden) suspendPage(); else saveNow()
 }
+export function desktopPowerChanged(state: 'suspend' | 'resume'): void {
+  if (state === 'suspend') onPageHide()
+  else if (clockHidden && !document.hidden) onVisibilityChange()
+}
 function onPageShow(event: PageTransitionEvent): void { if (event.persisted && !document.hidden) onVisibilityChange() }
 function suspendPage(): void {
   if (clockHidden) return

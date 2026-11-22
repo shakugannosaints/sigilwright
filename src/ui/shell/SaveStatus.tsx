@@ -18,7 +18,7 @@ export function SaveStatusButton() {
   useLocale()
   const label=t('settings.slots.title')
   return <Tip content={label}><button className="btn ghost icon save-status-button" aria-label={label}
-    onClick={() => useUI.getState().setModal({ kind: 'settings', tab: 'save' })}><Icon name="save" size={17} /></button></Tip>
+    onClick={() => useUI.getState().setModal({ kind: 'saves' })}><Icon name="save" size={17} /></button></Tip>
 }
 
 /** Write details are shown only when the player opens save management. */
@@ -63,6 +63,6 @@ export function SaveStatusBar() {
     {warn&&canPlaySave()&&<button className="btn ghost sm" onClick={()=>downloadText(exportSave(game.state),`sigilwright-save-${activeSaveSlot()}-${Date.now()}.txt`)}>{t('save.backup.current')}</button>}
     {warn&&<button className="btn ghost sm" disabled={busy} onClick={async()=>{setBusy(true);try {await retrySave()} finally {setBusy(false)}}}>{t('save.retry')}</button>}
     {warn&&<button className="btn ghost sm" onClick={()=>manage({kind:'save-recovery'})}>{t('save.recovery.title')}</button>}
-    <button className="btn ghost sm" onClick={()=>manage({kind:'settings',tab:'save'})}>{t('settings.slots.title')}</button>
+    <button className="btn ghost sm" onClick={()=>manage({kind:'saves'})}>{t('settings.slots.title')}</button>
   </div>
 }

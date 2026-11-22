@@ -1,5 +1,5 @@
 import { GlossaryText, Help } from '../kit/Tip'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { fmtDuration, t, useLocale } from '../../i18n'
 
 import type { SaveSlotInfo } from '../../core/save/slots'
@@ -98,17 +98,26 @@ function SlotCard({ info }: { info: SaveSlotInfo }) {
   </section>
 }
 
-/** The single save management surface, inside the settings save tab. */
-export function SaveSlotsPanel() {
+export function SaveSlotsPanel({ transfers }: { transfers?: ReactNode }) {
   useLocale()
   useSaveSlotsChange()
   const [backup,setBackup]=useState(false)
+  const [selected,setSelected]=useState(activeSaveSlot)
+  const infos=saveSlotInfos()
+  const current=infos.find(info=>info.id===selected)!
   useEffect(()=>{let mounted=true;void readRetiredBackups().then(rows=>{if(mounted)setBackup(rows.length>0)}).catch(()=>{});return()=>{mounted=false}},[])
   return <div className="save-slots">
     <SaveStatusDetails/>
     <SaveHeritagePanel/>
     {backup&&<button className="btn ghost sm" onClick={()=>void downloadRetiredBackup().catch(()=>useUI.getState().toast({tone:'plain',titleKey:'settings.slots.storage'}))}>{t('settings.slots.retiredBackup')}</button>}
     <div className="save-slots-help an-eyebrow-row">{t('settings.slots.title')}<Help title={t('settings.slots.title')} article="saves" section="slots">{t('settings.slots.help')}</Help></div>
-    {saveSlotInfos().map(info => <SlotCard key={info.id} info={info} />)}
+    <div className="save-slot-picker" role="group" aria-label={t('settings.slots.title')}>
+      {infos.map(info => <button key={info.id} className="btn ghost" aria-pressed={selected===info.id} onClick={()=>setSelected(info.id)}>
+        <strong>{info.name || t('settings.slots.default',{n:info.id})}</strong>
+        <small>{t(info.loading?'save.status.loading':info.damaged?'settings.slots.unreadable':info.id===activeSaveSlot()?'settings.slots.current':info.exists?'settings.slots.ready':'settings.slots.empty')}</small>
+      </button>)}
+    </div>
+    <SlotCard key={current.id} info={current} />
+    {current.id===activeSaveSlot() && transfers}
   </div>
 }

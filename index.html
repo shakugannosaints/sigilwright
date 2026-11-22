@@ -62,6 +62,7 @@
         window.removeEventListener('error', entryFailed, true)
       }, true)
     </script>
+    <script>if (location.protocol === 'sigilwright:') document.documentElement.dataset.desktop = ''</script>
     <style id="startup-initial-theme">
       #startup-status{position:fixed;inset:0;z-index:100000;overflow:auto;box-sizing:border-box;padding:clamp(20px,6vw,70px);background:radial-gradient(ellipse at 30% 40%,#21202a,transparent 56%),#0b0e1a;color:#ede7d8;font:16px/1.65 system-ui,sans-serif}
       .startup-initial{box-sizing:border-box;max-width:760px;margin:10vh auto;padding:clamp(24px,5vw,48px);border:1px solid #e8c47a33;border-radius:16px;background:#12172c99}
@@ -71,6 +72,9 @@
       @media(prefers-reduced-motion:reduce){.startup-initial-bar::after{animation:none}}
       .startup-initial .entry-error,html[data-entry-failed] .startup-initial .entry-wait,html[data-entry-failed] .startup-initial-bar{display:none}
       html[data-entry-failed] .startup-initial .entry-error{display:block}
+      .startup-initial .entry-desktop{display:none}
+      html[data-desktop] .startup-initial .entry-web,html[data-desktop] .startup-initial .entry-error{display:none}
+      html[data-desktop][data-entry-failed] .startup-initial .entry-desktop{display:block}
       .startup-initial a{display:inline-block;min-height:44px;box-sizing:border-box;padding:9px 16px;border:1px solid #e8c47a55;border-radius:7px;color:#e8c47a;text-decoration:none}.startup-initial a:focus-visible{outline:2px solid #6fe3ff;outline-offset:3px}
       html[data-skin] #startup-status{background-color:var(--skin-ground);background-image:var(--skin-grain);background-size:var(--skin-repeat);color:var(--skin-ink)}
       [data-skin] .startup-initial{border:1px solid var(--skin-line);border-top:4px solid var(--skin-trace);border-radius:0;background:var(--skin-board)}
@@ -87,11 +91,13 @@
       <div class="startup-initial">
         <div class="startup-initial-brand">✧ 法阵工学 · SIGILWRIGHT</div>
         <h1>正在启动游戏</h1>
-        <p class="entry-wait">正在载入启动脚本 / Loading the startup script</p>
+        <p class="entry-wait entry-web">正在载入启动脚本 / Loading the startup script</p>
         <p class="entry-error" role="alert">启动脚本加载失败。请重新载入页面。<br />The startup script failed to load. Reload the page to retry.</p>
-        <div class="startup-initial-bar" role="progressbar" aria-label="等待启动脚本 / Waiting for the startup script"></div>
-        <p>若等待过久，可重新载入页面。<br />You can reload the page if loading takes too long.</p>
-        <a href="">重新载入 / Reload</a>
+        <div class="startup-initial-bar entry-web" role="progressbar" aria-label="等待启动脚本 / Waiting for the startup script"></div>
+        <p class="entry-web">若等待过久，可重新载入页面。<br />You can reload the page if loading takes too long.</p>
+        <a class="entry-web" href="">重新载入 / Reload</a>
+        <p class="entry-desktop" role="alert">无法启动游戏 / Could not start the game</p>
+        <a class="entry-desktop" href="">重试启动 / Retry startup</a>
       </div>
     </section>
     <div id="ui"></div>

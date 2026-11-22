@@ -3,6 +3,7 @@ import { fmtDuration, t, useLocale } from '../../i18n'
 import { cancelSaveLoading, enterPreparedGame, skipOfflineSettlement, type EntryProgress as Progress } from '../runtime'
 import { useUI } from '../store'
 import { Shell } from './Modals'
+import { desktop } from '../desktop'
 import './entryProgress.css'
 
 export function EntryProgress({ progress }: { progress:Progress }) {
@@ -17,7 +18,7 @@ export function EntryProgress({ progress }: { progress:Progress }) {
       <p className="mono">{t('save.entry.amount',{done:fmtDuration(progress.done*1000),total:fmtDuration(progress.total*1000)})}</p>
     </>}
     {progress.phase!=='error'&&<p className="dim">{t('save.entry.wait',{time:fmtDuration(Math.max(0,now-progress.startedAt))})}</p>}
-    <p className="dim">{t('save.entry.help')}</p>
+    <p className="dim">{t(desktop ? 'desktop.entryHelp' : 'save.entry.help')}</p>
     {(progress.phase==='analysis'||progress.phase==='offline')&&<p className="dim">{t('save.entry.skip.help')}</p>}
     {progress.detail&&<details><summary>{t('save.damaged.cause')}</summary><code>{progress.detail}</code></details>}
     <div className="entry-actions">

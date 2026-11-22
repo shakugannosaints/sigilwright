@@ -14,6 +14,7 @@ import { SearchButton } from '../kit/PageSearch'
 import { LanguagePicker } from './LanguagePicker'
 import { useEffect, useRef } from 'react'
 import { SaveStatusButton } from './SaveStatus'
+import { desktop } from '../desktop'
 
 export function ResGlyph({ id, size = 18 }: { id: string; size?: number }) {
   const def = R.resources.get(id)
@@ -99,8 +100,8 @@ export function TopBar() {
           </Tip>
         )}
         <LanguagePicker />
-        <Tip content={t('settings.title')}>
-          <button className="btn ghost icon" onClick={() => { sfx('tap'); setModal({ kind: 'settings' }) }}><Icon name="settings" /></button>
+        <Tip content={t(desktop ? 'desktop.menu' : 'settings.title')}>
+          <button className="btn ghost icon" aria-label={t(desktop ? 'desktop.menu' : 'settings.title')} onClick={() => { sfx('tap'); setModal({ kind: desktop ? 'game-menu' : 'settings' }) }}><Icon name="settings" /></button>
         </Tip>
       </div>
     </header>

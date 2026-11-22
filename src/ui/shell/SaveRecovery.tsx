@@ -6,6 +6,7 @@ import { activeSaveSlot, migrationBackupToDownload, onSaveStatusChanged, rawSave
 import { clearSiteData, SiteDataClearError } from '../clearSiteData'
 import { downloadText } from '../kit/download'
 import { useUI } from '../store'
+import { desktop } from '../desktop'
 
 /** Recovery instructions remain available even when every browser storage write fails. */
 export function SaveRecoveryPanel({onClose,onClearing}:{onClose:()=>void;onClearing?:(clearing:boolean)=>void}) {
@@ -68,13 +69,13 @@ export function SaveRecoveryPanel({onClose,onClearing}:{onClose:()=>void;onClear
     {text&&<label className="save-recovery-copy">{t('save.recovery.copy')}<textarea className="field" aria-label={t('save.recovery.copy')} readOnly value={text} onFocus={e=>e.currentTarget.select()}/></label>}
     <section className="save-recovery-danger" aria-labelledby="save-clear-warning">
       <strong id="save-clear-warning">{t('save.recovery.clear.warning')}</strong>
-      <p>{t('save.recovery.clear.help')}</p>
+      <p>{t(desktop ? 'desktop.resetHelp' : 'save.recovery.clear.help')}</p>
       <button className="btn danger" disabled={busy} onClick={async()=>{
-        if(!window.confirm(t('save.recovery.clear.warning')+'\n'+t('save.recovery.clear.help')))return
+        if(!window.confirm(t('save.recovery.clear.warning')+'\n'+t(desktop ? 'desktop.resetHelp' : 'save.recovery.clear.help')))return
         setBusy(true);onClearing?.(true);setMessage('save.recovery.clear.pending')
         try {stopForSiteDataClear();await clearSiteData(()=>{if(mounted.current)setMessage('save.recovery.clear.waiting')});window.location.reload()}
         catch(error){if(mounted.current){setMessage(error instanceof SiteDataClearError&&error.blocked?'save.recovery.clear.blocked':'save.recovery.clear.failed');setBusy(false);onClearing?.(false)}}
-      }}>{t('save.recovery.clear.action')}</button>
+      }}>{t(desktop ? 'desktop.reset' : 'save.recovery.clear.action')}</button>
     </section>
     <p role="status">{message&&t(message)}</p>
   </div>

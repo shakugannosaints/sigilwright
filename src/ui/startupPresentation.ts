@@ -1,4 +1,5 @@
 import css from './startup.css?inline'
+import { desktop } from './desktop'
 import type { StartupAsset } from './startupDiagnostics'
 export type StartupLanguage='zh'|'en'
 const COPY={
@@ -32,6 +33,7 @@ export function createStartupPresentation(panel:HTMLElement,language:StartupLang
   const steps=el('ol','startup-steps'),labels=w.stages.map((text,i)=>el('li','',`${String(i+1).padStart(2,'0')}  ${text}`));steps.append(...labels)
   const metrics=el('div','startup-metrics'),count=el('span'),elapsed=el('span','startup-elapsed'),waiting=el('p','startup-waiting')
   metrics.append(count,elapsed);body.append(current,meter,steps,metrics,waiting);loading.append(seal,body);card.append(loading);frame.append(card)
+  if (desktop) { stageNumber.hidden=true; meter.hidden=true; steps.hidden=true; metrics.hidden=true; waiting.hidden=true; description.hidden=true }
   const footer=el('div','startup-footer');frame.append(footer);panel.replaceChildren(frame)
   const assetName=(a:StartupAsset)=>a.kind==='stylesheet'?w.style:/\/mount-/.test(a.url)?w.module:/\/vendor-/.test(a.url)?w.vendor:/\/releases-/.test(a.url)?w.release:/\/index-/.test(a.url)||/\/main\.ts/.test(a.url)?w.entry:w.other
   let previous=-1

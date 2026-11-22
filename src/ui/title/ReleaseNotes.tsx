@@ -30,6 +30,7 @@ import { RELEASE_4007 } from './release4007'
 import { RELEASE_5000 } from './release5000'
 import { localizeReleaseText } from './releaseText'
 import './releaseNotes.css'
+import { desktop } from '../desktop'
 
 // Latest first. Add future announcements here and keep the historical copy.
 const releases = [RELEASE_5000, RELEASE_4007, RELEASE_4006, RELEASE_4005, RELEASE_4004, RELEASE_4003, RELEASE_4002, RELEASE_4001, RELEASE_4000, RELEASE_2101, RELEASE_2100, RELEASE_2000, RELEASE_118, RELEASE_117, RELEASE_116, RELEASE_115, RELEASE_114, RELEASE_113, RELEASE_112, RELEASE_111, RELEASE_110, RELEASE_104, RELEASE_103, RELEASE_102, RELEASE_101] as const
@@ -78,7 +79,7 @@ export function ReleaseNotes() {
       </section>)}
       {'saveNote' in release && <p className="release-save-note"><GlossaryText><Icon name="save" size={16} /><span>{release.saveNote}</span></GlossaryText></p>}
     </div>
-    <div className="release-play-tip"><Icon name="computer" size={17} /><span>{t('ui.text.2e7b914a46')}</span></div>
+    {!desktop && <div className="release-play-tip"><Icon name="computer" size={17} /><span>{t('ui.text.2e7b914a46')}</span></div>}
     <footer className="release-community">
       <div><span className="release-community-label">{t('ui.text.678c9d0939')}</span><div className="release-group">{t('ui.text.44af8199a9')}<strong className="mono">{release.community}</strong></div></div>
       <button className="btn ghost sm" onClick={copyGroup} aria-label={t('ui.text.f5ac4b54c2')}>{copyState === 'copied' ? t('share.copied') : t('ui.text.f596ae9e05')}<Icon name={copyState === 'copied' ? 'check' : 'copy'} size={14} /></button>

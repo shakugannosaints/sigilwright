@@ -2,6 +2,7 @@
 #startup-status.startup-screen { --boot-gold:#e8c47a;--boot-text:#ede7d8;--boot-dim:#aaa99f;--boot-line:rgba(232,196,122,.19);position:fixed;inset:0;z-index:100000;box-sizing:border-box;overflow:auto;padding:clamp(20px,6vw,70px);color:var(--boot-text);background:radial-gradient(ellipse at 30% 40%,#21202a 0,transparent 56%),#0b0e1a;font:calc(16px * var(--startup-scale,1))/1.65 system-ui,-apple-system,'Microsoft YaHei',sans-serif;isolation:isolate }
 #startup-status.startup-screen[hidden] { display:none }
 .startup-screen *, .startup-screen *::before, .startup-screen *::after { box-sizing:border-box }
+.startup-screen [hidden] { display:none }
 .startup-frame { width:min(100%,960px);margin:max(0px,calc((100svh - 640px)/2 - 6vw)) auto 24px }
 .startup-brand { display:flex;align-items:center;gap:12px;margin-bottom:30px;color:var(--boot-gold);font-family:Georgia,'Songti SC',SimSun,serif;letter-spacing:.2em;font-size:.94em }
 .startup-brand::before { content:'✧';font-size:1.65em;line-height:1 }

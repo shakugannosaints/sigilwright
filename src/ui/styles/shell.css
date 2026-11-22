@@ -288,3 +288,5 @@
 .about-text { margin: 0; font-size: .78125rem; line-height: 1.7; color: var(--text-1); }
 .about-url { align-self: center; font-size: .71875rem; }
 a.btn { text-decoration: none; }
+.set-layout.set-layout-single { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.desktop-menu { display: grid; gap: 8px; }

@@ -146,10 +146,10 @@ export function App() {
   return (
     <SkinContext.Provider value={skin}><ShellDisplayProvider enabled={view !== 'title' && !progress && !cinematic}><div className={`app-root view-${view}`} inert={cinematic} aria-hidden={cinematic || undefined}>
       {view !== 'title'&&!progress && <><TopBar /><ResourceBar /></>}
-      <SaveStatusBar />
+      {!progress && <SaveStatusBar />}
       {onlineError && <div className="save-health warn" role="alert"><span>{t('game.prepare.failed')}</span><button className="btn ghost sm" onClick={online.retry}>{t('save.retry')}</button></div>}
       <main className="app-main" key={view === 'title' ? `title-${runtime.activeSaveSlot()}` : `view-${gameNonce}`}>
-        {progress?<div className="entry-placeholder"><span className="serif">{t('game.title')}</span><span>{t('save.entry.title')}</span></div>:<DisplayActivity active={!modal && !cinematic}>
+        {!progress && <DisplayActivity active={!modal && !cinematic}>
           <Suspense fallback={<div className="entry-placeholder" role="status">{t('nav.loading')}</div>}>
             {view === 'title' && <Title />}
             {view === 'blueprint' && <Blueprint />}

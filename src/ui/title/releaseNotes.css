@@ -59,3 +59,12 @@
   .release-copy-status { right: 20px; }
   .release-header h2 { font-size: 1.6875rem; }
 }
+.title-screen .ts-actions { animation: none; }
+.ts-menu { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.title-desktop .ts-layout { grid-template-columns: minmax(0, 1fr); width: min(760px, 100%); }
+.title-desktop .ts-center { position: static; }
+.title-desktop .ts-layout .emblem { width: min(30vh, 280px); height: min(30vh, 280px); }
+.title-desktop .ts-word, .title-desktop .ts-foot { animation: none; }
+.title-desktop .ts-layout { flex: 1 0 auto; padding-block: 16px; }
+.title-desktop .ts-layout .ts-center { min-height: 0; gap: clamp(12px, 3vh, 26px); }
+.title-desktop .ts-go { width: min(240px, 100%); min-height: 44px; justify-content: center; }

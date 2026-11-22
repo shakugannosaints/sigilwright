@@ -13,7 +13,7 @@ import { LanguagePicker } from '../shell/LanguagePicker'
 import { useReadingZoom } from '../kit/readingZoom'
 import { OtherGames } from './OtherGames'
 import { InstrumentPlate } from '../studio/InstrumentPlate'
-import { SaveStatusButton } from '../shell/SaveStatus'
+import { desktop } from '../desktop'
 
 const TAU = Math.PI * 2
 const S = 200
@@ -62,7 +62,6 @@ export function Title() {
   const setView = useUI(s => s.setView)
   const resumeStudio = useUI(s => s.resumeStudio)
   const setModal = useUI(s => s.setModal)
-  const [speedrun, setSpeedrun] = useState(false)
   const [entering,setEntering]=useState(false)
   const phase=saveStatus().phase
   const waiting=phase==='loading'||phase==='preparing'
@@ -73,7 +72,7 @@ export function Title() {
     setEntering(true)
     try {
     if (fresh) {
-      const result = await switchSaveSlotPersisted(activeSaveSlot(), speedrun ? 'speedrun' : 'normal')
+      const result = await switchSaveSlotPersisted(activeSaveSlot(), 'normal')
       if (!result.ok) { useUI.getState().toast({ tone: 'plain', titleKey: `settings.slots.${result.reason}` }); return }
     }
     audioContext()
@@ -85,11 +84,9 @@ export function Title() {
     } finally {setEntering(false)}
   }
   return (
-    <><div className="view title-screen" {...reading}>
+    <><div className={`view title-screen${desktop ? ' title-desktop' : ''}`} {...reading}>
       <div className="ts-top">
         <LanguagePicker />
-        <SaveStatusButton />
-        <button className="btn ghost ts-settings" onClick={() => setModal({ kind: 'settings' })}><Icon name="settings" size={16} />{t('settings.title')}</button>
       </div>
       <div className="ts-layout">
       <div className="ts-center">
@@ -100,23 +97,29 @@ export function Title() {
           <div className="ts-tag serif">{t('flavor.title.tagline')}</div>
         </div>
         <div className="ts-actions">
-          {fresh && <label className="ts-speedrun"><input type="checkbox" checked={speedrun} onChange={e => setSpeedrun(e.target.checked)} />{t('speedrun.create')}</label>}
           <button className="btn primary ts-go" autoFocus disabled={entering||!canPlaySave()} onClick={enter}>
-            {t(waiting ? `save.status.${phase}` : entering ? 'save.status.preparing' : saved ? 'title.continue' : 'title.start')}
+            {t(entering && !waiting ? 'save.status.preparing' : saved ? 'title.continue' : 'title.start')}
             <Icon name="chevronRight" size={14} />
           </button>
           {saved && <span className="ts-meta mono">{t('title.playTime', { t: fmtDuration(game.state.life.playTime * 1000) })}</span>}
           <SpeedrunBadge />
           <span className="ts-save-label">{t('title.currentSave', { name: saveSlotName() || t('settings.slots.default', { n: activeSaveSlot() }) })}</span>
+          {desktop && saved && <span className="ts-meta">{t('settings.slots.last', { time: new Date(game.state.lastSeen).toLocaleString() })}</span>}
+          <div className="ts-menu">
+            <button className="btn ghost save-status-button" onClick={() => setModal({ kind: 'saves' })}>{t('settings.slots.title')}</button>
+            <button className="btn ghost ts-settings" onClick={() => setModal({ kind: 'settings' })}>{t('settings.title')}</button>
+            {desktop && <button className="btn ghost" onClick={() => desktop?.quit()}>{t('desktop.quit')}</button>}
+          </div>
           {!canPlaySave() && !waiting && <span className="ts-save-label warn">{t('settings.slots.unreadable')}</span>}
         </div>
       </div>
-      <ReleaseNotes />
+      {!desktop && <ReleaseNotes />}
       </div>
       <div className="ts-foot">
         <span className="mono faint">{APP_VERSION} · {t('title.build')}</span>
         <span className="spacer" />
+        {desktop && <button className="btn ghost sm" onClick={() => setModal({kind:'release-notes'})}>{t('ui.text.4538a730b7')}</button>}
       </div>
-    </div><OtherGames/></>
+    </div>{!desktop && <OtherGames/>}</>
   )
 }

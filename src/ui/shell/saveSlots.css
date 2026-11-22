@@ -43,3 +43,8 @@
 .save-compatibility-result{display:grid;gap:14px;margin-top:20px;padding-top:14px;border-top:1px solid var(--line-soft)}
 .save-compatibility-result select{max-width:100%}.save-compatibility-result ul,.save-heritage ul{max-height:240px;overflow:auto;overflow-wrap:anywhere}
 .save-heritage pre{max-height:280px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}.save-heritage .btn{margin:4px}
+.save-slot-picker { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.save-slot-picker .btn { display: grid; gap: 3px; height: auto; padding: 8px; overflow-wrap: anywhere; }
+.save-slot-picker [aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+.save-transfer { margin-block: 10px; }
+.save-transfer summary { cursor: pointer; padding: 8px 0; }

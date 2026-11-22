@@ -29,6 +29,9 @@ import { detectTouch } from '../kit/device'
 import { downloadText } from '../kit/download'
 import { importDesignInBackground, type ImportProgress } from '../studio/designImport'
 import { DesignShare } from '../share/DesignShare'
+import { ReleaseNotes } from '../title/ReleaseNotes'
+import { desktop } from '../desktop'
+import { editingText } from '../studio/actions'
 
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 export function Shell({ title, children, onClose, wide, className = '', acknowledgeOnly = false }: { title: ReactNode; children: ReactNode; onClose: () => void; wide?: boolean; className?: string; acknowledgeOnly?: boolean }) {
@@ -98,7 +101,7 @@ function Row({ label, children }: { label: ReactNode; children: ReactNode }) {
   return <div className="set-row"><span className="set-label" id={id}>{label}</span><span className="set-ctrl" role="group" aria-labelledby={id}>{children}</span></div>
 }
 
-function SettingsModal({ onClose, initialTab = 'general' }: { onClose: () => void; initialTab?: SettingsTab }) {
+function SettingsModal({ onClose, initialTab = 'general', savesOnly = false }: { onClose: () => void; initialTab?: SettingsTab; savesOnly?: boolean }) {
   useLocale()
   const s = useUI(x => x.settings)
   const set = useUI(x => x.setSettings)
@@ -106,6 +109,8 @@ function SettingsModal({ onClose, initialTab = 'general' }: { onClose: () => voi
   const setView = useUI(x => x.setView)
   const toast = useUI(x => x.toast)
   const [tab, setTab] = useState<SettingsTab>(initialTab)
+  const [fullscreen, setFullscreen] = useState(false)
+  useEffect(() => { void desktop?.isFullscreen().then(setFullscreen) }, [])
   useEffect(() => { setTab(initialTab) }, [initialTab])
   const content = useRef<HTMLDivElement>(null)
   useEffect(() => { content.current?.scrollTo({ top: 0 }) }, [tab])
@@ -158,8 +163,9 @@ function SettingsModal({ onClose, initialTab = 'general' }: { onClose: () => voi
   const L = game.state.life
   const p = (k: Partial<Settings>) => set(k)
   return (
-    <Shell title={t('settings.title')} onClose={onClose} wide className="settings-modal">
-      <div className="set-layout">
+    <Shell title={t(savesOnly ? 'settings.slots.title' : 'settings.title')} onClose={onClose} wide className="settings-modal">
+      <div className={`set-layout${savesOnly ? ' set-layout-single' : ''}`}>
+        {!savesOnly && <>
         <nav className="set-tabs set-nav" role="tablist" aria-label={t('settings.category')} aria-orientation="vertical" onKeyDown={event => {
           if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return
           event.preventDefault()
@@ -171,12 +177,15 @@ function SettingsModal({ onClose, initialTab = 'general' }: { onClose: () => voi
         </nav>
         <label className="set-category"><span>{t('settings.category')}</span><select className="field" aria-label={t('settings.category')} value={tab} onChange={event => setTab(event.target.value as SettingsTab)}>
           {tabs.map(k => <option key={k} value={k}>{t(`settings.tab.${k}`)}</option>)}
-        </select></label>
+        </select></label></>}
         <div className="set-content" id="settings-panel" role="tabpanel" aria-label={t(`settings.tab.${tab}`)} data-settings-panel={tab} ref={content}>
       {tab === 'speedrun' && <SpeedrunPanel />}
       {tab === 'general' && (
         <div className="set-sec">
           <div className="eyebrow">{t('settings.display')}</div>
+          {desktop && <Row label={t('desktop.display')}><select className="field" aria-label={t('desktop.display')} value={fullscreen ? 'fullscreen' : 'window'} onChange={e => { void desktop?.fullscreen(e.currentTarget.value === 'fullscreen').then(setFullscreen) }}>
+            <option value="window">{t('desktop.window')}</option><option value="fullscreen">{t('desktop.fullscreen')}</option>
+          </select></Row>}
           <Row label={t('settings.skin')}>
             <div className="skin-options" role="group" aria-label={t('settings.skin')}>
               {SKINS.map(skin => <button key={skin} type="button" data-choice={skin} aria-pressed={s.skin === skin} onClick={() => p({ skin })}>
@@ -223,31 +232,33 @@ function SettingsModal({ onClose, initialTab = 'general' }: { onClose: () => voi
       </div>}
       {tab === 'save' && (
         <div className="set-sec">
-          <div className="eyebrow">{t('settings.slots.title')}</div>
-          <SaveSlotsPanel />
+          <SaveSlotsPanel transfers={<>
+            <input ref={importFile} type="file" accept={SAVE_FILE_ACCEPT} hidden onChange={e => {
+              const file = e.currentTarget.files?.[0]
+              e.currentTarget.value = ''
+              if (file) void loadFile(file)
+            }} />
+            <button className="btn" disabled={readingFile} onClick={() => importFile.current?.click()}><Icon name="import" size={14} />{t(readingFile ? 'settings.import.reading' : 'settings.import.file')}</button>
+            {importErr === 'read' && <span className="warn" role="alert">{t('settings.import.file.bad')}</span>}
+          <details className="save-transfer"><summary>{t('desktop.transfer')}</summary>
           <div className="eyebrow">{t('settings.export')}</div>
           <div className="set-code">
             <textarea ref={exportField} className="field code" readOnly value={exportText} placeholder={t('settings.export.placeholder')} onFocus={e => e.target.select()} />
             <div className="set-code-acts">
               <button className="btn" disabled={!canPlaySave()} onClick={() => { const c = makeExport(); void copyText(c, exportField.current).then(ok => { if (mounted.current) toast({ tone: 'plain', titleKey: ok ? 'settings.export.done' : 'share.copy.failed' }) }) }}><Icon name="export" size={14} />{t('settings.export.do')}</button>
               <button className="btn" disabled={!canPlaySave()} onClick={downloadSave}><Icon name="export" size={14} />{t('settings.export.file')}</button>
-              <FileShareButton blob={exportText ? new Blob([exportText], { type: 'text/plain' }) : undefined} filename={`sigilwright-save-${activeSaveSlot()}.txt`} />
+              {!desktop && <FileShareButton blob={exportText ? new Blob([exportText], { type: 'text/plain' }) : undefined} filename={`sigilwright-save-${activeSaveSlot()}.txt`} />}
             </div>
           </div>
           <div className="eyebrow">{t('settings.import')}</div>
           <div className="set-code">
             <textarea className={`field code ${importErr ? 'bad' : ''}`} disabled={readingFile} value={importText} placeholder={t('settings.import.placeholder')} onChange={e => { setImportText(e.target.value); setImportErr(false) }} />
-            <input ref={importFile} type="file" accept={SAVE_FILE_ACCEPT} hidden onChange={e => {
-              const file = e.currentTarget.files?.[0]
-              e.currentTarget.value = ''
-              if (file) void loadFile(file)
-            }} />
             <div className="set-code-acts">
               <button className="btn" disabled={readingFile || !importText.trim()} onClick={() => requestImport(importText)}><Icon name="import" size={14} />{t('settings.import.do')}</button>
-              <button className="btn" disabled={readingFile} onClick={() => importFile.current?.click()}><Icon name="import" size={14} />{t(readingFile ? 'settings.import.reading' : 'settings.import.file')}</button>
-              {importErr && <span className="warn" role="alert">{t(importErr === 'read' ? 'settings.import.file.bad' : 'settings.import.bad')}</span>}
+              {importErr === 'invalid' && <span className="warn" role="alert">{t('settings.import.bad')}</span>}
             </div>
           </div>
+          </details></>} />
         </div>
       )}
       {tab === 'stats' && (
@@ -279,7 +290,7 @@ function SettingsModal({ onClose, initialTab = 'general' }: { onClose: () => voi
       )}
         </div>
       </div>
-      <div className="set-footer"><button className="btn" onClick={() => { saveNow(); onClose(); setView('title') }}><Icon name="moon" size={14} />{t('settings.toTitle')}</button></div>
+      {!savesOnly && <div className="set-footer"><button className="btn" onClick={() => { saveNow(); onClose(); setView('title') }}><Icon name="moon" size={14} />{t('settings.toTitle')}</button></div>}
     </Shell>
   )
 }
@@ -555,6 +566,14 @@ export function Modals() {
   const close = () => useUI.getState().setModal(null)
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (desktop && e.key === 'Escape' && !e.defaultPrevented && !e.repeat && !e.isComposing && !editingText(e.target)) {
+        // The active editor or dialog gets the first chance to consume Escape.
+        if (!useUI.getState().modal) window.setTimeout(() => {
+          const ui = useUI.getState()
+          if (!e.defaultPrevented && !ui.modal && !ui.performanceWarning && !ui.inkTransition && ui.view !== 'title') ui.setModal({ kind: 'game-menu' })
+        }, 0)
+        return
+      }
       if (e.key !== '?' || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return
       const tg = e.target as HTMLElement | null
       if (tg && (tg.tagName === 'INPUT' || tg.tagName === 'TEXTAREA' || tg.isContentEditable)) return
@@ -571,6 +590,17 @@ export function Modals() {
   if (!m) return performanceWarning ? <PerformanceWarningModal /> : null
   if (m.kind === 'keys') return <KeysModal onClose={close} />
   if (m.kind === 'settings') return <SettingsModal onClose={close} initialTab={m.tab} />
+  if (m.kind === 'saves') return <SettingsModal key="saves" onClose={close} initialTab="save" savesOnly />
+  if (m.kind === 'release-notes') return <Shell title={t('ui.text.4538a730b7')} onClose={close} wide><ReleaseNotes /></Shell>
+  if (m.kind === 'game-menu') return <Shell title={t('desktop.menu')} onClose={close}>
+    <div className="desktop-menu">
+      <button className="btn primary" onClick={close}>{t('desktop.resume')}</button>
+      <button className="btn" onClick={() => useUI.getState().setModal({kind:'saves'})}>{t('settings.slots.title')}</button>
+      <button className="btn" onClick={() => useUI.getState().setModal({kind:'settings'})}>{t('settings.title')}</button>
+      <button className="btn" onClick={() => { saveNow(); close(); useUI.getState().setView('title') }}>{t('settings.toTitle')}</button>
+      <button className="btn ghost" onClick={() => desktop?.quit()}>{t('desktop.quit')}</button>
+    </div>
+  </Shell>
   if (m.kind === 'save-recovery') return <SaveRecoveryModal onClose={close}/>
   if (m.kind === 'save-compatibility') return <Shell title={t('save.compatibility.title')} onClose={close} wide><SaveCompatibilityPanel raw={m.raw} sourceSlot={m.sourceSlot} onClose={close}/></Shell>
   if (m.kind === 'speedrun') return <Shell title={t('speedrun.name')} onClose={close} wide><SpeedrunPanel /></Shell>
