@@ -53,11 +53,24 @@
         }
       } catch { /* Storage can be unavailable before startup diagnostics run. */ }
     </script>
+    <script>
+      // This notice must work even if the entry module or one of its imports fails to load.
+      window.addEventListener('error', function entryFailed(event) {
+        const script = event.target
+        if (!(script instanceof HTMLScriptElement) || script.type !== 'module' || !script.src) return
+        document.documentElement.dataset.entryFailed = 'true'
+        window.removeEventListener('error', entryFailed, true)
+      }, true)
+    </script>
     <style id="startup-initial-theme">
       #startup-status{position:fixed;inset:0;z-index:100000;overflow:auto;box-sizing:border-box;padding:clamp(20px,6vw,70px);background:radial-gradient(ellipse at 30% 40%,#21202a,transparent 56%),#0b0e1a;color:#ede7d8;font:16px/1.65 system-ui,sans-serif}
       .startup-initial{box-sizing:border-box;max-width:760px;margin:10vh auto;padding:clamp(24px,5vw,48px);border:1px solid #e8c47a33;border-radius:16px;background:#12172c99}
       .startup-initial-brand{color:#e8c47a;letter-spacing:.18em;font:14px/1.6 Georgia,serif}.startup-initial h1{font:400 clamp(26px,4vw,36px)/1.4 Georgia,'Songti SC',SimSun,serif;letter-spacing:.05em}.startup-initial p{color:#c4c0b6;font-size:14px}
-      .startup-initial-bar{height:6px;background:#e8c47a19;margin:24px 0}.startup-initial-bar::after{content:'';display:block;width:25%;height:100%;background:#e8c47a88}
+      .startup-initial-bar{overflow:hidden;height:6px;background:#e8c47a19;margin:24px 0}.startup-initial-bar::after{content:'';display:block;width:25%;height:100%;background:#e8c47a88;animation:entry-wait 1.8s ease-in-out infinite alternate}
+      @keyframes entry-wait{to{transform:translateX(300%)}}
+      @media(prefers-reduced-motion:reduce){.startup-initial-bar::after{animation:none}}
+      .startup-initial .entry-error,html[data-entry-failed] .startup-initial .entry-wait,html[data-entry-failed] .startup-initial-bar{display:none}
+      html[data-entry-failed] .startup-initial .entry-error{display:block}
       .startup-initial a{display:inline-block;min-height:44px;box-sizing:border-box;padding:9px 16px;border:1px solid #e8c47a55;border-radius:7px;color:#e8c47a;text-decoration:none}.startup-initial a:focus-visible{outline:2px solid #6fe3ff;outline-offset:3px}
       html[data-skin] #startup-status{background-color:var(--skin-ground);background-image:var(--skin-grain);background-size:var(--skin-repeat);color:var(--skin-ink)}
       [data-skin] .startup-initial{border:1px solid var(--skin-line);border-top:4px solid var(--skin-trace);border-radius:0;background:var(--skin-board)}
@@ -74,7 +87,8 @@
       <div class="startup-initial">
         <div class="startup-initial-brand">✧ 法阵工学 · SIGILWRIGHT</div>
         <h1>正在启动游戏</h1>
-        <p>正在载入启动脚本 / Loading the startup script</p>
+        <p class="entry-wait">正在载入启动脚本 / Loading the startup script</p>
+        <p class="entry-error" role="alert">启动脚本加载失败。请重新载入页面。<br />The startup script failed to load. Reload the page to retry.</p>
         <div class="startup-initial-bar" role="progressbar" aria-label="等待启动脚本 / Waiting for the startup script"></div>
         <p>若等待过久，可重新载入页面。<br />You can reload the page if loading takes too long.</p>
         <a href="">重新载入 / Reload</a>

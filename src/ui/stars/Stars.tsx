@@ -1,5 +1,5 @@
 import { paintStarParams } from '../../core/paint/stars'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { SidePanel, usePanelLayout } from '../kit/SidePanel'
 import { useShellDisplay } from '../shell/ShellDisplay'
 import { MobileSheet } from '../kit/MobileSheet'
@@ -8,7 +8,7 @@ import { R } from '../../core/registry'
 import { fmt } from '../../core/math/format'
 import Decimal from 'break_eternity.js'
 import { listSeparator, t, useLocale } from '../../i18n'
-import { game } from '../runtime'
+import { game, saveNow } from '../runtime'
 import { useGameChange, useTicker, useUI } from '../store'
 import { Help, Tip, TipBody } from '../kit/Tip'
 import { Icon } from '../kit/Icon'
@@ -56,6 +56,22 @@ function ReforgeTiming({ gain }: { gain: Decimal }) {
   )
 }
 
+/** Phone panels scroll horizontally. Only a visible panel needs a recovery simulation. */
+function PanelForecast({ layer }: { layer: 'reforge' | 'ascend' | 'unity' }) {
+  const mobile = useDevice(s => s.mobile)
+  const host = useRef<HTMLDivElement>(null)
+  const [visible, setVisible] = useState(false)
+  const observe = mobile && typeof IntersectionObserver !== 'undefined'
+  useEffect(() => {
+    const panel = host.current?.parentElement
+    if (!observe || !panel) return
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting))
+    observer.observe(panel)
+    return () => observer.disconnect()
+  }, [observe])
+  return <div ref={host}>{(!observe || visible) && <PrestigeForecast layer={layer} />}</div>
+}
+
 function ReforgePanel({ pending }: { pending: boolean }) {
   useLocale()
   useTicker(4)
@@ -92,7 +108,7 @@ function ReforgePanel({ pending }: { pending: boolean }) {
           <button data-guide="reforge-go" className="btn primary" disabled={pending || !can} onClick={requestReforge}>{t('reforge.do')}</button>
         </div>
       </div>
-      <PrestigeForecast layer="reforge" />
+      <PanelForecast layer="reforge" />
     </div>
   )
 }
@@ -133,7 +149,7 @@ function AscendPanel({ pending }: { pending: boolean }) {
           })}>{t('ascend.do')}</button>
         </div>
       </div>
-      <PrestigeForecast layer="ascend" />
+      <PanelForecast layer="ascend" />
     </div>
   )
 }
@@ -171,11 +187,16 @@ function UnityPanel({ pending }: { pending: boolean }) {
           <span className="mono rf-num seal"><ResGlyph id="seal" size={16} />+{fmt(gain, nf)}</span>
           <button className="btn primary" disabled={pending || !can} onClick={() => setModal({
             kind: 'confirm', prestige: 'unity', titleKey: 'unity.confirm.title', bodyKey: 'unity.confirm.body', params: { n: fmt(gain, nf) }, confirmKey: 'unity.confirm.go',
-            onConfirm: () => { if (game.unify().gt(0)) sfx('reforge') },
+            onConfirm: () => {
+              if (game.unify().gt(0)) {
+                saveNow()
+                sfx('reforge')
+              }
+            },
           })}>{t('unity.do')}</button>
         </div>
       </div>
-      <PrestigeForecast layer="unity" />
+      <PanelForecast layer="unity" />
     </div>
   )
 }
