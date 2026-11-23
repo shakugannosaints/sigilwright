@@ -22,7 +22,7 @@ export interface BoundaryIndex {
   polygons: BoundaryEntity[]
   stars: BoundaryEntity[]
   byId: Map<string, BoundaryEntity>
-  owners: Map<string, string[]>
+  owners: Map<string, BoundaryEntity[]>
   polygonBuckets: Map<string, BoundaryEntity[]>
   strokes: (StraightSpan & { id: string; sourceIds: string[] })[]
   strokeIds: Map<string, string[]>
@@ -115,8 +115,16 @@ export function boundaryIndex(f: BoundarySource): BoundaryIndex {
       add({ family: 'circle', curves: [{ t: 'circle', c: p.c, r: p.r }], vertices: [], anchorPoints: [], snaps: [],
         center: p.c, radius: p.r, size: p.r, extent: len(p.c) + p.r }, p.sourceIds, direct, p.curves)
     }
-    const owners = new Map<string, string[]>()
-    for (const e of outlines) for (const id of e.sourceIds) owners.set(id, [...(owners.get(id) ?? []), e.id])
+    const byId = new Map(outlines.map(e => [e.id, e]))
+    const owners = new Map<string, BoundaryEntity[]>()
+    for (const outline of outlines) {
+      const owner = byId.get(outline.id)!
+      for (const id of outline.sourceIds) {
+        const candidates = owners.get(id)
+        if (!candidates) owners.set(id, [owner])
+        else if (!candidates.includes(owner)) candidates.push(owner)
+      }
+    }
     const polygonBuckets = new Map<string, BoundaryEntity[]>()
     for (const e of outlines.filter(e => e.polygon)) {
       const bounds = contour(e.geom.curves).bounds
@@ -128,11 +136,17 @@ export function boundaryIndex(f: BoundarySource): BoundaryIndex {
       while (sourceNames.has(id)) id += ':'
       return { ...span, id, sourceIds: spanSources(span) }
     })
+    // Every crossing of a stroke starts from the same ordered outline candidates.
+    for (const stroke of strokes) {
+      const candidates = [...new Set(stroke.sourceIds.flatMap(id => owners.get(id) ?? []))]
+      if (candidates.length) owners.set(stroke.id, candidates)
+    }
     const index: BoundaryIndex = { outlines, polygons: outlines.filter(e => e.polygon), stars: outlines.filter(e => e.geom.star),
-      byId: new Map(outlines.map(e => [e.id, e])), owners, polygonBuckets, strokes, strokeIds: new Map(strokes.map(s => [s.id, s.sourceIds])), circular }
+      byId, owners, polygonBuckets, strokes, strokeIds: new Map(strokes.map(s => [s.id, s.sourceIds])), circular }
     const bytes = key.length * 2 + outlines.reduce((n, e) => n + 200 + (e.geom.curves.length + e.contactCurves.length) * 64 + e.sourceIds.length * 40, 0)
       + strokes.reduce((n, s) => n + 160 + s.fragments.length * 96 + s.sourceIds.length * 40, 0)
       + circular.reduce((n, s) => n + 200 + s.path.length * 32 + s.curves.length * 64 + s.sourceIds.length * 40, 0)
+      + [...owners].reduce((n, [id, candidates]) => n + 80 + id.length * 2 + candidates.length * 8, 0)
     entry = { index, bytes }
     if (bytes <= 8 * 1024 * 1024) {
       shared.set(key, entry); retained += bytes
@@ -170,15 +184,22 @@ export function boundaryHighlights(f: Features, ids: string[]): string[] {
 /** Provenance is not membership: a source's other edges may lie elsewhere. */
 export function boundaryMembership(index: BoundaryIndex, p: { p: V2; ids: string[] }, tol: number): string[] {
   tol = incidenceTolerance(tol)
-  return [...new Set(p.ids.flatMap(id => {
-    const sources = index.strokeIds.get(id) ?? [id]
-    const candidates = [...new Set(sources.flatMap(source => index.owners.get(source) ?? []))]
-    const owners = candidates
-      .filter(owner => index.byId.get(owner)!.contactCurves.some(c => distToCurve(p.p, c) <= tol))
+  const members = new Set<string>()
+  for (const id of p.ids) {
+    const candidates = index.owners.get(id)
+    let matched = false, ownOutline = false
+    if (candidates) for (const owner of candidates) {
+      if (owner.id === id) ownOutline = true
+      if (owner.contactCurves.some(c => distToCurve(p.p, c) <= tol)) {
+        members.add(owner.id)
+        matched = true
+      }
+    }
     // Keep a proved raw contact outside its reconstructed outlines. Its identity
     // cannot masquerade as an outline that just rejected actual membership.
-    return owners.length ? owners : candidates.includes(id) ? [] : [id]
-  }))]
+    if (!matched && !ownOutline) members.add(id)
+  }
+  return [...members]
 }
 export function coreBoundary(f: Features, core: Core, index = boundaryIndex(f)): BoundaryEntity | undefined {
   const cache = coreScopes.get(f)
