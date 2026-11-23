@@ -6,8 +6,9 @@ import { emptyDoc } from '../src/core/sigil/types'
 import { PreviewEngine, unpackPreview } from '../src/ui/studio/preview'
 import { serialize } from '../src/core/save/save'
 import { R } from '../src/core/registry'
-import { analyze } from '../src/core/sigil/analyze'
+import * as analysis from '../src/core/sigil/analyze'
 import { curveSampleDocument } from '../src/content/economy/subarray-samples'
+import { addShape } from '../src/core/sigil/ops'
 
 afterEach(() => vi.restoreAllMocks())
 
@@ -17,12 +18,26 @@ describe('sidebar curve benchmark matches unity', () => {
   it('keeps the full-analysis score while skipping irrelevant named-pattern recognition', () => {
     const g = new Game(newState()), doc = recipe(), ctx = g.trialCtx({ capacity: 80 } as Parameters<Game['trialCtx']>[0])
     const plain = { ...doc, shapes: doc.shapes.filter(s => !['arc', 'curve'].includes(R.primitives.must(s.prim).family)) }
-    const full = analyze(doc, ctx), base = analyze(plain, ctx)
+    const full = analysis.analyze(doc, ctx), base = analysis.analyze(plain, ctx)
     const contribution = Math.max(0, full.total - base.total)
     const detectors = R.named.all().map(def => vi.spyOn(def, 'detect'))
     const q = g.curveQuality(doc)
     expect(q).toEqual({ contribution, share: contribution / full.total, total: full.total, eligible: true })
     for (const detector of detectors) expect(detector).not.toHaveBeenCalled()
+  })
+  it('reuses the comparison after a curve-only edit and recalculates it after a straight-stroke edit', () => {
+    const g = new Game(), doc = recipe()
+    const curved = addShape(doc, 'arc', { x1: -.3, y1: .4, x2: .3, y2: .4, h: .08 }).doc
+    const changed = addShape(curved, 'tri', { cx: .66, cy: .58, R: .08, rot: .2 }).doc
+    const solve = vi.spyOn(analysis, 'analyze')
+    g.curveQuality(doc)
+    const edited = g.curveQuality(curved), withTriangle = g.curveQuality(changed)
+    const comparisons = solve.mock.calls.map(([drawing]) => drawing).filter(drawing =>
+      drawing.shapes.every(s => !['arc', 'curve'].includes(R.primitives.must(s.prim).family)))
+    expect(comparisons).toHaveLength(2)
+    expect(comparisons[1].shapes).toHaveLength(comparisons[0].shapes.length + 1)
+    expect(edited).toEqual(new Game().curveQuality(curved))
+    expect(withTriangle).toEqual(new Game().curveQuality(changed))
   })
   it('reports the verified recipe and matches the saved-design gate', () => {
     const state = newState(); state.ward = 4; state.research.push('r.arc')

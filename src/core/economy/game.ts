@@ -99,6 +99,7 @@ const clone = <T>(x: T): T => JSON.parse(JSON.stringify(x))
 export const PREPARED_PRODUCTION_LIMIT = 128, PREPARED_PRODUCTION_BYTES = 8 * 1024 * 1024
 
 const PREPARED_SAVE=Symbol('prepared save')
+const CURVE_BENCHMARK_CACHE_BYTES = 4_000_000
 export class Game {
   state: GameState
   readonly bus = new EventBus<GameEvents>()
@@ -1930,6 +1931,7 @@ export class Game {
   private curveP = 0
   private curveScores = new Map<string, { key: string; q: number }>()
   private curveBenchmarks = new Map<string, ReturnType<Game['curveQuality']>>()
+  private curveReference?: { key: string; total: number }
   private curveProofContexts = new WeakMap<ReturnType<Game['curveQuality']>, {context:string;bodies:string}>()
   private curveProofBodies = new WeakMap<SigilDoc,number>()
   private nextCurveProofBody=0
@@ -2061,12 +2063,12 @@ export class Game {
   }
   private keepCurveQuality(doc: SigilDoc, quality: ReturnType<Game['curveQuality']>): void {
     const key = this.curveQualityKey(doc)
-    if (key.length * 2 > 4_000_000) return
+    if (key.length * 2 > CURVE_BENCHMARK_CACHE_BYTES) return
     if (!this.curveBenchmarks.has(key)) this.curveBenchmarkWeight += key.length * 2
     const proof={...quality}
     this.curveProofContexts.set(proof,{context:this.economicContextKey(),bodies:this.curveProofBodyKey(doc)})
     this.curveBenchmarks.delete(key); this.curveBenchmarks.set(key, proof)
-    while (this.curveBenchmarks.size > 256 || this.curveBenchmarkWeight > 4_000_000) {
+    while (this.curveBenchmarks.size > 256 || this.curveBenchmarkWeight > CURVE_BENCHMARK_CACHE_BYTES) {
       const first = this.curveBenchmarks.keys().next().value!
       this.curveBenchmarkWeight -= first.length * 2; this.curveBenchmarks.delete(first)
     }
@@ -2080,7 +2082,13 @@ export class Game {
     const ctx = this.trialCtx({ capacity: 80 } as TrialDef)
     const a = analyze(doc, ctx, { namedFilter: () => false })
     const hasRule = a.kind === 'generator' && a.cores.some(c => c.muls.some(h => ['st.stream', 'st.width', 'st.petal', 'st.lock', 'st.growth'].includes(h.rule)))
-    const contribution = Math.max(0, a.total - analyze(plain, ctx, { namedFilter: () => false }).total)
+    // Without child references, curve-only edits share the same fixed comparison drawing.
+    const referenceKey = plain.shapes.some(s => s.prim === 'sub') ? undefined : JSON.stringify([plain.purpose, plain.shapes])
+    const reference = this.curveReference?.key === referenceKey ? this.curveReference : undefined
+    const baseTotal = reference?.total ?? analyze(plain, ctx, { namedFilter: () => false }).total
+    if (!reference && referenceKey && referenceKey.length * 2 <= CURVE_BENCHMARK_CACHE_BYTES)
+      this.curveReference = { key: referenceKey, total: baseTotal }
+    const contribution = Math.max(0, a.total - baseTotal)
     const share = a.total > 0 ? contribution / a.total : 0
     const quality = { contribution, share, total: a.total, eligible: hasRule && share >= 0.2 }
     this.keepCurveQuality(doc, quality)
