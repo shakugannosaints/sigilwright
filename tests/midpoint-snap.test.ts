@@ -95,6 +95,16 @@ describe('midpoint targets and labels', () => {
     expect(snapPoint({ x: .001, y: .401 }, idx, options).kind).toBe('mid')
   })
 
+  it('keeps intersection candidates within the endpoint tolerance of a segment', () => {
+    const crossing = { x: .20005, y: .1 }
+    for (const [x1, x2] of [[-.3, .2], [.2, -.3]]) {
+      let doc = addShape(emptyDoc(), 'segment', { x1, y1: crossing.y, x2, y2: crossing.y }).doc
+      doc = addShape(doc, 'segment', { x1: crossing.x, y1: -.2, x2: crossing.x, y2: .3 }).doc
+      const hits = [...buildSnapIndex(doc).intersections!(crossing, 1e-6)]
+      expect(hits.some(hit => dist(hit, crossing) < 1e-12)).toBe(true)
+    }
+  })
+
   it('labels star crossing points as intersections and centers as centers', () => {
     for (const p of [{ n: 5, k: 2 }, { n: 7, k: 2 }, { n: 7, k: 3 }, { n: 8, k: 3 }]) {
       const d = addShape(emptyDoc(), 'star', { ...p, cx: .1, cy: .1, R: .5, rot: .23 }).doc

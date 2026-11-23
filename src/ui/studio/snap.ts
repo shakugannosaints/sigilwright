@@ -36,6 +36,19 @@ export interface SnapIndex {
   radii: number[]
 }
 
+type SnapBounds = [minX: number, minY: number, maxX: number, maxY: number]
+function segmentBodyBounds(curves: Curve[]): SnapBounds | undefined {
+  let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity
+  for (const c of curves) {
+    if (c.t !== 'seg') return undefined
+    // Use the rounded endpoint of the same clamped projection at t = 1.
+    const x = c.a.x + (c.b.x - c.a.x), y = c.a.y + (c.b.y - c.a.y)
+    minX = Math.min(minX, c.a.x, x); maxX = Math.max(maxX, c.a.x, x)
+    minY = Math.min(minY, c.a.y, y); maxY = Math.max(maxY, c.a.y, y)
+  }
+  return [minX, minY, maxX, maxY]
+}
+
 /** Build snap candidates from a document, excluding some shapes (e.g. the one being dragged). */
 export function buildSnapIndex(doc: SigilDoc, exclude: Set<string> = new Set(), geometry?: { s: ShapeDef; g: ShapeGeom }[]): SnapIndex {
   return measureMainThread('snap', () => {
@@ -43,7 +56,7 @@ export function buildSnapIndex(doc: SigilDoc, exclude: Set<string> = new Set(), 
     const vertices: V2[] = [{ x: 0, y: 1 }, { x: 1, y: 0 }, { x: 0, y: -1 }, { x: -1, y: 0 }]
     const curves: Curve[] = [WARD]
     const midpoints: V2[] = [], explicitIntersections: V2[] = []
-    const bodies: Curve[][] = [[WARD]]
+    const bodies: { curves: Curve[]; bounds?: SnapBounds }[] = [{ curves: [WARD] }]
     const radii: number[] = [1]
     const geoms = geometry ?? doc.shapes.flatMap(s => {
       const g = R.primitives.get(s.prim)?.geom(s.p)
@@ -56,7 +69,7 @@ export function buildSnapIndex(doc: SigilDoc, exclude: Set<string> = new Set(), 
         points.push(sn.p)
       }
       curves.push(...g.curves)
-      bodies.push(g.curves)
+      if (g.curves.length) bodies.push({ curves: g.curves, bounds: segmentBodyBounds(g.curves) })
       for (const c of g.curves) if (c.t === 'circle') radii.push(c.r)
       if (g.center && g.vertices.length > 2) radii.push(dist(g.center, g.vertices[0]))
     }
@@ -64,11 +77,24 @@ export function buildSnapIndex(doc: SigilDoc, exclude: Set<string> = new Set(), 
       for (const q of explicitIntersections) if (!p || dist(p, q) <= radius) yield q
       // An eligible intersection is on both nearby curves. Include the tolerance
       // band too: approximate tangencies / segment endpoints must still acquire.
-      const near = p && Number.isFinite(radius) ? bodies.map(body => body.filter(c =>
-        distToCurve(p, c) <= radius + 1e-4 * (c.t === 'ray' ? Math.max(1, len(c.d)) : 1) + 1e-9)) : bodies
-      const occupied = near.flatMap((body, i) => body.length ? [i] : [])
-      for (let i = 0; i < occupied.length; i++) for (let j = i + 1; j < occupied.length; j++)
-        for (const a of near[occupied[i]]) for (const b of near[occupied[j]]) for (const q of intersect(a, b, 1e-4))
+      const near: Curve[][] = []
+      if (p && Number.isFinite(radius)) {
+        const margin = radius + 1e-4 + 1e-9
+        for (const body of bodies) {
+          if (body.bounds) {
+            const [minX, minY, maxX, maxY] = body.bounds
+            if (minX - p.x > margin || p.x - maxX > margin || minY - p.y > margin || p.y - maxY > margin) continue
+          }
+          let matches: Curve[] | undefined
+          for (const c of body.curves) {
+            const limit = c.t === 'ray' ? radius + 1e-4 * Math.max(1, len(c.d)) + 1e-9 : margin
+            if (distToCurve(p, c) <= limit) (matches ??= []).push(c)
+          }
+          if (matches) near.push(matches)
+        }
+      } else for (const body of bodies) near.push(body.curves)
+      for (let i = 0; i < near.length; i++) for (let j = i + 1; j < near.length; j++)
+        for (const a of near[i]) for (const b of near[j]) for (const q of intersect(a, b, 1e-4))
           if (Math.hypot(q.x, q.y) < 1.6 && (!p || dist(p, q) <= radius)) yield q
     }
     radii.sort((a, b) => a - b)
