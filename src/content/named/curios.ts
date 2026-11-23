@@ -167,13 +167,15 @@ function union(f: Features, m: number): string[] | null {
   const ps = polys(f, 'tri', 'square', 'pent', 'hex', 'star')
   const at = atol(f)
   for (const a of ps) {
-    const g = ps.filter(b => nearV(b.c, a.c, f.tol) && Math.abs(b.R - a.R) <= f.tol)
-    if (g.length < 2) continue
-    const angles = (b: Poly) => b.vs.map(v => angleOf(sub(v, a.c)))
-    for (const phase of g.flatMap(angles)) {
+    const group = ps.filter(b => nearV(b.c, a.c, f.tol) && Math.abs(b.R - a.R) <= f.tol)
+    if (group.length < 2) continue
+    // All phases about this center test the same corner directions.
+    const directions = new Map(group.map(b => [b, b.vs.map(v => angleOf(sub(v, a.c)))]))
+    const angles = (b: Poly) => directions.get(b)!
+    for (const phase of group.flatMap(angles)) {
       // The construction combines at least two complete aligned outlines.
       // Off-grid noise must not make a lone m-point star count as a union.
-      const aligned = g.filter(b => angles(b).every(v => angleNear(v, phase, TAU / m, at)))
+      const aligned = group.filter(b => angles(b).every(v => angleNear(v, phase, TAU / m, at)))
       if (aligned.length < 2) continue
       const hit = directionSlots(aligned.flatMap(angles), m, at, phase)
       if (hit) return aligned.map(b => b.id)
