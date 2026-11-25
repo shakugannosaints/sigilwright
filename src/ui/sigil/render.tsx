@@ -269,6 +269,7 @@ export const NestedBitmapContents = memo(function NestedBitmapContents({ shapes,
 })
 
 export interface SigilThumbProps {
+  onBitmapReady?: (href: string, references: string) => void
   paper?: boolean
   drawingLookup?: (id:string)=>SigilDoc|undefined
   doc: SigilDoc
@@ -380,6 +381,11 @@ function CachedThumb(props: SigilThumbProps) {
   const key = JSON.stringify(['thumb', A.version, bitmapIdentity(doc), thumbAnalysisKey(analysis), version, size, ward, glow, stroke, inscription, props.frame, props.paper, [...colors.values()]])
   const hit = cachedBitmap(key)
   const [loaded, setLoaded] = useState<{ key: string; href: string }>()
+  const complete = hit?.href ?? (loaded?.key === key ? loaded.href : undefined)
+  const { onBitmapReady } = props
+  useEffect(() => {
+    if (complete && onBitmapReady) onBitmapReady(complete, version)
+  }, [complete, version, onBitmapReady])
   // A failed / cancelled raster keeps this finite immediate drawing. It never
   // falls back to an exponentially expanded live nested SVG.
   const placeholder = useMemo(() => hit?.href ?? loaded?.href ?? svgImage(renderToStaticMarkup(<SigilVector {...props}

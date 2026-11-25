@@ -753,7 +753,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
             <path key={c.core.id} d={polyPath(c.core.vertices)} fill={ELEMENT_COLOR[c.core.element]} fillOpacity={highlight.set.size && !c.core.shapeIds.some(id => highlight.set.has(id)) ? 0.02 : 0.07} stroke="none" />
           ))}
           {/* ward */}
-          <circle r={1} stroke="var(--gold)" strokeOpacity={highlight.set.has('ward') ? 1 : A.wardOpacity} strokeWidth={A.wardStroke} vectorEffect="non-scaling-stroke" />
+          <circle data-entry-ward="" r={1} stroke="var(--gold)" strokeOpacity={highlight.set.has('ward') ? 1 : A.wardOpacity} strokeWidth={A.wardStroke} vectorEffect="non-scaling-stroke" />
           {/* first-time ghost */}
           {firstTime && tool === 'tri' && !gesture && (
             <path className="ghost-breathe" d={curvesPath(R.primitives.must('tri').geom({ cx: 0, cy: 0, R: 1, rot: Math.PI / 2 }).curves)} stroke="var(--ley)" strokeOpacity={0.5} strokeDasharray="5 7" strokeWidth={sw} vectorEffect="non-scaling-stroke" />

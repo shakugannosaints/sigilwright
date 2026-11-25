@@ -91,6 +91,14 @@ describe('slot switching and the live studio', () => {
   })
   afterAll(() => { vi.unstubAllGlobals(); errors.mockRestore() })
 
+  it('opens a newly written normal slot immediately and prepares a returning slot', async () => {
+    expect(await runtime.switchSaveSlotPersisted(2, 'normal')).toEqual({ ok: true })
+    expect(deserialize(storage.getItem(saveSlotKey(2))!).flags.started).toBe(1)
+    expect(runtime.needsPreparedGame()).toBe(false)
+    expect(await runtime.switchSaveSlotPersisted(1)).toEqual({ ok: true })
+    expect(runtime.needsPreparedGame()).toBe(true)
+  })
+
   it('saves the current live drag and restores each slot’s own draft, progress and history', () => {
     canvas().commit(triangle())
     canvas().set({ name: '一号草稿' })

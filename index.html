@@ -43,9 +43,13 @@
     <script id="skin-before-paint">
       // Classic script: the selected paper is visible even if the game module never loads.
       try {
-        const skin = JSON.parse(localStorage.getItem('sigilwright.settings.v1') || '{}')?.skin
+        const settings = JSON.parse(localStorage.getItem('sigilwright.settings.v1') || '{}') || {}
+        const skin = settings.skin
+        const root = document.documentElement
+        if (settings.locale === 'en-US') root.lang = 'en-US'
+        if (settings.reduceMotion === true) root.setAttribute('data-entry-still', '')
+        if (typeof settings.fontScale === 'number') root.style.setProperty('--entry-scale', String(Math.min(1.5, Math.max(1, settings.fontScale))))
         if (['brass', 'blueprint', 'obsidian'].includes(skin)) {
-          const root = document.documentElement
           root.dataset.skin = skin
           const palette = getComputedStyle(root)
           document.querySelector('meta[name="theme-color"]').content = palette.getPropertyValue('--skin-paper').trim()
@@ -63,41 +67,45 @@
       }, true)
     </script>
     <script>if (location.protocol === 'sigilwright:') document.documentElement.dataset.desktop = ''</script>
+    <!-- entry-scene-style -->
     <style id="startup-initial-theme">
-      #startup-status{position:fixed;inset:0;z-index:100000;overflow:auto;box-sizing:border-box;padding:clamp(20px,6vw,70px);background:radial-gradient(ellipse at 30% 40%,#21202a,transparent 56%),#0b0e1a;color:#ede7d8;font:16px/1.65 system-ui,sans-serif}
-      .startup-initial{box-sizing:border-box;max-width:760px;margin:10vh auto;padding:clamp(24px,5vw,48px);border:1px solid #e8c47a33;border-radius:16px;background:#12172c99}
-      .startup-initial-brand{color:#e8c47a;letter-spacing:.18em;font:14px/1.6 Georgia,serif}.startup-initial h1{font:400 clamp(26px,4vw,36px)/1.4 Georgia,'Songti SC',SimSun,serif;letter-spacing:.05em}.startup-initial p{color:#c4c0b6;font-size:14px}
-      .startup-initial-bar{overflow:hidden;height:6px;background:#e8c47a19;margin:24px 0}.startup-initial-bar::after{content:'';display:block;width:25%;height:100%;background:#e8c47a88;animation:entry-wait 1.8s ease-in-out infinite alternate}
-      @keyframes entry-wait{to{transform:translateX(300%)}}
-      @media(prefers-reduced-motion:reduce){.startup-initial-bar::after{animation:none}}
-      .startup-initial .entry-error,html[data-entry-failed] .startup-initial .entry-wait,html[data-entry-failed] .startup-initial-bar{display:none}
-      html[data-entry-failed] .startup-initial .entry-error{display:block}
-      .startup-initial .entry-desktop{display:none}
-      html[data-desktop] .startup-initial .entry-web,html[data-desktop] .startup-initial .entry-error{display:none}
-      html[data-desktop][data-entry-failed] .startup-initial .entry-desktop{display:block}
-      .startup-initial a{display:inline-block;min-height:44px;box-sizing:border-box;padding:9px 16px;border:1px solid #e8c47a55;border-radius:7px;color:#e8c47a;text-decoration:none}.startup-initial a:focus-visible{outline:2px solid #6fe3ff;outline-offset:3px}
-      html[data-skin] #startup-status{background-color:var(--skin-ground);background-image:var(--skin-grain);background-size:var(--skin-repeat);color:var(--skin-ink)}
-      [data-skin] .startup-initial{border:1px solid var(--skin-line);border-top:4px solid var(--skin-trace);border-radius:0;background:var(--skin-board)}
-      [data-skin] .startup-initial-brand,[data-skin] .startup-initial h1{color:var(--skin-ink);font-family:system-ui,sans-serif;font-weight:650}
-      [data-skin] .startup-initial p{color:var(--skin-muted)}
-      [data-skin] .startup-initial-bar{background:var(--skin-chip)}[data-skin] .startup-initial-bar::after{background:var(--skin-trace)}
-      [data-skin] .startup-initial a{border-radius:0;border-color:var(--skin-trace);background:var(--skin-accent);color:#202426}
-      [data-skin] .startup-initial a:focus-visible{outline-color:var(--skin-trace)}
+      body { margin:0 }
+      #startup-status { position:fixed; inset:0; z-index:100000; }
+      #startup-status[hidden], .native-en, .entry-error, .native-retry { display:none }
+      html:lang(en) .native-zh { display:none }
+      html:lang(en) .native-en { display:inline }
+      html[data-entry-failed] .entry-wait { display:none }
+      html[data-entry-failed] .entry-error, html[data-entry-failed] .native-retry { display:block }
+      .startup-initial { color:var(--entry-muted); }
+      .startup-initial p { margin:.6em 0; }
+      .startup-initial a { color:var(--entry-gold); display:inline-flex; align-items:center; min-height:44px; }
+      .native-meter { width:72px; height:3px; background:repeating-linear-gradient(to right,var(--entry-gold) 0 12px,transparent 12px 18px); }
+      .startup-initial .native-retry { display:inline-flex; }
+      .entry-wait .native-meter { animation:native-wait 1.8s ease-in-out infinite alternate; }
+      @keyframes native-wait { to { opacity:.36 } }
+      @media(prefers-reduced-motion:reduce) { .entry-wait .native-meter { animation:none } }
+      html[data-entry-still] .entry-wait .native-meter { animation:none }
+      @media(max-aspect-ratio:6/5) { .native-meter { margin-inline:auto } }
     </style>
   </head>
   <body>
     <canvas id="game" aria-hidden="true"></canvas>
-    <section id="startup-status" role="status">
-      <div class="startup-initial">
-        <div class="startup-initial-brand">✧ 法阵工学 · SIGILWRIGHT</div>
-        <h1>正在启动游戏</h1>
-        <p class="entry-wait entry-web">正在载入启动脚本 / Loading the startup script</p>
-        <p class="entry-error" role="alert">启动脚本加载失败。请重新载入页面。<br />The startup script failed to load. Reload the page to retry.</p>
-        <div class="startup-initial-bar entry-web" role="progressbar" aria-label="等待启动脚本 / Waiting for the startup script"></div>
-        <p class="entry-web">若等待过久，可重新载入页面。<br />You can reload the page if loading takes too long.</p>
-        <a class="entry-web" href="">重新载入 / Reload</a>
-        <p class="entry-desktop" role="alert">无法启动游戏 / Could not start the game</p>
-        <a class="entry-desktop" href="">重试启动 / Retry startup</a>
+    <div id="entry-desk" aria-hidden="true" data-step="0">
+      <div class="desk-ground"></div><div class="desk-sheets"></div>
+      <div class="desk-instrument"><div class="desk-traveller"><!-- entry-dial --></div></div>
+    </div>
+    <section id="startup-status" class="entry-surface" role="status">
+      <div class="entry-layout startup-initial">
+        <header class="entry-word">
+          <div class="entry-brand"><span class="native-zh">SIGILWRIGHT</span><span class="native-en">法阵工学</span></div>
+          <h1><span class="native-zh">法阵工学</span><span class="native-en">Sigilwright</span></h1>
+          <p class="entry-tag"><span class="native-zh">以几何为文，以星辰为墨</span><span class="native-en">Geometry as script, stars as ink</span></p>
+        </header>
+        <div class="entry-controls">
+          <div class="entry-wait"><div class="native-meter"></div><p><span class="native-zh">正在载入启动脚本</span><span class="native-en">Loading the startup script</span></p></div>
+          <p class="entry-error" role="alert"><span class="native-zh">启动脚本加载失败。</span><span class="native-en">The startup script failed to load.</span></p>
+          <a class="native-retry" href=""><span class="native-zh">重新载入</span><span class="native-en">Reload</span></a>
+        </div>
       </div>
     </section>
     <div id="ui"></div>

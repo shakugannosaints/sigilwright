@@ -1,5 +1,8 @@
 # 技术交接
 
+- 启动和主菜单共用静态绘图台。Vite 把 `ui/title/entryScene.css` 和 `entryDial.svg` 内联到 HTML，原生启动守护按实际阶段描线，React 接手操作区。进入工坊的界环对齐实际画布，继续游戏时沿可见的蓝图连线描光，减少动态时直接切换。
+- 菜单作品在当前位可操作并绘制一帧后才读取。最多检查最近八幅，简单矢量限十八个基础图元。复杂作品以图纸角落的署名小样展示，复用阵图库已经完成的 PNG 缩略图，每位一张，独立于玩家存档。子阵版本、作品版本或皮肤失配时回退到合格的小图或默认图；关闭阵图预览时直接使用默认图。
+
 - Steam Windows x64 游戏目录用 `pnpm desktop:package` 生成。打包器使用同一份 `dist`、仓库图标和 Electron Windows x64 运行时，终端会打印输出目录。Steam 的启动项指向目录中的 `Sigilwright.exe`。本地资源由固定的 `sigilwright://game/` 来源提供，用于保持 IndexedDB、Worker 与更新后的存档来源一致。桌面数据在 `%APPDATA%/Sigilwright`，测试可加 `--user-data-dir=<绝对路径>` 隔离。退出由桌面壳请求渲染器保存并确认，再关闭窗口；系统强杀由既有日志与自动保存恢复。不要改变分发版本的存档来源或目录名。桌面和 Web 共享存档格式，正常窗口缩放与全屏模式由桌面壳管理。
 
 - 界面皮肤是设备偏好 `sigilwright.settings.v1.skin`，与存档位独立。「默认」使用原样式，缺失或无效的值也使用默认。启动首帧需要在 `index.html` 中同步读取偏好，那里定义的纸色、墨色和底纹也供启动诊断与游戏共用。常规页面使用 `ui/styles/skins.css` 的语义颜色。将颜色烘入像素的组件订阅 `SkinContext`，工坊经 `studioColor` 取得盘面墨色，玩家颜料和分享卡自选配色各自保留。浏览器回归可对本地生产预览运行 `node tools/audits/ui-skins.mjs <预览地址> [截图目录]`。

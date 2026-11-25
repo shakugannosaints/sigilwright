@@ -16,6 +16,7 @@ import { WardRite } from './shell/WardRite'
 import { TipLayer, useTipStore } from './kit/Tip'
 import { Guide } from './guide/Guide'
 import { Title } from './title/Title'
+import { presentEntryView } from './title/entryMotion'
 import { Studio } from './studio/Studio'
 import { createBackground, type Background } from './bg/background'
 import { SkinContext } from './skin'
@@ -98,7 +99,9 @@ function useShellEffects() {
     setSfxVolume(settings.sfx)
     document.documentElement.style.setProperty('--ui-scale', String(settings.uiScale))
     document.documentElement.style.setProperty('--font-scale', String(settings.fontScale))
+    document.documentElement.style.setProperty('--entry-scale', String(settings.fontScale))
     document.documentElement.classList.toggle('reduce-motion', settings.reduceMotion)
+    document.documentElement.toggleAttribute('data-entry-still', settings.reduceMotion)
     useDevice.getState().setPref(settings.layout)
   }, [settings])
   useEffect(() => installDeviceWatch(), [])
@@ -135,6 +138,8 @@ export function App() {
   const inkTransition = useUI(s => s.inkTransition)
   const cinematic=inkTransition
   const progress=useSyncExternalStore(onEntryProgress,getEntryProgress)
+  const preparing=progress!==null
+  useLayoutEffect(()=>presentEntryView(view,preparing),[view,preparing])
   const preparingBlueprint = view === 'blueprint' && progress !== null && progress.phase !== 'error'
   useEffect(() => {
     // Continue from a save can download the view in parallel with offline preparation.

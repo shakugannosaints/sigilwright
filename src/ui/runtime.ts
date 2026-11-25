@@ -425,7 +425,9 @@ export async function switchSaveSlotPersisted(id:SaveSlotId,newMode?:SaveMode):P
       else {slots.write(serialize(next.state),id);setSaveStatus(id,{phase:'saved',lastSaved:next.state.lastSeen})}
     }
     slots.select(id)
-    installGame(next,false,true)
+    // Only an existing save can have offline work to prepare. A newly written
+    // starting state is ready for the studio as soon as the slot is durable.
+    installGame(next,false,newMode === undefined && raw !== null)
     if(raw!==null&&newMode===undefined)backgroundSaves?.prime(id,next.state)
   } catch(error){stopTitleSimulation();saveFailed(error);return {ok:false,reason:'storage'}}
   finally {saveTransition=false;slotsChanged()}

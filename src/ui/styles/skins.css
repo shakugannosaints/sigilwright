@@ -52,10 +52,10 @@ html[data-skin] :is(.panel,.modal,.tip,.cmdbar,.m-sheet,.m-nav,.topbar,.resource
   border-radius:0; box-shadow:none; backdrop-filter:none; -webkit-backdrop-filter:none;
 }
 html[data-skin] :is(.panel,.modal,.tip,.guide-tip,.m-sheet,.m-sheet-head,.language-menu,.lib-acts,.page-search) { background:var(--skin-board) }
-html[data-skin] :is(.panel-title,.eyebrow,.tb-name,.tb-tab-label,.st-name,.ts-name,.an-group>.an-eyebrow) {
+html[data-skin] :is(.panel-title,.eyebrow,.tb-name,.tb-tab-label,.st-name,.an-group>.an-eyebrow) {
   font-family:var(--f-sans); font-weight:700; letter-spacing:.035em;
 }
-html[data-skin] :is(.eyebrow,.ts-eyebrow,.mono) { font-family:var(--f-sans); font-variant-numeric:tabular-nums }
+html[data-skin] :is(.eyebrow,.mono) { font-family:var(--f-sans); font-variant-numeric:tabular-nums }
 html[data-skin] .eyebrow { font-stretch:118%; letter-spacing:.12em }
 html[data-skin] .panel-title { border-top:2px solid var(--skin-line) }
 html[data-skin] :is(.btn,.tool,.side-panel-toggle,.resource-toggle,.tb-tab) { clip-path:var(--skin-button); border-radius:0 }
@@ -97,15 +97,6 @@ html[data-skin] .res-amt { font-weight:680 }
 html[data-skin] :is(.resource-toggle,.side-panel-toggle) { background:var(--skin-chip); color:var(--skin-ink) }
 html[data-skin] .m-nav .tb-tab.on { background:var(--skin-accent); color:#202426 }
 html[data-skin] .release-notes { background:var(--skin-board); border-radius:0; border-top:3px solid var(--skin-trace); box-shadow:none }
-html[data-skin] .ts-name { font-weight:770; letter-spacing:.13em; margin-right:-.13em }
-html[data-skin] .ts-eyebrow { font-weight:650; font-stretch:125%; letter-spacing:.38em; margin-right:-.38em }
-html[data-skin] .emblem { --gold:var(--skin-draw) }
-html[data-skin="blueprint"] .emblem { background-color:var(--skin-field); background-image:var(--skin-grain); background-size:var(--skin-repeat) }
-html[data-skin="obsidian"] .em-bezel { --gold:var(--skin-imprint) }
-html[data-skin="obsidian"] .emblem { --gold:#453e4c }
-html[data-skin] .em-ward { stroke-width:1.8 }
-html[data-skin] .em-fine { stroke-opacity:.6 }
-html[data-skin] .em-tick { stroke-opacity:.7 }
 
 /* Graph paper, archive pages, live maps and their fixed-colour SVG outlines. */
 html[data-skin] :is(.bp-node,.cx-node,.cx-rule,.al-rite,.wr-name,.ward-rite) { background:var(--skin-board); box-shadow:none }

@@ -24,8 +24,7 @@ try{
     await page.addInitScript(({en,large})=>localStorage.setItem('sigilwright.settings.v1',JSON.stringify({locale:en?'en-US':'zh-CN',fontScale:large?1.5:1,reduceMotion:true,music:0,sfx:0})),scenario)
     await page.goto(origin);const trigger=page.getByRole('button',{name:scenario.en?'My other games':'我的其他游戏',exact:true})
     await trigger.waitFor()
-    // Let the existing title entrance finish before visual comparisons.
-    await page.waitForTimeout(3500)
+    await page.evaluate(() => document.fonts.ready)
     check(`${scenario.name}: initially collapsed`,await trigger.getAttribute('aria-expanded')==='false')
     const overlaps=await page.evaluate(()=>{
       const a=document.querySelector('.other-games-trigger').getBoundingClientRect(),b=document.querySelector('.ts-go').getBoundingClientRect()
@@ -46,7 +45,7 @@ try{
     writeFileSync(resolve(output,`${scenario.name}.txt`),await panel.ariaSnapshot())
     await page.keyboard.press('Escape')
     check(`${scenario.name}: Escape collapses and restores focus`,await trigger.getAttribute('aria-expanded')==='false'&&await trigger.evaluate(el=>el===document.activeElement))
-    await trigger.click();await page.locator('.ts-top').click({position:{x:4,y:4}})
+    await trigger.click();await page.mouse.click(6,6)
     check(`${scenario.name}: outside press collapses`,await trigger.getAttribute('aria-expanded')==='false')
     if(scenario.name==='desktop'){
       await trigger.focus();await page.keyboard.press('Enter');await panel.waitFor()

@@ -44,6 +44,7 @@ export function SaveStatusBar() {
   const [busy,setBusy]=useState(false)
   const manage=useUI(s=>s.setModal)
   const modal=useUI(s=>s.modal),shown=useRef(''),slot=activeSaveSlot()
+  const title=useUI(s=>s.view==='title')
   useEffect(()=>{
     if(status.phase!=='blocked'){shown.current='';return}
     const key=`${slot}:${status.detail}`
@@ -55,6 +56,7 @@ export function SaveStatusBar() {
   // Ordinary writes use the fixed-size entry. Only recovery/loading states
   // occupy shell space; journal acknowledgement must not flash a new row.
   if(status.phase==='saved'||status.phase==='journal'||pending)return null
+  if(title && (status.phase==='loading'||status.phase==='preparing'))return null
   return <div className={`save-health ${warn?'warn':''}`} role={warn?'alert':'status'}>
     <span>{statusText(status)}</span>
     {warn&&status.detail&&<details className="save-health-cause"><summary>{t('save.damaged.cause')}</summary><code>{status.detail}</code></details>}

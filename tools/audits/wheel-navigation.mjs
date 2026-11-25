@@ -17,14 +17,16 @@ const prefs = async patch => { await page.evaluate(patch => window.__wheelAudit.
 async function view(value) {
   await page.evaluate(value => window.__wheelAudit.ui.getState().setView(value), value)
   await page.waitForSelector(`.app-root.view-${value}`)
-  if (value === 'title') await page.waitForFunction(() => ['.ts-word', '.ts-actions'].every(selector => {
+  if (value === 'title') await page.waitForFunction(() => ['.title-screen .entry-word', '.entry-menu'].every(selector => {
     const el = document.querySelector(selector)
     return el && Number(getComputedStyle(el).opacity) > .99
   }))
   await settle()
 }
 async function wheel(selector, delta = -160, key = 'Control', x = .5, y = .5) {
-  const rect = await page.locator(selector).first().boundingBox()
+  const target = page.locator(selector).first()
+  await target.scrollIntoViewIfNeeded()
+  const rect = await target.boundingBox()
   if (!rect) throw new Error(`Missing ${selector}`)
   await page.mouse.move(rect.x + Math.max(8, Math.min(rect.width - 8, rect.width * x)), rect.y + Math.max(8, Math.min(rect.height - 8, rect.height * y)))
   if (key) await page.keyboard.down(key)
@@ -49,6 +51,7 @@ try {
   await page.waitForSelector('[data-guide="nav-library"]')
   const baseline = await page.evaluate(() => ({ dpr: devicePixelRatio, scale: visualViewport.scale }))
   await page.locator('[data-guide="nav-library"]').click()
+  await page.locator('.wiki-reader').waitFor()
   await settle()
   check('library is a peer of Codex', await page.locator('.app-root.view-library').count() === 1 && await page.locator('.cx-tabs').count() === 0)
   await wheel('.wiki-reader')
@@ -82,7 +85,7 @@ try {
     ['codex', '.cx-research-canvas', '.cx-research-canvas .pan-content', 'style', .2],
     ['blueprint', '.react-flow__pane', '.react-flow__viewport', 'style', .5],
     ['studio', '.studio-canvas', '.studio-canvas svg g[transform]', 'transform', .5],
-    ['ley', '.ley-stage svg', '.ley-stage svg', 'viewBox', .3],
+    ['ley', '.ley-svg', '.ley-svg', 'viewBox', .3],
     ['stars', '.st-svg', '.st-svg', 'viewBox', .3],
   ]) {
     await view(name)
@@ -133,7 +136,7 @@ try {
   }, fontsBeforeReset))
   await page.keyboard.press('Escape')
   await view('title')
-  await wheel('.ts-center')
+  await wheel('.title-screen .entry-layout')
   check('home content resizes independently', (await reading())['page.title'] > 1)
   await view('library')
   await wheel('.topbar', -160)
@@ -191,8 +194,8 @@ try {
     await page.screenshot({ path: resolve(output, `${label}-stars.png`) })
     await view('title')
     await page.screenshot({ path: resolve(output, `${label}-home.png`) })
-    bounds = await rect('.ts-layout')
-    if (bounds.scrollW > bounds.clientW + 2) bounds.overflow = await page.locator('.ts-layout').evaluate(el => [...el.querySelectorAll('*')].filter(child => {
+    bounds = await rect('.title-screen')
+    if (bounds.scrollW > bounds.clientW + 2) bounds.overflow = await page.locator('.title-screen').evaluate(el => [...el.querySelectorAll('*')].filter(child => {
       const r = child.getBoundingClientRect(), p = child.parentElement.getBoundingClientRect()
       return r.width > p.width + 2 || child.scrollWidth > child.clientWidth + 2
     }).slice(0, 15).map(child => ({ class: child.className, width: child.clientWidth, scroll: child.scrollWidth })))

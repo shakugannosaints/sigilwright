@@ -268,15 +268,6 @@
 .is-mobile .st-panels .chip { white-space: nowrap; }
 .is-mobile .m-sheet { background: rgba(11, 14, 26, 0.97); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 
-/* Short viewports (phones in landscape): emblem beside the title. */
-@media (max-height: 520px) {
-  .ts-center { flex-direction: row; flex-wrap: wrap; align-content: center; gap: 12px 40px; padding: 0 24px; }
-  .ts-center .emblem { width: min(52vh, 220px); height: min(52vh, 220px); }
-  .ts-word { --title-name-size: 2.125rem; }
-  .ts-actions { flex-basis: 100%; }
-  .ts-foot { padding: 8px 14px calc(8px + var(--safe-b, 0px)); }
-}
-
 /* Mobile editing keeps its primary controls in a single, measured row. */
 .is-mobile { --topbar-h: 44px; --m-nav-h: 54px; --sheet-bar: 46px; }
 .is-mobile .topbar { min-height:44px; height:44px; gap:4px; padding:0 6px; }

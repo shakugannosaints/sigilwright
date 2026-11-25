@@ -7,7 +7,7 @@
 }
 .app-main { position: relative; flex: 1; min-height: 0; }
 .view { position: absolute; inset: 0; }
-.title-screen { animation: view-in 260ms var(--ease); }
+.app-root.view-title { background: transparent; }
 @keyframes view-in { from { opacity: 0; } }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -57,7 +57,6 @@
 .tb-right > .btn.icon { flex: none; }
 .language-picker { position: relative; flex: none; }
 .language-toggle { min-width: 36px; min-height: 36px; }
-.ts-top .language-toggle { min-width: 44px; min-height: 44px; }
 .language-menu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 30; min-width: 150px; padding: 6px; }
 .language-option { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 38px; padding: 8px 12px; border: 0; border-radius: 4px; background: transparent; color: var(--text-1); font: inherit; white-space: nowrap; cursor: var(--cursor-pointer, pointer); text-align: left; }
 .language-option:hover, .language-option:focus-visible { background: var(--gold-a1); }

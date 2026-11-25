@@ -1,5 +1,6 @@
 import { loadEnv } from 'vite'
 import { availableParallelism } from 'node:os'
+import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 
@@ -10,10 +11,18 @@ export default defineConfig(({ mode }) => {
   if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Invalid PORT')
   return {
     base: './',
-    plugins: [{ name: 'reload-game-rules', enforce: 'pre', handleHotUpdate({ file, server }) {
+    plugins: [{
+      name: 'inline-entry-scene',
+      transformIndexHtml: { order: 'pre', handler(html) {
+        if (!html.includes('<!-- entry-scene-style -->')) return html
+        const read = (file: string) => readFileSync(new URL(`./src/ui/title/${file}`, import.meta.url), 'utf8')
+        return html.replace('<!-- entry-scene-style -->', () => `<style id="entry-scene-style">${read('entryScene.css')}</style>`)
+          .replace('<!-- entry-dial -->', () => read('entryDial.svg'))
+      } },
+    }, { name: 'reload-game-rules', enforce: 'pre', handleHotUpdate({ file, server }) {
       // Registries and Game hooks are process-wide. Reload content atomically;
       // React HMR alone would accumulate hooks and alter the measured economy.
-      if (/\/src\/(core|content)\//.test(file.replaceAll('\\', '/'))) {
+      if (/\/src\/(core\/|content\/|ui\/title\/entry(?:Scene\.css|Dial\.svg)$)/.test(file.replaceAll('\\', '/'))) {
         server.ws.send({ type: 'full-reload' }); return []
       }
     } }, react()],

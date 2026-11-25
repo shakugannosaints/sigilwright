@@ -1,6 +1,6 @@
 import { GlossaryText } from '../kit/Tip'
 import { EDIT_ACTIONS } from '../studio/actions'
-import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
 import { APP_VERSION } from '../about'
 import { R } from '../../core/registry'
 import { visibleNamed } from '../../core/sigil/named-visibility'
@@ -29,9 +29,10 @@ import { detectTouch } from '../kit/device'
 import { downloadText } from '../kit/download'
 import { importDesignInBackground, type ImportProgress } from '../studio/designImport'
 import { DesignShare } from '../share/DesignShare'
-import { ReleaseNotes } from '../title/ReleaseNotes'
 import { desktop } from '../desktop'
 import { editingText } from '../studio/actions'
+
+const ReleaseNotes = lazy(() => import('../title/ReleaseNotes').then(m => ({default:m.ReleaseNotes})))
 
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 export function Shell({ title, children, onClose, wide, className = '', acknowledgeOnly = false }: { title: ReactNode; children: ReactNode; onClose: () => void; wide?: boolean; className?: string; acknowledgeOnly?: boolean }) {
@@ -591,7 +592,7 @@ export function Modals() {
   if (m.kind === 'keys') return <KeysModal onClose={close} />
   if (m.kind === 'settings') return <SettingsModal onClose={close} initialTab={m.tab} />
   if (m.kind === 'saves') return <SettingsModal key="saves" onClose={close} initialTab="save" savesOnly />
-  if (m.kind === 'release-notes') return <Shell title={t('ui.text.4538a730b7')} onClose={close} wide><ReleaseNotes /></Shell>
+  if (m.kind === 'release-notes') return <Shell title={t('ui.text.4538a730b7')} onClose={close} wide><Suspense fallback={<p role="status">{t('nav.loading')}</p>}><ReleaseNotes /></Suspense></Shell>
   if (m.kind === 'game-menu') return <Shell title={t('desktop.menu')} onClose={close}>
     <div className="desktop-menu">
       <button className="btn primary" onClick={close}>{t('desktop.resume')}</button>

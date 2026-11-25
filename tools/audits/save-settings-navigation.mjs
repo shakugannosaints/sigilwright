@@ -29,8 +29,8 @@ try {
     }, { locale, width })
     const prefix = `${locale}/${width}`
     check(`${prefix}: saved progress present`, await page.evaluate(async () => (await import('/src/ui/runtime.ts')).game.state.life.playTime >= 60))
-    check(`${prefix}: no title delete button`, await page.locator('.ts-foot button').count() === 0)
-    await page.locator('.save-health button').last().click()
+    check(`${prefix}: no title delete button`, await page.locator('.title-screen').getByRole('button',{ name: /删除|delete/i }).count() === 0)
+    await page.locator('.title-screen .save-status-button').click()
     await page.locator('.save-slots').waitFor()
     check(`${prefix}: management opens settings save tab`, await page.locator('[data-settings-panel]').getAttribute('data-settings-panel') === 'save')
     check(`${prefix}: import and export present`, await page.locator('.set-code textarea').count() === 2)
@@ -40,7 +40,7 @@ try {
     check(`${prefix}: normal settings opens interface tab`, await page.locator('[data-settings-panel]').getAttribute('data-settings-panel') === 'general')
     if (await page.locator('.set-category select').isVisible()) await page.locator('.set-category select').selectOption('save')
     else await page.locator('[data-settings-tab=save]').click()
-    check(`${prefix}: same save controls from settings`, await page.locator('.save-slot').count() === 3 && await page.locator('.set-code textarea').count() === 2)
+    check(`${prefix}: same save controls from settings`, await page.locator('.save-slot-picker button').count() === 3 && await page.locator('.set-code textarea').count() === 2)
     await page.locator('.save-slot-delete').first().click()
     check(`${prefix}: slot deletion still asks confirmation`, await page.locator('.modal-acts .danger').count() === 1)
     await page.keyboard.press('Escape')
@@ -53,7 +53,8 @@ try {
         const { useUI } = await import('/src/ui/store.ts')
         useUI.getState().setModal({ kind: 'settings', tab: 'save' })
       })
-      await page.locator('.save-slot').nth(1).locator('.save-slot-delete').click()
+      await page.locator('.save-slot-picker button').nth(1).click()
+      await page.locator('.save-slot-delete').click()
       await page.locator('.modal-acts .danger').click()
       await page.locator('.save-slots').waitFor()
       check('deleting inactive slot returns to settings save tab', await page.locator('[data-settings-panel]').getAttribute('data-settings-panel') === 'save')
@@ -62,7 +63,7 @@ try {
         return runtime.activeSaveSlot() === 1 && runtime.game.state.life.playTime >= 60
       }))
     } else {
-      await page.locator('.save-health button').last().click()
+      await page.locator('.title-screen .save-status-button').click()
       await page.locator('.save-slots').waitFor()
     }
     await page.screenshot({ path: resolve(output, `${locale}-${width}.png`) })

@@ -10,7 +10,7 @@ const languages: { value: Locale; label: string }[] = [
   { value: 'en-US', label: 'English' },
 ]
 
-export function LanguagePicker() {
+export function LanguagePicker({showLabel=false}:{showLabel?:boolean}={}) {
   const locale = useLocale()
   const setSettings = useUI(s => s.setSettings)
   const [open, setOpen] = useState(false)
@@ -24,7 +24,7 @@ export function LanguagePicker() {
       <button ref={trigger} type="button" className="btn ghost icon language-toggle"
         aria-label={t('settings.language')}
         aria-expanded={open} aria-controls={open ? id : undefined}
-        onClick={() => setOpen(v => !v)}><Icon name="globe" size={18} /></button>
+        onClick={() => setOpen(v => !v)}><Icon name="globe" size={18} />{showLabel && <span>{locale==='en-US'?'English':'简体中文'}</span>}</button>
     </Tip>
     {open && <div id={id} className="language-menu panel" role="group" aria-label={t('settings.language')}>
       {languages.map(language => <button key={language.value} type="button"

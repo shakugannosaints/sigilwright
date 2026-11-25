@@ -1,11 +1,10 @@
 import { regionCacheEntries, restoreRegionCache, type RegionCacheEntry } from '../core/geometry/regions'
 import type { CurveProofCacheEntry } from '../core/economy/game'
-import { GEOMETRY_CACHE_DATABASE } from '../core/save/storageNames'
+import { geometryCacheRecord } from './geometryCacheRecord'
 
 // Disposable optimization storage, separate from player saves. Independently
 // bounded physical/curve records replace old versions. The hashed worker URL versions all
 // solver/content dependencies; development builds never trust persisted facts.
-const DB = GEOMETRY_CACHE_DATABASE
 const MAX_TEXT_BYTES = 32 * 1024 * 1024
 interface StoredRegions { version: string; text: string; digest: string; count: number }
 export interface RegionStorageResult { ms: number; rows: number; status: 'hit'|'miss'|'saved'|'unavailable' }
@@ -53,37 +52,6 @@ async function unpackRows(version:string, stored:unknown,budget:number,limit:num
 
 /** Bounded wait: blocked/unavailable/quota failures must never block entry.
  * Late opens close themselves; timed-out writes are aborted. */
-function storage(write?:StoredRegions,key='physical'):Promise<unknown> {
-  return new Promise((resolve,reject)=>{
-    let db:IDBDatabase|undefined,tx:IDBTransaction|undefined,done=false
-    const finish=(error?:unknown,value?:unknown)=>{
-      if(done)return
-      done=true;clearTimeout(timer);db?.close()
-      if(error)reject(error);else resolve(value)
-    }
-    const timer=setTimeout(()=>{try{tx?.abort()}catch{/* already complete */}finish(new Error('Geometry cache storage timeout'))},1000)
-    try {
-      const open=indexedDB.open(DB,1)
-      open.onupgradeneeded=()=>open.result.createObjectStore('facts')
-      open.onerror=()=>finish(open.error)
-      open.onblocked=()=>finish(new Error('Geometry cache storage blocked'))
-      open.onsuccess=()=>{
-        db=open.result
-        if(done){db.close();return}
-        try {
-        db.onversionchange=()=>db?.close()
-        tx=db.transaction('facts',write?'readwrite':'readonly')
-        const request=write?tx.objectStore('facts').put(write,key):tx.objectStore('facts').get(key)
-        let value:unknown
-        request.onsuccess=()=>{value=request.result}
-        tx.oncomplete=()=>finish(undefined,value)
-        tx.onabort=()=>finish(tx?.error??new Error('Geometry cache transaction aborted'))
-        tx.onerror=()=>finish(tx?.error??new Error('Geometry cache transaction failed'))
-        }catch(error){finish(error)}
-      }
-    }catch(error){finish(error)}
-  })
-}
 const CURVE_TEXT_BYTES=2*1024*1024
 const record=(value:unknown):value is Record<string,unknown>=>!!value&&typeof value==='object'
 const nonnegative=(value:unknown):value is number=>typeof value==='number'&&Number.isFinite(value)&&value>=0
@@ -108,7 +76,7 @@ export class CurveProofStorage {
     if(this.loaded||!this.version)return {ms:0,rows:[]}
     this.loaded=true
     try {
-      const rows=await unpackStoredCurveProofs(this.version,await storage(undefined,'curves'))
+      const rows=await unpackStoredCurveProofs(this.version,await geometryCacheRecord('curves'))
       return {ms:performance.now()-start,rows}
     }
     catch{return {ms:performance.now()-start,rows:[]}}
@@ -119,7 +87,7 @@ export class CurveProofStorage {
     try {
       const record=await packStoredCurveProofs(this.version,rows)
       if(!record)return {ms:performance.now()-start,rows:0,status:'miss'}
-      await storage(record,'curves')
+      await geometryCacheRecord('curves',record)
       return {ms:performance.now()-start,rows:record.count,status:'saved'}
     }catch{return {ms:performance.now()-start,rows:0,status:'unavailable'}}
   }
@@ -132,7 +100,7 @@ export class RegionCacheStorage {
     if(this.loaded||!this.version)return {ms:0,rows:0,status:'miss'}
     this.loaded=true
     try {
-      const rows=await unpackStoredRegions(this.version,await storage())
+      const rows=await unpackStoredRegions(this.version,await geometryCacheRecord('physical'))
       restoreRegionCache(rows)
       return {ms:performance.now()-start,rows:rows.length,status:rows.length?'hit':'miss'}
     }catch{return {ms:performance.now()-start,rows:0,status:'unavailable'}}
@@ -143,7 +111,7 @@ export class RegionCacheStorage {
     try {
       const rows=regionCacheEntries(),record=await packStoredRegions(this.version,rows)
       if(!record)return {ms:performance.now()-start,rows:0,status:'miss'}
-      await storage(record)
+      await geometryCacheRecord('physical',record)
       return {ms:performance.now()-start,rows:record.count,status:'saved'}
     }catch{return {ms:performance.now()-start,rows:0,status:'unavailable'}}
   }

@@ -2,7 +2,7 @@ import { useDevice } from '../kit/device'
 import { openSheet } from '../kit/MobileSheet'
 import { noteMenuOpened } from '../kit/touch'
 import { openContextMenu } from '../kit/ContextMenu'
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import Decimal from 'break_eternity.js'
 import { R } from '../../core/registry'
 import type { GameState } from '../../core/economy/types'
@@ -10,7 +10,8 @@ import { GoalQueue } from '../codex/Projects'
 import { GrowthSummary } from '../codex/GrowthSummary'
 import { fmt } from '../../core/math/format'
 import { t, useLocale } from '../../i18n'
-import { game } from '../runtime'
+import { activeSaveSlot, game } from '../runtime'
+import { canDrawMenuDoc, keepMenuBitmap } from '../title/menuArtwork'
 import { useGameChange, useTicker, useUI, type BuyQty } from '../store'
 import { ELEMENT_COLOR, SigilThumb } from '../sigil/render'
 import { ELEMENTS } from '../../core/sigil/types'
@@ -72,6 +73,11 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
     return [{ id, design, analysis, rate, rates }]
   }), scope)
   const previews = useUI(s => s.settings.sigilPreviews !== false)
+  const skin = useUI(s => s.settings.skin), slot = activeSaveSlot()
+  const cover = game.state.designs[game.state.designOrder[game.state.designOrder.length - 1]], coverDoc = cover?.doc
+  const keepCover = useCallback((href: string, references: string) => {
+    if (cover && cover.doc === coverDoc && !canDrawMenuDoc(coverDoc)) keepMenuBitmap(slot, cover, skin, href, references)
+  }, [cover, coverDoc, slot, skin])
   const folderName=(f:{id?:string;name:string})=>f.name
   const rows = queryLibrary(entries, query, !previews)
   const rowsKey = JSON.stringify(rows.map(row => row.id))
@@ -253,7 +259,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
                 ], d.name)
               }}>
               {selecting && <span className="lib-check" aria-hidden="true">{selected.has(id) && <Icon name="check" size={12} />}</span>}
-              <SigilThumb doc={d.doc} analysis={a} size={46} />
+              <SigilThumb doc={d.doc} analysis={a} size={46} onBitmapReady={d === cover ? keepCover : undefined} />
               <div className="lib-meta">
                 {renaming === id ? (
                   <input className="field" autoFocus defaultValue={d.name} maxLength={24}

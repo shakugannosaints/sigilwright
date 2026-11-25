@@ -1,0 +1,70 @@
+<svg class="desk-dial emblem" viewBox="-200 -200 400 400" width="400" height="400" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="entry-rim" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="currentColor"/><stop offset=".28" stop-color="currentColor" stop-opacity=".91"/><stop offset=".51" stop-color="currentColor" stop-opacity=".26"/><stop offset=".82" stop-color="currentColor" stop-opacity=".86"/><stop offset="1" stop-color="currentColor" stop-opacity=".52"/>
+    </linearGradient>
+    <linearGradient id="entry-brass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop stop-color="#51493a"/><stop offset=".12" stop-color="#e1cfa5"/><stop offset=".25" stop-color="currentColor"/><stop offset=".63" stop-color="currentColor"/><stop offset=".9" stop-color="#76654f"/><stop offset="1" stop-color="#383932"/>
+    </linearGradient>
+    <radialGradient id="entry-knob" cx="33%" cy="24%" r="80%">
+      <stop stop-color="#eadaba"/><stop offset=".52" stop-color="currentColor"/><stop offset=".78" stop-color="#796951"/><stop offset=".9" stop-color="#d0bd97"/><stop offset="1" stop-color="#514538"/>
+    </radialGradient>
+    <path id="entry-ticks" d="M158.00 0.00l7.00 0.00M157.40 13.77l2.99 0.26M155.60 27.44l2.95 0.52M152.62 40.89l2.90 0.78M148.47 54.04l2.82 1.03M143.20 66.77l2.72 1.27"/>
+    <circle id="entry-pin" cx="0" cy="-150" r="1.9" fill="var(--entry-sheet)" stroke="currentColor" stroke-width=".75"/>
+    <pattern id="entry-ruler-marks" patternUnits="userSpaceOnUse" width="3" height="5"><path d="M0 0v2" stroke="#554a3a" stroke-width=".44"/></pattern>
+  </defs>
+  <g class="construction" stroke="currentColor" stroke-width=".45">
+    <path opacity=".34" stroke-dasharray="7 2.5 .8 2.5" d="M-191 0h382M-95.5-165.4l191 330.8M95.5-165.4l-191 330.8"/>
+    <g opacity=".32"><circle r="37.5"/><circle r="75"/><circle r="112.5"/>
+      <path d="M-185 29A150 150 0 0 1 46-5M-43 4A150 150 0 0 1 185 30M-126-69A150 150 0 0 0 126-69M-142 107A175 175 0 0 0 88 162"/>
+    </g>
+    <path stroke-width=".7" opacity=".56" d="M-198-172h10m-5-5v10m376 333h10m-5-5v10M184-172h10m-5-5v10m-387 333h10m-5-5v10"/>
+  </g>
+  <g class="desk-metal metal" stroke="currentColor">
+    <circle r="168" stroke="#101517" opacity=".48" stroke-width="6.5" transform="translate(.6 1.7)" stroke-dasharray="251 13" />
+    <circle r="168" stroke="url(#entry-rim)" stroke-width="5.4" stroke-dasharray="251 13"/>
+    <circle r="168" stroke="var(--entry-sheet)" stroke-width="3.2" stroke-dasharray="251 13"/>
+    <circle r="168" stroke-width=".35" stroke-dasharray="251 13"/>
+    <circle r="157.7" opacity=".62" stroke-width=".55"/>
+    <g stroke-width=".74" opacity=".9">
+      <use href="#entry-ticks" transform="rotate(0)"/>
+      <use href="#entry-ticks" transform="rotate(30)"/>
+      <use href="#entry-ticks" transform="rotate(60)"/>
+      <use href="#entry-ticks" transform="rotate(90)"/>
+      <use href="#entry-ticks" transform="rotate(120)"/>
+      <use href="#entry-ticks" transform="rotate(150)"/>
+      <use href="#entry-ticks" transform="rotate(180)"/>
+      <use href="#entry-ticks" transform="rotate(210)"/>
+      <use href="#entry-ticks" transform="rotate(240)"/>
+      <use href="#entry-ticks" transform="rotate(270)"/>
+      <use href="#entry-ticks" transform="rotate(300)"/>
+      <use href="#entry-ticks" transform="rotate(330)"/>
+    </g>
+    <g fill="currentColor" stroke="none" font-family="Georgia,serif" font-size="5.8" text-anchor="middle">
+      <text x="182" y="2">0°</text><text x="0" y="-180">90°</text><text x="-183" y="2">180°</text><text x="0" y="186">270°</text>
+    </g>
+  </g>
+  <circle class="desk-guide" r="150" stroke="currentColor" stroke-width=".55" opacity=".32"/>
+  <circle class="desk-ward" r="150" pathLength="1" stroke="currentColor" stroke-width="1.05" transform="rotate(-90)"/>
+  <g class="desk-sample" stroke="currentColor" stroke-linejoin="round">
+    <path class="desk-draft desk-upright" pathLength="1" d="M0-150 129.904 75H-129.904Z" stroke-width="1.04"/>
+    <g class="desk-finish secondary">
+      <path d="M0 150-129.904-75H129.904Z" stroke-width=".86" opacity=".83"/>
+      <circle r="75" stroke-width=".74"/>
+      <path d="M0-75 64.952-37.5V37.5L0 75-64.952 37.5v-75Z" stroke="var(--entry-pencil)" stroke-width=".66"/>
+      <use href="#entry-pin" transform="rotate(0)"/><use href="#entry-pin" transform="rotate(60)"/><use href="#entry-pin" transform="rotate(120)"/><use href="#entry-pin" transform="rotate(180)"/><use href="#entry-pin" transform="rotate(240)"/><use href="#entry-pin" transform="rotate(300)"/>
+    </g>
+  </g>
+  <svg id="entry-art" x="-168" y="-168" width="336" height="336" viewBox="0 0 336 336" overflow="visible"></svg>
+  <g class="desk-metal metal">
+    <g class="ruler">
+      <path transform="translate(.8 2.2)" fill="#141714" opacity=".48" d="M-20-5-8-6-4-8H8l4 3h148l19 4v2l-20 4H12L8 8H-4l-5-3h-11Z"/>
+      <path fill="url(#entry-brass)" d="M-20-5-8-6-4-8H8l4 3h148l19 4v2l-20 4H12L8 8H-4l-5-3h-11Z"/>
+      <path fill="#554b3d" d="M14-1.9h115l8 1.1-2 1.8-121 .8Z"/><path d="M15 2.1 134 .9" stroke="#d3bb90" stroke-width=".55"/>
+      <path fill="url(#entry-ruler-marks)" d="M15-4.8h117v3H15Z"/>
+      <path fill="url(#entry-brass)" stroke="#5d5549" stroke-width=".5" d="M141-8h13l3 3V6l-3 2h-13l-2-3v-9Z"/>
+      <circle r="8.9" fill="url(#entry-knob)"/><circle r="6.4" stroke="#72624c" stroke-width=".4"/><path d="m-3 1.4 6-2.8" stroke="#554b3c" stroke-width=".75"/>
+      <circle cx="150" r="3.7" fill="url(#entry-knob)"/><path d="m148.5.7 3-1.4" stroke="#54493a" stroke-width=".5"/>
+    </g>
+  </g>
+</svg>
