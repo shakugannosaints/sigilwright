@@ -6,6 +6,7 @@ import { DisplayActivity } from './DisplayActivity'
 import { useReadingZoom } from './readingZoom'
 import { Icon } from './Icon'
 import { t } from '../../i18n'
+import { useUI } from '../store'
 
 /**
  * Side panels on phones: a bottom drawer that rests as a one-line summary bar and opens to most of the
@@ -22,6 +23,11 @@ export const useSheets = create<SheetState>(set => ({
   open: {},
   set: (id, tab) => set(s => ({ open: { ...s.open, [id]: tab } })),
 }))
+const unsubscribe = useUI.subscribe((state, previous) => {
+  if (state.view !== previous.view) useSheets.setState({ open: {} })
+})
+if (import.meta.hot) import.meta.hot.dispose(unsubscribe)
+
 /** Open (or with `null` close) a drawer, e.g. so a tutorial step can point inside it. */
 export const openSheet = (id: string, tab: string | null = 'main') => useSheets.getState().set(id, tab)
 

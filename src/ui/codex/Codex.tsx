@@ -612,9 +612,6 @@ export function Codex() {
   const reduceMotion = useUI(s => s.settings.reduceMotion)
   const wasResearch = useRef(false)
   const projectsSelected = useSheets(s => s.open.codex === 'projects')
-  useEffect(() => () => {
-    if (useSheets.getState().open.codex) openSheet('codex', null)
-  }, [])
   const locale = useLocale()
   const gv = useGameChange()
   const focus = useUI(s => s.codexFocus)
