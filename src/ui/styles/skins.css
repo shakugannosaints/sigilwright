@@ -96,7 +96,6 @@ html[data-skin] .resource-cell { border-inline-end:1px solid var(--skin-hairline
 html[data-skin] .res-amt { font-weight:680 }
 html[data-skin] :is(.resource-toggle,.side-panel-toggle) { background:var(--skin-chip); color:var(--skin-ink) }
 html[data-skin] .m-nav .tb-tab.on { background:var(--skin-accent); color:#202426 }
-html[data-skin] .release-notes { background:var(--skin-board); border-radius:0; border-top:3px solid var(--skin-trace); box-shadow:none }
 
 /* Graph paper, archive pages, live maps and their fixed-colour SVG outlines. */
 html[data-skin] :is(.bp-node,.cx-node,.cx-rule,.al-rite,.wr-name,.ward-rite) { background:var(--skin-board); box-shadow:none }

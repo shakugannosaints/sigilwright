@@ -57,10 +57,12 @@ export function ReleaseNotes() {
       setCopyState('manual')
     }
   }
-  return <aside className="release-notes" aria-labelledby="release-title">
+  return <article className="release-notes" aria-labelledby="release-title">
     <header className="release-header">
-      <div className="release-kicker"><span>{t('ui.text.4538a730b7')}</span><time dateTime={release.date.replaceAll('.', '-')} className="mono">{release.date}</time></div>
-      <h2 className="serif" id="release-title" aria-live="polite">{release.title}</h2>
+      <div className="release-heading">
+        <h2 className="serif" id="release-title" aria-live="polite">{release.title}</h2>
+        <time dateTime={release.date.replaceAll('.', '-')} className="release-date mono">{release.date}</time>
+      </div>
       <p><GlossaryText>{release.intro}</GlossaryText></p>
       {'notice' in release && <div className="release-notice" role="note" aria-label={noticeTitle}><strong>{noticeTitle}</strong><p>{release.notice}</p></div>}
       {'researchNotice' in release && <div className="release-notice" role="note" aria-label={t('ui.text.3ea90013b0')}><strong>{t('ui.text.3ea90013b0')}</strong><p>{release.researchNotice}</p></div>}
@@ -85,5 +87,5 @@ export function ReleaseNotes() {
       <button className="btn ghost sm" onClick={copyGroup} aria-label={t('ui.text.f5ac4b54c2')}>{copyState === 'copied' ? t('share.copied') : t('ui.text.f596ae9e05')}<Icon name={copyState === 'copied' ? 'check' : 'copy'} size={14} /></button>
       <span className="release-copy-status" role="status">{copyState === 'copied' ? t('ui.text.98bfa32ac5') : copyState === 'manual' ? t('ui.text.7379d50312') : ''}</span>
     </footer>
-  </aside>
+  </article>
 }
