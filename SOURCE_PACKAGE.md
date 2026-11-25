@@ -11,6 +11,8 @@
 
 ## 源码包内容
 
+包内的 `desktop/` 包含 Windows 桌面版入口、预加载脚本和图标。在 Windows x64 上安装依赖后，可用 `pnpm desktop:package` 构建桌面版。
+
 默认生成 `sigilwright-0.5.0.0-source-deploy-<提交号>.zip`，包含全部游戏源码、构建脚本、字体、音乐、分享图片和运行资源，可独立解压后安装、构建。排除 `.git`、`node_modules`、`dist`、测试、开发工具及历史审查输入。每个包附 SHA-256 校验和及 Git blob 文件清单。
 
 `pnpm source:package` 从干净的已提交 HEAD 导出部署包；`--mode sync` 复用已有 `public` 与 `assets`，不能独立构建；`--mode full` 保留开发、测试和历史验证输入。本地打包不执行 push 或部署，部署方法见 [docs/deployment.md](docs/deployment.md)。
