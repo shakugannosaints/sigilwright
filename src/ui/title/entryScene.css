@@ -20,7 +20,7 @@ html[data-skin="obsidian"] { --entry-pen: #ded3ef; --entry-tool: #aa99b6; }
   isolation: isolate;
 }
 #entry-desk[hidden] { display: none; }
-.desk-ground, .desk-sheets { position: absolute; inset: 0; }
+.desk-paper, .desk-ground, .desk-sheets { position: absolute; inset: 0; }
 .desk-ground { background: var(--entry-ground); }
 .desk-sheets::before, .desk-sheets::after {
   content: ""; position: absolute; left: 42%; top: -8%; width: 69%; height: 117%;
@@ -56,12 +56,11 @@ html[data-skin="obsidian"] { --entry-pen: #ded3ef; --entry-tool: #aa99b6; }
 #entry-desk[data-art-mode="vector"] .desk-sample { opacity: 0; }
 .desk-art { animation: entry-art-in 220ms ease-out both; }
 @keyframes entry-art-in { from { opacity: 0; } }
-#entry-desk[data-depart] { z-index: 3; }
-#entry-desk[data-depart] :is(.desk-ground,.desk-sheets,.desk-metal,.desk-sample,.construction,.desk-art) { opacity: 0; transition: opacity 200ms ease-out; }
-#entry-desk[data-depart] .ruler { transform: rotate(-28deg); }
-#entry-desk[data-depart="studio"] .desk-sample { opacity: 1; }
-#entry-desk[data-depart="studio"] .desk-sample .secondary { opacity: 0; transition: opacity 150ms; }
-#entry-desk[data-depart="studio"] .desk-upright { stroke-dasharray: .005 .007; }
+#entry-desk:is([data-phase="waiting"],[data-phase="landing"]) { z-index: 3; pointer-events: auto; }
+#entry-desk[data-phase] .ruler { transform: rotate(-78deg); transition: transform 850ms cubic-bezier(.32,.04,.19,1); }
+#entry-desk[data-phase] .desk-sheets::after { transform: rotate(.8deg); transition: transform 950ms cubic-bezier(.3,.1,.21,1); }
+#entry-desk[data-phase] :is(.desk-art,.desk-proof) { opacity: 0; animation: none; transition: opacity 190ms ease-in; }
+#entry-desk[data-phase="landing"] :is(.desk-metal,.construction,.desk-sample .secondary) { opacity: 0; transition: opacity 660ms ease-in; }
 .entry-surface { position: absolute; inset: 0; overflow: auto; overscroll-behavior: contain; box-sizing: border-box; color: var(--entry-ink); }
 .entry-layout {
   display: flex; flex-direction: column; justify-content: center; align-items: flex-start; box-sizing: border-box;

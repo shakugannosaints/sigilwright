@@ -2,6 +2,7 @@ import { useLocale } from '../i18n'
 import { ContextMenuHost, useSuppressNativeMenu } from './kit/ContextMenu'
 import { PinPill } from './codex/PinPill'
 import { lazy, Suspense, useEffect, useLayoutEffect, useSyncExternalStore } from 'react'
+import { createPortal } from 'react-dom'
 import { ELEMENT_COLORS } from '../core/elements'
 import { R } from '../core/registry'
 import { useUI } from './store'
@@ -16,7 +17,7 @@ import { WardRite } from './shell/WardRite'
 import { TipLayer, useTipStore } from './kit/Tip'
 import { Guide } from './guide/Guide'
 import { Title } from './title/Title'
-import { presentEntryView } from './title/entryMotion'
+import { EntryLanding, useEntryMotion } from './title/entryMotion'
 import { Studio } from './studio/Studio'
 import { createBackground, type Background } from './bg/background'
 import { SkinContext } from './skin'
@@ -139,7 +140,7 @@ export function App() {
   const cinematic=inkTransition
   const progress=useSyncExternalStore(onEntryProgress,getEntryProgress)
   const preparing=progress!==null
-  useLayoutEffect(()=>presentEntryView(view,preparing),[view,preparing])
+  const entry = useEntryMotion(view, preparing, progress?.phase === 'error')
   const preparingBlueprint = view === 'blueprint' && progress !== null && progress.phase !== 'error'
   useEffect(() => {
     // Continue from a save can download the view in parallel with offline preparation.
@@ -149,14 +150,16 @@ export function App() {
   const onlineError=useSyncExternalStore(online.subscribe,online.error)
   useShellBounds(`${view}:${!!progress}:${mobile}`)
   return (
-    <SkinContext.Provider value={skin}><ShellDisplayProvider enabled={view !== 'title' && !progress && !cinematic}><div className={`app-root view-${view}`} inert={cinematic} aria-hidden={cinematic || undefined}>
+    <SkinContext.Provider value={skin}><ShellDisplayProvider enabled={view !== 'title' && !progress && !cinematic && !entry.arrival}><div className={`app-root view-${view}`} inert={cinematic || !!entry.arrival} aria-hidden={cinematic || undefined}>
       {view !== 'title'&&!progress && <><TopBar /><ResourceBar /></>}
       {!progress && <SaveStatusBar />}
       {onlineError && <div className="save-health warn" role="alert"><span>{t('game.prepare.failed')}</span><button className="btn ghost sm" onClick={online.retry}>{t('save.retry')}</button></div>}
       <main className="app-main" key={view === 'title' ? `title-${runtime.activeSaveSlot()}` : `view-${gameNonce}`}>
-        {!progress && <DisplayActivity active={!modal && !cinematic}>
-          <Suspense fallback={<div className="entry-placeholder" role="status">{t('nav.loading')}</div>}>
-            {view === 'title' && <Title />}
+        {!progress && <DisplayActivity active={!modal && !cinematic && !entry.arrival}>
+          <Suspense fallback={entry.arrival
+            ? createPortal(<div className="entry-arrival-status" role="status">{t('nav.loading')}</div>, document.body)
+            : <div className="entry-placeholder" role="status">{t('nav.loading')}</div>}>
+            {view === 'title' && <Title onDepart={entry.begin} />}
             {view === 'blueprint' && <Blueprint />}
             {view === 'studio' && <Studio />}
             {view === 'ley' && <LeyMap />}
@@ -164,18 +167,19 @@ export function App() {
             {view === 'codex' && <Codex />}
             {view === 'library' && <div className="library-view"><Calculations /></div>}
             {view === 'stars' && <Stars />}
+            {entry.arrival && <EntryLanding destination={entry.arrival} finish={entry.finish} />}
           </Suspense>
         </DisplayActivity>}
       </main>
       {mobile && !progress && view !== 'title' && <BottomNav />}
-      {view !== 'title' && !progress && <Guide key={`guide-${gameNonce}`} />}
+      {view !== 'title' && !progress && <Guide key={`guide-${gameNonce}`} deferTip={!!entry.arrival} />}
       {!progress&&<PinPill />}
       <Toasts />
       {!progress&&<WardRite key={`ward-${gameNonce}`} />}
       <ContextMenuHost key={`context-${gameNonce}`} />
-      {progress?<EntryProgress progress={progress}/>:<Modals />}
-      {!progress&&<PageSearch />}
-      <TipLayer />
+      {progress?<EntryProgress progress={progress}/>:!entry.arrival && <Modals />}
+      {!progress && !entry.arrival && <PageSearch />}
+      {!entry.arrival && <TipLayer />}
     </div></ShellDisplayProvider></SkinContext.Provider>
   )
 }

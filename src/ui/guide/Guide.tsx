@@ -200,7 +200,7 @@ function stageCard(stage: number, nf: Parameters<typeof fmt>[1]) {
   useUI.getState().toast({ tone: 'gold', titleKey: 'guide.stageDone', bodyKey, params: { stage: stageName, ...params }, ttl: 4000 })
 }
 
-export function Guide() {
+export function Guide({deferTip = false}: {deferTip?: boolean}) {
   useLocale()
   useTicker(3)
   useGameChange()
@@ -280,7 +280,7 @@ export function Guide() {
   const tip: GuideTip | null = elsewhere
     ? { anchor: `nav-${step.view}`, key: 'guide.go', params: { view: t(`nav.${step.view}`) }, placement: 'bottom' }
     : step.tip?.(ctx) ?? null
-  const showTip = !!tip && !modal && !min && !hidden.has(step.id)
+  const showTip = !!tip && !deferTip && !modal && !min && !hidden.has(step.id)
   const prog = step.progress?.(ctx) ?? null
   const pos = stagePos(R.guide.all(), step.id)
   const ratio = prog ? Math.max(0, Math.min(1, prog.cur / Math.max(1e-9, prog.max))) : 0

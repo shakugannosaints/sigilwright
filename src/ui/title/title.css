@@ -7,7 +7,7 @@ html[data-skin] .app-root.view-title { background:transparent; }
 .entry-dial-hit:enabled:hover { cursor:var(--cursor-pointer,pointer); }
 .title-screen:has(.entry-dial-hit:enabled:hover) .ts-go::after { width:62%; }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  html:not(.reduce-motion) body:has(.title-screen :is(.ts-go,.entry-dial-hit):enabled:hover) #entry-desk:not([data-depart]) .ruler { transform:rotate(-19deg); }
+  html:not(.reduce-motion) body:has(.title-screen :is(.ts-go,.entry-dial-hit):enabled:hover) #entry-desk:not([data-phase]) .ruler { transform:rotate(-19deg); }
 }
 .title-screen .entry-layout { flex:1 0 auto; }
 .title-screen .entry-word,.title-screen .entry-controls { zoom:var(--reading-zoom,1); }
@@ -55,7 +55,13 @@ html[data-skin] .app-root.view-title { background:transparent; }
   margin-top:5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
   font:400 clamp(10px,.78vw,15px)/1.35 var(--entry-serif); letter-spacing:.06em;
 }
-#entry-desk[data-depart] .desk-proof { visibility:hidden; }
+#entry-desk[data-phase="preparing"] ~ #ui .app-root { background:transparent; }
+#entry-desk[data-phase="preparing"] ~ #ui .modal-back { animation:entry-status-in 150ms ease-out 240ms backwards; }
+.entry-arrival-status {
+  position:fixed; z-index:4; left:var(--entry-left); bottom:5%; color:var(--entry-ink);
+  font:400 1rem/1.5 var(--entry-sans); animation:entry-status-in 180ms ease-out 450ms backwards;
+}
+@keyframes entry-status-in { from { opacity:0; } }
 .entry-wire { fill:none; stroke:var(--ley); stroke-width:3; stroke-dasharray:.25 1; pointer-events:none; }
 @media (max-aspect-ratio:6/5) {
   .entry-dial-hit { left:50%; }

@@ -11,16 +11,17 @@ import { useReadingZoom } from '../kit/readingZoom'
 import { useSigilPreviews } from '../kit/PreviewPolicy'
 import { OtherGames } from './OtherGames'
 import { desktop } from '../desktop'
-import { beginEntryMotion } from './entryMotion'
+import { leaveEntryMenu, type EntryDestination } from './entryMotion'
 import { TitleArtwork } from './TitleArtwork'
 import './title.css'
 
-export function Title() {
+export function Title({onDepart}: {onDepart?: (destination: EntryDestination) => void}) {
   const reading=useReadingZoom('page.title'), locale=useLocale()
   useSaveSlotsChange()
   const setModal=useUI(s=>s.setModal), skin=useUI(s=>s.settings.skin), nonce=useUI(s=>s.gameNonce)
   const previews=useSigilPreviews()
   const [entering,setEntering]=useState(false), enteringRef=useRef(false)
+  const menu=useRef<HTMLDivElement>(null)
   const {phase}=useSyncExternalStore(onSaveStatusChanged,saveStatus)
   const waiting=phase==='loading'||phase==='preparing', playable=canPlaySave()
   const fresh=canCreateActiveSave(), slot=activeSaveSlot()
@@ -35,12 +36,15 @@ export function Title() {
       }
       audioContext();startMusic();playTrack('workshop');sfx('open')
       const blueprint=saved&&!(game.state.studioDraft&&game.state.designOrder.length===0)
-      beginEntryMotion(blueprint?'blueprint':'studio')
+      if (!menu.current) return
+      const moving = onDepart && await leaveEntryMenu(menu.current)
+      if (!menu.current || !canPlaySave()) return
+      if (moving) onDepart(blueprint?'blueprint':'studio')
       if(blueprint)useUI.getState().setView('blueprint')
       else useUI.getState().resumeStudio()
     } finally {enteringRef.current=false;setEntering(false)}
   }
-  return <div className="view title-screen entry-surface" {...reading}>
+  return <div ref={menu} className="view title-screen entry-surface" {...reading}>
     <button type="button" className="entry-dial-hit" tabIndex={-1} aria-label={t(saved?'title.continue':'title.start')} disabled={entering||!playable} onClick={enter}/>
     <div className="entry-top"><LanguagePicker showLabel /></div>
     <div className="entry-layout">
