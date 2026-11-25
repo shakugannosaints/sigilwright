@@ -613,7 +613,7 @@ export function Codex() {
   const wasResearch = useRef(false)
   const projectsSelected = useSheets(s => s.open.codex === 'projects')
   useEffect(() => () => {
-    if (useSheets.getState().open.codex === 'projects') openSheet('codex', null)
+    if (useSheets.getState().open.codex) openSheet('codex', null)
   }, [])
   const locale = useLocale()
   const gv = useGameChange()

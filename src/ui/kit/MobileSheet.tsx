@@ -4,6 +4,8 @@ import { useDevice } from './device'
 import { sfx } from '../audio/sfx'
 import { DisplayActivity } from './DisplayActivity'
 import { useReadingZoom } from './readingZoom'
+import { Icon } from './Icon'
+import { t } from '../../i18n'
 
 /**
  * Side panels on phones: a bottom drawer that rests as a one-line summary bar and opens to most of the
@@ -68,7 +70,8 @@ export function MobileSheet({ id, peek, children, tabs, barAction, readingId, cl
             {tb.label}
           </button>
         ))}
-        {!active && barAction}
+        {active ? <button type="button" className="m-sheet-close" aria-label={t('common.close')}
+          aria-controls={`sheet-${id}-${active.id}`} onClick={() => toggle(active.id)}><Icon name="close" size={18} /></button> : barAction}
       </div>
       <div className="m-sheet-body" {...reading}>
         {list.map(tb => <div key={tb.id} id={`sheet-${id}-${tb.id}`} className="m-sheet-page" data-sheet-tab={tb.id}

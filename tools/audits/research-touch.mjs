@@ -100,6 +100,10 @@ try {
   await detailTab.tap()
   await page.locator('.m-sheet.open [data-sheet-tab="main"]').waitFor()
   check('details open from their own tab', await detailTab.getAttribute('aria-expanded') === 'true')
+  await page.locator('[data-sheet="codex"] .m-sheet-close').tap()
+  await page.locator('.m-sheet.open').waitFor({ state: 'detached' })
+  check('close dismisses details directly', await detailTab.getAttribute('aria-expanded') === 'false')
+  await detailTab.tap()
   await detailTab.tap()
   await page.waitForTimeout(250)
   const b = await canvas.boundingBox(), x = b.x + b.width / 2, y = b.y + b.height / 2
