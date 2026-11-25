@@ -90,16 +90,12 @@
 .cx-requirements { padding: 14px; border: 1px solid var(--ley-a3); border-radius: var(--r-3); background: var(--bg-2); display: flex; flex-direction: column; gap: 12px; font-size: .8125rem; color: var(--text-1); }
 .cx-requirements h3 { margin: 0; font-size: .875rem; color: var(--text-0); }
 .cx-requirement { line-height: 1.7; overflow-wrap: anywhere; }
-.cx-requirement-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 12px; }
-.cx-requirement.pending .cx-requirement-head { color: var(--gold); }
-.cx-requirement.done .cx-requirement-head { color: var(--ley); }
-.cx-requirement ul { margin: 6px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
-.cx-requirement .cx-requirement-checklist { list-style: none; padding-left: 0; }
-.cx-requirement-checklist li { display: flex; flex-direction: column; }
-.cx-requirement-status { display: flex; align-items: center; gap: 5px; color: var(--gold); font-weight: 600; }
+.cx-requirement-checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cx-requirement .cx-requirement-checklist { margin-top: 6px; }
+.cx-requirement-checklist li { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: baseline; overflow-wrap: anywhere; }
+.cx-requirement > p { margin: 6px 0 0; }
+.cx-requirement-status { display: flex; align-items: center; gap: 5px; color: var(--gold); font-weight: 600; white-space: nowrap; }
 .cx-requirement-checklist li[data-met="true"] .cx-requirement-status { color: var(--ley); }
-.cx-requirement-ref { display: inline-flex; align-items: baseline; gap: 4px; }
-.cx-requirement-ref.done { color: var(--ley); }
 .cx-research-ref { max-width: 100%; padding: 0; border: 0; background: none; color: var(--ley); font: inherit; line-height: 1.6; text-align: left; text-decoration: underline; text-underline-offset: .18em; overflow-wrap: anywhere; }
 .cx-research-ref:hover { color: var(--text-0); }
 

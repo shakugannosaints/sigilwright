@@ -35,7 +35,7 @@ import { usePageSearchSource, type SearchSource } from '../kit/PageSearch'
 import { codexSearchItems, ruleKnown, ruleStateKey } from './search'
 import { researchLayout, unifiedResearchNodes } from './researchLayout'
 import { researchExplanationAvailable, ruleHintAvailable, ruleRevealed } from '../kit/contentVisibility'
-import { researchFlagText, researchDescription, subThreeRequirementRows } from '../kit/researchRequirements'
+import { researchApplicationChecklist, researchDescription } from '../kit/researchRequirements'
 import { openWiki, referenceTargetForResearch, referenceTargetForRule, referenceTargetForNamed } from './wikiReference'
 
 type Tab = 'research' | 'rules' | 'techniques' | 'named' | 'trials'
@@ -225,6 +225,58 @@ function unlockChips(r: ResearchDef) {
   ]
 }
 
+function RequirementList({ rows }: { rows: { key: string; content: React.ReactNode; done: boolean }[] }) {
+  return <ul className="cx-requirement-checklist">{rows.map(({ key, content, done }) =>
+    <li key={key} data-met={done}>
+      <span>{content}</span>
+      <span className="cx-requirement-status"><Icon name={done ? 'check' : 'goal'} size={13} />{t(done ? 'codex.requirements.met' : 'codex.requirements.pending')}</span>
+    </li>)}</ul>
+}
+
+function ResearchRequirements({ research: r, onResearch, veiled = false }: { research: ResearchDef; onResearch: (id: string) => void; veiled?: boolean }) {
+  const nf = useUI(s => s.settings.numberFormat)
+  const required = new Set(veiled ? [] : [...r.requires, ...Object.keys(r.requiresLevels ?? {})])
+  if (r.visibleAfterResearch) required.add(r.visibleAfterResearch)
+  const researchLink = (id: string, level?: number) => {
+    const q = R.research.must(id)
+    const name = game.researchVisible(id) || game.researchDiscovered(id) ? t(q.nameKey) : t(q.gateRule ? 'codex.veiled.rule' : 'codex.veiled')
+    return <button className="cx-research-ref" data-research-ref={id} onClick={() => onResearch(id)}>{level ? t('ui.text.4b6aec69f0', { p0: name, p1: level }) : name}</button>
+  }
+  const rows = [...required].map(key => {
+    const level = veiled ? undefined : r.requiresLevels?.[key]
+    const visibilityOnly = key === r.visibleAfterResearch && (veiled || !r.requires.includes(key) && level === undefined)
+    return { key, content: <>{t('codex.requires', { list: '' })} {researchLink(key, level)}</>,
+      done: game.researchLevel(key) >= (level ?? 1) || visibilityOnly && game.hasResearch(r.id) }
+  })
+  const tier = r.tier ?? 1
+  if (tier > 1) rows.unshift({ key: 'tier', content: <>{t('codex.discovery.stage', { name: `ward.${tier}` })}</>, done: game.state.ward >= tier })
+  if (r.gateRule) {
+    const done = game.state.rules[r.gateRule] !== 'unknown'
+    rows.push({ key: 'rule', content: <>{done ? t('codex.requirement.rule', { name: R.rules.must(r.gateRule).nameKey }) : t('codex.veiled.rule.help')}</>, done })
+  }
+  if (!veiled && r.levelCap && !game.researchMaxed(r.id)) {
+    const limit = game.researchLimit(r.id)
+    rows.push({ key: 'level-cap', content: <>{t('coating.phaseLimit', { n: limit, max: levelsOf(r) })}</>, done: game.researchLevel(r.id) < limit })
+  }
+  const flags = new Set([...(r.campaign === 'coating' ? ['ending'] : []), ...(r.visibleAfter ? [r.visibleAfter] : []), ...(!veiled && r.requiresFlag ? [r.requiresFlag] : [])])
+  return <section className="cx-requirements" aria-label={t('codex.requirements.title')}
+    data-research-lock={!game.researchMaxed(r.id) && !game.researchReady(r.id) ? r.id : undefined}>
+    <h3>{t('codex.requirements.title')}</h3>
+    {rows.length > 0 && <RequirementList rows={rows} />}
+    {[...flags].map(flag => {
+      const { rows: conditions, note } = researchApplicationChecklist(flag, nf, game)
+      const visible = conditions.filter(row => !row.research || !required.has(row.research))
+      return <div className="cx-requirement" key={flag} data-research-application={flag}>
+        <strong>{t('codex.requirements.application')}</strong>
+        <RequirementList rows={visible.map(({ text, done, research }) => ({ key: text, done,
+          content: research ? <>{t('codex.requires', { list: '' })} {researchLink(research)}</> : <GlossaryText>{text}</GlossaryText> }))} />
+        {note && <p className="dim"><GlossaryText>{note}</GlossaryText></p>}
+      </div>
+    })}
+    {!rows.length && !flags.size && <span>{t('codex.relation.none')}</span>}
+  </section>
+}
+
 export function ResearchDetail({ id, onRule, onResearch }: { id?: string; onRule: (rule: string) => void; onResearch: (id: string) => void }) {
   useLocale()
   useTicker(4)
@@ -233,7 +285,9 @@ export function ResearchDetail({ id, onRule, onResearch }: { id?: string; onRule
   const r = R.research.must(id)
   const discovered = game.researchDiscovered(id)
   const explain = researchExplanationAvailable(game, id)
-  if (!game.researchVisible(id) && !discovered) return <div className="cx-detail"><div className="cx-d-title serif">？</div><p className="dim"><GlossaryText>{t(r.gateRule ? 'codex.veiled.rule.help' : 'codex.veiled.help')}</GlossaryText></p><button className="btn ghost sm" data-wiki-research={id} onClick={()=>openWiki(referenceTargetForResearch(id))}><Icon name="codex" size={14}/>{t('wiki.ui.mechanism')}</button></div>
+  if (!game.researchVisible(id) && !discovered) return <div className="cx-detail"><div className="cx-d-title serif">？</div>
+    <ResearchRequirements research={r} onResearch={onResearch} veiled />
+    <button className="btn ghost sm" data-wiki-research={id} onClick={()=>openWiki(referenceTargetForResearch(id))}><Icon name="codex" size={14}/>{t('wiki.ui.mechanism')}</button></div>
   const L = game.researchLevel(id)
   const max = levelsOf(r)
   const maxed = L >= max
@@ -246,10 +300,7 @@ export function ResearchDetail({ id, onRule, onResearch }: { id?: string; onRule
   const bulk = (L > 0 || game.state.life.reforges > 0) && max > 1 && ready ? game.researchBulk(id) : undefined
   const rule = r.branch === 'deepen' && r.gateRule ? R.rules.get(r.gateRule) : undefined
   const eff = r.show?.(L)
-  const relations = [
-    { key: 'codex.requires', entries: r.requires.map(q => R.research.must(q)) },
-    { key: 'codex.successors', entries: successorsOf(id) },
-  ]
+  const successors = successorsOf(id)
   return (
     <div className="cx-detail cx-detail-layout">
       <div className="cx-d-content">
@@ -258,7 +309,6 @@ export function ResearchDetail({ id, onRule, onResearch }: { id?: string; onRule
         </div>
         <div className="cx-d-title serif">{t(r.nameKey)}</div>
         <p className="cx-d-desc"><GlossaryText>{explain ? researchDescription(r.id) : t('codex.description.locked')}</GlossaryText></p>
-        {r.levelCap && <p className="dim" role="status">{t('coating.phaseLimit',{n:game.researchLimit(id),max})}</p>}
         {id.startsWith('r.coating.refine.')&&<PaintRefinement id={id}/>}
         {discounted && <div className="cx-discovery-info" data-research-discovery={id}>
           <span className="cx-discovery-badge">{t('codex.discovery.badge')}</span>
@@ -289,39 +339,14 @@ export function ResearchDetail({ id, onRule, onResearch }: { id?: string; onRule
         {explain && r.flavorKey && <p className="cx-flavor serif">{t(r.flavorKey)}</p>}
         {!maxed && <CostTable cost={cost} />}
         {bulk && bulk.levels > 1 && <div className="cx-req dim">{t('codex.bulk.cost', { n: bulk.levels })} <Cost cost={bulk.cost} /></div>}
-        <section className="cx-requirements" aria-label={t('codex.requirements.title')} data-research-lock={!maxed && !ready ? id : undefined}>
-          <h3>{t('codex.requirements.title')}</h3>
-          {(r.tier ?? 1) > game.state.ward && <div className="cx-requirement pending">{t('codex.discovery.stage', { name: `ward.${r.tier}` })}</div>}
-          {r.visibleAfter && !game.state.flags[r.visibleAfter] && <div className="cx-requirement pending">{t('codex.discovery.progress')}</div>}
-          {relations.filter(({ key }) => key === 'codex.requires').map(({ key, entries }) => <div key={key} className="cx-requirement cx-relations">
-            <span>{t(key, { list: '' })}</span>
-            {entries.length ? entries.map(q => {
-              const done = game.hasResearch(q.id) && game.researchLevel(q.id) >= (r.requiresLevels?.[q.id] ?? 1)
-              const name = game.researchVisible(q.id) || game.researchDiscovered(q.id) ? t(q.nameKey) : t(q.gateRule ? 'codex.veiled.rule' : 'codex.veiled')
-              const level = r.requiresLevels?.[q.id]
-              return <span key={q.id} className={`cx-requirement-ref ${done ? 'done' : 'pending'}`}><Icon name={done ? 'check' : 'goal'} size={13} /><button className="cx-research-ref" data-research-ref={q.id} onClick={() => onResearch(q.id)}>{level ? t('ui.text.4b6aec69f0', { p0: name, p1: level }) : name}</button></span>
-            }) : <span>{t('codex.relation.none')}</span>}
-          </div>)}
-          {r.gateRule && (game.state.rules[r.gateRule] ?? 'unknown') === 'unknown' && <div className="cx-requirement pending">{t('codex.veiled.rule.help')}</div>}
-          {r.requiresFlag && <div className={`cx-requirement ${game.state.flags[r.requiresFlag] ? 'done' : 'pending'}`} data-research-application={r.requiresFlag}>
-            <div className="cx-requirement-head"><strong>{t('codex.requirements.application')}</strong><span>{t(game.state.flags[r.requiresFlag] ? 'codex.requirements.met' : 'codex.requirements.pending')}</span></div>
-            {r.requiresFlag === 'ability.subThree'
-              ? <ul className="cx-requirement-checklist">{subThreeRequirementRows(game).map(({ text, done }) =>
-                <li key={text} data-met={done}>
-                  <span className="cx-requirement-status"><Icon name={done ? 'check' : 'goal'} size={13} />{t(done ? 'codex.requirements.met' : 'codex.requirements.pending')}</span>
-                  <span><GlossaryText>{text}</GlossaryText></span>
-                </li>)}</ul>
-              : <ul>{researchFlagText(r.requiresFlag, nf).split('\n').map((line, i) => <li key={i}><GlossaryText>{line}</GlossaryText></li>)}</ul>}
-          </div>}
-        </section>
-        {relations.filter(({ key }) => key === 'codex.successors').map(({ key, entries }) => <div key={key} className="cx-req cx-relations dim">
-          <span>{t(key, { list: '' })}</span>
-          {entries.length ? entries.map(q => {
-            const name = (game.researchVisible(q.id) || game.researchDiscovered(q.id)) ? t(q.nameKey) : t(q.gateRule ? 'codex.veiled.rule' : 'codex.veiled')
-            const level = key === 'codex.requires' ? r.requiresLevels?.[q.id] : undefined
-            return <button key={q.id} className="cx-research-ref" data-research-ref={q.id} onClick={() => onResearch(q.id)}>{level ? t('ui.text.4b6aec69f0', { p0: name, p1: level }) : name}</button>
+        <ResearchRequirements research={r} onResearch={onResearch} />
+        <div className="cx-req cx-relations dim">
+          <span>{t('codex.successors', { list: '' })}</span>
+          {successors.length ? successors.map(q => {
+            const name = game.researchVisible(q.id) || game.researchDiscovered(q.id) ? t(q.nameKey) : t(q.gateRule ? 'codex.veiled.rule' : 'codex.veiled')
+            return <button key={q.id} className="cx-research-ref" data-research-ref={q.id} onClick={() => onResearch(q.id)}>{name}</button>
           }) : <span>{t('codex.relation.none')}</span>}
-        </div>)}
+        </div>
       </div>
       <div className="cx-d-foot">
         {maxed ? <span className="chip gold"><Icon name="check" size={12} />{t(max > 1 ? 'codex.maxed' : 'codex.researched')}</span> : (

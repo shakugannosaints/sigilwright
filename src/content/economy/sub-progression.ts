@@ -24,6 +24,14 @@ for (const id of ['a.depth', 'rw.depth']) R.upgrades.must(id).levelCap = s => s.
 
 const reviews = (g: Game) => Array.from({ length: 7 }, (_, i) => Number(!!g.state.flags[`album.${i}.3`])).reduce((a, b) => a + b, 0)
 const stages = (g: Game) => Object.keys(g.state.flags).filter(k => /^album\.[0-6]\.[1-3]$/.test(k) && g.state.flags[k]).length
+export function subLensAmplifierReady(g: Game): boolean {
+  return g.leyOpen() && g.state.blueprint.nodes.some(n => g.activeSigilNodes().has(n.id)
+    && n.design && g.productionShape(n.design)?.kind === 'amplifier' && (g.ley().mul[n.id] ?? 1) > 1
+    && new Decimal(g.flow.nodes.get(n.id)?.info.in ?? 0).gt(0))
+}
+export function subLensGeneratorsReady(g: Game): boolean {
+  return g.leyOpen() && g.ley().mean > 1 && g.leyPoints().some(p => p.gen)
+}
 const paidBudget = (g: Game, chapter: number, stat = 'capacity') => g.state.research.reduce((sum, id) => {
   const r = R.research.get(id)
   if (!r?.retired || r.branch === 'deepen' || r.tier !== chapter) return sum
@@ -99,12 +107,7 @@ Game.unlockChecks.push(g => {
     if (g.state.ward >= 4 && !g.state.flags['ability.subCurve'] && g.bestCurveP() >= BAL.ch4.unity.designP) grant('ability.subCurve')
   }
   if (g.state.ward >= 5 && g.hasResearch('r.ley2') && (g.state.upgrades['rw.lens'] ?? 0) > 0 && !g.state.flags['ability.subLens']) {
-    const lensRunning = g.leyOpen() && g.state.blueprint.nodes.some(n => g.activeSigilNodes().has(n.id)
-      && n.design && g.productionShape(n.design)?.kind === 'amplifier' && (g.ley().mul[n.id] ?? 1) > 1
-      && new Decimal(g.flow.nodes.get(n.id)?.info.in ?? 0).gt(0))
-    if (lensRunning && g.ley().mean > 1 && g.leyPoints().some(p => p.gen)) {
-      grant('ability.subLens')
-    }
+    if (subLensAmplifierReady(g) && subLensGeneratorsReady(g)) grant('ability.subLens')
   }
   if (g.state.ward >= 5 && g.hasResearch('r.sub.depth5') && g.state.flags['ability.ley']) grant('ability.subLey')
   if (changed) g.invalidate('stats')

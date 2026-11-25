@@ -158,7 +158,7 @@ describe('canonical player terminology', () => {
   it('uses canonical terms in research requirements and keeps live projects translated', () => {
     expect(zh['research.flag.ability.subSource']).toContain('含有子阵的母阵')
     expect(zh['research.flag.ability.subSource']).toContain('子阵须为生成阵')
-    expect(zh['research.flag.ability.subSource']).toContain('子阵工作台')
+    expect(zh['research.flag.ability.subSource.hint']).toContain('子阵工作台')
     expect(zh['research.flag.ability.subThree.design']).toContain('连续三层子阵引用')
     expect(zh['named.collection.ley']).toContain(zh['nav.ley'])
     for (const locale of ['zh-CN', 'en-US'] as const) {
