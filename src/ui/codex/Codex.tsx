@@ -35,7 +35,7 @@ import { usePageSearchSource, type SearchSource } from '../kit/PageSearch'
 import { codexSearchItems, ruleKnown, ruleStateKey } from './search'
 import { researchLayout, unifiedResearchNodes } from './researchLayout'
 import { researchExplanationAvailable, ruleHintAvailable, ruleRevealed } from '../kit/contentVisibility'
-import { researchFlagText,researchDescription } from '../kit/researchRequirements'
+import { researchFlagText, researchDescription, subThreeRequirementRows } from '../kit/researchRequirements'
 import { openWiki, referenceTargetForResearch, referenceTargetForRule, referenceTargetForNamed } from './wikiReference'
 
 type Tab = 'research' | 'rules' | 'techniques' | 'named' | 'trials'
@@ -305,7 +305,13 @@ export function ResearchDetail({ id, onRule, onResearch }: { id?: string; onRule
           {r.gateRule && (game.state.rules[r.gateRule] ?? 'unknown') === 'unknown' && <div className="cx-requirement pending">{t('codex.veiled.rule.help')}</div>}
           {r.requiresFlag && <div className={`cx-requirement ${game.state.flags[r.requiresFlag] ? 'done' : 'pending'}`} data-research-application={r.requiresFlag}>
             <div className="cx-requirement-head"><strong>{t('codex.requirements.application')}</strong><span>{t(game.state.flags[r.requiresFlag] ? 'codex.requirements.met' : 'codex.requirements.pending')}</span></div>
-            <ul>{researchFlagText(r.requiresFlag, nf).split('\n').map((line, i) => <li key={i}><GlossaryText>{line}</GlossaryText></li>)}</ul>
+            {r.requiresFlag === 'ability.subThree'
+              ? <ul className="cx-requirement-checklist">{subThreeRequirementRows(game).map(({ text, done }) =>
+                <li key={text} data-met={done}>
+                  <span className="cx-requirement-status"><Icon name={done ? 'check' : 'goal'} size={13} />{t(done ? 'codex.requirements.met' : 'codex.requirements.pending')}</span>
+                  <span><GlossaryText>{text}</GlossaryText></span>
+                </li>)}</ul>
+              : <ul>{researchFlagText(r.requiresFlag, nf).split('\n').map((line, i) => <li key={i}><GlossaryText>{line}</GlossaryText></li>)}</ul>}
           </div>}
         </section>
         {relations.filter(({ key }) => key === 'codex.successors').map(({ key, entries }) => <div key={key} className="cx-req cx-relations dim">

@@ -94,6 +94,10 @@
 .cx-requirement.pending .cx-requirement-head { color: var(--gold); }
 .cx-requirement.done .cx-requirement-head { color: var(--ley); }
 .cx-requirement ul { margin: 6px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; }
+.cx-requirement .cx-requirement-checklist { list-style: none; padding-left: 0; }
+.cx-requirement-checklist li { display: flex; flex-direction: column; }
+.cx-requirement-status { display: flex; align-items: center; gap: 5px; color: var(--gold); font-weight: 600; }
+.cx-requirement-checklist li[data-met="true"] .cx-requirement-status { color: var(--ley); }
 .cx-requirement-ref { display: inline-flex; align-items: baseline; gap: 4px; }
 .cx-requirement-ref.done { color: var(--ley); }
 .cx-research-ref { max-width: 100%; padding: 0; border: 0; background: none; color: var(--ley); font: inherit; line-height: 1.6; text-align: left; text-decoration: underline; text-underline-offset: .18em; overflow-wrap: anywhere; }
