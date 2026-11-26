@@ -204,7 +204,24 @@ function Canvas() {
   const [dropTarget,setDropTarget]=useState<string>()
   const shownNodes=useMemo(()=>nodes.map(n=>({...n,className:n.id===dropTarget?'bp-replace-target':undefined})),[nodes,dropTarget])
   const wrap = useRef<HTMLDivElement>(null)
+  const graphRow = useRef<HTMLDivElement>(null)
   const workarea = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const surface = graphRow.current!
+    // Keep Safari's page gesture off the graph while React Flow handles touch events.
+    const preventPageZoom = (event: Event) => event.preventDefault()
+    const preventPinchScroll = (event: TouchEvent) => {
+      if (event.touches.length > 1) event.preventDefault()
+    }
+    surface.addEventListener('gesturestart', preventPageZoom, { passive: false })
+    surface.addEventListener('gesturechange', preventPageZoom, { passive: false })
+    surface.addEventListener('touchmove', preventPinchScroll, { passive: false, capture: true })
+    return () => {
+      surface.removeEventListener('gesturestart', preventPageZoom)
+      surface.removeEventListener('gesturechange', preventPageZoom)
+      surface.removeEventListener('touchmove', preventPinchScroll, true)
+    }
+  }, [])
   const fit = useCallback((nodes?: { id: string }[], duration = 300) => {
     // React Flow can dispatch its deferred onInit after this view has closed.
     if (workarea.current) void rf.fitView({ padding: fitPad(workarea.current), minZoom: FIT_MIN_ZOOM, maxZoom: 1.15, duration, nodes })
@@ -465,7 +482,7 @@ function Canvas() {
         if(target){if(!replaceNode(target,game.designNodeType(id),id))useUI.getState().toast({tone:'plain',titleKey:'bp.replace.unavailable'});return}
         place(id, rf.screenToFlowPosition({ x: e.clientX, y: e.clientY }, { snapToGrid: false }))
       }}>
-      <div className="bp-graph-row">
+      <div className="bp-graph-row" ref={graphRow}>
         <ReactFlow
           snapToGrid={snap} snapGrid={GRID}
           nodeDragThreshold={3}

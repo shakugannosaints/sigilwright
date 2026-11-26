@@ -4,9 +4,9 @@ import path from 'node:path'
 import assert from 'node:assert/strict'
 
 const url = process.env.LEY_URL ?? 'http://127.0.0.1:5177/'
-const out = path.resolve('docs/reviews/2026-10-23/ley-ui-review')
+const out = path.resolve(process.env.LEY_OUT ?? 'docs/reviews/2026-10-23/ley-ui-review')
 await fs.mkdir(out, { recursive: true })
-const browser = await chromium.launch({ headless: true, executablePath: process.env.EDGE_PATH ?? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' })
+const browser = await chromium.launch({ headless: true, executablePath: process.env.EDGE_PATH ?? 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', args: ['--mute-audio'] })
 const errors = [], checks = [], measurements = {}, wikiSteps = []
 let current
 async function launch(options = {}) {
@@ -14,7 +14,7 @@ async function launch(options = {}) {
   const page = await context.newPage(); current = page; page.setDefaultTimeout(12000)
   page.on('pageerror', e => errors.push(String(e)))
   await page.goto(url)
-  await page.getByRole('button', { name: '开始', exact: true }).click()
+  await page.locator('button.ts-go').click()
   await page.locator('.studio').waitFor()
   await page.evaluate(async () => { window.leyReview = await import('/tests/fixtures/ley-ui-review.ts') })
   return { context, page }
@@ -148,7 +148,8 @@ try {
 
   await seed(page, true, false)
   await page.locator('[data-ley-node="p1"] summary').click()
-  assert((await page.locator('[data-ley-node="p1"]').innerText()).includes('购买「地镜」后'))
+  await page.locator('[data-ley-node="p1"] .an-eyebrow-row .help').hover()
+  await page.locator('.tip-summary').filter({ hasText: '购买「地镜」后' }).waitFor()
   assert.equal((await state(page)).roles.find(p => p.id === 'p1').m, 1)
   await shot(page, 'lens-requirement')
   check('Before Ley Lens: geometric multiplier stays visible with its activation requirement and native m remains at base')
@@ -157,7 +158,8 @@ try {
   assert.equal(await page.locator('.ley-node-result').count(), 6)
   const aliases = await state(page); assert.equal(aliases.mul.p2, aliases.mul.p0)
   await page.locator('[data-ley-node="p5"] summary').click()
-  assert((await page.locator('[data-ley-node="p5"]').innerText()).includes('增加阵位后'))
+  await page.locator('[data-ley-node="p5"] .an-eyebrow-row .help').hover()
+  await page.locator('.tip-summary').filter({ hasText: '增加阵位后' }).waitFor()
   check('Coincident instances retain separate result rows; slot-limited generators show their actual activation requirement')
   await seed(page, false, true, { locked: true })
   assert(await tool(page, '定心圆弧').isDisabled()); assert(!(await tool(page, '贯盘直线').isDisabled()))
@@ -180,7 +182,13 @@ try {
   const cdp = await mc.newCDPSession(mobile)
   await cdp.send('Input.synthesizeScrollGesture', { x: box.x + box.width / 2, y: box.y + box.height / 2, xDistance: 30, yDistance: 20, gestureSourceType: 'touch', preventFling: true, speed: 300 })
   assert.notEqual(await mobile.locator('.ley-svg').getAttribute('viewBox'), vb); assert.deepEqual((await state(mobile)).ley, before)
-  await mobile.locator('[data-sheet="ley"] .m-sheet-tab').tap()
+  await mobile.locator('button[aria-controls="sheet-ley-sharing"]').tap()
+  const field = mobile.locator('#sheet-ley-sharing textarea')
+  assert(await field.isVisible())
+  await button(mobile, '生成分享码').tap()
+  assert((await field.inputValue()).startsWith('SWL2.'))
+  assert.deepEqual((await state(mobile)).ley, before)
+  await mobile.locator('button[aria-controls="sheet-ley-main"]').tap()
   await mobile.locator('[data-ley-node="p1"] summary').tap()
   await mobile.locator('[data-ley-node="p1"] .ley-node-detail').scrollIntoViewIfNeeded(); await shot(mobile, 'mobile-rewards')
   assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false)

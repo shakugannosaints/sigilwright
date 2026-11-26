@@ -7,7 +7,7 @@ import { downloadText } from '../kit/download'
 import { useUI } from '../store'
 import { Help } from '../kit/Tip'
 
-export function LeyLineSharing({onApply}:{onApply:(lines:LeyLine[])=>void}) {
+export function LeyLineSharing({onApply, standalone = false}:{onApply:(lines:LeyLine[])=>void; standalone?: boolean}) {
   useLocale()
   const [text,setText]=useState(''),[note,setNote]=useState('')
   const field=useRef<HTMLTextAreaElement>(null),file=useRef<HTMLInputElement>(null),mounted=useRef(true)
@@ -22,8 +22,8 @@ export function LeyLineSharing({onApply}:{onApply:(lines:LeyLine[])=>void}) {
       }})
     }catch {setNote('ley.share.invalid')}
   }
-  return <details className="an-group ley-line-sharing ley-fold">
-    <summary className="an-eyebrow eyebrow">{t('ley.share.title')} <Help title={t('ley.share.title')} article="ley" section="sharing">{t('ley.share.help',{max:LEY_SHARE_LINE_LIMIT})}</Help></summary>
+  const heading = <>{t('ley.share.title')} <Help title={t('ley.share.title')} article="ley" section="sharing">{t('ley.share.help',{max:LEY_SHARE_LINE_LIMIT})}</Help></>
+  const content = <>
     <textarea ref={field} className="field" rows={3} value={text} maxLength={128*1024} aria-label={t('ley.share.code')} placeholder={t('ley.share.code')} onChange={e=>{setText(e.target.value);setNote('')}}/>
     <div className="ley-preset-actions">
       <button className="btn sm" disabled={!game.state.ley.lines.length} onClick={()=>{try {generate()}catch{setNote('ley.share.invalid')}}}>{t('ley.share.export')}</button>
@@ -48,5 +48,8 @@ export function LeyLineSharing({onApply}:{onApply:(lines:LeyLine[])=>void}) {
       }catch {if(mounted.current&&game===owner)setNote('ley.share.invalid')}
     }}/>
     <p className="an-sub" role="status">{note&&t(note)}</p>
-  </details>
+  </>
+  return standalone
+    ? <section className="ley-line-sharing ley-share-page"><h2 className="an-eyebrow eyebrow">{heading}</h2>{content}</section>
+    : <details className="an-group ley-line-sharing ley-fold"><summary className="an-eyebrow eyebrow">{heading}</summary>{content}</details>
 }

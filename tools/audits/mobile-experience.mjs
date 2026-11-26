@@ -20,7 +20,7 @@ async function open(w, h, touch = true) {
   const page = await context.newPage(); current = page
   page.on('pageerror', e => errors.push(e.message))
   await page.goto(base, { waitUntil: 'networkidle' })
-  await page.getByRole('button', { name: '开始', exact: true }).click()
+  await page.locator('button.ts-go').click()
   await page.locator('.studio-stage').waitFor()
   await page.evaluate(async () => {
     const { useUI } = await import('/src/ui/store.ts')
@@ -110,10 +110,40 @@ try {
   await page.locator('.bp-touch-controls').getByRole('button', { name: '框选', exact: true }).tap()
   check('Blueprint explicit box mode', await page.locator('.bp-touch-controls').getByRole('button', { name: '框选', exact: true }).getAttribute('aria-pressed') === 'true')
   await page.locator('.bp-touch-controls').getByRole('button', { name: '框选', exact: true }).tap()
-  await pointers(page, [['touchStart', [{ id: 1, x: 80, y: 330 }, { id: 2, x: 290, y: 330 }]], ['touchMove', [{ id: 1, x: 65, y: 330 }, { id: 2, x: 305, y: 330 }]], ['touchEnd', []]], '.react-flow__pane')
-  const dragNode = page.locator('.react-flow__node').first()
-  const dragId = await dragNode.getAttribute('data-id'), nodeBefore = await page.evaluate(id => { const n = window.mobileQA.game.state.blueprint.nodes.find(n => n.id === id); return [n.x, n.y] }, dragId)
-  const box = await dragNode.boundingBox(), sx = box.x + box.width / 2, sy = box.y + box.height / 2
+  check('Blueprint keeps browser gestures off the graph and camera controls', await page.evaluate(() => {
+    const canvas = document.querySelector('.bp-graph-row')
+    const control = document.querySelector('.react-flow__controls-zoomout')
+    const gesture = name => new Event(name, { bubbles: true, cancelable: true })
+    return getComputedStyle(canvas).touchAction === 'none'
+      && !control.dispatchEvent(gesture('gesturestart')) && !control.dispatchEvent(gesture('gesturechange'))
+      && document.querySelector('[data-guide=sheet-library]').dispatchEvent(gesture('gesturestart'))
+  }))
+  if (engine === 'chromium') {
+    const zoom = () => page.locator('.react-flow__viewport').evaluate(el => new DOMMatrix(getComputedStyle(el).transform).a)
+    const pinch = (from, to) => pointers(page, [['touchStart', from], ['touchMove', to], ['touchEnd', []]])
+    const close = [{ id: 1, x: 105, y: 330 }, { id: 2, x: 265, y: 330 }]
+    const wide = [{ id: 1, x: 65, y: 330 }, { id: 2, x: 305, y: 330 }]
+    const original = await zoom()
+    const documentScale = await page.evaluate(() => visualViewport.scale)
+    await pinch(close, wide)
+    const larger = await zoom()
+    await pinch(wide, close)
+    check('Blueprint pinches in both directions without changing page scale',
+      larger > original && await zoom() < larger && await page.evaluate(() => visualViewport.scale) === documentScale)
+  }
+  await page.locator('.react-flow__controls-fitview').tap()
+  // Let React Flow's fit animation and post-touch mouse suppression finish.
+  await page.waitForTimeout(550)
+  const { dragId, sx, sy } = await page.locator('.react-flow__node .bpn-head').evaluateAll(heads => {
+    for (const head of heads) {
+      const rect = head.getBoundingClientRect(), sx = rect.left + rect.width / 2, sy = rect.top + rect.height / 2
+      if (head.contains(document.elementFromPoint(sx, sy))) {
+        return { dragId: head.closest('.react-flow__node').dataset.id, sx, sy }
+      }
+    }
+    throw new Error('No visible node header to drag')
+  })
+  const nodeBefore = await page.evaluate(id => { const n = window.mobileQA.game.state.blueprint.nodes.find(n => n.id === id); return [n.x, n.y] }, dragId)
   await page.mouse.move(sx, sy); await page.mouse.down(); await page.mouse.move(sx + 24, sy + 24, { steps: 6 }); await page.mouse.up()
   check('Mouse dragging resumes after a touch navigation sequence', await page.evaluate(({ id, before }) => { const n = window.mobileQA.game.state.blueprint.nodes.find(n => n.id === id); return n.x !== before[0] || n.y !== before[1] }, { id: dragId, before: nodeBefore }))
   await page.evaluate(() => window.mobileQA.useUI.getState().setView('ley'))
@@ -131,6 +161,7 @@ try {
     Object.defineProperty(navigator, 'share', { configurable: true, value: data => { window.mobileShareCalls.push({ name: data.files[0].name, size: data.files[0].size, active: navigator.userActivation?.isActive ?? true }); return Promise.reject(new DOMException('cancelled', 'AbortError')) } })
     window.mobileQA.useUI.getState().setModal({ kind: 'settings', tab: 'save' })
   })
+  await page.locator('.save-transfer > summary').tap()
   await page.locator('.set-code-acts button').first().tap()
   check('Clipboard denial selects the export for manual copying', await page.locator('.set-code textarea[readonly]').evaluate(el => el.value.startsWith('SW1.') && el.selectionEnd - el.selectionStart === el.value.length))
   await page.getByRole('button', { name: '分享文件', exact: true }).tap()

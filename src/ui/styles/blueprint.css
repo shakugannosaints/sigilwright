@@ -8,7 +8,7 @@
 .bp-canvas { position: relative; flex: 1; min-width: 0; container-type: size; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
 .bp-preview-status { position: absolute; z-index: 5; left: 50%; top: 12px; transform: translateX(-50%); display: flex; align-items: center; gap: 8px; padding: 8px 12px; border-radius: 8px; background: var(--bg-1); color: var(--text-1); }
 /* The row can shrink under a wrapped first-drawing prompt. Its bottom edge is fixed. */
-.bp-graph-row { position: relative; grid-area: -2 / 1 / -1 / -1; min-height: 0; overflow: clip; }
+.bp-graph-row { position: relative; grid-area: -2 / 1 / -1 / -1; min-height: 0; overflow: clip; touch-action: none; }
 .bp-graph-row > .react-flow { position: absolute !important; inset: auto 0 0; height: 100cqh !important; background: transparent; clip-path: inset(0 var(--bp-upgrade-gutter) 0 var(--bp-library-gutter)); }
 .bp-workarea { position: absolute; inset: 0 var(--bp-upgrade-gutter) 0 var(--bp-library-gutter); pointer-events: none; }
 .bp-workarea .react-flow__controls { pointer-events: auto; }

@@ -7,7 +7,7 @@
 
 - 界面皮肤是设备偏好 `sigilwright.settings.v1.skin`，与存档位独立。「默认」使用原样式，缺失或无效的值也使用默认。启动首帧需要在 `index.html` 中同步读取偏好，那里定义的纸色、墨色和底纹也供启动诊断与游戏共用。常规页面使用 `ui/styles/skins.css` 的语义颜色。将颜色烘入像素的组件订阅 `SkinContext`，工坊经 `studioColor` 取得盘面墨色，玩家颜料和分享卡自选配色各自保留。浏览器回归可对本地生产预览运行 `node tools/audits/ui-skins.mjs <预览地址> [截图目录]`。
 
-- 阵位图 `TouchNavigation.active` 表示整段触控输入的占有权，控制捕获阶段对绘图与拖动的拦截；第三指加入后继续保持 `active`，清空相机起点并暂停相机更新，直至全部抬指。明确取消和新的主触点可以恢复丢失的序列。避免仅将 `active` 设为 false，否则后续触点可能落回编辑分支。Wiki 文章筛选、全局搜索及命中定位统一使用 NFKC 加 `toLowerCase()`，与界面语言和宿主默认大小写规则分别处理；回归覆盖土耳其语 I／i 情形。部署包 `568d30c` 的选择性合并记录见 [部署改动核查](reviews/2026-10-26/deployment-568d30c/README.md)。
+- 阵位图 `TouchNavigation.active` 表示整段触控输入的占有权，控制捕获阶段对绘图与拖动的拦截；第三指加入后继续保持 `active`，清空相机起点并暂停相机更新，直至全部抬指。明确取消和新的主触点可以恢复丢失的序列。避免仅将 `active` 设为 false，否则后续触点可能落回编辑分支。移动布局为阵位图工具栏按实际高度留出空间，线条分享在独立抽屉页。蓝图的浏览器缩放拦截限于 `.bp-graph-row`，React Flow 处理画布触控缩放，抽屉保留原生滚动。Wiki 文章筛选、全局搜索及命中定位统一使用 NFKC 加 `toLowerCase()`，与界面语言和宿主默认大小写规则分别处理；回归覆盖土耳其语 I／i 情形。部署包 `568d30c` 的选择性合并记录见 [部署改动核查](reviews/2026-10-26/deployment-568d30c/README.md)。
 
 - Wiki 术语以注册名称和原生结算为依据：绘图页面为“阵图工坊 / Sigil Studio”，资源升级为“工坊 / Workshop”；熔合炉名词复用节点 `descKey`，地脉阵律复用 `leyRuleDesc`，配色共同简介复用研究定义。二级元素有六种、三级有四种，配方读取 `FUSION_RECIPES`；共鸣基数含四元及熔合元素，分别解释生产结算基数、几何品质 P 和固定吞吐 T，保留 `geometricFour` 内部字段及原算法。具名阵区分发现、工具资格与收藏领奖，墨色星位购买与前置研究分别说明。扩展词条时同步中英文、`referenceTargetForTerm` 和语义回归；`tests/wiki-terminology-audit.test.ts` 对照实际配方、共鸣、收藏及共用释义，`tools/audits/wiki-terminology.mjs` 在新档／通关夹具中检查词条往返、别名冲突、章节目标、示例延迟生成和游戏状态。记录见 [Wiki 术语核查](reviews/2026-10-26/wiki-terminology/README.md)。
 

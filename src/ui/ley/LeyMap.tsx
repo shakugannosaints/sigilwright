@@ -28,6 +28,7 @@ import { wheelGesture } from '../kit/wheelGesture'
 import { LeyLineSharing } from './LeyLineSharing'
 import { TouchSelection } from '../kit/TouchSelection'
 import { TouchNavigation } from '../kit/touchNavigation'
+import { useDevice } from '../kit/device'
 
 type Tool = 'move' | 'line' | 'segment' | 'tangent' | 'arc' | 'pan'
 const clone = (s: LeyState): LeyState => JSON.parse(JSON.stringify(s))
@@ -66,6 +67,7 @@ export function LeyMap() {
   const panelStyle = usePanelLayout('ley')
   useLocale()
   const change = useGameChange()
+  const mobile = useDevice(d => d.mobile)
   const fontScale = useUI(s => s.settings.fontScale)
   const thumbPrefix = `ley${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   const thumbId = (id: string) => `${thumbPrefix}-${id}`
@@ -418,6 +420,9 @@ export function LeyMap() {
     ...(['tangent', 'orbit', 'junction'] as const).map(id => ({ id, nameKey: `ley.spellcraft.${id}` })),
     ...namedAll.map(n => ({ id: `named.${n.id}`, nameKey: n.nameKey })),
   ]
+  const sharing = <LeyLineSharing standalone={mobile} onApply={lines => {
+    commit({ ...game.state.ley, lines }); setSel([]); setDrag(null)
+  }} />
 
   return (
     <div className="ley-view" data-panel-layout="ley" style={panelStyle}>
@@ -558,7 +563,8 @@ export function LeyMap() {
         </svg>
       </div>
 
-      <SidePanel id="ley.right" title={t('ley.title')}><MobileSheet id="ley" peek={<span className="m-peek"><span className="m-peek-title">{t('ley.title')}</span><span className="mono gold" aria-label={t('ley.mean')}>{fmtMul(an.mean)}</span></span>}><aside className="ley-panel panel">
+      <SidePanel id="ley.right" title={t('ley.title')}><MobileSheet id="ley" tabs={[
+        { id: 'main', label: <span className="m-peek"><span className="m-peek-title">{t('ley.title')}</span><span className="mono gold" aria-label={t('ley.mean')}>{fmtMul(an.mean)}</span></span>, content: <aside className="ley-panel panel">
         <div className="panel-title">
           <Icon name="ley" size={15} />
           <span>{t('ley.title')}</span>
@@ -668,7 +674,7 @@ export function LeyMap() {
             {unknown > 0 && <div className="an-line hint"><span className="an-ico"><Icon name="junction" size={14} /></span><span className="an-name faint">{t('ley.named.more', { n: unknown })}</span></div>}
           </div>
 
-          <LeyLineSharing onApply={lines=>{commit({...game.state.ley,lines});setSel([]);setDrag(null)}}/>
+          {!mobile && sharing}
           <details className="an-group ley-presets ley-fold">
             <summary className="an-eyebrow eyebrow">{t('ley.presets')} <Help title={t('ley.presets')} article="ley" section="layouts">{t('ley.preset.help', { n: LEY_PRESET_LIMIT })}</Help></summary>
             <select className="field" aria-label={t('ley.presets')} value={presetId} onChange={e => {
@@ -711,7 +717,9 @@ export function LeyMap() {
             commit(next)
           }}>{t('ley.reset.pos')}</button>
         </div>
-      </aside></MobileSheet></SidePanel>
+        </aside> },
+        ...(mobile ? [{ id: 'sharing', label: t('ley.share.title'), content: sharing }] : []),
+      ]} /></SidePanel>
     </div>
   )
 }
