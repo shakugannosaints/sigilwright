@@ -1,6 +1,6 @@
 # 空间构筑正式游戏核验
 
-本轮把四条空间阵律、按配方判定的同相／反相、研究价格及「金边矿物墨」接入真实 App、工坊、蓝图与 WIKI。实现说明见 [正式接入](../../../design/ink-processing-spatial-runtime.md)。
+本轮把四条空间阵律、按配方判定的同相／反相、研究价格及“金边矿物墨”接入真实 App、工坊、蓝图与 WIKI。实现说明见 [正式接入](../../../design/ink-processing-spatial-runtime.md)。
 
 可看实例：`http://127.0.0.1:3022/tests/fixtures/ink-spatial.html`。该页用内存存档与真实 Game，提供研究资金和颜料库存；可切换圆花、旋叶、多心及同几何色带对照，也可切到实际蓝图生产。不是正常玩家从零开始的完整经济回放。
 

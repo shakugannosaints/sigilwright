@@ -1,6 +1,6 @@
 # 306 图元玩家法阵：解析与编辑性能
 
-样本为本轮用户提供的完整 SWD1 分享码，保存在 `tests/fixtures/complex-player-code.txt`，名称「极值候选·共轴炎阵」。不改原图元、导入精度或经济规则。
+样本为本轮用户提供的完整 SWD1 分享码，保存在 `tests/fixtures/complex-player-code.txt`，名称“极值候选·共轴炎阵”。不改原图元、导入精度或经济规则。
 
 ## 已接入的 UI 优化
 

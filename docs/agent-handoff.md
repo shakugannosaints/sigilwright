@@ -1,13 +1,13 @@
 # 技术交接
 
-- 图录用阵图库摘要识别收录候选，即使关闭「阵图预览」也要请求摘要；缩略图由预览偏好控制。移动布局在点选格位时展开图录抽屉，主操作放在正文滚动区下方。关闭预览后的真实收录由 `tools/audits/mobile-experience.mjs` 覆盖。
+- 图录用阵图库摘要识别收录候选，即使关闭“阵图预览”也要请求摘要；缩略图由预览偏好控制。移动布局在点选格位时展开图录抽屉，主操作放在正文滚动区下方。关闭预览后的真实收录由 `tools/audits/mobile-experience.mjs` 覆盖。
 
 - 启动和主菜单共用静态绘图台。Vite 把 `ui/title/entryScene.css` 和 `entryDial.svg` 内联到 HTML，原生启动守护按实际阶段描线，React 接手操作区。游戏视图在自己的 Suspense 边界内挂载并完成布局后，`ui/title/entryMotion.ts` 让纸面从刻度盘中心展开，对齐工坊界环或蓝图可见绘图区。转场复用已挂载的画布，落定后恢复预览订阅与引导气泡。离线结算保留进度和取消操作，减少动态时直接切换。
 - 菜单作品在当前位可操作并绘制一帧后才读取。最多检查最近八幅，简单矢量限十八个基础图元。复杂作品以图纸角落的署名小样展示，复用阵图库已经完成的 PNG 缩略图，每位一张，独立于玩家存档。子阵版本、作品版本或皮肤失配时回退到合格的小图或默认图；关闭阵图预览时直接使用默认图。
 
 - Steam Windows x64 游戏目录用 `pnpm desktop:package` 生成。打包器使用同一份 `dist`、仓库图标和 Electron Windows x64 运行时，终端会打印输出目录。Steam 的启动项指向目录中的 `Sigilwright.exe`。本地资源由固定的 `sigilwright://game/` 来源提供，用于保持 IndexedDB、Worker 与更新后的存档来源一致。桌面数据在 `%APPDATA%/Sigilwright`，测试可加 `--user-data-dir=<绝对路径>` 隔离。退出由桌面壳请求渲染器保存并确认，再关闭窗口；系统强杀由既有日志与自动保存恢复。不要改变分发版本的存档来源或目录名。桌面和 Web 共享存档格式，正常窗口缩放与全屏模式由桌面壳管理。
 
-- 界面皮肤是设备偏好 `sigilwright.settings.v1.skin`，与存档位独立。「默认」使用原样式，缺失或无效的值也使用默认。启动首帧需要在 `index.html` 中同步读取偏好，那里定义的纸色、墨色和底纹也供启动诊断与游戏共用。常规页面使用 `ui/styles/skins.css` 的语义颜色。将颜色烘入像素的组件订阅 `SkinContext`，工坊经 `studioColor` 取得盘面墨色，玩家颜料和分享卡自选配色各自保留。浏览器回归可对本地生产预览运行 `node tools/audits/ui-skins.mjs <预览地址> [截图目录]`。
+- 界面皮肤是设备偏好 `sigilwright.settings.v1.skin`，与存档位独立。“默认”使用原样式，缺失或无效的值也使用默认。启动首帧需要在 `index.html` 中同步读取偏好，那里定义的纸色、墨色和底纹也供启动诊断与游戏共用。常规页面使用 `ui/styles/skins.css` 的语义颜色。将颜色烘入像素的组件订阅 `SkinContext`，工坊经 `studioColor` 取得盘面墨色，玩家颜料和分享卡自选配色各自保留。浏览器回归可对本地生产预览运行 `node tools/audits/ui-skins.mjs <预览地址> [截图目录]`。
 
 - 阵位图 `TouchNavigation.active` 表示整段触控输入的占有权，控制捕获阶段对绘图与拖动的拦截；第三指加入后继续保持 `active`，清空相机起点并暂停相机更新，直至全部抬指。明确取消和新的主触点可以恢复丢失的序列。避免仅将 `active` 设为 false，否则后续触点可能落回编辑分支。移动布局为阵位图工具栏按实际高度留出空间，线条分享在独立抽屉页。蓝图的浏览器缩放拦截限于 `.bp-graph-row`，React Flow 处理画布触控缩放，抽屉保留原生滚动。Wiki 文章筛选、全局搜索及命中定位统一使用 NFKC 加 `toLowerCase()`，与界面语言和宿主默认大小写规则分别处理；回归覆盖土耳其语 I／i 情形。部署包 `568d30c` 的选择性合并记录见 [部署改动核查](reviews/2026-10-26/deployment-568d30c/README.md)。
 
@@ -19,7 +19,7 @@
 
 - Wiki 的参考图、控制台示例、地脉逐笔示例共用 `codex/ExampleReveal`，默认折叠，children 工厂在显式展开后挂载，收起／离开文章卸载，返回文章重新确认。检索仅读取参考说明，避免访问 `ReferenceExample.script` 的懒生成 getter；`WikiExampleContent` 保留独立的已确认呈现入口用于绘图测试。`mechanismReferences` 给公开具名阵、36 种拾遗和 6 种地脉构型提供原生条件、工具要求、收藏状态及实际奖励；高斯沿用发现后的可见边界。`referenceTargetForNamed` 统一精确锚点，名词、图谱卡片、工坊／阵位图浮窗及收藏通知复用它。地脉图使用原生 `strokePath` 呈现贯盘线范围，并以节点编号对应坐标表和 SWL 分享码；工坊位置示意指令单列。示例正文和分享线条使用临时几何，探索与收藏仍由正式玩家图稿结算。验证入口 `tools/audits/wiki-examples.mjs`，记录见 [Wiki 资料与示例展开](reviews/2026-10-25/wiki-examples/README.md)。
 
-- 大书库的「法阵推荐」为独立二维参考构图搜索，入口／文档同属 `recommendation` Wiki 条目。`recommendationEngine` 复用 `Game.inspectEconomicDocSteps`、`generatorRates` 与 `amplifierCapacity`，保留真实重叠、超载、铭文和收入倍率；多元素以正产出通道的几何平均排序，增幅以额外倍率乘吞吐平方根排序。快照省去图库及蓝图，保留提供生产／能力加成的图录和进度数据；扩展内容修饰器时同步检查这份快照的依赖。候选为独立图稿，能力键覆盖原生经济上下文、图元权限和生产倍率。后台角色 `recommendation` 共用 compute 打包但创建独立线程，最多 96 稿／每稿 512 图元，8 秒协作预算及 30 秒客户端兜底；取消、隐藏、离开和失败均释放线程，缺少 Worker 时提供能力提示。只有显式复制经 `Game.createDesign` 创建作品，复制前复核当前能力。后续子阵、染色、曲线或蓝图推荐扩展须补充相应依赖和评价口径。构图数量按原生负载拟合当前承载，分室阵核与导流射线、增幅圆组共同提供扩容候选；铭文先随扩容候选结算，承载铭文增加空间后再次拟合。小余量尝试共用圆的反向阵核，所有增补仍按原生产出评分；低于精度的可选层及与界环重合的显式圆在内部构图阶段过滤，公开测量继续严格校验。验证入口 `tools/audits/recommendation-capacity.mjs` 检查新档、能力检查点及真实毕业档的利用率和独立复制结算，记录见 [承载适配](reviews/2026-10-26/recommendation-capacity/README.md)；`tools/audits/recommendation.mjs` 覆盖浏览器，边界检查加 `RECOMMEND_BOUNDARIES=1` 并先构建，记录见 [法阵推荐](reviews/2026-10-25/sigil-recommendation/README.md)。
+- 大书库的“法阵推荐”为独立二维参考构图搜索，入口／文档同属 `recommendation` Wiki 条目。`recommendationEngine` 复用 `Game.inspectEconomicDocSteps`、`generatorRates` 与 `amplifierCapacity`，保留真实重叠、超载、铭文和收入倍率；多元素以正产出通道的几何平均排序，增幅以额外倍率乘吞吐平方根排序。快照省去图库及蓝图，保留提供生产／能力加成的图录和进度数据；扩展内容修饰器时同步检查这份快照的依赖。候选为独立图稿，能力键覆盖原生经济上下文、图元权限和生产倍率。后台角色 `recommendation` 共用 compute 打包但创建独立线程，最多 96 稿／每稿 512 图元，8 秒协作预算及 30 秒客户端兜底；取消、隐藏、离开和失败均释放线程，缺少 Worker 时提供能力提示。只有显式复制经 `Game.createDesign` 创建作品，复制前复核当前能力。后续子阵、染色、曲线或蓝图推荐扩展须补充相应依赖和评价口径。构图数量按原生负载拟合当前承载，分室阵核与导流射线、增幅圆组共同提供扩容候选；铭文先随扩容候选结算，承载铭文增加空间后再次拟合。小余量尝试共用圆的反向阵核，所有增补仍按原生产出评分；低于精度的可选层及与界环重合的显式圆在内部构图阶段过滤，公开测量继续严格校验。验证入口 `tools/audits/recommendation-capacity.mjs` 检查新档、能力检查点及真实毕业档的利用率和独立复制结算，记录见 [承载适配](reviews/2026-10-26/recommendation-capacity/README.md)；`tools/audits/recommendation.mjs` 覆盖浏览器，边界检查加 `RECOMMEND_BOUNDARIES=1` 并先构建，记录见 [法阵推荐](reviews/2026-10-25/sigil-recommendation/README.md)。
 
 - 移动端自动布局将触屏且可用宽度小于 1024 px 的窄平板纳入抽屉布局，保留 `LayoutPref` 手动覆盖。`useDevice.viewport` 发布可见视口与键盘状态，弹窗阅读缩放须同时使用 `--visible-height`、`--visible-top` 与阅读比例。工坊常用操作直接显示，其他操作在“更多操作”；矮屏采用侧边工具带，解析收起为入口。触屏多选和平移属于临时编辑状态，绘图第二指加入时先回退未提交内容，再进入相机操作；导航序列持续到全部抬指。`pagehide` 与可见性共用挂起边界，`pageshow.persisted` 恢复同一份离线间隔。移动端回归入口为 `tools/audits/mobile-experience.mjs`，验证记录见 [移动端体验](reviews/2026-10-25/mobile-experience/README.md)。
 
@@ -47,15 +47,15 @@
 
 - 工坊动态游标通过 `data-cursor` 和 `studio.css` 选择器消费 CSS 自定义属性。游标资源的相对 URL 由样式表所在目录解析，生产构建的根路径与子路径部署均依赖这一约定。
 
-- 地脉收益与绘图术语由 `ui/kit/glossary.ts` 的 `LEY_REWARD_TERMS`、`LEY_TOOL_TERMS` 统一注册；Wiki 的局部 `glossary` 块复用同一名称与定义，全文检索遵循同一过滤。收益术语跳转到「阵位图 → 从支撑强度到地脉倍率」，绘图术语跳转到「精构地脉 → 绘图与保存」。悬停只展示首句，因此定义和功能应在首句内完成；支撑强度、支撑份额、支撑得分、地脉倍率分别对应权重、分配份额、调整后合计与最终乘数。
+- 地脉收益与绘图术语由 `ui/kit/glossary.ts` 的 `LEY_REWARD_TERMS`、`LEY_TOOL_TERMS` 统一注册；Wiki 的局部 `glossary` 块复用同一名称与定义，全文检索遵循同一过滤。收益术语跳转到“阵位图 → 从支撑强度到地脉倍率”，绘图术语跳转到“精构地脉 → 绘图与保存”。悬停只展示首句，因此定义和功能应在首句内完成；支撑强度、支撑份额、支撑得分、地脉倍率分别对应权重、分配份额、调整后合计与最终乘数。
 
-- 地脉正式采用共同支撑与温和占位结算，当前规则见 [接入报告](reviews/2026-10-23/ley-production-adoption/README.md)。`core/ley/incidence.ts` 以完整点线关联生成具名证明，`support.ts` 对所有关系按「接收阵／伙伴／物理轨迹」取最大份额，再做伙伴平方根递减、双方占位和最终 `1+3(sqrt(1+S)-1)` 换算。具名权重为四线形 2.4279615658506373、井田 12.343678823028288、帕普斯 28.343864414177006、德萨格 91.37910973615122。占位半径 0.115、指数 0.35；共心弧轨层间识别 0.107、几何容差 0.003 分别维护。重合实例共用几何点，全部实际实例参与占位。具名支撑只沿真实证明参与者分配。
+- 地脉正式采用共同支撑与温和占位结算，当前规则见 [接入报告](reviews/2026-10-23/ley-production-adoption/README.md)。`core/ley/incidence.ts` 以完整点线关联生成具名证明，`support.ts` 对所有关系按“接收阵／伙伴／物理轨迹”取最大份额，再做伙伴平方根递减、双方占位和最终 `1+3(sqrt(1+S)-1)` 换算。具名权重为四线形 2.4279615658506373、井田 12.343678823028288、帕普斯 28.343864414177006、德萨格 91.37910973615122。占位半径 0.115、指数 0.35；共心弧轨层间识别 0.107、几何容差 0.003 分别维护。重合实例共用几何点，全部实际实例参与占位。具名支撑只沿真实证明参与者分配。
 
 - 共线／间距的旧付费调谐乘 14/9、8/15，交汇取旧值减 1，使归档经济的 0.9／1.5／2 对应实验的 1.4／0.8／1。现有研究、星位、改写账单与存档等级保留。精构共同强度和分类成长乘关系权重；旧贯盘直线与有限笔画按同一实际几何参与精构。`LeyAnalysis.byFamily` 是最终增益的分摊，各项相加等于 `mul-1`，UI 直接读取；`namedMembers` 与关系参与者包含同位置的实际实例。生成阵用于产出，增幅阵通过地镜把完整点位倍率乘入 m，原吞吐、串联、深度与生成阵律印汇总延续。
 
 - 地脉存档仍以省略 `LeyLine.kind` 表示贯盘直线，新笔画为 `segment`／`arc`，圆弧以 `bulge = tan(sweep/4)` 保存、单笔上限 160°，SWL1／SWL2 及阵位方案兼容。贯切与定心圆弧工具按几何可构造条件工作，占位由统一结算处理。研究／星图／改写在 `economy/pricing` 之后注册；`Game.ley()` 缓存键包含付费成长、收录与布局。中英文 Wiki、逐笔示例、实例份额与收录提示使用正式规则。
 
-- 地脉界面的笔画高亮与「提供支撑」计数读取 `LeyAnalysis.supportingLines`，它来自实际获得份额的证明及其轨迹，包含合并轨迹的全部笔画。`model.active/degree` 保留共线识别语义。阵图收益列表从 `model.byId` 读取全部实例，`model.points` 是合并重合点后的几何集合；阵图类型与可用阵位分别判断。玩家术语统一为「地脉倍率」「生成阵平均地脉倍率」「支撑强度」「精构系数」，关系名称共用既有翻译键。完整 App 的隔离浏览器检查入口为 `tools/audits/ley-ui-browser.mjs`，测试存档由 `tests/fixtures/ley-ui-review.ts` 创建；截图和 33 个 Wiki 逐笔状态核对见 [地脉界面检查](reviews/2026-10-23/ley-ui-review/README.md)。
+- 地脉界面的笔画高亮与“提供支撑”计数读取 `LeyAnalysis.supportingLines`，它来自实际获得份额的证明及其轨迹，包含合并轨迹的全部笔画。`model.active/degree` 保留共线识别语义。阵图收益列表从 `model.byId` 读取全部实例，`model.points` 是合并重合点后的几何集合；阵图类型与可用阵位分别判断。玩家术语统一为“地脉倍率”“生成阵平均地脉倍率”“支撑强度”“精构系数”，关系名称共用既有翻译键。完整 App 的隔离浏览器检查入口为 `tools/audits/ley-ui-browser.mjs`，测试存档由 `tests/fixtures/ley-ui-review.ts` 创建；截图和 33 个 Wiki 逐笔状态核对见 [地脉界面检查](reviews/2026-10-23/ley-ui-review/README.md)。
 
 - 本次直接生产验证覆盖 2034 个布局状态与 540 张原生蓝图，包含真实分流树及旧档长链，最大相对误差约 3.675e-13；22 文件 430 项相关回归与生产构建通过。用户接受当前的轻度占位和局部构筑交替领先，把探索空间保留给玩家；后续调整以实际体验与新证据为依据。以下地脉实验条目保留各自当时的基线与结论，当前接入以本段及接入报告为准。
 
@@ -105,7 +105,7 @@
 - 在线计算边界见 [自动操作与作弊准备](reviews/2026-10-18/pipeline-stress/online.md)。`OnlinePreparationClient` 每个 Game 只有一个暖 Worker／在途任务：达到半秒自动操作时点或积压 ≥0.5 秒的完整原生 `Game.tick` 在后台运行，保留原 dt 上限与 onlineSeconds；主线程核对 state 归属、失效版本及完整经济输入后提交根字段补丁，先推进已结算时钟，再按原顺序发事件。保持 live state／未变图库／速通日志前缀的身份，速通只追加尾部，不能重复记录回放事件，也不能吞掉观察器触发的真实动作。短 tick 使用后台预热的完整标量缓存；键与完整根稿／引用稿仍逐次验证，最多 128 项、估计 8 MiB，传输最多 16 MiB，超预算只舍弃可选完整缓存，不能省略计算或部分记账。版本号仅用于调度，不证明缓存有效。`restoreSaveSnapshot` 只恢复当前版本 Decimal／日志，不能调用存档迁移补全 `starHistory`。失败保留未结算时间并显示重试；换 Game、停止循环或时钟边界释放任务。手动动作与部分暂停／可见性同步收尾仍走原主线程 API，本轮没有把全部经济入口迁出。回归见 `tests/online-preparation.test.ts`。
 
 - 删除阵图保留其他作品内的子阵引用，不级联改写母阵。确认弹窗通过 `deleteDesignId` 展示 `Game.designDependents()` 的直接依赖（按作品去重、显示引用数，排除被删作品自身）；点击母阵取消本次删除并打开工坊。工坊缺失引用横幅可定位选择，属性区可替换目标。中英文文案需明确蓝图节点与子阵引用的区别；隔离浏览器夹具为 `tests/fixtures/design-delete.html`。
-- 阵图库「多选」限定于当前列表，切换文件夹／分类／元素清空勾选，排序保留勾选，换 Game 清除选择状态。进入多选时收起详细筛选，整行承担勾选并支持 Shift 连选；底部固定数量与删除入口。`Game.deleteDesigns()` 合并处理蓝图清理和速通记录，`designDependents()` 接受多个 ID，聚合仍保留的母阵引用。确认弹窗用 `deleteDesignIds` 展示删除清单与蓝图使用数量。相关测试为 `tests/design-delete.test.ts`，完整蓝图／手机抽屉的内存存档夹具为 `tests/fixtures/library-selection.html`。
+- 阵图库“多选”限定于当前列表，切换文件夹／分类／元素清空勾选，排序保留勾选，换 Game 清除选择状态。进入多选时收起详细筛选，整行承担勾选并支持 Shift 连选；底部固定数量与删除入口。`Game.deleteDesigns()` 合并处理蓝图清理和速通记录，`designDependents()` 接受多个 ID，聚合仍保留的母阵引用。确认弹窗用 `deleteDesignIds` 展示删除清单与蓝图使用数量。相关测试为 `tests/design-delete.test.ts`，完整蓝图／手机抽屉的内存存档夹具为 `tests/fixtures/library-selection.html`。
 
 - 染色统计及场景编译遇到缺失子阵时，按几何／经济引用合同跳过不存在的正文；本层引用环上的颜色仍计入，其他有效来源不受影响。缺失引用不能标成染色计算超限而清空整阵产出。经济缓存键已升至 `coating:15`。截图同值复现与 Worker 核验见 [缺失引用归零修复](reviews/2026-10-18/missing-reference-zero-output/README.md)，回归见 `tests/paint-missing-reference.test.ts`。
 
@@ -133,14 +133,14 @@
 - 新增直接生产通过 `RuleHit.incomeSources` 在 Decimal 经济结算中计入来源基础元素永久倍率，引用传输不重复乘，几何品质与共鸣基数不计这些经济倍率。原四种二阶结算保留。`fusionOf` 仍表示历史四配方；六配方查询用 `secondaryOf`，并由调用方验证 `r.elements.*` 许可。
 - 深层交融明细最多 512 条，完整次数和运输金额保留在 `planarConfluenceSummary`。不要通过展开所有引用来恢复明细，也不要据明细条数决定产出。原生高深度及大数回归见 `tests/post-elements.test.ts`。
 
-- 普通 `deserialize` 仍拒绝活动三维作品与进度；玩家可从存档管理、读取受阻界面或文件导入转到「兼容恢复」。`save/compatibility.ts` 独立于旧迁移链，逐项恢复二维作品与探索，按选择重开或尽力恢复经济进度，不兼容条目封存／跳过。可选 `GameState.heritage` 保留精确来源原文、未知探索与封存清单；正常旧档迁移也在清理前留档。数据库使用独立 `heritage` 记录，manifest、记录选择、合并和清理须同步维护。原始档案不能参与活动三维检测、几何或经济判定。预览不写入，默认选空位，替换与来源档案在同次提交持久化。完整合同见 [存档兼容恢复](design/save-compatibility.md)。二维分享仍使用 SWDP1，兼容 SWD1；不接纳 SWDP2。
+- 普通 `deserialize` 仍拒绝活动三维作品与进度；玩家可从存档管理、读取受阻界面或文件导入转到“兼容恢复”。`save/compatibility.ts` 独立于旧迁移链，逐项恢复二维作品与探索，按选择重开或尽力恢复经济进度，不兼容条目封存／跳过。可选 `GameState.heritage` 保留精确来源原文、未知探索与封存清单；正常旧档迁移也在清理前留档。数据库使用独立 `heritage` 记录，manifest、记录选择、合并和清理须同步维护。原始档案不能参与活动三维检测、几何或经济判定。预览不写入，默认选空位，替换与来源档案在同次提交持久化。完整合同见 [存档兼容恢复](design/save-compatibility.md)。二维分享仍使用 SWDP1，兼容 SWD1；不接纳 SWDP2。
 - 已退役的无穷／墨水阶段仍经 `retiredStage.ts` 做幂等清理，保留普通二维成长和玩家作品，不再使用毕业模板重开经济。加载器仍须先通过 `retiredBackup.ts` 保存原始字节，失败阻止覆盖；设置独立保留。
 - 工坊只保存一份二维草稿。背景改为原生 Canvas 2D 粒子，继续遵守静态、降低动态效果、隐藏页暂停和强度设置；项目不再依赖 Three.js。
 - 根目录 `AGENTS.md`、`README.md` 与 `template.json` 随 deploy／sync 源码包交付，部署时一并更新；依赖按当前 package／锁文件，不沿用平台旧模板的 Three.js 要求。原生 WebGL2 二维绘图后端与旧三维玩法分开，仍需保留；`.manus-starter-init.json` 仅是平台初始化记录，不用它推断当前依赖。
 - `Game` 构造与 `invalidate('stats')` 的精度记忆会读取并缓存属性表。测试夹具或模拟器直接修改 `Game.state` 的研究、星位或界环后，必须先 `invalidate()`，再读取属性、产速或记录比较基线。重新载入的对照对象会从新状态重建缓存；未刷新的实时对象会造成承载、收益倍率、随流及离线结算的假差异。
 - 当前有八条配色阵律；增幅阵用独立的同色／异色环带判据（`paint/amplifier.ts`），不借用生成阵来源收益。新增固定和跟随吞吐跨元素共享，继续保留来源、深度及串联衰减。`PaintResult.amplifier` 随经济 Worker 传输；精研比较对生成阵显示每秒产出，对增幅阵显示吞吐增益，不伪造未知输入收益。
 
-- 当前公告源 `ui/title/release4006.ts`，同步 `docs/releases/0.4.0.6.md`、CHANGELOG、APP_VERSION、package.json 与专用英文公告字典。历史公告按日期翻页保留；当前醒目提示为「测试版本」「游戏尚处于测试版本，如果有问题请反馈。」，趣味文本使用用户原文；历史公告保留当时内容。
+- 当前公告源 `ui/title/release4006.ts`，同步 `docs/releases/0.4.0.6.md`、CHANGELOG、APP_VERSION、package.json 与专用英文公告字典。历史公告按日期翻页保留；当前醒目提示为“测试版本”“游戏尚处于测试版本，如果有问题请反馈。”，趣味文本使用用户原文；历史公告保留当时内容。
 
 - 进入游戏时的离线结算可在准备／结算阶段请求跳过；`runtime.skipOfflineSettlement` 固定点击时已展示的持久快照，当前 Worker 批次返回后发送 `skip`，舍弃点击后才完成的未提交批次。`SaveSimulationEngine` 直接按快照净产速乘剩余时间，清除游标并报告 `skippedSeconds`；该路径不能调用 `tick`、使魔、购买、重置或订单完成处理。累计魔力／灵感和经过时间仍更新，自动操作在恢复普通 tick 后继续；旧游标与新增离线区间分别处理，共用本次跳过请求，快照仅用于其所属区间，防止刷新重领。
 
@@ -165,7 +165,7 @@
 
 - 当前玩家术语、符号与中英文格式遵循 [术语规范](terminology.md)。阵图库、作品图录、阵位图与阵位分别对应保存集合、作品收录、位置界面和运行名额；界环晋阶与升阶重置须区分。名词浮窗明确指定 `nameKey`、`bodyKey`，禁止按中文原文反查名称键；阶段工程仍经 `localizeText` 匹配字典，改原文时须同步字典。动态名称列表使用 `listSeparator()`，复合分句使用 `clauseSeparator()`；品质数值共用 `fmtQuality()`，负载／承载共用 `fmtLoad()`，占比共用 `fmtPct()`。术语审校回归见 `tests/terminology.test.ts`、`tests/localization.test.ts`、`tests/glossary.test.tsx`。
 
-- `whosyourdaddy` 在真实完成毕业图录后调用 `content/testing/productionPresets.ts`，赠送「毕业生产阵」的五种元素生成阵和同心增幅阵，有限引用依赖放入「毕业基础子阵」。十层有限嵌套用六个分离腔室、每处三种谐比半径及同调，经济负载必须读 `inspectEconomicDoc` 的逐层结算，不能读品质负载。资源供给方案通过一个隔离 Game 复用缓存、实测分配生成／增幅阵位及融合配比；已有玩家方案优先，仅补齐缺失方案或修复失效的赠送方案。只有仅含凝华器且无连线的初始蓝图自动部署全资源配置；已有布局与阵位图保留。重复输入复用标记 ID，不堆积图库或文件夹；删除赠送阵图后可重建。`blacksheepwall` 仍只开研究；`researchAll` 的范围由当前注册表决定：启用、未退役且非 `ink` 分支的普通研究。已有退役研究和付费层级按兼容规则保留；历史边界研究 ID 仅用于档案。升级授予遵守 levelCap，旧 a.depth / rw.depth 不新增或提高，历史已付费等级保留。修复前的历史快照撤去五项后，以默认全资源蓝图／使魔与真实重置升级支付，0.1／0.5 秒步长均为 9.5 秒游戏时间；此数值不是修复后的测量。直接启用研究材料供给会切断魔力、阻止上层投资发展，15 分钟对照仍未完成首项。见 [作弊码预设进度核验](reviews/2026-10-12/whos-boundary-pacing/README.md) 与 `tools/audits/whos-boundary-pacing.mjs`。回归见 `tests/cheats.test.ts`、`tests/test-production-cache-handoff.test.ts`。
+- `whosyourdaddy` 在真实完成毕业图录后调用 `content/testing/productionPresets.ts`，赠送“毕业生产阵”的五种元素生成阵和同心增幅阵，有限引用依赖放入“毕业基础子阵”。十层有限嵌套用六个分离腔室、每处三种谐比半径及同调，经济负载必须读 `inspectEconomicDoc` 的逐层结算，不能读品质负载。资源供给方案通过一个隔离 Game 复用缓存、实测分配生成／增幅阵位及融合配比；已有玩家方案优先，仅补齐缺失方案或修复失效的赠送方案。只有仅含凝华器且无连线的初始蓝图自动部署全资源配置；已有布局与阵位图保留。重复输入复用标记 ID，不堆积图库或文件夹；删除赠送阵图后可重建。`blacksheepwall` 仍只开研究；`researchAll` 的范围由当前注册表决定：启用、未退役且非 `ink` 分支的普通研究。已有退役研究和付费层级按兼容规则保留；历史边界研究 ID 仅用于档案。升级授予遵守 levelCap，旧 a.depth / rw.depth 不新增或提高，历史已付费等级保留。修复前的历史快照撤去五项后，以默认全资源蓝图／使魔与真实重置升级支付，0.1／0.5 秒步长均为 9.5 秒游戏时间；此数值不是修复后的测量。直接启用研究材料供给会切断魔力、阻止上层投资发展，15 分钟对照仍未完成首项。见 [作弊码预设进度核验](reviews/2026-10-12/whos-boundary-pacing/README.md) 与 `tools/audits/whos-boundary-pacing.mjs`。回归见 `tests/cheats.test.ts`、`tests/test-production-cache-handoff.test.ts`。
 
 - 修复前的主动归一对照见 [投资与退役研究控制](reviews/2026-10-12/active-boundary-pacing/README.md) 和 tools/audits/active-boundary-pacing.mjs。保留玩家原投资、实际手动归一和继续投资的一组为393秒；向下匹配作弊码起始投资后，玩家14次归一、律印1升16，一小时仍未完成首项；同策略作弊码21.5秒完成。仅从作弊码删除64项退役研究，初始灵感产速下降约2.722e39倍、玄质约4.011e29倍，同策略一小时未完成首项。作弊码不可正常购买的退役权益是重要混杂因素，测试正常成长前应显式排除；本轮未修改权益或收费。
 
@@ -181,14 +181,14 @@
 - 桌面侧栏使用 `kit/SidePanel`，`settings.panels` 按页面／侧别保存偏好宽度与收起状态，旧设置保持原默认；手机仍使用 `MobileSheet`。宽度以未缩放 CSS 像素保存，拖动考虑实际 zoom 并只在松手时写入偏好；窄窗口限制实际宽度、保留画布空间，不覆盖已保存宽度。收起时保留 DOM 和编辑状态，用 `DisplayActivity` 暂停显示订阅，不能暂停游戏或影响解算。教程目标隐藏时先指向展开按钮，展开后恢复原目标；搜索命中隐藏侧栏时先展开再定位。工具栏观察实际 `.studio-stage`，浮出菜单按有效缩放计算，不能重新假设工具栏直属父节点就是画布。交互回归为 `tools/audits/panel-layout.mjs`，字体／窗口回归为 `tools/audits/font-layout.mjs`；两者只读取内存测试存档。
 - 生产蓝图的相机覆盖整行。两侧栏通过裁剪露出画布，展开、收起和拖宽均保留节点的屏幕位置。适应视图、放置节点和相机按钮共用两栏之间的 `.bp-workarea`。动画反向和空蓝图的节点定位回归见 `tools/audits/blueprint-motion.mjs`。
 
-- 全局经济显示解耦及整页 benchmark 见 [记录](reviews/2026-10-12/shell-display-decoupling/README.md)。ShellDisplayProvider 统一资源产速、重置预览、晋升条件与研究追踪；恢复预测用 owner/semantic token，不能通过 g.flow 为 UI 请求准备上下文。蓝图与 shell 共用 SnapshotPreviewClient 的单任务、暖帧和过期保护。后台仅通过既有 body/context 校验导入不可变生产、打包几何与曲线缓存，不导入显示流图或模拟状态。runtime 前台 tick 在冷缓存时等待后台准备并保留 last；等待期间保存的 lastSeen 不标记未结算时间，替换 Game 与停止循环释放旧订阅。本段为显示解耦的原始边界；当前在线自动操作的权威 Worker 路径见文首「自动操作与作弊准备」，手动购买／重置仍沿用原 API。缩略图PNG用toBlob／FileReader保留自包含data URL；并不保证浏览器把所有绘图成本移到后台。首屏准备与缩略图长任务仍需后续优化。
+- 全局经济显示解耦及整页 benchmark 见 [记录](reviews/2026-10-12/shell-display-decoupling/README.md)。ShellDisplayProvider 统一资源产速、重置预览、晋升条件与研究追踪；恢复预测用 owner/semantic token，不能通过 g.flow 为 UI 请求准备上下文。蓝图与 shell 共用 SnapshotPreviewClient 的单任务、暖帧和过期保护。后台仅通过既有 body/context 校验导入不可变生产、打包几何与曲线缓存，不导入显示流图或模拟状态。runtime 前台 tick 在冷缓存时等待后台准备并保留 last；等待期间保存的 lastSeen 不标记未结算时间，替换 Game 与停止循环释放旧订阅。本段为显示解耦的原始边界；当前在线自动操作的权威 Worker 路径见文首“自动操作与作弊准备”，手动购买／重置仍沿用原 API。缩略图PNG用toBlob／FileReader保留自包含data URL；并不保证浏览器把所有绘图成本移到后台。首屏准备与缩略图长任务仍需后续优化。
 
 
 - 缩略图按共享 IntersectionObserver 判断可见／邻近区域（64px），并遵守 DisplayActivity；离开视野取消该预览的新位图任务，已有 PNG 保留，滚入后按需补绘。无观察器时沿用立即准备的兼容路径。`BitmapJobs` 复用相同视觉键的在途根图与嵌套层；消费者各自取消，最后一位离开才中止生产者，过期完成不得覆盖缓存或删除同键新任务。递归子任务必须传生产者自己的 signal，不能捕获首位消费者的 signal，否则另一个仍可见预览也会失败。PNG 的字节预算、分辨率量化、非缩放线宽、有限嵌套深度和自包含导出保持原协议；显式绘图与导出不经过可见性门槛。核验入口 `thumbnail-scheduling-browser.mjs`，结果见 [对照记录](reviews/2026-10-12/thumbnail-scheduling/README.md)。本阶段没有合并经济 Worker，持续编辑仍有结果接纳／计算成本待定位。
 
-- 连续编辑的 shell 缓存交接改为接收端确认，见 [采样与对照](reviews/2026-10-12/cache-handoff/README.md)。`knownShellCaches` 只列出 live Game 当前有效的生产／加工／曲线键，以及几何键和具名识别状态；同一 owner 的完整快照请求携带这份清单，Worker 只打包缺失或键／识别状态变化的条目。不能用「以前发送过」替代真实缓存存在性，也不能只比较 ID／rev。初次、换 state owner、Worker 重建／重试仍完整交接。正文及引用正文校验保留。若确认后又逐出权威缓存，`prepareOnlineCaches` 调用 `refreshCaches`：保留当前显示和暖 Worker，单次强制完整快照补齐，避免同键库存帧一直无法恢复。方法不会在任务／定时器已待办时叠加补齐。完整快照序列化、多通道准备和大型真实图稿的新结果仍有成本；本阶段不迁移权威状态，也不把采样中未出现的函数认作零耗时。
+- 连续编辑的 shell 缓存交接改为接收端确认，见 [采样与对照](reviews/2026-10-12/cache-handoff/README.md)。`knownShellCaches` 只列出 live Game 当前有效的生产／加工／曲线键，以及几何键和具名识别状态；同一 owner 的完整快照请求携带这份清单，Worker 只打包缺失或键／识别状态变化的条目。不能用“以前发送过”替代真实缓存存在性，也不能只比较 ID／rev。初次、换 state owner、Worker 重建／重试仍完整交接。正文及引用正文校验保留。若确认后又逐出权威缓存，`prepareOnlineCaches` 调用 `refreshCaches`：保留当前显示和暖 Worker，单次强制完整快照补齐，避免同键库存帧一直无法恢复。方法不会在任务／定时器已待办时叠加补齐。完整快照序列化、多通道准备和大型真实图稿的新结果仍有成本；本阶段不迁移权威状态，也不把采样中未出现的函数认作零耗时。
 
-- 蓝图显示只读解耦见 [验收与边界](reviews/2026-10-12/blueprint-display-decoupling/README.md)。BlueprintDisplayProvider 共用一个 BlueprintPreviewClient 与 compute.worker 的 blueprint 角色；渲染不得调用 flow / analysisFor / productionShape / productionFor 来补缓存。普通蓝图已有权威流缓存时用 peekFlow / peekLey 复用视图，冷缓存由后台计算；主线程不采用显示DTO为权威流图（不含 FLOW_DEPTHS）。键与实际 state 归属拒绝旧回包，Worker 也验证快照键；库存3Hz只发余额与队列小包，暖线程复用完整文档。隐藏取消、超时和失败重试无同步重算回退。只读显示 DTO 不参与经济记账；当前在线 tick／自动化 Worker 独立于此路径，见文首「自动操作与作弊准备」，手动购买／重置仍走原 API。
+- 蓝图显示只读解耦见 [验收与边界](reviews/2026-10-12/blueprint-display-decoupling/README.md)。BlueprintDisplayProvider 共用一个 BlueprintPreviewClient 与 compute.worker 的 blueprint 角色；渲染不得调用 flow / analysisFor / productionShape / productionFor 来补缓存。普通蓝图已有权威流缓存时用 peekFlow / peekLey 复用视图，冷缓存由后台计算；主线程不采用显示DTO为权威流图（不含 FLOW_DEPTHS）。键与实际 state 归属拒绝旧回包，Worker 也验证快照键；库存3Hz只发余额与队列小包，暖线程复用完整文档。隐藏取消、超时和失败重试无同步重算回退。只读显示 DTO 不参与经济记账；当前在线 tick／自动化 Worker 独立于此路径，见文首“自动操作与作弊准备”，手动购买／重置仍走原 API。
 
 - 十四类解算任务统一由 `ui/compute.worker.ts` 打包，创建时用 `WorkerOptions.name` 同步选择原处理器。每个客户端仍创建独立 Worker，缓存、取消、看门狗及消息格式不变；不能改为单线程任务池。处理器模块只导出安装函数，禁止在导入时创建引擎、监听性能或设置 `self.onmessage`。新任务若依赖完整 Game／几何注册表，应接入这个入口，避免再次把同一运行时打包多份；图录绘图、保存压缩、分享码仍有独立的小型入口。预算继续统计全部 JS 资产的 gzip 大小，构建显示余量和主要文件；原有上限保持不变。原生线程输入夹具在 `tests/fixtures/compute-workers.ts`，包体检查回归见 `tests/bundle-size.test.mjs`。
 
@@ -287,7 +287,7 @@
 
 - 冕晶自动购买 `fam.crown` 与自动升阶 `fam.ascend` 分别保存开关，v6 提前到 III 结构耦合研究后开放、新档默认关闭，已归一旧档仍可使用。冕晶使魔先恢复冕晶升级／冕晶星图，再购买新档；升阶使魔只检查重置条件并升阶。旧存档缺少 `fam.crown` 时复制显式的 `fam.ascend` 偏好，已有独立偏好不覆盖；模拟器旧自动升阶策略显式同时启用两者，以保持策略含义。
 
-- 阵律典研究保持原有连续研究树和分支顺序，用户要求只优化排列位置，不按章节或研究类型重新拆组。`ui/codex/researchLayout.ts` 压缩原有 `col/row` 的整体空行空列并收紧间距，仅为拥挤的连线通道适度扩宽间隙，保留每对节点的横纵顺序及对齐关系，分支统一左对齐；未来研究仍显示原来的问号占位，界环提升不改变节点位置。内容定义的 `col/row`、研究前置及数值保持不变。同一分支的原始 `col/row` 必须唯一，工程章节按实际项目数累计列宽。顶部分类按钮只定位分支，「可研究」只突出可研究节点；前置及已完成节点继续保留。阶段工程与研究详情共用桌面右栏和手机抽屉，切换时保留研究树视口。打开工程时读取章节进度，展开清单时读取各工程的费用，点选研究可定位对应节点。选中节点只查看，单次购买入口在桌面卡片底部和手机收起的操作栏，批量购买与追踪保留在详情。进入研究页直接定位，树内跳转从当前镜头平移；拖动、缩放可接管镜头，减少动态效果时直接定位。`PanCanvas.focus.fit` 跟随面板尺寸变化保持目标可见，保留原缩放上限，手动拖动／缩放结束跟随；手机研究树的布局空间扣除底部详情栏；短横屏将收起的详情按钮并入顶部控件行，避免大字号把画布挤到零高度。教程通过瞬态 `codexFocusPassive` 定位目标卡片，手机端不自动展开详情；玩家选中后高亮跟随 `data-quick-research`，打开手机详情时改为 `data-research`。提示定位优先避开目标，空间不足时按空余区域限高滚动，测量完整正文高度以防布局振荡。研究／阵律详情正文独立滚动，底部操作允许换行；顶部标签横向滚动，分类导航横向滑动。计算方法为独立标签，正文复用 `calculationText`，目录和页面搜索均可定位。内存存档夹具为 `tests/fixtures/codex-navigation.html` 与 `research-layout.html`，回归包含 `tests/codex-navigation.test.tsx`、`tests/research-layout.test.ts`、`tests/guide-placement.test.ts`。
+- 阵律典研究保持原有连续研究树和分支顺序，用户要求只优化排列位置，不按章节或研究类型重新拆组。`ui/codex/researchLayout.ts` 压缩原有 `col/row` 的整体空行空列并收紧间距，仅为拥挤的连线通道适度扩宽间隙，保留每对节点的横纵顺序及对齐关系，分支统一左对齐；未来研究仍显示原来的问号占位，界环提升不改变节点位置。内容定义的 `col/row`、研究前置及数值保持不变。同一分支的原始 `col/row` 必须唯一，工程章节按实际项目数累计列宽。顶部分类按钮只定位分支，“可研究”只突出可研究节点；前置及已完成节点继续保留。阶段工程与研究详情共用桌面右栏和手机抽屉，切换时保留研究树视口。打开工程时读取章节进度，展开清单时读取各工程的费用，点选研究可定位对应节点。选中节点只查看，单次购买入口在桌面卡片底部和手机收起的操作栏，批量购买与追踪保留在详情。进入研究页直接定位，树内跳转从当前镜头平移；拖动、缩放可接管镜头，减少动态效果时直接定位。`PanCanvas.focus.fit` 跟随面板尺寸变化保持目标可见，保留原缩放上限，手动拖动／缩放结束跟随；手机研究树的布局空间扣除底部详情栏；短横屏将收起的详情按钮并入顶部控件行，避免大字号把画布挤到零高度。教程通过瞬态 `codexFocusPassive` 定位目标卡片，手机端不自动展开详情；玩家选中后高亮跟随 `data-quick-research`，打开手机详情时改为 `data-research`。提示定位优先避开目标，空间不足时按空余区域限高滚动，测量完整正文高度以防布局振荡。研究／阵律详情正文独立滚动，底部操作允许换行；顶部标签横向滚动，分类导航横向滑动。计算方法为独立标签，正文复用 `calculationText`，目录和页面搜索均可定位。内存存档夹具为 `tests/fixtures/codex-navigation.html` 与 `research-layout.html`，回归包含 `tests/codex-navigation.test.tsx`、`tests/research-layout.test.ts`、`tests/guide-placement.test.ts`。
 - 研究连线统一为带箭头的圆角折线，只在卡片间隙内路由。同一间隙两侧卡片的端口必须联合分配，仅同一条边的两端可对齐；按卡片分别分配会让短线重合并形成错误关系。悬停或选中研究同时突出直接前置和直接后续，详情中的名称按钮复用 `showResearch` 定位并打开详情；前置等级要求保留，未显现名称仍用占位，禁用或尚未开放的隐藏研究不列入后续。
 - 数字显示默认科学记数法；`core/math/format.ts` 的全局缺省与 `ui/store.ts` 的设置缺省必须一致。已有设置中的明确选择保留，仅新玩家或没有该字段的旧设置采用新默认值。
 - `PanCanvas` 聚焦时先以实际测量的内容矩形宽度与布局宽度之比还原目标坐标，再更新相机。不能用状态更新器里的 `v.k` 还原先前读到的矩形：尺寸变化和缩放更新排队时两者可能不一致，横竖屏切换会把卡片定位到视野外；该换算同时考虑外层 CSS 缩放。触屏从研究卡片起拖时，隐式捕获会从子元素移交画布；`lostpointercapture` 只在 `target === currentTarget` 时取消输入，避免子元素冒泡事件中断拖动。实际触点捕获回归入口为 `tools/audits/research-touch.mjs`。
@@ -379,7 +379,7 @@
 - 蓝图所有输入端口允许多线汇入，同类元素求和；每个输出端口只接一条线。分流器对所有元素按同一出口权重分配，2–3 个出口，`r.routing` 只将分流器上限升至 6，减少端口前须断开末端连线。整流器由 `r.merger` 解锁，单入口、不占阵位，新节点默认按元素输出（`cfg.separate=1`），可切换为合流输出。四基础通道起步可用，第二章开放融合通道，第三章开放玄质通道；已连接的通道保留端口，零流量不移除端口。合流转分类会把各已解锁通道连到原目标，分类转合流只允许无输出连线或全部通道连接同一输入，防止改变配送。旧整流器维持合流模式，`normalizeMergerInputs` 将 i1–i6 连线迁移到 in，保留线 ID；存档、供给方案、构造 Game、蓝图替换和裁剪均处理兼容。不要把入口数量作为能力升级。拓扑排序使用邻接表与游标队列，保留稳定顺序及环节点排除行为。
 - 阵位图统一通过 `Game.leyPoints()` 纳入 `usesSlot` 为真的设施（当前为生成／增幅法阵）。分流器、整流器、凝华器、灵感石台和熔合炉不参与地脉激活、构型识别或倍率结算；重排默认位置和保存预设也使用这一筛选后的集合。旧存档中这些设施的坐标可保留，结算会忽略，蓝图节点与连线不迁移。`growth-search.ts` 已删除免费分流器支点，也不注入超阵位休眠法阵。普通链搜索暂用三点共线的等倍率实际设施；笛沙格使用十个实际活动设施单独完成。非均匀高收益布点搜索仍待补充，相关历史第五／六章基准不适用于当前规则；不得据此证明已完成平衡校准。
 - `st.harmony` 同时检查本层普通阵核和 `subCores`，子阵使用引用外环半径与中心，不展开内部阵核参与外层配对。一个子阵实例的多个元素通道均获得和声，但作为其他阵核的伙伴时按 `shapeIds[0]` 去重；不同子阵实例分别计数，每个阵核最多三个伙伴。实际玩家样例保存在 `tests/fixtures/harmony-sub-code.txt`，`tests/sub-harmony.test.ts` 验证多元素计数、实际产出、存档重载、后台预览及 `bestNestedP`。
-- 玄渊 `a.depth` 的显示与可购买等级分别控制：购买一级后一直显示，第二级须完成第三章「递归承载」；旧经济存档保留原购买资格。`UpgradeDef.levelCap` 是当前进度开放的等级上限，`max` 是最终上限，`Game.upgradeReady()` 判断下一等级资格。单次、批量、最大数量及一键补满均遵守阶段上限；目标队列与自动资金预留也使用该资格，避免锁定升级占用资金。`tests/depth-upgrade.test.ts` 覆盖购买后保留行、解锁提示、禁用按钮、进度门槛及存档重载。
+- 玄渊 `a.depth` 的显示与可购买等级分别控制：购买一级后一直显示，第二级须完成第三章“递归承载”；旧经济存档保留原购买资格。`UpgradeDef.levelCap` 是当前进度开放的等级上限，`max` 是最终上限，`Game.upgradeReady()` 判断下一等级资格。单次、批量、最大数量及一键补满均遵守阶段上限；目标队列与自动资金预留也使用该资格，避免锁定升级占用资金。`tests/depth-upgrade.test.ts` 覆盖购买后保留行、解锁提示、禁用按钮、进度门槛及存档重载。
 - 已购买的 `u.slots` 在删除最后一张阵图后仍显示。自动化的资金保护和重置投资下拉框保留当前选中的已完成／待解锁目标，以禁用选项标明状态，不能让控件看似回到默认目标而内部仍保存旧目标；可选候选使用 `upgradeReady`，未开放的目标也不会触发自动重置保护。`tests/visibility-retention.test.ts` 逐项检查注册升级／研究／星位的购买后可见性，并覆盖阵图删除、目标完成与阶段锁定。
 - `ui/kit/calculations.ts` 统一提供经济计算说明，在展示时读取 BAL 和资源凝华系数；阵律页、资源提示及可查看词条复用它。修改公式时同步这里。具名阵和拾遗的谜面按 `progress.primitives` 声明的工具解锁，高斯发现前仍隐藏，地脉拾遗按地脉工具解锁；已完成卡片可以翻回谜面。
 - Shift 临时辅助线只作用于当前绘制及预览，不改变持久辅助线模式。一键清理仅移除带 guide 标记的图元，正式派生图元保留并脱离已移除来源。控制台覆盖全部图元，新图元命令复用参数 schema，角度输入为度；子阵引用必须通过可嵌入检查。控制台脚本以换行或中英文分号分句，Shift＋回车换行、回车执行；每句读取实时 store，遇错停止并保留失败和后续语句，成功语句按原机制逐条撤销。长脚本每 16 句让出主线程，补全仅替换光标所在语句，中文输入法确认不触发执行。属性框仅提交实际编辑，避免失焦把精确分数截断；SVG 坐标保留十位小数，外观缓存版本为 classic-3。`tests/fixtures/workshop-features.html` 提供内存存档验收入口。
@@ -399,8 +399,8 @@
 - `chapter2.findInterstices` 缓存实际有效直线、顶点、候选点、已画多边形排除事实、容差、精度与边数，最多 512 项及 8 MB；超大条目不缓存。返回独立向量和数组，避免排序／高亮污染。枚举复用旋转常量与数值坐标查找，保留原运算顺序、`Math.hypot` 容差与首匹配点；倍率及衰减仍实时结算。CLI 缓存扩大到 4096 项／128 MB，普通几何 LRU 为 2048 项／四百万权重单位，只影响内存和重算，不减少搜索。冻结参考与实际一小时差分见 [性能差分](reviews/2026-10-04/economy-v3/interstice-performance/README.md)，先前后台化测量见 [性能优化验收](reviews/2026-10-04-performance-optimized.md)；冷计算仍可能很重。
 - 间隙搜索的容差邻域在有界域不超过 110 万单元时使用直接数组索引，更大／非有限域保留稀疏索引；预算只选择索引结构，不限制枚举。短边预筛选须保留取得实际顶点时的累计误差界，直线包围盒筛选后仍走原距离判据。`tests/fixtures/interstice-reference.ts` 冻结 e90054e 的原搜索，不能随优化一同改写；306 图元、13,073 交点的完整分析逐字段一致，当前冷对照约 2.97→1.74 秒。源码来源、边界与浏览器测量见 [密集阵图优化验收](reviews/2026-10-05-complex-player/README.md)。
 - CLI 的 `SIM_GEOMETRY_CACHE` 可共享纯交隙结果，`loader.mjs` 按 core/content/simulator 计算源码 SHA 建立独立命名空间。实际事实键、载荷校验和有符号零共同保证复用原结果；缺失／损坏／I/O 失败及超过单条存储预算均回退完整计算，不限制搜索或资源。`v3-campaign-suite.mjs` 的六组共享输出目录中派生缓存，归档原报告和源码散列即可，不必提交缓存文件。冷建立可能更慢，热复跑收益须区别报告，见 [实际差分](reviews/2026-10-04/economy-v3/shared-geometry-cache/README.md)。已经加载且未启用此参数的训练不会自动得到新功能。
-- `RecentGrowth` 从完整已购状态观察近五分钟的新等级，批量汇总事件也会核对所有投资；高水位与 `rebuild.*` 过滤已付恢复，静默时记录自动过期。摘要的「全局产出倍率」读取 Decimal 属性，避免把自动分时供给的零法力阶段显示成投资收益下降。原生界面与回归边界见 [摘要验收](reviews/2026-10-04/economy-v3/growth-summary/README.md)，该旧费用夹具不作新档节奏证据。
-- 多级研究与指定升级的队列行显示实际当前／目标等级。`goalStatus` 的费用和 ETA 仍是下一小级，标签明确写「下一级」；不要将它称为完整工程费用或改成攒完整账单后才允许连续成长。
+- `RecentGrowth` 从完整已购状态观察近五分钟的新等级，批量汇总事件也会核对所有投资；高水位与 `rebuild.*` 过滤已付恢复，静默时记录自动过期。摘要的“全局产出倍率”读取 Decimal 属性，避免把自动分时供给的零法力阶段显示成投资收益下降。原生界面与回归边界见 [摘要验收](reviews/2026-10-04/economy-v3/growth-summary/README.md)，该旧费用夹具不作新档节奏证据。
+- 多级研究与指定升级的队列行显示实际当前／目标等级。`goalStatus` 的费用和 ETA 仍是下一小级，标签明确写“下一级”；不要将它称为完整工程费用或改成攒完整账单后才允许连续成长。
 
 - 第一章允许较多有意义的手动绘图、接线与首次能力选择，不能只因操作组高于中后期就削减开局内容；应检查当前目标是否清楚以及已学流程的重复负担。研究详情在已有等级或首次重铸后提供可选连研，首次方向选择仍明确操作，自动化授予规则不变。操作组是模型估算，不能代替实测点击与绘图用时。
 
@@ -483,7 +483,7 @@ Shell 首次启动现在通过 `shellCacheSeed` 将入场已准备的缓存交�
 
 染色与几何的归因使用 [同图阶段对照](reviews/2026-10-17/color-geometry-comparison/README.md)：冻结真实付费检查点、构图／引用／铭文／蓝图和普通投资，只删物理配色，保留已付权益；分别测生产阵、增幅阵与联合效果，并核对独立配送。构图证明按内容重标引用 ID，须支持有限回环，不能直接递归展开。标准化同额筹资时间和借用当前投资的旧研究反事实都不能当作完整新档通关时间。毕业后自身墨色对直接生产与基础供给后熔合的边际价值不同，不能只看有色总倍率判断新颜色的回报。
 
-第四章「三层共振」的旧 50 分钟等待依赖参考构图：在原生付费、二层子阵／12 阵位／承载 173／18 铭文槽状态下，四种和声比例的母阵及承载铭文使玄产线提高约 17.17 倍，锚定小圆的增幅器再提高约 1.61 倍，联合筹资约 1.80 分钟；费用仍为 3.72e30 玄。合法超载的真实效率已扣除。可导入阵图与单项、第四章续跑的边界见 [第四章构图优化](reviews/2026-10-17/chapter4-construction/README.md)。校准 CLI 的 `--capture-funding` 只保存推进前的完整状态；中途续跑不得为已经买入的首次律印投资重复归一。更早改图会改变自适应投资路线，不能把静态节省相加当作整章验收。
+第四章“三层共振”的旧 50 分钟等待依赖参考构图：在原生付费、二层子阵／12 阵位／承载 173／18 铭文槽状态下，四种和声比例的母阵及承载铭文使玄产线提高约 17.17 倍，锚定小圆的增幅器再提高约 1.61 倍，联合筹资约 1.80 分钟；费用仍为 3.72e30 玄。合法超载的真实效率已扣除。可导入阵图与单项、第四章续跑的边界见 [第四章构图优化](reviews/2026-10-17/chapter4-construction/README.md)。校准 CLI 的 `--capture-funding` 只保存推进前的完整状态；中途续跑不得为已经买入的首次律印投资重复归一。更早改图会改变自适应投资路线，不能把静态节省相加当作整章验收。
 
 经济 DAG 保留每个原生阵核的实际来源收益与每个引用实例的传递比例。`planarSource` 以来源路径查询单个贡献，不按子阵总产出再次分配，整条引用取最强色契；几何缓存排除语义配色，经济缓存包含正文、引用变换、研究、额度与 owner。引用正文与可用状态必须参与签名，不能只缓存根文件。正文遵守不可变编辑契约。
 
@@ -501,7 +501,7 @@ Shell 首次启动现在通过 `shellCacheSeed` 将入场已准备的缓存交�
 
 
 
-几何评分名词统一为「几何品质 P」「曲线贡献」「曲线贡献占比」。图录的指定方法贡献按本层阵律增益计算，不复用归一的移除曲线差值基准。工坊、曲线研究前置与归一面板通过 `kit/calculations.curveRequirementText` 共用 `curve.requirements`，门槛从 `unity.designP` 读取并传入各文案的 `requirements` 参数；重叠帮助通过 `overlapHelpText` 读取实际规则常量，不能另写一套数字。
+几何评分名词统一为“几何品质 P”“曲线贡献”“曲线贡献占比”。图录的指定方法贡献按本层阵律增益计算，不复用归一的移除曲线差值基准。工坊、曲线研究前置与归一面板通过 `kit/calculations.curveRequirementText` 共用 `curve.requirements`，门槛从 `unity.designP` 读取并传入各文案的 `requirements` 参数；重叠帮助通过 `overlapHelpText` 读取实际规则常量，不能另写一套数字。
 
 检查 `tests/localization.test.ts`、`tests/i18n.test.ts`、`tests/glossary.test.tsx`、`tests/terminology.test.ts`；字体子集读取两份词库。浏览器验收入口 `tests/fixtures/localization.html` 使用内存游戏存档，仅将测试设置存于专用 sessionStorage 键，可验证刷新记忆而不接触玩家存档。
 
@@ -517,4 +517,4 @@ Shell 首次启动现在通过 `shellCacheSeed` 将入场已准备的缓存交�
 - 启动守护的资源错误只将同源 `type=module` 脚本视为游戏模块失败。宿主会注入 Cloudflare 等可选 classic 统计脚本，捕获它们的资源 error 并停止游戏会造成线上误报；不要恢复为“所有 script error 均致命”。游戏动态 import／CSS 预载的拒绝继续由轻量入口捕获。诊断阶段名为 `loading-game-module`、`game-module-loaded`、`runtime-attached`、`render-requested`、`interface-mounted`，结合有界资源／预载链接记录定位超时；完成资源列表不能充当 Pending 请求表。线上证据与边界见 [统计脚本误判](reviews/2026-10-19/startup-guard/README.md#线上-edge-补充可选统计脚本被误判为致命错误)。
 
 - `ResizeObserver loop completed with undelivered notifications.`／`ResizeObserver loop limit exceeded` 是浏览器布局递送通知；全局 error 守护仅在消息精确匹配且没有 `event.error` 抛出值时跳过致命处理，原生报告保持。Chromium 的 filename 可为页面 URL，不能以 filename 为空作为必要条件；其他异常及同文本真实 Error 仍须恢复。不要因使魔／报价变化触发此通知而隐藏游戏或停止保存；也不要把本次分类修复说成已解决所有布局抖动。见 [运行期通知复核](reviews/2026-10-19/startup-guard/README.md#运行期补充使魔与魔力操作后的-resizeobserver-通知)。
-- 全局 `error`／`unhandledrejection` 按首个堆栈帧识别浏览器扩展来源，兼容跨 realm 错误对象与 Firefox 栈；无可识别帧时才用明确扩展 filename。不能对整段 stack／message 搜扩展 URL，否则会吞掉「游戏抛错、扩展调用」的真实故障。来自入口 import、React 边界等显式 `guard.fail` 不过滤；未知来源仍恢复，忽略扩展错误不取消启动超时，不阻止浏览器原生报告。隔离 Edge 验证：`node tools/audits/startup-extension-browser.mjs`（Vite 固定 3214）。
+- 全局 `error`／`unhandledrejection` 按首个堆栈帧识别浏览器扩展来源，兼容跨 realm 错误对象与 Firefox 栈；无可识别帧时才用明确扩展 filename。不能对整段 stack／message 搜扩展 URL，否则会吞掉“游戏抛错、扩展调用”的真实故障。来自入口 import、React 边界等显式 `guard.fail` 不过滤；未知来源仍恢复，忽略扩展错误不取消启动超时，不阻止浏览器原生报告。隔离 Edge 验证：`node tools/audits/startup-extension-browser.mjs`（Vite 固定 3214）。

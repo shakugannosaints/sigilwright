@@ -30,4 +30,4 @@
 - `tests/studio-draft.test.ts`、`tests/inscription-settle.test.ts`、`tests/background-analysis.test.ts`、`tests/studio-paint.test.ts`：44 项通过。
 - 回归覆盖输入立即更新内存、300 ms 合并、连续输入 2 s 上限、失焦提交即时保存、撤销、导出、退出保存入口及替换 Game 取消旧任务。
 - TypeScript 与正式构建及体积预算通过。
-- 用 Vite 将 `tests/fixtures/inscription-edit.html` 作为独立生产输入，preview 打开此页面。等待法阵分析完成，点击「测试连续铭文输入」，展开「性能结果」。夹具自动打开铭文菜单，通过真实 input 事件运行测试。
+- 用 Vite 将 `tests/fixtures/inscription-edit.html` 作为独立生产输入，preview 打开此页面。等待法阵分析完成，点击“测试连续铭文输入”，展开“性能结果”。夹具自动打开铭文菜单，通过真实 input 事件运行测试。

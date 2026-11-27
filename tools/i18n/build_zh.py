@@ -142,13 +142,13 @@ add('studio.', {
  'switch.title': '切换阵图', 'switch.body': '当前阵图有新的修改。切换后将打开所选阵图，本次修改随之清空。', 'switch.go': '切换',
  'symcap.help': '真实旋转对称阶 / 奖励阶数上限。同调按子法阵与外框的真实阶数判定。', 'toBlueprint': '前往蓝图',
  'tool.guideMode': '辅助线模式', 'tool.guideMode.help': '开启后，新绘制的图形成为辅助线：用于定位与吸附，负荷为零。',
- 'tool.select': '选择', 'tool.snap': '智能吸附', 'tool.snap.help': '自动吸附圆心、顶点、交点、切点、等半径、圆周与极角。工坊升级「刻度盘」可加入更多极角刻度。',
+ 'tool.select': '选择', 'tool.snap': '智能吸附', 'tool.snap.help': '自动吸附圆心、顶点、交点、切点、等半径、圆周与极角。工坊升级“刻度盘”可加入更多极角刻度。',
  'tool.symbrush': '对称画笔', 'tool.symbrush.help': '每一笔都按 ×n 旋转对称自动复写。',
  'unknownResonance': '未知共鸣', 'unknownResonance.desc': '这组几何关系触发了一条未知的阵律。前往阵律典研究，即可掌握它。',
 })
 add('snap.', {'center': '圆心', 'vertex': '顶点', 'intersection': '交点', 'tangent': '相切', 'equal': '等半径', 'curve': '线上', 'polar': '极角'})
 add('bp.', {
- 'altar.kinds': '{n} 种元素', 'delete': '删除', 'delete.title': '删除阵图', 'delete.body': '删除「{name}」，以及它在蓝图中的全部实例。',
+ 'altar.kinds': '{n} 种元素', 'delete': '删除', 'delete.title': '删除阵图', 'delete.body': '删除“{name}”，以及它在蓝图中的全部实例。',
  'edit': '编辑', 'empty.cta': '进入阵图工坊', 'empty.eyebrow': 'First Sigil', 'empty.title': '绘制第一个法阵',
  'library': '阵图库', 'palette.design': '阵图', 'palette.none': '换个关键词试试', 'palette.search': '搜索节点',
  'place': '放入蓝图', 'slotHint': '扩展阵位即可运行', 'slots': '阵位',
@@ -165,7 +165,7 @@ add('codex.', {
  'rule.hint.global': '某种整体的几何秩序可以放大全阵。', 'rule.hint.load': '某种构造方式可以减轻负荷。',
  'state.unknown': '未知', 'state.aware': '已察觉', 'state.mastered': '已掌握',
  'veiled': '待察觉', 'veiled.help': '在阵图工坊中触发对应的未知共鸣，这项研究便会显现。',
- 'via': '研究「{name}」后掌握',
+ 'via': '研究“{name}”后掌握',
 })
 add('settings.', {
  'title': '设置', 'tab.general': '通用', 'tab.save': '存档', 'tab.stats': '统计',
@@ -181,10 +181,10 @@ add('stats.', {'playTime': '游玩时长', 'runTime': '本轮时长', 'reforges'
  'stardustTotal': '累计星尘', 'shapes': '绘制图形', 'designs': '阵图数量', 'rules': '已掌握阵律', 'named': '具名阵'})
 add('offline.', {'title': '离线期间', 'capped': '已达时长上限', 'ok': '收下', 'cap': '离线时长上限'})
 add('share.', {'title': '分享码', 'copy': '复制', 'copied': '已复制', 'import': '导入阵图', 'import.placeholder': '粘贴阵图分享码',
- 'import.do': '导入', 'import.bad': '请检查分享码是否完整', 'import.done': '已导入「{name}」'})
+ 'import.do': '导入', 'import.bad': '请检查分享码是否完整', 'import.done': '已导入“{name}”'})
 add('canvas.', {'home': '复位视图'})
 add('title.', {'start': '开始', 'continue': '继续', 'playTime': '已游玩 {t}', 'build': '第六章 · 图录'})
-add('toast.', {'aware': '察觉未知共鸣', 'aware.body': '「{name}」已在阵律典中显现', 'mastered': '掌握阵律 · {name}', 'named': '发现具名阵 · {name}',
+add('toast.', {'aware': '察觉未知共鸣', 'aware.body': '“{name}”已在阵律典中显现', 'mastered': '掌握阵律 · {name}', 'named': '发现具名阵 · {name}',
  'unlock.altar': '灵感石台接入地脉', 'unlock.altar.body': '把元素引入石台，即可提炼灵感、开启研究', 'view': '查看', 'reforge': '重铸完成 · 星尘 +{n}'})
 add('cmd.', {
  'circle': '绘制圆', 'tri': '绘制正三角形', 'square': '绘制正方形', 'hex': '绘制正六边形', 'star': '绘制星形', 'segment': '绘制线段', 'ray': '绘制射线',
@@ -192,7 +192,7 @@ add('cmd.', {
  'mirror': '镜像复制', 'orbit': '等圆环绕', 'delete': '删除图形', 'guide': '切换辅助线', 'move': '平移图形',
  'undo': '撤销', 'redo': '重做', 'save': '保存阵图', 'fit': '适应视图', 'clear': '清空画布',
  'msg.added': '已添加 #{seq}', 'msg.constructed': '已构造 {count} 个图形', 'msg.fits': '{name}适用于所选之外的图形类型',
- 'msg.pick': '请先选择图形，或以 #n 指定', 'msg.research': '研究「{name}」后可用', 'msg.syntax': '格式：{syntax}',
+ 'msg.pick': '请先选择图形，或以 #n 指定', 'msg.research': '研究“{name}”后可用', 'msg.syntax': '格式：{syntax}',
  'msg.unknownVerb': '可用指令以 Tab 补全，例如 circle、tri、ring',
 })
 add('flavor.', {
@@ -245,18 +245,18 @@ add('guide.', {
  'save': '保存阵图',
  'tip.save': '右侧解析面板显示这张阵图的产出。保存后，它会进入阵图库，随时可以放进地脉蓝图。',
  'bp': '前往地脉蓝图',
- 'go': '前往「{view}」继续',
+ 'go': '前往“{view}”继续',
  'place': '把阵图拖入蓝图',
  'tip.place': '左侧阵图库存放你保存的全部阵图。按住一张，拖到画布上，它就成为一个会运转的节点。',
  'flow': '让元素流入凝华器',
  'tip.connect': '从阵图节点右侧的端口拖出连线，接到凝华器的输入端。',
  'tip.flow': '元素正沿地脉流入凝华器，凝结为魔力。节点可以拖动、连线与替换。',
- 'ink': '购买一级「墨质精炼」',
+ 'ink': '购买一级“墨质精炼”',
  'tip.ink': '魔力用于工坊升级。墨质精炼提升全部法阵的产出；按住 Shift 可连续购买。',
  'mana': '累计魔力，唤醒灵感石台',
  'altar': '让元素流向灵感石台',
  'tip.altar': '灵感石台把元素转化为灵感，研究需要它。把阵图节点的输出拖到这里；新连线会替换旧连线，随时可以改回凝华器。',
- 'research': '研究「正方形」',
+ 'research': '研究“正方形”',
  'tip.research': '研究解锁新的图形、构造与阵律。点选卡片查看详情，再次点击即可研究。',
  'edit': '回到工坊编辑阵图',
  'tip.edit': '双击阵图节点（或阵图库中的条目），即可在工坊继续编辑。保存后，蓝图中用到它的节点会一并更新。',
@@ -267,7 +267,7 @@ add('guide.', {
  'tip.reforge': '重铸已就绪。它把本轮的魔力与工坊升级化为星尘；阵图、研究与阵律全部保留。',
  'tip.reforge.go': '确认重铸，领取星尘。',
  'star': '点亮第一颗星',
- 'tip.star': '星尘用于点亮星图，获得永久加成。从「启明」开始。',
+ 'tip.star': '星尘用于点亮星图，获得永久加成。从“启明”开始。',
  'ack': '知道了', 'hideTip': '收起提示', 'showTip': '显示提示', 'collapse': '收起',
  'complete': '序章完成', 'complete.body': '完整的一轮循环已经走通。接下来，去探索更精妙的几何。',
 })
@@ -277,11 +277,11 @@ add('settings.', {
 add('bp.', {'edge.cut': '断开连线', 'edge.cut.keys': '右键 · Alt+点击'})
 add('studio.', {
  'kindChange.title': '法阵类型变更',
- 'kindChange.body': '这次修改让「{name}」由{from}变为{to}。',
- 'kindChange.body.placed': '这次修改让「{name}」由{from}变为{to}。\n蓝图中的 {n} 个实例会同步变为{to}，并按新的端口重新整理连线。',
+ 'kindChange.body': '这次修改让“{name}”由{from}变为{to}。',
+ 'kindChange.body.placed': '这次修改让“{name}”由{from}变为{to}。\n蓝图中的 {n} 个实例会同步变为{to}，并按新的端口重新整理连线。',
  'kindChange.go': '保存',
 })
-add('confirm.', {'quiet': '此类变更直接保存', 'quiet.help': '之后可在「设置 · 提示」中重新开启。'})
+add('confirm.', {'quiet': '此类变更直接保存', 'quiet.help': '之后可在“设置 · 提示”中重新开启。'})
 add('settings.', {'prompts': '提示', 'promptKindChange': '法阵类型变更时提醒'})
 
 # ── Round 3: explore rules, techniques, deepening, drafting research, resonance ──
@@ -333,7 +333,7 @@ add('tech.', {
 })
 add('codex.', {
  'tab.techniques': '手法',
- 'help.research': '消耗灵感与元素研究新的图元、体系与制图刻度。在工坊中发现的阵律，可在「精研」中继续强化。',
+ 'help.research': '消耗灵感与元素研究新的图元、体系与制图刻度。在工坊中发现的阵律，可在“精研”中继续强化。',
  'help.rules': '阵律全览。在阵图工坊中满足一条阵律，它便即刻被发现，并作用于全部法阵。',
  'help.techniques': '亲手完成一次构造，即可领悟对应的手法，获得一键构造工具。',
  'branch.form': '图元', 'branch.form.help': '新的图形，带来新的阵核与构形。',
@@ -352,11 +352,11 @@ add('studio.', {
  'resonance.help': '当几何关系与一条待发现的阵律或具名阵只差一点时，这里会出现迹象。悬停条目可高亮相关图形。',
  'resonance.rule': '接近一条阵律', 'resonance.named': '接近一个具名阵',
  'resonance.row': '相关图形与精确位置相差约界环半径的 {d}。微调它们，即可触发。',
- 'tool.snap.help': '自动吸附圆心、顶点、交点、切点、等半径、圆周与极角。阵律典「制图」研究可加入更多极角刻度。',
+ 'tool.snap.help': '自动吸附圆心、顶点、交点、切点、等半径、圆周与极角。阵律典“制图”研究可加入更多极角刻度。',
 })
 add('toast.', {'discovered': '发现阵律 · {name}', 'technique': '领悟手法 · {name}'})
 add('guide.', {'tip.research': '研究解锁新的图形、体系与制图刻度，也能精研已发现的阵律。点选卡片查看详情，再次点击即可研究。'})
-add('cmd.', {'msg.technique': '领悟「{name}」即可使用：{hint}'})
+add('cmd.', {'msg.technique': '领悟“{name}”即可使用：{hint}'})
 # ── Round 4: Chapter II · 构型 ──
 add('res.', {
  'steam': '汽', 'steam.desc': '炎与潮交融而成的熔合元素。',
@@ -464,11 +464,11 @@ add('ward.', {
  '2': '二阶界环', '2.desc': '界环晋阶为二阶：开放第二星座、试炼、熔合术与五条新阵律。晋阶本身保留全部进度。',
  'eyebrow': '界环晋阶', 'do': '晋阶',
  'req.stars': '点亮第一星座 {n} 颗星', 'req.design': '拥有品质 P ≥ {p} 的生成阵', 'req.mana': '本轮累计魔力 {n}',
- 'confirm.title': '晋阶界环', 'confirm.body': '界环将晋阶为「{name}」。当前进度全部保留，新的星座、试炼与阵律随之开放。', 'confirm.go': '晋阶',
+ 'confirm.title': '晋阶界环', 'confirm.body': '界环将晋阶为“{name}”。当前进度全部保留，新的星座、试炼与阵律随之开放。', 'confirm.go': '晋阶',
 })
 add('ascend.', {
  'help': '升阶把本轮化为冕晶。资源、星尘、工坊与星炉升级、第一与第二星座、精研重新开始；法阵设计、形式 / 系统 / 制图研究、阵律、手法、试炼纪录与界环阶位保留。冕晶用于点亮冕环，累计冕晶越多，此后每一轮的星尘收益越高。',
- 'need': '条件', 'req.gate': '点亮「{name}」', 'req.mana': '本轮累计魔力 {n}', 'gain': '可得冕晶', 'do': '升阶',
+ 'need': '条件', 'req.gate': '点亮“{name}”', 'req.mana': '本轮累计魔力 {n}', 'gain': '可得冕晶', 'do': '升阶',
  'confirm.title': '升阶', 'confirm.body': '升阶将获得 {n} 冕晶。资源、星尘、升级、第一与第二星座和精研重新开始；法阵、研究、阵律、手法与试炼纪录保留。', 'confirm.go': '升阶',
 })
 add('trial.', {
@@ -593,7 +593,7 @@ add('trial.', {
 add('up.', {'rw.fine': '恒精', 'rw.fine.desc': '精度下限始终保持在你曾经达到的最低纪录：升阶与归一之后，细小的阵核依旧清晰。'})
 add('reforge.', {'help': '重铸把本轮累计魔力换成星尘。阵图库、蓝图、研究、阵律与星图全部保留；星炉升级、玄质与玄质升级同样保留；资源与工坊升级重新开始。'})
 add('ascend.', {
- 'help': '升阶把本轮化为冕晶。资源、星尘、玄质、工坊 / 星炉 / 玄质升级、第一至第三星座、精研重新开始；法阵设计、形式 / 系统 / 制图研究、阵律、手法、试炼纪录与界环阶位保留。冕环中的「恒星」「次恒」可让前两个星座跨越升阶保留。冕晶用于点亮冕环，累计冕晶越多，此后每一轮的星尘收益越高。',
+ 'help': '升阶把本轮化为冕晶。资源、星尘、玄质、工坊 / 星炉 / 玄质升级、第一至第三星座、精研重新开始；法阵设计、形式 / 系统 / 制图研究、阵律、手法、试炼纪录与界环阶位保留。冕环中的“恒星”“次恒”可让前两个星座跨越升阶保留。冕晶用于点亮冕环，累计冕晶越多，此后每一轮的星尘收益越高。',
 })
 
 
@@ -729,7 +729,7 @@ add('', {
  'toast.ley.named.body': '所有生成阵 {m}。',
  'ward.5': '五阶界环',
  'ward.5.desc': '界环晋阶为五阶：开放阵位图、第五星座、地脉研究与新的律印改写。地脉穿过蓝图节点，为生成阵提供乘区，并提高每次归一的律印。晋阶本身保留全部进度。',
- 'toast.ward.body.5': '阵位图与第五星座已经开放。先在研究中完成「地脉之术」。',
+ 'toast.ward.body.5': '阵位图与第五星座已经开放。先在研究中完成“地脉之术”。',
  'ward.req.sealTotal': '累计获得 {n} 律印',
  'ward.req.unities': '完成 {n} 次归一',
  'rs.ley': '地脉之术',
@@ -784,7 +784,7 @@ add('trial.', {
  'width': '定宽', 'width.desc': '只用三角形、正五边形、圆弧与圆绘制一个生成阵。最高品质 P 提高冕晶收益。',
 })
 add('reforge.', {'help': '重铸把本轮累计魔力换成星尘。阵图库、蓝图、研究、阵律与星图全部保留；星炉升级、玄质、玄质升级与阵律改写同样保留；资源与工坊升级重新开始。'})
-add('ascend.', {'help': '升阶把本轮化为冕晶。资源、星尘、玄质、工坊 / 星炉 / 玄质升级、第一至第四星座、精研重新开始；法阵设计、形式 / 系统 / 制图研究、阵律、手法、试炼纪录与界环阶位保留。冕环中的「恒星」「次恒」可让前两个星座跨越升阶保留。冕晶用于点亮冕环，累计冕晶越多，此后每一轮的星尘收益越高。阵律改写与律印同样保留。'})
+add('ascend.', {'help': '升阶把本轮化为冕晶。资源、星尘、玄质、工坊 / 星炉 / 玄质升级、第一至第四星座、精研重新开始；法阵设计、形式 / 系统 / 制图研究、阵律、手法、试炼纪录与界环阶位保留。冕环中的“恒星”“次恒”可让前两个星座跨越升阶保留。冕晶用于点亮冕环，累计冕晶越多，此后每一轮的星尘收益越高。阵律改写与律印同样保留。'})
 for k in ['rs.rotcopy', 'rs.rotcopy.desc', 'rs.concentric', 'rs.concentric.desc', 'rs.mirrorTool', 'rs.mirrorTool.desc',
           'rs.orbit', 'rs.orbit.desc', 'rs.symbrush', 'rs.symbrush.desc', 'rs.vesica', 'rs.vesica.desc',
           'rs.anchor', 'rs.anchor.desc', 'rs.junction', 'rs.junction.desc',
@@ -826,7 +826,7 @@ add('', {
  'rs.d.coaxis.desc': '同轴的每对加成提升。',
  'ward.6': '六阶界环',
  'ward.6.desc': '界环晋阶为六阶：开放等腰三角、四条新阵律与图录。图录收藏风格各异的生成阵，每件作品提高全部产出与律印；收录七件、其中一件为室利耶陀罗，即完成毕业设计。晋阶本身保留全部进度。',
- 'toast.ward.body.6': '图录已经开放。先在研究中完成「等腰之术」。',
+ 'toast.ward.body.6': '图录已经开放。先在研究中完成“等腰之术”。',
  'ward.req.rewrites': '律印改写累计 {n} 级',
  'ward.req.leyDesargues': '在阵位图中发现德萨格构型',
  'album.goal': '毕业设计：收录 {n} 件作品，其中一件为室利耶陀罗',
@@ -1009,10 +1009,10 @@ D.update({
  'guide.tip.altar.m': '灵感石台把元素转化为灵感，研究需要它。从阵图节点的输出端口拖出连线接到这里；新连线会替换旧连线，随时可以改回凝华器。',
  'guide.tip.circum.m': '外接圆让阵核产出 ×5。点按即可生成。',
  'guide.tip.draw.m': '底部工具条就是画笔。选一个图形，在界环中按住拖动：起点定中心，拖动定大小与朝向。双指可以缩放画布。',
- 'guide.tip.edit.m': '长按阵图节点，选择「编辑」，即可在工坊继续编辑。保存后，蓝图中用到它的节点会一并更新。',
+ 'guide.tip.edit.m': '长按阵图节点，选择“编辑”，即可在工坊继续编辑。保存后，蓝图中用到它的节点会一并更新。',
  'guide.tip.improve.m': '上拉底部的解析栏，可以看到每条生效的阵律，点按一行，画布会高亮相关几何。试着给三角形加一个内切圆，或再画一个倒置的三角形组成六芒星，保存后看看产出如何变化。',
  'guide.tip.ink.m': '魔力用于工坊升级。墨质精炼提升全部法阵的产出；长按可连续购买。',
- 'guide.tip.place.m': '底部「阵图库」存放你保存的全部阵图。点按一张，它就进入蓝图，成为一个会运转的节点。',
+ 'guide.tip.place.m': '底部“阵图库”存放你保存的全部阵图。点按一张，它就进入蓝图，成为一个会运转的节点。',
  'guide.tip.save.m': '底部解析栏显示这张阵图的产出。保存后，它会进入阵图库，随时可以放进地脉蓝图。',
  'guide.tip.undo.m': '想重画时点这里。选中图形后拖动控制点，也能继续微调。',
  'ley.tool.delete.help.m': '删除选中的地脉。',
@@ -1032,7 +1032,7 @@ D.update({
 D.update({
  'studio.insert': '插入',
  'studio.insert.help': '把一个已保存的阵图整体插入当前阵图，成为可自由编辑的普通图形，位置与原图一致；图形之间的构造关联一并保留。插入后整组处于选中状态，拖动即可移动，拖动外环右侧方块缩放、上方圆点旋转。',
- 'studio.insert.help.sub': '想让阵图作为一个整体参与计分并随原图更新，请使用「子阵」图元。',
+ 'studio.insert.help.sub': '想让阵图作为一个整体参与计分并随原图更新，请使用“子阵”图元。',
  'studio.insert.from': '插入阵图',
  'studio.insert.n': '{n} 个图形',
  'studio.paste': '粘贴',
@@ -1054,7 +1054,7 @@ D.update({
  'ins.glyph.label': '{house} · {mode}（{letter}）',
  'ins.title': '铭环', 'ins.button': '铭文',
  'ins.help': '在界环外写一圈铭文。每个字符化为一枚铭字，按所属字系为全阵提供额外倍率。',
- 'ins.help.full': '任何文字都可书写：拉丁字母按字母表依次归入八个字系（每系起、承、合三字），数字与其他文字按字符本身稳定地映射为某一铭字，空格与标点是词的分隔。\n同一字系的铭字越多，该系倍率越高，增长逐渐放缓，并以「单系上限」为顶。炎、潮、磐、岚、熔、玄六系作用于产出对应元素的阵；增系作用于增幅阵的倍率；衡系提高负载容量。\n只计入前若干枚铭字（铭位）；铭环只计算最外层阵图，子阵自带的铭文作为装饰保留。',
+ 'ins.help.full': '任何文字都可书写：拉丁字母按字母表依次归入八个字系（每系起、承、合三字），数字与其他文字按字符本身稳定地映射为某一铭字，空格与标点是词的分隔。\n同一字系的铭字越多，该系倍率越高，增长逐渐放缓，并以“单系上限”为顶。炎、潮、磐、岚、熔、玄六系作用于产出对应元素的阵；增系作用于增幅阵的倍率；衡系提高负载容量。\n只计入前若干枚铭字（铭位）；铭环只计算最外层阵图，子阵自带的铭文作为装饰保留。',
  'ins.slots.help': '当前可计入 {n} 枚铭字；更多的铭字以淡色显示，作为装饰。',
  'ins.count': '{n} / {m}',
  'ins.placeholder': '写下铭文……',
@@ -1070,7 +1070,7 @@ D.update({
  'ins.free.start': '起笔', 'ins.free.size': '字号', 'ins.free.offset': '内外',
  'studio.phase.inscription': '铭环',
  # grammar (ward IV, explore)
- 'rule.ins.word': '成词', 'rule.ins.word.desc': '同一字系、以「起」开头、以「合」收尾、中间皆为「承」的词（至少三字）：词中每枚铭字按 ×{w} 计数。',
+ 'rule.ins.word': '成词', 'rule.ins.word.desc': '同一字系、以“起”开头、以“合”收尾、中间皆为“承”的词（至少三字）：词中每枚铭字按 ×{w} 计数。',
  'flavor.rule.ins.word': '一个词，就是一次完整的呼吸。',
  'hint.rule.ins.word': '让一个字系的字，从开始一直说到结束。',
  'rule.ins.period': '同律', 'rule.ins.period.desc': '整圈铭文恰由一段至少两字的短句重复 n 次组成，n 等于阵图的旋转对称阶：铭环倍率 ×{v}。',
@@ -1079,11 +1079,11 @@ D.update({
  'rule.ins.mirror': '回文', 'rule.ins.mirror.desc': '镜像对称的阵图上，铭文正读反读相同（至少三字、两种铭字）：铭环倍率 ×{v}。',
  'flavor.rule.ins.mirror': '镜子里的人，念的是同一句咒。',
  'hint.rule.ins.mirror': '对称的阵，配一句倒着念也一样的话。',
- 'rule.ins.close': '闭环', 'rule.ins.close.desc': '铭文以某字系的「起」开头、以同一字系的「合」结尾（至少四字）：铭环倍率 ×{v}。',
+ 'rule.ins.close': '闭环', 'rule.ins.close.desc': '铭文以某字系的“起”开头、以同一字系的“合”结尾（至少四字）：铭环倍率 ×{v}。',
  'flavor.rule.ins.close': '首尾相衔，圈才算画完。',
  'hint.rule.ins.close': '从哪个字系开口，就在哪个字系收声。',
  # research
- 'rs.ins': '铭环', 'rs.ins.desc': '在界环外书写铭文（阵图工坊顶栏「铭文」）：+6 铭位，单系上限 +0.3。',
+ 'rs.ins': '铭环', 'rs.ins.desc': '在界环外书写铭文（阵图工坊顶栏“铭文”）：+6 铭位，单系上限 +0.3。',
  'flavor.rs.ins': '老派的阵师说，没有铭文的阵只是一张图纸。',
  'rs.ins2': '铭环 · 次章', 'rs.ins2.desc': '+6 铭位，单系上限 +0.2。',
  'rs.ins3': '铭环 · 三章', 'rs.ins3.desc': '+6 铭位，单系上限 +0.15。',

@@ -93,7 +93,7 @@ try {
   await page.keyboard.press('Control+z'); await ready()
   await page.locator('[data-sigil-purpose]').click(); await ready()
   await page.getByRole('button', { name: '查看加工阵 WIKI', exact: true }).click()
-  await page.getByText('完成「加工阵研习」后，同时符合增幅阵与加工阵结构判定', { exact: false }).waitFor()
+  await page.getByText('完成“加工阵研习”后，同时符合增幅阵与加工阵结构判定', { exact: false }).waitFor()
   await page.screenshot({ path: out + '/wiki.png' })
   checks.push({ case: 'WIKI explains purpose switching and saved blueprint effects' })
   await page.evaluate(() => window.sigilPurposeFixture.load()); await ready()

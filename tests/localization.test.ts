@@ -11,6 +11,12 @@ import { useStudio } from '../src/ui/studio/studioStore'
 
 afterEach(() => { setLocale('zh-CN'); setTextVariant(null); vi.unstubAllGlobals() })
 
+it('uses curly double quotes in built-in Chinese copy', () => {
+  for (const [key, value] of Object.entries(zh)) {
+    expect(value, key).not.toMatch(/[\u300c-\u300f\uff62\uff63]/u)
+  }
+})
+
 describe('English localization', () => {
   it('formats dynamic lists in the selected language', () => {
     for (const locale of ['zh-CN', 'en-US'] as const) {

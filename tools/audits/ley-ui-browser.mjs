@@ -149,7 +149,7 @@ try {
   await seed(page, true, false)
   await page.locator('[data-ley-node="p1"] summary').click()
   await page.locator('[data-ley-node="p1"] .an-eyebrow-row .help').hover()
-  await page.locator('.tip-summary').filter({ hasText: '购买「地镜」后' }).waitFor()
+  await page.locator('.tip-summary').filter({ hasText: '购买“地镜”后' }).waitFor()
   assert.equal((await state(page)).roles.find(p => p.id === 'p1').m, 1)
   await shot(page, 'lens-requirement')
   check('Before Ley Lens: geometric multiplier stays visible with its activation requirement and native m remains at base')

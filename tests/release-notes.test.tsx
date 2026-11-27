@@ -104,7 +104,10 @@ describe('0.5.0.0 release announcement', () => {
       const strings = (value: unknown): string[] => typeof value === 'string' ? [value]
         : value && typeof value === 'object' ? Object.values(value).flatMap(strings) : []
       for (const release of [RELEASE_5000, RELEASE_4007, RELEASE_4006, RELEASE_4005, RELEASE_4004, RELEASE_4003, RELEASE_4002, RELEASE_4001, RELEASE_4000, RELEASE_2101, RELEASE_2100, RELEASE_2000, RELEASE_118, RELEASE_117, RELEASE_116, RELEASE_115, RELEASE_114, RELEASE_113, RELEASE_112, RELEASE_111, RELEASE_110, RELEASE_104, RELEASE_103, RELEASE_102, RELEASE_101]) {
-        for (const value of strings(release)) expect(localizeReleaseText(value), value).not.toMatch(/\p{Script=Han}/u)
+        for (const value of strings(release)) {
+          expect(value).not.toMatch(/[\u300c-\u300f\uff62\uff63]/u)
+          expect(localizeReleaseText(value), value).not.toMatch(/\p{Script=Han}/u)
+        }
       }
       const html = renderToStaticMarkup(<ReleaseNotes />)
       expect(html).toContain(localizeReleaseText(RELEASE_5000.notice))

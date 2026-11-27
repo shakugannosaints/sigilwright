@@ -146,7 +146,7 @@ async function exercise(viewport, mobile = false) {
       useStudio.getState().set({ selection: [] })
     })
     await page.locator('[data-tool="sub"]').click()
-    assert.match(await page.locator('.sub-pick-unavailable').innerText(), /研究「有限回环」/)
+    assert.match(await page.locator('.sub-pick-unavailable').innerText(), /研究“有限回环”/)
     await assertInViewport(page.locator('.sub-pick')); await capture('locked-self')
     if (mobile) {
       await page.locator('.st-name').click()

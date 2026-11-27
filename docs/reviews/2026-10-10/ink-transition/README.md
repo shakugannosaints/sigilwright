@@ -1,6 +1,6 @@
 # 毕业 → ℵ₀ 突破演出验收
 
-保存已经解算的递归草稿，通过原生 `saveCurrent` 触发结算与演出。演示使用独立的 sessionStorage 命名空间；不读写玩家存档。运行 `pnpm exec vite --host 127.0.0.1 --port 3013 --strictPort`，打开 `tests/fixtures/ink-transition.html`，点击「播放突破演出」；`?autoplay=1` 自动开始，`?reduced=1` 演示减少动态模式。
+保存已经解算的递归草稿，通过原生 `saveCurrent` 触发结算与演出。演示使用独立的 sessionStorage 命名空间；不读写玩家存档。运行 `pnpm exec vite --host 127.0.0.1 --port 3013 --strictPort`，打开 `tests/fixtures/ink-transition.html`，点击“播放突破演出”；`?autoplay=1` 自动开始，`?reduced=1` 演示减少动态模式。
 
 演出约 14 秒，依次为数值失控、界面碎裂、原阵图浮现、四色光带与漩涡、收束到蓝图容器、到达弹窗。使用保存时的阵图快照，包括有界的可见递归展开。假数字不写入资源；梦境颜色不写入颜料。合成音效沿用音效音量，隐藏页面时静音，跳过时停止。浏览器自动核验关闭声音，录屏因此无声。
 

@@ -74,7 +74,7 @@ at https://sigilwright.manus.game/assets/index-CVLtebfx.js:2:2895
 
 玩家新提供 `sigilwright-startup-1792424463020.json`，报告关闭钟灵等使魔、操作魔力相关界面时进入恢复页。该文件的阶段时间线显示：85ms 游戏模块已加载，86ms 接入运行期，146ms 已完成首次挂载；38,536ms 时记录的原因是 `ResizeObserver loop completed with undelivered notifications.`，存档读取接口可用。这次是已进入游戏后的浏览器布局通知被误判为致命错误，不能称为启动超时或据此判定存档损坏。
 
-[Resize Observer 规范](https://www.w3.org/TR/resize-observer/#deliver-resize-loop-error) 定义此 ErrorEvent；尚未递送的尺寸通知可留待下轮。旧全局 error 处理会对这类没有抛出值的事件调用 fail，主动隐藏 React 根界面、停止计时与保存。修复只忽略两条精确消息且没有 event.error 抛出值的浏览器通知（另一条为 `ResizeObserver loop limit exceeded`），不调用 preventDefault，原生控制台报告仍然保留。真正抛出的 Error 即使使用相同文字也继续进入恢复。已挂载后的真实异常标题改为「游戏运行中断」，首次启动失败仍沿用启动提示。
+[Resize Observer 规范](https://www.w3.org/TR/resize-observer/#deliver-resize-loop-error) 定义此 ErrorEvent；尚未递送的尺寸通知可留待下轮。旧全局 error 处理会对这类没有抛出值的事件调用 fail，主动隐藏 React 根界面、停止计时与保存。修复只忽略两条精确消息且没有 event.error 抛出值的浏览器通知（另一条为 `ResizeObserver loop limit exceeded`），不调用 preventDefault，原生控制台报告仍然保留。真正抛出的 Error 即使使用相同文字也继续进入恢复。已挂载后的真实异常标题改为“游戏运行中断”，首次启动失败仍沿用启动提示。
 
 验证：
 

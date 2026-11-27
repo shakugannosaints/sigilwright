@@ -181,7 +181,7 @@ const lines = [
   '第一章允许较多手动探索和首次配置，不要求与中后期同等操作密度。其原始峰值继续报告，结合目标是否清楚、选择是否有实际收益、已掌握流程是否反复确认来评估；不能仅凭操作组较高判为失败，也不能把批量估算当作真人点击。', '',
   ...unique.map(({ data: r }) => `${r.cohort} 操作模型：${JSON.stringify(r.operationCounts)}。`), '',
   `计数包含策略提交的构筑与地脉变化、按同一时刻同一货币合并的手动购买组及手动重置；手动重置 ${workload.resets.manual} 次，自动重置 ${workload.resets.automatic} 次，缺少分类 ${workload.resets.unclassified} 次。统计完整性：${workload.completeness}。候选构筑搜索调用不算玩家绘图动作，自动购买级数独立报告；这是操作模型，不是实测真人点击数。`, '',
-  `现有批量按钮的并列估算：升级按实际按钮分开、同一时刻同一星图使用「全部点亮」，五分钟最高 ${interfaceEstimate.windows.fiveMinutes.maximum} 组。原始事件全部保留；没有重放交错资金顺序，也不包含导航、绘图分钟和首次自动化配置，不能作为人类点击上下界。逐章入口与平均负担保存在 cadence.interfaceEstimate。`, '',
+  `现有批量按钮的并列估算：升级按实际按钮分开、同一时刻同一星图使用“全部点亮”，五分钟最高 ${interfaceEstimate.windows.fiveMinutes.maximum} 组。原始事件全部保留；没有重放交错资金顺序，也不包含导航、绘图分钟和首次自动化配置，不能作为人类点击上下界。逐章入口与平均负担保存在 cadence.interfaceEstimate。`, '',
   '## 等待与未采用机制', '',
   '| 最长有效购买间隔（分钟） | 区间（小时） | 接下来实际购买 |', '|---:|---|---|',
   ...bottlenecks.slice(0, 8).map(b => `| ${(b.seconds / 60).toFixed(2)} | ${b.from.toFixed(2)}–${b.to.toFixed(2)} | ${b.next.map(p => `${p.id}${p.level ? ` Lv ${p.level}` : ''}`).join('、')} |`), '',

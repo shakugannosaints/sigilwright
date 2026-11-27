@@ -17,8 +17,8 @@
 
 - 手机各布局的按钮中心均命中实际按钮，底部留出 12px 间距后才是导航。
 - 正文滚动从 0 到 153px，操作栏位置保持相同。
-- 岚资源置零后升级按钮禁用，恢复资源后可继续使用；满级显示「已至满级」并移除购买按钮。
-- 点击介绍中的引线阵律进入真正的阵律详情，固定操作栏里的「精研 · 3/6」可返回研究详情。
+- 岚资源置零后升级按钮禁用，恢复资源后可继续使用；满级显示“已至满级”并移除购买按钮。
+- 点击介绍中的引线阵律进入真正的阵律详情，固定操作栏里的“精研 · 3/6”可返回研究详情。
 - `pnpm typecheck` 通过；`tests/rule-display.test.ts` 的 8 项相关回归通过。
 
 数据见 [browser.json](codex-mobile/browser.json)，截图见 [竖屏](codex-mobile/portrait.jpg)、[窄屏](codex-mobile/small.jpg)、[横屏](codex-mobile/landscape.jpg)。

@@ -2,7 +2,7 @@
 
 ## 复现与原因
 
-基线为 main `536214d`，版本 0.4.0.0。使用用户提供的 `sigilwright-save-1-1792131408923.txt`，其中 `d339`「阵图 99」为修订 10，201 个图元，已完成解算，编辑草稿的解算开关为开，没有子阵引用或实际配色。该作品未部署在蓝图，本次零值复现在编辑器和经济预览中。
+基线为 main `536214d`，版本 0.4.0.0。使用用户提供的 `sigilwright-save-1-1792131408923.txt`，其中 `d339`“阵图 99”为修订 10，201 个图元，已完成解算，编辑草稿的解算开关为开，没有子阵引用或实际配色。该作品未部署在蓝图，本次零值复现在编辑器和经济预览中。
 
 分享码与此作品的 shapes 逐项一致，但该存档已解锁配色。它识别出 846 个阵核，包括 672 个间隙阵核；之前较早进度存档的对照未覆盖这一配色环境。
 
@@ -35,6 +35,6 @@
 - 同时核验异心等半径的有效配色仍获得 2.05 倍收益；物理配色未完成、真实跨圆阵核组合超出预算时，均保留未完成状态并归零。
 - `pnpm exec vitest run tests/paint-economy.test.ts tests/paint-source-delivery.test.ts tests/paint-data.test.ts tests/paint-analysis-ui.test.tsx tests/paint-amplifier.test.ts tests/paint-spatial.test.ts tests/paint-world.test.ts`：7 个文件、36 项通过。
 - `pnpm exec tsc --noEmit`：通过。
-- 在隔离 Edge 上使用原存档建立独立 IndexedDB，经过真实「继续」入口，打开 `d339`。编辑器 `solveReady=true`、`solveEnabled=true`、配色完成状态为 true；DOM 显示 `4.68e132/s`，经济基数 `1.58e5`，负载 `210.24 / 355.00`。无页面报错。
+- 在隔离 Edge 上使用原存档建立独立 IndexedDB，经过真实“继续”入口，打开 `d339`。编辑器 `solveReady=true`、`solveEnabled=true`、配色完成状态为 true；DOM 显示 `4.68e132/s`，经济基数 `1.58e5`，负载 `210.24 / 355.00`。无页面报错。
 
 本次未进行最终视觉验收。原始输入和用户现用浏览器存档未被修改。
