@@ -58,6 +58,7 @@ export function Album() {
   const [order, setOrder] = useState<'saved' | 'quality'>('saved')
   const [page, setPage] = useState(0)
   const listRef = useRef<HTMLDivElement>(null)
+  const requirementsRef = useRef<HTMLUListElement>(null)
   const changePage = (next: number) => { setPage(next); listRef.current?.scrollTo({ top: 0 }) }
   const [slot, setSlot] = useState(() => Array.from({ length: slots }, (_, i) => i).find(i => !albumSlot(album, i)) ?? 0)
   const task = GRADUATION_TASKS[slot]
@@ -77,8 +78,8 @@ export function Album() {
   const visibleCandidates = candidates.slice(currentPage * 24, (currentPage + 1) * 24)
   const check = pick ? albumCheck(game, pick, slot) : null
   const opened = album.find(e => e.id === open)
-  const savedCheck = opened?.slot !== undefined && opened.slot < GRADUATION_TASKS.length && (opened.stage ?? 3) < 3
-    ? albumCheck(game, opened.did, opened.slot) : null
+  const reviewSlot = opened?.slot !== undefined && opened.slot < GRADUATION_TASKS.length && (opened.stage ?? 3) < 3 ? opened.slot : undefined
+  const savedCheck = opened && reviewSlot !== undefined ? albumCheck(game, opened.did, reviewSlot) : null
   const mul = albumMul(album)
   const doEnshrine = (did = pick, targetSlot = slot, stage?: number) => {
     if (!did) return
@@ -104,17 +105,60 @@ export function Album() {
     setOpen(!mobile && open === entryId ? null : entryId)
     if (mobile) openSheet('album')
   }
-  const submitSaved = savedCheck && opened && (
-    <button className="btn primary" disabled={!savedCheck.ok} onClick={() => doEnshrine(opened.did, savedCheck.slot)}>
-      {t('album.review.saved')} · {t(`album.stage.${savedCheck.stage}`)}
-    </button>
+  const activeCheck = opened ? savedCheck : check
+  const requirements = activeCheck ? [
+    ...activeCheck.reqs.map(r => ({
+      key: r.key, ok: r.ok,
+      text: r.key === 'album.req.slot' && !r.ok
+        ? t('album.submit.locked', { n: Math.min(activeCheck.slot, GRADUATION_TASKS.length) })
+        : t(r.key, { ...r.params, n: typeof r.params.n === 'number' ? fmt(r.params.n) : r.params.n ?? '' }),
+    })),
+    ...Object.entries(activeCheck.cost).map(([currency, amount]) => ({
+      key: currency, ok: game.canAfford({ [currency]: amount }),
+      text: t('album.req.material', { currency: t(R.resources.must(currency).nameKey), n: fmt(amount, nf) }),
+    })),
+  ] : []
+  const missing = requirements.find(r => r.key === 'album.req.slot' && !r.ok) ?? requirements.find(r => !r.ok)
+  const source = opened?.did ?? pick
+  let status = missing ? t('album.submit.unmet', { requirement: missing.text }) : ''
+  if (!activeCheck) {
+    if (slot >= openSlots) status = t('album.submit.locked', { n: Math.min(slot, GRADUATION_TASKS.length) })
+    else if (!source) status = t('album.submit.choose')
+    else status = t(game.state.designs[source] ? 'album.submit.solve' : 'album.submit.removed')
+  }
+  const requirementList = activeCheck && (
+    <ul className="al-reqs" ref={requirementsRef} tabIndex={-1} aria-label={t('album.submit.conditions')}>
+      {requirements.map(r => (
+        <li key={r.key} className={r.ok ? 'ok' : 'missing'}>
+          <Icon name={r.ok ? 'check' : 'close'} size={12} />
+          <span>{r.ok ? r.text : t('album.submit.unmet', { requirement: r.text })}</span>
+        </li>
+      ))}
+    </ul>
   )
-  const submitPicked = check && (
-    <button className="btn primary" disabled={!check.ok} onClick={() => doEnshrine()}>
-      <Icon name="album" size={14} />{t(check.replaces ? 'album.replace' : 'album.enshrine')}
-    </button>
+  const freeSubmit = !opened && check?.stage === 3 && !game.state.flags[`album.${slot}.2`] && albumCheck(game, pick!, slot, 2)?.ok && (
+    <button className="btn" onClick={() => doEnshrine(pick, slot, 2)}>{t('album.commission.free')}</button>
   )
-  const submit = opened ? submitSaved : submitPicked
+  const submission = (!opened || reviewSlot !== undefined) && (
+    <div className="al-submit">
+      {status && <div className="al-submit-feedback">
+        <span id="album-submit-status" role="status">{status}</span>
+        {mobile && missing && <button className="btn sm ghost" onClick={() => {
+          requirementsRef.current?.scrollIntoView({ block: 'start' })
+          requirementsRef.current?.focus({ preventScroll: true })
+        }}>{t('album.submit.conditions')}</button>}
+      </div>}
+      <div className="al-submit-actions">
+        {freeSubmit}
+        <button className="btn primary" disabled={!activeCheck?.ok} aria-describedby={status ? 'album-submit-status' : undefined}
+          onClick={() => doEnshrine(source, reviewSlot ?? slot)}>
+          {!opened && <Icon name="album" size={14} />}
+          {t(opened ? 'album.review.saved' : albumSlot(album, slot) ? 'album.replace' : 'album.enshrine')}
+          {(task || reviewSlot !== undefined) && ` · ${t(`album.stage.${activeCheck?.stage ?? nextStage}`)}`}
+        </button>
+      </div>
+    </div>
+  )
   const overview = <>
     <div className="panel-title">
       <Icon name="album" size={15} />
@@ -202,14 +246,12 @@ export function Album() {
               <div className="al-sig">{opened.named.map(n => <span key={n} className="chip gold"><Icon name="star" size={12} /><GlossaryText>{t(R.named.get(n)?.nameKey ?? n)}</GlossaryText></span>)}</div>
             )}
             {opened.methodShare !== undefined && opened.slot !== undefined && opened.slot < GRADUATION_TASKS.length && <div className="an-sub mono">{t('album.method.share')} {fmtPct(opened.methodShare)}</div>}
-            {savedCheck && <>
-              {Object.entries(savedCheck.cost).map(([currency, amount]) => <div key={currency} className="an-sub">{t('album.commission.cost', { currency: t(R.resources.must(currency).nameKey), n: fmt(amount, nf) })}</div>)}
-              {!mobile && submitSaved}
-              {game.hasGrant('automation.queue') && <button className="btn sm" onClick={() => game.enqueueGoal({ kind: 'album', id: opened.did, slot: opened.slot!, stage: savedCheck.stage })}>
+            {requirementList}
+            {savedCheck && game.hasGrant('automation.queue') && (
+              <button className="btn sm" onClick={() => game.enqueueGoal({ kind: 'album', id: opened.did, slot: savedCheck.slot, stage: savedCheck.stage })}>
                 {t('album.review.queue')}
-              </button>}
-              {!savedCheck.ok && <ul className="al-reqs">{savedCheck.reqs.filter(r => !r.ok).map(r => <li key={r.key}>{t(r.key, { ...r.params, n: typeof r.params.n === 'number' ? fmt(r.params.n) : r.params.n ?? '' })}</li>)}</ul>}
-            </>}
+              </button>
+            )}
             <button className="btn sm" onClick={() => setOpen(null)}>{t('album.choose.new')}</button>
             <button className="btn sm" onClick={() => { unenshrine(game, opened.id); saveNow(); setOpen(null) }}><Icon name="trash" size={13} />{t('album.remove')}</button>
           </div>
@@ -257,23 +299,13 @@ export function Album() {
                 <Sig ids={check.sig} />
                 {task && <div className="an-sub al-method-value mono">{t('album.method.share')} {fmtPct(check.methodShare)} / {fmtPct(BAL.ch6.album.stageShares[check.stage - 1])}</div>}
                 {check.clash.map(c => <div key={c.id} className="an-sub clash">{t('album.clash', { name: c.name })}</div>)}
-                <ul className="al-reqs">
-                  {check.reqs.map(r => (
-                    <li key={r.key} className={r.ok ? 'ok' : ''}>
-                      <Icon name={r.ok ? 'check' : 'goal'} size={12} />
-                      {t(r.key, { ...r.params, n: typeof r.params.n === 'number' ? fmt(r.params.n) : r.params.n ?? '' })}
-                    </li>
-                  ))}
-                </ul>
-                {Object.entries(check.cost).map(([currency, amount]) => <div key={currency} className="an-sub">{t('album.commission.cost', { currency: t(R.resources.must(currency).nameKey), n: fmt(amount, nf) })}</div>)}
-                {check.stage === 3 && !game.state.flags[`album.${slot}.2`] && albumCheck(game, pick!, slot, 2)?.ok &&
-                  <button className="btn sm" onClick={() => doEnshrine(pick, slot, 2)}>{t('album.commission.free')}</button>}
+                {requirementList}
                 {task && game.hasGrant('automation.queue') && <button className="btn sm" onClick={() => game.enqueueGoal({ kind: 'album', id: pick!, slot, stage: check.stage })}>{t('album.review.queue')}</button>}
-                {!mobile && submitPicked}
               </div>
             )}
           </>
         )}
+        {!mobile && submission}
         {legacy.length > 0 && <div className="al-archive">
           <div className="al-label">{t('album.legacy.title')}</div>
           <Help title={t('album.title')} article="album" section="payment">{t('album.legacy.help')}</Help>
@@ -282,7 +314,7 @@ export function Album() {
           </button>)}
         </div>}
         </div>
-        {mobile && submit && <div className="al-submit">{submit}</div>}
+        {mobile && submission}
       </aside></MobileSheet></SidePanel>
     </div>
   )

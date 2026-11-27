@@ -30,7 +30,8 @@ export function seedAlbumSubmission() {
   game.state.res.insight = game.state.res.insight.add('1e1000000')
   game.state.res.aether = game.state.res.aether.add('1e1000000')
   const id = game.createDesign('图录收录验证', graduationHex())
-  if (!albumCheck(game, id, 0)?.ok) throw new Error('Album test design must qualify for the first slot')
+  const check = albumCheck(game, id, 0)
+  if (!check?.ok || check.stage !== 3 || !check.cost.insight) throw new Error('Album test design must qualify for the first graduation with an insight cost')
   useUI.getState().setSettings({ sigilPreviews: false, fontScale: 1.5 })
   useUI.getState().setView('album')
   return id

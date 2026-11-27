@@ -157,8 +157,33 @@ try {
   const albumId = await page.evaluate(() => window.mobileQA.seedAlbumSubmission())
   await page.locator('.al-slot').first().tap()
   check('Tapping a portfolio slot opens its sheet', await page.locator('[data-sheet=album] .m-sheet-tab').getAttribute('aria-expanded') === 'true')
-  await page.locator('.al-row').filter({ hasText: '图录收录验证' }).tap()
   const submit = page.locator('.al-submit .primary')
+  const submitStatus = page.locator('#album-submit-status')
+  check('Portfolio explains collection before a design is picked', await submit.isDisabled() && (await submitStatus.textContent()).includes('请选择'))
+  await page.locator('.al-row').filter({ hasText: '图录收录验证' }).tap()
+  const originalInsight = await page.evaluate(() => {
+    const { game } = window.mobileQA
+    const old = game.state.res.insight.toString()
+    game.state.res.insight = game.state.res.insight.mul(0)
+    game.bus.emit('change', undefined)
+    return old
+  })
+  const missingInsight = submitStatus.filter({ hasText: /未满足.*试制材料.*灵感/ })
+  await missingInsight.waitFor()
+  check('A disabled Portfolio action shows the missing currency without scrolling', await submit.isDisabled() && await missingInsight.evaluate(el => {
+    const r = el.getBoundingClientRect()
+    return r.top >= 0 && r.bottom <= innerHeight
+  }))
+  check('A funded earlier stage remains available as a free alternative', await page.getByRole('button', { name: '先领取免费入门与进阶认可' }).isEnabled())
+  await page.getByRole('button', { name: '查看全部条件' }).tap()
+  check('Portfolio requirements shortcut focuses the checklist', await page.locator('.al-reqs').evaluate(list =>
+    list === document.activeElement && /未满足.*试制材料.*灵感/.test(list.textContent)))
+  await page.evaluate(old => {
+    const { game } = window.mobileQA
+    game.state.res.insight = game.state.res.insight.add(old)
+    game.bus.emit('change', undefined)
+  }, originalInsight)
+  await page.waitForFunction(() => document.querySelector('.al-submit .primary')?.disabled === false)
   check('Portfolio submit is immediately reachable with previews off', await submit.evaluate(button => {
     const r = button.getBoundingClientRect()
     return !button.disabled && r.top >= 0 && r.bottom <= innerHeight

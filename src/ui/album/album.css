@@ -39,7 +39,14 @@
 .al-submit {
   flex: none;
   display: grid;
+  gap: 6px;
   padding: 8px 12px;
   border-top: 1px solid var(--line);
 }
-.al-submit .btn { min-height: 44px; justify-content: center; }
+.al-submit-feedback { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: .75rem; color: var(--text-1); }
+.al-submit-feedback .btn { flex: none; color: var(--gold); }
+.al-submit-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.al-submit-actions .btn { flex: 1 1 10rem; min-height: 44px; justify-content: center; }
+.al-reqs li.missing { opacity: 1; color: var(--text-1); }
+.al-reqs li > svg { flex: none; }
+.al-reqs li.missing > svg { color: var(--clash); }
