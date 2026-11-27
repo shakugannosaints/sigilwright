@@ -226,10 +226,10 @@ def check_sound(movie):
             "-",
         ],
         capture_output=True,
-        text=True,
         check=True,
     )
-    report = json.loads(meter.stderr[meter.stderr.rindex("{") : meter.stderr.rindex("}") + 1])
+    # Only the meter JSON is needed. The preceding FFmpeg log can contain a localized path.
+    report = json.loads(meter.stderr[meter.stderr.rindex(b"{") : meter.stderr.rindex(b"}") + 1])
     assert float(report["input_tp"]) <= -0.3
     return {
         "decoded_samples_per_channel": len(audio),
