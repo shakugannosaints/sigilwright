@@ -154,6 +154,19 @@ try {
   check('Ley pinch changes the camera', originalView !== await page.locator('.ley-svg').getAttribute('viewBox'))
   check('Pinch and partial lift preserve ley geometry', before === await page.evaluate(() => JSON.stringify(window.mobileQA.game.state.ley)))
   await shot(page, 'ley-pinch')
+  const albumId = await page.evaluate(() => window.mobileQA.seedAlbumSubmission())
+  await page.locator('.al-slot').first().tap()
+  check('Tapping a portfolio slot opens its sheet', await page.locator('[data-sheet=album] .m-sheet-tab').getAttribute('aria-expanded') === 'true')
+  await page.locator('.al-row').filter({ hasText: '图录收录验证' }).tap()
+  const submit = page.locator('.al-submit .primary')
+  check('Portfolio submit is immediately reachable with previews off', await submit.evaluate(button => {
+    const r = button.getBoundingClientRect()
+    return !button.disabled && r.top >= 0 && r.bottom <= innerHeight
+      && button.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2))
+  }))
+  await submit.tap()
+  check('Portfolio records the accepted artwork', await page.evaluate(id => window.mobileQA.game.state.album.some(e => e.did === id && e.slot === 0), albumId))
+  await page.locator('.al-rite-close').tap()
   await page.evaluate(() => {
     window.mobileShareCalls = []
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: () => Promise.reject(new DOMException('denied', 'NotAllowedError')) } })

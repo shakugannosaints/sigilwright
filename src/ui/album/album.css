@@ -36,3 +36,10 @@
 .al-art-large { width: min(720px, calc(100vw - 56px), calc(100vh - 184px)); width: min(720px, calc(100vw - 56px), calc(100dvh - 184px)); aspect-ratio: 1; margin: 12px auto 0; }
 .al-art-zoom { width: 100%; aspect-ratio: 1; }
 .al-art-dialog .al-snapshot-actions { padding: 10px 18px 18px; }
+.al-submit {
+  flex: none;
+  display: grid;
+  padding: 8px 12px;
+  border-top: 1px solid var(--line);
+}
+.al-submit .btn { min-height: 44px; justify-content: center; }

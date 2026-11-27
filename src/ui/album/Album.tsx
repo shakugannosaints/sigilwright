@@ -1,6 +1,7 @@
 import { SidePanel, usePanelLayout } from '../kit/SidePanel'
 import { GlossaryText } from '../kit/Tip'
-import { MobileSheet } from '../kit/MobileSheet'
+import { MobileSheet, openSheet, useSheets } from '../kit/MobileSheet'
+import { useDevice } from '../kit/device'
 import { useMemo, useRef, useState } from 'react'
 import { R } from '../../core/registry'
 import { fmt, fmtMul, fmtPct, fmtQuality } from '../../core/math/format'
@@ -46,6 +47,8 @@ export function Album() {
   const slots = BAL.ch6.album.slots
   const openSlots = albumSlotsOpen(game)
   const nf = useUI(s => s.settings.numberFormat)
+  const mobile = useDevice(d => d.mobile)
+  const sheetOpen = useSheets(s => s.open.album === 'main')
   const [pick, setPick] = useState<string | null>(null)
   const [open, setOpen] = useState<string | null>(null)
   const [rite, setRite] = useState<string | null>(null)
@@ -62,7 +65,7 @@ export function Album() {
   const nextStage = albumNextStage(game, slot)
   const recognitions = Object.keys(game.state.flags).filter(id => /^album\.[0-6]\.[1-3]$/.test(id) && game.state.flags[id]).length
   const legacy = album.filter(e => e.slot === undefined)
-  const summaries = useLibrarySummaries(game)
+  const summaries = useLibrarySummaries(game, !mobile || sheetOpen, undefined, { required: true })
   const gens = game.state.designOrder.flatMap(id => {
     const a = summaries.cache.get(id)
     return a?.kind === 'generator' ? [{ id, P: a.P, analysis: a }] : []
@@ -96,6 +99,39 @@ export function Album() {
 
   const riteEntry = album.find(e => e.id === rite)
   const artworkEntry = album.find(e => e.id === artwork)
+  const selectSlot = (i: number, entryId: string | null) => {
+    setSlot(i)
+    setOpen(!mobile && open === entryId ? null : entryId)
+    if (mobile) openSheet('album')
+  }
+  const submitSaved = savedCheck && opened && (
+    <button className="btn primary" disabled={!savedCheck.ok} onClick={() => doEnshrine(opened.did, savedCheck.slot)}>
+      {t('album.review.saved')} · {t(`album.stage.${savedCheck.stage}`)}
+    </button>
+  )
+  const submitPicked = check && (
+    <button className="btn primary" disabled={!check.ok} onClick={() => doEnshrine()}>
+      <Icon name="album" size={14} />{t(check.replaces ? 'album.replace' : 'album.enshrine')}
+    </button>
+  )
+  const submit = opened ? submitSaved : submitPicked
+  const overview = <>
+    <div className="panel-title">
+      <Icon name="album" size={15} />
+      <span>{t('album.title')}</span>
+      <span className="spacer" />
+      <Help title={t('album.title')} article="album">{t('album.help')}</Help>
+    </div>
+    <div className="an-head">
+      <Tip content={<TipBody title={t('album.mul')} body={t('album.mul.help')} />}>
+        <div className="an-big al-multiplier"><span>{t('album.mul')}</span><span className="mono">{fmtMul(mul)}</span></div>
+      </Tip>
+      <div className="an-sub mono">{t('album.slots', { n: album.filter(e => e.slot !== undefined).length, max: openSlots })}</div>
+      <div className={`an-sub ${endingReached(album) ? 'gold' : ''}`}>{t('album.goal', { n: graduationCount(album), max: GRADUATION_TASKS.length })}</div>
+      <div className="an-sub mono">{t('album.review.progress', { n: recognitions, max: GRADUATION_TASKS.length * 3 })}</div>
+      {game.state.flags.ending && !endingReached(album) && <div className="an-sub gold">{t('album.legacy.ending')}</div>}
+    </div>
+  </>
   return (
     <div className="al-view" data-panel-layout="album" style={panelStyle}>
       {riteEntry && <AlbumRite e={riteEntry} n={(riteEntry.slot ?? album.indexOf(riteEntry)) + 1} onClose={() => setRite(null)} />}
@@ -106,7 +142,7 @@ export function Album() {
           if (!e) {
             const sealed = i >= openSlots
             return (
-              <button key={i} className={`al-slot empty ${sealed ? 'sealed' : ''} ${slot === i && !open ? 'next on' : ''}`} onClick={() => { setSlot(i); setOpen(null) }}>
+              <button key={i} className={`al-slot empty ${sealed ? 'sealed' : ''} ${slot === i && !open ? 'next on' : ''}`} onClick={() => selectSlot(i, null)}>
                 <span className="al-no mono">{String(i + 1).padStart(2, '0')}</span>
                 <Icon name={GRADUATION_TASKS[i] ? R.rules.get(GRADUATION_TASKS[i].rules[0])?.icon ?? 'album' : 'album'} size={24} />
                 <span className="al-name serif">{taskName(i)}</span>
@@ -121,7 +157,7 @@ export function Album() {
             )
           }
           return (
-            <button key={e.id} data-search-title={e.name} data-search-text={taskName(i)} className={`al-slot work ${open === e.id ? 'on' : ''} ${e.named.includes('named.yantra') ? 'crown' : ''} ${check?.clash.some(c => c.id === e.id) ? 'clash' : ''}`} onClick={() => { setSlot(i); setOpen(open === e.id ? null : e.id) }}>
+            <button key={e.id} data-search-title={e.name} data-search-text={taskName(i)} className={`al-slot work ${open === e.id ? 'on' : ''} ${e.named.includes('named.yantra') ? 'crown' : ''} ${check?.clash.some(c => c.id === e.id) ? 'clash' : ''}`} onClick={() => selectSlot(i, e.id)}>
               <span className="al-no mono">{String(i + 1).padStart(2, '0')}</span>
               <div className="al-work-head"><span className="al-task-name">{taskName(i)}</span>
                 <span className="chip">{t(`album.stage.${e.stage ?? 3}`)}</span></div>
@@ -132,24 +168,10 @@ export function Album() {
           )
         })}
       </div>
-      <SidePanel id="album.right" title={t('album.title')}><MobileSheet id="album" peek={<span className="m-peek"><span className="m-peek-title">{t('album.title')}</span></span>}><aside className="al-panel panel">
-        <div className="panel-title">
-          <Icon name="album" size={15} />
-          <span>{t('album.title')}</span>
-          <span className="spacer" />
-          <Help title={t('album.title')} article="album">{t('album.help')}</Help>
-        </div>
-        <div className="an-head">
-          <Tip content={<TipBody title={t('album.mul')} body={t('album.mul.help')} />}>
-            <div className="an-big al-multiplier"><span>{t('album.mul')}</span><span className="mono">{fmtMul(mul)}</span></div>
-          </Tip>
-          <div className="an-sub mono">{t('album.slots', { n: album.filter(e => e.slot !== undefined).length, max: openSlots })}</div>
-          <div className={`an-sub ${endingReached(album) ? 'gold' : ''}`}>{t('album.goal', { n: graduationCount(album), max: GRADUATION_TASKS.length })}</div>
-          <div className="an-sub mono">{t('album.review.progress', { n: recognitions, max: GRADUATION_TASKS.length * 3 })}</div>
-          {game.state.flags.ending && !endingReached(album) && <div className="an-sub gold">{t('album.legacy.ending')}</div>}
-        </div>
-
+      <SidePanel id="album.right" title={t('album.title')}><MobileSheet id="album" peek={<span className="m-peek"><span className="m-peek-title">{t('album.sheet')}</span></span>}><aside className="al-panel panel">
+        {!mobile && overview}
         <div className="al-body scroll">
+        {mobile && overview}
         <div className="al-assignment">
           <div className="serif">{String(slot + 1).padStart(2, '0')} · {taskName(slot)}</div>
           <div className="an-sub mono">{t(`album.stage.${nextStage}`)} · P ≥ {fmt(albumThreshold(slot, nextStage), nf)}</div>
@@ -182,9 +204,7 @@ export function Album() {
             {opened.methodShare !== undefined && opened.slot !== undefined && opened.slot < GRADUATION_TASKS.length && <div className="an-sub mono">{t('album.method.share')} {fmtPct(opened.methodShare)}</div>}
             {savedCheck && <>
               {Object.entries(savedCheck.cost).map(([currency, amount]) => <div key={currency} className="an-sub">{t('album.commission.cost', { currency: t(R.resources.must(currency).nameKey), n: fmt(amount, nf) })}</div>)}
-              <button className="btn primary" disabled={!savedCheck.ok} onClick={() => doEnshrine(opened.did, opened.slot!)}>
-                {t('album.review.saved')} · {t(`album.stage.${savedCheck.stage}`)}
-              </button>
+              {!mobile && submitSaved}
               {game.hasGrant('automation.queue') && <button className="btn sm" onClick={() => game.enqueueGoal({ kind: 'album', id: opened.did, slot: opened.slot!, stage: savedCheck.stage })}>
                 {t('album.review.queue')}
               </button>}
@@ -209,7 +229,7 @@ export function Album() {
             <div className="al-list" ref={listRef} aria-busy={summaries.pending}>
               {summaries.pending && <div className="an-sub" role="status">{t('analysis.updating')}</div>}
               {summaries.error && <button className="btn sm" onClick={summaries.retry}>{t('analysis.retry')}</button>}
-              {!summaries.pending && gens.length === 0 && <div className="an-sub"><GlossaryText>{t('album.empty')}</GlossaryText></div>}
+              {!summaries.pending && !summaries.error && gens.length === 0 && <div className="an-sub"><GlossaryText>{t('album.empty')}</GlossaryText></div>}
               {!summaries.pending && gens.length > 0 && candidates.length === 0 && <div className="an-sub">{t('album.pick.noMatch')}</div>}
               {visibleCandidates.map(({ id, P, analysis }) => {
                 const d = game.state.designs[id]
@@ -249,9 +269,7 @@ export function Album() {
                 {check.stage === 3 && !game.state.flags[`album.${slot}.2`] && albumCheck(game, pick!, slot, 2)?.ok &&
                   <button className="btn sm" onClick={() => doEnshrine(pick, slot, 2)}>{t('album.commission.free')}</button>}
                 {task && game.hasGrant('automation.queue') && <button className="btn sm" onClick={() => game.enqueueGoal({ kind: 'album', id: pick!, slot, stage: check.stage })}>{t('album.review.queue')}</button>}
-                <button className="btn primary" disabled={!check.ok} onClick={() => doEnshrine()}>
-                  <Icon name="album" size={14} />{t(check.replaces ? 'album.replace' : 'album.enshrine')}
-                </button>
+                {!mobile && submitPicked}
               </div>
             )}
           </>
@@ -264,6 +282,7 @@ export function Album() {
           </button>)}
         </div>}
         </div>
+        {mobile && submit && <div className="al-submit">{submit}</div>}
       </aside></MobileSheet></SidePanel>
     </div>
   )

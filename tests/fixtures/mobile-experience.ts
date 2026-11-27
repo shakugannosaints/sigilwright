@@ -5,6 +5,8 @@ import { useStudio } from '../../src/ui/studio/studioStore'
 import { useUI } from '../../src/ui/store'
 import { addShape } from '../../src/core/sigil/ops'
 import { emptyDoc } from '../../src/core/sigil/types'
+import { graduationHex } from '../../src/content/testing/graduationPresets'
+import { albumCheck } from '../../src/content/economy/chapter6'
 
 /** Synthetic late-game UI coverage on an isolated browser origin. */
 export function seedMobileExperience() {
@@ -20,6 +22,17 @@ export function seedMobileExperience() {
   game.state.album = [{ id: 'mobile-a1', did: id, name: '移动端作品预览', doc, P: 123456, at: 12000, sig: [], named: [], slot: 0, stage: 3 }]
   useUI.getState().openStudio(id)
   useStudio.getState().load(id)
+  return id
+}
+
+export function seedAlbumSubmission() {
+  game.state.album = []
+  game.state.res.insight = game.state.res.insight.add('1e1000000')
+  game.state.res.aether = game.state.res.aether.add('1e1000000')
+  const id = game.createDesign('图录收录验证', graduationHex())
+  if (!albumCheck(game, id, 0)?.ok) throw new Error('Album test design must qualify for the first slot')
+  useUI.getState().setSettings({ sigilPreviews: false, fontScale: 1.5 })
+  useUI.getState().setView('album')
   return id
 }
 
