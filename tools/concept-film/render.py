@@ -10,9 +10,11 @@ import numpy as np
 import skia
 
 from drawing import W, H, PAPER
+from choreography import chase
 from plates import cut_disc, registration, still_wind
 from score import compose
 from timeline import BEAT, FRAMES, FPS, HOLD, LENGTH, STILLS
+from wind_sequence import belt, circulation
 
 
 class Film:
@@ -31,19 +33,13 @@ class Film:
         c.save()
         if b < 8:
             cut_disc(c, b)
-        elif b < 24:
-            from choreography import belt
-
+        elif b < 23.4:
             belt(c, b)
         elif b < 40:
-            from choreography import interference
-
-            interference(c, b)
+            circulation(c, b)
         elif b < 48:
             still_wind(c, b)
         elif b < 72:
-            from choreography import chase
-
             chase(c, b)
         else:
             registration(c, b, b >= 88)

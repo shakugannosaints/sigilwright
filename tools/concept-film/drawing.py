@@ -107,12 +107,6 @@ def disk_path(x, y, radius):
     return p
 
 
-def ellipse_clip(c, x, y, rx, ry):
-    p = skia.Path()
-    p.addOval(skia.Rect.MakeXYWH(x - rx, y - ry, 2 * rx, 2 * ry))
-    c.clipPath(p, True)
-
-
 def ticks(c, x, y, radius, count, angle, color, length, alpha=255, width=1.2, span=360):
     p = skia.Path()
     for i in range(count):
@@ -122,20 +116,18 @@ def ticks(c, x, y, radius, count, angle, color, length, alpha=255, width=1.2, sp
     c.drawPath(p, ink(color, alpha, width))
 
 
-def hatch(c, x, y, length, height, step, color, width=1.2, alpha=255):
-    p = skia.Path()
-    for i in range(int(length / step)):
-        p.moveTo(x + i * step, y)
-        p.lineTo(x + i * step + height * 0.55, y - height)
-    c.drawPath(p, ink(color, alpha, width))
-
-
-def svg(c, name, x, y, width):
+def svg(c, name, x, y, width, opacity=1.0):
     dom, original = SVGS[name]
+    if opacity <= 0:
+        return
     c.save()
     c.translate(x, y)
     c.scale(width / original, width / original)
+    if opacity < 1:
+        c.saveLayerAlpha(skia.Rect.MakeWH(original, original), round(255 * opacity))
     dom.render(c)
+    if opacity < 1:
+        c.restore()
     c.restore()
 
 
@@ -162,7 +154,7 @@ for shape in WIND:
         WIND_RAYS.lineTo(cos(p["a"]) * 332, -sin(p["a"]) * 332)
 
 
-def wind(c, x, y, radius, quiet=False, sweep=None):
+def wind(c, x, y, radius, quiet=False, sweep=None, sweep_alpha=1.0):
     c.save()
     c.translate(x, y)
     c.scale(radius / 300, radius / 300)
@@ -178,12 +170,15 @@ def wind(c, x, y, radius, quiet=False, sweep=None):
     ticks(c, 0, 0, 300, 96, -90, main, 7, 160, 0.92)
     if sweep is not None:
         # The sense of rotation follows the native array's anticlockwise order.
-        i = int(sweep) % 8
+        nearest = round(sweep)
+        i = nearest % 8
         angle = -90 - 45 * sweep
-        line(c, 0, 0, *radial(0, 0, 315, angle), YELLOW, 3.2)
+        alpha = 255 * sweep_alpha
+        line(c, 0, 0, *radial(0, 0, 315, angle), YELLOW, 3.2, alpha)
         px, py, r = PORTS[i]
-        arc(c, px * 300, py * 300, r * 300 + 1, angle, 240, YELLOW, 4)
-        circle(c, *radial(0, 0, 315, angle), 4.8, YELLOW)
+        glow = 1 - ease(abs(sweep - nearest), 0.10, 0.46)
+        arc(c, px * 300, py * 300, r * 300 + 1, angle, 240, YELLOW, 4, alpha * glow)
+        circle(c, *radial(0, 0, 315, angle), 4.8, YELLOW, alpha=alpha)
     circle(c, 0, 0, 5, pin)
     c.restore()
 
@@ -226,7 +221,7 @@ def fire_layer(c, layer, keep=1.0, ornament=True):
         if limit >= 1:
             circle(c, 0, 0, 300, MILK, 1.65)
         if ornament and limit > 1.13:
-            svg(c, "inscription", -360, -360, 720)
+            svg(c, "inscription", -360, -360, 720, ornament)
     else:
         for i, (r, triangle) in enumerate(TRIANGLES):
             if r <= limit:

@@ -1,6 +1,6 @@
-"""Travelling apertures, interference printing and the accelerating plate chase."""
+"""The wind ward lends three vertices to the first triangle of the flame plate."""
 
-from math import cos, sin, exp, pi, radians
+from math import degrees, sin
 
 import skia
 
@@ -16,339 +16,148 @@ from drawing import (
     YELLOW,
     MILK,
     PERI,
-    VIOLET,
-    PORTS,
+    FIRE,
+    RINGS,
+    arc,
+    box,
+    circle,
+    disk_path,
     ease,
-    out,
-    mix,
+    fire_layer,
     ink,
+    line,
+    mix,
+    out,
     path,
     poly,
-    box,
-    line,
-    arc,
-    circle,
     radial,
+    ramp,
     regular,
-    disk_path,
-    ellipse_clip,
     ticks,
-    hatch,
+    tint,
     wind,
-    fire_layer,
 )
-from plates import blade, still_wind
+from plates import paper_marks
+
+# The four rotations at the flame plate's largest radius come straight from the design.
+_outer = max(s["p"]["R"] for s in FIRE if s["prim"] == "tri")
+RADIUS = 300 * _outer
+ANGLES = tuple(
+    -degrees(s["p"]["rot"]) for s in FIRE if s["prim"] == "tri" and s["p"]["R"] == _outer
+)
+INRADIUS = min(
+    (r for x, y, r in RINGS if abs(x) + abs(y) < 0.01), key=lambda r: abs(r - RADIUS / 2)
+)
+VERTICES = regular(0, 0, RADIUS, 3, ANGLES[0])
+TANGENT = tuple((a + b) / 2 for a, b in zip(VERTICES[0], VERTICES[1]))
 
 
-def ribbon_path(points):
-    result = skia.Path()
-    result.moveTo(*points[0])
-    for i in range(len(points) - 1):
-        a, b, c, d = (
-            points[max(0, i - 1)],
-            points[i],
-            points[i + 1],
-            points[min(len(points) - 1, i + 2)],
-        )
-        result.cubicTo(
-            b[0] + (c[0] - a[0]) / 6,
-            b[1] + (c[1] - a[1]) / 6,
-            c[0] - (d[0] - b[0]) / 6,
-            c[1] - (d[1] - b[1]) / 6,
-            *c
-        )
-    return result
-
-
-def approach_wind(c, b):
-    zoom = ease(b, 22.65, 26.15)
-    scale = 1 + 5.8 * zoom**1.7
-    x = 800 - (scale - 1) * 253
-    y = 450 + (scale - 1) * 146
-    wind(c, x, y, 307 * scale)
-    if zoom:
-        blade(c, x, y, -30, 0, 307 * scale * 1.55, 1 + 94 * zoom**2, False)
-
-
-def belt(c, b):
-    box(c, 0, 0, W, H, BLUE)
-    fold = ease(b, 15.8, 22.1)
-    if b >= 22.1:
-        approach_wind(c, b)
-        return
-    c.save()
-    magnify = ease(b, 11.45, 12.45) * (1 - ease(b, 13.85, 15.65))
-    c.translate(873, 438)
-    c.scale(1 + 0.87 * magnify, 1 + 0.87 * magnify)
-    c.rotate(-5.5 * magnify)
-    c.translate(-873, -438)
-    # The diagonal plate moves behind the pin-fed ribbon, independently of the ports.
-    bg = ease(b, 8.1, 11.1) * (1 - fold)
-    if bg:
-        cx = mix(1525, 1284, out(b, 8.1, 15))
-        circle(c, cx, -148, 477, RED, alpha=255 * bg)
-        arc(c, cx, -148, 489, 17, 159, MILK, 1.65, 160 * bg)
-        ticks(c, cx, -148, 477, 54, 20, MILK, 13, 170 * bg, 1.25, 126)
-        arc(c, 82, 955, 369, 190, 165, PERI, 1.45, 168 * bg)
-        arc(c, 82, 955, 355, 190, 165, PERI, 1.1, 103 * bg)
-    if fold:
-        c.saveLayerAlpha(None, round(255 * ease(b, 17.2, 21.8)))
-        approach_wind(c, min(b, 22))
-        c.restore()
-    angle = radians(-16)
-    dist = 181 + 17 * sin((b - 8) * 0.55) * (1 - fold)
-    travel = 60 * sin((b - 8) * 0.67) * (1 - fold)
-    centers = []
-    for i, (nx, ny, _) in enumerate(PORTS):
-        pos = (i - 3.5) * dist + travel
-        u = ease(b, 15.4 + 0.23 * (7 - i), 20.0 + 0.25 * (7 - i))
-        starts = (800 + cos(angle) * pos, 450 + sin(angle) * pos)
-        ends = (800 + 307 * nx, 450 + 307 * ny)
-        lift = sin(pi * u) * (125 + 18 * i)
-        centers.append(
-            (mix(starts[0], ends[0], u) + lift * sin(i * 0.77), mix(starts[1], ends[1], u) - lift)
-        )
-    head = (centers[0][0] - 560 * (1 - fold), centers[0][1] + 161 * (1 - fold))
-    tail = (centers[-1][0] + 560 * (1 - fold), centers[-1][1] - 161 * (1 - fold))
-    spine = ribbon_path([head, *centers, tail])
-    thick = mix(144 + 67 * ease(b, 8.1, 10.1), 10, fold)
-    hole = mix(63, 307 * PORTS[0][2], fold)
-    fade = 1 - ease(b, 20.45, 22.1)
-    c.saveLayerAlpha(None, round(255 * fade))
-    holes = skia.Path()
-    sizes = []
-    for i, (x, y) in enumerate(centers):
-        rr = hole * out(b, 8.15 + 0.3 * i, 9.05 + 0.3 * i)
-        sizes.append(rr)
-        if rr > 0:
-            holes.addCircle(x, y, rr)
-    c.save()
-    c.clipPath(holes, skia.ClipOp.kDifference, True)
-    c.drawPath(spine, ink(NIGHT, 255, thick + 12))
-    c.drawPath(spine, ink(YELLOW, 255, thick))
-    c.drawPath(spine, ink(RUST, 165, thick * 0.78))
-    c.drawPath(spine, ink(YELLOW, 255, max(1, thick * 0.78 - 2.5)))
-    c.restore()
-    for i, ((x, y), rr) in enumerate(zip(centers, sizes)):
-        if rr < 0.7:
-            continue
-        c.save()
-        ellipse_clip(c, x, y, rr, rr)
-        circle(c, x, y, rr, DEEP if i % 3 else NIGHT)
-        a = -90 + 45 * i + (b - 8 - i * 0.44) * 66 * (1 - fold)
-        a = mix(a, -90 - 45 * i, fold)
-        poly(
-            c,
-            [(x, y), radial(x, y, rr * 1.6, a), radial(x, y, rr * 1.6, a + 25)],
-            RED if i % 2 else VIOLET,
-        )
-        for k in range(4):
-            end = radial(x, y, rr, a + k * 90)
-            line(c, x, y, *end, MILK, 2.1)
-        for k in range(4):
-            arc(
-                c,
-                x,
-                y,
-                rr * (0.62 + 0.08 * k),
-                a + 23,
-                99,
-                [RED, YELLOW, PERI, MILK][k],
-                1.35 if k != 1 else 3.3,
-            )
-        circle(c, x, y, 2.8, YELLOW)
-        ticks(c, x, y, rr * 0.84, 18, a + 75, PERI, 4.7, 220, 1, 120)
-        c.restore()
-        arc(c, x, y, rr + 4, 20, 217, NIGHT, 1.5)
-    c.restore()
-    c.restore()
-
-
-def stripe_field(c, b, foreground, ground, spacing, angle, phase, amplitude, center):
-    box(c, -1200, -900, 4000, 2700, ground)
-    c.save()
-    c.translate(800, 450)
-    c.rotate(angle)
-    xs = range(-1270, 1300, 34)
-    for k in range(-int(1040 / spacing) - 2, int(1040 / spacing) + 3):
-        top = []
-        bot = []
-        y0 = k * spacing + phase
-        for xx in xs:
-            envelope = exp(-(((xx - center) / 345) ** 2))
-            dy = amplitude * envelope * sin(xx * 0.0078 + k * 0.19 + b * 0.63)
-            yy = y0 + dy
-            width = spacing * (0.41 + 0.14 * envelope * cos(k * 0.23 + b * 0.53))
-            top.append((xx, yy))
-            bot.append((xx, yy + width))
-        poly(c, top + bot[::-1], foreground)
-    c.restore()
-
-
-def interference(c, b):
-    if b < 26.25:
-        box(c, 0, 0, W, H, BLUE)
-        approach_wind(c, b)
-        if b > 25.34:
-            # The broadening ray uncovers the first stripe field along its own edge.
-            aperture = 1500 * ease(b, 25.34, 26.25)
-            c.save()
-            c.translate(800, 450)
-            c.rotate(-30)
-            c.clipRect(skia.Rect.MakeLTRB(-1600, -aperture, 1600, aperture), True)
-            c.rotate(30)
-            c.translate(-800, -450)
-            stripe_field(c, b, NIGHT, BLUE, 74, -30, 0, 58, -840)
-            c.restore()
-        return
-    if b >= 37.5:
-        still_wind(c, 40)
-        closure = ease(b, 37.55, 40)
-        c.save()
-        c.translate(801, 452)
-        c.rotate(-19)
-        limit = mix(1280, 0, closure)
-        c.clipRect(skia.Rect.MakeLTRB(-1700, -limit, 1700, limit), True)
-        c.rotate(19)
-        c.translate(-801, -452)
-        stripe_field(c, b, RED, NIGHT, 65, -29, (b * 24) % 65, 74, 360)
-        blade(c, 800, 450, -19, -1250, 1200, max(0.7, 5 * (1 - closure)), False)
-        c.restore()
-        return
-    t = b - 26.25
-    if b < 32:
-        base, fg, inside_bg, inside_fg = BLUE, NIGHT, RED, YELLOW
-        slope = -30 + 6 * sin(t * 0.69)
-        spacing = 74 + 18 * sin(t * 0.58)
-        lens_x = mix(-215, 1180, out(b, 26.25, 32.4))
-        lens_y = 440 - 150 * sin(pi * ease(b, 26.25, 32.2))
-        rx = mix(190, 412, ease(b, 26.25, 30.3))
-    else:
-        base, fg, inside_bg, inside_fg = YELLOW, RED, DEEP, MILK
-        slope = -29 + 2.5 * sin(t * 0.8)
-        spacing = 58
-        lens_x = mix(1160, 395, ease(b, 32, 36.85))
-        lens_y = 470 + 112 * sin(t * 0.79)
-        rx = 380 + 81 * sin(t * 0.9)
-    center = -840 + ((t * 259) % 1810)
-    stripe_field(
-        c, b, fg, base, spacing, slope, (t * 65) % spacing, 58 + 25 * sin(t * 0.54), center
-    )
-    aspect = 0.83 - 0.30 * ease(b, 32.2, 33.7) * (1 - ease(b, 34.2, 35.8))
-    c.save()
-    ellipse_clip(c, lens_x, lens_y, rx, rx * aspect)
-    stripe_field(
-        c,
-        b,
-        inside_fg,
-        inside_bg,
-        spacing * 0.68,
-        -slope * 0.63,
-        -(t * 51) % (spacing * 0.68),
-        61,
-        center * 0.63,
-    )
-    c.restore()
-    c.save()
-    c.translate(lens_x, lens_y)
-    c.scale(1, aspect)
-    circle(c, 0, 0, rx, NIGHT, 3.1)
-    arc(c, 0, 0, rx + 9, 19, 127, MILK if b < 32 else NIGHT, 2.3)
-    ticks(c, 0, 0, rx + 9, 53, 20, MILK if b < 32 else NIGHT, 9, 205, 1, 120)
-    shear = ease(b, 29.5, 31.3) * (1 - ease(b, 34.5, 36))
-    for j in range(1, 4):
-        arc(
-            c,
-            j * 12 * shear,
-            0,
-            rx + 8 * j * shear,
-            -66,
-            122,
-            (RED, YELLOW, PERI)[j - 1],
-            3.5,
-            225 * shear,
-        )
-    c.restore()
-    if b > 35.45:
-        # A physical diagonal blade carries the reversal to the next shot.
-        u = ease(b, 35.45, 37.45)
-        x = mix(-480, 2150, u)
-        poly(c, [(x - 340, -40), (x - 272, -40), (x + 155, 950), (x + 68, 950)], NIGHT)
-        line(c, x - 265, -40, x + 163, 950, MILK, 3.4)
-
-
-def triangle_press(c, b):
-    box(c, 0, 0, W, H, BLUE)
-    t = b - 48
-    for i, (x, y, r, a) in enumerate(
-        [(297, 575, 545, -21), (1135, 287, 493, 106), (1190, 978, 674, 211)]
-    ):
-        u = out(t, i * 0.52, i * 0.52 + 1.5)
-        dx, dy = radial(0, 0, (1 - u) * 850, a + 133)
-        pts = regular(x + dx, y + dy, r, 3, a + 11 * (1 - u))
-        poly(c, pts, [RED, PINK, RUST][i])
-        poly(c, pts, NIGHT, 3.4)
-        for k in range(2, 8):
-            pts = regular(x + dx, y + dy, r - k * 9, 3, a + 11 * (1 - u))
-            poly(c, pts, [RUST, RED, YELLOW][i], 1.1, 175)
-    cut = out(t, 0.55, 3.4)
-    circle(c, 807, 468, 177 * cut, NIGHT)
-    arc(c, 807, 468, 189 * cut, -83, 216, MILK, 2.2)
-    ticks(c, 807, 468, 184 * cut, 34, -77, YELLOW, 11, 220, 1.25, 118)
-    blade(c, 807, 468, -31, -1200, mix(-850, 710, cut), 3.5)
-    if t < 0.85:
-        c.save()
-        c.clipPath(disk_path(510, 450, 10 + out(t, 0, 0.85) * 1450), skia.ClipOp.kDifference, True)
-        still_wind(c, 48)
-        c.restore()
-
-
-def gouge(c, b):
-    t = b - 52
-    box(c, 0, 0, W, H, RED)
-    # Cut three notches from one vermilion plate, each exposing a different depth.
-    x = mix(185, 770, ease(t, 0, 4))
-    for i, (dx, y, r) in enumerate([(-585, -85, 607), (-197, 424, 421), (368, 942, 600)]):
-        cx = x + dx
-        circle(c, cx, y, r, NIGHT)
-        circle(c, cx + 13, y - 5, r - 15, BLUE if i != 1 else DEEP)
-        for j in range(4):
-            arc(c, cx, y, r - 42 - j * 6, 7 + 53 * i, 162, PERI, 1.3, 197)
-        arc(c, cx, y, r + 9, 29, 105, YELLOW, 3)
-        ticks(c, cx, y, r - 23, 75, -157, PERI, 10, 207, 1.1, 215)
-    blade(c, 780, 450, -31, -1300, mix(-590, 1170, out(t, 0, 2)), 3.6)
-    c.save()
-    c.translate(x + 493, 340)
-    c.rotate(-31)
-    hatch(c, -94, 0, 160, 20, 9, NIGHT, 2, 210)
-    c.restore()
-
-
-def vertex(c, b):
-    t = b - 56
+def seed(c, b):
+    # On the last scanner beat the same ward is still on screen at the same scale.
+    dark = ease(b, 51.75, 54.55)
     box(c, 0, 0, W, H, MILK)
-    vx = mix(944, 648, ease(t, 0, 4))
-    vy = 458
-    poly(c, [(-200, 900), (vx, vy), (1768, 967)], NIGHT)
-    poly(c, [(-180, -110), (628, -100), (vx, vy)], BLUE)
-    poly(c, [(vx, vy), (1435, -88), (1970, -95)], RED)
-    for i in range(10):
-        a = 196 + i * 3.1
-        line(c, vx, vy, *radial(vx, vy, 1400, a), DEEP, 1.2, 170)
-    for i in range(12):
-        r = 135 + 23 * i + 18 * sin(t * 0.92 + i * 0.22)
-        arc(c, vx, vy, r, -42, 58, YELLOW if i % 3 == 0 else RUST, 3.9 if i % 3 == 0 else 1.2)
-    for i in range(12):
-        reach = out(t, 0.09 * i, 0.09 * i + 0.84)
-        if reach:
-            angle = -168 + i * 30 + 11 * (1 - reach)
-            a = radial(vx, vy, 33, angle)
-            z = radial(vx, vy, 50 + reach * (100 + 39 * (i % 4)), angle)
-            line(c, *a, *z, YELLOW if i % 2 else RED, 2.6 if i % 3 else 5)
-    circle(c, vx, vy, 44, NIGHT)
-    circle(c, vx, vy, 29, MILK, 1.4)
-    circle(c, vx, vy, 6, YELLOW)
-    blade(c, vx, vy, -31, -1190, 1350, 2, False)
+    track = ease(b, 51.4, 56.75)
+    travel = ease(b, 56.75, 59.15)
+    scale = mix(246 / RADIUS, 3.17, track)
+    sx = mix(mix(510, 944, track), 189, travel)
+    sy = mix(mix(450, 458, track), 715, travel)
+    focus = (TANGENT[0] * track, TANGENT[1] * track)
+    c.save()
+    c.translate(sx, sy)
+    c.scale(scale, scale)
+    c.translate(-focus[0], -focus[1])
+    if dark:
+        # A blue impression spreads from the triangle itself into the paper.
+        circle(c, 0, 0, 1780 * dark, BLUE)
+        arc(c, 0, 0, 1780 * dark + 3, 0, 360, RED, 1.2, 160 * (1 - dark))
+    old_ink = 1 - ease(b, 51.6, 54)
+    if old_ink:
+        c.saveLayerAlpha(skia.Rect.MakeLTRB(-354, -354, 354, 354), round(255 * old_ink))
+        wind(c, 0, 0, RADIUS, 1, sweep=8, sweep_alpha=1 - ease(b, 48, 49.1))
+        c.restore()
+
+    # Three intersections are exactly eight of the wind ward's native 24 rays apart.
+    for i, point in enumerate(VERTICES):
+        on = ease(b, 48.06 + 0.52 * i, 48.47 + 0.52 * i)
+        if on:
+            angle = ANGLES[0] + 120 * i
+            line(c, *radial(0, 0, RADIUS * 0.52, angle), *point, RED, 1.7, 180 * on * (1 - dark))
+            circle(c, *point, 11 * on, NIGHT)
+            circle(c, *point, 7 * on, YELLOW)
+            circle(c, *point, 2.8 * on, RED)
+
+    laid = ease(b, 50.45, 52.15)
+    if laid:
+        tri = path(VERTICES)
+        c.save()
+        c.clipPath(tri, True)
+        c.clipPath(disk_path(*VERTICES[0], RADIUS * 2.08 * laid), True)
+        c.drawPath(tri, ink(RED))
+        # A folded face runs through the actual midpoints of the edges.
+        for i in range(3):
+            point = VERTICES[i]
+            following = VERTICES[(i + 1) % 3]
+            before = VERTICES[i - 1]
+            middle = tuple((a + d) / 2 for a, d in zip(point, following))
+            previous = tuple((a + d) / 2 for a, d in zip(before, point))
+            poly(c, [point, middle, (0, 0)], (RUST, RED, PINK)[i])
+            line(c, *previous, *middle, MILK, 1.25, 175)
+        c.restore()
+
+    # Follow one pen continuously around all three edges, including the return to the first pin.
+    written = 3 * ramp(b, 49.14, 51.72)
+    for i in range(3):
+        amount = min(1, max(0, written - i))
+        if amount:
+            a, end = VERTICES[i], VERTICES[(i + 1) % 3]
+            nib = tuple(mix(p, q, amount) for p, q in zip(a, end))
+            line(c, *a, *nib, RED, 7.5)
+            line(c, *a, *nib, tint(NIGHT, MILK, dark), 2.15)
+            if i <= written < i + 1:
+                circle(c, *nib, 6, YELLOW)
+                circle(c, *nib, 2.4, NIGHT)
+
+    # These are the other three real outer triangles. They open like a stack of plates.
+    for i, end_angle in enumerate(ANGLES[1:], 1):
+        began = 51.85 + (i - 1) * 0.49
+        f = ease(b, began, began + 2.2)
+        if f:
+            corners = regular(0, 0, RADIUS, 3, mix(ANGLES[0], end_angle, f))
+            color = (PINK, YELLOW, MILK)[i - 1]
+            poly(c, corners, color, 2.6 if i == 2 else 1.6, 245 * f)
+            for p in corners:
+                circle(c, *p, 3.0, color, alpha=235 * f)
+
+    # The incircle is tangent to all three sides. Its moving contact becomes the next hub.
+    reveal = ease(b, 52.38, 55.3)
+    reach = ease(b, 52.95, 56.25)
+    if reveal:
+        arc(c, 0, 0, INRADIUS, -30, 360 * reveal, NIGHT, 6.3, 245 * reveal)
+        arc(c, 0, 0, INRADIUS, -30, 360 * reveal, YELLOW, 2.3, 255 * reveal)
+        for i in range(3):
+            a = -30 + 120 * i
+            circle(c, *radial(0, 0, INRADIUS, a), 4.2, YELLOW, alpha=255 * reveal)
+    if reach:
+        line(c, 0, 0, TANGENT[0] * reach, TANGENT[1] * reach, YELLOW, 2.0)
+        circle(c, *TANGENT, 5.5, NIGHT, alpha=255 * reach)
+        circle(c, *TANGENT, 2.6, MILK, alpha=255 * reach)
+        rays = ease(b, 55.7, 58.7)
+        if rays:
+            for i in range(12):
+                a = -120 + i * 30
+                end = radial(*TANGENT, (22 + 26 * (i % 3 == 0)) * rays, a)
+                line(c, *TANGENT, *end, YELLOW if i % 3 == 0 else MILK, 1.0, 240 * rays)
+            circle(c, *TANGENT, 13 * rays, RED, 1.4)
+    c.restore()
+    paper_marks(c, 1 - ease(b, 48.5, 50.1))
+    aperture = ease(b, 58.15, 60)
+    if aperture:
+        # Follow the same point through the circular aperture into the wide ray fan.
+        c.save()
+        c.clipPath(disk_path(sx, sy, 1720 * aperture), True)
+        c.translate(sx - 189, sy - 715)
+        fan(c, 60)
+        c.restore()
 
 
 def fan(c, b):
@@ -450,12 +259,8 @@ def macro(c, b):
 
 
 def chase(c, b):
-    if b < 52:
-        triangle_press(c, b)
-    elif b < 56:
-        gouge(c, b)
-    elif b < 60:
-        vertex(c, b)
+    if b < 60:
+        seed(c, b)
     elif b < 64:
         fan(c, b)
     elif b < 68:

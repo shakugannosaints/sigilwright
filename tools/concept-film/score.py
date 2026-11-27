@@ -6,7 +6,7 @@ import wave
 import numpy as np
 from scipy import signal
 
-from timeline import ALIGN, BEAT, LENGTH, RATE
+from timeline import ALIGN, BEAT, LENGTH, RATE, RIBBON_NOTES
 
 TAU = 2 * np.pi
 NOTES = (62, 69, 65)
@@ -231,10 +231,10 @@ def compose(destination: Path):
             0.085,
             np.sin(i * np.pi / 4) * 0.72,
         )
-    for i in range(16):
-        echo(fx, 8.25 + i * 0.75, tine(62 + (0, 7, 3, 12)[i % 4], 0.16), 0.19, (-1) ** i * 0.72)
+    for i, beat in enumerate(RIBBON_NOTES):
+        echo(fx, beat, tine(62 + (0, 7, 3, 12)[i % 4], 0.16), 0.19, (-1) ** i * 0.72)
 
-    # Track the blade, travelling wave, plate changes and the last intake of breath.
+    # Track the blade, the travelling tip, plate changes and the last intake of breath.
     for end, beats, gain, pan in [
         (1.5, 1.45, 0.20, -0.48),
         (8, 1, 0.17, 0.5),

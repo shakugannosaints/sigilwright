@@ -15,7 +15,8 @@ from scipy import signal
 from drawing import PORTS, RAYS, RINGS, TRIANGLES, WIND
 from render import Film
 from score import compose
-from timeline import ALIGN, BEAT, FPS, FRAMES, HOLD, LENGTH, RATE, STILLS
+from timeline import ALIGN, BEAT, FPS, FRAMES, HOLD, LANDINGS, LENGTH, RATE, STILLS
+from wind_sequence import WARD, printed_sectors
 
 
 def probe(movie):
@@ -55,6 +56,19 @@ def probe(movie):
     }
 
 
+def check_print_order():
+    # Inspect each actual receiving aperture on the frames either side of its contact.
+    contacts = []
+    for rank, contact in enumerate(LANDINGS):
+        landing_frame = int(np.ceil(contact * BEAT * FPS))
+        for frame, count in [(landing_frame - 1, rank), (landing_frame, rank + 1)]:
+            mask = printed_sectors(frame / FPS / BEAT)
+            visible = [i for i, (x, y, _) in enumerate(PORTS) if mask.contains(x * WARD, y * WARD)]
+            assert visible == list(range(8 - count, 8)), (frame, visible)
+        contacts.append(landing_frame)
+    return contacts
+
+
 def check_pixels(movie):
     w, h = 384, 216
     ff = imageio_ffmpeg.get_ffmpeg_exe()
@@ -77,10 +91,34 @@ def check_pixels(movie):
         "pipe:1",
     ]
     lock = round(ALIGN * BEAT * FPS)
-    anchors = {round(t * FPS) for t in (*STILLS.values(), 2.9, 6.2, 14.5, 28, 42.5, 44)}
+    anchors = {
+        round(t * FPS)
+        for t in (
+            *STILLS.values(),
+            2.9,
+            6.2,
+            7.6,
+            8.65,
+            9.45,
+            10.1,
+            12.45,
+            14.5,
+            16.2,
+            17.5,
+            23.65,
+            24.75,
+            25.8,
+            28,
+            36.25,
+            37.48,
+            37.5,
+            42.5,
+            44,
+        )
+    }
     artist = Film(w, h)
     errors = {}
-    change_at_lock = 0.0
+    lock_steps = {}
     last_hold_error = 0.0
     darkest = 255.0
     prev = hold_pixels = None
@@ -93,8 +131,12 @@ def check_pixels(movie):
             if frames in anchors:
                 source = artist.at(frames / FPS)[:, :, [2, 1, 0]].astype(np.float32)
                 errors[frames] = round(float(np.abs(frame - source).mean()), 2)
+            if frames == lock - FPS:
+                before_registration = frame
+            if lock - 3 <= frames <= lock + 3:
+                lock_steps[frames] = float(np.abs(frame - prev).mean())
             if frames == lock:
-                change_at_lock = float(np.abs(frame - prev).mean())
+                approaching_change = float(np.abs(frame - before_registration).mean())
             if frames == round(HOLD * FPS):
                 hold_pixels = frame
             if hold_pixels is not None:
@@ -105,14 +147,20 @@ def check_pixels(movie):
             raise RuntimeError("Video decode failed")
     assert frames == FRAMES and darkest > 16, (frames, darkest)
     assert max(errors.values()) < 10, errors
-    assert change_at_lock > 4, change_at_lock
+    # The plate must travel visibly into place and finish without a single-frame cut.
+    assert approaching_change > 8 and max(lock_steps.values()) < 2.0, (
+        approaching_change,
+        lock_steps,
+    )
     assert last_hold_error < 1.5, last_hold_error
     return {
         "decoded_frames": frames,
         "phone_width": w,
         "anchor_rgb_errors": errors,
         "lock_frame_zero_based": lock,
-        "lock_frame_change": round(change_at_lock, 2),
+        "lock_frame_change": round(lock_steps[lock], 3),
+        "lock_neighborhood_max_change": round(max(lock_steps.values()), 3),
+        "last_second_approach_change": round(approaching_change, 2),
         "last_two_seconds_max_rgb_error": round(last_hold_error, 3),
     }
 
@@ -201,6 +249,7 @@ def main():
         json.dumps(
             {
                 "streams": probe(args.movie),
+                "ink_contact_frames_zero_based": check_print_order(),
                 "picture": check_pixels(args.movie),
                 "sound": check_sound(args.movie),
             },

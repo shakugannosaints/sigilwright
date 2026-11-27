@@ -120,12 +120,14 @@ def cut_disc(c, b):
 
 def still_wind(c, b):
     box(c, 0, 0, W, H, MILK)
-    radius = 246
-    wind(c, 510, 450, radius, True, max(0, b - 40))
-    # The printing pressure mark sits at the end of one actual horizontal ray.
-    line(c, 238, 450, 202, 450, DEEP, 1.2, 130)
-    line(c, 810, 450, 835, 450, DEEP, 0.9, 120)
-    circle(c, 842, 450, 2.25, RED)
+    wind(c, 510, 450, 246, True, max(0, b - 40))
+    paper_marks(c, 1.0)
+
+
+def paper_marks(c, amount):
+    line(c, 238, 450, 202, 450, DEEP, 1.2, 130 * amount)
+    line(c, 810, 450, 835, 450, DEEP, 0.9, 120 * amount)
+    circle(c, 842, 450, 2.25, RED, alpha=255 * amount)
 
 
 def margins(c, b, energy=1):
@@ -152,31 +154,26 @@ def registration(c, b, closing=False):
     retraction = ease(b, 88, 91.35) if closing else 0.0
     box(c, 0, 0, W, H, tint(NIGHT, BLUE, retraction))
     margins(c, b, 1 - retraction)
-    before = b < ALIGN
-    if before:
-        z = 1 - ease(b, 72, 79.85)
-        r = mix(316, 660, z)
-        spread = 42 + 280 * z
-        phase = (ALIGN - b) * 11
-    else:
-        r = 316
-        spread = phase = 0
+    z = 1 - ease(b, 72, ALIGN)
+    seat = ease(b, 77.75, ALIGN)
+    r = mix(316, 660, z)
+    spread = 280 * z + 42 * (1 - seat)
+    phase = max(0, ALIGN - b) * 11 * (1 - ease(b, 78, ALIGN))
     cx, cy = mix(800, 466, retraction), 450
-    # Three colour separations converge. The remaining 30-unit error snaps on beat 80.
     c.save()
     c.translate(cx, cy)
     c.scale(r / 300, r / 300)
     if retraction < 1:
         opening = 1 - retraction
-        if not before:
-            circle(c, 0, 0, 319 * opening, DEEP)
-            circle(c, 0, 0, 303 * opening, NIGHT)
+        ground = ease(b, 74.4, 79.4)
+        circle(c, 0, 0, 319 * opening, DEEP, alpha=255 * ground)
+        circle(c, 0, 0, 303 * opening, NIGHT, alpha=255 * ground)
         c.save()
         c.translate(-spread * 0.76, spread * 0.29)
         c.rotate(phase * 0.42)
         if retraction:
             c.clipPath(disk_path(0, 0, max(0.1, 303 * (1 - retraction))), True)
-        color_faces(c, 0, 0.78 if before else 1)
+        color_faces(c, 0, mix(0.78, 1, seat))
         c.restore()
         for layer, dx, dy, spin in [
             ("ray", 0.78, -0.24, -1.28),
@@ -186,9 +183,9 @@ def registration(c, b, closing=False):
             c.save()
             c.translate(spread * dx, spread * dy)
             c.rotate(phase * spin)
-            fire_layer(c, layer, opening, not before or b >= 78)
+            fire_layer(c, layer, opening, ease(b, 75.6, 79.1))
             c.restore()
-        turn = phase * 0.5 if before else 5 * ease(b, 80, 85)
+        turn = phase * 0.5 + 5 * ease(b, ALIGN, 85)
         if opening > 0.88:
             ticks(c, 0, 0, 344, 144, -91 + turn, MILK, 8, 171 * opening, 1.1)
             for i in range(12):
@@ -203,16 +200,30 @@ def registration(c, b, closing=False):
                         ],
                         RED,
                     )
-        if not before and not closing:
-            # An outward ink impression begins on lock and dies out within the first beat.
-            pulse = out(b, 80, 81.1)
-            circle(c, 0, 0, 306 + 75 * pulse, MILK, 1.9, 190 * (1 - pulse))
+        if 78.9 < b < ALIGN:
+            approach = ease(b, 78.9, ALIGN)
+            for i in range(12):
+                a = -90 + 30 * i
+                head = mix(390, 307, approach)
+                alpha = 205 * ease(b, 78.9, 79.22) * (1 - ease(b, 79.72, ALIGN))
+                line(
+                    c,
+                    *radial(0, 0, head, a),
+                    *radial(0, 0, head + 12 * (1 - approach), a),
+                    YELLOW,
+                    2,
+                    alpha
+                )
+        if ALIGN <= b < 81.1:
+            pulse = out(b, ALIGN, 81.1)
+            light = ease(b, ALIGN, ALIGN + 0.15) * (1 - pulse)
+            circle(c, 0, 0, 306 + 75 * pulse, MILK, 1.9, 190 * light)
             for i in range(12):
                 a = -90 + i * 30
                 inner = radial(0, 0, 297 + 57 * pulse, a)
                 tip = radial(0, 0, 319 + 103 * pulse, a)
-                line(c, *inner, *tip, YELLOW if i % 3 else MILK, 2.1, 238 * (1 - pulse))
-            circle(c, 0, 0, 9.5 * (1 - pulse), MILK)
+                line(c, *inner, *tip, YELLOW if i % 3 else MILK, 2.1, 238 * light)
+            circle(c, 0, 0, 9.5 * (1 - pulse), MILK, alpha=255 * light)
         circle(c, 0, 0, 4.2, YELLOW)
     c.restore()
     if closing:
