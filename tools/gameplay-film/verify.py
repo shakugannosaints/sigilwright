@@ -210,7 +210,12 @@ def verify(plates, master, opening=None):
         errors="replace",
     ).stderr
     peak = float(re.search(r"Peak:\s*([-\d.]+) dBFS", meter).group(1))
+    loudness = float(re.search(r"I:\s*([-\d.]+) LUFS", meter).group(1))
     assert peak <= -1.0, f"Decoded AAC true peak {peak} dBTP"
+    decoded = np.frombuffer(
+        subprocess.check_output([ffmpeg, "-v", "error", "-i", str(master), "-map", "0:a:0",
+                                 "-f", "f32le", "-"]), "<f4"
+    ).reshape(-1, 2)
 
     elapsed = 0
     quarters = []
@@ -264,7 +269,13 @@ def verify(plates, master, opening=None):
                 change = distance(before[area], after[area])
                 assert change > 8, (k, change)
                 socket_changes.append(round(change, 2))
-            arrival = {"frame": frame, "seconds": frame / 60, "six_socket_changes": socket_changes}
+            # Use the decoded delivery stream, including AAC delay compensation, for the audio check.
+            sample = frame * 48000 // 60
+            around = decoded[sample - 800 : sample + 800].reshape(2, 800, 2)
+            prior_db, hit_db = 10 * np.log10(np.maximum(np.mean(around**2, axis=(1, 2)), 1e-12))
+            assert hit_db - prior_db > 12, (prior_db, hit_db)
+            arrival = {"frame": frame, "seconds": frame / 60, "six_socket_changes": socket_changes,
+                       "prior_frame_dbfs": round(float(prior_db), 2), "hit_frame_dbfs": round(float(hit_db), 2)}
         elapsed += shot.frames
     assert distance(frame_at(master, 1834), frame_at(master, 1917)) < 0.45
     if opening:
@@ -273,6 +284,7 @@ def verify(plates, master, opening=None):
     return {
         "streams": streams,
         "true_peak_dbtp": peak,
+        "integrated_lufs": loudness,
         "raw_plates": len(names),
         "opening_drawing_seconds": drawing_frames / 60,
         "blueprint_seconds": board_frames / 60,

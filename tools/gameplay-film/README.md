@@ -1,4 +1,4 @@
-# 法阵工学 · 实机转场精修版
+# 法阵工学 · 实机玩法片声音精修版
 
 32 秒实机宣传片，以 1920 × 1080 桌面横屏为构图和验收基准。成片为 60 fps、Rec.709、48 kHz 立体声。开场在默认工坊从空白阵面落笔，完成的「六瓣星轮」随后进入蓝图和母阵。画面中文字取自实机界面，片尾字标取自主菜单「法阵工学」四字的原始像素。
 
@@ -26,19 +26,29 @@ py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe render.py
 ```
 
-成片位于 `output/Sigilwright-Motion-Cut.mp4`。加 `--preview` 可生成 960 × 540、24 fps 工作样片。`--plates` 与 `--out` 分别指定底片目录和输出文件。
+成片位于 `output/Sigilwright-Sound-Cut.mp4`。加 `--preview` 可生成 960 × 540、24 fps 工作样片。`--plates` 与 `--out` 分别指定底片目录和输出文件。
 
-`timeline.py` 按 60 fps 定义入出点、叠接帧数与操作落拍。`edit.py` 按实机坐标处理取景、光迹和分屏。`optics.py` 读取阵面边界并生成转场遮罩。四处叠接会继续读取前一条底片的后续实机帧。`score.py` 写入 150 BPM 的电子乐与绘图拟音。笔尖的擦响、点色、接线与子阵重拍跟随实际输入帧。修改剪切后可重新混音：
+`timeline.py` 按 60 fps 定义入出点、叠接帧数与操作落拍。`edit.py` 按实机坐标处理取景、光迹和分屏。`optics.py` 读取阵面边界并生成转场遮罩。四处叠接会继续读取前一条底片的后续实机帧。
+
+## 声音与分轨
+
+配乐以 150 BPM 写成。开头用两次上行五度引出敲弦旋律，四种皮肤展开时拉宽弓弦与回声，星图退回低音区，把高音留给实机星声。第 1584 帧六枚子阵落座时，低鼓和三对金属环接力发声。片尾由开场的三个音收回主音。`score.py` 编排音乐和混音，`instruments.py` 合成乐器与房间回声。
+
+`foley.py` 读取录制底片的指针速度和动作帧。笔尖摩擦随拖动改变，跨镜头的同一笔保持连续。九次落色各落在面域显色的第一帧。接线、点星及六重共鸣使用 `assets/audio/` 里的游戏原生 Web Audio 录音。从工程目录运行以下命令可重建声轨与成片。
 
 ```powershell
-.\.venv\Scripts\python.exe score.py --wav mix.wav
+.\.venv\Scripts\python.exe score.py --wav mix.wav --stems stems
 .\.venv\Scripts\python.exe render.py
-.\.venv\Scripts\python.exe verify.py output/Sigilwright-Motion-Cut.mp4
+.\.venv\Scripts\python.exe verify.py output/Sigilwright-Sound-Cut.mp4
 ```
 
-验证使用 PATH 中的 FFprobe，按原始像素检查四分屏、叠接两端和中帧，并核对第 1584 帧六个阵位的变化。加 `--opening 文件.mp4` 可一并检查 15 秒节选与正片匹配。工程包内的 `SHA256SUMS.txt` 列出底片、声轨和脚本的校验值。
+`mix.wav`、`stems/配乐.wav` 和 `stems/音效.wav` 均为 32 秒、48 kHz、24 位立体声，从影片第零帧开始。两条分轨以 0 dB 相加，逐采样还原混音。试换配乐时，将新音乐与「音效」从同一起点叠放即可。`plates/soundtrack.m4a` 是成片使用的 AAC 声轨。
+
+验证使用 PATH 中的 FFprobe，按原始像素检查四分屏、叠接两端和中帧，并在实际解码的声轨与画面中核对第 1584 帧的重拍与六枚子阵落位。加 `--opening 文件.mp4` 可一并检查 15 秒节选与正片画面。工程包内的 `SHA256SUMS.txt` 列出底片、声源和脚本的校验值。
 
 ## 从游戏重拍
+
+在完整游戏仓库内，从本目录运行 `node record-sfx.mjs` 可通过 Edge 的离线音频上下文重新录取三种游戏音色。录音使用与实机相同的合成、压缩和混响，固定了房间脉冲的随机种子。
 
 在完整游戏仓库启动正式构建的预览服务。进入 `tools/gameplay-film/`，使用项目的 Playwright 依赖、Edge 和 FFmpeg 录制：
 

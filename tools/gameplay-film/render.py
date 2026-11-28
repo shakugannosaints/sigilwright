@@ -152,7 +152,7 @@ if __name__ == "__main__":
     cli.add_argument("--out", type=Path)
     cli.add_argument("--preview", action="store_true", help="960 × 540, 24 fps")
     args = cli.parse_args()
-    name = "Sigilwright-Motion-Preview.mp4" if args.preview else "Sigilwright-Motion-Cut.mp4"
+    name = "Sigilwright-Sound-Preview.mp4" if args.preview else "Sigilwright-Sound-Cut.mp4"
     render(
         args.plates,
         args.out or base / "output" / name,
