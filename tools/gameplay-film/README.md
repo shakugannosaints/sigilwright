@@ -48,6 +48,16 @@ py -3.14 -m venv .venv
 
 完整仓库中的 `suno_cuts.py` 可复渲两条试配。将 `Three-Note Motif.wav` 与 `One Shape, Six Lines.wav` 放在同一目录，依次传入该目录、声音精修版 MP4、独立音效 WAV 和输出目录。两版共用定剪画面和操作音效，各自按原曲的重音对齐 26.4 秒。
 
+### The Mechanical Wink 双曲试配
+
+两首同名曲共用一条轻音效。第一个三角和第一圈花瓣的擦声随实机笔速起落，首末两次落色、接线和子阵落位各有一次轻触。接触音截取自 Knight 立式钢琴踏板录音，经裁切和滤波，源文件为 `Player_PedOn_001.wav` 与 `Player_PedOff_001.wav`，使用 CC0 许可。[VCSL 音源](https://github.com/sgossner/VCSL/tree/c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e/Chordophones/Zithers/Upright%20Piano%2C%20Knight/Pedal)
+
+将 `The Mechanical Wink.wav`、`The Mechanical Wink (1).wav` 放在同一目录。在本目录运行以下命令，输出两支 32 秒 MP4、48 kHz / 24 位轻音效分轨和 Suno 提示词。`plates` 使用独立工程中录制时的指针与动作 JSON。
+
+```powershell
+.\.venv\Scripts\python.exe wink_cuts.py .\plates D:\downloads .\output\Sigilwright-Sound-Cut.mp4 .\output\wink
+```
+
 ## 从游戏重拍
 
 在完整游戏仓库内，从本目录运行 `node record-sfx.mjs` 可通过 Edge 的离线音频上下文重新录取三种游戏音色。录音使用与实机相同的合成、压缩和混响，固定了房间脉冲的随机种子。

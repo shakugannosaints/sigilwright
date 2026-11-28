@@ -21,6 +21,43 @@ def stereo(path, filters=None):
     return np.frombuffer(subprocess.check_output(cmd), "<f4").reshape(-1, 2)
 
 
+def mux_score(picture, target, pcm):
+    """Attach a 48 kHz stereo mix without re-encoding the locked video."""
+    with tempfile.TemporaryDirectory(dir=target.parent) as temp:
+        wav = Path(temp) / "mix.wav"
+        candidate = Path(temp) / target.name
+        write_wav(wav, pcm)
+        subprocess.run(
+            [
+                FFMPEG,
+                "-nostdin",
+                "-v",
+                "error",
+                "-i",
+                str(picture),
+                "-i",
+                str(wav),
+                "-map",
+                "0:v:0",
+                "-map",
+                "1:a:0",
+                "-map_metadata",
+                "0",
+                "-c:v",
+                "copy",
+                "-c:a",
+                "aac",
+                "-b:a",
+                "256k",
+                "-movflags",
+                "+faststart",
+                str(candidate),
+            ],
+            check=True,
+        )
+        candidate.replace(target)
+
+
 def three_note_motif(path):
     # Keep the initial pluck. The recorded 26.63 s accent fits the seat with a
     # 0.936% pitch-preserving tempo adjustment and four milliseconds of placement.
@@ -72,39 +109,7 @@ def render_cuts(music_dir, picture, effects, output):
         # Match programme levels before the identical effects and master processing.
         music *= 10 ** ((-15.45 - integrated(music)) / 20)
         music_pcm, fx_pcm = master(music, fx.copy())
-        with tempfile.TemporaryDirectory(dir=output) as temp:
-            wav = Path(temp) / "mix.wav"
-            target = Path(temp) / (title + ".mp4")
-            write_wav(wav, music_pcm + fx_pcm)
-            subprocess.run(
-                [
-                    FFMPEG,
-                    "-nostdin",
-                    "-v",
-                    "error",
-                    "-i",
-                    str(picture),
-                    "-i",
-                    str(wav),
-                    "-map",
-                    "0:v:0",
-                    "-map",
-                    "1:a:0",
-                    "-map_metadata",
-                    "0",
-                    "-c:v",
-                    "copy",
-                    "-c:a",
-                    "aac",
-                    "-b:a",
-                    "256k",
-                    "-movflags",
-                    "+faststart",
-                    str(target),
-                ],
-                check=True,
-            )
-            target.replace(output / target.name)
+        mux_score(picture, output / (title + ".mp4"), music_pcm + fx_pcm)
         print(title, flush=True)
 
 
