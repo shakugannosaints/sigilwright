@@ -98,7 +98,8 @@ class Camera {
     await p.clock.pauseAt(new Date(now+800))
     return new Camera(p,await p.context().newCDPSession(p))
   }
-  begin(name, anchors) {
+  begin(name, anchors, acceptFrame) {
+    this.acceptFrame=acceptFrame
     this.name=name; this.meta={fps,viewport:size,density,anchors,pointer:[],events:[],cues:{},evidence:{}}
     const rec709='scale=in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=range=limited:color_primaries=bt709:color_trc=bt709:colorspace=bt709'
     const args=['-nostdin','-y','-loglevel','error','-threads','2','-filter_threads','1','-f','image2pipe','-framerate',String(fps),'-vcodec','mjpeg','-i','pipe:0','-an',
@@ -111,11 +112,19 @@ class Camera {
     const dt=Math.round((this.ticks+1)*1000/fps)-Math.round(this.ticks*1000/fps)
     await this.p.clock.runFor(dt); this.ticks++
     await dismiss(this.p)
-    const {data}=await this.cdp.send('Page.captureScreenshot',{
-      format:'jpeg',quality:94,captureBeyondViewport:false,fromSurface:true,optimizeForSpeed:true,
-      clip:{x:0,y:0,...size,scale:density}
-    })
-    if(!this.encoder.stdin.write(Buffer.from(data,'base64'))) await once(this.encoder.stdin,'drain')
+    for(let attempt=0; ; attempt++){
+      const {data}=await this.cdp.send('Page.captureScreenshot',{
+        format:'jpeg',quality:94,captureBeyondViewport:false,fromSurface:true,optimizeForSpeed:true,
+        clip:{x:0,y:0,...size,scale:density}
+      })
+      if(!this.acceptFrame || await this.acceptFrame(data)){
+        if(!this.encoder.stdin.write(Buffer.from(data,'base64'))) await once(this.encoder.stdin,'drain')
+        break
+      }
+      assert(attempt<80, this.name+' did not settle for frame '+this.meta.pointer.length)
+      await this.p.clock.runFor(16)
+      await this.p.waitForTimeout(12)
+    }
     this.meta.pointer.push([Math.round(this.xy[0]*10)/10,Math.round(this.xy[1]*10)/10,Number(this.pressed)])
   }
   async hold(t) { for(let i=0;i<Math.round(t*fps);i++) await this.tick() }
@@ -143,11 +152,46 @@ class Camera {
 }
 
 
-function wirePaths(p) {
-  return p.locator('.react-flow__edge .react-flow__edge-path').evaluateAll(items=>items.map(el=>{
-    const length=el.getTotalLength(), mat=el.getScreenCTM()
-    return Array.from({length:65},(_,i)=>{const v=el.getPointAtLength(i*length/64).matrixTransform(mat);return [v.x,v.y]})
-  }))
+// Inspect the captured pixels. The compositor can still show a pending port
+// after the worker has delivered a ready layout to the DOM.
+async function circuitExposure({jpeg,source,input,density,connected}) {
+  const left=Math.floor(source[0])-10, top=Math.floor(Math.min(source[1],input[1]))-12
+  const width=Math.ceil(input[0])-left+10, height=Math.ceil(Math.max(source[1],input[1]))-top+12
+  const bytes=Uint8Array.from(atob(jpeg),ch=>ch.charCodeAt(0))
+  const image=await createImageBitmap(new Blob([bytes],{type:'image/jpeg'}),
+    left*density,top*density,width*density,height*density)
+  const ctx=new OffscreenCanvas(width,height).getContext('2d')
+  ctx.drawImage(image,0,0,width,height)
+  image.close()
+  const rgba=ctx.getImageData(0,0,width,height).data
+  const offset=(x,y)=>4*((y-top)*width+x-left)
+  const [sx,sy]=source.map(Math.round)
+  let cyan=0
+  for(let y=sy-7;y<=sy+7;y++)for(let x=sx-7;x<=sx+7;x++){
+    const i=offset(x,y), r=rgba[i], g=rgba[i+1], b=rgba[i+2]
+    if(g>115 && b>100 && g-r>35 && b-r>35)cyan++
+  }
+  if(cyan<8)return null
+  if(!connected)return []
+
+  const edge=document.querySelector('.react-flow__edge .react-flow__edge-path')
+  const length=edge?.getTotalLength()
+  if(!length)return null
+  const mat=edge.getScreenCTM()
+  const path=Array.from({length:65},(_,i)=>{
+    const point=edge.getPointAtLength(i*length/64).matrixTransform(mat)
+    return [point.x,point.y]
+  })
+  const attached=([x,y],anchor)=>Math.abs(x-anchor[0])<12 && Math.abs(y-anchor[1])<4
+  if(!attached(path[0],source) || !attached(path[64],input))return null
+  for(const i of [8,20,32,44,56]){
+    const [x,y]=path[i].map(Math.round)
+    const grid=(rgba[offset(x,y-7)]+rgba[offset(x,y+7)])/2
+    let copper=0
+    for(let dy=-3;dy<=3;dy++)copper=Math.max(copper,rgba[offset(x,y+dy)])
+    if(copper-grid<24)return null
+  }
+  return [path]
 }
 
 // Read the actual saved design after the UI commits it. The last shoot reuses the
@@ -338,25 +382,23 @@ async function circuit(){
     if(await p.locator(panel).count())await clickControl(p,panel)
   }
   await p.keyboard.press('f');await p.clock.runFor(900);await dismiss(p)
-  const source=await center(p,gen+' .bp-handle.source'),input=await center(p,sink+' .bp-handle.target')
+  const source=await center(p,gen+' .bpn-ports .bp-handle.source'),input=await center(p,sink+' .bp-handle.target')
   const a={source,input,thumb:await box(p,gen+' .bpn-body > :first-child'),gen:await box(p,gen),sink:await box(p,sink)}
-  c.begin('circuit',a);await c.point(middle(a.thumb));await c.hold(.11);await c.glide(source,.47)
+  const acceptFrame=async jpeg=>{
+    const edges=await p.evaluate(circuitExposure,{jpeg,source,input,density,connected:c.meta.cues.connect!==undefined})
+    if(!edges)return false
+    if(edges.length)a.edges=edges
+    return true
+  }
+  c.begin('circuit',a,acceptFrame);await c.point(middle(a.thumb));await c.hold(.11);await c.glide(source,.47)
   const before=await rate(p)
   await drag(c,source,input,.77);c.cue('connect')
-  // The pending-analysis node uses a temporary port position. Resume the shot
-  // on the real connected ports so the energy trace follows the visible wire.
-  const pending=p.locator(gen+' .bpn-pending')
-  for(let i=0;i<80;i++){
-    await p.clock.runFor(48);await p.waitForTimeout(15)
-    if(!await pending.count() && await rate(p)>0)break
-  }
-  assert(!await pending.count() && await rate(p)>0,'The connected generator is showing its output')
   await c.glide([input[0]+6,input[1]+68],.24)
-  await c.hold(.25);await p.clock.runFor(620);await dismiss(p)
-  a.edges=await wirePaths(p)
-  assert.equal(a.edges.length,1);assert(before===0&&await rate(p)>0)
+  await c.hold(.25)
+  const after=await rate(p)
+  assert.equal(a.edges.length,1);assert(before===0&&after>0)
   assert.deepEqual((await savedDesign(p,set.crown)).doc,child)
-  c.meta.evidence={work:'六瓣星轮',before,after:await rate(p),edges:a.edges.length}
+  c.meta.evidence={work:'六瓣星轮',before,after,edges:a.edges.length}
   await c.finish(2.55);await p.context().close()
 }
 

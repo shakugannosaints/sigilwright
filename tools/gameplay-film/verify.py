@@ -33,7 +33,38 @@ def distance(lhs, rhs):
     return float(np.mean(cv2.mean(cv2.absdiff(lhs, rhs))[:3]))
 
 
-def verify(plates, master, opening=None):
+def verify_wire(plates, meta):
+    """Check the actual port and copper stroke on every post-release exposure, including the tail."""
+    scale = meta["density"]
+    sx, sy = np.rint(np.array(meta["anchors"]["source"]) * scale).astype(int)
+    x, y = np.rint(np.array(meta["anchors"]["edges"][0])[6:-6:3] * scale).astype(int).T
+    band = np.arange(-3 * scale, 3 * scale + 1)[:, None]
+    sides = np.array([-7, -6, 6, 7])[:, None] * scale
+    radius = 8 * scale
+    drop = meta["cues"]["connect"]
+    video = cv2.VideoCapture(str(plates / "circuit.mp4"), cv2.CAP_FFMPEG, [cv2.CAP_PROP_N_THREADS, 2])
+    try:
+        video.set(cv2.CAP_PROP_POS_FRAMES, drop)
+        for i in range(drop, len(meta["pointer"])):
+            ok, frame = video.read()
+            assert ok, f"Missing blueprint frame {i}"
+            port = frame[sy - radius : sy + radius + 1, sx - radius : sx + radius + 1].astype(np.int16)
+            b, g, r = port.transpose(2, 0, 1)
+            cy, cx = np.nonzero((b > 100) & (g > 125) & (b - r > 40) & (g - r > 40))
+            assert len(cx) > 8 * scale**2, f"Output port missing in blueprint frame {i}"
+            offset = max(abs(cx.mean() - radius), abs(cy.mean() - radius))
+            assert offset < 2 * scale, f"Output port moved in blueprint frame {i}"
+            # The copper stroke stays brighter in red than the dark grid on either side.
+            red = frame[:, :, 2]
+            stroke = red[y + band, x].max(axis=0)
+            background = np.median(red[y + sides, x], axis=0)
+            assert np.mean(stroke - background > 24) >= 0.9, f"Wire left its route in blueprint frame {i}"
+    finally:
+        video.release()
+    return len(meta["pointer"]) - drop
+
+
+def verify(plates, master, opening=None, reference_audio=None):
     names = sorted({name for shot in SHOTS for name in shot.plates})
     data = {}
     for name in names:
@@ -101,6 +132,7 @@ def verify(plates, master, opening=None):
     assert all(s["prim"] == "tri" for s in child["shapes"][-6:])
     flow = data["circuit"]["evidence"]
     assert flow["edges"] == 1 and flow["before"] == 0 < flow["after"]
+    wire_frames = verify_wire(plates, data["circuit"])
     ley = data["ley"]["evidence"]
     stars = data["stars"]["evidence"]
     assert ley["active"] == ley["edges"] == 3 and stars["after"] - stars["before"] == 4
@@ -172,24 +204,16 @@ def verify(plates, master, opening=None):
     def audio_packets(path):
         return subprocess.check_output(
             [
-                ffmpeg,
-                "-v",
-                "error",
-                "-i",
-                str(path),
-                "-map",
-                "0:a",
-                "-c",
-                "copy",
-                "-f",
-                "hash",
-                "-hash",
-                "SHA256",
-                "-",
+                "ffprobe", "-v", "error", "-select_streams", "a:0", "-show_packets",
+                "-show_entries", "packet=pts_time,duration_time,data_hash:packet_side_data=skip_samples,discard_padding",
+                "-show_data_hash", "sha256", "-of", "compact", str(path),
             ]
         )
 
-    assert audio_packets(plates / "soundtrack.m4a") == audio_packets(master)
+    track = audio_packets(master)
+    assert track == audio_packets(plates / "soundtrack.m4a"), "Soundtrack packets or timing changed"
+    if reference_audio:
+        assert track == audio_packets(reference_audio), "Delivery differs from the approved audio"
     meter = subprocess.run(
         [
             ffmpeg,
@@ -273,7 +297,8 @@ def verify(plates, master, opening=None):
             sample = frame * 48000 // 60
             around = decoded[sample - 800 : sample + 800].reshape(2, 800, 2)
             prior_db, hit_db = 10 * np.log10(np.maximum(np.mean(around**2, axis=(1, 2)), 1e-12))
-            assert hit_db - prior_db > 12, (prior_db, hit_db)
+            if not reference_audio:  # The original score accents the stamp by at least 12 dB.
+                assert hit_db - prior_db > 12, (prior_db, hit_db)
             arrival = {"frame": frame, "seconds": frame / 60, "six_socket_changes": socket_changes,
                        "prior_frame_dbfs": round(float(prior_db), 2), "hit_frame_dbfs": round(float(hit_db), 2)}
         elapsed += shot.frames
@@ -289,7 +314,7 @@ def verify(plates, master, opening=None):
         "opening_drawing_seconds": drawing_frames / 60,
         "blueprint_seconds": board_frames / 60,
         "linkage": linkage,
-        "circuit": flow,
+        "circuit": {**flow, "verified_wire_frames": wire_frames},
         "ley": ley,
         "stars": stars,
         "paint": paint,
@@ -305,5 +330,6 @@ if __name__ == "__main__":
     cli.add_argument("master", type=Path)
     cli.add_argument("--plates", type=Path, default=Path(__file__).resolve().parent / "plates")
     cli.add_argument("--opening", type=Path)
+    cli.add_argument("--reference-audio", type=Path, help="match this approved mix and its timing in place of the original score's accent")
     args = cli.parse_args()
-    print(json.dumps(verify(args.plates, args.master, args.opening), ensure_ascii=False, indent=2))
+    print(json.dumps(verify(args.plates, args.master, args.opening, args.reference_audio), ensure_ascii=False, indent=2))

@@ -46,6 +46,8 @@ py -3.14 -m venv .venv
 
 验证使用 PATH 中的 FFprobe，按原始像素检查四分屏、叠接两端和中帧，并在实际解码的声轨与画面中核对第 1584 帧的重拍与六枚子阵落位。加 `--opening 文件.mp4` 可一并检查 15 秒节选与正片画面。工程包内的 `SHA256SUMS.txt` 列出底片、声源和脚本的校验值。
 
+蓝图接线从松手到叠接尾部逐帧检查输出口和铜线。只修画面时，可给 `verify.py` 加上 `--reference-audio "已选配乐版.mp4"`，按该版本校验每个 AAC 音频包的内容和播放时间。
+
 完整仓库中的 `suno_cuts.py` 可复渲两条试配。将 `Three-Note Motif.wav` 与 `One Shape, Six Lines.wav` 放在同一目录，依次传入该目录、声音精修版 MP4、独立音效 WAV 和输出目录。两版共用定剪画面和操作音效，各自按原曲的重音对齐 26.4 秒。
 
 ### The Mechanical Wink 双曲试配
