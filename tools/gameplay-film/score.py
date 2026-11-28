@@ -1,9 +1,13 @@
 """The 120 BPM score and pointer-timed Foley, in 48 kHz stereo."""
 
+import argparse
 import json
+import subprocess
+import tempfile
 import wave
 from pathlib import Path
 
+import imageio_ffmpeg
 import numpy as np
 
 RATE = 48_000
@@ -129,3 +133,36 @@ def write_score(plates: Path, target: Path):
     with wave.open(str(target), "wb") as wav:
         wav.setparams((2, 2, RATE, 0, "NONE", "not compressed"))
         wav.writeframes((mix * 30000).astype("<i2").tobytes())
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--plates", type=Path, default=Path(__file__).resolve().parent / "plates")
+    cli.add_argument("--wav", type=Path, help="also keep the unmastered stereo mix for editing")
+    args = cli.parse_args()
+    with tempfile.TemporaryDirectory(prefix="score-", dir=args.plates) as temp:
+        wav = args.wav or Path(temp) / "mix.wav"
+        write_score(args.plates, wav)
+        subprocess.run(
+            [
+                imageio_ffmpeg.get_ffmpeg_exe(),
+                "-nostdin",
+                "-y",
+                "-v",
+                "error",
+                "-i",
+                str(wav),
+                "-af",
+                "loudnorm=I=-15:LRA=7:TP=-2.4",
+                "-ar",
+                "48000",
+                "-ac",
+                "2",
+                "-c:a",
+                "aac",
+                "-b:a",
+                "256k",
+                str(args.plates / "soundtrack.m4a"),
+            ],
+            check=True,
+        )

@@ -1,6 +1,6 @@
 # 法阵工学 · 实机玩法宣传片
 
-36 秒，1920 × 1080，60 fps，48 kHz 立体声。七条底片都录自正式浏览器构建。工程包内的 `plates/` 保留 3072 × 1728 游戏画面、逐帧指针位置、点击时间和实机读数。
+36 秒，1920 × 1080，60 fps，48 kHz 立体声。七条底片都录自正式浏览器构建。工程包内的 `plates/` 保留 3072 × 1728 游戏画面、逐帧指针位置、点击时间和实机读数。可将其中的 MP4 和定版声轨 `soundtrack.m4a` 直接导入剪辑软件。
 
 ## 复剪
 
@@ -39,6 +39,7 @@ py -3.14 -m venv .venv
 ```powershell
 $env:FFMPEG = (& .\.venv\Scripts\python.exe -c "import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())").Trim()
 node capture.mjs http://127.0.0.1:4173 .\plates
+.\.venv\Scripts\python.exe score.py
 ```
 
-`capture.mjs` 使用临时浏览器上下文，从真实绘图控件、拖放、端口和购买按钮进行操作。游戏时钟按帧采样。第一段用新档原生生产积攒购买所需的 15 魔力。第二段使用 `stage.mjs` 的独立进度布景，通过游戏自身的几何分析、阵位检查、端口连接和生产结算建立示例。重拍时可在命令末尾指定 `opening`、`later` 或 `title`。
+`capture.mjs` 使用临时浏览器上下文，从真实绘图控件、拖放、端口和购买按钮进行操作。游戏时钟按帧采样。第一段用新档原生生产积攒购买所需的 15 魔力。第二段使用 `stage.mjs` 的独立进度布景，通过游戏自身的几何分析、阵位检查、端口连接和生产结算建立示例。重拍时可在录制命令末尾指定 `opening`、`later` 或 `title`。重拍或修改配乐后运行 `score.py`，按新的点击时刻混音。可加 `--wav mix.wav` 导出母带处理前的立体声 WAV。

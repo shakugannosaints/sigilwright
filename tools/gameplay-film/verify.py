@@ -95,6 +95,27 @@ def verify(plates, master, opening=None):
             "audio": audio["channel_layout"],
         }
 
+    def audio_packets(path):
+        return subprocess.check_output(
+            [
+                imageio_ffmpeg.get_ffmpeg_exe(),
+                "-v",
+                "error",
+                "-i",
+                str(path),
+                "-map",
+                "0:a:0",
+                "-c",
+                "copy",
+                "-f",
+                "hash",
+                "-hash",
+                "SHA256",
+                "-",
+            ]
+        )
+
+    assert audio_packets(plates / "soundtrack.m4a") == audio_packets(master)
     consistency = []
     for name, offset, t in [
         ("wire", 8.5, 3),
