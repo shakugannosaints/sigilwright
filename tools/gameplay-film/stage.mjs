@@ -1,11 +1,56 @@
-// Gallery and progression shooting saves. The first circuit uses a separate new profile.
+// Prepare isolated progression saves and the workbench used by the camera.
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { createServer } from 'vite'
 
-export async function midgame(root, cacheDir, showcase = false, savedChild) {
-  const vite = await createServer({ root, configFile: false, cacheDir, optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, hmr: false, ws: false, watch: null }, appType: 'custom' })
+function moduleHost(root, cacheDir) {
+  return createServer({
+    root, cacheDir, configFile: false, appType: 'custom',
+    optimizeDeps: { noDiscovery: true, include: [] },
+    server: { middlewareMode: true, hmr: false, ws: false, watch: null },
+  })
+}
+
+// Choose points on the player's saved drawing. Every bucket stroke is then made in game.
+export async function paletteFor(root, cacheDir, doc) {
+  const vite = await moduleHost(root, cacheDir)
+  try {
+    await vite.ssrLoadModule('/src/content/index.ts')
+    const { paintFaces, faceAt } = await vite.ssrLoadModule('/src/core/paint/areas.ts')
+    const geometry = paintFaces(doc)
+    const used = new Set(), targets = []
+    const directions = [1.35, 0, -2.3, 2.7, -1.18, .5, 1.9, -.6]
+    const turn = (p, a) => ({
+      x: p.x * Math.cos(a) - p.y * Math.sin(a),
+      y: p.x * Math.sin(a) + p.y * Math.cos(a),
+    })
+    for (const face of [...geometry.regions].sort((a, b) => b.area - a.area)) {
+      const p = face.center, r = Math.hypot(p.x, p.y)
+      if (r > .88 || r < .09 || face.area < .001 || used.has(face.id)) continue
+      if (faceAt(geometry, p)?.id !== face.id) continue
+      const orbit = Array.from({ length: 6 }, (_, i) => turn(p, i * Math.PI / 3))
+      const members = orbit.map(point => faceAt(geometry, point))
+      if (members.some(f => !f || used.has(f.id)) || new Set(members.map(f => f.id)).size !== 6) continue
+
+      // Leave clearance around native pointer coordinates on either side of each boundary.
+      const clear = orbit.every((point, i) => [[.016, 0], [-.016, 0], [0, .016], [0, -.016]].every(
+        ([dx, dy]) => faceAt(geometry, { x: point.x + dx, y: point.y + dy })?.id === members[i].id
+      ))
+      if (!clear) continue
+      members.forEach(f => used.add(f.id))
+      const angle = directions[targets.length]
+      const weight = p => p.x * Math.cos(angle) + p.y * Math.sin(angle)
+      targets.push(orbit.reduce((a, b) => weight(b) > weight(a) ? b : a))
+      if (targets.length === directions.length) break
+    }
+    assert(targets.length >= 5, 'The work needs at least five paintable face orbits')
+    return targets
+  } finally { await vite.close() }
+}
+
+export async function midgame(root, cacheDir, showcase = false, savedChild, scene = 'nest') {
+  const vite = await moduleHost(root,cacheDir)
   try {
     await vite.ssrLoadModule('/src/content/index.ts')
     const { Game } = await vite.ssrLoadModule('/src/core/economy/game.ts')
@@ -29,7 +74,6 @@ export async function midgame(root, cacheDir, showcase = false, savedChild) {
     const make = (doc, kind, params) => addShape(doc, kind, params).doc
     const core = (kind, r) => make(make(emptyDoc(), kind, { cx:0, cy:0, R:r, rot:Math.PI / 2 }), 'circle', { cx:0, cy:0, r })
     let studioArt = core('tri', .76)
-    let fields = []
     if (showcase) {
       state.ward = 5
       state.life.reforges = 1
@@ -40,7 +84,7 @@ export async function midgame(root, cacheDir, showcase = false, savedChild) {
     }
     if(savedChild) {
       studioArt = savedChild
-    } else if(showcase) {
+    } else if(showcase && scene !== 'drawing') {
       const { paintFaces, faceAt, regionFill, fillArea } = await vite.ssrLoadModule('/src/core/paint/areas.ts')
       const { editStroke } = await vite.ssrLoadModule('/src/core/paint/drawing.ts')
       studioArt = emptyDoc()
@@ -75,17 +119,20 @@ export async function midgame(root, cacheDir, showcase = false, savedChild) {
         groups.push({orbit,faces})
       }
       assert(groups.length>=6, 'Rosette needs six independently paintable orbits')
-      fields = groups.slice(0,3).map(({orbit},i)=>{
-        const angle = [1.12,-.07,-2.3][i]
-        return orbit.reduce((best,p)=> (p.x-best.x)*Math.cos(angle)+(p.y-best.y)*Math.sin(angle)>0?p:best)
-      })
       groups.slice(3,10).forEach(({faces},i)=>{
         for (const f of faces) studioArt = fillArea(studioArt,regionFill(geometry,f),['earth','water','fire','wind'][i%4])
       })
       studioArt = fillArea(studioArt,regionFill(geometry,area({x:0,y:0})),'earth')
     }
     const crown = game.createDesign(showcase ? '六瓣星轮' : '六重炎轮', studioArt)
-    if(savedChild){
+    if(scene==='circuit'){
+      game.setBlueprint({nodes:[],links:[]})
+      const source=game.addNode('sigil',0,0,crown,{combined:1})
+      const sink=game.addNode('condenser',332,58)
+      assert(source && sink && game.rate('mana').eq(0))
+      return {save:serialize(state),crown,source,sink}
+    }
+    if(savedChild && scene==='nest'){
       state.research.push('r.sub','r.sub.depth2')
       let host=core('tri',.91)
       host=make(host,'tri',{cx:0,cy:0,R:.91,rot:-Math.PI/2})
@@ -129,6 +176,6 @@ export async function midgame(root, cacheDir, showcase = false, savedChild) {
       game.setLey({pos,lines:[]})
       assert(game.leyOpen())
     }
-    return { save: serialize(state), crown, source: sources[0], merge, amplify, sink, fields }
+    return { save: serialize(state), crown, source: sources[0], merge, amplify, sink }
   } finally { await vite.close() }
 }

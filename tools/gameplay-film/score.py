@@ -46,6 +46,15 @@ def write_score(plates: Path, target: Path):
         motion = np.sin(np.pi * t / length) ** 1.8
         put(at, level * motion * (grit + 0.18 * np.sin(2 * np.pi * (1110 * t + 410 * t * t))), pan)
 
+    def pen(at, length, pan):
+        t = times(length)
+        grain = rng.normal(size=t.shape)
+        fiber = np.convolve(grain, [0.32, 0.38, 0, -0.38, -0.32], "same")
+        drag = np.sin(np.pi * t / length) ** 0.65
+        grain_rate = 87 * t + 34 * t * t / length
+        texture = 0.44 + 0.14 * np.sin(2 * np.pi * grain_rate)
+        put(at, 0.14 * drag * texture * fiber, pan)
+
     def kick(at, level):
         t = times(0.29)
         put(
@@ -94,8 +103,8 @@ def write_score(plates: Path, target: Path):
         at = bar * 4 * BEAT
         if bar >= 18:
             continue
-        # Drop the kit under the star field, and take a breath at the first socket.
-        light = bar in (9, 10, 15)
+        # Leave room for the opening pen, the changing enamel and the first socket.
+        light = bar in (0, 2, 9, 15)
         accents = [0] if light else ([0, 1.75, 2.5] if bar % 2 else [0, 2, 3.5])
         if bar == 16:
             accents = [0, 1.25, 2.5, 3.25]
@@ -127,32 +136,52 @@ def write_score(plates: Path, target: Path):
     for shot in SHOTS:
         length = shot.frames / 60
         data = json.loads((plates / (shot.plates[0] + ".json")).read_text("utf-8"))
+        speed = length / (shot.source_out - shot.source_in)
+        drawing = shot.name in ("nib", "linkage", "hex", "hub", "petals", "eyes", "quartet", "stamp")
+        if drawing:
+            keys = np.array(data["pointer"])
+            held = keys[:, 2].astype(bool)
+            changes = np.diff(np.r_[False, held, False].astype(int))
+            for first, end in zip(np.flatnonzero(changes == 1), np.flatnonzero(changes == -1)):
+                a = max(first / data["fps"], shot.source_in)
+                b = min(end / data["fps"], shot.source_out)
+                if (b - a) * speed > 0.26:
+                    pan = np.clip((keys[(first + end) // 2, 0] / 1536 - 0.5) * 1.5, -0.65, 0.65)
+                    pen(elapsed + (a - shot.source_in) * speed, (b - a) * speed, pan)
+        face_frames = set(data.get("cues", {}).values()) if shot.name.startswith("wash") else set()
         for event in data["events"]:
             t = event["frame"] / data["fps"]
             if not shot.source_in <= t < shot.source_out:
                 continue
-            when = elapsed + length * (t - shot.source_in) / (shot.source_out - shot.source_in)
+            when = elapsed + (t - shot.source_in) * speed
             pan = np.clip((event["pos"][0] / 1536 - 0.5) * 1.6, -0.68, 0.68)
             if event["action"] == "down":
-                tick(when, 0.16, pan)
-            elif shot.name in ("stars", "pigment", "quartet", "stamp"):
+                tick(when, 0.14, pan)
+            elif shot.name.startswith("wash"):
+                # The swatch selects silently. The landing bucket rings across the stereo field.
+                if event["frame"] - round(0.10 * data["fps"]) in face_frames:
+                    bell(when, 76 if pan > 0 else 71, 0.12, pan, 0.7)
+            elif shot.name in ("stars", "petals", "quartet", "stamp"):
                 bell(
-                    when, {"stars": 81, "pigment": 74, "quartet": 78, "stamp": 69}[shot.name], 0.115, pan
+                    when, {"stars": 81, "petals": 74, "quartet": 78, "stamp": 69}[shot.name], 0.115, pan
                 )
                 if shot.name == "stamp":
                     kick(when, 0.83)
                     bass(when + 0.012, 33, 0.43, 0.89)
                     for i, n in enumerate([57, 64, 69, 76]):
                         bell(when + i * 0.022, n, 0.09, (i - 1.5) * 0.42)
+            elif shot.name == "circuit":
+                kick(when, 0.53)
+                bell(when, 69, 0.17, 0.42)
             else:
-                note(when, 81 if shot.name == "wire" else 74, 0.12, 0.31, pan, 1.8)
-        if shot.name in ("circle", "place", "petals", "routing", "stars", "quartet", "socket", "title"):
-            swish(elapsed - 0.16, 0.16, 0.16, (-1) ** (elapsed // 2) * 0.47)
+                note(when, 76 if shot.name == "linkage" else 74, 0.12, 0.31, pan, 1.8)
+        if shot.name in ("reflect", "petals", "wash", "quartet", "circuit", "socket", "title"):
+            swish(elapsed - 0.16, 0.16, 0.15, (-1) ** (elapsed // 2) * 0.47)
         elapsed += length
     for at, ns in [
         (0, [50, 57, 69]),
-        (20.8, [57, 64, 74]),
-        (27.2, [50, 57, 64]),
+        (16.4, [57, 64, 74]),
+        (27.6, [50, 57, 64]),
         (29.6, [50, 57, 62, 69]),
     ]:
         kick(at, 0.42)
@@ -185,7 +214,8 @@ if __name__ == "__main__":
                 "-i",
                 str(wav),
                 "-af",
-                "loudnorm=I=-15:LRA=7:TP=-2.4",
+                "loudnorm=I=-15:LRA=7:TP=-2.4,aresample=48000,"
+                "alimiter=limit=0.67:attack=4:release=60:level=0:latency=1",
                 "-ar",
                 "48000",
                 "-ac",

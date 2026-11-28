@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -46,24 +47,64 @@ def verify(plates, master, opening=None):
     for shot in SHOTS:
         for name in shot.plates:
             assert shot.source_out <= len(data[name]["pointer"]) / 60
-    assert data["draw"]["evidence"]["work"] == "初火"
-    flow = data["wire"]["evidence"]
-    buy = data["upgrade"]["evidence"]
-    assert flow["before"] == 0 < flow["flow"] and flow["first"] < flow["last"]
-    assert buy["rateAfter"] > buy["rateBefore"] and buy["walletAfter"] < buy["walletBefore"]
-    assert data["symmetry"]["evidence"]["symmetry"] == "×6"
-    network = data["network"]["evidence"]
-    assert network["nodes"] == 6 and network["links"] == 5 and network["rate"] > 0
+    # The opening is all pen work. A single short blueprint receives the finished piece.
+    assert SHOTS[0].name == "nib" and data["nib"]["pointer"][0][2] == 1
+    start = 0
+    drawing_frames = 0
+    board_frames = 0
+    for shot in SHOTS:
+        if shot.name == "circuit":
+            assert start == 1176 and board_frames == 0
+            board_frames = shot.frames
+        if start < 984:
+            assert shot.plates[0] in {
+                "nib",
+                "compass",
+                "linkage",
+                "frame",
+                "petalwork",
+                "lacquer",
+                "enamel",
+            }
+            drawing_frames += shot.frames
+        start += shot.frames
+    assert drawing_frames == 984 and board_frames == 144 and start == 1920
+    linkage = data["linkage"]["evidence"]
+    assert linkage["afterRadius"] - linkage["beforeRadius"] > 0.25
+    assert [b["construct"] for b in linkage["bindings"]] == ["circumcircle", "incircle", "mirror"]
+    assert len({b["source"] for b in linkage["bindings"]}) == 1
+    base = data["petalwork"]["document"]["shapes"]
+    color = data["enamel"]["document"]
+    paint = data["lacquer"]["evidence"]
+    assert len(base) == 20 and all(s["prim"] == "circle" for s in base[-12:])
+    assert all(0.04 < s["p"]["r"] < 0.072 for s in base[-6:])
+    assert all(
+        s["p"] == t["p"] and s["id"] == t["id"] for s, t in zip(base, color["shapes"], strict=True)
+    )
+    assert paint["start"] == 0 and paint["faces"] == (paint["strokes"] - 1) * 6 + 1
+    fills = color["areaPaint"]["fills"]
+    assert len(fills) == paint["faces"] and {f["color"] for f in fills} == {
+        "fire",
+        "earth",
+        "water",
+        "wind",
+    }
+    assert (
+        data["enamel"]["evidence"]["paintedShapes"]
+        == sum(bool(s.get("paint")) for s in color["shapes"])
+        > 0
+    )
+    child = data["rosette"]["document"]
+    assert child["shapes"][:-6] == color["shapes"] and child["areaPaint"] == color["areaPaint"]
+    assert all(s["prim"] == "tri" for s in child["shapes"][-6:])
+    flow = data["circuit"]["evidence"]
+    assert flow["edges"] == 1 and flow["before"] == 0 < flow["after"]
     ley = data["ley"]["evidence"]
     stars = data["stars"]["evidence"]
     assert ley["active"] == ley["edges"] == 3 and stars["after"] - stars["before"] == 4
-    paint = data["paint"]["evidence"]
     nest = data["nest"]["evidence"]
-    assert paint["after"] - paint["before"] == 18 and len(paint["colors"]) == 3
     assert (nest["child"], nest["before"], nest["after"]) == ("六瓣星轮", 1, 7)
-    child = data["rosette"]["document"]
-    assert len(child["shapes"]) == 27 and len(child["areaPaint"]["fills"]) == paint["after"]
-    # The asynchronous tile rebuild must never leave an empty hub at the cut.
+    # Compare the first displayed post-drop frames against the settled hub and upper child.
     nested = data["nest"]
     drop = next(e["frame"] for e in nested["events"] if e["action"] == "up")
     raw = plates / "nest.mp4"
@@ -77,7 +118,7 @@ def verify(plates, master, opening=None):
     template = data["facet-default"]
     for skin in SKINS:
         m = data["facet-" + skin]
-        assert (m["evidence"]["work"], m["evidence"]["faces"]) == ("六瓣星轮", 55)
+        assert (m["evidence"]["work"], m["evidence"]["faces"]) == ("六瓣星轮", len(fills))
         assert [e["frame"] for e in m["events"]] == [e["frame"] for e in template["events"]]
 
         # Each skin is registered to its own viewport instead of requiring identical UI layouts.
@@ -147,6 +188,27 @@ def verify(plates, master, opening=None):
         )
 
     assert audio_packets(plates / "soundtrack.m4a") == audio_packets(master)
+    meter = subprocess.run(
+        [
+            ffmpeg,
+            "-hide_banner",
+            "-nostats",
+            "-i",
+            str(master),
+            "-vn",
+            "-af",
+            "ebur128=peak=true:framelog=verbose",
+            "-f",
+            "null",
+            "-",
+        ],
+        check=True,
+        capture_output=True,
+        encoding="utf-8",
+        errors="replace",
+    ).stderr
+    peak = float(re.search(r"Peak:\s*([-\d.]+) dBFS", meter).group(1))
+    assert peak <= -1.0, f"Decoded AAC true peak {peak} dBTP"
 
     elapsed = 0
     quarters = []
@@ -170,9 +232,12 @@ def verify(plates, master, opening=None):
             assert distance(frame_at(master, frame), frame_at(opening, frame)) < 2.5
     return {
         "streams": streams,
+        "true_peak_dbtp": peak,
         "raw_plates": len(names),
-        "first_circuit": flow,
-        "purchase": buy,
+        "opening_drawing_seconds": drawing_frames / 60,
+        "blueprint_seconds": board_frames / 60,
+        "linkage": linkage,
+        "circuit": flow,
         "ley": ley,
         "stars": stars,
         "paint": paint,

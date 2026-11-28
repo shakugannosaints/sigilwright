@@ -5,11 +5,11 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
-import { midgame } from './stage.mjs'
+import { midgame, paletteFor } from './stage.mjs'
 
 const [address, directory, part = 'all'] = process.argv.slice(2)
 const skins = ['default','brass','blueprint','obsidian']
-const parts = ['all','opening','later','atlas','stars','nest','title',...skins]
+const parts = ['all','drawing','color','circuit','atlas','stars','nest','title',...skins]
 if (!address || !directory || !parts.includes(part)) throw new Error('Usage: node capture.mjs <production URL> <plate directory> ['+parts.join('|')+']')
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const out = path.resolve(directory)
@@ -57,10 +57,8 @@ const stageSelector = '[data-studio-layer="geometry"] > g'
 const gen = '[data-guide="node-sigil"]'
 const sink = '[data-guide="node-condenser"]'
 const mana = '[data-res="mana"]'
-const up = '.up-row[data-search-title="墨质精炼"]'
 const nav = view => '[data-guide="nav-'+view+'"]:visible'
 const rate = async p => parseFloat(await elem(p,mana+' .res-rate').innerText())
-const balance = async p => parseFloat(await elem(p,mana+' .res-amt').innerText())
 const dismiss = p => p.locator('.toast-x').evaluateAll(items => items.forEach(item => item.click()))
 const isReady = () => {
   const s = document.querySelector('.studio-stage')
@@ -101,10 +99,10 @@ class Camera {
     return new Camera(p,await p.context().newCDPSession(p))
   }
   begin(name, anchors) {
-    this.name=name; this.meta={fps,viewport:size,density,anchors,pointer:[],events:[],evidence:{}}
+    this.name=name; this.meta={fps,viewport:size,density,anchors,pointer:[],events:[],cues:{},evidence:{}}
     const rec709='scale=in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=range=limited:color_primaries=bt709:color_trc=bt709:colorspace=bt709'
-    const args=['-nostdin','-y','-loglevel','error','-f','image2pipe','-framerate',String(fps),'-vcodec','mjpeg','-i','pipe:0','-an',
-      '-vf',rec709,'-c:v','libx264','-threads','4','-preset','veryfast','-crf','13','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',path.join(out,name+'.mp4')]
+    const args=['-nostdin','-y','-loglevel','error','-threads','2','-filter_threads','1','-f','image2pipe','-framerate',String(fps),'-vcodec','mjpeg','-i','pipe:0','-an',
+      '-vf',rec709,'-c:v','libx264','-threads','2','-preset','veryfast','-x264-params','rc-lookahead=5','-crf','13','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',path.join(out,name+'.mp4')]
     this.encoder=spawn(process.env.FFMPEG || 'ffmpeg',args,{stdio:['pipe','ignore','inherit'],windowsHide:true})
     this.done=once(this.encoder,'close')
     console.log('Capture',name)
@@ -112,7 +110,7 @@ class Camera {
   async tick() {
     const dt=Math.round((this.ticks+1)*1000/fps)-Math.round(this.ticks*1000/fps)
     await this.p.clock.runFor(dt); this.ticks++
-    if(this.name==='draw'||this.name==='symmetry') await dismiss(this.p)
+    await dismiss(this.p)
     const {data}=await this.cdp.send('Page.captureScreenshot',{
       format:'jpeg',quality:94,captureBeyondViewport:false,fromSurface:true,optimizeForSpeed:true,
       clip:{x:0,y:0,...size,scale:density}
@@ -131,6 +129,7 @@ class Camera {
     }
   }
   mark(action) { this.meta.events.push({action,frame:this.meta.pointer.length,pos:this.xy.map(Math.round)}) }
+  cue(name) { this.meta.cues[name]=this.meta.pointer.length }
   async down() { await this.p.mouse.down(); this.pressed=true; this.mark('down') }
   async lift() { await this.p.mouse.up(); this.pressed=false; this.mark('up') }
   async tap(xy) { await this.point(xy); await this.down(); await this.hold(.10); await this.lift() }
@@ -143,136 +142,6 @@ class Camera {
   }
 }
 
-async function opening(){
-  const p=await desk('default')
-  await enter(p)
-  await elem(p,stageSelector).waitFor()
-  await elem(p,'.st-name').fill('初火')
-  await elem(p,'.st-name').press('Enter')
-  await elem(p,'[data-tool="tri"]').click()
-  await dismiss(p)
-  const o=await world(p,0,0), tip=await world(p,0,.76), circle=await center(p,'[data-tool="circle"]')
-  const a={origin:o,tip,circle,save:await box(p,'[data-guide="save"]'),analysis:await box(p,'.studio-stage'),name:await box(p,'.st-name')}
-  const cam=await Camera.mount(p)
-  await cam.point(o)
-  cam.begin('draw',a)
-  await cam.down();await cam.point([o[0],o[1]+.28*(tip[1]-o[1])])
-  await cam.glide(tip,1.22);await cam.lift();await cam.hold(.42)
-  await cam.glide(circle,.26);await cam.tap(circle);await cam.glide(o,.30)
-  await cam.down();await cam.glide(tip,1.18);await cam.lift();await cam.hold(.30)
-  await dismiss(p)
-  await settle(p)
-  await cam.glide(middle(a.save),.36);await cam.tap(middle(a.save));await cam.point([o[0]+240,o[1]+146])
-  await cam.hold(.45)
-  assert(await elem(p,'.st-dot.saved').count(),'First work saved')
-  const readout=await p.locator('[data-panel="studio.right"]').innerText()
-  cam.meta.evidence={work:await elem(p,'.st-name').inputValue(),readout}
-  await cam.finish(5.5)
-
-  await p.mouse.click(...await center(p,nav('blueprint')))
-  await p.clock.runFor(650);await dismiss(p)
-  const card='.lib-item[data-search-title="初火"]'
-  const lib=await box(p,card), droplet=await box(p,sink)
-  const origin=[lib[0]+34,lib[1]+Math.min(27,lib[3]/2)]
-  const target=[droplet[0]-215,droplet[1]-17]
-  cam.begin('place',{lib,droplet,target,graph:await box(p,'.bp-workarea')})
-  await cam.point(origin);await cam.hold(.36);await cam.down()
-  await cam.glide(target,1.28);await cam.lift();await cam.hold(.32)
-  assert.equal(await p.locator(gen).count(),1,'Real library drag placed one source')
-  await cam.glide([target[0]-18,target[1]+120],.25)
-  await cam.until(2.8)
-  await dismiss(p)
-  cam.meta.anchors.generator=await box(p,gen)
-  cam.meta.anchors.sink=await box(p,sink)
-  await cam.finish(3)
-
-  const output=await center(p,gen+' .bp-handle.source')
-  const input=await center(p,sink+' .bp-handle.target')
-  const wires={source:output,input,gen:await box(p,gen),sink:await box(p,sink),mana:await box(p,mana)}
-  const before=await rate(p)
-  cam.begin('wire',wires)
-  await cam.point([output[0]-24,output[1]+25]);await cam.glide(output,.39);await cam.down()
-  await cam.glide(input,1.36);await cam.hold(.12);await cam.lift()
-  await cam.glide([input[0]+20,input[1]+90],.32)
-  await cam.until(3);await dismiss(p)
-  assert.equal(await p.locator('.react-flow__edge').count(),1)
-  cam.meta.anchors.edges=await wirePaths(p)
-  const first=await balance(p), flow=await rate(p)
-  assert.equal(before,0);assert(flow>0)
-  await cam.until(6.5)
-  const last=await balance(p);assert(last>first)
-  cam.meta.evidence={before,flow,first,last,edge:await elem(p,'.react-flow__edge').getAttribute('data-id')}
-  await cam.finish(6.5)
-
-  // Let the same active circuit pay for its first upgrade. This waiting interval
-  // sits between cuts. The wallet is never set or awarded by the recorder.
-  for(let i=0;i<12 && !(await elem(p,up+' button:last-child').isEnabled());i++) await p.clock.runFor(4000)
-  const buy=await box(p,up+' button:last-child')
-  assert(await elem(p,up+' button:last-child').isEnabled(),'Natural mana paid for ink quality')
-  const row=await box(p,up)
-  cam.begin('upgrade',{...wires,buy,row})
-  const walletBefore=await balance(p), rateBefore=await rate(p)
-  await cam.point([row[0]+24,row[1]+row[3]+24]);await cam.hold(.54)
-  await cam.glide(middle(buy),.72);await cam.tap(middle(buy))
-  await cam.glide([row[0]-35,row[1]+30],.28);await cam.until(2.65)
-  const walletAfter=await balance(p), rateAfter=await rate(p)
-  assert(rateAfter>rateBefore && walletAfter<walletBefore)
-  cam.meta.evidence={walletBefore,walletAfter,rateBefore,rateAfter}
-  await cam.finish(4.5)
-  await p.context().close()
-}
-
-async function later() {
-  const set=await midgame(root,path.join(out,'vite-cache'))
-  const p=await desk('default',set.save)
-  await enter(p)
-  await elem(p,nav('blueprint')).click()
-  const source='.react-flow__node[data-id="'+set.source+'"]'
-  await elem(p,source+' .bp-node').dblclick()
-  await elem(p,stageSelector).waitFor();await p.waitForFunction(isReady);await dismiss(p)
-  assert.equal(await elem(p,'.st-name').inputValue(),'六重炎轮')
-  const circle=elem(p,'[data-tool="circle"]')
-  await circle.click()
-  await elem(p,'[data-tool="symbrush"]').click()
-  await p.getByRole('button',{name:'×6',exact:true}).click()
-  const o=await world(p,0,0), base=await world(p,0,.48), rim=await world(p,0,.76)
-  const tri=await center(p,'[data-guide="tool-tri"]')
-  const sym={origin:o,tip:rim,base,tool:await box(p,'[data-tool="symbrush"]')}
-  const cam=await Camera.mount(p)
-  cam.begin('symmetry',sym)
-  await cam.point([base[0]+38,base[1]+32]);await cam.glide(base,.57)
-  await cam.down();await cam.glide(rim,1.12);await cam.lift();await cam.hold(.48)
-  await dismiss(p);await cam.glide(tri,.25);await cam.tap(tri)
-  const petal=await world(p,0,.48)
-  await cam.glide(petal,.40);await cam.down()
-  await cam.glide(await world(p,0,.76),1.05);await cam.lift();await cam.hold(.48)
-  await dismiss(p);await settle(p)
-  await cam.glide(await center(p,'[data-guide="save"]'),.32);await cam.tap(cam.xy)
-  await cam.point([o[0]+252,o[1]+130])
-  await cam.hold(.5)
-  assert(await elem(p,'.st-dot.saved').count())
-  cam.meta.evidence={symmetry:await elem(p,'[data-tool="symbrush"]').innerText(),readout:await elem(p,'[data-panel="studio.right"]').innerText()}
-  await cam.finish(8)
-  await p.mouse.click(...await center(p,nav('blueprint')))
-  await p.clock.runFor(1200);await dismiss(p)
-  for (const side of ['left','right']) {
-    const toggle='[data-panel="blueprint.'+side+'"] .side-panel-toggle[aria-expanded="true"]'
-    if(await p.locator(toggle).count()) {
-      await p.mouse.click(...await center(p,toggle));await p.clock.runFor(450)
-    }
-  }
-  await p.keyboard.press('f');await p.clock.runFor(1000)
-  const nodeBox=id=>box(p,'.react-flow__node[data-id="'+id+'"]')
-  const hull=await p.locator('.react-flow__node').evaluateAll(items=>items.map(el=>{
-    const b=el.getBoundingClientRect();return [b.x,b.y,b.width,b.height]
-  }))
-  const edges=await wirePaths(p)
-  assert.equal(hull.length,6);assert.equal(edges.length,5);assert(await rate(p)>0)
-  cam.begin('network',{hull,edges,first:await nodeBox(set.source),thumb:await box(p,source+' .bpn-body > :first-child'),merge:await nodeBox(set.merge),amp:await nodeBox(set.amplify),sink:await nodeBox(set.sink)})
-  cam.meta.evidence={nodes:hull.length,links:edges.length,rate:await rate(p)}
-  await cam.point([20,848]);await cam.finish(5.5)
-  await p.context().close()
-}
 
 function wirePaths(p) {
   return p.locator('.react-flow__edge .react-flow__edge-path').evaluateAll(items=>items.map(el=>{
@@ -294,68 +163,201 @@ function savedDesign(page,id){
   },id)
 }
 
-// Open the same game design through its real blueprint node in each skin.
-async function rosette(skin) {
-  const set=await midgame(root,path.join(out,'cache-'+skin),true)
+
+async function workbench(set,skin='default'){
   const p=await desk(skin,set.save)
   await enter(p);await elem(p,nav('blueprint')).click()
   await elem(p,'.react-flow__node[data-id="'+set.source+'"] .bp-node').dblclick()
-  await elem(p,stageSelector).waitFor();await p.waitForFunction(isReady)
+  await elem(p,stageSelector).waitFor();await p.waitForFunction(isReady);await dismiss(p)
+  return p
+}
+const registration=async p=>({origin:await world(p,0,0),rim:await world(p,0,1)})
+const clickControl=async(p,selector)=>{
+  await p.mouse.click(...await center(p,selector));await p.clock.runFor(48)
+}
+async function saveWork(p,id){
+  await settle(p);await clickControl(p,'[data-guide="save"]');await p.clock.runFor(480)
+  assert(await elem(p,'.st-dot.saved').count(),'The game saved the work')
+  await dismiss(p)
+  return (await savedDesign(p,id)).doc
+}
+async function drag(c,from,to,duration){
+  await c.point(from);await c.down();await c.glide(to,duration);await c.lift()
+}
+async function symmetrySix(p){
+  await clickControl(p,'[data-tool="symbrush"]')
+  const b=await p.getByRole('button',{name:'×6',exact:true}).boundingBox()
+  assert(b);await p.mouse.click(b.x+b.width/2,b.y+b.height/2);await p.clock.runFor(50)
+}
+async function drawing(){
+  const set=await midgame(root,path.join(out,'cache-drawing'),true,undefined,'drawing')
+  const p=await workbench(set), c=await Camera.mount(p)
+  const pick=tool=>clickControl(p,'[data-tool="'+tool+'"]')
+  await pick('select')
+  await p.keyboard.press('Control+a');await p.keyboard.press('Delete');await p.clock.runFor(100)
+  await pick('tri')
+  const a=await registration(p),o=a.origin,point=(x,y)=>world(p,x,y)
+
+  c.begin('nib',{...a})
+  await c.point(o);await c.down();await c.point(await point(0,.16))
+  await c.glide(await point(0,.56),1.04);await c.lift();c.cue('triangle')
+  await c.glide(await point(.08,-.28),.27);await c.hold(.24)
+  await pick('select');await c.tap(await point(.08,-.28));await c.hold(.18)
+  await dismiss(p)
+  assert(await elem(p,'[data-guide="act-circumcircle"]').count(),'The triangle is selected')
+  await c.finish(2.1)
+
+  const outer=await center(p,'[data-guide="act-circumcircle"]'),inner=await center(p,'[data-guide="act-incircle"]')
+  c.begin('compass',{...a,outer,inner})
+  await c.glide(outer,.33);await c.hold(.16);await c.tap(outer);c.cue('outer')
+  await c.glide(inner,.26);await c.hold(.12);await c.tap(inner);c.cue('inner')
+  await c.glide(await point(.35,-.21),.22);await dismiss(p);await c.until(1.52)
+  await p.keyboard.press('m');await p.clock.runFor(90)
+  const mirror='.construction-menu .cmd-sug-row:has-text("关于阵心横轴生成镜像副本")'
+  c.meta.anchors.mirror=await box(p,mirror)
+  await c.glide(middle(c.meta.anchors.mirror),.22);await c.tap(c.xy);c.cue('mirror')
+  await c.point(await point(0,.56));await dismiss(p);await c.finish(2.48)
+
+  const handle=await center(p,'.studio-stage rect.handle')
+  c.begin('linkage',{...a,handle})
+  await c.point(handle);await c.hold(.08);await c.down()
+  await c.glide(await point(-.18,.675),.53);await c.glide(await point(0,.83),.73)
+  await c.lift();c.cue('stretched');await c.hold(.16)
+  await c.point(await point(.55,.32));await dismiss(p)
+  const linked=await saveWork(p,set.crown)
+  assert.equal(linked.shapes.length,4)
+  const primary=linked.shapes.find(s=>!s.bind)
+  assert(primary.prim==='tri' && primary.p.R>.77)
+  c.meta.evidence={beforeRadius:Math.hypot(handle[0]-o[0],handle[1]-o[1])/Math.abs(a.rim[1]-o[1]),afterRadius:primary.p.R,bindings:linked.shapes.filter(s=>s.bind).map(s=>s.bind)}
+  await c.finish(1.98)
+
+  await pick('hex')
+  c.begin('frame',{...a})
+  await c.point(o);await c.down();await c.glide(await point(0,.94),.84);await c.lift();c.cue('hex')
+  await c.hold(.18);await pick('circle')
+  await drag(c,o,await point(.94,0),.54);c.cue('bezel');await c.hold(.12)
+  await drag(c,o,await point(0,.135),.38);c.cue('hub');await c.hold(.10)
+  await drag(c,o,await point(0,.30),.40);c.cue('collar')
+  await dismiss(p);await c.finish(3.0)
+
+  // The small off-axis bezels need free placement. Snapping the end back
+  // to the start would commit the game's click-size circle instead.
+  if(await p.locator('[data-tool="snap"].on').count()) await pick('snap')
+  const control=await box(p,'[data-tool="symbrush"]')
+  const base=await point(0,.49),tip=await point(0,.772)
+  c.begin('petalwork',{...a,control,base,tip})
+  await c.point(middle(control));await c.tap(c.xy);await p.clock.runFor(60)
+  const six=await p.getByRole('button',{name:'×6',exact:true}).boundingBox()
+  assert(six);const choice=[six.x+six.width/2,six.y+six.height/2]
+  c.meta.anchors.choice=choice;await c.glide(choice,.21);await c.tap(choice);c.cue('six')
+  await c.glide(base,.38);await c.down();await c.glide(tip,.96);await c.lift();c.cue('petals')
+  await c.hold(.30);const eye=await point(0,.842),end=await point(.052,.842)
+  c.meta.anchors.eye=eye;await c.glide(eye,.26);await drag(c,eye,end,.52);c.cue('eyes')
+  await c.point(await point(.64,.42));await dismiss(p);await c.hold(.16)
+  c.meta.document=await saveWork(p,set.crown)
+  assert.equal(c.meta.document.shapes.length,20,'All geometry is player-built')
+  assert(c.meta.document.shapes.slice(-6).every(s=>s.prim==='circle' && s.p.r>.04 && s.p.r<.072),'Six inset bezels')
+  c.meta.evidence={work:await elem(p,'.st-name').inputValue(),shapes:c.meta.document.shapes.length}
+  await c.finish(3.7);await p.context().close()
+}
+
+async function colorDrawing(){
+  const raw=JSON.parse(await readFile(path.join(out,'petalwork.json'),'utf8')).document
+  const set=await midgame(root,path.join(out,'cache-color'),true,raw,'color')
+  const targets=await paletteFor(root,path.join(out,'cache-palette'),raw)
+  const p=await workbench(set)
   await elem(p,'[data-tool="paint"]').click()
   await elem(p,'[data-paint-tool="fill"]').click()
   await elem(p,'.paint-symmetry select').selectOption('6')
   await p.locator('.paint-status').waitFor({state:'hidden'})
+  const c=await Camera.mount(p),a=await registration(p)
   const count=()=>p.locator('[data-studio-layer="geometry"] [data-area-overlay] [data-fill]').count()
-  const start=await count()
-  const a={origin:await world(p,0,0),rim:await world(p,0,1),targets:[],swatches:[]}
-  for(const [i,color] of ['fire','water','wind'].entries()){
-    a.targets.push(await world(p,set.fields[i].x,set.fields[i].y))
-    a.swatches.push(await center(p,'[data-paint-color="'+color+'"]'))
+  assert.equal(await count(),0)
+  a.targets=await Promise.all([...targets,{x:0,y:0}].map(pt=>world(p,pt.x,pt.y)))
+  a.colors=['fire','water','earth','wind','water','fire','earth','wind'].slice(0,targets.length).concat('earth')
+  c.begin('lacquer',a)
+  for(let i=0;i<a.targets.length;i++){
+    const swatch=await center(p,'[data-paint-color="'+a.colors[i]+'"]')
+    await c.point(swatch);await c.tap(swatch);await c.glide(a.targets[i],.24)
+    c.cue('face'+i);await c.tap(a.targets[i]);await c.hold(.19)
+    assert.equal(await count(),i===targets.length?6*targets.length+1:6*(i+1),'Six painted faces at stroke '+i)
   }
-  const c=await Camera.mount(p)
-  const click=async xy=>{await p.mouse.click(...xy);await p.clock.runFor(100)}
-  await dismiss(p)
-  if(skin==='default') {
-    c.begin('paint',a);await c.point(a.targets[0]);await c.hold(.18)
-  }
-  for(let i=0;i<3;i++){
-    if(skin==='default') {
-      if(i){await c.glide(a.swatches[i],.20);await c.tap(a.swatches[i]);await c.glide(a.targets[i],.31)}
-      await c.tap(a.targets[i]);await c.hold(.48)
-    } else {
-      await click(a.swatches[i]);await click(a.targets[i])
-    }
-    assert.equal(await count(),start+6*(i+1),'Six new colored faces for '+skin+' / '+i)
-  }
-  if(skin==='default'){
-    c.meta.evidence={before:start,after:await count(),colors:['fire','water','wind']}
-    await c.point([a.origin[0]+240,a.origin[1]+122]);await c.finish(4)
-  }
-  await click(await center(p,'[data-paint-draw]'))
-  await click(await center(p,'[data-tool="tri"]'))
-  await click(await center(p,'[data-tool="symbrush"]'))
-  const six=await p.getByRole('button',{name:'×6',exact:true}).boundingBox()
-  await click([six.x+six.width/2,six.y+six.height/2])
-  await dismiss(p);await settle(p)
-  const o=await world(p,0,0),rim=await world(p,0,1)
-  const from=await world(p,0,.829), to=await world(p,0,.958)
-  await c.point(from);c.begin('facet-'+skin,{origin:o,rim,from,to})
-  await c.hold(.18);await c.down();await c.glide(to,.88);await c.lift();await c.hold(.20)
-  await c.glide(await world(p,.64,.55),.28);await c.hold(.14)
-  await dismiss(p);await settle(p)
-  c.meta.evidence={faces:await count(),symmetry:await elem(p,'[data-tool="symbrush"]').innerText(),work:await elem(p,'.st-name').inputValue()}
+  await c.point(await world(p,.71,.43));await c.hold(.22)
+  c.meta.evidence={start:0,faces:await count(),strokes:a.targets.length}
+  await c.finish(7.2)
+
+  await clickControl(p,'[data-paint-tool="stroke"]')
+  await clickControl(p,'[data-paint-range="whole"]')
+  const ring=await world(p,.94,0), spine=await world(p,0,-raw.shapes.find(s=>s.prim==='tri').p.R/2)
+  c.begin('enamel',{...await registration(p),ring,spine})
+  await clickControl(p,'[data-paint-color="water"]')
+  await c.point(await world(p,.80,.17));await c.glide(ring,.35);await c.tap(ring);c.cue('ring')
+  await c.hold(.27);await clickControl(p,'[data-paint-color="fire"]')
+  await c.glide(spine,.47);await c.tap(spine);c.cue('spine')
+  await c.glide(await world(p,.71,-.46),.25);await c.hold(.23)
+  await clickControl(p,'[data-paint-draw]')
+  const full=await saveWork(p,set.crown)
+  assert.equal(full.areaPaint.fills.length,6*targets.length+1)
+  assert(full.shapes.some(s=>s.paint?.length),'A stroke has real enamel')
+  c.meta.document=full
+  c.meta.evidence={paintedShapes:full.shapes.filter(s=>s.paint?.length).length,faces:full.areaPaint.fills.length}
+  await c.finish(2.3);await p.context().close()
+}
+
+async function rosette(skin){
+  const doc=JSON.parse(await readFile(path.join(out,'enamel.json'),'utf8')).document
+  const set=await midgame(root,path.join(out,'cache-'+skin),true,doc,'facet')
+  const p=await workbench(set,skin),c=await Camera.mount(p)
+  await clickControl(p,'[data-tool="tri"]');await symmetrySix(p);await dismiss(p)
+  if(await p.locator('[data-tool="snap"].on').count()) await clickControl(p,'[data-tool="snap"]')
+  const a=await registration(p),from=await world(p,0,.829),to=await world(p,0,.958)
+  await c.point(from);c.begin('facet-'+skin,{...a,from,to})
+  await c.hold(.18);await drag(c,from,to,.88);c.cue('sixPoints');await c.hold(.20)
+  await c.glide(await world(p,.64,.55),.28);await c.hold(.14);await dismiss(p);await settle(p)
+  c.meta.evidence={work:await elem(p,'.st-name').inputValue(),faces:doc.areaPaint.fills.length,symmetry:await elem(p,'[data-tool="symbrush"]').innerText()}
   await c.finish(2.1)
   if(skin==='default'){
-    await click(await center(p,'[data-guide="save"]'));await click(await center(p,'[data-tool="select"]'))
-    await settle(p);await dismiss(p);await c.point([1500,840]);await p.clock.runFor(450)
-    assert(await elem(p,'.st-dot.saved').count())
-    c.begin('rosette',{origin:o,rim});c.meta.evidence={work:await elem(p,'.st-name').inputValue(),faces:await count(),saved:true}
-    c.meta.document=(await savedDesign(p,set.crown)).doc
-    assert.equal(c.meta.document.areaPaint.fills.length,55)
-    assert.equal(c.meta.document.shapes.length,27)
+    const final=await saveWork(p,set.crown)
+    assert.equal(final.shapes.length,doc.shapes.length+6)
+    assert(final.shapes.slice(-6).every(s=>s.prim==='tri' && s.p.R>.10 && s.p.R<.16))
+    await clickControl(p,'[data-tool="select"]');await c.point([1516,839]);await p.clock.runFor(450);await dismiss(p)
+    c.begin('rosette',a);c.meta.document=final
+    c.meta.evidence={work:await elem(p,'.st-name').inputValue(),faces:final.areaPaint.fills.length,saved:true}
     await c.finish(2.8)
   }
   await p.context().close()
+}
+
+async function circuit(){
+  const child=JSON.parse(await readFile(path.join(out,'rosette.json'),'utf8')).document
+  const set=await midgame(root,path.join(out,'cache-circuit'),true,child,'circuit')
+  const p=await desk('default',set.save);await enter(p);await elem(p,nav('blueprint')).click()
+  const c=await Camera.mount(p)
+  for(const side of ['left','right']){
+    const panel='[data-panel="blueprint.'+side+'"] .side-panel-toggle[aria-expanded="true"]'
+    if(await p.locator(panel).count())await clickControl(p,panel)
+  }
+  await p.keyboard.press('f');await p.clock.runFor(900);await dismiss(p)
+  const source=await center(p,gen+' .bp-handle.source'),input=await center(p,sink+' .bp-handle.target')
+  const a={source,input,thumb:await box(p,gen+' .bpn-body > :first-child'),gen:await box(p,gen),sink:await box(p,sink)}
+  c.begin('circuit',a);await c.point(middle(a.thumb));await c.hold(.11);await c.glide(source,.47)
+  const before=await rate(p)
+  await drag(c,source,input,.77);c.cue('connect')
+  // The pending-analysis node uses a temporary port position. Resume the shot
+  // on the real connected ports so the energy trace follows the visible wire.
+  const pending=p.locator(gen+' .bpn-pending')
+  for(let i=0;i<80;i++){
+    await p.clock.runFor(48);await p.waitForTimeout(15)
+    if(!await pending.count() && await rate(p)>0)break
+  }
+  assert(!await pending.count() && await rate(p)>0,'The connected generator is showing its output')
+  await c.glide([input[0]+6,input[1]+68],.24)
+  await c.hold(.25);await p.clock.runFor(620);await dismiss(p)
+  a.edges=await wirePaths(p)
+  assert.equal(a.edges.length,1);assert(before===0&&await rate(p)>0)
+  assert.deepEqual((await savedDesign(p,set.crown)).doc,child)
+  c.meta.evidence={work:'六瓣星轮',before,after:await rate(p),edges:a.edges.length}
+  await c.finish(2.55);await p.context().close()
 }
 
 async function atlas(){
@@ -441,14 +443,18 @@ async function nest(){
   await c.point(from)
   c.begin('nest',{origin:o,rim,from,to})
   await c.hold(.24);await c.down();await c.glide(to,1);await c.lift()
-  // Changing one reference to seven replaces the vector layer with asynchronous
-  // tiles. Expose the first post-release frame only after the new native surface exists.
+  // Lighter children stay in exact SVG; larger ones switch to asynchronous tiles.
+  // Expose the first post-drop frame once the game has presented all seven references.
   await p.clock.runFor(36);await settle(p)
-  const readyTiles=p.locator('.studio-stage [data-nested-renderer][data-state="ready"]')
-  for(let i=0;i<80 && !await readyTiles.count();i++){
+  const surface=p.locator('.studio-stage [data-studio-layer="geometry"] [data-nested-renderer]')
+  const renderer=()=>surface.evaluateAll(layers=>layers.find(g=>
+    g.dataset.state==='ready' || (g.dataset.nestedRenderer==='vector' && g.querySelectorAll(':scope > use').length===7)
+  )?.dataset.nestedRenderer)
+  for(let i=0;i<80 && !await renderer();i++){
     await p.clock.runFor(80);await p.waitForTimeout(40)
   }
-  assert(await readyTiles.count(),'The composed seven-sigil surface is ready')
+  const backend=await renderer()
+  assert(backend,'The composed seven-sigil surface is ready')
   await c.glide(await world(p,.74,.56),.26);await dismiss(p)
   await p.mouse.click(...await center(p,'[data-guide="save"]'));await p.clock.runFor(200)
   await p.mouse.click(...await center(p,'[data-tool="select"]'));await c.point([1500,838]);await p.clock.runFor(800);await dismiss(p)
@@ -457,7 +463,7 @@ async function nest(){
   assert.deepEqual((await savedDesign(p,set.crown)).doc,child)
   const children=saved.doc.shapes.filter(s=>s.prim==='sub')
   assert.equal(children.length,7);assert(children.every(s=>s.p.did===Number(set.crown.slice(1))))
-  c.meta.evidence={name:saved.name,child:'六瓣星轮',before:1,after:children.length}
+  c.meta.evidence={name:saved.name,child:'六瓣星轮',before:1,after:children.length,renderer:backend}
   await c.finish(5.6);await p.context().close()
 }
 
@@ -476,11 +482,12 @@ async function title(){
 }
 
 try {
-  if(part==='opening'||part==='all') await opening()
-  if(part==='later'||part==='all') await later()
+  if(part==='drawing'||part==='all') await drawing()
+  if(part==='color'||part==='all') await colorDrawing()
   if(part==='title'||part==='all') await title()
   if(part==='atlas'||part==='all') await atlas()
   if(part==='stars'||part==='all') await stars()
   for(const skin of skins) if(part===skin||part==='all') await rosette(skin)
+  if(part==='circuit'||part==='all') await circuit()
   if(part==='nest'||part==='all') await nest()
 } finally { await browser.close() }
