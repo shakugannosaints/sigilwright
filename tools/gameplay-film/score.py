@@ -46,6 +46,18 @@ def write_score(plates: Path, target: Path):
         motion = np.sin(np.pi * t / length) ** 1.8
         put(at, level * motion * (grit + 0.18 * np.sin(2 * np.pi * (1110 * t + 410 * t * t))), pan)
 
+    def travel(at, length, level, left, right, base):
+        # One pitched sliver of metal moves across the two loudspeakers.
+        t = times(length)
+        p = t / length
+        grit = rng.normal(size=t.shape)
+        grit = np.convolve(grit, [0.28, 0.37, 0, -0.37, -0.28], "same")
+        phase = 2 * np.pi * base * (t + t * t / length)
+        body = 0.37 * np.sin(phase) + 0.17 * np.sin(2.03 * phase) + 0.48 * grit
+        env = np.sin(np.pi * p) ** 1.35
+        put(at, level * env * body * np.cos(p * np.pi / 2), left)
+        put(at, level * env * body * np.sin(p * np.pi / 2), right)
+
     def pen(at, length, pan):
         t = times(length)
         grain = rng.normal(size=t.shape)
@@ -132,6 +144,21 @@ def write_score(plates: Path, target: Path):
             for i, interval in enumerate([19, 26, 29]):
                 bell(at + i * 0.035, root + interval, 0.047, (i - 1) * 0.64, 0.95)
 
+    # Remove the drum bed under the socket strike, leaving the stylus and paired collars audible.
+    stamp_frame = 0
+    for shot in SHOTS:
+        if shot.name == "stamp":
+            nest = json.loads((plates / "nest.json").read_text("utf-8"))
+            drop = next(e["frame"] for e in nest["events"] if e["action"] == "up")
+            stamp_frame += shot.event_frame(drop / nest["fps"])
+            break
+        stamp_frame += shot.frames
+    impact = stamp_frame / 60
+    at = np.arange(len(mix)) / RATE - impact
+    pocket = np.interp(at, [-0.39, -0.09, 0.05, 0.50], [1, 0.17, 0.17, 1])
+    mix *= pocket[:, None]
+    travel(impact - 0.39, 0.34, 0.16, 0.55, -0.2, 187)
+
     elapsed = 0
     for shot in SHOTS:
         length = shot.frames / 60
@@ -153,7 +180,7 @@ def write_score(plates: Path, target: Path):
             t = event["frame"] / data["fps"]
             if not shot.source_in <= t < shot.source_out:
                 continue
-            when = elapsed + (t - shot.source_in) * speed
+            when = elapsed + shot.event_frame(t) / 60
             pan = np.clip((event["pos"][0] / 1536 - 0.5) * 1.6, -0.68, 0.68)
             if event["action"] == "down":
                 tick(when, 0.14, pan)
@@ -166,22 +193,44 @@ def write_score(plates: Path, target: Path):
                     when, {"stars": 81, "petals": 74, "quartet": 78, "stamp": 69}[shot.name], 0.115, pan
                 )
                 if shot.name == "stamp":
-                    kick(when, 0.83)
-                    bass(when + 0.012, 33, 0.43, 0.89)
-                    for i, n in enumerate([57, 64, 69, 76]):
-                        bell(when + i * 0.022, n, 0.09, (i - 1.5) * 0.42)
+                    kick(when, 0.98)
+                    bass(when + 0.012, 33, 0.49, 1.0)
+                    # Opposite sockets seat together, separated by two picture frames.
+                    for i, (midi, pan) in enumerate([(62, 0.10), (69, -0.72), (76, 0.72)]):
+                        tick(when + i / 30, 0.17, pan, True)
+                        bell(when + i / 30, midi, 0.14 - i * 0.014, pan, 1.35)
+                        bell(when + i / 30 + 0.014, midi + 12, 0.041, -pan, 0.64)
             elif shot.name == "circuit":
                 kick(when, 0.53)
                 bell(when, 69, 0.17, 0.42)
             else:
                 note(when, 76 if shot.name == "linkage" else 74, 0.12, 0.31, pan, 1.8)
-        if shot.name in ("reflect", "petals", "wash", "quartet", "circuit", "socket", "title"):
-            swish(elapsed - 0.16, 0.16, 0.15, (-1) ** (elapsed // 2) * 0.47)
+        if shot.name == "reflect":
+            folded = elapsed + shot.event_frame(data["cues"]["mirror"] / data["fps"]) / 60
+            travel(folded, 0.27, 0.105, -0.49, 0.49, 305)
+        elif shot.name == "linkage":
+            tick(elapsed + 0.14, 0.15, -0.78)
+            tick(elapsed + 0.22, 0.15, 0.78)
+        elif shot.name == "wash":
+            for i in range(3):
+                tick(elapsed + (3 + 4 * i) / 60, 0.15, (-1) ** i * 0.66)
+            travel(elapsed - 0.09, 0.37, 0.17, -0.63, 0.47, 448)
+        elif shot.name == "quartet":
+            for i, pan in enumerate((-0.72, 0.72, -0.48, 0.48)):
+                note(elapsed + 0.12 + i * 0.058, 69 + i * 2, 0.063, 0.25, pan, 2.1)
+        elif shot.name == "ley":
+            travel(elapsed - 0.12, 0.38, 0.17, 0.75, -0.48, 284)
+        elif shot.name == "stars":
+            bell(elapsed + 0.07, 88, 0.081, -0.37, 0.55)
+        elif shot.name == "socket":
+            travel(elapsed - 0.18, 0.38, 0.17, 0.44, 0, 143)
+        elif shot.name in ("petals", "circuit", "title"):
+            swish(elapsed - 0.16, 0.16, 0.13, (-1) ** (elapsed // 2) * 0.47)
         elapsed += length
     for at, ns in [
         (0, [50, 57, 69]),
         (16.4, [57, 64, 74]),
-        (27.6, [50, 57, 64]),
+        (28.0, [57, 64]),
         (29.6, [50, 57, 62, 69]),
     ]:
         kick(at, 0.42)

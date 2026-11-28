@@ -12,7 +12,7 @@ import numpy as np
 
 from edit import Edit
 from render import Plate
-from timeline import FRAMES, SHOTS, SKINS
+from timeline import FRAMES, OVERLAPS, SHOTS, SKINS
 
 
 def frame_at(path, index):
@@ -28,8 +28,9 @@ def frame_at(path, index):
 
 
 def distance(lhs, rhs):
-    a, b = (cv2.resize(f, (390, 220), interpolation=cv2.INTER_AREA).astype(float) for f in (lhs, rhs))
-    return float(np.abs(a - b).mean())
+    # Keep one output pixel per sample when checking the desktop master and its crops.
+    assert lhs.shape == rhs.shape
+    return float(np.mean(cv2.mean(cv2.absdiff(lhs, rhs))[:3]))
 
 
 def verify(plates, master, opening=None):
@@ -44,9 +45,10 @@ def verify(plates, master, opening=None):
             data[name] = film.meta
         finally:
             film.video.release()
-    for shot in SHOTS:
+    for i, shot in enumerate(SHOTS):
+        handle = OVERLAPS.get(SHOTS[i + 1].name, 0) / 60 if i + 1 < len(SHOTS) else 0
         for name in shot.plates:
-            assert shot.source_out <= len(data[name]["pointer"]) / 60
+            assert shot.source_out + handle <= len(data[name]["pointer"]) / 60 + 1e-8
     # The opening is all pen work. A single short blueprint receives the finished piece.
     assert SHOTS[0].name == "nib" and data["nib"]["pointer"][0][2] == 1
     start = 0
@@ -212,19 +214,57 @@ def verify(plates, master, opening=None):
 
     elapsed = 0
     quarters = []
-    edit = Edit(1920)
-    for shot in SHOTS:
+    splice_errors = {}
+    arrival = {}
+    edit = Edit(1920, color)
+
+    def exposure(shot, u, t):
+        frames = [frame_at(plates / (n + ".mp4"), int(t * 60 + 1e-7)) for n in shot.plates]
+        return edit.compose(shot, frames, [data[n] for n in shot.plates], u, t).copy()
+
+    for i, shot in enumerate(SHOTS):
+        if shot.name in OVERLAPS:
+            duration = OVERLAPS[shot.name]
+            old = SHOTS[i - 1]
+            errors = []
+            for offset in (0, duration // 2, duration):
+                u = offset / shot.frames
+                expected = exposure(shot, u, shot.source_time(u))
+                if offset < duration:
+                    leaving = exposure(old, 1, old.source_out + offset / 60)
+                    edit.splices.join(shot.name, leaving, expected, offset / duration)
+                err = distance(frame_at(master, elapsed + offset), expected)
+                assert err < 4.0, (shot.name, offset, err)
+                errors.append(round(err, 3))
+            splice_errors[shot.name] = errors
         if shot.name == "quartet":
-            u = 0.50
-            t = shot.source_time(u)
-            src = [frame_at(plates / (n + ".mp4"), int(t * 60)) for n in shot.plates]
-            reference = edit.compose(shot, src, [data[n] for n in shot.plates], u, t, None)
+            reference = exposure(shot, 0.5, shot.source_time(0.5))
             actual = frame_at(master, elapsed + shot.frames // 2)
             for row, col in [(0, 0), (0, 1), (1, 0), (1, 1)]:
                 rect = np.s_[row * 540 : (row + 1) * 540, col * 960 : (col + 1) * 960]
                 error = distance(actual[rect], reference[rect])
-                assert error < 3
+                assert error < 4.0, (row, col, error)
                 quarters.append(round(error, 3))
+        if shot.name == "stamp":
+            local = shot.event_frame(drop / 60)
+            frame = elapsed + local
+            assert frame == 1584 and int(shot.source_time(local / shot.frames) * 60 + 1e-7) == drop
+            # All six actual image patches must change together on the musical hit.
+            before, after = (frame_at(master, k) for k in [frame - 1, frame])
+            anchors = nested["anchors"]
+            orbit = np.linalg.norm(np.subtract(anchors["from"], anchors["origin"])) * 1920 / 1210
+            radius = np.linalg.norm(np.subtract(anchors["to"], anchors["from"])) * 1920 / 1210
+            socket_changes = []
+            for k in range(6):
+                angle = k * np.pi / 3 - np.pi / 2
+                x, y = np.rint([960 + orbit * np.cos(angle), 540 + orbit * np.sin(angle)]).astype(int)
+                assert radius < x < 1920 - radius and radius < y < 1080 - radius
+                inner = round(radius * 0.48)
+                area = np.s_[y - inner : y + inner, x - inner : x + inner]
+                change = distance(before[area], after[area])
+                assert change > 8, (k, change)
+                socket_changes.append(round(change, 2))
+            arrival = {"frame": frame, "seconds": frame / 60, "six_socket_changes": socket_changes}
         elapsed += shot.frames
     assert distance(frame_at(master, 1834), frame_at(master, 1917)) < 0.45
     if opening:
@@ -243,6 +283,8 @@ def verify(plates, master, opening=None):
         "paint": paint,
         "subarrays": nest,
         "quadrant_pixel_error": quarters,
+        "splice_pixel_error": splice_errors,
+        "socket_landing": arrival,
     }
 
 

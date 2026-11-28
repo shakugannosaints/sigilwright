@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import math
 import subprocess
 from contextlib import ExitStack
 from pathlib import Path
@@ -10,7 +11,7 @@ import cv2
 import imageio_ffmpeg
 
 from edit import Edit
-from timeline import SHOTS
+from timeline import OVERLAPS, SHOTS
 
 
 class Plate:
@@ -49,8 +50,9 @@ class Plate:
 def render(plates, output, width=1920, fps=60):
     output.parent.mkdir(parents=True, exist_ok=True)
     cv2.setNumThreads(3)
-    editor = Edit(width)
-    previous = None
+    artwork = json.loads((plates / "enamel.json").read_text("utf-8"))["document"]
+    editor = Edit(width, artwork)
+    outgoing = []
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
     soundtrack = plates / "soundtrack.m4a"
     cmd = [
@@ -107,7 +109,7 @@ def render(plates, output, width=1920, fps=60):
     with subprocess.Popen(cmd, stdin=subprocess.PIPE) as encoder:
         try:
             elapsed = 0
-            for shot in SHOTS:
+            for index, shot in enumerate(SHOTS):
                 with ExitStack() as stack:
                     streams = []
                     for name in shot.plates:
@@ -121,9 +123,20 @@ def render(plates, output, width=1920, fps=60):
                         u = i / (end - start)
                         t = shot.source_time(u)
                         frames = [s.read(t) for s in streams]
-                        picture = editor.compose(shot, frames, records, u, t, previous)
+                        picture = editor.compose(shot, frames, records, u, t)
+                        if i < len(outgoing):
+                            editor.splices.join(
+                                shot.name, outgoing[i], picture, i * 60 / (fps * OVERLAPS[shot.name])
+                            )
                         encoder.stdin.write(memoryview(picture))
-                    previous = picture.copy()
+                    outgoing.clear()
+                    # Read the live tail while the old native decoders are still open.
+                    # Only the few overlapping frames cross the cut in memory.
+                    next_name = SHOTS[index + 1].name if index + 1 < len(SHOTS) else None
+                    for j in range(math.ceil(OVERLAPS.get(next_name, 0) * fps / 60)):
+                        t = shot.source_out + j / fps
+                        frames = [s.read(t) for s in streams]
+                        outgoing.append(editor.compose(shot, frames, records, 1, t).copy())
                     elapsed += shot.frames
                 print(shot.name, flush=True)
         finally:
@@ -139,7 +152,7 @@ if __name__ == "__main__":
     cli.add_argument("--out", type=Path)
     cli.add_argument("--preview", action="store_true", help="960 × 540, 24 fps")
     args = cli.parse_args()
-    name = "Sigilwright-Drawing-Preview.mp4" if args.preview else "Sigilwright-Drawing-Cut.mp4"
+    name = "Sigilwright-Motion-Preview.mp4" if args.preview else "Sigilwright-Motion-Cut.mp4"
     render(
         args.plates,
         args.out or base / "output" / name,
