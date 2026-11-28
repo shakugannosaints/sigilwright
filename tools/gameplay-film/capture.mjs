@@ -5,13 +5,14 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { chromium } from 'playwright'
-import { midgame, paletteFor } from './stage.mjs'
+import { designNames, filmLocale, midgame, paletteFor } from './stage.mjs'
 
 const [address, directory, part = 'all'] = process.argv.slice(2)
 const skins = ['default','brass','blueprint','obsidian']
 const parts = ['all','drawing','color','circuit','atlas','stars','nest','title',...skins]
 if (!address || !directory || !parts.includes(part)) throw new Error('Usage: node capture.mjs <production URL> <plate directory> ['+parts.join('|')+']')
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
+const strings=JSON.parse(await readFile(path.join(root,'src/i18n',filmLocale+'.json'),'utf8'))
 const out = path.resolve(directory)
 const fps = Number(process.env.FILM_FPS || 60)
 const size = { width:1536, height:864 }
@@ -20,17 +21,17 @@ await mkdir(out, { recursive:true })
 const browser = await chromium.launch({ channel:process.env.FILM_BROWSER || 'msedge', headless:true, args:['--mute-audio','--hide-scrollbars','--disable-background-timer-throttling'] })
 
 async function desk(skin, save) {
-  const ctx = await browser.newContext({ viewport:size, deviceScaleFactor:density, locale:'zh-CN', reducedMotion:'no-preference' })
-  await ctx.addInitScript(({skin, save}) => {
+  const ctx = await browser.newContext({ viewport:size, deviceScaleFactor:density, locale:filmLocale, reducedMotion:'no-preference' })
+  await ctx.addInitScript(({skin, save, locale}) => {
     if (sessionStorage.getItem('film-desk')) return
     sessionStorage.setItem('film-desk', '1')
-    localStorage.setItem('sigilwright.settings.v1', JSON.stringify({skin, guide:false, music:0, sfx:0, geometrySound:false, performanceWarnings:false}))
+    localStorage.setItem('sigilwright.settings.v1', JSON.stringify({skin, locale, guide:false, music:0, sfx:0, geometrySound:false, performanceWarnings:false}))
     if (save) {
       const state = JSON.parse(save)
       state.lastSeen = Date.now()
       localStorage.setItem('sigilwright.save.v1', JSON.stringify(state))
     }
-  }, {skin, save})
+  }, {skin, save, locale:filmLocale})
   const page = await ctx.newPage()
   page.setDefaultTimeout(45000)
   page.on('pageerror', error => console.error('Game:', error))
@@ -38,6 +39,8 @@ async function desk(skin, save) {
   try { await page.locator('.ts-go:enabled').waitFor() }
   catch (error) { throw new Error('Game startup: '+(await page.locator('body').innerText()).slice(-1200), {cause:error}) }
   await page.evaluate(() => document.fonts.ready)
+  assert.equal(await page.locator('html').getAttribute('lang'),filmLocale)
+  assert.equal(await page.locator('.entry-word h1:visible').innerText(),strings['game.title'])
   assert.equal(await page.evaluate(() => '__sw' in window || '__game' in window), false, 'Use the production build')
   return page
 }
@@ -83,7 +86,7 @@ async function enter(p) {
   })
   const modal=p.locator('.modal:visible')
   if(await modal.count()) {
-    assert.match(await modal.innerText(),/离线/)
+    assert((await modal.innerText()).includes(strings['offline.title']))
     await modal.locator('.modal-acts .primary').click()
   }
 }
@@ -100,7 +103,7 @@ class Camera {
   }
   begin(name, anchors, acceptFrame) {
     this.acceptFrame=acceptFrame
-    this.name=name; this.meta={fps,viewport:size,density,anchors,pointer:[],events:[],cues:{},evidence:{}}
+    this.name=name; this.meta={fps,locale:filmLocale,viewport:size,density,anchors,pointer:[],events:[],cues:{},evidence:{}}
     const rec709='scale=in_color_matrix=bt601:in_range=pc:out_color_matrix=bt709:out_range=tv,format=yuv420p,setparams=range=limited:color_primaries=bt709:color_trc=bt709:colorspace=bt709'
     const args=['-nostdin','-y','-loglevel','error','-threads','2','-filter_threads','1','-f','image2pipe','-framerate',String(fps),'-vcodec','mjpeg','-i','pipe:0','-an',
       '-vf',rec709,'-c:v','libx264','-threads','2','-preset','veryfast','-x264-params','rc-lookahead=5','-crf','13','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',path.join(out,name+'.mp4')]
@@ -257,7 +260,7 @@ async function drawing(){
   await c.glide(inner,.26);await c.hold(.12);await c.tap(inner);c.cue('inner')
   await c.glide(await point(.35,-.21),.22);await dismiss(p);await c.until(1.52)
   await p.keyboard.press('m');await p.clock.runFor(90)
-  const mirror='.construction-menu .cmd-sug-row:has-text("关于阵心横轴生成镜像副本")'
+  const mirror='.construction-menu .cmd-sug-row:has-text('+JSON.stringify(strings['keys.s.mirrorHorizontal'])+')'
   c.meta.anchors.mirror=await box(p,mirror)
   await c.glide(middle(c.meta.anchors.mirror),.22);await c.tap(c.xy);c.cue('mirror')
   await c.point(await point(0,.56));await dismiss(p);await c.finish(2.48)
@@ -398,7 +401,7 @@ async function circuit(){
   const after=await rate(p)
   assert.equal(a.edges.length,1);assert(before===0&&after>0)
   assert.deepEqual((await savedDesign(p,set.crown)).doc,child)
-  c.meta.evidence={work:'六瓣星轮',before,after,edges:a.edges.length}
+  c.meta.evidence={work:await elem(p,gen+' .bpn-title').innerText(),before,after,edges:a.edges.length}
   await c.finish(2.55);await p.context().close()
 }
 
@@ -422,7 +425,7 @@ async function atlas(){
   const nodeCenter=await center(p,'.ley-node.aux .ley-node-ring')
   c.begin('ley',{origin:o,rim,pins,home,nodeCenter})
   await move(nodeCenter,home,.46)
-  await p.mouse.click(...await center(p,'.ley-tools [aria-label="贯盘直线"]'));await p.clock.runFor(90)
+  await p.mouse.click(...await center(p,'.ley-tools [aria-label='+JSON.stringify(strings['ley.tool.line'])+']'));await p.clock.runFor(90)
   assert(await p.locator('.ley-svg.tool-line').count())
   const strokes=[[0,1],[1,2],[2,0]]
   for(const [i,j] of strokes){await move(pins[i],pins[j],.68);await dismiss(p)}
@@ -471,11 +474,11 @@ async function nest(){
   const set=await midgame(root,path.join(out,'cache-nest'),true,child)
   const p=await desk('default',set.save)
   await enter(p);await elem(p,nav('blueprint')).click()
-  const card='.lib-item[data-search-title="七曜轮"]'
+  const card='.lib-item[data-search-title='+JSON.stringify(designNames.host)+']'
   const id=await elem(p,card).getAttribute('data-design-id')
   await elem(p,card).dblclick();await elem(p,stageSelector).waitFor();await p.waitForFunction(isReady)
   await elem(p,'[data-guide="tool-sub"]').click()
-  await p.locator('.sub-pick-row').filter({hasText:'六瓣星轮'}).click()
+  await p.locator('.sub-pick-row').filter({hasText:designNames.rosette}).click()
   await elem(p,'[data-tool="symbrush"]').click()
   await p.getByRole('button',{name:'×6',exact:true}).click()
   await dismiss(p)
@@ -502,10 +505,11 @@ async function nest(){
   await p.mouse.click(...await center(p,'[data-tool="select"]'));await c.point([1500,838]);await p.clock.runFor(800);await dismiss(p)
   assert(await elem(p,'.st-dot.saved').count())
   const saved=await savedDesign(p,id)
-  assert.deepEqual((await savedDesign(p,set.crown)).doc,child)
+  const savedChild=await savedDesign(p,set.crown)
+  assert.deepEqual(savedChild.doc,child)
   const children=saved.doc.shapes.filter(s=>s.prim==='sub')
   assert.equal(children.length,7);assert(children.every(s=>s.p.did===Number(set.crown.slice(1))))
-  c.meta.evidence={name:saved.name,child:'六瓣星轮',before:1,after:children.length,renderer:backend}
+  c.meta.evidence={name:saved.name,child:savedChild.name,before:1,after:children.length,renderer:backend}
   await c.finish(5.6);await p.context().close()
 }
 
@@ -513,13 +517,16 @@ async function title(){
   const p=await desk('default')
   await p.waitForTimeout(1400)
   const cam=await Camera.mount(p)
-  const title=await elem(p,'.entry-word h1:visible').evaluate(h=>{
-    if(h.textContent!=='法阵工学') throw new Error('Expected the Chinese game title')
+  const heading=elem(p,'.entry-word h1:visible')
+  const title=await heading.evaluate(h=>{
     const r=document.createRange();r.selectNodeContents(h)
     const b=r.getBoundingClientRect(), line=h.getBoundingClientRect()
-    return [b.x,line.y,b.width,line.height]
+    // The final letter can paint past a negatively tracked DOM text range.
+    const pad=Math.ceil(parseFloat(getComputedStyle(h).fontSize)*0.12)
+    return [b.x-pad,line.y,b.width+2*pad,line.height]
   })
   cam.begin('title',{title})
+  cam.meta.evidence.wordmark=await heading.innerText()
   await cam.point([10,855]);await cam.finish(3);await p.context().close()
 }
 

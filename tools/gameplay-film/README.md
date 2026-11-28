@@ -73,3 +73,5 @@ node capture.mjs http://127.0.0.1:4173 .\plates
 ```
 
 录制器使用独立的拍摄存档和浏览器上下文。`drawing` 用解锁构造和笔刷的存档进入工坊，清空起稿，再用真实工具从第一笔画到六瓣。`color` 读取这一笔笔画出的阵图，调用游戏面域求解器选取落笔点，通过界面上色。`default`、`brass`、`blueprint`、`obsidian` 用同一个已着色存档录下同步操作。`circuit` 和 `nest` 使用默认工坊最后保存的子阵，互相独立。其余可单独重拍的镜头为 `atlas`、`stars`、`title`。以上名称可作为录制命令末尾的可选参数。
+
+英文版使用游戏内置的 `en-US` 界面、英文作品名和标题页的 Sigilwright 字标。录制前在 PowerShell 设 `$env:FILM_LOCALE='en-US'`，将底片写入单独目录。用定剪版的 `soundtrack.m4a` 复渲，再用 `--reference-audio` 校验所选混音。默认录制语言为 `zh-CN`。

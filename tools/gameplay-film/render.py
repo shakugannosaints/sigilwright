@@ -51,6 +51,8 @@ def render(plates, output, width=1920, fps=60):
     output.parent.mkdir(parents=True, exist_ok=True)
     cv2.setNumThreads(3)
     artwork = json.loads((plates / "enamel.json").read_text("utf-8"))["document"]
+    title = json.loads((plates / "title.json").read_text("utf-8"))
+    wordmark = title["evidence"]["wordmark"] if "locale" in title else "法阵工学"
     editor = Edit(width, artwork)
     outgoing = []
     ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
@@ -101,7 +103,8 @@ def render(plates, output, width=1920, fps=60):
         "-c:a",
         "copy",
         "-metadata",
-        "title=法阵工学",
+        f"title={wordmark}",
+        *(["-metadata:s:v:0", "language=eng"] if title.get("locale") == "en-US" else []),
         "-movflags",
         "+faststart",
         str(output),

@@ -64,6 +64,26 @@ def verify_wire(plates, meta):
     return len(meta["pointer"]) - drop
 
 
+def verify_wordmark(plates, meta, master):
+    # Compare the final ink against the native heading, including any glyph overhang.
+    raw = frame_at(plates / "title.mp4", int(SHOTS[-1].source_in * meta["fps"]))
+    x, y, w, h = meta["anchors"]["title"]
+    left, top, right, bottom = np.rint(np.array([x, y, x + w, y + h]) * meta["density"]).astype(int)
+    gray = cv2.cvtColor(raw[top:bottom, left:right], cv2.COLOR_BGR2GRAY)
+    source = (gray > 125).astype(np.uint8)
+    x, y, w, h = cv2.boundingRect(source)
+    assert 0 < x and x + w < source.shape[1], "Native title ink was clipped horizontally"
+    strip_top = 560
+    end_card = frame_at(master, FRAMES - 1)[strip_top:800]
+    actual = cv2.cvtColor(end_card, cv2.COLOR_BGR2GRAY) > 125
+    ax, ay, aw, ah = cv2.boundingRect(actual.astype(np.uint8))
+    assert abs(ax + aw / 2 - 960) < 3 and abs(strip_top + ay + ah / 2 - 665) < 3
+    expected = cv2.resize(source[y : y + h, x : x + w], (aw, ah), interpolation=cv2.INTER_NEAREST).astype(bool)
+    letters = actual[ay : ay + ah, ax : ax + aw]
+    overlap = (expected & letters).sum() / (expected | letters).sum()
+    assert overlap > 0.92, f"End card differs from the game wordmark ({overlap:.3f})"
+
+
 def verify(plates, master, opening=None, reference_audio=None):
     names = sorted({name for shot in SHOTS for name in shot.plates})
     data = {}
@@ -76,6 +96,13 @@ def verify(plates, master, opening=None, reference_audio=None):
             data[name] = film.meta
         finally:
             film.video.release()
+    title = data["title"]
+    locale = title.get("locale", "zh-CN")
+    assert all(m.get("locale", "zh-CN") == locale for m in data.values()), "Mixed camera languages"
+    wordmark, work = {"zh-CN": ("法阵工学", "六瓣星轮"), "en-US": ("Sigilwright", "Six-Petal Rosette")}[locale]
+    if "locale" in title:
+        assert title["evidence"]["wordmark"] == wordmark
+        verify_wordmark(plates, title, master)
     for i, shot in enumerate(SHOTS):
         handle = OVERLAPS.get(SHOTS[i + 1].name, 0) / 60 if i + 1 < len(SHOTS) else 0
         for name in shot.plates:
@@ -131,13 +158,13 @@ def verify(plates, master, opening=None, reference_audio=None):
     assert child["shapes"][:-6] == color["shapes"] and child["areaPaint"] == color["areaPaint"]
     assert all(s["prim"] == "tri" for s in child["shapes"][-6:])
     flow = data["circuit"]["evidence"]
-    assert flow["edges"] == 1 and flow["before"] == 0 < flow["after"]
+    assert flow["work"] == work and flow["edges"] == 1 and flow["before"] == 0 < flow["after"]
     wire_frames = verify_wire(plates, data["circuit"])
     ley = data["ley"]["evidence"]
     stars = data["stars"]["evidence"]
     assert ley["active"] == ley["edges"] == 3 and stars["after"] - stars["before"] == 4
     nest = data["nest"]["evidence"]
-    assert (nest["child"], nest["before"], nest["after"]) == ("六瓣星轮", 1, 7)
+    assert (nest["child"], nest["before"], nest["after"]) == (work, 1, 7)
     # Compare the first displayed post-drop frames against the settled hub and upper child.
     nested = data["nest"]
     drop = next(e["frame"] for e in nested["events"] if e["action"] == "up")
@@ -152,7 +179,7 @@ def verify(plates, master, opening=None, reference_audio=None):
     template = data["facet-default"]
     for skin in SKINS:
         m = data["facet-" + skin]
-        assert (m["evidence"]["work"], m["evidence"]["faces"]) == ("六瓣星轮", len(fills))
+        assert (m["evidence"]["work"], m["evidence"]["faces"]) == (work, len(fills))
         assert [e["frame"] for e in m["events"]] == [e["frame"] for e in template["events"]]
 
         # Each skin is registered to its own viewport instead of requiring identical UI layouts.
@@ -169,10 +196,14 @@ def verify(plates, master, opening=None, reference_audio=None):
     for path, seconds in [(master, FRAMES // 60)] + ([(opening, 15)] if opening else []):
         packet = json.loads(
             subprocess.check_output(
-                ["ffprobe", "-v", "error", "-show_streams", "-of", "json", str(path)]
+                ["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(path)]
             )
         )
         video, audio = packet["streams"]
+        if path == master:
+            assert packet["format"]["tags"]["title"] == wordmark
+            if locale == "en-US":
+                assert video["tags"]["language"] == "eng"
         assert (
             video["codec_name"],
             video["width"],
@@ -308,6 +339,8 @@ def verify(plates, master, opening=None, reference_audio=None):
             assert distance(frame_at(master, frame), frame_at(opening, frame)) < 2.5
     return {
         "streams": streams,
+        "locale": locale,
+        "wordmark": wordmark,
         "true_peak_dbtp": peak,
         "integrated_lufs": loudness,
         "raw_plates": len(names),

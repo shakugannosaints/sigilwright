@@ -292,7 +292,7 @@ class Edit:
 
     def lockup(self, frames, records, u):
         if self.title_mask is None:
-            # Use the four glyphs actually displayed by the game's Chinese H1.
+            # Extract only the native title ink from the game's localized H1.
             src = frames[0]
             scale = src.shape[1] / 1536
             x, y, w, h = records[0]["anchors"]["title"]

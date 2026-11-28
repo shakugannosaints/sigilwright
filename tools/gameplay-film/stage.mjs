@@ -4,6 +4,12 @@ import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { createServer } from 'vite'
 
+export const filmLocale=process.env.FILM_LOCALE ?? 'zh-CN'
+assert(['zh-CN','en-US'].includes(filmLocale),'FILM_LOCALE must be zh-CN or en-US')
+export const designNames=filmLocale==='en-US'
+  ? {rosette:'Six-Petal Rosette', flame:'Sixfold Flame Wheel', host:'Seven-Star Wheel', stone:'Stone Court', wind:'Eightfold Gale Wheel', amp:'Concentric Amplifier'}
+  : {rosette:'六瓣星轮', flame:'六重炎轮', host:'七曜轮', stone:'方庭磐阵', wind:'八方岚轮', amp:'同心增幅阵'}
+
 function moduleHost(root, cacheDir) {
   return createServer({
     root, cacheDir, configFile: false, appType: 'custom',
@@ -124,7 +130,7 @@ export async function midgame(root, cacheDir, showcase = false, savedChild, scen
       })
       studioArt = fillArea(studioArt,regionFill(geometry,area({x:0,y:0})),'earth')
     }
-    const crown = game.createDesign(showcase ? '六瓣星轮' : '六重炎轮', studioArt)
+    const crown = game.createDesign(showcase ? designNames.rosette : designNames.flame, studioArt)
     if(scene==='circuit'){
       game.setBlueprint({nodes:[],links:[]})
       const source=game.addNode('sigil',0,0,crown,{combined:1})
@@ -143,16 +149,16 @@ export async function midgame(root, cacheDir, showcase = false, savedChild, scen
         host=make(host,'circle',{cx:.60*Math.cos(a),cy:.60*Math.sin(a),r:.225})
       }
       host=make(host,'sub',{cx:0,cy:0,r:.266,rot:0,did:Number(crown.slice(1))})
-      game.createDesign('七曜轮',host)
+      game.createDesign(designNames.host,host)
       game.invalidate()
     }
-    const rock = game.createDesign('方庭磐阵', core('square', .72))
+    const rock = game.createDesign(designNames.stone, core('square', .72))
     const windArt = JSON.parse(await readFile(path.join(root, 'docs/designs/2026-10-09-early-wind/design.json'), 'utf8'))
-    const wind = game.createDesign(windArt.name, windArt.doc)
+    const wind = game.createDesign(designNames.wind, windArt.doc)
     assert(game.analysisFor(wind).output.wind > 0 && game.analysisFor(rock).output.earth > 0)
     let rings = emptyDoc()
     for (const r of [.16,.24,.36,.48,.64,.76,.88]) rings = make(rings, 'circle', { cx:0, cy:0, r })
-    const amp = game.createDesign('同心增幅阵', rings)
+    const amp = game.createDesign(designNames.amp, rings)
     assert.equal(game.analysisFor(amp).kind, 'amplifier')
     game.setBlueprint({ nodes: [], links: [] })
     function node(type, x, y, design, cfg) {
