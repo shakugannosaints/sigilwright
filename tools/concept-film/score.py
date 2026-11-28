@@ -6,7 +6,7 @@ import wave
 import numpy as np
 from scipy import signal
 
-from timeline import ALIGN, BEAT, LENGTH, RATE, RIBBON_NOTES
+from timeline import ALIGN, BEAT, LENGTH, RATE, RIBBON_NOTES, WIND_ATTACK, WIND_NOTES
 
 TAU = 2 * np.pi
 NOTES = (62, 69, 65)
@@ -223,11 +223,11 @@ def compose(destination: Path):
                     )
 
     # A single dry sweep crosses the eight ports in the quiet two bars.
-    for i in range(8):
+    for i, note in enumerate(WIND_NOTES):
         echo(
             fx,
-            40 + i + 0.125,
-            tine((74, 81, 77, 69)[i % 4], 0.26),
+            40 + i + WIND_ATTACK,
+            tine(note, 0.26),
             0.085,
             np.sin(i * np.pi / 4) * 0.72,
         )

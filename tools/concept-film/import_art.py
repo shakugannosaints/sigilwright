@@ -67,7 +67,7 @@ def native_layers():
     ET.ElementTree(wrapper).write(ASSETS / "inscription.svg", encoding="utf-8")
 
     emblem = ET.parse(ROOT / "assets/share/qq-group-avatar-title-transparent.svg").getroot()
-    styles = {"em-ward": 2.8, "em-line": 2.4, "em-fine": 1.8, "em-tick": 1.8, "em-node": 1.8}
+    styles = {"em-ward": 3.15, "em-line": 2.9, "em-fine": 2.35, "em-tick": 1.8, "em-node": 2.2}
     emblem.set("width", "400")
     emblem.set("height", "400")
     emblem.remove(next(e for e in emblem if e.tag.endswith("style")))

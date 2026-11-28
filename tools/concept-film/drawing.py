@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 import skia
+from timeline import WIND_ATTACK, WIND_NOTES
 
 W, H = 1600, 900
 BLUE, DEEP, NIGHT = 0x293AC4, 0x1B277F, 0x151638
@@ -164,19 +165,44 @@ def wind(c, x, y, radius, quiet=False, sweep=None, sweep_alpha=1.0):
     c.drawPath(WIND_RAYS, ink(secondary, 203, 1.85 if quiet else 1.45))
     for i, (px, py, r) in enumerate(PORTS):
         px, py, r = px * 300, py * 300, r * 300
+        if sweep is not None:
+            age = sweep - i - WIND_ATTACK
+            if 0 <= age < 0.82:
+                strike = ease(age, 0, 0.055) * (1 - ease(age, 0.10, 0.73)) * sweep_alpha
+                echo = ease(age, 0.375, 0.42) * (1 - ease(age, 0.43, 0.82)) * sweep_alpha
+                circle(c, px, py, r - 1.8, YELLOW, alpha=215 * strike)
+                # The number of etched bands follows the pitch of the struck tine.
+                bands = 1 + (WIND_NOTES[i] - min(WIND_NOTES)) // 4
+                for j in range(bands):
+                    arc(c, px, py, r - 4.2 - j * 3.7, -83 - 45 * i, 152, RUST, 1.8, 218 * strike)
+                arc(
+                    c,
+                    px,
+                    py,
+                    r + 4 + 9 * ease(age, 0.375, 0.82),
+                    -120 - 45 * i,
+                    106,
+                    GOLD,
+                    1.4,
+                    166 * echo,
+                )
         circle(c, px, py, r, main, 3.15 if quiet else 2.65)
         arc(c, px, py, r + 4.7, -140 + 45 * i, 90, pin, 1.7)
     c.drawPath(WIND_LINES, ink(main, 255, 2.65))
     ticks(c, 0, 0, 300, 96, -90, main, 7, 160, 0.92)
     if sweep is not None:
         # The sense of rotation follows the native array's anticlockwise order.
-        nearest = round(sweep)
-        i = nearest % 8
-        angle = -90 - 45 * sweep
+        clock = max(0, sweep - WIND_ATTACK)
+        step = int(clock)
+        position = step + ease(clock - step, 0.19, 0.86)
+        angle = -90 - 45 * position
         alpha = 255 * sweep_alpha
-        line(c, 0, 0, *radial(0, 0, 315, angle), YELLOW, 3.2, alpha)
+        line(c, 0, 0, *radial(0, 0, 315, angle), RUST, 4.7, alpha * 0.70)
+        line(c, 0, 0, *radial(0, 0, 315, angle), YELLOW, 2.55, alpha)
+        nearest = round(position)
+        i = nearest % 8
         px, py, r = PORTS[i]
-        glow = 1 - ease(abs(sweep - nearest), 0.10, 0.46)
+        glow = 1 - ease(abs(position - nearest), 0.10, 0.46)
         arc(c, px * 300, py * 300, r * 300 + 1, angle, 240, YELLOW, 4, alpha * glow)
         circle(c, *radial(0, 0, 315, angle), 4.8, YELLOW, alpha=alpha)
     circle(c, 0, 0, 5, pin)
@@ -211,27 +237,38 @@ def fire_layer(c, layer, keep=1.0, ornament=True):
             target = bright if i % 13 == 0 else rays
             target.moveTo(0, 0)
             target.lineTo(*radial(0, 0, outer, a))
-        c.drawPath(rays, ink(GOLD, 132, 0.88))
-        c.drawPath(bright, ink(YELLOW, 250, 1.9))
+        c.drawPath(rays, ink(GOLD, 95, 0.80))
+        c.drawPath(bright, ink(YELLOW, 236, 1.75))
     elif layer == "circle":
         if keep > 0.07:
             for i, (cx, cy, r) in enumerate(RINGS):
                 if r <= limit * 300:
-                    circle(c, cx, cy, r, PERI if i % 4 else MILK, 1.25 if i % 4 else 1.65, 178)
+                    exposure = ease(limit - r / 300, 0, 0.07)
+                    main = i in (0, 1, 4, 12)
+                    circle(
+                        c,
+                        cx,
+                        cy,
+                        r,
+                        MILK if main else PERI,
+                        1.85 if main else 1.08,
+                        (217 if main else 146) * exposure,
+                    )
         if limit >= 1:
             circle(c, 0, 0, 300, MILK, 1.65)
-        if ornament and limit > 1.13:
-            svg(c, "inscription", -360, -360, 720, ornament)
+        if ornament and limit > 1.08:
+            svg(c, "inscription", -360, -360, 720, ornament * ease(limit, 1.08, 1.17))
     else:
         for i, (r, triangle) in enumerate(TRIANGLES):
             if r <= limit:
+                scale = ease(r, 0.045, 0.62)
+                lead = i in (0, 2)
+                width = 2.95 if lead else mix(0.72, 1.7, scale)
+                strength = 242 if lead else mix(100, 207, scale)
+                color = 0xFF9F73 if lead else (PINK if i % 4 == 1 else RED)
                 c.drawPath(
                     triangle,
-                    ink(
-                        RED if i % 4 != 1 else PINK,
-                        220 if r > 0.18 else 152,
-                        2.4 if r > 0.47 else 1.12,
-                    ),
+                    ink(color, strength * ease(limit - r, 0, 0.065), width),
                 )
 
 
@@ -246,6 +283,10 @@ def color_faces(c, turn, strength=1.0):
         poly(c, kite, (RED, 0x5267E7, YELLOW)[i % 3], alpha=255 * strength)
         facet = [kite[0], kite[1], kite[2]]
         poly(c, facet, (RUST, BLUE, 0xD29930)[i % 3], alpha=225 * strength)
+        # A short edge on the dark face gives each of the twelve points a readable direction.
+        a0 = radial(0, 0, 282, a)
+        a1 = radial(0, 0, 230, a + 8.7)
+        line(c, *a0, *a1, MILK, 1.5, 173 * strength)
         crown = [radial(0, 0, r, a + d) for r, d in [(137, 0), (78, 13), (35, 0), (78, -13)]]
         poly(c, crown, (RED, YELLOW, BLUE)[(i + 1) % 3], alpha=238 * strength)
 

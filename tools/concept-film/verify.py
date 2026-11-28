@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from math import ceil
 from pathlib import Path
 import shutil
 import subprocess
@@ -12,10 +13,11 @@ import imageio_ffmpeg
 import numpy as np
 from scipy import signal
 
-from drawing import PORTS, RAYS, RINGS, TRIANGLES, WIND
+from choreography import MACRO_BEATS, tangent_position
+from drawing import H, W, PORTS, RAYS, RINGS, TRIANGLES, WIND
 from render import Film
 from score import compose
-from timeline import ALIGN, BEAT, FPS, FRAMES, HOLD, LANDINGS, LENGTH, RATE, STILLS
+from timeline import ALIGN, BEAT, FPS, FRAMES, HOLD, LANDINGS, LENGTH, RATE, STILLS, WIND_ATTACK
 from wind_sequence import WARD, printed_sectors
 
 
@@ -95,6 +97,7 @@ def check_pixels(movie):
         round(t * FPS)
         for t in (
             *STILLS.values(),
+            0.55,
             2.9,
             6.2,
             7.6,
@@ -109,16 +112,30 @@ def check_pixels(movie):
             24.75,
             25.8,
             28,
+            30.12,
+            31.875,
+            32.65,
+            33.2,
             36.25,
             37.48,
             37.5,
             42.5,
+            42.74,
             44,
         )
     }
     artist = Film(w, h)
     errors = {}
     lock_steps = {}
+    yy, xx = np.ogrid[:h, :w]
+    strikes = {}
+    for i in range(len(PORTS)):
+        start = (40 + i + WIND_ATTACK) * BEAT
+        strikes[int(start * FPS) - 1] = (i, 0)
+        strikes[round((start + 0.11 * BEAT) * FPS)] = (i, 1)
+    eye_gold = np.zeros((len(PORTS), 2))
+    cut_frames = {ceil(b * BEAT * FPS) - offset for b in MACRO_BEATS[:-1] for offset in (0, 1)}
+    tangent_pixels = {}
     last_hold_error = 0.0
     darkest = 255.0
     prev = hold_pixels = None
@@ -131,6 +148,18 @@ def check_pixels(movie):
             if frames in anchors:
                 source = artist.at(frames / FPS)[:, :, [2, 1, 0]].astype(np.float32)
                 errors[frames] = round(float(np.abs(frame - source).mean()), 2)
+            if frames in strikes:
+                i, after = strikes[frames]
+                x, y, r = PORTS[i]
+                dx = xx + 0.5 - (510 + x * 246) * w / W
+                dy = yy + 0.5 - (450 + y * 246) * h / H
+                inside = dx * dx + dy * dy < (0.75 * r * 246 * w / W) ** 2
+                eye_gold[i, after] = (frame[:, :, 0] - frame[:, :, 2])[inside].mean()
+            if frames in cut_frames:
+                x, y = tangent_position(frames / FPS / BEAT)
+                near = (xx + 0.5 - x * w / W) ** 2 + (yy + 0.5 - y * h / H) ** 2 < (11 * w / W) ** 2
+                rr, gg, bb = frame[near].T
+                tangent_pixels[frames] = int(np.count_nonzero((rr > 170) & (gg > 135) & (bb < 130)))
             if frames == lock - FPS:
                 before_registration = frame
             if lock - 3 <= frames <= lock + 3:
@@ -147,6 +176,11 @@ def check_pixels(movie):
             raise RuntimeError("Video decode failed")
     assert frames == FRAMES and darkest > 16, (frames, darkest)
     assert max(errors.values()) < 10, errors
+    note_contrast = (eye_gold[:, 1] - eye_gold[:, 0]).round(1)
+    assert min(note_contrast) > 35, note_contrast
+    assert (
+        len(tangent_pixels) == len(cut_frames) and min(tangent_pixels.values()) >= 2
+    ), tangent_pixels
     # The plate must travel visibly into place and finish without a single-frame cut.
     assert approaching_change > 8 and max(lock_steps.values()) < 2.0, (
         approaching_change,
@@ -157,6 +191,8 @@ def check_pixels(movie):
         "decoded_frames": frames,
         "phone_width": w,
         "anchor_rgb_errors": errors,
+        "wind_note_gold_contrast": note_contrast.tolist(),
+        "matched_tangent_gold_pixels": tangent_pixels,
         "lock_frame_zero_based": lock,
         "lock_frame_change": round(lock_steps[lock], 3),
         "lock_neighborhood_max_change": round(max(lock_steps.values()), 3),

@@ -33,7 +33,9 @@ from drawing import (
     fire_layer,
     color_faces,
 )
-from timeline import ALIGN, BEAT, HOLD
+from timeline import ALIGN
+
+TRI_MOTION = (-0.76, 0.29, 0.42)
 
 
 def blade(c, x, y, angle, start, end, weight=3, head=True):
@@ -57,6 +59,7 @@ def cut_disc(c, b):
     r = mix(565, 244, tuck)
     split = ease(b, 1.08, 3.14)
     open_out = ease(b, 3.48, 5.87)
+    tip = mix(-1390, 1080, out(b, 0.02, 3.55))
     # Two oversize tangent arcs introduce the instrument before its first reveal.
     arc(c, x, y, r * 1.19, 40, 221, PERI, 1.25, 141 * (1 - tuck))
     arc(c, x, y, r * 1.22, -18, 164, NIGHT, 2, 150 * (1 - tuck))
@@ -82,12 +85,19 @@ def cut_disc(c, b):
         ticks(c, 0, 0, seal_r * 1.09, 72, -90, YELLOW, 13, 225 * reveal, 1.5)
         for xx, yy in regular(0, 0, seal_r, 6):
             circle(c, xx, yy, 3.9, YELLOW)
+        # The returning low note travels once around the six vertices of the revealed seal.
+        for index, (xx, yy) in enumerate(regular(0, 0, seal_r, 6)):
+            age = b - 6 - 0.055 * index
+            if 0 < age < 0.62:
+                stroke = ease(age, 0, 0.065) * (1 - ease(age, 0.12, 0.62))
+                circle(c, xx, yy, 5 + 8 * out(age, 0, 0.62), YELLOW, 1.85, 250 * stroke)
         c.restore()
     for h in (-1, 1):
         c.save()
         c.translate(x, y)
         c.rotate(-28)
-        c.translate(h * (split * 34 + open_out * 755), h * (split * 38 + open_out * 630))
+        slip = split * 34 + open_out * 850
+        c.translate(h * slip, h * (split * 38 + open_out * 705))
         c.clipRect(
             skia.Rect.MakeLTRB(-1900, -1700 if h < 0 else 0, 1900, 0 if h < 0 else 1700), True
         )
@@ -102,11 +112,33 @@ def cut_disc(c, b):
             arc(c, -r * 0.17, r * 0.06, r * (0.59 + k * 0.016), -92, 130 + 5 * k, RUST, 1.45, 175)
         arc(c, 0, 0, r * 0.72, 78, 113, YELLOW, 3, 206)
         ticks(c, 0, 0, r * 0.91, 46, -156, MILK, 12, 180, 1.3, 119)
-        line(c, -r * 0.93, -2, r * 0.93, -2, NIGHT, 2, 225 * split)
+        # The two exposed edges stay attached to their own halves as the disc separates.
+        lip = tip - h * slip
+        if lip > -r:
+            c.save()
+            c.clipRect(skia.Rect.MakeLTRB(-r, -r, min(r, lip), r), True)
+            line(c, -r, h * 3, r, h * 3, NIGHT, 6)
+            line(c, -r, h * 6.4, r, h * 6.4, YELLOW if h < 0 else MILK, 2.8, 236)
+            for j in range(11):
+                sx = -r * 0.92 + j * r * 0.178
+                line(c, sx, h * 7, sx + 10, h * 16, RUST if h < 0 else NIGHT, 1.7, 200)
+            c.restore()
         c.restore()
         c.restore()
-    s = out(b, 0.02, 2.1)
-    blade(c, x, y, -28, -1455, mix(-1390, 1080, s), 2.5 if b < 3 else 1.7, b < 3.9)
+    blade(c, x, y, -28, -1455, tip, 2.5 if b < 3 else 1.7, b < 3.9)
+    speed = ease(b, 0.14, 0.52) * (1 - ease(b, 1.62, 2.08))
+    if speed:
+        c.save()
+        c.translate(x, y)
+        c.rotate(-28)
+        poly(
+            c,
+            [(tip - 142, 0), (tip - 15, -5.4), (tip + 22, 0), (tip - 15, 5.4)],
+            YELLOW,
+            alpha=242 * speed,
+        )
+        line(c, tip - 94, -8, tip - 36, -8, MILK, 1.65, 225 * speed)
+        c.restore()
     # The exiting edge has exactly the angle and centre of the incoming punched belt.
     tail = ease(b, 6.9, 8)
     if tail:
@@ -132,34 +164,46 @@ def paper_marks(c, amount):
 
 def margins(c, b, energy=1):
     """Cropped rims on the sides continue the offscreen plate past the hero frame."""
+    if energy <= 0:
+        return
+    if energy < 1:
+        c.saveLayerAlpha(skia.Rect.MakeWH(W, H), round(255 * energy))
     delta = (1 - ease(b, 76, 80)) * 54
     for side in (-1, 1):
         x = -235 - delta if side < 0 else 1870 + delta
+        x += side * 350 * (1 - energy)
         y = 223 if side < 0 else 678
         r = 525 if side < 0 else 532
-        hue = RED if side < 0 else YELLOW
-        circle(c, x, y, r, hue, 0, 255 * energy)
-        circle(c, x, y, r - 39, DEEP, 0, 255 * energy)
-        circle(c, x, y, r - 57, NIGHT, 0, 255 * energy)
-        arc(c, x, y, r + 14, 0, 360, PERI, 1.4, 155 * energy)
-        ticks(c, x, y, r - 24, 150, 7, hue, 12, 210 * energy, 1.3)
-        arc(c, x, y, r - 105, 0, 360, hue, 1.6, 120 * energy)
-    line(c, 0, 450, 345, 450, PERI, 0.9, 153 * energy)
-    line(c, 1255, 450, W, 450, PERI, 0.9, 153 * energy)
+        hue = tint(RED if side < 0 else YELLOW, NIGHT, 0.39 * ease(b, 75.2, 80))
+        circle(c, x, y, r, hue)
+        circle(c, x, y, r - 39, DEEP)
+        circle(c, x, y, r - 57, NIGHT)
+        arc(c, x, y, r + 14, 0, 360, PERI, 1.4, 155)
+        ticks(c, x, y, r - 24, 150, 7, hue, 12, 210, 1.3)
+        arc(c, x, y, r - 105, 0, 360, hue, 1.6, 120)
+    line(c, 0, 450, 345, 450, PERI, 0.9, 153)
+    line(c, 1255, 450, W, 450, PERI, 0.9, 153)
     for x in (343, 1257):
-        poly(c, regular(x, 450, 4.5, 4), YELLOW, alpha=238 * energy)
+        poly(c, regular(x, 450, 4.5, 4), YELLOW, alpha=238)
+    if energy < 1:
+        c.restore()
+
+
+def flame_pose(b):
+    z = 1 - ease(b, 72, ALIGN)
+    seat = ease(b, 77.75, ALIGN)
+    r = mix(327, 660, z)
+    spread = 280 * z + 42 * (1 - seat)
+    phase = max(0, ALIGN - b) * 11 * (1 - ease(b, 78, ALIGN))
+    return r, spread, phase, seat
 
 
 def registration(c, b, closing=False):
     retraction = ease(b, 88, 91.35) if closing else 0.0
     box(c, 0, 0, W, H, tint(NIGHT, BLUE, retraction))
     margins(c, b, 1 - retraction)
-    z = 1 - ease(b, 72, ALIGN)
-    seat = ease(b, 77.75, ALIGN)
-    r = mix(316, 660, z)
-    spread = 280 * z + 42 * (1 - seat)
-    phase = max(0, ALIGN - b) * 11 * (1 - ease(b, 78, ALIGN))
-    cx, cy = mix(800, 466, retraction), 450
+    r, spread, phase, seat = flame_pose(b)
+    cx, cy = mix(800, 466, ease(b, 88, 90.75) if closing else 0), 450
     c.save()
     c.translate(cx, cy)
     c.scale(r / 300, r / 300)
@@ -169,8 +213,8 @@ def registration(c, b, closing=False):
         circle(c, 0, 0, 319 * opening, DEEP, alpha=255 * ground)
         circle(c, 0, 0, 303 * opening, NIGHT, alpha=255 * ground)
         c.save()
-        c.translate(-spread * 0.76, spread * 0.29)
-        c.rotate(phase * 0.42)
+        c.translate(spread * TRI_MOTION[0], spread * TRI_MOTION[1])
+        c.rotate(phase * TRI_MOTION[2])
         if retraction:
             c.clipPath(disk_path(0, 0, max(0.1, 303 * (1 - retraction))), True)
         color_faces(c, 0, mix(0.78, 1, seat))
@@ -178,7 +222,7 @@ def registration(c, b, closing=False):
         for layer, dx, dy, spin in [
             ("ray", 0.78, -0.24, -1.28),
             ("circle", -0.37, -0.63, 0.68),
-            ("tri", -0.76, 0.29, 0.42),
+            ("tri", *TRI_MOTION),
         ]:
             c.save()
             c.translate(spread * dx, spread * dy)
@@ -186,11 +230,12 @@ def registration(c, b, closing=False):
             fire_layer(c, layer, opening, ease(b, 75.6, 79.1))
             c.restore()
         turn = phase * 0.5 + 5 * ease(b, ALIGN, 85)
-        if opening > 0.88:
-            ticks(c, 0, 0, 344, 144, -91 + turn, MILK, 8, 171 * opening, 1.1)
+        outer_ink = ease(opening, 0.77, 0.97)
+        if outer_ink:
+            ticks(c, 0, 0, 344, 144, -91 + turn, MILK, 8, 171 * outer_ink, 1.1)
             for i in range(12):
                 a = -90 + i * 30 + turn
-                arc(c, 0, 0, 355, a + 2, 7, YELLOW if i % 3 == 0 else PERI, 1.8, 225 * opening)
+                arc(c, 0, 0, 355, a + 2, 7, YELLOW if i % 3 == 0 else PERI, 1.8, 225 * outer_ink)
                 if i % 3 == 0:
                     poly(
                         c,
@@ -199,6 +244,7 @@ def registration(c, b, closing=False):
                             for rr, d in [(362, 0), (353, -0.75), (353, 0.75)]
                         ],
                         RED,
+                        alpha=255 * outer_ink,
                     )
         if 78.9 < b < ALIGN:
             approach = ease(b, 78.9, ALIGN)
@@ -227,25 +273,45 @@ def registration(c, b, closing=False):
         circle(c, 0, 0, 4.2, YELLOW)
     c.restore()
     if closing:
-        title_card(c, b, retraction)
+        title_card(c, b, retraction, cx, r * 0.98)
 
 
-def title_card(c, b, shrink):
-    appear = ease(b, 88.65, 91.3)
-    if not appear:
+def title_card(c, b, shrink, x, flame_radius):
+    # The two opposite flame triangles have the same directions as the real logo outlines.
+    size = 322
+    radius = mix(flame_radius, size * 150 / 400, shrink)
+    gild = ease(b, 88, 88.65)
+    detail = ease(b, 89.7, 91.1)
+    if gild and detail < 1:
+        weight = mix(2.65, size * 2.9 / 400, shrink)
+        alpha = 255 * gild * (1 - detail)
+        for angle in (-90, 90):
+            poly(c, regular(x, 450, radius, 3, angle), tint(PINK, GOLD, gild), weight, alpha)
+        circle(c, x, 450, radius, GOLD, weight, alpha)
+        circle(c, x, 450, radius / 2, GOLD, weight, alpha * ease(b, 88.5, 89.45))
+    if detail:
+        crest = radius * 400 / 150
+        svg(c, "emblem", x - crest / 2, 450 - crest / 2, crest, detail)
+    if b >= 91.62:
+        svg(c, "wordmark", 695, 349, 595)
         return
-    if b * BEAT >= HOLD:
-        appear = shrink = 1.0
-    x = mix(800, 466, shrink)
-    size = mix(220, 322, appear)
-    c.save()
-    c.clipRect(skia.Rect.MakeXYWH(x - size / 2, 450 - size / 2, size, max(1, size * appear)), True)
-    svg(c, "emblem", x - size / 2, 450 - size / 2, size)
-    c.restore()
-    show = ease(b, 89.75, 91.55)
-    width = 595
-    if show:
-        c.save()
-        c.clipRect(skia.Rect.MakeXYWH(695, 343, width * show + 3, 215), True)
-        svg(c, "wordmark", 695, 349, width)
-        c.restore()
+    # Clip in the blank space between glyphs. Each complete set of strokes settles together.
+    type_x = max(695, x + radius * (1 + 0.24 * detail) + 40)
+    for i, (left, top, right, bottom) in enumerate(
+        [
+            (0, 0, 140, 150),
+            (140, 0, 282, 150),
+            (282, 0, 424, 150),
+            (424, 0, 610, 150),
+            (0, 150, 610, 204),
+        ]
+    ):
+        start = 90.17 + 0.16 * i if i < 4 else 90.78
+        arrival = ease(b, start, start + (0.62 if i < 4 else 0.84))
+        if arrival:
+            c.save()
+            c.translate(type_x, 349 + (1 - arrival) * (13 if i < 4 else 6))
+            c.scale(595 / 610, 595 / 610)
+            c.clipRect(skia.Rect.MakeLTRB(left, top, right, bottom))
+            svg(c, "wordmark", 0, 0, 610, arrival)
+            c.restore()
