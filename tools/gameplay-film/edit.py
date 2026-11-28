@@ -1,392 +1,448 @@
-"""Camera, optical enlargements and transitions for the recorded game plates."""
+"""Picture edit. All artwork, lettering and interface details come from camera plates."""
 
-from functools import lru_cache
-from pathlib import Path
 import math
 
 import cv2
 import numpy as np
-from PIL import Image, ImageDraw, ImageFont
 
 
-def rgb(value):
-    return tuple(bytes.fromhex(value)[::-1])
+def clamp(x):
+    return max(0.0, min(1.0, x))
 
 
-INK = rgb("232721")
-PARCHMENT = rgb("f3ead5")
-BRASS = rgb("e9ac4b")
-COPPER = rgb("a74328")
-BLUE = rgb("152c41")
-ICE = rgb("dbe9ed")
-MINT = rgb("82dbd1")
+def smooth(x):
+    x = clamp(x)
+    return x * x * (3 - 2 * x)
 
 
-def ease(t):
-    t = min(1, max(0, t))
-    return t * t * (3 - 2 * t)
+def ramp(t, start, end):
+    return smooth((t - start) / (end - start))
 
 
-def ramp(t, a, b):
-    return ease((t - a) / (b - a))
+def mix(a, b, f):
+    return a + (b - a) * f
 
 
-def lerp(a, b, k):
-    return a + (b - a) * k
+def midpoint(rect):
+    return np.array([rect[0] + rect[2] / 2, rect[1] + rect[3] / 2])
 
 
-def mid(box):
-    x, y, w, h = box
-    return (x + w / 2, y + h / 2)
+def bgr(h):
+    return tuple(bytes.fromhex(h)[::-1])
 
 
-@lru_cache(maxsize=64)
-def lettering(words, px, spacing):
-    font = ImageFont.truetype(str(Path(__file__).with_name("assets") / "FilmSerif.ttf"), px)
-    width = round(sum(font.getlength(c) for c in words)) + (len(words) - 1) * spacing + 6
-    mask = Image.new("L", (width, round(px * 1.25)))
-    d = ImageDraw.Draw(mask)
-    x = 0
-    for c in words:
-        d.text((x, 0), c, font=font, fill=255, anchor="lt")
-        x += font.getlength(c) + spacing
-    return np.asarray(mask)
+GOLD, ICE, EMBER = map(bgr, ("e9c476", "9cd8d4", "ef9474"))
+PAL = (EMBER, bgr("94bbeb"), ICE)
+FULL = (0, 0, 1920, 1080)
 
 
 class Edit:
     def __init__(self, width):
-        self.w = width
-        self.scale = width / 1920
-        self.h = round(1080 * self.scale)
-        self.paper = np.empty((self.h, self.w, 3), np.uint8)
+        self.k = width / 1920
+        self.width, self.h = width, round(width * 9 / 16)
+        self.canvas = np.empty((self.h, width, 3), np.uint8)
+        # Open up the native dark ink and middle tones. Paper white stays neutral.
+        self.lut = np.interp(
+            np.arange(256),
+            [0, 9, 17, 32, 60, 101, 155, 210, 255],
+            [0, 8, 19, 41, 79, 130, 181, 226, 255],
+        ).astype(np.uint8)
+        self.title_mask = None
+        self.medallion = None
+        sy, sx = np.mgrid[: max(1, self.h // 4), : max(1, width // 4)]
+        self.grid_x = sx.astype(np.float32) * (1920 / sx.shape[1])
+        self.grid_y = sy.astype(np.float32) * (1080 / sy.shape[0])
 
-    def pt(self, p):
-        return tuple(round(z * self.scale) for z in p)
+    def p(self, xy):
+        return tuple(np.rint(np.asarray(xy) * self.k).astype(int))
 
-    def line(self, p, q, color, weight=2):
-        cv2.line(self.paper, self.pt(p), self.pt(q), color, max(1, round(weight * self.scale)), cv2.LINE_AA)
-
-    def panel(self, rect, color):
-        x, y, w, h = rect
-        self.paper[
-            round(y * self.scale) : round((y + h) * self.scale),
-            round(x * self.scale) : round((x + w) * self.scale),
-        ] = color
-
-    def words(self, x, y, text, size, col, gap=2, enter=1):
-        if enter <= 0:
-            return
-        mask = lettering(text, max(9, round(size * self.scale)), round(gap * self.scale))
-        x, y = self.pt((x, y + 16 * (1 - enter)))
-        height = min(mask.shape[0], self.h - y)
-        width = min(mask.shape[1], self.w - x)
-        if height <= 0 or width <= 0:
-            return
-        alpha = mask[:height, :width, None].astype("float32") * (enter / 255)
-        dest = self.paper[y : y + height, x : x + width]
-        dest[:] = dest * (1 - alpha) + np.array(col) * alpha
-
-    def view(self, src, rect, cx, cy, width):
-        """Project native CSS-space into an output aperture; return that same transform."""
-        x, y, w, h = rect
+    def view(self, src, anchor, span, pin=(960, 540), rect=FULL, roll=0):
+        """Register a native CSS point to an output point, including within split apertures."""
+        xx, yy, w, h = rect
+        x, y = self.p((xx, yy))
+        right, bottom = self.p((xx + w, yy + h))
         density = src.shape[1] / 1536
-        left, top = self.pt((x, y))
-        right, bottom = self.pt((x + w, y + h))
-        scale = w / width
-        sx, sy = cx - w / (2 * scale), cy - h / (2 * scale)
-        k = density / (self.scale * scale)
-        matrix = np.array([[k, 0, sx * density], [0, k, sy * density]], np.float32)
+        zoom = 1920 / span
+        reduction = density / (zoom * self.k)
+        divisor = 4 if reduction >= 3.8 else 2 if reduction >= 1.65 else 1
+        if divisor > 1:
+            src = cv2.resize(src, None, fx=1 / divisor, fy=1 / divisor, interpolation=cv2.INTER_AREA)
+            density /= divisor
+        c, s = math.cos(math.radians(roll)), math.sin(math.radians(roll))
+        orient = np.array([[c, -s], [s, c]], float)
+        inv = orient.T * (density / (zoom * self.k))
+        anchor, pin = np.asarray(anchor), np.asarray(pin)
+        origin = anchor * density + inv @ (np.array([x, y]) - pin * self.k)
+        mat = np.column_stack((inv, origin)).astype(np.float32)
         cv2.warpAffine(
             src,
-            matrix,
-            (right - left, bottom - top),
-            self.paper[top:bottom, left:right],
-            cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP,
+            mat,
+            (right - x, bottom - y),
+            self.canvas[y:bottom, x:right],
+            flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP,
             borderMode=cv2.BORDER_REPLICATE,
         )
-        return lambda p: (x + (p[0] - sx) * scale, y + (p[1] - sy) * scale)
+        return lambda xy: pin + zoom * (orient @ (np.asarray(xy) - anchor))
 
-    def detail(self, src, box, rect):
-        return self.view(src, rect, *mid(box), box[2])
+    def line(self, a, b, color, thick=2):
+        cv2.line(self.canvas, self.p(a), self.p(b), color, max(1, round(thick * self.k)), cv2.LINE_AA)
 
-    def ring(self, xy, r, color, width=2):
-        cv2.circle(
-            self.paper,
-            self.pt(xy),
-            max(1, round(r * self.scale)),
+    def arc(self, xy, radius, a, sweep, color, thick=2):
+        r = max(1, round(radius * self.k))
+        cv2.ellipse(
+            self.canvas,
+            self.p(xy),
+            (r, r),
+            0,
+            a,
+            a + sweep,
             color,
-            max(1, round(width * self.scale)),
+            max(1, round(thick * self.k)),
             cv2.LINE_AA,
         )
 
-    def pointer(self, m, t, project, rect, fade=1):
-        if fade < 0.18:
+    def flare(self, xy, age, color, size=1):
+        if not 0 <= age < 0.30:
             return
-        x, y, held = m["pointer"][min(len(m["pointer"]) - 1, round(t * m["fps"]))]
-        pos = project((x, y))
-        px, py = pos
-        rx, ry, rw, rh = rect
-        if not (rx + 18 < px < rx + rw - 18 and ry + 18 < py < ry + rh - 18):
+        k = age / 0.30
+        r = (9 + 27 * smooth(k)) * size
+        col = tuple(round(v * (1 - k) ** 0.75) for v in color)
+        for angle in (-80, 100):
+            self.arc(xy, r, angle + 27 * k, 110 * (1 - k) + 14, col, 2)
+        inside = (1 - k) ** 2 * size
+        if inside > 0.05:
+            x, y = xy
+            for dx, dy in [(14 * inside, 0), (0, 8 * inside)]:
+                self.line((x - dx, y - dy), (x + dx, y + dy), col, 2)
+
+    def pointer(self, meta, t, proj, color=GOLD, trail=True):
+        idx = min(round(t * meta["fps"]), len(meta["pointer"]) - 1)
+        x, y, down = meta["pointer"][idx]
+        at = proj((x, y))
+        if trail and down:
+            tail = [self.p(proj(p[:2])) for p in meta["pointer"][max(0, idx - 5) : idx + 1]]
+            cv2.polylines(
+                self.canvas,
+                [np.array(tail, np.int32)],
+                False,
+                color,
+                max(1, round(2 * self.k)),
+                cv2.LINE_AA,
+            )
+        self.arc(at, 7 if down else 10, 0, 360, bgr("101522"), 4)
+        self.arc(at, 7 if down else 10, 0, 360, color, 2)
+        cv2.circle(self.canvas, self.p(at), max(1, round(2 * self.k)), color, -1, cv2.LINE_AA)
+        for ev in meta["events"]:
+            if ev["action"] == "up":
+                self.flare(proj(ev["pos"]), t - ev["frame"] / meta["fps"], color)
+
+    def surge(self, route, proj, travel, color):
+        if not 0 < travel < 1:
             return
-        self.ring(pos, 9 if held else 12, INK, 5)
-        self.ring(pos, 9 if held else 12, PARCHMENT, 2)
-        cv2.circle(self.paper, self.pt(pos), max(1, round(2.8 * self.scale)), BRASS, -1, cv2.LINE_AA)
-        for ev in m["events"]:
-            age = t - ev["frame"] / m["fps"]
-            if ev["action"] == "up" and 0 <= age < 0.28:
-                ex, ey = project(ev["pos"])
-                if rx + 35 < ex < rx + rw - 35 and ry + 35 < ey < ry + rh - 35:
-                    self.ring((ex, ey), 13 + age * 75, COPPER if m["name"] != "symmetry" else MINT, 2)
+        pts = np.asarray(route)
+        head = travel * (len(pts) - 1)
+        for width, length, factor in [(2, 10, 0.54), (3.4, 4, 1)]:
+            trail = np.arange(max(0, head - length), head, 0.65).tolist() + [head]
+            xy = np.column_stack([np.interp(trail, np.arange(len(pts)), pts[:, i]) for i in range(2)])
+            path = np.array([self.p(proj(p)) for p in xy], np.int32)
+            cv2.polylines(
+                self.canvas,
+                [path],
+                False,
+                tuple(round(c * factor) for c in color),
+                max(1, round(width * self.k)),
+                cv2.LINE_AA,
+            )
+        cv2.circle(self.canvas, tuple(path[-1]), max(1, round(3.4 * self.k)), color, -1, cv2.LINE_AA)
 
-    def rail(self, x, y, w, color, accent, progress):
-        self.line((x, y), (x + w, y), color, 1.5)
-        self.line((x, y), (x + w * progress, y), accent, 3)
-        p = x + w * progress
-        self.line((p - 4, y + 5), (p + 4, y - 5), accent, 2)
+    def tile(self, src, box, rect):
+        x, y, w, h = rect
+        center = (x + w / 2, y + h / 2)
+        return self.view(src, midpoint(box), box[2] * 1920 / w, center, rect)
 
-    def flow(self, points, k, project, col):
-        if not 0 < k < 1:
+    def blade(self, previous, phase):
+        if previous is None or not 0 < phase < 1:
             return
-        stop = k * (len(points) - 1)
-        start = max(0, stop - 5)
-        pos = np.arange(start, stop, 0.65).tolist() + [stop]
-
-        def at(u):
-            i = int(u)
-            v = u - i
-            return project((1 - v) * points[i] + v * points[min(i + 1, len(points) - 1)])
-
-        pts = np.asarray([self.pt(at(u)) for u in pos], np.int32)
-        if len(pts) > 1:
-            cv2.polylines(self.paper, [pts], False, col, max(1, round(3 * self.scale)), cv2.LINE_AA)
-        cv2.circle(self.paper, tuple(pts[-1]), max(1, round(4 * self.scale)), col, -1, cv2.LINE_AA)
-
-    def draw(self, f, m, t):
-        a = m["anchors"]
-        ox, oy = a["origin"]
-        self.paper[:] = INK
-        rect = (530, 0, 1390, 1080)
-        opening = ramp(t, 0, 1.6)
-        scene = self.view(
-            f,
-            rect,
-            ox + lerp(14, 0, opening),
-            oy - lerp(78, 10, opening),
-            lerp(610, 838, opening) - 30 * ramp(t, 3.4, 5.5),
+        x = -190 + 2310 * smooth(phase)
+        mask = np.zeros(self.canvas.shape[:2], np.uint8)
+        polygon = np.array(
+            [self.p(q) for q in [(x + 145, 0), (1920, 0), (1920, 1080), (x - 145, 1080)]], np.int32
         )
-        self.line((530, 0), (530, 1080), BRASS, 4)
-        self.rail(65, 316, 375, rgb("5c5b4d"), BRASS, min(1, t / 3.45))
-        self.words(61, 374, "三角与圆", 89, PARCHMENT, 3)
-        self.words(61, 501, "绘成炎阵", 89, BRASS, 3, ramp(t, 0.20, 0.52))
-        # Enlarge the actual button during the save.
-        if t >= 3.85:
-            k = ramp(t, 3.85, 4.12)
-            b = a["save"]
-            target = (64, 696, round(247 * k), 65)
-            if target[2] > 2:
-                r = (b[0], b[1], b[2] * k, b[3])
-                click = self.detail(f, r, target)
-                if t < 4.9:
-                    self.pointer(m, t, click, target)
-        self.pointer(m, t, scene, rect, 1 - ramp(t, 3.8, 4.05))
+        cv2.fillConvexPoly(mask, polygon, 255)
+        cv2.copyTo(previous, mask, self.canvas)
+        self.line((x + 145, 0), (x - 145, 1080), GOLD, 2)
 
-    def head(self, text, progress, night=False):
-        base, accent, fg = (BLUE, MINT, ICE) if night else (INK, BRASS, PARCHMENT)
-        self.panel((0, 0, 1920, 173), base)
-        self.panel((0, 165, 1920, 8), accent)
-        self.words(95, 44, text, 72, fg, 5)
-        self.rail(1101, 87, 700, rgb("425563") if night else rgb("59594a"), accent, progress)
-
-    def place(self, f, m, t):
-        a = m["anchors"]
-        lib = a["lib"]
-        gx, gy = mid(a["generator"])
-        k = ramp(t, 0.15, 2.22)
-        cx = lerp(lib[0] + lib[2] * 1.13, gx + 25, k)
-        cy = lerp(mid(lib)[1], gy, k)
-        rect = (0, 173, 1920, 907)
-        scene = self.view(f, rect, cx, cy, lerp(575, 773, k))
-        self.head("把阵图拖入蓝图", t / 3)
-        px, py, pressed = m["pointer"][min(round(t * m["fps"]), len(m["pointer"]) - 1)]
-        if pressed:
-            xy = scene((px, py))
-            # Chromium omits the OS drag image from a surface capture. Lift the
-            # real thumbnail from this same frame until the native drop occurs.
-            x, y = round(xy[0] + 24), round(xy[1] - 76)
-            if 0 < x < 1770 and 180 < y < 940:
-                self.detail(f, (lib[0] + 4, lib[1] + 9, 62, 62), (x, y, 110, 110))
-                self.line((x, y + 110), (x + 110, y + 110), COPPER, 3)
-        self.pointer(m, t, scene, rect)
-
-    def counter(self, f, box, k):
-        if k <= 0:
+    def expose_ink(self, center, phase, radius):
+        if not 0 <= phase < 1:
             return
-        x, y, w, h = box
-        # Keep the complete live balance and per-second rate together.
-        dest = (1270, 13, round(610 * k), 138)
-        if dest[2] > 2:
-            self.detail(f, (x, y, w * k, h), dest)
-
-    def wire(self, f, m, t):
-        a = m["anchors"]
-        left = a["gen"]
-        right = a["sink"]
-        reach = (left[0] + right[0] + right[2]) / 2
-        y = (mid(left)[1] + mid(right)[1]) / 2
-        zoom = ramp(t, 1.35, 2.6)
-        rect = (0, 173, 1920, 907)
-        scene = self.view(f, rect, lerp(reach + 10, reach + 12, zoom), y - 3, lerp(640, 622, zoom))
-        locked = next(ev["frame"] / m["fps"] for ev in m["events"] if ev["action"] == "up")
-        self.head("接通凝华器" if t < locked + 0.16 else "炎流化为魔力", min(1, t / (locked + 0.08)))
-        if t > locked + 0.16:
-            self.counter(f, a["mana"], ramp(t, locked + 0.16, locked + 0.42))
-        for n in range(4):
-            self.flow(np.asarray(a["edges"][0]), (t - locked - 0.07 - n * 1.04) / 0.69, scene, COPPER)
-        self.pointer(m, t, scene, rect, 1 - ramp(t, 2.2, 2.7))
-
-    def upgrade(self, f, m, t):
-        a = m["anchors"]
-        rect = (0, 173, 890, 907)
-        sx, sy = mid(a["sink"])
-        self.view(f, rect, sx - 13, sy - 3, 342 - 26 * ramp(t, 1.35, 2.75))
-        self.paper[round(173 * self.scale) :, round(890 * self.scale) :] = PARCHMENT
-        x, y, w, h = a["row"]
-        crop = (x - 2, 106, w + 11, y + h - 100)
-        proof = (949, 325, 915, round(915 * crop[3] / crop[2]))
-        detail = self.detail(f, crop, proof)
-        self.line((890, 173), (890, 1080), COPPER, 4)
-        self.head("用魔力精炼墨质", min(1, t / 1.45))
-        self.counter(f, a["mana"], 1)
-        self.pointer(m, t, detail, proof)
-
-    def symmetry(self, f, m, t):
-        a = m["anchors"]
-        ox, oy = a["origin"]
-        rect = (0, 0, 1390, 1080)
-        k = ramp(t, 0.55, 2.9)
-        self.paper[:] = BLUE
-        scene = self.view(
-            f, rect, ox, lerp(oy - 97, oy - 11, k), lerp(553, 789, k) - 16 * ramp(t, 5.7, 7.8)
+        # A moving exposure of actual bright strokes, with a very short optical halo.
+        small = cv2.resize(
+            self.canvas, (self.grid_x.shape[1], self.grid_x.shape[0]), interpolation=cv2.INTER_AREA
         )
-        self.line((1390, 0), (1390, 1080), MINT, 4)
-        self.rail(1454, 305, 387, rgb("416071"), MINT, min(1, t / 4.4))
-        self.words(1450, 370, "一笔", 111, ICE, 7)
-        self.words(1450, 517, "六组阵纹", 82, MINT, 3)
-        tool = a["tool"]
-        self.detail(f, (tool[0] - 2, tool[1] - 2, tool[2] + 4, tool[3] + 4), (1457, 694, 126, 126))
-        self.words(1606, 740, "对称画笔", 39, ICE, 1)
-        if 1.7 < t < 2.20 or 4.15 < t < 4.65:
-            mark = 1.7 if t < 2.20 else 4.15
-            k = ramp(t, mark, mark + 0.5)
-            for i in range(6):
-                angle = i * math.tau / 6 - math.pi / 2
-                r = 151 + 11 * k
-                ca, sa = math.cos(angle), math.sin(angle)
-                self.line(
-                    scene((ox + ca * r, oy + sa * r)),
-                    scene((ox + ca * (r + 11 * (1 - k)), oy + sa * (r + 11 * (1 - k)))),
-                    MINT,
-                    2,
-                )
-        self.pointer(m, t, scene, rect, 1 - ramp(t, 4.7, 5.1))
+        diff = np.maximum(0, small.astype(np.float32) - np.array([29, 27, 24], np.float32))
+        r = np.hypot(self.grid_x - center[0], self.grid_y - center[1])
+        band = np.exp(-(((r - phase * radius) / max(35, 0.115 * radius)) ** 2))
+        band *= min(1, (1 - phase) * 7)
+        light = np.clip(diff * (1.75 * band[:, :, None]), 0, 126).astype(np.uint8)
+        glow = cv2.resize(cv2.GaussianBlur(light, (0, 0), 1.4), (self.width, self.h))
+        cv2.add(self.canvas, glow, self.canvas)
 
-    def network(self, f, m, t):
+    def shutter(self, phase):
+        # Three oblique exposures of one dial shear into register on the opening note.
+        if phase >= 1:
+            return
+        source = self.canvas.copy()
+        shift = (1 - smooth(phase)) * 116
+        for edge, sign in [(675, -1), (1245, 1)]:
+            x = 0 if sign < 0 else 1920
+            path = [(x, 0), (edge + 126, 0), (edge - 126, 1080), (x, 1080)]
+            mask = np.zeros(self.canvas.shape[:2], np.uint8)
+            cv2.fillConvexPoly(mask, np.array([self.p(p) for p in path], np.int32), 255)
+            matrix = np.float32([[1, 0, sign * shift * self.k], [0, 1, -sign * shift * 0.39 * self.k]])
+            layer = cv2.warpAffine(
+                source, matrix, (self.width, self.h), borderMode=cv2.BORDER_REFLECT101
+            )
+            cv2.copyTo(layer, mask, self.canvas)
+            self.line(
+                (edge + 126, 0), (edge - 126, 1080), tuple(round(v * (1 - phase)) for v in GOLD), 2
+            )
+
+    def gallery(self, frames, records, u):
+        # First all four quadrants share one center. The four optical axes then
+        # slide apart until every complete game viewport fits its own quadrant.
+        spread = ramp(u, 0.11, 0.32) * (1 - ramp(u, 0.72, 0.89))
+        tint = ramp(u, 0, 0.09) * (1 - ramp(u, 0.91, 1))
+        base = None
+        if tint < 1:
+            a = records[0]["anchors"]
+            self.view(frames[0], a["origin"], 1225, (960, 549))
+            base = self.canvas.copy()
+        for i, (f, m) in enumerate(zip(frames, records)):
+            col, row = i % 2, i // 2
+            a = m["anchors"]
+            o = np.asarray(a["origin"])
+            radius = np.linalg.norm(o - a["rim"])
+            desired = mix(302 * 1920 / 1225, 197, spread)
+            pin = (mix(960, 960 * col + 414, spread), mix(549, 540 * row + 284, spread))
+            rect = (col * 960, row * 540, 960, 540)
+            self.view(f, o, 1920 * radius / desired, pin, rect)
+        if spread > 0.08:
+            color = tuple(round(v * spread) for v in (93, 104, 118))
+            self.line((960, 0), (960, 1080), color, 2)
+            self.line((0, 540), (1920, 540), color, 2)
+        if base is not None:
+            cv2.addWeighted(self.canvas, tint, base, 1 - tint, 0, self.canvas)
+
+    def lockup(self, frames, records, u):
+        if self.title_mask is None:
+            # Use the four glyphs actually displayed by the game's Chinese H1.
+            src = frames[0]
+            scale = src.shape[1] / 1536
+            x, y, w, h = records[0]["anchors"]["title"]
+            crop = src[
+                round(y * scale) : round((y + h) * scale), round(x * scale) : round((x + w) * scale)
+            ]
+            grey = cv2.cvtColor(crop, cv2.COLOR_BGR2GRAY)
+            ink = np.clip((grey.astype(float) - 36) * 255 / 185, 0, 255).astype(np.uint8)
+            x, y, w, h = cv2.boundingRect((ink > 25).astype(np.uint8))
+            self.title_mask = ink[y : y + h, x : x + w]
+            a = records[1]["anchors"]
+            rad = abs(a["rim"][1] - a["origin"][1]) * 0.266
+            cx, cy = np.array(a["origin"]) * scale
+            r = rad * scale
+            self.medallion = frames[1][
+                round(cy - r) : round(cy + r), round(cx - r) : round(cx + r)
+            ].copy()
+        self.canvas[:] = bgr("0c101b")
+        opening = ramp(u, 0, 0.30)
+        rad = round(mix(317, 148, opening) * self.k)
+        center = self.p((960, mix(540, 389, opening)))
+        emblem = cv2.resize(self.medallion, (2 * rad, 2 * rad), interpolation=cv2.INTER_AREA)
+        sy, sx = center[1] - rad, center[0] - rad
+        mask = np.zeros(emblem.shape[:2], np.uint8)
+        cv2.circle(mask, (rad, rad), rad - 1, 255, -1, cv2.LINE_AA)
+        cv2.copyTo(emblem, mask, self.canvas[sy : sy + 2 * rad, sx : sx + 2 * rad])
+        self.arc((960, mix(540, 389, opening)), rad / self.k + 6, -90, 360, bgr("a88d58"), 1.4)
+        reveal = ramp(u, 0.08, 0.32)
+        if reveal:
+            h, w = self.title_mask.shape
+            dw = round(598 * self.k)
+            dh = round(dw * h / w)
+            alpha = cv2.resize(self.title_mask, (dw, dh), interpolation=cv2.INTER_AREA)
+            xx, yy = self.p((960, 665))
+            yy -= dh // 2
+            xx -= dw // 2
+            # The ink spreads sideways from the center along its own character strokes.
+            spread = np.clip(
+                1.15 * reveal * dw / 2 - np.abs(np.arange(dw) - (dw - 1) / 2), 0, max(1, 18 * self.k)
+            ) / (18 * self.k)
+            opacity = (alpha * (spread.clip(0, 1) / 255)[None, :])[..., None]
+            dest = self.canvas[yy : yy + dh, xx : xx + dw]
+            dest[:] = dest * (1 - opacity) + np.array(bgr("f0e2c9")) * opacity
+
+    def compose(self, shot, frames, records, u, t, previous):
+        n = shot.name
+        m = records[0]
+        f = frames[0]
         a = m["anchors"]
-        hull = a["hull"]
-        left = min(b[0] for b in hull)
-        right = max(b[0] + b[2] for b in hull)
-        top = min(b[1] for b in hull)
-        bottom = max(b[1] + b[3] for b in hull)
-        x, y = mid(a["first"])
-        k = ramp(t, 0.18, 1.82)
-        rect = (0, 173, 1920, 907)
-        width = max(right - left + 85, (bottom - top + 36) * 1920 / 907)
-        scene = self.view(
-            f,
-            rect,
-            lerp(x + 72, (right + left) / 2, k),
-            lerp(y, (top + bottom) / 2, k),
-            lerp(496, width, k),
-        )
-        self.head("三座法阵汇流", min(1, t / 3.7), True)
-        for i, points in enumerate(a["edges"]):
-            start = [1.40, 1.57, 1.74, 2.63, 3.32][i]
-            for cycle in (0, 2.5):
-                self.flow(
-                    np.asarray(points),
-                    (t - start - cycle) / (0.96 if i < 3 else 0.65),
-                    scene,
-                    [rgb("b34b2d"), rgb("247657"), rgb("aa7327"), rgb("267f84"), rgb("24818a")][i],
-                )
-        return scene(mid(a["thumb"])), a["thumb"][2] * 960 / lerp(496, width, k)
-
-    def dock(self, previous, t, target, radius):
-        # The previous lens contains the very drawing saved on this live card.
-        src = np.array([695.0, 560.0])
-        k = ramp(t, 0, 0.74)
-        dest = src + (np.array(target) - src) * k
-        z = lerp(1, radius / 425, k)
-        aperture = lerp(1950, 454, ramp(t, 0, 0.22)) * z
-        M = np.array(
-            [[z, 0, (dest[0] - z * src[0]) * self.scale], [0, z, (dest[1] - z * src[1]) * self.scale]],
-            np.float32,
-        )
-        moving = cv2.warpAffine(previous, M, (self.w, self.h), flags=cv2.INTER_LINEAR)
-        mask = np.zeros((self.h, self.w), np.uint8)
-        cv2.circle(mask, self.pt(dest), max(1, round(aperture * self.scale)), 255, -1, cv2.LINE_AA)
-        opacity = 1 - ramp(t, 0.49, 0.74)
-        patch = moving if opacity == 1 else cv2.addWeighted(moving, opacity, self.paper, 1 - opacity, 0)
-        cv2.copyTo(patch, mask, self.paper)
-        if 0.17 < t < 0.55:
-            self.ring(dest, aperture, MINT, 2)
-
-    def title(self, f, m, t):
-        k = ramp(t, 0, 1.85)
-        rect = (0, 0, 1920, 1080)
-        self.view(f, rect, 810, 435, lerp(1210, 1250, k))
-        bg = tuple(int(v) for v in f[620, 22])
-        self.panel((0, 0, 735, 1080), bg)
-        # Isolate the real title and maker's mark from the menu.
-        a = m["anchors"]
-        title = a["title"]
-        brand = a["brand"]
-        crop = (title[0] - 10, brand[1] - 5, 385, title[1] + title[3] - brand[1] + 8)
-        w = 653
-        h = round(w * crop[3] / crop[2])
-        self.detail(f, crop, (71, round(537 - h / 2), w, h))
-
-    def compose(self, name, frame, meta, t, previous):
-        meta["name"] = name
-        anchor = getattr(self, name)(frame, meta, t)
-        if name == "network" and previous is not None and t < 0.74:
-            self.dock(previous, t, *anchor)
-        elif previous is not None and t < 0.20:
-            k = ramp(t, 0, 0.20)
-            if name in ("symmetry", "title"):
-                center = self.pt((698 if name == "symmetry" else 1315, 510))
-                radius = round(k * 1.13 * self.w)
-                mask = np.zeros((self.h, self.w), np.uint8)
-                cv2.circle(mask, center, radius, 255, -1, cv2.LINE_AA)
-                np.copyto(self.paper, previous, where=(mask == 0)[:, :, None])
-                if 0 < k < 1:
-                    cv2.circle(
-                        self.paper, center, radius, BRASS, max(1, round(3 * self.scale)), cv2.LINE_AA
-                    )
+        at = u * shot.frames / 60
+        if n == "quartet":
+            self.gallery(frames, records, u)
+        elif n == "title":
+            self.lockup(frames, records, u)
+        elif n == "overture":
+            o = np.asarray(a["origin"])
+            v = ramp(u, 0, 0.83)
+            anchor = o + np.array([-86 + 86 * v, -151 + 151 * v])
+            span = math.exp(mix(math.log(331), math.log(1050), v))
+            proj = self.view(f, anchor, span, (960, 532), roll=mix(-12, 0, v))
+            r = abs(o[1] - a["rim"][1]) * 1920 / span * 0.91
+            sweep = math.sin(math.pi * u) ** 1.4
+            for deg in (-135, 45):
+                self.arc(proj(o), r, deg + u * 96, 48 * sweep, GOLD, 2.6)
+            self.shutter(at / 0.35)
+            self.expose_ink(proj(o), at / 0.66, 1050)
+        elif n in ("triangle", "circle", "petals", "points"):
+            o = np.asarray(a["origin"])
+            v = smooth(u)
+            span, dx, dy, roll = {
+                "triangle": (mix(772, 969, v), mix(-26, 0, v), mix(-85, -38, v), 0),
+                "circle": (mix(981, 1030, v), 0, mix(-35, -12, v), 0),
+                "petals": (mix(923, 1090, v), mix(-60, 0, v), mix(-84, -17, v), mix(-4, 0, v)),
+                "points": (mix(798, 1120, v), mix(20, 0, v), mix(-46, -8, v), 0),
+            }[n]
+            proj = self.view(f, o + [dx, dy], span, roll=roll)
+            self.pointer(m, t, proj, ICE if n in ("circle", "petals") else GOLD)
+            releases = {"triangle": 1.22, "circle": 3.48, "petals": 1.68, "points": 3.97}
+            self.expose_ink(proj(o), (t - releases[n]) / 0.36, 720)
+            if n in ("petals", "points"):
+                up = 1.68 if n == "petals" else 3.97
+                for i in range(6):
+                    q = math.pi / 2 + i * math.pi / 3
+                    self.flare(proj(o + [145 * math.cos(q), -145 * math.sin(q)]), t - up, ICE, 0.76)
+        elif n == "save":
+            self.view(f, a["origin"], 1030, (870, 550))
+            rect = (1230, 90, 630, 134)
+            proj = self.tile(f, (a["save"][0] - 54, a["save"][1] - 7, 175, 44), rect)
+            self.line((1230, 224), (1860, 224), GOLD, 2)
+            if t > 4.07:
+                self.pointer(m, t, proj, GOLD, False)
+        elif n == "place":
+            lib = a["lib"]
+            gen = midpoint(a["generator"])
+            v = ramp(u, 0.04, 0.83)
+            start = np.array([351, 445])
+            proj = self.view(f, mix(start, gen + [85, 10], v), mix(688, 858, v))
+            xy = m["pointer"][min(round(t * m["fps"]), len(m["pointer"]) - 1)]
+            if xy[2]:
+                x, y = proj(xy[:2]) + [20, -68]
+                rect = (round(x), round(y), 100, 100)
+                if 0 <= x <= 1818 and 0 <= y <= 978:
+                    self.tile(f, (lib[0] + 5, lib[1] + 10, 62, 62), rect)
+                    self.line((x, y + 100), (x + 100, y + 100), GOLD, 2)
+            self.pointer(m, t, proj)
+        elif n in ("wire", "yield"):
+            v = smooth(u)
+            if n == "wire":
+                proj = self.view(f, (mix(540, 605, v), mix(425, 447, v)), mix(670, 810, v))
+                self.pointer(m, t, proj, EMBER)
+                self.surge(a["edges"][0], proj, (t - 1.86) / 0.34, EMBER)
             else:
-                edge = round((-0.12 + 1.24 * k) * self.w)
-                skew = round(0.095 * self.w)
-                polygon = np.array(
-                    [(edge + skew, 0), (self.w, 0), (self.w, self.h), (edge - skew, self.h)], np.int32
+                proj = self.view(f, (mix(607, 635, v), 444), mix(815, 892, v), (960, 600))
+                rect = (95, 70, 362, 88)
+                self.tile(f, a["mana"], rect)
+                self.line((95, 157), (457, 157), GOLD, 2)
+                self.surge(a["edges"][0], proj, (u + 0.1) % 1, EMBER)
+        elif n == "ink":
+            row = midpoint(a["row"])
+            # A native full-height shop column and the live circuit occupy opposite fields.
+            self.view(f, (620, 443), 860, (690, 560))
+            rect = (1218, 0, 702, 1080)
+            proj = self.view(f, (row[0], row[1] + 70), 908, (1566, 468), rect)
+            self.line((1218, 0), (1218, 1080), GOLD, 2)
+            self.pointer(m, t, proj, GOLD, False)
+        elif n == "routing":
+            v = ramp(u, 0, 0.66)
+            start = midpoint(a["thumb"])
+            proj = self.view(f, mix(start, np.array([746, 467]), v), mix(440, 1050, v))
+            for i, edge in enumerate(a["edges"]):
+                delay = [0.14, 0.22, 0.30, 0.51, 0.68][i]
+                self.surge(
+                    edge, proj, (u - delay) / (0.26 if i < 3 else 0.20), [EMBER, ICE, GOLD, ICE, GOLD][i]
                 )
-                mask = np.zeros((self.h, self.w), np.uint8)
-                cv2.fillPoly(mask, [polygon], 255)
-                np.copyto(self.paper, previous, where=(mask > 0)[:, :, None])
-                cv2.line(
-                    self.paper,
-                    (edge + skew, 0),
-                    (edge - skew, self.h),
-                    BRASS,
-                    max(1, round(4 * self.scale)),
-                    cv2.LINE_AA,
-                )
-        return self.paper
+        elif n in ("ley", "ley-lock"):
+            o = np.asarray(a["origin"])
+            v = smooth(u)
+            if n == "ley":
+                proj = self.view(f, o + [mix(-30, 0, v), mix(38, 0, v)], mix(817, 1210, v))
+                self.pointer(m, t, proj, ICE)
+            else:
+                proj = self.view(f, o, mix(1210, 1234, v))
+                self.expose_ink(proj(a["pins"][0]), u, 1150)
+            for pos in a["pins"][:3]:
+                self.flare(proj(pos), t - 2.90, GOLD)
+        elif n == "stars":
+            pts = np.array(a["points"])
+            focus = pts.mean(axis=0)
+            proj = self.view(f, focus + [12, mix(20, -5, u)], mix(735, 925, smooth(u)))
+            self.pointer(m, t, proj, GOLD, False)
+            for ev in m["events"]:
+                if ev["action"] == "up":
+                    self.flare(proj(ev["pos"]), t - ev["frame"] / m["fps"], GOLD, 1.8)
+        elif n == "pigment":
+            o = np.array(a["origin"])
+            proj = self.view(
+                f, o + [mix(35, 0, smooth(u)), mix(-78, -20, smooth(u))], mix(942, 1175, smooth(u))
+            )
+            # Actual sixfold face placements: glints are concentric with their saved geometry.
+            taps = [e for e in m["events"] if e["action"] == "up"]
+            for i, (pos, event) in enumerate(zip(a["targets"], [taps[0], taps[2], taps[4]])):
+                age = t - event["frame"] / m["fps"]
+                if 0 <= age < 0.30:
+                    d = np.array(pos) - o
+                    for k in range(6):
+                        c, s = math.cos(k * math.pi / 3), math.sin(k * math.pi / 3)
+                        self.flare(
+                            proj(o + [c * d[0] - s * d[1], s * d[0] + c * d[1]]), age, PAL[i], 1.15
+                        )
+            if any(abs(t - ev["frame"] / m["fps"]) < 0.24 for ev in (taps[0], taps[2], taps[4])):
+                self.pointer(m, t, proj, ICE, False)
+        elif n in ("socket", "stamp", "orrery"):
+            o = np.array(a["origin"])
+            v = smooth(u)
+            if n == "socket":
+                proj = self.view(f, o + [0, mix(0, -126, v)], mix(326, 588, v), (960, mix(549, 540, v)))
+                self.pointer(m, t, proj)
+            elif n == "stamp":
+                proj = self.view(f, o + [0, mix(-126, 0, v)], mix(588, 1050, v))
+                self.pointer(m, t, proj)
+                for i in range(6):
+                    q = math.pi / 2 + i * math.pi / 3
+                    self.flare(proj(o + [181 * math.cos(q), -181 * math.sin(q)]), t - 1.23, GOLD, 1.8)
+            else:
+                close = ramp(u, 0.65, 0.99)
+                span = mix(mix(1050, 1200, ramp(u, 0, 0.35)), 486, close)
+                proj = self.view(f, o, span)
+                for i in range(6):
+                    q = math.pi / 2 + i * math.pi / 3
+                    self.flare(
+                        proj(o + [181 * math.cos(q), -181 * math.sin(q)]), at - 0.11 * i, ICE, 0.80
+                    )
+                self.expose_ink(proj(o), at / 0.84, 670)
+                if close > 0:
+                    radius = mix(1300, 317, close)
+                    mask = np.zeros(self.canvas.shape[:2], np.uint8)
+                    cv2.circle(mask, self.p(proj(o)), round(radius * self.k), 255, -1, cv2.LINE_AA)
+                    self.canvas[mask == 0] = bgr("0c101b")
+        else:
+            raise KeyError(n)
+        cv2.LUT(self.canvas, self.lut, self.canvas)
+        if n == "title" and previous is not None and at < 0.12:
+            v = ramp(at, 0, 0.12)
+            cv2.addWeighted(self.canvas, v, previous, 1 - v, 0, self.canvas)
+        if n in ("petals", "stars", "pigment") and at < 0.125:
+            if at == 0 and previous is not None:
+                self.canvas[:] = previous
+            else:
+                self.blade(previous, at / 0.125)
+        return self.canvas

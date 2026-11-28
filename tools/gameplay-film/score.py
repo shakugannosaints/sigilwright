@@ -1,4 +1,4 @@
-"""The 120 BPM score and pointer-timed Foley, in 48 kHz stereo."""
+"""150 BPM original score, with spatial Foley at the edited input times."""
 
 import argparse
 import json
@@ -9,23 +9,15 @@ from pathlib import Path
 
 import imageio_ffmpeg
 import numpy as np
+from timeline import SHOTS, FRAMES
 
 RATE = 48_000
-BEAT = 0.5
-SHOTS = [
-    ("draw", 5.5),
-    ("place", 3),
-    ("wire", 6.5),
-    ("upgrade", 4.5),
-    ("symmetry", 8),
-    ("network", 5.5),
-    ("title", 3),
-]
+BEAT = 0.4
 
 
 def write_score(plates: Path, target: Path):
-    mix = np.zeros((36 * RATE, 2), dtype=np.float32)
-    rng = np.random.default_rng(1703)
+    mix = np.zeros((FRAMES * RATE // 60, 2), dtype=np.float32)
+    rng = np.random.default_rng(3209)
 
     def put(start, signal, pan=0):
         index = round(start * RATE)
@@ -71,62 +63,102 @@ def write_score(plates: Path, target: Path):
         shell = 0.37 * np.sin(2 * np.pi * (182 if snare else 1490) * t) * np.exp(-44 * t)
         put(at, level * np.exp(-t * (33 if snare else 90)) * (high + shell), pan)
 
-    for bar in range(18):
-        at = bar * 4 * BEAT
-        root = [45, 45, 41, 43, 45, 48, 43, 40, 45, 41, 45, 48, 43, 41, 45, 43, 45, 45][bar]
-        if bar == 17:
-            for k, n in enumerate([57, 64, 71]):
-                note(at + 0.035 * k, n, 0.085, 1.85, (-1 + k) * 0.45)
-            continue
-        for step in ([0, 2.75] if bar < 4 else [0, 1.75, 2.5, 3.5]):
-            if bar == 9 and step > 1 or bar == 16 and step > 0:
-                continue
-            note(at + step * BEAT, root - 12, 0.21 if step == 0 else 0.115, 0.48, -0.08, 0.45)
-        kick(at, 0.40)
-        if bar >= 3 and bar not in (9, 16):
-            kick(at + 2 * BEAT, 0.25)
-        if 2 <= bar < 16:
-            for beat in (1, 3):
-                tick(at + beat * BEAT, 0.16 if bar >= 6 else 0.09, 0.07, True)
-        if 4 <= bar < 16:
-            for i in range(8):
-                tick(at + i * 0.25 + (0.014 if i % 2 else 0), 0.078 if i % 2 else 0.046, (-1) ** i * 0.42)
-        pattern = (
-            [(0, 12), (0.75, 19), (2, 15), (3.25, 22)]
-            if bar % 2 == 0
-            else [(0.5, 19), (1.5, 15), (2.75, 12)]
+    def bass(at, midi, level, length):
+        t = times(length)
+        phase = 2 * np.pi * 440 * 2 ** ((midi - 69) / 12) * t
+        body = (
+            np.sin(phase)
+            + 0.27 * np.sin(2 * phase) * np.exp(-6 * t)
+            + 0.14 * np.sin(3 * phase) * np.exp(-11 * t)
         )
-        for i, (step, interval) in enumerate(pattern):
-            if bar in (0, 1, 9, 16) and i > 1:
-                continue
-            when = at + step * BEAT
-            note(when, root + interval, 0.10, 0.70, (-1) ** i * 0.38)
-            note(when + 0.1875, root + interval, 0.032, 0.4, -((-1) ** i) * 0.56)
-        if 10 <= bar <= 15:
-            for i, interval in enumerate((24, 19, 22)):
-                note(at + (0.25 + i) * BEAT, root + interval, 0.052, 0.43, (i - 1) * 0.65)
+        put(
+            at,
+            level
+            * np.tanh(1.65 * body)
+            * (1 - np.exp(-110 * t))
+            * np.exp(-3 * t / length)
+            * np.minimum(1, (length - t) * 52),
+        )
 
-    offset = 0
-    for name, length in SHOTS:
-        data = json.loads((plates / (name + ".json")).read_text("utf-8"))
-        start = None
+    def bell(at, midi, level, pan, length=1.6):
+        t = times(length)
+        phase = 2 * np.pi * 440 * 2 ** ((midi - 69) / 12) * t
+        tone = sum(
+            v * np.sin(h * phase) * np.exp(-d * t)
+            for v, h, d in [(1, 1, 3), (0.38, 2.004, 4), (0.20, 2.71, 6), (0.18, 4.09, 7)]
+        )
+        put(at, level * tone * (1 - np.exp(-190 * t)) * np.minimum(1, (length - t) * 24), pan)
+
+    roots = [38, 38, 41, 36, 38, 38, 41, 43, 38, 36, 41, 43, 38, 41, 36, 38, 38, 34, 38, 38]
+    for bar, root in enumerate(roots):
+        at = bar * 4 * BEAT
+        if bar >= 18:
+            continue
+        # Drop the kit under the star field, and take a breath at the first socket.
+        light = bar in (9, 10, 15)
+        accents = [0] if light else ([0, 1.75, 2.5] if bar % 2 else [0, 2, 3.5])
+        if bar == 16:
+            accents = [0, 1.25, 2.5, 3.25]
+        for j, beat in enumerate(accents):
+            kick(at + beat * BEAT, 0.56 if not j else 0.35)
+            bass(at + beat * BEAT + 0.025, root, 0.30 if not j else 0.20, 0.47 if not j else 0.27)
+        if not light:
+            for beat in (1, 3):
+                tick(at + beat * BEAT, 0.31, 0.05, True)
+                tick(at + beat * BEAT + 0.014, 0.12, -0.22, True)
+            for i in range(8):
+                tick(at + i * 0.2 + (0.012 if i % 2 else 0), 0.115 if i % 2 else 0.055, (-1) ** i * 0.55)
+            if bar in (4, 7, 12, 14):
+                for j in range(3):
+                    tick(at + 1.43 + j * 0.052, 0.075 * (1 + j / 2), 0.34)
+        for i, (beat, interval) in enumerate(((0, 19), (0.75, 26), (2.25, 22), (3.5, 17))):
+            if (light or bar < 2) and i % 2:
+                continue
+            if bar == 17 and beat > 2:
+                continue
+            pan = (-1) ** i * 0.42
+            note(at + beat * BEAT, root + interval, 0.105, 0.56, pan, 1.65)
+            note(at + (beat + 0.375) * BEAT, root + interval, 0.030, 0.35, -pan, 0.55)
+        if bar in (5, 8, 11, 13, 16):
+            for i, interval in enumerate([19, 26, 29]):
+                bell(at + i * 0.035, root + interval, 0.047, (i - 1) * 0.64, 0.95)
+
+    elapsed = 0
+    for shot in SHOTS:
+        length = shot.frames / 60
+        data = json.loads((plates / (shot.plates[0] + ".json")).read_text("utf-8"))
         for event in data["events"]:
-            stamp = offset + event["frame"] / data["fps"]
-            pan = np.clip((event["pos"][0] / 1536 - 0.5) * 1.25, -0.7, 0.7)
+            t = event["frame"] / data["fps"]
+            if not shot.source_in <= t < shot.source_out:
+                continue
+            when = elapsed + length * (t - shot.source_in) / (shot.source_out - shot.source_in)
+            pan = np.clip((event["pos"][0] / 1536 - 0.5) * 1.6, -0.68, 0.68)
             if event["action"] == "down":
-                tick(stamp, 0.18, pan)
-                start = stamp
-            elif start is not None:
-                held = stamp - start
-                if held > 0.45:
-                    swish(start, held, 0.105 if name != "wire" else 0.075, pan)
-                    note(stamp, 76 if name != "wire" else 81, 0.17, 0.63, pan)
-                else:
-                    note(stamp, 74, 0.075, 0.21, pan)
-                start = None
-        offset += length
-    for at in (5.5, 8.5, 15, 19.5, 27.5, 33):
-        swish(at - 0.23, 0.23, 0.105, -0.4)
+                tick(when, 0.16, pan)
+            elif shot.name in ("stars", "pigment", "quartet", "stamp"):
+                bell(
+                    when, {"stars": 81, "pigment": 74, "quartet": 78, "stamp": 69}[shot.name], 0.115, pan
+                )
+                if shot.name == "stamp":
+                    kick(when, 0.83)
+                    bass(when + 0.012, 33, 0.43, 0.89)
+                    for i, n in enumerate([57, 64, 69, 76]):
+                        bell(when + i * 0.022, n, 0.09, (i - 1.5) * 0.42)
+            else:
+                note(when, 81 if shot.name == "wire" else 74, 0.12, 0.31, pan, 1.8)
+        if shot.name in ("circle", "place", "petals", "routing", "stars", "quartet", "socket", "title"):
+            swish(elapsed - 0.16, 0.16, 0.16, (-1) ** (elapsed // 2) * 0.47)
+        elapsed += length
+    for at, ns in [
+        (0, [50, 57, 69]),
+        (20.8, [57, 64, 74]),
+        (27.2, [50, 57, 64]),
+        (29.6, [50, 57, 62, 69]),
+    ]:
+        kick(at, 0.42)
+        for i, n in enumerate(ns):
+            bell(at + 0.028 * i, n, 0.09, (i - (len(ns) - 1) / 2) * 0.42, 2.1)
+    bass(29.6, 38, 0.33, 1.7)
     mix *= np.minimum(1, np.arange(len(mix)) / (RATE * 0.012))[:, None]
     mix[-round(0.5 * RATE) :] *= np.linspace(1, 0, round(0.5 * RATE))[:, None]
     mix = np.tanh(1.4 * mix)

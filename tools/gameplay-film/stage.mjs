@@ -1,12 +1,11 @@
-// A midgame shooting save. Native placement, port, geometry and production checks
-// run here. The opening of the film always starts in a separate, empty profile.
+// Gallery and progression shooting saves. The first circuit uses a separate new profile.
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
 import { createServer } from 'vite'
 
-export async function midgame(root, cacheDir) {
-  const vite = await createServer({ root, configFile: false, cacheDir, optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom' })
+export async function midgame(root, cacheDir, showcase = false, savedChild) {
+  const vite = await createServer({ root, configFile: false, cacheDir, optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, hmr: false, ws: false, watch: null }, appType: 'custom' })
   try {
     await vite.ssrLoadModule('/src/content/index.ts')
     const { Game } = await vite.ssrLoadModule('/src/core/economy/game.ts')
@@ -29,7 +28,77 @@ export async function midgame(root, cacheDir) {
     assert(game.isUnlocked('tool', 'symbrush'))
     const make = (doc, kind, params) => addShape(doc, kind, params).doc
     const core = (kind, r) => make(make(emptyDoc(), kind, { cx:0, cy:0, R:r, rot:Math.PI / 2 }), 'circle', { cx:0, cy:0, r })
-    const crown = game.createDesign('六重炎轮', core('tri', .76))
+    let studioArt = core('tri', .76)
+    let fields = []
+    if (showcase) {
+      state.ward = 5
+      state.life.reforges = 1
+      state.research.push('r.ley','r.ley2','r.ley.orbit','r.coating.entry','r.coating.tool.fill','r.coating.law.coreRegion','r.coating.color.water','r.coating.color.wind','r.coating.color.earth')
+      state.res.stardust = state.res.stardust.add(100)
+      game.invalidate()
+      for (const id of ['s.dawn','s.ward','s.ink','s.k1']) assert(game.lightStar(id), id)
+    }
+    if(savedChild) {
+      studioArt = savedChild
+    } else if(showcase) {
+      const { paintFaces, faceAt, regionFill, fillArea } = await vite.ssrLoadModule('/src/core/paint/areas.ts')
+      const { editStroke } = await vite.ssrLoadModule('/src/core/paint/drawing.ts')
+      studioArt = emptyDoc()
+      const shape = (kind, params, color) => {
+        studioArt = make(studioArt, kind, params)
+        if (color) studioArt = editStroke(studioArt, [studioArt.shapes.at(-1).id], [{from:0,to:1}], color)
+      }
+      for (const r of [.12,.29,.78,.84,.91]) shape('circle',{cx:0,cy:0,r},r === .84 ? 'earth' : 'water')
+      for (const rot of [Math.PI/2,-Math.PI/2]) shape('tri',{cx:0,cy:0,R:.84,rot},'fire')
+      for (const R of [.35,.91]) shape('hex',{cx:0,cy:0,R,rot:Math.PI/2},'earth')
+      for (let i=0;i<6;i++) {
+        const theta = (i/3+.5)*Math.PI, x=Math.cos(theta), y=Math.sin(theta)
+        shape('circle',{cx:.49*x,cy:.49*y,r:.28},'wind')
+        shape('circle',{cx:.835*x,cy:.835*y,r:.035},'earth')
+      }
+      // Sample the interior of each face, far from its boundary. Select the largest
+      // sixfold orbits, so a paint click has the same six targets in all four skins.
+      const geometry = paintFaces(studioArt)
+      const area = p => faceAt(geometry,p)
+      const seen = new Set(), groups = []
+      for (const region of [...geometry.regions].sort((a,b)=>b.area-a.area)) {
+        if (seen.has(region.id) || region.area<.002 || area(region.center)?.id!==region.id) continue
+        const {x,y}=region.center
+        if (Math.hypot(x,y)>.86) continue
+        const orbit = Array.from({length:6},(_,i)=>{
+          const s=Math.sin(i*Math.PI/3), c=Math.cos(i*Math.PI/3)
+          return {x:c*x-s*y,y:s*x+c*y}
+        })
+        const faces=orbit.map(area)
+        if(faces.some(f=>!f) || new Set(faces.map(f=>f.id)).size!==6) continue
+        faces.forEach(f=>seen.add(f.id))
+        groups.push({orbit,faces})
+      }
+      assert(groups.length>=6, 'Rosette needs six independently paintable orbits')
+      fields = groups.slice(0,3).map(({orbit},i)=>{
+        const angle = [1.12,-.07,-2.3][i]
+        return orbit.reduce((best,p)=> (p.x-best.x)*Math.cos(angle)+(p.y-best.y)*Math.sin(angle)>0?p:best)
+      })
+      groups.slice(3,10).forEach(({faces},i)=>{
+        for (const f of faces) studioArt = fillArea(studioArt,regionFill(geometry,f),['earth','water','fire','wind'][i%4])
+      })
+      studioArt = fillArea(studioArt,regionFill(geometry,area({x:0,y:0})),'earth')
+    }
+    const crown = game.createDesign(showcase ? '六瓣星轮' : '六重炎轮', studioArt)
+    if(savedChild){
+      state.research.push('r.sub','r.sub.depth2')
+      let host=core('tri',.91)
+      host=make(host,'tri',{cx:0,cy:0,R:.91,rot:-Math.PI/2})
+      for(const r of [.28,.34,.57,.86,.96]) host=make(host,'circle',{cx:0,cy:0,r})
+      host=make(host,'hex',{cx:0,cy:0,R:.60,rot:Math.PI/2})
+      for(let i=0;i<6;i++){
+        const a=(.5+i/3)*Math.PI
+        host=make(host,'circle',{cx:.60*Math.cos(a),cy:.60*Math.sin(a),r:.225})
+      }
+      host=make(host,'sub',{cx:0,cy:0,r:.266,rot:0,did:Number(crown.slice(1))})
+      game.createDesign('七曜轮',host)
+      game.invalidate()
+    }
     const rock = game.createDesign('方庭磐阵', core('square', .72))
     const windArt = JSON.parse(await readFile(path.join(root, 'docs/designs/2026-10-09-early-wind/design.json'), 'utf8'))
     const wind = game.createDesign(windArt.name, windArt.doc)
@@ -53,6 +122,13 @@ export async function midgame(root, cacheDir) {
     wire(merge, 'out', amplify)
     wire(amplify, 'out', sink)
     assert(game.rate('mana').gt(0))
-    return { save: serialize(state), crown, source: sources[0], merge, amplify, sink }
+    if(showcase) {
+      const points=game.leyPoints()
+      const positions=[[-.61,-.35],[0,.67],[.61,-.35],[0,-.35],[-.39,.18],[.39,.18]]
+      const pos=Object.fromEntries(points.map((p,i)=>[p.id,{x:positions[i][0],y:positions[i][1]}]))
+      game.setLey({pos,lines:[]})
+      assert(game.leyOpen())
+    }
+    return { save: serialize(state), crown, source: sources[0], merge, amplify, sink, fields }
   } finally { await vite.close() }
 }

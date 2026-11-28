@@ -1,15 +1,49 @@
-"""Render the actual recorded plates, timed captions, original score and foley."""
+"""Render native game plates and the locked stereo soundtrack."""
 
 import argparse
 import json
 import subprocess
+from contextlib import ExitStack
 from pathlib import Path
 
 import cv2
 import imageio_ffmpeg
 
 from edit import Edit
-from score import SHOTS
+from timeline import SHOTS
+
+
+class Plate:
+    def __init__(self, plates, name):
+        self.name = name
+        self.meta = json.loads((plates / (name + ".json")).read_text("utf-8"))
+        self.video = cv2.VideoCapture(
+            str(plates / (name + ".mp4")), cv2.CAP_FFMPEG, [cv2.CAP_PROP_N_THREADS, 2]
+        )
+        self.index = -1
+        if not self.video.isOpened():
+            raise OSError(f"Missing camera plate {name}")
+        assert round(self.video.get(cv2.CAP_PROP_FRAME_COUNT)) == len(self.meta["pointer"])
+        assert (
+            round(self.video.get(cv2.CAP_PROP_FRAME_WIDTH))
+            == self.meta["viewport"]["width"] * self.meta["density"]
+        )
+
+    def read(self, t):
+        index = min(int(t * self.meta["fps"] + 1e-7), len(self.meta["pointer"]) - 1)
+        if self.index == -1 and index:
+            self.video.set(cv2.CAP_PROP_POS_FRAMES, index)
+            self.index = index - 1
+        if index == self.index:
+            return self.frame
+        while self.index < index:
+            if not self.video.grab():
+                raise IOError(f"{self.name} ended at {self.index}")
+            self.index += 1
+        ok, self.frame = self.video.retrieve()
+        if not ok:
+            raise IOError(f"Could not decode {self.name} at {index}")
+        return self.frame
 
 
 def render(plates, output, width=1920, fps=60):
@@ -65,46 +99,33 @@ def render(plates, output, width=1920, fps=60):
         "-c:a",
         "copy",
         "-metadata",
-        "title=法阵工学 · 实机玩法宣传片",
+        "title=法阵工学",
         "-movflags",
         "+faststart",
         str(output),
     ]
     with subprocess.Popen(cmd, stdin=subprocess.PIPE) as encoder:
         try:
-            for name, seconds in SHOTS:
-                meta = json.loads((plates / (name + ".json")).read_text("utf-8"))
-                video = cv2.VideoCapture(str(plates / (name + ".mp4")))
-                try:
-                    assert video.isOpened() and round(video.get(cv2.CAP_PROP_FRAME_COUNT)) == len(
-                        meta["pointer"]
-                    )
-                    assert len(meta["pointer"]) == round(seconds * meta["fps"])
-                    assert (
-                        int(video.get(cv2.CAP_PROP_FRAME_WIDTH))
-                        == meta["viewport"]["width"] * meta["density"]
-                    )
-                    assert (
-                        int(video.get(cv2.CAP_PROP_FRAME_HEIGHT))
-                        == meta["viewport"]["height"] * meta["density"]
-                    )
-                    index = -1
-                    for i in range(round(seconds * fps)):
-                        t = i / fps
-                        requested = min(int(t * meta["fps"] + 1e-7), len(meta["pointer"]) - 1)
-                        while index < requested:
-                            if not video.grab():
-                                raise IOError(f"Short plate {name} at {index}")
-                            index += 1
-                        ok, source = video.retrieve()
-                        if not ok:
-                            raise IOError(f"Decoding {name} frame {index} failed")
-                        frame = editor.compose(name, source, meta, t, previous)
-                        encoder.stdin.write(memoryview(frame))
-                    previous = frame.copy()
-                    print(name, flush=True)
-                finally:
-                    video.release()
+            elapsed = 0
+            for shot in SHOTS:
+                with ExitStack() as stack:
+                    streams = []
+                    for name in shot.plates:
+                        source = Plate(plates, name)
+                        stack.callback(source.video.release)
+                        streams.append(source)
+                    records = [s.meta for s in streams]
+                    start = round(elapsed * fps / 60)
+                    end = round((elapsed + shot.frames) * fps / 60)
+                    for i in range(end - start):
+                        u = i / (end - start)
+                        t = shot.source_time(u)
+                        frames = [s.read(t) for s in streams]
+                        picture = editor.compose(shot, frames, records, u, t, previous)
+                        encoder.stdin.write(memoryview(picture))
+                    previous = picture.copy()
+                    elapsed += shot.frames
+                print(shot.name, flush=True)
         finally:
             encoder.stdin.close()
         if encoder.wait():
@@ -118,7 +139,7 @@ if __name__ == "__main__":
     cli.add_argument("--out", type=Path)
     cli.add_argument("--preview", action="store_true", help="960 × 540, 24 fps")
     args = cli.parse_args()
-    name = "Sigilwright-Gameplay-Preview.mp4" if args.preview else "Sigilwright-Gameplay.mp4"
+    name = "Sigilwright-Gameplay-Preview.mp4" if args.preview else "Sigilwright-Gameplay-Cut.mp4"
     render(
         args.plates,
         args.out or base / "output" / name,

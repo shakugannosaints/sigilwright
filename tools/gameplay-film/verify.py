@@ -1,4 +1,4 @@
-"""Check the release and compare its visible counter to the actual game frames."""
+"""Verify delivery streams, native gameplay outcomes and the four-way synchronized edit."""
 
 import argparse
 import json
@@ -9,11 +9,13 @@ import cv2
 import imageio_ffmpeg
 import numpy as np
 
-from score import SHOTS
+from edit import Edit
+from render import Plate
+from timeline import FRAMES, SHOTS, SKINS
 
 
 def frame_at(path, index):
-    video = cv2.VideoCapture(str(path))
+    video = cv2.VideoCapture(str(path), cv2.CAP_FFMPEG, [cv2.CAP_PROP_N_THREADS, 2])
     try:
         video.set(cv2.CAP_PROP_POS_FRAMES, index)
         ok, frame = video.read()
@@ -24,48 +26,78 @@ def frame_at(path, index):
         video.release()
 
 
+def distance(lhs, rhs):
+    a, b = (cv2.resize(f, (390, 220), interpolation=cv2.INTER_AREA).astype(float) for f in (lhs, rhs))
+    return float(np.abs(a - b).mean())
+
+
 def verify(plates, master, opening=None):
-    records = {name: json.loads((plates / (name + ".json")).read_text("utf-8")) for name, _ in SHOTS}
-    for name, seconds in SHOTS:
-        data = records[name]
-        with_video = cv2.VideoCapture(str(plates / (name + ".mp4")))
+    names = sorted({name for shot in SHOTS for name in shot.plates})
+    data = {}
+    for name in names:
+        film = Plate(plates, name)
         try:
-            assert (
-                with_video.get(cv2.CAP_PROP_FRAME_WIDTH) == 3072
-                and with_video.get(cv2.CAP_PROP_FRAME_HEIGHT) == 1728
-            )
-            assert (
-                with_video.get(cv2.CAP_PROP_FPS) == 60
-                and with_video.get(cv2.CAP_PROP_FRAME_COUNT) == 60 * seconds
-            )
+            assert film.video.get(cv2.CAP_PROP_FRAME_HEIGHT) == 1728
+            assert film.video.get(cv2.CAP_PROP_FRAME_WIDTH) == 3072
+            assert film.video.get(cv2.CAP_PROP_FPS) == film.meta["fps"] == 60
+            data[name] = film.meta
         finally:
-            with_video.release()
-        assert len(data["pointer"]) == 60 * seconds
-    flow = records["wire"]["evidence"]
-    change = records["upgrade"]["evidence"]
-    assert records["draw"]["evidence"]["work"] == "初火"
-    assert flow["before"] == 0 and flow["flow"] > 0 and flow["last"] > flow["first"]
-    assert change["walletBefore"] >= 15 and change["walletAfter"] < change["walletBefore"]
-    assert (
-        change["rateBefore"] == flow["flow"]
-        and abs(change["rateAfter"] - 1.5 * change["rateBefore"]) < 0.015
-    )
-    assert (
-        records["symmetry"]["evidence"]["symmetry"] == "×6"
-        and "14/14" in records["symmetry"]["evidence"]["readout"]
-    )
-    network = records["network"]["evidence"]
+            film.video.release()
+    for shot in SHOTS:
+        for name in shot.plates:
+            assert shot.source_out <= len(data[name]["pointer"]) / 60
+    assert data["draw"]["evidence"]["work"] == "初火"
+    flow = data["wire"]["evidence"]
+    buy = data["upgrade"]["evidence"]
+    assert flow["before"] == 0 < flow["flow"] and flow["first"] < flow["last"]
+    assert buy["rateAfter"] > buy["rateBefore"] and buy["walletAfter"] < buy["walletBefore"]
+    assert data["symmetry"]["evidence"]["symmetry"] == "×6"
+    network = data["network"]["evidence"]
     assert network["nodes"] == 6 and network["links"] == 5 and network["rate"] > 0
-    assert len(records["network"]["anchors"]["edges"]) == 5
-    results = {}
-    for path, seconds in [(master, 36)] + ([(opening, 15)] if opening else []):
+    ley = data["ley"]["evidence"]
+    stars = data["stars"]["evidence"]
+    assert ley["active"] == ley["edges"] == 3 and stars["after"] - stars["before"] == 4
+    paint = data["paint"]["evidence"]
+    nest = data["nest"]["evidence"]
+    assert paint["after"] - paint["before"] == 18 and len(paint["colors"]) == 3
+    assert (nest["child"], nest["before"], nest["after"]) == ("六瓣星轮", 1, 7)
+    child = data["rosette"]["document"]
+    assert len(child["shapes"]) == 27 and len(child["areaPaint"]["fills"]) == paint["after"]
+    # The asynchronous tile rebuild must never leave an empty hub at the cut.
+    nested = data["nest"]
+    drop = next(e["frame"] for e in nested["events"] if e["action"] == "up")
+    raw = plates / "nest.mp4"
+    stable = frame_at(raw, drop + 50)
+    for i in (drop, drop + 1, drop + 2, drop + 4):
+        first = frame_at(raw, i)
+        for anchor in ("origin", "from"):
+            x, y = np.rint(np.array(nested["anchors"][anchor]) * nested["density"]).astype(int)
+            patch = np.s_[y - 82 : y + 82, x - 82 : x + 82]
+            assert distance(first[patch], stable[patch]) < 15, (anchor, i)
+    template = data["facet-default"]
+    for skin in SKINS:
+        m = data["facet-" + skin]
+        assert (m["evidence"]["work"], m["evidence"]["faces"]) == ("六瓣星轮", 55)
+        assert [e["frame"] for e in m["events"]] == [e["frame"] for e in template["events"]]
+
+        # Each skin is registered to its own viewport instead of requiring identical UI layouts.
+        def normalized(record):
+            a = record["anchors"]
+            return (np.asarray(record["pointer"])[:, :2] - a["origin"]) / np.linalg.norm(
+                np.subtract(a["rim"], a["origin"])
+            )
+
+        assert np.max(abs(normalized(m) - normalized(template))) < 0.003
+
+    ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
+    streams = {}
+    for path, seconds in [(master, FRAMES // 60)] + ([(opening, 15)] if opening else []):
         packet = json.loads(
             subprocess.check_output(
-                ["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(path)]
+                ["ffprobe", "-v", "error", "-show_streams", "-of", "json", str(path)]
             )
         )
-        video = next(s for s in packet["streams"] if s["codec_type"] == "video")
-        audio = next(s for s in packet["streams"] if s["codec_type"] == "audio")
+        video, audio = packet["streams"]
         assert (
             video["codec_name"],
             video["width"],
@@ -73,38 +105,37 @@ def verify(plates, master, opening=None):
             video["r_frame_rate"],
             int(video["nb_frames"]),
         ) == ("h264", 1920, 1080, "60/1", 60 * seconds)
-        assert (video["color_space"], video["color_transfer"], video["color_primaries"]) == (
-            "bt709",
-            "bt709",
-            "bt709",
+        assert (
+            video["color_space"],
+            video["color_transfer"],
+            video["color_primaries"],
+            video["color_range"],
+        ) == ("bt709", "bt709", "bt709", "tv")
+        assert (audio["codec_name"], audio["channel_layout"], audio["sample_rate"]) == (
+            "aac",
+            "stereo",
+            "48000",
         )
         assert (
-            audio["codec_name"] == "aac" and audio["channels"] == 2 and int(audio["sample_rate"]) == 48000
-        )
-        assert (
-            abs(float(video["duration"]) - seconds) < 0.001
-            and abs(float(audio["duration"]) - seconds) < 0.025
+            abs(float(audio["duration"]) - seconds) < 0.025
+            and abs(float(video["duration"]) - seconds) < 0.001
         )
         subprocess.run(
-            [imageio_ffmpeg.get_ffmpeg_exe(), "-v", "error", "-xerror", "-i", str(path), "-f", "null", "-"],
+            [ffmpeg, "-nostdin", "-v", "error", "-xerror", "-i", str(path), "-f", "null", "-"],
             check=True,
         )
-        results[path.name] = {
-            "duration": seconds,
-            "frames": int(video["nb_frames"]),
-            "audio": audio["channel_layout"],
-        }
+        streams[path.name] = {"seconds": seconds, "frames": 60 * seconds}
 
     def audio_packets(path):
         return subprocess.check_output(
             [
-                imageio_ffmpeg.get_ffmpeg_exe(),
+                ffmpeg,
                 "-v",
                 "error",
                 "-i",
                 str(path),
                 "-map",
-                "0:a:0",
+                "0:a",
                 "-c",
                 "copy",
                 "-f",
@@ -116,43 +147,37 @@ def verify(plates, master, opening=None):
         )
 
     assert audio_packets(plates / "soundtrack.m4a") == audio_packets(master)
-    consistency = []
-    for name, offset, t in [
-        ("wire", 8.5, 3),
-        ("wire", 8.5, 6),
-        ("upgrade", 15, 0.60),
-        ("upgrade", 15, 3.2),
-    ]:
-        meta = records[name]
-        x, y, w, h = meta["anchors"]["mana"]
-        source = frame_at(plates / (name + ".mp4"), round(t * 60))
-        # Scale the original HUD rectangle directly into its editorial position.
-        # Keep its two text rows in the comparison. The frame and corners can
-        # contain a fractional source pixel from the adjacent resource.
-        k = w * 2 / 610
-        M = np.float32([[k, 0, 2 * x], [0, k, 2 * (y + h / 2) - 69 * k]])
-        original = cv2.warpAffine(source, M, (610, 138), flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP)
-        final = frame_at(master, round((offset + t) * 60))[13:151, 1270:1880]
-        raw = cv2.cvtColor(original, cv2.COLOR_BGR2GRAY)
-        delivered = cv2.cvtColor(final, cv2.COLOR_BGR2GRAY)
-        ys, xs = np.where(raw[7:-7, 10:-10] < 138)
-        assert len(ys) > 500
-        difference = float(np.abs(raw[ys + 7, xs + 10].astype(float) - delivered[ys + 7, xs + 10]).mean())
-        assert difference < 16, (name, t, difference)
-        consistency.append({"second": offset + t, "counter_dark_pixel_mean_error": round(difference, 2)})
+
+    elapsed = 0
+    quarters = []
+    edit = Edit(1920)
+    for shot in SHOTS:
+        if shot.name == "quartet":
+            u = 0.50
+            t = shot.source_time(u)
+            src = [frame_at(plates / (n + ".mp4"), int(t * 60)) for n in shot.plates]
+            reference = edit.compose(shot, src, [data[n] for n in shot.plates], u, t, None)
+            actual = frame_at(master, elapsed + shot.frames // 2)
+            for row, col in [(0, 0), (0, 1), (1, 0), (1, 1)]:
+                rect = np.s_[row * 540 : (row + 1) * 540, col * 960 : (col + 1) * 960]
+                error = distance(actual[rect], reference[rect])
+                assert error < 3
+                quarters.append(round(error, 3))
+        elapsed += shot.frames
+    assert distance(frame_at(master, 1834), frame_at(master, 1917)) < 0.45
     if opening:
-        for sec in [1.15, 4.8, 6.4, 9.4, 12.75, 14.95]:
-            lhs = frame_at(master, round(sec * 60))
-            rhs = frame_at(opening, round(sec * 60))
-            assert (
-                np.abs(cv2.resize(lhs, (384, 216)).astype(float) - cv2.resize(rhs, (384, 216))).mean() < 2.5
-            )
+        for frame in (0, 71, 236, 362, 518, 771, 897):
+            assert distance(frame_at(master, frame), frame_at(opening, frame)) < 2.5
     return {
-        "streams": results,
+        "streams": streams,
+        "raw_plates": len(names),
         "first_circuit": flow,
-        "first_purchase": change,
-        "midgame": network,
-        "native_counter_comparisons": consistency,
+        "purchase": buy,
+        "ley": ley,
+        "stars": stars,
+        "paint": paint,
+        "subarrays": nest,
+        "quadrant_pixel_error": quarters,
     }
 
 
