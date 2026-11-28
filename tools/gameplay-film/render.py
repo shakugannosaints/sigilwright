@@ -21,8 +21,35 @@ def render(plates, output, width=1920, fps=60):
     with tempfile.TemporaryDirectory(prefix="render-", dir=output.parent) as temp:
         audio = Path(temp) / "score.wav"
         write_score(plates, audio)
+        ffmpeg = imageio_ffmpeg.get_ffmpeg_exe()
+        soundtrack = Path(temp) / "soundtrack.m4a"
+        # Master the complete score before streaming images. This keeps the
+        # audio filter's processing independent of the pace of the video pipe.
+        subprocess.run(
+            [
+                ffmpeg,
+                "-nostdin",
+                "-y",
+                "-v",
+                "error",
+                "-i",
+                str(audio),
+                "-af",
+                "loudnorm=I=-15:LRA=7:TP=-2.4",
+                "-ar",
+                "48000",
+                "-ac",
+                "2",
+                "-c:a",
+                "aac",
+                "-b:a",
+                "256k",
+                str(soundtrack),
+            ],
+            check=True,
+        )
         cmd = [
-            imageio_ffmpeg.get_ffmpeg_exe(),
+            ffmpeg,
             "-nostdin",
             "-y",
             "-hide_banner",
@@ -39,7 +66,7 @@ def render(plates, output, width=1920, fps=60):
             "-i",
             "pipe:0",
             "-i",
-            str(audio),
+            str(soundtrack),
             "-map",
             "0:v:0",
             "-map",
@@ -64,16 +91,8 @@ def render(plates, output, width=1920, fps=60):
             "bt709",
             "-color_range",
             "tv",
-            "-af",
-            "loudnorm=I=-15:LRA=7:TP=-2.4",
-            "-ar",
-            "48000",
-            "-ac",
-            "2",
             "-c:a",
-            "aac",
-            "-b:a",
-            "256k",
+            "copy",
             "-metadata",
             "title=法阵工学 · 实机玩法宣传片",
             "-movflags",
