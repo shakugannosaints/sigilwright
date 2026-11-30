@@ -21,7 +21,7 @@ function equivalent(doc: SigilDoc, context: AnalyzeContext, text: string, worker
   const applied = [...base.features.applied]
   const result = settleInscription(base, { ...doc, ins: { text } }, context)
   const expected = analyze({ ...doc, ins: { text } }, context)
-  for (const key of ['output', 'total', 'm', 'capacity', 'eta', 'geometricFour', 'ins', 'lines', 'unknown', 'pending', 'cores', 'named'] as const) {
+  for (const key of ['output', 'total', 'm', 'T', 'factors', 'capacity', 'eta', 'geometricFour', 'ins', 'lines', 'unknown', 'pending', 'cores', 'named'] as const) {
     expect(result[key], key).toEqual(expected[key])
   }
   expect(result.features.points).toBe(base.features.points)
@@ -55,6 +55,32 @@ describe('inscription settlement reuses geometry without changing scoring', () =
   }
   it('keeps locked inscriptions inert', () => {
     equivalent(fusion, { ...ctx, ins: undefined }, 'XYZABC')
+  })
+  it('keeps earned amplifier structure when adding, replacing or removing a capacity inscription', () => {
+    const context = { ...ctx, capacity: 4, ruleState: (id: string) => id === 'amp.outlets' ? 'unknown' as const : 'mastered' as const }
+    let doc = emptyDoc()
+    for (let i = 0; i < 6; i++) {
+      const a = i * Math.PI / 3
+      doc = shape(doc, 'circle', { cx: .55 * Math.cos(a), cy: .55 * Math.sin(a), r: .275 })
+      doc = shape(doc, 'ray', { x: .825 * Math.cos(a), y: .825 * Math.sin(a), a })
+    }
+    const inscribed = { ...doc, ins: { text: 'TUVTUV XYZXYZ' } }
+    const full = analyze(inscribed, context)
+    expect(full.capacity).toBeGreaterThan(context.capacity)
+    expect(full.factors?.structureWeight).toBeGreaterThan(0)
+    expect(full.factors?.structureThroughput).toBeGreaterThan(0)
+    expect(full.lines.find(l => l.rule === 'amp.outlets')?.active).toBe(false)
+    const saved = unpackPreview(structuredClone(packPreview(1, full)))
+    const plain = settleInscription(saved, doc, context)
+    for (const next of [doc, inscribed, { ...doc, ins: { text: 'TUVTUV' } }]) {
+      const expected = analyze(next, context)
+      for (const result of [settleInscription(plain, next, context), settleInscription(saved, next, context)]) {
+        expect(result.m).toBe(expected.m)
+        expect(result.T).toBe(expected.T)
+        expect(result.factors).toEqual(expected.factors)
+        expect(result.ins).toEqual(expected.ins)
+      }
+    }
   })
   it('settles imported cores once, without multiplying parent globals twice', () => {
     const sub: AnalyzeContext['sub'] = () => ({ output: Object.fromEntries(ELEMENTS.map(e => [e, e === 'fire' ? 8 : 0])) as Record<ElementId, number>, total: 8, load: 3, expandedLoad: 3, sym: 1 })

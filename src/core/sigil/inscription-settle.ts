@@ -41,13 +41,29 @@ export function settleInscription(base: SigilAnalysis, doc: SigilDoc, ctx: Analy
     lines.push({ rule: rule.id, phase: 'derive', state, active, value, count: hits.length, highlight: [...new Set(hits.flatMap(h => h.highlight))], points: hits.flatMap(h => h.points ?? []) })
     if (active) features.applied.add(rule.id)
   }
-  let m = base.kind === 'amplifier' ? 1 + ctx.tune('amp.k', 0.3) * base.weight * (base.factors?.amp ?? 1) * eta : 1
+  let { m, T, factors } = base
+  if (base.kind === 'amplifier') {
+    const { global, amp, ampK, ampBaseT, throughput } = base.factors!
+    let weightShare = 0, throughputShare = 0
+    for (const line of lines) {
+      if (line.phase !== 'structure' || !line.active) continue
+      weightShare += line.ampWeightShare ?? 0
+      throughputShare += line.ampThroughputShare ?? 0
+    }
+    // Structure shares are geometric, but their contributions use the inscribed capacity.
+    const structureWeight = capacity * weightShare
+    const structureThroughput = ampBaseT * capacity * throughputShare * eta
+    m = 1 + ampK * (base.weight + structureWeight) * amp * eta
+    T = ampBaseT * throughput + structureThroughput
+    factors = { global, amp, ampK, ampBaseT, throughput,
+      ...(structureWeight || structureThroughput ? { structureWeight, structureThroughput } : {}) }
+  }
   for (const h of ev.result.houses) {
     if (!h.applies) continue
     const def = R.houses.get(h.house)
     if (def?.target.kind === 'element') for (const e of def.target.elements) output[e] *= h.eff
     if (def?.target.kind === 'amp') m = 1 + (m - 1) * h.eff
   }
-  return { ...base, output, total: ELEMENTS.reduce((sum, e) => sum + output[e], 0), m, capacity, eta, lines, unknown, pending, features,
+  return { ...base, output, total: ELEMENTS.reduce((sum, e) => sum + output[e], 0), m, T, factors, capacity, eta, lines, unknown, pending, features,
     ins: inscribed ? { ...ev.result, tokens, raw: base.ins?.raw ?? { total: base.total, m: base.m } } : undefined }
 }
