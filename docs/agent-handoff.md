@@ -7,7 +7,7 @@
 
 - Steam Windows x64 游戏目录用 `pnpm desktop:package` 生成。打包器使用同一份 `dist`、仓库图标和 Electron Windows x64 运行时，终端会打印输出目录。Steam 的启动项指向目录中的 `Sigilwright.exe`。本地资源由固定的 `sigilwright://game/` 来源提供，用于保持 IndexedDB、Worker 与更新后的存档来源一致。桌面数据在 `%APPDATA%/Sigilwright`，测试可加 `--user-data-dir=<绝对路径>` 隔离。退出由桌面壳请求渲染器保存并确认，再关闭窗口；系统强杀由既有日志与自动保存恢复。不要改变分发版本的存档来源或目录名。桌面和 Web 共享存档格式，正常窗口缩放与全屏模式由桌面壳管理。
 
-- 界面皮肤是设备偏好 `sigilwright.settings.v1.skin`，与存档位独立。缺失或无效的值也使用默认。默认绘图桌在 `ui/styles/base.css` 的 `:root:not([data-skin])` 下定义界面色。页签和关键读数共用 `--desk-brass`，键盘焦点、吸附和追踪共用 `--desk-focus`。作品沿用独立的金墨、辅助线和元素颜料。其余皮肤由 `ui/styles/skins.css` 提供语义颜色。启动首帧在 `index.html` 同步读取偏好，纸色、墨色和底纹供启动诊断与游戏共用。将颜色烘入像素的组件订阅 `SkinContext`，工坊经 `studioColor` 取得盘面墨色，分享卡使用自选配色。浏览器回归可对本地生产预览运行 `node tools/audits/ui-skins.mjs <预览地址> [截图目录]`。
+- 界面皮肤是设备偏好 `sigilwright.settings.v1.skin`，与存档位独立。缺失或无效的值也使用默认。默认皮肤以夜蓝为底，`ui/styles/base.css` 的 `--desk-brass` 和 `--desk-focus` 分别提供金色读数与青色交互标记，与作品墨色独立。其余皮肤由 `ui/styles/skins.css` 提供语义颜色。启动首帧在 `index.html` 同步读取偏好，纸色、墨色和底纹供启动诊断与游戏共用。将颜色烘入像素的组件订阅 `SkinContext`，工坊经 `studioColor` 取得盘面墨色，玩家颜料和分享卡自选配色各自保留。浏览器回归可对本地生产预览运行 `node tools/audits/ui-skins.mjs <预览地址> [截图目录]`。
 
 - 阵位图 `TouchNavigation.active` 表示整段触控输入的占有权，控制捕获阶段对绘图与拖动的拦截；第三指加入后继续保持 `active`，清空相机起点并暂停相机更新，直至全部抬指。明确取消和新的主触点可以恢复丢失的序列。避免仅将 `active` 设为 false，否则后续触点可能落回编辑分支。移动布局为阵位图工具栏按实际高度留出空间，线条分享在独立抽屉页。蓝图的浏览器缩放拦截限于 `.bp-graph-row`，React Flow 处理画布触控缩放，抽屉保留原生滚动。Wiki 文章筛选、全局搜索及命中定位统一使用 NFKC 加 `toLowerCase()`，与界面语言和宿主默认大小写规则分别处理；回归覆盖土耳其语 I／i 情形。部署包 `568d30c` 的选择性合并记录见 [部署改动核查](reviews/2026-10-26/deployment-568d30c/README.md)。
 

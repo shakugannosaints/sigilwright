@@ -278,14 +278,10 @@ html:not(.is-mobile) .studio-stage:has([data-panel='studio.left'][data-collapsed
 .an-val { margin-left: auto; font-size: .75rem; color: var(--gold); flex: none; display: flex; align-items: center; }
 
 :root:not([data-skin]) {
-  & .bezel-ticks { stroke: #a0acb1; }
-  & .bezel-cardinal { stroke: var(--desk-brass); stroke-opacity: .85; stroke-width: 1.4px; }
-  & .bezel-num { fill: var(--text-3); }
-  & .tool.on, & .paint-tool.on { color: var(--desk-brass); background: var(--desk-selected); }
-  & .tool.on[data-tool="guide-visibility"] { color: var(--text-1); background: var(--desk-raised); }
+  & .bezel-ticks { stroke: var(--desk-brass); }
+  & .bezel-cardinal { stroke-width: 1.4px; }
   & .snap-mark { stroke: var(--desk-focus); }
-  & .an-tabs { background: var(--desk-base); }
-  & .an-head { padding-block: 12px 14px; background: var(--desk-raised); }
+  & .an-head { padding-block: 12px 14px; }
   & .studio-analysis .an-head { container-type: inline-size; }
   & .an-amp { flex-wrap: wrap; }
   & .studio-analysis .an-big { flex-wrap: nowrap; gap: .33em; }
@@ -295,11 +291,10 @@ html:not(.is-mobile) .studio-stage:has([data-panel='studio.left'][data-collapsed
   & .an-els { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
   & .an-el .mono, & .an-val { white-space: nowrap; font-variant-numeric: tabular-nums; }
   & .an-el .mono { margin-inline-start: auto; }
-  & .an-unit { color: var(--text-2); margin-inline-start: .22em; }
+  & .an-unit { margin-inline-start: .22em; }
   & .an-group + .an-group { margin-top: .8rem; }
   & .an-eyebrow { padding-bottom: 5px; }
-  & summary.an-eyebrow > .mono { margin-inline: .4em .25em; color: var(--text-2); font: 400 var(--fs-func)/1.5 var(--f-sans); font-variant-numeric: tabular-nums; }
-  & .an-line.active:not(.hint, .pending) :is(.an-ico, .an-val) { color: var(--text-1); }
+  & summary.an-eyebrow > .mono { margin-inline: .4em .25em; font: 400 var(--fs-func)/1.5 var(--f-sans); font-variant-numeric: tabular-nums; }
   & .an-name { min-width: 0; flex: 0 1 auto; overflow-wrap: anywhere; }
   & .an-line .an-val { text-align: end; }
 }

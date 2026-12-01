@@ -75,15 +75,9 @@
 .wiki-definition h3 { color: var(--gold); font-size: 1rem; font-weight: 500; scroll-margin-top: 20px; }
 .wiki-context { white-space: pre-line; overflow-wrap: anywhere; }
 :root:not([data-skin]) {
-  & .wiki-library { background: transparent; }
-  & .wiki-search { background: var(--desk-base); border-color: var(--line-2); color: var(--text-2); }
-  & .wiki-search:focus-within { border-color: var(--desk-focus); }
-  & .wiki-nav-group h2 { color: var(--text-0); font-size: .8125rem; font-weight: 550; }
-  & .wiki-nav-entry.on { color: var(--desk-brass); border-color: var(--desk-brass); background: var(--desk-selected); }
-  & :is(.wiki-article-head, .wiki-related) { border-color: var(--line); }
+  & .wiki-nav-group h2 { font-size: .8125rem; font-weight: 550; }
   & .wiki-section { margin-top: 2rem; }
-  & :is(.wiki-section h2, .wiki-definition h3) { color: var(--text-0); font-weight: 550; }
-  & :is(.wiki-section h2, .wiki-nav-group h2) > span, & .wiki-entry-mark { color: var(--desk-brass); }
+  & :is(.wiki-section h2, .wiki-definition h3) { font-weight: 550; }
 }
 @media (max-width: 760px) {
   .wiki-library { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }

@@ -43,7 +43,7 @@ export function ratio(a: RGBA, b: RGBA): number {
 /** Minimum ratios: functional text (text-0…2, accents) 4.5:1; hints and placeholders (text-3) 3:1. text-deco is decoration only. */
 export const TIERS: Record<string, number> = {
   'text-0': 4.5, 'text-1': 4.5, 'gold': 4.5, 'ley': 4.5, 'warn': 4.5,
-  'text-2': 4.5, 'text-3': 3, 'desk-label': 4.5, 'desk-brass': 4.5, 'desk-focus': 4.5,
+  'text-2': 4.5, 'text-3': 3, 'desk-brass': 4.5, 'desk-focus': 4.5,
 }
 
 export function report(tokens = readTokens()) {
@@ -53,7 +53,8 @@ export function report(tokens = readTokens()) {
   }
   const page = color('bg-0')
   const surfaces: Record<string, RGBA> = { page }
-  for (const name of ['glass', 'glass-2', 'glass-hi', 'desk-selected']) surfaces[name] = over(color(name), page)
+  for (const name of ['glass', 'glass-2', 'glass-hi']) surfaces[name] = over(color(name), page)
+  for (const name of ['gold-a1', 'gold-a2']) surfaces[`glass+${name}`] = over(color(name), surfaces.glass)
   const rows: { token: string; surface: string; ratio: number; min: number; ok: boolean }[] = []
   for (const [tok, min] of Object.entries(TIERS)) {
     for (const [name, bg] of Object.entries(surfaces)) {
