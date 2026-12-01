@@ -1,5 +1,7 @@
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
+import { execFileSync } from 'node:child_process'
+import { parseArgs } from 'node:util'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { rcedit } from 'rcedit'
@@ -9,13 +11,20 @@ const require = createRequire(import.meta.url)
 const root = fileURLToPath(new URL('../', import.meta.url))
 const { version } = require('../package.json')
 const executable = require('electron')
-const target = process.argv[2] ? resolve(process.argv[2]) : mkdtempSync(`F:/temp/codex/Sigilwright-${version}-win-x64-`)
-if (process.argv[2]) mkdirSync(target)
+const { values, positionals: [destination] } = parseArgs({
+  allowPositionals: true,
+  options: { 'steam-sdk': { type: 'string' }, spacewar: { type: 'boolean' } },
+})
+if (values.spacewar && !values['steam-sdk']) throw new Error('--spacewar requires --steam-sdk')
+const variant = values.spacewar ? 'spacewar-x64' : 'win-x64'
+const target = destination ? resolve(destination) : mkdtempSync(`F:/temp/codex/Sigilwright-${version}-${variant}-`)
+if (!values.spacewar && existsSync(join(target, 'steam_appid.txt'))) throw new Error('Choose a new output directory for a release package')
+if (destination) mkdirSync(target)
 cpSync(dirname(executable), target, { recursive: true })
 const app = join(target, 'resources', 'app')
 const desktop = join(app, 'desktop')
 mkdirSync(desktop, { recursive: true })
-cpSync(join(root, 'desktop'), desktop, { recursive: true })
+cpSync(join(root, 'desktop'), desktop, { recursive: true, filter: path => !path.endsWith('.cpp') })
 cpSync(join(root, 'dist'), join(app, 'dist'), { recursive: true })
 writeFileSync(join(app, 'package.json'), JSON.stringify({ name: 'sigilwright', productName: 'Sigilwright', version, main: 'desktop/main.cjs' }))
 const icon = readFileSync(join(desktop, 'icon.png'))
@@ -37,4 +46,11 @@ await rcedit(join(target, 'Sigilwright.exe'), {
   icon: join(desktop, 'icon.ico'), 'file-version': version, 'product-version': version,
   'version-string': { ProductName: 'Sigilwright', FileDescription: 'Sigilwright', OriginalFilename: 'Sigilwright.exe' },
 })
+if (values['steam-sdk']) {
+  const steam = join(target, 'resources', 'steam')
+  mkdirSync(steam)
+  execFileSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', join(root, 'scripts', 'build-steam-helper.ps1'),
+    '-SteamworksSdk', resolve(values['steam-sdk']), '-Destination', steam], { stdio: 'inherit' })
+  if (values.spacewar) writeFileSync(join(target, 'steam_appid.txt'), '480\n')
+}
 console.log(target)

@@ -1,13 +1,17 @@
 const { app, BrowserWindow, Menu, dialog, ipcMain, net, powerMonitor, protocol, screen, shell } = require('electron')
-const { mkdirSync, readFileSync, writeFileSync } = require('node:fs')
+const { existsSync, mkdirSync, readFileSync, writeFileSync } = require('node:fs')
 const { isAbsolute, join, relative, resolve } = require('node:path')
 const { pathToFileURL } = require('node:url')
+const { createSteamBridge } = require('./steam.cjs')
 
 const origin = 'sigilwright://game/'
 const root = join(__dirname, '..', 'dist')
+const installDir = join(process.resourcesPath, '..')
+const testAppId = join(installDir, 'steam_appid.txt')
+const spacewar = existsSync(testAppId) && readFileSync(testAppId, 'utf8').trim() === '480'
 app.setName('Sigilwright')
 const profileArg = process.argv.find(arg => arg.startsWith('--user-data-dir='))
-const profile = profileArg ? resolve(profileArg.slice('--user-data-dir='.length)) : join(app.getPath('appData'), 'Sigilwright')
+const profile = profileArg ? resolve(profileArg.slice('--user-data-dir='.length)) : join(app.getPath('appData'), spacewar ? 'Sigilwright Spacewar' : 'Sigilwright')
 mkdirSync(profile, { recursive: true })
 app.setPath('userData', profile)
 app.setAppUserModelId('Sigilwright')
@@ -41,10 +45,12 @@ else app.whenReady().then(async () => {
   const x = Math.max(area.x, Math.min(saved.bounds?.x ?? area.x + Math.floor((area.width - width) / 2), area.x + area.width - width))
   const y = Math.max(area.y, Math.min(saved.bounds?.y ?? area.y + Math.floor((area.height - height) / 2), area.y + area.height - height))
   Menu.setApplicationMenu(null)
+  const steamHelper = join(process.resourcesPath, 'steam', 'SigilwrightSteam.exe')
+  const steam = existsSync(steamHelper) ? createSteamBridge(steamHelper, installDir) : undefined
   const win = new BrowserWindow({ width, height, x, y, minWidth: Math.min(840, width), minHeight: Math.min(540, height),
     title: 'Sigilwright', backgroundColor: '#0b0e1a', show: false,
     icon: join(__dirname, 'icon.png'), webPreferences: {
-      preload: join(__dirname, 'preload.cjs'), sandbox: true, contextIsolation: true, nodeIntegration: false,
+      preload: join(__dirname, 'preload.cjs'), additionalArguments: steam ? ['--sigilwright-steam'] : [], sandbox: true, contextIsolation: true, nodeIntegration: false,
     },
   })
   const contents = win.webContents
@@ -67,6 +73,13 @@ else app.whenReady().then(async () => {
   contents.session.on('will-download', (_event, item, source) => {
     if (source === contents) item.setSaveDialogOptions({ defaultPath: item.getFilename() })
   })
+  if (steam) {
+    ipcMain.handle('game:steam', (event, op, value) => {
+      if (!trusted(event)) throw new Error('Invalid Steam caller')
+      return steam.run(op, value)
+    })
+    app.once('will-quit', () => steam.close())
+  }
   ipcMain.handle('game:fullscreen', (event, enabled) => {
     if (!trusted(event) || typeof enabled !== 'boolean') return false
     win.setFullScreen(enabled)

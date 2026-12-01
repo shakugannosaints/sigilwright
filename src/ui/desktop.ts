@@ -1,4 +1,7 @@
+import type { SteamWeekly } from './weekly/steamWeekly'
+
 interface DesktopHost {
+  steam?: SteamWeekly
   fullscreen(enabled: boolean): Promise<boolean>
   isFullscreen(): Promise<boolean>
   quit(): void

@@ -1,6 +1,14 @@
 const { contextBridge, ipcRenderer } = require('electron')
 
 contextBridge.exposeInMainWorld('sigilwrightDesktop', {
+  ...(process.argv.includes('--sigilwright-steam') ? { steam: {
+    info: () => ipcRenderer.invoke('game:steam', 'info'),
+    list: (board, from, to) => ipcRenderer.invoke('game:steam', 'list', { board, from, to }),
+    mine: board => ipcRenderer.invoke('game:steam', 'mine', { board }),
+    submit: (board, score, details, work) => ipcRenderer.invoke('game:steam', 'submit', { board, score, details, work }),
+    report: (board, details) => ipcRenderer.invoke('game:steam', 'report', { board, details }),
+    download: attachment => ipcRenderer.invoke('game:steam', 'download', attachment),
+  } } : {}),
   fullscreen: enabled => ipcRenderer.invoke('game:fullscreen', enabled),
   isFullscreen: () => ipcRenderer.invoke('game:is-fullscreen'),
   quit: () => ipcRenderer.send('game:quit'),

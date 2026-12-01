@@ -66,6 +66,7 @@ export function Title({onDepart}: {onDepart?: (destination: EntryDestination) =>
         {waiting&&<div className="entry-save-state" role="status">{t('save.status.'+phase)} <button onClick={cancelSaveLoading}>{t('save.load.cancel')}</button></div>}
         {!playable&&!waiting&&<span className="warn">{t('settings.slots.unreadable')}</span>}
         <nav className="entry-menu">
+          {desktop?.steam && <button onClick={()=>setModal({kind:'weekly'})}>{t('weekly.title')}</button>}
           <button className="save-status-button" onClick={()=>setModal({kind:'saves'})}>{t('settings.slots.title')}</button>
           <button className="ts-settings" onClick={()=>setModal({kind:'settings'})}>{t('settings.title')}</button>
           {desktop&&<button onClick={()=>desktop?.quit()}>{t('desktop.quit')}</button>}

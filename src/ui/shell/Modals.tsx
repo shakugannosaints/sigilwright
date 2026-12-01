@@ -32,6 +32,7 @@ import { DesignShare } from '../share/DesignShare'
 import { desktop } from '../desktop'
 import { editingText } from '../studio/actions'
 
+const Weekly = lazy(() => import('../weekly/WeeklyPanel').then(m => ({ default: m.WeeklyPanel })))
 const ReleaseNotes = lazy(() => import('../title/ReleaseNotes').then(m => ({default:m.ReleaseNotes})))
 
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
@@ -604,6 +605,9 @@ export function Modals() {
   </Shell>
   if (m.kind === 'save-recovery') return <SaveRecoveryModal onClose={close}/>
   if (m.kind === 'save-compatibility') return <Shell title={t('save.compatibility.title')} onClose={close} wide><SaveCompatibilityPanel raw={m.raw} sourceSlot={m.sourceSlot} onClose={close}/></Shell>
+  if (m.kind === 'weekly' && desktop?.steam) return <Shell title={t('weekly.title')} onClose={close} wide>
+    <Suspense fallback={<p role="status">{t('nav.loading')}</p>}><Weekly steam={desktop.steam} /></Suspense>
+  </Shell>
   if (m.kind === 'speedrun') return <Shell title={t('speedrun.name')} onClose={close} wide><SpeedrunPanel /></Shell>
   if (m.kind === 'offline') return <OfflineModal onClose={close} />
   if (m.kind === 'share') return <Shell title={t('share.title')} onClose={close} wide className="share-modal"><DesignShare key={m.designId} target={{ designId: m.designId }} /></Shell>

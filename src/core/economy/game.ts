@@ -2275,7 +2275,7 @@ export class Game {
   /** Records a trial result; returns true when it beats the previous record. */
   private trialScores = new WeakMap<SigilDoc, Map<string, { key: string; score: number }>>()
   private fixedTrialScores = new Map<string,number>()
-  private documentAvailable(doc: SigilDoc): boolean {
+  documentAvailable(doc: SigilDoc): boolean {
     const checked = new Map<number, boolean>()
     const available = (d: SigilDoc, seen: Set<number>): boolean => d.shapes.filter(s => !s.guide).every(s => {
       if (!this.isUnlocked('prim', s.prim)) return false

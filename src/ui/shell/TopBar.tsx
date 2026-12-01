@@ -91,6 +91,7 @@ export function TopBar() {
       <SaveStatusButton />
       <div className="tb-right">
         <SearchButton />
+        {desktop?.steam && <Tip content={t('weekly.title')}><button className="btn ghost icon" aria-label={t('weekly.title')} onClick={() => setModal({kind:'weekly'})}><Icon name="trial" /></button></Tip>}
         <SpeedrunBadge />
         {canReforge && (
           <Tip content={<TipBody title={t('reforge.ready')} body={t('reforge.ready.desc', { n: fmt(reforge!.gain, nf) })} />}>
