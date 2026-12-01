@@ -100,6 +100,33 @@
 .seg button:last-child { border-right: 0; }
 .seg button:hover { color: var(--text-0); }
 .seg button.on { color: var(--gold); background: var(--gold-a1); }
+
+:root:not([data-skin]) {
+  & .app-root:not(.view-title) { background: radial-gradient(ellipse at 50% 44%, #35506326, transparent 70%); }
+  & :is(.topbar, .m-nav, .studio-top) { background: var(--desk-base); }
+  & .resource-bar { background: #151e28; }
+  & .resource-label, & .res-rate { font-size: var(--fs-func); }
+  /* Preserve the drawing viewport when switching instrument skins. */
+  & .res-rate { line-height: calc(var(--fs-micro) * 1.15); }
+  & .m-sheet { background: var(--desk-panel); box-shadow: 0 -3px 12px #05090d55; backdrop-filter: none; -webkit-backdrop-filter: none; }
+  & :is(.tb-tab.on, .tab.on, .an-tabs button[aria-selected="true"], .cx-inspector-switch button[aria-pressed="true"], :where(.m-sheet.tabbed) .m-sheet-tab.on) {
+    position: relative; color: var(--desk-brass); border-color: transparent; background: transparent; box-shadow: none; font-weight: 550;
+  }
+  & :is(.tb-tab.on, .tab.on, .an-tabs button[aria-selected="true"], .cx-inspector-switch button[aria-pressed="true"], :where(.m-sheet.tabbed) .m-sheet-tab.on)::after {
+    content: ""; position: absolute; inset: auto 0 0; margin-inline: auto;
+    width: min(1.75rem, 70%); height: 2px; background: var(--desk-brass); pointer-events: none;
+  }
+  & .set-nav .tab.on { background: var(--desk-selected); }
+  & .set-nav .tab.on::after { left: 12px; right: auto; }
+  & :is(.seg button.on, .skin-options button[aria-pressed="true"]) {
+    color: var(--desk-brass); background: var(--desk-selected); box-shadow: inset 0 -2px var(--desk-brass);
+  }
+  & .skin-options button[aria-pressed="true"], & .settings-modal .toggle.on::before { border-color: var(--desk-brass); }
+  & .settings-modal .toggle.on::before { background: var(--desk-selected); }
+  & .settings-modal .toggle.on i { background: var(--desk-brass); }
+  & .gauge:not(.over) i { background: var(--desk-brass); }
+  & .set-content { background: var(--desk-panel); }
+}
 .slider { display: flex; align-items: center; gap: 10px; }
 .slider span { width: 26px; text-align: right; font-size: var(--fs-func); }
 .slider input { -webkit-appearance: none; appearance: none; width: 180px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--gold) var(--v), rgba(237, 231, 216, 0.12) var(--v)); outline: none; }

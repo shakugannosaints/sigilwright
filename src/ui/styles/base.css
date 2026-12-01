@@ -228,3 +228,43 @@ input, textarea, select { font: inherit; color: inherit; }
 .power-saver .st-star.afford .st-core, .power-saver .em-bezel { animation: none !important; }
 .power-saver .tb-reforge::after { opacity: 0.6; }
 .idle-still .bp-edge-flow, .idle-still .st-star.afford .st-core, .idle-still .em-bezel { animation-play-state: paused !important; }
+
+/* Desk materials belong to the interface. --gold, --ley and the pigments also
+   feed rendered artwork, thumbnails and exports. */
+:root:not([data-skin]) {
+  --desk-base: #111720;
+  --desk-panel: #18232e;
+  --desk-raised: #23303c;
+  --desk-brass: #dfc495;
+  --desk-focus: #93dbe6;
+  --desk-label: #c9c6b9;
+  --desk-selected: #38372f;
+  --glass: var(--desk-panel);
+  --glass-2: var(--desk-raised);
+  --glass-hi: #2c3a47;
+  --text-0: #f1ebdd;
+  --text-1: #d6d6ce;
+  --text-2: #b5b9b8;
+  --text-3: #9aa4a8;
+  --line: #3a4650;
+  --line-2: #53616a;
+  --line-soft: #303c47;
+  --shadow: 0 3px 10px #04090e40;
+
+  & .panel { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  & .panel-title { color: var(--text-0); letter-spacing: .055em; }
+  & :is(.an-eyebrow, .ley-panel .eyebrow, .set-sec .eyebrow, .rf-col .eyebrow) {
+    color: var(--desk-label); font: 550 .8125rem/1.5 var(--f-sans); letter-spacing: .035em;
+    text-transform: none;
+  }
+  & :is(.btn.primary, .chip.gold) { color: var(--desk-brass); }
+  & :is(.tool.on.ley, .tool.on[data-tool="snap"], .react-flow__controls-button[aria-pressed="true"]) {
+    color: var(--desk-focus); background: #223640; box-shadow: inset 0 0 0 1px #547985;
+  }
+  & :is(.tip, .modal, .guide-tip, .ctx-menu, .language-menu) {
+    background: var(--desk-raised); border-color: var(--line-2); box-shadow: 0 6px 18px #05090d66;
+  }
+  & :is(button, input, textarea, select, summary, a[href], [tabindex]):not(:where(.title-screen *, .st-star)):focus-visible {
+    outline: 2px solid var(--desk-focus); outline-offset: -2px;
+  }
+}

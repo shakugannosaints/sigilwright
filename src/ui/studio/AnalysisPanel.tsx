@@ -2,7 +2,7 @@ import { GlossaryText } from '../kit/Tip'
 import { PaintAnalysis } from './PaintControls'
 import Decimal from 'break_eternity.js'
 import { MobileSheet, openSheet } from '../kit/MobileSheet'
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react'
 import { R } from '../../core/registry'
 import { discoveryResearchForRule } from '../../core/economy/research-discovery'
 import { designDelta, pctDelta, productionDelta } from './delta'
@@ -316,11 +316,16 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
   const observations = (a.observations ?? []).filter(hit => game.state.rules[hit.rule] !== 'mastered' && !a.lines.some(line => line.rule === hit.rule))
   useEffect(()=>{if(!economy?.paint&&tab==='coating')setTab('sigil')},[economy?.paint,tab])
   const tabs = economy?.paint ? ['sigil','global','coating'] as const : ['sigil','global'] as const
+  const totalLabel = trial ? `P ${fmtQuality(total, nf)}` : fmt(total, nf, true)
+  const headline = empty ? '—' : a.kind === 'amplifier' ? fmtMul(a.m) : pending ? '…' : totalLabel
+  const readout = <div className="an-big" style={{ '--readout-chars': headline.length } as CSSProperties}>
+    <span className="mono">{headline}</span>{!trial && (empty || a.kind === 'generator') && <small>/s</small>}
+  </div>
 
   const peek = (
     <span className="m-peek">
       <span className="m-peek-title">{t('studio.analysis')}</span>
-      <span className="mono gold">{pending ? t('studio.analyzing') : empty ? '—' : a.kind === 'generator' ? trial ? `P ${fmtQuality(total, nf)}` : `${fmt(total, nf, true)}/s` : fmtMul(a.m)}</span>
+      <span className="mono gold">{pending ? t('studio.analyzing') : empty ? '—' : a.kind === 'generator' ? totalLabel + (trial ? '' : '/s') : fmtMul(a.m)}</span>
       <span className={`mono m-peek-sub ${over ? 'warn' : ''}`}>{t(trial ? 'studio.load' : 'studio.sub.localLoad')} {pending ? '…' : fmtLoad(load, capacity)}</span>
     </span>
   )
@@ -357,14 +362,12 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
         </div>
         {a.kind==='processing'?<div className="ink-help-label dim"><span>{explanationSummary(t('processing.discovery'))}</span><Help title={t('studio.kind.processing')} article="ink-processing">{t('processing.help')}</Help></div>:a.kind === 'generator' || empty ? (
           <Tip content={<TipBody title={t(trial ? 'studio.trial.quality' : 'studio.output')} body={trial ? t('studio.bonuses.trial') : t('studio.output.help', { p: fmt(a.economy?.total ?? a.total, nf), k: k.toFixed(2) })} />}>
-            <div className="an-big">
-              <span className="mono">{empty ? '—' : pending ? '…' : trial ? `P ${fmtQuality(total, nf)}` : fmt(total, nf, true)}</span>{!trial && <small>/s</small>}
-            </div>
+            {readout}
           </Tip>
         ) : (
           <div className="an-amp">
             <Tip content={<TermTipBody id="multiplier" />}>
-              <div><div className="an-big"><span className="mono">{fmtMul(a.m)}</span></div>
+              <div>{readout}
                 {!trial && economy?.amplifierInk && <div className="an-sub dim">{t('studio.ink.amp.base')}</div>}</div>
             </Tip>
             <Tip content={<TermTipBody id="throughput" facts={!trial && game.stats.get('amp.follow') > 0 ? t('studio.amp.follow.help', { p: game.stats.get('amp.follow') * 100 }) : undefined} />}>
@@ -378,7 +381,7 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
             {ELEMENTS.filter(e => a.output[e] > 0 || rates[e].gt(0)).map(e => (
               <div key={e} className="an-el">
                 <span className="an-el-name"><span aria-hidden="true"><ResGlyph id={e} size={14} /></span>{t(`res.${e}`)}</span>
-                <span className="mono">{trial ? `P ${fmtQuality(rates[e], nf)}` : `${fmt(rates[e], nf, true)}/s`}</span>
+                <span className="mono">{trial ? `P ${fmtQuality(rates[e], nf)}` : <>{fmt(rates[e], nf, true)}<span className="an-unit">/s</span></>}</span>
               </div>
             ))}
           </div>

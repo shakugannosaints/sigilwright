@@ -725,12 +725,12 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
             })}
           </g>
           {/* bezel ticks */}
-          <g stroke="var(--gold)" strokeWidth={sw}>
+          <g className="bezel-ticks" stroke="var(--gold)" strokeWidth={sw}>
             {Array.from({ length: 72 }, (_, i) => {
               const a = (i * Math.PI) / 36
               const major = i % 6 === 0
               const r0 = 1.022, r1 = major ? 1.06 : 1.036
-              return <line key={i} x1={r0 * Math.cos(a)} y1={r0 * Math.sin(a)} x2={r1 * Math.cos(a)} y2={r1 * Math.sin(a)} strokeOpacity={major ? 0.4 : 0.16} vectorEffect="non-scaling-stroke" />
+              return <line key={i} className={i % 18 === 0 ? 'bezel-cardinal' : undefined} x1={r0 * Math.cos(a)} y1={r0 * Math.sin(a)} x2={r1 * Math.cos(a)} y2={r1 * Math.sin(a)} strokeOpacity={major ? 0.4 : 0.16} vectorEffect="non-scaling-stroke" />
             })}
           </g>
           {/* unlocked snap angles */}

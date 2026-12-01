@@ -276,6 +276,33 @@ html:not(.is-mobile) .studio-stage:has([data-panel='studio.left'][data-collapsed
 .an-sub-layer .an-bonus-sources > div { flex-wrap: wrap; gap: 3px 8px; }
 .an-geometry > summary { cursor: var(--cursor-pointer, pointer); color: var(--gold); }
 .an-val { margin-left: auto; font-size: .75rem; color: var(--gold); flex: none; display: flex; align-items: center; }
+
+:root:not([data-skin]) {
+  & .bezel-ticks { stroke: #a0acb1; }
+  & .bezel-cardinal { stroke: var(--desk-brass); stroke-opacity: .85; stroke-width: 1.4px; }
+  & .bezel-num { fill: var(--text-3); }
+  & .tool.on, & .paint-tool.on { color: var(--desk-brass); background: var(--desk-selected); }
+  & .tool.on[data-tool="guide-visibility"] { color: var(--text-1); background: var(--desk-raised); }
+  & .snap-mark { stroke: var(--desk-focus); }
+  & .an-tabs { background: var(--desk-base); }
+  & .an-head { padding-block: 12px 14px; background: var(--desk-raised); }
+  & .studio-analysis .an-head { container-type: inline-size; }
+  & .an-amp { flex-wrap: wrap; }
+  & .studio-analysis .an-big { flex-wrap: nowrap; gap: .33em; }
+  & .an-big .mono { color: var(--desk-brass); font-weight: 550; }
+  /* The mono face advances .6em per character. Reserve room for the unit. */
+  & .studio-analysis .an-big .mono { font-size: min(1.875rem, calc((100cqi - 1.5rem) / var(--readout-chars) / .6)); }
+  & .an-els { grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); }
+  & .an-el .mono, & .an-val { white-space: nowrap; font-variant-numeric: tabular-nums; }
+  & .an-el .mono { margin-inline-start: auto; }
+  & .an-unit { color: var(--text-2); margin-inline-start: .22em; }
+  & .an-group + .an-group { margin-top: .8rem; }
+  & .an-eyebrow { padding-bottom: 5px; }
+  & summary.an-eyebrow > .mono { margin-inline: .4em .25em; color: var(--text-2); font: 400 var(--fs-func)/1.5 var(--f-sans); font-variant-numeric: tabular-nums; }
+  & .an-line.active:not(.hint, .pending) :is(.an-ico, .an-val) { color: var(--text-1); }
+  & .an-name { min-width: 0; flex: 0 1 auto; overflow-wrap: anywhere; }
+  & .an-line .an-val { text-align: end; }
+}
 .an-empty { padding: 24px 12px; color: var(--text-2); font-size: .78125rem; line-height: 1.9; text-align: center; }
 .an-foot { display: flex; justify-content: space-between; padding: 9px 16px; border-top: 1px solid var(--line-soft); font-size: var(--fs-func); color: var(--text-2); }
 .an-stat { display: inline-flex; align-items: center; gap: 5px; cursor: var(--cursor-default, default); }

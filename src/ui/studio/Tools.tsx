@@ -276,7 +276,7 @@ function DrawingToolbar() {
         <button data-tool="clear-guides" className="tool" disabled={!st.doc.shapes.some(s => s.guide)} onClick={() => runEditAction('clearGuides')}><Icon name="trash" /></button>
       </Tip>
       <Tip content={<TipBody title={`${t('studio.tool.snap')} · ${actionKey('snap')}`} body={t('studio.tool.snap.help')} />}>
-        <button data-tool="snap" className={`tool ${st.snap ? 'on' : ''}`} onClick={() => runEditAction('snap')}><Icon name="snap" /></button>
+        <button data-tool="snap" className={`tool ${st.snap ? 'on' : ''}`} aria-pressed={st.snap} onClick={() => runEditAction('snap')}><Icon name="snap" /></button>
       </Tip>
     </div>
   )

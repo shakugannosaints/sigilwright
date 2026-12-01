@@ -178,13 +178,13 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
           <button className="btn sm ghost" type="button" onClick={() => setFolderEdit(null)}>{t('bp.folder.cancel')}</button>
         </form>}
         {(!selecting || selectionFilters) && <><div className="lib-filter-selects">
-          <label>{t('bp.filter.kind')}<select className="field" value={query.kind} onChange={e => setQuery({ kind: e.target.value as LibraryQuery['kind'] })}>
+          <label><span className="lib-query-label">{t('bp.filter.kind')}</span><select className="field" value={query.kind} onChange={e => setQuery({ kind: e.target.value as LibraryQuery['kind'] })}>
             <option value="all">{t('bp.filter.allKinds')}</option>
             <option value="generator">{t('studio.kind.generator')}</option>
             <option value="amplifier">{t('studio.kind.amplifier')}</option>
             <option value="processing">{t('studio.kind.processing')}</option>
           </select></label>
-          <label>{t('bp.filter.sort')}<select className="field" value={query.sort} onChange={e => setQuery({ sort: e.target.value as LibraryQuery['sort'] })}>
+          <label><span className="lib-query-label">{t('bp.filter.sort')}</span><select className="field" value={query.sort} onChange={e => setQuery({ sort: e.target.value as LibraryQuery['sort'] })}>
             <option value="saved">{t('bp.filter.saved')}</option>
             <option value="desc">{t(query.kind === 'amplifier' ? 'bp.filter.ampDesc' : query.kind === 'generator' ? 'bp.filter.rateDesc' : 'bp.filter.valueDesc')}</option>
             <option value="asc">{t(query.kind === 'amplifier' ? 'bp.filter.ampAsc' : query.kind === 'generator' ? 'bp.filter.rateAsc' : 'bp.filter.valueAsc')}</option>
@@ -198,7 +198,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
         </div>
         <div className="lib-elements" role="group" aria-label={t('bp.filter.elements')}>
           {ELEMENTS.map(e => <button key={e} className={`lib-element ${query.elements.includes(e) ? 'on' : ''}`} style={{ color: ELEMENT_COLOR[e] }} aria-pressed={query.elements.includes(e)} aria-label={t('bp.filter.element', { name: t(`res.${e}`) })}
-            onClick={() => setQuery({ elements: query.elements.includes(e) ? query.elements.filter(x => x !== e) : [...query.elements, e] })}>{t(`res.${e}`)}</button>)}
+            onClick={() => setQuery({ elements: query.elements.includes(e) ? query.elements.filter(x => x !== e) : [...query.elements, e] })}><span>{t(`res.${e}`)}</span></button>)}
         </div></>}
         <div className="lib-filter-info lib-selection-bar">
           <span aria-live="polite">{filtered && summaries.pending ? t('analysis.updating') : t('bp.filter.count', { count: rows.length, total: entries.length })}</span>
@@ -259,7 +259,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
                 ], d.name)
               }}>
               {selecting && <span className="lib-check" aria-hidden="true">{selected.has(id) && <Icon name="check" size={12} />}</span>}
-              <SigilThumb doc={d.doc} analysis={a} size={46} onBitmapReady={d === cover ? keepCover : undefined} />
+              <SigilThumb doc={d.doc} analysis={a} size={46} className="lib-thumb" onBitmapReady={d === cover ? keepCover : undefined} />
               <div className="lib-meta">
                 {renaming === id ? (
                   <input className="field" autoFocus defaultValue={d.name} maxLength={24}
@@ -267,7 +267,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
                     onKeyDown={e => { e.stopPropagation(); if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); if (e.key === 'Escape') setRenaming(null) }} />
                 ) : <span className="lib-name serif" onDoubleClick={e => { e.stopPropagation(); if (!selecting) setRenaming(id) }}>{d.name}</span>}
                 <span className="lib-sub mono">
-                  {!game.designReady(id) ? t('studio.solve.unresolved') : !a ? t(previews ? 'analysis.updating' : 'studio.solve.unresolved') : a.kind==='processing'?t('studio.kind.processing'):a.kind === 'amplifier' ? <span className="ley">{fmtMul(a.m)}</span> : <>{fmt(rate, nf, true)}/s</>}
+                  {!game.designReady(id) ? t('studio.solve.unresolved') : !a ? t(previews ? 'analysis.updating' : 'studio.solve.unresolved') : a.kind==='processing'?t('studio.kind.processing'):a.kind === 'amplifier' ? <span className="ley">{fmtMul(a.m)}</span> : <>{fmt(rate, nf, true)}<span className="lib-unit">/s</span></>}
                   {n > 0 && <span className="dim"> · ×{n}</span>}
                 </span>
                 {selecting ? <span className="lib-folder-label">{folders.find(f => f.id === d.folderId)?.name ?? t('bp.folder.unfiled')}</span> : <select className="lib-folder-move field" aria-label={t('bp.folder.move', { name: d.name })} value={d.folderId ?? ''} onDoubleClick={e => e.stopPropagation()} onChange={e => game.moveDesign(id, e.target.value || undefined)}>

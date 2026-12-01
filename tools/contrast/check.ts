@@ -10,7 +10,10 @@ type RGBA = [number, number, number, number]
 
 export function readTokens(css = readFileSync(fileURLToPath(new URL('../../src/ui/styles/base.css', import.meta.url)), 'utf8')): Record<string, string> {
   const out: Record<string, string> = {}
-  for (const m of css.matchAll(/--([a-z0-9-]+):\s*([^;]+);/g)) if (!(m[1] in out)) out[m[1]] = m[2].trim()
+  // Apply both root declaration lists in source order, before any nested component rules.
+  for (const block of css.matchAll(/^:root(?::not\(\[data-skin\]\))?\s*\{([^{}]*)/gm)) {
+    for (const m of block[1].matchAll(/--([a-z0-9-]+):\s*([^;]+);/g)) out[m[1]] = m[2].trim()
+  }
   return out
 }
 
@@ -40,17 +43,21 @@ export function ratio(a: RGBA, b: RGBA): number {
 /** Minimum ratios: functional text (text-0…2, accents) 4.5:1; hints and placeholders (text-3) 3:1. text-deco is decoration only. */
 export const TIERS: Record<string, number> = {
   'text-0': 4.5, 'text-1': 4.5, 'gold': 4.5, 'ley': 4.5, 'warn': 4.5,
-  'text-2': 4.5, 'text-3': 3,
+  'text-2': 4.5, 'text-3': 3, 'desk-label': 4.5, 'desk-brass': 4.5, 'desk-focus': 4.5,
 }
 
 export function report(tokens = readTokens()) {
-  const page = parseColor(tokens['bg-0'])
-  const surfaces = { glass: over(parseColor(tokens['glass']), page), 'glass-hi': over(parseColor(tokens['glass-hi']), page), page }
+  const color = (key: string): RGBA => {
+    const value = tokens[key], alias = value.match(/^var\(--([\w-]+)\)$/)
+    return alias ? color(alias[1]) : parseColor(value)
+  }
+  const page = color('bg-0')
+  const surfaces: Record<string, RGBA> = { page }
+  for (const name of ['glass', 'glass-2', 'glass-hi', 'desk-selected']) surfaces[name] = over(color(name), page)
   const rows: { token: string; surface: string; ratio: number; min: number; ok: boolean }[] = []
   for (const [tok, min] of Object.entries(TIERS)) {
-    if (!tokens[tok]) continue
     for (const [name, bg] of Object.entries(surfaces)) {
-      const r = ratio(over(parseColor(tokens[tok]), bg), bg)
+      const r = ratio(over(color(tok), bg), bg)
       rows.push({ token: tok, surface: name, ratio: +r.toFixed(2), min, ok: r >= min })
     }
   }
