@@ -237,7 +237,10 @@ describe('cancellable startup simulation', () => {
     vi.stubGlobal('Worker', undefined)
     const g = deployed(), raw = serialize(g.state)
     const recent = createSaveSimulation()
-    expect((await recent.send({ kind: 'prepare', now: 1_000_000, raw })).production).toHaveLength(1); recent.dispose()
+    expect((await recent.send({ kind: 'prepare', now: 1_000_000, raw })).production).toHaveLength(1)
+    const handoff = await recent.send({ kind: 'handoff', now: 1_000_000, reuseDesigns: true })
+    expect(Object.keys(JSON.parse(handoff.raw).designs)).toEqual(g.state.designOrder)
+    recent.dispose()
     const offline = createSaveSimulation()
     await expect(offline.send({ kind: 'prepare', now: 10_000_000, raw, offline: true })).rejects.toThrow('requires background loading')
     offline.dispose()
@@ -268,13 +271,39 @@ it('resumes an unfinished cursor from a saved checkpoint without re-running inte
   const expected=new Game(deserialize(raw));expected.simulate(3600);expected.state.lastSeen=now
   let clock=0;vi.spyOn(performance,'now').mockImplementation(()=>clock+=101)
   let engine=new SaveSimulationEngine()
-  engine.compute({id:1,kind:'begin',raw,now,offline:true})
-  let reply=engine.compute({id:2,kind:'advance',now});expect(reply.progress!.done).toBeGreaterThan(0)
-  const completed=reply.progress!.done,saved=reply.raw
+  adoptSimulation(initial,engine.compute({id:1,kind:'begin',raw,now,offline:true}))
+  const library=initial.state.designs
+  let reply=engine.compute({id:2,kind:'advance',now,reuseDesigns:true});expect(reply.progress!.done).toBeGreaterThan(0)
+  expect(reply.reuseDesigns).toBe(true);expect(JSON.parse(reply.raw).designs).toEqual({})
+  adoptSimulation(initial,reply)
+  expect(initial.state.designs).toBe(library)
+  const completed=reply.progress!.done,saved=serialize(initial.state)
   engine=new SaveSimulationEngine();reply=engine.compute({id:3,kind:'begin',raw:saved,now:now+5000,offline:true})
   expect(reply.progress!.done).toBe(completed)
   for(let i=4;reply.progress;i++){reply=engine.compute({id:i,kind:'advance',now});expect(i).toBeLessThan(100)}
   expect(JSON.parse(reply.raw)).toEqual(JSON.parse(serialize(expected.state)))
+})
+
+it('sends a changed drawing even when its numeric revision stays the same',()=>{
+  const g=deployed(),engine=new SaveSimulationEngine(),now=g.state.lastSeen+3600_000
+  adoptSimulation(g,engine.compute({id:1,kind:'begin',raw:serialize(g.state),now,offline:true}))
+  const previous=g.state.designs.d2
+  const replace=(owner:Game)=>{
+    const design=owner.state.designs.d2
+    design.doc={...design.doc,nextSeq:design.doc.nextSeq+1}
+  }
+  Game.unlockChecks.push(replace)
+  try {
+    const reply=engine.compute({id:2,kind:'advance',now,reuseDesigns:true})
+    expect(reply.reuseDesigns).toBe(false)
+    adoptSimulation(g,reply)
+    expect(g.state.designs.d2.rev).toBe(previous.rev)
+    expect(g.state.designs.d2.doc.nextSeq).toBeGreaterThan(previous.doc.nextSeq)
+    const handoff=engine.compute({id:3,kind:'handoff',now,reuseDesigns:true})
+    expect(handoff.reuseDesigns).toBe(true)
+    adoptSimulation(g,handoff)
+    expect(JSON.parse(serialize(g.state)).designs).toEqual(JSON.parse(reply.raw).designs)
+  } finally { Game.unlockChecks.splice(Game.unlockChecks.indexOf(replace),1) }
 })
 
 it('never creates an offline cursor or counts preparation time for speedruns',()=>{

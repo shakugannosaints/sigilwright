@@ -1,7 +1,8 @@
 import type { Game, ProductionCacheEntry } from '../core/economy/game'
 import { serialize } from '../core/save/save'
+import { designLibraryKey } from '../core/save/parts'
 import { shellCacheSeed } from './shell/shellPreview'
-import { applyOnlineTick, onlineDesignKey, onlineTickKey, unpackOnlinePreparation, type OnlinePreparationReply } from './onlinePreparation'
+import { applyOnlineTick, onlineTickKey, unpackOnlinePreparation, type OnlinePreparationReply } from './onlinePreparation'
 
 export const ONLINE_PREPARATION_TIMEOUT = 60_000
 /** One speculative job; edits wait for its response rather than restarting a busy Worker. */
@@ -38,7 +39,7 @@ export class OnlinePreparationClient {
     if (completed) {
       this.completedTick = undefined
       if (this.g.state === completed.owner && this.g.revision === completed.revision &&
-          onlineDesignKey(this.g.state.designs) === completed.designs && onlineTickKey(this.g.state) === completed.key) {
+          designLibraryKey(this.g.state.designs) === completed.designs && onlineTickKey(this.g.state) === completed.key) {
         try {
           const rows = unpackOnlinePreparation(completed.reply.wire!)
           // Any economic edit cancels the patch. A concurrent editor-only change
@@ -56,7 +57,7 @@ export class OnlinePreparationClient {
   }
   private start(horizon: number, tick?: { onlineSeconds: number; at: number }) {
     const { state: owner, revision } = this.g, key = tick ? onlineTickKey(owner) : '', draft = tick ? JSON.stringify(owner.studioDraft) : ''
-    const designs = onlineDesignKey(owner.designs)
+    const designs = designLibraryKey(owner.designs)
     const reuseDesigns = !!this.worker && designs === this.workerDesigns
     const id = ++this.seq
     this.job = { id, owner, revision }
@@ -68,7 +69,7 @@ export class OnlinePreparationClient {
         clearTimeout(this.timer); this.timer = undefined; this.job = undefined
         this.workerDesigns = !data.error && typeof data.wire === 'string' ? designs : undefined
         if (this.g.state !== owner || this.g.revision !== revision) { this.changed(); return }
-        if (tick && (onlineTickKey(this.g.state) !== key || onlineDesignKey(this.g.state.designs) !== designs)) { this.changed(); return }
+        if (tick && (onlineTickKey(this.g.state) !== key || designLibraryKey(this.g.state.designs) !== designs)) { this.changed(); return }
         if (data.error || typeof data.wire !== 'string') { this.fail(data.error ?? 'Invalid online preparation'); return }
         if (tick) {
           if (typeof data.tick !== 'string') { this.fail('Invalid tick preparation'); return }

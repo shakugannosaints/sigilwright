@@ -2,7 +2,7 @@ import { Game, PREPARED_PRODUCTION_BYTES, type ProductionCacheEntry } from '../c
 import { restoreSaveSnapshot } from '../core/save/save'
 import { serialize } from '../core/save/save'
 import type { GameState } from '../core/economy/types'
-import type { SigilDoc } from '../core/sigil/types'
+import { designLibraryKey } from '../core/save/parts'
 import type { SpeedrunState } from '../core/economy/speedrun'
 import { adoptShellCaches, packShell, unpackShell, type ShellDisplay, type ShellPayload } from './shell/shellPreview'
 
@@ -12,19 +12,6 @@ interface TickPatch {
   changed: Record<string, unknown>; removed: string[]; events: { type: string; payload: unknown }[]
   invalidate?: 'stats' | 'flow'
   speedrun?: { start: number; meta: Omit<SpeedrunState, 'steps'>; steps: SpeedrunState['steps'] }
-}
-const documentIds = new WeakMap<SigilDoc, number>()
-let nextDocumentId = 0
-function documentId(doc: SigilDoc): number {
-  let id = documentIds.get(doc)
-  if (id === undefined) { id = ++nextDocumentId; documentIds.set(doc, id) }
-  return id
-}
-/** Published drawing bodies are immutable. Include metadata and historical editions,
- * including a replaced body whose numeric revision happens to match. */
-export function onlineDesignKey(designs: GameState['designs']): string {
-  return JSON.stringify(Object.entries(designs).map(([id, { doc, history, ...metadata }]) =>
-    [id, metadata, documentId(doc), history.map(({ doc, rev, at }) => [documentId(doc), rev, at])]))
 }
 /** Drawings are checked separately. Saving and editor selection may change during a job. */
 export function onlineTickKey(state: GameState): string {
@@ -87,7 +74,7 @@ export class OnlinePreparationEngine {
   }
   private tick(g: Game, request: OnlinePreparationRequest, start: number): OnlinePreparationReply {
     if (!Number.isFinite(request.onlineSeconds) || request.onlineSeconds! < 0) throw new Error('Invalid online clock')
-    const fieldKey = (key: string, value: unknown) => key === 'designs' ? onlineDesignKey(g.state.designs) : packShell(value)
+    const fieldKey = (key: string, value: unknown) => key === 'designs' ? designLibraryKey(g.state.designs) : packShell(value)
     const before = new Map(Object.entries(g.state).map(([key, value]) => [key, fieldKey(key, value)]))
     const initialRun = g.state.speedrun, initialSteps = initialRun?.steps.length ?? 0
     const events: TickPatch['events'] = [], emit = g.bus.emit.bind(g.bus), invalidate = g.invalidate.bind(g)

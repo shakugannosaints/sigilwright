@@ -12,10 +12,19 @@ export const times = (a: FlowAmount, b: FlowAmount): FlowAmount => typeof a === 
 /** Runtime-only provenance. Symbols never become resource keys or save data. */
 export const FLOW_DEPTHS: unique symbol = Symbol('amplifier depths')
 export type Flow = Record<ElementId, FlowAmount> & { [FLOW_DEPTHS]?: Map<number, Flow> }
-export const zeroFlow = (): Flow => Object.fromEntries(ELEMENTS.map(e => [e, 0])) as Flow
+const emptyChannels = Object.fromEntries(ELEMENTS.map(e => [e, 0])) as Flow
+export const zeroFlow = (): Flow => ({ ...emptyChannels })
 export const flowTotal = (f: Flow): FlowAmount => ELEMENTS.reduce<FlowAmount>((a, e) => plus(a, f[e] ?? 0), 0)
-const rawAdd = (a: Flow, b: Flow): Flow => Object.fromEntries(ELEMENTS.map(e => [e, plus(a[e] ?? 0, b[e] ?? 0)])) as Flow
-const rawScale = (a: Flow, s: FlowAmount): Flow => Object.fromEntries(ELEMENTS.map(e => [e, times(a[e] ?? 0, s)])) as Flow
+function rawAdd(a: Flow, b: Flow): Flow {
+  const out = zeroFlow()
+  for (const e of ELEMENTS) out[e] = plus(a[e] ?? 0, b[e] ?? 0)
+  return out
+}
+function rawScale(a: Flow, s: FlowAmount): Flow {
+  const out = zeroFlow()
+  for (const e of ELEMENTS) out[e] = times(a[e] ?? 0, s)
+  return out
+}
 export const flowDepths = (f: Flow): Map<number, Flow> => f[FLOW_DEPTHS] ?? new Map([[0, f]])
 const positive = (f: Flow) => ELEMENTS.some(e => typeof f[e] === 'number' ? f[e] > 0 : (f[e] as Decimal).gt(0))
 export function layeredFlow(layers: Map<number, Flow>): Flow {
@@ -56,8 +65,12 @@ export function amplifyFlow(input: Flow, limit: number, apply: (eligible: Flow) 
   const amplified = apply(eligible)
   for (const [n, f] of allowed) {
     const weight = attenuation ? amplifierChainWeight(n, attenuation.efficiency, attenuation.fullDepth) : 1
-    const out = Object.fromEntries(ELEMENTS.map(e => [e, new Decimal(eligible[e]).gt(0)
-      ? compact(new Decimal(f[e]).mul(new Decimal(amplified[e]).div(eligible[e]).pow(weight))) : 0])) as Flow
+    const out = zeroFlow()
+    for (const e of ELEMENTS) {
+      const amount = eligible[e]
+      if (typeof amount === 'number' ? amount > 0 : amount.gt(0))
+        out[e] = compact(new Decimal(f[e]).mul(new Decimal(amplified[e]).div(amount).pow(weight)))
+    }
     passed.set(n + 1, rawAdd(passed.get(n + 1) ?? zeroFlow(), out))
   }
   return { flow: layeredFlow(passed), eligible, blocked, depth: Math.max(1, ...[...flowDepths(input)].filter(([, f]) => positive(f)).map(([n]) => n + 1)) }

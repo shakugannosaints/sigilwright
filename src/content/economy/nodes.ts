@@ -114,7 +114,7 @@ defineNodeType({
         const coloredFraction = raw.gt(0) ? capacity.div(raw).add(paintFollow).min(1) : new Decimal(0)
         return scaleFlow(eligible, raw.gt(0) ? compact(coloredFraction.mul(m - 1).add(1)) : 1)
       }
-      const channels = ELEMENTS.map(e => {
+      const channels = ELEMENTS.filter(e => eligible[e] !== 0).map(e => {
         const unit = e === 'aether' ? env.aetherUnit ?? new Decimal(1) : env.unit
         const input = unit.mul(eligible[e])
         const base = follow > 0 ? input.min(baseCapacity.add(input.mul(follow))) : input.mul(fraction)
@@ -125,11 +125,13 @@ defineNodeType({
       // a single budget, allocated proportionally across the remaining channels.
       const extraBudget = capacity.sub(baseCapacity).add(raw.mul(paintFollow))
       const extraFraction = remaining.gt(0) ? extraBudget.div(remaining).clamp(0, 1) : new Decimal(0)
-      return Object.fromEntries(channels.map(({ e, unit, input, base, remaining }) => {
+      const output = zeroFlow()
+      for (const { e, unit, input, base, remaining } of channels) {
         const extra = amplifierElementMultiplier(a, e) - 1
         const amplified = base.add(remaining.mul(extraFraction))
-        return [e, compact(input.add(amplified.mul(extra)).div(unit))]
-      })) as Flow
+        output[e] = compact(input.add(amplified.mul(extra)).div(unit))
+      }
+      return output
     }, { efficiency: chainEfficiency, fullDepth: chainFullDepth })
     const amplified = result.flow
     const outTot = unitTotal(amplified, env)

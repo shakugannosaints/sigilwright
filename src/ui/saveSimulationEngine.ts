@@ -1,12 +1,15 @@
 import Decimal from 'break_eternity.js'
 import { Game, type CurveProofCacheEntry, type CurveScoreResult, type GeometryCacheEntry, type ProductionCacheEntry } from '../core/economy/game'
 import { deserialize, serialize } from '../core/save/save'
+import { designLibraryKey } from '../core/save/parts'
 import { packPreview, type PreviewResult } from './studio/preview'
 import { regionCacheStats } from '../core/geometry/regions'
 
 export interface SimulationRequest {
   id: number; kind: 'prepare' | 'tick' | 'handoff' | 'begin' | 'advance' | 'skip'; now: number
   raw?: string; offline?: boolean; waiting?:number; dt?: number; onlineSeconds?: number; absent?: number
+  /** The caller has adopted the preceding reply from this settlement. */
+  reuseDesigns?: boolean
 }
 type StoredProduction = Omit<ProductionCacheEntry, 'shape'> & { shape: Omit<ProductionCacheEntry['shape'], 'economy'> & {
   economy?: Omit<NonNullable<ProductionCacheEntry['shape']['economy']>, 'output' | 'geometricFour' | 'total'> & {
@@ -16,6 +19,8 @@ type StoredProduction = Omit<ProductionCacheEntry, 'shape'> & { shape: Omit<Prod
 export interface SimulationReply {
   timings?: Record<string, number>
   id: number; raw: string; at: number; production: StoredProduction[]
+  /** The snapshot takes its designs from the preceding checkpoint. */
+  reuseDesigns?: boolean
   geometry?: (Omit<GeometryCacheEntry, 'analysis'> & { preview: PreviewResult })[]
   curves?:CurveScoreResult[]
   report?: { seconds: number; capped: boolean; gains: Record<string, string>; skippedSeconds?: number }
@@ -52,6 +57,8 @@ export class SaveSimulationEngine {
     }
     const g = this.game
     if (!g) throw new Error('Missing simulation context')
+    const beforeDesigns = request.reuseDesigns && (request.kind === 'advance' || request.kind === 'handoff')
+      ? designLibraryKey(g.state.designs) : undefined
     this.events = []
     if(this.curveSeeds.length) {
       const seedAt=performance.now()
@@ -122,11 +129,12 @@ export class SaveSimulationEngine {
       preview: packPreview(0, { ...analysis, curveQuality: analysis.curveQuality ?? g.peekCurveQuality(row.doc) }) })) : undefined
     mark('geometryPack')
     const p=g.state.offlineProgress
-    const raw=serialize(g.state)
+    const reuseDesigns = beforeDesigns !== undefined && beforeDesigns === designLibraryKey(g.state.designs)
+    const raw = serialize(reuseDesigns ? { ...g.state, designs: {} } : g.state)
     mark('serialize')
     const after=regionCacheStats()
     Object.assign(timings,{total:performance.now()-start,regionHits:after.hits-before.hits,regionMisses:after.misses-before.misses,regionSolveMs:after.solveMs-before.solveMs})
-    return { timings, progress:p?{total:p.total,done:p.total-p.remaining}:undefined,id: request.id, raw, at: request.now, production, geometry,
+    return { timings, progress:p?{total:p.total,done:p.total-p.remaining}:undefined,id: request.id, raw, reuseDesigns, at: request.now, production, geometry,
       curves:handingOff?g.curveScoreSnapshot():undefined, report, events: this.events }
   }
 }

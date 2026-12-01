@@ -32,8 +32,26 @@ function touchComparison(memo: AngleMemo): void {
   if (lastComparison === memo) return
   comparisonWindows.delete(memo); comparisonWindows.set(memo, true); lastComparison = memo
 }
-const matchGroups = new WeakMap<SymmetryGeometry['shapes'], Map<string, number[]>>()
+const matchIndices = new WeakMap<SymmetryGeometry['shapes'], { groups: Map<string, number[]>; order: number[] }>()
 const inkIndices = new WeakMap<number[], Map<number, Map<string, number[]>>>()
+
+function matchIndex(shapes: SymmetryShape[]) {
+  const cached = matchIndices.get(shapes)
+  if (cached) return cached
+  const groups = new Map<string, number[]>()
+  shapes.forEach((s, i) => {
+    const key = matchClass(s), group = groups.get(key)
+    if (group) group.push(i)
+    else groups.set(key, [i])
+  })
+  // Start with the fewest possible targets. Local ink still precedes recursive
+  // references. Only the search order changes in this perfect-matching problem.
+  const order = [...groups.values()].sort((a, b) =>
+    Number(shapes[a[0]].prim === 'sub') - Number(shapes[b[0]].prim === 'sub') || a.length - b.length).flat()
+  const index = { groups, order }
+  matchIndices.set(shapes, index)
+  return index
+}
 
 /** Search likely identical ink first, then every original target. This is only
  * an ordering hint: collisions, boundary roundoff and primitive aliases cannot
@@ -165,12 +183,7 @@ export function geometryMatches(a: SymmetryGeometry, b: SymmetryGeometry, angle:
   touchComparison(memo)
   const cached = memo.get(key)
   if (cached !== undefined) return cached
-  let groups = matchGroups.get(b.shapes)
-  if (!groups) {
-    groups = new Map()
-    b.shapes.forEach((s, i) => { const key = matchClass(s), group = groups!.get(key) ?? []; group.push(i); groups!.set(key, group) })
-    matchGroups.set(b.shapes, groups)
-  }
+  const { groups } = matchIndex(b.shapes)
   const owners = new Map<number, number>()
   const xf = mirror ? xfReflect(angle / 2) : xfRotate(angle)
   const transformed = new Map<number, Params>()
@@ -180,25 +193,18 @@ export function geometryMatches(a: SymmetryGeometry, b: SymmetryGeometry, angle:
     if (!value) { value = contour(a.shapes[i].outline ? transformOutline(a.shapes[i].outline!, xf).curves : R.primitives.must(a.shapes[i].prim).geom(p).curves); transformedInk.set(i, value) }
     return value
   }
-  const candidateOrders = new Map<number, number[]>()
-  const candidatesFor = (i: number): number[] => {
-    const old = candidateOrders.get(i)
+  const hints = new Map<number, number[]>()
+  const candidatesFor = (i: number, group: number[]): number[] => {
+    const old = hints.get(i)
     if (old) return old
-    const source = a.shapes[i], group = groups.get(matchClass(source)) ?? []
-    if (source.prim !== 'sub' || !source.child) {
-      if (group.length < 48 || geom(source).curves.some(c => c.t === 'ray')) return group
-      let p = transformed.get(i)
-      if (!p) { p = R.primitives.must(source.prim).transform(source.p, xf); transformed.set(i, p) }
-      const likely = preferredInk(b, group, inkFor(i, p), tol)
-      if (!likely.length) return group
-      const preferred = new Set(likely), result = likely.concat(group.filter(j => !preferred.has(j)))
-      candidateOrders.set(i, result); return result
-    }
+    const source = a.shapes[i], child = source.prim === 'sub' ? source.child : undefined
+    if (!child && (group.length < 48 || geom(source).curves.some(c => c.t === 'ray'))) return group
     let p = transformed.get(i)
     if (!p) { p = R.primitives.must(source.prim).transform(source.p, xf); transformed.set(i, p) }
-    const likely = preferredReferences(b, source.child, p, tol), preferred = new Set(likely)
-    const result = likely.concat(group.filter(j => !preferred.has(j)))
-    candidateOrders.set(i, result); return result
+    const likely = child ? preferredReferences(b, child, p, tol) : preferredInk(b, group, inkFor(i, p), tol)
+    const candidates = likely.length ? likely : group
+    hints.set(i, candidates)
+    return candidates
   }
   // An augmenting path can revisit the same source/target pair many times.
   // Cache the exact predicate, including negative recursive child comparisons.
@@ -216,13 +222,16 @@ export function geometryMatches(a: SymmetryGeometry, b: SymmetryGeometry, angle:
     row.set(j, result); return result
   }
   const assign = (i: number, visited: Set<number>): boolean => {
-    const candidates = candidatesFor(i)
-    // Prefer a free target before displacing an existing match. This preserves
-    // the same bipartite-matching result without long, unnecessary reroute chains.
-    for (const j of candidates) if (!owners.has(j) && !visited.has(j) && matches(i, j)) {
-      visited.add(j); owners.set(j, i); return true
+    const group = groups.get(matchClass(a.shapes[i]))
+    if (!group) return false
+    const preferred = candidatesFor(i, group)
+    const free = (j: number) => !owners.has(j) && !visited.has(j) && matches(i, j)
+    // Most hints yield a free match. Only scan the rest of the group on a miss.
+    const target = preferred.find(free) ?? (preferred === group ? undefined : group.find(free))
+    if (target !== undefined) {
+      visited.add(target); owners.set(target, i); return true
     }
-    for (const j of candidates) {
+    for (const j of group) {
       if (visited.has(j) || !matches(i, j)) continue
       visited.add(j)
       const owner = owners.get(j)
@@ -230,11 +239,7 @@ export function geometryMatches(a: SymmetryGeometry, b: SymmetryGeometry, angle:
     }
     return false
   }
-  // Local ink can reject a transform without descending into any child. In a
-  // dense frame, late rays used to reject only after all nested matches had
-  // been retried at every depth. Source ordering cannot change a perfect match.
-  const sourceOrder = a.shapes.map((_s, i) => i).sort((i, j) => Number(a.shapes[i].prim === 'sub') - Number(a.shapes[j].prim === 'sub'))
-  const result = sourceOrder.every(i => assign(i, new Set()))
+  const result = matchIndex(a.shapes).order.every(i => assign(i, new Set()))
   // A recursive call may have retired this bucket while computing the result.
   touchComparison(memo)
   if (!memo.has(key)) comparisonSize++

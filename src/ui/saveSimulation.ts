@@ -1,6 +1,6 @@
 import Decimal from 'break_eternity.js'
 import { Game, type ProductionCacheEntry } from '../core/economy/game'
-import { deserialize } from '../core/save/save'
+import { restoreSaveSnapshot } from '../core/save/save'
 import { validateSynchronousSimulation } from '../core/save/validate'
 import { unpackPreview } from './studio/preview'
 import { SaveSimulationEngine, type SimulationReply, type SimulationRequest } from './saveSimulationEngine'
@@ -12,10 +12,11 @@ export const SAVE_SIMULATION_TIMEOUT_MS = 60_000
 
 export function adoptSimulation(g: Game, reply: SimulationReply): void {
   const guide = g.state.guide, lastSeen = g.state.lastSeen
-  const previous = g.state, next = deserialize(reply.raw)
+  const previous = g.state, next = restoreSaveSnapshot(reply.raw)
   // Keep immutable library identities so ordinary autosaves still capture only changed records.
   const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
   for (const [id, d] of Object.entries(next.designs)) if (previous.designs[id] && same(previous.designs[id], d)) next.designs[id] = previous.designs[id]
+  if (reply.reuseDesigns) next.designs = previous.designs
   if (same(next.designOrder, previous.designOrder)) next.designOrder = previous.designOrder
   if (same(next.studioDraft, previous.studioDraft)) next.studioDraft = previous.studioDraft
   next.album = next.album.map((entry, i) => same(entry, previous.album[i]) ? previous.album[i] : entry)
@@ -77,7 +78,8 @@ export function createSaveSimulation() {
     if (engine) {
       if (raw === undefined) throw new Error('Missing simulation save')
       validateSynchronousSimulation(raw, request.kind === 'skip' ? 0 : JSON.parse(raw).offlineProgress?.remaining ?? request.absent ?? (request.offline ? Math.max(0, (request.now - JSON.parse(raw).lastSeen) / 1000) : request.dt ?? 0))
-      const result = engine.compute({ ...request, id: ++sequence }); raw = result.raw
+      // The next synchronous size/work check needs the complete save.
+      const result = engine.compute({ ...request, id: ++sequence, reuseDesigns: false }); raw = result.raw
       return result
     }
     return new Promise((resolve, reject) => {

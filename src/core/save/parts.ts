@@ -1,4 +1,5 @@
 import type { GameState } from '../economy/types'
+import type { SigilDoc } from '../sigil/types'
 import { serialize } from './save'
 import { checkSaveText, SAVE_TEXT_LIMIT } from './limits'
 
@@ -7,6 +8,20 @@ export interface SaveImage extends SaveParts { records: Record<string, string>; 
 export interface SavePatch extends SaveImage { slot: number }
 export const journalKey = (slot: number) => `sigilwright.save.journal.slot${slot}.v1`
 export const BACKEND_KEY = 'sigilwright.save.backend.v1'
+
+const documentIds = new WeakMap<SigilDoc, number>()
+let nextDocumentId = 0
+function documentId(doc: SigilDoc): number {
+  let id = documentIds.get(doc)
+  if (id === undefined) { id = ++nextDocumentId; documentIds.set(doc, id) }
+  return id
+}
+/** Published bodies are immutable. Include metadata and historical editions so
+ * even a replacement with the same numeric revision invalidates the signature. */
+export function designLibraryKey(designs: GameState['designs']): string {
+  return JSON.stringify(Object.entries(designs).map(([id, { doc, history, ...metadata }]) =>
+    [id, metadata, documentId(doc), history.map(({ doc, rev, at }) => [documentId(doc), rev, at])]))
+}
 
 /** Compare immutable geometry by identity; mutable scalar metadata by value. */
 export class SavePartsBuilder {

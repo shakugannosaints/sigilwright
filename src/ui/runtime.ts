@@ -655,7 +655,7 @@ export async function enterPreparedGame():Promise<boolean> {
       while(reply.progress) {
         setEntryProgress({phase:'offline',...reply.progress,startedAt,skipRequested:entrySkipRequested})
         const skipping=entrySkipRequested
-        reply=await owner.send({kind:skipping?'skip':'advance',raw:skipping?entrySkipSnapshot:undefined,now:entryAt})
+        reply=await owner.send({kind:skipping?'skip':'advance',raw:skipping?entrySkipSnapshot:undefined,now:entryAt,reuseDesigns:!skipping})
         if(!skipping&&entrySkipSnapshot)reply=await owner.send({kind:'skip',raw:entrySkipSnapshot,now:entryAt})
         await checkpoint(reply)
         if(entrySkipRequested)entrySkipSnapshot=undefined
@@ -672,7 +672,7 @@ export async function enterPreparedGame():Promise<boolean> {
       break
     }
     setEntryProgress({phase:'handoff',done:1,total:1,startedAt})
-    reply=await owner.send({kind:'handoff',now:entryAt})
+    reply=await owner.send({kind:'handoff',now:entryAt,reuseDesigns:true})
     await checkpoint(reply)
     current.state.lastSeen=entryAt
     awaitingEntry=false;preparedGame=current
