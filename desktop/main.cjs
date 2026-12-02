@@ -14,7 +14,7 @@ const profileArg = process.argv.find(arg => arg.startsWith('--user-data-dir='))
 const profile = profileArg ? resolve(profileArg.slice('--user-data-dir='.length)) : join(app.getPath('appData'), spacewar ? 'Sigilwright Spacewar' : 'Sigilwright')
 mkdirSync(profile, { recursive: true })
 app.setPath('userData', profile)
-app.setAppUserModelId('Sigilwright')
+if (process.platform === 'win32') app.setAppUserModelId('Sigilwright')
 protocol.registerSchemesAsPrivileged([{ scheme: 'sigilwright', privileges: {
   standard: true, secure: true, supportFetchAPI: true, corsEnabled: true, stream: true,
 } }])

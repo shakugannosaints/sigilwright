@@ -41,6 +41,14 @@ jobs:
       - name: Build and package desktop app
         shell: bash
         run: pnpm desktop:package "$RUNNER_TEMP/Sigilwright"
+      - name: Launch the packaged game
+        shell: bash
+        run: |
+          if [[ "$RUNNER_OS" == Linux ]]; then
+            xvfb-run -a node scripts/smoke-desktop.mjs "$RUNNER_TEMP/Sigilwright"
+          else
+            node scripts/smoke-desktop.mjs "$RUNNER_TEMP/Sigilwright"
+          fi
       - name: Archive Windows executable and resources
         if: runner.os == 'Windows'
         shell: pwsh
