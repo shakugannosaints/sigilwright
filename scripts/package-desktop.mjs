@@ -17,11 +17,11 @@ const { version } = require('../package.json')
 const executable = require('electron')
 const { values, positionals: [destination] } = parseArgs({
   allowPositionals: true,
-  options: { 'steam-sdk': { type: 'string' }, spacewar: { type: 'boolean' } },
+  options: { 'steam-sdk': { type: 'string' } },
 })
-if (values.spacewar && !values['steam-sdk']) throw new Error('--spacewar requires --steam-sdk')
-if (values['steam-sdk'] && (!windows || arch !== 'x64')) throw new Error('--steam-sdk requires Windows x64')
-const variant = values.spacewar ? 'spacewar-x64' : `${windows ? 'win' : platform}-${arch}`
+const sdk = values['steam-sdk'] && resolve(values['steam-sdk'])
+if (sdk && !mac && arch !== 'x64') throw new Error('Steamworks builds for Windows and Linux require x64')
+const variant = `${sdk ? 'steam-' : ''}${windows ? 'win' : platform}-${arch}`
 const outputParent = windows && existsSync('F:/temp/codex') ? 'F:/temp/codex' : tmpdir()
 const target = destination ? resolve(destination) : mkdtempSync(join(outputParent, `Sigilwright-${version}-${variant}-`))
 if (destination) mkdirSync(target)
@@ -40,6 +40,23 @@ copyFileSync(join(root, 'LICENSE'), join(app, 'LICENSE'))
 writeFileSync(join(app, 'package.json'), JSON.stringify({
   name: 'sigilwright', productName: 'Sigilwright', version, license: 'AGPL-3.0-only', main: 'desktop/main.cjs',
 }))
+
+const steam = mac ? join(contents, 'MacOS') : join(resources, 'steam')
+const steamLib = mac ? 'libsteam_api.dylib' : 'libsteam_api.so'
+if (sdk) {
+  if (windows) {
+    mkdirSync(steam)
+    execFileSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', join(root, 'scripts', 'build-steam-helper.ps1'),
+      '-SteamworksSdk', sdk, '-Destination', steam], { stdio: 'inherit' })
+  } else {
+    mkdirSync(steam, { recursive: true })
+    const library = join(steam, steamLib)
+    copyFileSync(join(sdk, 'redistributable_bin', mac ? 'osx' : 'linux64', steamLib), library)
+    const flags = mac ? ['-mmacosx-version-min=13.0'] : ['-pthread', '-Wl,-rpath,$ORIGIN']
+    execFileSync('c++', ['-std=c++17', '-O2', ...flags, '-I', join(sdk, 'public'),
+      join(root, 'desktop', 'steam-helper.cpp'), library, '-o', join(steam, 'SigilwrightSteam')], { stdio: 'inherit' })
+  }
+}
 
 if (windows) {
   const { rcedit } = await import('rcedit')
@@ -62,13 +79,6 @@ if (windows) {
     icon: join(desktop, 'icon.ico'), 'file-version': version, 'product-version': version,
     'version-string': { ProductName: 'Sigilwright', FileDescription: 'Sigilwright', OriginalFilename: 'Sigilwright.exe' },
   })
-  if (values['steam-sdk']) {
-    const steam = join(resources, 'steam')
-    mkdirSync(steam)
-    execFileSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', join(root, 'scripts', 'build-steam-helper.ps1'),
-      '-SteamworksSdk', resolve(values['steam-sdk']), '-Destination', steam], { stdio: 'inherit' })
-    if (values.spacewar) writeFileSync(join(target, 'steam_appid.txt'), '480\n')
-  }
 } else if (mac) {
   const plist = join(contents, 'Info.plist')
   for (const notice of ['LICENSE', 'LICENSES.chromium.html']) {
@@ -101,6 +111,10 @@ if (windows) {
   // Sign embedded code before sealing the outer application bundle.
   for (const name of embedded.filter(name => name.endsWith('.framework'))) sign(join(frameworks, name))
   for (const name of embedded.filter(name => name.endsWith('.app'))) sign(join(frameworks, name), true)
+  if (sdk) {
+    sign(join(steam, steamLib))
+    sign(join(steam, 'SigilwrightSteam'))
+  }
   sign(bundle, true)
   execFileSync('/usr/bin/codesign', ['--verify', '--deep', '--strict', bundle], { stdio: 'inherit' })
 } else {

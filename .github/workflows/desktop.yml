@@ -6,6 +6,11 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      steam:
+        description: Build the SteamPipe depot ZIPs for App 5797700
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -15,6 +20,8 @@ jobs:
     name: ${{ matrix.target }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 25
+    env:
+      ARTIFACT: ${{ inputs.steam && format('Sigilwright-steam-{0}.zip', matrix.target) || matrix.archive }}
     strategy:
       fail-fast: false
       matrix:
@@ -38,16 +45,34 @@ jobs:
           node-version: '24'
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Build and package desktop app
-        shell: bash
-        run: pnpm desktop:package "$RUNNER_TEMP/Sigilwright"
-      - name: Launch the packaged game
+      - name: Prepare Steamworks build inputs
+        if: inputs.steam
         shell: bash
         run: |
+          curl --fail --location --retry 3 https://static.crates.io/crates/steamworks-sys/steamworks-sys-0.12.0.crate -o sdk.crate
+          node --input-type=module -e 'import {createHash} from "node:crypto"; import {readFileSync} from "node:fs"; const expected="9e8ebb529945aa36439c2e94d613d38509da09677f2aa0c7f4b3a9cd9057d529"; if (createHash("sha256").update(readFileSync("sdk.crate")).digest("hex") !== expected) throw Error("Steamworks archive checksum mismatch")'
+          tar -xzf sdk.crate -C "$RUNNER_TEMP" steamworks-sys-0.12.0/lib/steam
+      - name: Build and package desktop app
+        shell: bash
+        env:
+          STEAM_BUILD: ${{ inputs.steam || false }}
+        run: |
+          args=()
+          if [[ "$STEAM_BUILD" == true ]]; then
+            args=(--steam-sdk "$RUNNER_TEMP/steamworks-sys-0.12.0/lib/steam")
+          fi
+          pnpm desktop:package "$RUNNER_TEMP/Sigilwright" "${args[@]}"
+      - name: Launch the packaged game
+        shell: bash
+        env:
+          STEAM_BUILD: ${{ inputs.steam || false }}
+        run: |
+          args=()
+          if [[ "$STEAM_BUILD" == true ]]; then args=(--steam); fi
           if [[ "$RUNNER_OS" == Linux ]]; then
-            xvfb-run -a node scripts/smoke-desktop.mjs "$RUNNER_TEMP/Sigilwright"
+            xvfb-run -a node scripts/smoke-desktop.mjs "$RUNNER_TEMP/Sigilwright" "${args[@]}"
           else
-            node scripts/smoke-desktop.mjs "$RUNNER_TEMP/Sigilwright"
+            node scripts/smoke-desktop.mjs "$RUNNER_TEMP/Sigilwright" "${args[@]}"
           fi
       - name: Archive Windows executable and resources
         if: runner.os == 'Windows'
@@ -57,21 +82,29 @@ jobs:
           if (!(Test-Path (Join-Path $package 'Sigilwright.exe') -PathType Leaf)) {
             throw 'Missing Sigilwright.exe'
           }
-          & "$env:SystemRoot\System32\tar.exe" -a -cf "$env:RUNNER_TEMP/${{ matrix.archive }}" -C $env:RUNNER_TEMP Sigilwright
+          if ("${{ inputs.steam }}" -eq 'true') {
+            & "$env:SystemRoot\System32\tar.exe" -a -cf "$env:RUNNER_TEMP/$env:ARTIFACT" -C $package .
+          } else {
+            & "$env:SystemRoot\System32\tar.exe" -a -cf "$env:RUNNER_TEMP/$env:ARTIFACT" -C $env:RUNNER_TEMP Sigilwright
+          }
       - name: Archive Linux executable and resources
         if: runner.os == 'Linux'
         run: |
           test -x "$RUNNER_TEMP/Sigilwright/sigilwright"
-          tar -czf "$RUNNER_TEMP/${{ matrix.archive }}" -C "$RUNNER_TEMP" Sigilwright
+          if [[ "$ARTIFACT" == *.zip ]]; then
+            (cd "$RUNNER_TEMP/Sigilwright" && zip -qry "$RUNNER_TEMP/$ARTIFACT" .)
+          else
+            tar -czf "$RUNNER_TEMP/$ARTIFACT" -C "$RUNNER_TEMP" Sigilwright
+          fi
       - name: Archive macOS app bundle
         if: runner.os == 'macOS'
         run: |
           package="$RUNNER_TEMP/Sigilwright/Sigilwright.app"
           test -x "$package/Contents/MacOS/Sigilwright"
-          ditto -c -k --sequesterRsrc --keepParent "$package" "$RUNNER_TEMP/${{ matrix.archive }}"
+          ditto -c -k --sequesterRsrc --keepParent "$package" "$RUNNER_TEMP/$ARTIFACT"
       - uses: actions/upload-artifact@v7
         with:
-          path: ${{ runner.temp }}/${{ matrix.archive }}
+          path: ${{ runner.temp }}/${{ env.ARTIFACT }}
           archive: false
           if-no-files-found: error
           retention-days: 14

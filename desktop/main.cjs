@@ -7,11 +7,9 @@ const { createSteamBridge } = require('./steam.cjs')
 const origin = 'sigilwright://game/'
 const root = join(__dirname, '..', 'dist')
 const installDir = join(process.resourcesPath, '..')
-const testAppId = join(installDir, 'steam_appid.txt')
-const spacewar = existsSync(testAppId) && readFileSync(testAppId, 'utf8').trim() === '480'
 app.setName('Sigilwright')
 const profileArg = process.argv.find(arg => arg.startsWith('--user-data-dir='))
-const profile = profileArg ? resolve(profileArg.slice('--user-data-dir='.length)) : join(app.getPath('appData'), spacewar ? 'Sigilwright Spacewar' : 'Sigilwright')
+const profile = profileArg ? resolve(profileArg.slice('--user-data-dir='.length)) : join(app.getPath('appData'), 'Sigilwright')
 mkdirSync(profile, { recursive: true })
 app.setPath('userData', profile)
 if (process.platform === 'win32') app.setAppUserModelId('Sigilwright')
@@ -45,7 +43,8 @@ else app.whenReady().then(async () => {
   const x = Math.max(area.x, Math.min(saved.bounds?.x ?? area.x + Math.floor((area.width - width) / 2), area.x + area.width - width))
   const y = Math.max(area.y, Math.min(saved.bounds?.y ?? area.y + Math.floor((area.height - height) / 2), area.y + area.height - height))
   Menu.setApplicationMenu(null)
-  const steamHelper = join(process.resourcesPath, 'steam', 'SigilwrightSteam.exe')
+  const steamDir = process.platform === 'darwin' ? join(installDir, 'MacOS') : join(process.resourcesPath, 'steam')
+  const steamHelper = join(steamDir, process.platform === 'win32' ? 'SigilwrightSteam.exe' : 'SigilwrightSteam')
   const steam = existsSync(steamHelper) ? createSteamBridge(steamHelper, installDir) : undefined
   const win = new BrowserWindow({ width, height, x, y, minWidth: Math.min(840, width), minHeight: Math.min(540, height),
     title: 'Sigilwright', backgroundColor: '#0b0e1a', show: false,

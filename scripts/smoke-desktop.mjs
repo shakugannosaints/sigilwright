@@ -1,3 +1,4 @@
+import { spawnSync } from 'node:child_process'
 import { mkdtemp, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
@@ -10,6 +11,19 @@ const entry = {
   linux: 'sigilwright',
   darwin: 'Sigilwright.app/Contents/MacOS/Sigilwright',
 }[process.platform]
+if (process.argv.includes('--steam')) {
+  const helper = {
+    win32: 'resources/steam/SigilwrightSteam.exe',
+    linux: 'resources/steam/SigilwrightSteam',
+    darwin: 'Sigilwright.app/Contents/MacOS/SigilwrightSteam',
+  }[process.platform]
+  const result = spawnSync(resolve(packageDir, helper), [], { input: '', encoding: 'utf8', timeout: 15_000 })
+  if (result.error) throw result.error
+  if (result.status !== 1 || !result.stdout.includes('"error":"Steamworks initialization failed"')) {
+    throw new Error(`Steamworks helper did not start as expected without Steam: ${result.stderr || result.stdout}`)
+  }
+  console.log('The packaged Steamworks helper loaded its platform library.')
+}
 const profile = await mkdtemp(join(tmpdir(), 'sigilwright-desktop-smoke-'))
 let app
 try {

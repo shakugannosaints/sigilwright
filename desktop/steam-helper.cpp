@@ -9,6 +9,7 @@
 
 namespace {
 constexpr int maxWorkBytes = 65536;
+constexpr AppId_t sigilwrightAppId = 5797700;
 
 template <typename Result>
 Result waitFor(SteamAPICall_t call) {
@@ -143,6 +144,11 @@ std::string execute(const std::vector<std::string>& args) {
 int main() {
     if (!SteamAPI_Init()) {
         std::cout << R"({"error":"Steamworks initialization failed"})" << std::endl;
+        return 1;
+    }
+    if (SteamUtils()->GetAppID() != sigilwrightAppId) {
+        std::cout << R"({"error":"Steamworks App ID does not match 5797700"})" << std::endl;
+        SteamAPI_Shutdown();
         return 1;
     }
     std::string line;

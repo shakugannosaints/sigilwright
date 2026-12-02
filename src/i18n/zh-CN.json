@@ -190,6 +190,7 @@
  "about.made": "共同制作",
  "about.made.who": "Manus（AI 智能体）· 程序、美术、音乐与数值",
  "about.tech": "技术",
+ "about.source": "源码仓库",
  "about.tech.list": "TypeScript · React · SVG · Web Audio",
  "album.at": "收录于 {t}",
  "album.candidate": "候选作品",
