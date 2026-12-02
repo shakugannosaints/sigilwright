@@ -1,13 +1,20 @@
+.modal.weekly-modal .modal-body { display: flex; flex-direction: column; overflow: hidden; padding: 0; }
+.weekly-panel { display: flex; flex-direction: column; min-height: 0; }
+.weekly-scroll { min-height: 0; overflow: auto; overscroll-behavior: contain; touch-action: pan-y; padding: 16px 18px 18px; }
 .weekly-panel h3 { margin: 0; font: inherit; font-weight: 700; }
 .weekly-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
 .weekly-header p { margin: .4rem 0 0; }
-.weekly-status { min-height: 1.5em; margin-block: .7rem; }
-.weekly-columns { display: grid; grid-template-columns: minmax(14rem, 1fr) minmax(18rem, 1.45fr); gap: 1.4rem; }
+.weekly-columns { display: grid; grid-template-columns: minmax(14rem, 1fr) minmax(18rem, 1.45fr); gap: 1.4rem; margin-top: 1rem; }
 .weekly-brief { padding-inline-end: 1rem; border-inline-end: 1px solid var(--line); }
 .weekly-brief dl { display: grid; grid-template-columns: auto 1fr; gap: .45rem .8rem; margin: 0 0 1.1rem; }
 .weekly-brief dd { margin: 0; }
 .weekly-brief dt { opacity: .7; }
-.weekly-picker { display: grid; gap: .4rem; margin-bottom: .8rem; }
+.weekly-footer { flex: none; }
+.weekly-status:not(:empty), .weekly-submit { padding: .625rem 18px; border-top: 1px solid var(--line-soft); }
+.weekly-status:not(:empty) + .weekly-submit { border-top: 0; padding-top: 0; }
+.weekly-submit { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .5rem .75rem; }
+.weekly-submit > button { flex: none; margin-inline-start: auto; }
+.weekly-picker { display: grid; flex: 1 1 12rem; min-width: 0; gap: .4rem; }
 .weekly-picker select { width: 100%; padding: .4rem .5rem; color: inherit; background: var(--panel); }
 .weekly-standings table { width: 100%; border-collapse: collapse; }
 .weekly-standings th, .weekly-standings td { padding: .4rem; text-align: start; border-bottom: 1px solid var(--line); }
@@ -15,6 +22,7 @@
 .weekly-work { display: grid; justify-items: center; gap: .3rem; margin: .8rem 0; }
 .weekly-work svg { max-width: 100%; height: auto; }
 @media (max-width: 720px) {
+  .weekly-scroll, .weekly-status:not(:empty), .weekly-submit { padding-inline: 14px; }
   .weekly-columns { grid-template-columns: minmax(0, 1fr); }
   .weekly-brief { padding: 0 0 1rem; border-inline-end: 0; border-bottom: 1px solid var(--line); }
 }

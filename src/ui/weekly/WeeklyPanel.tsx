@@ -151,30 +151,23 @@ export function WeeklyPanel({ steam }: { steam: SteamWeekly }) {
   const points = (score: number) => (score / WEEKLY_SCORE_SCALE).toLocaleString(locale, { maximumFractionDigits: 3 })
   const date = (seconds: number) => new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(seconds * 1000)
   const visible = visibleWeeklyRows(rows, votes)
+  const designIds = owner.state.designOrder
   return <section className="weekly-panel" aria-busy={busy}>
-    <header className="weekly-header">
-      {trial && <div>
-        <h3>{t('weekly.objective.' + trial.objective.kind)}</h3>
-        <p className="dim"><time dateTime={new Date(trial.start * 1000).toISOString()}>{date(trial.start)}</time> – <time dateTime={new Date(trial.end * 1000).toISOString()}>{date(trial.end)}</time></p>
-      </div>}
-      <button className="btn" disabled={busy} onClick={() => void run(load)}>{t('weekly.refresh')}</button>
-    </header>
-    <div className="weekly-status" role="status">{busy ? t('weekly.loading') : notice ? t(notice) : ''}</div>
-    {trial && <div className="weekly-columns">
-      <div className="weekly-brief">
-        <WeeklyRequirements trial={trial} busy={busy} failed={() => setNotice('weekly.cannotEnter')}
-          edit={() => void run(async () => { if (!await openWeeklyWorkshop(trial)) throw new Error('weekly.cannotEnter') })} />
-        <ExampleReveal key={trial.key} id={trial.id} label={t('weekly.reference')}>{() => <WeeklyReference trial={trial} copy={reference =>
-          void run(async () => { if (!await openWeeklyWorkshop(trial, reference)) throw new Error('weekly.cannotEnter') })} />}</ExampleReveal>
-        {canChoose && <>
-          <label className="weekly-picker">
-            {t(workshop ? 'weekly.choose' : 'weekly.chooseSaved')}
-            <select value={design} disabled={busy || !owner.state.designOrder.length} onChange={e => setDesign(e.target.value)}>
-              <option value="">{t('weekly.choosePlaceholder')}</option>
-              {owner.state.designOrder.map(id => <option key={id} value={id}>{owner.state.designs[id].name}</option>)}
-            </select>
-          </label>
-          {!owner.state.designOrder.length && <p className="dim">{t(workshop ? 'weekly.noDesign' : 'weekly.noSavedDesign')}</p>}
+    <div className="weekly-scroll">
+      <header className="weekly-header">
+        {trial && <div>
+          <h3>{t('weekly.objective.' + trial.objective.kind)}</h3>
+          <p className="dim"><time dateTime={new Date(trial.start * 1000).toISOString()}>{date(trial.start)}</time> – <time dateTime={new Date(trial.end * 1000).toISOString()}>{date(trial.end)}</time></p>
+        </div>}
+        <button className="btn" disabled={busy} onClick={() => void run(load)}>{t('weekly.refresh')}</button>
+      </header>
+      {trial && <div className="weekly-columns">
+        <div className="weekly-brief">
+          <WeeklyRequirements trial={trial} busy={busy} failed={() => setNotice('weekly.cannotEnter')}
+            edit={() => void run(async () => { if (!await openWeeklyWorkshop(trial)) throw new Error('weekly.cannotEnter') })} />
+          <ExampleReveal key={trial.key} id={trial.id} label={t('weekly.reference')}>{() => <WeeklyReference trial={trial} copy={reference =>
+            void run(async () => { if (!await openWeeklyWorkshop(trial, reference)) throw new Error('weekly.cannotEnter') })} />}</ExampleReveal>
+          {canChoose && !designIds.length && <p className="dim">{t(workshop ? 'weekly.noDesign' : 'weekly.noSavedDesign')}</p>}
           {candidate && ('error' in candidate ? <p className="warn">{t(candidate.error)}</p> : <>
             <WeeklyMeasurements trial={trial} judged={candidate} />
             {candidate.violations.length
@@ -182,23 +175,35 @@ export function WeeklyPanel({ steam }: { steam: SteamWeekly }) {
               : candidate.score !== null && <p>{t('weekly.production', { value: points(candidate.score) })}</p>}
             <WorkPreview bundle={candidate.bundle} />
           </>)}
-          <button className="btn primary" disabled={busy || !candidate || 'error' in candidate || candidate.score === null}
-            onClick={submit}>{t('weekly.submit')}</button>
-        </>}
-      </div>
-      <div className="weekly-standings">
-        <h3>{t('weekly.leaderboard')}</h3>
-        <p className="dim">{t('weekly.threshold', { count: WEEKLY_REPORT_THRESHOLD })}</p>
-        {!visible.length && !busy && <p className="dim">{t('weekly.empty')}</p>}
-        {!!visible.length && <table>
-          <thead><tr><th scope="col">{t('weekly.rank')}</th><th scope="col">{t('weekly.player')}</th><th scope="col">{t('weekly.rate')}</th><th scope="col">{t('weekly.work')}</th></tr></thead>
-          <tbody>{visible.map(row => <tr key={weeklyScoreKey(row)}>
-            <td className="mono">{row.rank}</td><td>{row.name && row.name !== '[unknown]' ? row.name : row.steamId}</td><td className="mono">×{points(row.score)}</td>
-            <td><button className="btn sm" disabled={busy || row.attachment === '0'} onClick={() => viewWork(row)}>{t('weekly.view')}</button></td>
-          </tr>)}</tbody>
-        </table>}
-        {selected?.bundle && visible.some(row => weeklyScoreKey(row) === weeklyScoreKey(selected.row)) && <WorkPreview bundle={selected.bundle} />}
-      </div>
-    </div>}
+        </div>
+        <div className="weekly-standings">
+          <h3>{t('weekly.leaderboard')}</h3>
+          <p className="dim">{t('weekly.threshold', { count: WEEKLY_REPORT_THRESHOLD })}</p>
+          {!visible.length && !busy && <p className="dim">{t('weekly.empty')}</p>}
+          {!!visible.length && <table>
+            <thead><tr><th scope="col">{t('weekly.rank')}</th><th scope="col">{t('weekly.player')}</th><th scope="col">{t('weekly.rate')}</th><th scope="col">{t('weekly.work')}</th></tr></thead>
+            <tbody>{visible.map(row => <tr key={weeklyScoreKey(row)}>
+              <td className="mono">{row.rank}</td><td>{row.name && row.name !== '[unknown]' ? row.name : row.steamId}</td><td className="mono">×{points(row.score)}</td>
+              <td><button className="btn sm" disabled={busy || row.attachment === '0'} onClick={() => viewWork(row)}>{t('weekly.view')}</button></td>
+            </tr>)}</tbody>
+          </table>}
+          {selected?.bundle && visible.some(row => weeklyScoreKey(row) === weeklyScoreKey(selected.row)) && <WorkPreview bundle={selected.bundle} />}
+        </div>
+      </div>}
+    </div>
+    <footer className="weekly-footer">
+      <div className="weekly-status" role="status">{busy ? t('weekly.loading') : notice ? t(notice) : ''}</div>
+      {trial && canChoose && <div className="weekly-submit">
+        <label className="weekly-picker">
+          {t(workshop ? 'weekly.choose' : 'weekly.chooseSaved')}
+          <select value={design} disabled={busy || !designIds.length} onChange={e => setDesign(e.target.value)}>
+            <option value="">{t('weekly.choosePlaceholder')}</option>
+            {designIds.map(id => <option key={id} value={id}>{owner.state.designs[id].name}</option>)}
+          </select>
+        </label>
+        <button className="btn primary" disabled={busy || !candidate || 'error' in candidate || candidate.score === null}
+          onClick={submit}>{t('weekly.submit')}</button>
+      </div>}
+    </footer>
   </section>
 }

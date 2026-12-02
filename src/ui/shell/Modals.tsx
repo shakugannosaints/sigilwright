@@ -605,7 +605,7 @@ export function Modals() {
   </Shell>
   if (m.kind === 'save-recovery') return <SaveRecoveryModal onClose={close}/>
   if (m.kind === 'save-compatibility') return <Shell title={t('save.compatibility.title')} onClose={close} wide><SaveCompatibilityPanel raw={m.raw} sourceSlot={m.sourceSlot} onClose={close}/></Shell>
-  if (m.kind === 'weekly' && desktop?.steam) return <Shell title={t('weekly.title')} onClose={close} wide>
+  if (m.kind === 'weekly' && desktop?.steam) return <Shell title={t('weekly.title')} onClose={close} wide className="weekly-modal">
     <Suspense fallback={<p role="status">{t('nav.loading')}</p>}><Weekly steam={desktop.steam} /></Suspense>
   </Shell>
   if (m.kind === 'speedrun') return <Shell title={t('speedrun.name')} onClose={close} wide><SpeedrunPanel /></Shell>
