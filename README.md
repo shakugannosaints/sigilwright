@@ -30,6 +30,8 @@ pnpm smoke
 
 `pnpm smoke` 使用已构建的 `dist`，在独立浏览器上下文中验证桌面新档绘图、保存、蓝图生产和刷新恢复，并保存截图与结构化结果。浏览器检查的具体配置及证据范围见 [验证基线](docs/reviews/2026-10-24/validation-baseline/README.md)。
 
+在 Windows、Linux 或 macOS 上运行 `pnpm desktop:package`，可打包与当前机器架构匹配的独立桌面版。GitHub Actions 为 Windows x64、Linux x64 和 macOS Apple Silicon 自动生成可下载的桌面包。macOS CI 包使用本地签名，未经过 Apple 公证。
+
 ## 代码入口
 
 - src/core：几何分析、生产结算、蓝图、配色与存档。
@@ -41,4 +43,6 @@ pnpm smoke
 
 含三维进度或作品的旧存档默认阻止直接载入并保留原始数据；可用支持相应内容的旧版打开，或明确选择兼容恢复、预览后写入目标存档位。不支持的内容随原始档案封存，可再次导出。二维存档与 SWDP1／SWD1 阵图分享继续兼容。
 
-字体与音频说明见 [第三方资源说明](public/licenses/NOTICE.txt)。
+## 许可证
+
+项目源码采用 [GNU AGPL 3.0](LICENSE)。字体、音频和其他第三方资源遵循各自的许可证，详见 [第三方资源说明](public/licenses/NOTICE.txt)。

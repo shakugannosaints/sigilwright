@@ -1,0 +1,69 @@
+name: Desktop builds
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    name: ${{ matrix.target }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: windows-x64
+            runner: windows-2025
+            archive: Sigilwright-windows-x64.zip
+          - target: linux-x64
+            runner: ubuntu-24.04
+            archive: Sigilwright-linux-x64.tar.gz
+          - target: macos-arm64
+            runner: macos-15
+            archive: Sigilwright-macos-arm64.zip
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Build and package desktop app
+        shell: bash
+        run: pnpm desktop:package "$RUNNER_TEMP/Sigilwright"
+      - name: Archive Windows executable and resources
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $package = Join-Path $env:RUNNER_TEMP 'Sigilwright'
+          if (!(Test-Path (Join-Path $package 'Sigilwright.exe') -PathType Leaf)) {
+            throw 'Missing Sigilwright.exe'
+          }
+          & "$env:SystemRoot\System32\tar.exe" -a -cf "$env:RUNNER_TEMP/${{ matrix.archive }}" -C $env:RUNNER_TEMP Sigilwright
+      - name: Archive Linux executable and resources
+        if: runner.os == 'Linux'
+        run: |
+          test -x "$RUNNER_TEMP/Sigilwright/sigilwright"
+          tar -czf "$RUNNER_TEMP/${{ matrix.archive }}" -C "$RUNNER_TEMP" Sigilwright
+      - name: Archive macOS app bundle
+        if: runner.os == 'macOS'
+        run: |
+          package="$RUNNER_TEMP/Sigilwright/Sigilwright.app"
+          test -x "$package/Contents/MacOS/Sigilwright"
+          ditto -c -k --sequesterRsrc --keepParent "$package" "$RUNNER_TEMP/${{ matrix.archive }}"
+      - uses: actions/upload-artifact@v7
+        with:
+          path: ${{ runner.temp }}/${{ matrix.archive }}
+          archive: false
+          if-no-files-found: error
+          retention-days: 14
