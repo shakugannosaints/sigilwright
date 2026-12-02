@@ -18,3 +18,8 @@
   .weekly-columns { grid-template-columns: minmax(0, 1fr); }
   .weekly-brief { padding: 0 0 1rem; border-inline-end: 0; border-bottom: 1px solid var(--line); }
 }
+.weekly-goals, .weekly-measurements { list-style: none; margin: 0 0 .9rem; padding: 0; }
+.weekly-goals { display: grid; gap: .38rem; }
+.weekly-measurements li { display: flex; justify-content: space-between; gap: .6rem; }
+.weekly-actions, .weekly-nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .4rem; }
+.weekly-brief .wiki-example-reveal { margin-block: 1rem; }

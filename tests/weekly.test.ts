@@ -1,48 +1,58 @@
 import { describe, expect, it, vi } from 'vitest'
 import '../src/content'
+import { R } from '../src/core/registry'
 import { Game } from '../src/core/economy/game'
-import { addShape } from '../src/core/sigil/ops'
-import { emptyDoc } from '../src/core/sigil/types'
 import {
-  judgeWeeklyWork, reportCounts, reportDetails, weeklyScoreKey, weeklyTrial, weeklyWork,
-  WEEKLY_REPORT_THRESHOLD,
+  judgeWeeklyWork, reportCounts, reportDetails, weeklyScoreKey, weeklyTopics, weeklyTrial, WeeklyGame,
+  WEEKLY_REPORT_THRESHOLD, WEEKLY_SCORE_SCALE, weeklyWork,
 } from '../src/core/economy/weekly'
 import { readWeeklyReports, readWeeklyWork, updateWeeklyReports, visibleWeeklyRows, workDetails, type SteamWeekly, type SteamWeeklyRow } from '../src/ui/weekly/steamWeekly'
 
 const monday = 345600
 const trial = weeklyTrial(monday)
-
-function triangleWork() {
-  const game = new Game()
-  const doc = addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: .7, rot: 0 }).doc
-  return weeklyWork(game, game.createDesign('Triangle', doc))
-}
-const entry: SteamWeeklyRow = { steamId: '76561198012345678', attachment: '18446744073709551614', details: [], rank: 1, score: 168, name: 'Triangle' }
+const work = trial.reference
+const entry: SteamWeeklyRow = { steamId: '76561198012345678', attachment: '18446744073709551614', details: [], rank: 1,
+  score: judgeWeeklyWork(trial, work).score!, name: 'Reference' }
 
 describe('weekly trial', () => {
-  it('freezes the period and judges a design independently of the author’s upgrades', () => {
+  it('keeps a whole week stable and rotates through different published combinations', () => {
     expect(weeklyTrial(monday + 604799)).toEqual(trial)
     expect(weeklyTrial(monday + 604800).id).not.toBe(trial.id)
-    expect(judgeWeeklyWork(trial, triangleWork()).score).toBe(168)
-    expect(judgeWeeklyWork({ ...trial, ink: 3 }, triangleWork()).score).toBe(420)
-    expect(() => judgeWeeklyWork({ ...trial, prims: ['circle'] }, triangleWork())).toThrow('weekly.disallowed')
+    expect(new Set(weeklyTopics.map((_, i) => weeklyTrial(monday + i * 604800).key)).size).toBe(weeklyTopics.length)
   })
 
-  it('allows each published brief to earn a score with its fixed research', () => {
-    for (const [week, primitive] of ['tri', 'square', 'hex', 'tri'].entries()) {
-      const game = new Game()
-      const doc = addShape(emptyDoc(), primitive, { cx: 0, cy: 0, R: .66, rot: 0 }).doc
-      const work = weeklyWork(game, game.createDesign(primitive, doc))
-      expect(judgeWeeklyWork(weeklyTrial(monday + week * 604800), work).score).toBeGreaterThan(0)
+  it('keeps a modest scoring reference and a complete research tree for every published combination', () => {
+    expect(weeklyTopics.length).toBeGreaterThanOrEqual(24)
+    expect(new Set(weeklyTopics.map(t => t.objective.kind))).toEqual(new Set(['supply', 'ratio', 'amplifier']))
+    for (const topic of weeklyTopics) {
+      const judged = judgeWeeklyWork(topic, topic.reference)
+      expect(judged.violations, topic.key).toEqual([])
+      expect(judged.score, topic.key).toBeGreaterThanOrEqual(WEEKLY_SCORE_SCALE)
+      expect(judged.score, topic.key).toBeLessThanOrEqual(1050)
+      for (const r of topic.research) expect(R.research.must(r).requires.every(required => topic.research.includes(required))).toBe(true)
     }
   })
 
+  it('shares the grading rules with the workshop and keeps its drawing permissions separate from the console', () => {
+    const topic = weeklyTopics.find(t => t.disabledTools.includes('ring'))!
+    const editor = new WeeklyGame({ ...trial, ...topic })
+    const main = new Game()
+    expect(editor.state.techniques).toEqual(R.techniques.all().map(t => t.id))
+    expect(editor.isUnlocked('construct', 'ring')).toBe(false)
+    expect(editor.consoleUnlocked('construct', 'ring')).toBe(true)
+    expect(editor.consoleUnlocked('prim', 'spiral')).toBe(false)
+    expect(main.state.techniques).toEqual([])
+    const judged = judgeWeeklyWork(topic, topic.reference)
+    const { roots: [id] } = editor.importDesignBundle(judged.bundle)
+    expect(judgeWeeklyWork(topic, weeklyWork(editor, id)).score).toBe(judged.score)
+    expect(() => judgeWeeklyWork({ ...topic, prims: [] }, topic.reference)).toThrow('weekly.disallowed')
+  })
+
   it('distinguishes a confirmed mismatch from an attachment still being synchronized', async () => {
-    const work = triangleWork()
     const steam = { download: vi.fn().mockResolvedValue(work) } as unknown as SteamWeekly
     const details = await workDetails(work)
     await expect(readWeeklyWork(steam, trial, { ...entry, details })).resolves.toMatchObject({ kind: 'design' })
-    await expect(readWeeklyWork(steam, trial, { ...entry, details, score: 169 })).resolves.toBeNull()
+    await expect(readWeeklyWork(steam, trial, { ...entry, details, score: entry.score + 1 })).resolves.toBeNull()
     await expect(readWeeklyWork(steam, trial, { ...entry, details: [0] })).resolves.toBeUndefined()
     await expect(readWeeklyWork(steam, trial, { ...entry, details, attachment: '0' })).resolves.toBeUndefined()
   })

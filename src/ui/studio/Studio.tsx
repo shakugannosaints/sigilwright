@@ -277,8 +277,10 @@ function PlanarStudio() {
   const prevSym = useRef(1)
   useEffect(() => {
     if (!solving || pending) return
+    const owner = game
     const id = window.setTimeout(() => {
-      game.notice(analysis)
+      if (game !== owner) return
+      owner.notice(analysis)
       const n = analysis.symmetry.n
       if (settings.geometrySound && n > prevSym.current && n >= 2) resonate(Math.min(n, game.stats.get('symCap')))
       prevSym.current = n

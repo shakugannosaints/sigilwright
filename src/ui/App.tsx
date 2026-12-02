@@ -43,6 +43,7 @@ const LeyMap = lazy(() => import('./ley/LeyMap').then(({ LeyMap }) => ({ default
 const Album = lazy(() => import('./album/Album').then(({ Album }) => ({ default: Album })))
 const Codex = lazy(() => import('./codex/Codex').then(({ Codex }) => ({ default: Codex })))
 const Calculations = lazy(() => import('./codex/Calculations').then(({ Calculations }) => ({ default: Calculations })))
+const WeeklyNavigation = lazy(() => import('./weekly/WeeklyNavigation').then(m => ({ default: m.WeeklyNavigation })))
 const Stars = lazy(() => import('./stars/Stars').then(({ Stars }) => ({ default: Stars })))
 
 if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__sw = runtime
@@ -79,12 +80,15 @@ function useShellEffects() {
     const offR = onOfflineReport(showReport)
     void initializeSaves()
     const offSave=onSaveFailure(()=>useUI.getState().toast({tone:'plain',titleKey:'settings.slots.storage'}))
-    const offReplace = onGameReplaced(() => { pendingReport = null; setOfflineReport(null); useTipStore.getState().clear() })
+    const offReplace = onGameReplaced(scope => {
+      if (scope !== 'workshop') { pendingReport = null; setOfflineReport(null) }
+      useTipStore.getState().clear()
+    })
     return () => { offR(); offReplace(); offSave() }
   }, [])
 
   useEffect(() => {
-    if (view !== 'title' && pendingReport) { const r = pendingReport; pendingReport = null; showReport(r) }
+    if (!runtime.isWeeklyWorkshop() && view !== 'title' && pendingReport) { const r = pendingReport; pendingReport = null; showReport(r) }
   }, [view])
 
   useEffect(() => {
@@ -138,6 +142,7 @@ export function App() {
   const modal = useUI(s => s.modal)
   const inkTransition = useUI(s => s.inkTransition)
   const cinematic=inkTransition
+  const weekly = runtime.isWeeklyWorkshop()
   const progress=useSyncExternalStore(onEntryProgress,getEntryProgress)
   const preparing=progress!==null
   const entry = useEntryMotion(view, preparing, progress?.phase === 'error')
@@ -150,10 +155,11 @@ export function App() {
   const onlineError=useSyncExternalStore(online.subscribe,online.error)
   useShellBounds(`${view}:${!!progress}:${mobile}`)
   return (
-    <SkinContext.Provider value={skin}><ShellDisplayProvider enabled={view !== 'title' && !progress && !cinematic && !entry.arrival}><div className={`app-root view-${view}`} inert={cinematic || !!entry.arrival} aria-hidden={cinematic || undefined}>
-      {view !== 'title'&&!progress && <><TopBar /><ResourceBar /></>}
-      {!progress && <SaveStatusBar />}
-      {onlineError && <div className="save-health warn" role="alert"><span>{t('game.prepare.failed')}</span><button className="btn ghost sm" onClick={online.retry}>{t('save.retry')}</button></div>}
+    <SkinContext.Provider value={skin}><ShellDisplayProvider enabled={!weekly && view !== 'title' && !progress && !cinematic && !entry.arrival}><div className={`app-root view-${view}`} inert={cinematic || !!entry.arrival} aria-hidden={cinematic || undefined}>
+      {weekly ? <Suspense fallback={null}><WeeklyNavigation /></Suspense>
+        : view !== 'title' && !progress && <><TopBar /><ResourceBar /></>}
+      {!weekly && !progress && <SaveStatusBar />}
+      {!weekly && onlineError && <div className="save-health warn" role="alert"><span>{t('game.prepare.failed')}</span><button className="btn ghost sm" onClick={online.retry}>{t('save.retry')}</button></div>}
       <main className="app-main" key={view === 'title' ? `title-${runtime.activeSaveSlot()}` : `view-${gameNonce}`}>
         {!progress && <DisplayActivity active={!modal && !cinematic && !entry.arrival}>
           <Suspense fallback={entry.arrival
@@ -171,11 +177,11 @@ export function App() {
           </Suspense>
         </DisplayActivity>}
       </main>
-      {mobile && !progress && view !== 'title' && <BottomNav />}
-      {view !== 'title' && !progress && <Guide key={`guide-${gameNonce}`} deferTip={!!entry.arrival} />}
+      {!weekly && mobile && !progress && view !== 'title' && <BottomNav />}
+      {!weekly && view !== 'title' && !progress && <Guide key={`guide-${gameNonce}`} deferTip={!!entry.arrival} />}
       {!progress&&<PinPill />}
       <Toasts />
-      {!progress&&<WardRite key={`ward-${gameNonce}`} />}
+      {!weekly && !progress&&<WardRite key={`ward-${gameNonce}`} />}
       <ContextMenuHost key={`context-${gameNonce}`} />
       {progress?<EntryProgress progress={progress}/>:!entry.arrival && <Modals />}
       {!progress && !entry.arrival && <PageSearch />}

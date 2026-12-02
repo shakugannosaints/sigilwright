@@ -1,0 +1,66 @@
+import { t } from '../../i18n'
+import { WeeklyGame, type WeeklyTrial } from '../../core/economy/weekly'
+import type { DesignPackage } from '../../core/save/designPackage'
+import { exportSave, importSave } from '../../core/save/save'
+import { enterWeeklyWorkshop, isWeeklyWorkshop, leaveWeeklyWorkshop, saveNow } from '../runtime'
+import { useUI, type View } from '../store'
+
+const draftKey = 'sigilwright.weekly-draft.v2'
+let draft: WeeklyGame | undefined
+let returnView: View
+
+function draftStorageError(error: unknown) {
+  console.error('[weekly draft]', error)
+  queueMicrotask(() => useUI.getState().toast({ tone: 'plain', titleKey: 'weekly.draftStorage' }))
+}
+
+function loadDraft(trial: WeeklyTrial): WeeklyGame {
+  const owner = new WeeklyGame(trial)
+  const prefix = trial.id + '\n'
+  try {
+    const raw = localStorage.getItem(draftKey)
+    if (raw?.startsWith(prefix)) {
+      const { designs, designOrder, designFolders, studioDraft, nextId } = importSave(raw.slice(prefix.length))
+      Object.assign(owner.state, { designs, designOrder, designFolders, studioDraft, nextId })
+    }
+  } catch (error) { draftStorageError(error) }
+  return owner
+}
+
+function saveDraft(owner: WeeklyGame): boolean {
+  try {
+    localStorage.setItem(draftKey, owner.trial.id + '\n' + exportSave(owner.state))
+    return true
+  } catch (error) {
+    draftStorageError(error)
+    return false
+  }
+}
+
+export async function openWeeklyWorkshop(trial: WeeklyTrial, reference?: DesignPackage): Promise<boolean> {
+  if (!draft || draft.trial.id !== trial.id) {
+    if (isWeeklyWorkshop()) closeWeeklyWorkshop()
+    draft = loadDraft(trial)
+  }
+  const owner = draft
+  if (!isWeeklyWorkshop()) {
+    returnView = useUI.getState().view
+    if (!await enterWeeklyWorkshop(owner, () => saveDraft(owner))) return false
+  }
+  const ui = useUI.getState()
+  ui.setModal(null)
+  if (reference) {
+    const name = t('weekly.reference')
+    const { roots: [root] } = owner.importDesignBundle({ ...reference,
+      name: reference.name || name, designs: reference.designs.map(d => ({ ...d, name: d.name || name })) })
+    ui.openStudio(root)
+    saveNow()
+  } else ui.resumeStudio()
+  return true
+}
+
+export function closeWeeklyWorkshop() {
+  if (!leaveWeeklyWorkshop()) return
+  if (returnView === 'studio') useUI.getState().resumeStudio()
+  else useUI.getState().setView(returnView)
+}

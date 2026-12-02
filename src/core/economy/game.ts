@@ -806,6 +806,10 @@ export class Game {
     return this.state.techniques.includes(id)
   }
 
+  consoleUnlocked(kind: 'prim' | 'construct', id: string): boolean {
+    return this.isUnlocked(kind, id)
+  }
+
   isUnlocked(kind: 'prim' | 'construct' | 'node' | 'tool', id: string): boolean {
     if (kind === 'tool' && id === 'paint') return !!paintContext(this.state)
     // Ordinary campaign tool receipts remain valid; retired-stage migration clears them.

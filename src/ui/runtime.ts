@@ -34,7 +34,7 @@ let erasingSiteData = false
 let awaitingEntry = false
 let waitingSince=Date.now()
 let entryCancelled = false
-export const saveIsBusy = () => saveTransition || saveMaintenance || saveLoading || erasingSiteData
+export const saveIsBusy = () => saveTransition || saveMaintenance || saveLoading || erasingSiteData || !!weeklyCampaign
 export interface SaveStatus { phase:'loading'|'preparing'|'saving'|'journal'|'saved'|'error'|'blocked'; lastSaved:number; detail?:string }
 const statuses=new Map<SaveSlotId,SaveStatus>()
 const migrationBackupFailures=new Map<SaveSlotId,string>()
@@ -84,6 +84,8 @@ if (problems.length) console.warn('[registry]', problems)
 
 // Importing the app must never migrate a legacy save before its recovery UI exists.
 export let game = new Game()
+let weeklyCampaign: { owner: Game; awaitingEntry: boolean; saveDraft: () => boolean } | undefined
+export const isWeeklyWorkshop = () => !!weeklyCampaign
 setDesignLookup(id => game.state.designs[id]?.doc, () => game.designsKey())
 export const activeSaveSlot = () => slots.active
 export const saveSlotName = (id = slots.active) => slots.name(id)
@@ -112,6 +114,7 @@ export function renameSaveSlot(id: SaveSlotId, name: string): boolean {
 }
 
 export function saveNow(): boolean {
+  if (weeklyCampaign) return weeklyCampaign.saveDraft()
   if(erasingSiteData||saveTransition)return false
   if(awaitingEntry)return !saveLoading&&!loadBlocked&&!saveStorageBlocked
   if (wiping || loadBlocked || saveStorageBlocked || saveLoading) return false
@@ -207,7 +210,10 @@ async function initializeSavesOnce(): Promise<void> {
     setSaveStatus(slots.active,{...saveStatus(),phase:'blocked'})
   } finally {saveLoading=false;loader.dispose();loadingSession=undefined;loadingStorage=undefined;slotsChanged();if(!loadBlocked&&preparedReport)saveNow()}
 }
-export const flushSaves = async () => {if(backgroundSaves)await backgroundSaves.flush();else if(!saveNow())throw new Error('save failed')}
+export const flushSaves = async () => {
+  if ((weeklyCampaign || !backgroundSaves) && !saveNow()) throw new Error('save failed')
+  await backgroundSaves?.flush()
+}
 
 async function reconnectSaves():Promise<boolean> {
   if(saveIsBusy())return false
@@ -283,8 +289,9 @@ export function exportSlotSave(id:SaveSlotId):string {
   return exportSave(readSaveSynchronously(raw))
 }
 
-const replaceListeners = new Set<Listener>()
-export const onGameReplaced = (fn: Listener) => { replaceListeners.add(fn); return () => replaceListeners.delete(fn) }
+type GameReplaceListener = (scope?: 'workshop') => void
+const replaceListeners = new Set<GameReplaceListener>()
+export const onGameReplaced = (fn: GameReplaceListener) => { replaceListeners.add(fn); return () => replaceListeners.delete(fn) }
 
 function installGame(next: Game, prepared=false, deferred=false): void {
   releaseOnlineCaches(game)
@@ -689,6 +696,45 @@ export async function enterPreparedGame():Promise<boolean> {
   } finally {saveLoading=false;slotsChanged()}
 }
 export const needsPreparedGame=()=>awaitingEntry||!!simulation||!!simulationWork
+
+/** Change the editor's owner without installing a campaign save or touching its slot. */
+function changeWorkshopOwner(next: Game): void {
+  releaseOnlineCaches(game)
+  onlinePreparationFor(game).dispose()
+  curveScoresFor(game).dispose()
+  clockHolds.clear()
+  onlinePreparing = false
+  game = next
+  last = performance.now()
+  clockHidden = document.hidden
+  hiddenAt = clockHidden ? Date.now() : 0
+  for (const fn of replaceListeners) fn('workshop')
+}
+
+export async function enterWeeklyWorkshop(next: Game, saveDraft: () => boolean): Promise<boolean> {
+  if (saveIsBusy() || !canPlaySave()) return false
+  if (simulation) {
+    saveTransition = true
+    try { if (!await settleTitleSimulation(false)) return false }
+    finally { saveTransition = false }
+  }
+  if (!canPlaySave() || !saveNow()) return false
+  weeklyCampaign = { owner: game, awaitingEntry, saveDraft }
+  awaitingEntry = false
+  changeWorkshopOwner(next)
+  return true
+}
+
+export function leaveWeeklyWorkshop(): boolean {
+  const previous = weeklyCampaign
+  if (!previous) return false
+  saveNow()
+  awaitingEntry = previous.awaitingEntry
+  weeklyCampaign = undefined
+  changeWorkshopOwner(previous.owner)
+  saveNow()
+  return true
+}
 export function setTitleActive(active:boolean):void {
   if(active===titleActive)return
   // The title Worker must receive any ordinary interval still being prepared.
@@ -721,7 +767,7 @@ export function startLoop(): void {
   hiddenAt = clockHidden ? Date.now() : 0
   loopId = window.setInterval(() => {
     const now = performance.now()
-    if (cinematicPaused || game.state.flags['ink.entryPending'] || awaitingEntry || loadBlocked || saveStorageBlocked || saveLoading || saveTransition || clockHidden || document.hidden || (game.state.speedrun && speedrunPaused)) { last = now; return }
+    if (weeklyCampaign || cinematicPaused || game.state.flags['ink.entryPending'] || awaitingEntry || loadBlocked || saveStorageBlocked || saveLoading || saveTransition || clockHidden || document.hidden || (game.state.speedrun && speedrunPaused)) { last = now; return }
     if (clockHolds.size) { onlinePreparing = true; return }
     if(titleActive&&typeof Worker!=='undefined') {
       if(simulationWork||simulationPaused)return
@@ -753,7 +799,7 @@ export function startLoop(): void {
 }
 
 function onPageHide(): void {
-  if (wiping || cinematicPaused || game.state.flags['ink.entryPending'] || awaitingEntry || loadBlocked || saveStorageBlocked || saveLoading || saveTransition) { saveNow(); return }
+  if (weeklyCampaign || wiping || cinematicPaused || game.state.flags['ink.entryPending'] || awaitingEntry || loadBlocked || saveStorageBlocked || saveLoading || saveTransition) { saveNow(); return }
   if (!clockHidden) suspendPage(); else saveNow()
 }
 export function desktopPowerChanged(state: 'suspend' | 'resume'): void {
@@ -775,7 +821,7 @@ function suspendPage(): void {
   saveNow()
 }
 function onVisibilityChange(): void {
-  if(cinematicPaused || game.state.flags['ink.entryPending'] || awaitingEntry || loadBlocked || saveStorageBlocked || saveLoading || saveTransition){last=performance.now();hiddenAt=0;clockHidden=document.hidden;return}
+  if(weeklyCampaign || cinematicPaused || game.state.flags['ink.entryPending'] || awaitingEntry || loadBlocked || saveStorageBlocked || saveLoading || saveTransition){last=performance.now();hiddenAt=0;clockHidden=document.hidden;return}
   if (document.visibilityState === 'hidden') {
     suspendPage()
     return

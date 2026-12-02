@@ -11,7 +11,7 @@ import { renameShape, updateShape } from '../../core/sigil/ops'
 import { commandAt, runCommands, suggest } from '../../core/commands/parse'
 import type { ParamSpec } from '../../core/sigil/defs'
 import { t, useLocale } from '../../i18n'
-import { game, saveNow, holdOnlineClock } from '../runtime'
+import { game, saveNow, holdOnlineClock, isWeeklyWorkshop } from '../runtime'
 import { prepareTestCode } from './testCode'
 import { executeTestCode } from '../../content/testing/cheats'
 import { useEditorState, useStudio } from './studioStore'
@@ -600,7 +600,7 @@ export function PropsPanel() {
 }
 
 export function runStudioTestCode(code: string): boolean {
-  if (!executeTestCode(game, code)) return false
+  if (isWeeklyWorkshop() || !executeTestCode(game, code)) return false
   if (code.trim().toLowerCase() === 'whosyourdaddy') {
     useUI.getState().setSettings({ sigilPreviews: false })
     const current = useStudio.getState()
@@ -611,7 +611,7 @@ export function runStudioTestCode(code: string): boolean {
 }
 export async function runStudioTestCodeAsync(code: string, signal?: AbortSignal): Promise<boolean> {
   const input = code.trim().toLowerCase()
-  if (input !== 'whosyourdaddy' && input !== 'fkxqsvivo50') return false
+  if (isWeeklyWorkshop() || input !== 'whosyourdaddy' && input !== 'fkxqsvivo50') return false
   if (typeof Worker === 'undefined' || input === 'fkxqsvivo50' && game.state.speedrun) return runStudioTestCode(code)
   const owner = game, view = useUI.getState().view, release = holdOnlineClock()
   try {
@@ -705,7 +705,7 @@ export function CommandBar({ onAction, mobileOpen, onMobileOpenChange }: {
         return {
           doc: current.doc,
           selection: current.selection,
-          unlocked: (k, id) => game.isUnlocked(k, id),
+          unlocked: (k, id) => game.consoleUnlocked(k, id),
           num: s => tryEvaluate(s),
           paint: game.ctx().paint,
           inscription: game.hasResearch('r.ins'),

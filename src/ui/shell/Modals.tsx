@@ -10,7 +10,7 @@ import { readSaveCodeInBackground, SAVE_FILE_ACCEPT, readTextFile } from '../sav
 import { buildDesignPackage, DesignPackageError, designDependencies, exportDesignPackage, readDesignShare } from '../../core/save/designPackage'
 import { Game } from '../../core/economy/game'
 import { fmtDuration, t, useLocale } from '../../i18n'
-import { activeSaveSlot, canPlaySave, game, onGameReplaced, replaceGamePersisted, saveNow, saveSlotName, type OfflineReport } from '../runtime'
+import { activeSaveSlot, canPlaySave, game, isWeeklyWorkshop, onGameReplaced, replaceGamePersisted, saveNow, saveSlotName, type OfflineReport } from '../runtime'
 import { FONT_SCALES, useUI, useTicker, type Settings, type SettingsTab } from '../store'
 import { SKINS } from '../skin'
 import { Icon } from '../kit/Icon'
@@ -572,7 +572,7 @@ export function Modals() {
         // The active editor or dialog gets the first chance to consume Escape.
         if (!useUI.getState().modal) window.setTimeout(() => {
           const ui = useUI.getState()
-          if (!e.defaultPrevented && !ui.modal && !ui.performanceWarning && !ui.inkTransition && ui.view !== 'title') ui.setModal({ kind: 'game-menu' })
+          if (!e.defaultPrevented && !ui.modal && !ui.performanceWarning && !ui.inkTransition && ui.view !== 'title') ui.setModal({ kind: isWeeklyWorkshop() ? 'weekly' : 'game-menu' })
         }, 0)
         return
       }

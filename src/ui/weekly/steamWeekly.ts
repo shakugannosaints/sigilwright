@@ -30,7 +30,7 @@ export async function readWeeklyWork(steam: SteamWeekly, trial: WeeklyTrial, row
   if (details.join() !== row.details.join()) return undefined
   try {
     const judged = judgeWeeklyWork(trial, work)
-    return judged.score === row.score ? judged.bundle : null
+    return judged.score !== null && judged.score === row.score ? judged.bundle : null
   } catch {
     return null
   }

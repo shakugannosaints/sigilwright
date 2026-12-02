@@ -1,23 +1,40 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { R } from '../../core/registry'
-import { judgeWeeklyWork, weeklyScoreKey, weeklyTrial, weeklyWork, WEEKLY_REPORT_THRESHOLD, WEEKLY_SCORE_SCALE, type WeeklyTrial } from '../../core/economy/weekly'
+import { judgeWeeklyWork, WeeklyGame, weeklyScoreKey, weeklyTrial, weeklyWork, WEEKLY_REPORT_THRESHOLD, WEEKLY_SCORE_SCALE, type WeeklyTrial } from '../../core/economy/weekly'
 import type { DesignPackage } from '../../core/save/designPackage'
-import { listSeparator, t, useLocale } from '../../i18n'
+import { t, useLocale } from '../../i18n'
 import { game } from '../runtime'
 import { SigilVector } from '../sigil/render'
+import { ExampleReveal } from '../codex/ExampleReveal'
+import { WeeklyMeasurements, WeeklyRequirements, goalName } from './WeeklyRequirements'
+import { openWeeklyWorkshop } from './workshop'
 import {
   readWeeklyReports, readWeeklyWork, updateWeeklyReports, visibleWeeklyRows, workDetails,
   type SteamWeekly, type SteamWeeklyRow,
 } from './steamWeekly'
 import './weekly.css'
 
-function WorkPreview({ bundle }: { bundle: DesignPackage }) {
+function WorkPreview({ bundle, name }: { bundle: DesignPackage; name?: string }) {
   const root = bundle.designs.find(d => d.id === bundle.roots[0])!
   const lookup = (id: string) => bundle.designs.find(d => `d${d.id}` === id)?.doc
   return <div className="weekly-work">
     <SigilVector doc={root.doc} drawingLookup={lookup} size={224} />
-    <span>{root.name}</span>
+    <span>{name ?? root.name}</span>
   </div>
+}
+
+function WeeklyReference({ trial, copy }: { trial: WeeklyTrial; copy: (bundle: DesignPackage) => void }) {
+  useLocale()
+  const judged = useMemo(() => judgeWeeklyWork(trial, trial.reference), [trial])
+  const minima = trial.objective.kind === 'amplifier'
+    ? trial.objective.cases.map(c => c.minGain) : trial.objective.goals.map(g => g.min)
+  const margin = judged.values.map((value, i) => value.div(minima[i]).toNumber())
+  const closest = margin.indexOf(Math.min(...margin))
+  return <section>
+    <p>{t('weekly.referenceHint', { goal: goalName(trial, closest) })}</p>
+    <WeeklyMeasurements trial={trial} judged={judged} />
+    <WorkPreview bundle={judged.bundle} name={t('weekly.reference')} />
+    <button className="btn sm" onClick={() => copy(judged.bundle)}>{t('weekly.copyReference')}</button>
+  </section>
 }
 
 export function WeeklyPanel({ steam }: { steam: SteamWeekly }) {
@@ -25,7 +42,7 @@ export function WeeklyPanel({ steam }: { steam: SteamWeekly }) {
   const [trial, setTrial] = useState<WeeklyTrial>()
   const [rows, setRows] = useState<SteamWeeklyRow[]>([])
   const [votes, setVotes] = useState(new Map<string, number>())
-  const [design, setDesign] = useState('')
+  const [design, setDesign] = useState(() => game instanceof WeeklyGame ? game.state.studioDraft?.designId ?? '' : '')
   const [selected, setSelected] = useState<{ row: SteamWeeklyRow; bundle?: DesignPackage }>()
   const [notice, setNotice] = useState('')
   const [busy, setBusy] = useState(true)
@@ -82,25 +99,29 @@ export function WeeklyPanel({ steam }: { steam: SteamWeekly }) {
     return () => { request.current++ }
   }, [load, run])
 
-  const candidate = useMemo<{ work: string; bundle: DesignPackage; score: number } | { error: string } | undefined>(() => {
-    if (!trial || !design) return
+  const owner = game
+  const workshop = owner instanceof WeeklyGame
+  const canChoose = !workshop || owner.trial.id === trial?.id
+  const candidate = useMemo<({ work: string } & ReturnType<typeof judgeWeeklyWork>) | { error: string } | undefined>(() => {
+    if (!trial || !canChoose || !design || !owner.state.designs[design]) return
     try {
-      const work = weeklyWork(game, design)
+      const work = weeklyWork(owner, design)
       return { work, ...judgeWeeklyWork(trial, work) }
     } catch (error) {
       return { error: error instanceof Error && error.message.startsWith('weekly.') ? error.message : 'weekly.invalid' }
     }
-  }, [trial, design])
+  }, [owner, trial, design, canChoose])
 
   const submit = () => {
-    if (!trial || !candidate || 'error' in candidate) return
+    if (!trial || !candidate || 'error' in candidate || candidate.score === null) return
+    const score = candidate.score
     void run(async current => {
       if (weeklyTrial((await steam.info()).time).id !== trial.id) {
         await load(current)
         if (current()) setNotice('weekly.newRound')
         return
       }
-      const accepted = await steam.submit(trial.id, candidate.score, await workDetails(candidate.work), candidate.work)
+      const accepted = await steam.submit(trial.id, score, await workDetails(candidate.work), candidate.work)
       await load(current)
       if (current()) setNotice(accepted ? 'weekly.submitted' : 'weekly.keptBest')
     })
@@ -133,7 +154,7 @@ export function WeeklyPanel({ steam }: { steam: SteamWeekly }) {
   return <section className="weekly-panel" aria-busy={busy}>
     <header className="weekly-header">
       {trial && <div>
-        <h3>{t('weekly.objective', { resource: t(R.resources.must(trial.resource).nameKey) })}</h3>
+        <h3>{t('weekly.objective.' + trial.objective.kind)}</h3>
         <p className="dim"><time dateTime={new Date(trial.start * 1000).toISOString()}>{date(trial.start)}</time> – <time dateTime={new Date(trial.end * 1000).toISOString()}>{date(trial.end)}</time></p>
       </div>}
       <button className="btn" disabled={busy} onClick={() => void run(load)}>{t('weekly.refresh')}</button>
@@ -141,29 +162,29 @@ export function WeeklyPanel({ steam }: { steam: SteamWeekly }) {
     <div className="weekly-status" role="status">{busy ? t('weekly.loading') : notice ? t(notice) : ''}</div>
     {trial && <div className="weekly-columns">
       <div className="weekly-brief">
-        <dl>
-          <dt>{t('weekly.allowed')}</dt>
-          <dd>{trial.prims.map(p => t(R.primitives.must(p).nameKey)).join(listSeparator())}</dd>
-          <dt>{t('weekly.research')}</dt>
-          <dd>{trial.research.map(r => t(R.research.must(r).nameKey)).join(listSeparator()) || t('weekly.none')}</dd>
-          <dt>{t('weekly.upgrades')}</dt>
-          <dd>{t('weekly.fixedUpgrades', { ink: trial.ink, capacity: trial.capacity })}</dd>
-          <dt>{t('weekly.limits')}</dt>
-          <dd>{t('weekly.fixedLimits', { shapes: trial.maxShapes, designs: trial.maxDesigns })}</dd>
-        </dl>
-        <label className="weekly-picker">
-          {t('weekly.choose')}
-          <select value={design} disabled={busy || !game.state.designOrder.length} onChange={e => setDesign(e.target.value)}>
-            <option value="">{t('weekly.choosePlaceholder')}</option>
-            {game.state.designOrder.map(id => <option key={id} value={id}>{game.state.designs[id].name}</option>)}
-          </select>
-        </label>
-        {!game.state.designOrder.length && <p className="dim">{t('weekly.noDesign')}</p>}
-        {candidate && ('error' in candidate ? <p className="warn">{t(candidate.error)}</p> : <>
-          <p>{t('weekly.production', { value: points(candidate.score) })}</p>
-          <WorkPreview bundle={candidate.bundle} />
-        </>)}
-        <button className="btn primary" disabled={busy || !candidate || 'error' in candidate} onClick={submit}>{t('weekly.submit')}</button>
+        <WeeklyRequirements trial={trial} busy={busy} failed={() => setNotice('weekly.cannotEnter')}
+          edit={() => void run(async () => { if (!await openWeeklyWorkshop(trial)) throw new Error('weekly.cannotEnter') })} />
+        <ExampleReveal key={trial.key} id={trial.id} label={t('weekly.reference')}>{() => <WeeklyReference trial={trial} copy={reference =>
+          void run(async () => { if (!await openWeeklyWorkshop(trial, reference)) throw new Error('weekly.cannotEnter') })} />}</ExampleReveal>
+        {canChoose && <>
+          <label className="weekly-picker">
+            {t(workshop ? 'weekly.choose' : 'weekly.chooseSaved')}
+            <select value={design} disabled={busy || !owner.state.designOrder.length} onChange={e => setDesign(e.target.value)}>
+              <option value="">{t('weekly.choosePlaceholder')}</option>
+              {owner.state.designOrder.map(id => <option key={id} value={id}>{owner.state.designs[id].name}</option>)}
+            </select>
+          </label>
+          {!owner.state.designOrder.length && <p className="dim">{t(workshop ? 'weekly.noDesign' : 'weekly.noSavedDesign')}</p>}
+          {candidate && ('error' in candidate ? <p className="warn">{t(candidate.error)}</p> : <>
+            <WeeklyMeasurements trial={trial} judged={candidate} />
+            {candidate.violations.length
+              ? <ul className="warn">{candidate.violations.map(key => <li key={key}>{t(key)}</li>)}</ul>
+              : candidate.score !== null && <p>{t('weekly.production', { value: points(candidate.score) })}</p>}
+            <WorkPreview bundle={candidate.bundle} />
+          </>)}
+          <button className="btn primary" disabled={busy || !candidate || 'error' in candidate || candidate.score === null}
+            onClick={submit}>{t('weekly.submit')}</button>
+        </>}
       </div>
       <div className="weekly-standings">
         <h3>{t('weekly.leaderboard')}</h3>
@@ -172,7 +193,7 @@ export function WeeklyPanel({ steam }: { steam: SteamWeekly }) {
         {!!visible.length && <table>
           <thead><tr><th scope="col">{t('weekly.rank')}</th><th scope="col">{t('weekly.player')}</th><th scope="col">{t('weekly.rate')}</th><th scope="col">{t('weekly.work')}</th></tr></thead>
           <tbody>{visible.map(row => <tr key={weeklyScoreKey(row)}>
-            <td className="mono">{row.rank}</td><td>{row.name && row.name !== '[unknown]' ? row.name : row.steamId}</td><td className="mono">{points(row.score)}</td>
+            <td className="mono">{row.rank}</td><td>{row.name && row.name !== '[unknown]' ? row.name : row.steamId}</td><td className="mono">×{points(row.score)}</td>
             <td><button className="btn sm" disabled={busy || row.attachment === '0'} onClick={() => viewWork(row)}>{t('weekly.view')}</button></td>
           </tr>)}</tbody>
         </table>}
