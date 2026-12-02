@@ -1,4 +1,4 @@
-import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
+import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { execFileSync } from 'node:child_process'
 import { parseArgs } from 'node:util'
@@ -29,7 +29,8 @@ const bundle = mac ? join(target, 'Sigilwright.app') : target
 const contents = mac ? join(bundle, 'Contents') : bundle
 const resources = join(contents, mac ? 'Resources' : 'resources')
 const electronRoot = mac ? resolve(dirname(executable), '../..') : dirname(executable)
-cpSync(electronRoot, bundle, { recursive: true, verbatimSymlinks: true })
+if (mac) execFileSync('/usr/bin/ditto', [electronRoot, bundle])
+else cpSync(electronRoot, bundle, { recursive: true, verbatimSymlinks: true })
 const app = join(resources, 'app')
 const desktop = join(app, 'desktop')
 mkdirSync(desktop, { recursive: true })
@@ -91,7 +92,16 @@ if (windows) {
   })) {
     execFileSync('/usr/bin/plutil', ['-replace', key, '-string', value, plist])
   }
-  execFileSync('/usr/bin/codesign', ['--force', '--sign', '-', '--preserve-metadata=entitlements,flags', bundle], { stdio: 'inherit' })
+  const frameworks = join(contents, 'Frameworks')
+  const embedded = readdirSync(frameworks).sort()
+  const sign = (path, preserveEntitlements = false) => {
+    const metadata = preserveEntitlements ? ['--preserve-metadata=entitlements,flags'] : []
+    execFileSync('/usr/bin/codesign', ['--force', '--sign', '-', ...metadata, path], { stdio: 'inherit' })
+  }
+  // Sign embedded code before sealing the outer application bundle.
+  for (const name of embedded.filter(name => name.endsWith('.framework'))) sign(join(frameworks, name))
+  for (const name of embedded.filter(name => name.endsWith('.app'))) sign(join(frameworks, name), true)
+  sign(bundle, true)
   execFileSync('/usr/bin/codesign', ['--verify', '--deep', '--strict', bundle], { stdio: 'inherit' })
 } else {
   renameSync(join(target, 'electron'), join(target, 'sigilwright'))
