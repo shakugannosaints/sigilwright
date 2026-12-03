@@ -51,7 +51,11 @@ jobs:
         run: |
           curl --fail --location --retry 3 https://static.crates.io/crates/steamworks-sys/steamworks-sys-0.12.0.crate -o sdk.crate
           node --input-type=module -e 'import {createHash} from "node:crypto"; import {readFileSync} from "node:fs"; const expected="9e8ebb529945aa36439c2e94d613d38509da09677f2aa0c7f4b3a9cd9057d529"; if (createHash("sha256").update(readFileSync("sdk.crate")).digest("hex") !== expected) throw Error("Steamworks archive checksum mismatch")'
-          tar -xzf sdk.crate -C "$RUNNER_TEMP" steamworks-sys-0.12.0/lib/steam
+          sdk_dir="$RUNNER_TEMP"
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            sdk_dir="$(cygpath -u "$sdk_dir")"
+          fi
+          tar -xzf sdk.crate -C "$sdk_dir" steamworks-sys-0.12.0/lib/steam
       - name: Build and package desktop app
         shell: bash
         env:
