@@ -15,7 +15,22 @@
 .weekly-submit { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .5rem .75rem; }
 .weekly-submit > button { flex: none; margin-inline-start: auto; }
 .weekly-picker { display: grid; flex: 1 1 12rem; min-width: 0; gap: .4rem; }
-.weekly-picker select { width: 100%; padding: .4rem .5rem; color: inherit; background: var(--panel); }
+.weekly-picker .field { height: auto; min-height: max(32px, 2.4em); font-family: var(--f-sans); color-scheme: var(--skin-scheme, dark); }
+.weekly-picker option { color: var(--text-0); background: var(--bg-2); }
+@supports (appearance: base-select) {
+  .weekly-picker .field, .weekly-picker .field::picker(select) { appearance: base-select; }
+  .weekly-picker .field::picker(select) {
+    color: var(--text-0); background: var(--bg-2); border: 1px solid var(--line-2);
+    border-radius: var(--r-2); box-shadow: var(--shadow);
+    max-block-size: min(20rem, 48dvh); overflow: auto; overscroll-behavior: contain;
+    scrollbar-width: thin; scrollbar-color: var(--gold-a3) transparent;
+  }
+  .weekly-picker .field::picker-icon { color: var(--text-2); }
+  .weekly-picker option { padding: .35rem .55rem; }
+  .weekly-picker option:checked { background: var(--gold-a1); }
+  .weekly-picker option:is(:hover, :focus-visible) { background: var(--ley-a2); }
+  .weekly-picker option::checkmark { color: var(--ley); }
+}
 .weekly-standings table { width: 100%; border-collapse: collapse; }
 .weekly-standings th, .weekly-standings td { padding: .4rem; text-align: start; border-bottom: 1px solid var(--line); }
 .weekly-standings td:nth-child(2) { overflow-wrap: anywhere; }

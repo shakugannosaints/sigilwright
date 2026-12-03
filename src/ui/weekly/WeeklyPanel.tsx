@@ -196,7 +196,7 @@ export function WeeklyPanel({ steam }: { steam: SteamWeekly }) {
       {trial && canChoose && <div className="weekly-submit">
         <label className="weekly-picker">
           {t(workshop ? 'weekly.choose' : 'weekly.chooseSaved')}
-          <select value={design} disabled={busy || !designIds.length} onChange={e => setDesign(e.target.value)}>
+          <select className="field" value={design} disabled={busy || !designIds.length} onChange={e => setDesign(e.target.value)}>
             <option value="">{t('weekly.choosePlaceholder')}</option>
             {designIds.map(id => <option key={id} value={id}>{owner.state.designs[id].name}</option>)}
           </select>

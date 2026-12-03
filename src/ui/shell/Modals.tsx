@@ -55,7 +55,12 @@ export function Shell({ title, children, onClose, wide, className = '', acknowle
   const onKey = (e: React.KeyboardEvent) => {
     // keep keyboard input inside the dialog: nothing behind it reacts
     e.stopPropagation()
-    if (e.key === 'Escape') { e.preventDefault(); if (!acknowledgeOnly) closeRef.current(); return }
+    if (e.key === 'Escape') {
+      if (e.target instanceof Element && e.target.closest(':is(select:open)')) return
+      e.preventDefault()
+      if (!acknowledgeOnly) closeRef.current()
+      return
+    }
     if (e.key !== 'Tab' || !box.current) return
     const items = [...box.current.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(x => x.offsetParent !== null)
     if (!items.length) { e.preventDefault(); return }
