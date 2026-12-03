@@ -1,4 +1,4 @@
-const { app, BrowserWindow, Menu, dialog, ipcMain, net, powerMonitor, protocol, screen, session, shell } = require('electron')
+const { app, BaseWindow, Menu, WebContentsView, dialog, ipcMain, net, powerMonitor, protocol, screen, session, shell } = require('electron')
 const { existsSync, mkdirSync, readFileSync, writeFileSync } = require('node:fs')
 const { isAbsolute, join, relative, resolve } = require('node:path')
 const { homedir } = require('node:os')
@@ -54,11 +54,59 @@ else app.whenReady().then(async () => {
   const steamDir = process.platform === 'darwin' ? join(installDir, 'MacOS') : join(process.resourcesPath, 'steam')
   const steamHelper = join(steamDir, process.platform === 'win32' ? 'SigilwrightSteam.exe' : 'SigilwrightSteam')
   const steam = existsSync(steamHelper) ? createSteamBridge(steamHelper, installDir) : undefined
+  const identifyAccount = steam && !profileArg && launchedBySteam
+  const zh = app.getLocale().startsWith('zh')
+  const title = zh ? '法阵工学' : 'Sigilwright'
+  // Show the native window while Steam identifies the save partition. Only the
+  // game view needs to wait for the account, and it uses this same window.
+  const win = new BaseWindow({ width, height, x, y, minWidth: Math.min(840, width), minHeight: Math.min(540, height),
+    title: identifyAccount ? `${title} · ${zh ? '正在连接 Steam' : 'Connecting to Steam'}` : title,
+    backgroundColor: '#0b0e1a', show: false, icon: join(__dirname, 'icon.png'),
+  })
+  let contents
+  const trusted = event => event.sender === contents && event.senderFrame?.url.startsWith(origin)
+  let closing = false, closedCleanly = false, rendererReady = false, request = 0, settle
+  win.on('close', async event => {
+    if (closedCleanly) return
+    event.preventDefault()
+    if (closing) return
+    closing = true
+    try {
+      if (rendererReady) {
+        let timer
+        const ok = await new Promise(resolve => {
+          settle = resolve
+          timer = setTimeout(() => resolve(false), 10000)
+          contents.send('game:flush', ++request)
+        }).finally(() => { clearTimeout(timer); settle = undefined })
+        if (!ok) {
+          const result = await dialog.showMessageBox(win, { type: 'warning',
+            message: zh ? '未能确认存档已写入' : 'Could not confirm that the save was written',
+            buttons: zh ? ['返回游戏', '仍然退出'] : ['Return to game', 'Exit anyway'], defaultId: 0, cancelId: 0 })
+          if (result.response === 0) return
+        }
+      }
+      try { writeFileSync(settingsPath, JSON.stringify({ bounds: win.getNormalBounds(), maximized: win.isMaximized(), fullscreen: win.isFullScreen() })) }
+      catch (error) { console.error(error) }
+      closedCleanly = true
+      win.close()
+    } finally { closing = false }
+  })
+  win.once('closed', () => contents?.close())
+  app.on('second-instance', () => { if (win.isMinimized()) win.restore(); win.focus() })
+  if (steam) app.once('will-quit', () => steam.close())
+  if (saved.maximized) win.maximize()
+  if (saved.fullscreen) win.setFullScreen(true)
+  win.show()
+
   // The first Steam account inherits the existing desktop profile. Later
   // accounts use separate storage partitions and Auto-Cloud directories.
   let cloud, partition
-  if (steam && !profileArg && launchedBySteam) {
-    const { steamId } = await steam.run('info')
+  if (identifyAccount) {
+    let steamId
+    try { ({ steamId } = await steam.run('info')) }
+    catch (error) { if (win.isDestroyed()) return; throw error }
+    if (win.isDestroyed()) return
     if (!/^\d{17}$/.test(steamId)) throw new Error('Invalid Steam account ID')
     const ownerPath = join(profile, 'steam-profile-owner')
     try { writeFileSync(ownerPath, steamId, { flag: 'wx' }) }
@@ -72,23 +120,24 @@ else app.whenReady().then(async () => {
   }
   const gameSession = partition ? session.fromPartition(partition) : session.defaultSession
   gameSession.protocol.handle('sigilwright', serveGame)
-  const win = new BrowserWindow({ width, height, x, y, minWidth: Math.min(840, width), minHeight: Math.min(540, height),
-    title: 'Sigilwright', backgroundColor: '#0b0e1a', show: false,
-    icon: join(__dirname, 'icon.png'), webPreferences: {
+  const view = new WebContentsView({ webPreferences: {
       preload: join(__dirname, 'preload.cjs'), session: gameSession,
       additionalArguments: [...(steam ? ['--sigilwright-steam'] : []), ...(cloud ? ['--sigilwright-cloud'] : [])],
       sandbox: true, contextIsolation: true, nodeIntegration: false,
     },
   })
-  const contents = win.webContents
-  const trusted = event => event.sender === contents && event.senderFrame?.url.startsWith(origin)
-  let closing = false, closedCleanly = false, rendererReady = false, request = 0, settle
-  win.once('ready-to-show', () => {
-    if (saved.maximized) win.maximize()
-    if (saved.fullscreen) win.setFullScreen(true)
-    win.show()
-  })
-  app.on('second-instance', () => { if (win.isMinimized()) win.restore(); win.focus() })
+  contents = view.webContents
+  view.setBackgroundColor('#0b0e1a')
+  const fitGame = () => {
+    const [width, height] = win.getContentSize()
+    view.setBounds({ x: 0, y: 0, width, height })
+  }
+  win.contentView.addChildView(view)
+  fitGame()
+  win.on('resize', fitGame)
+  win.setTitle(title)
+  contents.on('page-title-updated', (_event, title) => win.setTitle(title))
+  if (win.isFocused()) contents.focus()
   contents.on('will-navigate', (event, url) => { if (!url.startsWith(origin)) event.preventDefault() })
   contents.setWindowOpenHandler(({ url }) => {
     if (url.startsWith('https://')) void shell.openExternal(url).catch(console.error)
@@ -105,7 +154,6 @@ else app.whenReady().then(async () => {
       if (!trusted(event)) throw new Error('Invalid Steam caller')
       return steam.run(op, value)
     })
-    app.once('will-quit', () => steam.close())
   }
   if (cloud) ipcMain.handle('game:cloud', (event, op, slot, value) => {
     if (!trusted(event)) throw new Error('Invalid cloud caller')
@@ -125,34 +173,8 @@ else app.whenReady().then(async () => {
   ipcMain.on('game:flushed', (event, id, ok) => { if (id === request && trusted(event)) settle?.(ok === true) })
   contents.on('did-start-loading', () => { rendererReady = false })
   contents.on('render-process-gone', () => { rendererReady = false; settle?.(false) })
-  win.on('close', async event => {
-    if (closedCleanly) return
-    event.preventDefault()
-    if (closing) return
-    closing = true
-    try {
-      if (rendererReady) {
-        let timer
-        const ok = await new Promise(resolve => {
-          settle = resolve
-          timer = setTimeout(() => resolve(false), 10000)
-          contents.send('game:flush', ++request)
-        }).finally(() => { clearTimeout(timer); settle = undefined })
-        if (!ok) {
-          const zh = app.getLocale().startsWith('zh')
-          const result = await dialog.showMessageBox(win, { type: 'warning',
-            message: zh ? '未能确认存档已写入' : 'Could not confirm that the save was written',
-            buttons: zh ? ['返回游戏', '仍然退出'] : ['Return to game', 'Exit anyway'], defaultId: 0, cancelId: 0 })
-          if (result.response === 0) return
-        }
-      }
-      try { writeFileSync(settingsPath, JSON.stringify({ bounds: win.getNormalBounds(), maximized: win.isMaximized(), fullscreen: win.isFullScreen() })) }
-      catch (error) { console.error(error) }
-      closedCleanly = true
-      win.close()
-    } finally { closing = false }
-  })
-  await win.loadURL(origin)
+  try { await contents.loadURL(origin) }
+  catch (error) { if (!win.isDestroyed()) throw error }
 }).catch(error => {
   dialog.showErrorBox('Sigilwright', String(error))
   app.quit()
