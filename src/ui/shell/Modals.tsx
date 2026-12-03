@@ -1,5 +1,4 @@
 import { GlossaryText } from '../kit/Tip'
-import { EDIT_ACTIONS } from '../studio/actions'
 import { lazy, Suspense, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
 import { APP_VERSION, SOURCE_REPOSITORY } from '../about'
 import { R } from '../../core/registry'
@@ -31,6 +30,7 @@ import { importDesignInBackground, type ImportProgress } from '../studio/designI
 import { DesignShare } from '../share/DesignShare'
 import { desktop } from '../desktop'
 import { editingText } from '../studio/actions'
+import { ControlsPanel } from './ControlsPanel'
 
 const Weekly = lazy(() => import('../weekly/WeeklyPanel').then(m => ({ default: m.WeeklyPanel })))
 const ReleaseNotes = lazy(() => import('../title/ReleaseNotes').then(m => ({default:m.ReleaseNotes})))
@@ -116,7 +116,7 @@ function SettingsModal({ onClose, initialTab = 'general', savesOnly = false }: {
   useEffect(() => { setTab(initialTab) }, [initialTab])
   const content = useRef<HTMLDivElement>(null)
   useEffect(() => { content.current?.scrollTo({ top: 0 }) }, [tab])
-  const tabs: SettingsTab[] = ['general', 'visuals', 'play', 'save', 'stats', 'about', ...(game.state.speedrun ? ['speedrun' as const] : [])]
+  const tabs: SettingsTab[] = ['general', 'visuals', 'play', 'controls', 'save', 'stats', 'about', ...(game.state.speedrun ? ['speedrun' as const] : [])]
   const [exportText, setExportText] = useState('')
   const [importText, setImportText] = useState('')
   const [importErr, setImportErr] = useState<false | 'invalid' | 'read'>(false)
@@ -230,8 +230,8 @@ function SettingsModal({ onClose, initialTab = 'general', savesOnly = false }: {
         <Row label={t('settings.guide.restart')}><button className="btn sm" disabled={!game.state.guide.done.length} onClick={() => { game.state.guide.done = []; p({ guide: true }); game.bus.emit('change', undefined) }}>{t('settings.guide.restart.go')}</button></Row>
         <div className="eyebrow">{t('settings.prompts')}</div>
         <Row label={t('settings.promptKindChange')}><Toggle label={t('settings.promptKindChange')} on={s.promptKindChange} onChange={v => p({ promptKindChange: v })} /></Row>
-        <Row label={t('keys.title')}><button className="btn sm" onClick={() => useUI.getState().setModal({ kind: 'keys' })}>{t('keys.open')} <span className="kbd">?</span></button></Row>
       </div>}
+      {tab === 'controls' && <ControlsPanel />}
       {tab === 'save' && (
         <div className="set-sec">
           <SaveSlotsPanel transfers={<>
@@ -494,45 +494,6 @@ function EndingModal({ onClose }: { onClose: () => void }) {
   )
 }
 
-const KEYS: Record<'studio' | 'blueprint', [string, string][]> = {
-  studio: [
-    ['V', 'keys.s.select'], ['keys.s.hotkey.k', 'keys.s.hotkey'], ['Esc', 'keys.s.esc'], ['Delete', 'keys.s.delete'],
-    ['Ctrl Z / Ctrl Y', 'keys.undo'], ['Ctrl S', 'keys.s.save'], ['Ctrl D', 'keys.s.dup'], ['Ctrl A', 'keys.s.all'],
-    ['↑ ↓ ← →', 'keys.s.nudge'], ['Shift', 'keys.s.shift'], ['keys.s.cycle.k', 'keys.s.cycle'], ['Alt', 'keys.s.labels'],
-    ['F', 'keys.s.fit'], ['keys.pan.k', 'keys.pan'], ['keys.wheel.pan.k', 'keys.wheel.pan'], ['keys.wheel.k', 'keys.zoom'],
-    ...EDIT_ACTIONS.map(a => [a.key, a.label] as [string, string]),
-    ['Shift [ / Shift ]', 'keys.s.fineTurn'], ['Shift F', 'keys.s.fitSelection'],
-    ['K', 'keys.s.construct'], ['M', 'keys.s.mirrorMenu'], [', / .', 'keys.s.variants'],
-    ['/', 'studio.cmd.title'], ['Shift Enter / Enter', 'keys.s.console'],
-  ],
-  blueprint: [
-    ['Tab', 'keys.b.palette'], ['keys.b.drag.k', 'keys.b.drag'], ['keys.b.dbl.k', 'keys.b.dbl'], ['keys.b.cut.k', 'keys.b.cut'], ['keys.b.ctx.k', 'keys.b.ctx'],
-    ['Delete', 'keys.b.delete'], ['Ctrl C / Ctrl V', 'keys.b.copy'], ['Ctrl D', 'keys.b.dup'], ['Ctrl Z / Ctrl Y', 'keys.undo'],
-    ['Shift', 'keys.b.multi'], ['keys.b.box.k', 'keys.b.box'], ['keys.pan.k', 'keys.pan'], ['keys.wheel.pan.k', 'keys.wheel.pan'], ['keys.wheel.k', 'keys.zoom'],
-  ],
-}
-function KeysModal({ onClose }: { onClose: () => void }) {
-  useLocale()
-  const view = useUI(s => s.view)
-  const [tab, setTab] = useState<'studio' | 'blueprint'>(view === 'blueprint' ? 'blueprint' : 'studio')
-  const label = (k: string) => (k.startsWith('keys.') ? t(k) : k)
-  return (
-    <Shell title={t('keys.title')} onClose={onClose} wide>
-      <div className="tabs keys-tabs">
-        {(['studio', 'blueprint'] as const).map(k => <button key={k} data-autofocus={tab === k ? '' : undefined} className={`tab ${tab === k ? 'on' : ''}`} onClick={() => setTab(k)}>{t(`keys.tab.${k}`)}</button>)}
-      </div>
-      <div className="keys-list">
-        {KEYS[tab].map(([k, d]) => (
-          <div key={k + d} className="keys-row">
-            <span className="keys-k">{label(k).split(' / ').map((x, i) => <span key={i} className="kbd">{x}</span>)}</span>
-            <span className="keys-d">{t(d)}</span>
-          </div>
-        ))}
-      </div>
-    </Shell>
-  )
-}
-
 function PerformanceWarningModal() {
   useLocale()
   const sample = useUI(s => s.performanceWarning)
@@ -591,8 +552,7 @@ export function Modals() {
   }, [])
   // Preserve other dialogs and queue the warning until they are acknowledged.
   if (!m) return performanceWarning ? <PerformanceWarningModal /> : null
-  if (m.kind === 'keys') return <KeysModal onClose={close} />
-  if (m.kind === 'settings') return <SettingsModal onClose={close} initialTab={m.tab} />
+  if (m.kind === 'keys' || m.kind === 'settings') return <SettingsModal onClose={close} initialTab={m.kind === 'keys' ? 'controls' : m.tab} />
   if (m.kind === 'saves') return <SettingsModal key="saves" onClose={close} initialTab="save" savesOnly />
   if (m.kind === 'release-notes') return <Shell title={t('ui.text.4538a730b7')} onClose={close} wide><Suspense fallback={<p role="status">{t('nav.loading')}</p>}><ReleaseNotes /></Suspense></Shell>
   if (m.kind === 'game-menu') return <Shell title={t('desktop.menu')} onClose={close}>
