@@ -16,6 +16,7 @@ import { installLongPress } from './kit/touch'
 import { activeSaveSlot, cancelSaveLoading, markSavesLoading, rawSaveBackup, stopLoop, stopForSiteDataClear, canCreateActiveSave, desktopPowerChanged, flushSaves, saveNow, saveStatus } from './runtime'
 import type { StartupGuard } from './startupGuard'
 import { desktop } from './desktop'
+import { checkpointSteamCloud } from './steamCloud'
 
 export class StartupBoundary extends Component<{guard:StartupGuard;children:ReactNode},{failed:boolean}> {
   state={failed:false}
@@ -45,6 +46,7 @@ export function mountGame(guard:StartupGuard):void {
       await flushSaves()
       if (saveStatus().phase !== 'saved') throw new Error('Save was not confirmed')
     }
+    await checkpointSteamCloud()
     stopLoop()
   })
   const host=document.getElementById('ui')

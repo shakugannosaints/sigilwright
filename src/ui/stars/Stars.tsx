@@ -22,6 +22,7 @@ import { curveRequirementText } from '../kit/calculations'
 import { PrestigeForecast } from '../shell/PrestigeForecast'
 import { logProgress } from './progress'
 import { starPitch, STAR_NOTES } from './melody'
+import { rememberSteamMelody } from '../steamAchievements'
 import { StarDust, useStarMusic } from './StarMusic'
 import { researchFlagText } from '../kit/researchRequirements'
 import { MAX_STAR_ZOOM, MIN_STAR_ZOOM, useStarCamera } from './useStarCamera'
@@ -292,7 +293,10 @@ export function Stars() {
   const sky:Sky=chart==='stardust'?(work.find(k=>k===pick)??work[work.length-1]??'I'):chart==='crown'?'crown':'paintSeal'
   const paintSky=CHART_PAINT[chart]
   const reduced = useUI(s => s.settings.reduceMotion)
-  const music = useStarMusic(sky, game, reduced)
+  const music = useStarMusic(sky, game, reduced, () => {
+    rememberSteamMelody(game)
+    saveNow()
+  })
   const mobile = useDevice(s => s.mobile)
   const fontScale = useUI(s => s.settings.fontScale)
   const tabs = useRef<HTMLDivElement>(null)

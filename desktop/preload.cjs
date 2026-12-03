@@ -8,6 +8,11 @@ contextBridge.exposeInMainWorld('sigilwrightDesktop', {
     submit: (board, score, details, work) => ipcRenderer.invoke('game:steam', 'submit', { board, score, details, work }),
     report: (board, details) => ipcRenderer.invoke('game:steam', 'report', { board, details }),
     download: attachment => ipcRenderer.invoke('game:steam', 'download', attachment),
+    achievements: (major, curios, extraCurios, melody) => ipcRenderer.invoke('game:steam', 'achievements', { major, curios, extraCurios, melody }),
+  } } : {}),
+  ...(process.argv.includes('--sigilwright-cloud') ? { cloud: {
+    read: slot => ipcRenderer.invoke('game:cloud', 'read', slot),
+    write: (slot, value) => ipcRenderer.invoke('game:cloud', 'write', slot, value),
   } } : {}),
   fullscreen: enabled => ipcRenderer.invoke('game:fullscreen', enabled),
   isFullscreen: () => ipcRenderer.invoke('game:is-fullscreen'),

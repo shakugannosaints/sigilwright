@@ -18,6 +18,8 @@ import { SAVE_SLOT_IDS } from '../core/save/slots'
 import { directSaveTransport, saveTransport } from './saveTransport'
 import { createSaveLoader, readSaveSynchronously } from './saveLoader'
 import { adoptSimulation, emitSimulationEvents, createSaveSimulation, type SimulationReply } from './saveSimulation'
+import { restoreSteamCloud } from './steamCloud'
+import { syncSteamAchievements } from './steamAchievements'
 
 const slots = new SaveSlots({
   getItem: key => localStorage.getItem(key),
@@ -129,6 +131,7 @@ export function saveNow(): boolean {
       if(!backgroundSaves.write(slots.active,state))return false
     } else {slots.write(serialize(state));setSaveStatus(slots.active,{phase:'saved',lastSaved:now})}
     game.state.lastSeen = now
+    syncSteamAchievements(game)
     return true
   } catch (e) {
     saveFailed(e)
@@ -182,6 +185,8 @@ async function initializeSavesOnce(): Promise<void> {
   }
   let service:BackgroundSaves|undefined
   try {
+    await restoreSteamCloud(loader.read)
+    checkLoadingCancelled()
     if(typeof Worker!=='undefined') {
       service=new BackgroundSaves(storage,saveTransport(),saveFailed,saveUpdated,loader.read,loader.journal)
       loadingStorage=service
@@ -301,6 +306,7 @@ function installGame(next: Game, prepared=false, deferred=false): void {
   if(!prepared){stopTitleSimulation();awaitingEntry=deferred;waitingSince=Date.now();setEntryProgress(null)}
   curveScoresFor(game).dispose()
   game = next
+  syncSteamAchievements(next)
   if (!awaitingEntry&&!titleActive && typeof Worker !== 'undefined') curveScoresFor(game).watch(true)
   loadBlocked = false
   migrationBackupFailures.delete(slots.active)

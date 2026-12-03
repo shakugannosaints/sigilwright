@@ -1,8 +1,10 @@
-const { app, BrowserWindow, Menu, dialog, ipcMain, net, powerMonitor, protocol, screen, shell } = require('electron')
+const { app, BrowserWindow, Menu, dialog, ipcMain, net, powerMonitor, protocol, screen, session, shell } = require('electron')
 const { existsSync, mkdirSync, readFileSync, writeFileSync } = require('node:fs')
 const { isAbsolute, join, relative, resolve } = require('node:path')
+const { homedir } = require('node:os')
 const { pathToFileURL } = require('node:url')
 const { createSteamBridge } = require('./steam.cjs')
+const { createCloud } = require('./cloud.cjs')
 
 const origin = 'sigilwright://game/'
 const root = join(__dirname, '..', 'dist')
@@ -24,7 +26,7 @@ function setting(path) {
 
 if (!app.requestSingleInstanceLock()) app.quit()
 else app.whenReady().then(async () => {
-  protocol.handle('sigilwright', request => {
+  const serveGame = request => {
     const url = new URL(request.url)
     if (url.host !== 'game') return new Response(null, { status: 404 })
     let pathname
@@ -34,7 +36,7 @@ else app.whenReady().then(async () => {
     const subpath = relative(root, file)
     if (subpath.startsWith('..') || isAbsolute(subpath)) return new Response(null, { status: 404 })
     return net.fetch(pathToFileURL(file).href)
-  })
+  }
   const settingsPath = join(profile, 'window.json')
   const saved = setting(settingsPath)
   const area = screen.getDisplayMatching(saved.bounds ?? screen.getPrimaryDisplay().workArea).workArea
@@ -46,10 +48,30 @@ else app.whenReady().then(async () => {
   const steamDir = process.platform === 'darwin' ? join(installDir, 'MacOS') : join(process.resourcesPath, 'steam')
   const steamHelper = join(steamDir, process.platform === 'win32' ? 'SigilwrightSteam.exe' : 'SigilwrightSteam')
   const steam = existsSync(steamHelper) ? createSteamBridge(steamHelper, installDir) : undefined
+  // The first Steam account inherits the existing desktop profile. Later
+  // accounts use separate storage partitions and Auto-Cloud directories.
+  let cloud, partition
+  if (steam && !profileArg && (process.env.SteamAppId === '5797700' || process.env.SteamGameId === '5797700')) {
+    const { steamId } = await steam.run('info')
+    if (!/^\d{17}$/.test(steamId)) throw new Error('Invalid Steam account ID')
+    const ownerPath = join(profile, 'steam-profile-owner')
+    try { writeFileSync(ownerPath, steamId, { flag: 'wx' }) }
+    catch (error) { if (error.code !== 'EEXIST') throw error }
+    if (readFileSync(ownerPath, 'utf8') !== steamId) partition = 'persist:steam-' + steamId
+    const dataHome = process.env.XDG_DATA_HOME
+    const cloudProfile = process.platform === 'linux'
+      ? join(dataHome && isAbsolute(dataHome) ? dataHome : join(homedir(), '.local', 'share'), 'Sigilwright')
+      : profile
+    cloud = createCloud(join(cloudProfile, 'SteamCloud', steamId))
+  }
+  const gameSession = partition ? session.fromPartition(partition) : session.defaultSession
+  gameSession.protocol.handle('sigilwright', serveGame)
   const win = new BrowserWindow({ width, height, x, y, minWidth: Math.min(840, width), minHeight: Math.min(540, height),
     title: 'Sigilwright', backgroundColor: '#0b0e1a', show: false,
     icon: join(__dirname, 'icon.png'), webPreferences: {
-      preload: join(__dirname, 'preload.cjs'), additionalArguments: steam ? ['--sigilwright-steam'] : [], sandbox: true, contextIsolation: true, nodeIntegration: false,
+      preload: join(__dirname, 'preload.cjs'), session: gameSession,
+      additionalArguments: [...(steam ? ['--sigilwright-steam'] : []), ...(cloud ? ['--sigilwright-cloud'] : [])],
+      sandbox: true, contextIsolation: true, nodeIntegration: false,
     },
   })
   const contents = win.webContents
@@ -79,6 +101,10 @@ else app.whenReady().then(async () => {
     })
     app.once('will-quit', () => steam.close())
   }
+  if (cloud) ipcMain.handle('game:cloud', (event, op, slot, value) => {
+    if (!trusted(event)) throw new Error('Invalid cloud caller')
+    return cloud(op, slot, value)
+  })
   ipcMain.handle('game:fullscreen', (event, enabled) => {
     if (!trusted(event) || typeof enabled !== 'boolean') return false
     win.setFullScreen(enabled)

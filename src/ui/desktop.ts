@@ -1,7 +1,8 @@
 import type { SteamWeekly } from './weekly/steamWeekly'
 
 interface DesktopHost {
-  steam?: SteamWeekly
+  steam?: SteamWeekly & { achievements(major: number, curios: number, extraCurios: number, melody: boolean): Promise<void> }
+  cloud?: { read(slot: number): Promise<string | null>; write(slot: number, value: string): Promise<void> }
   fullscreen(enabled: boolean): Promise<boolean>
   isFullscreen(): Promise<boolean>
   quit(): void

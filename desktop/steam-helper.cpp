@@ -89,6 +89,56 @@ std::string rows(SteamLeaderboard_t board, int from, int to, bool ownRow) {
     return json.str();
 }
 
+int32 countBits(int32 mask) {
+    int32 count = 0;
+    for (; mask; mask &= mask - 1) ++count;
+    return count;
+}
+
+int32 mergeCollection(const char* stat, int32 mask) {
+    auto api = SteamUserStats();
+    int32 previous;
+    if (!api->GetStat(stat, &previous) || previous < 0)
+        throw std::runtime_error("Could not read Steam collection progress");
+    const auto next = previous | mask;
+    if (next != previous && !api->SetStat(stat, next))
+        throw std::runtime_error("Could not update Steam collection progress");
+    return countBits(next);
+}
+
+struct StatsStored {
+    CCallbackManual<StatsStored, UserStatsStored_t> callback;
+    EResult result = k_EResultNone;
+    void receive(UserStatsStored_t* event) {
+        if (CGameID(event->m_nGameID).AppID() == sigilwrightAppId) result = event->m_eResult;
+    }
+};
+
+void storeAchievements(const std::vector<std::string>& args) {
+    auto api = SteamUserStats();
+    const auto named = mergeCollection("ATLAS_NAMED_FLAGS", std::stoi(args.at(1)));
+    const auto curios = mergeCollection("ATLAS_CURIO_FLAGS_1", std::stoi(args.at(2))) +
+        mergeCollection("ATLAS_CURIO_FLAGS_2", std::stoi(args.at(3)));
+    if (!api->SetStat("ATLAS_NAMED_COUNT", named) || !api->SetStat("ATLAS_CURIO_COUNT", curios))
+        throw std::runtime_error("Could not set Steam achievement progress");
+    if ((named == 9 && !api->SetAchievement("ACH_ATLAS_NAMED")) ||
+        (curios == 42 && !api->SetAchievement("ACH_ATLAS_CURIO")) ||
+        (args.at(4) == "1" && !api->SetAchievement("ACH_STAR_MELODY")))
+        throw std::runtime_error("Could not unlock Steam achievement");
+
+    // Drain earlier callbacks before waiting for confirmation of this write.
+    SteamAPI_RunCallbacks();
+    StatsStored stored;
+    stored.callback.Register(&stored, &StatsStored::receive);
+    if (!api->StoreStats()) throw std::runtime_error("Steam refused achievement progress");
+    const auto until = std::chrono::steady_clock::now() + std::chrono::seconds(5);
+    while (stored.result == k_EResultNone && std::chrono::steady_clock::now() < until) {
+        SteamAPI_RunCallbacks();
+        std::this_thread::sleep_for(std::chrono::milliseconds(15));
+    }
+    if (stored.result != k_EResultOK) throw std::runtime_error("Steam could not confirm achievement progress");
+}
+
 std::string execute(const std::vector<std::string>& args) {
     const auto& op = args.at(0);
     auto storage = SteamRemoteStorage();
@@ -96,6 +146,10 @@ std::string execute(const std::vector<std::string>& args) {
         return "{\"appId\":" + std::to_string(SteamUtils()->GetAppID())
             + ",\"steamId\":\"" + std::to_string(SteamUser()->GetSteamID().ConvertToUint64())
             + "\",\"time\":" + std::to_string(SteamUtils()->GetServerRealTime()) + "}";
+    }
+    if (op == "achievements") {
+        storeAchievements(args);
+        return "true";
     }
     if (op == "list" || op == "mine")
         return rows(find(args.at(1), false), op == "list" ? std::stoi(args.at(2)) : 0,

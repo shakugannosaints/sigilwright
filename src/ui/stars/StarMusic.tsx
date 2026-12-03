@@ -2,7 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState, type CSSProperties } from 
 import { playStarNote } from '../audio/sfx'
 import { StarMelody, starFrequency } from './melody'
 
-export function useStarMusic(sky: string, owner: object, reduced: boolean) {
+export function useStarMusic(sky: string, owner: object, reduced: boolean, onMelody: () => void) {
   const matcher = useRef(new StarMelody())
   const noteTimer = useRef<number | undefined>(undefined), dustTimer = useRef<number | undefined>(undefined)
   const serial = useRef(0)
@@ -17,6 +17,7 @@ export function useStarMusic(sky: string, owner: object, reduced: boolean) {
     setPlaying(id); clearTimeout(noteTimer.current)
     noteTimer.current = window.setTimeout(() => setPlaying(undefined), 650)
     if (matcher.current.feed(degree, performance.now())) {
+      onMelody()
       setBurst(++serial.current); clearTimeout(dustTimer.current)
       dustTimer.current = window.setTimeout(() => setBurst(0), reduced ? 4000 : 8000)
     }

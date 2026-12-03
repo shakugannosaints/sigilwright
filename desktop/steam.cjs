@@ -62,6 +62,13 @@ function createSteamBridge(executable, cwd) {
 
   async function execute(op, value) {
     if (op === 'info') return request('info')
+    if (op === 'achievements') {
+      const { major, curios, extraCurios, melody } = value ?? {}
+      if (![[major, 511], [curios, 2147483647], [extraCurios, 2047]].every(([n, max]) => int32(n) && n >= 0 && n <= max) ||
+          typeof melody !== 'boolean') throw new Error('Invalid Steam achievement progress')
+      await request('achievements', major, curios, extraCurios, Number(melody))
+      return
+    }
     if (op === 'download') {
       if (typeof value !== 'string' || !/^[1-9][0-9]{0,19}$/.test(value) || BigInt(value) > 0xffffffffffffffffn)
         throw new Error('Invalid Steam attachment')

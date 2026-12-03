@@ -522,3 +522,8 @@ Shell 首次启动现在通过 `shellCacheSeed` 将入场已准备的缓存交�
 
 - `ResizeObserver loop completed with undelivered notifications.`／`ResizeObserver loop limit exceeded` 是浏览器布局递送通知；全局 error 守护仅在消息精确匹配且没有 `event.error` 抛出值时跳过致命处理，原生报告保持。Chromium 的 filename 可为页面 URL，不能以 filename 为空作为必要条件；其他异常及同文本真实 Error 仍须恢复。不要因使魔／报价变化触发此通知而隐藏游戏或停止保存；也不要把本次分类修复说成已解决所有布局抖动。见 [运行期通知复核](reviews/2026-10-19/startup-guard/README.md#运行期补充使魔与魔力操作后的-resizeobserver-通知)。
 - 全局 `error`／`unhandledrejection` 按首个堆栈帧识别浏览器扩展来源，兼容跨 realm 错误对象与 Firefox 栈；无可识别帧时才用明确扩展 filename。不能对整段 stack／message 搜扩展 URL，否则会吞掉“游戏抛错、扩展调用”的真实故障。来自入口 import、React 边界等显式 `guard.fail` 不过滤；未知来源仍恢复，忽略扩展错误不取消启动超时，不阻止浏览器原生报告。隔离 Edge 验证：`node tools/audits/startup-extension-browser.mjs`（Vite 固定 3214）。
+# Steam 云存档与成就
+
+正式 App ID 为 `5797700`。Steam 构建仍用 IndexedDB 保存游戏，正常退出时把已提交的各槽快照压缩写入 `Sigilwright/SteamCloud/{64BitSteamID}/slot-*.json.gz`。Auto-Cloud 跨平台根为 Windows 的 AppData Roaming，macOS 的 Application Support 和 Linux 的 XDG Data Home。Steam 启动后只恢复比本机数据库新的有效快照。槽位删除以带版本的空快照同步，设备设置不在同步范围内。
+
+图谱成就使用整型位掩码在 Steam 账号内累积，进度映射到 `ATLAS_NAMED_COUNT` 和 `ATLAS_CURIO_COUNT`。`src/ui/steamAchievements.ts` 的位顺序已与 Steam 数据绑定，调整现有条目顺序会误认历史收录。增加藏品时要一起更新后台进度范围。星图成就在现有旋律识别成功后置位，随存档保留。
