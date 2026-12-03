@@ -155,15 +155,15 @@ describe('in-place source scheduling', () => {
   })
   it('delivers independent nonlinear solutions only for their actual time share on every clock', () => {
     const { g } = sourceGame(), f = g.supplyRates(g.state.supplyPlans.fire).fire, a = g.supplyRates(g.state.supplyPlans.aether).aether
-    g.setAutomation({ supply: true, supplyMode: 'weights', supplyWeights: { fire: 1, aether: 3 } })
-    // An unreachable queued goal must not swallow the next source-switch wake.
+    g.setAutomation({ supply: true, supplyMode: 'weights', supplyWeights: { fire: 1, aether: 7 } })
+    // A 7.5-second source slot must still switch on time in fast mode.
     g.enqueueGoal({ kind: 'research', id: 'r.sub.depth2' })
-    const seed = serialize(g.state), fine = new Game(deserialize(seed)), offline = new Game(deserialize(seed))
-    g.tick(120); offline.simulate(120)
+    const seed = serialize(g.state), fine = new Game(deserialize(seed)), offline = new Game(deserialize(seed)), fast = new Game(deserialize(seed))
+    g.tick(120); offline.simulate(120); fast.simulate(120, true)
     for (let i = 0; i < 1200; i++) fine.tick(.1)
-    for (const s of [g, fine, offline]) {
-      expect(s.state.res.fire.div(f.mul(30)).toNumber()).toBeCloseTo(1, 9)
-      expect(s.state.res.aether.div(a.mul(90)).toNumber()).toBeCloseTo(1, 9)
+    for (const s of [g, fine, offline, fast]) {
+      expect(s.state.res.fire.div(f.mul(15)).toNumber()).toBeCloseTo(1, 9)
+      expect(s.state.res.aether.div(a.mul(105)).toNumber()).toBeCloseTo(1, 9)
       expect(s.state.blueprint.links).toHaveLength(1)
     }
     const restored = new Game(deserialize(serialize(fine.state)))

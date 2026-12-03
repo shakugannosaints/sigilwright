@@ -284,6 +284,36 @@ it('resumes an unfinished cursor from a saved checkpoint without re-running inte
   expect(JSON.parse(reply.raw)).toEqual(JSON.parse(serialize(expected.state)))
 })
 
+it('batches offline automation and keeps the selected mode through a saved checkpoint', () => {
+  const initial = deployed()
+  initial.state.res.mana = new Decimal(1e8)
+  initial.state.stars = ['s.ink', 's.ring', 's.condense']
+  const raw = serialize(initial.state), seconds = 3600, now = initial.state.lastSeen + seconds * 1000
+  const expected = new Game(deserialize(raw))
+  expected.simulate(seconds, true)
+  expected.state.lastSeen = now
+  let clock = 0
+  vi.spyOn(performance, 'now').mockImplementation(() => clock += 101)
+
+  const precise = new SaveSimulationEngine()
+  precise.compute({ id: 1, kind: 'begin', raw, now, offline: true })
+  const preciseStep = precise.compute({ id: 2, kind: 'advance', now }).progress!.done
+
+  const fast = new SaveSimulationEngine()
+  fast.compute({ id: 1, kind: 'begin', raw, now, offline: true, fastOffline: true })
+  const checkpoint = fast.compute({ id: 2, kind: 'advance', now })
+  expect(checkpoint.progress!.done).toBeGreaterThan(preciseStep)
+  expect(deserialize(checkpoint.raw).offlineProgress?.fast).toBe(true)
+
+  const resumed = new SaveSimulationEngine()
+  let reply = resumed.compute({ id: 3, kind: 'begin', raw: checkpoint.raw, now, offline: true, fastOffline: false })
+  for (let id = 4; reply.progress; id++) {
+    expect(id).toBeLessThan(100)
+    reply = resumed.compute({ id, kind: 'advance', now })
+  }
+  expect(JSON.parse(reply.raw)).toEqual(JSON.parse(serialize(expected.state)))
+})
+
 it('sends a changed drawing even when its numeric revision stays the same',()=>{
   const g=deployed(),engine=new SaveSimulationEngine(),now=g.state.lastSeen+3600_000
   adoptSimulation(g,engine.compute({id:1,kind:'begin',raw:serialize(g.state),now,offline:true}))

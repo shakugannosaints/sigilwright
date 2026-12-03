@@ -224,6 +224,9 @@ function SettingsModal({ onClose, initialTab = 'general', savesOnly = false }: {
         <Row label={<>{t('settings.perf')} <Help>{t('settings.perf.help')}</Help></>}><Seg value={s.perf} options={(['auto', 'full', 'saver'] as const).map(v => ({ v, label: t(`settings.perf.${v}`) }))} onChange={v => p({ perf: v })} /></Row>
         <Row label={t('settings.reduceMotion')}><Toggle label={t('settings.reduceMotion')} on={s.reduceMotion} onChange={v => p({ reduceMotion: v })} /></Row>
         <Row label={t('settings.performanceWarnings')}><Toggle label={t('settings.performanceWarnings')} on={s.performanceWarnings} onChange={v => p({ performanceWarnings: v })} /></Row>
+        <Row label={<>{t('settings.offline.precise')}<br /><small className="dim">{t('settings.offline.precise.help')}</small></>}>
+          <Toggle label={t('settings.offline.precise')} on={s.preciseOfflineSettlement === true} onChange={v => p({ preciseOfflineSettlement: v })} />
+        </Row>
       </div>}
       {tab === 'play' && <div className="set-sec">
         <div className="eyebrow">{t('settings.audio')}</div>

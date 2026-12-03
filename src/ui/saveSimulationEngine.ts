@@ -8,6 +8,7 @@ import { regionCacheStats } from '../core/geometry/regions'
 export interface SimulationRequest {
   id: number; kind: 'prepare' | 'tick' | 'handoff' | 'begin' | 'advance' | 'skip'; now: number
   raw?: string; offline?: boolean; waiting?:number; dt?: number; onlineSeconds?: number; absent?: number
+  fastOffline?: boolean
   /** The caller has adopted the preceding reply from this settlement. */
   reuseDesigns?: boolean
 }
@@ -74,13 +75,14 @@ export class SaveSimulationEngine {
     const absent=arrivalPending?0:requestedAbsent
     if (request.kind!=='begin'&&request.kind!=='advance'&&!g.state.speedrun && absent > (request.absent !== undefined ? 0 : 60) && g.state.designOrder.length) {
       const cap = g.stats.get('offline.cap') * 3600, seconds = Math.min(absent, cap)
-      const gains = g.simulate(seconds)
+      const gains = g.simulate(seconds, request.fastOffline)
       report = { seconds, capped: absent > cap, gains: Object.fromEntries(Object.entries(gains).map(([k, n]) => [k, n.toString()])) }
     }
     const queued=arrivalPending?0:absent>60?absent:Math.max(0,request.waiting??0)
     if(request.kind==='begin'&&!g.state.speedrun&&!g.state.offlineProgress&&g.state.designOrder.length&&queued>0) {
       const cap=g.stats.get('offline.cap')*3600,total=Math.min(queued,cap)
-      g.state.offlineProgress={total,remaining:total,until:request.now,capped:queued>cap,started:false,before:Object.fromEntries(Object.entries(g.state.res).map(([id,n])=>[id,n.toString()]))}
+      g.state.offlineProgress={total,remaining:total,until:request.now,capped:queued>cap,started:false,
+        ...(request.fastOffline ? {fast:true} : {}),before:Object.fromEntries(Object.entries(g.state.res).map(([id,n])=>[id,n.toString()]))}
       g.state.lastSeen=request.now
     }
     if(request.kind==='skip'&&g.state.offlineProgress) {
@@ -92,7 +94,7 @@ export class SaveSimulationEngine {
     }
     if(request.kind==='advance'&&g.state.offlineProgress) {
       const p=g.state.offlineProgress
-      this.cursor??=g.tickSteps(p.remaining,0,p.started)
+      this.cursor??=g.tickSteps(p.remaining,0,p.started,p.fast)
       const start=performance.now()
       for(let steps=0;steps<2000;steps++) {
         const row=this.cursor.next()

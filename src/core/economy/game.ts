@@ -100,6 +100,7 @@ export const PREPARED_PRODUCTION_LIMIT = 128, PREPARED_PRODUCTION_BYTES = 8 * 10
 
 const PREPARED_SAVE=Symbol('prepared save')
 const CURVE_BENCHMARK_CACHE_BYTES = 4_000_000
+const FAST_OFFLINE_AUTOMATION_INTERVAL = 5
 export class Game {
   state: GameState
   readonly bus = new EventBus<GameEvents>()
@@ -3116,7 +3117,7 @@ export class Game {
   }
 
   /** Yield only after a complete original automation step; resume never repeats interval setup. */
-  *tickSteps(dt:number,onlineSeconds=dt,resumed=false):Generator<number,void> {
+  *tickSteps(dt:number,onlineSeconds=dt,resumed=false,fastOffline=false):Generator<number,void> {
     if (!(dt > 0)) return
     if(!resumed&&this.state.automationPhase<=1e-9)this.applyCurioFloors()
     // Select the interval's source before accruing any time, including the first
@@ -3125,7 +3126,14 @@ export class Game {
     if (this.state.speedrun && Number.isFinite(onlineSeconds) && onlineSeconds > 0) this.state.speedrun.elapsed += onlineSeconds
     let left = dt
     while (left > 1e-9) {
-      const wake = this.automationWake()
+      let wake = this.automationWake()
+      if (fastOffline && Number.isFinite(wake) && !(this.state.automation.supply && this.state.automation.supplyMode === 'weights')) {
+        // Anchor batches to the saved clock so ink events and checkpoint reloads
+        // cannot shift them. Weighted supply keeps its original switching times.
+        const time = this.state.life.playTime
+        const interval = FAST_OFFLINE_AUTOMATION_INTERVAL
+        wake = Math.max(wake, Math.ceil((time + wake - 1e-9) / interval) * interval - time)
+      }
       const step = Math.min(left, wake, inkProductionWake(this))
       // A single familiar pulse has no interior peak samples. Its endpoint is
       // observed below, after crediting production, before any automatic action.
@@ -3355,11 +3363,11 @@ export class Game {
   }
 
   /** Simulate elapsed time in chunks (offline progress). Returns resource gains. */
-  simulate(seconds: number): Record<string, Decimal> {
+  simulate(seconds: number, fastOffline = false): Record<string, Decimal> {
     if (this.state.speedrun) return {}
     const before: Record<string, Decimal> = {}
     for (const [k, v] of Object.entries(this.state.res)) before[k] = v
-    this.tick(seconds, 0)
+    for (const _remaining of this.tickSteps(seconds, 0, false, fastOffline)) { /* Drain the offline interval. */ }
     const out: Record<string, Decimal> = {}
     for (const [k, v] of Object.entries(this.state.res)) {
       const d = v.sub(before[k] ?? 0)

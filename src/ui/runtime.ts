@@ -498,6 +498,8 @@ function finishWipe():void {
   window.location.reload()
 }
 let wiping = false
+let preciseOfflineSettlement = false
+export function setPreciseOfflineSettlement(enabled: boolean): void { preciseOfflineSettlement = enabled }
 
 /** Simulate a stretch of absent time, capped by the offline stat (hours). */
 function catchUp(elapsed: number): OfflineReport | null {
@@ -505,7 +507,7 @@ function catchUp(elapsed: number): OfflineReport | null {
   if (!(elapsed > 0) || game.state.designOrder.length === 0) return null
   const cap = game.stats.get('offline.cap') * 3600
   const seconds = Math.min(elapsed, cap)
-  const gains = game.simulate(seconds)
+  const gains = game.simulate(seconds, !preciseOfflineSettlement)
   saveNow()
   return { seconds, capped: elapsed > cap, gains }
 }
@@ -572,10 +574,11 @@ function runTitleTick(dt:number,elapsed:number,absent?:number,queued=false):void
   if(simulationWork||simulationPaused&&!queued)return
   const current=game,owner=simulation??(simulation=createSaveSimulation()),now=Date.now()
   const first=!simulationAt
+  const fastOffline=!preciseOfflineSettlement
   simulationWork=(async()=>{
     try {
-      const reply=await owner.send(first?{kind:'prepare',raw:serialize(current.state),now,offline:false,dt,onlineSeconds:elapsed,absent}
-        :{kind:'tick',now,dt,onlineSeconds:elapsed,absent})
+      const reply=await owner.send(first?{kind:'prepare',raw:serialize(current.state),now,offline:false,dt,onlineSeconds:elapsed,absent,fastOffline}
+        :{kind:'tick',now,dt,onlineSeconds:elapsed,absent,fastOffline})
       if(simulation!==owner||game!==current)return false
       adoptSimulation(current,reply);simulationAt=reply.at
       if(absent!==undefined&&absent>60&&reply.report)deliverPreparedReport(reply,false)
@@ -646,6 +649,7 @@ export async function enterPreparedGame():Promise<boolean> {
   if(loadBlocked||saveStorageBlocked||saveLoading||saveTransition)return false
   saveLoading=true;entryCancelled=false;loadingCancelled=false;entrySkipRequested=false;entrySkipSnapshot=undefined
   const startedAt=Date.now(),entryAt=startedAt,current=game
+  const fastOffline=!preciseOfflineSettlement
   const waiting=()=>Math.max(0,(entryAt-Math.max(waitingSince,current.state.lastSeen))/1000)
   let finalReport:SimulationReply['report']
   preparedReport=null
@@ -661,7 +665,7 @@ export async function enterPreparedGame():Promise<boolean> {
     else slots.write(serialize(current.state))
   }
   try {
-    let reply=await owner.send({kind:'begin',raw:serialize(current.state),now:entryAt,offline:true,waiting:waiting()})
+    let reply=await owner.send({kind:'begin',raw:serialize(current.state),now:entryAt,offline:true,waiting:waiting(),fastOffline})
     await checkpoint(reply)
     let rounds=0
     while(true) {
@@ -679,7 +683,7 @@ export async function enterPreparedGame():Promise<boolean> {
       }
       // After a reload, finish the older durable interval before accounting for newly absent time.
       if(!current.state.speedrun&&current.state.designOrder.length&&(entryAt-current.state.lastSeen>60_000||waiting()>0)&&rounds++<1) {
-        reply=await owner.send({kind:'begin',raw:serialize(current.state),now:entryAt,offline:true,waiting:waiting()})
+        reply=await owner.send({kind:'begin',raw:serialize(current.state),now:entryAt,offline:true,waiting:waiting(),fastOffline})
         await checkpoint(reply);continue
       }
       break

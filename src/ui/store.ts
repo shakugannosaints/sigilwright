@@ -2,7 +2,7 @@ import { setSigilPreviews, setWikiPreviews } from './kit/PreviewPolicy'
 import { isMobile, type LayoutPref } from './kit/device'
 import { create } from 'zustand'
 import { useEffect, useReducer, useRef } from 'react'
-import { game, onGameReplaced, onSaveSlotsChanged, setSpeedrunPaused, setTitleActive, enterPreparedGame, needsPreparedGame, canPlaySave, getEntryProgress, isWeeklyWorkshop } from './runtime'
+import { game, onGameReplaced, onSaveSlotsChanged, setSpeedrunPaused, setTitleActive, enterPreparedGame, needsPreparedGame, canPlaySave, getEntryProgress, isWeeklyWorkshop, setPreciseOfflineSettlement } from './runtime'
 import { clearGuideFacts, guideFact } from './guide/facts'
 import { setNumberFormat, type NumberFormat } from '../core/math/format'
 import { defaultLibraryQuery, type LibraryQuery } from './blueprint/libraryQuery'
@@ -38,6 +38,7 @@ export interface Settings {
   promptKindChange: boolean
   /** Warn when measured rendering or solving approaches the device's limits. */
   performanceWarnings: boolean
+  preciseOfflineSettlement: boolean
   /** Passive drawing previews only; editor and authoritative production remain active. */
   sigilPreviews: boolean
   /** Illustrations in the Great Library, independent of passive page thumbnails. */
@@ -80,7 +81,7 @@ const normalizeFontScale = (v: unknown): number => typeof v === 'number' && FONT
 export const MAX_TOASTS = 3
 /** Phones keep the stack short so the canvas stays in view. */
 export const MAX_TOASTS_PHONE = 2
-const defaults: Settings = { locale: 'zh-CN', skin: 'default', music: 0.55, sfx: 0.7, reduceMotion: false, cursorStyle: 'sigil', uiScale: 1, fontScale: 1, numberFormat: 'scientific', geometrySound: true, guide: true, promptKindChange: true, performanceWarnings: true, sigilPreviews: true, wikiPreviews: true, layout: 'auto', perf: 'auto', buyQty: 1, buyLevel: '10', blueprintSnap: false, resourceOrder: [], resourceBarCollapsed: false, panels: {}, readingZoom: {} }
+const defaults: Settings = { locale: 'zh-CN', skin: 'default', music: 0.55, sfx: 0.7, reduceMotion: false, cursorStyle: 'sigil', uiScale: 1, fontScale: 1, numberFormat: 'scientific', geometrySound: true, guide: true, promptKindChange: true, performanceWarnings: true, preciseOfflineSettlement: false, sigilPreviews: true, wikiPreviews: true, layout: 'auto', perf: 'auto', buyQty: 1, buyLevel: '10', blueprintSnap: false, resourceOrder: [], resourceBarCollapsed: false, panels: {}, readingZoom: {} }
 
 function loadSettings(): Settings {
   try {
@@ -220,6 +221,11 @@ setLocale(useUI.getState().settings.locale)
 setNumberFormat(useUI.getState().settings.numberFormat)
 useUI.subscribe(s => setNumberFormat(s.settings.numberFormat))
 export const numberFormat = () => useUI.getState().settings.numberFormat
+setPreciseOfflineSettlement(useUI.getState().settings.preciseOfflineSettlement === true)
+useUI.subscribe((s, prev) => {
+  if (s.settings.preciseOfflineSettlement !== prev.settings.preciseOfflineSettlement)
+    setPreciseOfflineSettlement(s.settings.preciseOfflineSettlement === true)
+})
 
 onGameReplaced(() => {
   clearGuideFacts()

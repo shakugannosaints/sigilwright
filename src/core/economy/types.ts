@@ -70,7 +70,7 @@ export interface GameState {
   created: number
   lastSeen: number
   /** Durable cursor of an original offline interval; no player operations until it finishes. */
-  offlineProgress?: { total:number; remaining:number; until:number; capped:boolean; started:boolean; before:Record<string,string> }
+  offlineProgress?: { total:number; remaining:number; until:number; capped:boolean; started:boolean; fast?:true; before:Record<string,string> }
   /** Present only on saves created for a speedrun; survives every reset and import/export. */
   speedrun?: SpeedrunState
   res: Record<string, Decimal>
