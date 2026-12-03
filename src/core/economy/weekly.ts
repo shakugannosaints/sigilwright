@@ -13,6 +13,8 @@ export const WEEKLY_REPORT_THRESHOLD = 5
 
 const DAY = 86400
 const MONDAY = 4 * DAY
+const WEEK = 7 * DAY
+const LAUNCH = Date.parse('2026-12-25T00:00:00+08:00') / 1000
 export interface WeeklyEnvironment {
   prims: readonly string[]
   research: readonly string[]
@@ -58,15 +60,18 @@ export interface WeeklyTrial extends WeeklyTopic {
 export const weeklyTopics = catalog as readonly WeeklyTopic[]
 
 export function weeklyTrial(steamSeconds: number): WeeklyTrial {
-  const week = Math.floor((steamSeconds - MONDAY) / (7 * DAY))
-  const start = MONDAY + week * 7 * DAY
+  // Keep the existing preview boards until release. Start a fresh season at launch.
+  const preview = steamSeconds < LAUNCH
+  const epoch = preview ? MONDAY : LAUNCH
+  const week = Math.floor((steamSeconds - epoch) / WEEK)
+  const start = epoch + week * WEEK
   const index = ((week % weeklyTopics.length) + weeklyTopics.length) % weeklyTopics.length
   const topic = weeklyTopics[index]
   return {
     ...topic,
-    id: 'sigilwright.weekly.v2.e' + ECONOMY_VERSION + '.' + week + '.' + topic.key,
+    id: `sigilwright.weekly.${preview ? 'v2' : 'v3'}.e${ECONOMY_VERSION}.${week}.${topic.key}`,
     start,
-    end: start + 7 * DAY,
+    end: preview ? Math.min(start + WEEK, LAUNCH) : start + WEEK,
   }
 }
 

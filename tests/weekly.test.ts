@@ -8,17 +8,30 @@ import {
 } from '../src/core/economy/weekly'
 import { readWeeklyReports, readWeeklyWork, updateWeeklyReports, visibleWeeklyRows, workDetails, type SteamWeekly, type SteamWeeklyRow } from '../src/ui/weekly/steamWeekly'
 
-const monday = 345600
-const trial = weeklyTrial(monday)
+const launch = Date.UTC(2026, 11, 24, 16) / 1000
+const nextFriday = Date.UTC(2026, 11, 31, 16) / 1000
+const trial = weeklyTrial(launch)
 const work = trial.reference
 const entry: SteamWeeklyRow = { steamId: '76561198012345678', attachment: '18446744073709551614', details: [], rank: 1,
   score: judgeWeeklyWork(trial, work).score!, name: 'Reference' }
 
 describe('weekly trial', () => {
+  it('keeps the preview round until midnight in Beijing and starts a fresh board at launch', () => {
+    const preview = weeklyTrial(launch - 1)
+    expect(preview).toEqual(weeklyTrial(Date.UTC(2026, 11, 21) / 1000))
+    expect(preview.id).toMatch(/^sigilwright\.weekly\.v2\./)
+    expect(preview.end).toBe(launch)
+    expect(trial.id).toMatch(/^sigilwright\.weekly\.v3\.e\d+\.0\./)
+    expect(trial.key).toBe(weeklyTopics[0].key)
+    expect(trial.start).toBe(launch)
+    expect(trial.end).toBe(nextFriday)
+  })
+
   it('keeps a whole week stable and rotates through different published combinations', () => {
-    expect(weeklyTrial(monday + 604799)).toEqual(trial)
-    expect(weeklyTrial(monday + 604800).id).not.toBe(trial.id)
-    expect(new Set(weeklyTopics.map((_, i) => weeklyTrial(monday + i * 604800).key)).size).toBe(weeklyTopics.length)
+    expect(weeklyTrial(nextFriday - 1)).toEqual(trial)
+    expect(weeklyTrial(nextFriday)).toMatchObject({ key: weeklyTopics[1].key, start: nextFriday })
+    expect(weeklyTrial(nextFriday).id).not.toBe(trial.id)
+    expect(new Set(weeklyTopics.map((_, i) => weeklyTrial(launch + i * 604800).key)).size).toBe(weeklyTopics.length)
   })
 
   it('keeps a modest scoring reference and a complete research tree for every published combination', () => {
