@@ -1,6 +1,6 @@
 import { GlossaryText } from '../kit/Tip'
 import { lazy, Suspense, useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
-import { APP_VERSION, SOURCE_REPOSITORY } from '../about'
+import { APP_VERSION, COMMUNITY_DISCORD_URL, COMMUNITY_QQ, COMMUNITY_QQ_URL, SOURCE_REPOSITORY } from '../about'
 import { R } from '../../core/registry'
 import { visibleNamed } from '../../core/sigil/named-visibility'
 import { fmt } from '../../core/math/format'
@@ -293,6 +293,8 @@ function SettingsModal({ onClose, initialTab = 'general', savesOnly = false }: {
           <Row label={t('about.made')}><span>{t('about.made.who')}</span></Row>
           <Row label={t('about.tech')}><span className="mono dim">{t('about.tech.list')}</span></Row>
           <Row label={t('about.source')}><a href={SOURCE_REPOSITORY} target="_blank" rel="noreferrer" className="about-url">GitHub</a></Row>
+          <Row label={t('about.community')}><a href={COMMUNITY_DISCORD_URL} target="_blank" rel="noreferrer" className="about-url">Discord</a></Row>
+          <Row label={t('ui.text.44af8199a9')}><a href={COMMUNITY_QQ_URL} target="_blank" rel="noreferrer" className="about-url">{COMMUNITY_QQ}</a></Row>
           <p className="set-flavor serif">{t('flavor.about')}</p>
         </div>
       )}
