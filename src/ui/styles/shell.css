@@ -190,7 +190,7 @@
 .set-nav .tab:focus-visible { outline: 2px solid var(--gold); outline-offset: -2px; }
 .set-category { display: none; }
 .set-content { min-width: 0; min-height: 0; padding: 16px 18px 18px; overflow: auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: thin; }
-.set-footer { flex: none; display: flex; justify-content: flex-end; padding: 10px 18px; border-top: 1px solid var(--line-soft); }
+.set-footer { flex: none; display: flex; justify-content: flex-end; gap: 8px; padding: 10px 18px; border-top: 1px solid var(--line-soft); }
 .set-footer .btn, .settings-modal .set-ctrl .btn, .settings-modal .seg button { min-height: 44px; height: auto; white-space: normal; line-height: 1.5; }
 .settings-modal .set-label { flex: 1 1 150px; min-width: 0; overflow-wrap: anywhere; }
 .settings-modal .set-ctrl { min-width: 0; flex-wrap: wrap; }
@@ -309,4 +309,3 @@
 .about-url { align-self: center; font-size: .71875rem; }
 a.btn { text-decoration: none; }
 .set-layout.set-layout-single { grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
-.desktop-menu { display: grid; gap: 8px; }

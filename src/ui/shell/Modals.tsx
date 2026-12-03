@@ -300,7 +300,10 @@ function SettingsModal({ onClose, initialTab = 'general', savesOnly = false }: {
       )}
         </div>
       </div>
-      {!savesOnly && <div className="set-footer"><button className="btn" onClick={() => { saveNow(); onClose(); setView('title') }}><Icon name="moon" size={14} />{t('settings.toTitle')}</button></div>}
+      {!savesOnly && <div className="set-footer">
+        <button className="btn" onClick={() => { saveNow(); onClose(); setView('title') }}><Icon name="moon" size={14} />{t('settings.toTitle')}</button>
+        {desktop && <button className="btn ghost" onClick={() => desktop?.quit()}>{t('desktop.quit')}</button>}
+      </div>}
     </Shell>
   )
 }
@@ -541,7 +544,7 @@ export function Modals() {
         // The active editor or dialog gets the first chance to consume Escape.
         if (!useUI.getState().modal) window.setTimeout(() => {
           const ui = useUI.getState()
-          if (!e.defaultPrevented && !ui.modal && !ui.performanceWarning && !ui.inkTransition && ui.view !== 'title') ui.setModal({ kind: isWeeklyWorkshop() ? 'weekly' : 'game-menu' })
+          if (!e.defaultPrevented && !ui.modal && !ui.performanceWarning && !ui.inkTransition && ui.view !== 'title') ui.setModal({ kind: isWeeklyWorkshop() ? 'weekly' : 'settings' })
         }, 0)
         return
       }
@@ -562,15 +565,6 @@ export function Modals() {
   if (m.kind === 'keys' || m.kind === 'settings') return <SettingsModal onClose={close} initialTab={m.kind === 'keys' ? 'controls' : m.tab} />
   if (m.kind === 'saves') return <SettingsModal key="saves" onClose={close} initialTab="save" savesOnly />
   if (m.kind === 'release-notes') return <Shell title={t('ui.text.4538a730b7')} onClose={close} wide><Suspense fallback={<p role="status">{t('nav.loading')}</p>}><ReleaseNotes /></Suspense></Shell>
-  if (m.kind === 'game-menu') return <Shell title={t('desktop.menu')} onClose={close}>
-    <div className="desktop-menu">
-      <button className="btn primary" onClick={close}>{t('desktop.resume')}</button>
-      <button className="btn" onClick={() => useUI.getState().setModal({kind:'saves'})}>{t('settings.slots.title')}</button>
-      <button className="btn" onClick={() => useUI.getState().setModal({kind:'settings'})}>{t('settings.title')}</button>
-      <button className="btn" onClick={() => { saveNow(); close(); useUI.getState().setView('title') }}>{t('settings.toTitle')}</button>
-      <button className="btn ghost" onClick={() => desktop?.quit()}>{t('desktop.quit')}</button>
-    </div>
-  </Shell>
   if (m.kind === 'save-recovery') return <SaveRecoveryModal onClose={close}/>
   if (m.kind === 'save-compatibility') return <Shell title={t('save.compatibility.title')} onClose={close} wide><SaveCompatibilityPanel raw={m.raw} sourceSlot={m.sourceSlot} onClose={close}/></Shell>
   if (m.kind === 'weekly' && desktop?.steam) return <Shell title={t('weekly.title')} onClose={close} wide className="weekly-modal">

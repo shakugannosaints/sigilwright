@@ -19,7 +19,7 @@ const groups: Record<string, readonly Binding[]> = {
     ['↑ / ↓ / Enter / Esc', 'keys.action.searchResults'],
     ['keys.wheel.k', 'keys.action.readingZoom'],
     ['keys.input.reforge', 'keys.action.reforge'],
-    ...(desktop ? [['Esc', 'keys.action.gameMenu'] as const] : []),
+    ...(desktop ? [['Esc', 'keys.action.settings'] as const] : []),
     ...(desktop?.steam ? [['Shift + Tab', 'keys.action.steamOverlay'] as const] : []),
   ],
   'nav.studio': [
