@@ -770,7 +770,10 @@ export function CommandBar({ onAction, mobileOpen, onMobileOpenChange }: {
           if (running) return // readOnly preserves selection, copying and focus navigation.
           const singleLine = !text.includes('\n')
           if (e.key === 'Enter' && (!mobile && !e.shiftKey || mobile && (e.ctrlKey || e.metaKey))) { e.preventDefault(); void run() }
-          else if (e.key === 'Tab' && sug[0]) { e.preventDefault(); complete(sug[0].verb + ' ') }
+          else if (e.key === 'Tab' && !e.shiftKey && !e.ctrlKey && !e.metaKey && !e.altKey && sug[0]) {
+            e.preventDefault()
+            complete(sug[0].verb + ' ')
+          }
           else if (e.key === 'ArrowUp' && hist.length && (!mobile && singleLine || e.ctrlKey)) { e.preventDefault(); const n = Math.min(hist.length - 1, hi + 1); setHi(n); updateText(hist[n]); setCaret(hist[n].length) }
           else if (e.key === 'ArrowDown' && (!mobile && singleLine || e.ctrlKey)) { e.preventDefault(); const n = hi - 1; setHi(Math.max(-1, n)); const value = n >= 0 ? hist[n] : ''; updateText(value); setCaret(value.length) }
         }} />

@@ -416,7 +416,11 @@ function Canvas() {
         dupNodes(k === 'd' ? [...selRef.current] : clipboard.current)
         return
       }
-      if (e.key === 'Tab') { e.preventDefault(); openPaletteAt(lastMouse.current.x, lastMouse.current.y); return }
+      if (e.key === 'Tab' && !e.shiftKey && !ctrl && !e.altKey) {
+        e.preventDefault()
+        openPaletteAt(lastMouse.current.x, lastMouse.current.y)
+        return
+      }
       if (k === 'f' && !ctrl) { fit(selRef.current.size ? [...selRef.current].map(id => ({ id })) : undefined); return }
     }
     window.addEventListener('keydown', onKey)
