@@ -9,6 +9,12 @@ const { createCloud } = require('./cloud.cjs')
 const origin = 'sigilwright://game/'
 const root = join(__dirname, '..', 'dist')
 const installDir = join(process.resourcesPath, '..')
+const launchedBySteam = process.env.SteamAppId === '5797700' || process.env.SteamGameId === '5797700'
+if (launchedBySteam && process.platform === 'win32') {
+  // Steam hooks the game's process, so its D3D swap chain must be in that process.
+  app.commandLine.appendSwitch('in-process-gpu')
+  app.commandLine.appendSwitch('disable-direct-composition')
+}
 app.setName('Sigilwright')
 const profileArg = process.argv.find(arg => arg.startsWith('--user-data-dir='))
 const profile = profileArg ? resolve(profileArg.slice('--user-data-dir='.length)) : join(app.getPath('appData'), 'Sigilwright')
@@ -51,7 +57,7 @@ else app.whenReady().then(async () => {
   // The first Steam account inherits the existing desktop profile. Later
   // accounts use separate storage partitions and Auto-Cloud directories.
   let cloud, partition
-  if (steam && !profileArg && (process.env.SteamAppId === '5797700' || process.env.SteamGameId === '5797700')) {
+  if (steam && !profileArg && launchedBySteam) {
     const { steamId } = await steam.run('info')
     if (!/^\d{17}$/.test(steamId)) throw new Error('Invalid Steam account ID')
     const ownerPath = join(profile, 'steam-profile-owner')
