@@ -5533,7 +5533,7 @@
  "weekly.wiki": "查看 Wiki",
  "weekly.cannotEnter": "存档仍在准备，请稍后进入试炼工坊。",
  "weekly.reference": "本周参考阵",
- "weekly.referenceHint": "这份参考阵已达标，最接近产出下限的是「{goal}」。",
+ "weekly.referenceHint": "这份参考阵已达标，最接近产出下限的是“{goal}”。",
  "weekly.copyReference": "复制到试炼工坊",
  "weekly.targetsMissed": "部分产出尚未达到最低要求。",
  "weekly.wrongKind": "作品类型不符合本周目标。",
