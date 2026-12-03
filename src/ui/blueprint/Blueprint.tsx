@@ -26,9 +26,11 @@ import { guideFact, clearGuideFact } from '../guide/facts'
 import { summariesFor } from './librarySummaries'
 import { BlueprintDisplayProvider, useBlueprintDisplay } from './BlueprintDisplay'
 import { TouchSelection } from '../kit/TouchSelection'
+import { wheelGesture } from '../kit/wheelGesture'
 
 const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x))
 const GRID: [number, number] = [28, 28]
+const MIN_ZOOM = 0.3, MAX_ZOOM = 2
 const placementPosition = (x: number, y: number) => useUI.getState().settings.blueprintSnap
   ? { x: Math.round(x / GRID[0]) * GRID[0], y: Math.round(y / GRID[1]) * GRID[1] }
   : { x, y }
@@ -222,6 +224,31 @@ function Canvas() {
       surface.removeEventListener('touchmove', preventPinchScroll, true)
     }
   }, [])
+  useEffect(() => {
+    const surface = graphRow.current
+    if (!surface) return
+    const wheel = (event: WheelEvent) => {
+      const target = event.target as Element
+      const renderer = target.closest<HTMLElement>('.react-flow__renderer')
+      if (!renderer || target.closest('.nowheel')) return
+      // React Flow still handles pinch and panning. Claim only unmodified wheel zoom.
+      if (event.ctrlKey || event.metaKey) return
+      const gesture = wheelGesture(event, surface.clientHeight, true)
+      if (!gesture.zoom) return
+      event.preventDefault()
+      event.stopPropagation()
+      const view = rf.getViewport()
+      const zoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, view.zoom * Math.exp(-gesture.delta * 0.0015)))
+      if (zoom === view.zoom) return
+      const rect = renderer.getBoundingClientRect()
+      const scale = rect.width / renderer.offsetWidth
+      const x = (event.clientX - rect.left) / scale, y = (event.clientY - rect.top) / scale
+      const ratio = zoom / view.zoom
+      void rf.setViewport({ x: x - (x - view.x) * ratio, y: y - (y - view.y) * ratio, zoom })
+    }
+    surface.addEventListener('wheel', wheel, { capture: true, passive: false })
+    return () => surface.removeEventListener('wheel', wheel, true)
+  }, [rf])
   const fit = useCallback((nodes?: { id: string }[], duration = 300) => {
     // React Flow can dispatch its deferred onInit after this view has closed.
     if (workarea.current) void rf.fitView({ padding: fitPad(workarea.current), minZoom: FIT_MIN_ZOOM, maxZoom: 1.15, duration, nodes })
@@ -509,7 +536,7 @@ function Canvas() {
           onPaneClick={() => { if (performance.now() - connectEndAt.current > 350) setPalette(null) }}
           panOnDrag={touch ? !boxSelect : mobile ? true : [1, 2]} selectionOnDrag={touch ? boxSelect : !mobile} nodesDraggable={!boxSelect}
           selectNodesOnDrag={!multi} connectOnClick panActivationKeyCode="Space" selectionKeyCode={null} multiSelectionKeyCode={['Shift', 'Meta', 'Control']}
-          deleteKeyCode={['Delete', 'Backspace']} zoomOnDoubleClick={false} minZoom={0.3} maxZoom={2}
+          deleteKeyCode={['Delete', 'Backspace']} zoomOnDoubleClick={false} minZoom={MIN_ZOOM} maxZoom={MAX_ZOOM}
           zoomOnScroll={false} panOnScroll zoomActivationKeyCode={['Control', 'Meta']} panOnScrollSpeed={1}
           onInit={() => fit(undefined, 0)}
           defaultEdgeOptions={{ type: 'flow' }} connectionRadius={28}

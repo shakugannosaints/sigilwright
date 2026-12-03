@@ -7,6 +7,8 @@ type Binding = readonly [input: string, action: string]
 
 const wheelPan: Binding = ['keys.wheel.pan.k', 'keys.wheel.pan']
 const wheelZoom: Binding = ['keys.wheel.k', 'keys.zoom']
+const canvasWheelZoom: Binding = ['keys.input.wheel / keys.wheel.k', 'keys.zoom']
+const horizontalPan: Binding = ['keys.input.shiftWheel', 'keys.action.horizontalPan']
 const undo: Binding = ['Ctrl/⌘ + Z / Ctrl/⌘ + Shift + Z / Ctrl/⌘ + Y', 'keys.undo']
 const canvasPan: Binding = ['keys.input.canvasPan', 'keys.action.pan']
 
@@ -51,7 +53,7 @@ const groups: Record<string, readonly Binding[]> = {
     ['keys.b.ctx.k', 'keys.b.ctx'], ['Delete / Backspace', 'keys.b.delete'],
     ['Ctrl/⌘ + C / Ctrl/⌘ + V', 'keys.b.copy'], ['Ctrl/⌘ + D', 'keys.b.dup'], undo,
     ['keys.input.blueprintMulti', 'keys.action.toggleNodes'], ['keys.b.box.k', 'keys.b.box'],
-    ['F', 'keys.action.blueprintFit'], canvasPan, wheelPan, wheelZoom,
+    ['F', 'keys.action.blueprintFit'], canvasPan, canvasWheelZoom, horizontalPan,
     ['keys.input.shiftUpgrade', 'keys.action.buyMax'],
   ],
   'keys.group.library': [
@@ -70,10 +72,13 @@ const groups: Record<string, readonly Binding[]> = {
     wheelPan, wheelZoom,
   ],
   'nav.stars': [
-    ['keys.input.leftDrag', 'keys.action.pan'], wheelPan, wheelZoom,
+    ['keys.input.leftDrag', 'keys.action.pan'], canvasWheelZoom, horizontalPan,
     ['Space / Enter', 'keys.action.starActivate'],
   ],
-  'nav.codex': [
+  'keys.group.research': [
+    ['keys.input.leftDrag / keys.input.middleDrag', 'keys.action.pan'], canvasWheelZoom, horizontalPan,
+  ],
+  'keys.group.codexEntries': [
     ['keys.input.leftDrag / keys.input.middleDrag', 'keys.action.pan'], wheelPan, wheelZoom,
   ],
   'nav.library': [['keys.wheel.k', 'keys.action.wikiZoom']],

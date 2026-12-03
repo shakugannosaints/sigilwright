@@ -39,7 +39,7 @@ export function useStarCamera(sky: string, start?: Partial<StarCamera>, bounds=d
     if (!el) return
     const wheel = (e: WheelEvent) => {
       e.preventDefault()
-      const gesture = wheelGesture(e, el.clientHeight)
+      const gesture = wheelGesture(e, el.clientHeight, true)
       if (!gesture.zoom) {
         const matrix = el.getScreenCTM()
         if (matrix) {

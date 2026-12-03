@@ -1,11 +1,18 @@
+type WheelInput = Pick<WheelEvent, 'ctrlKey' | 'metaKey' | 'shiftKey' | 'deltaX' | 'deltaY' | 'deltaMode'>
+  & { wheelDeltaY?: number }
+
 /** Normalize mouse wheels and trackpads for every zoomable view. */
-export function wheelGesture(e: Pick<WheelEvent, 'ctrlKey' | 'metaKey' | 'shiftKey' | 'deltaX' | 'deltaY' | 'deltaMode'>, height: number) {
+export function wheelGesture(e: WheelInput, height: number, zoomOnWheel = false) {
   const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? height : 1
+  const { deltaX, deltaY, wheelDeltaY } = e
+  // WheelEvent has no device type. Preserve panning when the browser provides
+  // a horizontal component, fractional pixels or a partial legacy wheel tick.
+  const precise = e.deltaMode === 0 && (!Number.isInteger(deltaY) || !!(wheelDeltaY && wheelDeltaY % 120))
   return {
-    zoom: e.ctrlKey || e.metaKey,
-    dx: (e.shiftKey ? e.deltaY || e.deltaX : e.deltaX) * unit,
-    dy: (e.shiftKey ? 0 : e.deltaY) * unit,
-    delta: e.deltaY * unit,
+    zoom: e.ctrlKey || e.metaKey || (zoomOnWheel && !e.shiftKey && deltaX === 0 && deltaY !== 0 && !precise),
+    dx: (e.shiftKey ? deltaY || deltaX : deltaX) * unit,
+    dy: (e.shiftKey ? 0 : deltaY) * unit,
+    delta: deltaY * unit,
   }
 }
 

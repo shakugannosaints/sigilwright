@@ -6,7 +6,8 @@ import { wheelGesture } from './wheelGesture'
 /**
  * A draggable, zoomable canvas for content that can exceed its frame.
  * - Drag anywhere (left or middle button) to pan; a short press still clicks what is under it.
- * - Wheel pans (Shift + wheel pans sideways); Ctrl / ⌘ + wheel zooms around the cursor.
+ * - Wheel pans by default, or zooms around the cursor with zoomOnWheel.
+ * - Shift + wheel pans sideways; Ctrl / ⌘ + wheel always zooms.
  * - Touch: one finger pans, two fingers pinch-zoom.
  * - Content narrower than the frame is centred; the view keeps a margin of content in reach.
  * `fill` lays the content out at the frame width (for wrapping grids); otherwise at its natural width.
@@ -22,7 +23,7 @@ const MARGIN = 48
 const K_MIN = 0.5, K_MAX = 1.6
 const DRAG_PX = 4
 
-export function PanCanvas({ children, fill = false, resetKey, focus, smoothFocus = false, pad = 28, minZoom = K_MIN, className = '' }: {
+export function PanCanvas({ children, fill = false, resetKey, focus, smoothFocus = false, pad = 28, minZoom = K_MIN, zoomOnWheel = false, className = '' }: {
   children: ReactNode
   fill?: boolean
   resetKey?: unknown
@@ -31,6 +32,7 @@ export function PanCanvas({ children, fill = false, resetKey, focus, smoothFocus
   smoothFocus?: boolean
   pad?: number
   minZoom?: number
+  zoomOnWheel?: boolean
   className?: string
 }) {
   useLocale()
@@ -136,7 +138,7 @@ export function PanCanvas({ children, fill = false, resetKey, focus, smoothFocus
     return () => frame?.removeEventListener('sw:search-focus', center)
   }, [centerOn])
 
-  // Wheel: pan, or zoom around the cursor with Ctrl / ⌘ (native listener so it can prevent page zoom).
+  // A native listener can prevent browser zoom.
   useEffect(() => {
     const el = vp.current
     if (!el) return
@@ -144,10 +146,11 @@ export function PanCanvas({ children, fill = false, resetKey, focus, smoothFocus
       e.preventDefault()
       interruptMotion()
       focusTracking.current.follow = false
-      const wheel = wheelGesture(e, el.clientHeight)
+      const wheel = wheelGesture(e, el.clientHeight, zoomOnWheel)
       if (wheel.zoom) {
         const rect = el.getBoundingClientRect()
-        const px = e.clientX - rect.left, py = e.clientY - rect.top
+        const scale = rect.width / el.offsetWidth
+        const px = (e.clientX - rect.left) / scale, py = (e.clientY - rect.top) / scale
         setView(v => {
           const k = Math.min(K_MAX, Math.max(minZoom, v.k * Math.exp(-wheel.delta * 0.0015)))
           return clamp({ k, x: px - ((px - v.x) * k) / v.k, y: py - ((py - v.y) * k) / v.k })
@@ -159,7 +162,7 @@ export function PanCanvas({ children, fill = false, resetKey, focus, smoothFocus
     }
     el.addEventListener('wheel', onWheel, { passive: false })
     return () => el.removeEventListener('wheel', onWheel)
-  }, [clamp, interruptMotion, minZoom])
+  }, [clamp, interruptMotion, minZoom, zoomOnWheel])
 
   // Drag to pan; a press that travels less than DRAG_PX remains a click.
   const drag = useRef<{ id: number; sx: number; sy: number; vx: number; vy: number; live: boolean } | null>(null)

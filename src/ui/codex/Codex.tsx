@@ -726,7 +726,7 @@ export function Codex() {
         </div>
         {tab === 'research' && <ResearchTools onJump={jumpResearch} onlyReady={onlyReady} setOnlyReady={setOnlyReady} />}
         {tab === 'research' ? <div className="cx-research-workspace">
-          <PanCanvas className="cx-body cx-research-canvas" resetKey={tab} focus={focusOn} smoothFocus={!reduceMotion} pad={12} minZoom={0.25}>
+          <PanCanvas className="cx-body cx-research-canvas" resetKey={tab} focus={focusOn} smoothFocus={!reduceMotion} pad={12} minZoom={0.25} zoomOnWheel>
             <ResearchTree onPick={id => pickEntry(id, false)} picked={projectsOpen ? undefined : picked} selection={picked} fresh={fresh} onlyReady={onlyReady} />
           </PanCanvas>
         </div> : <PanCanvas className="cx-body" fill resetKey={tab} focus={focusOn}>
