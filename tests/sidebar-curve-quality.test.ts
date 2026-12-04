@@ -3,7 +3,7 @@ import '../src/content'
 import { Game } from '../src/core/economy/game'
 import { newState } from '../src/core/economy/state'
 import { emptyDoc } from '../src/core/sigil/types'
-import { PreviewEngine, unpackPreview } from '../src/ui/studio/preview'
+import { PreviewEngine, unpackPreview, type PreviewReply, type PreviewMessage } from '../src/ui/studio/preview'
 import { serialize } from '../src/core/save/save'
 import { R } from '../src/core/registry'
 import * as analysis from '../src/core/sigil/analyze'
@@ -60,6 +60,36 @@ describe('sidebar curve benchmark matches unity', () => {
     state.stars.push('s4.arc'); state.upgrades['u.ink'] = 30
     const b = new Game(state)
     expect(b.curveQuality(recipe())).toEqual(a.curveQuality(recipe()))
+  })
+  it.each([false, true])('streams exact geometry before scoring and honors cancellation (%s)', async cancel => {
+    const request = { id: 7, doc: recipe(), snapshot: serialize(newState()), namedFound: [], staged: true }
+    const expected = unpackPreview(new PreviewEngine().compute(request))
+    const replies: PreviewReply[] = []
+    const worker = {
+      onmessage: undefined as unknown as (event: { data: PreviewMessage }) => Promise<void>,
+      postMessage(reply: PreviewReply, transfer: Transferable[] = []) {
+        replies.push(structuredClone(reply, { transfer }))
+        if (cancel && reply.type === 'geometry') void worker.onmessage({ data: { type: 'cancel', id: reply.id } })
+      },
+    }
+    vi.stubGlobal('self', worker)
+    try {
+      const { installAnalysisWorker } = await import('../src/ui/studio/analysis.worker')
+      installAnalysisWorker()
+      await worker.onmessage({ data: request })
+      await worker.onmessage({ data: { type: 'cancel', id: request.id } })
+      const geometry = replies.find(reply => reply.type === 'geometry')
+      if (geometry?.type !== 'geometry') throw new Error('Missing early geometry')
+      const early = unpackPreview(geometry)
+      expect(early.curveQuality).toBeUndefined()
+      const quality = replies.find(reply => reply.type === 'quality')
+      if (cancel) {
+        expect(quality).toBeUndefined()
+        expect(replies.at(-1)?.type).toBe('cancelled')
+      } else {
+        expect({ ...early, curveQuality: quality?.quality }).toEqual(expected)
+      }
+    } finally { vi.unstubAllGlobals() }
   })
   it('preserves curve metrics in the worker preview transfer', () => {
     const state = newState(); state.ward = 4; state.research.push('r.arc')

@@ -64,8 +64,9 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string,
   }, [cachedGeometry, game, doc])
   const background = useMemo(() => enabled && substantial(doc), [doc, version, enabled])
   const latest = useRef(desired); latest.current = desired
+  const [partial, setPartial] = useState<{ desired: Desired; analysis: SigilAnalysis }>()
   const [settled, setSettled] = useState<Settled>()
-  const work = useRef<{ worker?: Worker; busy: boolean; seq: number; timer?: number; quiet: number; sent?: Desired; job?: { id: number; desired: Desired; hintsKey: string; cancelling?: boolean }; fallback?: boolean }>({ busy: false, seq: 0, quiet: 0 })
+  const work = useRef<{ worker?: Worker; busy: boolean; seq: number; timer?: number; quiet: number; sent?: Desired; job?: { id: number; desired: Desired; hintsKey: string; geometry?: SigilAnalysis; cancelling?: boolean }; fallback?: boolean }>({ busy: false, seq: 0, quiet: 0 })
   const synchronous = useMemo(() => {
     if (!enabled) return undefined
     if (cached) return { analysis: cached, trial: undefined }
@@ -139,23 +140,38 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string,
             return
           }
           const job = state.job
-          state.busy = false
           const current = job && data.id === job.id && data.id === state.seq && job.desired === latest.current && fresh(job.desired)
-          const want = job?.desired, next = latest.current
-          const reusable = want && fresh(want) && !want.trial && want.owner === next.owner && want.contextKey === next.contextKey && want.version === next.version
+          if (data.type === 'geometry') {
+            if (current) {
+              job.geometry = unpackPreview(data)
+              setPartial({ desired: job.desired, analysis: job.geometry })
+            }
+            return
+          }
+          if (!job || job.id !== data.id) return
+          state.busy = false
+          const want = job.desired, next = latest.current
+          const reusable = fresh(want) && !want.trial && want.owner === next.owner && want.contextKey === next.contextKey && want.version === next.version
           const key = reusable ? previewKey(want.doc, want.contextKey, want.owner.referencedDesignKey(want.doc), want.selfId) : undefined
-          const analysis = job && data.id === job.id && (current || (key !== undefined && canCachePackedPreview(key, data))) ? unpackPreview(data) : undefined
-          if (job && analysis && !job.desired.trial) {
+          let analysis: SigilAnalysis | undefined
+          if (data.type === 'quality') {
+            if (job.geometry && (current || reusable)) analysis = { ...job.geometry, curveQuality: data.quality }
+            job.geometry = undefined
+          } else if (current || (key !== undefined && canCachePackedPreview(key, data))) {
+            analysis = unpackPreview(data)
+          }
+          setPartial(undefined)
+          if (analysis && !job.desired.trial) {
             const completed = job.desired
             const completedKey = key ?? previewKey(completed.doc, completed.contextKey, completed.owner.referencedDesignKey(completed.doc), completed.selfId)
             if (current) previewsFor(completed.owner).putCurrent(completedKey, analysis)
             else previewsFor(completed.owner).put(completedKey, analysis)
           }
-          if (job && current) {
+          if (current && analysis) {
             setFailed(undefined)
             const want = job.desired
-            if (want.selfId && !want.trial) rememberSavedPreview(game, want.doc, want.selfId, analysis!, want.contextKey, want.version)
-            setSettled({ desired: job.desired, analysis: analysis!, trial: data.trial ? { ...data.trial, a: analysis! } : undefined, hints: [] })
+            if (want.selfId && !want.trial) rememberSavedPreview(game, want.doc, want.selfId, analysis, want.contextKey, want.version)
+            setSettled({ desired: job.desired, analysis, trial: data.type === 'analysis' && data.trial ? { ...data.trial, a: analysis } : undefined, hints: [] })
           } else {
             const want = latest.current
             const reused = !want.trial && previewsFor(want.owner).get(previewKey(want.doc, want.contextKey, want.owner.referencedDesignKey(want.doc), want.selfId))
@@ -196,7 +212,7 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string,
     if (!state.worker) return
     // History is irrelevant to scoring and can dwarf the current geometry.
     const snapshot = state.sent?.owner === want.owner && state.sent.contextKey === want.contextKey && state.sent.namedProgress === want.namedProgress && state.sent.version === want.version ? undefined : analysisSnapshot(want.owner)
-    const request: PreviewRequest = { id: state.seq, snapshot, doc: want.doc, selfId: want.selfId, trial: want.trial,
+    const request: PreviewRequest = { id: state.seq, snapshot, staged: !want.trial, doc: want.doc, selfId: want.selfId, trial: want.trial,
       namedFound: game.namedDiscoveryIds() }
     const saved = want.selfId && game.state.designs[want.selfId]
     const seed = !want.trial && (cachedGeometry ?? (saved && samePreviewGeometry(saved.doc, want.doc)
@@ -216,11 +232,12 @@ export function usePreview(sourceDoc: SigilDoc, selfId?: string, trial?: string,
     return () => window.clearTimeout(state.timer)
   }, [background, desired, cached, enabled])
   const pending = background && !complete
-  const geometry = enabled ? complete ?? retained?.analysis ?? empty : empty
+  const early = partial?.desired === desired ? partial.analysis : undefined
+  const geometry = enabled ? complete ?? early ?? retained?.analysis ?? empty : empty
   const analysis = useMemo(() => !enabled || trial ? geometry : settleInscription(geometry, sourceDoc, ctx), [geometry, sourceDoc.ins, ctx, trial, enabled])
   useLayoutEffect(() => {
     if (complete && !trial && game.rememberDraftAnalysis(sourceDoc, selfId, analysis, contextKey, version)) draftPreviewSignal(game).publish()
   }, [complete, trial, sourceDoc, selfId, analysis, contextKey, version])
-  return { analysis, geometry, error,
+  return { analysis, geometry, error, geometryPending: pending && !early,
     trial: enabled ? trialResult ?? retained?.trial : undefined, background, pending, workerActive: background && !!work.current.worker, hints: !pending && settled?.desired === desired ? settled.hints : undefined }
 }

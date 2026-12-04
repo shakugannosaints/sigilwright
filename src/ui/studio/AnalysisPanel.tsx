@@ -273,7 +273,7 @@ function CoreBreakdown({ a, nf }: { a: SigilAnalysis; nf: NonNullable<Parameters
   </details>
 }
 
-export function AnalysisPanel({ analysis: geometry, pending: geometryPending = false, economic = { economy: undefined, inspection: undefined, baseline: undefined, pending: false, error: undefined }, compare = false }: { analysis: SigilAnalysis; pending?: boolean; economic?: ReturnType<typeof useEconomicPreview>; compare?: boolean }) {
+export function AnalysisPanel({ analysis: geometry, pending: geometryPending = false, qualityPending = false, economic = { economy: undefined, inspection: undefined, baseline: undefined, pending: false, error: undefined }, compare = false }: { analysis: SigilAnalysis; pending?: boolean; qualityPending?: boolean; economic?: ReturnType<typeof useEconomicPreview>; compare?: boolean }) {
   const locale = useLocale()
   const [tab, setTab] = useState<'sigil' | 'global' | 'coating'>('sigil')
   const nf = useUI(s => s.settings.numberFormat)
@@ -413,6 +413,7 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
           focus={ids => useStudio.getState().set({ focusShapes: pending ? undefined : ids })} />}
         {!empty && <details className="an-geometry">
           <summary className="an-load-row"><span>{t('studio.sub.qualityTitle')}</span><Help title={t('studio.sub.qualityTitle')} article="workshop-analysis" section="quality">{t('studio.sub.qualityBrief')}</Help><span className="spacer" /><span className="mono">P {pending ? '…' : fmtQuality(designP(geometry), nf)}</span></summary>
+          {a.kind === 'generator' && qualityPending && !a.curveQuality && <div className="an-load-row dim" role="status">{t('studio.curve.contribution')} · {t('studio.analyzing')}</div>}
           {a.kind === 'generator' && a.curveQuality && <div className="an-curve">
             <div className="an-load-row"><span>{t('studio.curve.contribution')}</span><Help title={t('studio.curve.contribution')} article="workshop-analysis" section="curves">{t('studio.curve.brief')}</Help><span className="spacer" /><span className="mono">{pending ? '…' : fmtQuality(a.curveQuality.contribution, nf)}</span></div>
             <div className="an-load-row"><span>{t('studio.curve.share')}</span><span className="spacer" /><span className="mono">{pending ? '…' : fmtPct(a.curveQuality.share)}</span></div>

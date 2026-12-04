@@ -33,6 +33,7 @@ export interface PreviewRequest {
   selfId?: string
   trial?: string
   namedFound: string[]
+  staged?: boolean
   base?: PreviewResult
 }
 export type PreviewMessage = PreviewRequest | { type: 'cancel'; id: number }
@@ -50,7 +51,8 @@ export interface PreviewResult {
   trial?: ReturnType<Game['trialCheck']>
   points: PackedPoints
 }
-export type PreviewReply = ({ type: 'analysis' } & PreviewResult) |
+export type PreviewReply = ({ type: 'analysis' | 'geometry' } & PreviewResult) |
+  { type: 'quality'; id: number; quality: NonNullable<SigilAnalysis['curveQuality']> } |
   { type: 'cancelled'; id: number } |
   { type: 'progress'; id: number; ms: number } |
   { type: 'performance'; id: number; ms: number } |
@@ -144,7 +146,10 @@ export class PreviewEngine {
     const game = this.load(request)
     if (request.trial || request.base) return this.compute({ ...request, snapshot: undefined })
     const a = yield* game.analyzeDocSteps(request.doc, request.selfId)
-    return packPreview(request.id, { ...a, curveQuality: game.curveQuality(request.doc) })
+    return packPreview(request.id, request.staged ? a : { ...a, curveQuality: game.curveQuality(request.doc) })
+  }
+  quality(doc: SigilDoc) {
+    return this.game!.curveQuality(doc)
   }
   hints(request: PreviewRequest, a: SigilAnalysis): ResonanceHint[] {
     const steps = this.hintSteps(request, a)

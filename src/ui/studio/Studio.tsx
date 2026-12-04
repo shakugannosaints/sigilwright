@@ -465,7 +465,7 @@ function PlanarStudio() {
       <div className="studio-body">
         <div className="studio-col">
           {st.trial && <TrialBar id={st.trial} res={solving ? trialRes : undefined} pending={pending || !solving} />}
-          <div className="studio-stage" data-geometry-pending={pending} data-economy-pending={economic.pending} data-solve-error={!!(result.error || economic.error)}>
+          <div className="studio-stage" data-geometry-pending={result.geometryPending} data-score-pending={pending} data-economy-pending={economic.pending} data-solve-error={!!(result.error || economic.error)}>
             <StudioCanvas key={`canvas:${st.canvasEpoch}`} analysis={result.geometry} inscriptionAnalysis={analysis} fitTick={fitTick} unscored={!solving || analysis.kind === 'processing' && game.hasResearch('r.ink.processing')} />
             <div className="studio-touch-controls">
               <TouchSelection enabled={st.touchMulti} count={st.selection.length} onToggle={() => { st.setTool('select'); st.set({ touchMulti: !st.touchMulti }) }} onAll={() => { st.setTool('select'); st.select(st.doc.shapes.map(s => s.id)) }} onClear={() => st.select([])} />
@@ -479,7 +479,7 @@ function PlanarStudio() {
             <CommandBar onAction={onAction} mobileOpen={commandOpen} onMobileOpenChange={setCommandOpen} />
           </div>
         </div>
-        <SidePanel id="studio.right" title={t('studio.analysis')}>{solving ? <AnalysisPanel analysis={analysis} pending={pending} economic={economic} compare={compare} /> : (
+        <SidePanel id="studio.right" title={t('studio.analysis')}>{solving ? <AnalysisPanel analysis={analysis} pending={result.geometryPending} qualityPending={pending} economic={economic} compare={compare} /> : (
           <MobileSheet id="studio" peek={<span className="m-peek"><span className="m-peek-title">{t('studio.analysis')}</span><span className="mono dim">{t(solveEnabled ? 'studio.solve.unresolved' : 'studio.solve.off')}</span></span>}>
           <aside className="studio-analysis panel solve-paused" role="status">
             <div className="panel-title">{t('studio.solve')}</div>
