@@ -328,7 +328,6 @@ function OfflineModal({ onClose }: { onClose: () => void }) {
           <div key={k} className="off-row"><ResGlyph id={k} size={18} /><span>{t(`res.${k}`)}</span><span className="spacer" /><span className="mono">+{fmt(v, nf)}</span></div>
         ))}
       </div>
-      <p className="set-flavor serif">{t('flavor.offline')}</p>
       <div className="modal-acts"><button className="btn primary" onClick={onClose}>{t('offline.ok')}</button></div>
     </Shell>
   )
