@@ -6,7 +6,10 @@ import { designLibraryKey } from '../core/save/parts'
 import type { SpeedrunState } from '../core/economy/speedrun'
 import { adoptShellCaches, packShell, unpackShell, type ShellDisplay, type ShellPayload } from './shell/shellPreview'
 
-export interface OnlinePreparationRequest { id: number; raw: string; horizon: number; seed?: ShellPayload; kind?: 'tick'; onlineSeconds?: number; reuseDesigns?: boolean }
+export interface OnlinePreparationRequest {
+  id: number; raw: string; horizon: number; seed?: ShellPayload; kind?: 'tick'; onlineSeconds?: number; reuseDesigns?: boolean
+  knownProduction?: Record<string, string>
+}
 export interface OnlinePreparationReply { id: number; wire?: string; ms?: number; error?: string; tick?: string }
 interface TickPatch {
   changed: Record<string, unknown>; removed: string[]; events: { type: string; payload: unknown }[]
@@ -90,7 +93,10 @@ export class OnlinePreparationEngine {
       speedrun = { start: initialSteps, meta, steps: steps.slice(initialSteps) }; delete changed.speedrun
     }
     this.previous = g
-    return { id: request.id, wire: onlinePreparationWire(rows), ms: performance.now() - start,
+    // The authoritative Game already holds these immutable results. Rows in a
+    // changed analysis context still travel with the patch and are validated.
+    const missing = rows.filter(row => request.knownProduction?.[row.id] !== row.key)
+    return { id: request.id, wire: onlinePreparationWire(missing), ms: performance.now() - start,
       tick: packShell({ changed, removed, events, invalidate: invalidation, speedrun } satisfies TickPatch) }
   }
 }

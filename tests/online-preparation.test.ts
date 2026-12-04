@@ -6,7 +6,7 @@ import { emptyDoc } from '../src/core/sigil/types'
 import { serialize, deserialize } from '../src/core/save/save'
 import { executeTestCode } from '../src/content/testing/cheats'
 import { newSpeedrun } from '../src/core/economy/speedrun'
-import { OnlinePreparationEngine, unpackOnlinePreparation, onlinePreparationWire, applyOnlineTick } from '../src/ui/onlinePreparation'
+import { OnlinePreparationEngine, unpackOnlinePreparation, onlinePreparationWire, applyOnlineTick, type OnlinePreparationRequest } from '../src/ui/onlinePreparation'
 import { OnlinePreparationClient, ONLINE_PREPARATION_TIMEOUT } from '../src/ui/onlinePreparationClient'
 import { packShell } from '../src/ui/shell/shellPreview'
 import Decimal from 'break_eternity.js'
@@ -101,7 +101,7 @@ class FakeWorker {
   onerror?: () => void
   onmessageerror?: () => void
   stopped = false
-  messages: { id: number; raw: string; kind?: 'tick'; horizon: number; onlineSeconds?: number; reuseDesigns?: boolean }[] = []
+  messages: OnlinePreparationRequest[] = []
   constructor() { FakeWorker.all.push(this) }
   postMessage(message: FakeWorker['messages'][number]) { this.messages.push(message) }
   terminate() { this.stopped = true }
@@ -145,13 +145,25 @@ it('reuses published drawings for consecutive ticks and rejects a replaced body 
   const g = source(), client = new OnlinePreparationClient(g), engine = new OnlinePreparationEngine()
   const d = g.state.designs[g.state.designOrder[0]]
   const expected = new Game(deserialize(serialize(g.state)))
+  expect(g.analysisFor(d.id)).toBeDefined()
+  expect(g.productionShape(d.id)).toBeDefined()
   client.settle(.5, .5, 100)
   const worker = FakeWorker.all[0]
-  const finish = () => worker.onmessage?.({ data: engine.prepare(worker.messages.at(-1)!) })
-  finish(); expect(client.settle(.5, .5, 101)).toBe(100)
+  const geometry = (index: number) => {
+    const seed = worker.messages[index]?.seed
+    return typeof seed === 'object' ? seed.geometry.map(row => row.id) : []
+  }
+  const finish = () => {
+    const data = engine.prepare(worker.messages.at(-1)!)
+    worker.onmessage?.({ data })
+    return unpackOnlinePreparation(data.wire!)
+  }
+  expect(geometry(0)).toEqual([d.id])
+  expect(finish()).toEqual([]); expect(client.settle(.5, .5, 101)).toBe(100)
   client.settle(.5, .5, 200)
   expect(worker.messages.at(-1)?.reuseDesigns).toBe(true)
   expect(JSON.parse(worker.messages.at(-1)!.raw).designs).toEqual({})
+  expect(geometry(1)).toEqual([])
   finish(); expect(client.settle(.5, .5, 201)).toBe(200)
   expected.tick(.5, .5); expected.tick(.5, .5)
   expect(JSON.parse(serialize(g.state))).toEqual(JSON.parse(serialize(expected.state)))

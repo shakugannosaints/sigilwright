@@ -107,6 +107,8 @@
 - `affordableCount` 只在一次同步报价内复用至多 4096 个等级价和 2049 项正序前缀；长账单仍用原逆序尾和及精度停止条件。不能跨余额、购买或重建状态共享报价。`automationWake` 仅在有限 ETA 已到期时停止后续只读预测，仍唤醒原半秒时钟；`runFamiliars` 的实际执行顺序与完整动作不变。历史对照见 [报价及绘制调度](reviews/2026-10-18/pipeline-stress/scheduling.md)。
 - 在线计算边界见 [自动操作与作弊准备](reviews/2026-10-18/pipeline-stress/online.md)。`OnlinePreparationClient` 每个 Game 只有一个暖 Worker／在途任务：达到半秒自动操作时点或积压 ≥0.5 秒的完整原生 `Game.tick` 在后台运行，保留原 dt 上限与 onlineSeconds；主线程核对 state 归属、失效版本及完整经济输入后提交根字段补丁，先推进已结算时钟，再按原顺序发事件。保持 live state／未变图库／速通日志前缀的身份，速通只追加尾部，不能重复记录回放事件，也不能吞掉观察器触发的真实动作。短 tick 使用后台预热的完整标量缓存；键与完整根稿／引用稿仍逐次验证，最多 128 项、估计 8 MiB，传输最多 16 MiB，超预算只舍弃可选完整缓存，不能省略计算或部分记账。版本号仅用于调度，不证明缓存有效。`restoreSaveSnapshot` 只恢复当前版本 Decimal／日志，不能调用存档迁移补全 `starHistory`。失败保留未结算时间并显示重试；换 Game、停止循环或时钟边界释放任务。手动动作与部分暂停／可见性同步收尾仍走原主线程 API，本轮没有把全部经济入口迁出。回归见 `tests/online-preparation.test.ts`。
 
+- 在线 Worker 回包后复用同一图库与几何上下文中已送入的几何分析。新几何、换库、换上下文和重启 Worker 仍可发送完整种子。完整 tick 的回包省去主线程已有的同键生产缓存；新上下文仍传真实根稿／引用稿及缓存行，补丁与事件顺序保持同一口径。
+
 - 删除阵图保留其他作品内的子阵引用，不级联改写母阵。确认弹窗通过 `deleteDesignId` 展示 `Game.designDependents()` 的直接依赖（按作品去重、显示引用数，排除被删作品自身）；点击母阵取消本次删除并打开工坊。工坊缺失引用横幅可定位选择，属性区可替换目标。中英文文案需明确蓝图节点与子阵引用的区别；隔离浏览器夹具为 `tests/fixtures/design-delete.html`。
 - 阵图库“多选”限定于当前列表，切换文件夹／分类／元素清空勾选，排序保留勾选，换 Game 清除选择状态。进入多选时收起详细筛选，整行承担勾选并支持 Shift 连选；底部固定数量与删除入口。`Game.deleteDesigns()` 合并处理蓝图清理和速通记录，`designDependents()` 接受多个 ID，聚合仍保留的母阵引用。确认弹窗用 `deleteDesignIds` 展示删除清单与蓝图使用数量。相关测试为 `tests/design-delete.test.ts`，完整蓝图／手机抽屉的内存存档夹具为 `tests/fixtures/library-selection.html`。
 

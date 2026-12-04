@@ -1,4 +1,4 @@
-import type { Game, ProductionCacheEntry } from '../core/economy/game'
+import type { Game, GeometryCacheEntry, ProductionCacheEntry } from '../core/economy/game'
 import { serialize } from '../core/save/save'
 import { designLibraryKey } from '../core/save/parts'
 import { shellCacheSeed } from './shell/shellPreview'
@@ -9,6 +9,8 @@ export const ONLINE_PREPARATION_TIMEOUT = 60_000
 export class OnlinePreparationClient {
   private worker?: Worker
   private workerDesigns?: string
+  private workerGeometryContext?: string
+  private seededGeometry = new WeakSet<GeometryCacheEntry['analysis']>()
   private job?: { id: number; owner: Game['state']; revision: number }
   private result?: { owner: Game['state']; revision: number; rows: ProductionCacheEntry[] }
   private timer?: ReturnType<typeof setTimeout>
@@ -59,15 +61,24 @@ export class OnlinePreparationClient {
     const { state: owner, revision } = this.g, key = tick ? onlineTickKey(owner) : '', draft = tick ? JSON.stringify(owner.studioDraft) : ''
     const designs = designLibraryKey(owner.designs)
     const reuseDesigns = !!this.worker && designs === this.workerDesigns
+    const context = this.g.geometryContextKey()
+    if (!reuseDesigns || context !== this.workerGeometryContext) this.seededGeometry = new WeakSet()
     const id = ++this.seq
     this.job = { id, owner, revision }
     try {
       this.worker ??= new Worker(new URL('./compute.worker.ts', import.meta.url), { type: 'module', name: 'online' })
       const worker = this.worker
+      // The worker retains exact geometry between replies. Send newly available
+      // results once instead of transferring the same point graph every tick.
+      const seed = shellCacheSeed(this.g, 'base', this.seededGeometry)
       worker.onmessage = ({ data }: MessageEvent<OnlinePreparationReply>) => {
         if (this.worker !== worker || this.job?.id !== data.id) return
         clearTimeout(this.timer); this.timer = undefined; this.job = undefined
         this.workerDesigns = !data.error && typeof data.wire === 'string' ? designs : undefined
+        if (this.workerDesigns !== undefined) {
+          this.workerGeometryContext = context
+          for (const a of seed.seededGeometry) this.seededGeometry.add(a)
+        }
         if (this.g.state !== owner || this.g.revision !== revision) { this.changed(); return }
         if (tick && (onlineTickKey(this.g.state) !== key || designLibraryKey(this.g.state.designs) !== designs)) { this.changed(); return }
         if (data.error || typeof data.wire !== 'string') { this.fail(data.error ?? 'Invalid online preparation'); return }
@@ -84,9 +95,8 @@ export class OnlinePreparationClient {
       worker.onerror = () => { if (this.worker === worker) this.fail('Online preparation failed') }
       worker.onmessageerror = () => { if (this.worker === worker) this.fail('Invalid online preparation message') }
       this.timer = setTimeout(() => this.fail('Online preparation timed out'), ONLINE_PREPARATION_TIMEOUT)
-      const seed = shellCacheSeed(this.g, 'base')
       worker.postMessage({ id, raw: serialize(reuseDesigns ? { ...owner, designs: {} } : owner), reuseDesigns, horizon: tick ? horizon : Math.min(5, Math.max(1, horizon)), seed: seed.fields.seed.wire,
-        kind: tick ? 'tick' : undefined, onlineSeconds: tick?.onlineSeconds }, seed.transfers)
+        kind: tick ? 'tick' : undefined, onlineSeconds: tick?.onlineSeconds, knownProduction: tick ? seed.fields.knownCaches.production : undefined }, seed.transfers)
     } catch (error) { this.fail(error) }
   }
   tick(dt: number, onlineSeconds: number) {

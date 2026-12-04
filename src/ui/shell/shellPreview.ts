@@ -83,14 +83,16 @@ function deployedGeometryIds(g: Game) {
 }
 /** Read only existing entries: preparing a seed must never start a live solve.
  * packPreview owns fresh point buffers, so transfer leaves authority caches intact. */
-export function shellCacheSeed(g: Game, demand: ShellDemand = 'full') {
+export function shellCacheSeed(g: Game, demand: ShellDemand = 'full', sentGeometry?: WeakSet<GeometryCacheEntry['analysis']>) {
   const needed = deployedGeometryIds(g)
-  const geometry = g.geometryCacheEntries().filter(row => needed.has(row.id))
-    .map(({analysis,...row}) => ({...row,preview:packPreview(0,analysis)}))
-  const display = packShell({ production:g.productionCacheEntries().filter(row => needed.has(row.id)),
+  const geometryRows = g.geometryCacheEntries().filter(row => needed.has(row.id) && !sentGeometry?.has(row.analysis))
+  const geometry = geometryRows.map(({analysis,...row}) => ({...row,preview:packPreview(0,analysis)}))
+  const production = g.productionCacheEntries().filter(row => needed.has(row.id))
+  const display = packShell({ production,
     processing:g.processingCacheEntries(), curves:g.curveScoreSnapshot() })
   const wire: ShellPayload = {display,geometry}
-  return { fields:{ seed:{key:shellPreviewKey(g,demand),wire}, knownCaches:knownShellCaches(g) }, transfers:shellTransfers(wire) }
+  return { fields:{ seed:{key:shellPreviewKey(g,demand),wire}, knownCaches:knownShellCaches(g) }, transfers:shellTransfers(wire),
+    seededGeometry: geometryRows.map(row => row.analysis) }
 }
 export interface ShellRequest { seq: number; key: string; snapshot?: string; inventory?: string; knownCaches?: ShellCacheKeys; demand?: ShellDemand; seed?: {key:string;wire:ShellPayload} }
 export class ShellPreviewEngine {
