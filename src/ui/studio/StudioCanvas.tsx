@@ -41,6 +41,7 @@ import { ELEMENT_COLORS } from '../../core/elements'
 import { lightPaintGround } from '../sigil/paintFinish'
 import { useDevice } from '../kit/device'
 import { useStudioCamera } from './camera'
+import { deferBackgroundPainting } from '../bg/background'
 
 type Gesture =
   | { kind: 'paint'; base: SigilDoc }
@@ -81,6 +82,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   const locale = useLocale()
   const st = useStudio()
   const { doc, selection, tool, preview, focusRule, focusShapes, hoverShape } = st
+  const workerPaint = doc.shapes.length >= 24 && typeof Worker !== 'undefined' && typeof OffscreenCanvas !== 'undefined'
   const showLabels = st.showLabels || st.labelsPinned
   const wrap = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState({ w: 800, h: 600 })
@@ -96,6 +98,10 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     return()=>observer.disconnect()
   },[tool,mobile])
   const { view, camera, setView } = useStudioCamera(st.planarView??{ zoom: 1, px: 0, py: 0 })
+  const moveCamera = (change: Parameters<typeof setView>[0]) => {
+    if (workerPaint) deferBackgroundPainting()
+    setView(change)
+  }
   const [coreViewport, setCoreViewport] = useState<number>()
   const locatedCore = useRef('')
   useLayoutEffect(() => {
@@ -201,7 +207,6 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   const geometryCache = useRef(new WeakMap<ShapeDef, ShapeGeom>())
   const geoms = useMemo(() => studioGeometries(doc.shapes, geometryCache.current), [doc.shapes])
   const visibleGeoms = useMemo(() => st.showGuides ? geoms : geoms.filter(({ s }) => !s.guide), [geoms, st.showGuides])
-  const workerPaint = doc.shapes.length >= 24 && typeof Worker !== 'undefined' && typeof OffscreenCanvas !== 'undefined'
   const fsById = useMemo(() => new Map(analysis.features.shapes.map(s => [s.id, s])), [analysis])
   const selectedIds = useMemo(() => new Set(selection), [selection])
   const coreIndex = st.coreHover || st.coreTarget ? analysis.cores.findIndex(c => c.core.id === (st.coreHover ?? st.coreTarget?.id)) : -1
@@ -377,7 +382,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     const b0 = unit * p.v.zoom, b1 = unit * zoom
     // The world point under the starting midpoint stays under the fingers.
     const wx = (p.mx - (size.w+paintLeftInset) / 2 - p.v.px) / b0, wy = (p.my - (size.h-paintInset) / 2 - p.v.py) / b0
-    setView({ zoom, px: mx - (size.w+paintLeftInset) / 2 - wx * b1, py: my - (size.h-paintInset) / 2 - wy * b1 })
+    moveCamera({ zoom, px: mx - (size.w+paintLeftInset) / 2 - wx * b1, py: my - (size.h-paintInset) / 2 - wy * b1 })
   }
 
   const onDown = (e: React.PointerEvent) => {
@@ -504,7 +509,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     if (cur.kind === 'pan') {
       const ng = { ...cur, moved: true }
       g.current = ng
-      setView(v => ({ ...v, px: cur.px + e.clientX - cur.sx, py: cur.py + e.clientY - cur.sy }))
+      moveCamera(v => ({ ...v, px: cur.px + e.clientX - cur.sx, py: cur.py + e.clientY - cur.sy }))
       return
     }
     if (cur.kind === 'draw') {
@@ -632,12 +637,12 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     const r = wrap.current!.getBoundingClientRect()
     const gesture = { ...wheelGesture(e, r.height), zoom: true }
     if (!gesture.zoom) {
-      setView(v => ({ ...v, px: v.px - gesture.dx, py: v.py - gesture.dy }))
+      moveCamera(v => ({ ...v, px: v.px - gesture.dx, py: v.py - gesture.dy }))
       return
     }
     const mx = e.clientX - r.left, my = e.clientY - r.top
     const k = Math.exp(-gesture.delta * 0.0015)
-    setView(v => {
+    moveCamera(v => {
       const zoom = Math.min(12, Math.max(0.35, v.zoom * k))
       if (zoom === v.zoom) return v
       const kk = zoom / v.zoom
@@ -759,7 +764,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
             <path className="ghost-breathe" d={curvesPath(R.primitives.must('tri').geom({ cx: 0, cy: 0, R: 1, rot: Math.PI / 2 }).curves)} stroke="var(--ley)" strokeOpacity={0.5} strokeDasharray="5 7" strokeWidth={sw} vectorEffect="non-scaling-stroke" />
           )}
           {/* shapes */}
-          {workerPaint && <StudioPaint unscored={unscored} geoms={visibleGeoms} analysis={analysis} fade={rayFade} emphasis={highlight.set} selected={selectedIds} direct={directPaint} dim={highlight.set.size>0} view={{width:size.w,height:size.h,ox,oy,ppu:base,dpr:window.devicePixelRatio||1}} />}
+          {workerPaint && <StudioPaint unscored={unscored} panning={gesture?.kind === 'pan'} geoms={visibleGeoms} analysis={analysis} fade={rayFade} emphasis={highlight.set} selected={selectedIds} direct={directPaint} dim={highlight.set.size>0} view={{width:size.w,height:size.h,ox,oy,ppu:base,dpr:window.devicePixelRatio||1}} />}
           {visibleGeoms.map(({ s, g: geom }) => {
             const fs = fsById.get(s.id)
             const sel = selectedIds.has(s.id)

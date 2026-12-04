@@ -54,7 +54,7 @@ export function studioPaintPlan(geoms: {s: ShapeDef; g: ShapeGeom}[], analysis: 
 }
 
 /** The painter owns no Game state and never blocks production or input on a frame. */
-export function StudioPaint({geoms,analysis,fade,view,emphasis,dim,selected,direct,unscored=false}: {unscored?:boolean;geoms:{s:ShapeDef;g:ShapeGeom}[];analysis:SigilAnalysis;fade:RayFade;view:PaintView;emphasis:Set<string>;dim:boolean;selected:Set<string>;direct:Set<string>}) {
+export function StudioPaint({geoms,analysis,fade,view,emphasis,dim,selected,direct,panning,unscored=false}: {unscored?:boolean;panning:boolean;geoms:{s:ShapeDef;g:ShapeGeom}[];analysis:SigilAnalysis;fade:RayFade;view:PaintView;emphasis:Set<string>;dim:boolean;selected:Set<string>;direct:Set<string>}) {
   useLocale()
   const [failed,setFailed]=useState(false), [attempt,setAttempt]=useState(0)
   const onError=useCallback(()=>setFailed(true),[])
@@ -66,6 +66,11 @@ export function StudioPaint({geoms,analysis,fade,view,emphasis,dim,selected,dire
     palette.faceSelect = css.getPropertyValue('--skin-face-select').trim()
     return palette
   }, [skin])
-  const plan=useMemo(()=>studioPaintPlan(geoms,analysis,fade,colors,emphasis,dim,selected,direct,unscored),[unscored,geoms,analysis,fade.from,fade.span,colors,emphasis,dim,selected,direct])
-  return <><TiledNested key={attempt} plan={plan} view={view} ink={colors.gold} onError={onError} renderer="studio-worker" timeoutMs={15000}/>{failed&&<g transform={`translate(${-view.ox/view.ppu} ${view.oy/view.ppu}) scale(${1/view.ppu} ${-1/view.ppu})`}><foreignObject x={80} y={65} width={240} height={72}><div style={{color:'var(--text-1)',background:'var(--bg-1)',padding:8,fontSize:'.75rem'}}>{t('ui.text.bc153546f9')}<button className="btn sm" onClick={()=>{setFailed(false);setAttempt(x=>x+1)}}>{t('ui.text.e41b32e21f')}</button></div></foreignObject></g>}</>
+  // Camera input may change ray fade every frame. Build the exact plan only
+  // when the renderer requests it, after the existing camera debounce.
+  const plan = useMemo(() => {
+    let prepared: PaintPlan | undefined
+    return () => prepared ??= studioPaintPlan(geoms, analysis, fade, colors, emphasis, dim, selected, direct, unscored)
+  }, [unscored,geoms,analysis,fade.from,fade.span,colors,emphasis,dim,selected,direct])
+  return <><TiledNested key={attempt} plan={plan} view={view} ink={colors.gold} onError={onError} renderer="studio-worker" timeoutMs={15000} panning={panning}/>{failed&&<g transform={`translate(${-view.ox/view.ppu} ${view.oy/view.ppu}) scale(${1/view.ppu} ${-1/view.ppu})`}><foreignObject x={80} y={65} width={240} height={72}><div style={{color:'var(--text-1)',background:'var(--bg-1)',padding:8,fontSize:'.75rem'}}>{t('ui.text.bc153546f9')}<button className="btn sm" onClick={()=>{setFailed(false);setAttempt(x=>x+1)}}>{t('ui.text.e41b32e21f')}</button></div></foreignObject></g>}</>
 }

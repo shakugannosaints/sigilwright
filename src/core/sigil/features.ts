@@ -165,8 +165,9 @@ export function buildFeaturesUncached(doc: SigilDoc, ctx: Pick<AnalyzeContext, '
       ? s.geom.curves : s.geom.curves.filter(c => c.t !== 'seg')
     if (curves.length) bodies.push({ id: s.id, geom: { curves } })
   }
-  bodies.sort((a, b) => JSON.stringify(contour(a.geom.curves).bounds).localeCompare(JSON.stringify(contour(b.geom.curves).bounds)))
-  points = cachePoints ? cachedJunctions(bodies, tol) : junctionsUncached(bodies, tol)
+  const ordered = bodies.map(body => ({ body, key: JSON.stringify(contour(body.geom.curves).bounds) }))
+    .sort((a, b) => a.key.localeCompare(b.key)).map(({ body }) => body)
+  points = cachePoints ? cachedJunctions(ordered, tol) : junctionsUncached(ordered, tol)
   const strokes = new Map(settled.strokes.map(s => [s.id, s]))
   const contactTol = incidenceTolerance(tol)
   for (const j of points) {

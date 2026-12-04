@@ -6,6 +6,12 @@ export interface Background {
   dispose(): void
 }
 
+let paintAfter = 0
+/** Keep the existing backdrop visible while the editor camera is moving. */
+export function deferBackgroundPainting(): void {
+  paintAfter = performance.now() + 220
+}
+
 export function createBackground(canvas: HTMLCanvasElement): Background | null {
   let context: CanvasRenderingContext2D | null
   try { context = canvas.getContext('2d', { alpha: true }) } catch { return null }
@@ -43,7 +49,7 @@ export function createBackground(canvas: HTMLCanvasElement): Background | null {
   let raf = 0, last = 0, time = Math.random() * 100
   const frame = (now: number) => {
     raf = requestAnimationFrame(frame)
-    if (now - last < 41) return
+    if (now < paintAfter || now - last < 41) return
     const dt = Math.min(.1, (now - last) / 1000); last = now
     if (document.hidden) return
     const delta = target - alpha

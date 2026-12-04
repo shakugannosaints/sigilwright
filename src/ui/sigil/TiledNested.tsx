@@ -19,7 +19,9 @@ function CanvasFrame({ frame }: { frame: Frame }) {
   </foreignObject>
 }
 
-export function TiledNested({ plan, view, ink, onError, renderer = 'worker', timeoutMs }: { plan: PaintPlan; view: PaintView; ink: string; onError: () => void; renderer?: string; timeoutMs?: number }) {
+export function TiledNested({ plan, view, ink, onError, renderer = 'worker', timeoutMs, panning = false }: {
+  plan: PaintPlan | (() => PaintPlan); view: PaintView; ink: string; onError: () => void; renderer?: string; timeoutMs?: number; panning?: boolean
+}) {
   const client = useRef<NestedTileClient | null>(null)
   const retained = useRef<Frame | undefined>(undefined)
   const building = useRef<Frame | undefined>(undefined)
@@ -34,13 +36,16 @@ export function TiledNested({ plan, view, ink, onError, renderer = 'worker', tim
     return () => { owned.current.forEach(frame => release(frame, client.current)); owned.current.clear(); client.current?.dispose(); client.current = null }
   }, [onError])
   useEffect(() => {
-    if (!active) return
+    // A long frame can otherwise expire the debounce while the button is
+    // still down and start a GPU job in the middle of the drag.
+    if (!active || panning && retained.current) return
     const abort = new AbortController()
     let next: Frame | undefined, published = false
     setPending(true)
     setFailed(false)
     const timer = window.setTimeout(() => {
       try {
+        const drawing = typeof plan === 'function' ? plan() : plan
         const layout = tileLayout(view), old = retained.current
         // Style/geometry updates at the same camera replace tiles in place.
         // Keep the visible frame owned and published even if this job aborts.
@@ -62,7 +67,7 @@ export function TiledNested({ plan, view, ink, onError, renderer = 'worker', tim
         const publish = () => { if (!abort.signal.aborted && next && !published) { published = true; setFrame(next) } }
         let painting: Promise<PaintStats>
         if (!client.current) throw new Error('Drawing worker unavailable')
-        const request = { plan, view, ink, opacity: A.nestedOpacity, stroke: 1 }
+        const request = { plan: drawing, view, ink, opacity: A.nestedOpacity, stroke: 1 }
         if (next.surface !== undefined) {
           painting = client.current.present(request, next.surface, published ? undefined : old?.surface, publish, abort.signal, timeoutMs)
         } else {
@@ -107,7 +112,7 @@ export function TiledNested({ plan, view, ink, onError, renderer = 'worker', tim
       window.clearTimeout(timer); abort.abort()
       if (!published && next) { release(next, client.current); owned.current.delete(next) }
     }
-  }, [plan, viewKey, ink, onError, timeoutMs, active])
+  }, [plan, viewKey, ink, onError, timeoutMs, active, panning])
   useEffect(() => {
     // React may batch away a published intermediate frame. Reclaim it too,
     // while preserving the latest in-flight buffer awaiting its first tile.

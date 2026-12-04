@@ -15,6 +15,7 @@ export interface BoundaryEntity {
   geom: ShapeGeom
   /** Actual owned ink can differ from reconstructed analytic shape facts. */
   contactCurves: readonly Curve[]
+  contactBounds: readonly number[][]
   polygon?: PolygonFacts
 }
 export interface BoundaryIndex {
@@ -85,11 +86,17 @@ export function boundaryIndex(f: BoundarySource): BoundaryIndex {
       if (!polygon && !star && g.family !== 'circle') return
       const geometry = star ?? g, ink = contour(geometry.curves)
       const old = outlines[inkIndex.find(ink)]
-      if (old) { old.sourceIds = [...new Set([...old.sourceIds, ...sourceIds])]; old.directIds = [...new Set([...old.directIds, ...directIds])]; old.contactCurves = [...new Set([...old.contactCurves, ...contactCurves])]; return }
+      if (old) {
+        old.sourceIds = [...new Set([...old.sourceIds, ...sourceIds])]
+        old.directIds = [...new Set([...old.directIds, ...directIds])]
+        old.contactCurves = [...new Set([...old.contactCurves, ...contactCurves])]
+        old.contactBounds = old.contactCurves.map(curve => contour([curve]).bounds)
+        return
+      }
       while (sourceNames.has(`boundary:${synthetic}`)) synthetic++
       const id = directIds[0] ?? `boundary:${synthetic++}`
       inkIndex.add(ink)
-      outlines.push({ id, sourceIds, directIds, geom: geometry, contactCurves, polygon })
+      outlines.push({ id, sourceIds, directIds, geom: geometry, contactCurves, contactBounds: contactCurves.map(curve => contour([curve]).bounds), polygon })
     }
     for (const s of sources) {
       if (R.primitives.get(s.prim)?.nested) continue
@@ -143,7 +150,7 @@ export function boundaryIndex(f: BoundarySource): BoundaryIndex {
     }
     const index: BoundaryIndex = { outlines, polygons: outlines.filter(e => e.polygon), stars: outlines.filter(e => e.geom.star),
       byId, owners, polygonBuckets, strokes, strokeIds: new Map(strokes.map(s => [s.id, s.sourceIds])), circular }
-    const bytes = key.length * 2 + outlines.reduce((n, e) => n + 200 + (e.geom.curves.length + e.contactCurves.length) * 64 + e.sourceIds.length * 40, 0)
+    const bytes = key.length * 2 + outlines.reduce((n, e) => n + 200 + e.geom.curves.length * 64 + e.contactCurves.length * 128 + e.sourceIds.length * 40, 0)
       + strokes.reduce((n, s) => n + 160 + s.fragments.length * 96 + s.sourceIds.length * 40, 0)
       + circular.reduce((n, s) => n + 200 + s.path.length * 32 + s.curves.length * 64 + s.sourceIds.length * 40, 0)
       + [...owners].reduce((n, [id, candidates]) => n + 80 + id.length * 2 + candidates.length * 8, 0)
@@ -184,15 +191,23 @@ export function boundaryHighlights(f: Features, ids: string[]): string[] {
 /** Provenance is not membership: a source's other edges may lie elsewhere. */
 export function boundaryMembership(index: BoundaryIndex, p: { p: V2; ids: string[] }, tol: number): string[] {
   tol = incidenceTolerance(tol)
+  const pad = 2 * tol, { x, y } = p.p
   const members = new Set<string>()
   for (const id of p.ids) {
     const candidates = index.owners.get(id)
     let matched = false, ownOutline = false
     if (candidates) for (const owner of candidates) {
       if (owner.id === id) ownOutline = true
-      if (owner.contactCurves.some(c => distToCurve(p.p, c) <= tol)) {
-        members.add(owner.id)
-        matched = true
+      for (let i = 0; i < owner.contactCurves.length; i++) {
+        // The extra margin leaves exact and near-boundary cases to the same
+        // distance check. Unbounded rays have NaN bounds and take that path too.
+        const box = owner.contactBounds[i]
+        if (x < box[0] - pad || x > box[2] + pad || y < box[1] - pad || y > box[3] + pad) continue
+        if (distToCurve(p.p, owner.contactCurves[i]) <= tol) {
+          members.add(owner.id)
+          matched = true
+          break
+        }
       }
     }
     // Keep a proved raw contact outside its reconstructed outlines. Its identity
