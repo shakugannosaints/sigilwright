@@ -80,7 +80,7 @@ const groups: Record<string, readonly Binding[]> = {
     ['keys.input.leftDrag / keys.input.middleDrag', 'keys.action.pan'], canvasWheelZoom, horizontalPan,
   ],
   'nav.library': [['keys.wheel.k', 'keys.action.wikiZoom']],
-  'nav.album': [['keys.input.wheel / keys.wheel.k', 'keys.action.albumZoom']],
+  'nav.album': [['keys.input.wheel', 'keys.action.albumScroll'], ['keys.wheel.k', 'keys.action.albumZoom']],
 }
 
 export function ControlsPanel() {

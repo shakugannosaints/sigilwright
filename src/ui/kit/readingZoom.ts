@@ -22,11 +22,10 @@ export function installReadingWheel(root: Document = document): () => void {
   const onWheel = (event: WheelEvent) => {
     if (event.defaultPrevented) return
     const target = event.target instanceof Element ? event.target : null
-    const region = target?.closest<HTMLElement>('[data-reading-zoom]')
-    const id = region?.dataset.readingZoom
-    const gesture = wheelGesture(event, root.documentElement.clientHeight, id === 'page.album')
+    const gesture = wheelGesture(event, root.documentElement.clientHeight)
     if (gesture.zoom) {
       event.preventDefault()
+      const id = target?.closest<HTMLElement>('[data-reading-zoom]')?.dataset.readingZoom
       if (!id) return
       const state = useUI.getState(), previous = state.settings.readingZoom[id] ?? 1
       const scale = readingZoomAfterWheel(previous, gesture.delta)
