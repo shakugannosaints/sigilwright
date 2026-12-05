@@ -5,8 +5,6 @@ import { EDIT_ACTIONS } from '../studio/actions'
 
 type Binding = readonly [input: string, action: string]
 
-const wheelPan: Binding = ['keys.wheel.pan.k', 'keys.wheel.pan']
-const wheelZoom: Binding = ['keys.wheel.k', 'keys.zoom']
 const canvasWheelZoom: Binding = ['keys.input.wheel / keys.wheel.k', 'keys.zoom']
 const horizontalPan: Binding = ['keys.input.shiftWheel', 'keys.action.horizontalPan']
 const undo: Binding = ['Ctrl/⌘ + Z / Ctrl/⌘ + Shift + Z / Ctrl/⌘ + Y', 'keys.undo']
@@ -69,7 +67,7 @@ const groups: Record<string, readonly Binding[]> = {
     ['keys.input.shiftClick', 'keys.action.leyMulti'],
     ['keys.input.rightClickLine / Delete / Backspace', 'keys.action.leyDelete'],
     ['Ctrl/⌘ + A', 'keys.action.leyAll'], undo, ['Esc', 'keys.action.leyCancel'],
-    wheelPan, wheelZoom,
+    canvasWheelZoom, horizontalPan,
   ],
   'nav.stars': [
     ['keys.input.leftDrag', 'keys.action.pan'], canvasWheelZoom, horizontalPan,
@@ -79,10 +77,10 @@ const groups: Record<string, readonly Binding[]> = {
     ['keys.input.leftDrag / keys.input.middleDrag', 'keys.action.pan'], canvasWheelZoom, horizontalPan,
   ],
   'keys.group.codexEntries': [
-    ['keys.input.leftDrag / keys.input.middleDrag', 'keys.action.pan'], wheelPan, wheelZoom,
+    ['keys.input.leftDrag / keys.input.middleDrag', 'keys.action.pan'], canvasWheelZoom, horizontalPan,
   ],
   'nav.library': [['keys.wheel.k', 'keys.action.wikiZoom']],
-  'nav.album': [['keys.wheel.k', 'keys.action.albumZoom']],
+  'nav.album': [['keys.input.wheel / keys.wheel.k', 'keys.action.albumZoom']],
 }
 
 export function ControlsPanel() {

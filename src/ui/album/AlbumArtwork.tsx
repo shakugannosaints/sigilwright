@@ -136,7 +136,7 @@ export function AlbumArtworkDialog({ entry, version, onClose }: { entry: AlbumEn
     } }}>
     <div className="modal-head"><span id={label} className="serif modal-title">{entry.name}</span><span className="spacer" />
       <button className="btn ghost icon" onClick={onClose} aria-label={t('common.close')}><Icon name="close" /></button></div>
-    <PanCanvas className="al-art-large" fill minZoom={.5} pad={0} resetKey={entry.id}>
+    <PanCanvas className="al-art-large" zoomOnWheel fill minZoom={.5} pad={0} resetKey={entry.id}>
       <div className="al-art-zoom"><AlbumArtworkImage doc={entry.doc} version={version} name={entry.name} /></div>
     </PanCanvas>
     <div className="al-share-actions"><AlbumSnapshotButton entry={entry} version={version} />

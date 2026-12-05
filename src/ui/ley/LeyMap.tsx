@@ -126,7 +126,7 @@ export function LeyMap() {
       const matrix = el.getScreenCTM()
       if (!matrix) return
       e.preventDefault()
-      const gesture = wheelGesture(e, el.clientHeight), inverse = matrix.inverse()
+      const gesture = wheelGesture(e, el.clientHeight, true), inverse = matrix.inverse()
       if (gesture.zoom) {
         const anchor = new DOMPoint(e.clientX, e.clientY).matrixTransform(inverse)
         setView(v => {

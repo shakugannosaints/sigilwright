@@ -729,7 +729,7 @@ export function Codex() {
           <PanCanvas className="cx-body cx-research-canvas" resetKey={tab} focus={focusOn} smoothFocus={!reduceMotion} pad={12} minZoom={0.25} zoomOnWheel>
             <ResearchTree onPick={id => pickEntry(id, false)} picked={projectsOpen ? undefined : picked} selection={picked} fresh={fresh} onlyReady={onlyReady} />
           </PanCanvas>
-        </div> : <PanCanvas className="cx-body" fill resetKey={tab} focus={focusOn}>
+        </div> : <PanCanvas className="cx-body" zoomOnWheel fill resetKey={tab} focus={focusOn}>
           {tab === 'rules' && <RuleCards onPick={pickEntry} picked={picked} fresh={fresh} />}
           {tab === 'techniques' && <Techniques fresh={fresh} />}
           {tab === 'named' && <NamedAtlas fresh={fresh} />}
