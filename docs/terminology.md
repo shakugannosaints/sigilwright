@@ -23,6 +23,7 @@
 | 阵位图 | Placement Map | 节点位置与地脉几何关系的界面 |
 | 阵位 | Sigil slots | 可同时运行的法阵名额，不是地图 |
 | 图录 | Portfolio | 收录作品、完成毕业课题的页面 |
+| 每周试炼 | Weekly Trial | 每周按指定条件构筑法阵并参与排名，区别于按固定基准评分的试炼 |
 | 阵律典 | Codex of Laws | 研究、阵律、手法和具名阵的页面 |
 | 大书库 | Grand Library | 内嵌机制说明、名词释义、公式和命令参考；窄屏导航简称 Library |
 | 阵律 | Law | 识别结构并计算效果的规则 |
@@ -45,7 +46,8 @@
 | 界环晋阶 | Ward advancement | 开放下一阶内容，保留当前进度 |
 | 重铸／升阶／归一 | Reforge / Ascend / Unify | 三层重置，区别于界环晋阶 |
 | 星图 | Star Chart | 星位购买页面 |
-| 星座 | Constellation | 星图的层级泛称，不再使用“星天 / Sky” |
+| 星空 | Sky | 星图按购买资源分为星尘星空、冕晶星空和律印星空 |
+| 星座 | Constellation | 星尘星空内按序号切换的星位集合 |
 | 第一至第五星座 | First–Fifth Constellation | 导航统一为“星座 I～V / Constellation I–V”，不用初天、次天等独立别称 |
 | 星位 | Star | 可购买的星图加成节点 |
 | 铭文／铭环／铭字／铭位 | Inscription / Inscription ring / Glyph / Glyph slots | 强化系统／整圈文字／单字／有效字数上限 |

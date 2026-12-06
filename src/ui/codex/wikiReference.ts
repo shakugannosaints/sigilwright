@@ -14,7 +14,7 @@ export const referenceTargetForNamed=(id:string,ley=false):WikiTarget=>({id:ley?
 export const referenceTargetForNode = (id: string): WikiTarget => ({ id: 'node-reference', section: 'node-' + id })
 const topics: Record<string, string> = {
   regionFill:'painting',strokePaint:'painting',
-  studio:'orientation',
+  studio:'orientation', designLibrary:'orientation', weeklyTrial:'weekly',
   coating:'coating',paintQuota:'coating',researchUnlock:'research',solve:'solve',sigilPreviews:'solve',wikiPreviews:'solve',secondary:'node-reference',tertiary:'node-reference',fusion:'node-reference',furnace:'node-reference',
   reforge: 'stardust', ascend: 'crown', unity: 'seal', stardust: 'stardust', crown: 'crown', seal: 'seal',
   generator: 'generator', resonance: 'generator', resonanceBase: 'generator', productionBase: 'generator', k: 'generator', quality: 'workshop-analysis', basefour: 'generator',
@@ -62,7 +62,7 @@ export function referenceTargetForTerm(id: string): WikiTarget {
   return section ? {id:topic, section} : {id:'term-index', term:id}
 }
 const topicSections: Record<string, string> = {
-  orientation:'route', 'upgrade-reference':'entries', solve:'gate', research:'discovery',
+  orientation:'route', weekly:'scoring', 'upgrade-reference':'entries', solve:'gate', research:'discovery',
   'sub-transfer':'layers', album:'requirements', blueprint:'flow', 'node-reference':'recipes',
   ley:'geometry', automation:'goals', stars:'navigation', offline:'simulation', speedrun:'timing',
 }

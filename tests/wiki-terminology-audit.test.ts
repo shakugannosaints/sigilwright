@@ -21,6 +21,17 @@ import { wikiEntryText } from '../src/ui/codex/wikiText'
 afterEach(() => setLocale('zh-CN'))
 const term = (id: string) => GLOSSARY.find(entry => entry.id === id)!
 
+it.each(['zh-CN', 'en-US'] as const)('keeps compound names linked to their own definitions in %s', locale => {
+  setLocale(locale)
+  for (const [key, id] of [['bp.library', 'designLibrary'], ['weekly.title', 'weeklyTrial'], ['album.title', 'catalog']]) {
+    expect(glossaryParts(t(key)).map(part => part.entry?.id)).toEqual([id])
+  }
+  expect(referenceTargetForTerm('designLibrary')).toEqual({ id: 'orientation', section: 'route', term: 'designLibrary' })
+  expect(referenceTargetForTerm('weeklyTrial')).toEqual({ id: 'weekly', section: 'scoring' })
+  expect(t('nav.studio.short')).not.toBe(t('up.title'))
+  expect(t('keys.action.albumScroll')).toContain(t('nav.album'))
+})
+
 it.each(['zh-CN', 'en-US'] as const)('distinguishes the drawing studio and upgrade workshop in %s', locale => {
   setLocale(locale)
   expect(term('studio').name).toBe(t('nav.studio'))

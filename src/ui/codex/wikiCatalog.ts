@@ -114,7 +114,8 @@ export const WIKI_ENTRIES: WikiEntry[] = [
               "wiki.orientation.route.step.2",
               "wiki.orientation.route.step.3"
             ]
-          }
+          },
+          { "kind": "glossary", "ids": ["designLibrary"] }
         ]
       },
       {
