@@ -4,7 +4,7 @@ import { BaseEdge, EdgeLabelRenderer, Handle as FlowHandle, Position, getBezierP
 import { R } from '../../core/registry'
 import { ELEMENTS, type ElementId } from '../../core/sigil/types'
 import { ELEMENT_COLORS, FUSION_RECIPES } from '../../core/elements'
-import { type BPLink, type Flow, type PortDef } from '../../core/graph/types'
+import { type BPLink, type Flow } from '../../core/graph/types'
 import Decimal from 'break_eternity.js'
 import { fmt, fmtMul, fmtPct } from '../../core/math/format'
 import { t, useLocale } from '../../i18n'
@@ -63,8 +63,8 @@ function Handle(props: ComponentProps<typeof FlowHandle>) {
     onPointerDownCapture={source ? clearPortTrace : undefined} />
 }
 
-function Frame({ selected, inactive, kind, guide, children, onDoubleClick }: { selected?: boolean; inactive?: boolean; kind: string; guide?: string; children: React.ReactNode; onDoubleClick?: () => void }) {
-  return <div data-guide={guide} className={`bp-node ${kind} ${selected ? 'sel' : ''} ${inactive ? 'inactive' : ''}`} onDoubleClick={onDoubleClick}>{children}</div>
+function Frame({ selected, inactive, kind, guide, children, minHeight, onDoubleClick }: { selected?: boolean; inactive?: boolean; kind: string; guide?: string; children: React.ReactNode; minHeight?: number; onDoubleClick?: () => void }) {
+  return <div data-guide={guide} style={minHeight ? { minHeight } : undefined} className={`bp-node ${kind} ${selected ? 'sel' : ''} ${inactive ? 'inactive' : ''}`} onDoubleClick={onDoubleClick}>{children}</div>
 }
 
 export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) {
@@ -74,42 +74,46 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
   const nf = useUI(s => s.settings.numberFormat)
   const openStudio = useUI(s => s.openStudio)
   const updateNodeInternals = useUpdateNodeInternals()
-  // Keep saved wires attached while their numeric preview is pending.
-  const connectedPorts: PortDef[] = []
-  for (const l of game.state.blueprint.links) {
-    if (l.from === nodeId && !connectedPorts.some(p => p.dir === 'out' && p.id === l.fromPort)) connectedPorts.push({ id: l.fromPort, dir: 'out' })
-    if (l.to === nodeId && !connectedPorts.some(p => p.dir === 'in' && p.id === l.toPort)) connectedPorts.push({ id: l.toPort, dir: 'in' })
+  const d = node?.design ? game.state.designs[node.design] : undefined
+  const solved = !!d && game.designReady(d.id)
+  const a = solved && d ? display?.designs[d.id] ?? game.peekAnalysis(d.id) : undefined
+  const previewReady = solved && !!a && !!flow
+  const inputs = new Set<string>(), outputs = new Set<string>()
+  if (!previewReady) for (const link of game.state.blueprint.links) {
+    if (link.from === nodeId) outputs.add(link.fromPort)
+    if (link.to === nodeId) inputs.add(link.toPort)
   }
-  const visiblePorts = flow?.ports ?? connectedPorts
-  const portKey = `${flow ? 'ready' : 'pending'}|${visiblePorts.map(p => `${p.dir}:${p.id}`).join(',')}`
+  const portKey = previewReady ? `ready|${flow.ports.map(p => `${p.dir}:${p.id}`).join(',')}`
+    : `held|${[...inputs].join(',')}|${[...outputs].join(',')}`
   useEffect(() => { updateNodeInternals(nodeId) }, [nodeId, portKey, updateNodeInternals])
-  if (!node?.design) return null
-  const d = game.state.designs[node.design]
-  const a = display?.designs[node.design] ?? game.peekAnalysis(node.design)
-  if (!d) return null
-  if (!game.designReady(d.id)) return (
-    <Frame kind="sigil" selected={selected} inactive onDoubleClick={() => openStudio(d.id)}>
-      <div className="bpn-head"><span className="bpn-title serif">{d.name}</span><span className="bpn-kind">{t('studio.solve.unresolved')}</span>
-        <Tip content={t('studio.solve.saved')}>
-          <span className="nodrag nopan" onDoubleClick={e => e.stopPropagation()}>
-            <button className="bpn-toggle" type="button" disabled role="switch" aria-checked={false} aria-label={t('bp.generator.switch', { name: d.name })}><Icon name="power" size={16} /></button>
-          </span>
-        </Tip>
-      </div>
-      <div className="bpn-body"><SigilThumb doc={d.doc} size={78} glow={false} />
-        <button className="btn sm ghost nodrag nopan" onClick={() => openStudio(d.id)}>{t('studio.solve.open')}</button>
-      </div>
-      <div className="bpn-inactive">{t('studio.solve.unresolved')}</div>
-      {visiblePorts.map(p => <Handle key={`${p.dir}:${p.id}`} id={p.id} type={p.dir === 'in' ? 'target' : 'source'} position={p.dir === 'in' ? Position.Left : Position.Right}
-        className={`bp-handle ${p.dir}`} style={{ top: p.dir === 'in' ? '50%' : `${20 + visiblePorts.filter(q => q.dir === 'out').indexOf(p) * 10}%` }} />)}
+  if (!node?.design || !d) return null
+  if (!a || !flow) {
+    const handles = (ids: Set<string>, input: boolean) => [...ids].map((id, index) =>
+      <Handle key={id} id={id} type={input ? 'target' : 'source'} position={input ? Position.Left : Position.Right}
+        className={`bp-handle ${input ? 'in' : 'out'}`} style={{ top: `${100 * (index + 1) / (ids.size + 1)}%` }} />)
+    const minHeight = (1 + Math.max(inputs.size, outputs.size)) * 24
+    if (!solved) return (
+      <Frame kind="sigil" selected={selected} inactive minHeight={minHeight} onDoubleClick={() => openStudio(d.id)}>
+        <div className="bpn-head"><span className="bpn-title serif">{d.name}</span><span className="bpn-kind">{t('studio.solve.unresolved')}</span>
+          <Tip content={t('studio.solve.saved')}>
+            <span className="nodrag nopan" onDoubleClick={e => e.stopPropagation()}>
+              <button className="bpn-toggle" type="button" disabled role="switch" aria-checked={false} aria-label={t('bp.generator.switch', { name: d.name })}><Icon name="power" size={16} /></button>
+            </span>
+          </Tip>
+        </div>
+        <div className="bpn-body"><SigilThumb doc={d.doc} size={78} glow={false} />
+          <button className="btn sm ghost nodrag nopan" onClick={() => openStudio(d.id)}>{t('studio.solve.open')}</button>
+        </div>
+        <div className="bpn-inactive">{t('studio.solve.unresolved')}</div>
+        {handles(inputs, true)}{handles(outputs, false)}
+      </Frame>
+    )
+    return <Frame kind="sigil" selected={selected} minHeight={minHeight} onDoubleClick={() => openStudio(d.id)}>
+      <div className="bpn-head"><span className="bpn-title serif">{d.name}</span><span className="bpn-toggle dim" aria-hidden="true">…</span></div>
+      <div className="bpn-body"><SigilThumb doc={d.doc} size={78} glow={false} /><span className="bpn-pending" role="status">{t('analysis.updating')}</span></div>
+      {handles(inputs, true)}{handles(outputs, false)}
     </Frame>
-  )
-  if (!a || !flow) return <Frame kind="sigil" selected={selected} onDoubleClick={() => openStudio(d.id)}>
-    <div className="bpn-head"><span className="bpn-title serif">{d.name}</span><span className="bpn-toggle dim" aria-hidden="true">…</span></div>
-    <div className="bpn-body"><SigilThumb doc={d.doc} size={78} glow={false} /><span className="bpn-pending" role="status">{t('analysis.updating')}</span></div>
-    {visiblePorts.map((p, i) => <Handle key={`${p.dir}:${p.id}`} id={p.id} type={p.dir === 'in' ? 'target' : 'source'} position={p.dir === 'in' ? Position.Left : Position.Right}
-      className={`bp-handle ${p.dir}`} style={{ top: `${30 + i * 12}%` }} />)}
-  </Frame>
+  }
   const active = flow?.active !== false
   const ports = flow?.ports ?? []
   const outs = ports.filter(p => p.dir === 'out')
