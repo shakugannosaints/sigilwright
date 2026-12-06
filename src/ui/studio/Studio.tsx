@@ -15,6 +15,7 @@ import { isDirty, nextDesignName, useEditorState, useStudio } from './studioStor
 import { usePreview } from './usePreview'
 import { useEconomicPreview } from './useEconomicPreview'
 import { solvedProduction } from './metrics'
+import { solveDependencies, unresolvedDependencies } from './solveDependencies'
 import { MobileSheet } from '../kit/MobileSheet'
 import { useCachedHints } from './useCachedHints'
 import { findResonance } from '../../core/sigil/resonance'
@@ -132,6 +133,56 @@ function BackgroundWorkStatus({ pending, failed = false }: { pending: boolean; f
   }, [pending, failed])
   if (!pending && !failed) return null
   return <div className="studio-work-status" role="status">{t(failed ? 'analysis.failed' : slow ? 'studio.work.slow' : 'studio.work.preparing')}</div>
+}
+
+function DependencySolveControl({ doc, designId, count }: { doc: SigilDoc; designId?: string; count: number }) {
+  const task = useRef<AbortController | null>(null)
+  const [progress, setProgress] = useState<{ done: number; total: number } | null>(null)
+  const [failed, setFailed] = useState(false)
+  const owner = game
+  useLayoutEffect(() => {
+    setProgress(null)
+    setFailed(false)
+    return () => {
+      task.current?.abort()
+      task.current = null
+    }
+  }, [owner, doc, designId])
+  if (!count && !progress) return null
+
+  async function run() {
+    if (task.current) return
+    const controller = new AbortController()
+    task.current = controller
+    let completed = 0
+    setFailed(false)
+    setProgress({ done: 0, total: count })
+    try {
+      await solveDependencies(owner, doc, designId, controller.signal, (done, total) => {
+        completed = done
+        if (!controller.signal.aborted) setProgress({ done, total })
+      })
+      if (!controller.signal.aborted) useStudio.getState().set({ solveEnabled: true })
+    } catch (error) {
+      if (!controller.signal.aborted) {
+        console.warn('[studio] Could not solve referenced designs', error)
+        setFailed(true)
+      }
+    } finally {
+      if (completed && game === owner) saveNow()
+      if (task.current === controller) {
+        task.current = null
+        setProgress(null)
+      }
+    }
+  }
+  return <div className="studio-missing-references" data-guide="solve-dependencies">
+    <span role="status">{progress ? t('studio.solve.subProgress', progress)
+      : t(failed ? 'studio.solve.subFailed' : 'studio.solve.subPending', { n: count })}</span>
+    {progress
+      ? <button type="button" className="btn ghost sm" onClick={() => task.current?.abort()}>{t('studio.cmd.cancel')}</button>
+      : <button type="button" className="btn sm" onClick={run}>{t('studio.solve.subAction')}</button>}
+  </div>
 }
 
 export function deleteStudioDesign(id: string): void {
@@ -263,13 +314,15 @@ function PlanarStudio() {
   // The coordinator stays outside the mobile drawer. Panel visibility cannot certify completion.
   const economic = useEconomicPreview(game, st.doc, st.designId, solving && !st.trial, compare, true)
   const solveContext = game.geometryContextKey(), solveVersion = game.designsKey()
+  const pendingDependencies = useMemo(() => dependenciesReady ? 0 : unresolvedDependencies(game, st.doc, st.designId).length,
+    [game, st.doc, st.designId, dependenciesReady, solveVersion])
   useEffect(() => {
     const ready = solving && !pending && !result.error && !economic.pending && !economic.error
     const current = useStudio.getState()
     if (current.doc !== st.doc || current.designId !== st.designId || current.solveEnabled !== solveEnabled) return
     if (current.solveReady !== ready) useStudio.setState({ solveReady: ready })
-    if (ready && !st.trial && st.designId && completeDesignSolve(game, st.designId, st.doc, analysis, solveContext, solveVersion, solvedProduction(analysis, economic))) saveNow()
-  }, [solving, solveEnabled, pending, result.error, st.doc, st.designId, st.trial, analysis, economic.pending, economic.error, economic.economy, economic.inspection, solveContext, solveVersion])
+    if (ready && dependenciesReady && !st.trial && st.designId && completeDesignSolve(game, st.designId, st.doc, analysis, solveContext, solveVersion, solvedProduction(analysis, economic))) saveNow()
+  }, [solving, solveEnabled, dependenciesReady, pending, result.error, st.doc, st.designId, st.trial, analysis, economic.pending, economic.error, economic.economy, economic.inspection, solveContext, solveVersion])
   const namedProgress = game.namedProgressKey()
   const cachedHints = useCachedHints(st.doc, st.designId, result.geometry, solving && background && !pending && workerHints === undefined)
 
@@ -462,6 +515,7 @@ function PlanarStudio() {
           st.setTool('select'); st.select([s.id]); st.set({ fitSelection: st.fitSelection + 1 })
         }}>{s.name || `#${s.seq}`} · {t('studio.sub.designId', { n: s.p.did })}</button>)}
       </div>}
+      {!st.trial && <DependencySolveControl doc={st.doc} designId={st.designId} count={pendingDependencies} />}
       <div className="studio-body">
         <div className="studio-col">
           {st.trial && <TrialBar id={st.trial} res={solving ? trialRes : undefined} pending={pending || !solving} />}

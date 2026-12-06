@@ -2,6 +2,7 @@ import { installAnalysisWorker } from './studio/analysis.worker'
 import { installEconomyWorker } from './studio/economy.worker'
 import { installHintsWorker } from './studio/hints.worker'
 import { installImportWorker } from './studio/import.worker'
+import { installDependencyWorker } from './studio/dependencies.worker'
 import { installCurveWorker } from './stars/curve.worker'
 import { installRecoveryWorker } from './shell/recovery.worker'
 import { installSaveLoadWorker } from './saveLoad.worker'
@@ -20,6 +21,7 @@ const installers = {
   economy: installEconomyWorker,
   hints: installHintsWorker,
   import: installImportWorker,
+  dependencies: installDependencyWorker,
   curve: installCurveWorker,
   recovery: installRecoveryWorker,
   saveLoad: installSaveLoadWorker,
