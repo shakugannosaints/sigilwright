@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
-import { createElement } from 'react'
+import { createElement, type ReactNode } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import Decimal from 'break_eternity.js'
 import '../src/content'
@@ -12,6 +12,17 @@ import { deserialize, serialize } from '../src/core/save/save'
 vi.mock('../src/ui/store', async importOriginal => {
   const original = await importOriginal<typeof import('../src/ui/store')>()
   return { ...original, useUI: Object.assign((select: (s: ReturnType<typeof original.useUI.getState>) => unknown) => select(original.useUI.getState()), original.useUI) }
+})
+
+// Static rendering has no pointer events. Capture each star's actual tooltip for inspection.
+const starTips = new Map<string, () => ReactNode>()
+vi.mock('../src/ui/kit/Tip', async importOriginal => {
+  const original = await importOriginal<typeof import('../src/ui/kit/Tip')>()
+  return { ...original, Tip: (props: Parameters<typeof original.Tip>[0]) => {
+    const guide = (props.children.props as { 'data-guide'?: string })['data-guide']
+    if (guide?.startsWith('star-') && typeof props.content === 'function') starTips.set(guide, props.content)
+    return createElement(original.Tip, props)
+  } }
 })
 
 let runtime: typeof import('../src/ui/runtime')
@@ -27,6 +38,13 @@ beforeAll(async () => {
 beforeEach(() => { runtime.replaceGame(new Game()); ui.useUI.getState().setView('stars') })
 afterAll(() => { vi.restoreAllMocks(); vi.unstubAllGlobals() })
 const html = () => renderToStaticMarkup(createElement(stars.Stars))
+function tooltip(star: string) {
+  starTips.clear()
+  html()
+  const content = starTips.get('star-' + star)
+  if (!content) throw new Error(`Missing star tooltip: ${star}`)
+  return renderToStaticMarkup(content())
+}
 const button = () => html().match(/<button[^>]*class="[^"]*st-lightall[^"]*"[^>]*>/)?.[0]
 
 describe('persistent star bulk action', () => {
@@ -51,10 +69,11 @@ describe('persistent star bulk action', () => {
     ui.useUI.setState({ starSky: 'IV' })
     expect(g.starReady('s4.growth')).toBe(false)
     expect(button()).toContain('disabled')
-    expect(html()).toContain('需先研究：黄金螺线')
+    const prerequisite = t('stars.needResearch', { names: t(R.research.must('r.spiral').nameKey) })
+    expect(tooltip('s4.growth')).toContain(prerequisite)
     g.state.research.push('r.spiral'); g.invalidate()
     expect(button()).not.toContain('disabled')
-    expect(html()).not.toContain('需先研究：黄金螺线')
+    expect(tooltip('s4.growth')).not.toContain(prerequisite)
     expect(g.lightAll('IV')).toBe(1)
   })
   it('explains the inner crown tier gate with enough currency, then enables purchases at tier III', () => {
@@ -75,7 +94,7 @@ describe('persistent star bulk action', () => {
     expect(g.state.res.crown.eq(bill)).toBe(true)
     expect(button()).toContain('disabled')
     expect(html()).toContain(t('stars.remainingTier', { tier: 3 }))
-    expect(html()).toContain(`${t('star.c2.keep')} · ${t('stars.needTier', { tier: 3 })}`)
+    expect(tooltip('c2.keep')).toContain(t('stars.needTier', { tier: 3 }))
     // Saving after bulk purchases does not introduce a persistent lock.
     const back = new Game(deserialize(serialize(g.state)))
     runtime.replaceGame(back)
@@ -85,6 +104,7 @@ describe('persistent star bulk action', () => {
     expect(back.starReady('c2.keep')).toBe(true)
     expect(button()).not.toContain('disabled')
     expect(html()).not.toContain(t('stars.remainingTier', { tier: 3 }))
+    expect(tooltip('c2.keep')).not.toContain(t('stars.needTier', { tier: 3 }))
     const firstPrice = back.starCost('c2.keep')
     expect(back.lightStar('c2.keep')).toBe(true)
     expect(back.state.res.crown.eq(bill.sub(firstPrice))).toBe(true)
@@ -99,8 +119,10 @@ describe('persistent star bulk action', () => {
     expect(g.lightAll('III')).toBe(1)
     expect(g.starsReady('III')).toEqual([])
     expect(button()).toContain('disabled')
-    expect(html()).toContain('星尘不足')
+    const shortage = t('stars.needCurrency', { name: t('res.stardust') })
+    expect(tooltip('s3.k1')).toContain(shortage)
     g.state.res.stardust = g.starCost('s3.k1')
+    expect(tooltip('s3.k1')).not.toContain(shortage)
     expect(button()).not.toContain('disabled')
     expect(g.lightStar('s3.k1')).toBe(true)
     expect(g.starReady('s3.cap')).toBe(true)
