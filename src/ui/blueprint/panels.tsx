@@ -354,7 +354,7 @@ function UpgradeRow({ id }: { id: string }) {
         </div>
       </Tip>
       {fam && <FamiliarButton id={fam.id} />}
-      {qty === 'target' && game.hasGrant('automation.queue') && <Tip content={<TipBody title={queueLabel} body={t('up.qty.queue.help')} />}>
+      {qty === 'target' && game.hasGrant('automation.queue') && <Tip content={<TipBody title={queueLabel} body={t('up.qty.queue.help')} target={{ id: 'automation', section: 'goals' }} />}>
         <button className="up-fam" disabled={invalidTarget || targetReached || maxed || queued} aria-label={queueLabel}
           onClick={() => { game.enqueueGoal({ kind: 'upgrade', id, level: goalLevel }); sfx('toggle') }}>
           <Icon name={queued ? 'check' : 'plus'} size={13} />
@@ -388,7 +388,7 @@ function FamiliarButton({ id, wide = false }: { id: string; wide?: boolean }) {
 function FamiliarOption({ option, labelKey }: { option: 'clockProtectAscend' | 'scribeOnlyKnown'; labelKey: string }) {
   useLocale()
   return (
-    <Tip content={<TipBody title={t(labelKey)} body={t(`${labelKey}.help`)} />}>
+    <Tip content={<TipBody title={t(labelKey)} body={t(`${labelKey}.help`)} target={{ id: 'automation', section: option === 'clockProtectAscend' ? 'familiar-fam.clock' : 'familiar-fam.scribe' }} />}>
       <label className="up-fam-option">
         <input type="checkbox" checked={game.state.automation[option]}
           onChange={e => { game.setAutomation({ [option]: e.target.checked }); sfx('toggle') }} />
@@ -449,13 +449,13 @@ function BuyBar({ ids }: { ids: string[] }) {
   return (
     <div className="up-buybar">
       <span className="up-buy-label">{t('up.qty')}</span>
-      <Tip content={<TipBody title={t('up.qty')} body={t('up.qty.help')} />}>
+      <Tip content={<TipBody title={t('up.qty')} body={t('up.qty.help')} target={{ id: 'pricing', section: 'practice' }} />}>
         <div className="seg" role="group" aria-label={t('up.qty')}>
           {QTYS.filter(q => q !== 'milestone' || game.state.life.reforges > 0).map(q => <button key={q} className={qty === q ? 'on' : ''} aria-pressed={qty === q} onClick={() => { setSettings({ buyQty: q }); sfx('toggle') }}>{q === 'max' ? t('up.qty.max') : q === 'milestone' ? t('ui.text.972d25d089') : q === 'target' ? t('up.qty.target') : `×${q}`}</button>)}
         </div>
       </Tip>
       {capped.length > 0 && (
-        <Tip content={<TipBody title={t('up.fill')} body={t('up.fill.help')} />}>
+        <Tip content={<TipBody title={t('up.fill')} body={t('up.fill.help')} target={{ id: 'pricing', section: 'practice' }} />}>
           <button className="btn small" onClick={() => { if (game.buyCapped(ids)) sfx('buy') }}><Icon name="check" size={13} />{t('up.fill')}</button>
         </Tip>
       )}
@@ -501,7 +501,7 @@ export function Upgrades() {
       </div>
       {fams.length > 0 && (
         <div className="up-fams">
-          <span className="eyebrow">{t('up.familiars')} <Help>{t('up.familiars.help')}</Help></span>
+          <span className="eyebrow">{t('up.familiars')} <Help title={t('up.familiars')} article="automation" section="familiars">{t('up.familiars.help')}</Help></span>
           {fams.map(f => <FamiliarButton key={f.id} id={f.id} wide />)}
           {game.hasGrant('familiar.clock') && <FamiliarOption option="clockProtectAscend" labelKey="fam.clock.protectAscend" />}
           {game.hasGrant('familiar.scribe') && <FamiliarOption option="scribeOnlyKnown" labelKey="fam.scribe.onlyKnown" />}

@@ -1,7 +1,7 @@
 import { R } from '../../core/registry'
 import type { judgeWeeklyWork, WeeklyConstraint, WeeklyTrial } from '../../core/economy/weekly'
 import { listSeparator, t, useLocale } from '../../i18n'
-import { openWiki, referenceTargetForTerm } from '../codex/wikiReference'
+import { openWiki } from '../codex/wikiReference'
 import { openWeeklyWorkshop } from './workshop'
 
 export const goalName = (trial: WeeklyTrial, i: number) => trial.objective.kind === 'amplifier'
@@ -29,7 +29,7 @@ export function WeeklyRequirements({ trial, busy, edit, failed }: {
     : objective.goals.map(g => t('weekly.outputGoal', { resource: elementName(g.resource), min: g.min }))
   const wiki = async () => {
     if (!await openWeeklyWorkshop(trial)) { failed(); return }
-    openWiki(referenceTargetForTerm(objective.kind === 'amplifier' ? 'amplifier' : 'capacity'))
+    openWiki({ id: 'weekly', section: 'scoring' })
   }
 
   return <>

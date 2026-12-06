@@ -265,7 +265,7 @@ function DrawingToolbar() {
           )}
         </div>
       )}
-      <Tip content={<TipBody title={`${t('studio.tool.guideMode')} · ${actionKey('guideMode')}`} body={t('studio.tool.guideMode.help')} />}>
+      <Tip content={<TipBody title={`${t('studio.tool.guideMode')} · ${actionKey('guideMode')}`} body={t('studio.tool.guideMode.help')} target={{ id: 'console-transform', section: 'pivot' }} />}>
         <button data-tool="guide" className={`tool ${st.guideMode ? 'on ley' : ''}`} onClick={() => runEditAction('guideMode')}><Icon name="guide" /></button>
       </Tip>
       <Tip content={<TipBody title={t(st.showGuides ? 'studio.tool.hideGuides' : 'studio.tool.showGuides')} body={t('studio.tool.guideVisibility.help')} />}>
@@ -275,7 +275,7 @@ function DrawingToolbar() {
       <Tip content={<>{t('studio.tool.clearGuides')} <span className="kbd">{actionKey('clearGuides')}</span></>}>
         <button data-tool="clear-guides" className="tool" disabled={!st.doc.shapes.some(s => s.guide)} onClick={() => runEditAction('clearGuides')}><Icon name="trash" /></button>
       </Tip>
-      <Tip content={<TipBody title={`${t('studio.tool.snap')} · ${actionKey('snap')}`} body={t('studio.tool.snap.help')} />}>
+      <Tip content={<TipBody title={`${t('studio.tool.snap')} · ${actionKey('snap')}`} body={t('studio.tool.snap.help')} target={{ id: 'geometry', section: 'precision' }} />}>
         <button data-tool="snap" className={`tool ${st.snap ? 'on' : ''}`} aria-pressed={st.snap} onClick={() => runEditAction('snap')}><Icon name="snap" /></button>
       </Tip>
     </div>
@@ -808,7 +808,7 @@ export function CommandBar({ onAction, mobileOpen, onMobileOpenChange }: {
   </MobileCommandDialog> : null
   return <div className={`cmdbar ${focus ? 'focus' : ''}`}>
       {suggestions}<Icon name="command" size={15} />{field}{controls}{status}
-      <Help title={t('studio.cmd.title')} article="console-start">{t('studio.cmd.help')}</Help>
+      <Help title={t('studio.cmd.title')} article="console-start" section="run">{t('studio.cmd.help')}</Help>
     </div>
 }
 

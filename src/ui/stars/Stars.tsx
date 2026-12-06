@@ -52,7 +52,7 @@ function ReforgeTiming({ gain }: { gain: Decimal }) {
     <span className={`rf-timing mono ${past ? 'ready' : ''}`}>
       {t('reforge.rate', { r: fmt(rate, nf), p: fmt(peak, nf) })}
       <i className="rf-state">{t(past ? 'reforge.state.past' : 'reforge.state.rising')}</i>
-      <Help title={t('reforge.timing')}>{t('reforge.timing.help')}</Help>
+      <Help title={t('reforge.timing')} article="stardust" section="practice">{t('reforge.timing.help')}</Help>
     </span>
   )
 }
@@ -92,7 +92,7 @@ function ReforgePanel({ pending }: { pending: boolean }) {
         <Icon name="reforge" size={18} />
         <span className="serif rf-title">{t('reforge.name')}</span>
         <span className="spacer" />
-        <Help title={t('reforge.name')}>{t('reforge.help')}</Help>
+        <Help title={t('reforge.name')} article="stardust" section="calculation">{t('reforge.help')}</Help>
       </div>
       <div className="rf-body">
         <div className="rf-col">
@@ -131,7 +131,7 @@ function AscendPanel({ pending }: { pending: boolean }) {
         <Icon name="ascend" size={18} />
         <span className="serif rf-title">{t('ascend.name')}</span>
         <span className="spacer" />
-        <Help title={t('ascend.name')}>{t('ascend.help')}</Help>
+        <Help title={t('ascend.name')} article="crown" section="calculation">{t('ascend.help')}</Help>
       </div>
       <div className="rf-body">
         <div className="rf-col">
@@ -173,7 +173,7 @@ function UnityPanel({ pending }: { pending: boolean }) {
         <Icon name="seal" size={18} />
         <span className="serif rf-title">{t('unity.name')}</span>
         <span className="spacer" />
-        <Help title={t('unity.name')}>{t('unity.help', { requirements })}</Help>
+        <Help title={t('unity.name')} article="seal" section="calculation">{t('unity.help', { requirements })}</Help>
       </div>
       <div className="rf-body">
         <div className="rf-col">
@@ -391,7 +391,7 @@ export function Stars() {
           <Tip content={t('stars.zoom.in')}><button type="button" className="btn ghost icon" aria-label={t('stars.zoom.in')} disabled={camera.camera.zoom >= MAX_STAR_ZOOM} onClick={() => camera.zoom(1.25)}><Icon name="plus" size={16} /></button></Tip>
           <button type="button" className="btn ghost small" data-star-overview onClick={()=>camera.focus(STAR_FIELD_OVERVIEW.x,STAR_FIELD_OVERVIEW.y,STAR_FIELD_OVERVIEW.zoom)}>{t('stars.overview')}</button>
           <button type="button" className="btn ghost small" data-star-focus-paint onClick={()=>{const p=all.find(s=>s.paint)!;camera.focus(p.x,p.y,mobile?2.5:1.3)}}>{t('coating.starLink')}</button>
-          {primary.length>0&&<Tip content={<TipBody title={t('stars.lightMain')} body={t('stars.lightAll.help')} />}>
+          {primary.length>0&&<Tip content={<TipBody title={t('stars.lightMain')} body={t('stars.lightAll.help')} target={{ id: 'stars', section: 'wiki.stars.navigation.0' }} />}>
             <button className="btn ghost small st-lightall" disabled={!canLightAll} onClick={() => { if (game.lightAll(sky)) sfx('buy') }}><Icon name="check" size={13} />{t('stars.lightMain')}</button>
           </Tip>}
           <Tip content={t('stars.lightPaint.help')}><button className="btn ghost small st-paint-lightall" disabled={!game.starsReady(paintSky).length} onClick={()=>{if(game.lightAll(paintSky))sfx('buy')}}>{t('stars.lightPaint')}</button></Tip>

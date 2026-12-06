@@ -164,10 +164,10 @@ export function Album() {
       <Icon name="album" size={15} />
       <span>{t('album.title')}</span>
       <span className="spacer" />
-      <Help title={t('album.title')} article="album">{t('album.help')}</Help>
+      <Help title={t('album.title')} article="album" section="requirements">{t('album.help')}</Help>
     </div>
     <div className="an-head">
-      <Tip content={<TipBody title={t('album.mul')} body={t('album.mul.help')} />}>
+      <Tip content={<TipBody title={t('album.mul')} body={t('album.mul.help')} target={{ id: 'album', section: 'album.mul.help' }} />}>
         <div className="an-big al-multiplier"><span>{t('album.mul')}</span><span className="mono">{fmtMul(mul)}</span></div>
       </Tip>
       <div className="an-sub mono">{t('album.slots', { n: album.filter(e => e.slot !== undefined).length, max: openSlots })}</div>
@@ -193,7 +193,7 @@ export function Album() {
                 {GRADUATION_TASKS[i] && <span className="chip">{t(`album.stage.${albumNextStage(game, i)}`)}</span>}
                 <span className="al-need mono">P ≥ {fmt(albumThreshold(i, albumNextStage(game, i)), nf)}</span>
                 {sealed && (
-                  <Tip content={<TipBody title={t('album.slot.sealed')} body={t(i < 7 ? 'album.slot.research.help' : 'album.slot.free.help')} />}>
+                  <Tip content={<TipBody title={t('album.slot.sealed')} target={{ id: 'album', section: 'requirements' }} body={t(i < 7 ? 'album.slot.research.help' : 'album.slot.free.help')} />}>
                     <span className="al-need mono"><Icon name={i < 7 ? 'codex' : 'album'} size={12} />{t(i < 7 ? 'album.slot.research' : 'album.slot.free')}</span>
                   </Tip>
                 )}

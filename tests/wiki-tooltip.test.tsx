@@ -17,11 +17,13 @@ it('keeps a complete summary sentence and preserves decimal values', () => {
   expect(explanationSummary('倍率为 0.75。后面的完整公式。')).toBe('倍率为 0.75。')
   expect(explanationSummary('The factor is 0.75. Complete formula follows.')).toBe('The factor is 0.75.')
   expect(explanationSummary('First paragraph\nSecond paragraph')).toBe('First paragraph')
+  const condition = 'Each eligible amplifier multiplies its throughput-limited gain by the factor for the current layer and applies that gain only to input that has not yet reached the learned chain limit of 4 amplifications.'
+  expect(explanationSummary(condition + ' Additional details.')).toBe(condition)
 })
 it('renders a short hover summary, retains operational facts and moves long detail out of hover', () => {
-  const html = renderToStaticMarkup(<TipBody title="示例" body="概要。完整推导。" extra={<div>当前费用 25</div>} flavor="长篇韵笔" />)
+  const html = renderToStaticMarkup(<TipBody title="示例" body="概要。完整推导。" extra={<div>当前费用 25</div>} />)
   expect(html).toContain('概要。'); expect(html).toContain('当前费用 25')
-  expect(html).not.toContain('完整推导'); expect(html).not.toContain('长篇韵笔')
+  expect(html).not.toContain('完整推导')
   expect(html).toContain('tip-reference-link')
   expect(renderToStaticMarkup(<TipBody title="详情" body="概要。" extra="完整明细" facts={null} />)).not.toContain('完整明细')
 })
@@ -68,6 +70,17 @@ it('uses exact local term anchors and keeps category terms on a definition', () 
   const html = renderToStaticMarkup(<GlossaryText>{zh['glossary.paint.retention.name']}</GlossaryText>)
   expect(html).toContain('data-wiki-article="coating"')
   expect(html).toContain('data-wiki-section="reading"')
+})
+
+it('resolves a localized tooltip title to its own definition in both languages', () => {
+  for (const locale of ['zh-CN', 'en-US'] as const) {
+    setLocale(locale)
+    const entry = GLOSSARY.find(term => term.id === 'paint.retention')!
+    for (const tip of [<Help title={entry.name}>{entry.body}</Help>, <TipBody title={entry.name} body={entry.body} />]) {
+      const html = renderToStaticMarkup(tip)
+      expect(html).toContain('data-wiki-article="coating" data-wiki-section="reading" data-wiki-term="paint.retention"')
+    }
+  }
 })
 
 it('keeps retired help readable when its standalone article has been removed', () => {

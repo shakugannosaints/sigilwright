@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { t, useLocale } from '../../i18n'
 import { GlossaryText } from '../kit/Tip'
+import { glossaryTermForLabel } from '../kit/glossary'
+import { glossaryAvailable } from '../kit/contentVisibility'
+import { game } from '../runtime'
 import { Icon } from '../kit/Icon'
 import { usePageSearchSource } from '../kit/PageSearch'
 import { WIKI_ENTRIES, WIKI_GROUPS, type WikiBlock } from './wikiCatalog'
@@ -25,10 +28,10 @@ function CodeExample({ value }: { value: string }) {
 }
 function Block({ block }: { block: WikiBlock }) {
   switch (block.kind) {
-    case 'text': return <p><GlossaryText>{wikiBlockText(block)}</GlossaryText></p>
-    case 'note': return <aside className="wiki-note"><Icon name="codex" size={15} /><p><GlossaryText>{wikiBlockText(block)}</GlossaryText></p></aside>
-    case 'formula': return <pre className="wiki-formula" tabIndex={0}>{wikiBlockText(block)}</pre>
-    case 'calculation': return <div className="wiki-calculation"><p><GlossaryText>{wikiBlockText(block)}</GlossaryText></p></div>
+    case 'text': return <p data-wiki-passage={block.key} tabIndex={-1}><GlossaryText>{wikiBlockText(block)}</GlossaryText></p>
+    case 'note': return <aside className="wiki-note" data-wiki-passage={block.key} tabIndex={-1}><Icon name="codex" size={15} /><p><GlossaryText>{wikiBlockText(block)}</GlossaryText></p></aside>
+    case 'formula': return <pre className="wiki-formula" data-wiki-passage={block.key} tabIndex={0}>{wikiBlockText(block)}</pre>
+    case 'calculation': return <div className="wiki-calculation" data-wiki-passage={'calc-' + block.id} tabIndex={-1}><p><GlossaryText>{wikiBlockText(block)}</GlossaryText></p></div>
     case 'code': return <ExampleReveal id="console" searchText={block.value}>{()=> <CodeExample value={block.value}/>}</ExampleReveal>
     case 'steps': return <ol className="wiki-steps">{block.items.map(key => <li key={key}><GlossaryText>{wikiText(key)}</GlossaryText></li>)}</ol>
     case 'table': return <div className="wiki-table-wrap" tabIndex={0}><table className="wiki-table">
@@ -91,6 +94,8 @@ export function Calculations() {
     : WIKI_ENTRIES.find(e => e.id === selected) ?? WIKI_ENTRIES[0]
   const group = WIKI_GROUPS.find(g => g.id === entry.group)!
   const matches = useMemo(() => searchWiki(query), [query, locale, progress])
+  const exact = query.trim() ? glossaryTermForLabel(query.trim().normalize('NFKC')) : undefined
+  const exactTerm = exact && glossaryAvailable(game, exact) ? exact : undefined
   const navigate = useCallback((id: string) => {
     clearSearch()
     useWikiReference.setState({ target: undefined })
@@ -109,7 +114,8 @@ export function Calculations() {
       const article = reader.current?.querySelector<HTMLElement>('.wiki-article')
       const anchor = (id: string) => article?.querySelector<HTMLElement>(`#${CSS.escape(id)}`)
       const term = target.term ? anchor(`wiki-term-${target.term}`) : null
-      const section = target.section ? (anchor(`wiki-${target.section}`) ?? anchor(`wiki-${target.id}-${target.section}`)) : null
+      const section = target.section ? (anchor(`wiki-${target.section}`) ?? anchor(`wiki-${target.id}-${target.section}`)
+        ?? article?.querySelector<HTMLElement>(`[data-wiki-passage="${CSS.escape(target.section)}"]`)) : null
       const destination = term || section
       const scope = destination?.closest<HTMLElement>('.wiki-definition, .wiki-section') ?? article
       if (target.search && reader.current && scope) searchCleanup.current = focusWikiSearch(reader.current, scope, target.search)
@@ -137,7 +143,10 @@ export function Calculations() {
     <aside className="wiki-sidebar" data-open={catalogVisible}>
       <div className="wiki-search"><Icon name="search" size={15} /><input type="search" value={query} maxLength={160}
         aria-label={t('wiki.ui.search')} placeholder={t('wiki.ui.search')} onChange={e => setQuery(e.target.value)} onKeyDown={event => {
-          if (event.key === 'Enter' && !event.nativeEvent.isComposing && query.trim() && matches[0]) { event.preventDefault(); openWiki({ id: matches[0].id, search: query }) }
+          if (event.key === 'Enter' && !event.nativeEvent.isComposing && query.trim() && (exactTerm || matches[0])) {
+            event.preventDefault()
+            openWiki(exactTerm ? definitionTargetForTerm(exactTerm.id) : { id: matches[0].id, search: query })
+          }
         }} />
         {query && <button type="button" className="btn ghost icon" aria-label={t('wiki.ui.clear')} onClick={() => setQuery('')}><Icon name="close" size={13} /></button>}</div>
       <div className="wiki-library-tools"><button type="button" className="wiki-recommend-entry" aria-label={t('recommend.title')} onClick={() => { setQuery(''); navigate('recommendation') }} data-recommend-entry><Icon name="studio" size={16} /><span>{t('recommend.entry')}</span></button>
@@ -148,11 +157,13 @@ export function Calculations() {
         <Icon name="album" size={15} />{t('wiki.ui.catalog')}<Icon name={catalogVisible ? 'chevronUp' : 'chevronDown'} size={13} /></button></div>
       <nav id="wiki-catalog" className="wiki-catalog" aria-label={t('wiki.ui.catalog')} {...catalogReading}>
         {detail && !query.trim() && <button type="button" className={`wiki-nav-entry ${entry.id === 'context' ? 'on' : ''}`} onClick={() => navigate('context')}>{t('wiki.ui.context')}</button>}
-        {query.trim() ? <div className="wiki-search-results"><div className="wiki-nav-caption mono" role="status">{t('wiki.ui.count', { count: matches.length })}</div>
+        {query.trim() ? <div className="wiki-search-results"><div className="wiki-nav-caption mono" role="status">{t('wiki.ui.count', { count: Number(!!exactTerm) + matches.length })}</div>
+          {exactTerm && <button type="button" className="wiki-nav-entry" data-wiki-result-term={exactTerm.id}
+            onClick={() => openWiki(definitionTargetForTerm(exactTerm.id))}>{exactTerm.name}<span>{t('wiki.term-index.title')}</span></button>}
           {matches.length ? matches.map(e => <button type="button" key={e.id} className={`wiki-nav-entry ${entry.id === e.id ? 'on' : ''}`} aria-current={entry.id === e.id ? 'page' : undefined}
             data-wiki-result={e.id}
             onClick={() => openWiki({ id: e.id, search: query })}>{wikiText(e.title)}<span>{wikiText(WIKI_GROUPS.find(g => g.id === e.group)!.title)}</span></button>)
-            : <p className="wiki-empty">{t('wiki.ui.empty')}</p>}</div>
+            : !exactTerm && <p className="wiki-empty">{t('wiki.ui.empty')}</p>}</div>
           : WIKI_GROUPS.map((g, index) => <section key={g.id} className="wiki-nav-group"><h2><span className="mono">{String(index + 1).padStart(2, '0')}</span><Icon name={g.icon} size={13} />{wikiText(g.title)}</h2>
             {WIKI_ENTRIES.filter(e => e.group === g.id).map(e => <button type="button" key={e.id} className={`wiki-nav-entry ${entry.id === e.id ? 'on' : ''}`}
               data-wiki-entry={e.id} aria-current={entry.id === e.id ? 'page' : undefined} onClick={() => navigate(e.id)}>{wikiText(e.title)}</button>)}

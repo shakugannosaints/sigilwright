@@ -399,13 +399,13 @@ function PlanarStudio() {
     useUI.getState().toast({ tone: n ? 'gold' : 'plain', titleKey: n ? 'studio.cleanup.done' : 'studio.cleanup.none', params: { n } })
   }
   const secondary = <>
-          <Tip content={t('studio.solve.help') + (dependenciesReady ? '' : '\n' + t('studio.solve.dependencies'))}>
+          <Tip label={t('studio.solve')} target={{ id: 'solve', section: 'gate' }} content={t('studio.solve.help') + (dependenciesReady ? '' : '\n' + t('studio.solve.dependencies'))}>
             <button type="button" className={`btn sm ${solveEnabled ? 'active' : 'ghost'}`} role="switch" aria-checked={solveEnabled}
               aria-label={t('studio.solve')} onClick={() => st.set({ solveEnabled: !solveEnabled })}>
               <Icon name="power" size={15} />{t(solveEnabled ? 'studio.solve.on' : 'studio.solve.off')}
             </button>
           </Tip>
-          <Tip content={<TipBody title={t('studio.cleanup')} body={t('studio.cleanup.help')} />}>
+          <Tip content={<TipBody title={t('studio.cleanup')} body={t('studio.cleanup.help')} target={{ id: 'console-transform', section: 'wiki.console-transform.cleanup.0' }} />}>
             <button className="btn ghost sm studio-cleanup" aria-label={t('studio.cleanup')} disabled={st.doc.shapes.length < 2} onClick={clean}>
               <Icon name="cleanup" size={15} /><span className="studio-cleanup-label">{t('studio.cleanup')}</span>
             </button>

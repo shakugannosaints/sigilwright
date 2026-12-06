@@ -151,7 +151,7 @@ it('indicates an empty side and excludes disabled successors from the detail lin
   expect(html).toContain('后续：')
   expect(html).not.toContain('data-research-ref="r.boundary.scale"')
   const root = renderToStaticMarkup(<ResearchDetail id="r.splitter" onRule={() => undefined} onResearch={() => undefined} />)
-  expect(root).toContain('<span>前置：</span><span>无</span>')
+  expect(root).toContain('<h3>研究条件</h3><span>无</span>')
 })
 
 it('keeps future placeholders in the original tree and preserves positions as chapters unlock', () => {

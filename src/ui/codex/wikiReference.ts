@@ -4,6 +4,7 @@ import { useUI } from '../store'
 import { GLOSSARY } from '../kit/glossary'
 import { PAINT_LAWS } from '../../core/paint/types'
 import { WIKI_ENTRIES } from './wikiCatalog'
+import { CALCULATION_TERMS } from '../kit/calculations'
 
 export interface WikiTarget { id: string; term?: string; section?: string; search?: string }
 export interface WikiDetail { title: ReactNode; content: ReactNode; related?: string[] }
@@ -44,25 +45,26 @@ export function topicForTerm(id: string): string {
 }
 export function referenceTargetForTerm(id: string): WikiTarget {
   const topic=topicForTerm(id),entry=GLOSSARY.find(e=>e.id===id)
+  const definition = definitionsInArticles.get(id)
+  if (definition) return definition
   if (id === 'splitter' || id === 'merger') return referenceTargetForNode(id)
-  if (id==='studio') return {id:topic,section:'route'}
-  if (id==='resonanceBase'||id==='productionBase') return {id:topic,section:'calculation'}
-  if (id==='secondary'||id==='tertiary') return {id:topic,section:'elements'}
   if (id==='furnace') return {id:topic,section:'recipes'}
   if (id==='wikiPreviews'||id==='sigilPreviews') return {id:topic,section:'previews'}
   if (id.startsWith('named.')) return referenceTargetForNamed(id)
   if (id.startsWith('leyNamed.')) return referenceTargetForNamed(id.slice('leyNamed.'.length),true)
   if (topic==='named-reference') return {id:topic,section:'collection'}
-  if(id.startsWith('ley.'))return {id:topic,section:'settlement'}
-  if(id.startsWith('leyTool.'))return {id:topic,section:'tools'}
-  if(id.startsWith('leySpellcraft'))return {id:topic,section:'relationships'}
   if(topic==='workshop-analysis')return {id:topic,section:id==='curveContribution'?'curves':id==='core'?'cores':'quality'}
   if(id==='coreOverlap')return {id:topic,section:'counting'}
-  if(topic==='amplifier')return {id:topic,section:['ampChain','ampEfficiency','ampFullDepth','ampFollow'].includes(id)?'progression'
-    :['throughput','ampPaintFollow'].includes(id)?'calculation':'parameters'}
   if(topic==='law-reference'&&entry)return {id:topic,section:'rule-'+entry.nameKey.slice(5)}
-  if(topic==='coating')return {id:topic,section:id==='paintQuota'?'quota':PAINT_LAWS.includes(id.slice(6) as typeof PAINT_LAWS[number])?'law-'+id.slice(6):'reading'}
-  return topic==='term-index'?{id:topic,term:id}:{id:topic}
+  if(topic==='coating')return {id:topic,section:PAINT_LAWS.includes(id.slice(6) as typeof PAINT_LAWS[number])?'law-'+id.slice(6):'reading'}
+  if (CALCULATION_TERMS.some(term => term === topic)) return {id:topic, section:'calculation'}
+  const section = topicSections[topic]
+  return section ? {id:topic, section} : {id:'term-index', term:id}
+}
+const topicSections: Record<string, string> = {
+  orientation:'route', 'upgrade-reference':'entries', solve:'gate', research:'discovery',
+  'sub-transfer':'layers', album:'requirements', blueprint:'flow', 'node-reference':'recipes',
+  ley:'geometry', automation:'goals', stars:'navigation', offline:'simulation', speedrun:'timing',
 }
 const definitionsInArticles = new Map<string, WikiTarget>()
 for (const article of WIKI_ENTRIES) {
@@ -91,10 +93,8 @@ export function openWiki(target: WikiTarget, detail?: WikiDetail) {
 useUI.subscribe((state, previous) => {
   if (state.gameNonce !== previous.gameNonce) useWikiReference.setState({ target: undefined, reading:undefined, detail: undefined })
 })
-/** A complete first sentence, capped at a word boundary for unusually long definitions. */
+/** Keep the full first sentence so conditions, numbers and units stay together. */
 export function explanationSummary(text: string): string {
-  const first = text.trim().split(/\n/)[0].match(/^.*?[。！？]|^.*?[.!?](?=\s|$)/)?.[0] ?? text.trim().split(/\n/)[0]
-  if (first.length <= 180) return first
-  const prefix = first.slice(0, 170), space = prefix.lastIndexOf(' ')
-  return `${space > 100 ? prefix.slice(0, space) : prefix}…`
+  const paragraph = text.trim().split('\n', 1)[0]
+  return paragraph.match(/^.*?(?:[。！？]|[.!?](?=\s|$))/)?.[0] ?? paragraph
 }

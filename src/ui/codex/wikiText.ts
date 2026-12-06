@@ -41,6 +41,11 @@ export function wikiText(key: string): string {
   const lawKey = /^wiki\.processing\.(?:method\.[\w-]+|spatial\.(?:rooms|weave|hole|compound))$/.test(key)
     ? key.slice('wiki.'.length) : undefined
   return t(key, { iterations: MAX_LOOP_ITERATIONS, commands: MAX_LOOP_COMMANDS, shapes: MAX_LOOP_SHAPES,
+    ...(key === 'wiki.album.grades' ? {
+      albumGrades: BAL.ch6.album.stageRatios.map(value => fmtPct(value)).join(' / '),
+      albumShares: BAL.ch6.album.stageShares.map(value => fmtPct(value)).join(' / '),
+    } : {}),
+    ...(key === 'curve.requirements' ? { p: game.stats.get('unity.designP') } : {}),
     ampFullDepth:BAL.v9.amplifier.fullDepth,
     ampChainLimit:Math.max(...BAL.v7.chain.map(step=>step.depth)),
     ampEfficiencies:[BAL.v9.amplifier.efficiency,...BAL.v9.amplifier.tuning.map(step=>step.efficiency)].map(value=>fmtPct(value)).join(' → '),

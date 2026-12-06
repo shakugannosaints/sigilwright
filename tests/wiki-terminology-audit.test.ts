@@ -47,7 +47,7 @@ it.each(['zh-CN', 'en-US'] as const)('documents every native secondary and terti
   setLocale(locale)
   for (const [id, elements] of [['secondary', SECONDARY_ELEMENTS], ['tertiary', TERNARY_ELEMENTS]] as const) {
     for (const element of elements) expect(term(id).body, element).toContain(t('res.' + element))
-    expect(referenceTargetForTerm(id)).toEqual({id:'node-reference',section:'elements'})
+    expect(referenceTargetForTerm(id)).toEqual({id:'node-reference',section:'elements',term:id})
   }
   expect(term('furnace').bodyKey).toBe(R.nodes.must('fusion').descKey)
   expect(term('furnace').body).toBe(t(R.nodes.must('fusion').descKey))
@@ -92,7 +92,7 @@ it.each(['zh-CN', 'en-US'] as const)('shares production bases and fixed-throughp
   for(const id of ['productionBase','resonanceBase']){
     expect(text).toContain(term(id).body)
     expect(calculationText(id)).toBe(calculationText('generator'))
-    expect(referenceTargetForTerm(id)).toEqual({id:'generator',section:'calculation'})
+    expect(referenceTargetForTerm(id)).toEqual({id:'generator',section:'calculation',term:id})
   }
   expect(t('wiki.terms.symbols.cell.2.1').toLowerCase()).toContain(locale==='zh-CN'?'固定吞吐':'fixed throughput')
   expect(calculationText('generator')).not.toMatch(/四元几何产出|sum of Fire, Earth, Water and Wind/i)

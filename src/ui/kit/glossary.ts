@@ -186,17 +186,26 @@ export interface GlossaryPart { text: string; entry?: GlossaryEntry }
 let aliasLocale = getLocale()
 const buildAliases = () => GLOSSARY.flatMap(e => e.aliases.map(text => ({ text, lower: text.toLowerCase(), word: /^[A-Za-z](?:.*[A-Za-z])?$/.test(text), entry: e }))).sort((a, b) => b.text.length - a.text.length)
 let aliases = buildAliases()
+let byLabel = new Map(aliases.map(alias => [alias.lower, alias.entry]))
 // Sidebar prose is rendered on the resource ticker. Reuse matches; cap dynamic-value strings in memory.
 const cache = new Map<string, GlossaryPart[]>()
-/** Left-to-right, longest match. Caller excludes definition titles to keep self references plain. */
-export function glossaryParts(text: string, excluded: readonly string[] = []): GlossaryPart[] {
+function refreshAliases() {
   const locale = getLocale()
   if (locale !== aliasLocale) {
     aliasLocale = locale
     aliases = buildAliases()
+    byLabel = new Map(aliases.map(alias => [alias.lower, alias.entry]))
     cache.clear()
   }
-  const key = JSON.stringify([locale, text, excluded])
+}
+export function glossaryTermForLabel(text: string): GlossaryEntry | undefined {
+  refreshAliases()
+  return byLabel.get(text.toLowerCase())
+}
+/** Left-to-right, longest match. Caller excludes definition titles to keep self references plain. */
+export function glossaryParts(text: string, excluded: readonly string[] = []): GlossaryPart[] {
+  refreshAliases()
+  const key = JSON.stringify([text, excluded])
   const cached = cache.get(key)
   if (cached) return cached
   const parts: GlossaryPart[] = []

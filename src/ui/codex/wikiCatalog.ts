@@ -54,6 +54,13 @@ export const WIKI_GROUPS: WikiGroup[] = [
 ]
 
 export const WIKI_ENTRIES: WikiEntry[] = [
+  { id: 'weekly', group: 'geometry', title: 'weekly.title', intro: 'wiki.weekly.intro', related: ['generator', 'amplifier', 'efficiency'], sections: [
+    { id: 'requirements', title: 'wiki.weekly.requirements', blocks: [{ kind: 'text', key: 'wiki.weekly.environment' }] },
+    { id: 'scoring', title: 'wiki.weekly.scoring', blocks: [
+      { kind: 'text', key: 'wiki.weekly.measure' }, { kind: 'formula', key: 'wiki.weekly.score' }, { kind: 'text', key: 'wiki.weekly.example' },
+    ] },
+    { id: 'leaderboard', title: 'weekly.leaderboard', blocks: [{ kind: 'text', key: 'wiki.weekly.verification' }] },
+  ] },
   { id: 'recommendation', group: 'start', title: 'recommend.title', intro: 'wiki.recommendation.intro', related: ['generator', 'amplifier', 'overlap', 'sharing'], sections: [
     { id: 'solver', title: 'wiki.recommendation.solver', blocks: [{ kind: 'recommendation' }] },
     { id: 'workflow', title: 'wiki.recommendation.workflow', blocks: [{ kind: 'steps', items: [1, 2, 3].map(i => 'wiki.recommendation.step.' + i) }] },
@@ -289,7 +296,8 @@ export const WIKI_ENTRIES: WikiEntry[] = [
           {
             "kind": "text",
             "key": "wiki.geometry.precision.0"
-          }
+          },
+          { "kind": "text", "key": "studio.resonance.help" }
         ]
       }
     ],
@@ -394,8 +402,8 @@ export const WIKI_ENTRIES: WikiEntry[] = [
       },
       {
         "id": "regions",
-        "title": "wiki.region-rules.title",
-        "blocks": [{ "kind": "text", "key": "wiki.ink-processing.mixing.0" }]
+        "title": "rule.dv.confluence",
+        "blocks": [{ "kind": "text", "key": "wiki.generator.confluence" }]
       }
     ],
     "related": [
@@ -803,7 +811,8 @@ export const WIKI_ENTRIES: WikiEntry[] = [
           {
             "kind": "text",
             "key": "wiki.seal.practice.0"
-          }
+          },
+          { "kind": "text", "key": "curve.requirements" }
         ]
       }
     ],
@@ -863,10 +872,6 @@ export const WIKI_ENTRIES: WikiEntry[] = [
           {
             "kind": "text",
             "key": "wiki.overlap.retention.1"
-          },
-          {
-            "kind": "text",
-            "key": "wiki.overlap.retention.2"
           }
         ]
       }
@@ -1381,10 +1386,6 @@ export const WIKI_ENTRIES: WikiEntry[] = [
           },
           {
             "kind": "text",
-            "key": "wiki.ley.multiplier.2"
-          },
-          {
-            "kind": "text",
             "key": "wiki.ley.multiplier.3"
           }
         ]
@@ -1487,7 +1488,9 @@ export const WIKI_ENTRIES: WikiEntry[] = [
           {
             "kind": "text",
             "key": "wiki.album.requirements.0"
-          }
+          },
+          { "kind": "text", "key": "wiki.album.grades" },
+          { "kind": "formula", "key": "wiki.album.contribution" }
         ]
       },
       {
@@ -1526,28 +1529,27 @@ const planarWikiLaws=['coreRegion','core','fusionRegion','boundary','ampCapacity
 const sharedPaintIntroductions=new Set(['core','coreRegion','ampCapacity','ampFollow','symmetry'])
 const paintWikiSections=(laws:readonly string[])=>laws.map(law=>({id:'law-'+law,title:'rule.paint.'+law,blocks:[{kind:'text' as const,key:sharedPaintIntroductions.has(law)?'rs.coating.law.'+law+'.desc':'wiki.coating.law.'+law+'.0'},{kind:'formula' as const,key:'wiki.coating.law.'+law+'.1'},{kind:'text' as const,key:'wiki.coating.law.'+law+'.2'}]}))
 WIKI_ENTRIES.push({id:'coating',group:'geometry',title:'wiki.coating.title',intro:'coating.overview',sections:[
- {id:'progression',title:'wiki.coating.progression.title',blocks:[{kind:'text',key:'wiki.coating.refine.0'},{kind:'paintBranches'},{kind:'text',key:'wiki.coating.refine.2'}]},
+ {id:'progression',title:'wiki.coating.progression.title',blocks:[{kind:'text',key:'wiki.coating.refine.0'},{kind:'paintBranches'}]},
  {id:'quota',title:'wiki.coating.quota.title',blocks:[{kind:'glossary',ids:['paintQuota']},{kind:'text',key:'wiki.coating.quota.0'},{kind:'formula',key:'wiki.coating.quota.1'},{kind:'text',key:'wiki.coating.quota.2'},{kind:'example',id:'paint-decoration'}]},
  {id:'palette',title:'wiki.coating.palette.title',blocks:[{kind:'glossary',ids:['paint.color']},{kind:'text',key:'wiki.coating.palette.0'}]},
- {id:'laws',title:'wiki.coating.laws.title',blocks:planarWikiLaws.map(law=>({kind:'text' as const,key:'rs.coating.law.'+law+'.desc'}))},
  ...paintWikiSections(planarWikiLaws),
  {id:'structure',title:'wiki.coating.structure.title',blocks:[{kind:'text',key:'wiki.coating.structure.0'},{kind:'example',id:'paint-core-choice'},{kind:'text',key:'wiki.coating.structure.1'},{kind:'example',id:'paint-pattern'},{kind:'text',key:'wiki.coating.structure.ring'},{kind:'example',id:'paint-ring'},{kind:'example',id:'paint-ring-fill'},{kind:'text',key:'wiki.coating.structure.scope'}]},
- {id:'refine',title:'wiki.coating.refine.title',blocks:[{kind:'text',key:'wiki.coating.refine.0'},{kind:'formula',key:'wiki.coating.refine.1'},{kind:'text',key:'wiki.coating.refine.2'},{kind:'text',key:'wiki.coating.refine.upgradeExample'},{kind:'paintProgress'}]},
+ {id:'refine',title:'wiki.coating.refine.title',blocks:[{kind:'formula',key:'wiki.coating.refine.1'},{kind:'text',key:'wiki.coating.refine.2'},{kind:'text',key:'wiki.coating.refine.upgradeExample'},{kind:'paintProgress'}]},
  {id:'amplifier',title:'wiki.amplifier.title',blocks:[{kind:'text',key:'wiki.coating.amplifier.0'},{kind:'text',key:'wiki.coating.amplifier.example'}]},
  {id:'reading',title:'wiki.coating.reading.title',blocks:[{kind:'glossary',ids:['paint.strength','paint.retention','paint.effective','paint.coverage','paint.score','paint.contribution']},{kind:'formula',key:'wiki.coating.reading.1'},{kind:'text',key:'wiki.coating.refine.example'}]},
  {id:'editing',title:'wiki.coating.editing.title',blocks:[{kind:'text',key:'wiki.coating.editing.0'}]},
 ],related:['amplifier','sub','confluence','research']})
 const currentWikiIds=new Set(WIKI_ENTRIES.map(e=>e.id))
 const addExamples=(entry:string,section:string,ids:string[])=>{
-  const article=WIKI_ENTRIES.find(e=>e.id===entry)!,target=article.sections.find(s=>s.id===section)??article.sections[0]
+  const article=WIKI_ENTRIES.find(e=>e.id===entry)!,target=article.sections.find(s=>s.id===section)!
   target.blocks.push(...ids.map(id=>({kind:'example' as const,id})))
 }
 addExamples('geometry','basis',['circum','incircle'])
 addExamples('generator','practice',['triangle'])
 addExamples('amplifier','calculation',['amplifier'])
-addExamples('overlap','geometry',['overlap'])
-addExamples('sub','reference',['sub','nest'])
-addExamples('inscription','inscription',['ins-word','ins-period','ins-mirror','ins-close'])
+addExamples('overlap','retention',['overlap'])
+addExamples('sub','practice',['sub','nest'])
+addExamples('inscription','practice',['ins-word','ins-period','ins-mirror','ins-close'])
 addExamples('generator','regions',['fusion'])
 addExamples('ley','geometry',['ley-line','ley-cross','ley-ratio','ley-quad','ley-grid','ley-pappus','ley-desargues','ley-trio','ley-hub'])
 WIKI_ENTRIES.find(e=>e.id==='ley')!.sections.push({id:'laws',title:'wiki.example.leyTitle',blocks:[{kind:'reference',source:'ley'}]})
@@ -1612,6 +1614,6 @@ WIKI_ENTRIES.find(e => e.id === 'ley')!.sections.push(
   { id: 'controls', title: 'ley.tools.guide.title', blocks: ['ley.tools.guide.move', 'ley.tools.guide.line', 'wiki.ley.controls.0'].map(key => ({ kind: 'text' as const, key })) },
 )
 WIKI_ENTRIES.find(e => e.id === 'blueprint')!.sections.push({ id: 'editing', title: 'bp.replace', blocks: [{ kind: 'text', key: 'bp.replace.help' }, { kind: 'text', key: 'wiki.blueprint.editing.0' }] })
-WIKI_ENTRIES.find(e => e.id === 'album')!.sections.find(s => s.id === 'payment')!.blocks.push({ kind: 'text', key: 'album.review.direct' }, { kind: 'text', key: 'album.legacy.help' })
+WIKI_ENTRIES.find(e => e.id === 'album')!.sections.find(s => s.id === 'payment')!.blocks.push({ kind: 'text', key: 'album.review.direct' }, { kind: 'text', key: 'album.mul.help' }, { kind: 'text', key: 'album.legacy.help' })
 
 WIKI_ENTRIES.find(e => e.id === 'automation')!.sections.find(s => s.id === 'goals')!.blocks.push({ kind: 'text', key: 'up.qty.target.help' })

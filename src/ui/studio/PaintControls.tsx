@@ -26,7 +26,7 @@ export function PaintControls({ doc, selection, commit, disabled = false, result
     catch (e) { setError(t(e instanceof Error ? e.message : 'paint.invalid')) }
   }
   return <section className="paint-controls" data-paint-controls onKeyDown={e => {if(e.target instanceof HTMLInputElement||e.target instanceof HTMLSelectElement)e.stopPropagation()}}>
-    <div className="props-head"><strong>{t('coating.title')}</strong><Help title={t('coating.title')} article="coating">{t('coating.help')}</Help></div>
+    <div className="props-head"><strong>{t('coating.title')}</strong><Help title={t('coating.title')} article="coating" section="reading">{t('coating.help')}</Help></div>
     {result?.complete?<small className="mono">{t('coating.quota',{used:result.used.toFixed(2),budget:result.budget})}{result.dilution<1?' · '+t('coating.effective',{n:Math.round(result.dilution*1000)/10}):''}</small>:<small className="dim">{t('coating.unresolved')}</small>}
     <label className="paint-check"><input type="checkbox" checked={boundary || !selection.length} disabled={!selection.length} onChange={e => setBoundary(e.target.checked)} />{t('coating.boundary')}</label>
     <div className="paint-fields"><label>{t('coating.color')}<select className="field" value={ctx.colors.includes(color) ? color : ctx.colors[0]} style={{ color: ELEMENT_COLORS[color] }} onChange={e => setColor(e.target.value as ElementId)}>
@@ -79,13 +79,13 @@ export function PaintAnalysis({ result, highlight }: { result?: PaintResult; hig
   if (!result) return <p className="dim">{t('coating.unresolved')}</p>
   const source=paintContributionSummary(result,'source'),fusion=paintContributionSummary(result,'fusion')
   return <section className="paint-analysis" data-paint-analysis>
-    <h4>{t('coating.title')}<Help title={t('coating.title')} article="coating">{t('coating.help')}</Help></h4>
+    <h4>{t('coating.title')}<Help title={t('coating.title')} article="coating" section="reading">{t('coating.help')}</Help></h4>
     <p className="mono">{result.regionsComplete===false?t('coating.unresolved'):t('coating.quota', { used: result.used.toFixed(2), budget: result.budget })}</p>
     {result.dilution < 1 && <p>{t('coating.dilution', { n: pct(result.dilution) })}</p>}
     {!result.complete ? <p role="alert">{t('coating.unfinished')}</p> : result.regionsComplete===false ? <p role="status" className="dim">{t('coating.regionsPending')}</p> : <>
       {result.linesTruncated && <p className="dim">{t('coating.detailsLimited')}</p>}
       {result.usage&&<details className="paint-usage" data-paint-usage>
-        <summary>{t('coating.usage')} <Help title={t('coating.usage')} article="coating" section="quota">{t('coating.usage.note')}</Help></summary>
+        <summary>{t('coating.usage')} <Help title={t('coating.usage')} article="coating" section="coating.usage.note">{t('coating.usage.note')}</Help></summary>
         {Object.entries(result.usage).map(([law,used])=><p key={law}><span>{t('rule.paint.'+law)}</span><span className="mono">{used.toFixed(2)}</span></p>)}
       </details>}
       <div className="paint-applied-summary">

@@ -157,15 +157,15 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
               <div className="bpn-stat"><span className="dim">T</span><span className="mono">{fmt(game.unitD(flow?.info.T ?? 0), nf, true)}/s</span></div>
               {Number(flow?.info.paintFollow ?? 0) > 0 && <div className="bpn-stat"><span className="dim">{t('coating.ampFollow')}</span><span className="mono">+{(Number(flow?.info.paintFollow)*100).toFixed(2)}%</span></div>}
               <div className="gauge thin"><i style={{ width: `${Number(flow?.info.util ?? 0) * 100}%` }} /></div>
-              <Tip content={t('bp.amp.chain.help')}>
+              <Tip label={t('stat.amp.chain')} target={{ id: 'amplifier', section: 'progression', term: 'ampChain' }} content={t('bp.amp.chain.help')}>
                 <div className="bpn-stat"><span className="dim">{t('stat.amp.chain')}</span>
                   <span className="mono">{Number(flow?.info.chainDepth ?? 1)} / {Number(flow?.info.chainLimit ?? game.stats.get('amp.chain'))}</span></div>
               </Tip>
-              <Tip content={t('bp.amp.efficiency.help', { d: Number(flow?.info.chainFullDepth ?? game.stats.get('amp.fullDepth')) })}>
+              <Tip label={t('stat.amp.efficiency')} target={{ id: 'amplifier', section: 'progression', term: 'ampEfficiency' }} content={t('bp.amp.efficiency.help', { d: Number(flow?.info.chainFullDepth ?? game.stats.get('amp.fullDepth')) })}>
                 <div className="bpn-stat"><span className="dim">{t('bp.amp.effective')}</span>
                   <span className="mono">{fmtMul(flow?.info.effectiveM ?? 1)}</span></div>
               </Tip>
-              <Tip content={t('bp.amp.efficiency.help', { d: Number(flow?.info.chainFullDepth ?? game.stats.get('amp.fullDepth')) })}>
+              <Tip label={t('stat.amp.efficiency')} target={{ id: 'amplifier', section: 'progression', term: 'ampEfficiency' }} content={t('bp.amp.efficiency.help', { d: Number(flow?.info.chainFullDepth ?? game.stats.get('amp.fullDepth')) })}>
                 <div className="bpn-stat"><span className="dim">{t('stat.amp.efficiency')}</span>
                   <span className="mono">{Math.round(Number(flow?.info.chainEfficiency ?? game.stats.get('amp.efficiency')) * 100)}%</span></div>
               </Tip>
@@ -188,7 +188,7 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
           })}
         </div>
       </div>
-      {amp && <Tip content={<TipBody title={t('bp.amp.output')} body={t(separate && !canMerge ? 'bp.amp.merge.help' : 'bp.amp.output.help')} />}>
+      {amp && <Tip content={<TipBody title={t('bp.amp.output')} target={{ id: 'amplifier', section: 'calculation' }} body={t(separate && !canMerge ? 'bp.amp.merge.help' : 'bp.amp.output.help')} />}>
         <button className="btn sm ghost nodrag" disabled={separate && !canMerge} onClick={() => {
           if (game.setAmplifierSeparate(nodeId, !separate)) { saveNow(); sfx('tap') }
         }}>{t(separate ? 'bp.amp.merge' : 'bp.amp.separate')}</button>
@@ -306,7 +306,7 @@ export const MergerNode = memo(function MergerNode({ data, selected }: NodeProps
   return <Frame kind="system splitter" selected={selected}>
     <Tip content={<TipBody title={t(def.nameKey)} body={t(def.descKey)} target={referenceTargetForNode(def.id)} />}><div className="bpn-head"><Icon name={def.icon} size={15} /><span className="bpn-title serif">{t(def.nameKey)}</span></div></Tip>
     <div className="bpn-split">
-      <Tip content={t(separate && !canMerge ? 'bp.merger.merge.help' : 'bp.merger.output.help')}>
+      <Tip label={t('node.merger')} target={referenceTargetForNode('merger')} content={t(separate && !canMerge ? 'bp.merger.merge.help' : 'bp.merger.output.help')}>
         <button className="btn sm ghost nodrag" disabled={separate && !canMerge} onClick={() => {
           if (game.setMergerSeparate(nodeId, !separate)) { saveNow(); sfx('tap') }
         }}>{t(separate ? 'bp.merger.merge' : 'bp.merger.separate')}</button>

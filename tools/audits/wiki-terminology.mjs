@@ -17,7 +17,7 @@ const check=(label,ok,detail)=>{assert.ok(ok,`${label}: ${JSON.stringify(detail)
 let result
 try {
   await page.goto(base,{waitUntil:'networkidle'})
-  await page.getByRole('button',{name:'开始',exact:true}).click()
+  await page.locator('.ts-go').click()
   await page.locator('.studio-stage').waitFor()
   await page.evaluate(async()=>{await(await import('/src/ui/runtime.ts')).initializeSaves()})
   await page.waitForFunction(async()=>!(await import('/src/ui/runtime.ts')).saveIsBusy())
@@ -68,7 +68,7 @@ try {
           const actual=glossaryParts(term.name).flatMap(part=>part.entry?[part.entry.id]:[])
           if(JSON.stringify(actual)!==JSON.stringify([term.id]))findings.push({phase,locale,kind:'roundtrip',id:term.id,name:term.name,actual})
           const article=articles.find(article=>article.id===term.target.id)
-          if(!article||term.target.section&&!article.sections.some(section=>section.id===term.target.section||section.blocks.some(block=>block.entries?.some(e=>e.id===term.target.section))))findings.push({phase,locale,kind:'target',id:term.id,target:term.target})
+          if(!article||(!term.target.section&&!term.target.term)||term.target.section&&!article.sections.some(section=>section.id===term.target.section||section.blocks.some(block=>block.entries?.some(e=>e.id===term.target.section))))findings.push({phase,locale,kind:'target',id:term.id,target:term.target})
           const definition=articles.find(article=>article.id===term.definition.id)
           const exact=definition?.sections.some(section=>(!term.definition.section||section.id===term.definition.section)&&section.blocks.some(block=>block.terms?.includes(term.id)))
           if(term.definition.term&&!exact)findings.push({phase,locale,kind:'definition',id:term.id,target:term.definition})
@@ -126,7 +126,7 @@ try {
         const body=GLOSSARY.find(entry=>entry.id===term).body
         return {body,summary:explanationSummary(body),definition:definitionTargetForTerm(term),target:referenceTargetForTerm(term)}
       },term)
-      const trigger=page.locator(`[data-glossary-term="${term}"]`).first()
+      const trigger=page.locator(`.wiki-article [data-glossary-term="${term}"]`).first()
       if(width===1920){
         await trigger.hover()
         const tip=page.locator('.tip').last()
@@ -152,6 +152,17 @@ try {
       check(`${width}: ${article} preserves reading width`,bounds.scroll<=bounds.client+1,bounds)
       await page.screenshot({path:path.join(out,`${locale}-${width}-${article}.png`)})
     }
+    const termName = await page.evaluate(async () => (await import('/src/ui/kit/glossary.ts')).GLOSSARY.find(term => term.id === 'ampGeometricThroughput').name)
+    await page.locator('.wiki-search input').fill(termName)
+    await page.locator('[data-wiki-result-term="ampGeometricThroughput"]').waitFor()
+    await page.locator('.wiki-search input').press('Enter')
+    await checkVisibleAnchor('wiki-term-ampGeometricThroughput')
+    await open('sharing','share.svg.help')
+    const passage = await page.locator('[data-wiki-passage="share.svg.help"]').evaluate(el => {
+      const rect = el.getBoundingClientRect(), reader = el.closest('.wiki-reader').getBoundingClientRect()
+      return document.activeElement === el && rect.top >= reader.top - 1 && rect.top < reader.bottom
+    })
+    check(`${width}: a help link can focus its specific paragraph`, passage)
   }
   const touch = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
   touch.on('pageerror',error=>errors.push(error.message))
@@ -168,7 +179,17 @@ try {
   assert.equal(errors.length,0,'uncaught browser errors')
   assert.equal(result.samples,0,'indexing must preserve example consent')
   assert.equal(result.findings.length,0,'terminology findings')
+  for (const locale of ['zh-CN','en-US']) {
+    const records = result.inventory.filter(row => row.locale === locale)
+    assert.ok(records.find(row => row.phase === 'complete').terms.length > records.find(row => row.phase === 'fresh').terms.length,
+      `completed save must expose additional terms in ${locale}`)
+  }
 }catch(error){
+  console.error(await page.evaluate(async () => ({
+    focus: document.activeElement?.outerHTML.slice(0, 220),
+    reading: (await import('/src/ui/codex/wikiReference.ts')).useWikiReference.getState().reading,
+    article: document.querySelector('.wiki-article')?.id,
+  })))
   await page.screenshot({path:path.join(out,'failure.png')}).catch(()=>{})
   await writeFile(path.join(out,'failure.html'),await page.content()).catch(()=>{})
   throw error

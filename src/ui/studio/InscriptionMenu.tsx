@@ -9,6 +9,7 @@ import { useGameChange } from '../store'
 import { useEditorState, useStudio } from './studioStore'
 import { useDismiss } from '../kit/useDismiss'
 import { Icon } from '../kit/Icon'
+import { referenceTargetForRule } from '../codex/wikiReference'
 import { Help, Tip, TipBody } from '../kit/Tip'
 
 const LAYOUTS: InscriptionLayout[] = ['mirror', 'ring', 'double', 'inner']
@@ -75,7 +76,7 @@ export function InscriptionMenu({ analysis }: { analysis: SigilAnalysis }) {
   let gi = 0
   return (
     <div className={`design-menu ins-menu${open ? ' is-open' : ''}`} {...dis}>
-      <Tip content={<TipBody title={t('ins.title')} body={t('ins.help')} />}>
+      <Tip content={<TipBody title={t('ins.title')} body={t('ins.help')} target={{ id: 'inscription', section: 'calculation' }} />}>
         <button data-guide="inscription" aria-expanded={open} className={`btn ghost sm ${spec.text ? 'on' : ''}`} onClick={() => { setOpen(!open); if (!open) setTimeout(() => input.current?.focus(), 0) }}>
           <Icon name="ins" size={14} />{t('ins.button')}<Icon name="chevronDown" size={12} />
         </button>
@@ -86,7 +87,7 @@ export function InscriptionMenu({ analysis }: { analysis: SigilAnalysis }) {
             <span className="eyebrow">{t('ins.title')}</span>
             <span className="spacer" />
             <Tip content={t('ins.slots.help', { n: slots })}><span className={`mono ${glyphs > slots ? 'warn' : 'dim'}`}>{t('ins.count', { n: Math.min(glyphs, slots), m: slots })}</span></Tip>
-            <Help title={t('ins.title')}>{t('ins.help.full')}</Help>
+            <Help title={t('ins.title')} article="inscription" section="calculation">{t('ins.help.full')}</Help>
           </div>
           <input ref={input} aria-label={t('ins.title')} className="ins-input serif" value={spec.text} spellCheck={false} maxLength={INSCRIPTION_MAX_CHARS} placeholder={t('ins.placeholder')}
             onFocus={() => useStudio.getState().snapshot()} onChange={e => live({ text: e.target.value }, true)} onBlur={() => commit()}
@@ -108,7 +109,7 @@ export function InscriptionMenu({ analysis }: { analysis: SigilAnalysis }) {
               {ins.houses.map(h => {
                 const hd = R.houses.get(h.house)!
                 return (
-                  <Tip key={h.house} content={t(h.applies ? `ins.fx.${hd.target.kind}` : `ins.fx.need.${hd.target.kind}`, { house: t(`ins.house.${h.house}`), cap: fmtMul(cap) })}>
+                  <Tip key={h.house} label={t('ins.house.'+h.house)} target={{ id: 'inscription', section: 'calculation' }} content={t(h.applies ? `ins.fx.${hd.target.kind}` : `ins.fx.need.${hd.target.kind}`, { house: t(`ins.house.${h.house}`), cap: fmtMul(cap) })}>
                     <span className={`chip ins-chip ${h.applies ? '' : 'faint'}`} style={{ ['--hc' as string]: hd.color }}>
                       {hd.mark} {fmtMul(hd.target.kind === 'capacity' ? ins.capacityMul : h.applies ? h.eff : h.mul)}
                       {h.applies && h.mul > h.eff + 1e-9 && <span className="dim"> · {t('ins.capped')}</span>}
@@ -117,7 +118,7 @@ export function InscriptionMenu({ analysis }: { analysis: SigilAnalysis }) {
                 )
               })}
               {analysis.lines.filter(l => l.phase === 'inscription' && l.active).map(l => (
-                <Tip key={l.rule} content={t(`rule.${l.rule}.desc`, R.rules.get(l.rule)?.params?.(game.ctx()) ?? {})}>
+                <Tip key={l.rule} label={t('rule.'+l.rule)} target={referenceTargetForRule(l.rule)} content={t(`rule.${l.rule}.desc`, R.rules.get(l.rule)?.params?.(game.ctx()) ?? {})}>
                   <span className="chip ins-chip gram">{t(`rule.${l.rule}`)}{l.mul ? ` ${fmtMul(l.mul)}` : ''}</span>
                 </Tip>
               ))}

@@ -14,6 +14,7 @@ afterEach(()=>{game.state=before;game.invalidate();setLocale(locale);vi.restoreA
 function allCapabilities() {
   game.state=new Game().state;game.state.ward=6;game.state.flags.ending=1
   game.state.research=R.research.all().filter(r=>!r.disabled&&!r.retired).map(r=>r.id)
+  game.state.namedDiscoveries=Object.fromEntries(R.named.all().map(n=>[n.id,1]))
   for(const r of R.rules.all())game.state.rules[r.id]='mastered'
   for(const node of R.nodes.all())if(node.unlock&&!node.unlock.startsWith('r.'))game.state.flags[node.unlock]=1
   game.invalidate()
@@ -23,6 +24,7 @@ it('resolves every definition to a real article and every detailed anchor to its
   for(const term of GLOSSARY){
     const target=referenceTargetForTerm(term.id),entry=WIKI_ENTRIES.find(e=>e.id===target.id)
     expect(entry,term.id).toBeDefined()
+    expect(target.section || target.term,term.id).toBeTruthy()
     if(target.section)expect(entry!.sections.some(s=>s.id===target.section||s.blocks.some(b=>b.kind==='reference'&&mechanismReferences(b.source).some(e=>e.id===target.section))),term.id).toBe(true)
   }
   for(const id of ['coating','paintQuota','paint.core','paint.score'])expect(topicForTerm(id)).toBe('coating')

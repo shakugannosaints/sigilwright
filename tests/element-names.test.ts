@@ -42,6 +42,7 @@ it.each(['zh-CN','en-US'] as const)('shares resource names across recipes, color
   }
   FUSION_RECIPES.forEach((recipe,i)=>{
     expect(rows[i][1]).toBe(`${t('res.'+recipe.product)} × ${recipe.yield}`)
+    if (recipe.research) expect(rows[i][2]).toContain(t(R.research.must(recipe.research).nameKey))
     recipe.ingredients.forEach(input=>expect(rows[i][0]).toContain(`${t('res.'+input.element)} × ${input.amount}`))
   })
 })

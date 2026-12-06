@@ -1,5 +1,7 @@
 # 技术交接
 
+- 新增名词浮窗时复用 `definitionTargetForTerm`。帮助对应文章中的某段操作说明时，`WikiTarget.section` 可填写该段正文的翻译键；阅读器在目标文章内查找 `data-wiki-passage`，滚动到段落并移入键盘焦点。每周试炼入口分别指向 `weekly/requirements` 和 `weekly/scoring`。
+
 - 图录用阵图库摘要识别收录候选，即使关闭“阵图预览”也要请求摘要；缩略图由预览偏好控制。移动布局在点选格位时展开图录抽屉，主操作和首条未满足条件放在正文滚动区下方。条件清单以 `albumCheck` 的几何检查及当前付款能力为准。关闭预览后的收录与条件提示由 `tools/audits/mobile-experience.mjs` 覆盖。
 
 - 启动和主菜单共用静态绘图台。Vite 把 `ui/title/entryScene.css` 和 `entryDial.svg` 内联到 HTML，原生启动守护按实际阶段描线，React 接手操作区。游戏视图在自己的 Suspense 边界内挂载并完成布局后，`ui/title/entryMotion.ts` 让纸面从刻度盘中心展开，对齐工坊界环或蓝图可见绘图区。转场复用已挂载的画布，落定后恢复预览订阅与引导气泡。离线结算保留进度和取消操作，减少动态时直接切换。

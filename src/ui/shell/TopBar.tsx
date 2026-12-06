@@ -91,10 +91,10 @@ export function TopBar() {
       <SaveStatusButton />
       <div className="tb-right">
         <SearchButton />
-        {desktop?.steam && <Tip content={t('weekly.title')}><button className="btn ghost icon" aria-label={t('weekly.title')} onClick={() => setModal({kind:'weekly'})}><Icon name="trial" /></button></Tip>}
+        {desktop?.steam && <Tip label={t('weekly.title')} target={{ id: 'weekly', section: 'requirements' }} content={t('wiki.weekly.intro')}><button className="btn ghost icon" aria-label={t('weekly.title')} onClick={() => setModal({kind:'weekly'})}><Icon name="trial" /></button></Tip>}
         <SpeedrunBadge />
         {canReforge && (
-          <Tip content={<TipBody title={t('reforge.ready')} body={t('reforge.ready.desc', { n: fmt(reforge!.gain, nf) })} />}>
+          <Tip content={<TipBody title={t('reforge.ready')} target={{ id: 'stardust', section: 'calculation' }} body={t('reforge.ready.desc', { n: fmt(reforge!.gain, nf) })} />}>
             <button data-guide="reforge" disabled={curves.pending} aria-busy={curves.pending} className={`btn primary sm tb-reforge ${reforgePastPeak ? 'past-peak' : 'rising'}`} aria-label={`${t('reforge.name')} · ${t(reforgePastPeak ? 'reforge.state.past' : 'reforge.state.rising')}`} onClick={e => { sfx('tap'); if (e.shiftKey) { if (!curves.pending) requestReforge() } else setView('stars') }} onContextMenu={e => { e.preventDefault(); if (!curves.pending) requestReforge() }}>
               <Icon name="reforge" size={14} />{!mobile && <> {t('reforge.name')}</>} <span className="mono">+{fmt(reforge!.gain, nf)}</span>
             </button>

@@ -83,3 +83,13 @@ it('keeps catalog visibility aligned with gameplay and never reveals unavailable
   game.state.life.ascensions = 1; game.invalidate()
   expect(mechanismReferences('stars').length).toBeGreaterThan(stars.length)
 })
+
+it.each(['zh-CN', 'en-US'] as const)('shows the minimum required grade of a prerequisite course in %s', lang => {
+  setLocale(lang); unlocked()
+  const course = R.research.must('r.course.1.2')
+  const previous = R.research.must('r.course.1.1')
+  const level = course.requiresLevels![previous.id]
+  const entry = mechanismReferences('research').find(item => item.id === 'research-' + course.id)!
+  const nameAndLevel = t('ui.text.4b6aec69f0', { p0: t(previous.nameKey), p1: level })
+  expect(entry.facts).toContain(t('wiki.catalog.researchRequires', { names: nameAndLevel }))
+})

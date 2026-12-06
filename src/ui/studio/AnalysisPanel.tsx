@@ -165,7 +165,7 @@ function Line({ l, kind, ctx, nest, quality = false }: { l: AnalysisLine; kind: 
     : l.ampWeightShare !== undefined ? t(l.rule === 'amp.align' ? 'studio.line.structureLayers' : 'studio.line.structureGroup', { n: l.count ?? 0 })
     : l.phase === 'global' && l.value !== undefined && l.rule === 'gl.rotation' ? t('studio.line.order', { n: Number.isFinite(l.value) ? l.value : '∞' }) : l.count && l.count > 1 ? t('studio.line.count', { n: l.count }) : ''
   return (
-    <Tip content={() => <TipBody title={t(rule.nameKey)} body={ruleDesc(rule, kind, ctx)} target={referenceTargetForRule(rule.id)} flavor={rule.flavorKey ? t(rule.flavorKey) : undefined}
+    <Tip content={() => <TipBody title={t(rule.nameKey)} body={ruleDesc(rule, kind, ctx)} target={referenceTargetForRule(rule.id)}
           extra={pending ? <div style={{ marginTop: 6, color: 'var(--ley)' }}>{t('studio.line.pending')}</div> : nest ? <p>{t('studio.sub.nestHelp')}{!nest.applied && ` ${t('studio.sub.structureLocked')}`}</p> : undefined} />}>
       <div className={`an-line ${nest ? 'has-subcount' : ''} ${l.active || fresh ? 'active' : ''} ${pending ? 'pending' : ''} ${fresh ? 'fresh' : ''} ${focused ? 'focus' : ''} ${flash ? 'changed' : ''} ${revealed ? 'revealed' : ''}`}
         onPointerEnter={() => set({ focusRule: l.rule })} onPointerLeave={() => set({ focusRule: undefined })}
@@ -186,7 +186,7 @@ function HintRow({ h }: { h: ResonanceHint }) {
   const title = t(h.kind === 'named' ? 'studio.resonance.named' : 'studio.resonance.rule')
   const dev = `${(h.deviation * 100).toFixed(h.deviation < 0.01 ? 2 : 1)}%`
   return (
-    <Tip content={<TipBody title={title} body={t('studio.resonance.row', { d: dev })} />}>
+    <Tip content={<TipBody title={title} body={t('studio.resonance.row', { d: dev })} target={{ id: 'geometry', section: 'studio.resonance.help' }} />}>
       <div className="an-line hint" onPointerEnter={() => set({ focusShapes: h.shapes })} onPointerLeave={() => set({ focusShapes: undefined })}>
         <span className="an-ico"><Icon name="sigil" size={15} /></span>
         <span className="an-name">{title}</span>
@@ -204,7 +204,7 @@ function Resonance() {
     <div className="an-group">
       <div className="eyebrow an-eyebrow an-eyebrow-row">
         <span>{t('studio.resonance')}</span>
-        <Help title={t('studio.resonance')}>{t('studio.resonance.help')}</Help>
+        <Help title={t('studio.resonance')} article="geometry" section="studio.resonance.help">{t('studio.resonance.help')}</Help>
       </div>
       {hints.map(h => <HintRow key={`${h.kind}:${h.id}`} h={h} />)}
     </div>
@@ -354,7 +354,7 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
         <span>{t(a.kind === 'processing' ? 'studio.analysis' : a.kind === 'amplifier' ? 'studio.amp.m' : trial ? 'studio.trial.quality' : 'studio.output.total')}</span>
         <span className="spacer" />
         <span className="an-updating dim" role="status">{pending ? t('studio.analyzing') : ''}</span>
-        <Help title={t('studio.analysis')} article="workshop-analysis">{t('studio.analysis.help')}</Help>
+        <Help title={t('studio.analysis')} article="workshop-analysis" section="cores">{t('studio.analysis.help')}</Help>
       </div>
       <div className="an-head">
         <div className="an-kind">
@@ -412,10 +412,10 @@ export function AnalysisPanel({ analysis: geometry, pending: geometryPending = f
           name={id => game.state.designs[id]?.name ?? useStudio.getState().name}
           focus={ids => useStudio.getState().set({ focusShapes: pending ? undefined : ids })} />}
         {!empty && <details className="an-geometry">
-          <summary className="an-load-row"><span>{t('studio.sub.qualityTitle')}</span><Help title={t('studio.sub.qualityTitle')} article="workshop-analysis" section="quality">{t('studio.sub.qualityBrief')}</Help><span className="spacer" /><span className="mono">P {pending ? '…' : fmtQuality(designP(geometry), nf)}</span></summary>
+          <summary className="an-load-row"><span>{t('studio.sub.qualityTitle')}</span><Help title={t('studio.sub.qualityTitle')} article="workshop-analysis" section="studio.sub.qualityHelp">{t('studio.sub.qualityBrief')}</Help><span className="spacer" /><span className="mono">P {pending ? '…' : fmtQuality(designP(geometry), nf)}</span></summary>
           {a.kind === 'generator' && qualityPending && !a.curveQuality && <div className="an-load-row dim" role="status">{t('studio.curve.contribution')} · {t('studio.analyzing')}</div>}
           {a.kind === 'generator' && a.curveQuality && <div className="an-curve">
-            <div className="an-load-row"><span>{t('studio.curve.contribution')}</span><Help title={t('studio.curve.contribution')} article="workshop-analysis" section="curves">{t('studio.curve.brief')}</Help><span className="spacer" /><span className="mono">{pending ? '…' : fmtQuality(a.curveQuality.contribution, nf)}</span></div>
+            <div className="an-load-row"><span>{t('studio.curve.contribution')}</span><Help title={t('studio.curve.contribution')} article="workshop-analysis" section="studio.curve.benchmark">{t('studio.curve.brief')}</Help><span className="spacer" /><span className="mono">{pending ? '…' : fmtQuality(a.curveQuality.contribution, nf)}</span></div>
             <div className="an-load-row"><span>{t('studio.curve.share')}</span><span className="spacer" /><span className="mono">{pending ? '…' : fmtPct(a.curveQuality.share)}</span></div>
             <p className={`an-bonus-note ${a.curveQuality.eligible && a.curveQuality.contribution >= game.stats.get('unity.designP') ? 'gold' : 'dim'}`}><GlossaryText>
               {t(a.curveQuality.eligible && a.curveQuality.contribution >= game.stats.get('unity.designP') ? 'studio.curve.pass' : 'studio.curve.need', { requirements: curveRequirementText(game.stats.get('unity.designP'), nf) })}
