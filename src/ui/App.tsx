@@ -35,6 +35,7 @@ import { t } from '../i18n'
 import { PageSearch } from './kit/PageSearch'
 import { useReadingWheel } from './kit/readingZoom'
 import { onlinePreparationFor } from './onlinePreparationClient'
+import { desktop } from './desktop'
 
 let blueprintModule: Promise<typeof import('./blueprint/Blueprint')> | undefined
 const loadBlueprint = () => blueprintModule ??= import('./blueprint/Blueprint')
@@ -78,7 +79,15 @@ function useShellEffects() {
     startLoop()
     // Read first; deferred entry later publishes the completed offline report.
     const offR = onOfflineReport(showReport)
-    void initializeSaves()
+    const saves = initializeSaves()
+    if (desktop?.steam && location.hash === '#weekly') {
+      const url = new URL(location.href)
+      url.hash = ''
+      history.replaceState(history.state, '', url)
+      void saves.then(() => {
+        if (runtime.canPlaySave()) useUI.getState().setModal({ kind: 'weekly' })
+      })
+    }
     const offSave=onSaveFailure(()=>useUI.getState().toast({tone:'plain',titleKey:'settings.slots.storage'}))
     const offReplace = onGameReplaced(scope => {
       if (scope !== 'workshop') { pendingReport = null; setOfflineReport(null) }

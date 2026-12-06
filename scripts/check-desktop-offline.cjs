@@ -1,0 +1,101 @@
+// Run after pnpm build. Exercise the real window, preload, storage partitions and UI
+// without a Steam installation, native dialog interaction, or a player's profile.
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const { join } = require('node:path')
+
+function startFixture() {
+  const { app, dialog, ipcMain } = require('electron')
+  app.setPath('appData', process.env.SIGIL_TEST_PROFILE)
+  const control = global.offlineTest = { account: null, answer: 0, rejectSave: false }
+  dialog.showMessageBox = async () => ({ response: control.answer })
+  dialog.showErrorBox = (_title, message) => { throw Error(message) }
+
+  require('../desktop/steam.cjs').createSteamBridge = () => ({
+    close() {},
+    async run(op) {
+      if (op === 'info') {
+        if (!control.account) throw Error('Test Steam client is offline')
+        return { appId: 5797700, steamId: control.account, time: 1800000000 }
+      }
+      if (op === 'list') return { total: 0, rows: [] }
+      if (op === 'mine') return null
+      throw Error(`Unexpected Steam operation: ${op}`)
+    },
+  })
+  const emit = ipcMain.emit
+  ipcMain.emit = function (event, sender, ...args) {
+    if (event === 'game:flushed' && control.rejectSave) args[1] = false
+    return emit.call(this, event, sender, ...args)
+  }
+  require('../desktop/main.cjs')
+}
+
+async function verify() {
+  const { _electron } = require('playwright')
+  const temp = process.platform === 'win32' && fs.existsSync('F:/temp/codex') ? 'F:/temp/codex' : require('node:os').tmpdir()
+  const profile = fs.mkdtempSync(join(temp, 'sigilwright-offline-'))
+  let electron
+  async function launch() {
+    electron = await _electron.launch({
+      args: [__filename], env: { ...process.env, SIGIL_TEST_PROFILE: profile, XDG_DATA_HOME: profile, SteamAppId: '5797700' },
+    })
+    electron.context().setDefaultTimeout(30000)
+    const page = await electron.firstWindow({ timeout: 30000 })
+    await page.locator('.ts-go:enabled').waitFor()
+    return page
+  }
+  const setClient = values => electron.evaluate((_electron, values) => Object.assign(global.offlineTest, values), values)
+  const reconnect = page => page.evaluate(() => window.sigilwrightDesktop.reconnectSteam())
+  const readSlot = page => page.evaluate(async () => {
+    const read = request => new Promise((resolve, reject) => {
+      request.onsuccess = () => resolve(request.result)
+      request.onerror = () => reject(request.error)
+    })
+    const db = await read(indexedDB.open('sigilwright.saves.v1'))
+    try {
+      const slot = await read(db.transaction('slots').objectStore('slots').get(1))
+      return slot ? { seq: slot.seq, playTime: JSON.parse(slot.root).life.playTime } : null
+    } finally { db.close() }
+  })
+  try {
+    const offline = await launch()
+    const owner = join(profile, 'Sigilwright', 'steam-profile-owner')
+    assert.equal(fs.existsSync(owner), false)
+    assert.equal(await offline.evaluate(() => !!window.sigilwrightDesktop.cloud || !!window.sigilwrightDesktop.steam), false)
+    assert.equal(await reconnect(offline), 'unavailable')
+    await offline.locator('.ts-go').click()
+    await offline.locator('.title-screen').waitFor({ state: 'detached' })
+    await setClient({ account: '76561198000000001', rejectSave: true })
+    assert.equal(await reconnect(offline), 'saveFailed')
+    await setClient({ rejectSave: false, answer: 1 })
+    assert.equal(await reconnect(offline), 'cancelled')
+    assert.equal(fs.existsSync(owner), false)
+    const offlineSlot = await readSlot(offline)
+    assert.ok(offlineSlot?.seq > 0)
+    await setClient({ answer: 0 })
+    const next = electron.waitForEvent('window', { timeout: 30000 })
+    await offline.getByRole('button', { name: /每周试炼|Weekly Trial/i }).click()
+    const online = await next
+    await online.locator('.weekly-modal').waitFor()
+    await online.waitForFunction(() => !location.hash)
+    assert.equal(await online.evaluate(() => !!window.sigilwrightDesktop.cloud && !!window.sigilwrightDesktop.steam), true)
+    assert.equal(await readSlot(online), null)
+    assert.equal(fs.readFileSync(owner, 'utf8'), '76561198000000001')
+    await electron.close()
+    electron = undefined
+
+    const resumed = await launch()
+    const restoredSlot = await readSlot(resumed)
+    assert.ok(restoredSlot.seq >= offlineSlot.seq)
+    assert.ok(restoredSlot.playTime >= offlineSlot.playTime)
+    assert.equal(await reconnect(resumed), 'unavailable')
+    console.log('Verified offline launch, failed retry, save failure, cancelled switch, account entry and offline profile persistence.')
+  } finally {
+    try { await electron?.close() }
+    finally { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 4 }) }
+  }
+}
+
+if (process.versions.electron) startFixture()
+else verify().catch(error => { console.error(error); process.exitCode = 1 })

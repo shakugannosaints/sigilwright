@@ -40,14 +40,14 @@ export function mountGame(guard:StartupGuard):void {
   installDeviceWatch();installLongPress()
   markSavesLoading()
   desktop?.onPower(desktopPowerChanged)
-  desktop?.onQuitRequest(async () => {
+  desktop?.onQuitRequest(async stopping => {
     if (!canCreateActiveSave()) {
       if (!saveNow()) throw new Error('Save not ready')
       await flushSaves()
       if (saveStatus().phase !== 'saved') throw new Error('Save was not confirmed')
     }
     await checkpointSteamCloud()
-    stopLoop()
+    if (stopping) stopLoop()
   })
   const host=document.getElementById('ui')
   if(!host)throw new Error('Missing game interface host')

@@ -53,7 +53,7 @@ else app.whenReady().then(async () => {
   Menu.setApplicationMenu(null)
   const steamDir = process.platform === 'darwin' ? join(installDir, 'MacOS') : join(process.resourcesPath, 'steam')
   const steamHelper = join(steamDir, process.platform === 'win32' ? 'SigilwrightSteam.exe' : 'SigilwrightSteam')
-  const steam = existsSync(steamHelper) ? createSteamBridge(steamHelper, installDir) : undefined
+  const steam = (existsSync(steamHelper) || launchedBySteam) ? createSteamBridge(steamHelper, installDir) : undefined
   const identifyAccount = steam && !profileArg && launchedBySteam
   const zh = app.getLocale().startsWith('zh')
   const title = zh ? '法阵工学' : 'Sigilwright'
@@ -63,22 +63,27 @@ else app.whenReady().then(async () => {
     title: identifyAccount ? `${title} · ${zh ? '正在连接 Steam' : 'Connecting to Steam'}` : title,
     backgroundColor: '#0b0e1a', show: false, icon: join(__dirname, 'icon.png'),
   })
-  let contents
+  let contents, activeView
   const trusted = event => event.sender === contents && event.senderFrame?.url.startsWith(origin)
   let closing = false, closedCleanly = false, rendererReady = false, request = 0, settle
+  let switching = false
+  function flushRenderer(stopping) {
+    if (!rendererReady) return Promise.resolve(false)
+    let timer
+    return new Promise(resolve => {
+      settle = resolve
+      timer = setTimeout(() => resolve(false), 10000)
+      contents.send('game:flush', ++request, stopping)
+    }).finally(() => { clearTimeout(timer); settle = undefined })
+  }
   win.on('close', async event => {
     if (closedCleanly) return
     event.preventDefault()
-    if (closing) return
+    if (closing || switching) return
     closing = true
     try {
       if (rendererReady) {
-        let timer
-        const ok = await new Promise(resolve => {
-          settle = resolve
-          timer = setTimeout(() => resolve(false), 10000)
-          contents.send('game:flush', ++request)
-        }).finally(() => { clearTimeout(timer); settle = undefined })
+        const ok = await flushRenderer(true)
         if (!ok) {
           const result = await dialog.showMessageBox(win, { type: 'warning',
             message: zh ? '未能确认存档已写入' : 'Could not confirm that the save was written',
@@ -101,62 +106,102 @@ else app.whenReady().then(async () => {
 
   // The first Steam account inherits the existing desktop profile. Later
   // accounts use separate storage partitions and Auto-Cloud directories.
-  let cloud, partition
-  if (identifyAccount) {
-    let steamId
-    try { ({ steamId } = await steam.run('info')) }
-    catch (error) { if (win.isDestroyed()) return; throw error }
-    if (win.isDestroyed()) return
-    if (!/^\d{17}$/.test(steamId)) throw new Error('Invalid Steam account ID')
+  let cloud, offline = false
+  async function readSteamId() {
+    try {
+      const { steamId } = await steam.run('info')
+      if (typeof steamId === 'string' && /^\d{17}$/.test(steamId)) return steamId
+    } catch (error) { console.warn('[steam account]', error.message) }
+    return null
+  }
+  function accountStorage(steamId) {
     const ownerPath = join(profile, 'steam-profile-owner')
     try { writeFileSync(ownerPath, steamId, { flag: 'wx' }) }
     catch (error) { if (error.code !== 'EEXIST') throw error }
-    if (readFileSync(ownerPath, 'utf8') !== steamId) partition = 'persist:steam-' + steamId
+    const partition = readFileSync(ownerPath, 'utf8') === steamId ? undefined : 'persist:steam-' + steamId
     const dataHome = process.env.XDG_DATA_HOME
     const cloudProfile = process.platform === 'linux'
       ? join(dataHome && isAbsolute(dataHome) ? dataHome : join(homedir(), '.local', 'share'), 'Sigilwright')
       : profile
-    cloud = createCloud(join(cloudProfile, 'SteamCloud', steamId))
+    return { partition, cloud: createCloud(join(cloudProfile, 'SteamCloud', steamId)) }
   }
-  const gameSession = partition ? session.fromPartition(partition) : session.defaultSession
-  gameSession.protocol.handle('sigilwright', serveGame)
-  const view = new WebContentsView({ webPreferences: {
-      preload: join(__dirname, 'preload.cjs'), session: gameSession,
-      additionalArguments: [...(steam ? ['--sigilwright-steam'] : []), ...(cloud ? ['--sigilwright-cloud'] : [])],
-      sandbox: true, contextIsolation: true, nodeIntegration: false,
-    },
-  })
-  contents = view.webContents
-  view.setBackgroundColor('#0b0e1a')
+  function createGameView(partition) {
+    const gameSession = partition ? session.fromPartition(partition) : session.defaultSession
+    if (!gameSession.protocol.isProtocolHandled('sigilwright')) gameSession.protocol.handle('sigilwright', serveGame)
+    const view = new WebContentsView({ webPreferences: {
+        preload: join(__dirname, 'preload.cjs'), session: gameSession,
+        additionalArguments: [...(offline ? ['--sigilwright-offline'] : steam ? ['--sigilwright-steam'] : []), ...(cloud ? ['--sigilwright-cloud'] : [])],
+        sandbox: true, contextIsolation: true, nodeIntegration: false,
+      },
+    })
+    const contents = view.webContents
+    view.setBackgroundColor('#0b0e1a')
+    contents.on('will-navigate', (event, url) => { if (!url.startsWith(origin)) event.preventDefault() })
+    contents.setWindowOpenHandler(({ url }) => {
+      if (url.startsWith('https://')) void shell.openExternal(url).catch(console.error)
+      return { action: 'deny' }
+    })
+    contents.on('before-input-event', (event, input) => {
+      if (input.key === 'F5' || (input.control && ['r', '+', '-', '=','0'].includes(input.key.toLowerCase()))) event.preventDefault()
+    })
+    const download = (_event, item, source) => {
+      if (source === contents) item.setSaveDialogOptions({ defaultPath: item.getFilename() })
+    }
+    gameSession.on('will-download', download)
+    contents.once('destroyed', () => gameSession.off('will-download', download))
+
+    contents.on('page-title-updated', (_event, title) => { if (contents === activeView?.webContents) win.setTitle(title) })
+    contents.on('did-start-loading', () => { if (contents === activeView?.webContents) rendererReady = false })
+    contents.on('render-process-gone', () => { if (contents === activeView?.webContents) { rendererReady = false; settle?.(false) } })
+    return view
+  }
+
   const fitGame = () => {
     const [width, height] = win.getContentSize()
-    view.setBounds({ x: 0, y: 0, width, height })
+    activeView?.setBounds({ x: 0, y: 0, width, height })
   }
-  win.contentView.addChildView(view)
-  fitGame()
   win.on('resize', fitGame)
-  win.setTitle(title)
-  contents.on('page-title-updated', (_event, title) => win.setTitle(title))
-  if (win.isFocused()) contents.focus()
-  contents.on('will-navigate', (event, url) => { if (!url.startsWith(origin)) event.preventDefault() })
-  contents.setWindowOpenHandler(({ url }) => {
-    if (url.startsWith('https://')) void shell.openExternal(url).catch(console.error)
-    return { action: 'deny' }
-  })
-  contents.on('before-input-event', (event, input) => {
-    if (input.key === 'F5' || (input.control && ['r', '+', '-', '=','0'].includes(input.key.toLowerCase()))) event.preventDefault()
-  })
-  contents.session.on('will-download', (_event, item, source) => {
-    if (source === contents) item.setSaveDialogOptions({ defaultPath: item.getFilename() })
-  })
+  async function loadGame(storage, weekly = false) {
+    const previous = activeView
+    const previousCloud = cloud
+    const wasOffline = offline
+    const wasReady = rendererReady
+    cloud = storage.cloud
+    offline = storage.partition === 'persist:steam-offline'
+    try {
+      activeView = createGameView(storage.partition)
+      contents = activeView.webContents
+      rendererReady = false
+      if (!previous) win.contentView.addChildView(activeView)
+      fitGame()
+      await contents.loadURL(weekly ? origin + '#weekly' : origin)
+    } catch (error) {
+      if (activeView !== previous && !activeView.webContents.isDestroyed()) activeView.webContents.close()
+      activeView = previous
+      contents = previous?.webContents
+      cloud = previousCloud
+      offline = wasOffline
+      rendererReady = wasReady
+      if (win.isDestroyed()) return
+      throw error
+    }
+    if (win.isDestroyed()) return
+    if (previous) {
+      win.contentView.addChildView(activeView)
+      win.contentView.removeChildView(previous)
+      previous.webContents.close()
+    }
+    win.setTitle(title)
+    if (win.isFocused()) contents.focus()
+  }
   if (steam) {
     ipcMain.handle('game:steam', (event, op, value) => {
-      if (!trusted(event)) throw new Error('Invalid Steam caller')
+      if (!trusted(event) || offline) throw new Error('Invalid Steam caller')
       return steam.run(op, value)
     })
   }
-  if (cloud) ipcMain.handle('game:cloud', (event, op, slot, value) => {
-    if (!trusted(event)) throw new Error('Invalid cloud caller')
+  ipcMain.handle('game:cloud', (event, op, slot, value) => {
+    if (!trusted(event) || !cloud) throw new Error('Invalid cloud caller')
     return cloud(op, slot, value)
   })
   ipcMain.handle('game:fullscreen', (event, enabled) => {
@@ -171,10 +216,44 @@ else app.whenReady().then(async () => {
     if (rendererReady && !contents.isDestroyed()) contents.send('game:power', state)
   })
   ipcMain.on('game:flushed', (event, id, ok) => { if (id === request && trusted(event)) settle?.(ok === true) })
-  contents.on('did-start-loading', () => { rendererReady = false })
-  contents.on('render-process-gone', () => { rendererReady = false; settle?.(false) })
-  try { await contents.loadURL(origin) }
-  catch (error) { if (!win.isDestroyed()) throw error }
+  if (identifyAccount) ipcMain.handle('game:reconnect-steam', async event => {
+    if (!trusted(event) || !offline || switching || closing) return 'cancelled'
+    switching = true
+    try {
+      const id = await readSteamId()
+      if (!id) return 'unavailable'
+      if (!await flushRenderer(false)) return 'saveFailed'
+      const answer = await dialog.showMessageBox(win, { type: 'question',
+        message: zh ? '已连接到 Steam。切换到该账号的存档并进入每周试炼？' : 'Connected to Steam. Switch to this account’s saves and open the Weekly Trial?',
+        detail: zh ? '本机离线存档将单独保留。' : 'Your local offline saves will be kept separately.',
+        buttons: zh ? ['切换存档', '留在离线模式'] : ['Switch saves', 'Stay offline'], defaultId: 0, cancelId: 1 })
+      if (answer.response !== 0) return 'cancelled'
+      win.setEnabled(false)
+      try {
+        if (await readSteamId() !== id) return 'unavailable'
+        if (!await flushRenderer(false)) return 'saveFailed'
+        await loadGame(accountStorage(id), true)
+        return 'switching'
+      } finally {
+        if (!win.isDestroyed()) { win.setEnabled(true); contents?.focus() }
+      }
+    } finally { switching = false }
+  })
+
+  let storage = {}
+  if (identifyAccount) {
+    while (!win.isDestroyed()) {
+      const id = await readSteamId()
+      if (win.isDestroyed()) return
+      if (id) { storage = accountStorage(id); break }
+      const answer = await dialog.showMessageBox(win, { type: 'warning',
+        message: zh ? '无法识别当前 Steam 账号' : 'Could not identify the current Steam account',
+        detail: zh ? '离线模式使用独立的本机存档。每周试炼、排行榜、Steam 成就同步和云同步暂不可用。点击“每周试炼”可重新连接。' : 'Offline mode uses separate local saves. Weekly Trials, leaderboards, Steam achievement sync and cloud sync are unavailable. Select Weekly Trial to reconnect.',
+        buttons: zh ? ['进入离线模式', '重试连接'] : ['Play offline', 'Retry connection'], defaultId: 0, cancelId: 0 })
+      if (answer.response === 0) { storage = { partition: 'persist:steam-offline' }; break }
+    }
+  }
+  if (!win.isDestroyed()) await loadGame(storage)
 }).catch(error => {
   dialog.showErrorBox('Sigilwright', String(error))
   app.quit()

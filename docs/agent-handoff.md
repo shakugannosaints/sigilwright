@@ -532,4 +532,6 @@ Shell 首次启动现在通过 `shellCacheSeed` 将入场已准备的缓存交�
 
 正式 App ID 为 `5797700`。Steam 构建仍用 IndexedDB 保存游戏，正常退出时把已提交的各槽快照压缩写入 `Sigilwright/SteamCloud/{64BitSteamID}/slot-*.json.gz`。Auto-Cloud 跨平台根为 Windows 的 AppData Roaming，macOS 的 Application Support 和 Linux 的 XDG Data Home。Steam 启动后只恢复比本机数据库新的有效快照。槽位删除以带版本的空快照同步，设备设置不在同步范围内。
 
+从 Steam 启动时，只有成功读取账号 ID 才能打开相应存档。识别失败可重试或进入独立的持久分区 `persist:steam-offline`。该分区不提供 Steam 成就、云存档或周榜接口。每周试炼入口可重新识别账号，保存离线进度并经玩家确认后换用账号分区；两套存档不合并。已识别账号时，周榜服务错误仅在试炼窗口提示。
+
 图谱成就使用整型位掩码在 Steam 账号内累积，进度映射到 `ATLAS_NAMED_COUNT` 和 `ATLAS_CURIO_COUNT`。`src/ui/steamAchievements.ts` 的位顺序已与 Steam 数据绑定，调整现有条目顺序会误认历史收录。增加藏品时要一起更新后台进度范围。星图成就在现有旋律识别成功后置位，随存档保留。

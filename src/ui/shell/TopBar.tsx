@@ -14,7 +14,7 @@ import { SearchButton } from '../kit/PageSearch'
 import { LanguagePicker } from './LanguagePicker'
 import { useEffect, useRef } from 'react'
 import { SaveStatusButton } from './SaveStatus'
-import { desktop } from '../desktop'
+import { WeeklyEntry } from '../weekly/WeeklyEntry'
 
 export function ResGlyph({ id, size = 18 }: { id: string; size?: number }) {
   const def = R.resources.get(id)
@@ -91,7 +91,7 @@ export function TopBar() {
       <SaveStatusButton />
       <div className="tb-right">
         <SearchButton />
-        {desktop?.steam && <Tip label={t('weekly.title')} target={{ id: 'weekly', section: 'requirements' }} content={t('wiki.weekly.intro')}><button className="btn ghost icon" aria-label={t('weekly.title')} onClick={() => setModal({kind:'weekly'})}><Icon name="trial" /></button></Tip>}
+        <WeeklyEntry compact />
         <SpeedrunBadge />
         {canReforge && (
           <Tip content={<TipBody title={t('reforge.ready')} target={{ id: 'stardust', section: 'calculation' }} body={t('reforge.ready.desc', { n: fmt(reforge!.gain, nf) })} />}>

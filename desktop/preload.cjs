@@ -1,6 +1,9 @@
 const { contextBridge, ipcRenderer } = require('electron')
 
 contextBridge.exposeInMainWorld('sigilwrightDesktop', {
+  ...(process.argv.includes('--sigilwright-offline') ? {
+    reconnectSteam: () => ipcRenderer.invoke('game:reconnect-steam'),
+  } : {}),
   ...(process.argv.includes('--sigilwright-steam') ? { steam: {
     info: () => ipcRenderer.invoke('game:steam', 'info'),
     list: (board, from, to) => ipcRenderer.invoke('game:steam', 'list', { board, from, to }),
@@ -19,9 +22,9 @@ contextBridge.exposeInMainWorld('sigilwrightDesktop', {
   quit: () => ipcRenderer.send('game:quit'),
   onPower: listener => ipcRenderer.on('game:power', (_event, state) => listener(state)),
   onQuitRequest: save => {
-    ipcRenderer.on('game:flush', async (_event, request) => {
+    ipcRenderer.on('game:flush', async (_event, request, stopping) => {
       try {
-        await save()
+        await save(stopping)
         ipcRenderer.send('game:flushed', request, true)
       } catch {
         ipcRenderer.send('game:flushed', request, false)
