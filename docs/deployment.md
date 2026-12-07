@@ -46,3 +46,7 @@ pnpm source:package -- --mode full
 推荐使用默认的完整部署包，按附带的文件清单更新部署仓库。ZIP 覆盖不能自动删除旧文件；部署仓库已有的 `docs/reviews`、`docs/audits`、`docs/designs`、测试或开发工具，应先保留到独立开发备份，再从部署仓库当前跟踪树移除。它们不参与游戏生产构建，只有实际从部署端移除后才能减小后续检查点与浅克隆的内容。保留本地完整开发仓库；这项同步不需要改写 Git 历史或清理整个工作目录。
 
 当前毕业后续预览已重新接入，旧源码清理应以当前包的文件清单及 [SOURCE_PACKAGE.md](../SOURCE_PACKAGE.md) 为准，不能沿用历史撤下功能的删除清单。以平台 Dashboard 确认最终部署状态；本机通过构建与浏览器检查不能保证平台的克隆、安装和上传阶段必然在时限内完成。
+
+## Steam 默认分支更新后的清理
+
+每次更新后，在 Steamworks 的生成版本页面核对 `default` 指向本次 Build ID，且该版本的 Windows、Linux、macOS 三个 Depot 的 Manifest ID 均与本次上传回执一致。确认后，在对应 GitHub Actions 运行的 Artifacts 中删除本次上传的三个 `Sigilwright-steam-*.zip`，保留运行记录和日志。刷新运行页面，确认三个包均已移除。默认分支或任一 Depot 尚未核实期间，保留本次构建包。
