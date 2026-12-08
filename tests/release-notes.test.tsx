@@ -48,6 +48,7 @@ describe('0.5.0.0 release announcement', () => {
 
   it('opens with the current announcement and requested notice before the detailed changes', () => {
     const html = renderToStaticMarkup(<ReleaseNotes />)
+    expect(html).toMatch(/<a[^>]*href="https:\/\/qm\.qq\.com\/q\/e8zAUXvdWE"[^>]*>加入 QQ 群<\/a>/)
     const visibleText = html.replace(/<[^>]*>/g, '')
     expect(RELEASE_2000.intro).toBe('我们注意到一些法师已经来到了一切的终点……才怪！')
     expect(RELEASE_2100.intro).toBe('号外！号外！最新魔法研究成果已在实验环境实现量产！')
@@ -110,6 +111,7 @@ describe('0.5.0.0 release announcement', () => {
         }
       }
       const html = renderToStaticMarkup(<ReleaseNotes />)
+      expect(html).toMatch(/<a[^>]*href="https:\/\/discord\.gg\/vg2hRq9hEH"[^>]*>Join Discord<\/a>/)
       expect(html).toContain(localizeReleaseText(RELEASE_5000.notice))
       expect(html.match(/role="note"/g)).toHaveLength(1)
       expect(html).not.toMatch(/\p{Script=Han}/u)

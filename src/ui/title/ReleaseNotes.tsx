@@ -1,4 +1,5 @@
-import { t, useLocale } from '../../i18n'
+import { getLocale, t, useLocale } from '../../i18n'
+import { COMMUNITY_DISCORD_URL, COMMUNITY_QQ_URL } from '../about'
 import { GlossaryText } from '../kit/Tip'
 import { useMemo, useState } from 'react'
 import { Icon } from '../kit/Icon'
@@ -48,15 +49,7 @@ export function ReleaseNotes() {
   const [page, setPage] = useState(0)
   const release = useMemo(() => localizeRelease(releases[page]), [page, locale])
   const noticeTitle = 'noticeTitle' in release ? release.noticeTitle : t('ui.text.948ceaea77')
-  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'manual'>('idle')
-  const copyGroup = async () => {
-    try {
-      await navigator.clipboard.writeText(release.community)
-      setCopyState('copied')
-    } catch {
-      setCopyState('manual')
-    }
-  }
+  const communityUrl = getLocale() === 'en-US' ? COMMUNITY_DISCORD_URL : COMMUNITY_QQ_URL
   return <article className="release-notes" aria-labelledby="release-title">
     <header className="release-header">
       <div className="release-heading">
@@ -83,9 +76,8 @@ export function ReleaseNotes() {
     </div>
     {!desktop && <div className="release-play-tip"><Icon name="computer" size={17} /><span>{t('ui.text.2e7b914a46')}</span></div>}
     <footer className="release-community">
-      <div><span className="release-community-label">{t('ui.text.678c9d0939')}</span><div className="release-group">{t('ui.text.44af8199a9')}<strong className="mono">{release.community}</strong></div></div>
-      <button className="btn ghost sm" onClick={copyGroup} aria-label={t('ui.text.f5ac4b54c2')}>{copyState === 'copied' ? t('share.copied') : t('ui.text.f596ae9e05')}<Icon name={copyState === 'copied' ? 'check' : 'copy'} size={14} /></button>
-      <span className="release-copy-status" role="status">{copyState === 'copied' ? t('ui.text.98bfa32ac5') : copyState === 'manual' ? t('ui.text.7379d50312') : ''}</span>
+      <span className="release-community-label">{t('ui.text.678c9d0939')}</span>
+      <a className="btn ghost sm" href={communityUrl} target="_blank" rel="noreferrer">{t('release.community.join')}</a>
     </footer>
   </article>
 }
