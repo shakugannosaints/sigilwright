@@ -49,4 +49,6 @@ pnpm source:package -- --mode full
 
 ## Steam 默认分支更新后的清理
 
-每次更新后，在 Steamworks 的生成版本页面核对 `default` 指向本次 Build ID，且该版本的 Windows、Linux、macOS 三个 Depot 的 Manifest ID 均与本次上传回执一致。确认后，在对应 GitHub Actions 运行的 Artifacts 中删除本次上传的三个 `Sigilwright-steam-*.zip`，保留运行记录和日志。刷新运行页面，确认三个包均已移除。默认分支或任一 Depot 尚未核实期间，保留本次构建包。
+在 GitHub Actions 手动运行 `Desktop builds`，勾选 `steam`。三个平台都会将各自的 SteamPipe ZIP 直接上传到 `steam-build-<run-id>` Release 草稿。确认工作流成功且草稿包含三个 ZIP 后，再下载并上传到 Steamworks。普通推送和 PR 执行构建及启动检查，打包产物只保留在 runner 上。
+
+在 Steamworks 核对 `default` 指向本次 Build ID，且三个 Depot 的 Manifest ID 与上传回执一致。确认后，从对应 Release 草稿移除本次的三个 ZIP，并刷新确认。旧工作流生成的包仍从其对应运行的 Artifacts 清理。

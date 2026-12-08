@@ -15,39 +15,40 @@ on:
 permissions:
   contents: read
 
-# Serialize package uploads so cleanup cannot interrupt another run.
 concurrency:
   group: desktop-packages
   cancel-in-progress: false
 
 jobs:
-  clean-packages:
-    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+  steam-release:
+    if: github.event_name == 'workflow_dispatch' && inputs.steam
     runs-on: ubuntu-latest
     permissions:
-      actions: write
+      contents: write
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
     steps:
-      - name: Remove previous desktop packages
-        uses: actions/github-script@v8
-        with:
-          script: |
-            const names = new Set([
-              'Sigilwright-windows-x64.zip', 'Sigilwright-linux-x64.tar.gz', 'Sigilwright-macos-arm64.zip',
-              'Sigilwright-steam-windows-x64.zip', 'Sigilwright-steam-linux-x64.zip', 'Sigilwright-steam-macos-arm64.zip',
-            ])
-            const { owner, repo } = context.repo
-            const artifacts = await github.paginate(github.rest.actions.listArtifactsForRepo, { owner, repo, per_page: 100 })
-            for (const artifact of artifacts) {
-              if (!names.has(artifact.name) || artifact.expired || artifact.workflow_run?.id === context.runId) continue
-              core.info(`Removing ${artifact.name} (artifact ${artifact.id})`)
-              await github.rest.actions.deleteArtifact({ owner, repo, artifact_id: artifact.id })
-            }
+      - name: Prepare Steam release draft
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="steam-build-${GITHUB_RUN_ID}"
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          if [[ $(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json isDraft --jq .isDraft 2>/dev/null) != true ]]; then
+            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --draft --target "$GITHUB_SHA" \
+              --title "Steam build ${GITHUB_SHA:0:8} (run $GITHUB_RUN_NUMBER)" \
+              --notes "SteamPipe depot archives for $GITHUB_SHA. Build and smoke test results: $run_url"
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
   desktop:
-    needs: clean-packages
-    if: ${{ !cancelled() && (needs.clean-packages.result == 'success' || needs.clean-packages.result == 'skipped') }}
+    needs: steam-release
+    if: ${{ !cancelled() && (needs.steam-release.result == 'success' || needs.steam-release.result == 'skipped') }}
     name: ${{ matrix.target }}
     runs-on: ${{ matrix.runner }}
+    permissions:
+      contents: write
     timeout-minutes: 25
     env:
       ARTIFACT: ${{ inputs.steam && format('Sigilwright-steam-{0}.zip', matrix.target) || matrix.archive }}
@@ -135,10 +136,10 @@ jobs:
           package="$RUNNER_TEMP/Sigilwright/Sigilwright.app"
           test -x "$package/Contents/MacOS/Sigilwright"
           ditto -c -k --sequesterRsrc --keepParent "$package" "$RUNNER_TEMP/$ARTIFACT"
-      - uses: actions/upload-artifact@v7
-        with:
-          path: ${{ runner.temp }}/${{ env.ARTIFACT }}
-          archive: false
-          if-no-files-found: error
-          retention-days: 2
-          overwrite: true
+      - name: Upload Steam ZIP directly to the release draft
+        if: inputs.steam
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ needs.steam-release.outputs.tag }}
+        run: gh release upload "$RELEASE_TAG" "$RUNNER_TEMP/$ARTIFACT" --repo "$GITHUB_REPOSITORY" --clobber
