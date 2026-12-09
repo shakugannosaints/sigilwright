@@ -3,9 +3,10 @@ import { Game } from './game'
 import { R } from '../registry'
 import { ECONOMY_VERSION, newState } from './state'
 import { compact, zeroFlow } from '../graph/types'
-import type { BaseElementId } from '../sigil/types'
+import type { ElementId } from '../sigil/types'
 import { buildDesignPackage, validateDesignPackage } from '../save/designPackage'
 import catalog from './weeklyCatalog.json'
+import issuedPreviews from './weeklyIssuedPreviews.json'
 
 export const WEEKLY_WORK_BYTES = 64 * 1024
 export const WEEKLY_SCORE_SCALE = 1000
@@ -36,7 +37,7 @@ export type WeeklyConstraint =
   | { kind: 'span'; width: number }
   | { kind: 'subarray' }
 
-interface SupplyGoal { resource: BaseElementId; min: number }
+interface SupplyGoal { resource: ElementId; min: number }
 export type WeeklyObjective =
   | { kind: 'supply'; goals: readonly SupplyGoal[] }
   | { kind: 'ratio'; goals: readonly [SupplyGoal, SupplyGoal]; minRatio: number; maxRatio: number }
@@ -58,24 +59,27 @@ export interface WeeklyTrial extends WeeklyTopic {
 
 // The catalog contains final combinations measured with the same judge used to submit and verify entries.
 export const weeklyTopics = catalog as readonly WeeklyTopic[]
+const issued = issuedPreviews as Readonly<Partial<Record<number, WeeklyTopic>>>
 
 export function weeklyTrial(steamSeconds: number): WeeklyTrial {
-  // Keep the existing preview boards until release. Start a fresh season at launch.
   const preview = steamSeconds < LAUNCH
   const epoch = preview ? MONDAY : LAUNCH
   const week = Math.floor((steamSeconds - epoch) / WEEK)
   const start = epoch + week * WEEK
-  const index = ((week % weeklyTopics.length) + weeklyTopics.length) % weeklyTopics.length
-  const topic = weeklyTopics[index]
+  const previous = preview ? issued[week] : undefined
+  const round = preview ? Math.floor((start - LAUNCH) / WEEK) : week
+  const index = ((round % weeklyTopics.length) + weeklyTopics.length) % weeklyTopics.length
+  const topic = previous ?? weeklyTopics[index]
+  const version = previous ? 'v2' : preview ? 'v4' : 'v5'
   return {
     ...topic,
-    id: `sigilwright.weekly.${preview ? 'v2' : 'v3'}.e${ECONOMY_VERSION}.${week}.${topic.key}`,
+    id: `sigilwright.weekly.${version}.e${ECONOMY_VERSION}.${week}.${topic.key}`,
     start,
     end: preview ? Math.min(start + WEEK, LAUNCH) : start + WEEK,
   }
 }
 
-function weeklyState(brief: WeeklyEnvironment) {
+export function weeklyState(brief: WeeklyEnvironment) {
   const state = newState(0)
   state.research.push(...brief.research)
   state.ward = Math.max(1, ...brief.research.map(id => R.research.must(id).tier ?? 1))

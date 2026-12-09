@@ -4,8 +4,9 @@ import { R } from '../src/core/registry'
 import { Game } from '../src/core/economy/game'
 import {
   judgeWeeklyWork, reportCounts, reportDetails, weeklyScoreKey, weeklyTopics, weeklyTrial, WeeklyGame,
-  WEEKLY_REPORT_THRESHOLD, WEEKLY_SCORE_SCALE, weeklyWork,
+  WEEKLY_REPORT_THRESHOLD, WEEKLY_SCORE_SCALE, weeklyFixture, weeklyWork,
 } from '../src/core/economy/weekly'
+import { orbit } from './fixtures/processingShowcase'
 import { readWeeklyReports, readWeeklyWork, updateWeeklyReports, visibleWeeklyRows, workDetails, type SteamWeekly, type SteamWeeklyRow } from '../src/ui/weekly/steamWeekly'
 
 const launch = Date.UTC(2026, 11, 24, 16) / 1000
@@ -16,12 +17,26 @@ const entry: SteamWeeklyRow = { steamId: '76561198012345678', attachment: '18446
   score: judgeWeeklyWork(trial, work).score!, name: 'Reference' }
 
 describe('weekly trial', () => {
+  it('preserves issued boards, drafts and scores when switching to the new catalog', () => {
+    const change = Date.UTC(2026, 11, 14) / 1000
+    const current = weeklyTrial(change - 1)
+    expect(weeklyTrial(change - 8 * 86400).key).toBe('ratio-earth-water-spare-geometry-2')
+    expect(current.id).toMatch(/^sigilwright\.weekly\.v2\.e\d+\.2970\.ratio-fire-water-spare-geometry-1$/)
+    expect(current.end).toBe(change)
+    expect(judgeWeeklyWork(current, current.reference).score).toBe(1031)
+    const next = weeklyTrial(change)
+    expect(next.id).toMatch(/^sigilwright\.weekly\.v4\./)
+    expect(next.key).toBe(weeklyTopics.at(-2)?.key)
+    expect(next.start).toBe(current.end)
+  })
+
   it('keeps the preview round until midnight in Beijing and starts a fresh board at launch', () => {
     const preview = weeklyTrial(launch - 1)
     expect(preview).toEqual(weeklyTrial(Date.UTC(2026, 11, 21) / 1000))
-    expect(preview.id).toMatch(/^sigilwright\.weekly\.v2\./)
+    expect(preview.id).toMatch(/^sigilwright\.weekly\.v4\./)
+    expect(preview.key).toBe(weeklyTopics.at(-1)?.key)
     expect(preview.end).toBe(launch)
-    expect(trial.id).toMatch(/^sigilwright\.weekly\.v3\.e\d+\.0\./)
+    expect(trial.id).toMatch(/^sigilwright\.weekly\.v5\.e\d+\.0\./)
     expect(trial.key).toBe(weeklyTopics[0].key)
     expect(trial.start).toBe(launch)
     expect(trial.end).toBe(nextFriday)
@@ -37,18 +52,32 @@ describe('weekly trial', () => {
   it('keeps a modest scoring reference and a complete research tree for every published combination', () => {
     expect(weeklyTopics.length).toBeGreaterThanOrEqual(24)
     expect(new Set(weeklyTopics.map(t => t.objective.kind))).toEqual(new Set(['supply', 'ratio', 'amplifier']))
+    const briefs = weeklyTopics.map(({ key: _key, reference: _reference, ...brief }) => JSON.stringify(brief))
+    expect(new Set(briefs).size).toBe(weeklyTopics.length)
     for (const topic of weeklyTopics) {
       const judged = judgeWeeklyWork(topic, topic.reference)
       expect(judged.violations, topic.key).toEqual([])
+      expect(judged.shapes, topic.key).toBeLessThanOrEqual(Math.floor(topic.maxShapes / 2))
       expect(judged.score, topic.key).toBeGreaterThanOrEqual(WEEKLY_SCORE_SCALE)
       expect(judged.score, topic.key).toBeLessThanOrEqual(1050)
       for (const r of topic.research) expect(R.research.must(r).requires.every(required => topic.research.includes(required))).toBe(true)
     }
   })
 
+  it('rewards gain at low flow and throughput at high flow in amplifier trials', () => {
+    const tangent = weeklyFixture(orbit(6, .56, .28))
+    const petals = weeklyFixture(orbit(6, .54, .40))
+    for (const topic of weeklyTopics.filter(t => t.objective.kind === 'amplifier')) {
+      const [lowTangent, highTangent] = judgeWeeklyWork(topic, tangent).values
+      const [lowPetals, highPetals] = judgeWeeklyWork(topic, petals).values
+      expect(lowPetals.gt(lowTangent), topic.key).toBe(true)
+      expect(highTangent.gt(highPetals), topic.key).toBe(true)
+    }
+  })
+
   it('shares the grading rules with the workshop and keeps its drawing permissions separate from the console', () => {
-    const topic = weeklyTopics.find(t => t.disabledTools.includes('ring'))!
-    const editor = new WeeklyGame({ ...trial, ...topic })
+    const topic = { ...trial, disabledTools: ['ring'] }
+    const editor = new WeeklyGame(topic)
     const main = new Game()
     expect(editor.state.techniques).toEqual(R.techniques.all().map(t => t.id))
     expect(editor.isUnlocked('construct', 'ring')).toBe(false)

@@ -1,0 +1,88 @@
+{
+  "2969": {
+    "prims": [
+      "square",
+      "hex",
+      "circle"
+    ],
+    "research": [
+      "r.square",
+      "r.hex"
+    ],
+    "rules": [
+      "gl.rotation",
+      "gl.mirror",
+      "gl.junction",
+      "ld.anchor"
+    ],
+    "constraints": [],
+    "disabledRules": [],
+    "disabledTools": [
+      "ring"
+    ],
+    "ink": 4,
+    "capacity": 6,
+    "maxDesigns": 1,
+    "maxShapes": 6,
+    "key": "ratio-earth-water-spare-geometry-2",
+    "objective": {
+      "kind": "ratio",
+      "goals": [
+        {
+          "resource": "earth",
+          "min": 0.335232
+        },
+        {
+          "resource": "water",
+          "min": 0.251424
+        }
+      ],
+      "minRatio": 1.26667,
+      "maxRatio": 1.4
+    },
+    "reference": "{\"version\":1,\"kind\":\"design\",\"name\":\"\",\"roots\":[1],\"designs\":[{\"id\":1,\"name\":\"\",\"doc\":{\"shapes\":[{\"id\":\"s1\",\"seq\":1,\"prim\":\"square\",\"p\":{\"cx\":0,\"cy\":0,\"R\":0.86,\"rot\":0}},{\"id\":\"s2\",\"seq\":2,\"prim\":\"hex\",\"p\":{\"cx\":0,\"cy\":0,\"R\":0.4,\"rot\":0}}],\"nextSeq\":3}}]}"
+  },
+  "2970": {
+    "prims": [
+      "tri",
+      "hex",
+      "circle"
+    ],
+    "research": [
+      "r.square",
+      "r.hex"
+    ],
+    "rules": [
+      "gl.rotation",
+      "gl.mirror",
+      "gl.junction",
+      "ld.anchor"
+    ],
+    "constraints": [],
+    "disabledRules": [],
+    "disabledTools": [
+      "ring"
+    ],
+    "ink": 2,
+    "capacity": 4,
+    "maxDesigns": 1,
+    "maxShapes": 6,
+    "key": "ratio-fire-water-spare-geometry-1",
+    "objective": {
+      "kind": "ratio",
+      "goals": [
+        {
+          "resource": "fire",
+          "min": 0.2328
+        },
+        {
+          "resource": "water",
+          "min": 0.13968
+        }
+      ],
+      "minRatio": 1.58333,
+      "maxRatio": 1.75
+    },
+    "reference": "{\"version\":1,\"kind\":\"design\",\"name\":\"\",\"roots\":[1],\"designs\":[{\"id\":1,\"name\":\"\",\"doc\":{\"shapes\":[{\"id\":\"s1\",\"seq\":1,\"prim\":\"tri\",\"p\":{\"cx\":-0.3,\"cy\":0,\"R\":0.5800000000000001,\"rot\":0}},{\"id\":\"s2\",\"seq\":2,\"prim\":\"hex\",\"p\":{\"cx\":0.3,\"cy\":0,\"R\":0.5800000000000001,\"rot\":0}}],\"nextSeq\":3}}]}"
+  }
+}
