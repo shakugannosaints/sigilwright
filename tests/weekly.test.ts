@@ -26,7 +26,7 @@ describe('weekly trial', () => {
     expect(judgeWeeklyWork(current, current.reference).score).toBe(1031)
     const next = weeklyTrial(change)
     expect(next.id).toMatch(/^sigilwright\.weekly\.v4\./)
-    expect(next.key).toBe(weeklyTopics.at(-2)?.key)
+    expect(next.key).toBe('fusion-magma-earth-open-1-3.5')
     expect(next.start).toBe(current.end)
   })
 
@@ -34,10 +34,10 @@ describe('weekly trial', () => {
     const preview = weeklyTrial(launch - 1)
     expect(preview).toEqual(weeklyTrial(Date.UTC(2026, 11, 21) / 1000))
     expect(preview.id).toMatch(/^sigilwright\.weekly\.v4\./)
-    expect(preview.key).toBe(weeklyTopics.at(-1)?.key)
+    expect(preview.key).toBe('supply-earth-water-mirror-1-0.3225')
     expect(preview.end).toBe(launch)
     expect(trial.id).toMatch(/^sigilwright\.weekly\.v5\.e\d+\.0\./)
-    expect(trial.key).toBe(weeklyTopics[0].key)
+    expect(trial.key).toBe('supply-earth-wind-open-1-0.75')
     expect(trial.start).toBe(launch)
     expect(trial.end).toBe(nextFriday)
   })
@@ -61,6 +61,27 @@ describe('weekly trial', () => {
       expect(judged.score, topic.key).toBeGreaterThanOrEqual(WEEKLY_SCORE_SCALE)
       expect(judged.score, topic.key).toBeLessThanOrEqual(1050)
       for (const r of topic.research) expect(R.research.must(r).requires.every(required => topic.research.includes(required))).toBe(true)
+    }
+  })
+
+  it('can draw and resubmit the new delivery briefs with the research granted in the workshop', () => {
+    const requested = (resources: string[]) => weeklyTopics.find(({ objective }) => objective.kind === 'supply' &&
+      objective.goals.length === resources.length && resources.every(id => objective.goals.some(g => g.resource === id)))
+    const ternary = ['fireEarthWater', 'fireEarthWind', 'fireWaterWind', 'earthWaterWind']
+    const topics = {
+      fourElements: requested(['fire', 'earth', 'water', 'wind']),
+      aether: weeklyTopics.find(({ objective }) => objective.kind === 'supply' && objective.goals.some(g => g.resource === 'aether')),
+      twoFusions: requested(['magma', 'steam']),
+      threefold: weeklyTopics.find(({ objective }) => objective.kind === 'supply' && objective.goals.some(g => ternary.includes(g.resource))),
+      layeredAmplifier: weeklyTopics.find(t => t.objective.kind === 'amplifier' && t.research.includes('r.amp.align')),
+    }
+    for (const [kind, topic] of Object.entries(topics)) {
+      if (!topic) throw new Error('Missing representative weekly brief for ' + kind)
+      const editor = new WeeklyGame({ ...trial, ...topic })
+      expect(topic.prims.every(id => editor.isUnlocked('prim', id)), topic.key).toBe(true)
+      const judged = judgeWeeklyWork(topic, topic.reference)
+      const { roots: [root] } = editor.importDesignBundle(judged.bundle)
+      expect(judgeWeeklyWork(topic, weeklyWork(editor, root)).score, topic.key).toBe(judged.score)
     }
   })
 

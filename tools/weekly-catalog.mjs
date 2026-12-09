@@ -1,11 +1,12 @@
 import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { createServer } from 'vite'
-import { amplifierDesigns, fusionDesigns, subarrayDesigns, supplyDesigns, threeElementDesigns, windDesigns } from './weekly-designs.mjs'
+import { amplifierDesigns, confluenceDesigns, fusionDesigns, layeredAmplifiers, mixedWindDesigns,
+  pentagonDesigns, subarrayDesigns, supplyDesigns, threeElementDesigns, windDesigns } from './weekly-designs.mjs'
 
 const catalogPath = new URL('../src/core/economy/weeklyCatalog.json', import.meta.url)
 const server = await createServer({ configFile: false, optimizeDeps: { noDiscovery: true, include: [] },
-  server: { middlewareMode: true, hmr: false, watch: null }, appType: 'custom' })
+  server: { middlewareMode: true, hmr: false, ws: false, watch: null }, appType: 'custom' })
 const round = v => Number(v.toPrecision(6))
 const basic = { fire: .1, earth: .08, water: .06 }
 const profiles = [
@@ -23,21 +24,24 @@ function frontier(rows) {
     b.values.every((v, i) => v >= a.values[i] * (1 - 1e-9)) && b.values.some((v, i) => v > a.values[i] * (1 + 1e-9))))
 }
 
-function grade(topic, measured, targets) {
+function limitingGoal(values, targets) {
+  const factors = values.map((v, i) => v / targets[i])
+  const strength = Math.min(...factors)
+  return { strength, bottleneck: factors.indexOf(strength) }
+}
+
+function grade(topic, measured, targets, requiredLaws = []) {
   const valid = measured.filter(({ values }) => topic.objective.kind !== 'ratio' ||
     (values[0] / values[1] >= topic.objective.minRatio && values[0] / values[1] <= topic.objective.maxRatio))
-  const ranked = valid.map(row => {
-    const factors = row.values.map((v, i) => v / targets[i])
-    const strength = Math.min(...factors)
-    return { ...row, strength, bottleneck: factors.indexOf(strength) }
-  }).sort((a, b) => b.strength - a.strength)
+  const ranked = valid.map(row => ({ ...row, ...limitingGoal(row.values, targets) })).sort((a, b) => b.strength - a.strength)
   if (!ranked.length) return
 
   const best = ranked[0].strength
   const strong = frontier(ranked.filter(row => row.strength >= .8 * best))
   let rivals
   for (const a of strong) {
-    const b = strong.find(b => b.family !== a.family && b.mechanism !== a.mechanism && b.bottleneck !== a.bottleneck &&
+    const b = strong.find(b => b.layout !== a.layout && b.mechanism !== a.mechanism && b.bottleneck !== a.bottleneck &&
+      (!requiredLaws.length || requiredLaws.some(law => a.laws.includes(law) || b.laws.includes(law))) &&
       b.values.some((v, i) => v >= a.values[i] * 1.1) && a.values.some((v, i) => v >= b.values[i] * 1.1))
     if (b) { rivals = [a, b]; break }
   }
@@ -49,10 +53,34 @@ function grade(topic, measured, targets) {
     || a.shapes - b.shapes)[0]
   if (!reference) return
   const minima = targets.map(value => round(value * reference.strength * .97))
+  // Independent rounding of published minima can change which of two nearly tied goals limits a route.
+  rivals = rivals.map(row => ({ ...row, bottleneck: limitingGoal(row.values, minima).bottleneck }))
+  if (rivals[0].bottleneck === rivals[1].bottleneck) return
   const objective = topic.objective.kind === 'amplifier' ? { ...topic.objective,
     cases: topic.objective.cases.map((c, i) => ({ ...c, minGain: minima[i] })) } : { ...topic.objective,
     goals: topic.objective.goals.map((g, i) => ({ ...g, min: minima[i] })) }
-  return { topic: { ...topic, objective, reference: reference.work }, rivals }
+  return { topic: { ...topic, objective, reference: reference.work }, rivals, best: ranked[0] }
+}
+
+// For two crossing output vectors, their component-wise minimum gives each route a
+// different limiting output at the same score. Round relative demand to simple ratios,
+// then let grade evaluate that brief against the entire pool, including simpler controls.
+function crossingDemands(rows) {
+  const candidates = frontier(rows), demands = new Map()
+  const steps = [1, 1.25, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10]
+  for (let i = 0; i < candidates.length; i++) for (let j = i + 1; j < candidates.length; j++) {
+    const a = candidates[i], b = candidates[j]
+    if (a.layout === b.layout || a.mechanism === b.mechanism ||
+        !a.values.some((v, k) => v >= b.values[k] * 1.1) || !b.values.some((v, k) => v >= a.values[k] * 1.1)) continue
+    const floor = a.values.map((v, k) => Math.min(v, b.values[k]))
+    const targets = floor.map(v => {
+      const ratio = v / floor[0], power = 10 ** Math.floor(Math.log10(ratio))
+      const step = steps.reduce((best, n) => Math.abs(Math.log(n * power / ratio)) < Math.abs(Math.log(best * power / ratio)) ? n : best)
+      return round(step * power)
+    })
+    demands.set(targets.join('/'), { targets })
+  }
+  return [...demands.values()]
 }
 
 try {
@@ -63,8 +91,9 @@ try {
   const { Game } = await server.ssrLoadModule('/src/core/economy/game.ts')
   const { weeklyState, weeklyFixture, measureWeeklyWork, judgeWeeklyWork } = await server.ssrLoadModule('/src/core/economy/weekly.ts')
   const doc = shapes => shapes.reduce((d, [type, args]) => addShape(d, type, args).doc, emptyDoc())
-  const groups = { supply: [], amplifier: [], fusion: [], ratio: [], subarray: [], three: [] }
+  const groups = { supply: [], dual: [], amplifier: [], mixed: [], fusion: [], pentagon: [], ratio: [], threefold: [], subarray: [], layers: [], three: [] }
   const evidence = new Map()
+  const routePairs = new Set()
   function researchTree(targets) {
     const completed = new Set()
     function add(id) {
@@ -75,16 +104,38 @@ try {
     targets.forEach(add)
     return [...completed]
   }
-  function generate(group, resources, designs, demands) {
-    const samples = designs.map(({ family, shapes, child }) => ({ family, shapes: shapes.length + (child?.length ?? 0),
-      work: weeklyFixture(doc(shapes), child ? [doc(child)] : []) }))
-    for (const profile of profiles) {
-      const amplifier = group === 'amplifier', subarray = group === 'subarray'
-      const research = researchTree(amplifier ? [...commonResearch, 'r.amp.petals', 'r.amp.tangent']
-        : [...commonResearch, 'r.star', ...(subarray ? ['r.sub'] : [])])
+  function record(group, result) {
+    const { topic, rivals, best } = result
+    const starter = judgeWeeklyWork(topic, topic.reference)
+    const reference = starter.score
+    const high = judgeWeeklyWork(topic, best.work).score
+    const scores = rivals.map(r => judgeWeeklyWork(topic, r.work).score)
+    if (!(reference >= 1000 && reference <= 1050) || high === null ||
+        scores.some(s => s === null || s < 1.5 * reference || s < .8 * high))
+      throw new Error('Weekly judge disagrees with selected designs for ' + topic.key)
+    groups[group].push(topic)
+    evidence.set(topic.key, { reference, referenceShapes: starter.shapes, best: high / 1000,
+      rivals: rivals.map((r, i) => ({ family: r.family, shapes: r.shapes, values: r.values.map(round),
+        bottleneck: r.bottleneck, laws: r.laws, score: scores[i] / 1000 })) })
+  }
+  function generate(group, resources, designs, options) {
+    const { demands } = options
+    const samples = [], seen = new Set()
+    for (const { family, shapes, child } of designs) {
+      const key = JSON.stringify([family, shapes, child])
+      if (seen.has(key)) continue
+      seen.add(key)
+      const layout = group === 'dual' || group === 'threefold' ? family.replace(/^(star-|rim-)/, '') : family
+      samples.push({ family, layout, shapes: shapes.length + (child?.length ?? 0), work: weeklyFixture(doc(shapes), child ? [doc(child)] : []) })
+    }
+    for (const profile of options.profiles ?? profiles) {
+      const amplifier = group === 'amplifier' || group === 'layers', subarray = group === 'subarray'
+      const research = researchTree([...commonResearch, ...(amplifier ? ['r.amp.petals', 'r.amp.tangent'] : ['r.star']),
+        ...(subarray ? ['r.sub'] : []), ...(options.research ?? [])])
       const base = {
-        prims: amplifier ? ['circle', 'segment', 'ray'] : ['circle', 'tri', 'square', 'hex', 'segment', 'ray', 'star', ...(subarray ? ['sub'] : [])],
-        research, rules: amplifier ? [...commonRules, 'amp.wheel', 'amp.petals', 'amp.tangent'] : [...supplyRules, ...(group === 'fusion' ? ['dv.confluence'] : [])],
+        prims: amplifier ? ['circle', 'segment', 'ray'] : ['circle', 'tri', 'square', 'hex', 'segment', 'ray', 'star', ...(subarray ? ['sub'] : []), ...(options.prims ?? [])],
+        research, rules: [...(amplifier ? [...commonRules, 'amp.wheel', 'amp.petals', 'amp.tangent'] : supplyRules),
+          ...(group === 'fusion' ? ['dv.confluence'] : []), ...(options.rules ?? [])],
         constraints: subarray ? [{ kind: 'subarray' }, ...profile.constraints] : profile.constraints,
         disabledRules: profile.disabledRules, disabledTools: [], ink: 0,
         capacity: profile.capacity, maxShapes: profile.maxShapes, maxDesigns: subarray ? 2 : 1,
@@ -99,47 +150,97 @@ try {
       for (const sample of samples) {
         if (sample.shapes > base.maxShapes) continue
         const { values, violations, analysis } = measureWeeklyWork({ ...base, objective }, sample.work)
-        if (violations.length || values.some(v => !v.gt(0) || !Number.isFinite(v.toNumber()))) continue
-        const mechanism = analysis.lines.filter(l => l.active && ['structure', 'derive'].includes(l.phase))
-          .map(l => l.rule === 'dv.confluence' && l.count > 1 ? 'multiple-confluences' : l.rule).sort().join('/')
-        measured.push({ ...sample, mechanism, values: values.map(v => v.toNumber()) })
+        if (violations.length) continue
+        const lines = analysis.lines.filter(l => l.active && ['structure', 'derive'].includes(l.phase))
+        const mechanism = lines.map(l => l.rule === 'dv.confluence' && l.count > 1 ? 'multiple-confluences' : l.rule).sort().join('/')
+        measured.push({ ...sample, mechanism, laws: lines.map(l => l.rule), values: values.map(v => v.toNumber()) })
       }
-      for (const { kind = objective.kind, targets } of demands) {
-        const ratio = targets[0] / targets[1]
-        const targetObjective = kind === 'ratio' ? { ...objective, kind, minRatio: round(ratio * .78), maxRatio: round(ratio * 1.25) } : objective
-        const key = [group === 'supply' ? kind : group, ...resources, profile.key, ...targets.map(round)].join('-')
-        const result = grade({ ...base, key, objective: targetObjective }, measured, targets)
-        if (!result) continue
-        const { topic, rivals } = result
-        const reference = judgeWeeklyWork(topic, topic.reference).score
-        const scores = rivals.map(r => judgeWeeklyWork(topic, r.work).score)
-        if (!(reference >= 1000 && reference <= 1050) || scores.some(s => s === null || s < 1.5 * reference))
-          throw new Error('Weekly judge disagrees with selected designs for ' + key)
-        groups[kind === 'ratio' ? kind : group].push(topic)
-        evidence.set(key, { reference, rivals: rivals.map((r, i) => ({ family: r.family, shapes: r.shapes, values: r.values.map(round), score: scores[i] / 1000 })) })
+      for (const requested of options.orders ?? [resources]) {
+        const indices = amplifier ? objective.cases.map((_, i) => i) : requested.map(e => resources.indexOf(e))
+        const rows = measured.map(r => ({ ...r, values: indices.map(i => r.values[i]) }))
+          .filter(r => r.values.every(v => v > 0 && Number.isFinite(v)))
+        const delivery = amplifier ? objective : { kind: 'supply', goals: requested.map(resource => ({ resource, min: 1 })) }
+        const choices = []
+        for (const { kind = delivery.kind, targets } of demands ?? crossingDemands(rows)) {
+          const ratio = targets[0] / targets[1]
+          const targetObjective = kind === 'ratio' ? { ...delivery, kind, minRatio: round(ratio * .78), maxRatio: round(ratio * 1.25) } : delivery
+          const key = [group === 'supply' ? kind : group, ...requested, profile.key, ...targets.map(round)].join('-')
+          const result = grade({ ...base, key, objective: targetObjective }, rows, targets, options.requiredLaws)
+          if (!result) continue
+          if (demands) record(kind === 'ratio' ? kind : group, result)
+          else choices.push(result)
+        }
+        // Publish at most one inferred demand per order and environment. Across environments,
+        // keep a new example only when the actual competing routes or their limiting goals change.
+        const competitiveness = r => Math.min(...r.rivals.map(c => c.strength)) / r.best.strength
+        choices.sort((a, b) => competitiveness(b) - competitiveness(a))
+        for (const choice of choices) {
+          const pair = choice.rivals.map(r => [r.layout, r.bottleneck]).sort()
+          const signature = JSON.stringify([choice.topic.objective.kind, requested, pair])
+          if (routePairs.has(signature)) continue
+          routePairs.add(signature)
+          record(group, choice)
+          break
+        }
       }
     }
   }
 
   for (const [a, b] of [['fire', 'water'], ['fire', 'earth'], ['earth', 'water']]) {
     const targets = factor => [1, round(basic[b] / basic[a] * factor)]
-    generate('supply', [a, b], supplyDesigns([a, b]), [
+    generate('supply', [a, b], supplyDesigns([a, b]), { demands: [
       ...[.43, .65, 1, 1.55].map(f => ({ targets: targets(f) })),
       ...[.43, .62, .8, 1.28, 1.6, 1.8].map(f => ({ kind: 'ratio', targets: targets(f) })),
-    ])
-    generate('subarray', [a, b], subarrayDesigns([a, b]), [.65, 1, 1.55].map(f => ({ targets: targets(f) })))
+    ] })
+    generate('subarray', [a, b], subarrayDesigns([a, b]), { demands: [.65, 1, 1.55].map(f => ({ targets: targets(f) })) })
   }
   const elements = ['fire', 'earth', 'water']
-  for (const e of elements) generate('supply', [e, 'wind'], windDesigns(e), [
+  for (const e of elements) generate('supply', [e, 'wind'], windDesigns(e), { demands: [
     ...[.3, .5, .75, 1, 1.5, 2].map(rate => ({ targets: [1, rate] })),
     ...[.4, .7, 1.2, 1.75].map(rate => ({ kind: 'ratio', targets: [1, rate] })),
-  ])
-  generate('three', elements, threeElementDesigns(elements), [[1, .8, .6], [1, 1.2, .5], [1, .55, .9]].map(targets => ({ targets })))
+  ] })
+  generate('three', elements, threeElementDesigns(elements), { demands: [[1, .8, .6], [1, 1.2, .5], [1, .55, .9]].map(targets => ({ targets })) })
   for (const [a, b, product] of [['fire', 'water', 'steam'], ['fire', 'earth', 'magma']]) {
     for (const extra of elements) generate('fusion', [product, extra], fusionDesigns([a, b]),
-      [1, 2, 3.5, 5.5, 8].map(rate => ({ targets: [1, rate] })))
+      { demands: [1, 2, 3.5, 5.5, 8].map(rate => ({ targets: [1, rate] })) })
   }
-  generate('amplifier', [], amplifierDesigns(), [8, 12, 16, 20, 24, 30, 36].map(rate => ({ targets: [1, rate] })))
+  generate('amplifier', [], amplifierDesigns(), { demands: [8, 12, 16, 20, 24, 30, 36].map(rate => ({ targets: [1, rate] })) })
+
+  const pairs = [['fire', 'earth'], ['fire', 'water'], ['earth', 'water']]
+  const spread = { key: 'span', capacity: 18, maxShapes: 28, constraints: [{ kind: 'span', width: .8 }], disabledRules: [] }
+  const fieldProfiles = [...profiles, spread]
+  const mixedOrders = [...pairs.map(pair => [...pair, 'wind']), [...elements, 'wind']]
+  generate('mixed', [...elements, 'wind'], [...pairs, elements].flatMap(mixedWindDesigns),
+    { orders: mixedOrders, profiles: fieldProfiles })
+
+  const pentagon = { research: ['r.pent'], prims: ['pent'], rules: ['st.pentad', 'st.harmony'],
+    requiredLaws: ['st.pentad', 'st.harmony'], profiles: fieldProfiles }
+  for (const e of [...elements, 'wind']) {
+    const designs = e === 'wind' ? windDesigns('aether') : supplyDesigns(['aether', e])
+    generate('pentagon', ['aether', e], pentagonDesigns(designs), pentagon)
+  }
+  for (const pair of pairs) {
+    const order = ['aether', ...pair]
+    generate('pentagon', order, pentagonDesigns(threeElementDesigns(order)), pentagon)
+  }
+
+  for (const [shared, a, b, first, second, ternary] of [
+    ['fire', 'earth', 'water', 'magma', 'steam', 'fireEarthWater'],
+    ['wind', 'earth', 'water', 'dust', 'thunder', 'earthWaterWind'],
+    ['water', 'fire', 'wind', 'steam', 'thunder', 'fireWaterWind'],
+    ['earth', 'fire', 'wind', 'magma', 'dust', 'fireEarthWind'],
+  ]) {
+    const designs = confluenceDesigns(shared, a, b)
+    const receipts = [shared, a, b, first, second]
+    generate('dual', receipts, designs, { profiles: fieldProfiles, research: ['r.precision'], rules: ['dv.confluence'],
+      orders: [[first, second], [first, second, shared]] })
+    generate('threefold', [...receipts, ternary], designs, { profiles: fieldProfiles,
+      research: ['r.elements.' + ternary], rules: ['dv.confluence', 'dv.triconfluence'],
+      orders: [[ternary, first], [ternary, second], [ternary, shared], [ternary, first, second]] })
+  }
+  const fixedFrame = { key: 'no-rotation-law', capacity: 16, maxShapes: 26, constraints: [], disabledRules: ['gl.rotation'] }
+  generate('layers', [], layeredAmplifiers(), { research: ['r.precision', 'r.amp.align', 'r.amp.outlets'],
+    rules: ['amp.align', 'amp.outlets'], requiredLaws: ['amp.align'], profiles: [...profiles, fixedFrame] })
 
   const digest = topic => createHash('sha256').update(topic.key).digest('hex')
   const queues = Object.values(groups)
@@ -147,13 +248,20 @@ try {
     const left = digest(a), right = digest(b)
     return left < right ? -1 : left > right ? 1 : 0
   })
-  const topics = queues.flatMap(queue => queue.map((topic, index) => ({ topic, position: index / queue.length })))
+  const rotation = queues.flatMap(queue => queue.map((topic, index) => ({ topic, position: index / queue.length })))
     .sort((a, b) => a.position - b.position).map(entry => entry.topic)
+  // The last two slots also supply the announced pre-launch trials (December 14 and 21).
+  const previews = ['fusion-magma-earth-open-1-3.5', 'supply-earth-water-mirror-1-0.3225']
+  const topics = [...rotation.filter(t => !previews.includes(t.key)), ...previews.map(key => {
+    const topic = rotation.find(t => t.key === key)
+    if (!topic) throw new Error('Missing scheduled preview ' + key)
+    return topic
+  })]
   console.log(JSON.stringify(Object.fromEntries(Object.entries(groups).map(([k, q]) => [k, q.length]))))
   if (topics.length < 24 || queues.some(q => !q.length) || new Set(topics.map(t => t.key)).size !== topics.length)
     throw new Error('Insufficient distinct qualifying weekly topics')
-  if (process.argv.includes('--examples')) for (const queue of queues) {
-    const t = queue[0]
+  const examples = process.argv.includes('--examples=all') ? topics : process.argv.includes('--examples') ? queues.map(q => q[0]) : []
+  for (const t of examples) {
     console.log(JSON.stringify({ key: t.key, objective: t.objective, ...evidence.get(t.key) }))
   }
   const json = '[\n' + topics.map(t => '  ' + JSON.stringify(t)).join(',\n') + '\n]\n'
