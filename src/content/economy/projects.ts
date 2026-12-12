@@ -17,7 +17,7 @@ const course = (chapter: number, n: number) => research(`r.course.${chapter}.${n
 for (const [i, title] of ['元素供给', '分流与储备', '放大回路', '星尘基础'].entries())
   add(1, title, '完成工程研究，稳定产出提高四倍、承载增加两点；以新投资缩短下一轮重建。', [course(1, i + 1)])
 add(1, '二级串联', '首次重铸后，用星尘将串联上限永久提高一级。', [research('r.amp.2')], 'project.amp.2')
-add(2, '熔合入门', '建立熔合供给，元素和普通工坊交给使魔投资。', [research('r.fusion')], 'project.workshop.fusion')
+add(2, '熔合入门', '建立熔合供给，启用使魔自动购买元素和普通工坊升级。', [research('r.fusion')], 'project.workshop.fusion')
 add(2, '星炉扩建', '增加十二点承载并开放炉灵，扩建后尝试三级串联。', [research('r.forge.expand'), research('r.amp.3')], 'project.workshop.forge')
 add(2, '联合供给', '增加十二点承载，开放目标队列和供给预设轮换；多种材料共用已有增幅链。', [research('r.fusion.control')], 'project.workshop.supply')
 add(2, '复合构筑', '应用任一种第二章结构阵律，扩建十二点承载。发现阵律后，可用精研继续强化结构收益。', [research('r.matrix.composite')], 'project.workshop.composite')
@@ -50,7 +50,7 @@ add(5, '通量承载', '提高随流承载，让串联增幅阵更充分地接�
 add(5, '完整传递', '子阵完整向量进入母阵；外部章节与货币倍率在实际生成阵结算一次。', [research('r.sub.full')])
 add(5, '五层联接', '把完整传递用于第五层组合；完成多源命名地脉后获得第六层并进入毕业。', [research('r.sub.depth5'), { kind: 'milestone', id: 'ability.subLey' }])
 for (let slot = 0; slot < 7; slot++) {
-  add(6, `作品${slot + 1} · 毕业试制`, '入门与进阶认可免费；每项毕业作品支付一次材料费，可交给供给队列。完成一／三／五／六项获得七／八／九／十层，二／四项增加承载与铭位。', [{ kind: 'album', id: '', slot, stage: 3 }])
+  add(6, `作品${slot + 1} · 毕业试制`, '入门与进阶认可免费；每项毕业作品支付一次材料费，可加入供给队列。完成一／三／五／六项获得七／八／九／十层，二／四项增加承载与铭位。', [{ kind: 'album', id: '', slot, stage: 3 }])
   if (slot === 1) add(6, '作品联调', '完成两项作品后，研究更强的随流承载，重新比较生成阵与增幅阵的分工。', [research('r.sub.follow3')], 'project.sub.follow3')
   if (slot === 5) add(6, '终阶调谐', '研究最终随流承载档位，继续改善最后一项作品的材料供给。', [research('r.sub.follow4')], 'project.sub.follow4')
 }
