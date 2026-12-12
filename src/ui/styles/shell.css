@@ -102,24 +102,52 @@
 .seg button.on { color: var(--gold); background: var(--gold-a1); }
 
 :root:not([data-skin]) {
+  & :is(.topbar, .m-nav) { background: #101426; border-color: var(--desk-edge); }
+  & .tb-name { font-weight: 600; }
+  & .tb-tab:not(.on):hover { color: var(--text-0); background: #abb5dc0c; }
+  & .tb-tab.on { font-weight: 550; background: linear-gradient(transparent, var(--gold-a1)); }
+  & .m-nav .tb-tab.on { background: linear-gradient(var(--gold-a1), transparent); }
+  & .resource-bar { background: var(--bg-0); }
+  & .resource-grip { color: #606982; }
+  & .resource-grip:is(:hover, :focus-visible) { color: var(--desk-brass); }
+  & .res-amt { font-weight: 600; }
+  & .res-glyph { background: color-mix(in srgb, currentColor 8%, transparent); }
+  & :is(.resource-toggle, .side-panel-toggle) {
+    color: var(--text-1); background: var(--desk-header); border-color: var(--desk-edge);
+    &:is(:hover, :focus-visible) { color: var(--desk-focus); border-color: var(--ley-a3); }
+  }
   & .resource-label, & .res-rate { font-size: var(--fs-func); }
   /* Preserve the drawing viewport when switching instrument skins. */
   & .res-rate { line-height: calc(var(--fs-micro) * 1.15); }
   & .m-sheet { box-shadow: 0 -3px 12px rgba(3, 5, 12, 0.45); backdrop-filter: none; -webkit-backdrop-filter: none; }
-  & :is(.tb-tab.on, .tab.on, .an-tabs button[aria-selected="true"], .cx-inspector-switch button[aria-pressed="true"], :where(.m-sheet.tabbed) .m-sheet-tab.on) {
+  & :is(.tab.on, .an-tabs button[aria-selected="true"], .cx-inspector-switch button[aria-pressed="true"], :where(.m-sheet.tabbed) .m-sheet-tab.on) {
     position: relative; border-color: transparent; box-shadow: none; font-weight: 550;
     &::after {
       content: ""; position: absolute; inset: auto 0 0; margin-inline: auto; pointer-events: none;
       width: min(1.75rem, 70%); height: 2px; background: var(--tab-underline, var(--desk-brass));
     }
   }
-  & .tab.on { --tab-underline: var(--gold-a4); }
-  & .cx-inspector-switch, & .cx-research-view .m-sheet { --tab-underline: var(--desk-focus); }
-  & .set-nav .tab.on { --tab-underline: var(--desk-brass); }
-  & .set-nav .tab.on::after { left: 12px; right: auto; }
-  & :is(.seg button.on, .skin-options button[aria-pressed="true"]) {
-    box-shadow: inset 0 -2px var(--desk-brass);
+  /* Centre the index mark on the active page, including the bottom navigation. */
+  & .tb-tab.on::after {
+    inset: auto 0 1px; margin-inline: auto; width: 72%; height: 7px;
+    clip-path: polygon(0 3px, calc(50% - 5px) 3px, 50% 0, calc(50% + 5px) 3px, 100% 3px,
+      100% 4px, calc(50% + 5px) 4px, 50% 100%, calc(50% - 5px) 4px, 0 4px);
   }
+  & .m-nav .tb-tab.on::after { top: 0; bottom: auto; }
+  & .cx-inspector-switch, & .cx-research-view .m-sheet { --tab-underline: var(--desk-focus); }
+  & .modal { border-color: var(--gold-a3); }
+  & .modal-title { font-weight: 550; color: var(--desk-brass); }
+  & .set-nav { background: var(--bg-1); }
+  & .set-nav .tab.on { border-left-color: var(--desk-brass); }
+  & .set-nav .tab.on::after { display: none; }
+  & .set-footer { background: var(--glass); border-radius: 0 0 var(--r-3) var(--r-3); }
+  & .seg { background: var(--bg-1); border-color: var(--desk-edge); }
+  & :is(.seg button, .skin-options button):not(:disabled):hover { background: var(--line-soft); color: var(--text-0); }
+  & :is(.seg button.on, .skin-options button[aria-pressed="true"]) {
+    background: var(--gold-a2); color: #f2d395; box-shadow: inset 0 -2px var(--desk-brass);
+  }
+  & .guide-bar:not(.min) { border-color: var(--ley-a3); background: var(--glass-2); }
+  &:not(.is-mobile) .guide-bar:not(.min) { border-radius: var(--r-3); }
 }
 .slider { display: flex; align-items: center; gap: 10px; }
 .slider span { width: 26px; text-align: right; font-size: var(--fs-func); }

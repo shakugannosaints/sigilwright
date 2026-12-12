@@ -12,8 +12,25 @@ function ticks(count: number, inner: number, outer: number) {
   }).join('')
 }
 
-export const InstrumentPlate = memo(function InstrumentPlate({ skin, engraving }: { skin: Exclude<Skin, 'default'>; engraving?: { rose: string; openings: string } }) {
+export const InstrumentPlate = memo(function InstrumentPlate({ skin, engraving }: { skin: Skin; engraving?: { rose: string; openings: string } }) {
   const hatch = useId()
+  // Keep the rim inside the outer inscription band and open at each cardinal tick.
+  if (skin === 'default') return <g data-instrument={skin} aria-hidden="true" pointerEvents="none">
+    <defs>
+      <radialGradient id={hatch} cx=".46" cy=".58" r=".63">
+        <stop stopColor="#1c2644" stopOpacity=".32" />
+        <stop offset=".78" stopColor="#203157" stopOpacity=".45" />
+        <stop offset="1" stopColor="#0b1022" stopOpacity=".58" />
+      </radialGradient>
+    </defs>
+    <circle r="1" fill={`url(#${hatch})`} />
+    {/* Larger local units avoid accumulated dash-length error on unit circles. */}
+    <g stroke="var(--desk-brass)" strokeLinecap="butt" transform="scale(.001)">
+      <circle r="1014" pathLength="360" strokeDasharray="84 6" strokeDashoffset="-3" strokeWidth="2" opacity=".26" />
+      <circle r="1048" pathLength="360" strokeDasharray="84 6" strokeDashoffset="-3" strokeWidth="2" opacity=".35" />
+      <circle r="1059" pathLength="360" strokeDasharray="24 6" strokeDashoffset="-3" strokeWidth="4" opacity=".5" />
+    </g>
+  </g>
   if (skin === 'blueprint') return <g data-instrument={skin} aria-hidden="true" pointerEvents="none" fill="none" stroke="#97adbf" strokeWidth=".0022">
     <circle r="1.176" strokeDasharray=".014 .015" />
     <path d="M-1.245 0H1.245 M0 -1.225V1.225" strokeDasharray=".06 .018 .006 .018" />

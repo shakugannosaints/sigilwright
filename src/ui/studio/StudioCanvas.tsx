@@ -719,7 +719,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
         onLostPointerCapture={e => { if (pointers.current.has(e.pointerId)) drawingEvents.current.cancelGesture() }}
         onPointerLeave={() => { if (!g.current) { setCursor(null); painting.hover(); st.set({ hoverShape: undefined }) } }}>
         <g transform={`translate(${ox} ${oy}) scale(${base} ${-base})`} fill="none" strokeLinecap="round" strokeLinejoin="round">
-          {skin !== 'default' && <InstrumentPlate skin={skin} engraving={engraving} />}
+          <InstrumentPlate skin={skin} engraving={engraving} />
           {st.planarPaint.showAreas && <AreaOverlay doc={doc} paper={paper} />}
           {/* polar grid */}
           <g stroke="var(--text-0)" strokeOpacity={A.gridOpacity} strokeWidth={sw}>
@@ -838,7 +838,9 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
           {oldChangePoints && <path data-change-old-points d={oldChangePoints} fill="none" stroke="var(--warn)" strokeDasharray="2 3" strokeWidth={1} pointerEvents="none" />}
           {[0, 90, 180, 270].map(d => {
             const a = (d * Math.PI) / 180
-            const q = toScreen({ x: 1.12 * Math.cos(a), y: 1.12 * Math.sin(a) })
+            // Fit the four index gaps while keeping the widest label (180°) outside a small dial.
+            const r = skin === 'default' ? Math.max(1.042, 1 + px(15)) : 1.12
+            const q = toScreen({ x: r * Math.cos(a), y: r * Math.sin(a) })
             return <text key={d} x={q.x} y={q.y + 3.5} className="bezel-num" textAnchor="middle">{d}°</text>
           })}
           {(() => {
@@ -920,7 +922,8 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     st.starVariant, st.curveVariant, st.subDid, st.rotationPhase, st.rotationCenter, st.rotationCandidate, reveal, reduceMotion, skin, engraving, cursor, gesture, firstTime, snapKey, locale])
 
   return (
-    <div className="studio-canvas" data-cursor={cursorStyle} ref={wrap} onContextMenu={e => e.preventDefault()}>
+    <div className="studio-canvas" data-cursor={cursorStyle} data-outer-inscription={!!doc.ins?.text && doc.ins.layout !== 'inner'}
+      ref={wrap} onContextMenu={e => e.preventDefault()}>
       {pickInfo && wrap.current && (() => { const r = wrap.current!.getBoundingClientRect(); return <div key={pickInfo.n} className="pick-info mono" style={{ left: pickInfo.x - r.left + 14, top: pickInfo.y - r.top - 26 }}>{pickInfo.text}</div> })()}
       {drawing}
       {skin !== 'default' && size.w >= 960 && size.h >= 440 && <SheetLegend id={st.designId} shapes={doc.shapes} />}

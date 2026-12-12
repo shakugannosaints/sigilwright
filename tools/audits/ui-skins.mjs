@@ -142,8 +142,8 @@ async function gameScreens(phone) {
     for (const skin of ['brass', 'blueprint', 'obsidian', 'default']) {
       await settings(page, skin)
       const plate = world.locator('[data-instrument]')
-      if (skin === 'default') assert.equal(await plate.count(), 0)
-      else assert.equal(await plate.getAttribute('data-instrument'), skin)
+      assert.equal(await plate.getAttribute('data-instrument'), skin)
+      assert.equal(await plate.getAttribute('pointer-events'), 'none')
       assert.equal(await page.locator('.st-name').inputValue(), name)
       assert.equal(await world.getAttribute('transform'), camera)
       await page.locator('[data-nested-renderer="studio-worker"][data-state="ready"]').waitFor({ state:'attached', timeout:30000 })

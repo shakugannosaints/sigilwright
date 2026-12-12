@@ -22,6 +22,14 @@ html[data-skin] .app-root.view-title { background:transparent; }
 .ts-go:is(:hover,:focus-visible)::after { width:62%; }
 .ts-go:active::after { width:100%; }
 .ts-go:disabled { opacity:.58; cursor:wait; }
+:root:not([data-skin]) .ts-go {
+  border-bottom-color: var(--gold-a3);
+  &::before {
+    content: ""; position: absolute; bottom: -4px; right: 0;
+    width: 7px; height: 7px; transform: rotate(45deg); background: var(--entry-gold);
+  }
+  &:enabled:hover { color: #f5d99f; }
+}
 .title-screen:lang(en) .ts-go { font-size:min(max(1.7em,2.16vw),16cqi); }
 .entry-pointer { width:.43em; height:.32em; background:currentColor; clip-path:polygon(0 0,100% 50%,0 100%,20% 50%); }
 .entry-save { display:flex; align-items:center; gap:.3em .9em; flex-wrap:wrap; margin-top:8px; font-size:max(.81em,.94vw); color:var(--entry-muted); }

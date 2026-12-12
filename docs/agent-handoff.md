@@ -18,7 +18,7 @@
 
 - Windows x64、Linux x64 和 macOS 正式 Steam 包使用 `pnpm desktop:package --steam-sdk <SDK目录>`。Windows 需要 Visual Studio C++ 工具，Linux 和 macOS 需要宿主 C++ 编译器。GitHub Actions 手动运行时选 Steam 构建可生成三个 Depot ZIP。Steam 客户端提供 App ID 5797700，原生桥接会拒绝其他 App ID。Web 和普通桌面包沿用原入口。
 
-- 界面皮肤是设备偏好 `sigilwright.settings.v1.skin`，与存档位独立。缺失或无效的值也使用默认。默认皮肤以夜蓝为底，`ui/styles/base.css` 的 `--desk-brass` 和 `--desk-focus` 分别提供金色读数与青色交互标记，与作品墨色独立。其余皮肤由 `ui/styles/skins.css` 提供语义颜色。启动首帧在 `index.html` 同步读取偏好，纸色、墨色和底纹供启动诊断与游戏共用。将颜色烘入像素的组件订阅 `SkinContext`，工坊经 `studioColor` 取得盘面墨色，玩家颜料和分享卡自选配色各自保留。浏览器回归可对本地生产预览运行 `node tools/audits/ui-skins.mjs <预览地址> [截图目录]`。
+- 界面皮肤是设备偏好 `sigilwright.settings.v1.skin`，与存档位独立。缺失或无效的值也使用默认。默认皮肤以夜蓝为底，`ui/styles/base.css` 的 `--desk-brass` 和 `--desk-focus` 分别提供金色读数与青色交互标记，与作品墨色独立。其余皮肤由 `ui/styles/skins.css` 提供语义颜色。启动首帧在 `index.html` 同步读取偏好，纸色、墨色和底纹供启动诊断与游戏共用。将颜色烘入像素的组件订阅 `SkinContext`，工坊经 `studioColor` 取得盘面墨色，玩家颜料和分享卡自选配色各自保留。四种皮肤的工坊盘面装饰由 `studio/InstrumentPlate.tsx` 绘制，仅用于编辑器。默认皮肤在有外圈铭文时用主刻线代替角度数字，避免遮字。浏览器回归可对本地生产预览运行 `node tools/audits/ui-skins.mjs <预览地址> [截图目录]`。
 
 - 阵位图 `TouchNavigation.active` 表示整段触控输入的占有权，控制捕获阶段对绘图与拖动的拦截；第三指加入后继续保持 `active`，清空相机起点并暂停相机更新，直至全部抬指。明确取消和新的主触点可以恢复丢失的序列。避免仅将 `active` 设为 false，否则后续触点可能落回编辑分支。移动布局为阵位图工具栏按实际高度留出空间，线条分享在独立抽屉页。蓝图的浏览器缩放拦截限于 `.bp-graph-row`，React Flow 处理画布触控缩放，抽屉保留原生滚动。Wiki 文章筛选、全局搜索及命中定位统一使用 NFKC 加 `toLowerCase()`，与界面语言和宿主默认大小写规则分别处理；回归覆盖土耳其语 I／i 情形。部署包 `568d30c` 的选择性合并记录见 [部署改动核查](reviews/2026-10-26/deployment-568d30c/README.md)。
 
