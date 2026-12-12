@@ -183,7 +183,8 @@ async function run() {
   await shot(en, '01-title-en')
   await en.locator('.ts-settings').click()
   assert.equal(await en.locator('.modal-title').innerText(), 'Settings')
-  assert.equal(await en.locator('.set-tabs button').count(), 6)
+  assert.deepEqual(await en.locator('.set-tabs button').evaluateAll(tabs => tabs.map(tab => tab.dataset.settingsTab)),
+    ['general', 'visuals', 'play', 'controls', 'save', 'stats', 'about'])
   await shot(en, '02-settings-en')
   await closeModal(en)
   await en.reload({ waitUntil: 'load' })
