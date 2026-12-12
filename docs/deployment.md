@@ -47,8 +47,10 @@ pnpm source:package -- --mode full
 
 当前毕业后续预览已重新接入，旧源码清理应以当前包的文件清单及 [SOURCE_PACKAGE.md](../SOURCE_PACKAGE.md) 为准，不能沿用历史撤下功能的删除清单。以平台 Dashboard 确认最终部署状态；本机通过构建与浏览器检查不能保证平台的克隆、安装和上传阶段必然在时限内完成。
 
-## Steam 默认分支更新后的清理
+## 更新 Steam 默认分支
 
-在 GitHub Actions 手动运行 `Desktop builds`，勾选 `steam`。三个平台都会将各自的 SteamPipe ZIP 直接上传到 `steam-build-<run-id>` Release 草稿。确认工作流成功且草稿包含三个 ZIP 后，再下载并上传到 Steamworks。普通推送和 PR 执行构建及启动检查，打包产物只保留在 runner 上。
+1. 推送 `main` 后，在 GitHub Actions 选择 `main`，手动运行 `Desktop builds` 并勾选 `steam`。
+2. 构建成功后，从 `steam-build-<run-id>` Release 草稿下载三个平台的 ZIP，按平台解压，用 SteamCMD 上传到应用 `5797700`。
+3. 在 Steamworks 将本次 Build ID 设置到 `default`。上线成功后，移除本次草稿中的三个 ZIP，保留草稿和本地安装包。
 
-在 Steamworks 核对 `default` 指向本次 Build ID，且三个 Depot 的 Manifest ID 与上传回执一致。确认后，从对应 Release 草稿移除本次的三个 ZIP，并刷新确认。旧工作流生成的包仍从其对应运行的 Artifacts 清理。
+普通推送和 PR 仅执行构建及启动检查。旧工作流生成的包仍从对应运行的 Artifacts 清理。
