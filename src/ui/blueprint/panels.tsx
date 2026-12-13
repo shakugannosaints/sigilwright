@@ -34,6 +34,9 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
   const openStudio = useUI(s => s.openStudio)
   const setModal = useUI(s => s.setModal)
   const [renaming, setRenaming] = useState<string | null>(null)
+  const draggedDesign = useRef<string | null>(null)
+  const [dropFolder, setDropFolder] = useState<string>()
+  const endDrag = () => { draggedDesign.current = null; setDropFolder(undefined) }
   const [collapsed, setCollapsed] = useState<string[]>([])
   const [folderEdit, setFolderEdit] = useState<{ id?: string; name: string } | null>(null)
   const [selection, setSelection] = useState<{ owner: typeof game; filter: string; ids: Set<string>; anchor?: string } | null>(null)
@@ -52,6 +55,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
   const canAddSigil = game.isUnlocked('node', 'sigil') && room
   const canAddProcessing = game.hasResearch('r.ink.processing') && game.isUnlocked('node', 'ink-dyer') && room
   const mobile = useDevice(d => d.mobile)
+  const touch = useDevice(d => d.touch)
   const query = useUI(s => s.libraryQuery)
   const setQuery = useUI(s => s.setLibraryQuery)
   const hasFilters = query.kind !== 'all' || query.elements.length > 0
@@ -139,6 +143,9 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
     return () => observer.disconnect()
   }, [rowsKey, rowParents, folders.length])
   const renderRow = ({ id, design: d, analysis: a, rate }: typeof rows[number]) => {
+    const moveItems = () => [{ id: undefined, name: t('bp.folder.unfiled') }, ...folders]
+      .filter(f => f.id !== d.folderId)
+      .map(f => ({ label: t('bp.folder.moveTo', { name: f.name }), icon: 'folder' as const, onSelect: () => game.moveDesign(id, f.id) }))
     const n = game.instancesOf(id)
     // Library rendering reads compact worker summaries. Exact kind and
     // placement checks run on the one drawing the player actually picks.
@@ -149,8 +156,11 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
         role={selecting ? 'checkbox' : undefined} aria-checked={selecting ? selected.has(id) : undefined} aria-label={selecting ? d.name : undefined} tabIndex={selecting ? 0 : undefined}
         draggable={!mobile && !selecting} onDragStart={e => {
           if (selecting) { e.preventDefault(); return }
-          e.dataTransfer.setData(DND_TYPE, id); e.dataTransfer.effectAllowed = 'copy'
+          draggedDesign.current = id
+          e.dataTransfer.setData(DND_TYPE, id)
+          e.dataTransfer.effectAllowed = 'copyMove'
         }}
+        onDragEnd={endDrag}
         onClick={e => {
           if (selecting) { toggleSelection(id, e.shiftKey); return }
           // Phone: a tap places the design and lowers the drawer so the new node is in view.
@@ -169,7 +179,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
             { label: t('ctx.edit'), icon: 'studio', hint: t('ctx.dbl'), onSelect: () => openStudio(id) },
             { label: t('ctx.rename'), icon: 'edit', hint: t('ctx.dbl.name'), onSelect: () => setRenaming(id) },
             { label: t('share.title'), icon: 'share', onSelect: () => setModal({ kind: 'share', designId: id }) },
-            ...[{ id: undefined, name: t('bp.folder.unfiled') }, ...folders].filter(f => f.id !== d.folderId).map(f => ({ label: t('bp.folder.moveTo', { name: f.name }), icon: 'import' as const, onSelect: () => game.moveDesign(id, f.id) })),
+            ...moveItems(),
             'sep',
             { label: t('bp.delete.title'), icon: 'trash', danger: true, onSelect: () => setModal({
               kind: 'confirm', titleKey: 'bp.delete.title', bodyKey: 'bp.delete.body', deleteDesignId: id, params: { name: d.name }, confirmKey: 'bp.delete', danger: true,
@@ -189,14 +199,12 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
             {!game.designReady(id) ? t('studio.solve.unresolved') : !a ? t(previews ? 'analysis.updating' : 'studio.solve.unresolved') : a.kind==='processing'?t('studio.kind.processing'):a.kind === 'amplifier' ? <span className="ley">{fmtMul(a.m)}</span> : <>{fmt(rate, nf, true)}<span className="lib-unit">/s</span></>}
             {n > 0 && <span className="dim"> · ×{n}</span>}
           </span>
-          {selecting ? <span className="lib-folder-label">{folders.find(f => f.id === d.folderId)?.name ?? t('bp.folder.unfiled')}</span> : <select className="lib-folder-move field" aria-label={t('bp.folder.move', { name: d.name })} value={d.folderId ?? ''} onDoubleClick={e => e.stopPropagation()} onChange={e => game.moveDesign(id, e.target.value || undefined)}>
-            <option value="">{t('bp.folder.unfiled')}</option>
-            {folders.map(f => <option key={f.id} value={f.id}>{f.name}</option>)}
-          </select>}
         </div>
         {!selecting && <div className="lib-acts">
           <Tip content={t('bp.place')}><button className="btn sm icon ghost" disabled={!canPlace} onClick={() => onPlace(id)}><Icon name="plus" size={14} /></button></Tip>
           <Tip content={t('bp.edit')}><button className="btn sm icon ghost" onClick={() => openStudio(id)}><Icon name="edit" size={14} /></button></Tip>
+          {(touch || mobile) && folders.length > 0 && <button className="btn sm icon ghost" aria-label={t('bp.folder.move', { name: d.name })}
+            onClick={e => openContextMenu(e.clientX, e.clientY, moveItems(), d.name)}><Icon name="folder" size={14} /></button>}
           <Tip content={t('share.title')}><button className="btn sm icon ghost" onClick={() => setModal({ kind: 'share', designId: id })}><Icon name="share" size={14} /></button></Tip>
           <Tip content={t('bp.delete')}>
             <button className="btn sm icon ghost danger" onClick={() => setModal({
@@ -210,6 +218,8 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
   }
   return (
     <aside className={`bp-library panel ${selecting ? 'is-selecting' : ''}`} aria-busy={summaries.pending} data-library-state={summaries.error ? 'error' : summaries.pending ? 'updating' : 'ready'}
+      onDragOver={e => e.stopPropagation()}
+      onDrop={e => e.stopPropagation()}
       onKeyDown={e => {
         if (!selecting) return
         e.stopPropagation()
@@ -281,7 +291,25 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
           const unfiled = group.id === 'unfiled'
           const name = unfiled ? t('bp.folder.unfiled') : group.name
           if (!folders.length) return group.rows.map(renderRow)
-          return <section key={group.id} className="lib-group">
+          const destination = unfiled ? undefined : group.id
+          return <section key={group.id} className={`lib-group ${dropFolder === group.id ? 'drop-target' : ''}`}
+            onDragOver={e => {
+              const id = draggedDesign.current
+              if (!id || game.state.designs[id]?.folderId === destination) return
+              e.preventDefault()
+              e.dataTransfer.dropEffect = 'move'
+              setDropFolder(group.id)
+            }}
+            onDragLeave={e => {
+              if (!(e.relatedTarget instanceof Node) || !e.currentTarget.contains(e.relatedTarget)) setDropFolder(undefined)
+            }}
+            onDrop={e => {
+              const id = e.dataTransfer.getData(DND_TYPE)
+              if (!id || id !== draggedDesign.current) return
+              e.preventDefault()
+              endDrag()
+              if (game.state.designs[id]?.folderId !== destination) game.moveDesign(id, destination)
+            }}>
             <div className="lib-folder-bar">
               <button className="lib-folder-toggle" aria-expanded={open} title={name}
                 onClick={() => setCollapsed(ids => open ? [...ids, group.id] : ids.filter(id => id !== group.id))}>

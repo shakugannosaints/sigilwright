@@ -130,6 +130,8 @@
 .lib-group { flex: none; min-width: 0; }
 .lib-folder-bar { border-radius: var(--r-2); background: var(--gold-a1); padding-right: 3px; }
 .lib-folder-toggle { flex: 1; min-width: 0; display: flex; align-items: center; gap: 5px; min-height: 34px; padding: 0 5px; color: var(--gold); }
+.lib-group.drop-target { box-shadow: inset 0 0 0 1px var(--gold); border-radius: var(--r-2); }
+.lib-group.drop-target .lib-folder-bar { background: var(--gold-a3); }
 .lib-folder-toggle:hover { background: var(--gold-a1); }
 .lib-folder-toggle span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .8125rem; color: var(--text-0); }
 .lib-folder-toggle small { color: var(--text-2); }
@@ -137,9 +139,7 @@
 .lib-children { margin-left: 12px; border-left: 1px solid var(--line-soft); }
 .lib-children .lib-empty { padding: 8px; line-height: 1.5; text-align: left; }
 .lib-folder-edit input { flex: 1; width: 0; min-width: 0; padding: 4px; font-size: .75rem; }
-.lib-folder-move.field { width: 100%; min-width: 0; margin-top: 3px; padding: 1px 3px; font-size: .6875rem; color: var(--text-2); background: var(--bg-1); }
 .is-mobile .lib-folder-bar .btn, .is-mobile .lib-folder-toggle, .is-mobile .lib-folder-edit .btn { min-height: 34px; }
-.is-mobile .lib-folder-move.field { min-height: 30px; }
 .lib-filter-selects { display: grid; grid-template-columns: 1fr 1.2fr; gap: 6px; }
 .lib-filter-selects label { min-width: 0; display: flex; flex-direction: column; gap: 3px; font-size: var(--fs-func); color: var(--text-2); }
 .lib-filter-selects select { width: 100%; min-width: 0; padding: 4px 5px; font-size: .75rem; color: var(--text-0); background: var(--bg-1); }
@@ -156,7 +156,11 @@
 .lib-name { font-size: .8125rem; letter-spacing: 0.06em; color: var(--text-0); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lib-sub { font-size: var(--fs-func); color: var(--gold-a4); }
 .lib-acts { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); display: flex; gap: 0; padding: 2px; border-radius: var(--r-2); background: rgba(16, 20, 40, 0.96); opacity: 0; transition: opacity var(--t-fast); }
-.lib-item:hover .lib-acts { opacity: 1; }
+.lib-item:is(:hover, :focus-within) .lib-acts { opacity: 1; }
+:root:is(.is-mobile, .is-touch) .lib-list .lib-item:not(.selectable) { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+:root:is(.is-mobile, .is-touch) .lib-list .lib-item:not(.selectable) .lib-meta { display: flex; }
+:root:is(.is-mobile, .is-touch) .lib-list .lib-item:not(.selectable) .lib-meta > :is(.lib-name, input) { align-self: stretch; }
+:root:is(.is-mobile, .is-touch) .lib-acts { position: static; transform: none; opacity: 1; flex: 0 0 calc(100% + 2px); margin-inline: -1px; flex-wrap: wrap; justify-content: flex-end; padding: 0; }
 .lib-empty { padding: 26px 14px; font-size: .78125rem; line-height: 1.9; color: var(--text-2); text-align: center; }
 .lib-foot { display: flex; gap: 6px; padding: 10px; border-top: 1px solid var(--line-soft); }
 .lib-foot .btn.primary { flex: 1; }
@@ -173,7 +177,6 @@
 .lib-item.selectable.selected { background: var(--gold-a1); box-shadow: inset 0 0 0 1px var(--gold-a3); }
 .lib-item.selectable:hover { background: var(--gold-a2); }
 .lib-item.selectable:focus-visible { outline: 1px solid var(--ley); outline-offset: -1px; }
-.lib-folder-label { min-height: 21px; padding-top: 3px; color: var(--text-2); font-size: var(--fs-micro); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lib-batch-foot { flex: none; flex-direction: column; gap: 7px; background: var(--bg-1); border-color: var(--gold-a3); border-radius: 0 0 var(--r-3) var(--r-3); }
 .lib-batch-summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: var(--fs-func); }
 .lib-batch-summary > span { color: var(--gold); font-variant-numeric: tabular-nums; }
@@ -268,8 +271,8 @@
   & .lib-element.on > span { font-weight: 600; }
   & .lib-list { padding: 4px 10px; gap: 0; }
   & .lib-item:not(.selectable) {
-    display: grid; grid-template-columns: 58px minmax(0,1fr) auto;
-    grid-template-areas: "art name name" "art rate rate" "folder folder actions";
+    display: grid; grid-template-columns: 58px minmax(0,1fr);
+    grid-template-areas: "art name" "art rate";
     gap: 2px 8px; padding: 10px 1px; border-bottom: 1px solid var(--line-soft); border-radius: 0;
   }
   & .lib-item:not(.selectable) .lib-meta { display: contents; }
@@ -278,9 +281,7 @@
   & .lib-name { font-size: .9375rem; font-weight: 550; }
   & .lib-sub { grid-area: rate; align-self: start; color: var(--desk-label); font-weight: 550; }
   & .lib-unit { font-size: .9em; margin-inline-start: .25em; }
-  & .lib-folder-move.field { grid-area: folder; margin: 0; }
-  & .lib-acts { grid-area: actions; position: static; transform: none; padding: 0; }
-  & .lib-item:focus-within .lib-acts { opacity: 1; }
+  & .lib-acts { top: auto; bottom: 7px; right: 0; transform: none; }
   & :is(.up-buybar, .up-fams, .lib-foot) { background: var(--bg-1); }
   & :is(.up-fams, .lib-foot) { border-radius: 0 0 var(--r-3) var(--r-3); }
   & .up-row.afford .up-ico { border-color: var(--gold-a3); }
