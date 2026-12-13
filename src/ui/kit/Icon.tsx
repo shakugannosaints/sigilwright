@@ -125,6 +125,7 @@ const P: Record<string, string> = {
   close: 'M6 6l12 12M18 6L6 18',
   pin: 'M8 3h8M9 3v6l-3 4v2h12v-2l-3-4V3M12 15v7',
   check: 'M5 12.5l4.5 4.5L19 7',
+  folder: 'M2 6Q2 4 4 4H9L12 7H20Q22 7 22 9V18Q22 20 20 20H4Q2 20 2 18ZM2 10H22',
   chevron: 'M9 6l6 6-6 6',
   deepen: 'M12 3l7 9-7 9-7-9z M9 13.5l3-3 3 3 M9 17l3-3 3 3',
   chevronDown: 'M6 9l6 6 6-6',

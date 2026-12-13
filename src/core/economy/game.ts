@@ -2433,7 +2433,8 @@ export class Game {
     return { roots: bundle.roots.map(id => ids.get(id)!), folderId, count: docs.length }
   }
 
-  createDesign(name: string, doc: SigilDoc, prepared?: PreparedDesignImport, unresolved = false): string {
+  createDesign(name: string, doc: SigilDoc, prepared?: PreparedDesignImport, unresolved = false, folderId?: string): string {
+    if (folderId !== undefined && !this.state.designFolders.some(f => f.id === folderId)) throw new Error('Invalid design folder')
     if (prepared && (!this.preparedImportCurrent(prepared) || prepared.analyses.length !== 1 || prepared.analyses[0].source !== 1))
       throw new Error('Stale prepared design import')
     if (!validDocumentPaint(doc)) throw new Error('paint.invalid')
@@ -2443,7 +2444,7 @@ export class Game {
     const preview = this.draftAnalysis(doc)
     const id = this.uid('d')
     const now = Date.now()
-    this.state.designs[id] = { id, name, doc: clone(doc), rev: 1, history: [], created: now, updated: now, ...(unresolved ? { unresolved: true } : {}) }
+    this.state.designs[id] = { id, name, folderId, doc: clone(doc), rev: 1, history: [], created: now, updated: now, ...(unresolved ? { unresolved: true } : {}) }
     this.state.designOrder.push(id)
     this.state.life.designsSaved++
     this.recordAction('design-create', { id, name, revision: 1, doc: this.state.designs[id].doc })
@@ -2497,7 +2498,7 @@ export class Game {
 
   renameDesign(id: string, name: string): void {
     const d = this.state.designs[id]
-    if (d && name.trim()) { d.name = name.trim(); this.invalidate('flow') }
+    if (d && name.trim() && d.name !== name.trim()) { d.name = name.trim(); d.updated = Date.now(); this.invalidate('flow') }
   }
 
   deleteDesign(id: string): boolean {

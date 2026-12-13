@@ -7,7 +7,7 @@ import { buildDesignPackage, designDependencies, exportDesignPackage, importDesi
 import { deserialize, exportDesign, serialize } from '../src/core/save/save'
 import { joinSave, SavePartsBuilder } from '../src/core/save/parts'
 import { applyReset } from '../src/core/economy/reset'
-import { queryLibrary, scopeLibrary, defaultLibraryQuery } from '../src/ui/blueprint/libraryQuery'
+import { queryLibrary, groupLibrary, defaultLibraryQuery } from '../src/ui/blueprint/libraryQuery'
 import Decimal from 'break_eternity.js'
 import { R } from '../src/core/registry'
 
@@ -24,6 +24,14 @@ function seed() {
 }
 
 describe('library folders and dependency shares', () => {
+  it.each([false, true])('keeps the initial folder through edits and reloads (unresolved=%s)', unresolved => {
+    const g = new Game(), folder = g.createDesignFolder('收藏')
+    const id = g.createDesign('新阵', circle(), undefined, unresolved, folder)
+    expect(g.state.designs[id].folderId).toBe(folder)
+    expect(g.saveDesign(id, circle(), '修改', unresolved)).toBe(true)
+    expect(deserialize(serialize(g.state)).designs[id].folderId).toBe(folder)
+  })
+
   it('moves and renames without changing geometry, references or saved order; deletes only the folder', () => {
     const { g, a, b } = seed(), doc = g.state.designs[a].doc, order = [...g.state.designOrder], key = g.designsKey()
     const f = g.createDesignFolder('套组')
@@ -180,18 +188,20 @@ describe('library folders and dependency shares', () => {
     }
   })
 
-  it('combines folder scopes with element/category filters and stable sorting without changing share roots', () => {
+  it('combines folder groups with element/category filters and stable sorting without changing share roots', () => {
     const rows = [
-      { design: { folderId: 'f1' }, id: 'a', rate: new Decimal(4), analysis: { kind: 'generator' as const, output: { fire: 1 } as never, m: 1 } },
-      { design: { folderId: 'f2' }, id: 'outside', rate: new Decimal(100), analysis: { kind: 'generator' as const, output: { fire: 1 } as never, m: 1 } },
-      { design: { folderId: 'f1' }, id: 'b', rate: new Decimal(8), analysis: { kind: 'generator' as const, output: { water: 1 } as never, m: 1 } },
-      { design: {}, id: 'unfiled', rate: new Decimal(0), analysis: undefined },
+      { design: { updated: 1, folderId: 'f1' }, id: 'a', rate: new Decimal(4), analysis: { kind: 'generator' as const, output: { fire: 1 } as never, m: 1 } },
+      { design: { updated: 2, folderId: 'f2' }, id: 'outside', rate: new Decimal(100), analysis: { kind: 'generator' as const, output: { fire: 1 } as never, m: 1 } },
+      { design: { updated: 3, folderId: 'f1' }, id: 'b', rate: new Decimal(8), analysis: { kind: 'generator' as const, output: { water: 1 } as never, m: 1 } },
+      { design: { updated: 4 }, id: 'unfiled', rate: new Decimal(0), analysis: undefined },
     ]
-    const scoped = scopeLibrary(rows, 'f1')
+    const folders = ['f1', 'f2', 'f3'].map(id => ({ id, name: id }))
+    const scoped = groupLibrary(rows, folders, 'saved')[0].rows
     expect(queryLibrary(scoped, { ...defaultLibraryQuery(), sort: 'desc' }).map(x => x.id)).toEqual(['b', 'a'])
     expect(queryLibrary(scoped, { ...defaultLibraryQuery(), elements: ['fire'] }).map(x => x.id)).toEqual(['a'])
-    expect(scopeLibrary(rows, 'unfiled').map(x => x.id)).toEqual(['unfiled'])
+    const recent = groupLibrary(rows, folders, 'recent')
+    expect(recent.map(group => group.rows.map(row => row.id))).toEqual([['unfiled'], ['b', 'a'], ['outside'], []])
     expect(scoped.map(x => x.id)).toEqual(['a', 'b'])
-    expect(scopeLibrary(rows, 'all')).toHaveLength(4)
+    expect(rows.map(row => row.id)).toEqual(['a', 'outside', 'b', 'unfiled'])
   })
 })

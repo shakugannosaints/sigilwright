@@ -15,7 +15,7 @@ import { canDrawMenuDoc, keepMenuBitmap } from '../title/menuArtwork'
 import { useGameChange, useTicker, useUI, type BuyQty } from '../store'
 import { ELEMENT_COLOR, SigilThumb } from '../sigil/render'
 import { ELEMENTS } from '../../core/sigil/types'
-import { defaultLibraryQuery, queryLibrary, scopeLibrary, type LibraryQuery } from './libraryQuery'
+import { defaultLibraryQuery, queryLibrary, groupLibrary, type LibraryQuery } from './libraryQuery'
 import { useLibrarySummaries } from './useLibrarySummaries'
 import { Icon } from '../kit/Icon'
 import { Help, TermTipBody, Tip, TipBody } from '../kit/Tip'
@@ -34,18 +34,16 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
   const openStudio = useUI(s => s.openStudio)
   const setModal = useUI(s => s.setModal)
   const [renaming, setRenaming] = useState<string | null>(null)
-  const [folder, setFolder] = useState('all')
+  const [collapsed, setCollapsed] = useState<string[]>([])
   const [folderEdit, setFolderEdit] = useState<{ id?: string; name: string } | null>(null)
   const [selection, setSelection] = useState<{ owner: typeof game; filter: string; ids: Set<string>; anchor?: string } | null>(null)
   const [selectionFilters, setSelectionFilters] = useState(false)
   const selectionToggle = useRef<HTMLButtonElement>(null)
   const folders = game.state.designFolders
-  const scope = folder === 'all' || folder === 'unfiled' || folders.some(f => f.id === folder) ? folder : 'all'
-  const currentFolder = folders.find(f => f.id === scope)
   const saveFolder = () => {
     if (!folderEdit?.name.trim()) return
     if (folderEdit.id) game.renameDesignFolder(folderEdit.id, folderEdit.name)
-    else setFolder(game.createDesignFolder(folderEdit.name))
+    else game.createDesignFolder(folderEdit.name)
     setFolderEdit(null)
   }
   const display = useBlueprintDisplay(), used = display?.slotsUsed, max = display?.slotsMax ?? game.slotsMax()
@@ -56,32 +54,32 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
   const mobile = useDevice(d => d.mobile)
   const query = useUI(s => s.libraryQuery)
   const setQuery = useUI(s => s.setLibraryQuery)
-  const filtered = query.kind !== 'all' || query.elements.length > 0 || query.sort !== 'saved'
+  const hasFilters = query.kind !== 'all' || query.elements.length > 0
+  const filtered = hasFilters || query.sort !== 'saved'
   const list = useRef<HTMLDivElement>(null)
   const [visibleIds, setVisibleIds] = useState<string[]>([])
-  const scopedIds = scopeLibrary(game.state.designOrder.flatMap(id => {
-    const design = game.state.designs[id]
-    return design ? [{ id, design }] : []
-  }), scope).map(row => row.id)
-  const summaries = useLibrarySummaries(game, true, filtered ? scopedIds : visibleIds)
-  const entries = scopeLibrary(game.state.designOrder.flatMap(id => {
+  const needsAnalysis = hasFilters || query.sort === 'asc' || query.sort === 'desc'
+  const summaries = useLibrarySummaries(game, true, needsAnalysis ? game.state.designOrder : visibleIds)
+  const entries = game.state.designOrder.flatMap(id => {
     const design = game.state.designs[id]
     if (!design) return []
     const analysis = summaries.cache.current(game, id)
     const rates = analysis?.kind === 'generator' ? designRates(analysis, game) : undefined
     const rate = ELEMENTS.reduce((sum, e) => sum.add(rates?.[e] ?? 0), new Decimal(0))
     return [{ id, design, analysis, rate, rates }]
-  }), scope)
+  })
   const previews = useUI(s => s.settings.sigilPreviews !== false)
   const skin = useUI(s => s.settings.skin), slot = activeSaveSlot()
   const cover = game.state.designs[game.state.designOrder[game.state.designOrder.length - 1]], coverDoc = cover?.doc
   const keepCover = useCallback((href: string, references: string) => {
     if (cover && cover.doc === coverDoc && !canDrawMenuDoc(coverDoc)) keepMenuBitmap(slot, cover, skin, href, references)
   }, [cover, coverDoc, slot, skin])
-  const folderName=(f:{id?:string;name:string})=>f.name
-  const rows = queryLibrary(entries, query, !previews)
+  const matches = queryLibrary(entries, query, !previews)
+  const groups = groupLibrary(matches, folders, query.sort)
+  const rows = groups.flatMap(group => folders.length && collapsed.includes(group.id) ? [] : group.rows)
   const rowsKey = JSON.stringify(rows.map(row => row.id))
-  const selectionFilter = JSON.stringify([scope, query.kind, query.elements])
+  const rowParents = JSON.stringify(rows.map(row => row.design.folderId))
+  const selectionFilter = JSON.stringify([query.kind, query.elements])
   const selecting = selection?.owner === game
   const selected = new Set(rows.filter(row => selecting && selection.filter === selectionFilter && selection.ids.has(row.id)).map(row => row.id))
   const allSelected = rows.length > 0 && selected.size === rows.length
@@ -139,7 +137,77 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
     }, { root, rootMargin: '100px 0px' })
     for (const row of root.querySelectorAll('[data-design-id]')) observer.observe(row)
     return () => observer.disconnect()
-  }, [rowsKey])
+  }, [rowsKey, rowParents, folders.length])
+  const renderRow = ({ id, design: d, analysis: a, rate }: typeof rows[number]) => {
+    const n = game.instancesOf(id)
+    // Library rendering reads compact worker summaries. Exact kind and
+    // placement checks run on the one drawing the player actually picks.
+    const canPlace = !game.designReady(id) ? game.isUnlocked('node', 'sigil')
+      : a?.kind==='processing' ? canAddProcessing : a?.kind==='generator'||canAddSigil
+    return (
+      <div key={id} data-design-id={id} data-search-title={d.name} data-search-kind={t('bp.library')} data-guide={id === rows[0]?.id ? 'lib-first' : undefined} className={`lib-item ${selecting ? 'selectable' : ''} ${selected.has(id) ? 'selected' : ''}`}
+        role={selecting ? 'checkbox' : undefined} aria-checked={selecting ? selected.has(id) : undefined} aria-label={selecting ? d.name : undefined} tabIndex={selecting ? 0 : undefined}
+        draggable={!mobile && !selecting} onDragStart={e => {
+          if (selecting) { e.preventDefault(); return }
+          e.dataTransfer.setData(DND_TYPE, id); e.dataTransfer.effectAllowed = 'copy'
+        }}
+        onClick={e => {
+          if (selecting) { toggleSelection(id, e.shiftKey); return }
+          // Phone: a tap places the design and lowers the drawer so the new node is in view.
+          if (!mobile || (e.target as Element).closest('button, input, select') || !canPlace) return
+          onPlace(id); openSheet('bp', null)
+        }}
+        onDoubleClick={() => { if (!selecting) openStudio(id) }}
+        onKeyDown={e => {
+          if (selecting && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); e.stopPropagation(); toggleSelection(id, e.shiftKey) }
+        }}
+        onContextMenu={e => {
+          e.preventDefault()
+          if (selecting) return
+          openContextMenu(e.clientX, e.clientY, [
+            { label: t('bp.place'), icon: 'plus', disabled: !canPlace, onSelect: () => onPlace(id) },
+            { label: t('ctx.edit'), icon: 'studio', hint: t('ctx.dbl'), onSelect: () => openStudio(id) },
+            { label: t('ctx.rename'), icon: 'edit', hint: t('ctx.dbl.name'), onSelect: () => setRenaming(id) },
+            { label: t('share.title'), icon: 'share', onSelect: () => setModal({ kind: 'share', designId: id }) },
+            ...[{ id: undefined, name: t('bp.folder.unfiled') }, ...folders].filter(f => f.id !== d.folderId).map(f => ({ label: t('bp.folder.moveTo', { name: f.name }), icon: 'import' as const, onSelect: () => game.moveDesign(id, f.id) })),
+            'sep',
+            { label: t('bp.delete.title'), icon: 'trash', danger: true, onSelect: () => setModal({
+              kind: 'confirm', titleKey: 'bp.delete.title', bodyKey: 'bp.delete.body', deleteDesignId: id, params: { name: d.name }, confirmKey: 'bp.delete', danger: true,
+              onConfirm: () => { if (game.deleteDesign(id)) sfx('delete'); else useUI.getState().toast({ tone: 'plain', titleKey: 'ink.insufficient' }) },
+            }) },
+          ], d.name)
+        }}>
+        {selecting && <span className="lib-check" aria-hidden="true">{selected.has(id) && <Icon name="check" size={12} />}</span>}
+        <SigilThumb doc={d.doc} analysis={a} size={46} className="lib-thumb" onBitmapReady={d === cover ? keepCover : undefined} />
+        <div className="lib-meta">
+          {renaming === id ? (
+            <input className="field" autoFocus defaultValue={d.name} maxLength={24}
+              onBlur={e => { game.renameDesign(id, e.target.value); setRenaming(null) }}
+              onKeyDown={e => { e.stopPropagation(); if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); if (e.key === 'Escape') setRenaming(null) }} />
+          ) : <span className="lib-name serif" onDoubleClick={e => { e.stopPropagation(); if (!selecting) setRenaming(id) }}>{d.name}</span>}
+          <span className="lib-sub mono">
+            {!game.designReady(id) ? t('studio.solve.unresolved') : !a ? t(previews ? 'analysis.updating' : 'studio.solve.unresolved') : a.kind==='processing'?t('studio.kind.processing'):a.kind === 'amplifier' ? <span className="ley">{fmtMul(a.m)}</span> : <>{fmt(rate, nf, true)}<span className="lib-unit">/s</span></>}
+            {n > 0 && <span className="dim"> · ×{n}</span>}
+          </span>
+          {selecting ? <span className="lib-folder-label">{folders.find(f => f.id === d.folderId)?.name ?? t('bp.folder.unfiled')}</span> : <select className="lib-folder-move field" aria-label={t('bp.folder.move', { name: d.name })} value={d.folderId ?? ''} onDoubleClick={e => e.stopPropagation()} onChange={e => game.moveDesign(id, e.target.value || undefined)}>
+            <option value="">{t('bp.folder.unfiled')}</option>
+            {folders.map(f => <option key={f.id} value={f.id}>{f.name}</option>)}
+          </select>}
+        </div>
+        {!selecting && <div className="lib-acts">
+          <Tip content={t('bp.place')}><button className="btn sm icon ghost" disabled={!canPlace} onClick={() => onPlace(id)}><Icon name="plus" size={14} /></button></Tip>
+          <Tip content={t('bp.edit')}><button className="btn sm icon ghost" onClick={() => openStudio(id)}><Icon name="edit" size={14} /></button></Tip>
+          <Tip content={t('share.title')}><button className="btn sm icon ghost" onClick={() => setModal({ kind: 'share', designId: id })}><Icon name="share" size={14} /></button></Tip>
+          <Tip content={t('bp.delete')}>
+            <button className="btn sm icon ghost danger" onClick={() => setModal({
+              kind: 'confirm', titleKey: 'bp.delete.title', bodyKey: 'bp.delete.body', deleteDesignId: id, params: { name: d.name }, confirmKey: 'bp.delete', danger: true,
+              onConfirm: () => { if (game.deleteDesign(id)) sfx('delete'); else useUI.getState().toast({ tone: 'plain', titleKey: 'ink.insufficient' }) },
+            })}><Icon name="trash" size={14} /></button>
+          </Tip>
+        </div>}
+      </div>
+    )
+  }
   return (
     <aside className={`bp-library panel ${selecting ? 'is-selecting' : ''}`} aria-busy={summaries.pending} data-library-state={summaries.error ? 'error' : summaries.pending ? 'updating' : 'ready'}
       onKeyDown={e => {
@@ -159,19 +227,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
         </Tip>
       </div>
       <div className="lib-filters">
-        <div className="lib-folder-bar">
-          <select aria-label={t('bp.folder.scope')} className="field" value={scope} onChange={e => { setFolder(e.target.value); setFolderEdit(null) }}>
-            <option value="all">{t('bp.folder.all')}</option>
-            <option value="unfiled">{t('bp.folder.unfiled')}</option>
-            {folders.map(f => <option key={f.id} value={f.id}>{folderName(f)} ({game.state.designOrder.filter(id => game.state.designs[id]?.folderId === f.id).length})</option>)}
-          </select>
-          <Tip content={t('bp.folder.new')}><button className="btn sm icon ghost" aria-label={t('bp.folder.new')} onClick={() => setFolderEdit({ name: '' })}><Icon name="plus" size={14} /></button></Tip>
-          {currentFolder && <>
-            <button className="btn sm icon ghost" aria-label={t('bp.folder.rename')} onClick={() => setFolderEdit({ id: currentFolder.id, name: currentFolder.name })}><Icon name="edit" size={14} /></button>
-            <button className="btn sm icon ghost" aria-label={t('bp.folder.share')} onClick={() => setModal({ kind: 'share-folder', folderId: currentFolder.id })}><Icon name="share" size={14} /></button>
-            <button className="btn sm icon ghost danger" aria-label={t('bp.folder.delete')} onClick={() => setModal({ kind: 'confirm', titleKey: 'bp.folder.delete', bodyKey: 'bp.folder.delete.body', params: { name: currentFolder.name }, confirmKey: 'bp.folder.delete', onConfirm: () => { game.deleteDesignFolder(currentFolder.id); setFolder('unfiled'); setFolderEdit(null) } })}><Icon name="trash" size={14} /></button>
-          </>}
-        </div>
+        {!selecting && <button className="btn sm ghost lib-folder-new" onClick={() => setFolderEdit({ name: '' })}><Icon name="plus" size={14} />{t('bp.folder.new')}</button>}
         {folderEdit && <form className="lib-folder-edit" onSubmit={e => { e.preventDefault(); saveFolder() }}>
           <input className="field" aria-label={t('bp.folder.name')} autoFocus maxLength={24} value={folderEdit.name} placeholder={t('bp.folder.name')} onChange={e => setFolderEdit({ ...folderEdit, name: e.target.value })} onKeyDown={e => { if (e.key === 'Escape') setFolderEdit(null) }} />
           <button className="btn sm" type="submit" disabled={!folderEdit.name.trim()}>{t('bp.folder.save')}</button>
@@ -186,6 +242,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
           </select></label>
           <label><span className="lib-query-label">{t('bp.filter.sort')}</span><select className="field" value={query.sort} onChange={e => setQuery({ sort: e.target.value as LibraryQuery['sort'] })}>
             <option value="saved">{t('bp.filter.saved')}</option>
+            <option value="recent">{t('bp.filter.recent')}</option>
             <option value="desc">{t(query.kind === 'amplifier' ? 'bp.filter.ampDesc' : query.kind === 'generator' ? 'bp.filter.rateDesc' : 'bp.filter.valueDesc')}</option>
             <option value="asc">{t(query.kind === 'amplifier' ? 'bp.filter.ampAsc' : query.kind === 'generator' ? 'bp.filter.rateAsc' : 'bp.filter.valueAsc')}</option>
           </select></label>
@@ -201,7 +258,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
             onClick={() => setQuery({ elements: query.elements.includes(e) ? query.elements.filter(x => x !== e) : [...query.elements, e] })}><span>{t(`res.${e}`)}</span></button>)}
         </div></>}
         <div className="lib-filter-info lib-selection-bar">
-          <span aria-live="polite">{filtered && summaries.pending ? t('analysis.updating') : t('bp.filter.count', { count: rows.length, total: entries.length })}</span>
+          <span aria-live="polite">{needsAnalysis && summaries.pending ? t('analysis.updating') : t('bp.filter.count', { count: matches.length, total: entries.length })}</span>
           <span className="spacer" />
           {filtered && !selecting && <button className="lib-element-all" onClick={() => setQuery(defaultLibraryQuery())}>{t('bp.filter.reset')}</button>}
           {selecting && <button className={`btn sm ghost lib-selection-toggle ${filtered || selectionFilters ? 'active' : ''}`} aria-expanded={selectionFilters} onClick={() => setSelectionFilters(!selectionFilters)}>{t('bp.batch.filters')}</button>}
@@ -219,79 +276,32 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
         {!mobile && <span className="lib-select-hint">{t('bp.batch.range')}</span>}
       </div>}
       <div ref={list} className="lib-list scroll">
-        {rows.map(({ id, design: d, analysis: a, rate }, i) => {
-          const n = game.instancesOf(id)
-          // Library rendering reads compact worker summaries. Exact kind and
-          // placement checks run on the one drawing the player actually picks.
-          const canPlace = !game.designReady(id) ? game.isUnlocked('node', 'sigil')
-            : a?.kind==='processing' ? canAddProcessing : a?.kind==='generator'||canAddSigil
-          return (
-            <div key={id} data-design-id={id} data-search-title={d.name} data-search-kind={t('bp.library')} data-guide={i === 0 ? 'lib-first' : undefined} className={`lib-item ${selecting ? 'selectable' : ''} ${selected.has(id) ? 'selected' : ''}`}
-              role={selecting ? 'checkbox' : undefined} aria-checked={selecting ? selected.has(id) : undefined} aria-label={selecting ? d.name : undefined} tabIndex={selecting ? 0 : undefined}
-              draggable={!mobile && !selecting} onDragStart={e => {
-                if (selecting) { e.preventDefault(); return }
-                e.dataTransfer.setData(DND_TYPE, id); e.dataTransfer.effectAllowed = 'copy'
-              }}
-              onClick={e => {
-                if (selecting) { toggleSelection(id, e.shiftKey); return }
-                // Phone: a tap places the design and lowers the drawer so the new node is in view.
-                if (!mobile || (e.target as Element).closest('button, input, select') || !canPlace) return
-                onPlace(id); openSheet('bp', null)
-              }}
-              onDoubleClick={() => { if (!selecting) openStudio(id) }}
-              onKeyDown={e => {
-                if (selecting && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); e.stopPropagation(); toggleSelection(id, e.shiftKey) }
-              }}
-              onContextMenu={e => {
-                e.preventDefault()
-                if (selecting) return
-                openContextMenu(e.clientX, e.clientY, [
-                  { label: t('bp.place'), icon: 'plus', disabled: !canPlace, onSelect: () => onPlace(id) },
-                  { label: t('ctx.edit'), icon: 'studio', hint: t('ctx.dbl'), onSelect: () => openStudio(id) },
-                  { label: t('ctx.rename'), icon: 'edit', hint: t('ctx.dbl.name'), onSelect: () => setRenaming(id) },
-                  { label: t('share.title'), icon: 'share', onSelect: () => setModal({ kind: 'share', designId: id }) },
-                  ...[{ id: undefined, name: t('bp.folder.unfiled') }, ...folders].filter(f => f.id !== d.folderId).map(f => ({ label: t('bp.folder.moveTo', { name: folderName(f) }), icon: 'import' as const, onSelect: () => game.moveDesign(id, f.id) })),
-                  'sep',
-                  { label: t('bp.delete.title'), icon: 'trash', danger: true, onSelect: () => setModal({
-                    kind: 'confirm', titleKey: 'bp.delete.title', bodyKey: 'bp.delete.body', deleteDesignId: id, params: { name: d.name }, confirmKey: 'bp.delete', danger: true,
-                    onConfirm: () => { if (game.deleteDesign(id)) sfx('delete'); else useUI.getState().toast({ tone: 'plain', titleKey: 'ink.insufficient' }) },
-                  }) },
-                ], d.name)
-              }}>
-              {selecting && <span className="lib-check" aria-hidden="true">{selected.has(id) && <Icon name="check" size={12} />}</span>}
-              <SigilThumb doc={d.doc} analysis={a} size={46} className="lib-thumb" onBitmapReady={d === cover ? keepCover : undefined} />
-              <div className="lib-meta">
-                {renaming === id ? (
-                  <input className="field" autoFocus defaultValue={d.name} maxLength={24}
-                    onBlur={e => { game.renameDesign(id, e.target.value); setRenaming(null) }}
-                    onKeyDown={e => { e.stopPropagation(); if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); if (e.key === 'Escape') setRenaming(null) }} />
-                ) : <span className="lib-name serif" onDoubleClick={e => { e.stopPropagation(); if (!selecting) setRenaming(id) }}>{d.name}</span>}
-                <span className="lib-sub mono">
-                  {!game.designReady(id) ? t('studio.solve.unresolved') : !a ? t(previews ? 'analysis.updating' : 'studio.solve.unresolved') : a.kind==='processing'?t('studio.kind.processing'):a.kind === 'amplifier' ? <span className="ley">{fmtMul(a.m)}</span> : <>{fmt(rate, nf, true)}<span className="lib-unit">/s</span></>}
-                  {n > 0 && <span className="dim"> · ×{n}</span>}
-                </span>
-                {selecting ? <span className="lib-folder-label">{folders.find(f => f.id === d.folderId)?.name ?? t('bp.folder.unfiled')}</span> : <select className="lib-folder-move field" aria-label={t('bp.folder.move', { name: d.name })} value={d.folderId ?? ''} onDoubleClick={e => e.stopPropagation()} onChange={e => game.moveDesign(id, e.target.value || undefined)}>
-                  <option value="">{t('bp.folder.unfiled')}</option>
-                  {folders.map(f => <option key={f.id} value={f.id}>{folderName(f)}</option>)}
-                </select>}
-              </div>
-              {!selecting && <div className="lib-acts">
-                <Tip content={t('bp.place')}><button className="btn sm icon ghost" disabled={!canPlace} onClick={() => onPlace(id)}><Icon name="plus" size={14} /></button></Tip>
-                <Tip content={t('bp.edit')}><button className="btn sm icon ghost" onClick={() => openStudio(id)}><Icon name="edit" size={14} /></button></Tip>
-                <Tip content={t('share.title')}><button className="btn sm icon ghost" onClick={() => setModal({ kind: 'share', designId: id })}><Icon name="share" size={14} /></button></Tip>
-                <Tip content={t('bp.delete')}>
-                  <button className="btn sm icon ghost danger" onClick={() => setModal({
-                    kind: 'confirm', titleKey: 'bp.delete.title', bodyKey: 'bp.delete.body', deleteDesignId: id, params: { name: d.name }, confirmKey: 'bp.delete', danger: true,
-                    onConfirm: () => { if (game.deleteDesign(id)) sfx('delete'); else useUI.getState().toast({ tone: 'plain', titleKey: 'ink.insufficient' }) },
-                  })}><Icon name="trash" size={14} /></button>
-                </Tip>
-              </div>}
+        {groups.map(group => {
+          const open = !collapsed.includes(group.id)
+          const unfiled = group.id === 'unfiled'
+          const name = unfiled ? t('bp.folder.unfiled') : group.name
+          if (!folders.length) return group.rows.map(renderRow)
+          return <section key={group.id} className="lib-group">
+            <div className="lib-folder-bar">
+              <button className="lib-folder-toggle" aria-expanded={open} title={name}
+                onClick={() => setCollapsed(ids => open ? [...ids, group.id] : ids.filter(id => id !== group.id))}>
+                <Icon name={open ? 'chevronDown' : 'chevron'} size={14} /><Icon name="folder" size={16} />
+                <span>{name}</span><small className="mono">{group.rows.length}</small>
+              </button>
+              {!unfiled && !selecting && <>
+                <button className="btn sm icon ghost" aria-label={t('bp.folder.rename')} onClick={() => setFolderEdit({ id: group.id, name: group.name })}><Icon name="edit" size={14} /></button>
+                <button className="btn sm icon ghost" aria-label={t('bp.folder.share')} onClick={() => setModal({ kind: 'share-folder', folderId: group.id })}><Icon name="share" size={14} /></button>
+                <button className="btn sm icon ghost danger" aria-label={t('bp.folder.delete')} onClick={() => setModal({ kind: 'confirm', titleKey: 'bp.folder.delete', bodyKey: 'bp.folder.delete.body', params: { name: group.name }, confirmKey: 'bp.folder.delete', onConfirm: () => { game.deleteDesignFolder(group.id); setFolderEdit(null) } })}><Icon name="trash" size={14} /></button>
+              </>}
             </div>
-          )
+            {open && <div className="lib-children">
+              {group.rows.map(renderRow)}
+              {!group.rows.length && <div className="lib-empty">{t(hasFilters ? summaries.pending ? 'analysis.updating' : 'bp.folder.noMatch' : 'bp.folder.empty')}</div>}
+            </div>}
+          </section>
         })}
-        {game.state.designOrder.length === 0 && <div className="lib-empty serif">{t('flavor.library.empty')}</div>}
-        {entries.length > 0 && rows.length === 0 && <div className="lib-empty">{t(summaries.pending ? 'analysis.updating' : 'bp.filter.empty')}</div>}
-        {game.state.designOrder.length > 0 && entries.length === 0 && <div className="lib-empty">{t('bp.folder.empty')}</div>}
+        {!folders.length && game.state.designOrder.length === 0 && <div className="lib-empty serif">{t('flavor.library.empty')}</div>}
+        {!folders.length && entries.length > 0 && rows.length === 0 && <div className="lib-empty">{t(summaries.pending ? 'analysis.updating' : 'bp.filter.empty')}</div>}
       </div>
       {selecting ? <div className="lib-foot lib-batch-foot">
         <div className="lib-batch-summary">

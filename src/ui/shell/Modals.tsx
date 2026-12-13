@@ -440,6 +440,24 @@ function ImportDesignModal({ onClose }: { onClose: () => void }) {
   )
 }
 
+function SaveFolderModal({ name, onSave, onClose }: { name: string; onSave: (folderId: string) => void; onClose: () => void }) {
+  const [folderId, setFolderId] = useState('')
+  return <Shell title={t('studio.saveNew')} onClose={onClose}>
+    <form onSubmit={e => { e.preventDefault(); onClose(); onSave(folderId) }}>
+      <label className="confirm-body">{t('studio.saveFolder', { name })}
+        <select autoFocus className="field" style={{ width: '100%', marginTop: 8 }} value={folderId} onChange={e => setFolderId(e.target.value)}>
+          <option value="">{t('bp.folder.unfiled')}</option>
+          {game.state.designFolders.map(f => <option key={f.id} value={f.id}>{f.name}</option>)}
+        </select>
+      </label>
+      <div className="modal-acts">
+        <button type="button" className="btn ghost" onClick={onClose}>{t('bp.folder.cancel')}</button>
+        <button type="submit" className="btn primary">{t('studio.save')}</button>
+      </div>
+    </form>
+  </Shell>
+}
+
 function ConfirmModal({ m, onClose }: { m: Extract<NonNullable<ReturnType<typeof useUI.getState>['modal']>, { kind: 'confirm' }>; onClose: () => void }) {
   useLocale()
   useTicker(4)
@@ -578,6 +596,7 @@ export function Modals() {
   if (m.kind === 'share-album') return <Shell title={t('share.title')} onClose={close} wide className="share-modal"><DesignShare key={m.albumId} target={{ albumId: m.albumId }} /></Shell>
   if (m.kind === 'share-folder') return <ShareModal folderId={m.folderId} onClose={close} />
   if (m.kind === 'import-design') return <ImportDesignModal onClose={close} />
+  if (m.kind === 'save-folder') return <SaveFolderModal {...m} onClose={close} />
   if (m.kind === 'confirm') return <ConfirmModal m={m} onClose={close} />
   if (m.kind === 'ending') return <EndingModal onClose={close} />
   return null

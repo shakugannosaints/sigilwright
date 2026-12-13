@@ -39,8 +39,8 @@ import type { SigilAnalysis, SigilDoc } from '../../core/sigil/types'
 import { canPaintTool } from '../../core/paint/progression'
 const hasDrawing=(doc:SigilDoc)=>doc.shapes.length>0||!!doc.paint?.bands.length||!!doc.areaPaint?.fills.some(f=>f.color)
 
-function createStudioDesign(name: string, doc: SigilDoc, unresolved = false): string | undefined {
-  try { return game.createDesign(name, doc, undefined, unresolved) }
+function createStudioDesign(name: string, doc: SigilDoc, unresolved = false, folderId?: string): string | undefined {
+  try { return game.createDesign(name, doc, undefined, unresolved, folderId || undefined) }
   catch (error) {
     if (!(error instanceof Error) || !['ink.insufficient'].includes(error.message)) throw error
     useUI.getState().toast({ tone: 'plain', titleKey: error.message })
@@ -48,10 +48,14 @@ function createStudioDesign(name: string, doc: SigilDoc, unresolved = false): st
   }
 }
 
-export function saveCurrent(opts: { confirmed?: boolean; baseline?: { key: string; analysis: SigilAnalysis } } = {}): void {
+export function saveCurrent(opts: { folderId?: string; confirmed?: boolean; baseline?: { key: string; analysis: SigilAnalysis } } = {}): void {
   const s = useStudio.getState()
   const ui = useUI.getState()
   if (!hasDrawing(s.doc) && !s.designId) return
+  if (!s.designId && game.state.designFolders.length && opts.folderId === undefined) {
+    ui.setModal({ kind: 'save-folder', name: s.name.trim() || nextDesignName(), onSave: folderId => saveCurrent({ ...opts, folderId }) })
+    return
+  }
   const original = s.designId ? game.state.designs[s.designId]?.doc : undefined
   const inkCost = game.inkEditBill(original ?? emptyDoc(), s.doc)
   if (!game.canAfford(inkCost)) { ui.toast({ tone: 'plain', titleKey: 'ink.insufficient', bodyKey: 'ink.preview.help' }); return }
@@ -69,7 +73,7 @@ export function saveCurrent(opts: { confirmed?: boolean; baseline?: { key: strin
     const name = s.name.trim() || nextDesignName()
     const existing = s.designId && game.state.designs[s.designId]
     if (existing && !game.saveDesign(existing.id, s.doc, name, true)) { ui.toast({ tone: 'plain', titleKey: 'ink.insufficient' }); return }
-    const id = existing ? existing.id : createStudioDesign(name, s.doc, true)
+    const id = existing ? existing.id : createStudioDesign(name, s.doc, true, opts.folderId)
     if (!id) return
     s.markSaved(id, name)
     ui.toast({ tone: 'plain', titleKey: 'studio.saved', bodyKey: 'studio.solve.saved' })
@@ -106,7 +110,7 @@ export function saveCurrent(opts: { confirmed?: boolean; baseline?: { key: strin
       params: { n, a: moved ? fmtP(d!.pa, nf) : '', b: moved ? fmtP(d!.pb, nf) : '', d: moved ? d!.pct : '' },
     })
   } else {
-    const id = createStudioDesign(name, s.doc)
+    const id = createStudioDesign(name, s.doc, false, opts.folderId)
     if (!id) return
     s.markSaved(id, name)
     ui.toast({

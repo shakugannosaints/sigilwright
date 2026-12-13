@@ -126,9 +126,19 @@
 .lib-list { flex: 1; min-height: 0; padding: 6px; display: flex; flex-direction: column; gap: 2px; }
 .lib-filters { flex: none; padding: 8px 10px 6px; border-bottom: 1px solid var(--line-soft); display: flex; flex-direction: column; gap: 6px; }
 .lib-folder-bar, .lib-folder-edit { display: flex; align-items: center; gap: 3px; min-width: 0; }
-.lib-folder-bar select, .lib-folder-edit input { flex: 1; width: 0; min-width: 0; padding: 4px; font-size: .75rem; }
+.lib-folder-new.btn { align-self: flex-start; color: var(--text-1); }
+.lib-group { flex: none; min-width: 0; }
+.lib-folder-bar { border-radius: var(--r-2); background: var(--gold-a1); padding-right: 3px; }
+.lib-folder-toggle { flex: 1; min-width: 0; display: flex; align-items: center; gap: 5px; min-height: 34px; padding: 0 5px; color: var(--gold); }
+.lib-folder-toggle:hover { background: var(--gold-a1); }
+.lib-folder-toggle span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .8125rem; color: var(--text-0); }
+.lib-folder-toggle small { color: var(--text-2); }
+.lib-folder-toggle svg { flex: none; }
+.lib-children { margin-left: 12px; border-left: 1px solid var(--line-soft); }
+.lib-children .lib-empty { padding: 8px; line-height: 1.5; text-align: left; }
+.lib-folder-edit input { flex: 1; width: 0; min-width: 0; padding: 4px; font-size: .75rem; }
 .lib-folder-move.field { width: 100%; min-width: 0; margin-top: 3px; padding: 1px 3px; font-size: .6875rem; color: var(--text-2); background: var(--bg-1); }
-.is-mobile .lib-folder-bar .btn, .is-mobile .lib-folder-bar select, .is-mobile .lib-folder-edit .btn { min-height: 34px; }
+.is-mobile .lib-folder-bar .btn, .is-mobile .lib-folder-toggle, .is-mobile .lib-folder-edit .btn { min-height: 34px; }
 .is-mobile .lib-folder-move.field { min-height: 30px; }
 .lib-filter-selects { display: grid; grid-template-columns: 1fr 1.2fr; gap: 6px; }
 .lib-filter-selects label { min-width: 0; display: flex; flex-direction: column; gap: 3px; font-size: var(--fs-func); color: var(--text-2); }
