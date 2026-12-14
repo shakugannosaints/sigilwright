@@ -45,6 +45,8 @@
 .dm-group { flex: none; min-width: 0; }
 .dm-pop { position: absolute; top: 34px; left: 0; z-index: 40; width: 250px; max-height: 360px; padding: 6px; display: flex; flex-direction: column; gap: 2px; }
 .dm-row { display: flex; align-items: center; gap: 10px; padding: 5px 8px; border-radius: var(--r-2); text-align: left; color: var(--text-1); }
+.dm-insert { width: 100%; }
+.dm-insert-name { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dm-row:hover { background: var(--gold-a1); color: var(--text-0); }
 .dm-row.new { height: 40px; color: var(--gold); }
 

@@ -74,10 +74,10 @@ export function pasteClip(): number {
 }
 
 /** Saved designs that can be inserted into the open one. */
-export function insertable(selfId?: string): { id: string; name: string; doc: SigilDoc }[] {
+export function insertable(selfId?: string) {
   return game.state.designOrder
     .filter(id => id !== selfId && game.state.designs[id]?.doc.shapes.length)
-    .map(id => ({ id, name: game.state.designs[id].name, doc: game.state.designs[id].doc }))
+    .map(id => game.state.designs[id])
 }
 
 /** Insert every shape of a saved design, as ordinary editable shapes, at their original place. */
