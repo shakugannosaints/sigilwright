@@ -42,6 +42,7 @@
 .dm-item .dm-row span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
 .design-menu { position: relative; }
+.dm-group { flex: none; min-width: 0; }
 .dm-pop { position: absolute; top: 34px; left: 0; z-index: 40; width: 250px; max-height: 360px; padding: 6px; display: flex; flex-direction: column; gap: 2px; }
 .dm-row { display: flex; align-items: center; gap: 10px; padding: 5px 8px; border-radius: var(--r-2); text-align: left; color: var(--text-1); }
 .dm-row:hover { background: var(--gold-a1); color: var(--text-0); }

@@ -34,6 +34,7 @@ import { resonate, sfx } from '../audio/sfx'
 import { useDiscoveryReveal } from './reveal'
 import { InscriptionMenu } from './InscriptionMenu'
 import { useLibrarySummaries } from '../blueprint/useLibrarySummaries'
+import { groupLibrary } from '../blueprint/libraryQuery'
 import { summariesFor } from '../blueprint/librarySummaries'
 import type { SigilAnalysis, SigilDoc } from '../../core/sigil/types'
 import { canPaintTool } from '../../core/paint/progression'
@@ -225,24 +226,46 @@ function DesignMenu({ onPick }: { onPick: (id?: string) => void }) {
   const dis = useDismiss(open, () => setOpen(false))
   useGameChange()
   const summaries = summariesFor(game)
+  const [expansion, setExpansion] = useState<Record<string, boolean>>({})
+  const designId = useStudio(s => s.designId)
+  const currentFolder = (designId && game.state.designs[designId]?.folderId) || 'unfiled'
+  const { designs, designOrder, designFolders: folders } = game.state
+  const groups = open ? groupLibrary(designOrder.map(id => ({ design: designs[id] })), folders, 'saved') : []
+  const renderDesign = ({ design: d }: { design: typeof designs[string] }) => {
+    const id = d.id
+    return (
+      <div key={id} className="dm-item">
+        <button className="dm-row" onClick={() => { setOpen(false); onPick(id) }}>
+          <SigilThumb doc={d.doc} analysis={summaries.get(id)} size={34} />
+          <span>{d.name}</span>
+        </button>
+        <button className="btn ghost icon" aria-label={t('share.title')} onClick={() => { setOpen(false); useUI.getState().setModal({ kind: 'share', designId: id }) }}><Icon name="share" size={14} /></button>
+        <button className="btn ghost icon danger" aria-label={t('bp.delete.title')} onClick={() => { setOpen(false); deleteStudioDesign(id) }}><Icon name="trash" size={14} /></button>
+      </div>
+    )
+  }
   return (
     <div className="design-menu" {...dis}>
       <button className="btn ghost sm" onClick={() => setOpen(!open)}><Icon name="codex" size={14} />{t('studio.library')}<Icon name="chevronDown" size={12} /></button>
       {open && (
         <div className="dm-pop panel scroll">
           <button className="dm-row new" onClick={() => { setOpen(false); onPick(undefined) }}><Icon name="plus" size={16} /><span>{t('studio.new')}</span></button>
-          {game.state.designOrder.map(id => {
-            const d = game.state.designs[id]
-            return (
-              <div key={id} className="dm-item">
-                <button className="dm-row" onClick={() => { setOpen(false); onPick(id) }}>
-                  <SigilThumb doc={d.doc} analysis={summaries.get(id)} size={34} />
-                  <span>{d.name}</span>
+          {groups.map(group => {
+            if (!folders.length) return group.rows.map(renderDesign)
+            const expanded = expansion[group.id] ?? (group.id === currentFolder)
+            const name = group.name || t('bp.folder.unfiled')
+            return <section className="dm-group" key={group.id}>
+              <div className="lib-folder-bar">
+                <button className="lib-folder-toggle" title={name} aria-expanded={expanded}
+                  onClick={() => setExpansion(prev => ({ ...prev, [group.id]: !expanded }))}>
+                  <Icon name={expanded ? 'chevronDown' : 'chevron'} size={14} /><Icon name="folder" size={16} />
+                  <span>{name}</span><small className="mono">{group.rows.length}</small>
                 </button>
-                <button className="btn ghost icon" aria-label={t('share.title')} onClick={() => { setOpen(false); useUI.getState().setModal({ kind: 'share', designId: id }) }}><Icon name="share" size={14} /></button>
-                <button className="btn ghost icon danger" aria-label={t('bp.delete.title')} onClick={() => { setOpen(false); deleteStudioDesign(id) }}><Icon name="trash" size={14} /></button>
               </div>
-            )
+              {expanded && <div className="lib-children">
+                {group.rows.length ? group.rows.map(renderDesign) : <div className="lib-empty">{t('bp.folder.empty')}</div>}
+              </div>}
+            </section>
           })}
           <button className="dm-row new" onClick={() => { setOpen(false); useUI.getState().setModal({ kind: 'import-design' }) }}><Icon name="import" size={16} /><span>{t('share.import')}</span></button>
         </div>
