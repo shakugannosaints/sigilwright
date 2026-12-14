@@ -575,6 +575,7 @@ function cleanStudioDraft(raw: unknown, designs: GameState['designs']): StudioDr
   cleanShapeNames(doc)
   cleanPurpose(doc, designs[draft.designId ?? '']?.doc?.purpose)
   return {
+    folderId: typeof draft.folderId === 'string' ? draft.folderId : undefined,
     name: draft.name, doc: { ...doc, ins: cleanInscription(doc.ins) },
     designId: typeof draft.designId === 'string' && Object.prototype.hasOwnProperty.call(designs, draft.designId) && designs[draft.designId] ? draft.designId : undefined,
     solveEnabled: draft.solveEnabled !== false,

@@ -47,6 +47,18 @@ describe('library folders and dependency shares', () => {
     expect(g.state.designFolders).toEqual([])
   })
 
+  it('preserves the selected destination when resuming an unsaved drawing', () => {
+    const g = new Game(), folderId = g.createDesignFolder('草稿目标')
+    g.state.studioDraft = { name: '新阵', doc: circle(), folderId }
+    const builder = new SavePartsBuilder()
+    const first = builder.capture(g.state)
+    expect(deserialize(serialize(g.state)).studioDraft?.folderId).toBe(folderId)
+    g.state.studioDraft.folderId = ''
+    const changed = builder.capture(g.state)
+    expect(changed.records.draft).not.toEqual(first.records.draft)
+    expect(deserialize(serialize(g.state)).studioDraft?.folderId).toBe('')
+  })
+
   it('persists folder moves through incremental records and old-save migration', () => {
     const { g, a } = seed(), builder = new SavePartsBuilder(), first = builder.capture(g.state)
     const f = g.createDesignFolder('收藏'); g.moveDesign(a, f)

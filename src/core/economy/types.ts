@@ -33,6 +33,7 @@ export interface Design {
 
 /** The current working canvas, separate from designs published to the library. */
 export interface StudioDraft {
+  folderId?: string
   solveEnabled?: boolean
   designId?: string
   name: string

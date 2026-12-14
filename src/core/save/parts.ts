@@ -52,7 +52,7 @@ export class SavePartsBuilder {
     }
     const draft = state.studioDraft
     if(state.heritage)record('heritage', state.heritage, [state.heritage])
-    record('draft', draft, [draft?.doc,draft?.designId,draft?.name,draft?.trial,draft?.solveEnabled,draft?.editor])
+    record('draft', draft, [draft?.doc,draft?.designId,draft?.folderId,draft?.name,draft?.trial,draft?.solveEnabled,draft?.editor])
     state.album.forEach((a,i) => record(`album:${i}`, a, Object.values(a)))
     const run = state.speedrun
     if (run?.steps !== this.steps || (run?.steps.length ?? 0) < this.stepCount) this.stepCount = 0

@@ -30,6 +30,7 @@ interface StudioState {
   /** True only when both geometric and economic previews match this document. */
   solveReady: boolean
   designId?: string
+  draftFolderId?: string
   name: string
   doc: SigilDoc
   savedJson: string
@@ -136,7 +137,7 @@ const scheduleLiveSave = (content = false) => {
 }
 
 const contentChanged = (a: StudioState, b: StudioState) =>
-  a.solveEnabled !== b.solveEnabled || a.doc !== b.doc || a.name !== b.name || a.designId !== b.designId || a.trial !== b.trial
+  a.solveEnabled !== b.solveEnabled || a.doc !== b.doc || a.draftFolderId !== b.draftFolderId || a.name !== b.name || a.designId !== b.designId || a.trial !== b.trial
 
 const draftChanged=(a:StudioState,b:StudioState)=>contentChanged(a,b)||a.tool!==b.tool||a.snap!==b.snap||a.guideMode!==b.guideMode||a.planarView!==b.planarView||a.planarPaint!==b.planarPaint
 
@@ -194,6 +195,7 @@ export const useStudio = create<StudioState>((set, get) => ({
       planarPaint: openingPaint?{...defaultPaintEditor(),color:current.planarPaint.color,strength:current.planarPaint.strength}:{...defaultPaintEditor(), ...draft?.editor?.planarPaint}, paintStatus: undefined,
       paintOpenDesign:undefined,paintReturn:current.paintReturn?.childId===id?current.paintReturn:undefined,
       solveEnabled: draft?.solveEnabled ?? !d?.unresolved, solveReady: false,
+      draftFolderId: d ? undefined : draft?.folderId,
       designId: d?.id, name: draft?.name ?? d?.name ?? nextDesignName(), doc, savedDoc, savedJson: JSON.stringify(savedDoc), savedName: d?.name ?? '',
       trial: draft ? draft.trial : opts.resume ? undefined : get().trial,
       undo: [], redo: [], commandMenu: undefined, preview: undefined, focusRule: undefined, focusShapes: undefined, changeFocus: undefined, coreHover: undefined, coreTarget: undefined, hints: [], hoverShape: undefined,
@@ -278,7 +280,7 @@ export const useStudio = create<StudioState>((set, get) => ({
       const before = (s.savedDoc ?? JSON.parse(s.savedJson) as SigilDoc).ins?.text ?? ''
       const now = s.doc.ins?.text ?? ''
       const doc = game.state.designs[designId]?.doc ?? s.doc
-      return { designId, name, doc, savedName: name, savedDoc: doc, savedJson: JSON.stringify(doc), ...(now && now !== before ? { insRite: Date.now() } : {}) }
+      return { designId, draftFolderId: undefined, name, doc, savedName: name, savedDoc: doc, savedJson: JSON.stringify(doc), ...(now && now !== before ? { insRite: Date.now() } : {}) }
     })
     saveDraftNow()
   },
@@ -315,7 +317,7 @@ const offDraft = useStudio.subscribe((s, prev) => {
     useStudio.setState({ rotationCenter: undefined, rotationCandidate: undefined, rotationPhase: 'select' })
   }
   if (!studioLoaded || !draftChanged(s, prev)) return
-  game.state.studioDraft = { designId: s.designId, name: s.name, doc: s.doc, trial: s.trial, solveEnabled: s.solveEnabled,editor:{tool:s.tool,selection:s.selection,snap:s.snap,guideMode:s.guideMode,planarView:s.planarView,planarPaint:s.planarPaint} }
+  game.state.studioDraft = { designId: s.designId, folderId: s.draftFolderId, name: s.name, doc: s.doc, trial: s.trial, solveEnabled: s.solveEnabled,editor:{tool:s.tool,selection:s.selection,snap:s.snap,guideMode:s.guideMode,planarView:s.planarView,planarPaint:s.planarPaint} }
   if(!contentChanged(s,prev))scheduleLiveSave()
 })
 if (game.state.studioDraft) useStudio.getState().load(undefined, { resume: true })

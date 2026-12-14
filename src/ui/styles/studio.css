@@ -13,6 +13,8 @@
   width: 220px; min-width: 50px; max-width: 220px; flex: 1 1 100px; height: 30px; padding: 0 8px; border: 1px solid transparent; border-radius: var(--r-1);
   background: none; outline: none; font-size: .9375rem; letter-spacing: 0.1em; color: var(--text-0);
 }
+.st-folder { display: flex; align-items: center; gap: 5px; color: var(--gold); }
+.st-folder select { width: clamp(96px, 8vw, 150px); padding: 4px; font-size: .75rem; text-overflow: ellipsis; }
 .st-name:hover { border-color: var(--line-soft); }
 .st-name:focus { border-color: var(--ley-a3); background: rgba(6, 8, 18, 0.4); }
 .st-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--text-3); display: inline-block; }

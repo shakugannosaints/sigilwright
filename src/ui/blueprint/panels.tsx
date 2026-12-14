@@ -2,7 +2,7 @@ import { useDevice } from '../kit/device'
 import { openSheet } from '../kit/MobileSheet'
 import { noteMenuOpened } from '../kit/touch'
 import { openContextMenu } from '../kit/ContextMenu'
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { type DragEvent, useCallback, useEffect, useRef, useState } from 'react'
 import Decimal from 'break_eternity.js'
 import { R } from '../../core/registry'
 import type { GameState } from '../../core/economy/types'
@@ -34,9 +34,9 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
   const openStudio = useUI(s => s.openStudio)
   const setModal = useUI(s => s.setModal)
   const [renaming, setRenaming] = useState<string | null>(null)
-  const draggedDesign = useRef<string | null>(null)
+  const [drag, setDrag] = useState<{ id: string; height: number }>()
   const [dropFolder, setDropFolder] = useState<string>()
-  const endDrag = () => { draggedDesign.current = null; setDropFolder(undefined) }
+  const endDrag = () => { setDrag(undefined); setDropFolder(undefined) }
   const [collapsed, setCollapsed] = useState<string[]>([])
   const [folderEdit, setFolderEdit] = useState<{ id?: string; name: string } | null>(null)
   const [selection, setSelection] = useState<{ owner: typeof game; filter: string; ids: Set<string>; anchor?: string } | null>(null)
@@ -142,6 +142,28 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
     for (const row of root.querySelectorAll('[data-design-id]')) observer.observe(row)
     return () => observer.disconnect()
   }, [rowsKey, rowParents, folders.length])
+  const folderDrop = (groupId: string) => {
+    const destination = groupId === 'unfiled' ? undefined : groupId
+    return {
+      onDragOver(e: DragEvent) {
+        const id = drag?.id
+        if (!id || game.state.designs[id]?.folderId === destination) return
+        e.preventDefault()
+        e.dataTransfer.dropEffect = 'move'
+        setDropFolder(groupId)
+      },
+      onDragLeave(e: DragEvent) {
+        if (!(e.relatedTarget instanceof Node) || !e.currentTarget.contains(e.relatedTarget)) setDropFolder(undefined)
+      },
+      onDrop(e: DragEvent) {
+        const id = e.dataTransfer.getData(DND_TYPE)
+        if (!id || id !== drag?.id) return
+        e.preventDefault()
+        endDrag()
+        if (game.state.designs[id]?.folderId !== destination) game.moveDesign(id, destination)
+      },
+    }
+  }
   const renderRow = ({ id, design: d, analysis: a, rate }: typeof rows[number]) => {
     const moveItems = () => [{ id: undefined, name: t('bp.folder.unfiled') }, ...folders]
       .filter(f => f.id !== d.folderId)
@@ -156,7 +178,8 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
         role={selecting ? 'checkbox' : undefined} aria-checked={selecting ? selected.has(id) : undefined} aria-label={selecting ? d.name : undefined} tabIndex={selecting ? 0 : undefined}
         draggable={!mobile && !selecting} onDragStart={e => {
           if (selecting) { e.preventDefault(); return }
-          draggedDesign.current = id
+          const root = list.current
+          if (folders.length && root) setDrag({ id, height: root.scrollHeight > root.clientHeight ? root.offsetTop : 0 })
           e.dataTransfer.setData(DND_TYPE, id)
           e.dataTransfer.effectAllowed = 'copyMove'
         }}
@@ -236,6 +259,14 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
           <span className={`chip ${used !== undefined && used >= max ? 'gold' : ''}`}><Icon name="slots" size={12} /> <span className="mono">{used ?? '…'}/{max}</span></span>
         </Tip>
       </div>
+      {drag && drag.height > 0 && <div className="lib-destinations scroll" style={{ height: drag.height }}>
+        <div className="lib-destination-title">{t('bp.folder.drop')}</div>
+        {groups.map(group => <div key={group.id} {...folderDrop(group.id)}
+          className={`lib-destination ${dropFolder === group.id ? 'drop-target' : ''}`}
+          aria-disabled={group.id === (game.state.designs[drag.id]?.folderId ?? 'unfiled')}>
+          <Icon name="folder" size={15} /><span>{group.name || t('bp.folder.unfiled')}</span>
+        </div>)}
+      </div>}
       <div className="lib-filters">
         {!selecting && <button className="btn sm ghost lib-folder-new" onClick={() => setFolderEdit({ name: '' })}><Icon name="plus" size={14} />{t('bp.folder.new')}</button>}
         {folderEdit && <form className="lib-folder-edit" onSubmit={e => { e.preventDefault(); saveFolder() }}>
@@ -291,25 +322,7 @@ export function Library({ onPlace }: { onPlace: (designId: string) => void }) {
           const unfiled = group.id === 'unfiled'
           const name = unfiled ? t('bp.folder.unfiled') : group.name
           if (!folders.length) return group.rows.map(renderRow)
-          const destination = unfiled ? undefined : group.id
-          return <section key={group.id} className={`lib-group ${dropFolder === group.id ? 'drop-target' : ''}`}
-            onDragOver={e => {
-              const id = draggedDesign.current
-              if (!id || game.state.designs[id]?.folderId === destination) return
-              e.preventDefault()
-              e.dataTransfer.dropEffect = 'move'
-              setDropFolder(group.id)
-            }}
-            onDragLeave={e => {
-              if (!(e.relatedTarget instanceof Node) || !e.currentTarget.contains(e.relatedTarget)) setDropFolder(undefined)
-            }}
-            onDrop={e => {
-              const id = e.dataTransfer.getData(DND_TYPE)
-              if (!id || id !== draggedDesign.current) return
-              e.preventDefault()
-              endDrag()
-              if (game.state.designs[id]?.folderId !== destination) game.moveDesign(id, destination)
-            }}>
+          return <section key={group.id} className={`lib-group ${dropFolder === group.id ? 'drop-target' : ''}`} {...folderDrop(group.id)}>
             <div className="lib-folder-bar">
               <button className="lib-folder-toggle" aria-expanded={open} title={name}
                 onClick={() => setCollapsed(ids => open ? [...ids, group.id] : ids.filter(id => id !== group.id))}>

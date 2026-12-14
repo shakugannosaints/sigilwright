@@ -48,11 +48,16 @@ function createStudioDesign(name: string, doc: SigilDoc, unresolved = false, fol
   }
 }
 
+function draftFolder(id?: string) {
+  return id === '' || game.state.designFolders.some(f => f.id === id) ? id : undefined
+}
+
 export function saveCurrent(opts: { folderId?: string; confirmed?: boolean; baseline?: { key: string; analysis: SigilAnalysis } } = {}): void {
   const s = useStudio.getState()
   const ui = useUI.getState()
   if (!hasDrawing(s.doc) && !s.designId) return
-  if (!s.designId && game.state.designFolders.length && opts.folderId === undefined) {
+  const folderId = opts.folderId ?? draftFolder(s.draftFolderId)
+  if (!s.designId && game.state.designFolders.length && folderId === undefined) {
     ui.setModal({ kind: 'save-folder', name: s.name.trim() || nextDesignName(), onSave: folderId => saveCurrent({ ...opts, folderId }) })
     return
   }
@@ -73,7 +78,7 @@ export function saveCurrent(opts: { folderId?: string; confirmed?: boolean; base
     const name = s.name.trim() || nextDesignName()
     const existing = s.designId && game.state.designs[s.designId]
     if (existing && !game.saveDesign(existing.id, s.doc, name, true)) { ui.toast({ tone: 'plain', titleKey: 'ink.insufficient' }); return }
-    const id = existing ? existing.id : createStudioDesign(name, s.doc, true, opts.folderId)
+    const id = existing ? existing.id : createStudioDesign(name, s.doc, true, folderId)
     if (!id) return
     s.markSaved(id, name)
     ui.toast({ tone: 'plain', titleKey: 'studio.saved', bodyKey: 'studio.solve.saved' })
@@ -110,7 +115,7 @@ export function saveCurrent(opts: { folderId?: string; confirmed?: boolean; base
       params: { n, a: moved ? fmtP(d!.pa, nf) : '', b: moved ? fmtP(d!.pb, nf) : '', d: moved ? d!.pct : '' },
     })
   } else {
-    const id = createStudioDesign(name, s.doc, false, opts.folderId)
+    const id = createStudioDesign(name, s.doc, false, folderId)
     if (!id) return
     s.markSaved(id, name)
     ui.toast({
@@ -455,6 +460,22 @@ function PlanarStudio() {
     }
     useUI.getState().toast({ tone: n ? 'gold' : 'plain', titleKey: n ? 'studio.cleanup.done' : 'studio.cleanup.none', params: { n } })
   }
+  const folderPicker = game.state.designFolders.length > 0 && <label className="st-folder">
+    <Icon name="folder" size={15} />
+    <select className="field" aria-label={t('studio.folder')} value={exists ? game.state.designs[st.designId!].folderId ?? '' : draftFolder(st.draftFolderId) ?? 'ask'}
+      onKeyDown={e => {
+        e.stopPropagation()
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); saveCurrent() }
+      }} onChange={e => {
+        const id = e.target.value
+        if (exists) game.moveDesign(st.designId!, id || undefined)
+        else st.set({ draftFolderId: id === 'ask' ? undefined : id })
+      }}>
+      {!exists && <option value="ask">{t('studio.folder.ask')}</option>}
+      <option value="">{t('bp.folder.unfiled')}</option>
+      {game.state.designFolders.map(f => <option key={f.id} value={f.id}>{f.name}</option>)}
+    </select>
+  </label>
   const secondary = <>
           <Tip label={t('studio.solve')} target={{ id: 'solve', section: 'gate' }} content={t('studio.solve.help') + (dependenciesReady ? '' : '\n' + t('studio.solve.dependencies'))}>
             <button type="button" className={`btn sm ${solveEnabled ? 'active' : 'ghost'}`} role="switch" aria-checked={solveEnabled}
@@ -487,6 +508,7 @@ function PlanarStudio() {
         <Tip content={t(dirty ? 'studio.state.dirty' : exists ? 'studio.state.saved' : 'studio.state.new')}>
           <span className={`st-dot ${dirty ? 'dirty' : exists ? 'saved' : ''}`} />
         </Tip>
+        {!mobile && folderPicker}
         {exists && game.instancesOf(st.designId!) > 0 && (
           <Tip content={t('studio.instances.help')}><span className="chip">{t('studio.instances', { n: game.instancesOf(st.designId!) })}</span></Tip>
         )}
@@ -498,6 +520,7 @@ function PlanarStudio() {
           <Tip content={<>{t('studio.fit')} <span className="kbd">F</span></>}><button data-studio-action="fit" className="btn ghost icon" onClick={() => setFitTick(x => x + 1)}><Icon name="fit" /></button></Tip>
           {mobile && <details className="studio-more"><summary className="btn ghost icon" aria-label={t('touch.more')}><Icon name="chevronDown" /></summary>
             <div className="studio-more-body panel">
+              {folderPicker}
               <button type="button" className="btn sm" data-studio-action="commands" aria-haspopup="dialog" onClick={e => {
                 const menu = e.currentTarget.closest('details')
                 if (menu) { menu.open = false; menu.querySelector('summary')?.focus({ preventScroll: true }) }
