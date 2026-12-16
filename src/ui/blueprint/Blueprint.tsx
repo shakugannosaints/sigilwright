@@ -1,3 +1,4 @@
+import { FolderFilter } from '../DesignFolders'
 import { Help, Tip } from '../kit/Tip'
 import { SidePanel, usePanelLayout } from '../kit/SidePanel'
 import { noteMenuOpened } from '../kit/touch'
@@ -102,6 +103,7 @@ function Palette({ state, onClose }: { state: PaletteState; onClose: () => void 
     && (type!=='ink-source' || !game.state.blueprint.nodes.some(n => n.id!==target?.id&&n.type === type))
   const snap = useUI(s => s.settings.blueprintSnap)
   const [q, setQ] = useState('')
+  const [folder, setFolder] = useState('')
   const [idx, setIdx] = useState(0)
   const box = useRef<HTMLDivElement>(null)
   const [pos, setPos] = useState({ x: state.x, y: state.y })
@@ -113,11 +115,12 @@ function Palette({ state, onClose }: { state: PaletteState; onClose: () => void 
       x: Math.max(m, Math.min(state.x, host.clientWidth - el.offsetWidth - m)),
       y: Math.max(m, Math.min(state.y, host.clientHeight - el.offsetHeight - m)),
     })
-  }, [state.x, state.y, q])
+  }, [state.x, state.y, q, folder])
   const items = useMemo(() => {
     const out: { key: string; label: string; icon?: string; design?: string; type: string; enabled: boolean }[] = []
     for (const id of game.state.designOrder) {
       const d = game.state.designs[id]
+      if (folder && (d.folderId ?? 'unfiled') !== folder) continue
       const a = summaries.current(game, id)
       if (state.from && a?.kind !== 'amplifier') continue
       const type=a?.kind==='processing'?'ink-dyer':'sigil'
@@ -127,12 +130,12 @@ function Palette({ state, onClose }: { state: PaletteState; onClose: () => void 
       out.push({ key: `d:${id}`, label: d.name, design: id, type, enabled:available&&!(target?.type===type&&target.design===id) })
     }
     for (const nt of R.nodes.all()) {
-      if (nt.id === 'sigil' || !game.isUnlocked('node', nt.id)) continue
+      if (folder || nt.id === 'sigil' || !game.isUnlocked('node', nt.id)) continue
       out.push({ key: `n:${nt.id}`, label: t(nt.nameKey), icon: nt.icon, type: nt.id, enabled:canAddType(nt.id)&&!(target?.type===nt.id&&!target.design) })
     }
     const qq = q.trim().toLowerCase()
     return qq ? out.filter(i => i.label.toLowerCase().includes(qq)) : out
-  }, [q, state.from, state.replace, summaryRevision, canAddSigil, room, locale, display])
+  }, [q, folder, state.from, state.replace, summaryRevision, canAddSigil, room, locale, display])
   const hasAltar = items.some(i => i.type === 'altar')
   useEffect(() => {
     if (hasAltar) guideFact('altar-palette')
@@ -167,6 +170,7 @@ function Palette({ state, onClose }: { state: PaletteState; onClose: () => void 
             else if (e.key === 'Enter' && items[idx]) pick(items[idx])
           }} />
       </div>
+      <FolderFilter value={folder} onChange={id => { setFolder(id); setIdx(0) }} />
       <div className="pal-list scroll">
         {items.map((i, k) => (
           <button key={i.key} data-guide={`add-${i.type}`} aria-disabled={!i.enabled} className={`pal-row ${k === idx ? 'on' : ''} ${i.enabled ? '' : 'off'}`} onPointerEnter={() => setIdx(k)} onClick={() => pick(i)}>

@@ -360,7 +360,7 @@ html:not(.is-mobile) .studio-stage:has([data-panel='studio.left'][data-collapsed
 .sub-pick-heading { display: grid; gap: 4px; padding: 6px 8px 9px; border-bottom: 1px solid var(--line-soft); margin-bottom: 3px; font-size: .75rem; overflow-wrap: anywhere; }
 .sub-pick-heading strong { color: var(--gold); font-weight: 500; }
 .sub-pick-unavailable { display: grid; gap: 4px; padding: 7px 8px; border-bottom: 1px solid var(--line-soft); font-size: .71875rem; line-height: 1.5; }
-.sub-pick-row { display: grid; flex-shrink: 0; grid-template-columns: 30px minmax(0, 1fr); align-items: center; gap: 10px; min-height: 48px; padding: 5px 8px 5px 4px; border-radius: var(--r-1); text-align: left; color: var(--text-1); font-size: .78125rem; }
+.sub-pick-row { width: 100%; display: grid; flex-shrink: 0; grid-template-columns: 30px minmax(0, 1fr); align-items: center; gap: 10px; min-height: 48px; padding: 5px 8px 5px 4px; border-radius: var(--r-1); text-align: left; color: var(--text-1); font-size: .78125rem; }
 .sub-pick-row:hover { background: var(--gold-a1); color: var(--text-0); }
 .sub-pick-row.on { background: var(--gold-a2); color: var(--gold); }
 .sub-pick-row:focus-visible { outline: 1px solid var(--gold); outline-offset: -1px; }

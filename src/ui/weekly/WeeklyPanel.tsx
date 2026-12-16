@@ -1,3 +1,4 @@
+import { designOptions } from '../DesignFolders'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { judgeWeeklyWork, WeeklyGame, weeklyScoreKey, weeklyTrial, weeklyWork, WEEKLY_REPORT_THRESHOLD, WEEKLY_SCORE_SCALE, type WeeklyTrial } from '../../core/economy/weekly'
 import type { DesignPackage } from '../../core/save/designPackage'
@@ -198,7 +199,7 @@ export function WeeklyPanel({ steam }: { steam: SteamWeekly }) {
           {t(workshop ? 'weekly.choose' : 'weekly.chooseSaved')}
           <select className="field" value={design} disabled={busy || !designIds.length} onChange={e => setDesign(e.target.value)}>
             <option value="">{t('weekly.choosePlaceholder')}</option>
-            {designIds.map(id => <option key={id} value={id}>{owner.state.designs[id].name}</option>)}
+            {designOptions(designIds)}
           </select>
         </label>
         <button className="btn primary" disabled={busy || !candidate || 'error' in candidate || candidate.score === null}

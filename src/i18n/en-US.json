@@ -1404,6 +1404,7 @@
  "wiki.console-transform.cleanup.0": "cleanup uses the Sigil Studio Clean overlaps operation across the entire drawing, regardless of the selection; it takes no shape references. It removes fully coincident copies of the same primitive type, keeping the earliest shape and its number. Intersections, partial overlaps and nearby shapes remain; guides and ordinary shapes are treated separately. Selected removed copies map to the retained shapes for subsequent commands. The command reports the number removed and can be undone with undo. Run this example in an empty drawing: only circle #1 remains after cleanup.",
  "cmd.clearGuides": "Remove all guides, retaining ordinary shapes",
  "cmd.msg.sub": "Choose another saved, embeddable generator and enter its did.",
+ "bp.folder.all": "All folders",
  "bp.folder.unfiled": "Unfiled",
  "bp.folder.new": "New folder",
  "bp.folder.rename": "Rename folder",

@@ -1,3 +1,4 @@
+import { FolderFilter } from '../DesignFolders'
 import { SidePanel, usePanelLayout } from '../kit/SidePanel'
 import { GlossaryText } from '../kit/Tip'
 import { MobileSheet, openSheet, useSheets } from '../kit/MobileSheet'
@@ -56,6 +57,7 @@ export function Album() {
   const drawingVersion = game.designsKey()
   const [nameFilter, setNameFilter] = useState('')
   const [order, setOrder] = useState<'saved' | 'quality'>('saved')
+  const [folder, setFolder] = useState('')
   const [page, setPage] = useState(0)
   const listRef = useRef<HTMLDivElement>(null)
   const requirementsRef = useRef<HTMLUListElement>(null)
@@ -72,7 +74,10 @@ export function Album() {
     return a?.kind === 'generator' ? [{ id, P: a.P, analysis: a }] : []
   })
   const search = nameFilter.trim().toLocaleLowerCase()
-  const candidates = gens.filter(({ id }) => game.state.designs[id].name.toLocaleLowerCase().includes(search))
+  const candidates = gens.filter(({ id }) => {
+    const design = game.state.designs[id]
+    return (!folder || (design.folderId ?? 'unfiled') === folder) && design.name.toLocaleLowerCase().includes(search)
+  })
   if (order === 'quality') candidates.sort((a, b) => a.P === b.P ? 0 : a.P > b.P ? -1 : 1)
   const pages = Math.max(1, Math.ceil(candidates.length / 24)), currentPage = Math.min(page, pages - 1)
   const visibleCandidates = candidates.slice(currentPage * 24, (currentPage + 1) * 24)
@@ -259,6 +264,7 @@ export function Album() {
           <>
             <div className="al-label">{t('album.pick')}</div>
             <div className="al-picker-controls">
+              {game.state.designFolders.length > 0 && <label>{t('studio.folder')}<FolderFilter value={folder} onChange={id => { setFolder(id); changePage(0) }} /></label>}
               <label>{t('album.pick.search')}<input className="field" value={nameFilter}
                 placeholder={t('album.pick.search.placeholder')} onChange={e => { setNameFilter(e.target.value); changePage(0) }} /></label>
               <label>{t('album.pick.order')}<select className="field" value={order}

@@ -1,3 +1,4 @@
+import { designOptions } from '../DesignFolders'
 import { useEffect, useState } from 'react'
 import { Handle, Position, useUpdateNodeInternals, type NodeProps } from '@xyflow/react'
 import { game, saveNow } from '../runtime'
@@ -57,7 +58,7 @@ export function InkDeviceNode({ data, selected }: NodeProps) {
           onFocus={() => setChoosingProcessing(true)}
           onChange={e => { if (game.setInkProcessingDesign(node.id, e.target.value || undefined)) saveNow() }}>
           <option value="">{t('processing.builtin')}</option>
-          {game.state.designOrder.filter(id=>summaries.cache.current(game,id)?.kind==='processing'||id===node.design).map(id => <option key={id} value={id} disabled={!game.designReady(id)||summaries.cache.current(game,id)?.kind!=='processing'}>{game.state.designs[id].name}</option>)}
+          {designOptions(game.state.designOrder.filter(id=>summaries.cache.current(game,id)?.kind==='processing'||id===node.design), id => <option key={id} value={id} disabled={!game.designReady(id)||summaries.cache.current(game,id)?.kind!=='processing'}>{game.state.designs[id].name}</option>)}
         </select></label>
         {choosingProcessing && summaries.pending && <span className="dim" role="status">{t('analysis.updating')}</span>}
         {choosingProcessing && summaries.error && <button className="btn sm" onClick={summaries.retry}>{t('ui.text.9439b96d51')}</button>}

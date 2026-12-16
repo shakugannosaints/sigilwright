@@ -2,7 +2,7 @@ import { SidePanel, usePanelLayout } from '../kit/SidePanel'
 import { useDevice } from '../kit/device'
 import { TouchSelection } from '../kit/TouchSelection'
 import { useDismiss } from '../kit/useDismiss'
-import { type ReactNode, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { R } from '../../core/registry'
 import { cleanOverlaps, deleteShapes, duplicateShapes, moveShapes, sameDoc, withoutShapeNames } from '../../core/sigil/ops'
 import { copySelection, cutSelection, hasClip, insertable, insertDesign, pasteClip, useClip } from './clipboard'
@@ -35,7 +35,7 @@ import { useDiscoveryReveal } from './reveal'
 import { InscriptionMenu } from './InscriptionMenu'
 import { useLibrarySummaries } from '../blueprint/useLibrarySummaries'
 import type { Design } from '../../core/economy/types'
-import { groupLibrary } from '../blueprint/libraryQuery'
+import { useDesignGroups } from '../DesignFolders'
 import { summariesFor } from '../blueprint/librarySummaries'
 import type { SigilAnalysis, SigilDoc } from '../../core/sigil/types'
 import { canPaintTool } from '../../core/paint/progression'
@@ -221,41 +221,13 @@ export function copyStudioDesign(): void {
   sfx('save')
 }
 
-function useDesignGroups() {
-  const [expansion, setExpansion] = useState<Record<string, boolean>>({})
-  const designId = useStudio(s => s.designId)
-  const currentFolder = (designId && game.state.designs[designId]?.folderId) || 'unfiled'
-  return (list: Design[], renderDesign: (design: Design) => ReactNode, hideEmpty = false) => {
-    const folders = game.state.designFolders
-    if (!folders.length) return list.map(renderDesign)
-    const groups = groupLibrary(list.map(design => ({ design })), folders, 'saved')
-    return groups.map(group => {
-      if (hideEmpty && !group.rows.length) return null
-      const expanded = expansion[group.id] ?? (group.id === currentFolder)
-      const name = group.name || t('bp.folder.unfiled')
-      return <section className="dm-group" key={group.id}>
-        <div className="lib-folder-bar">
-          <button className="lib-folder-toggle" title={name} aria-expanded={expanded}
-            onClick={() => setExpansion(prev => ({ ...prev, [group.id]: !expanded }))}>
-            <Icon name={expanded ? 'chevronDown' : 'chevron'} size={14} /><Icon name="folder" size={16} />
-            <span>{name}</span><small className="mono">{group.rows.length}</small>
-          </button>
-        </div>
-        {expanded && <div className="lib-children">
-          {group.rows.length ? group.rows.map(({ design }) => renderDesign(design)) : <div className="lib-empty">{t('bp.folder.empty')}</div>}
-        </div>}
-      </section>
-    })
-  }
-}
-
 function DesignMenu({ onPick }: { onPick: (id?: string) => void }) {
   useLocale()
   const [open, setOpen] = useState(false)
   const dis = useDismiss(open, () => setOpen(false))
   useGameChange()
   const summaries = summariesFor(game)
-  const renderGroups = useDesignGroups()
+  const renderGroups = useDesignGroups(useStudio(s => s.designId))
   const { designs, designOrder } = game.state
   const renderDesign = (d: Design) => {
     const id = d.id
@@ -292,7 +264,7 @@ function InsertMenu() {
   useGameChange()
   const summaries = summariesFor(game)
   const designId = useStudio(s => s.designId)
-  const renderGroups = useDesignGroups()
+  const renderGroups = useDesignGroups(designId)
   const list = insertable(designId)
   const clipN = useClip(c => c.n) > 0
   return (

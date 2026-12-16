@@ -108,6 +108,7 @@
 .palette { position: absolute; z-index: 30; width: 260px; padding: 6px; transform: translate(8px, 8px); animation: view-in 150ms var(--ease); }
 .pal-search { display: flex; align-items: center; gap: 8px; padding: 0 8px; height: 34px; color: var(--text-3); border-bottom: 1px solid var(--line-soft); margin-bottom: 4px; }
 .pal-input { flex: 1; background: none; border: 0; outline: none; font-size: .8125rem; color: var(--text-0); }
+.palette .design-folder-filter { width: 100%; margin-bottom: 4px; font-size: .75rem; }
 .pal-list { max-height: 280px; display: flex; flex-direction: column; gap: 1px; }
 .pal-row { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border-radius: var(--r-2); text-align: left; color: var(--text-1); }
 .pal-row.on { background: var(--ley-a1); color: var(--text-0); }

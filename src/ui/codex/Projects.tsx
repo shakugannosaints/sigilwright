@@ -1,3 +1,4 @@
+import { designOptions } from '../DesignFolders'
 import { useEffect, useState } from 'react'
 import { R } from '../../core/registry'
 import { goalComplete, goalProgress, goalStatus } from '../../core/economy/goals'
@@ -60,7 +61,7 @@ function GoalQueueContents() {
         {sources.map(n => <option key={n.id} value={n.id}>{n.id} · {game.state.designs[n.design!]?.name}</option>)}
       </select>
       <select className="field" aria-label={t('ui.text.c6fd631acd')} value={design || generators[0] || ''} onChange={e => setDesign(e.target.value)}>
-        {generators.map(id => <option key={id} value={id}>{game.state.designs[id].name}</option>)}
+        {designOptions(generators)}
       </select>
       <button className="btn small" disabled={!sources.length || !generators.length} onClick={() => {
         const ok = game.saveSourcePlan(currency, t('ui.text.5782533be0', { p0: t(R.resources.must(currency).nameKey) }), source || sources[0].id, design || generators[0])
@@ -203,7 +204,7 @@ function SubarrayWorkbench() {
     }}>{t('ui.text.94191ce210')}{label}{t('ui.text.7dd065decb')}</button>)}
     {notice && <p role="status" className="dim">{notice}</p>}
     <label className="dim">{t('ui.text.b17071f822')}<select className="field" aria-label={t('ui.text.3532e613bc')} value={root} onChange={e => setRoot(e.target.value)}>
-      <option value="">{t('ui.text.d3732cc48b')}</option>{game.state.designOrder.map(id => <option key={id} value={id}>{game.state.designs[id].name}</option>)}
+      <option value="">{t('ui.text.d3732cc48b')}</option>{designOptions(game.state.designOrder)}
     </select></label>
     {root && subarrayReferences(game, root).map(r => <div key={`${r.id}:${r.depth}`} className="dim">{r.depth}{t('ui.text.d9ed326b27')}{game.state.designs[r.id]?.name ?? t('ui.text.25727249ba')}{r.repeats ? t('ui.text.fa1dd2f485') : ''}{r.depth === depth ? t('ui.text.7a93ecb1c1') : ''}</div>)}
     {root && <p className="dim">{t('ui.text.8c4e03ce56')}{game.state.designOrder.filter(id => game.state.designs[id].doc.shapes.some(s => !s.guide && s.prim === 'sub' && `d${s.p.did}` === root)).map(id => game.state.designs[id].name).join(listSeparator()) || t('ui.text.5dbd015496')}</p>}

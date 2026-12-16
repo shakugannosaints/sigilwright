@@ -1,3 +1,4 @@
+import { designOptions, useDesignGroups } from '../DesignFolders'
 import { useDevice } from '../kit/device'
 import { createPortal } from 'react-dom'
 import { openWiki } from '../codex/wikiReference'
@@ -346,6 +347,7 @@ function SubPicker({ inline, onPick }: { inline?: boolean; onPick: () => void })
   const st = useEditorState()
   const list = embeddable(st.designId)
   const selected = subarrayTarget(st.subDid, st.designId)
+  const renderGroups = useDesignGroups(selected?.id)
   const self = list.find(d => d.id === st.designId)
   const selfUnavailable = !st.designId ? 'studio.sub.selfSave' : game.stats.get('sub.cycles') < 1 ? 'studio.sub.selfLocked' : !self ? 'studio.sub.selfGenerator' : undefined
   const rows = self ? [self, ...list.filter(d => d !== self)] : list
@@ -411,7 +413,7 @@ function SubPicker({ inline, onPick }: { inline?: boolean; onPick: () => void })
         <span>{t('studio.sub.current')}</span><span className="dim">{t(selfUnavailable)}</span>
       </div>}
       {rows.length === 0 && <span className="sub-pick-empty dim">{t(useUI.getState().settings.sigilPreviews !== false && summariesFor(game).pending(game).length ? 'analysis.updating' : 'studio.sub.empty')}</span>}
-      {rows.map(d => {
+      {renderGroups(rows, d => {
         const a = subAnalysis(d.id)
         const rate = subarrayRate(d.id)
         return (
@@ -430,7 +432,7 @@ function SubPicker({ inline, onPick }: { inline?: boolean; onPick: () => void })
             </button>
           </Tip>
         )
-      })}
+      }, true)}
     </div>
   )
 }
@@ -456,7 +458,10 @@ function SubReferenceField({ shape }: { shape: ShapeDef }) {
         setReplaceAll(false)
       }}>
         {!list.some(d => d.did === shape.p.did) && <option value={shape.p.did} disabled>{subarrayLabel(shape.p.did, st.designId, st.name)}</option>}
-        {rows.map(d => <option key={d.id} value={d.did}>{subarrayLabel(d.did, st.designId, st.name)}</option>)}
+        {designOptions(rows.map(d => d.id), id => {
+          const did = Number(id.slice(1))
+          return <option key={id} value={did}>{subarrayLabel(did, st.designId, st.name)}</option>
+        })}
       </select>
     </div>
     <div className="sub-reference-relation" aria-label={t('studio.sub.relation')}>
