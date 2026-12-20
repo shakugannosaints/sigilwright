@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { t, useLocale } from '../../i18n'
 import { GlossaryText } from '../kit/Tip'
 import { glossaryTermForLabel } from '../kit/glossary'
@@ -75,13 +75,33 @@ function Block({ block }: { block: WikiBlock }) {
 }
 
 /** A catalog, full-text index and one readable article; entries are presentation only. */
+const READING_POSITION_KEY = 'sigilwright.library.position'
+
+function readPosition(): { id: string; top: number } {
+  try {
+    const saved = JSON.parse(localStorage.getItem(READING_POSITION_KEY) ?? 'null')
+    if (saved && WIKI_ENTRIES.some(entry => entry.id === saved.id) && Number.isFinite(saved.top) && saved.top >= 0) {
+      return { id: saved.id, top: saved.top }
+    }
+  } catch { /* Storage may be unavailable or contain an older value. */ }
+  return { id: 'orientation', top: 0 }
+}
+
+function savePosition(id: string, top: number) {
+  if (id === 'context') return
+  try { localStorage.setItem(READING_POSITION_KEY, JSON.stringify({ id, top })) }
+  catch { /* Reading still works when storage is unavailable. */ }
+}
+
 export function Calculations() {
   const reading = useReadingZoom('page.library')
   const catalogReading = useReadingZoom('panel.library.catalog')
   const locale = useLocale()
   const progress = useGameChange()
   const { target, detail, nonce } = useWikiReference()
-  const [selected, setSelected] = useState('orientation')
+  const [lastPosition] = useState(readPosition)
+  const [selected, setSelected] = useState(lastPosition.id)
+  const mountedEntry = useRef<string | undefined>(undefined)
   const [query, setQuery] = useState('')
   const [catalogOpen, setCatalogOpen] = useState(false)
   const catalogVisible = catalogOpen || !!query.trim()
@@ -92,6 +112,15 @@ export function Calculations() {
   const entry = selected === 'context' && detail
     ? { id: 'context', group: 'start', title: 'wiki.ui.context', intro: 'wiki.ui.contextIntro', sections: [], related: detail.related ?? ['term-index', 'terms'] }
     : WIKI_ENTRIES.find(e => e.id === selected) ?? WIKI_ENTRIES[0]
+  useLayoutEffect(() => {
+    const element = reader.current
+    if (!element || mountedEntry.current === entry.id) return
+    const hasTarget = !!useWikiReference.getState().target
+    const restoring = mountedEntry.current === undefined && !hasTarget
+    mountedEntry.current = entry.id
+    element.scrollTop = restoring ? lastPosition.top : 0
+    if (!hasTarget) savePosition(entry.id, element.scrollTop)
+  }, [entry.id, lastPosition])
   const group = WIKI_GROUPS.find(g => g.id === entry.group)!
   const matches = useMemo(() => searchWiki(query), [query, locale, progress])
   const exact = query.trim() ? glossaryTermForLabel(query.trim().normalize('NFKC')) : undefined
@@ -123,6 +152,7 @@ export function Calculations() {
         if (destination) { destination.scrollIntoView({ block: 'start' }); destination.focus({ preventScroll: true }) }
         else { reader.current?.scrollTo({ top: 0 }); heading.current?.focus({ preventScroll: true }) }
       }
+      if (reader.current) savePosition(selected, reader.current.scrollTop)
       useWikiReference.setState({ target: undefined })
     })
     return () => { cancelAnimationFrame(frame) }
@@ -170,7 +200,9 @@ export function Calculations() {
           </section>)}
       </nav>
     </aside>
-    <div className="wiki-reader" ref={reader} {...reading}>
+    <div className="wiki-reader" ref={reader} {...reading} onScroll={event => {
+      if (!useWikiReference.getState().target) savePosition(entry.id, event.currentTarget.scrollTop)
+    }}>
       <article className={`wiki-article ${entry.id === 'recommendation' ? 'wiki-recommend-article' : ''}`} data-selectable-text id={`calculation-${entry.id}`}>
         <div className="wiki-breadcrumb"><button type="button" onClick={() => navigate('orientation')}>{t('wiki.ui.title')}</button><span>/</span><span>{wikiText(group.title)}</span></div>
         <header className="wiki-article-head"><div className="wiki-entry-mark mono"><Icon name={group.icon} size={14} />{t('wiki.ui.reference')}</div>
