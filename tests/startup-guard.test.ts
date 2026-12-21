@@ -38,6 +38,26 @@ const descendants=(el:Element):Element[]=>el.children.flatMap(child=>[child,...d
 const diagnostic=()=>JSON.parse(descendants(panel).find(child=>child.tag==='textarea')!.value)
 
 describe('startup recovery and hosting scripts',()=>{
+  it.each([
+    ['ja', undefined, 'ja-JP'], ['ru-RU', undefined, 'ru-RU'],
+    ['ja-JP', 'en-US', 'en-US'], ['ru-RU', 'zh-CN', 'zh-CN'],
+    ['ru-RU', 'unknown', 'zh-CN'], ['en-GB', undefined, 'zh-CN'],
+  ] as const)('selects the startup locale for system %s and stored %s',(system,stored,expected)=>{
+    vi.stubGlobal('navigator',{language:system})
+    vi.stubGlobal('localStorage',{getItem:()=>JSON.stringify({locale:stored})})
+    expect(createStartupGuard().locale).toBe(expected)
+  })
+  it.each([
+    ['ja-JP','ゲームを起動できませんでした','再読み込み'],
+    ['ru-RU','Не удалось запустить игру','Перезагрузить'],
+  ])('renders %s recovery before the game module loads',(locale,title,retry)=>{
+    vi.stubGlobal('localStorage',{getItem:(key:string)=>key==='sigilwright.settings.v1'?JSON.stringify({locale}):null})
+    const guard=createStartupGuard()
+    expect(guard.locale).toBe(locale)
+    guard.fail(new Error('fixture'))
+    expect(descendants(panel).find(child=>child.tag==='h1')?.textContent).toBe(title)
+    expect(descendants(panel).some(child=>child.tag==='button'&&child.textContent===retry)).toBe(true)
+  })
   it('continues waiting for a slow game module after the initial watchdog',()=>{
     const guard=createStartupGuard();guard.phase('loading-game-module')
     vi.advanceTimersByTime(STARTUP_TIMEOUT_MS)

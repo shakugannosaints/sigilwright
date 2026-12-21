@@ -49,8 +49,8 @@ export function Title({onDepart}: {onDepart?: (destination: EntryDestination) =>
     <button type="button" className="entry-dial-hit" tabIndex={-1} aria-label={t(saved?'title.continue':'title.start')} disabled={entering||!playable} onClick={enter}/>
     <div className="entry-top"><LanguagePicker showLabel /></div>
     <div className="entry-layout">
-      <header className="entry-word" lang={locale==='en-US'?'en':'zh'}>
-        <div className="entry-brand">{locale==='en-US'?'法阵工学':'SIGILWRIGHT'}</div>
+      <header className="entry-word" lang={locale}>
+        <div className="entry-brand" lang={locale==='zh-CN'?'en':'zh-CN'}>{locale==='zh-CN'?'SIGILWRIGHT':'法阵工学'}</div>
         <h1>{t('game.title')}</h1>
         <p className="entry-tag">{t('flavor.title.tagline')}</p>
       </header>
@@ -61,7 +61,7 @@ export function Title({onDepart}: {onDepart?: (destination: EntryDestination) =>
         <div className="entry-save">
           <span>{t('title.currentSave',{name:saveSlotName()||t('settings.slots.default',{n:slot})})}</span>
           {saved&&<span>{t('title.playTime',{t:fmtDuration(game.state.life.playTime*1000)})}</span>}
-          {desktop&&saved&&<span>{t('settings.slots.last',{time:new Date(game.state.lastSeen).toLocaleString()})}</span>}
+          {desktop&&saved&&<span>{t('settings.slots.last',{time:new Date(game.state.lastSeen).toLocaleString(locale)})}</span>}
           <SpeedrunBadge/>
         </div>
         {waiting&&<div className="entry-save-state" role="status">{t('save.status.'+phase)} <button onClick={cancelSaveLoading}>{t('save.load.cancel')}</button></div>}

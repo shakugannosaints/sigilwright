@@ -43,10 +43,15 @@
     <script id="skin-before-paint">
       // Classic script: the selected paper is visible even if the game module never loads.
       try {
-        const settings = JSON.parse(localStorage.getItem('sigilwright.settings.v1') || '{}') || {}
+        let settings = {}
+        try { settings = JSON.parse(localStorage.getItem('sigilwright.settings.v1') || '{}') || {} }
+        catch { /* Storage can be unavailable before startup diagnostics run. */ }
         const skin = settings.skin
         const root = document.documentElement
-        if (settings.locale === 'en-US') root.lang = 'en-US'
+        const osLanguage = navigator.language?.split('-')[0].toLowerCase()
+        const language = settings.locale ?? (osLanguage === 'ja' ? 'ja-JP' : osLanguage === 'ru' ? 'ru-RU' : 'zh-CN')
+        if (['en-US', 'ja-JP', 'ru-RU'].includes(language)) root.lang = language
+        if (root.lang === 'ja-JP' || root.lang === 'ru-RU') document.title = 'Sigilwright'
         if (settings.reduceMotion === true) root.setAttribute('data-entry-still', '')
         if (typeof settings.fontScale === 'number') root.style.setProperty('--entry-scale', String(Math.min(1.5, Math.max(1, settings.fontScale))))
         if (['brass', 'blueprint', 'obsidian'].includes(skin)) {
@@ -55,7 +60,7 @@
           document.querySelector('meta[name="theme-color"]').content = palette.getPropertyValue('--skin-paper').trim()
           document.querySelector('meta[name="color-scheme"]').content = palette.getPropertyValue('--skin-scheme').trim()
         }
-      } catch { /* Storage can be unavailable before startup diagnostics run. */ }
+      } catch { /* Keep the default entry presentation if the browser cannot apply these settings. */ }
     </script>
     <script>
       // This notice must work even if the entry module or one of its imports fails to load.
@@ -71,16 +76,22 @@
     <style id="startup-initial-theme">
       body { margin:0 }
       #startup-status { position:fixed; inset:0; z-index:100000; }
-      #startup-status[hidden], .native-en, .entry-error, .native-retry { display:none }
-      html:lang(en) .native-zh { display:none }
-      html:lang(en) .native-en { display:inline }
+      #startup-status[hidden], .entry-error, .native-retry { display:none }
+      .startup-initial [data-native-language] { display:none }
+      html:lang(zh) .startup-initial [data-native-language="zh"],
+      html:lang(en) .startup-initial [data-native-language="en"],
+      html:lang(ja) .startup-initial [data-native-language="ja"],
+      html:lang(ru) .startup-initial [data-native-language="ru"] { display:inline }
+      html:lang(zh) .startup-initial [data-native-language="international"] { display:none }
+      .startup-initial [data-native-language="international"] { display:inline }
       html[data-entry-failed] .entry-wait { display:none }
       html[data-entry-failed] .entry-error, html[data-entry-failed] .native-retry { display:block }
       .startup-initial { color:var(--entry-muted); }
       .startup-initial p { margin:.6em 0; }
       .startup-initial a { color:var(--entry-gold); display:inline-flex; align-items:center; min-height:44px; }
       .native-meter { width:72px; height:3px; background:repeating-linear-gradient(to right,var(--entry-gold) 0 12px,transparent 12px 18px); }
-      .startup-initial .native-retry { display:inline-flex; }
+      .startup-initial .native-retry { display:none; }
+      html[data-entry-failed] .startup-initial .native-retry { display:inline-flex; }
       .entry-wait .native-meter { animation:native-wait 1.8s ease-in-out infinite alternate; }
       @keyframes native-wait { to { opacity:.36 } }
       @media(prefers-reduced-motion:reduce) { .entry-wait .native-meter { animation:none } }
@@ -97,14 +108,14 @@
     <section id="startup-status" class="entry-surface" role="status">
       <div class="entry-layout startup-initial">
         <header class="entry-word">
-          <div class="entry-brand"><span class="native-zh">SIGILWRIGHT</span><span class="native-en">法阵工学</span></div>
-          <h1><span class="native-zh">法阵工学</span><span class="native-en">Sigilwright</span></h1>
-          <p class="entry-tag"><span class="native-zh">以几何为文，以星辰为墨</span><span class="native-en">Geometry as script, stars as ink</span></p>
+          <div class="entry-brand"><span data-native-language="zh" lang="en">SIGILWRIGHT</span><span data-native-language="international" lang="zh-CN">法阵工学</span></div>
+          <h1><span data-native-language="zh">法阵工学</span><span data-native-language="international">Sigilwright</span></h1>
+          <p class="entry-tag"><span data-native-language="zh">以几何为文，以星辰为墨</span><span data-native-language="en">Geometry as script, stars as ink</span><span data-native-language="ja">幾何学を文字に、星々をインクに</span><span data-native-language="ru">Геометрия — письмена, звёзды — чернила</span></p>
         </header>
         <div class="entry-controls">
-          <div class="entry-wait"><div class="native-meter"></div><p><span class="native-zh">正在载入启动脚本</span><span class="native-en">Loading the startup script</span></p></div>
-          <p class="entry-error" role="alert"><span class="native-zh">启动脚本加载失败。</span><span class="native-en">The startup script failed to load.</span></p>
-          <a class="native-retry" href=""><span class="native-zh">重新载入</span><span class="native-en">Reload</span></a>
+          <div class="entry-wait"><div class="native-meter"></div><p><span data-native-language="zh">正在载入启动脚本</span><span data-native-language="en">Loading the startup script</span><span data-native-language="ja">起動スクリプトを読み込んでいます</span><span data-native-language="ru">Загрузка скрипта запуска</span></p></div>
+          <p class="entry-error" role="alert"><span data-native-language="zh">启动脚本加载失败。</span><span data-native-language="en">The startup script failed to load.</span><span data-native-language="ja">起動スクリプトを読み込めませんでした。</span><span data-native-language="ru">Не удалось загрузить скрипт запуска.</span></p>
+          <a class="native-retry" href=""><span data-native-language="zh">重新载入</span><span data-native-language="en">Reload</span><span data-native-language="ja">再読み込み</span><span data-native-language="ru">Перезагрузить</span></a>
         </div>
       </div>
     </section>

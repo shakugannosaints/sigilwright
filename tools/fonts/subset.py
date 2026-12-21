@@ -1,4 +1,4 @@
-"""Subset the four UI fonts to the glyphs actually used by the game.
+"""Subset the UI fonts to the glyphs used by the game.
 
 Requires fonttools[woff]. Run after changing copy:
   python tools/fonts/subset.py --font-src <full-font-directory>
@@ -10,8 +10,9 @@ import argparse, json, os, shutil, subprocess, sys, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--font-src', default=os.environ.get('FONT_SRC'), help='Directory containing full source TTF fonts')
-parser.add_argument('--fonts', nargs='+', choices=['sans', 'serif', 'latin', 'mono'], default=['sans', 'serif', 'latin', 'mono'])
-parser.add_argument('--check', action='store_true', help='Check Chinese glyph coverage without changing fonts')
+font_keys = ['sans', 'serif', 'latin', 'mono', 'ja-sans', 'ja-serif', 'ru-sans', 'ru-serif']
+parser.add_argument('--fonts', nargs='+', choices=font_keys, default=font_keys)
+parser.add_argument('--check', action='store_true', help='Check locale glyph coverage without changing fonts')
 args = parser.parse_args()
 SRC = args.font_src
 OUT = os.path.join(ROOT, 'src/ui/styles/fonts')
@@ -23,24 +24,65 @@ for catalog in ['zh-CN.json', 'en-US.json']:
     dict_ = json.load(open(os.path.join(ROOT, 'src/i18n', catalog), encoding='utf8'))
     for v in dict_.values():
         chars |= set(v)
+localized_source = set()
 for base, _, files in os.walk(os.path.join(ROOT, 'src')):
     for f in files:
         if f.endswith(('.ts', '.tsx')):
-            s = open(os.path.join(base, f), encoding='utf8').read()
-            chars |= set(ch for ch in s if ord(ch) > 0x7F)
+            with open(os.path.join(base, f), encoding='utf8') as source:
+                for line in source:
+                    selected = localized_source if any('\u3040' <= ch <= '\u30ff' for ch in line) else chars
+                    selected.update(ch for ch in line if ord(ch) > 0x7F)
 # Chinese number units used by the formatter.
 chars |= set('万亿兆京垓秭穰沟涧正载极')
 text = ''.join(sorted(chars))
 print('glyphs:', len(text))
 
+def catalog_chars(paths):
+    result = set()
+    for path in paths:
+        with open(os.path.join(ROOT, path), encoding='utf8') as source:
+            for value in json.load(source).values():
+                result.update(value)
+    return result
+
+
+def ja_char(ch):
+    return '\u3040' <= ch <= '\u30ff' or '\u3400' <= ch <= '\u9fff'
+
+
+ja = set(chr(cp) for cp in range(0x20, 0x7f)) | set('々〆〇ー・、。！？［］「」『』【】（）〜～：；…−·%')
+if {'ja-sans', 'ja-serif'} & set(args.fonts):
+    ja |= catalog_chars(['src/i18n/ja-JP.json', 'src/ui/title/releases.ja.json'])
+    # Inline strings from different locales may share the same source line.
+    ja_required = {ch for ch in ja if ja_char(ch)}
+    ja_required |= {ch for ch in localized_source if '\u3040' <= ch <= '\u30ff'}
+    ja |= {ch for ch in localized_source if ja_char(ch)}
+    ja |= {chr(cp) for cp in range(0x3041, 0x3100) if chr(cp).isalpha()}
+else:
+    ja_required = set()
+ru = {chr(cp) for cp in range(0x0400, 0x0530)}
+ru_required = set('АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя')
+if {'ru-sans', 'ru-serif'} & set(args.fonts):
+    ru_required |= {ch for ch in catalog_chars(['src/i18n/ru-RU.json', 'src/ui/title/releases.ru.json']) if ch in ru}
+
 if args.check:
     from fontTools.ttLib import TTFont
-    required = {ord(ch) for ch in chars if 0x3400 <= ord(ch) <= 0x9FFF}
+    zh_required = {ch for ch in chars if '\u3400' <= ch <= '\u9fff'}
+    checks = [
+        ('sans', 'NotoSansSC.subset.woff2', zh_required),
+        ('serif', 'NotoSerifSC.subset.woff2', zh_required),
+        ('ja-sans', 'NotoSansJP.subset.woff2', ja_required),
+        ('ja-serif', 'NotoSerifJP.subset.woff2', ja_required),
+        ('ru-sans', 'NotoSansJP.cyrillic.woff2', ru_required),
+        ('ru-serif', 'NotoSerifJP.cyrillic.woff2', ru_required),
+    ]
     failed = False
-    for name in ['NotoSansSC.subset.woff2', 'NotoSerifSC.subset.woff2']:
+    for key, name, required in checks:
+        if key not in args.fonts:
+            continue
         with TTFont(os.path.join(OUT, name)) as font:
-            missing = required - font.getBestCmap().keys()
-        print(name, 'missing Chinese glyphs:', len(missing))
+            missing = {ord(ch) for ch in required} - font.getBestCmap().keys()
+        print(name, 'missing locale glyphs:', len(missing))
         if missing:
             print(' '.join(f'U+{cp:04X}' for cp in sorted(missing)))
             failed = True
@@ -54,11 +96,18 @@ JOBS = [
     ('Cormorant.ttf', 'Cormorant.subset.woff2', ''.join(chr(c) for c in range(0x20, 0x7F)) + '·—–’“”'),
     ('JetBrainsMono.ttf', 'JetBrainsMono.subset.woff2', ''.join(chr(c) for c in range(0x20, 0x7F)) + '·—–×÷±≈≤≥→←↑↓√∞π°′″²³ⁿ₁₂₃∠%'),
 ]
+JOBS += [
+    ('NotoSansJP.ttf', 'NotoSansJP.subset.woff2', ''.join(sorted(ja))),
+    ('NotoSerifJP.ttf', 'NotoSerifJP.subset.woff2', ''.join(sorted(ja))),
+    ('NotoSansJP.ttf', 'NotoSansJP.cyrillic.woff2', ''.join(sorted(ru))),
+    ('NotoSerifJP.ttf', 'NotoSerifJP.cyrillic.woff2', ''.join(sorted(ru))),
+]
+
 scratch = os.environ.get('FONT_TEMP', 'F:/temp/codex' if os.name == 'nt' else tempfile.gettempdir())
 os.makedirs(scratch, exist_ok=True)
 with tempfile.TemporaryDirectory(prefix='sw-fonts-', dir=scratch) as tmp:
     from fontTools.ttLib import TTFont
-    for key, (src, dst, t) in zip(['sans', 'serif', 'latin', 'mono'], JOBS):
+    for key, (src, dst, t) in zip(font_keys, JOBS):
         if key not in args.fonts:
             continue
         tf = os.path.join(tmp, 'glyphs.txt')

@@ -3,6 +3,8 @@ Third-party assets bundled with 法阵工学 · Sigilwright
 Fonts (SIL Open Font License 1.1, https://openfontlicense.org), subset by tools/fonts/subset.py:
 - Noto Sans SC — Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
 - Noto Serif SC — Copyright 2017-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'.
+- Noto Sans JP — Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. See NotoSansJP-OFL.txt.
+- Noto Serif JP — Copyright 2012 Google Inc. See NotoSerifJP-OFL.txt.
 - Cormorant Garamond — Copyright 2015 The Cormorant Project Authors.
 - JetBrains Mono — Copyright 2020 The JetBrains Mono Project Authors.
 

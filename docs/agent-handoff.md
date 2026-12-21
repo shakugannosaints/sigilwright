@@ -512,15 +512,15 @@ Shell 首次启动现在通过 `shellCacheSeed` 将入场已准备的缓存交�
 
 ## 界面本地化
 
-`src/i18n` 提供简体中文与英文，默认沿用中文。语言存于独立设置 `sigilwright.settings.v1.locale`，不进入游戏存档、解算上下文或几何缓存键。修改设置后 `setLocale` 通知展示层，更新 HTML lang 与标题；组件用 `useLocale` 订阅，含翻译文字的 memo 必须依赖 locale，不能用语言给整个界面换 key，否则会丢失草稿、选区和未提交输入。语言切换清理旧提示窗口，页面搜索按新语言重建文本索引。
+`src/i18n` 提供简体中文、英文、日语和俄语。语言存于独立设置 `sigilwright.settings.v1.locale`，不进入游戏存档、解算上下文或几何缓存键。日语和俄语的主词库及历史公告按语言加载，读完词库后再提交切换。`setLocale` 通知展示层，更新 HTML lang 与标题；组件用 `useLocale` 订阅，含翻译文字的 memo 必须依赖 locale，不能用语言给整个界面换 key，否则会丢失草稿、选区和未提交输入。语言切换清理旧提示窗口，页面搜索按新语言重建文本索引。
 
-两份 JSON 的键与参数名须一致；手机 `.m` 文案仍优先使用触摸版本。新文案优先用语义键，`ui.text.*` 是既有硬编码与历史公告的迁移键。`localizeText` 仅供阶段工程及历史公告，并处理三种生成的工程元数据模板；禁止传入玩家名称或铭文内容。名词浮窗使用固定翻译键，避免同一中文对应多个英文时误译。资源印记和铭文字符保留原字形，英文说明解释其含义。UI 时长使用 i18n 的 `fmtDuration`，底层时间取整与游戏逻辑不变。
+四份 JSON 的键与参数名须一致；手机 `.m` 文案仍优先使用触摸版本。日语和俄语公告词库使用 `releases.en.json` 相同的原文键。新文案优先用语义键，`ui.text.*` 是既有硬编码与历史公告的迁移键。`localizeText` 仅供阶段工程及历史公告，并处理三种生成的工程元数据模板；禁止传入玩家名称或铭文内容。名词浮窗使用固定翻译键，避免同一中文对应多个译文时误译。资源印记和铭文字符保留原字形。UI 时长使用 i18n 的 `fmtDuration`，底层时间取整与游戏逻辑不变。
 
 
 
 几何评分名词统一为“几何品质 P”“曲线贡献”“曲线贡献占比”。图录的指定方法贡献按本层阵律增益计算，不复用归一的移除曲线差值基准。工坊、曲线研究前置与归一面板通过 `kit/calculations.curveRequirementText` 共用 `curve.requirements`，门槛从 `unity.designP` 读取并传入各文案的 `requirements` 参数；重叠帮助通过 `overlapHelpText` 读取实际规则常量，不能另写一套数字。
 
-检查 `tests/localization.test.ts`、`tests/i18n.test.ts`、`tests/glossary.test.tsx`、`tests/terminology.test.ts`；字体子集读取两份词库。浏览器验收入口 `tests/fixtures/localization.html` 使用内存游戏存档，仅将测试设置存于专用 sessionStorage 键，可验证刷新记忆而不接触玩家存档。
+检查 `tests/localization.test.ts`、`tests/i18n.test.ts`、`tests/glossary.test.tsx`、`tests/terminology.test.ts` 和 `tests/release-notes.test.tsx`。`tools/fonts/subset.py --check` 验证简中、日语和西里尔字形覆盖。日语／俄语子集均使用 Google Fonts 的 `NotoSansJP.ttf`、`NotoSerifJP.ttf`，以 `--fonts ja-sans ja-serif ru-sans ru-serif` 重建。浏览器验收入口 `tests/fixtures/localization.html` 使用内存游戏存档，仅将测试设置存于专用 sessionStorage 键。Steam 商店与成就译文见 `docs/localization/steam-ja.md`、`docs/localization/steam-ru.md`。
 
 - 工坊 `solveEnabled` 是持久草稿开关；关闭时停几何、经济、提示和图库 Worker，保存不启动补算。`Design.unresolved` 是持久使用门禁，`designReady` 按引用图检查子阵且有限访问循环；未解算不参与生产、阵位和进度作品评分。蓝图卡片用 `cfg.solveHeld` 保留强制关闭，几何与经济预览都匹配后 `completeDesignSolve` 接受精确保存文档并复用 Worker 标量结果，完成后仍需手动开卡片。引用图的使用门禁与手动解算分开，互相引用的未解算作品可逐个解算，全部完成后才可启用。构建使用 Vite 8 原生 Oxc 与独立依赖 chunk，移除 Terser；仅 Worker 使用 ASCII 字面量转义来降低 gzip 体积，浏览器目标与体积预算保持原值。旧存档缺字段沿用已解算与默认开启。
 

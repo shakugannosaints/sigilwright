@@ -17,6 +17,7 @@ import { activeSaveSlot, cancelSaveLoading, markSavesLoading, rawSaveBackup, sto
 import type { StartupGuard } from './startupGuard'
 import { desktop } from './desktop'
 import { checkpointSteamCloud } from './steamCloud'
+import { setLocale } from '../i18n'
 
 export class StartupBoundary extends Component<{guard:StartupGuard;children:ReactNode},{failed:boolean}> {
   state={failed:false}
@@ -36,6 +37,9 @@ export function mountGame(guard:StartupGuard):void {
     if(failedRoot)queueMicrotask(()=>{try{failedRoot.unmount()}finally{stopLoop()}})
   },backup:()=>rawSaveBackup(activeSaveSlot()),beforeClear:stopForSiteDataClear})
   if(guard.failed)return
+  const locale=useUI.getState().settings.locale
+  setLocale(locale)
+  desktop?.setLocale?.(locale)
   useDevice.getState().setPref(useUI.getState().settings.layout)
   installDeviceWatch();installLongPress()
   markSavesLoading()

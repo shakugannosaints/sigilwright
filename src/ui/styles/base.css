@@ -4,6 +4,10 @@
    ───────────────────────────────────────────────────────────── */
 @font-face { font-family: 'SW Sans'; src: url('./fonts/NotoSansSC.subset.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
 @font-face { font-family: 'SW Serif'; src: url('./fonts/NotoSerifSC.subset.woff2') format('woff2'); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: 'SW Sans'; src: url('./fonts/NotoSansJP.cyrillic.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0400-052F; }
+@font-face { font-family: 'SW Serif'; src: url('./fonts/NotoSerifJP.cyrillic.woff2') format('woff2'); font-weight: 200 900; font-display: swap; unicode-range: U+0400-052F; }
+@font-face { font-family: 'SW Sans JP'; src: url('./fonts/NotoSansJP.subset.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: 'SW Serif JP'; src: url('./fonts/NotoSerifJP.subset.woff2') format('woff2'); font-weight: 200 900; font-display: swap; }
 @font-face { font-family: 'SW Latin'; src: url('./fonts/Cormorant.subset.woff2') format('woff2'); font-weight: 300 700; font-display: swap; }
 @font-face { font-family: 'SW Mono'; src: url('./fonts/JetBrainsMono.subset.woff2') format('woff2'); font-weight: 100 800; font-display: swap; }
 
@@ -65,8 +69,10 @@
   --r-2: 6px;
   --r-3: 10px;
 
-  --f-sans: 'SW Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
-  --f-serif: 'SW Serif', 'Songti SC', 'STSong', serif;
+  --f-ui-sans: 'SW Sans';
+  --f-ui-serif: 'SW Serif';
+  --f-sans: var(--f-ui-sans), 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+  --f-serif: var(--f-ui-serif), 'Songti SC', 'STSong', serif;
   --f-latin: 'SW Latin', 'Cormorant Garamond', Georgia, serif;
   --f-mono: 'SW Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
@@ -76,6 +82,21 @@
   --shadow: 0 18px 48px rgba(3, 5, 12, 0.55);
   --topbar-h: calc(52px * var(--font-scale));
   --ui-scale: 1;
+}
+
+html:lang(ja) {
+  --f-ui-sans: 'SW Sans JP', 'Hiragino Sans', 'Yu Gothic', 'SW Sans';
+  --f-ui-serif: 'SW Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', 'SW Serif';
+  --f-latin: 'SW Latin', var(--f-ui-serif), serif;
+  --f-mono: 'SW Mono', var(--f-ui-sans), monospace;
+}
+
+html:lang(ru) {
+  --f-latin: 'SW Latin', 'SW Serif', Georgia, serif;
+}
+
+.language-option:lang(ja) {
+  font-family: 'SW Sans JP', 'Hiragino Sans', 'Yu Gothic', sans-serif;
 }
 
 * { box-sizing: border-box; }

@@ -4,11 +4,14 @@ import { createStartupDiagnostics, diagnosticUrl } from './startupDiagnostics'
 import { createStartupPresentation } from './startupPresentation'
 import { APP_VERSION } from './about'
 import { desktop } from './desktop'
+import { initialLocale, normalizeLocale, type Locale } from '../i18n/locales'
+import { recoveryCopy } from './startupRecoveryCopy'
 interface RecoveryHandlers { stop():void; backup():Promise<unknown>; beforeClear?():void }
 export const STARTUP_TIMEOUT_MS=30_000
 export const GAME_MODULE_TIMEOUT_MS=120_000
 export interface StartupGuard {
   readonly failed:boolean
+  readonly locale:Locale
   phase(name:string):void
   ready():void
   fail(error:unknown):void
@@ -41,52 +44,13 @@ export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
   let failureReport:ReturnType<typeof observations.snapshot>['errors'][number]|undefined
   let observedFailure=false,settings:Record<string,unknown>={}
   let backupControl:HTMLButtonElement|undefined,backupNote:HTMLParagraphElement|undefined
-  let en=false
-  try {settings=JSON.parse(localStorage.getItem('sigilwright.settings.v1')??'{}')??{};en=settings.locale==='en-US'} catch(error){observations.record(error,'settings-read',undefined,'settings-unavailable')}
-  const words=en?{
-    loading:'Starting the game…',slowLoading:'Game resources are still loading. Keep waiting or reload the page.',moduleTimeout:'Game resource loading timed out after 120 seconds. Reload the page or try another network.',title:'The game could not finish starting',runtimeTitle:'The game stopped unexpectedly',
-    help:'Download a save backup and diagnostic details when reporting this problem.',resourceHelp:'Reload the page or try another network. Include diagnostic details when reporting the problem.',advanced:'Advanced recovery',manual:'The download could not start. Copy the diagnostic details below.',
-    clear:'Clear game data',clearWarning:'This feature will permanently delete all your save data',
-    clearHelp:'This removes all Sigilwright save slots, browser backups, settings and geometry cache. Other website data and Service Workers are kept. Export backups and close other game tabs first. The page reloads after clearing.',
-    clearing:'Clearing game data…',clearWaiting:'Clearing has not finished. A database deletion request is still pending and may complete later. Close other game tabs and wait. Do not import or create saves yet.',
-    clearBlocked:'Clearing is incomplete. The pending deletion request has ended; you can retry. Some game data may already have been deleted.',
-    clearFailed:'Clearing is incomplete. Some data may already have been deleted. Check browser storage permissions or clear website data in browser settings.',
-    retry:'Reload',backup:'Back up original save',diagnostic:'Download diagnostic details',slot:'Save slot',switch:'Reload with this slot',
-    unavailable:'The save reader is unavailable. Diagnostic details do not contain your save.',timeout:'Startup timed out. No usable interface appeared within 30 seconds.',
-    pending:'Preparing backup…',backupFailed:'Backup failed. Copy the diagnostic details below. Only delete website data when you have no other options.',
-  }:{
-    loading:'正在启动游戏…',slowLoading:'游戏资源仍在加载，可以继续等待或重新载入页面。',moduleTimeout:'游戏资源加载超时（120 秒），请重新载入或切换网络后重试。',title:'游戏启动未完成',runtimeTitle:'游戏运行中断',
-    help:'请先下载存档备份，反馈时附上诊断详情与备份。',resourceHelp:'可以重新载入或切换网络，反馈时请附上诊断详情。',advanced:'高级恢复',manual:'下载未能发起，请复制下方诊断详情。',
-    clear:'清除游戏数据',clearWarning:'该功能会彻底删除你的所有存档数据',
-    clearHelp:'此操作会删除法阵工学的全部存档位、浏览器内备份、设置及几何缓存，保留其他网站数据和 Service Worker。请先导出备份并关闭其他游戏标签页，清除后将重新载入。',
-    clearing:'正在清除游戏数据…',clearWaiting:'清理尚未结束：仍有数据库删除请求等待完成，之后仍可能删除该数据库。请关闭其他游戏标签页并等待，待删除请求结束后再导入或新建存档。',
-    clearBlocked:'清除未完成，等待中的删除请求已结束，可以重试。部分游戏数据可能已被删除。',
-    clearFailed:'清除未完成，部分数据可能已被删除。请检查浏览器存储权限，或在浏览器设置中清除网站数据。',
-    retry:'重新载入',backup:'备份原始存档',diagnostic:'下载诊断详情',slot:'存档位',switch:'使用此存档位重新载入',
-    unavailable:'存档读取模块尚不可用。诊断详情不包含存档。',timeout:'启动超时，30 秒内未显示可用界面。',
-    pending:'正在准备备份…',backupFailed:'备份未完成，请复制下方诊断详情。仅在你没有其他办法时删除网站数据。',
-  }
-  if (desktop) Object.assign(words, en ? {
-    slowLoading:'The game is still starting.', moduleTimeout:'The game could not load its local resources.',
-    resourceHelp:'Try starting the game again. Save the diagnostic report if the error persists.',
-    retry:'Retry startup', switch:'Restart with this slot', diagnostic:'Save diagnostic report',
-    clear:'Reset local game data', clearHelp:'This deletes every local save slot, local backup, setting and geometry cache for Sigilwright. Export your backups first.',
-    clearWaiting:'A local database deletion is pending. Wait for it to finish before importing or creating saves.',
-    clearFailed:'The reset did not finish. Check that the game can write to its local data folder.',
-    backupFailed:'The backup could not be prepared. Copy the diagnostic details below.',
-  } : {
-    slowLoading:'游戏仍在启动。', moduleTimeout:'无法加载本地游戏资源。',
-    resourceHelp:'请重试启动。如果问题持续，请保存诊断报告。',
-    retry:'重试启动', switch:'使用此存档位重启', diagnostic:'保存诊断报告',
-    clear:'重置本机游戏数据', clearHelp:'此操作会删除法阵工学的全部本机存档位、备份、设置和几何缓存。请先导出备份。',
-    clearWaiting:'本机数据仍在清理。请等待完成后再导入或新建存档。',
-    clearFailed:'重置未完成。请检查游戏能否写入本机数据目录。',
-    backupFailed:'备份未完成，请复制下方诊断详情。',
-  })
+  try {settings=JSON.parse(localStorage.getItem('sigilwright.settings.v1')??'{}')??{}} catch(error){observations.record(error,'settings-read',undefined,'settings-unavailable')}
+  const locale=initialLocale(settings.locale)
+  let words=recoveryCopy(locale,!!desktop)
   const panel=document.getElementById('startup-status')??document.body.appendChild(document.createElement('section'))
   panel.id='startup-status'
   const fontScale=typeof settings.fontScale==='number'&&Number.isFinite(settings.fontScale)?settings.fontScale:1
-  const presentation=createStartupPresentation(panel,en?'en':'zh',fontScale,settings.reduceMotion===true)
+  let presentation=createStartupPresentation(panel,locale,fontScale,settings.reduceMotion===true)
   let surface:HTMLElement=presentation.footer
   const update=()=>{if(!failed&&!mounted&&!document.hidden)presentation.update(phases[phases.length-1]?.name??'',observations.assets(),observations.elapsedMs(),slowModule)}
   update()
@@ -113,7 +77,7 @@ export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
   }
   const reportControls=()=>{
     const report=document.createElement('details');report.className='startup-report'
-    const summary=document.createElement('summary');summary.textContent=en?'Diagnostic details':'诊断详情'
+    const summary=document.createElement('summary');summary.textContent=words.summary
     const text=document.createElement('textarea');text.readOnly=true;text.setAttribute('aria-label',summary.textContent)
     report.append(summary,text);surface.append(report)
     const refresh=()=>{text.value=JSON.stringify(makeDiagnostic(),null,2)}
@@ -171,6 +135,7 @@ export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
   window.addEventListener('error',onError,true);window.addEventListener('unhandledrejection',onRejection)
   const guard:StartupGuard={
     get failed(){return failed},
+    locale,
     phase(name){
       if(failed)return
       if(name==='game-module-loaded'){
@@ -190,6 +155,11 @@ export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
       if(host){host.hidden=true;host.inert=true;host.setAttribute('aria-hidden','true')}
       try {handlers?.stop()} catch {/* A broken app cannot break the recovery controls. */}
       console.error('[startup]',error)
+      const activeLocale=mounted&&document.documentElement ? normalizeLocale(document.documentElement.lang) : locale
+      if(activeLocale!==locale){
+        words=recoveryCopy(activeLocale,!!desktop)
+        presentation=createStartupPresentation(panel,activeLocale,fontScale,settings.reduceMotion===true)
+      }
       panel.hidden=false;panel.setAttribute('role','alert');surface=presentation.fail(phases[phases.length-1]?.name??'',failureReport?.atMs??observations.elapsedMs());controls.length=0
       const heading=document.createElement('h1');heading.textContent=mounted?words.runtimeTitle:words.title;surface.append(heading)
       const help=document.createElement('p');help.textContent=handlers?words.help:words.resourceHelp;surface.append(help)

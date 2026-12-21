@@ -39,6 +39,7 @@
   backdrop-filter: blur(14px);
 }
 .m-nav .tb-tab { flex: 1 0 auto; min-width: 3.25rem; flex-direction: column; justify-content: center; gap: 3px; padding: 0 6px; height: auto; font-size: .65625rem; letter-spacing: 0.12em; }
+:root:lang(ru) .m-nav .tb-tab { letter-spacing: 0.04em; }
 .m-nav { overflow-x: auto; scrollbar-width: none; }
 .m-nav .tb-tab-label { display: inline !important; }
 .m-nav .tb-tab.on::after { left: 30%; right: 30%; top: -1px; bottom: auto; }

@@ -49,7 +49,7 @@ export function ReleaseNotes() {
   const [page, setPage] = useState(0)
   const release = useMemo(() => localizeRelease(releases[page]), [page, locale])
   const noticeTitle = 'noticeTitle' in release ? release.noticeTitle : t('ui.text.948ceaea77')
-  const communityUrl = getLocale() === 'en-US' ? COMMUNITY_DISCORD_URL : COMMUNITY_QQ_URL
+  const communityUrl = getLocale() === 'zh-CN' ? COMMUNITY_QQ_URL : COMMUNITY_DISCORD_URL
   return <article className="release-notes" aria-labelledby="release-title">
     <header className="release-header">
       <div className="release-heading">

@@ -30,6 +30,8 @@ import { RELEASE_5000 } from '../src/ui/title/release5000'
 import { RELEASE_118 } from '../src/ui/title/release118'
 import { setLocale } from '../src/i18n'
 import { localizeReleaseText } from '../src/ui/title/releaseText'
+import { getExtendedCatalog, loadExtendedCatalog } from '../src/i18n/extendedCatalogs'
+import english from '../src/ui/title/releases.en.json'
 
 describe('0.5.0.0 release announcement', () => {
   it('does not advertise the withdrawn boundary and infinity content', () => {
@@ -115,6 +117,18 @@ describe('0.5.0.0 release announcement', () => {
       expect(html).toContain(localizeReleaseText(RELEASE_5000.notice))
       expect(html.match(/role="note"/g)).toHaveLength(1)
       expect(html).not.toMatch(/\p{Script=Han}/u)
+    } finally { setLocale('zh-CN') }
+  })
+
+  it.each(['ja-JP', 'ru-RU'] as const)('loads the complete release archive for %s', async locale => {
+    await loadExtendedCatalog(locale)
+    const translated = getExtendedCatalog(locale)!.releases
+    expect(Object.keys(translated).sort()).toEqual(Object.keys(english).sort())
+    for (const [key, value] of Object.entries(translated)) expect(value.trim(), key).not.toBe('')
+    setLocale(locale)
+    try {
+      expect(localizeReleaseText(RELEASE_5000.intro)).toBe(translated[RELEASE_5000.intro])
+      expect(renderToStaticMarkup(<ReleaseNotes />)).toContain(translated[RELEASE_5000.intro])
     } finally { setLocale('zh-CN') }
   })
 })

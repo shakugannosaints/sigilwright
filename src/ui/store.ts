@@ -14,6 +14,9 @@ import { setLocale, normalizeLocale, type Locale } from '../i18n'
 import { normalizePanels, type PanelPreferences } from './kit/panelLayout'
 import { normalizeReadingZoom, type ReadingZoom } from './kit/wheelGesture'
 import { applySkin, normalizeSkin, SETTINGS_KEY, type Skin } from './skin'
+import { desktop } from './desktop'
+import { loadExtendedCatalog } from '../i18n/extendedCatalogs'
+import { initialLocale } from '../i18n/locales'
 
 export type View = 'title' | 'blueprint' | 'studio' | 'ley' | 'album' | 'codex' | 'library' | 'stars'
 export type SettingsTab = 'general' | 'visuals' | 'play' | 'controls' | 'save' | 'stats' | 'about' | 'speedrun'
@@ -82,17 +85,18 @@ export const MAX_TOASTS = 3
 /** Phones keep the stack short so the canvas stays in view. */
 export const MAX_TOASTS_PHONE = 2
 const defaults: Settings = { locale: 'zh-CN', skin: 'default', music: 0.55, sfx: 0.7, reduceMotion: false, cursorStyle: 'sigil', uiScale: 1, fontScale: 1, numberFormat: 'scientific', geometrySound: true, guide: true, promptKindChange: true, performanceWarnings: true, preciseOfflineSettlement: false, sigilPreviews: true, wikiPreviews: true, layout: 'auto', perf: 'auto', buyQty: 1, buyLevel: '10', blueprintSnap: false, resourceOrder: [], resourceBarCollapsed: false, panels: {}, readingZoom: {} }
+let languageRequest = 0
 
 function loadSettings(): Settings {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY)
     if (raw) {
       const parsed = JSON.parse(raw)
-      return { ...defaults, ...parsed, skin: normalizeSkin(parsed.skin), locale: normalizeLocale(parsed.locale), cursorStyle: parsed.cursorStyle === 'system' ? 'system' : 'sigil', fontScale: normalizeFontScale(parsed.fontScale), wikiPreviews: parsed.wikiPreviews !== false, resourceBarCollapsed: parsed.resourceBarCollapsed === true, panels: normalizePanels(parsed.panels), readingZoom: normalizeReadingZoom(parsed.readingZoom) }
+      return { ...defaults, ...parsed, skin: normalizeSkin(parsed.skin), locale: initialLocale(parsed.locale), cursorStyle: parsed.cursorStyle === 'system' ? 'system' : 'sigil', fontScale: normalizeFontScale(parsed.fontScale), wikiPreviews: parsed.wikiPreviews !== false, resourceBarCollapsed: parsed.resourceBarCollapsed === true, panels: normalizePanels(parsed.panels), readingZoom: normalizeReadingZoom(parsed.readingZoom) }
     }
   } catch { /* defaults */ }
   const prefersReduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
-  return { ...defaults, reduceMotion: prefersReduced }
+  return { ...defaults, locale: initialLocale(), reduceMotion: prefersReduced }
 }
 
 interface UIState {
@@ -153,6 +157,7 @@ export const useUI = create<UIState>((set, get) => ({
   resumeStudio: () => withPreparedGame(()=>set(s => ({ view: 'studio', prevView: s.view === 'studio' ? s.prevView : s.view, studioDesign: game.state.studioDraft?.designId, studioResume: true, studioNonce: s.studioNonce + 1 }))),
   setModal: m => set({ modal: m }),
   setSettings: p => {
+    if (p.locale !== undefined) languageRequest++
     const settings = { ...get().settings, ...p, locale: normalizeLocale(p.locale ?? get().settings.locale), fontScale: normalizeFontScale(p.fontScale ?? get().settings.fontScale), panels: normalizePanels(p.panels ?? get().settings.panels), readingZoom: normalizeReadingZoom(p.readingZoom ?? get().settings.readingZoom) }
     try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)) }
     catch (error) {
@@ -161,6 +166,7 @@ export const useUI = create<UIState>((set, get) => ({
     }
     if (settings.skin !== get().settings.skin) applySkin(settings.skin)
     setLocale(settings.locale)
+    if (p.locale !== undefined) desktop?.setLocale?.(settings.locale)
     set({ settings })
   },
   toast: t => {
@@ -218,6 +224,12 @@ useUI.subscribe((s, prev) => {
 })
 
 setLocale(useUI.getState().settings.locale)
+
+export async function changeLanguage(locale: Locale): Promise<void> {
+  const request = ++languageRequest
+  await loadExtendedCatalog(locale)
+  if (request === languageRequest) useUI.getState().setSettings({ locale })
+}
 setNumberFormat(useUI.getState().settings.numberFormat)
 useUI.subscribe(s => setNumberFormat(s.settings.numberFormat))
 export const numberFormat = () => useUI.getState().settings.numberFormat

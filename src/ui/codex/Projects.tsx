@@ -182,7 +182,7 @@ function ProjectRow({ project, progress, onPick }: {
 }
 
 function SubarrayWorkbench() {
-  useLocale()
+  const locale = useLocale()
   const [open, setOpen] = useState(false)
   const [notice, setNotice] = useState(''), [root, setRoot] = useState('')
   const policy = game.subTransfer(), depth = game.economicSubDepth()
@@ -195,7 +195,7 @@ function SubarrayWorkbench() {
   return <details className="project-queue" onToggle={e => setOpen(e.currentTarget.open)}><summary>{t('ui.text.871cfa7817')}{depth}{t('ui.text.d9ed326b27')}{policy.power === 1 ? t('rs.sub.full') : t('ui.text.f8a2d3c9b5', { p0: fmt(policy.reference), p1: policy.power })}</summary>
     {open && <>
     <p className="dim">{t('projects.sub.layers', { n: depth })}</p>
-    <p className="dim">{t('ui.text.0b5e5288ad')}{coupling}。{policy.coupling !== 'legacy' && t('ui.text.84ddddaddf')}</p>
+    <p className="dim">{t('ui.text.0b5e5288ad')}{coupling}{locale === 'zh-CN' || locale === 'ja-JP' ? '。' : '. '}{policy.coupling !== 'legacy' && t('ui.text.84ddddaddf')}</p>
     {examples.filter(([, , ready]) => ready).map(([kind, label]) => <button className="btn small" key={kind} onClick={() => {
       const ids = createSubarraySample(game, kind)
       game.checkUnlocks(); saveNow()

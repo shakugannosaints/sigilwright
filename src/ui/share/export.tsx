@@ -1,4 +1,4 @@
-import { t } from '../../i18n'
+import { getLocale, t } from '../../i18n'
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { DesignPackage } from '../../core/save/designPackage'
 import { exportDesignPackage } from '../../core/save/designPackage'
@@ -9,6 +9,10 @@ import type { NestedUse } from '../sigil/nested'
 import type { AlbumArtwork } from '../album/artwork'
 import serifUrl from '../styles/fonts/NotoSerifSC.subset.woff2?url'
 import sansUrl from '../styles/fonts/NotoSansSC.subset.woff2?url'
+import jaSerifUrl from '../styles/fonts/NotoSerifJP.subset.woff2?url'
+import jaSansUrl from '../styles/fonts/NotoSansJP.subset.woff2?url'
+import ruSerifUrl from '../styles/fonts/NotoSerifJP.cyrillic.woff2?url'
+import ruSansUrl from '../styles/fonts/NotoSansJP.cyrillic.woff2?url'
 import { SHARE_PALETTES, shareSize, SigilCard, type ShareStyle } from './presentation'
 import type { ShareSource } from './source'
 
@@ -49,22 +53,38 @@ export function shareSvg(source: ShareSource, style: ShareStyle, artwork = artwo
   return style.transparent ? artwork : artwork.replace('</defs>', `</defs><rect x="${-source.art.frame.radius}" y="${-source.art.frame.radius}" width="${2 * source.art.frame.radius}" height="${2 * source.art.frame.radius}" fill="${SHARE_PALETTES[style.palette].background}"/>`)
 }
 
-let fonts: Promise<string> | undefined
-const embeddedFonts = () => fonts ??= Promise.all([serifUrl, sansUrl].map(async url => {
-  const response = await fetch(url)
-  if (!response.ok) throw new Error('Share font unavailable')
-  const blob = await response.blob()
-  return new Promise<string>((resolve, reject) => {
-    const reader = new FileReader(); reader.onload = () => resolve(String(reader.result)); reader.onerror = () => reject(reader.error)
-    reader.readAsDataURL(blob)
-  })
-})).then(([serif, sans]) => `<style>@font-face{font-family:'SW Serif';src:url('${serif}') format('woff2');font-weight:200 900}@font-face{font-family:'SW Sans';src:url('${sans}') format('woff2');font-weight:100 900}</style>`)
-  .catch(error => { fonts = undefined; throw error })
+const fontData = new Map<string, Promise<string>>()
+function loadFont(url: string): Promise<string> {
+  const cached = fontData.get(url)
+  if (cached) return cached
+  const data = fetch(url).then(async response => {
+    if (!response.ok) throw new Error('Share font unavailable')
+    const blob = await response.blob()
+    return new Promise<string>((resolve, reject) => {
+      const reader = new FileReader()
+      reader.onload = () => resolve(String(reader.result)); reader.onerror = () => reject(reader.error)
+      reader.readAsDataURL(blob)
+    })
+  }).catch(error => { fontData.delete(url); throw error })
+  fontData.set(url, data)
+  return data
+}
+
+async function embeddedFonts(locale: ReturnType<typeof getLocale>, card: string): Promise<string> {
+  const fonts = [{ family: 'SW Serif', url: serifUrl, weight: '200 900' }, { family: 'SW Sans', url: sansUrl, weight: '100 900' }]
+  if (locale === 'ja-JP') fonts.push({ family: 'SW Serif JP', url: jaSerifUrl, weight: '200 900' }, { family: 'SW Sans JP', url: jaSansUrl, weight: '100 900' })
+  if (locale === 'ru-RU' || /[\u0400-\u052f]/.test(card)) fonts.push({ family: 'SW Serif', url: ruSerifUrl, weight: '200 900' }, { family: 'SW Sans', url: ruSansUrl, weight: '100 900' })
+  const css = await Promise.all(fonts.map(async ({ family, url, weight }) => {
+    const range = url === ruSerifUrl || url === ruSansUrl ? ';unicode-range:U+0400-052F' : ''
+    return `@font-face{font-family:'${family}';src:url('${await loadFont(url)}') format('woff2');font-weight:${weight}${range}}`
+  }))
+  return `<style>${css.join('')}</style>`
+}
 
 export async function exportShareSvg(source: ShareSource, style: ShareStyle, signal?: AbortSignal): Promise<Blob> {
   check(signal); await yieldTask(signal)
   let svg = shareSvg(source, style)
-  if (style.layout === 'card') svg = svg.replace('<defs>', `<defs>${await embeddedFonts()}`)
+  if (style.layout === 'card') svg = svg.replace('<defs>', `<defs>${await embeddedFonts(getLocale(), svg)}`)
   check(signal)
   return new Blob([svg], { type: 'image/svg+xml;charset=utf-8' })
 }
@@ -75,8 +95,8 @@ export async function exportSharePng(source: ShareSource, style: ShareStyle, bit
   canvas.width = size.width; canvas.height = size.height
   try {
     if (style.layout === 'card') {
-      const plate = renderToStaticMarkup(<SigilCard source={source} style={style} artwork={<image x="48" y="180" width="654" height="654" href={bitmap.href} />} />)
-        .replace('<defs>', `<defs>${await embeddedFonts()}`)
+      const card = renderToStaticMarkup(<SigilCard source={source} style={style} artwork={<image x="48" y="180" width="654" height="654" href={bitmap.href} />} />)
+      const plate = card.replace('<defs>', `<defs>${await embeddedFonts(getLocale(), card)}`)
       image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(plate)}`
     } else image.src = bitmap.href
     await image.decode(); check(signal); await yieldTask(signal)

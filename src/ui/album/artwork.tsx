@@ -2,7 +2,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import type { AlbumEntry } from '../../core/economy/types'
 import type { SigilDoc } from '../../core/sigil/types'
 import { fmtQuality } from '../../core/math/format'
-import { t } from '../../i18n'
+import { getLocale, t } from '../../i18n'
 import { SIGIL_APPEARANCE as A } from '../sigil/appearance'
 import { bitmapIdentity, BitmapContents, nestedBitmaps, rasterSvg, svgImage, type Bitmap } from '../sigil/bitmap'
 import { INS_BAND, INS_VIEW_R, InscriptionRing } from '../sigil/InscriptionRing'
@@ -117,8 +117,12 @@ export function renderAlbumArtwork(art: AlbumArtwork, pixels: number, colors: Ma
 /** A presentation plate, rendered afresh from curves rather than upscaled previews. */
 export async function albumSnapshot(entry: AlbumEntry, art: AlbumArtwork, colors: Map<string, string>, signal?: AbortSignal): Promise<Blob> {
   check(signal)
+  const japanese = getLocale() === 'ja-JP'
+  const titleFont = japanese ? '44px "SW Serif JP", "SW Serif", serif' : '44px "SW Serif", serif'
+  const detailFont = japanese ? '26px "SW Sans JP", "SW Sans", sans-serif' : '26px "SW Sans", sans-serif'
+  const detail = `${t('album.title')} · ${t(`album.stage.${entry.stage ?? 3}`)} · P ${fmtQuality(entry.P)}`
   const bitmap = await renderAlbumArtwork(art, 1792, colors, signal)
-  await document.fonts.ready
+  await Promise.all([document.fonts.load(titleFont, entry.name), document.fonts.load(detailFont, detail)])
   check(signal)
   const canvas = document.createElement('canvas'); canvas.width = canvas.height = ALBUM_EXPORT_PIXELS
   const image = new Image(); image.src = bitmap.href
@@ -131,9 +135,8 @@ export async function albumSnapshot(entry: AlbumEntry, art: AlbumArtwork, colors
     ctx.strokeRect(48, 48, 1952, 1952); ctx.globalAlpha = 1
     ctx.drawImage(image, 128, 72)
     ctx.textAlign = 'center'; ctx.fillStyle = colors.get(A.inkToken) || A.fallbackInk
-    ctx.font = '44px "SW Serif", serif'; ctx.fillText(entry.name, 1024, 1908, 1720)
-    ctx.globalAlpha = .75; ctx.font = '26px "SW Sans", sans-serif'
-    ctx.fillText(`${t('album.title')} · ${t(`album.stage.${entry.stage ?? 3}`)} · P ${fmtQuality(entry.P)}`, 1024, 1956, 1720)
+    ctx.font = titleFont; ctx.fillText(entry.name, 1024, 1908, 1720)
+    ctx.globalAlpha = .75; ctx.font = detailFont; ctx.fillText(detail, 1024, 1956, 1720)
     const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(b => b ? resolve(b) : reject(new Error('Snapshot encode failed')), 'image/png'))
     check(signal)
     return blob

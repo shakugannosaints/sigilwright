@@ -2,29 +2,40 @@ import zh from './zh-CN.json'
 import en from './en-US.json'
 import { useSyncExternalStore } from 'react'
 import { fmtDuration as baseDuration } from '../core/math/format'
+import { getExtendedCatalog } from './extendedCatalogs'
+import { initialLocale, normalizeLocale, type Locale } from './locales'
 
-export type Locale = 'zh-CN' | 'en-US'
-export const normalizeLocale = (value: unknown): Locale => value === 'en-US' ? 'en-US' : 'zh-CN'
-const dictionaries: Record<Locale, Record<string, string>> = { 'zh-CN': zh, 'en-US': en }
+export { normalizeLocale, type Locale } from './locales'
+const chinese: Record<string, string> = zh
+const english: Record<string, string> = en
+const dictionary = (value: Locale): Record<string, string> => value === 'zh-CN' ? chinese : value === 'en-US' ? english : getExtendedCatalog(value)?.messages ?? english
 let locale: Locale = 'zh-CN'
-try { locale = normalizeLocale(JSON.parse(localStorage.getItem('sigilwright.settings.v1') || '{}').locale) } catch { /* Existing saves keep Chinese. */ }
+if (typeof window !== 'undefined') {
+  locale = initialLocale()
+  try { locale = initialLocale(JSON.parse(localStorage.getItem('sigilwright.settings.v1') || '{}')?.locale) } catch { /* Storage is unavailable. */ }
+}
 const listeners = new Set<() => void>()
 const subscribeLocale = (listener: () => void) => { listeners.add(listener); return () => { listeners.delete(listener) } }
 export const getLocale = () => locale
 /** Separator for player-facing lists of translated names. */
-export const listSeparator = (): string => locale === 'en-US' ? ', ' : '、'
+export const listSeparator = (): string => locale === 'zh-CN' || locale === 'ja-JP' ? '、' : ', '
 /** Separate complete reward or condition clauses, rather than names within a list. */
-export const clauseSeparator = (): string => locale === 'en-US' ? '; ' : '；'
+export const clauseSeparator = (): string => locale === 'zh-CN' ? '；' : locale === 'ja-JP' ? '。' : '; '
 /** Presentation only; keep the engine's duration rounding and timing unchanged. */
 export const fmtDuration = (ms: number): string => {
   const value = baseDuration(ms)
-  return locale === 'en-US' ? value.replaceAll('小时', 'h').replaceAll('分', 'min').replaceAll('秒', 's') : value
+  switch (locale) {
+    case 'zh-CN': return value
+    case 'ja-JP': return value.replaceAll(' 小时', '時間').replaceAll(' 分', '分').replaceAll(' 秒', '秒').replaceAll(' ', '')
+    case 'ru-RU': return value.replaceAll('小时', 'ч').replaceAll('分', 'мин').replaceAll('秒', 'с')
+    default: return value.replaceAll('小时', 'h').replaceAll('分', 'min').replaceAll('秒', 's')
+  }
 }
 export function setLocale(value: Locale): void {
   const next = normalizeLocale(value)
   if (typeof document !== 'undefined') {
     document.documentElement.lang = next
-    document.title = dictionaries[next]['game.title']
+    document.title = dictionary(next)['game.title'] ?? english['game.title']
   }
   if (next === locale) return
   locale = next
@@ -45,8 +56,9 @@ let variant: string | null = null
 export const setTextVariant = (v: string | null) => { variant = v }
 /** Translate a key. Parameter values that are themselves keys are translated too. */
 export function t(key: string, params?: TParams): string {
-  const dict = dictionaries[locale]
-  let s = (variant && dict[`${key}.${variant}`]) || dict[key] || (variant && dictionaries['zh-CN'][`${key}.${variant}`]) || dictionaries['zh-CN'][key]
+  const dict = dictionary(locale)
+  const fallback = locale === 'ja-JP' || locale === 'ru-RU' ? english : chinese
+  let s = (variant && dict[`${key}.${variant}`]) || dict[key] || (variant && fallback[`${key}.${variant}`]) || fallback[key]
   if (s === undefined) {
     if (import.meta.env?.DEV && !missing.has(key)) { missing.add(key); console.warn(`[i18n] missing key ${key}`) }
     s = key
@@ -59,8 +71,8 @@ export function t(key: string, params?: TParams): string {
   })
 }
 
-export const hasKey = (key: string) => key in dictionaries['zh-CN']
-export const allKeys = () => Object.keys(dictionaries['zh-CN'])
+export const hasKey = (key: string) => Object.prototype.hasOwnProperty.call(chinese, key)
+export const allKeys = () => Object.keys(chinese)
 
 /** Static definitions and historical prose; player-authored names are never passed here. */
 const sourceKeys = new Map(Object.entries(zh).map(([key, value]) => [value, key]))

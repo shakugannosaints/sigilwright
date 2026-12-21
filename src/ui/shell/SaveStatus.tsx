@@ -1,6 +1,6 @@
 import { Tip } from '../kit/Tip'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { t, useLocale } from '../../i18n'
+import { getLocale, t, useLocale } from '../../i18n'
 import { exportSave } from '../../core/save/save'
 import type { SaveSlotId } from '../../core/save/slots'
 import { activeSaveSlot, cancelSaveLoading, canPlaySave, game, onSaveStatusChanged, rawSaveBackup, retrySave, saveStatus } from '../runtime'
@@ -11,7 +11,7 @@ import { Icon } from '../kit/Icon'
 
 function statusText(status: ReturnType<typeof saveStatus>) {
   return t(status.phase==='saved'&&!status.lastSaved?'save.status.empty':`save.status.${status.phase}`)+
-    (status.lastSaved>0?` · ${t('save.status.last',{time:new Date(status.lastSaved).toLocaleTimeString('zh-CN')})}`:'')
+    (status.lastSaved>0?` · ${t('save.status.last',{time:new Date(status.lastSaved).toLocaleTimeString(getLocale())})}`:'')
 }
 
 export function SaveStatusButton() {

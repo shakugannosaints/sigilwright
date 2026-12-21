@@ -185,10 +185,11 @@ export const GLOSSARY: readonly GlossaryEntry[] = [
 ]
 
 export interface GlossaryPart { text: string; entry?: GlossaryEntry }
-let aliasLocale = getLocale()
-const buildAliases = () => GLOSSARY.flatMap(e => e.aliases.map(text => ({ text, lower: text.toLowerCase(), word: /^[A-Za-z](?:.*[A-Za-z])?$/.test(text), entry: e }))).sort((a, b) => b.text.length - a.text.length)
-let aliases = buildAliases()
-let byLabel = new Map(aliases.map(alias => [alias.lower, alias.entry]))
+let aliasLocale: ReturnType<typeof getLocale> | undefined
+const buildAliases = () => GLOSSARY.flatMap(e => e.aliases.map(text => ({ text, lower: text.toLowerCase(), word: /^[\p{Script=Latin}\p{Script=Cyrillic}](?:.*[\p{Script=Latin}\p{Script=Cyrillic}])?$/u.test(text), entry: e }))).sort((a, b) => b.text.length - a.text.length)
+const wordCharacter = /[\p{Script=Latin}\p{Script=Cyrillic}0-9_]/u
+let aliases: ReturnType<typeof buildAliases> = []
+let byLabel = new Map<string, GlossaryEntry>()
 // Sidebar prose is rendered on the resource ticker. Reuse matches; cap dynamic-value strings in memory.
 const cache = new Map<string, GlossaryPart[]>()
 function refreshAliases() {
@@ -217,7 +218,7 @@ export function glossaryParts(text: string, excluded: readonly string[] = []): G
     const match = aliases.find(a => {
       if (excluded.includes(a.entry.id) || !lower.startsWith(a.lower, i)) return false
       const next = text[i + a.text.length] ?? ''
-      if (a.word) return !/[A-Za-z0-9_]/.test(text[i - 1] ?? '') && !/[A-Za-z0-9_]/.test(next)
+      if (a.word) return !wordCharacter.test(text[i - 1] ?? '') && !wordCharacter.test(next)
       // Single-character resource names stay plain inside ordinary words such as 熔合、潮流、砂金.
       return a.text.length !== 1 || !/\p{Script=Han}/u.test(next) || /[与和的或]/.test(next)
     })

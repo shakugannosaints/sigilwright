@@ -19,6 +19,7 @@ contextBridge.exposeInMainWorld('sigilwrightDesktop', {
   } } : {}),
   fullscreen: enabled => ipcRenderer.invoke('game:fullscreen', enabled),
   isFullscreen: () => ipcRenderer.invoke('game:is-fullscreen'),
+  setLocale: locale => ipcRenderer.send('game:locale', locale),
   quit: () => ipcRenderer.send('game:quit'),
   onPower: listener => ipcRenderer.on('game:power', (_event, state) => listener(state)),
   onQuitRequest: save => {

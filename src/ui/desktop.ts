@@ -1,4 +1,5 @@
 import type { SteamWeekly } from './weekly/steamWeekly'
+import type { Locale } from '../i18n/locales'
 
 interface DesktopHost {
   reconnectSteam?: () => Promise<'unavailable' | 'cancelled' | 'saveFailed' | 'switching'>
@@ -6,6 +7,7 @@ interface DesktopHost {
   cloud?: { read(slot: number): Promise<string | null>; write(slot: number, value: string): Promise<void> }
   fullscreen(enabled: boolean): Promise<boolean>
   isFullscreen(): Promise<boolean>
+  setLocale?(locale: Locale): void
   quit(): void
   onPower(listener: (state: 'suspend' | 'resume') => void): void
   onQuitRequest(save: (stopping: boolean) => Promise<void>): void

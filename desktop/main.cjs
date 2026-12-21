@@ -5,6 +5,7 @@ const { homedir } = require('node:os')
 const { pathToFileURL } = require('node:url')
 const { createSteamBridge } = require('./steam.cjs')
 const { createCloud } = require('./cloud.cjs')
+const { messages, isLocale, systemLocale } = require('./locale.cjs')
 
 const origin = 'sigilwright://game/'
 const root = join(__dirname, '..', 'dist')
@@ -55,12 +56,12 @@ else app.whenReady().then(async () => {
   const steamHelper = join(steamDir, process.platform === 'win32' ? 'SigilwrightSteam.exe' : 'SigilwrightSteam')
   const steam = (existsSync(steamHelper) || launchedBySteam) ? createSteamBridge(steamHelper, installDir) : undefined
   const identifyAccount = steam && !profileArg && launchedBySteam
-  const zh = app.getLocale().startsWith('zh')
-  const title = zh ? '法阵工学' : 'Sigilwright'
+  let locale = isLocale(saved.locale) ? saved.locale : systemLocale(app.getLocale())
+  const initialCopy = messages[locale]
   // Show the native window while Steam identifies the save partition. Only the
   // game view needs to wait for the account, and it uses this same window.
   const win = new BaseWindow({ width, height, x, y, minWidth: Math.min(840, width), minHeight: Math.min(540, height),
-    title: identifyAccount ? `${title} · ${zh ? '正在连接 Steam' : 'Connecting to Steam'}` : title,
+    title: identifyAccount ? `${initialCopy.title} · ${initialCopy.connecting}` : initialCopy.title,
     backgroundColor: '#0b0e1a', show: false, icon: join(__dirname, 'icon.png'),
   })
   let contents, activeView
@@ -85,13 +86,13 @@ else app.whenReady().then(async () => {
       if (rendererReady) {
         const ok = await flushRenderer(true)
         if (!ok) {
+          const copy = messages[locale]
           const result = await dialog.showMessageBox(win, { type: 'warning',
-            message: zh ? '未能确认存档已写入' : 'Could not confirm that the save was written',
-            buttons: zh ? ['返回游戏', '仍然退出'] : ['Return to game', 'Exit anyway'], defaultId: 0, cancelId: 0 })
+            message: copy.saveUnconfirmed, buttons: copy.closeButtons, defaultId: 0, cancelId: 0 })
           if (result.response === 0) return
         }
       }
-      try { writeFileSync(settingsPath, JSON.stringify({ bounds: win.getNormalBounds(), maximized: win.isMaximized(), fullscreen: win.isFullScreen() })) }
+      try { writeFileSync(settingsPath, JSON.stringify({ bounds: win.getNormalBounds(), maximized: win.isMaximized(), fullscreen: win.isFullScreen(), locale })) }
       catch (error) { console.error(error) }
       closedCleanly = true
       win.close()
@@ -191,7 +192,7 @@ else app.whenReady().then(async () => {
       win.contentView.removeChildView(previous)
       previous.webContents.close()
     }
-    win.setTitle(title)
+    win.setTitle(contents.getTitle() || messages[locale].title)
     if (win.isFocused()) contents.focus()
   }
   if (steam) {
@@ -210,6 +211,7 @@ else app.whenReady().then(async () => {
     return win.isFullScreen()
   })
   ipcMain.handle('game:is-fullscreen', event => trusted(event) && win.isFullScreen())
+  ipcMain.on('game:locale', (event, value) => { if (trusted(event) && isLocale(value)) locale = value })
   ipcMain.on('game:quit', event => { if (trusted(event)) win.close() })
   ipcMain.on('game:ready', event => { if (trusted(event)) rendererReady = true })
   for (const state of ['suspend', 'resume']) powerMonitor.on(state, () => {
@@ -223,10 +225,9 @@ else app.whenReady().then(async () => {
       const id = await readSteamId()
       if (!id) return 'unavailable'
       if (!await flushRenderer(false)) return 'saveFailed'
+      const copy = messages[locale]
       const answer = await dialog.showMessageBox(win, { type: 'question',
-        message: zh ? '已连接到 Steam。切换到该账号的存档并进入每周试炼？' : 'Connected to Steam. Switch to this account’s saves and open the Weekly Trial?',
-        detail: zh ? '本机离线存档将单独保留。' : 'Your local offline saves will be kept separately.',
-        buttons: zh ? ['切换存档', '留在离线模式'] : ['Switch saves', 'Stay offline'], defaultId: 0, cancelId: 1 })
+        message: copy.reconnected, detail: copy.reconnectDetail, buttons: copy.reconnectButtons, defaultId: 0, cancelId: 1 })
       if (answer.response !== 0) return 'cancelled'
       win.setEnabled(false)
       try {
@@ -246,10 +247,9 @@ else app.whenReady().then(async () => {
       const id = await readSteamId()
       if (win.isDestroyed()) return
       if (id) { storage = accountStorage(id); break }
+      const copy = messages[locale]
       const answer = await dialog.showMessageBox(win, { type: 'warning',
-        message: zh ? '无法识别当前 Steam 账号' : 'Could not identify the current Steam account',
-        detail: zh ? '离线模式使用独立的本机存档。每周试炼、排行榜、Steam 成就同步和云同步暂不可用。点击“每周试炼”可重新连接。' : 'Offline mode uses separate local saves. Weekly Trials, leaderboards, Steam achievement sync and cloud sync are unavailable. Select Weekly Trial to reconnect.',
-        buttons: zh ? ['进入离线模式', '重试连接'] : ['Play offline', 'Retry connection'], defaultId: 0, cancelId: 0 })
+        message: copy.disconnected, detail: copy.offlineDetail, buttons: copy.offlineButtons, defaultId: 0, cancelId: 0 })
       if (answer.response === 0) { storage = { partition: 'persist:steam-offline' }; break }
     }
   }

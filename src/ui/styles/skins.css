@@ -16,7 +16,7 @@ html[data-skin] {
   --text-3: var(--skin-muted); --text-deco: rgba(var(--skin-tone), .62); --text-dim: var(--skin-muted);
   --line: var(--skin-line); --line-2: var(--skin-line); --line-soft: var(--skin-hairline);
   --r-1: 0px; --r-2: 0px; --r-3: 0px; --shadow: none;
-  --f-sans: 'SW Saira','SW Sans','Microsoft YaHei',system-ui,sans-serif;
+  --f-sans: 'SW Saira',var(--f-ui-sans),'Microsoft YaHei',system-ui,sans-serif;
   --f-serif: var(--f-sans); --f-latin: var(--f-sans);
   --ease: cubic-bezier(.2,.7,.2,1); --t-fast: 100ms; --t-med: 160ms;
   --skin-button: polygon(0 0,100% 0,100% calc(100% - var(--skin-cut)),calc(100% - var(--skin-cut)) 100%,0 100%);

@@ -1,18 +1,24 @@
 import css from './startup.css?inline'
 import { desktop } from './desktop'
 import type { StartupAsset } from './startupDiagnostics'
+import type { Locale } from '../i18n/locales'
 
-export type StartupLanguage = 'zh' | 'en'
 const COPY = {
-  zh: {brand:'法阵工学',tag:'以几何为文，以星辰为墨',heading:'正在启动游戏',elapsed:'耗时',resources:'启动资源',arrived:'项已加载',pending:'正在检查资源加载状态',waiting:'正在加载',failed:'资源加载失败',
+  'zh-CN': {brand:'法阵工学',tag:'以几何为文，以星辰为墨',heading:'正在启动游戏',elapsed:'耗时',resources:'启动资源',arrived:'项已加载',pending:'正在检查资源加载状态',waiting:'正在加载',failed:'资源加载失败',
     stages:['加载游戏资源','启动游戏程序','配置操作界面','显示游戏界面'],ready:'游戏界面已就绪',runtime:'游戏运行',slow:'游戏资源仍在加载，可以继续等待或重新载入页面。',
     module:'主程序',vendor:'运行组件',style:'界面样式',release:'更新公告',entry:'启动脚本',other:'程序资源',stage:'启动阶段'},
-  en: {brand:'Sigilwright',tag:'Geometry as script, stars as ink',heading:'Starting the game',elapsed:'Elapsed',resources:'Startup resources',arrived:'loaded',pending:'Checking resource loading status',waiting:'Loading',failed:'Resource loading failed',
+  'en-US': {brand:'Sigilwright',tag:'Geometry as script, stars as ink',heading:'Starting the game',elapsed:'Elapsed',resources:'Startup resources',arrived:'loaded',pending:'Checking resource loading status',waiting:'Loading',failed:'Resource loading failed',
     stages:['Load resources','Start game code','Set up controls','Show the interface'],ready:'Game interface ready',runtime:'Game running',slow:'Game resources are still loading. Keep waiting or reload the page.',
     module:'Game program',vendor:'Runtime components',style:'Interface styles',release:'Release notes',entry:'Startup script',other:'Program resource',stage:'Startup stages'},
+  'ja-JP': {brand:'Sigilwright',tag:'幾何学を文字に、星々をインクに',heading:'ゲームを起動しています',elapsed:'経過時間',resources:'起動時の読み込み',arrived:'件',pending:'読み込み状況を確認しています',waiting:'読み込み中',failed:'データを読み込めませんでした',
+    stages:['ゲームデータを読み込んでいます','ゲームを起動しています','操作画面を準備しています','ゲーム画面を表示しています'],ready:'ゲーム画面の準備ができました',runtime:'ゲームの実行',slow:'ゲームのデータを読み込んでいます。このまま待つか、ページを再読み込みしてください。',
+    module:'ゲーム本体',vendor:'実行コンポーネント',style:'画面スタイル',release:'更新情報',entry:'起動スクリプト',other:'プログラムデータ',stage:'起動状況'},
+  'ru-RU': {brand:'Sigilwright',tag:'Геометрия — письмена, звёзды — чернила',heading:'Запуск игры',elapsed:'Прошло',resources:'Загрузка ресурсов',arrived:'',pending:'Проверка состояния загрузки',waiting:'Загрузка',failed:'Не удалось загрузить ресурсы',
+    stages:['Загрузка ресурсов','Запуск игры','Подготовка управления','Открытие игрового интерфейса'],ready:'Интерфейс игры готов',runtime:'Работа игры',slow:'Ресурсы игры ещё загружаются. Можно подождать или перезагрузить страницу.',
+    module:'Код игры',vendor:'Компоненты игры',style:'Стили интерфейса',release:'Список изменений',entry:'Скрипт запуска',other:'Ресурс программы',stage:'Этапы запуска'},
 } as const
 
-export function createStartupPresentation(panel: HTMLElement, language: StartupLanguage, fontScale=1, reducedMotion=false) {
+export function createStartupPresentation(panel: HTMLElement, language: Locale, fontScale=1, reducedMotion=false) {
   const w = COPY[language]
   if (!document.getElementById('startup-theme')) {
     const style = document.createElement('style')
@@ -27,7 +33,9 @@ export function createStartupPresentation(panel: HTMLElement, language: StartupL
   }
   const frame = el('div','entry-layout startup-frame'), word = el('header','entry-word')
   word.setAttribute('lang',language)
-  word.append(el('div','entry-brand',language==='zh'?'SIGILWRIGHT':'法阵工学'), el('h1','',w.brand), el('p','entry-tag',w.tag))
+  const brand = el('div','entry-brand',language==='zh-CN'?'SIGILWRIGHT':'法阵工学')
+  brand.setAttribute('lang',language==='zh-CN'?'en':'zh-CN')
+  word.append(brand, el('h1','',w.brand), el('p','entry-tag',w.tag))
   const body = el('div','entry-controls startup-copy'), title = el('h2','startup-current')
   title.setAttribute('role','status')
   const meter = el('div','startup-meter')
@@ -57,11 +65,11 @@ export function createStartupPresentation(panel: HTMLElement, language: StartupL
       const fraction=assets.length ? loaded/assets.length : 0
       if(stage===0) desk?.style.setProperty('--entry-file-progress',String(fraction))
       meter.style.setProperty('--startup-step-progress',stage===0&&assets.length?(fraction*100)+'%':'100%')
-      count.textContent=assets.length?w.resources+'  '+loaded+' / '+assets.length+' '+w.arrived:w.pending
+      count.textContent=assets.length?`${w.resources}  ${loaded} / ${assets.length} ${w.arrived}`.trimEnd():w.pending
       meter.setAttribute('aria-valuetext',title.textContent+' · '+count.textContent)
       elapsed.textContent=w.elapsed+' '+clock(elapsedMs)
       const pending=assets.filter(a=>a.state!=='loaded'),names=[...new Set(pending.map(assetName))].slice(0,2)
-      waiting.textContent=names.length?(pending.some(a=>a.state==='failed')?w.failed:w.waiting)+' · '+names.join(language==='zh'?'、':', '):''
+      waiting.textContent=names.length?(pending.some(a=>a.state==='failed')?w.failed:w.waiting)+' · '+names.join(language==='zh-CN'||language==='ja-JP'?'、':', '):''
       description.textContent=slow&&stage===0?w.slow:''
       more.hidden=!!desktop||(!slow&&elapsedMs<950)
     },

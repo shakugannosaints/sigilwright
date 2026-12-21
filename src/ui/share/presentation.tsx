@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { fmtQuality } from '../../core/math/format'
-import { t, useLocale } from '../../i18n'
+import { getLocale, t, useLocale } from '../../i18n'
 import type { ShareSource } from './source'
 
 export const SHARE_PALETTES = {
@@ -40,6 +40,9 @@ export function cardLines(text: string, columns: number, limit: number): string[
  * clipped to a circular window. No presentation field enters the saved design. */
 export function SigilCard({ source, style, artwork }: { source: ShareSource; style: ShareStyle; artwork: ReactNode }) {
   useLocale()
+  const locale = getLocale()
+  const sans = locale === 'ja-JP' ? "'SW Sans JP', 'SW Sans', sans-serif" : "'SW Sans', sans-serif"
+  const serif = locale === 'ja-JP' ? "'SW Serif JP', 'SW Serif', serif" : "'SW Serif', serif"
   const c = SHARE_PALETTES[style.palette], title = cardLines(style.title || source.name, 20, 2), caption = cardLines(style.caption, 30, 3)
   const meta = source.recognition
     ? `${t('album.title')} · ${t(`album.stage.${source.recognition.stage ?? 3}`)} · P ${fmtQuality(source.recognition.P)}`
@@ -56,16 +59,16 @@ export function SigilCard({ source, style, artwork }: { source: ShareSource; sty
       {[[42, 42, 0], [708, 42, 90], [708, 1008, 180], [42, 1008, 270]].map(([x, y, rot]) => <path key={`${x},${y}`} d="M0 42V0H42M7 27V7H27M0 0L19 19M17 19L19 17L21 19L19 21Z" transform={`translate(${x} ${y}) rotate(${rot})`} strokeWidth="1" />)}
       <path d="M74 155H340L375 167L410 155H676M74 842H340L375 830L410 842H676M74 978H340L375 967L410 978H676" strokeWidth=".8" opacity=".6" />
     </g>
-    <text x="375" y="59" textAnchor="middle" fontFamily="'SW Sans', sans-serif" fontSize="12" letterSpacing="3" fill={c.ink} opacity=".7">{t('ui.text.40508564d9')}</text>
-    <g fill={c.text} fontFamily="'SW Serif', serif" textAnchor="middle">
+    <text x="375" y="59" textAnchor="middle" fontFamily={sans} fontSize="12" letterSpacing="3" fill={c.ink} opacity=".7">{t('ui.text.40508564d9')}</text>
+    <g fill={c.text} fontFamily={serif} textAnchor="middle">
       {title.map((line, i) => <text key={i} x="375" y={title.length > 1 ? 103 + i * 36 : 121} fontSize="30">{line}</text>)}
     </g>
     {artwork}
-    <text x="375" y="868" textAnchor="middle" fontFamily="'SW Sans', sans-serif" fontSize="14" fill={c.ink}>{meta}</text>
-    <g fill={c.text} opacity=".8" fontFamily="'SW Serif', serif" textAnchor="middle">
+    <text x="375" y="868" textAnchor="middle" fontFamily={sans} fontSize="14" fill={c.ink}>{meta}</text>
+    <g fill={c.text} opacity=".8" fontFamily={serif} textAnchor="middle">
       {caption.map((line, i) => <text key={i} x="375" y={903 + i * 24} fontSize="20">{line}</text>)}
     </g>
-    <g fontFamily="'SW Sans', sans-serif" fontSize="12" fill={c.ink} opacity=".7">
+    <g fontFamily={sans} fontSize="12" fill={c.ink} opacity=".7">
       <text x="74" y="1004" letterSpacing="1.5">{t('share.card.collection')}</text>
       <text x="676" y="1004" textAnchor="end">{cardLines(style.author, 22, 1)[0]}</text>
     </g>

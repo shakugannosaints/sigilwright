@@ -17,7 +17,7 @@ import './speedrun.css'
 import { SaveHeritagePanel } from './SaveCompatibility'
 
 function SlotCard({ info }: { info: SaveSlotInfo }) {
-  useLocale()
+  const locale = useLocale()
   const [name, setName] = useState(info.name)
   const [message, setMessage] = useState('')
   const [speedrun, setSpeedrun] = useState(false)
@@ -48,7 +48,7 @@ function SlotCard({ info }: { info: SaveSlotInfo }) {
     {info.damage&&<details className="save-slot-cause"><summary>{t('save.damaged.cause')}</summary><code>{info.damage}</code></details>}
     {run && <p className="save-slot-speedrun mono"><GlossaryText>{t('speedrun.name')} · {speedrunTime(run.time)} · {t('speedrun.steps', { n: run.steps })}</GlossaryText></p>}
     {fresh && !info.damaged && <label className="save-slot-mode"><input type="checkbox" checked={speedrun} onChange={e => setSpeedrun(e.target.checked)} />{t('speedrun.create')}</label>}
-    {info.exists && info.lastSeen > 0 && <p className="save-slot-date faint"><GlossaryText>{t('settings.slots.last', { time: new Date(info.lastSeen).toLocaleString('zh-CN') })}</GlossaryText></p>}
+    {info.exists && info.lastSeen > 0 && <p className="save-slot-date faint"><GlossaryText>{t('settings.slots.last', { time: new Date(info.lastSeen).toLocaleString(locale) })}</GlossaryText></p>}
     <div className="save-slot-actions">
       {info.exists&&!info.unavailable&&<button className="btn ghost sm" disabled={reading||saveIsBusy()} onClick={async()=>{
         setReading(true)

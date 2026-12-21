@@ -30,7 +30,11 @@ html[data-skin] .app-root.view-title { background:transparent; }
   }
   &:enabled:hover { color: #f5d99f; }
 }
-.title-screen:lang(en) .ts-go { font-size:min(max(1.7em,2.16vw),16cqi); }
+.title-screen:is(:lang(en),:lang(ru)) .ts-go { font-size:min(max(1.7em,2.16vw),16cqi); }
+.title-screen:is(:lang(ja),:lang(ru)) {
+  --entry-serif: var(--f-ui-serif), Georgia, serif;
+  --entry-sans: var(--f-ui-sans), system-ui, sans-serif;
+}
 .entry-pointer { width:.43em; height:.32em; background:currentColor; clip-path:polygon(0 0,100% 50%,0 100%,20% 50%); }
 .entry-save { display:flex; align-items:center; gap:.3em .9em; flex-wrap:wrap; margin-top:8px; font-size:max(.81em,.94vw); color:var(--entry-muted); }
 .entry-menu { display:flex; flex-wrap:wrap; align-items:center; gap:0; margin-top:clamp(12px,3.9vh,42px); }
