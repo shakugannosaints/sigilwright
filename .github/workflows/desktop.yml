@@ -16,7 +16,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: desktop-packages
+  group: desktop-packages-1e4e96e1-macos26
   cancel-in-progress: false
 
 jobs:
@@ -63,7 +63,7 @@ jobs:
             runner: ubuntu-24.04
             archive: Sigilwright-linux-x64.tar.gz
           - target: macos-arm64
-            runner: macos-15
+            runner: macos-26
             archive: Sigilwright-macos-arm64.zip
     steps:
       - uses: actions/checkout@v6
