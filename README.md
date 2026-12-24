@@ -6,7 +6,7 @@
 
 ## 游玩
 
-游戏支持简体中文与英文。[Steam 商店页](https://store.steampowered.com/app/5797700/)
+游戏支持简体中文、英文、日文、俄文。[Steam 商店页](https://store.steampowered.com/app/5797700/)
 
 [GitHub Actions](https://github.com/shakugannosaints/sigilwright/actions/workflows/desktop.yml) 提供 Windows x64、Linux x64 和 macOS Apple 芯片的开发构建。有仓库访问权限的用户可从成功运行的 **Artifacts** 下载。
 
