@@ -5,7 +5,7 @@ import { ELEMENTS, type SigilAnalysis } from '../../core/sigil/types'
 import { fmt, fmtMul, fmtPct } from '../../core/math/format'
 import { modValue, type StatResult } from '../../core/stats/stats'
 import { listSeparator, hasKey, t, useLocale } from '../../i18n'
-import { game } from '../runtime'
+import { game, isWeeklyWorkshop } from '../runtime'
 import { useGameChange, useTicker, useUI } from '../store'
 import { ruleDesc, ruleParams, statName } from '../kit/ruleText'
 import { useStudio } from './studioStore'
@@ -38,7 +38,7 @@ export function GlobalBonuses({ analysis: a, pending }: { analysis: SigilAnalysi
   const trialDef = trial ? R.trials.get(trial) : undefined
   const ctx = trialDef ? game.trialCtx(trialDef) : game.ctx()
   const tier = ctx.wardTier ?? game.state.ward
-  const gates = gatedBonusRules(a, tier)
+  const gates = trial || isWeeklyWorkshop() ? [] : gatedBonusRules(a, tier)
   const rates = designRates(a, game)
   const output = a.economy?.output ?? a.output
   const futureStars = R.stars.all().filter(s => !game.state.stars.includes(s.id) && s.mods?.some(m => stats.includes(m.stat) || conditions.includes(m.stat) || m.stat.startsWith('tune.')))
@@ -106,13 +106,15 @@ export function GlobalBonuses({ analysis: a, pending }: { analysis: SigilAnalysi
         <Sources parts={tunes.filter(m => m.stat === id).map(m => ({ ...m, value: modValue(m).toNumber(), d: modValue(m) }))} />
       </details>)}
     </>}
-    <div className="eyebrow an-eyebrow">{t('studio.bonuses.gates')} <Help title={t('studio.bonuses.gates')} article="workshop-analysis" section="wiki.analysis.attributes.0">{t('studio.bonuses.gates.brief')}</Help></div>
-    <div className="an-sub mono">{t('studio.bonuses.analysisTier', { tier })}</div>
-    {gates.map(({ rule, locked, active }) => <details className={`an-bonus ${locked ? 'locked' : ''}`} key={rule.id}>
-      <summary><span>{t(rule.nameKey)}</span><Help title={t(rule.nameKey)} article="law-reference" section={'rule-' + rule.id}>{ruleDesc(rule, a.kind, ctx)}</Help><span className={`an-bonus-state ${locked ? 'ley' : active && !pending ? 'gold' : 'dim'}`}>{t(locked ? 'studio.bonuses.locked' : active && !pending ? 'studio.bonuses.active' : 'studio.bonuses.ready', { tier: rule.tier! })}</span></summary>
-      <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.require', { name: R.wardTiers.all().find(w => w.tier === rule.tier)?.nameKey ?? `ward.${rule.tier}` })}</GlossaryText></p>
-      <button className="btn sm" onClick={() => focusCodex(rule.id)}>{t('studio.bonuses.codex')}</button>
-    </details>)}
+    {gates.length > 0 && <>
+      <div className="eyebrow an-eyebrow">{t('studio.bonuses.gates')} <Help title={t('studio.bonuses.gates')} article="workshop-analysis" section="wiki.analysis.attributes.0">{t('studio.bonuses.gates.brief')}</Help></div>
+      <div className="an-sub mono">{t('studio.bonuses.analysisTier', { tier })}</div>
+      {gates.map(({ rule, locked, active }) => <details className={`an-bonus ${locked ? 'locked' : ''}`} key={rule.id}>
+        <summary><span>{t(rule.nameKey)}</span><Help title={t(rule.nameKey)} article="law-reference" section={'rule-' + rule.id}>{ruleDesc(rule, a.kind, ctx)}</Help><span className={`an-bonus-state ${locked ? 'ley' : active && !pending ? 'gold' : 'dim'}`}>{t(locked ? 'studio.bonuses.locked' : active && !pending ? 'studio.bonuses.active' : 'studio.bonuses.ready', { tier: rule.tier! })}</span></summary>
+        <p className="an-bonus-note"><GlossaryText>{t('studio.bonuses.require', { name: R.wardTiers.all().find(w => w.tier === rule.tier)?.nameKey ?? `ward.${rule.tier}` })}</GlossaryText></p>
+        <button className="btn sm" onClick={() => focusCodex(rule.id)}>{t('studio.bonuses.codex')}</button>
+      </details>)}
+    </>}
     <details className="an-bonus-section">
     <summary className="eyebrow an-eyebrow">{t('studio.bonuses.future')}</summary>
     {futureStars.length ? futureStars.map(star => <details className="an-bonus" key={star.id}>
