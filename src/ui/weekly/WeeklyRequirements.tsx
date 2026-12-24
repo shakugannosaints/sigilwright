@@ -40,13 +40,8 @@ export function WeeklyRequirements({ trial, busy, edit, failed }: {
       })}</li>}
       {trial.constraints.map(check => <li key={check.kind}>{constraintText(check)}</li>)}
     </ul>
-    <dl>
-      <dt>{t('weekly.allowed')}</dt>
-      <dd>{trial.prims.map(p => t(R.primitives.must(p).nameKey)).join(listSeparator())}</dd>
-      <dt>{t('weekly.research')}</dt>
-      <dd>{trial.research.map(r => t(R.research.must(r).nameKey)).join(listSeparator()) || t('weekly.none')}</dd>
-      <dt>{t('weekly.rules')}</dt>
-      <dd>{trial.rules.filter(id => !trial.disabledRules.includes(id)).map(id => t(R.rules.must(id).nameKey)).join(listSeparator()) || t('weekly.none')}</dd>
+    <p className="weekly-limits">{t('weekly.fixedLimits', { shapes: trial.maxShapes, designs: trial.maxDesigns })}</p>
+    {(!!trial.disabledRules.length || !!trial.disabledTools.length) && <dl>
       {!!trial.disabledRules.length && <>
         <dt>{t('weekly.disabledRules')}</dt><dd>{trial.disabledRules.map(id => t(R.rules.must(id).nameKey)).join(listSeparator())}</dd>
       </>}
@@ -54,12 +49,21 @@ export function WeeklyRequirements({ trial, busy, edit, failed }: {
         <dt>{t('weekly.disabledTools')}</dt><dd>{trial.disabledTools.map(id => t(id === 'symbrush'
           ? R.techniques.must('t.symbrush').nameKey : R.constructs.must(id).nameKey)).join(listSeparator())}</dd>
       </>}
-      <dt>{t('weekly.handTechniques')}</dt><dd>{t('weekly.allTechniques')}</dd>
-      <dt>{t('weekly.upgrades')}</dt>
-      <dd>{t('weekly.fixedUpgrades', { ink: trial.ink, capacity: trial.capacity })}</dd>
-      <dt>{t('weekly.limits')}</dt>
-      <dd>{t('weekly.fixedLimits', { shapes: trial.maxShapes, designs: trial.maxDesigns })}</dd>
-    </dl>
+    </dl>}
+    <details key={trial.id}>
+      <summary>{t('wiki.weekly.requirements')}</summary>
+      <dl>
+        <dt>{t('weekly.allowed')}</dt>
+        <dd>{trial.prims.map(p => t(R.primitives.must(p).nameKey)).join(listSeparator())}</dd>
+        <dt>{t('weekly.research')}</dt>
+        <dd>{trial.research.map(r => t(R.research.must(r).nameKey)).join(listSeparator()) || t('weekly.none')}</dd>
+        <dt>{t('weekly.rules')}</dt>
+        <dd>{trial.rules.filter(id => !trial.disabledRules.includes(id)).map(id => t(R.rules.must(id).nameKey)).join(listSeparator()) || t('weekly.none')}</dd>
+        <dt>{t('weekly.handTechniques')}</dt><dd>{t('weekly.allTechniques')}</dd>
+        <dt>{t('weekly.upgrades')}</dt>
+        <dd>{t('weekly.fixedUpgrades', { ink: trial.ink, capacity: trial.capacity })}</dd>
+      </dl>
+    </details>
     <div className="weekly-actions">
       <button className="btn primary" disabled={busy} onClick={edit}>{t('weekly.openWorkshop')}</button>
       <button className="btn" disabled={busy} onClick={() => void wiki()}>{t('weekly.wiki')}</button>

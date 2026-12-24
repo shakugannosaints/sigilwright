@@ -1,8 +1,9 @@
 import { designOptions } from '../DesignFolders'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { judgeWeeklyWork, WeeklyGame, weeklyScoreKey, weeklyTrial, weeklyWork, WEEKLY_REPORT_THRESHOLD, WEEKLY_SCORE_SCALE, type WeeklyTrial } from '../../core/economy/weekly'
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { judgeWeeklyWork, WeeklyGame, weeklyScoreKey, weeklyTrial, weeklyWork, WEEKLY_SCORE_SCALE, type WeeklyTrial } from '../../core/economy/weekly'
 import type { DesignPackage } from '../../core/save/designPackage'
 import { t, useLocale } from '../../i18n'
+import { Icon } from '../kit/Icon'
 import { game } from '../runtime'
 import { SigilVector } from '../sigil/render'
 import { ExampleReveal } from '../codex/ExampleReveal'
@@ -45,6 +46,10 @@ export function WeeklyPanel({ steam }: { steam: SteamWeekly }) {
   const [votes, setVotes] = useState(new Map<string, number>())
   const [design, setDesign] = useState(() => game instanceof WeeklyGame ? game.state.studioDraft?.designId ?? '' : '')
   const [selected, setSelected] = useState<{ row: SteamWeeklyRow; bundle?: DesignPackage }>()
+  const previewRow = useRef<HTMLTableRowElement>(null)
+  useEffect(() => {
+    if (selected?.bundle) previewRow.current?.scrollIntoView({ block: 'nearest' })
+  }, [selected])
   const [notice, setNotice] = useState('')
   const [busy, setBusy] = useState(true)
   const request = useRef(0)
@@ -169,26 +174,40 @@ export function WeeklyPanel({ steam }: { steam: SteamWeekly }) {
           <ExampleReveal key={trial.key} id={trial.id} label={t('weekly.reference')}>{() => <WeeklyReference trial={trial} copy={reference =>
             void run(async () => { if (!await openWeeklyWorkshop(trial, reference)) throw new Error('weekly.cannotEnter') })} />}</ExampleReveal>
           {canChoose && !designIds.length && <p className="dim">{t(workshop ? 'weekly.noDesign' : 'weekly.noSavedDesign')}</p>}
-          {candidate && ('error' in candidate ? <p className="warn">{t(candidate.error)}</p> : <>
-            <WeeklyMeasurements trial={trial} judged={candidate} />
-            {candidate.violations.length
-              ? <ul className="warn">{candidate.violations.map(key => <li key={key}>{t(key)}</li>)}</ul>
-              : candidate.score !== null && <p>{t('weekly.production', { value: points(candidate.score) })}</p>}
+          {candidate && ('error' in candidate ? <p className="warn">{t(candidate.error)}</p> : <div className="weekly-candidate">
             <WorkPreview bundle={candidate.bundle} />
-          </>)}
+            <div>
+              <WeeklyMeasurements trial={trial} judged={candidate} />
+              {candidate.violations.length
+                ? <ul className="warn">{candidate.violations.map(key => <li key={key}>{t(key)}</li>)}</ul>
+                : candidate.score !== null && <p>{t('weekly.production', { value: points(candidate.score) })}</p>}
+            </div>
+          </div>)}
         </div>
         <div className="weekly-standings">
           <h3>{t('weekly.leaderboard')}</h3>
-          <p className="dim">{t('weekly.threshold', { count: WEEKLY_REPORT_THRESHOLD })}</p>
           {!visible.length && !busy && <p className="dim">{t('weekly.empty')}</p>}
-          {!!visible.length && <table>
+          {!!visible.length && <div className="weekly-list"><table>
             <thead><tr><th scope="col">{t('weekly.rank')}</th><th scope="col">{t('weekly.player')}</th><th scope="col">{t('weekly.rate')}</th><th scope="col">{t('weekly.work')}</th></tr></thead>
-            <tbody>{visible.map(row => <tr key={weeklyScoreKey(row)}>
-              <td className="mono">{row.rank}</td><td>{row.name && row.name !== '[unknown]' ? row.name : row.steamId}</td><td className="mono">×{points(row.score)}</td>
-              <td><button className="btn sm" disabled={busy || row.attachment === '0'} onClick={() => viewWork(row)}>{t('weekly.view')}</button></td>
-            </tr>)}</tbody>
-          </table>}
-          {selected?.bundle && visible.some(row => weeklyScoreKey(row) === weeklyScoreKey(selected.row)) && <WorkPreview bundle={selected.bundle} />}
+            <tbody>{visible.map(row => {
+              const key = weeklyScoreKey(row)
+              const preview = selected && weeklyScoreKey(selected.row) === key ? selected.bundle : undefined
+              const player = row.name && row.name !== '[unknown]' ? row.name : row.steamId
+              const action = t(preview ? 'common.close' : 'weekly.view')
+              return <Fragment key={key}>
+                <tr>
+                  <td className="mono">{row.rank}</td>
+                  <td className="weekly-player" title={player}>{player}</td>
+                  <td className="mono">×{points(row.score)}</td>
+                  <td><button className="btn ghost icon" title={action} aria-label={action} disabled={busy || row.attachment === '0'} aria-expanded={!!preview}
+                    onClick={() => preview ? setSelected(undefined) : viewWork(row)}>
+                    <Icon name={preview ? 'close' : 'eye'} size={16} />
+                  </button></td>
+                </tr>
+                {preview && <tr ref={previewRow}><td colSpan={4}><WorkPreview bundle={preview} /></td></tr>}
+              </Fragment>
+            })}</tbody>
+          </table></div>}
         </div>
       </div>}
     </div>
