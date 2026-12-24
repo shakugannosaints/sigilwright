@@ -5146,7 +5146,7 @@
  "wiki.catalog.group": "Category: {name}",
  "wiki.weekly.intro": "The Weekly Trial is a sigil-building challenge with fixed conditions. All players receive the same brief each week. Steam ranks scores from highest to lowest.",
  "wiki.weekly.requirements": "Build requirements",
- "wiki.weekly.environment": "The brief specifies the sigil type, available primitives, research, upgrade levels, and disabled tools and laws. All techniques are unlocked. The design and primitive limits apply to the main sigil and its referenced sub-sigils combined. The reference sigil meets the requirements.",
+ "wiki.weekly.environment": "The brief specifies the sigil type, available primitives, research, upgrade levels, and disabled tools and laws. All techniques are unlocked. The design and primitive limits apply to the main sigil and its referenced sub-sigils combined. Guides do not count toward the primitive limit and are omitted from submissions. The reference sigil meets the requirements.",
  "wiki.weekly.scoring": "Qualification and score",
  "wiki.weekly.measure": "Supply trials measure the output per second of each specified element. Ratio trials also require the first output divided by the second to fall within the stated range, including both endpoints. Amplifier trials test each specified Fire input rate separately. The measured gain is output per second minus input per second.",
  "wiki.weekly.score": "Target multiple = measured rate ÷ required minimum\nDisplayed result = lowest target multiple rounded to three decimal places",

@@ -111,6 +111,39 @@ describe('weekly trial', () => {
     expect(() => judgeWeeklyWork({ ...topic, prims: [] }, topic.reference)).toThrow('weekly.disallowed')
   })
 
+  it('excludes guides in both the main sigil and its sub-sigils at the weekly limit', () => {
+    const topic = weeklyTopics.find(t => t.maxDesigns > 1)!
+    const { score, shapes, bundle } = judgeWeeklyWork(topic, topic.reference)
+    const limited = { ...topic, maxShapes: shapes }
+    expect(bundle.designs.length).toBeGreaterThan(1)
+    for (const { doc } of bundle.designs) {
+      doc.shapes.push({ id: 'guide', seq: doc.nextSeq++, prim: 'circle', p: { cx: 0, cy: 0, r: .7 }, guide: true })
+    }
+    expect(judgeWeeklyWork(limited, JSON.stringify(bundle))).toMatchObject({ score, shapes })
+
+    const editor = new Game()
+    const { roots: [id] } = editor.importDesignBundle(bundle)
+    const submitted = judgeWeeklyWork(limited, weeklyWork(editor, id))
+    expect(submitted.score).toBe(score)
+    expect(submitted.bundle.designs.flatMap(d => d.doc.shapes)).toHaveLength(shapes)
+    expect(editor.state.designs[id].doc.shapes.some(s => s.guide)).toBe(true)
+
+    bundle.designs[1].doc.shapes.at(-1)!.guide = false
+    expect(() => judgeWeeklyWork(limited, JSON.stringify(bundle))).toThrow('weekly.shapeLimit')
+  })
+
+  it('leaves a sub-sigil used only as a guide out of the submitted package', () => {
+    const editor = new Game()
+    const { roots: [id] } = editor.importDesignBundle(judgeWeeklyWork(trial, work).bundle)
+    const child = editor.createDesign('Guide', { shapes: [], nextSeq: 1 })
+    const doc = editor.state.designs[id].doc
+    doc.shapes.push({ id: 'guide', seq: doc.nextSeq++, prim: 'sub', guide: true,
+      p: { cx: 0, cy: 0, r: .5, rot: 0, did: Number(child.slice(1)) } })
+    const submitted = judgeWeeklyWork(trial, weeklyWork(editor, id))
+    expect(submitted.bundle.designs).toHaveLength(1)
+    expect(submitted.score).toBe(entry.score)
+  })
+
   it('distinguishes a confirmed mismatch from an attachment still being synchronized', async () => {
     const steam = { download: vi.fn().mockResolvedValue(work) } as unknown as SteamWeekly
     const details = await workDetails(work)

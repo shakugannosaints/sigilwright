@@ -5,6 +5,7 @@ import { ECONOMY_VERSION, newState } from './state'
 import { compact, zeroFlow } from '../graph/types'
 import type { ElementId } from '../sigil/types'
 import { buildDesignPackage, validateDesignPackage } from '../save/designPackage'
+import { clearGuides } from '../sigil/ops'
 import catalog from './weeklyCatalog.json'
 import issuedPreviews from './weeklyIssuedPreviews.json'
 
@@ -116,7 +117,14 @@ export class WeeklyGame extends Game {
 
 export function weeklyWork(game: Game, designId: string): string {
   const design = game.state.designs[designId]
-  return JSON.stringify(buildDesignPackage(game.state, [designId], design.name, 'design'))
+  const bundle = buildDesignPackage(game.state, [designId], design.name, 'design')
+  if (!bundle.designs.some(d => d.doc.shapes.some(s => s.guide))) return JSON.stringify(bundle)
+  // Older leaderboard clients count every submitted shape. Recollect dependencies
+  // after removing guides in case a guide was the only reference to a sub-sigil.
+  const designs = Object.fromEntries(bundle.designs.map(d => [
+    'd' + d.id, { name: d.name, doc: clearGuides(d.doc) },
+  ]))
+  return JSON.stringify(buildDesignPackage({ designs }, ['d' + bundle.roots[0]], design.name, 'design'))
 }
 
 export function weeklyFixture(doc: import('../sigil/types').SigilDoc, dependencies: readonly import('../sigil/types').SigilDoc[] = []): string {
@@ -130,7 +138,7 @@ export function measureWeeklyWork(brief: WeeklyBrief, work: string) {
   if (bundle.kind !== 'design' || bundle.designs.length > brief.maxDesigns) throw new Error('weekly.shapeLimit')
   let shapes = 0
   for (const { doc } of bundle.designs) {
-    shapes += doc.shapes.length
+    shapes += doc.shapes.filter(s => s.guide !== true).length
     if (doc.areaPaint || doc.paint || doc.ins || doc.purpose === 'processing' ||
         doc.shapes.some(s => !brief.prims.includes(s.prim) || s.ink || s.paint))
       throw new Error('weekly.disallowed')
