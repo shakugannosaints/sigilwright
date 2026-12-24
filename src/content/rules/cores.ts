@@ -2,7 +2,7 @@ import { polygonFacts } from '../../core/geometry/facts'
 import { boundaryIndex, directPolygons } from '../../core/geometry/entities'
 import { spanArms, spanSources, straightSpans } from '../../core/geometry/straight'
 import { defineRule } from '../../core/registry'
-import { EPS, TAU, angleOf, dist, modAngle, nearV, sub, type V2 } from '../../core/math/vec'
+import { EPS, TAU, angleOf, dist, dot, modAngle, nearV, sub, type V2 } from '../../core/math/vec'
 import type { Core, ElementId, FeatureShape, Features, RuleHit } from '../../core/sigil/types'
 
 export function polygonCore(s: Pick<FeatureShape, 'id' | 'geom'>, rule: string, element: ElementId, base: number): Core {
@@ -30,7 +30,7 @@ polygonRule('core.tri', 'tri', 'fire', 0.1, 'start', undefined, 1)
 polygonRule('core.square', 'square', 'earth', 0.08, 'research', 'r.square', 2)
 polygonRule('core.hex', 'hex', 'water', 0.06, 'research', 'r.hex', 3)
 
-/** Spokes: three or more continuous segment arms meeting at one hub. */
+/** A spoke must start at a segment endpoint, but may continue across collinear subdivisions. */
 export function findSpokes(f: Features): { hub: V2; ids: string[]; tips: V2[] }[] {
   const segs = f.active.filter(s => s.prim === 'segment')
   const spans = straightSpans(segs)
@@ -40,7 +40,13 @@ export function findSpokes(f: Features): { hub: V2; ids: string[]; tips: V2[] }[
   for (const v of endpoints) if (!hubs.some(h => nearV(h, v, tol))) hubs.push(v)
   const found: { hub: V2; ids: string[]; tips: V2[] }[] = []
   const groups = hubs.map(hub => {
-    const members = spans.flatMap(s => spanArms(s, hub, tol).map(tip => ({ ids: spanSources(s, hub, tip), tip })))
+    const members = spans.flatMap(s => spanArms(s, hub, tol).filter(tip => {
+      const dir = sub(tip, hub)
+      return s.fragments.some(({ a, b }) => {
+        const atA = nearV(a, hub, tol), atB = nearV(b, hub, tol)
+        return atA !== atB && dot(sub(atA ? b : a, hub), dir) > 0
+      })
+    }).map(tip => ({ ids: spanSources(s, hub, tip), tip })))
     return { hub, members }
   })
   for (const g of groups) {

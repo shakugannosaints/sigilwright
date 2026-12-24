@@ -116,6 +116,29 @@ describe('sigil analysis — features', () => {
     expect(a.cores[0].muls.some(m => m.rule === 'st.circum')).toBe(true)
   })
 
+  it('counts only arms with a segment endpoint at the hub, even among crossing diameters', () => {
+    let d = emptyDoc()
+    for (let i = 1; i < 8; i++) {
+      const x = .255 * Math.cos(i * P / 8), y = .255 * Math.sin(i * P / 8)
+      d = addShape(d, 'segment', { x1: -x, y1: -y, x2: x, y2: y }).doc
+    }
+    for (const x of [-.255, .255]) d = addShape(d, 'segment', { x1: 0, y1: 0, x2: x, y2: 0 }).doc
+    expect(analyze(d, ctx).output.wind).toBe(0)
+  })
+
+  it('keeps a valid three-spoke core when an unrelated diameter crosses its hub', () => {
+    let d = emptyDoc()
+    for (let i = 0; i < 3; i++) {
+      const angle = 2 * P * i / 3
+      d = addShape(d, 'segment', { x1: .6 * Math.cos(angle), y1: .6 * Math.sin(angle), x2: 0, y2: 0 }).doc
+    }
+    const crossed = addShape(d, 'segment', { x1: 0, y1: -.8, x2: 0, y2: .8 }).doc
+    const cores = analyze(crossed, ctx).cores.filter(c => c.core.kind === 'spokes')
+    expect(cores).toHaveLength(1)
+    expect(cores[0].core.sides).toBe(3)
+    expect(cores[0].core.shapeIds).toEqual(d.shapes.map(s => s.id))
+  })
+
   it('unknown rules are reported as unknown resonance', () => {
     let d = emptyDoc()
     const c = circle(d, 0.3, -0.15, 0); d = c.doc
