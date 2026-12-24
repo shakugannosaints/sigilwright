@@ -995,7 +995,7 @@
  "bp.place": "Place in blueprint",
  "bp.sheet.upgrades": "Upgrades",
  "bp.slotHint": "Expand slots to run",
- "bp.slots.help": "Sigil slots determine how many generators and amplifiers can run at once in the Production Blueprint. Disabling a generator or amplifier frees its slot, retains its node and connections, and pauses its output and transmission. Enabling it again requires a free slot. Disabled sigils leave the Placement Map. New generators are disabled when slots are full. Turn them on manually after freeing a slot. Enabled sigils waiting for a slot run immediately when sigil slots increase.",
+ "bp.slots.help": "Sigil slots determine how many generators and amplifiers can run at once in the Production Blueprint. Disabling a generator or amplifier frees its slot, retains its node and connections, and pauses its output and transmission. Enabling it again requires a free slot. Disabled sigils leave the Placement Map. When slots are full, newly placed generators and copies of generators or amplifiers start disabled. Turn them on manually after freeing a slot. Enabled sigils waiting for a slot run immediately when sigil slots increase.",
  "bp.generator.switch": "Generator switch for {name}",
  "bp.generator.turnOff": "Disable generator; free its slot and retain connections",
  "bp.generator.turnOn": "Enable generator",

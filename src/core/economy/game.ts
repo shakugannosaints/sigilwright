@@ -2570,8 +2570,9 @@ export class Game {
     return Math.floor(this.stats.get('slots'))
   }
 
-  canAddNode(type: string, design?: string): boolean {
-    if (design && this.productionShape(design)?.kind==='processing') {
+  canAddNode(type: string, design?: string, cfg?: BPNode['cfg']): boolean {
+    const kind = design && this.productionShape(design)?.kind
+    if (kind === 'processing' && design) {
       if (type==='sigil') return false
       if (['ink-dyer','ink-mixer'].includes(type) && (!this.hasResearch('r.ink.processing')||!this.designReady(design))) return false
     } else if (design && ['ink-dyer','ink-mixer'].includes(type)) return false
@@ -2579,7 +2580,8 @@ export class Game {
     const t = R.nodes.get(type)
     if (!t || !this.isUnlocked('node', type)) return false
     return !t.usesSlot || this.slotsUsed() < this.slotsMax()
-      || type === 'sigil' && !!design && (!this.designReady(design) || this.productionShape(design)?.kind === 'generator')
+      || type === 'sigil' && !!design && (!this.designReady(design) || kind === 'generator'
+        || kind === 'amplifier' && cfg?.disabled === 1)
   }
 
   /** Place a processing drawing in an apparatus, using its geometric kind. */
@@ -2643,13 +2645,13 @@ export class Game {
   }
 
   addNode(type: string, x: number, y: number, design?: string, cfg?: Record<string, number>): string | null {
-    if (!this.canAddNode(type, design)) return null
+    if (!this.canAddNode(type, design, cfg)) return null
     const id = this.uid('n')
     if (type === 'sigil' && design && !this.designReady(design)) cfg = { ...cfg, disabled: 1, solveHeld: 1 }
     if (type === 'sigil' && design && this.productionShape(design)?.kind === 'amplifier') cfg = { separate: 1, ...cfg }
     if (type === 'sigil' && design && this.productionShape(design)?.kind === 'generator' && this.slotsUsed() >= this.slotsMax()) cfg = { ...cfg, disabled: 1 }
     if (type === 'merger') cfg = { separate: 1, ...cfg }
-    if (type === 'sigil' && cfg?.disabled === 1 && design && this.productionShape(design)?.kind === 'generator') {
+    if (type === 'sigil' && cfg?.disabled === 1 && design) {
       // Staging an off card must not change unsaved ley positions of the live graph.
       const points = this.state.blueprint.nodes.filter(n => R.nodes.get(n.type)?.usesSlot)
       points.forEach((n, i) => { this.state.ley.pos[n.id] ??= defaultLeyPos(i, points.length) })
@@ -2660,33 +2662,42 @@ export class Game {
     return id
   }
 
-  /** Generators can be staged while off; the other slot users still need room. */
-  canDuplicateNodes(ids: string[]): boolean {
+  /** Reserve required slots first, then power amplifiers before generators. */
+  private copyPlan(ids: string[]) {
     const src = this.state.blueprint.nodes.filter(n => ids.includes(n.id))
-    return src.length > 0 && src.every(n => !['ink-source'].includes(n.type) && this.isUnlocked('node', n.type))
-      && src.filter(n => this.nodeUsesSlot(n) && !this.isGeneratorNode(n)).length <= Math.max(0, this.slotsMax() - this.slotsUsed())
+    if (!src.length || src.some(n => n.type === 'ink-source' || !this.isUnlocked('node', n.type))) return
+    const amplifiers: BPNode[] = [], generators: BPNode[] = []
+    let required = 0
+    for (const n of src) {
+      if (!this.nodeUsesSlot(n)) continue
+      if (this.isGeneratorNode(n)) generators.push(n)
+      else if (this.isSwitchableSigilNode(n)) amplifiers.push(n)
+      else required++
+    }
+    return { src, required, priority: [...amplifiers, ...generators] }
+  }
+
+  canDuplicateNodes(ids: string[]): boolean {
+    const plan = this.copyPlan(ids)
+    return !!plan && plan.required <= Math.max(0, this.slotsMax() - this.slotsUsed())
   }
 
   /** Copy a complete selected module, including its internal wires and settings. */
   duplicateNodes(ids: string[], copies = 1, offset = { x: 56, y: 56 }): string[] {
     if (!Number.isSafeInteger(copies) || copies < 1) return []
-    const src = this.state.blueprint.nodes.filter(n => ids.includes(n.id))
-    if (!src.length || src.some(n => ['ink-source'].includes(n.type) || !this.isUnlocked('node', n.type))) return []
+    const plan = this.copyPlan(ids)
+    if (!plan) return []
+    const { src, required, priority } = plan
     const wires = this.state.blueprint.links.filter(l => ids.includes(l.from) && ids.includes(l.to))
-    const fixedSlots = src.filter(n => this.nodeUsesSlot(n) && !this.isGeneratorNode(n)).length
     const made: string[] = []
     this.actionBatch(() => {
       for (let i = 1; i <= copies; i++) {
-        if (!this.canDuplicateNodes(ids)) break
-        // Reserve amplifier slots even when they follow their generators in node order.
-        let generatorSlots = Math.max(0, this.slotsMax() - this.slotsUsed() - fixedSlots)
+        const free = Math.max(0, this.slotsMax() - this.slotsUsed())
+        if (free < required) break
+        const off = new Set(priority.slice(free - required))
         const map = new Map<string, string>()
         for (const n of src) {
-          let cfg = n.cfg && { ...n.cfg }
-          if (this.isGeneratorNode(n) && this.generatorEnabled(n)) {
-            if (generatorSlots > 0) generatorSlots--
-            else cfg = { ...cfg, disabled: 1 }
-          }
+          const cfg = off.has(n) ? { ...n.cfg, disabled: 1 } : n.cfg && { ...n.cfg }
           const id = this.addNode(n.type, n.x + offset.x * i, n.y + offset.y * i, n.design, cfg)
           if (id) { map.set(n.id, id); made.push(id) }
         }

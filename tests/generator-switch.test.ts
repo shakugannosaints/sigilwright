@@ -190,8 +190,35 @@ describe('generator instance switch', () => {
     expect(g.generatorEnabled(node(g, made[0]))).toBe(false)
     expect(g.flow.nodes.get(made[1])?.active).toBe(true)
     expect(g.state.blueprint.links.some(l => l.from === made[0] && l.to === made[1])).toBe(true)
-    expect(g.canDuplicateNodes([source, amp])).toBe(false)
-    expect(g.duplicateNodes([source, amp])).toEqual([])
+    expect(g.canDuplicateNodes([source, amp])).toBe(true)
+    const copies = g.duplicateNodes([source, amp], 2)
+    expect(copies).toHaveLength(4)
+    for (const id of copies) expect(g.sigilEnabled(node(g, id))).toBe(false)
+    for (const i of [0, 2]) {
+      expect(g.state.blueprint.links.some(l => l.from === copies[i] && l.to === copies[i + 1])).toBe(true)
+    }
+    expect(g.slotsUsed()).toBe(g.slotsMax())
+  })
+
+  it('copies an amplifier into a full blueprint without powering it or changing the original', () => {
+    const { g } = setup()
+    g.state.research.push('r.amplifier')
+    g.state.upgrades['u.slots'] = 1
+    g.invalidate()
+    const amp = g.addNode('sigil', 260, 0, g.createDesign('增幅阵', ring()))!
+    expect(g.canDuplicateNodes([amp])).toBe(true)
+    const [copy] = g.duplicateNodes([amp])
+    expect(node(g, copy).cfg).toEqual({ ...node(g, amp).cfg, disabled: 1 })
+    expect(g.flow.nodes.get(copy)?.active).toBe(false)
+    expect(g.sigilEnabled(node(g, amp))).toBe(true)
+    expect(g.setSigilEnabled(copy, true)).toBe(false)
+    const [another] = g.duplicateNodes([copy])
+    expect(g.sigilEnabled(node(g, another))).toBe(false)
+    g.setSigilEnabled(amp, false)
+    expect(g.sigilEnabled(node(g, copy))).toBe(false)
+    expect(g.setSigilEnabled(copy, true)).toBe(true)
+    expect(g.sigilEnabled(node(g, another))).toBe(false)
+    expect(g.slotsUsed()).toBe(g.slotsMax())
   })
 
   it('keeps switch state and slot validity in full and source-only supply forecasts', () => {
