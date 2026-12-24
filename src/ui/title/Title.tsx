@@ -75,7 +75,7 @@ export function Title({onDepart}: {onDepart?: (destination: EntryDestination) =>
       </div>
     </div>
     <footer className="entry-footer">
-      {!desktop&&<OtherGames/>}
+      <OtherGames/>
       <button className="entry-news" onClick={()=>setModal({kind:'release-notes'})} title={t('title.build')}>
         <span className="mono">{APP_VERSION}</span><span>{t('ui.text.4538a730b7')}</span>
       </button>
