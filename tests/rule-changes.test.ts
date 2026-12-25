@@ -45,3 +45,17 @@ it('ignores evidence order and inactive rules without mutating inputs', () => {
 it('accepts older cached results without per-hit metadata', () => {
   expect(ruleChanges([{ ...line([tri]), hits: undefined }], [line([tri])], one, one)).toEqual([])
 })
+it('shares identical evidence across hits while preserving tiny parameter changes and external IDs', () => {
+  const a = { ...line([tri, circle]), hits: [
+    { highlight: [tri, 'ward', circle], mul: 1.2 }, { highlight: [tri, circle], mul: 1.3 },
+  ] }
+  const b = { ...a, hits: [
+    { highlight: [circle, 'ward', tri], mul: 1.2 }, { highlight: [circle, tri], mul: 1.3 },
+  ] }
+  const same = { ...two, shapes: two.shapes.map(s => ({ ...s, p: Object.fromEntries(Object.entries(s.p).reverse()) })) }
+  expect(ruleChanges([a], [b], two, same)).toEqual([])
+  same.shapes[0].p.rot = 1e-14
+  const [change] = ruleChanges([a], [b], two, same)
+  expect(change.current).toEqual([circle, 'ward', tri])
+  expect(change.old).toEqual(two.shapes)
+})
