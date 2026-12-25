@@ -1,5 +1,5 @@
 /** Fresh, fixed-price paid campaign, followed by receipt/provenance checks.
- * node tools/audits/amplifier-campaign.mjs OUTPUT ordinary|skilled [--summarize-only] [--timeout-ms=7200000]
+ * node tools/audits/amplifier-campaign.mjs OUTPUT ordinary|skilled [--color-purchases=staged|affordable] [--summarize-only] [--timeout-ms=7200000]
  * Economic simulation time excludes drawing/decision time; not a speedrun.
  * No compile, quote, max-research or resource-grant paths are used. */
 import { readFileSync, writeFileSync, mkdirSync, openSync, closeSync } from 'node:fs'
@@ -12,6 +12,8 @@ import { verifyCampaignDebit, verifyCampaignEntry, verifyCampaignSources } from 
 
 const out = resolve(process.argv[2]), cohort = process.argv[3] ?? 'ordinary'
 const summarizeOnly = process.argv.includes('--summarize-only')
+const colorPolicy = process.argv.find(arg => arg.startsWith('--color-purchases='))?.slice('--color-purchases='.length)
+assert.ok(colorPolicy === undefined || ['staged', 'affordable'].includes(colorPolicy), 'Choose staged or affordable color purchases')
 // Full currency-scored layout search can exceed the old half-hour wall budget.
 // This limit bounds the process only; the economic simulation clock is separate.
 const timeoutMs = Number(process.argv.find(arg => arg.startsWith('--timeout-ms='))?.slice('--timeout-ms='.length) ?? 7200000)
@@ -36,8 +38,9 @@ assert.equal(prefix.priceDesign, false)
 assert.equal(prefix.termination, 'stage_stop')
 if (!summarizeOnly) run('tools/audits/subarray-route-v5.mjs', [join(out, 'route'), `--start=${entry}`, `--strategy=${cohort}`,
   '--purchases=adaptive', '--progression=required', '--deepening=affordable', '--designs=adaptive',
-  '--colors=on', '--color-purchases=staged', '--amplifier-structures', '--structure-study=open', '--child'], 'route')
+  '--colors=on', `--color-purchases=${colorPolicy ?? 'staged'}`, '--amplifier-structures', '--structure-study=open', '--child'], 'route')
 const route = JSON.parse(readFileSync(join(out, 'route', 'result.json')))
+if (colorPolicy !== undefined) assert.equal(route.colorPurchases, colorPolicy, 'Recorded color purchase policy differs')
 assert.equal(route.completed, true)
 assert.equal(route.ending, true)
 verifyCampaignEntry(prefix, route, createHash('sha256').update(readFileSync(entry)).digest('hex'), JSON.parse(readFileSync(entry)))
@@ -71,7 +74,8 @@ const summary = {
   chapters: [...prefix.chapters.map(({ward,hours})=>({ward,hours})),
     ...route.events.filter(e => e.kind === 'chapter-entry').map(e => ({ ward: e.ward, hours: e.t / 3600 }))],
   policy: { prefix: 'fresh runSim, 5-second ticks, 30-second decisions, known constructions',
-    route: 'adaptive paid investments and resets, staged colors and ley study, finite currency-scored ley layouts, required campaign, any ready structure grade whose frozen ETA is <= 600 seconds',
+    colorPurchases: route.colorPurchases,
+    route: `adaptive paid investments and resets, ${route.colorPurchases} color purchases, ley study, finite currency-scored ley layouts, required campaign, any ready structure grade whose frozen ETA is <= 600 seconds`,
     ordinary: 'up to 12 references per branch and 6/8/12-circle amplifier families',
     skilled: '24/30 references and additional 16/24/32-circle amplifier families',
     drawingAndDecisionSeconds: 0, grants: false, minFundingTickSeconds: .5 },
