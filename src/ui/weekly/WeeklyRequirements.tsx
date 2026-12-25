@@ -1,3 +1,5 @@
+import type { DesignPackage } from '../../core/save/designPackage'
+import { SigilVector } from '../sigil/render'
 import { R } from '../../core/registry'
 import type { judgeWeeklyWork, WeeklyConstraint, WeeklyTrial } from '../../core/economy/weekly'
 import { listSeparator, t, useLocale } from '../../i18n'
@@ -76,6 +78,15 @@ export function WeeklyConditions({ trial }: { trial: WeeklyTrial }) {
       </dl>
     </details>
   </>
+}
+
+export function WorkPreview({ bundle, name, size = 224 }: { bundle: DesignPackage; name?: string; size?: number }) {
+  const root = bundle.designs.find(d => d.id === bundle.roots[0])!
+  const lookup = (id: string) => bundle.designs.find(d => `d${d.id}` === id)?.doc
+  return <div className="weekly-work">
+    <SigilVector doc={root.doc} drawingLookup={lookup} size={size} />
+    <span>{name ?? root.name}</span>
+  </div>
 }
 
 export function WeeklyMeasurements({ trial, judged }: { trial: WeeklyTrial; judged: ReturnType<typeof judgeWeeklyWork> }) {

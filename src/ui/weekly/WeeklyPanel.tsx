@@ -4,24 +4,15 @@ import { judgeWeeklyWork, WeeklyGame, weeklyScoreKey, weeklyTrial, weeklyWork, W
 import type { DesignPackage } from '../../core/save/designPackage'
 import { t, useLocale } from '../../i18n'
 import { Icon } from '../kit/Icon'
-import { SigilVector } from '../sigil/render'
+import { WeeklyArchive } from './WeeklyArchive'
 import { ExampleReveal } from '../codex/ExampleReveal'
-import { WeeklyMeasurements, WeeklyRequirements, goalName } from './WeeklyRequirements'
+import { WeeklyMeasurements, WeeklyRequirements, WorkPreview, goalName } from './WeeklyRequirements'
 import { openWeeklyWorkshop, weeklyDraft } from './workshop'
 import {
   readWeeklyReports, readWeeklyRows, readWeeklyWork, updateWeeklyReports, visibleWeeklyRows, workDetails,
   type SteamWeekly, type SteamWeeklyRow,
 } from './steamWeekly'
 import './weekly.css'
-
-function WorkPreview({ bundle, name }: { bundle: DesignPackage; name?: string }) {
-  const root = bundle.designs.find(d => d.id === bundle.roots[0])!
-  const lookup = (id: string) => bundle.designs.find(d => `d${d.id}` === id)?.doc
-  return <div className="weekly-work">
-    <SigilVector doc={root.doc} drawingLookup={lookup} size={224} />
-    <span>{name ?? root.name}</span>
-  </div>
-}
 
 function WeeklyReference({ trial, copy }: { trial: WeeklyTrial; copy: (bundle: DesignPackage) => void }) {
   useLocale()
@@ -39,6 +30,18 @@ function WeeklyReference({ trial, copy }: { trial: WeeklyTrial; copy: (bundle: D
 }
 
 export function WeeklyPanel({ steam }: { steam: SteamWeekly }) {
+  useLocale()
+  const [archive, setArchive] = useState(false)
+  return <>
+    <nav className="weekly-tabs">
+      <button className={archive ? 'tab' : 'tab on'} aria-pressed={!archive} onClick={() => setArchive(false)}>{t('weekly.current')}</button>
+      <button className={archive ? 'tab on' : 'tab'} aria-pressed={archive} onClick={() => setArchive(true)}>{t('weekly.archive')}</button>
+    </nav>
+    {archive ? <WeeklyArchive steam={steam} /> : <CurrentTrial steam={steam} />}
+  </>
+}
+
+function CurrentTrial({ steam }: { steam: SteamWeekly }) {
   const locale = useLocale()
   const [owner, setOwner] = useState<WeeklyGame>()
   const trial = owner?.trial
@@ -77,6 +80,7 @@ export function WeeklyPanel({ steam }: { steam: SteamWeekly }) {
       readWeeklyReports(steam, reports),
     ])
     if (!current()) return
+    setSelected(undefined)
     setOwner(weeklyDraft(next))
     setRows(nextRows)
     setVotes(nextVotes)

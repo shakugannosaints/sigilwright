@@ -80,6 +80,18 @@ export function weeklyTrial(steamSeconds: number): WeeklyTrial {
   }
 }
 
+/** Walk the real boundaries, including the shortened final preview week. */
+export function completedWeeklyTrials(steamSeconds: number): WeeklyTrial[] {
+  const first = MONDAY + Math.min(...Object.keys(issued).map(Number)) * WEEK
+  const past: WeeklyTrial[] = []
+  for (let end = weeklyTrial(steamSeconds).start; end > first;) {
+    const trial = weeklyTrial(end - 1)
+    past.push(trial)
+    end = trial.start
+  }
+  return past
+}
+
 export function weeklyState(brief: WeeklyEnvironment) {
   const state = newState(0)
   state.research.push(...brief.research)

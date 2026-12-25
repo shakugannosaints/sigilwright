@@ -69,6 +69,10 @@ export async function readWeeklyRows(steam: Pick<SteamWeekly, 'list' | 'mine'>, 
     }
   }
 
+  return rankRows(byPlayer, trial).filter(row => row.rank <= limit || row.steamId === steamId)
+}
+
+function rankRows(byPlayer: Map<string, SteamWeeklyRow>, trial: WeeklyTrial) {
   const groups = new Map<number, SteamWeeklyRow[]>()
   for (const row of byPlayer.values()) {
     if (submittedAt(row, trial) === undefined) continue
@@ -82,17 +86,29 @@ export async function readWeeklyRows(steam: Pick<SteamWeekly, 'list' | 'mine'>, 
     group.sort((a, b) => a.details[8] - b.details[8] || a.rank - b.rank)
     group.forEach((row, i) => byPlayer.set(row.steamId, { ...row, rank: ranks[i] }))
   }
-  return [...byPlayer.values()].filter(row => row.rank <= limit || row.steamId === steamId).sort((a, b) => a.rank - b.rank)
+  return [...byPlayer.values()].sort((a, b) => a.rank - b.rank)
 }
 
-export async function readWeeklyReports(steam: SteamWeekly, board: string) {
+async function readPages(steam: SteamWeekly, board: string, signal?: AbortSignal) {
   const entries: SteamWeeklyRow[] = []
   for (let from = 1; ; from += 100) {
     const page = await steam.list(board, from, from + 99)
+    signal?.throwIfAborted()
     entries.push(...page.rows)
     if (from + 99 >= page.total || !page.rows.length) break
   }
-  return reportCounts(entries)
+  return entries
+}
+
+export async function readWeeklyReports(steam: SteamWeekly, board: string) {
+  return reportCounts(await readPages(steam, board))
+}
+
+export async function readArchivedRows(steam: SteamWeekly, trial: WeeklyTrial, signal: AbortSignal) {
+  const [entries, reports] = await Promise.all([
+    readPages(steam, trial.id, signal), readPages(steam, trial.id + '.reports', signal),
+  ])
+  return visibleWeeklyRows(rankRows(new Map(entries.map(row => [row.steamId, row])), trial), reportCounts(reports))
 }
 
 export async function updateWeeklyReports(steam: SteamWeekly, board: string, targets: readonly SteamWeeklyRow[]) {

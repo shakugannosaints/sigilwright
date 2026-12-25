@@ -3,11 +3,11 @@ import '../src/content'
 import { R } from '../src/core/registry'
 import { Game } from '../src/core/economy/game'
 import {
-  judgeWeeklyWork, reportCounts, reportDetails, weeklyScoreKey, weeklyTopics, weeklyTrial, WeeklyGame,
+  completedWeeklyTrials, judgeWeeklyWork, reportCounts, reportDetails, weeklyScoreKey, weeklyTopics, weeklyTrial, WeeklyGame,
   WEEKLY_REPORT_THRESHOLD, WEEKLY_SCORE_SCALE, weeklyFixture, weeklyWork,
 } from '../src/core/economy/weekly'
 import { orbit } from './fixtures/processingShowcase'
-import { readWeeklyReports, readWeeklyRows, readWeeklyWork, updateWeeklyReports, visibleWeeklyRows, workDetails, type SteamWeekly, type SteamWeeklyRow } from '../src/ui/weekly/steamWeekly'
+import { readArchivedRows, readWeeklyReports, readWeeklyRows, readWeeklyWork, updateWeeklyReports, visibleWeeklyRows, workDetails, type SteamWeekly, type SteamWeeklyRow } from '../src/ui/weekly/steamWeekly'
 
 const launch = Date.UTC(2026, 11, 24, 16) / 1000
 const nextFriday = Date.UTC(2026, 11, 31, 16) / 1000
@@ -40,6 +40,16 @@ describe('weekly trial', () => {
     expect(trial.key).toBe('supply-earth-wind-open-1-0.75')
     expect(trial.start).toBe(launch)
     expect(trial.end).toBe(nextFriday)
+  })
+
+  it('archives a board only at rollover and walks through the short preview week', () => {
+    expect(completedWeeklyTrials(launch)).toHaveLength(4)
+    expect(completedWeeklyTrials(launch)[0]).toEqual(weeklyTrial(launch - 1))
+    expect(completedWeeklyTrials(nextFriday - 1).some(t => t.id === trial.id)).toBe(false)
+    const past = completedWeeklyTrials(nextFriday)
+    expect(past[0]).toEqual(trial)
+    expect(past.every(t => t.end <= nextFriday)).toBe(true)
+    expect(past.at(-1)?.start).toBe(Date.UTC(2026, 10, 30) / 1000)
   })
 
   it('keeps a whole week stable and rotates through different published combinations', () => {
@@ -172,6 +182,20 @@ describe('weekly trial', () => {
     expect(ranked[0]).toMatchObject({ steamId: '120', rank: 1 })
     expect(ranked[49]).toMatchObject({ steamId: '71', rank: 50 })
     expect(ranked[50]).toMatchObject({ steamId: '230', rank: 221 })
+  })
+
+  it('includes archived entries beyond the first page and hides reported works', async () => {
+    const rows = Array.from({ length: 102 }, (_, i) => ({ ...entry, rank: i + 1, steamId: String(i + 1) }))
+    const reports = Array.from({ length: WEEKLY_REPORT_THRESHOLD }, (_, i) =>
+      ({ ...entry, steamId: String(i + 1), details: reportDetails(rows[100]) }))
+    const steam = { list: async (board: string, from: number, to: number) => {
+      const source = board.endsWith('.reports') ? reports : rows
+      return { total: source.length, rows: source.slice(from - 1, to) }
+    } } as unknown as SteamWeekly
+    const result = await readArchivedRows(steam, trial, new AbortController().signal)
+    expect(result).toHaveLength(101)
+    expect(result.at(-1)?.rank).toBe(102)
+    expect(result.some(r => r.rank === 101)).toBe(false)
   })
 
   it('distinguishes a confirmed mismatch from an attachment still being synchronized', async () => {
