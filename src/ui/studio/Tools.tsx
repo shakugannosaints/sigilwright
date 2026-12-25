@@ -25,7 +25,7 @@ import { numberFormat, useUI } from '../store'
 import { summariesFor } from '../blueprint/librarySummaries'
 import { libraryAnalysis } from '../sigil/presentation'
 import { STAR_COMPOUNDS, STAR_PAIRS } from '../../content/primitives/shapes'
-import { actionKey, editingText, runEditAction } from './actions'
+import { actionKey, canPlaceInTrial, editingText, runEditAction } from './actions'
 import { toolbarLayout } from './toolbarLayout'
 import { designRate } from './metrics'
 import { PaintToolbar } from './PaintToolbar'
@@ -711,6 +711,7 @@ export function CommandBar({ onAction, mobileOpen, onMobileOpenChange }: {
           doc: current.doc,
           selection: current.selection,
           unlocked: (k, id) => game.consoleUnlocked(k, id),
+          canPlace: (doc, prim, count) => canPlaceInTrial(doc, current.trial, prim, count),
           num: s => tryEvaluate(s),
           paint: game.ctx().paint,
           inscription: game.hasResearch('r.ins'),

@@ -87,6 +87,14 @@ export function runEditAction(action: EditAction, fine = false, live = false) {
 }
 
 export interface ConstructVariant { key: string; label: string; icon?: string; opts: Params; unlock?: () => boolean }
+/** Fixed trials count editable non-guide sources, before any overlap folding. */
+export function canPlaceInTrial(doc: SigilDoc, trial: string | undefined, prim: string, count = 1): boolean {
+  if (!trial || !count) return true
+  const def = R.trials.get(trial)
+  if (def?.prims && !def.prims.includes(prim)) return false
+  return def?.maxShapes === undefined || doc.shapes.filter(s => !s.guide).length + count <= def.maxShapes
+}
+
 export const CONSTRUCT_VARIANTS: Record<string, ConstructVariant[]> = {
   inscribe: [
     { key: '3', label: '△', icon: 'tri', opts: { sides: 3 } },

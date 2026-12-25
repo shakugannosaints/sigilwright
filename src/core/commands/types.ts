@@ -12,6 +12,8 @@ export interface CommandEnv {
   doc: SigilDoc
   selection: string[]
   unlocked(kind: 'prim' | 'construct', id: string): boolean
+  /** Check the resulting primitives against the current trial, including earlier loop iterations. */
+  canPlace?(doc: SigilDoc, prim: string, count?: number): boolean
   num(src: string): number | undefined
   paint?: import('../paint/types').PaintContext
   inscription?: boolean
