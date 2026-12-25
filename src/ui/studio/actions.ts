@@ -1,8 +1,11 @@
+import { useMemo } from 'react'
 import { R } from '../../core/registry'
-import { applyConstruct, cleanOverlaps, clearGuides, detachShapes, setGuide, shapesFrame, transformShapes } from '../../core/sigil/ops'
+import { applyConstruct, cleanOverlaps, clearGuides, detachShapes, placeShape, setGuide, shapesFrame, transformShapes } from '../../core/sigil/ops'
+import { outlineFromSegments, selectedShapes } from '../../core/sigil/outline'
 import { xfReflect, xfRotate, xfScale } from '../../core/sigil/xf'
 import type { Params, SigilDoc } from '../../core/sigil/types'
 import type { V2 } from '../../core/math/vec'
+import { t } from '../../i18n'
 import { game } from '../runtime'
 import { useStudio } from './studioStore'
 import { sfx } from '../audio/sfx'
@@ -108,13 +111,34 @@ export const CONSTRUCT_VARIANTS: Record<string, ConstructVariant[]> = {
   ],
   ring: [1.2, 1.5, 2].map(f => ({ key: String(f), label: String(f), opts: { f } })),
 }
-export function availableConstructs(doc: SigilDoc, ids: string[]) {
-  const shapes = doc.shapes.filter(s => ids.includes(s.id))
-  return R.constructs.all().filter(c => game.isUnlocked('construct', c.id) && shapes.some(s => c.accepts(s, R.primitives.must(s.prim).family)))
+function outlineAvailable(shape: NonNullable<ReturnType<typeof outlineFromSegments>>, doc: SigilDoc, trial?: string) {
+  return !shape.existing && game.isUnlocked('prim', 'segment') && game.isUnlocked('prim', shape.prim) &&
+    canPlaceInTrial(doc, trial, shape.prim)
 }
-export function constructSelection(doc: SigilDoc, ids: string[], construct: string, opts: Params) {
+
+/** Multi-source outlines are independent snapshots, not single-source construction bindings. */
+export function useAvailableConstructs(doc: SigilDoc, ids: string[] | undefined, trial?: string) {
+  const { shapes, outline } = useMemo(() => {
+    if (!ids?.length) return { shapes: [], outline: undefined }
+    const shapes = selectedShapes(doc, ids)
+    return { shapes, outline: outlineFromSegments(doc, shapes) }
+  }, [doc, ids])
+  const constructs = shapes.length
+    ? R.constructs.all().filter(c => game.isUnlocked('construct', c.id) && shapes.some(s => c.accepts(s, R.primitives.must(s.prim).family)))
+      .map(c => ({ id: c.id, name: t(c.nameKey), icon: c.icon }))
+    : []
+  if (outline && outlineAvailable(outline, doc, trial))
+    constructs.push({ id: 'outline', name: `${t('construct.outline')} · ${t(`prim.${outline.prim}`)}`, icon: outline.prim })
+  return { shapes, constructs }
+}
+
+export function constructSelection(doc: SigilDoc, ids: string[], construct: string, opts: Params, trial?: string) {
   let d = doc
   const made: string[] = []
+  if (construct === 'outline') {
+    const shape = outlineFromSegments(doc, selectedShapes(doc, ids))
+    return shape && outlineAvailable(shape, doc, trial) ? placeShape(doc, shape.prim, shape.p) : { doc, ids: made }
+  }
   if (!game.isUnlocked('construct', construct)) return { doc, ids: made }
   if (construct === 'inscribe' && !game.isUnlocked('prim', opts.sides === 4 ? 'square' : opts.sides === 6 ? 'hex' : 'tri')) return { doc, ids: made }
   for (const id of ids) {

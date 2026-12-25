@@ -54,8 +54,9 @@ export function independentSupports(contacts: readonly Pick<StraightContact, 'id
   return false
 }
 
-/** The union of actual collinear ink. A source endpoint is not a geometric gap. */
-export function straightSpans(shapes: readonly Pick<FeatureShape, 'id' | 'prim' | 'geom'>[]): StraightSpan[] {
+/** The union of actual collinear ink. Bounded outline checks can reject the
+ * entire selection as soon as it uses too many distinct supporting lines. */
+export function straightSpans(shapes: readonly Pick<FeatureShape, 'id' | 'prim' | 'geom'>[], maxGroups = Infinity): StraightSpan[] {
   const groups: { origin: V2; dir: V2; fragments: StraightSpan['fragments'] }[] = []
   const fragments = shapes.flatMap(s => s.geom.arc || s.geom.curve || R.primitives.get(s.prim)?.nested ? []
     : s.geom.curves.flatMap(c => c.t === 'seg' ? [{ id: s.id, a: c.a, b: c.b }] : []))
@@ -67,6 +68,7 @@ export function straightSpans(shapes: readonly Pick<FeatureShape, 'id' | 'prim' 
     const group = groups.find(g => Math.abs(cross(sub(c.a, g.origin), g.dir)) <= INK_EPS &&
       Math.abs(cross(sub(c.b, g.origin), g.dir)) <= INK_EPS)
     if (group) group.fragments.push(c)
+    else if (groups.length >= maxGroups) return []
     else groups.push({ origin: c.a, dir: { x: delta.x / length, y: delta.y / length }, fragments: [c] })
   }
   const result: StraightSpan[] = []

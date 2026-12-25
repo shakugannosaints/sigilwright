@@ -39,6 +39,7 @@ export function glossaryAvailable(g: Game, entry: { nameKey: string }): boolean 
 }
 
 export function commandAvailable(g: Game, id: string): boolean {
+  if (id === 'cmd.outline') return g.consoleUnlocked('prim', 'segment')
   if(id==='cmd.paint'||id==='cmd.fill')return canPaintTool(g.ctx().paint,id==='cmd.fill'?'fill':'stroke')
   if(id==='cmd.ins')return g.hasResearch('r.ins')
   const tool = id.replace(/^cmd\./, '')
