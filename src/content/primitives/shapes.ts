@@ -108,7 +108,12 @@ export const STAR_PAIRS: [number, number][] = [[5, 2], [7, 2], [7, 3], [8, 3]]
  * Compound stars offered by the star tool as a drawing shortcut: {n/k} with gcd g > 1 is g rotated copies of a
  * regular polygon, so it is placed as those polygons and counts exactly like drawing them by hand.
  */
-export const STAR_COMPOUNDS: { n: number; k: number; part: string; sides: number }[] = [{ n: 6, k: 2, part: 'tri', sides: 3 }]
+export const STAR_COMPOUNDS = [
+  { n: 6, k: 2, part: 'tri', sides: 3 },
+  { n: 8, k: 2, part: 'square', sides: 4 },
+  { n: 10, k: 2, part: 'pent', sides: 5 },
+  { n: 12, k: 2, part: 'hex', sides: 6 },
+]
 const validStar = (n: number, k: number) => STAR_PAIRS.some(([a, b]) => a === n && b === k)
 
 export const star = definePrimitive({

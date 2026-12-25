@@ -6,6 +6,7 @@ import { addShape, placeShape } from '../src/core/sigil/ops'
 import { emptyDoc, type SigilDoc } from '../src/core/sigil/types'
 import { analyze, defaultContext } from '../src/core/sigil/analyze'
 import { BAL } from '../src/content/economy/balance'
+import { contour, sameContour, INK_EPS } from '../src/core/geometry/contour'
 
 const P = Math.PI
 const star = () => R.primitives.must('star')
@@ -67,7 +68,7 @@ describe('star tool variants', () => {
     }
   })
   it('{6/2} places two triangles, identical to drawing them by hand', () => {
-    expect(STAR_COMPOUNDS.map(c => `${c.n}/${c.k}`)).toEqual(['6/2'])
+    expect(STAR_COMPOUNDS.map(c => `${c.n}/${c.k}`)).toEqual(['6/2', '8/2', '10/2', '12/2'])
     const p = star().create({ x: 0, y: 0 }, { x: 0, y: 0.9 }, { defaultSize: 0.5, variant: { n: 6, k: 2 } })
     const viaTool = placeShape(emptyDoc(), 'star', p)
     expect(viaTool.ids.length).toBe(2)
@@ -79,15 +80,17 @@ describe('star tool variants', () => {
     const ring = (d: SigilDoc) => addShape(addShape(d, 'circle', { cx: 0, cy: 0, r: 0.9 }).doc, 'circle', { cx: 0, cy: 0, r: 0.45 }).doc
     expect(sig(ring(viaTool.doc)).named).toContain('named.hexagram')
   })
-  it('the {6/2} preview outline matches the two placed triangles', () => {
-    const p = { cx: 0, cy: 0, R: 1, rot: P / 2, n: 6, k: 2 }
-    const outline = star().geom(p).vertices.map(v => Math.atan2(v.y, v.x))
-    const parts = star().expand!(p)!.flatMap(x => R.primitives.must(x.prim).geom(x.p).vertices.map(v => Math.atan2(v.y, v.x)))
-    const norm = (a: number[]) => a.map(x => ((x % (2 * P)) + 2 * P) % (2 * P)).map(x => x.toFixed(6)).sort()
-    expect(norm(parts)).toEqual(norm(outline))
-  })
-  it('a document never stores a compound star', () => {
-    const d = addShape(emptyDoc(), 'star', { cx: 0, cy: 0, R: 0.9, rot: P / 2, n: 6, k: 2 }).doc
-    expect([d.shapes[0].p.n, d.shapes[0].p.k]).not.toEqual([6, 2])
+  it.each(STAR_COMPOUNDS)('previews and places {$n/$k} as two editable $part outlines', ({ n, k, part }) => {
+    const base = { cx: .07, cy: -.04, R: .78, rot: .21 }
+    const p = { ...base, n, k }
+    const { doc, ids } = placeShape(emptyDoc(), 'star', p)
+    const first = addShape(emptyDoc(), part, base).doc
+    const hand = addShape(first, part, { ...base, rot: base.rot + 2 * P / n }).doc
+    expect(doc).toEqual(hand)
+    expect(ids).toEqual(hand.shapes.map(s => s.id))
+    const ink = doc.shapes.flatMap(s => R.primitives.must(s.prim).geom(s.p).curves)
+    expect(sameContour(contour(ink), contour(star().geom(p).curves), INK_EPS)).toBe(true)
+    const stored = addShape(emptyDoc(), 'star', p).doc.shapes[0].p
+    expect(STAR_PAIRS).toContainEqual([stored.n, stored.k])
   })
 })
