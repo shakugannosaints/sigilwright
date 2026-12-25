@@ -1455,7 +1455,7 @@
  "save.entry.handoff": "正在整理解算结果",
  "save.entry.error": "准备未完成，已保存的补算进度会保留。",
  "save.entry.amount": "已补算 {done} / 共 {total}",
- "save.entry.wait": "已等待 {time}，页面仍在运行。",
+ "save.entry.wait": "结算中，耗时{time}",
  "save.entry.help": "离线进度补算完成后可继续游戏。取消或刷新页面后，可继续补算剩余进度。",
  "desktop.entryHelp": "返回标题后，下次继续时会补算剩余进度。",
  "desktop.display": "显示模式",
