@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { describe, expect, it, vi } from 'vitest'
 import '../src/content'
 import { R } from '../src/core/registry'
@@ -17,6 +18,13 @@ const entry: SteamWeeklyRow = { steamId: '76561198012345678', attachment: '18446
   score: judgeWeeklyWork(trial, work).score!, name: 'Reference' }
 
 describe('weekly trial', () => {
+  it('keeps both v4 previews and the launch week intact, including their references and restrictions', () => {
+    const digest = (index: number) => createHash('sha256').update(JSON.stringify(weeklyTopics.at(index))).digest('hex')
+    expect(digest(-2)).toBe('47fd5defedcd2a0b002fb1442e7f83cbf6a65650fcc119336a2342dc4f3020c1')
+    expect(digest(-1)).toBe('cc7d68a6b6ecb8a45f4a68e197739948c751f60592803991ebd31a159c45116a')
+    expect(digest(0)).toBe('7046b1f65de4e074e893529885dba96de10055548b1557bf14415c76e22ddaf6')
+  })
+
   it('preserves issued boards, drafts and scores when switching to the new catalog', () => {
     const change = Date.UTC(2026, 11, 14) / 1000
     const current = weeklyTrial(change - 1)
@@ -64,7 +72,7 @@ describe('weekly trial', () => {
   })
 
   it('keeps a modest scoring reference and a complete research tree for every published combination', () => {
-    expect(weeklyTopics.length).toBeGreaterThanOrEqual(24)
+    expect(weeklyTopics.length).toBeGreaterThanOrEqual(100)
     expect(new Set(weeklyTopics.map(t => t.objective.kind))).toEqual(new Set(['supply', 'ratio', 'amplifier']))
     const briefs = weeklyTopics.map(({ key: _key, reference: _reference, ...brief }) => JSON.stringify(brief))
     expect(new Set(briefs).size).toBe(weeklyTopics.length)

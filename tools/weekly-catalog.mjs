@@ -1,4 +1,3 @@
-import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { createServer } from 'vite'
 import { amplifierDesigns, confluenceDesigns, fusionDesigns, layeredAmplifiers, mixedWindDesigns,
@@ -30,7 +29,7 @@ function limitingGoal(values, targets) {
   return { strength, bottleneck: factors.indexOf(strength) }
 }
 
-function grade(topic, measured, targets, requiredLaws = []) {
+function grade(topic, measured, targets, requiredLaws = [], previous) {
   const valid = measured.filter(({ values }) => topic.objective.kind !== 'ratio' ||
     (values[0] / values[1] >= topic.objective.minRatio && values[0] / values[1] <= topic.objective.maxRatio))
   const ranked = valid.map(row => ({ ...row, ...limitingGoal(row.values, targets) })).sort((a, b) => b.strength - a.strength)
@@ -38,28 +37,40 @@ function grade(topic, measured, targets, requiredLaws = []) {
 
   const best = ranked[0].strength
   const strong = frontier(ranked.filter(row => row.strength >= .8 * best))
-  let rivals
-  for (const a of strong) {
-    const b = strong.find(b => b.layout !== a.layout && b.mechanism !== a.mechanism && b.bottleneck !== a.bottleneck &&
-      (!requiredLaws.length || requiredLaws.some(law => a.laws.includes(law) || b.laws.includes(law))) &&
-      b.values.some((v, i) => v >= a.values[i] * 1.1) && a.values.some((v, i) => v >= b.values[i] * 1.1))
-    if (b) { rivals = [a, b]; break }
-  }
-  if (!rivals) return
+  if (strong.length < 2) return
 
-  // A small, legal starting frame. Leave both room in the drawing and headroom on the board.
+  // Prefer the scheduled starter while it still yields the same published targets. If it
+  // no longer qualifies, first try to keep the brief with another small legal drawing.
   const starters = ranked.filter(c => c.shapes <= Math.floor(topic.maxShapes / 2) && c.strength <= best * .5)
-  const reference = starters.sort((a, b) => Math.abs(a.strength / best - .27) - Math.abs(b.strength / best - .27)
-    || a.shapes - b.shapes)[0]
-  if (!reference) return
-  const minima = targets.map(value => round(value * reference.strength * .97))
-  // Independent rounding of published minima can change which of two nearly tied goals limits a route.
-  rivals = rivals.map(row => ({ ...row, bottleneck: limitingGoal(row.values, minima).bottleneck }))
-  if (rivals[0].bottleneck === rivals[1].bottleneck) return
+    .sort((a, b) => Math.abs(a.strength / best - .27) - Math.abs(b.strength / best - .27) || a.shapes - b.shapes)
+  if (!starters.length) return
+  const old = previous?.objective
+  const published = old?.kind === 'amplifier' ? old.cases.map(c => c.minGain) : old?.goals.map(g => g.min)
+  const matches = published ? starters.filter(r => {
+    const score = Math.round(limitingGoal(r.values, published).strength * 1000)
+    return score >= 1000 && score <= 1050
+  }) : []
+  const reference = matches.find(r => r.work === previous.reference) ?? matches[0] ?? starters[0]
+  const minima = matches.length ? published : targets.map(v => round(v * reference.strength * .97))
   const objective = topic.objective.kind === 'amplifier' ? { ...topic.objective,
     cases: topic.objective.cases.map((c, i) => ({ ...c, minGain: minima[i] })) } : { ...topic.objective,
     goals: topic.objective.goals.map((g, i) => ({ ...g, min: minima[i] })) }
-  return { topic: { ...topic, objective, reference: reference.work }, rivals, best: ranked[0] }
+  // Independent rounding of published minima can change the weakest output. Check the
+  // final scores and retain alternate qualifying pairs in case an earlier week uses one.
+  const contenders = strong.map(row => ({ ...row, ...limitingGoal(row.values, minima) }))
+  const high = Math.max(...contenders.map(r => r.strength))
+  const pairs = new Map()
+  for (const [i, a] of contenders.entries()) for (const b of contenders.slice(i + 1)) {
+    if (a.layout === b.layout || a.mechanism === b.mechanism || a.bottleneck === b.bottleneck ||
+        Math.min(a.strength, b.strength) < .8 * high ||
+        (requiredLaws.length && !requiredLaws.some(law => a.laws.includes(law) || b.laws.includes(law))) ||
+        !b.values.some((v, i) => v >= a.values[i] * 1.1) || !a.values.some((v, i) => v >= b.values[i] * 1.1)) continue
+    const signature = JSON.stringify([objective.kind, objective.goals?.map(g => g.resource),
+      [a, b].map(r => [r.layout, r.bottleneck]).sort()])
+    if (!pairs.has(signature)) pairs.set(signature, [a, b])
+  }
+  if (!pairs.size) return
+  return { topic: { ...topic, objective, reference: reference.work }, pairs, best: ranked[0], high }
 }
 
 // For two crossing output vectors, their component-wise minimum gives each route a
@@ -91,6 +102,9 @@ try {
   const { Game } = await server.ssrLoadModule('/src/core/economy/game.ts')
   const { weeklyState, weeklyFixture, measureWeeklyWork, judgeWeeklyWork } = await server.ssrLoadModule('/src/core/economy/weekly.ts')
   const doc = shapes => shapes.reduce((d, [type, args]) => addShape(d, type, args).doc, emptyDoc())
+  const schedule = JSON.parse(readFileSync(catalogPath, 'utf8'))
+  const scheduled = new Map(schedule.map(t => [t.key, t]))
+  const candidates = new Map()
   const groups = { supply: [], dual: [], amplifier: [], mixed: [], fusion: [], pentagon: [], ratio: [], threefold: [], subarray: [], layers: [], three: [] }
   const evidence = new Map()
   const routePairs = new Set()
@@ -160,27 +174,30 @@ try {
         const rows = measured.map(r => ({ ...r, values: indices.map(i => r.values[i]) }))
           .filter(r => r.values.every(v => v > 0 && Number.isFinite(v)))
         const delivery = amplifier ? objective : { kind: 'supply', goals: requested.map(resource => ({ resource, min: 1 })) }
-        const choices = []
-        for (const { kind = delivery.kind, targets } of demands ?? crossingDemands(rows)) {
+        const prefix = kind => [group === 'supply' ? kind : group, ...requested, profile.key].join('-') + '-'
+        const offer = (targets, kind = delivery.kind, fixed = false) => {
+          const key = prefix(kind) + targets.map(round).join('-')
+          if (candidates.has(key)) return
           const ratio = targets[0] / targets[1]
           const targetObjective = kind === 'ratio' ? { ...delivery, kind, minRatio: round(ratio * .78), maxRatio: round(ratio * 1.25) } : delivery
-          const key = [group === 'supply' ? kind : group, ...requested, profile.key, ...targets.map(round)].join('-')
-          const result = grade({ ...base, key, objective: targetObjective }, rows, targets, options.requiredLaws)
-          if (!result) continue
-          if (demands) record(kind === 'ratio' ? kind : group, result)
-          else choices.push(result)
+          const result = grade({ ...base, key, objective: targetObjective }, rows, targets, options.requiredLaws, scheduled.get(key))
+          if (result) {
+            candidates.set(key, { ...result, group: kind === 'ratio' ? kind : group, order: prefix(kind), profile: profile.key, fixed })
+          }
         }
-        // Publish at most one inferred demand per order and environment. Across environments,
-        // keep a new example only when the actual competing routes or their limiting goals change.
-        const competitiveness = r => Math.min(...r.rivals.map(c => c.strength)) / r.best.strength
-        choices.sort((a, b) => competitiveness(b) - competitiveness(a))
-        for (const choice of choices) {
-          const pair = choice.rivals.map(r => [r.layout, r.bottleneck]).sort()
-          const signature = JSON.stringify([choice.topic.objective.kind, requested, pair])
-          if (routePairs.has(signature)) continue
-          routePairs.add(signature)
-          record(group, choice)
-          break
+        for (const { kind, targets } of demands ?? []) offer(targets, kind, true)
+        // An accepted demand may still be competitive even if a different crossing is
+        // now closer to a round number. Recheck it on the entire current sample pool.
+        for (const t of scheduled.values()) {
+          const start = prefix(t.objective.kind)
+          if (!t.key.startsWith(start)) continue
+          const targets = t.key.slice(start.length).split('-').map(Number)
+          if (targets.length !== indices.length || targets.some(v => !Number.isFinite(v) || v <= 0)) throw new Error('Invalid weekly demand ' + t.key)
+          offer(targets, t.objective.kind)
+        }
+        for (const { targets } of crossingDemands(rows)) {
+          offer(targets)
+          if (group === 'supply') offer(targets, 'ratio')
         }
       }
     }
@@ -217,11 +234,11 @@ try {
     requiredLaws: ['st.pentad', 'st.harmony'], profiles: fieldProfiles }
   for (const e of [...elements, 'wind']) {
     const designs = e === 'wind' ? windDesigns('aether') : supplyDesigns(['aether', e])
-    generate('pentagon', ['aether', e], pentagonDesigns(designs), pentagon)
+    generate('pentagon', ['aether', e], pentagonDesigns(designs, ['aether', e]), pentagon)
   }
   for (const pair of pairs) {
     const order = ['aether', ...pair]
-    generate('pentagon', order, pentagonDesigns(threeElementDesigns(order)), pentagon)
+    generate('pentagon', order, pentagonDesigns(threeElementDesigns(order), order), pentagon)
   }
 
   for (const [shared, a, b, first, second, ternary] of [
@@ -230,11 +247,10 @@ try {
     ['water', 'fire', 'wind', 'steam', 'thunder', 'fireWaterWind'],
     ['earth', 'fire', 'wind', 'magma', 'dust', 'fireEarthWind'],
   ]) {
-    const designs = confluenceDesigns(shared, a, b)
     const receipts = [shared, a, b, first, second]
-    generate('dual', receipts, designs, { profiles: fieldProfiles, research: ['r.precision'], rules: ['dv.confluence'],
+    generate('dual', receipts, confluenceDesigns(shared, a, b, 'dual'), { profiles: fieldProfiles, research: ['r.precision'], rules: ['dv.confluence'],
       orders: [[first, second], [first, second, shared]] })
-    generate('threefold', [...receipts, ternary], designs, { profiles: fieldProfiles,
+    generate('threefold', [...receipts, ternary], confluenceDesigns(shared, a, b, 'threefold'), { profiles: fieldProfiles,
       research: ['r.elements.' + ternary], rules: ['dv.confluence', 'dv.triconfluence'],
       orders: [[ternary, first], [ternary, second], [ternary, shared], [ternary, first, second]] })
   }
@@ -242,23 +258,56 @@ try {
   generate('layers', [], layeredAmplifiers(), { research: ['r.precision', 'r.amp.align', 'r.amp.outlets'],
     rules: ['amp.align', 'amp.outlets'], requiredLaws: ['amp.align'], profiles: [...profiles, fixedFrame] })
 
-  const digest = topic => createHash('sha256').update(topic.key).digest('hex')
+  // The checked-in catalog is the schedule. Reserving all still valid weeks before
+  // filling gaps avoids changing unrelated trials when the geometry rules evolve.
+  const pinned = [[0, 'supply-earth-wind-open-1-0.75'], [-2, 'fusion-magma-earth-open-1-3.5'], [-1, 'supply-earth-water-mirror-1-0.3225']]
+  const topics = Array(schedule.length)
+  const used = new Set(), inferred = new Set()
+  const available = (choice, keep) => {
+    if (!choice || used.has(choice.topic.key) || !choice.fixed && inferred.has(choice.order)) return
+    // Historic fixed demands were scheduled independently. Inferred orders and all
+    // replacements must use a different pair of layouts or limiting deliveries.
+    return [...choice.pairs].find(([id]) => (keep && choice.fixed) || !routePairs.has(id))
+  }
+  function select(i, choice, [signature, rivals]) {
+    const { topic, group } = choice
+    topics[i] = topic
+    used.add(topic.key)
+    routePairs.add(signature)
+    if (!choice.fixed) inferred.add(choice.order)
+    record(group, { ...choice, rivals })
+  }
+  // A brief with one possible pair takes precedence over one with several alternatives.
+  const byRivals = t => candidates.get(t.key)?.pairs.size ?? Infinity
+  for (const [i, t] of [...schedule.entries()].sort((a, b) => byRivals(a[1]) - byRivals(b[1]))) {
+    const choice = candidates.get(t.key)
+    const pair = available(choice, true)
+    if (pair) select(i, choice, pair)
+  }
+  for (const [i, key] of pinned) {
+    if (topics.at(i)?.key !== key || JSON.stringify(topics.at(i)) !== JSON.stringify(schedule.at(i)))
+      throw new Error('Cannot change an issued weekly topic: ' + key)
+  }
+  for (const [i, t] of schedule.entries()) {
+    if (topics[i]) continue
+    const group = t.key.split('-')[0]
+    const resources = t.objective.goals?.map(g => g.resource) ?? []
+    const priority = c => Number(c.group === group) * 4 + Number(c.topic.key.startsWith([group, ...resources].join('-') + '-')) * 2 +
+      Number(t.key.includes('-' + c.profile + '-'))
+    const replacements = []
+    for (const choice of candidates.values()) {
+      const pair = available(choice, false)
+      if (pair) replacements.push({ choice, pair, priority: priority(choice),
+        strength: Math.min(...pair[1].map(c => c.strength)) / choice.high })
+    }
+    replacements.sort((a, b) => b.priority - a.priority || b.strength - a.strength)
+    if (!replacements.length) throw new Error('No qualifying replacement for ' + t.key)
+    const { choice, pair } = replacements[0]
+    select(i, choice, pair)
+  }
   const queues = Object.values(groups)
-  for (const queue of queues) queue.sort((a, b) => {
-    const left = digest(a), right = digest(b)
-    return left < right ? -1 : left > right ? 1 : 0
-  })
-  const rotation = queues.flatMap(queue => queue.map((topic, index) => ({ topic, position: index / queue.length })))
-    .sort((a, b) => a.position - b.position).map(entry => entry.topic)
-  // The last two slots also supply the announced pre-launch trials (December 14 and 21).
-  const previews = ['fusion-magma-earth-open-1-3.5', 'supply-earth-water-mirror-1-0.3225']
-  const topics = [...rotation.filter(t => !previews.includes(t.key)), ...previews.map(key => {
-    const topic = rotation.find(t => t.key === key)
-    if (!topic) throw new Error('Missing scheduled preview ' + key)
-    return topic
-  })]
   console.log(JSON.stringify(Object.fromEntries(Object.entries(groups).map(([k, q]) => [k, q.length]))))
-  if (topics.length < 24 || queues.some(q => !q.length) || new Set(topics.map(t => t.key)).size !== topics.length)
+  if (topics.length < 100 || queues.some(q => !q.length) || new Set(topics.map(t => t.key)).size !== topics.length)
     throw new Error('Insufficient distinct qualifying weekly topics')
   const examples = process.argv.includes('--examples=all') ? topics : process.argv.includes('--examples') ? queues.map(q => q[0]) : []
   for (const t of examples) {

@@ -58,27 +58,64 @@ export function supplyDesigns([a, b]) {
       candidates.push({ family: 'orbital-chambers', shapes }, { family: 'star-chambers', shapes: [...shapes, star()] })
     }
   }
+  if (a === 'earth' && b === 'water') candidates.push(...earthWaterChains())
+  return candidates
+}
+
+function earthWaterChains() {
+  const candidates = []
+  // Three rotated squares at each radius keep the six axes of the lens ring.
+  const r = apothem('water'), s = r * apothem('earth')
+  const lenses = orbit(6, .24).map(([x, y]) => circle(x, y, .48))
+  for (const n of [2, 4]) for (const trim of [1, 2]) {
+    candidates.push({ family: 'circular-lenses', shapes: [
+      ...loose('water', n, 1), ...loose('earth', 3, r), circle(0, 0, r), circle(0, 0, s),
+      ...loose('earth', 3, s), circle(0, 0, s * apothem('earth')), ...lenses,
+      ...loose('water', 3 - trim, .22), circle(0, 0, .22), ...(trim === 2 ? [circle(0, 0, .22 * r)] : []),
+    ] })
+  }
+  candidates.push({ family: 'circular-lenses', shapes: [...loose('water', 2, 1), ...loose('earth', 3, r),
+    circle(0, 0, r), circle(0, 0, s), ...orbit(4, .30).map(([x, y]) => circle(x, y, .60)),
+    ...loose('water', 2, .30), circle(0, 0, .30)] })
+  candidates.push({ family: 'chain-and-chambers', shapes: [...loose('water', 4, 1), ...loose('earth', 4, r),
+    circle(0, 0, r), circle(0, 0, s), ...orbit(4, .45).flatMap(([x, y], i) => room(i % 2 ? 'earth' : 'water', x, y, .17))] })
+  // Rotate the square ring by half of a hexagon group's angular step.
+  const outer = .88, squares = loose('earth', 3, outer * r).map(([type, p]) => [type, { ...p, rot: p.rot + Math.PI / 24 }])
+  candidates.push({ family: 'echo-chain', shapes: [
+    ...loose('water', 4, outer), ...squares, circle(0, 0, outer * r), circle(0, 0, outer * s),
+    circle(0, 0, outer), circle(0, 0, outer * (1 + r) / 2),
+  ] })
+  const radius = .83, middle = radius * .8, inner = middle / 2
+  candidates.push({ family: 'nested-rings', shapes: [
+    ...loose('water', 4, radius), circle(0, 0, radius * r), ...loose('earth', 3, middle), circle(0, 0, middle),
+    ...loose('earth', 3, inner), circle(0, 0, inner),
+    ...Array.from({ length: 3 }, (_, i) => circle(0, 0, radius + i * (1 - radius) / 3)), circle(0, 0, middle * apothem('earth')),
+  ] })
+  candidates.push({ family: 'circular-lenses', shapes: [
+    ...loose('water', 2, 1), ...loose('earth', 3, r), circle(0, 0, r), circle(0, 0, s),
+    ...loose('earth', 2, s), circle(0, 0, s * apothem('earth')), ...orbit(4, .25).map(([x, y]) => circle(x, y, .5)),
+    ...loose('water', 2, .25), circle(0, 0, .25), circle(0, 0, .25 * r),
+  ] })
   return candidates
 }
 
 export function fusionDesigns([a, b]) {
   const candidates = []
+  const lenses = (n, t1, t2, r = n === 1 ? .46 : n === 2 ? .29 : .23, d = n === 1 ? 0 : .54) => {
+    const shapes = []
+    for (const [x, y, angle] of orbit(n, d)) for (const [side, e, trim] of [[-1, a, t1], [1, b, t2]]) {
+      const dx = side * Math.cos(angle), dy = side * Math.sin(angle)
+      const cx = x + dx * r * .85, cy = y + dy * r * .85, radius = r * .6
+      shapes.push(circle(x + dx * r / 2, y + dy * r / 2, r), core(e, cx, cy, radius))
+      if (trim) shapes.push(circle(cx, cy, radius))
+      if (trim === 2) shapes.push(circle(cx, cy, radius * apothem(e)))
+    }
+    return shapes
+  }
   const third = Object.keys(forms).find(e => e !== a && e !== b)
   for (let n = 1; n <= 4; n++) {
-    const r = n === 1 ? .46 : n === 2 ? .29 : .23
     for (const trim of [0, 1, 2]) {
-      const shapes = []
-      for (const [x, y, angle] of orbit(n, n === 1 ? 0 : .54)) {
-        for (const [side, e] of [[-1, a], [1, b]]) {
-          // Each core lies exclusively on its side of this lens.
-          const dx = side * Math.cos(angle), dy = side * Math.sin(angle)
-          const cx = x + dx * r * .85, cy = y + dy * r * .85
-          const radius = r * .6
-          shapes.push(circle(x + dx * r / 2, y + dy * r / 2, r), core(e, cx, cy, radius))
-          if (trim >= 1) shapes.push(circle(cx, cy, radius))
-          if (trim >= 2) shapes.push(circle(cx, cy, radius * apothem(e)))
-        }
-      }
+      const shapes = lenses(n, trim, trim)
       const family = n === 1 ? 'single-lens' : 'lens-array'
       candidates.push({ family, shapes }, { family: 'star-lenses', shapes: [...shapes, star()] })
       for (const e of [a, b, third]) for (const copies of [1, 2, 3, 4]) {
@@ -97,7 +134,54 @@ export function fusionDesigns([a, b]) {
       candidates.push({ family: 'chain-lens', shapes }, { family: 'star-chain-lens', shapes: [...shapes, star()] })
     }
   }
+  // Give either side the circumcircle and use the saved lines for a common inscribed ring.
+  for (const n of [1, 2, 3, 4]) for (const [t1, t2] of [[1, 0], [0, 1]]) {
+    const parts = lenses(n, t1, t2)
+    for (const e of ['earth', 'water']) for (const copies of [2, 4]) {
+      candidates.push({ family: 'lenses-in-ring', shapes: [...parts, ...loose(e, copies, 1), circle(0, 0, apothem(e))] })
+    }
+  }
+  function support(family, n, t2, frame, copies, member) {
+    const r = family === 'lens-chain' ? apothem(frame) : family === 'lens-chamber' ? .24 : .26
+    const inner = family === 'lens-dual-circle' ? [...loose(member, 2, r), circle(0, 0, r), circle(0, 0, r * apothem(member))]
+      : family === 'lens-chain' ? [circle(0, 0, r), core(member, 0, 0, r), circle(0, 0, r * apothem(member))]
+      : room(member, 0, 0, r)
+    candidates.push({ family, shapes: [...lenses(n, 1, t2), ...loose(frame, copies, 1), ...inner] })
+  }
+  if (b === 'earth') {
+    support('lens-chain', 3, 1, 'earth', 4, 'earth')
+    support('lens-chain', 2, 2, 'earth', 2, 'earth')
+    support('lens-chamber', 3, 1, 'water', 4, 'earth')
+    support('lens-dual-circle', 4, 0, 'water', 4, 'earth')
+    support('lens-chain', 3, 1, 'water', 2, 'water')
+    support('lens-chamber', 2, 1, 'water', 2, 'water')
+    support('lens-chain', 2, 2, 'water', 2, 'earth')
+  } else {
+    support('lens-chamber', 2, 1, 'earth', 2, 'earth')
+    support('lens-chamber', 3, 1, 'water', 2, 'water')
+    const rim = loose('water', 2, 1)
+    candidates.push({ family: 'lens-chamber', shapes: [...lenses(3, 1, 2, .24), ...rim, ...room('water', 0, 0, .22)] })
+    candidates.push({ family: 'lens-chamber', shapes: [...lenses(3, 2, 2, .24), ...rim, ...room('fire', 0, 0, .23)] })
+    candidates.push({ family: 'lens-cross', shapes: [...lenses(4, 1, 1, .23, .50), ...rim, ...room('earth', 0, 0, .22).slice(0, 2)] })
+  }
   return candidates
+}
+
+function windFrames(e) {
+  if (e !== 'earth' && e !== 'water') return []
+  // Split twelve spokes between a square frame and a hexagonal ring.
+  const f = e === 'earth' ? 'water' : 'earth'
+  const r = apothem(e), s = r * apothem(f)
+  const outer = e === 'earth' ? 4 : 2, inner = e === 'earth' ? 2 : 3
+  const alternatives = e === 'water' ? [{ family: 'inner-hub', shapes: [
+    ...loose(e, 4, 1), ...spokes(0, 0, r, 16, 0), circle(0, 0, r), circle(0, 0, (1 + r) / 2),
+  ] }] : [2, 3].map(n => ({ family: 'chain-chambers', shapes: [
+    ...loose(e, outer, 1), ...loose(f, n === 2 ? 3 : 2, r), circle(0, 0, r), circle(0, 0, s),
+    ...orbit(n, .45).flatMap(([x, y, a]) => [...spokes(x, y, .21, 12 / n, a), circle(x, y, .21)]),
+  ] }))
+  return [...alternatives, { family: 'nested-hub', shapes: [
+    ...loose(e, outer, 1), ...loose(f, inner, r), circle(0, 0, r), circle(0, 0, s), ...spokes(0, 0, s, 12, 0),
+  ] }]
 }
 
 export function windDesigns(e) {
@@ -115,7 +199,7 @@ export function windDesigns(e) {
         { family: 'star-hubs', shapes: [...hubs, ...loose(e, copies, .35), circle(0, 0, .35), star()] })
     }
   }
-  return candidates
+  return [...candidates, ...windFrames(e)]
 }
 
 export function threeElementDesigns(elements) {
@@ -193,10 +277,18 @@ export function mixedWindDesigns(elements) {
       }
     }
   }
+  if (elements.length === 3) {
+    // Two opposed wheels leave room for the other three delivery channels.
+    const hubs = arms => orbit(2, .45).flatMap(([x, y, a]) => [...spokes(x, y, .21, arms, a), circle(x, y, .21)])
+    designs.push({ family: 'paired-wheel', shapes: [...hubs(4), ...room('earth', -.32, 0, .28), ...room('fire', .32, 0, .28),
+      ...loose('water', 2, 1), core('water', 0, 0, .42), circle(0, 0, .42)] })
+    designs.push({ family: 'framed-chambers', shapes: [...hubs(6), ...loose('water', 2, 1),
+      ...room('fire', 0, 0, .42), ...loose('earth', 2, .56), circle(0, 0, apothem('water'))] })
+  }
   return designs
 }
 
-export function pentagonDesigns(designs) {
+export function pentagonDesigns(designs, resources) {
   const result = [...designs]
   for (const { family, shapes } of designs) {
     const crowns = shapes.filter(([prim]) => prim === 'pent').map(([, p]) => ['star', { ...p, n: 5, k: 2 }])
@@ -204,12 +296,48 @@ export function pentagonDesigns(designs) {
     result.push({ family: family + '-pentad', shapes: [...shapes, crowns[0]] })
     if (crowns.length > 1) result.push({ family: family + '-pentad', shapes: [...shapes, ...crowns] })
   }
+  const [, e, third] = resources
+  const crown = ([, p]) => ['star', { ...p, n: 5, k: 2 }]
+  const pair = loose('aether', 2, 1), rim = [...pair, ...pair.map(crown)]
+  const incircle = circle(0, 0, apothem('aether'))
+  if (third) {
+    // Independent rings with an incircle for the two pentagons.
+    if (e === 'earth' && third === 'water') result.push({ family: 'supported-ward', shapes: [
+      ...rim, ...loose(e, 3, 1), ...loose(third, 2, 1), incircle,
+    ] })
+  } else if (e === 'earth' || e === 'water') {
+    // The two rings have a 2:1 ratio. Move the incircle to the outer pair and
+    // add a pentagon to the centre when balancing the weaker water cores.
+    const interior = e === 'earth' ? [circle(0, 0, .5 * apothem(e))] : [incircle, core('aether', 0, 0, .5)]
+    result.push({ family: 'harmonic-ward', shapes: [
+      ...rim, ...loose(e, 5, .5), circle(0, 0, .5), ...interior,
+    ] })
+  } else if (e === 'wind') {
+    const rings = loose('aether', 4, 1)
+    result.push({ family: 'harmonic-hub', shapes: [
+      ...spokes(0, 0, .5, 3, 0), circle(0, 0, .5), ...rings, crown(rings[0]), core('aether', 0, 0, .5), incircle,
+    ] })
+    result.push({ family: 'braced-hubs', shapes: [
+      ...orbit(4, .35).flatMap(([x, y, a]) => [...spokes(x, y, .26, 3, a + Math.PI / 3), circle(x, y, .26)]),
+      ...rings, ...rings.map(crown), incircle,
+    ] })
+  } else if (e === 'fire') {
+    const inward = orbit(2, .54).flatMap(([x, y]) => chain('aether', e, x, y, .38))
+    result.push({ family: 'echo-chains', shapes: [
+      ...inward, pair[0], crown(inward[0]), circle(-.54, 0, .435),
+    ] })
+    const outward = orbit(4, .54).flatMap(([x, y]) => chain(e, 'aether', x, y, .38))
+    const pentagons = outward.filter(([prim]) => prim === 'pent')
+    result.push({ family: 'satellite-chains', shapes: [
+      ...outward, ...room('aether', .36, .36, .22), ...pair, crown(pentagons[0]), crown(pentagons[2]),
+    ] })
+  }
   return result
 }
 
 // Equal circles are the production domains. The three layouts spend different numbers
 // of shapes on domains, source cores and supports. A binary confluence can use a core only once.
-export function confluenceDesigns(shared, left, right) {
+export function confluenceDesigns(shared, left, right, group) {
   const results = []
   function source(e, x, y, r, trim, angle = 0) {
     const pieces = e === 'wind' ? spokes(x, y, r, 4, angle) : [core(e, x, y, r, angle)]
@@ -277,6 +405,69 @@ export function confluenceDesigns(shared, left, right) {
             ...source(e, x + sign * dx * .85 * r, y + sign * dy * .85 * r, .59 * r, trim, angle)])
       })
       results.push({ family: 'orbital-lenses', shapes }, { family: 'star-orbital-lenses', shapes: [...shapes, star()] })
+    }
+  }
+  const border = loose([shared, left, right].includes('water') ? 'water' : 'earth', 2, 1)
+  if (group === 'dual') {
+    // Extend one or both ends of a production lens. The source at that end sits
+    // in a second vesica, with a choice of trimming the shared or the dedicated core.
+    function row(x, e, r, trim, ends, bend = false) {
+      const pieces = [circle(x, -.5 * r, r), circle(x, .5 * r, r)]
+      for (const [i, side] of [-1, 1].entries()) {
+        const outer = ends === 2 || ends === 1 && i === 1
+        const dx = bend ? Math.sqrt(3) / 2 : 0, dy = bend ? .5 : 1
+        if (outer) pieces.push(circle(x + dx * r, side * (.5 + dy) * r, r))
+        const cx = x + (outer ? .5 * dx * r : 0), cy = side * (outer ? .5 + .5 * dy : .85) * r
+        pieces.push(...source(i ? shared : e, cx, cy, (outer ? .45 : .56) * r, trim[i]))
+      }
+      return pieces
+    }
+    function pair(family, r, e, a, b, leftEnds, rightEnds, bend = false) {
+      const other = e === left ? right : left
+      results.push({ family: 'rim-' + family, shapes: [
+        ...row(-.43, e, r, a, leftEnds, bend), ...row(.43, other, r, b, rightEnds), ...border,
+      ] })
+    }
+    for (const trim of [[2, 0], [0, 2]]) pair('bent-lenses', .28, left, [2, 2], trim, 2, 1, true)
+    pair('twin-lens-rows', .28, right, [2, 2], [2, 0], 2, 2)
+    pair('extended-lenses', .28, right, [2, 2], [1, 1], 1, 0)
+    pair('extended-lenses', .32, right, [1, 2], [1, 2], 1, 0)
+    pair('extended-lenses', .32, left, [2, 2], [2, 0], 1, 2)
+  }
+  if (group === 'threefold' && [shared, right].includes('water')) {
+    // A fourth disc outside the triad puts one of its sources in a vesica.
+    // Keep a bare third source to trade some ternary yield for the shared element.
+    function petalled(x, r, trim, extra, tips = 4) {
+      return [shared, left, right].flatMap((e, i) => {
+        const a = i * TAU / 3, dx = Math.cos(a), dy = Math.sin(a), d = r / Math.sqrt(3)
+        const pieces = [circle(x + d * dx, d * dy, r)]
+        const outer = extra.includes(i)
+        if (outer) pieces.push(circle(x + (d + r) * dx, (d + r) * dy, r))
+        const distance = d + (outer ? .5 : .36) * r, radius = (outer ? .45 : .56) * r
+        const sx = x + distance * dx, sy = distance * dy
+        if (e === 'wind' && tips === 3) pieces.push(...spokes(sx, sy, radius, tips, a))
+        else pieces.push(...source(e, sx, sy, radius, trim[i], a))
+        return pieces
+      })
+    }
+    if (right === 'water') {
+      results.push({ family: 'rim-petalled-triad', shapes: [...petalled(0, .37, [2, 0, 2], [0]), ...border] })
+      if (shared === 'wind') results.push({ family: 'rim-petalled-triad', shapes: [...petalled(0, .37, [1, 2, 0], [0, 2]), ...border] })
+    } else {
+      // Use the inner overlap for water, or keep the circle budget for
+      // a separate steam or thunder lens.
+      results.push({ family: 'rim-central-triad', shapes: [
+        ...triad(0, 0, .51, [2, 2, 2], false), core(shared, 0, 0, .12), ...border,
+      ] })
+      results.push({ family: 'rim-triad-and-lens', shapes: [
+        ...triad(-.16, 0, .5, [2, 2, 1], false), circle(.56, -.12, .24), circle(.56, .12, .24),
+        ...source(shared, .56, -.21, .137, 1), ...source(left, .56, .21, .137, 1), ...border,
+      ] })
+      results.push({ family: 'rim-petalled-triad-and-lens', shapes: [
+        ...petalled(-.375, .31, [0, 1, 0], [0], 3), circle(.46, -.15, .30), circle(.46, .15, .30),
+        ...source(shared, .46, -.26, .18, 2), ...spokes(.46, .26, .18, 3, 0), circle(.46, .26, .18), circle(.46, .26, .234),
+        ...border,
+      ] })
     }
   }
   return results
