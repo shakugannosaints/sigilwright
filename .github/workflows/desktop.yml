@@ -89,6 +89,11 @@ jobs:
           if [[ "$STEAM_BUILD" == true ]]; then
             args=(--steam-sdk "$RUNNER_TEMP/steamworks-sys-0.12.0/lib/steam")
           fi
+          electron=$(node -p "require('electron')" | tail -1)
+          framework="$(dirname "$electron")/../Frameworks/Electron Framework.framework/Versions/A"
+          find "$framework/Helpers" "$framework/Libraries" -type f | while read -r bin; do
+            if file "$bin" | grep -q Mach-O && ! codesign -v "$bin" 2>/dev/null; then codesign --force -s - "$bin"; fi
+          done
           pnpm desktop:package "$RUNNER_TEMP/Sigilwright" "${args[@]}"
       - name: Launch the packaged game
         shell: bash
