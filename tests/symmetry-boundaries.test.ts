@@ -7,7 +7,7 @@ import type { ShapeDef } from '../src/core/sigil/types'
 import { importDesignPackage } from '../src/core/save/designPackage'
 import { resolveDoc } from '../src/core/sigil/ops'
 import { R } from '../src/core/registry'
-import { xfTranslate } from '../src/core/sigil/xf'
+import { xfReflect, xfRotate, xfTranslate } from '../src/core/sigil/xf'
 
 const TAU = 2 * Math.PI
 const ctx = defaultContext({ wardTier: 6, capacity: 1e6, precision: 1e-6, symCap: 1000, junctionCap: 1000 })
@@ -29,6 +29,30 @@ it('proves the complete rotation group for dense rays originating at the centre'
     for (let i = 1; i < 60; i++) expect(geometryMatches(body, body, i * TAU / 60)).toBe(true)
     expect(analyze({ shapes, nextSeq: 181 }, ctx).symmetry.n).toBe(60)
   }
+})
+
+it.each([false, true])('matches off-centre rays across the direction seam (mirror=%s)', mirror => {
+  const angle = .31, xf = mirror ? xfReflect(angle / 2) : xfRotate(angle)
+  const shapes = Array.from({ length: 64 }, (_, i) => shape('ray', {
+    x: .3, y: -.15, a: (mirror ? 1 : -1) * (angle + .001) + i * TAU / 64,
+  }, i + 1))
+  const target = shapes.map(s => {
+    const p = R.primitives.must('ray').transform(s.p, xf)
+    return { ...s, p: { ...p, a: p.a + TAU + .002 } }
+  }).reverse()
+  const a = { shapes, order: 1 }, b = { shapes: target, order: 1 }
+  expect(geometryMatches(a, b, angle, mirror)).toBe(true)
+  expect(geometryMatches(a, b, angle, mirror, .0009)).toBe(false)
+})
+
+it('reassigns a ray outside the preferred sectors when a second ray needs its target', () => {
+  const ray = (x: number, a: number) => shape('ray', { x, y: 0, a })
+  const rest = Array.from({ length: 48 }, (_, i) => ray(-.3, 1 + .1 * i))
+  const source = { shapes: [ray(.01, 0), ray(0, 0), ...rest], order: 1 }
+  const target = (x: number) => ({ shapes: [ray(0, 0), ray(x, .03), ...rest], order: 1 })
+  // At this wider tolerance only the first source can use the second target.
+  expect(geometryMatches(source, target(.025), 0, false, .02)).toBe(true)
+  expect(geometryMatches(source, target(.04), 0, false, .02)).toBe(false)
 })
 
 it('requires continuous symmetry to satisfy the same displacement tolerance as matching', () => {

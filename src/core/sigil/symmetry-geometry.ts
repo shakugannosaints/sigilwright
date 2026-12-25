@@ -34,6 +34,7 @@ function touchComparison(memo: AngleMemo): void {
 }
 const matchIndices = new WeakMap<SymmetryGeometry['shapes'], { groups: Map<string, number[]>; order: number[] }>()
 const inkIndices = new WeakMap<number[], Map<number, Map<string, number[]>>>()
+const rayIndices = new WeakMap<number[], number[][]>()
 
 function matchIndex(shapes: SymmetryShape[]) {
   const cached = matchIndices.get(shapes)
@@ -57,7 +58,7 @@ function matchIndex(shapes: SymmetryShape[]) {
  * an ordering hint: collisions, boundary roundoff and primitive aliases cannot
  * change the exact predicate or the existence of a one-to-one match. */
 function preferredInk(body: SymmetryGeometry, group: number[], source: Contour, tol: number): number[] {
-  if (group.length < 48 || !(tol > 0) || !Number.isFinite(tol) || !source.bounds.every(Number.isFinite)) return []
+  if (!(tol > 0) || !Number.isFinite(tol) || !source.bounds.every(Number.isFinite)) return []
   const cell = tol * 4, x = Math.floor(source.bounds[0] / cell), y = Math.floor(source.bounds[1] / cell)
   if (!Number.isSafeInteger(x) || !Number.isSafeInteger(y)) return []
   let tolerances = inkIndices.get(group)
@@ -82,6 +83,31 @@ function preferredInk(body: SymmetryGeometry, group: number[], source: Contour, 
   }
   return likely.sort((a, b) => a - b)
 }
+
+// Rays have no finite bounding box. Index directions once per target group,
+// including adjacent sectors across zero. The sector width affects search
+// order only. Matching still checks the actual origins and directions.
+const RAY_SECTORS = 512
+const raySector = (angle: number) => Math.floor(modAngle(angle) / TAU * RAY_SECTORS) % RAY_SECTORS
+function preferredRays(body: SymmetryGeometry, group: number[], angle: number): number[] {
+  let sectors = rayIndices.get(group)
+  if (!sectors) {
+    sectors = []
+    for (const j of group) {
+      const target = body.shapes[j]
+      if (target.prim !== 'ray') continue
+      const center = raySector(target.p.a)
+      for (let d = -1; d <= 1; d++) {
+        const sector = (center + d + RAY_SECTORS) % RAY_SECTORS
+        sectors[sector] ??= []
+        sectors[sector].push(j)
+      }
+    }
+    rayIndices.set(group, sectors)
+  }
+  return sectors[raySector(angle)] ?? []
+}
+
 type PhaseTarget = { index: number; phase: number }
 type ReferenceIndex = { order: number; byW: Map<number, PhaseTarget[]> }
 const referenceIndices = new WeakMap<SymmetryGeometry, WeakMap<object, ReferenceIndex>>()
@@ -198,10 +224,11 @@ export function geometryMatches(a: SymmetryGeometry, b: SymmetryGeometry, angle:
     const old = hints.get(i)
     if (old) return old
     const source = a.shapes[i], child = source.prim === 'sub' ? source.child : undefined
-    if (!child && (group.length < 48 || geom(source).curves.some(c => c.t === 'ray'))) return group
+    if (!child && group.length < 48) return group
     let p = transformed.get(i)
     if (!p) { p = R.primitives.must(source.prim).transform(source.p, xf); transformed.set(i, p) }
-    const likely = child ? preferredReferences(b, child, p, tol) : preferredInk(b, group, inkFor(i, p), tol)
+    const likely = child ? preferredReferences(b, child, p, tol)
+      : source.prim === 'ray' ? preferredRays(b, group, p.a) : preferredInk(b, group, inkFor(i, p), tol)
     const candidates = likely.length ? likely : group
     hints.set(i, candidates)
     return candidates
