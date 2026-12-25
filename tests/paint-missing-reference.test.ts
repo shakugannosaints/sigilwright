@@ -22,9 +22,11 @@ function setup(painted = false) {
 it.each([false, true])('preserves Yantra local production with an unresolved child, painted=%s', painted => {
   const g = setup(painted), doc = g.state.designs.d9.doc
   const geometry = g.analysisFor('d9')!
-  // These values reproduce the player's screenshot, including the absent bindu.
+  // The missing bindu still leaves nine local cores. Only 25 of the 177
+  // multi-outline points have three independent strokes.
   expect(geometry.load).toBeCloseTo(43.994, 3)
-  expect(geometry.total).toBeCloseTo(14512.533667, 4)
+  expect(geometry.junctions).toBe(25)
+  expect(geometry.total).toBeCloseTo(6313.777591, 4)
   expect(geometry.cores).toHaveLength(9)
   const plain = new Game(deserialize(serialize(g.state)))
   plain.state.research = plain.state.research.filter(id => !id.startsWith('r.coating.'))

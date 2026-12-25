@@ -1,5 +1,5 @@
 import {
-  judgeWeeklyWork, reportCounts, reportDetails, reportedKeys, weeklyScoreKey,
+  judgeWeeklyWork, reportCounts, reportDetails, reportedKeys, validateWeeklyWork, weeklyScoreKey,
   WEEKLY_REPORT_LIMIT, WEEKLY_REPORT_THRESHOLD, type WeeklyTrial, type WeeklyScoreKey,
 } from '../../core/economy/weekly'
 
@@ -29,6 +29,9 @@ export async function readWeeklyWork(steam: SteamWeekly, trial: WeeklyTrial, row
   const details = await workDetails(work)
   if ((row.details.length !== 8 && row.details.length !== 9) || details.join() !== row.details.slice(0, 8).join()) return undefined
   try {
+    // An archived score belongs to the original rules. Still verify the
+    // attachment digest, package, drawing limits and allowed primitives.
+    if (trial.legacy) return validateWeeklyWork(trial, work).bundle
     const judged = judgeWeeklyWork(trial, work)
     return judged.score !== null && judged.score === row.score ? judged.bundle : null
   } catch {

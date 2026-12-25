@@ -40,6 +40,7 @@ export function WeeklyArchive({ steam }: { steam: SteamWeekly }) {
             <select className="field" aria-label={t('weekly.archive')} value={index} onChange={e => setIndex(Number(e.target.value))}>
               {weeks.map((week, i) => <option key={week.id} value={i}>
                 {date.format(week.start * 1000)} · {t('weekly.objective.' + week.objective.kind)}
+                {week.legacy && ' · ' + t('weekly.legacy')}
               </option>)}
             </select>
             <button className="btn icon" aria-label={t('weekly.newer')} title={t('weekly.newer')}

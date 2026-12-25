@@ -1,5 +1,5 @@
 import { R } from '../registry'
-import { closedStraightPaths, spanSources, straightSpans, type StraightSpan } from './straight'
+import { closedStraightPaths, sharesEdgeAt, spanSources, straightSpans, type StraightSpan } from './straight'
 import { INK_EPS, contour, ContourIndex, sameContour } from './contour'
 import { polygonFacts, type PolygonFacts } from './facts'
 import { distToCurve, incidenceTolerance } from './intersect'
@@ -190,31 +190,41 @@ export function boundaryHighlights(f: Features, ids: string[]): string[] {
 }
 /** Provenance is not membership: a source's other edges may lie elsewhere. */
 export function boundaryMembership(index: BoundaryIndex, p: { p: V2; ids: string[] }, tol: number): string[] {
+  return [...new Set(boundaryContacts(index, p, tol).flatMap(c => c.ids))]
+}
+
+/** Keep the owner choices for each physical stroke separate. Several outlines
+ * may use the same stroke, and a single outline can turn at the contact. */
+export function boundaryContacts(index: BoundaryIndex, p: { p: V2; ids: string[] }, tol: number,
+  strokes?: Map<string, StraightSpan>, excluded?: Set<string>) {
   tol = incidenceTolerance(tol)
   const pad = 2 * tol, { x, y } = p.p
-  const members = new Set<string>()
-  for (const id of p.ids) {
+  return p.ids.map(id => {
+    const members: string[] = []
     const candidates = index.owners.get(id)
-    let matched = false, ownOutline = false
+    const stroke = strokes?.get(id)
+    let ownOutline = false
     if (candidates) for (const owner of candidates) {
+      if (excluded?.has(owner.id)) continue
       if (owner.id === id) ownOutline = true
       for (let i = 0; i < owner.contactCurves.length; i++) {
         // The extra margin leaves exact and near-boundary cases to the same
         // distance check. Unbounded rays have NaN bounds and take that path too.
         const box = owner.contactBounds[i]
         if (x < box[0] - pad || x > box[2] + pad || y < box[1] - pad || y > box[3] + pad) continue
-        if (distToCurve(p.p, owner.contactCurves[i]) <= tol) {
-          members.add(owner.id)
-          matched = true
+        const curve = owner.contactCurves[i]
+        if (distToCurve(p.p, curve) <= tol && (!stroke ||
+          sharesEdgeAt(p.p, [{ t: 'seg', a: stroke.a, b: stroke.b }], [curve]))) {
+          members.push(owner.id)
           break
         }
       }
     }
     // Keep a proved raw contact outside its reconstructed outlines. Its identity
     // cannot masquerade as an outline that just rejected actual membership.
-    if (!matched && !ownOutline) members.add(id)
-  }
-  return [...members]
+    if (!members.length && !ownOutline) members.push(id)
+    return { ids: members }
+  })
 }
 export function coreBoundary(f: Features, core: Core, index = boundaryIndex(f)): BoundaryEntity | undefined {
   const cache = coreScopes.get(f)

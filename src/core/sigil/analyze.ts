@@ -94,7 +94,8 @@ function* analyzeFeatureSteps(doc: SigilDoc, f: Features, ctx: AnalyzeContext, o
       const entity = coreBoundary(f, core, index)
       if (entity) {
         core.geometryId = entity.id
-        core.shapeIds = [...entity.sourceIds]
+        // Keep highlights in drawing order even if the canonical owner was drawn later.
+        core.shapeIds = [...entity.sourceIds].sort((a, b) => f.byId.get(a)!.seq - f.byId.get(b)!.seq)
       }
       const key = entity ? `${entity.id}:${core.element}` : core.id
       const previous = selected.get(key)
@@ -210,7 +211,7 @@ function* analyzeFeatureSteps(doc: SigilDoc, f: Features, ctx: AnalyzeContext, o
   const purposeSwitchable = !hasCores && interweaves(f).length > 0
   const kind: SigilAnalysis['kind'] = hasCores ? 'generator'
     : purposeSwitchable && doc.purpose === 'processing' ? 'processing' : 'amplifier'
-  const weight = f.active.reduce((a, s) => a + physical(s, 'weight'), 0)
+  const weight = f.active.reduce((a, s) => a + (s.retraced ? 0 : physical(s, 'weight')), 0)
   const S = globalMuls.reduce((a, g) => a * g.amp, 1)
   const gMul = globalMuls.reduce((a, g) => a * g.mul, 1)
 

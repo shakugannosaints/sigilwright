@@ -56,6 +56,8 @@ export interface WeeklyTrial extends WeeklyTopic {
   id: string
   start: number
   end: number
+  /** Archived boards scored by a previous geometry ruleset. */
+  legacy?: boolean
 }
 
 // The catalog contains final combinations measured with the same judge used to submit and verify entries.
@@ -71,13 +73,19 @@ export function weeklyTrial(steamSeconds: number): WeeklyTrial {
   const round = preview ? Math.floor((start - LAUNCH) / WEEK) : week
   const index = ((round % weeklyTopics.length) + weeklyTopics.length) % weeklyTopics.length
   const topic = previous ?? weeklyTopics[index]
-  const version = previous ? 'v2' : preview ? 'v4' : 'v5'
+  const version = previous ? 'v2' : preview ? 'v4' : 'v6'
   return {
     ...topic,
     id: `sigilwright.weekly.${version}.e${ECONOMY_VERSION}.${week}.${topic.key}`,
+    ...(preview ? { legacy: true } : {}),
     start,
     end: preview ? Math.min(start + WEEK, LAUNCH) : start + WEEK,
   }
+}
+
+/** The first official round was already open when the overlap rules changed. */
+export function originalWeeklyBoard(trial: WeeklyTrial) {
+  if (trial.start === LAUNCH && !trial.legacy) return trial.id.replace('.weekly.v6.', '.weekly.v5.')
 }
 
 /** Walk the real boundaries, including the shortened final preview week. */
@@ -87,6 +95,8 @@ export function completedWeeklyTrials(steamSeconds: number): WeeklyTrial[] {
   for (let end = weeklyTrial(steamSeconds).start; end > first;) {
     const trial = weeklyTrial(end - 1)
     past.push(trial)
+    const original = originalWeeklyBoard(trial)
+    if (original) past.push({ ...trial, id: original, legacy: true })
     end = trial.start
   }
   return past
@@ -144,7 +154,7 @@ export function weeklyFixture(doc: import('../sigil/types').SigilDoc, dependenci
   return JSON.stringify(buildDesignPackage({ designs }, ['d' + (dependencies.length + 1)], '', 'design'))
 }
 
-export function measureWeeklyWork(brief: WeeklyBrief, work: string) {
+export function validateWeeklyWork(brief: WeeklyBrief, work: string) {
   if (new TextEncoder().encode(work).length > WEEKLY_WORK_BYTES) throw new Error('weekly.workSize')
   const bundle = validateDesignPackage(JSON.parse(work))
   if (bundle.kind !== 'design' || bundle.designs.length > brief.maxDesigns) throw new Error('weekly.shapeLimit')
@@ -156,7 +166,11 @@ export function measureWeeklyWork(brief: WeeklyBrief, work: string) {
       throw new Error('weekly.disallowed')
   }
   if (shapes > brief.maxShapes) throw new Error('weekly.shapeLimit')
+  return { bundle, shapes }
+}
 
+export function measureWeeklyWork(brief: WeeklyBrief, work: string) {
+  const { bundle, shapes } = validateWeeklyWork(brief, work)
   const judge = new Game(weeklyState(brief))
   const { roots: [root] } = judge.importDesignBundle(bundle)
   if (!judge.documentAvailable(judge.state.designs[root].doc)) throw new Error('weekly.disallowed')

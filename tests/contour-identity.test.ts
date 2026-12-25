@@ -97,9 +97,9 @@ describe('shared overlap and anchor contracts',()=>{
     const d=doc(['tri',tri],['itri',eq],['circle',{cx:0,cy:0,r:.5}])
     expect(anchoredShapes(buildFeatures(d,ctx)).map(s=>s.prim)).toEqual(['tri'])
   })
-  it('keeps partial overlap, ward contacts and independent support from several shapes',()=>{
+  it('rejects coincident support but keeps ward contacts and independent support from several shapes',()=>{
     const d=doc(['segment',{x1:-.5,y1:0,x2:.5,y2:0}],['segment',{x1:-.2,y1:0,x2:.2,y2:0}])
-    expect(anchoredShapes(buildFeatures(d,ctx)).map(s=>s.id)).toEqual(['s2'])
+    expect(anchoredShapes(buildFeatures(d,ctx))).toHaveLength(0)
     const multi=doc(['segment',{x1:-.5,y1:0,x2:.5,y2:0}],
       ['circle',{cx:-.5,cy:.2,r:.2}],['circle',{cx:.5,cy:.2,r:.2}])
     expect(anchoredShapes(buildFeatures(multi,ctx)).map(s=>s.id)).toContain('s1')
@@ -117,6 +117,8 @@ describe('shared overlap and anchor contracts',()=>{
     const other=f.shapes[1]
     const changed={...f,active:[f.active[0],{...other,active:true,geom:{...other.geom,
       curves:[...other.geom.curves,seg(0,.5,0,-.5)]}}]}
+    expect(anchoredShapes(changed).map(s=>s.id)).not.toContain('s1')
+    changed.active[1].geom.curves = [{t:'circle',c:{x:0,y:0},r:.5}]
     expect(anchoredShapes(changed).map(s=>s.id)).toContain('s1')
   })
   it('applies one discount per eligible shape and retains intersection load',()=>{

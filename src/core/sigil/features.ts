@@ -4,7 +4,8 @@ import { EPS, dist, len, type V2 } from '../math/vec'
 import { PointClusters, distToCurve, incidenceTolerance, intersect } from '../geometry/intersect'
 import type { AnalyzeContext, CircleF, Curve, FeatureShape, Features, Junction, ShapeDef, SigilDoc } from './types'
 import { sameSubGeometry, symmetryGeometry } from './symmetry-geometry'
-import { boundaryIndex, boundaryMembership } from '../geometry/entities'
+import { boundaryContacts, boundaryIndex } from '../geometry/entities'
+import { findSpokes, independentSupports, retracedInk, sharesEdgeAt } from '../geometry/straight'
 
 export const WARD: CircleF = { id: 'ward', c: { x: 0, y: 0 }, r: 1 }
 export const WARD_CURVE: Curve = { t: 'circle', c: WARD.c, r: 1 }
@@ -63,7 +64,6 @@ export function buildFeatures(doc: SigilDoc, ctx: Pick<AnalyzeContext, 'precisio
 
 export function buildFeaturesUncached(doc: SigilDoc, ctx: Pick<AnalyzeContext, 'precision'> & Partial<AnalyzeContext>, tol = EPS, cachePoints = false): Features {
   const shapes: FeatureShape[] = []
-  const active: FeatureShape[] = []
   const aliases = new Map<string, string[]>()
   const ink = new Map<string, ReturnType<typeof contour>>()
   const sourceById = new Map<string, ShapeDef>()
@@ -72,48 +72,56 @@ export function buildFeaturesUncached(doc: SigilDoc, ctx: Pick<AnalyzeContext, '
     const def = R.primitives.get(s.prim)
     if (!def) continue
     const geom = def.geom(s.p)
-    const physical = contour(geom.curves); ink.set(s.id,physical)
+    ink.set(s.id, contour(geom.curves))
     const fs: FeatureShape = { id: s.id, seq: s.seq, prim: s.prim, family: geom.family, geom, load: def.loadIn && ctx.ruleState ? def.loadIn(s.p, ctx as AnalyzeContext) : def.load(s.p), weight: def.weight(s.p), active: true }
     if (s.guide) { fs.active = false; fs.reason = 'guide' }
     else if (geom.extent > 1 + EPS * 2) { fs.active = false; fs.reason = 'outside' }
     else if (geom.size < ctx.precision - 1e-9) { fs.active = false; fs.reason = 'precision' }
-    else {
-      const dup = active.find(a => a.prim === s.prim && (s.prim === 'sub' && ctx.sub
-        ? sameSubGeometry(sourceById.get(a.id)!.p, s.p, ctx, Math.max(EPS, tol))
-        : def.same(sourceById.get(a.id)!.p, s.p, Math.max(EPS, tol)) ||
-          !def.nested && sameContour(ink.get(a.id)!,physical,INK_EPS)) ||
-        !def.nested && !R.primitives.get(a.prim)?.nested && sameContour(ink.get(a.id)!, physical, INK_EPS))
-      if (dup || (geom.family === 'circle' && geom.center && len(geom.center) <= EPS && Math.abs((geom.radius ?? 0) - 1) <= EPS)) {
-        fs.active = false
-        fs.reason = 'merged'
-        if (dup) aliases.get(dup.id)!.push(s.id)
-      }
+    else if (geom.family === 'circle' && geom.center && len(geom.center) <= EPS && Math.abs((geom.radius ?? 0) - 1) <= EPS) {
+      fs.active = false; fs.reason = 'merged'
     }
     shapes.push(fs)
-    if (fs.active) { active.push(fs); aliases.set(fs.id, [fs.id]) }
   }
+  // Near-duplicate matching is not transitive. Choose representatives in a
+  // stable tool/parameter order, retaining editor order for the drawing itself.
+  const tools = new Map(R.primitives.all().map((def, i) => [def.id, i]))
+  const orderedShapes = shapes.filter(s => s.active).sort((a, b) => {
+    if (a.prim !== b.prim) return tools.get(a.prim)! - tools.get(b.prim)!
+    const p = sourceById.get(a.id)!.p, q = sourceById.get(b.id)!.p
+    for (const { key } of R.primitives.must(a.prim).params) if (p[key] !== q[key]) return p[key] - q[key]
+    return 0
+  })
+  const unique: FeatureShape[] = []
+  for (const s of orderedShapes) {
+    const def = R.primitives.must(s.prim), p = sourceById.get(s.id)!.p
+    const dup = unique.find(a => {
+      if (a.prim === s.prim) {
+        const q = sourceById.get(a.id)!.p
+        if (s.prim === 'sub' && ctx.sub) return sameSubGeometry(q, p, ctx, Math.max(EPS, tol))
+        if (def.same(q, p, Math.max(EPS, tol))) return true
+      }
+      return !def.nested && !R.primitives.must(a.prim).nested && sameContour(ink.get(a.id)!, ink.get(s.id)!, INK_EPS)
+    })
+    if (dup) {
+      s.active = false; s.reason = 'merged'
+      aliases.get(dup.id)!.push(s.id)
+    } else { unique.push(s); aliases.set(s.id, [s.id]) }
+  }
+  const active = shapes.filter(s => s.active)
   const circles: CircleF[] = [WARD]
   for (const a of active) if (a.family === 'circle' && a.geom.center && a.geom.radius) circles.push({ id: a.id, c: a.geom.center, r: a.geom.radius })
 
-  let points: Junction[] = []
   const byId = new Map<string, FeatureShape>()
   for (const s of shapes) byId.set(s.id, s)
   const src = new Map<string, ShapeDef>()
   for (const s of doc.shapes) if (byId.get(s.id)?.active) src.set(s.id, s)
-  const f: Features = { ward: WARD, shapes, active, circles, points, cores: [], subCores: [], byId, src, paint: sourceById, aliases, tol, applied: new Set() }
+  const f: Features = { ward: WARD, shapes, active, circles, points: [], junctionIndices: [],
+    cores: [], subCores: [], byId, src, paint: sourceById, aliases, tol, applied: new Set() }
   const index = boundaryIndex(f)
-  // A complete assembled copy of an existing outline remains editable evidence.
-  // It cannot supply duplicate cores or independent junction members. Preserve
-  // any original corner evidence needed by a different proven closed boundary.
-  const covered = new Set<string>()
+  // Decide on the same snapshot for every outline. A shared side can complete
+  // both of its neighbours, regardless of which neighbour was drawn first.
+  const copies = new Map<string, string[]>()
   const completeSources = new Set(index.outlines.flatMap(e => e.directIds))
-  let corners: Map<string, V2[]> | undefined, endpoints: Map<string, { p: V2; id: string }[]> | undefined
-  const cell = (p: V2) => `${Math.floor(p.x / INK_EPS)}:${Math.floor(p.y / INK_EPS)}`
-  const nearby = function* <T>(grid: Map<string, T[]>, p: V2) {
-    const x = Math.floor(p.x / INK_EPS), y = Math.floor(p.y / INK_EPS)
-    for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++)
-      yield* grid.get(`${x + dx}:${y + dy}`) ?? []
-  }
   for (const e of index.outlines) if (e.directIds.length) {
     const owner = e.directIds.find(id => byId.get(id)?.active)
     if (!owner) continue
@@ -122,34 +130,47 @@ export function buildFeaturesUncached(doc: SigilDoc, ctx: Pick<AnalyzeContext, '
     // Partial coincident ink may prove a different closed path. Fold only a
     // complete assembled copy, rather than every fragment touching its owner.
     if (!sameContour(contour(fragments.flatMap(id => byId.get(id)!.geom.curves)), contour(e.geom.curves), INK_EPS)) continue
-    if (!corners || !endpoints) {
-      corners = new Map(); endpoints = new Map()
-      for (const outline of index.outlines) for (const p of outline.polygon?.vertices ?? outline.geom.vertices) {
-        const key = cell(p), bucket = corners.get(key) ?? []; bucket.push(p); corners.set(key, bucket)
-      }
-      for (const s of active) if (!s.geom.arc && !s.geom.curve && !R.primitives.get(s.prim)?.nested)
-        for (const c of s.geom.curves) if (c.t === 'seg') for (const p of [c.a, c.b]) {
-          const key = cell(p), bucket = endpoints.get(key) ?? []; bucket.push({ p, id: s.id }); endpoints.set(key, bucket)
-        }
+    for (const id of fragments) copies.set(id, [...(copies.get(id) ?? []), owner])
+  }
+  if (copies.size) {
+    f.unfoldedSpokes = findSpokes(f)
+    const keep = new Set(f.unfoldedSpokes.flatMap(g => g.ids))
+    const corners = new Map<string, V2[]>(), endpoints = new Map<string, V2[]>()
+    const add = (grid: Map<string, V2[]>, p: V2) => {
+      const key = `${Math.floor(p.x / INK_EPS)}:${Math.floor(p.y / INK_EPS)}`
+      const bucket = grid.get(key) ?? []
+      bucket.push(p); grid.set(key, bucket)
     }
-    const removable = new Set(fragments), keep = new Set<string>()
-    for (const id of fragments) for (const c of byId.get(id)!.geom.curves) if (c.t === 'seg') for (const p of [c.a, c.b]) {
-      const critical = [...nearby(corners, p)].some(v => dist(p, v) <= INK_EPS)
-      const retained = [...nearby(endpoints, p)].some(v => byId.get(v.id)?.active &&
-        (!removable.has(v.id) || keep.has(v.id)) && dist(p, v.p) <= INK_EPS)
-      // Removing duplicate ink must not erase the only corner evidence of a
-      // different closed boundary. Its remaining edges can use the owner ink.
-      if (critical && !retained) keep.add(id)
+    const has = (grid: Map<string, V2[]>, p: V2) => {
+      const x = Math.floor(p.x / INK_EPS), y = Math.floor(p.y / INK_EPS)
+      for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++)
+        if (grid.get(`${x + dx}:${y + dy}`)?.some(v => dist(p, v) <= INK_EPS)) return true
+      return false
     }
-    for (const id of fragments) if (!keep.has(id)) {
-      covered.add(id); aliases.get(owner)!.push(...(aliases.get(id) ?? [id])); aliases.delete(id)
+    for (const e of index.outlines) for (const p of e.polygon?.vertices ?? e.geom.vertices) add(corners, p)
+    // The spans are in geometric order. Keep a witness for any corner of
+    // another closed path which would otherwise disappear with these copies.
+    for (const span of index.strokes) for (const { id, a, b } of span.fragments) if (!copies.has(id) || keep.has(id)) {
+      add(endpoints, a); add(endpoints, b)
+    }
+    for (const span of index.strokes) for (const { id, a, b } of span.fragments) if (copies.has(id) && !keep.has(id)) {
+      if (![a, b].some(p => has(corners, p) && !has(endpoints, p))) continue
+      keep.add(id); add(endpoints, a); add(endpoints, b)
+    }
+    for (const [id, owners] of copies) if (!keep.has(id)) {
+      for (const owner of owners) aliases.get(owner)!.push(...aliases.get(id)!)
+      aliases.delete(id)
       const s = byId.get(id)!; s.active = false; s.reason = 'merged'; src.delete(id)
     }
-  }
-  if (covered.size) {
-    f.active = active.filter(s => !covered.has(s.id))
+    f.active = active.filter(s => s.active)
   }
   const settled = boundaryIndex(f)
+  const retraced = retracedInk(settled.strokes, byId)
+  for (const id of retraced) {
+    const shape = byId.get(id)!
+    shape.retraced = true
+    shape.weight = 0
+  }
   // A reconstructed copy of the ward is still the ward, not another drawn
   // ring for concentric counts or discoveries. Keep the direct-circle gate.
   f.circles = [WARD, ...settled.outlines.filter(e => e.geom.family === 'circle'
@@ -167,17 +188,28 @@ export function buildFeaturesUncached(doc: SigilDoc, ctx: Pick<AnalyzeContext, '
   }
   const ordered = bodies.map(body => ({ body, key: JSON.stringify(contour(body.geom.curves).bounds) }))
     .sort((a, b) => a.key.localeCompare(b.key)).map(({ body }) => body)
-  points = cachePoints ? cachedJunctions(ordered, tol) : junctionsUncached(ordered, tol)
+  const points = cachePoints ? cachedJunctions(ordered, tol) : junctionsUncached(ordered, tol)
   const strokes = new Map(settled.strokes.map(s => [s.id, s]))
   const contactTol = incidenceTolerance(tol)
+  // Redrawing part of a chord can introduce new editable corners and hence
+  // more inferred outlines. It cannot add independent contact bodies.
+  const excluded = new Set<string>()
+  if (retraced.size) {
+    const endpoints = settled.strokes.flatMap(s => s.fragments.flatMap(c => retraced.has(c.id) ? [] : [c.a, c.b]))
+    for (const e of settled.outlines) if ((e.polygon || e.geom.star) &&
+      e.geom.vertices.some(v => !endpoints.some(p => dist(p, v) <= INK_EPS))) excluded.add(e.id)
+  }
   for (const j of points) {
-    j.geometryIds = boundaryMembership(settled, j, tol)
+    const contacts = boundaryContacts(settled, j, tol, strokes, excluded)
+    j.geometryIds = [...new Set(contacts.flatMap(c => c.ids))]
+    if (j.geometryIds.length < 2) continue
+    if (j.geometryIds.length >= 3 && independentSupports(contacts, 3)) f.junctionIndices.push(f.points.length)
     j.ids = [...new Set(j.ids.flatMap(id => {
       const stroke = strokes.get(id)
       return stroke ? stroke.fragments.filter(c => distToCurve(j.p, { t: 'seg', a: c.a, b: c.b }) <= contactTol).map(c => c.id) : [id]
     }))]
+    f.points.push(j)
   }
-  f.points = points.filter(j => j.geometryIds!.length >= 2)
   return f
 }
 
@@ -235,11 +267,13 @@ function anchorSupport(f: Features) {
     let candidates = supports.get(exceptId)
     if (!candidates) {
       const own = ink.get(exceptId)
-      candidates = f.active.filter(s => s.id !== exceptId &&
+      candidates = f.active.filter(s => s.id !== exceptId && !s.retraced &&
         (!own || !sameContour(own, ink.get(s.id)!, Math.min(f.tol, INK_EPS))))
       supports.set(exceptId, candidates)
     }
-    return candidates.some(s => s.geom.curves.some(c => distToCurve(p,c) <= f.tol))
+    const own = ink.get(exceptId)
+    return candidates.some(s => s.geom.curves.some(c => distToCurve(p,c) <= f.tol) &&
+      (!own || !sharesEdgeAt(p, own.curves, s.geom.curves)))
   }
 }
 
@@ -253,7 +287,7 @@ let anchorWeight = 0
 
 /** Pure anchor membership, separate from the current rule's load multiplier. */
 export function anchoredShapes(f: Features): FeatureShape[] {
-  const key = JSON.stringify([f.tol, f.active.map(s => [s.id, s.geom.curves, s.geom.anchorPoints])])
+  const key = JSON.stringify([f.tol, f.active.map(s => [s.id, s.retraced, s.geom.curves, s.geom.anchorPoints])])
   let membership = anchorCache.get(key)
   if (!membership) {
     const supported = anchorSupport(f)

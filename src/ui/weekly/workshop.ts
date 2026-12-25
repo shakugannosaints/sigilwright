@@ -1,5 +1,5 @@
 import { t } from '../../i18n'
-import { WeeklyGame, type WeeklyTrial } from '../../core/economy/weekly'
+import { originalWeeklyBoard, WeeklyGame, type WeeklyTrial } from '../../core/economy/weekly'
 import type { DesignPackage } from '../../core/save/designPackage'
 import { exportSave, importSave } from '../../core/save/save'
 import { enterWeeklyWorkshop, isWeeklyWorkshop, leaveWeeklyWorkshop, saveNow } from '../runtime'
@@ -17,11 +17,11 @@ function draftStorageError(error: unknown) {
 export function weeklyDraft(trial: WeeklyTrial): WeeklyGame {
   if (draft?.trial.id === trial.id) return draft
   const owner = new WeeklyGame(trial)
-  const prefix = trial.id + '\n'
   try {
     const raw = localStorage.getItem(draftKey)
-    if (raw?.startsWith(prefix)) {
-      const { designs, designOrder, designFolders, studioDraft, nextId } = importSave(raw.slice(prefix.length))
+    const id = raw?.split('\n', 1)[0]
+    if (raw && id && (id === trial.id || id === originalWeeklyBoard(trial))) {
+      const { designs, designOrder, designFolders, studioDraft, nextId } = importSave(raw.slice(id.length + 1))
       Object.assign(owner.state, { designs, designOrder, designFolders, studioDraft, nextId })
     }
   } catch (error) { draftStorageError(error) }

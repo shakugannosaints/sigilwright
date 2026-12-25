@@ -1,7 +1,7 @@
 import { R } from '../registry'
-import { cross, dist, dot, len, sub, type V2 } from '../math/vec'
-import type { Curve, FeatureShape } from '../sigil/types'
-import { INK_EPS } from './contour'
+import { EPS, TAU, angleOf, cross, dist, dot, len, modAngle, nearV, sub, type V2 } from '../math/vec'
+import type { Curve, FeatureShape, Features } from '../sigil/types'
+import { INK_EPS, covered } from './contour'
 import { distToCurve, incidenceTolerance } from './intersect'
 
 export interface StraightSpan {
@@ -97,6 +97,51 @@ export function straightSpans(shapes: readonly Pick<FeatureShape, 'id' | 'prim' 
   })
 }
 
+/** Remove a stroke only while the remaining ink still covers every edge.
+ * Prefer a whole outline over its tracings and a long segment over its parts.
+ * The fragments within each span already have a geometric order. */
+export function retracedInk(spans: readonly StraightSpan[], byId: Features['byId']): Set<string> {
+  const parts = new Map<string, StraightSpan[]>()
+  for (const span of spans) if (span.fragments.length > 1) {
+    for (const { id } of span.fragments) {
+      const group = parts.get(id) ?? []
+      group.push(span); parts.set(id, group)
+    }
+  }
+  const candidates = [...parts].flatMap(([id, group]) => {
+    const shape = byId.get(id)!
+    if (group.length !== shape.geom.curves.length) return []
+    const length = shape.geom.curves.reduce((n, c) => n + (c.t === 'seg' ? dist(c.a, c.b) : 0), 0)
+    return [{ id, group, length, segment: shape.prim === 'segment' }]
+  }).sort((a, b) => Number(b.segment) - Number(a.segment) || a.length - b.length)
+  const repeated = new Set<string>()
+  for (const { id, group } of candidates) {
+    const targets = group.flatMap(span => span.fragments.flatMap(c =>
+      c.id === id || repeated.has(c.id) ? [] : [{ t: 'seg' as const, a: c.a, b: c.b }]))
+    if (byId.get(id)!.geom.curves.every(c => covered(c, targets, INK_EPS))) repeated.add(id)
+  }
+  return repeated
+}
+
+/** A shared endpoint alone is valid support. A shared length at that
+ * endpoint is the same ink, even when traversed in opposite directions. */
+export function sharesEdgeAt(p: V2, a: readonly Curve[], b: readonly Curve[]): boolean {
+  for (const edge of a) {
+    if (edge.t !== 'seg' || distToCurve(p, edge) > INK_EPS) continue
+    const d = sub(edge.b, edge.a), size = len(d)
+    if (size <= INK_EPS) continue
+    const dir = { x: d.x / size, y: d.y / size }
+    for (const other of b) {
+      if (other.t !== 'seg' || distToCurve(p, other) > INK_EPS) continue
+      const u = sub(other.a, edge.a), v = sub(other.b, edge.a)
+      if (Math.abs(cross(u, dir)) > INK_EPS || Math.abs(cross(v, dir)) > INK_EPS) continue
+      const x = dot(u, dir), y = dot(v, dir)
+      if (Math.min(size, Math.max(x, y)) - Math.max(0, Math.min(x, y)) > INK_EPS) return true
+    }
+  }
+  return false
+}
+
 /** Provenance of only the covered portion, rather than an entire supporting line. */
 export function spanSources(span: StraightSpan, a: V2 = span.a, b: V2 = span.b): string[] {
   const delta = sub(span.b, span.a), length = len(delta), dir = { x: delta.x / length, y: delta.y / length }
@@ -113,6 +158,37 @@ export function spanArms(span: StraightSpan, at: V2, tol: number): V2[] {
   const v = sub(at, span.a), t = dot(v, dir)
   if (t < -tol || t > size + tol || Math.abs(cross(v, dir)) > tol) return []
   return [span.a, span.b].filter(p => dist(at, p) > tol)
+}
+
+/** Check every endpoint-backed direction before folding complete copies.
+ * An extra unequal arm must still disqualify an otherwise regular fan. */
+export function findSpokes(f: Pick<Features, 'active' | 'tol'>) {
+  const segs = f.active.filter(s => s.prim === 'segment')
+  if (segs.length < 3) return []
+  const spans = straightSpans(segs)
+  const hubs: V2[] = []
+  const tol = Math.max(f.tol, EPS * 2)
+  const endpoints = segs.flatMap(s => s.geom.vertices).sort((a, b) => a.x - b.x || a.y - b.y)
+  for (const v of endpoints) if (!hubs.some(h => nearV(h, v, tol))) hubs.push(v)
+  const found: { hub: V2; ids: string[]; tips: V2[] }[] = []
+  for (const hub of hubs) {
+    const members = spans.flatMap(s => spanArms(s, hub, tol).filter(tip => {
+      const dir = sub(tip, hub)
+      return s.fragments.some(({ a, b }) => {
+        const atA = nearV(a, hub, tol), atB = nearV(b, hub, tol)
+        return atA !== atB && dot(sub(atA ? b : a, hub), dir) > 0
+      })
+    }).map(tip => ({ ids: spanSources(s, hub, tip), tip })))
+    if (members.length < 3) continue
+    const angs = members.map(m => ({ ...m, a: modAngle(angleOf(sub(m.tip, hub))) })).sort((x, y) => x.a - y.a)
+    const step = TAU / angs.length
+    const even = angs.every(({ a }, i) => {
+      const next = i + 1 < angs.length ? angs[i + 1].a : angs[0].a + TAU
+      return Math.abs(next - a - step) <= Math.max(0.01, f.tol * 1.5)
+    })
+    if (even) found.push({ hub, ids: [...new Set(angs.flatMap(m => m.ids))].sort(), tips: angs.map(m => m.tip) })
+  }
+  return found
 }
 
 /** Original corners are retained as evidence; artificial subdivisions do not force turns. */

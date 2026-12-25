@@ -17,15 +17,18 @@ beforeAll(() => {
   id = g.importDesignBundle(bundle()).roots[0]
 })
 
-it('settles the supplied Pan with unchanged geometry and economic output', () => {
+it('settles the supplied Pan using independent strokes for junctions', () => {
   const doc = g.state.designs[id].doc
   expect(doc.shapes).toHaveLength(295)
   expect(requiresBackgroundPreview(doc)).toBe(true)
   const a = g.analysisFor(id)!
   expect(a.cores).toHaveLength(43)
   expect(a.features.points).toHaveLength(929)
-  expect(a.total).toBeCloseTo(589140440.683205, 5)
-  expect(g.economicForDesign(id)!.total.toNumber()).toBeCloseTo(589136868.6613584, 5)
+  // 485 points have three outline names, 420 have only two physical strokes.
+  expect(a.features.points.filter(p => p.geometryIds!.length >= 3)).toHaveLength(485)
+  expect(a.junctions).toBe(65)
+  expect(a.total).toBeCloseTo(517889413.14257056, 5)
+  expect(g.economicForDesign(id)!.total.toNumber()).toBeCloseTo(517886273.12336564, 5)
   expect(g.curveQuality(doc).eligible).toBe(true)
 })
 

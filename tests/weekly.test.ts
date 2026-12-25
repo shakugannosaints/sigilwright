@@ -3,7 +3,7 @@ import '../src/content'
 import { R } from '../src/core/registry'
 import { Game } from '../src/core/economy/game'
 import {
-  completedWeeklyTrials, judgeWeeklyWork, reportCounts, reportDetails, weeklyScoreKey, weeklyTopics, weeklyTrial, WeeklyGame,
+  completedWeeklyTrials, judgeWeeklyWork, originalWeeklyBoard, reportCounts, reportDetails, weeklyScoreKey, weeklyTopics, weeklyTrial, WeeklyGame,
   WEEKLY_REPORT_THRESHOLD, WEEKLY_SCORE_SCALE, weeklyFixture, weeklyWork,
 } from '../src/core/economy/weekly'
 import { orbit } from './fixtures/processingShowcase'
@@ -36,8 +36,9 @@ describe('weekly trial', () => {
     expect(preview.id).toMatch(/^sigilwright\.weekly\.v4\./)
     expect(preview.key).toBe('supply-earth-water-mirror-1-0.3225')
     expect(preview.end).toBe(launch)
-    expect(trial.id).toMatch(/^sigilwright\.weekly\.v5\.e\d+\.0\./)
+    expect(trial.id).toMatch(/^sigilwright\.weekly\.v6\.e\d+\.0\./)
     expect(trial.key).toBe('supply-earth-wind-open-1-0.75')
+    expect(trial.objective).toMatchObject({ goals: [{ resource: 'earth', min: 22845.4 }, { resource: 'wind', min: 17134.1 }] })
     expect(trial.start).toBe(launch)
     expect(trial.end).toBe(nextFriday)
   })
@@ -48,6 +49,9 @@ describe('weekly trial', () => {
     expect(completedWeeklyTrials(nextFriday - 1).some(t => t.id === trial.id)).toBe(false)
     const past = completedWeeklyTrials(nextFriday)
     expect(past[0]).toEqual(trial)
+    expect(past[1]).toMatchObject({ id: originalWeeklyBoard(trial), legacy: true })
+    expect(past[1].id).toMatch(/^sigilwright\.weekly\.v5\.e\d+\.0\./)
+    expect(originalWeeklyBoard(weeklyTrial(nextFriday))).toBeUndefined()
     expect(past.every(t => t.end <= nextFriday)).toBe(true)
     expect(past.at(-1)?.start).toBe(Date.UTC(2026, 10, 30) / 1000)
   })
@@ -206,6 +210,16 @@ describe('weekly trial', () => {
     await expect(readWeeklyWork(steam, trial, { ...entry, details, score: entry.score + 1 })).resolves.toBeNull()
     await expect(readWeeklyWork(steam, trial, { ...entry, details: [0] })).resolves.toBeUndefined()
     await expect(readWeeklyWork(steam, trial, { ...entry, details, attachment: '0' })).resolves.toBeUndefined()
+  })
+
+  it('keeps earlier scores separate and checks archived attachments against their original drawing restrictions', async () => {
+    const legacy = completedWeeklyTrials(nextFriday)[1]
+    const steam = { download: vi.fn().mockResolvedValue(work) } as unknown as SteamWeekly
+    const row = { ...entry, details: await workDetails(work), score: entry.score + 1 }
+    await expect(readWeeklyWork(steam, trial, row)).resolves.toBeNull()
+    await expect(readWeeklyWork(steam, legacy, row)).resolves.toMatchObject({ kind: 'design' })
+    await expect(readWeeklyWork(steam, legacy, { ...row, details: [0] })).resolves.toBeUndefined()
+    await expect(readWeeklyWork(steam, { ...legacy, prims: [] }, row)).resolves.toBeNull()
   })
 
   it('counts distinct accounts across pages and keeps updated submissions visible', async () => {

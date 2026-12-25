@@ -32,7 +32,7 @@ defineRule({
   icon: 'junction', discovery: 'explore', hintKey: 'hint.rule.gl.junction',
   params: ctx => ({ v: ctx.tune('gl.junction.per', BAL.rules.junction.base) * 100, cap: ctx.junctionCap }),
   evaluate(f, ctx) {
-    const pts = f.points.filter(p => (p.geometryIds ?? p.ids).length >= 3)
+    const pts = f.junctionIndices.map(i => f.points[i])
     if (pts.length === 0) return []
     const count = Math.min(pts.length, ctx.junctionCap)
     const per = ctx.tune('gl.junction.per', BAL.rules.junction.base)

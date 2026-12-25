@@ -153,6 +153,8 @@ export interface FeatureShape {
   /** This active shape's contribution after local load reductions, before total rounding. */
   settledLoad?: number
   weight: number
+  /** Active for its endpoints or core licence, but adds no independent ink. */
+  retraced?: boolean
   active: boolean
   /** Why the shape is excluded from analysis, when inactive. */
   reason?: 'precision' | 'outside' | 'guide' | 'merged'
@@ -192,8 +194,12 @@ export interface Features {
   ward: CircleF
   shapes: FeatureShape[]
   active: FeatureShape[]
+  /** Endpoint evidence when folding a complete tracing changes the segment set. */
+  unfoldedSpokes?: { hub: V2; ids: string[]; tips: V2[] }[]
   circles: CircleF[]
   points: Junction[]
+  /** Indices into points with at least three independently supplied contacts. */
+  junctionIndices: number[]
   cores: Core[]
   /** Cores contributed by embedded sub-sigils (kept apart so vertex-based rules skip them). */
   subCores: Core[]

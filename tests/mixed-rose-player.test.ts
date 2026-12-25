@@ -52,26 +52,18 @@ for (const upgrade of [0, 5]) it(`accounts for rose removal at junction upgrade 
     for (const n of detail.inspection.nodes) expect(n.eta).toBeCloseTo(Math.min(1, (n.capacity / n.load) ** 2), 12)
     expect(detail.inspection.nodes.slice(0, -1).every(n => n.references.effective === 2 && n.edges.every(e => e.load > 1))).toBe(true)
   }
-  // Independently rechecked analytic contacts: 97 before, 49 after; no
-  // missing/extra members (see the legacy-test-audit contact reports).
-  expect(beforeJunction.value).toBe(97)
-  expect(afterJunction.value).toBe(49)
+  // Of 97 multi-outline points before and 49 after, respectively 69 and
+  // 21 are crossings of only two physical strokes. Both caps exceed 28.
+  expect(beforeJunction.value).toBe(28)
+  expect(afterJunction.value).toBe(28)
+  expect(beforeJunction.count).toBe(28)
+  expect(afterJunction.count).toBe(28)
+  expect(beforeJunction.mul).toBeCloseTo(2.26)
+  expect(afterJunction.mul).toBeCloseTo(beforeJunction.mul!)
   expect(before.inspection.nodes[0].eta).toBeLessThan(1)
   expect(before.inspection.nodes.slice(1).every(n => n.eta === 1)).toBe(true)
   expect(saved.inspection.nodes.every(n => n.eta === 1)).toBe(true)
   const loadGain = saved.inspection.nodes[0].eta / before.inspection.nodes[0].eta
   expect(saved.economy.total.div(before.economy.total).toNumber()).toBeCloseTo(loadGain, 12)
-  if (upgrade === 0) {
-    // Both drawings saturate the junction cap. Removing the rose relieves
-    // the root's inherited load; its child layers were already efficient.
-    expect(beforeJunction.count).toBe(39)
-    expect(afterJunction.count).toBe(39)
-    expect(saved.economy.total.gt(before.economy.total)).toBe(true)
-  } else {
-    expect(beforeJunction.count).toBe(49)
-    expect(afterJunction.count).toBe(49)
-    expect(beforeJunction.mul).toBeCloseTo(3.205)
-    expect(afterJunction.mul).toBeCloseTo(beforeJunction.mul!)
-    expect(saved.economy.total.gt(before.economy.total)).toBe(true)
-  }
+  expect(saved.economy.total.gt(before.economy.total)).toBe(true)
 }, 30000)
