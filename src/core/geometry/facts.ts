@@ -1,5 +1,5 @@
-import { angleOf, closestOnSegment, dist, inConvexPolygon, modAngle, nearV, sub, TAU, type V2 } from '../math/vec'
-import type { CircleF, Core, FeatureShape, ShapeGeom } from '../sigil/types'
+import { angleOf, closestOnSegment, dist, inConvexPolygon, modAngle, nearV, rotate, sub, TAU, type V2 } from '../math/vec'
+import type { CircleF, Core, ShapeGeom } from '../sigil/types'
 import { contour, INK_EPS, sameContour } from './contour'
 
 export interface TriangleAxis { A: V2; M: V2; rot: number; h: number; w: number }
@@ -52,18 +52,22 @@ export function isPolygonIncircle(polygon: PolygonFacts, circle: Pick<CircleF, '
   })
 }
 
-/** Both six-point-star consumers use the same actual congruent, opposite triangles. */
-export function hexagramPairs(shapes: (Pick<FeatureShape, 'id' | 'geom'> & { sourceIds?: string[] })[], tol: number) {
-  const triangles = shapes.flatMap(s => {
-    const p = polygonFacts(s.geom, tol)
-    return p?.regular?.n === 3 && p.circum ? [{ s, p, circle: p.circum }] : []
-  })
+/** A {2m/2} star has two complete regular m-gons offset by half a vertex step.
+ * For odd m the same offset is a half turn, including the original hexagram. */
+export function compoundStarPairs(shapes: { sourceIds: string[]; polygon?: PolygonFacts }[], sides: number, tol: number) {
+  const members = shapes.flatMap(({ polygon: p, sourceIds }) => p?.regular?.n === sides && p.circum
+    ? [{ p, sourceIds, radius: p.circum.r }] : [])
   const pairs: { ids: string[]; regions: V2[][]; center: V2; radius: number }[] = []
-  for (let i = 0; i < triangles.length; i++) for (let j = i + 1; j < triangles.length; j++) {
-    const a = triangles[i], b = triangles[j], c = a.p.centroid
-    if (!nearV(c, b.p.centroid, tol)) continue
-    if (!a.p.vertices.every(v => b.p.vertices.some(w => nearV(w, { x: 2 * c.x - v.x, y: 2 * c.y - v.y }, tol)))) continue
-    pairs.push({ ids: [...(a.s.sourceIds ?? [a.s.id]), ...(b.s.sourceIds ?? [b.s.id])], regions: [a.p.vertices, b.p.vertices], center: c, radius: a.circle.r })
+  for (let i = 0; i < members.length; i++) {
+    const a = members[i], c = a.p.centroid
+    let expected: V2[] | undefined
+    for (let j = i + 1; j < members.length; j++) {
+      const b = members[j]
+      if (Math.abs(a.radius - b.radius) > tol || !nearV(c, b.p.centroid, tol)) continue
+      expected ??= a.p.vertices.map(v => sides % 2 ? { x: 2 * c.x - v.x, y: 2 * c.y - v.y } : rotate(v, Math.PI / sides, c))
+      if (!expected.every(v => b.p.vertices.some(w => nearV(w, v, tol)))) continue
+      pairs.push({ ids: [...a.sourceIds, ...b.sourceIds], regions: [a.p.vertices, b.p.vertices], center: c, radius: a.radius })
+    }
   }
   return pairs
 }

@@ -1,4 +1,4 @@
-import { hexagramPairs, polygonFacts } from '../../core/geometry/facts'
+import { compoundStarPairs, polygonFacts } from '../../core/geometry/facts'
 import { boundaryIndex } from '../../core/geometry/entities'
 import { defineNamedSigil } from '../../core/registry'
 import { TAU, angleNear, angleOf, dist, nearV, sub } from '../../core/math/vec'
@@ -40,7 +40,7 @@ defineNamedSigil({
   bonusKey: 'named.bonus.global',
   bonus: [{ stat: 'output.mul', op: 'mul', value: 1.25, source: 'named.hexagram' }],
   detect(f: Features) {
-    for (const pair of hexagramPairs(boundaryIndex(f).polygons, f.tol)) {
+    for (const pair of compoundStarPairs(boundaryIndex(f).polygons, 3, f.tol)) {
       const outer = f.circles.find(c => nearV(c.c, pair.center, f.tol) && Math.abs(c.r - pair.radius) <= f.tol)
       const inner = f.circles.find(c => nearV(c.c, pair.center, f.tol) && Math.abs(c.r - pair.radius / 2) <= f.tol)
       if (outer && inner) return [...pair.ids, outer.id, inner.id].filter(id => id !== 'ward')

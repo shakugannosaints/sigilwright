@@ -105,7 +105,8 @@ export function boundaryIndex(f: BoundarySource): BoundaryIndex {
         sameContour(contour(f.byId.get(id)!.geom.curves), contour(s.geom.curves), INK_EPS)))
     }
     const spans = straightSpans(sources)
-    for (const p of closedStraightPaths(spans)) {
+    const segments = new Set(sources.filter(s => s.prim === 'segment').map(s => s.id))
+    for (const p of closedStraightPaths(spans, segments)) {
       // Complete-source eligibility follows the actual stroke contour as well;
       // optional vertex/family metadata cannot turn a whole path into fragments.
       const ink = contour(p.geom.curves)

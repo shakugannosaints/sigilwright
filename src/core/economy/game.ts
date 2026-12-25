@@ -330,7 +330,7 @@ export class Game {
         this._ctx.ins = { slots, cap: st.get('ins.cap'), a: st.get('ins.a'), p: st.get('ins.p'), capRatio: st.get('ins.capRatio') }
       }
       // Versioned physical proofs also invalidate persisted incomplete previews.
-      this._ctxKey = JSON.stringify([18, this._ctx.ink?.geometry, this._ctx.ins, this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, this._ctx.wardTier, this.economicSubDepth(), st.get('sub.cycles'), Object.fromEntries(Object.entries(rules).filter(([id])=>!id.startsWith('paint.'))), paidResearch.filter(id=>!id.startsWith('r.coating.')), [...tunes].sort(), [...tuneAdds].sort()])
+      this._ctxKey = JSON.stringify([19, this._ctx.ink?.geometry, this._ctx.ins, this._ctx.capacity, this._ctx.precision, this._ctx.symCap, this._ctx.junctionCap, this._ctx.wardTier, this.economicSubDepth(), st.get('sub.cycles'), Object.fromEntries(Object.entries(rules).filter(([id])=>!id.startsWith('paint.'))), paidResearch.filter(id=>!id.startsWith('r.coating.')), [...tunes].sort(), [...tuneAdds].sort()])
     }
     return this._ctx
   }

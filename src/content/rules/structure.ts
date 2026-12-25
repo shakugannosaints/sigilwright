@@ -1,8 +1,9 @@
-import { corePolygonFacts, hexagramPairs, isPolygonIncircle } from '../../core/geometry/facts'
+import { corePolygonFacts, compoundStarPairs, isPolygonIncircle } from '../../core/geometry/facts'
 import { boundaryIndex } from '../../core/geometry/entities'
 import { defineRule } from '../../core/registry'
 import { dist, inConvexPolygon, nearV } from '../../core/math/vec'
 import { BAL } from '../economy/balance'
+import { STAR_COMPOUNDS } from '../primitives/shapes'
 import type { Features, RuleHit } from '../../core/sigil/types'
 type StarglowFact = { core: number; ids: string[]; n: number }
 const starglowCache = new Map<string, StarglowFact[]>()
@@ -12,14 +13,16 @@ let starglowWeight = 0
 export function starglowFactsUncached(f: Features): StarglowFact[] {
   const index = boundaryIndex(f)
   const stars = index.stars.map(s => ({ ids: s.sourceIds, n: s.geom.star!.n, regions: [s.geom.star!.inner] }))
-  for (const pair of hexagramPairs(index.polygons, f.tol)) stars.push({ ids: pair.ids, n: 6, regions: pair.regions })
+  for (const { n, sides } of STAR_COMPOUNDS) {
+    for (const pair of compoundStarPairs(index.polygons, sides, f.tol)) stars.push({ ids: pair.ids, n, regions: pair.regions })
+  }
   const facts: StarglowFact[] = []
   for (const [index, core] of f.cores.entries()) {
     if (!core.vertices.length) continue
     let best: { ids: string[]; n: number } | undefined
     for (const s of stars) {
       // Provenance is for highlighting. Enclosure depends on this core's own
-      // vertices; the outer star triangles naturally fail that geometric test.
+      // vertices; the two outer polygons naturally fail that geometric test.
       if (core.vertices.every(v => s.regions.every(region => inConvexPolygon(v, region, f.tol))))
         if (!best || s.n > best.n) best = s
     }
@@ -30,7 +33,7 @@ export function starglowFactsUncached(f: Features): StarglowFact[] {
 
 function starglowFacts(f: Features): StarglowFact[] {
   const key = JSON.stringify([f.tol, f.cores.map(c => [c.shapeIds, c.vertices]),
-    boundaryIndex(f).outlines.filter(s => s.polygon?.regular?.n === 3 || s.geom.star).map(s => [s.sourceIds, s.geom.vertices, s.geom.curves, s.geom.star])])
+    boundaryIndex(f).outlines.filter(s => s.polygon?.regular || s.geom.star).map(s => [s.sourceIds, s.geom.vertices, s.geom.curves, s.geom.star])])
   const cached = starglowCache.get(key)
   if (cached) { starglowCache.delete(key); starglowCache.set(key, cached); return cached }
   const facts = starglowFactsUncached(f)

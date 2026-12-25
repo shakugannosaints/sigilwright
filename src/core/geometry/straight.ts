@@ -192,7 +192,7 @@ export function findSpokes(f: Pick<Features, 'active' | 'tol'>) {
 }
 
 /** Original corners are retained as evidence; artificial subdivisions do not force turns. */
-export function closedStraightPaths(spans: StraightSpan[]): { geom: FeatureShape['geom']; ids: string[] }[] {
+export function closedStraightPaths(spans: StraightSpan[], segments: ReadonlySet<string>): { geom: FeatureShape['geom']; ids: string[] }[] {
   const points: V2[] = [], cells = new Map<string, number[]>()
   const find = (p: V2) => {
     const x = Math.floor(p.x / INK_EPS), y = Math.floor(p.y / INK_EPS)
@@ -200,9 +200,26 @@ export function closedStraightPaths(spans: StraightSpan[]): { geom: FeatureShape
       for (const i of cells.get(`${x + dx},${y + dy}`) ?? []) if (dist(points[i], p) <= INK_EPS) return i
     return -1
   }
-  for (const span of spans) for (const f of span.fragments) for (const p of [f.a, f.b]) if (find(p) < 0) {
+  const corner = (p: V2) => {
+    const old = find(p)
+    if (old >= 0) return old
     const i = points.length, key = `${Math.floor(p.x / INK_EPS)},${Math.floor(p.y / INK_EPS)}`
     points.push(p); cells.set(key, [...(cells.get(key) ?? []), i])
+    return i
+  }
+  // A collinear cut supplies no independent end. Balance the two directions
+  // locally, retaining actual polygon corners and independently traced edges.
+  const turns = new Set<number>()
+  for (const span of spans) {
+    const ends = new Map<number, number>()
+    for (const f of span.fragments) {
+      const a = corner(f.a), b = corner(f.b)
+      if (!segments.has(f.id)) { turns.add(a); turns.add(b); continue }
+      const sign = dot(sub(f.b, f.a), sub(span.b, span.a)) > 0 ? 1 : -1
+      ends.set(a, (ends.get(a) ?? 0) + sign)
+      ends.set(b, (ends.get(b) ?? 0) - sign)
+    }
+    for (const [i, net] of ends) if (net) turns.add(i)
   }
   const adjacent = points.map(() => new Map<number, string[]>())
   for (const span of spans) {
@@ -218,6 +235,10 @@ export function closedStraightPaths(spans: StraightSpan[]): { geom: FeatureShape
   }
   const result: { geom: FeatureShape['geom']; ids: string[] }[] = [], seen = new Set<string>()
   const add = (vertices: number[]) => {
+    // Two cuts on a through-line cannot by themselves supply the base of
+    // another triangle. A shared apex (an hourglass) remains a valid turn.
+    // Interstices still use every true crossing, independently of these cuts.
+    if (vertices.length === 3 && vertices.filter(i => turns.has(i)).length < 2) return
     const edges = vertices.map((a, i) => [a, vertices[(i + 1) % vertices.length]])
     const key = edges.map(([a, b]) => `${Math.min(a, b)}:${Math.max(a, b)}`).sort().join(',')
     if (seen.has(key)) return
