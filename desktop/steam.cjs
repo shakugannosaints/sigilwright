@@ -92,7 +92,9 @@ function createSteamBridge(executable, cwd) {
       const bytes = Buffer.from(value.work, 'utf8')
       if (bytes.length === 0 || bytes.length > 65536) throw new Error('Invalid work file')
       const current = (await request('mine', name)).rows[0]
-      const same = current?.score === value.score && current.details.join() === value.details.join()
+      // The first eight words identify the work. Repairing an attachment keeps its original time.
+      const matches = row => row?.score === value.score && row.details.slice(0, 8).join() === value.details.join()
+      const same = matches(current)
       if (current?.score >= value.score && !same) return false
       if (same && current.attachment !== '0') {
         const attached = await request('download', current.attachment).catch(() => '')
@@ -101,9 +103,13 @@ function createSteamBridge(executable, cwd) {
       const filename = 'weekly-' + randomUUID() + '.json'
       try {
         const attachment = await request('share', filename, bytes.toString('hex'))
-        if (!same) await request('upload', name, 'best', value.score, ...value.details)
+        if (!same) {
+          const { time } = await request('info')
+          if (!int32(time) || time <= 0) throw new Error('Invalid Steam time')
+          await request('upload', name, 'best', value.score, ...value.details, time)
+        }
         const updated = (await request('mine', name)).rows[0]
-        if (updated?.score !== value.score || updated.details.join() !== value.details.join()) return false
+        if (!matches(updated)) return false
         await request('attach', name, attachment)
         return true
       } finally {

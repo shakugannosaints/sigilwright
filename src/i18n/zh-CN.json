@@ -5144,7 +5144,7 @@
  "wiki.catalog.stars.title": "星位详解",
  "wiki.catalog.stars.intro": "星位是用星图对应的资源点亮的节点。各条目列出点亮条件、费用与生效能力。",
  "wiki.catalog.group": "所属分类：{name}",
- "wiki.weekly.intro": "每周试炼是按固定条件构筑法阵的周赛。每周使用同一道题，Steam 榜单按成绩从高到低排列。",
+ "wiki.weekly.intro": "每周试炼是按固定条件构筑法阵的周赛。每周使用同一道题，Steam 榜单按成绩从高到低排列。游戏内同分时，先提交该成绩的玩家排在前面。",
  "wiki.weekly.requirements": "构筑条件",
  "wiki.weekly.environment": "题目指定法阵类型、可用图元、研究、升级等级及停用的工具和阵律。手法全部开放。主阵和引用的子阵合计受阵图数量与图元总数限制。辅助线不计入图元总数，提交时自动移除。参考阵提供一份符合当周要求的构筑。",
  "wiki.weekly.scoring": "达标条件与计分",

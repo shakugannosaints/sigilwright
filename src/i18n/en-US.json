@@ -5144,7 +5144,7 @@
  "wiki.catalog.stars.title": "Star details",
  "wiki.catalog.stars.intro": "Stars are nodes purchased with their chart’s currency. Each entry lists the requirements, cost and effect of lighting the star.",
  "wiki.catalog.group": "Category: {name}",
- "wiki.weekly.intro": "The Weekly Trial is a sigil-building challenge with fixed conditions. All players receive the same brief each week. Steam ranks scores from highest to lowest.",
+ "wiki.weekly.intro": "The Weekly Trial is a sigil-building challenge with fixed conditions. All players receive the same brief each week. Steam ranks scores from highest to lowest. In the game, ties go to the player who submitted that score first.",
  "wiki.weekly.requirements": "Build requirements",
  "wiki.weekly.environment": "The brief specifies the sigil type, available primitives, research, upgrade levels, and disabled tools and laws. All techniques are unlocked. The design and primitive limits apply to the main sigil and its referenced sub-sigils combined. Guides do not count toward the primitive limit and are omitted from submissions. The reference sigil meets the requirements.",
  "wiki.weekly.scoring": "Qualification and score",

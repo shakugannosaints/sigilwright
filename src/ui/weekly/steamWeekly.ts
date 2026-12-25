@@ -27,13 +27,62 @@ export async function readWeeklyWork(steam: SteamWeekly, trial: WeeklyTrial, row
   if (row.attachment === '0') return undefined
   const work = await steam.download(row.attachment)
   const details = await workDetails(work)
-  if (details.join() !== row.details.join()) return undefined
+  if ((row.details.length !== 8 && row.details.length !== 9) || details.join() !== row.details.slice(0, 8).join()) return undefined
   try {
     const judged = judgeWeeklyWork(trial, work)
     return judged.score !== null && judged.score === row.score ? judged.bundle : null
   } catch {
     return null
   }
+}
+
+// Steam ranks by score alone. Reassign only the rank slots with known times,
+// leaving legacy scores in place and using Steam order for the same second.
+function submittedAt(row: SteamWeeklyRow, trial: WeeklyTrial) {
+  const seconds = row.details[8]
+  return row.details.length === 9 && Number.isInteger(seconds) && seconds >= trial.start && seconds < trial.end
+    ? seconds : undefined
+}
+
+export async function readWeeklyRows(steam: Pick<SteamWeekly, 'list' | 'mine'>, trial: WeeklyTrial, steamId: string) {
+  const limit = 50
+  const { rows, total } = await steam.list(trial.id, 1, 100)
+  const byPlayer = new Map(rows.map(row => [row.steamId, row]))
+  // Complete a tie across a page boundary without downloading unrelated pages.
+  async function extend(edge: SteamWeeklyRow, direction: 1 | -1) {
+    for (let rank = edge.rank + direction; rank > 0 && rank <= total; rank += direction * 100) {
+      const from = direction === 1 ? rank : Math.max(1, rank - 99)
+      const to = direction === 1 ? Math.min(total, rank + 99) : rank
+      const page = await steam.list(trial.id, from, to)
+      for (const row of page.rows) if (row.score === edge.score) byPlayer.set(row.steamId, row)
+      if (page.rows.length < to - from + 1 || page.rows.some(row => row.score !== edge.score)) break
+    }
+  }
+  const edge = rows.at(-1)
+  const own = byPlayer.get(steamId) ?? await steam.mine(trial.id)
+  if (edge && (edge.score === rows[limit - 1]?.score || edge.score === own?.score)) await extend(edge, 1)
+  if (own && !byPlayer.has(steamId)) {
+    byPlayer.set(steamId, own)
+    if (submittedAt(own, trial) !== undefined) {
+      await extend(own, -1)
+      await extend(own, 1)
+    }
+  }
+
+  const groups = new Map<number, SteamWeeklyRow[]>()
+  for (const row of byPlayer.values()) {
+    if (submittedAt(row, trial) === undefined) continue
+    const group = groups.get(row.score) ?? []
+    group.push(row)
+    groups.set(row.score, group)
+  }
+  for (const group of groups.values()) {
+    if (group.length < 2) continue
+    const ranks = group.map(row => row.rank).sort((a, b) => a - b)
+    group.sort((a, b) => a.details[8] - b.details[8] || a.rank - b.rank)
+    group.forEach((row, i) => byPlayer.set(row.steamId, { ...row, rank: ranks[i] }))
+  }
+  return [...byPlayer.values()].filter(row => row.rank <= limit || row.steamId === steamId).sort((a, b) => a.rank - b.rank)
 }
 
 export async function readWeeklyReports(steam: SteamWeekly, board: string) {

@@ -9,7 +9,7 @@ import { ExampleReveal } from '../codex/ExampleReveal'
 import { WeeklyMeasurements, WeeklyRequirements, goalName } from './WeeklyRequirements'
 import { openWeeklyWorkshop, weeklyDraft } from './workshop'
 import {
-  readWeeklyReports, readWeeklyWork, updateWeeklyReports, visibleWeeklyRows, workDetails,
+  readWeeklyReports, readWeeklyRows, readWeeklyWork, updateWeeklyReports, visibleWeeklyRows, workDetails,
   type SteamWeekly, type SteamWeeklyRow,
 } from './steamWeekly'
 import './weekly.css'
@@ -72,18 +72,16 @@ export function WeeklyPanel({ steam }: { steam: SteamWeekly }) {
     const info = await steam.info()
     const next = weeklyTrial(info.time)
     const reports = next.id + '.reports'
-    const [{ rows: nextRows }, nextVotes] = await Promise.all([
-      steam.list(next.id, 1, 50),
+    const [nextRows, nextVotes] = await Promise.all([
+      readWeeklyRows(steam, next, info.steamId),
       readWeeklyReports(steam, reports),
     ])
     if (!current()) return
-    const own = nextRows.some(row => row.steamId === info.steamId) ? null : await steam.mine(next.id)
-    if (!current()) return
     setOwner(weeklyDraft(next))
-    setRows(own ? [...nextRows, own] : nextRows)
+    setRows(nextRows)
     setVotes(nextVotes)
     const invalid: SteamWeeklyRow[] = []
-    for (const row of visibleWeeklyRows(nextRows, nextVotes).slice(0, 10)) {
+    for (const row of visibleWeeklyRows(nextRows.filter(row => row.rank <= 50), nextVotes).slice(0, 10)) {
       if (!current()) return
       const key = next.id + ':' + weeklyScoreKey(row)
       if (!inspected.current.has(key)) {

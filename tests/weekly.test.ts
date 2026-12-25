@@ -7,7 +7,7 @@ import {
   WEEKLY_REPORT_THRESHOLD, WEEKLY_SCORE_SCALE, weeklyFixture, weeklyWork,
 } from '../src/core/economy/weekly'
 import { orbit } from './fixtures/processingShowcase'
-import { readWeeklyReports, readWeeklyWork, updateWeeklyReports, visibleWeeklyRows, workDetails, type SteamWeekly, type SteamWeeklyRow } from '../src/ui/weekly/steamWeekly'
+import { readWeeklyReports, readWeeklyRows, readWeeklyWork, updateWeeklyReports, visibleWeeklyRows, workDetails, type SteamWeekly, type SteamWeeklyRow } from '../src/ui/weekly/steamWeekly'
 
 const launch = Date.UTC(2026, 11, 24, 16) / 1000
 const nextFriday = Date.UTC(2026, 11, 31, 16) / 1000
@@ -144,10 +144,41 @@ describe('weekly trial', () => {
     expect(submitted.score).toBe(entry.score)
   })
 
+  it('orders tied scores by first submission, keeping legacy slots and same-second order', async () => {
+    const rows = [20, null, 10, 10, 1].map((time, i) => ({
+      ...entry, rank: i + 1, steamId: String(i + 1), score: i === 4 ? 1000 : 1100,
+      details: time === null ? Array(8).fill(0) : [...Array(8).fill(0), launch + time],
+    }))
+    const steam = { list: async () => ({ total: rows.length, rows }), mine: async () => null }
+    const ranked = await readWeeklyRows(steam, trial, '1')
+    expect(ranked.map(r => r.steamId)).toEqual(['3', '2', '4', '1', '5'])
+    expect(ranked.map(r => r.rank)).toEqual([1, 2, 3, 4, 5])
+  })
+
+  it('completes ties crossing the top 50 and the separate personal rank across pages', async () => {
+    const rows = Array.from({ length: 330 }, (_, i) => ({
+      ...entry, rank: i + 1, steamId: String(i + 1), score: i < 120 ? 1300 : 1200,
+      details: [...Array(8).fill(0), launch + 330 - i],
+    }))
+    const steam = {
+      list: async (_board: string, from: number, to: number) => {
+        expect(to - from).toBeLessThan(100)
+        return { total: rows.length, rows: rows.slice(from - 1, to) }
+      },
+      mine: async () => rows[229],
+    }
+    const ranked = await readWeeklyRows(steam, trial, '230')
+    expect(ranked).toHaveLength(51)
+    expect(ranked[0]).toMatchObject({ steamId: '120', rank: 1 })
+    expect(ranked[49]).toMatchObject({ steamId: '71', rank: 50 })
+    expect(ranked[50]).toMatchObject({ steamId: '230', rank: 221 })
+  })
+
   it('distinguishes a confirmed mismatch from an attachment still being synchronized', async () => {
     const steam = { download: vi.fn().mockResolvedValue(work) } as unknown as SteamWeekly
     const details = await workDetails(work)
     await expect(readWeeklyWork(steam, trial, { ...entry, details })).resolves.toMatchObject({ kind: 'design' })
+    await expect(readWeeklyWork(steam, trial, { ...entry, details: [...details, launch] })).resolves.toMatchObject({ kind: 'design' })
     await expect(readWeeklyWork(steam, trial, { ...entry, details, score: entry.score + 1 })).resolves.toBeNull()
     await expect(readWeeklyWork(steam, trial, { ...entry, details: [0] })).resolves.toBeUndefined()
     await expect(readWeeklyWork(steam, trial, { ...entry, details, attachment: '0' })).resolves.toBeUndefined()
