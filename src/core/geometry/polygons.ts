@@ -82,8 +82,25 @@ export function* closedRegularPolygonSearch(f: BoundaryInput, sides: number[]): 
         const gx = x - minX, gy = y - minY
         if (gx < 0 || gy < 0 || gx >= width || gy >= height) return -1
         const start = grid[gx * height + gy]
-        if (start >= 0) for (let at = start + 1, end = at + gridPoints[start]; at < end; at++)
-          if (within(px, py, gridPoints[at], radius)) return gridPoints[at]
+        if (start < 0) return -1
+        let at = start + 1
+        const end = at + gridPoints[start]
+        // Point indices follow ascending x, then y. Dense neighbourhoods
+        // (especially resonance searches) may span thousands of corners.
+        // Use the same subtraction as within, including both endpoints.
+        if (gridPoints[start] >= 32) {
+          let hi = end
+          while (at < hi) {
+            const mid = at + ((hi - at) >>> 1)
+            if (px - pts[gridPoints[mid]].x > radius) at = mid + 1
+            else hi = mid
+          }
+        }
+        for (; at < end; at++) {
+          const i = gridPoints[at]
+          if (px - pts[i].x < -radius) break
+          if (within(px, py, i, radius)) return i
+        }
         return -1
       }
       if(neighborhoods){

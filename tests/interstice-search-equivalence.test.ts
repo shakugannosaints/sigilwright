@@ -59,6 +59,24 @@ it('falls back to sparse lookup for a widely separated finite domain', () => {
   expect(summary(findIntersticesUncached(f, [3, 4, 6]))).toEqual(summary(old))
 })
 
+it.each([.001, .03])('keeps the first valid corner in a dense neighbourhood at tolerance %s', tol => {
+  const radius = 2 * tol, x = .95 * radius
+  const f = triangles([x], .4, .999 * radius)
+  f.tol = tol
+  const expected = findIntersticesUncached(f, [3])
+  expect(expected).toHaveLength(1)
+  // The opposite corner is almost one radius above its prediction. Fill its
+  // left neighbour with points outside the radius, then add a closer point
+  // just to its right. The first match in geometric order still owns the tip.
+  const mark = (x: number, i: number) => {
+    const p = { x1: x, x2: x, y1: .6 + .2 * radius, y2: .6 + .3 * radius }
+    f.active.push({ ...f.active[0], id: 'mark' + i, geom: R.primitives.must('segment').geom(p) })
+  }
+  for (let i = 0; i < 40; i++) mark((-.95 + .02 * i) * radius, i)
+  mark(x + .01 * radius, 40)
+  expect(findIntersticesUncached(f, [3])).toEqual(expected)
+})
+
 it.each([0, .03, .08, .12])('preserves precision %s and tolerance acquisition boundaries', precision => {
   const f = triangles([-.3, .3], .2, .001999)
   f.ctx = { ...f.ctx!, precision }
