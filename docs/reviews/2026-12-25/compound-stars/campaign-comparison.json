@@ -1,0 +1,698 @@
+{
+  "before": {
+    "head": "34b23d7f2baf3f345103cc00231a1342e649b48d",
+    "profile": "skilled",
+    "policy": {
+      "prefix": "fresh runSim, 5-second ticks, 30-second decisions, known constructions",
+      "colorPurchases": "affordable",
+      "route": "adaptive paid investments and resets, affordable color purchases, ley study, finite currency-scored ley layouts, required campaign, any ready structure grade whose frozen ETA is <= 600 seconds",
+      "ordinary": "up to 12 references per branch and 6/8/12-circle amplifier families",
+      "skilled": "24/30 references and additional 16/24/32-circle amplifier families",
+      "drawingAndDecisionSeconds": 0,
+      "grants": false,
+      "minFundingTickSeconds": 0.5
+    },
+    "gameSeconds": 40489.01990488002,
+    "gameHours": 11.246949973577783,
+    "entryCumulativeSeconds": [
+      0,
+      2730,
+      4590,
+      13710.340363510257,
+      37458.49644517143,
+      39991.90729337262,
+      40489.01990488002
+    ],
+    "stageSeconds": [
+      2730,
+      1860,
+      9120.340363510257,
+      23748.156081661175,
+      2533.410848201187,
+      497.1126115074003
+    ],
+    "commissionSeconds": [
+      40057.70623101669,
+      40060.20518280376,
+      40317.8739199649,
+      40320.847571768914,
+      40395.49183307394,
+      40398.89004600519,
+      40489.01990488002
+    ],
+    "studyLevels": {
+      "r.amp.wheel": 5,
+      "r.amp.petals": 5,
+      "r.amp.tangent": 5,
+      "r.amp.align": 5,
+      "r.amp.outlets": 5
+    },
+    "studyPayments": 25,
+    "leyPayments": 14,
+    "paintPurchases": 33,
+    "prefixPurchases": 1472,
+    "routeEvents": 2590,
+    "sourceFiles": 238,
+    "controllerHash": "9dc84e881ab84d82f57c83666b0a376ae163e14e3f7b12b54bccd4c4a094a3f9",
+    "eventHash": "77d74a3938b498eafd0081e2022a58682e44ae59cbd8b5793973765995bb37e8",
+    "handoffSha256": "621acd5f2149731645cff5b9c7d8d375fda3b4874254aab939d9f14bcb7aeba8",
+    "highestRelativeDeviation": 1.3078427230082605e-13,
+    "configurationDecisions": {
+      "searches": 5210,
+      "hits": 4008,
+      "maxDecisionError": 1.962874307536904e-13
+    },
+    "loadSnapshots": 12,
+    "nativeAssertions": 1645,
+    "ending": {
+      "native": true,
+      "flag": true,
+      "stage3Slots": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "flags": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "portfolioMultiplier": 4.101030931381918,
+    "directPairsAtEnd": {
+      "name": "graduated",
+      "precision": 0.02,
+      "designs": 1372,
+      "pairs": [
+        941,
+        0,
+        5,
+        0
+      ],
+      "newPairs": [
+        {
+          "id": "d731",
+          "name": "黄金同心和声",
+          "counts": [
+            0,
+            0,
+            5,
+            0
+          ]
+        }
+      ]
+    },
+    "maxFundingWait": {
+      "label": "r.amp.8",
+      "currency": "insight",
+      "seconds": 4464.761619015382,
+      "advanced": 4464.761619461859,
+      "t": 24726.41228618384,
+      "ward": 4
+    }
+  },
+  "after": {
+    "head": "698881a199f2f1fcbd03f4980501399e8db36368",
+    "profile": "skilled",
+    "policy": {
+      "prefix": "fresh runSim, 5-second ticks, 30-second decisions, known constructions",
+      "colorPurchases": "affordable",
+      "route": "adaptive paid investments and resets, affordable color purchases, ley study, finite currency-scored ley layouts, required campaign, any ready structure grade whose frozen ETA is <= 600 seconds",
+      "ordinary": "up to 12 references per branch and 6/8/12-circle amplifier families",
+      "skilled": "24/30 references and additional 16/24/32-circle amplifier families",
+      "drawingAndDecisionSeconds": 0,
+      "grants": false,
+      "minFundingTickSeconds": 0.5
+    },
+    "gameSeconds": 40486.348852922114,
+    "gameHours": 11.246208014700587,
+    "entryCumulativeSeconds": [
+      0,
+      2730,
+      4590,
+      13710.340363510257,
+      37458.49644517143,
+      39991.90729337262,
+      40486.348852922114
+    ],
+    "stageSeconds": [
+      2730,
+      1860,
+      9120.340363510257,
+      23748.156081661175,
+      2533.410848201187,
+      494.44155954949383
+    ],
+    "commissionSeconds": [
+      40057.70623101669,
+      40060.20518280376,
+      40315.79679835685,
+      40318.77045016087,
+      40393.12679325885,
+      40396.5250061901,
+      40486.348852922114
+    ],
+    "studyLevels": {
+      "r.amp.wheel": 5,
+      "r.amp.petals": 5,
+      "r.amp.tangent": 5,
+      "r.amp.align": 5,
+      "r.amp.outlets": 5
+    },
+    "studyPayments": 25,
+    "leyPayments": 14,
+    "paintPurchases": 33,
+    "prefixPurchases": 1472,
+    "routeEvents": 2590,
+    "sourceFiles": 240,
+    "controllerHash": "9dc84e881ab84d82f57c83666b0a376ae163e14e3f7b12b54bccd4c4a094a3f9",
+    "eventHash": "ba8df798c0f4290b3125944c51f46d76b9a619a382da55b4fcc927d3f2c0906a",
+    "handoffSha256": "d040c6505667a483a33986783c041d7a59eab75c2418aa2ab3498d03d2e3d92e",
+    "highestRelativeDeviation": 1.3078427230082605e-13,
+    "configurationDecisions": {
+      "searches": 5210,
+      "hits": 4008,
+      "maxDecisionError": 1.962874307536904e-13
+    },
+    "loadSnapshots": 12,
+    "nativeAssertions": 1645,
+    "ending": {
+      "native": true,
+      "flag": true,
+      "stage3Slots": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "flags": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    "portfolioMultiplier": 4.121065757760026,
+    "directPairsAtEnd": {
+      "name": "graduated",
+      "precision": 0.02,
+      "designs": 1372,
+      "pairs": [
+        941,
+        0,
+        5,
+        0
+      ],
+      "newPairs": [
+        {
+          "id": "d731",
+          "name": "黄金同心和声",
+          "counts": [
+            0,
+            0,
+            5,
+            0
+          ]
+        }
+      ]
+    },
+    "maxFundingWait": {
+      "label": "r.amp.8",
+      "currency": "insight",
+      "seconds": 4464.761619015382,
+      "advanced": 4464.761619461859,
+      "t": 24726.41228618384,
+      "ward": 4
+    }
+  },
+  "differenceSeconds": -2.6710519579064567,
+  "differencePercent": -0.006596978549200383,
+  "matchedPrefixPurchases": 1472,
+  "identicalRouteEventsUntil": 1895,
+  "firstMismatch": [
+    {
+      "label": "investment:u.insight",
+      "currency": "mana",
+      "rate": "3.312641686247153e151",
+      "t": 40060.70518280376
+    },
+    {
+      "label": "investment:u.insight",
+      "currency": "mana",
+      "rate": "3.345370030952103e151",
+      "t": 40060.70518280376
+    }
+  ],
+  "portfolio": [
+    {
+      "name": "内切共圆六芒",
+      "slot": 0,
+      "sameShape": true,
+      "sameCost": true,
+      "at": [
+        40057.70623101669,
+        40057.70623101669
+      ],
+      "deltaSeconds": 0,
+      "P": [
+        558818.479936493,
+        558818.479936493
+      ],
+      "gain": 0,
+      "share": [
+        0.5651214222192665,
+        0.5651214222192665
+      ],
+      "cores": [
+        141,
+        141
+      ],
+      "multiplier": [
+        1.574727075964998,
+        1.574727075964998
+      ],
+      "pairs": [
+        [
+          10,
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          0,
+          0,
+          0
+        ]
+      ],
+      "star": [
+        {
+          "3.4000000000000004": 110
+        },
+        {
+          "3.4000000000000004": 110
+        }
+      ],
+      "reloadedP": [
+        617413.0389977954,
+        617413.0389977954
+      ],
+      "finalP": [
+        4634120.849538416,
+        4634120.849538416
+      ]
+    },
+    {
+      "name": "黄金同心和声",
+      "slot": 1,
+      "sameShape": true,
+      "sameCost": true,
+      "at": [
+        40060.20518280376,
+        40060.20518280376
+      ],
+      "deltaSeconds": 0,
+      "P": [
+        33981.10986344293,
+        53899.63486326013
+      ],
+      "gain": 0.5861646391145587,
+      "share": [
+        0.6673869507766403,
+        0.6683602322357448
+      ],
+      "cores": [
+        13,
+        13
+      ],
+      "multiplier": [
+        2.0278508318988697,
+        2.0478856582769778
+      ],
+      "pairs": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          0
+        ]
+      ],
+      "star": [
+        {
+          "3": 10
+        },
+        {
+          "3": 1,
+          "5": 9
+        }
+      ],
+      "reloadedP": [
+        37206.03065891905,
+        59014.890192989566
+      ],
+      "finalP": [
+        53330.6346362997,
+        84591.16684163673
+      ]
+    },
+    {
+      "name": "双圆透镜围核",
+      "slot": 2,
+      "sameShape": true,
+      "sameCost": true,
+      "at": [
+        40317.8739199649,
+        40315.79679835685
+      ],
+      "deltaSeconds": -2.077121608046582,
+      "P": [
+        1098311.61467345,
+        1098311.61467345
+      ],
+      "gain": 0,
+      "share": [
+        0.37499999999999994,
+        0.37499999999999994
+      ],
+      "cores": [
+        213,
+        213
+      ],
+      "multiplier": [
+        2.6319233895289447,
+        2.651958215907052
+      ],
+      "pairs": [
+        [
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0,
+          0
+        ]
+      ],
+      "star": [
+        {
+          "3.4000000000000004": 167
+        },
+        {
+          "3.4000000000000004": 167
+        }
+      ],
+      "reloadedP": [
+        1193510.3742117584,
+        1193510.3742117584
+      ],
+      "finalP": [
+        1542572.4925188893,
+        1542572.4925188893
+      ]
+    },
+    {
+      "name": "六重对称嵌套",
+      "slot": 3,
+      "sameShape": true,
+      "sameCost": true,
+      "at": [
+        40320.847571768914,
+        40318.77045016087
+      ],
+      "deltaSeconds": -2.077121608046582,
+      "P": [
+        17307.438918012263,
+        17307.438918012263
+      ],
+      "gain": 0,
+      "share": [
+        0.5640260071771491,
+        0.5640260071771491
+      ],
+      "cores": [
+        17,
+        17
+      ],
+      "multiplier": [
+        3.0557466702849125,
+        3.0757814966630206
+      ],
+      "pairs": [
+        [
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0
+        ]
+      ],
+      "star": [
+        {
+          "3.4000000000000004": 7
+        },
+        {
+          "3.4000000000000004": 7
+        }
+      ],
+      "reloadedP": [
+        17307.438918012263,
+        17307.438918012263
+      ],
+      "finalP": [
+        17307.438918012263,
+        17307.438918012263
+      ]
+    },
+    {
+      "name": "十二瓣独室玫瑰",
+      "slot": 4,
+      "sameShape": true,
+      "sameCost": true,
+      "at": [
+        40395.49183307394,
+        40393.12679325885
+      ],
+      "deltaSeconds": -2.3650398150857654,
+      "P": [
+        75778.95427540931,
+        75778.95427540931
+      ],
+      "gain": 0,
+      "share": [
+        0.975842609771181,
+        0.975842609771181
+      ],
+      "cores": [
+        12,
+        12
+      ],
+      "multiplier": [
+        3.5437015310708753,
+        3.5637363574489833
+      ],
+      "pairs": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "star": [
+        {},
+        {}
+      ],
+      "reloadedP": [
+        75778.95427540931,
+        75778.95427540931
+      ],
+      "finalP": [
+        75778.95427540931,
+        75778.95427540931
+      ]
+    },
+    {
+      "name": "八重整数格交汇",
+      "slot": 5,
+      "sameShape": true,
+      "sameCost": true,
+      "at": [
+        40398.89004600519,
+        40396.5250061901
+      ],
+      "deltaSeconds": -2.3650398150857654,
+      "P": [
+        543.8483830296888,
+        543.8483830296888
+      ],
+      "gain": 0,
+      "share": [
+        0.8776378680017963,
+        0.8776378680017963
+      ],
+      "cores": [
+        16,
+        16
+      ],
+      "multiplier": [
+        3.8172493152334828,
+        3.837284141611591
+      ],
+      "pairs": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "star": [
+        {},
+        {}
+      ],
+      "reloadedP": [
+        543.8483830296888,
+        543.8483830296888
+      ],
+      "finalP": [
+        543.8483830296888,
+        543.8483830296888
+      ]
+    },
+    {
+      "name": "九重整数格室利衍图",
+      "slot": 6,
+      "sameShape": true,
+      "sameCost": true,
+      "at": [
+        40489.01990488002,
+        40486.348852922114
+      ],
+      "deltaSeconds": -2.6710519579064567,
+      "P": [
+        688.360848882454,
+        688.360848882454
+      ],
+      "gain": 0,
+      "share": [
+        0.9089812468792033,
+        0.9089812468792033
+      ],
+      "cores": [
+        17,
+        17
+      ],
+      "multiplier": [
+        4.101030931381918,
+        4.121065757760026
+      ],
+      "pairs": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "star": [
+        {},
+        {}
+      ],
+      "reloadedP": [
+        688.360848882454,
+        688.360848882454
+      ],
+      "finalP": [
+        688.360848882454,
+        688.360848882454
+      ]
+    }
+  ],
+  "staged": {
+    "before": "34b23d7f2baf3f345103cc00231a1342e649b48d",
+    "repeat": "81f594fc84a76aec70c0ac0fcbc7776ba0695ff8",
+    "exactEvents": 1140,
+    "at": 330875.55160553055,
+    "fail": "Error: Funding horizon reforge/mana: 992981.8495147652",
+    "lastBudget": "s.paintDust.earth"
+  },
+  "candidateRanking": {
+    "patchSha256": "88928ef41fd5f348a7324beecdd8f4733c0c4315cf8148084e53a8b79690438d",
+    "unmodifiedController": "bbc090980d524190316b6c896c404955f8b0a78e278af1a225c42f19406b4ec1",
+    "matchedUnmodifiedEvents": 1720
+  }
+}
