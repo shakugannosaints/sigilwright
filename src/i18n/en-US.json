@@ -5561,8 +5561,6 @@
  "weekly.wrongKind": "The design type does not match this trial.",
  "weekly.production": "Lowest target multiple ×{value}",
  "weekly.rate": "Target multiple",
- "weekly.chooseSaved": "Choose from the campaign design library",
- "weekly.noSavedDesign": "Open the Trial Studio to draw a design.",
  "weekly.choose": "Choose a trial design",
  "weekly.noDesign": "Save a design in the Trial Studio first.",
  "weekly.fixedUpgrades": "Ink Refining Lv. {ink} · Capacity Lv. {capacity}",

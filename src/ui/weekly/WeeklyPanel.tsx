@@ -4,11 +4,10 @@ import { judgeWeeklyWork, WeeklyGame, weeklyScoreKey, weeklyTrial, weeklyWork, W
 import type { DesignPackage } from '../../core/save/designPackage'
 import { t, useLocale } from '../../i18n'
 import { Icon } from '../kit/Icon'
-import { game } from '../runtime'
 import { SigilVector } from '../sigil/render'
 import { ExampleReveal } from '../codex/ExampleReveal'
 import { WeeklyMeasurements, WeeklyRequirements, goalName } from './WeeklyRequirements'
-import { openWeeklyWorkshop } from './workshop'
+import { openWeeklyWorkshop, weeklyDraft } from './workshop'
 import {
   readWeeklyReports, readWeeklyWork, updateWeeklyReports, visibleWeeklyRows, workDetails,
   type SteamWeekly, type SteamWeeklyRow,
@@ -41,10 +40,12 @@ function WeeklyReference({ trial, copy }: { trial: WeeklyTrial; copy: (bundle: D
 
 export function WeeklyPanel({ steam }: { steam: SteamWeekly }) {
   const locale = useLocale()
-  const [trial, setTrial] = useState<WeeklyTrial>()
+  const [owner, setOwner] = useState<WeeklyGame>()
+  const trial = owner?.trial
   const [rows, setRows] = useState<SteamWeeklyRow[]>([])
   const [votes, setVotes] = useState(new Map<string, number>())
-  const [design, setDesign] = useState(() => game instanceof WeeklyGame ? game.state.studioDraft?.designId ?? '' : '')
+  const [choice, setChoice] = useState<{ trialId: string; id: string }>()
+  const design = choice && choice.trialId === trial?.id ? choice.id : owner?.state.studioDraft?.designId ?? ''
   const [selected, setSelected] = useState<{ row: SteamWeeklyRow; bundle?: DesignPackage }>()
   const previewRow = useRef<HTMLTableRowElement>(null)
   useEffect(() => {
@@ -78,7 +79,7 @@ export function WeeklyPanel({ steam }: { steam: SteamWeekly }) {
     if (!current()) return
     const own = nextRows.some(row => row.steamId === info.steamId) ? null : await steam.mine(next.id)
     if (!current()) return
-    setTrial(next)
+    setOwner(weeklyDraft(next))
     setRows(own ? [...nextRows, own] : nextRows)
     setVotes(nextVotes)
     const invalid: SteamWeeklyRow[] = []
@@ -105,18 +106,15 @@ export function WeeklyPanel({ steam }: { steam: SteamWeekly }) {
     return () => { request.current++ }
   }, [load, run])
 
-  const owner = game
-  const workshop = owner instanceof WeeklyGame
-  const canChoose = !workshop || owner.trial.id === trial?.id
   const candidate = useMemo<({ work: string } & ReturnType<typeof judgeWeeklyWork>) | { error: string } | undefined>(() => {
-    if (!trial || !canChoose || !design || !owner.state.designs[design]) return
+    if (!trial || !owner || !design || !owner.state.designs[design]) return
     try {
       const work = weeklyWork(owner, design)
       return { work, ...judgeWeeklyWork(trial, work) }
     } catch (error) {
       return { error: error instanceof Error && error.message.startsWith('weekly.') ? error.message : 'weekly.invalid' }
     }
-  }, [owner, trial, design, canChoose])
+  }, [owner, trial, design])
 
   const submit = () => {
     if (!trial || !candidate || 'error' in candidate || candidate.score === null) return
@@ -157,7 +155,7 @@ export function WeeklyPanel({ steam }: { steam: SteamWeekly }) {
   const points = (score: number) => (score / WEEKLY_SCORE_SCALE).toLocaleString(locale, { maximumFractionDigits: 3 })
   const date = (seconds: number) => new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeStyle: 'short' }).format(seconds * 1000)
   const visible = visibleWeeklyRows(rows, votes)
-  const designIds = owner.state.designOrder
+  const designIds = owner?.state.designOrder ?? []
   return <section className="weekly-panel" aria-busy={busy}>
     <div className="weekly-scroll">
       <header className="weekly-header">
@@ -173,7 +171,7 @@ export function WeeklyPanel({ steam }: { steam: SteamWeekly }) {
             edit={() => void run(async () => { if (!await openWeeklyWorkshop(trial)) throw new Error('weekly.cannotEnter') })} />
           <ExampleReveal key={trial.key} id={trial.id} label={t('weekly.reference')}>{() => <WeeklyReference trial={trial} copy={reference =>
             void run(async () => { if (!await openWeeklyWorkshop(trial, reference)) throw new Error('weekly.cannotEnter') })} />}</ExampleReveal>
-          {canChoose && !designIds.length && <p className="dim">{t(workshop ? 'weekly.noDesign' : 'weekly.noSavedDesign')}</p>}
+          {!designIds.length && <p className="dim">{t('weekly.noDesign')}</p>}
           {candidate && ('error' in candidate ? <p className="warn">{t(candidate.error)}</p> : <div className="weekly-candidate">
             <WorkPreview bundle={candidate.bundle} />
             <div>
@@ -213,12 +211,12 @@ export function WeeklyPanel({ steam }: { steam: SteamWeekly }) {
     </div>
     <footer className="weekly-footer">
       <div className="weekly-status" role="status">{busy ? t('weekly.loading') : notice ? t(notice) : ''}</div>
-      {trial && canChoose && <div className="weekly-submit">
+      {trial && owner && <div className="weekly-submit">
         <label className="weekly-picker">
-          {t(workshop ? 'weekly.choose' : 'weekly.chooseSaved')}
-          <select className="field" value={design} disabled={busy || !designIds.length} onChange={e => setDesign(e.target.value)}>
+          {t('weekly.choose')}
+          <select className="field" value={design} disabled={busy || !designIds.length} onChange={e => setChoice({ trialId: trial.id, id: e.target.value })}>
             <option value="">{t('weekly.choosePlaceholder')}</option>
-            {designOptions(designIds)}
+            {designOptions(designIds, undefined, owner.state)}
           </select>
         </label>
         <button className="btn primary" disabled={busy || !candidate || 'error' in candidate || candidate.score === null}

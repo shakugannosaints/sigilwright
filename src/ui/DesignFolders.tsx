@@ -4,15 +4,16 @@ import { game } from './runtime'
 import { Icon } from './kit/Icon'
 import { groupLibrary } from './blueprint/libraryQuery'
 
-function groupDesigns<T extends { id: string }>(list: T[]) {
-  return groupLibrary(list.map(item => ({ item, design: game.state.designs[item.id] })), game.state.designFolders, 'saved')
+function groupDesigns<T extends { id: string }>(list: T[], state = game.state) {
+  return groupLibrary(list.map(item => ({ item, design: state.designs[item.id] })), state.designFolders, 'saved')
 }
 
-export function designOptions(ids: string[], render = (id: string) => <option key={id} value={id}>{game.state.designs[id].name}</option>) {
-  if (!game.state.designFolders.length) return ids.map(render)
-  return groupDesigns(ids.map(id => ({ id }))).map(group => group.rows.length > 0 &&
+export function designOptions(ids: string[], render?: (id: string) => ReactNode, state = game.state) {
+  const option = render ?? ((id: string) => <option key={id} value={id}>{state.designs[id].name}</option>)
+  if (!state.designFolders.length) return ids.map(option)
+  return groupDesigns(ids.map(id => ({ id })), state).map(group => group.rows.length > 0 &&
     <optgroup key={group.id} label={group.name || t('bp.folder.unfiled')}>
-      {group.rows.map(({ item }) => render(item.id))}
+      {group.rows.map(({ item }) => option(item.id))}
     </optgroup>)
 }
 

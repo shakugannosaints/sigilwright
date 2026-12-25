@@ -5561,8 +5561,6 @@
  "weekly.wrongKind": "作品类型不符合本周目标。",
  "weekly.production": "最弱项达标倍数 ×{value}",
  "weekly.rate": "达标倍数",
- "weekly.chooseSaved": "从主线阵图库选择",
- "weekly.noSavedDesign": "也可以直接进入试炼工坊绘制作品。",
  "weekly.choose": "选择试炼作品",
  "weekly.noDesign": "请先在试炼工坊保存一份法阵。",
  "weekly.fixedUpgrades": "墨质精炼 {ink} 级 · 界环扩容 {capacity} 级",

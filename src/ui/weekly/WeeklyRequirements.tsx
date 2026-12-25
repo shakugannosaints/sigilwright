@@ -24,14 +24,25 @@ export function WeeklyRequirements({ trial, busy, edit, failed }: {
   trial: WeeklyTrial; busy: boolean; edit: () => void; failed: () => void
 }) {
   useLocale()
-  const { objective } = trial
-  const requirements = objective.kind === 'amplifier' ? objective.cases.map(c => t('weekly.gainGoal', { ...c }))
-    : objective.goals.map(g => t('weekly.outputGoal', { resource: elementName(g.resource), min: g.min }))
   const wiki = async () => {
     if (!await openWeeklyWorkshop(trial)) { failed(); return }
     openWiki({ id: 'weekly', section: 'scoring' })
   }
 
+  return <>
+    <WeeklyConditions trial={trial} />
+    <div className="weekly-actions">
+      <button className="btn primary" disabled={busy} onClick={edit}>{t('weekly.openWorkshop')}</button>
+      <button className="btn" disabled={busy} onClick={() => void wiki()}>{t('weekly.wiki')}</button>
+    </div>
+  </>
+}
+
+export function WeeklyConditions({ trial }: { trial: WeeklyTrial }) {
+  useLocale()
+  const { objective } = trial
+  const requirements = objective.kind === 'amplifier' ? objective.cases.map(c => t('weekly.gainGoal', { ...c }))
+    : objective.goals.map(g => t('weekly.outputGoal', { resource: elementName(g.resource), min: g.min }))
   return <>
     <ul className="weekly-goals">
       {requirements.map(line => <li key={line}>{line}</li>)}
@@ -64,10 +75,6 @@ export function WeeklyRequirements({ trial, busy, edit, failed }: {
         <dd>{t('weekly.fixedUpgrades', { ink: trial.ink, capacity: trial.capacity })}</dd>
       </dl>
     </details>
-    <div className="weekly-actions">
-      <button className="btn primary" disabled={busy} onClick={edit}>{t('weekly.openWorkshop')}</button>
-      <button className="btn" disabled={busy} onClick={() => void wiki()}>{t('weekly.wiki')}</button>
-    </div>
   </>
 }
 

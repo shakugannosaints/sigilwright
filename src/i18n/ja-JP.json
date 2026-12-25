@@ -5561,8 +5561,6 @@
   "weekly.wrongKind": "作品の種類が今週の目標と一致していません。",
   "weekly.production": "最も低い目標達成倍率 ×{value}",
   "weekly.rate": "目標達成倍率",
-  "weekly.chooseSaved": "本編の設計図ライブラリから選択",
-  "weekly.noSavedDesign": "試練の工房で直接描くこともできます。",
   "weekly.choose": "試練に使う作品を選択",
   "weekly.noDesign": "先に試練の工房で魔法陣を1つ保存してください。",
   "weekly.fixedUpgrades": "インク品質の精製 レベル{ink} · 境界環の容量拡張 レベル{capacity}",

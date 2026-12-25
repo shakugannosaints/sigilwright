@@ -14,7 +14,8 @@ function draftStorageError(error: unknown) {
   queueMicrotask(() => useUI.getState().toast({ tone: 'plain', titleKey: 'weekly.draftStorage' }))
 }
 
-function loadDraft(trial: WeeklyTrial): WeeklyGame {
+export function weeklyDraft(trial: WeeklyTrial): WeeklyGame {
+  if (draft?.trial.id === trial.id) return draft
   const owner = new WeeklyGame(trial)
   const prefix = trial.id + '\n'
   try {
@@ -24,6 +25,7 @@ function loadDraft(trial: WeeklyTrial): WeeklyGame {
       Object.assign(owner.state, { designs, designOrder, designFolders, studioDraft, nextId })
     }
   } catch (error) { draftStorageError(error) }
+  if (!isWeeklyWorkshop()) draft = owner
   return owner
 }
 
@@ -38,11 +40,8 @@ function saveDraft(owner: WeeklyGame): boolean {
 }
 
 export async function openWeeklyWorkshop(trial: WeeklyTrial, reference?: DesignPackage): Promise<boolean> {
-  if (!draft || draft.trial.id !== trial.id) {
-    if (isWeeklyWorkshop()) closeWeeklyWorkshop()
-    draft = loadDraft(trial)
-  }
-  const owner = draft
+  if (isWeeklyWorkshop() && draft?.trial.id !== trial.id) closeWeeklyWorkshop()
+  const owner = weeklyDraft(trial)
   if (!isWeeklyWorkshop()) {
     returnView = useUI.getState().view
     if (!await enterWeeklyWorkshop(owner, () => saveDraft(owner))) return false

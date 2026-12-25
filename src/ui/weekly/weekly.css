@@ -6,7 +6,7 @@
 .weekly-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; }
 .weekly-header p { margin: .4rem 0 0; }
 .weekly-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 1.4rem; margin-top: 1rem; }
-.weekly-brief { padding-inline-end: 1rem; border-inline-end: 1px solid var(--line); }
+.weekly-columns > .weekly-brief { padding-inline-end: 1rem; border-inline-end: 1px solid var(--line); }
 .weekly-brief dl { display: grid; grid-template-columns: fit-content(35%) 1fr; gap: .4rem .75rem; margin: .5rem 0; }
 .weekly-brief dd { margin: 0; }
 .weekly-brief dt { opacity: .7; }
@@ -69,9 +69,24 @@
 @container (max-width: 39rem) {
   .weekly-scroll, .weekly-status:not(:empty), .weekly-submit { padding-inline: 14px; }
   .weekly-columns { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
-  .weekly-brief { padding: 0 0 .8rem; border-inline-end: 0; border-bottom: 1px solid var(--line); }
+  .weekly-columns > .weekly-brief { padding: 0 0 .8rem; border-inline-end: 0; border-bottom: 1px solid var(--line); }
   .weekly-header time { display: inline-block; }
   .weekly-header .btn { flex-shrink: 0; max-width: 45%; }
   .weekly-list { max-height: none; }
   .weekly-picker { grid-template-columns: minmax(0, 1fr); gap: .3rem; }
 }
+
+.weekly-strip {
+  flex: none; padding: 0 16px; border-bottom: 1px solid var(--line);
+  zoom: var(--ui-scale); font-size: .875rem;
+}
+.weekly-strip > summary { cursor: pointer; color: var(--gold); padding: .4rem 0; }
+.weekly-strip .weekly-brief {
+  max-height: 22vh; overflow: auto; overscroll-behavior: contain; touch-action: pan-y;
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem 1.25rem; padding-bottom: .4rem;
+}
+.weekly-strip .weekly-goals { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
+.weekly-strip :is(.weekly-limits, dl) { margin: 0; }
+.weekly-strip .weekly-brief details > summary { padding: 0; }
+.weekly-strip details[open] { flex-basis: 100%; }
+.weekly-strip details[open] dl { margin-top: .5rem; }
