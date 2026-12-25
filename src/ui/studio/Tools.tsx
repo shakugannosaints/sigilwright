@@ -17,9 +17,9 @@ import { prepareTestCode } from './testCode'
 import { executeTestCode } from '../../content/testing/cheats'
 import { useEditorState, useStudio } from './studioStore'
 import { Icon } from '../kit/Icon'
-import { Help, Tip, TipBody } from '../kit/Tip'
+import { Help, Tip, TipBody, useTipStore } from '../kit/Tip'
 import { sfx } from '../audio/sfx'
-import { SigilThumb } from '../sigil/render'
+import { curvesPath, SigilThumb } from '../sigil/render'
 import { fmtRate } from '../../core/math/format'
 import { numberFormat, useUI } from '../store'
 import { summariesFor } from '../blueprint/librarySummaries'
@@ -45,17 +45,25 @@ const CURVE_VARIANTS: Record<string, { key: string; values: number[]; label: (v:
   cycloid: { key: 'n', values: [3, 4, 5, 6, 8, 10, 12], label: v => `${v}` },
   spiral: { key: 'q', values: [4, 6, 8, 10], label: v => `${v / 4}` },
 }
-/** True stars plus compound shortcuts (placed as their component polygons, so offered once those are drawable). */
-const starVariants = () => [
-  ...STAR_PAIRS.map(([n, k]) => ({ n, k })),
-  ...STAR_COMPOUNDS.filter(c => game.isUnlocked('prim', c.part)).map(({ n, k }) => ({ n, k })),
+const stars = [
+  ...STAR_PAIRS.map(([n, k]) => ({ n, k, part: undefined })),
+  ...STAR_COMPOUNDS,
 ].sort((a, b) => a.n - b.n || a.k - b.k)
+/** A remembered choice can be unavailable after switching saves or entering a trial.
+ * The badge, keyboard, preview and actual stroke must all use the same choice. */
+export function starVariants(st: Pick<ReturnType<typeof useEditorState>, 'trial' | 'guideMode' | 'doc' | 'starVariant'>) {
+  const list = stars.filter(v => !v.part || game.isUnlocked('prim', v.part) &&
+    canPlaceInTrial(st.doc, st.trial, v.part, st.guideMode ? 0 : 2))
+  const index = Math.max(0, list.findIndex(v => v.n === st.starVariant.n && v.k === st.starVariant.k))
+  return { list, index, current: list[index] }
+}
 export function cycleToolVariant(direction: number) {
   const st = useStudio.getState(), tool = st.tool
   const next = (index: number, length: number) => (Math.max(0, index) + direction + length) % length
   if (tool === 'star') {
-    const list = starVariants()
-    st.set({ starVariant: list[next(list.findIndex(v => v.n === st.starVariant.n && v.k === st.starVariant.k), list.length)] })
+    const { list, index } = starVariants(st)
+    const { n, k } = list[next(index, list.length)]
+    st.set({ starVariant: { n, k } })
   } else if (CURVE_VARIANTS[tool]) {
     const { key, values } = CURVE_VARIANTS[tool], current = st.curveVariant[tool] ?? {}
     st.set({ curveVariant: { ...st.curveVariant, [tool]: { ...current, [key]: values[next(values.indexOf(current[key]), values.length)] } } })
@@ -73,7 +81,10 @@ const hasVariants = (id: string) => id === 'star' || id === 'sub' || !!CURVE_VAR
 
 function VariantBadge({ id }: { id: string }) {
   const st = useEditorState()
-  if (id === 'star') return <span className="tool-badge mono">{st.starVariant.n}/{st.starVariant.k}</span>
+  if (id === 'star') {
+    const { n, k } = starVariants(st).current
+    return <span className="tool-badge mono">{n}/{k}</span>
+  }
   if (id === 'sub') {
     const target = subarrayTarget(st.subDid, st.designId)
     return target ? <span className="tool-badge mono">#{target.did}</span> : null
@@ -85,14 +96,25 @@ function VariantBadge({ id }: { id: string }) {
 
 function VariantPicker({ id, inline, onPick }: { id: string; inline?: boolean; onPick: () => void }) {
   const st = useEditorState()
-  if (id === 'star') return (
-    <div className={inline ? 'tool-pop-row' : 'tool-pop panel'}>
-      {starVariants().map(v => (
-        <button key={`${v.n}${v.k}`} className={`tool-var mono ${st.starVariant.n === v.n && st.starVariant.k === v.k ? 'on' : ''}`}
-          onClick={() => { st.set({ starVariant: v, tool: 'star' }); onPick(); sfx('tap') }}>{`{${v.n}/${v.k}}`}</button>
-      ))}
-    </div>
-  )
+  if (id === 'star') {
+    const { list, index } = starVariants(st)
+    const star = R.primitives.must('star')
+    return (
+      <div className={`star-options ${inline ? 'tool-pop-row' : 'tool-pop panel'}`}>
+        {list.map(({ n, k, part }, i) => {
+          const { curves } = star.geom({ cx: 0, cy: 0, R: 12, rot: -Math.PI / 2, n, k })
+          const label = `{${n}/${k}}`
+          return <Tip key={label} content={part ? `${label} · ${t(R.primitives.must(part).nameKey)} ×2` : undefined}>
+            <button className={`tool-var mono ${i === index ? 'on' : ''}`} aria-pressed={i === index}
+              onClick={() => { st.set({ starVariant: { n, k }, tool: 'star' }); onPick(); sfx('tap') }}>
+              <svg aria-hidden="true" viewBox="-14 -14 28 28" width="32" height="32" fill="none" stroke="currentColor"><path d={curvesPath(curves)} /></svg>
+              {label}
+            </button>
+          </Tip>
+        })}
+      </div>
+    )
+  }
   if (id === 'sub') return <SubPicker inline={inline} onPick={onPick} />
   if (CURVE_VARIANTS[id]) return <CurvePicker prim={id} inline={inline} onPick={onPick} />
   return null
@@ -117,6 +139,8 @@ function DrawingToolbar() {
   const st = useEditorState()
   const [pop, setPop] = useState<null | string>(null)
   const popDis = useDismiss(pop !== null, () => setPop(null), null)
+  // A previous tool's hover tip may still cover the newly opened choices. Keep pinned tips.
+  useLayoutEffect(() => { if (pop) useTipStore.getState().hide() }, [pop])
   const [stage, setStage] = useState({ w: 10000, h: 10000 })
   const scale = useUI(s => s.settings.uiScale)
   const fontScale = useUI(s => s.settings.fontScale)

@@ -8,10 +8,9 @@ import { TAU, dist, len, type V2 } from '../../core/math/vec'
 import { distToCurve } from '../../core/geometry/intersect'
 import { applyConstruct, moveShapes, placeShape, shapesFrame, transformShapes, updateShape } from '../../core/sigil/ops'
 import { xfRotate, xfScale } from '../../core/sigil/xf'
-import { STAR_COMPOUNDS } from '../../content/primitives/shapes'
 import type { Curve, Params, ShapeDef, ShapeGeom, SigilAnalysis, SigilDoc } from '../../core/sigil/types'
 import { curvesPath, polyPath, ELEMENT_COLOR, FadedPath, NestedBitmapContents, STUDIO_RAY_FADE, type RayFade } from '../sigil/render'
-import { subarrayTarget } from './Tools'
+import { starVariants, subarrayTarget } from './Tools'
 import { StudioPaint, studioGeometries, paintJunctions } from '../sigil/StudioPaint'
 import { junctionPaths } from '../sigil/tile-plan'
 
@@ -27,7 +26,7 @@ import { sfx } from '../audio/sfx'
 import { t, useLocale } from '../../i18n'
 import { game } from '../runtime'
 import { guideFact } from '../guide/facts'
-import { editingText } from './actions'
+import { canPlaceInTrial, editingText } from './actions'
 import { combineSelection, nearestHandle, selectionMode, type SelectionMode } from './selection'
 import { RotationControls } from './RotationControls'
 import { flowInk } from '../../core/ink/flow'
@@ -71,12 +70,6 @@ const XF_STEM = 22
 
 /** The boundary ring (r = 1) as a closed path. */
 const WARD_PATH = 'M1,0 A1,1 0 1,0 -1,0 A1,1 0 1,0 1,0'
-
-/** The chosen star variant; a compound shortcut whose component polygon is unavailable (e.g. in a trial) falls back to {5/2}. */
-const starVariantNow = (v: { n: number; k: number }) => {
-  const c = STAR_COMPOUNDS.find(x => x.n === v.n && x.k === v.k)
-  return c && !game.isUnlocked('prim', c.part) ? { n: 5, k: 2 } : v
-}
 
 export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick, unscored = false }: { analysis: SigilAnalysis; inscriptionAnalysis?: SigilAnalysis; fitTick: number; unscored?: boolean }) {
   const locale = useLocale()
@@ -341,10 +334,13 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
     return def.gesture === 'center' ? def.family === 'circle' : undefined
   }
 
+  const star = tool === 'star' ? starVariants(st).current : undefined
+  const variant = () => star ? { n: star.n, k: star.k }
+    : tool === 'sub' ? { did: subTarget(st.subDid, st.designId) } : st.curveVariant[tool]
   const createFrom = (a: V2, b: V2 | null, shift = shiftGuide) => {
     if (tool === 'sub' && !subTarget(st.subDid, st.designId)) return
     const def = R.primitives.must(tool)
-    const p = def.create(a, b, { defaultSize: DEFAULT_SIZE, variant: tool === 'star' ? starVariantNow(st.starVariant) : tool === 'sub' ? { did: subTarget(st.subDid, st.designId) } : st.curveVariant[tool] })
+    const p = def.create(a, b, { defaultSize: DEFAULT_SIZE, variant: variant() })
     const r = placeShape(doc, tool, p, { guide: st.guideMode || shift })
     let ids = [...r.ids]
     let next = r.doc
@@ -356,6 +352,11 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
         next = rr.doc
         ids = [...ids, ...rr.ids]
       }
+    }
+    // Symmetry brush copies count towards the trial limit as well.
+    if (star?.part && !st.guideMode && !shift && !canPlaceInTrial(doc, st.trial, star.part, ids.length)) {
+      useUI.getState().toast({ tone: 'plain', titleKey: 'cmd.msg.trialShape' })
+      return
     }
     game.state.life.shapesPlaced += ids.length
     st.commit(next, [])
@@ -404,6 +405,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
       g.current = ng; setGesture(ng); return
     }
     if (e.button !== 0) return
+    if (tool === 'star' && !game.isUnlocked('prim', tool)) return
     if (tool === 'paint') {
       if(painting.down(w,e.altKey)){const ng:Gesture={kind:'paint',base:doc};g.current=ng;setGesture(ng)}
       setCursor({world:w});return
@@ -656,7 +658,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
   if (gesture?.kind === 'draw' && tool !== 'select' && (tool !== 'sub' || subTarget(st.subDid, st.designId))) {
     const def = R.primitives.must(tool)
     const b = gesture.moved ? gesture.b.p : null
-    const p = def.create(gesture.a.p, b, { defaultSize: DEFAULT_SIZE, variant: tool === 'star' ? starVariantNow(st.starVariant) : tool === 'sub' ? { did: subTarget(st.subDid, st.designId) } : st.curveVariant[tool] })
+    const p = def.create(gesture.a.p, b, { defaultSize: DEFAULT_SIZE, variant: variant() })
     const geom = def.geom(p)
     let label: string | undefined
     if (b) {
@@ -919,7 +921,7 @@ export function StudioCanvas({ analysis, inscriptionAnalysis = analysis, fitTick
       </svg>
   ), [doc.shapes, doc.areaPaint, doc.paint, painting.mark, st.planarPaint, paintInset, paintLeftInset, analysis, unscored, size.w, size.h, view.zoom, view.px, view.py, selection, tool, preview, shiftGuide, st.guideMode,
     focusRule, focusShapes, st.changeFocus, hoverShape, showLabels, st.showGuides, st.snap, st.symN, st.designId,
-    st.starVariant, st.curveVariant, st.subDid, st.rotationPhase, st.rotationCenter, st.rotationCandidate, reveal, reduceMotion, skin, engraving, cursor, gesture, firstTime, snapKey, locale])
+    star, st.curveVariant, st.subDid, st.rotationPhase, st.rotationCenter, st.rotationCandidate, reveal, reduceMotion, skin, engraving, cursor, gesture, firstTime, snapKey, locale])
 
   return (
     <div className="studio-canvas" data-cursor={cursorStyle} data-outer-inscription={!!doc.ins?.text && doc.ins.layout !== 'inner'}

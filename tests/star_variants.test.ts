@@ -7,6 +7,8 @@ import { emptyDoc, type SigilDoc } from '../src/core/sigil/types'
 import { analyze, defaultContext } from '../src/core/sigil/analyze'
 import { BAL } from '../src/content/economy/balance'
 import { contour, sameContour, INK_EPS } from '../src/core/geometry/contour'
+import { runCommand, runCommands } from '../src/core/commands/parse'
+import { tryEvaluate } from '../src/core/math/expr'
 
 const P = Math.PI
 const star = () => R.primitives.must('star')
@@ -92,5 +94,34 @@ describe('star tool variants', () => {
     expect(sameContour(contour(ink), contour(star().geom(p).curves), INK_EPS)).toBe(true)
     const stored = addShape(emptyDoc(), 'star', p).doc.shapes[0].p
     expect(STAR_PAIRS).toContainEqual([stored.n, stored.k])
+  })
+})
+
+describe('compound star commands', () => {
+  const env = () => ({ doc: emptyDoc(), selection: [], unlocked: () => true, num: tryEvaluate })
+  it.each(STAR_COMPOUNDS)('selects both $part shapes and checks component permissions for {$n/$k}', ({ n, k, part }) => {
+    const command = `star n=${n} k=${k} r=0.8 rot=90`
+    const result = runCommand(command, env())
+    const tool = placeShape(emptyDoc(), 'star', { n, k, R: .8, cx: 0, cy: 0, rot: P / 2 })
+    expect(result).toMatchObject({ ok: true, doc: tool.doc, select: tool.ids, message: { key: 'cmd.msg.constructed', params: { count: 2 } } })
+    for (const denied of ['star', part]) {
+      const locked = { ...env(), unlocked: (_: string, id: string) => id !== denied }
+      expect(runCommand(command, locked)).toMatchObject({ ok: false, message: { key: 'cmd.msg.research', params: { name: 'prim.' + denied } } })
+    }
+    const blocked = { ...env(), canPlace: (_: SigilDoc, id: string) => id !== part }
+    expect(runCommand(command, blocked)).toMatchObject({ ok: false, message: { key: 'cmd.msg.trialShape' } })
+    const guides = runCommand(command + ' guide=1', blocked).doc!.shapes
+    expect(guides.map(s => [s.prim, s.guide])).toEqual([[part, true], [part, true]])
+  })
+  it('preserves the single-stroke eight-point star when k is omitted', () => {
+    const legacy = runCommand('star n=8', env())
+    expect(legacy.doc).toEqual(runCommand('star n=8 k=3', env()).doc)
+    expect(legacy.doc!.shapes.map(s => s.prim)).toEqual(['star'])
+  })
+  it('counts both polygons on every loop iteration before committing a trial script', async () => {
+    const state = { ...env(), canPlace: (doc: SigilDoc, _id: string, count = 1) => doc.shapes.length + count <= 3 }
+    const result = await runCommands('for i=1..2 { star n=8 k=2 }', () => state, () => { throw new Error('unexpected commit') })
+    expect(result.completed).toBe(0)
+    expect(result.last?.message).toMatchObject({ key: 'cmd.msg.loopFailed', params: { i: 2 } })
   })
 })

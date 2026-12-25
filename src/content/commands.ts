@@ -31,10 +31,16 @@ function primCommand(prim: string, verbs: string[], syntax: string, build: (cmd:
       if (!env.unlocked('prim', prim)) return { ok: false, message: { key: 'cmd.msg.research', params: { name: R.primitives.must(prim).nameKey } } }
       const params = build(cmd, env)
       if (prim === 'sub' && !env.canEmbed?.(params.did)) return { ok: false, message: { key: 'cmd.msg.sub' } }
-      const locked = (R.primitives.must(prim).expand?.(params) ?? []).find(x => !env.unlocked('prim', x.prim))
+      const parts = R.primitives.must(prim).expand?.(params)
+      const locked = parts?.find(x => !env.unlocked('prim', x.prim))
       if (locked) return { ok: false, message: { key: 'cmd.msg.research', params: { name: R.primitives.must(locked.prim).nameKey } } }
-      const r = placeShape(env.doc, prim, params, { guide: 'guide' in cmd.named })
-      return { ok: true, doc: r.doc, select: r.ids, message: { key: 'cmd.msg.added', params: { seq: r.doc.nextSeq - 1 } } }
+      const guide = 'guide' in cmd.named
+      if (parts && !guide && parts.some(x => env.canPlace?.(env.doc, x.prim, parts.length) === false))
+        return { ok: false, message: { key: 'cmd.msg.trialShape' } }
+      const r = placeShape(env.doc, prim, params, { guide })
+      return { ok: true, doc: r.doc, select: r.ids, message: r.ids.length > 1
+        ? { key: 'cmd.msg.constructed', params: { count: r.ids.length } }
+        : { key: 'cmd.msg.added', params: { seq: r.doc.nextSeq - 1 } } }
     },
   })
 }
@@ -49,9 +55,11 @@ primCommand('circle', ['circle', 'c'], 'circle r=0.5 x=0 y=0', (c, e) => centere
 primCommand('tri', ['tri', 't'], 'tri r=0.5 rot=90', (c, e) => ({ ...centered(c, e, 'R', 0.5), rot: rad(num(e, c.named.rot, 90)) }))
 primCommand('square', ['square', 'sq'], 'square r=0.5 rot=45', (c, e) => ({ ...centered(c, e, 'R', 0.5), rot: rad(num(e, c.named.rot, 45)) }))
 primCommand('hex', ['hex', 'h'], 'hex r=0.5 rot=90', (c, e) => ({ ...centered(c, e, 'R', 0.5), rot: rad(num(e, c.named.rot, 90)) }))
-primCommand('star', ['star', 'p'], 'star n=5 k=2 r=0.5', (c, e) => ({
-  ...centered(c, e, 'R', 0.5), rot: rad(num(e, c.named.rot, 90)), n: num(e, c.named.n, 5), k: num(e, c.named.k, 2),
-}))
+primCommand('star', ['star', 'p'], 'star n=5 k=2 r=0.5', (c, e) => {
+  const n = num(e, c.named.n, 5)
+  // Existing scripts using "star n=8" draw the single-stroke {8/3}.
+  return { ...centered(c, e, 'R', 0.5), rot: rad(num(e, c.named.rot, 90)), n, k: num(e, c.named.k, n === 8 ? 3 : 2) }
+})
 primCommand('segment', ['line', 'l'], 'line x1=0 y1=0 x2=1 y2=0', (c, e) => ({
   x1: num(e, c.named.x1, 0), y1: num(e, c.named.y1, 0), x2: num(e, c.named.x2, 1), y2: num(e, c.named.y2, 0),
 }))
