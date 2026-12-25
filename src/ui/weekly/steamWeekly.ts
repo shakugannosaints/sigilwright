@@ -1,5 +1,5 @@
 import {
-  judgeWeeklyWork, reportCounts, reportDetails, reportedKeys, validateWeeklyWork, weeklyScoreKey,
+  isLaunchTrial, judgeWeeklyWork, reportCounts, reportDetails, reportedKeys, validateWeeklyWork, weeklyScoreKey,
   WEEKLY_REPORT_LIMIT, WEEKLY_REPORT_THRESHOLD, type WeeklyTrial, type WeeklyScoreKey,
 } from '../../core/economy/weekly'
 
@@ -33,7 +33,11 @@ export async function readWeeklyWork(steam: SteamWeekly, trial: WeeklyTrial, row
     // attachment digest, package, drawing limits and allowed primitives.
     if (trial.legacy) return validateWeeklyWork(trial, work).bundle
     const judged = judgeWeeklyWork(trial, work)
-    return judged.score !== null && judged.score === row.score ? judged.bundle : null
+    // Untimed launch entries predate the geometry change. A higher result
+    // today must not trigger an automatic report against their stored score.
+    if (judged.score === null) return null
+    const supported = isLaunchTrial(trial) && row.details.length === 8 && row.score > 0 && row.score < judged.score
+    return judged.score === row.score || supported ? judged.bundle : null
   } catch {
     return null
   }

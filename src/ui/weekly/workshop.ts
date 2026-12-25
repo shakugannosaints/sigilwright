@@ -1,5 +1,5 @@
 import { t } from '../../i18n'
-import { originalWeeklyBoard, WeeklyGame, type WeeklyTrial } from '../../core/economy/weekly'
+import { isLaunchTrial, WeeklyGame, type WeeklyTrial } from '../../core/economy/weekly'
 import type { DesignPackage } from '../../core/save/designPackage'
 import { exportSave, importSave } from '../../core/save/save'
 import { enterWeeklyWorkshop, isWeeklyWorkshop, leaveWeeklyWorkshop, saveNow } from '../runtime'
@@ -20,7 +20,7 @@ export function weeklyDraft(trial: WeeklyTrial): WeeklyGame {
   try {
     const raw = localStorage.getItem(draftKey)
     const id = raw?.split('\n', 1)[0]
-    if (raw && id && (id === trial.id || id === originalWeeklyBoard(trial))) {
+    if (raw && id && (id === trial.id || isLaunchTrial(trial) && id === trial.id.replace('.weekly.v5.', '.weekly.v6.'))) {
       const { designs, designOrder, designFolders, studioDraft, nextId } = importSave(raw.slice(id.length + 1))
       Object.assign(owner.state, { designs, designOrder, designFolders, studioDraft, nextId })
     }
