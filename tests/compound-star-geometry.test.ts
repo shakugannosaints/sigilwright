@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import '../src/content'
+import { runCommand } from '../src/core/commands/parse'
 import { Game } from '../src/core/economy/game'
 import { lerp } from '../src/core/math/vec'
 import { R } from '../src/core/registry'
@@ -61,6 +62,21 @@ describe('compound star enclosure', () => {
     const single = placeShape(emptyDoc(), 'star', { ...p, n: 8, k: 3 }).doc
     expect(bonus(inside(squares, { ...p, R: .48 }))).toBeCloseTo(1.8)
     expect(bonus(inside(single, { ...p, R: .48 }))).toBeUndefined()
+  })
+
+  it('keeps a mixed eight-point enclosure when its second square is constructed explicitly', () => {
+    const centered = { ...p, cx: 0, cy: 0 }
+    const lines = trace(add(emptyDoc(), 'square', { ...centered, rot: p.rot + Math.PI / 4 }), 2)
+    const doc = add(lines, 'square', centered)
+    const result = runCommand('outline', { doc, selection: lines.shapes.map(s => s.id), unlocked: () => true, num: Number })
+    expect(result.ok).toBe(true)
+    for (const [i, d] of [doc, result.doc!].entries()) {
+      const outer = analyze(d, ctx)
+      expect(outer.cores.filter(c => c.core.kind === 'polygon')).toHaveLength(i + 1)
+      expect(outer.cores.filter(c => c.core.kind === 'derived')).toHaveLength(1 - i)
+      expect(bonus(inside(d))).toBeCloseTo(1.8)
+      expect(outer.symmetry.n).toBe(8)
+    }
   })
 })
 
