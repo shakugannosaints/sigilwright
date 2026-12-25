@@ -16,7 +16,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: desktop-packages
+  group: desktop-packages-2526d2eb-intel
   cancel-in-progress: false
 
 jobs:
@@ -56,14 +56,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - target: windows-x64
-            runner: windows-2025
-            archive: Sigilwright-windows-x64.zip
-          - target: linux-x64
-            runner: ubuntu-24.04
-            archive: Sigilwright-linux-x64.tar.gz
           - target: macos-arm64
-            runner: macos-15
+            runner: macos-15-intel
             archive: Sigilwright-macos-arm64.zip
     steps:
       - uses: actions/checkout@v6
@@ -130,6 +124,20 @@ jobs:
           else
             tar -czf "$RUNNER_TEMP/$ARTIFACT" -C "$RUNNER_TEMP" Sigilwright
           fi
+      - name: Cross-package Apple Silicon with the same tested dist
+        run: |
+          mv "$RUNNER_TEMP/Sigilwright" "$RUNNER_TEMP/IntelSmoke"
+          file=electron-v45.4.1-darwin-arm64.zip
+          curl -fL --retry 3 "https://github.com/electron/electron/releases/download/v45.4.1/$file" -o "$file"
+          echo "$(node -p "require('./node_modules/electron/checksums.json')['$file']")  $file" | shasum -a 256 -c -
+          export ELECTRON_OVERRIDE_DIST_PATH="$RUNNER_TEMP/arm"
+          ditto -x -k "$file" "$ELECTRON_OVERRIDE_DIST_PATH"
+          sed -i '' "s/const flags = mac ? \[/const flags = mac ? ['-arch', 'arm64', /" scripts/package-desktop.mjs
+          node scripts/package-desktop.mjs "$RUNNER_TEMP/Sigilwright" --steam-sdk "$RUNNER_TEMP/steamworks-sys-0.12.0/lib/steam"
+          app="$RUNNER_TEMP/Sigilwright/Sigilwright.app/Contents"
+          lipo "$app/MacOS/Sigilwright" -verify_arch arm64
+          lipo "$(find "$app" -name SigilwrightSteam -type f)" -verify_arch arm64
+          diff -qr "$RUNNER_TEMP/IntelSmoke/Sigilwright.app/Contents/Resources/app/dist" "$app/Resources/app/dist"
       - name: Archive macOS app bundle
         if: runner.os == 'macOS'
         run: |
