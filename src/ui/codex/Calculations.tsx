@@ -1,3 +1,4 @@
+import { useUI } from '../store'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { t, useLocale } from '../../i18n'
 import { GlossaryText } from '../kit/Tip'
@@ -98,6 +99,7 @@ export function Calculations() {
   const catalogReading = useReadingZoom('panel.library.catalog')
   const locale = useLocale()
   const progress = useGameChange()
+  const nf = useUI(s => s.settings.numberFormat)
   const { target, detail, nonce } = useWikiReference()
   const [lastPosition] = useState(readPosition)
   const [selected, setSelected] = useState(lastPosition.id)
@@ -122,7 +124,7 @@ export function Calculations() {
     if (!hasTarget) savePosition(entry.id, element.scrollTop)
   }, [entry.id, lastPosition])
   const group = WIKI_GROUPS.find(g => g.id === entry.group)!
-  const matches = useMemo(() => searchWiki(query), [query, locale, progress])
+  const matches = useMemo(() => searchWiki(query), [query, locale, progress, nf])
   const exact = query.trim() ? glossaryTermForLabel(query.trim().normalize('NFKC')) : undefined
   const exactTerm = exact && glossaryAvailable(game, exact) ? exact : undefined
   const navigate = useCallback((id: string) => {

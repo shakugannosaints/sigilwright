@@ -210,7 +210,7 @@ describe('shared quality formatting', () => {
   it('keeps small scores precise and respects every selected notation for large scores', () => {
     expect(fmtQuality(1.234, 'standard')).toBe('1.234')
     expect(fmtQuality(100.1, 'standard')).toBe('100.1')
-    expect(fmtQuality(0.0001234, 'standard')).toBe('1.2e-4')
+    expect(fmtQuality(0.0001234, 'standard')).toBe('0.0001234')
     const expected = { standard: '12.3K', scientific: '1.23e4', chinese: '1.23万' }
     for (const format of ['standard', 'scientific', 'chinese'] as const) {
       setNumberFormat(format)

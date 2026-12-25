@@ -28,7 +28,7 @@ function researchConditions(r: ResearchDef): string[] {
   const facts = names.length ? [t('wiki.catalog.researchRequires', { names: names.join(listSeparator()) })] : []
   if (r.tier && r.tier > 1) facts.push(t('codex.discovery.stage', { name: 'ward.' + r.tier }))
   if (r.gateRule) facts.push(ruleRevealed(game, r.gateRule) ? t('codex.requirement.rule', { name: R.rules.must(r.gateRule).nameKey }) : t('codex.veiled.rule.help'))
-  for (const flag of flags) if (flag) facts.push(researchFlagText(flag, 'scientific'))
+  for (const flag of flags) if (flag) facts.push(researchFlagText(flag))
   if (r.levelCap && r.levels) {
     const limit = game.researchLimit(r.id)
     if (limit < r.levels) facts.push(t('coating.phaseLimit', { n: limit, max: r.levels }))
@@ -64,7 +64,7 @@ export function mechanismReferences(source: ReferenceSource): MechanismReference
     if (s.tier && s.tier > 1 && !(learned && isPaintSky(sky))) facts.push(t('stars.needTier', { tier: s.tier }))
     if (!learned) {
       if (s.requiresResearch?.length) facts.push(t('stars.needResearch', { names: s.requiresResearch.map(id => t(R.research.must(id).nameKey)).join(listSeparator()) }))
-      for (const flag of [s.requiresFlag, ...(s.requiresFlags ?? [])]) if (flag) facts.push(researchFlagText(flag, 'scientific'))
+      for (const flag of [s.requiresFlag, ...(s.requiresFlags ?? [])]) if (flag) facts.push(researchFlagText(flag))
     }
     return { id: 'star-' + s.id, name: t(s.nameKey), description: t(s.descKey, paintStarParams(s.id)), facts }
   })
@@ -128,5 +128,5 @@ export function paintProgressRows(): string[][] {
 export function paintBranchRows(): string[][] {
   return PAINT_STARS.map(s => [t('star.'+s.id),t('coating.stage.'+s.stage),
     t('star.'+s.id+'.desc',paintStarParams(s.id)),
-    [...s.requires.map(id=>t(R.stars.must(id).nameKey)),...s.research.map(id=>t(R.research.must(id).nameKey)),...s.flags.map(flag=>researchFlagText(flag,'scientific'))].join(listSeparator())])
+    [...s.requires.map(id=>t(R.stars.must(id).nameKey)),...s.research.map(id=>t(R.research.must(id).nameKey)),...s.flags.map(flag=>researchFlagText(flag))].join(listSeparator())])
 }

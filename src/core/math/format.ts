@@ -22,10 +22,27 @@ function trimFixed(x: number, digits: number): string {
 function plain(x: number, maxDigits = 2): string {
   const ax = Math.abs(x)
   if (ax === 0) return '0'
-  if (ax < 0.01) return x.toExponential(1).replace('e', 'e')
+  if (ax < 0.01) return x.toExponential(1)
   if (ax < 10) return trimFixed(x, maxDigits)
   if (ax < 100) return trimFixed(x, Math.min(1, maxDigits))
   return Math.round(x).toString()
+}
+
+// Beyond the named units, keep grouping by four or three digits, e.g. 1.2万³⁰.
+function grouped(a: Decimal, format: 'chinese' | 'standard'): string {
+  const units = format === 'chinese' ? ZH_UNITS : EN_UNITS
+  const step = format === 'chinese' ? 4 : 3
+  const power = a.log10().div(step)
+  if (power.abs().gte(1e6)) return `${units[1]}^(${fmt(power, format)})`
+  let tier = Math.floor(power.toNumber())
+  const m = a.div(Decimal.pow(10, tier * step)).toNumber()
+  let text = trimFixed(m, m < 10 ? 2 : m < 100 ? 1 : 0)
+  if (Number(text) === 10 ** step) {
+    text = '1'
+    tier++
+  }
+  const suffix = units[tier] ?? units[1] + String(tier).replace(/[-0-9]/g, c => c === '-' ? '⁻' : '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(c)])
+  return text + suffix
 }
 
 /** Format a value for display. `fine` keeps extra digits for small values (rates). */
@@ -36,29 +53,18 @@ export function fmt(value: DecimalSource, format: NumberFormat = current, fine =
   const a = d.abs()
   let out: string
   if (!a.isFinite()) out = '∞'
-  else if (a.gte('1e1000000')) {
+  else if (format !== 'scientific' && (a.gte(1000) || a.gt(0) && a.lt(.01))) {
+    out = a.gte(.000001) && a.lt(.01) ? trimFixed(a.toNumber(), 7) : grouped(a, format)
+  } else if (a.gte('1e1000000')) {
     // Beyond a million digits the mantissa carries no information: show the exponent itself.
     out = `e${fmt(a.log10(), format)}`
   } else if (a.lt(1000)) {
     out = plain(a.toNumber(), fine ? 2 : a.lt(100) ? 1 : 0)
     if (!fine && a.lt(10) && !a.eq(a.floor())) out = trimFixed(a.toNumber(), 1)
-  } else if (format === 'scientific' || a.gte('1e36')) {
+  } else {
     const e = a.log10().floor()
     const m = a.div(Decimal.pow(10, e)).toNumber()
     out = `${trimFixed(m, 2)}e${e.toNumber()}`
-  } else if (format === 'chinese') {
-    const e = Math.floor(a.log10().toNumber())
-    if (e < 4) out = Math.round(a.toNumber()).toString()
-    else {
-      const tier = Math.min(Math.floor(e / 4), ZH_UNITS.length - 1)
-      const m = a.div(Decimal.pow(10, tier * 4)).toNumber()
-      out = `${trimFixed(m, m < 10 ? 2 : m < 100 ? 1 : 0)}${ZH_UNITS[tier]}`
-    }
-  } else {
-    const e = Math.floor(a.log10().toNumber())
-    const tier = Math.min(Math.floor(e / 3), EN_UNITS.length - 1)
-    const m = a.div(Decimal.pow(10, tier * 3)).toNumber()
-    out = `${trimFixed(m, m < 10 ? 2 : m < 100 ? 1 : 0)}${EN_UNITS[tier]}`
   }
   return neg ? `−${out}` : out
 }
@@ -77,7 +83,7 @@ export function fmtRate(value: DecimalSource, format: NumberFormat = current): s
 export function fmtQuality(value: DecimalSource, format: NumberFormat = current): string {
   const d = value instanceof Decimal ? value : new Decimal(value)
   const p = d.toNumber()
-  if (!Number.isFinite(p) || p !== 0 && Math.abs(p) < .001) return fmt(d, format, true)
+  if (!Number.isFinite(p) || d.sign !== 0 && Math.abs(p) < .001) return fmt(d, format, true)
   return p < 10 ? p.toFixed(3) : p < 1000 ? p.toFixed(1) : fmt(p, format, true)
 }
 
@@ -98,6 +104,7 @@ export function fmtMul(v: DecimalSource, format: NumberFormat = current): string
 }
 
 export function fmtPct(x: number, digits = 2): string {
+  if (Math.abs(x) >= 1e19) return `${fmt(D(x).mul(100))}%`
   return `${trimFixed(x * 100, digits)}%`
 }
 
@@ -119,7 +126,7 @@ export function fmtDuration(ms: number): string {
 export function tidyNums(text: string, format: NumberFormat = current): string {
   return text.replace(/\d+(?:\.\d+)?(?:e[+-]?\d+)?/gi, m => {
     const v = Number(m)
-    if (!Number.isFinite(v)) return fmt(new Decimal(m), format)
+    if (!Number.isFinite(v) || format !== 'scientific' && /e/i.test(m)) return fmt(m, format, true)
     return Math.abs(v) >= 1e4 ? fmt(v, format) : m.replace(/e\+/i, 'e')
   })
 }

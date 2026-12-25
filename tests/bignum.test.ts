@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import '../src/content'
-import { Decimal, fmt, fmtMul, mulText, tidyNums } from '../src/core/math/format'
+import { Decimal, fmt, fmtMul, fmtQuality, mulText, tidyNums } from '../src/core/math/format'
 import { Game } from '../src/core/economy/game'
 import { deserialize, serialize } from '../src/core/save/save'
 import { computeStat, mulPow } from '../src/core/stats/stats'
@@ -37,12 +37,31 @@ describe('number formatting at every magnitude', () => {
     expect(fmt(new Decimal('3.2e123456'))).toBe('3.2e123456')
     // Beyond a million digits the exponent itself is formatted.
     expect(fmt(new Decimal('1e2500000'))).toBe('e2.5e6')
-    expect(fmt(new Decimal('1e2500000'), 'standard')).toBe('e2.5M')
+    expect(fmt(new Decimal('1e2500000'), 'standard')).toBe('10K⁸³³³³³')
     expect(fmt(new Decimal('1e2500000'), 'scientific')).toBe('e2.5e6')
     expect(fmt(new Decimal('ee1e20'))).toMatch(/^ee/)
     expect(fmt(Decimal.dInf)).toBe('∞')
     expect(fmt(Infinity)).toBe('∞')
-    expect(fmt(new Decimal('1e400'), 'chinese')).toBe('1e400')
+    expect(fmt(new Decimal('1e400'), 'chinese')).toBe('1万¹⁰⁰')
+  })
+  it('keeps the selected units past the old cutoff, including the actual paint star price', () => {
+    const cost = new Game().starCost('s.paintDust.reference')
+    expect(fmt(cost, 'chinese')).toBe('1.2万³⁰')
+    expect(fmt(cost, 'standard')).toBe('1.2K⁴⁰')
+    expect(fmt(cost, 'scientific')).toBe('1.2e120')
+    expect(fmt('1e36', 'chinese')).toBe('1涧')
+    expect(fmt('1e40', 'chinese')).toBe('1正')
+    expect(fmt('1e44', 'chinese')).toBe('1载')
+    expect(fmt('1e36', 'standard')).toBe('1K¹²')
+    expect(fmt(99999999, 'chinese')).toBe('1亿')
+    expect(fmtMul(cost, 'chinese')).toBe('×1.2万³⁰')
+    expect(tidyNums('×1.2e+120', 'chinese')).toBe('×1.2万³⁰')
+  })
+  it.each(['standard', 'chinese'] as const)('keeps %s grouping for tiny and layered amounts', format => {
+    expect(fmtQuality('1e-400', format)).toBe(fmt('1e-400', format))
+    expect(fmt('1e-400', format)).not.toMatch(/e|^0$/)
+    expect(fmt('ee20', format)).not.toContain('e')
+    expect(tidyNums('×1.23e-4', format)).toBe('×0.000123')
   })
   it('multiplier helpers stay exact past 1e308', () => {
     expect(fmtMul(new Decimal('1e500'))).toBe('×1e500')

@@ -1,5 +1,5 @@
 import { R } from '../../core/registry'
-import type { NumberFormat } from '../../core/math/format'
+import { numberFormatNow, type NumberFormat } from '../../core/math/format'
 import { BAL } from '../../content/economy/balance'
 import { hasKey, t } from '../../i18n'
 import { curveRequirementText } from './calculations'
@@ -52,7 +52,7 @@ export function researchApplicationChecklist(flag: string, nf: NumberFormat, gam
   return { rows: [row(text)] }
 }
 
-export function researchFlagText(flag: string, nf: NumberFormat): string {
+export function researchFlagText(flag: string, nf = numberFormatNow()): string {
   const { rows, note } = researchApplicationChecklist(flag, nf)
   return [...rows.map(row => row.text), ...(note ? [note] : [])].join('\n')
 }
