@@ -175,6 +175,20 @@ it('still recognizes names lazily after an economic-only geometry cache hit', ()
   expect(detect).not.toHaveBeenCalled()
 })
 
+it('reuses the opened design on the first edit before replacing the worker draft', () => {
+  const { g, leaf } = setup(), engine = new EconomicPreviewEngine()
+  const opened = { seq: 1, snapshot: analysisSnapshot(g), doc: g.state.designs[leaf].doc, id: leaf, inspect: true }
+  const original = finishSteps(engine.evaluateSteps(opened))
+  // The first comparison changes the economic context key and sends a new snapshot.
+  const edit = { ...opened, seq: 2, snapshot: analysisSnapshot(g), doc: frame(undefined, .63), compare: true }
+  const expected = new EconomicPreviewEngine().evaluate(edit)
+  const rule = vi.spyOn(R.rules.must('gl.rotation'), 'evaluate')
+  const changed = finishSteps(engine.evaluateSteps(edit))
+  expect(changed).toEqual(expected)
+  expect(changed.baseline?.economy).toEqual(original.economy)
+  expect(rule).toHaveBeenCalledTimes(1)
+})
+
 it('keeps both current and saved comparison geometry warm across income snapshots', () => {
   const { g, leaf } = setup(), doc = frame(undefined, .63), engine = new EconomicPreviewEngine()
   const request = { seq: 1, snapshot: analysisSnapshot(g), doc, id: leaf, inspect: true, compare: true }

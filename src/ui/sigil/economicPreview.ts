@@ -41,10 +41,12 @@ export function economicDetail(g: Game, doc: SigilDoc, id?: string, compare = fa
   return finishSteps(economicDetailSteps(g, doc, id, compare))
 }
 export function* economicDetailSteps(g: Game, doc: SigilDoc, id?: string, compare = false): Generator<void, EconomicDetail & { baseline?: EconomicDetail }> {
-  const result = yield* g.inspectEconomicDocSteps(doc, id)
   const saved = compare && id && g.state.designs[id]
   const changed = saved && !sameDoc(saved.doc, doc)
+  // On the first edit the saved drawing still occupies the worker's single
+  // draft slot. Settle the comparison before the new draft replaces it.
   const base = changed ? yield* g.inspectEconomicBaselineSteps(saved.doc, id) : undefined
+  const result = yield* g.inspectEconomicDocSteps(doc, id)
   return { economy: packEconomy(result?.economy), inspection: result?.inspection,
     ...(changed ? { baseline: { economy: packEconomy(base?.economy), inspection: base?.inspection } } : {}) }
 }
