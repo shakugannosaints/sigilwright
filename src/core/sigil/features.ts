@@ -88,16 +88,13 @@ export function buildFeaturesUncached(doc: SigilDoc, ctx: Pick<AnalyzeContext, '
   const orderedShapes = shapes.filter(s => s.active).sort((a, b) => {
     if (a.prim !== b.prim) return tools.get(a.prim)! - tools.get(b.prim)!
     const p = sourceById.get(a.id)!.p, q = sourceById.get(b.id)!.p
-    for (const { key } of R.primitives.must(a.prim).params) {
-      // Package import renumbers designs. Identical ink can still carry
-      // different cores: prefer the stronger geometric output, then keep
-      // the original placement order on ties. Never rank by library ID.
-      if (a.prim === 'sub' && key === 'did') {
-        const diff = (ctx.sub?.(q.did)?.total ?? 0) - (ctx.sub?.(p.did)?.total ?? 0)
-        return diff || a.seq - b.seq
-      }
-      if (p[key] !== q[key]) return p[key] - q[key]
+    // Package import can renumber designs. Different local rotations can
+    // also yield identical ink. Neither should decide which child survives.
+    if (a.prim === 'sub') {
+      const diff = p.did === q.did ? 0 : (ctx.sub?.(q.did)?.total ?? 0) - (ctx.sub?.(p.did)?.total ?? 0)
+      return diff || a.seq - b.seq
     }
+    for (const { key } of R.primitives.must(a.prim).params) if (p[key] !== q[key]) return p[key] - q[key]
     return 0
   })
   const unique: FeatureShape[] = []

@@ -82,11 +82,17 @@ it('keeps one stronger coincident child even after a share-code round trip renum
   g.state.upgrades['a.depth'] = 2
   g.state.upgrades['u.capacity'] = 24
   g.invalidate()
-  const tri = add(emptyDoc(), 'tri', p)
+  const tri = add(emptyDoc(), 'tri', { ...p, cx: 0, cy: 0 })
   const strong = g.createDesign('direct', tri), weak = g.createDesign('traced', trace(tri, 1))
-  const ref = (d: SigilDoc, id: string) => add(d, 'sub', { cx: 0, cy: 0, r: .3, rot: 0, did: +id.slice(1) })
-  const expected = g.economicForDoc(ref(emptyDoc(), strong)).output.fire.toNumber()
-  expect(expected).toBeGreaterThan(g.economicForDoc(ref(emptyDoc(), weak)).output.fire.toNumber())
+  const ref = (d: SigilDoc, id: string, rot = 0) => add(d, 'sub', { cx: 0, cy: 0, r: .3, rot, did: +id.slice(1) })
+  const expected = g.economicForDoc(ref(emptyDoc(), strong))!.output.fire.toNumber()
+  expect(expected).toBeGreaterThan(g.economicForDoc(ref(emptyDoc(), weak))!.output.fire.toNumber())
+  const rotated = ref(ref(emptyDoc(), weak), strong, 2 * Math.PI / 3)
+  expect(g.economicForDoc(rotated)!.output.fire.toNumber()).toBeCloseTo(expected, 12)
+  const offset = g.createDesign('turned', add(emptyDoc(), 'tri', { ...p, cx: 0, cy: 0, rot: p.rot - .2 }))
+  const matched = g.createDesign('matched', ref(ref(emptyDoc(), weak), offset, .2))
+  expect(g.analysisFor(matched)?.shapesActive).toBe(1)
+  expect(g.economicForDesign(matched)?.output.fire.toNumber()).toBeCloseTo(expected, 12)
   const original = g.createDesign('parent', ref(ref(emptyDoc(), weak), strong))
   const code = exportDesignPackage(buildDesignPackage(g.state, [original], 'test', 'design'))
   const [copy] = g.importDesignBundle(importDesignPackage(code)).roots
