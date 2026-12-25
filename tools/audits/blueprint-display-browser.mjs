@@ -29,8 +29,33 @@ try {
   const cold = await page.evaluate(() => window.blueprintDisplayHarness.report())
   isolated(cold); assert.equal(cold.previewShapes, 1)
   result.checks.push({ scenario: 'cold', ...cold })
+  await page.waitForSelector('.bp-node.sigil .bpn-out')
+  await page.evaluate(() => {
+    const node = document.querySelector('.bp-node.sigil')
+    const thumb = node.querySelector('svg[data-thumb-ready]')
+    const height = node.offsetHeight
+    window.nodeChanges = []
+    window.nodeObserver = new MutationObserver(() => {
+      if (!thumb.isConnected || node.offsetHeight !== height || node.querySelector('.bpn-pending') || document.querySelector('.bp-preview-status'))
+        window.nodeChanges.push(node.innerText)
+    })
+    window.nodeObserver.observe(node.parentElement, { subtree: true, childList: true, characterData: true })
+  })
+  const initialRate = await page.locator('.bp-node.sigil .bpn-out .mono').first().textContent()
+  await page.evaluate(async () => {
+    const { game } = await import('/src/ui/runtime.ts')
+    for (let i = 0; i < 5; i++) {
+      game.state.res.mana = game.upgradeCost('u.ink')
+      if (!game.buyUpgrade('u.ink')) throw Error('Upgrade unavailable')
+      await new Promise(resolve => setTimeout(resolve, 25))
+    }
+  })
+  await page.waitForFunction(rate => window.blueprintDisplayHarness.report().ready &&
+    document.querySelector('.bp-node.sigil .bpn-out .mono')?.textContent !== rate, initialRate)
   await page.evaluate(() => { window.blueprintDisplayHarness.edit(.7); window.blueprintDisplayHarness.edit(.8); window.blueprintDisplayHarness.edit(.75) })
   await page.waitForFunction(() => window.blueprintDisplayHarness.report().ready && window.blueprintDisplayHarness.report().previewShapes === 2)
+  await page.waitForTimeout(100)
+  assert.deepEqual(await page.evaluate(() => { window.nodeObserver.disconnect(); return window.nodeChanges }), [])
   const edited = await page.evaluate(() => window.blueprintDisplayHarness.report())
   isolated(edited); assert.notEqual(edited.output, cold.output)
   result.checks.push({ scenario: 'latest-edit', ...edited })

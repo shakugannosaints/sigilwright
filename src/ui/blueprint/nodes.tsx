@@ -1,4 +1,4 @@
-import { memo, useEffect, type ComponentProps } from 'react'
+import { memo, useEffect, useLayoutEffect, useRef, type ComponentProps } from 'react'
 import { create } from 'zustand'
 import { BaseEdge, EdgeLabelRenderer, Handle as FlowHandle, Position, getBezierPath, useNodeId, useUpdateNodeInternals, type EdgeProps, type NodeProps } from '@xyflow/react'
 import { R } from '../../core/registry'
@@ -35,10 +35,33 @@ export function dominant(f?: Flow): ElementId | undefined {
   return best
 }
 
+// Hold only painted values while the worker catches up. Never expose them to
+// graph edits, slot checks, or another save. Keep each flow with its own scale.
+function usePaintedValue<T>(id: string, value: T | undefined) {
+  const owner = game.state
+  const last = useRef<{ owner: typeof owner; id: string; value: T } | undefined>(undefined)
+  useLayoutEffect(() => {
+    if (value !== undefined) last.current = { owner, id, value }
+    else if (last.current?.owner !== owner || last.current.id !== id) last.current = undefined
+  }, [owner, id, value])
+  return value ?? (last.current?.owner === owner && last.current.id === id ? last.current.value : undefined)
+}
+
 function useNode(id: string) {
   useTicker(3)
   const display = useBlueprintDisplay()
-  return { node: game.state.blueprint.nodes.find(n => n.id === id), flow: display?.nodes.get(id), display }
+  const node = game.state.blueprint.nodes.find(n => n.id === id)
+  const flow = display?.nodes.get(id)
+  const design = node?.type === 'sigil' ? node.design : undefined
+  const analysis = design ? display?.designs[design] ?? game.peekGeometryAnalysis(design) : undefined
+  const frame = usePaintedValue(design ?? id, flow && (!design || analysis) ? {
+    flow, analysis, doc: design ? game.state.designs[design]?.doc : undefined,
+    units: game.flowUnit(), multiplier: display?.multipliers?.[id],
+    rate: node?.type === 'condenser' ? game.produceUnit('mana').mul(flow.info.mana ?? 0)
+      : node?.type === 'altar' ? game.produceUnit('insight').mul(flow.produce.insight ?? 0)
+        .add(game.produceUnit('insight.aether').mul(flow.produce['insight.aether'] ?? 0)) : undefined,
+  } : undefined)
+  return { node, display, ...frame }
 }
 
 const useEdgeUI = create<{ hover?: string; first?: string; trace?: BPLink }>(() => ({}))
@@ -70,13 +93,13 @@ function Frame({ selected, inactive, kind, guide, children, minHeight, onDoubleC
 export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) {
   useLocale()
   const { nodeId } = data as BPData
-  const { node, flow, display } = useNode(nodeId)
+  const { node, flow, display, units, doc, analysis, multiplier: previewMultiplier } = useNode(nodeId)
   const nf = useUI(s => s.settings.numberFormat)
   const openStudio = useUI(s => s.openStudio)
   const updateNodeInternals = useUpdateNodeInternals()
   const d = node?.design ? game.state.designs[node.design] : undefined
   const solved = !!d && game.designReady(d.id)
-  const a = solved && d ? display?.designs[d.id] ?? game.peekAnalysis(d.id) : undefined
+  const a = solved ? analysis : undefined
   const previewReady = solved && !!a && !!flow
   const inputs = new Set<string>(), outputs = new Set<string>()
   if (!previewReady) for (const link of game.state.blueprint.links) {
@@ -87,7 +110,7 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
     : `held|${[...inputs].join(',')}|${[...outputs].join(',')}`
   useEffect(() => { updateNodeInternals(nodeId) }, [nodeId, portKey, updateNodeInternals])
   if (!node?.design || !d) return null
-  if (!a || !flow) {
+  if (!a || !flow || !units) {
     const handles = (ids: Set<string>, input: boolean) => [...ids].map((id, index) =>
       <Handle key={id} id={id} type={input ? 'target' : 'source'} position={input ? Position.Left : Position.Right}
         className={`bp-handle ${input ? 'in' : 'out'}`} style={{ top: `${100 * (index + 1) / (ids.size + 1)}%` }} />)
@@ -119,7 +142,7 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
   const outs = ports.filter(p => p.dir === 'out')
   const ins = ports.filter(p => p.dir === 'in')
   const amp = a.kind === 'amplifier'
-  const multiplier = flow?.info.m ?? display?.multipliers?.[nodeId]
+  const multiplier = flow?.info.m ?? previewMultiplier
   const enabled = node.cfg?.solveHeld !== 1 && (node.cfg?.disabled !== 1 || a.kind === 'processing')
   const full = !enabled && (!display || display.slotsUsed >= display.slotsMax)
   const separate = node.cfg?.separate === 1
@@ -147,7 +170,7 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
         )}
       </div>
       <div className="bpn-body">
-        <SigilThumb doc={d.doc} analysis={a} size={78} glow={active && a.kind !== 'processing'} />
+        <SigilThumb doc={doc ?? d.doc} analysis={a} size={78} glow={active && a.kind !== 'processing'} />
         <div className="bpn-ports">
           {a.kind === 'processing' ? outs.map(p => <div key={p.id} className="bpn-out"><span className="dim">—</span>{outputHandle(p)}</div>) : amp ? (
             <>
@@ -158,7 +181,7 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
                     <span className="dim">{t('studio.ink.amp.element', { element: t(`res.${e}`) })}</span><span className="mono">{fmtMul(flow!.info[`m.${e}`], nf)}</span>
                   </div>
                 </Tip>)}
-              <div className="bpn-stat"><span className="dim">T</span><span className="mono">{fmt(game.unitD(flow?.info.T ?? 0), nf, true)}/s</span></div>
+              <div className="bpn-stat"><span className="dim">T</span><span className="mono">{fmt(units.unit.mul(flow.info.T ?? 0), nf, true)}/s</span></div>
               {Number(flow?.info.paintFollow ?? 0) > 0 && <div className="bpn-stat"><span className="dim">{t('coating.ampFollow')}</span><span className="mono">+{(Number(flow?.info.paintFollow)*100).toFixed(2)}%</span></div>}
               <div className="gauge thin"><i style={{ width: `${Number(flow?.info.util ?? 0) * 100}%` }} /></div>
               <Tip label={t('stat.amp.chain')} target={{ id: 'amplifier', section: 'progression', term: 'ampChain' }} content={t('bp.amp.chain.help')}>
@@ -176,7 +199,7 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
               {Number(flow?.info.chainFullDepth ?? game.stats.get('amp.fullDepth')) > 3 && <div className="bpn-note">{t('bp.amp.legacy', { n: Number(flow?.info.chainFullDepth ?? game.stats.get('amp.fullDepth')) })}</div>}
               {new Decimal(flow?.info.chainBlocked ?? 0).gt(0) && <div className="bpn-note">{t('bp.amp.chain.blocked')}</div>}
               {separate && outs.map(p => <div key={p.id} className="bpn-out">
-                <ResGlyph id={p.element!} size={13} /><span className="mono">{fmt(game.flowTotalD(flow?.out[p.id]), nf, true)}</span><span className="dim">/s</span>
+                <ResGlyph id={p.element!} size={13} /><span className="mono">{fmt(game.flowTotalD(flow?.out[p.id], units), nf, true)}</span><span className="dim">/s</span>
                 {outputHandle(p)}
               </div>)}
             </>
@@ -185,7 +208,7 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
             return (
               <div key={p.id} className="bpn-out">
                 <ResGlyph id={p.element!} size={15} />
-                <span className="mono">{fmt(game.flowTotalD(f), nf, true)}</span><span className="dim">/s</span>
+                <span className="mono">{fmt(game.flowTotalD(f, units), nf, true)}</span><span className="dim">/s</span>
                 {outputHandle(p)}
               </div>
             )
@@ -207,7 +230,7 @@ export const SigilNode = memo(function SigilNode({ data, selected }: NodeProps) 
 export const CondenserNode = memo(function CondenserNode({ data, selected }: NodeProps) {
   useLocale()
   const { nodeId } = data as BPData
-  const { flow } = useNode(nodeId)
+  const { rate } = useNode(nodeId)
   const nf = useUI(s => s.settings.numberFormat)
   const def = R.nodes.must('condenser')
   return (
@@ -217,7 +240,7 @@ export const CondenserNode = memo(function CondenserNode({ data, selected }: Nod
       </Tip>
       <div className="bpn-sys">
         <ResGlyph id="mana" size={20} />
-        <span className="bpn-big mono">{fmt(game.produceUnit('mana').mul(flow?.info.mana ?? 0), nf, true)}</span><span className="dim">/s</span>
+        <span className="bpn-big mono">{fmt(rate ?? 0, nf, true)}</span><span className="dim">/s</span>
       </div>
       <Handle id="in" type="target" position={Position.Left} className="bp-handle in" />
     </Frame>
@@ -227,7 +250,7 @@ export const CondenserNode = memo(function CondenserNode({ data, selected }: Nod
 export const AltarNode = memo(function AltarNode({ data, selected }: NodeProps) {
   useLocale()
   const { nodeId } = data as BPData
-  const { flow } = useNode(nodeId)
+  const { flow, rate } = useNode(nodeId)
   const nf = useUI(s => s.settings.numberFormat)
   const def = R.nodes.must('altar')
   const kinds = flow?.info.kinds ?? 0
@@ -238,7 +261,7 @@ export const AltarNode = memo(function AltarNode({ data, selected }: NodeProps) 
       </Tip>
       <div className="bpn-sys">
         <ResGlyph id="insight" size={20} />
-        <span className="bpn-big mono">{fmt(game.produceUnit('insight').mul(flow?.info.insight ?? 0), nf, true)}</span><span className="dim">/s</span>
+        <span className="bpn-big mono">{fmt(rate ?? 0, nf, true)}</span><span className="dim">/s</span>
       </div>
       {Number(kinds) > 1 && <div className="bpn-note mono">{t('bp.altar.kinds', { n: Number(kinds) })}</div>}
       <Handle id="in" type="target" position={Position.Left} className="bp-handle in" />
@@ -249,7 +272,7 @@ export const AltarNode = memo(function AltarNode({ data, selected }: NodeProps) 
 export const SplitterNode = memo(function SplitterNode({ data, selected }: NodeProps) {
   useLocale()
   const { nodeId } = data as BPData
-  const { node, flow } = useNode(nodeId)
+  const { node, flow, units } = useNode(nodeId)
   const nf = useUI(s => s.settings.numberFormat)
   const updateNodeInternals = useUpdateNodeInternals()
   const portKey = flow?.ports.map(p => p.id).join(',') ?? ''
@@ -272,7 +295,7 @@ export const SplitterNode = memo(function SplitterNode({ data, selected }: NodeP
             <span className="mono">{x}</span>
             <button className="btn sm icon ghost" onClick={() => setW(i, x + 1)}>+</button>
             <span className="mono dim">{fmtPct(x / sw)}</span>
-            <span className="mono">{fmt(game.flowTotalD(flow?.out[`o${i + 1}`]), nf, true)}/s</span>
+            <span className="mono">{fmt(game.flowTotalD(flow?.out[`o${i + 1}`], units), nf, true)}/s</span>
           </div>
         ))}
         <RoutingControls nodeId={node.id} n={n} max={routingLimit(env)} />
@@ -296,7 +319,7 @@ function RoutingControls({ nodeId, n, max }: { nodeId: string; n: number; max: n
 export const MergerNode = memo(function MergerNode({ data, selected }: NodeProps) {
   useLocale()
   const { nodeId } = data as BPData
-  const { node, flow } = useNode(nodeId)
+  const { node, flow, units } = useNode(nodeId)
   const nf = useUI(s => s.settings.numberFormat)
   const updateNodeInternals = useUpdateNodeInternals()
   const portKey = flow?.ports.map(p => p.id).join(',') ?? ''
@@ -316,9 +339,9 @@ export const MergerNode = memo(function MergerNode({ data, selected }: NodeProps
         }}>{t(separate ? 'bp.merger.merge' : 'bp.merger.separate')}</button>
       </Tip>
       {separate ? ports.map((p, i) => <div className="bpn-split-row bpn-merge-row" key={p.id}>
-        <ResGlyph id={p.id} size={14} /><span className="mono">{fmt(game.flowTotalD(flow?.out[p.id]), nf, true)}/s</span>
+        <ResGlyph id={p.id} size={14} /><span className="mono">{fmt(game.flowTotalD(flow?.out[p.id], units), nf, true)}/s</span>
         <Handle id={p.id} type="source" position={Position.Right} className="bp-handle out" style={{ top: `${74 + i * 33}px`, borderColor: EL_VAR[p.id], ['--h-color' as string]: EL_VAR[p.id] }} />
-      </div>) : <div className="bpn-split-row bpn-merge-row"><span className="mono">{fmt(game.flowTotalD(flow?.out.out), nf, true)}/s</span></div>}
+      </div>) : <div className="bpn-split-row bpn-merge-row"><span className="mono">{fmt(game.flowTotalD(flow?.out.out, units), nf, true)}/s</span></div>}
     </div>
     <Handle id="in" type="target" position={Position.Left} className="bp-handle in" />
     {!separate && <Handle id="out" type="source" position={Position.Right} className="bp-handle out" />}
@@ -328,7 +351,7 @@ export const MergerNode = memo(function MergerNode({ data, selected }: NodeProps
 export const FusionNode = memo(function FusionNode({ data, selected }: NodeProps) {
   useLocale()
   const { nodeId } = data as BPData
-  const { node, flow } = useNode(nodeId)
+  const { node, flow, units } = useNode(nodeId)
   const nf = useUI(s => s.settings.numberFormat)
   if (!node) return null
   const def = R.nodes.must('fusion')
@@ -358,7 +381,7 @@ export const FusionNode = memo(function FusionNode({ data, selected }: NodeProps
       </select>}
       <div className="bpn-fuse mono">
         {selectedRecipe.ingredients.map((x,i)=><span key={x.element}>{i>0&&<span className="dim">+</span>}<ResGlyph id={x.element} size={14}/></span>)}<span className="dim">→</span><ResGlyph id={recipe} size={15} />
-        <span>{fmt(game.unitD(flow?.info.made ?? 0), nf, true)}</span><span className="dim">/s</span>
+        <span>{fmt(units?.unit.mul(flow?.info.made ?? 0) ?? 0, nf, true)}</span><span className="dim">/s</span>
       </div>
       <Handle id="in" type="target" position={Position.Left} className="bp-handle in" />
       <Handle id="out" type="source" position={Position.Right} className="bp-handle out" style={{ ['--h-color' as string]: EL_VAR[recipe], borderColor: EL_VAR[recipe] }} />
@@ -398,9 +421,10 @@ export function FlowEdge({ id, sourceX, sourceY, targetX, targetY, sourcePositio
   const traced = useEdgeUI(s => s.trace?.id === id)
   const show = hover || !!selected
   const f = useBlueprintDisplay()?.links.get(id)
-  const total = game.flowTotalD(f)
+  const painted = usePaintedValue(id, f && { total: game.flowTotalD(f), el: dominant(f) })
+  const total = painted?.total ?? new Decimal(0)
   const lg = total.gt(0) ? total.add(1).log10().toNumber() : 0
-  const el = dominant(f)
+  const el = painted?.el
   const color = el ? EL_VAR[el] : 'var(--gold)'
   const [path, lx, ly] = getBezierPath({ sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, curvature: 0.35 })
   const first = useEdgeUI(s => s.first === id)

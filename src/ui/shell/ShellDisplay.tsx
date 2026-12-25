@@ -29,12 +29,14 @@ export function ShellDisplayProvider({ children, enabled = true }: { children: R
   useEffect(() => { setShellDemand(g,demand); client.request(active ? key : undefined, revision) }, [g, client, active, key, owner, revision, demand])
   const current = active ? client.current(key) : undefined
   const previous = useRef<{game:Game;owner:typeof owner;economy:string;rates:ShellDisplay['rates']}|undefined>(undefined)
-  if(current?.display)previous.current={game:g,owner,economy,rates:current.display.rates}
+  // Online ticks may already be producing while the worker is still preparing a new snapshot.
+  const rates = active ? g.peekProductionRates() ?? current?.display?.rates : undefined
+  if (rates) previous.current = { game: g, owner, economy, rates }
   const display=current?.display ?? (active && previous.current?.owner===owner && previous.current.economy===economy ? {rates:previous.current.rates,forecasts:{}}:undefined)
   // Only the resource strip may retain a settled rate across reforge/edit refreshes.
   // Forecasts and action eligibility still require the current semantic context.
   // A different Game is a different save and must never inherit these rates.
-  const resourceRates = current?.display?.rates ?? (previous.current?.game === g ? previous.current.rates : undefined)
+  const resourceRates = rates ?? (previous.current?.game === g ? previous.current.rates : undefined)
   const value = { owner, display, resourceRates, pending: !display, error: !!current?.error || curveError, key, retry: () => { client.retry(); curves.retry() } }
   return <Context.Provider value={value}>{children}
     {active && value.error && <div className="bp-preview-status" role="status">{t('analysis.failed')} <button className="btn sm ghost" onClick={value.retry}>{t('analysis.retry')}</button></div>}

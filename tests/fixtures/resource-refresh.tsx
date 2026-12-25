@@ -47,6 +47,13 @@ Object.assign(window, { resourceAudit: {
   },
   rebuild: () => { game.state.upgrades['u.ink'] = 4; game.invalidate(); game.bus.emit('change', undefined) },
   replace: () => { if (!replaceGame(source(7))) throw Error('Cannot replace isolated save') },
+  connectAltar: () => {
+    const altar = game.addNode('altar', 350, 200)!
+    if (!game.connect('source', 'fire', altar, 'in')) throw Error('Cannot connect altar')
+    const before = game.state.res.insight
+    game.tick(1)
+    return game.state.res.insight.gt(before)
+  },
   pin: () => { game.state.pin = 'r.square'; game.bus.emit('change', undefined) },
 } })
 function Probe() {

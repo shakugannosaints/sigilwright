@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useSyncExternalStore, type ReactNode } from 'react'
+import { createContext, useContext, useEffect, useRef, useSyncExternalStore, type ReactNode } from 'react'
 import type { Game } from '../../core/economy/game'
 import { useDisplayActive } from '../kit/DisplayActivity'
 import { useGameChange, useTicker } from '../store'
@@ -26,10 +26,12 @@ export function BlueprintDisplayProvider({ g, children }: { g: Game; children: R
   // retain the independent channel; no main-thread solve is used as fallback.
   useEffect(() => { client.request(active && needsWorker && !coordinated ? key : undefined, revision) }, [client, active, needsWorker, coordinated, key, owner, revision])
   const current = client.current(key), display = shared ?? current?.display ?? cached
+  const shown = useRef<typeof owner | undefined>(undefined)
+  if (display) shown.current = owner
   const error = needsWorker && current?.error
   return <Context.Provider value={display}>
     {children}
-    {(!display || error) && <div className="bp-preview-status" role="status">
+    {((!display && shown.current !== owner) || error) && <div className="bp-preview-status" role="status">
       {t(error ? 'analysis.failed' : 'analysis.updating')}
       {error && <button className="btn sm ghost" onClick={() => client.retry()}>{t('analysis.retry')}</button>}
     </div>}

@@ -42,6 +42,12 @@ try {
   check('late old-save reply cannot restore its rates', (await ratesValues()).every(rate => rate === '…'), await rates())
   await pending(); await page.evaluate(() => window.resourceAudit.flush()); await settle()
   check('new save publishes its own rates', (await state()).current && JSON.stringify(await rates()) !== JSON.stringify(beforeError), await rates())
+  check('altar produces insight after loading', await page.evaluate(() => window.resourceAudit.connectAltar()))
+  await pending()
+  await page.waitForFunction(() => /^\+(?:[1-9]|0\.)/.test(document.querySelector('[data-res="insight"] .res-rate')?.textContent ?? ''))
+  const producing = await rates()
+  await page.evaluate(() => window.resourceAudit.flush()); await settle()
+  check('settled production reaches the strip before the worker reply', (await rates()).insight === producing.insight, producing)
   check('no browser runtime errors', errors.length === 0, errors)
   await page.screenshot({ path: resolve(output, 'resource-bar.png') })
 } finally {

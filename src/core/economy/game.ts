@@ -901,15 +901,20 @@ export class Game {
     return unit
   }
   /** Real total of a flow (element channels × unit + raw aether). */
-  flowTotalD(f: Flow | undefined): Decimal {
+  flowTotalD(f: Flow | undefined, units = this.flowUnit()): Decimal {
     if (!f) return new Decimal(0)
     const el = ELEMENTS.reduce<FlowAmount>((a, e) => (e === 'aether' ? a : plus(a, f[e] ?? 0)), 0)
-    return this.flowUnit().unit.mul(el).add(this.flowUnit().aetherUnit.mul(f.aether ?? 0))
+    return units.unit.mul(el).add(units.aetherUnit.mul(f.aether ?? 0))
   }
   /** Real value of a node-level flow-unit quantity (flow totals, amplifier T). */
   unitD(x: DecimalSource): Decimal {
     return this.flowUnit().unit.mul(x)
   }
+  /** Read the current settled graph without solving it. Ink orders require a separate inventory plan. */
+  peekProductionRates(): Record<string, Decimal> | undefined {
+    return !this.state.inkWorld && this._prod && this._prod.of === this._flow ? this._prod.d : undefined
+  }
+
   /** Production per second of every resource (exact). */
   productionFor(seconds = 1e-9, inspectIdle = false): InkProduction {
     const flow = this.flow
