@@ -12,6 +12,8 @@ interface Line { id: string; c: Exclude<Curve, { t: 'circle' }> }
 export type ClosedPolygon = { sides: number; vertices: V2[]; center: V2; r: number; lines: string[] }
 const intersticeCache = new Map<string, { value: ClosedPolygon[]; weight: number }>()
 let intersticeWeight = 0
+const RAY_SECTORS = 1024
+const raySector = (p: V2) => Math.floor((Math.atan2(p.y, p.x) + Math.PI) * RAY_SECTORS / TAU) % RAY_SECTORS
 
 /** Cache only exact geometric facts. Tuning and output settlement still run every time. */
 export function closedRegularPolygons(f: BoundaryInput, sides: number[]): ClosedPolygon[] {
@@ -168,19 +170,41 @@ export function* closedRegularPolygonSearch(f: BoundaryInput, sides: number[]): 
   // can have tens of millions of pairs but only a few incidences per corner.
   // First-common-line order preserves the original pair owner and enumeration.
   const N = pts.length
+  const domain = pts.reduce((m, p) => Math.max(m, Math.abs(p.x) + Math.abs(p.y)), 0)
+  // Amortize the angle index only on dense fans. At r >= 512 * INK_EPS,
+  // asin(INK_EPS / r) is smaller than one sector. Keep all nearer points
+  // and wrap the two adjacent sectors across the −π / π seam.
+  let sectors: number[][] | undefined
+  const central: number[] = []
+  if (indexed && N >= 512 && lines.filter(({ c }) => c.t === 'ray' && c.o.x === 0 && c.o.y === 0).length >= 16) {
+    sectors = Array.from({ length: RAY_SECTORS }, () => [])
+    for (let i = 0; i < N; i++) {
+      if (++work % 1024 === 0) yield
+      const p = pts[i]
+      if (Math.hypot(p.x, p.y) < 512 * INK_EPS) central.push(i)
+      else sectors[raySector(p)].push(i)
+    }
+  }
   const pointLines: number[][] = Array.from({ length: N }, () => [])
   const sharedLines: { on: number[]; owners: (a: V2, b: V2) => string[]; origin: V2; nx: number; ny: number }[] = []
   const addLine = function* (c: Exclude<Curve, { t: 'circle' }>, owners: (a: V2, b: V2) => string[], bounds?: number[]): Generator<void> {
     const on: number[] = []
+    const origin = c.t === 'seg' ? c.a : c.o
+    const dx = c.t === 'seg' ? c.b.x - c.a.x : c.d.x, dy = c.t === 'seg' ? c.b.y - c.a.y : c.d.y
+    const length = Math.hypot(dx, dy)
+    const nx = length ? -dy / length : 0, ny = length ? dx / length : 0
     let candidates: number[] | undefined
-    if (grid && c.t === 'seg') {
+    if (sectors && c.t === 'ray' && origin.x === 0 && origin.y === 0 && Number.isFinite(length)) {
+      const k = raySector(c.d)
+      candidates = central.concat(sectors[(k + RAY_SECTORS - 1) % RAY_SECTORS], sectors[k], sectors[(k + 1) % RAY_SECTORS])
+      candidates.sort((a, b) => a - b)
+    } else if (grid && c.t === 'seg') {
       // A point within INK_EPS has a witness on the finite segment. Traverse
       // only grid slabs intersecting its conservatively padded capsule, then
       // retain the original exact distance predicate and global point order.
       candidates = []
       const pad = INK_EPS + 1e-9 * (1 + Math.abs(c.a.x) + Math.abs(c.a.y) + Math.abs(c.b.x) + Math.abs(c.b.y))
       const x0 = Math.floor((Math.min(c.a.x, c.b.x) - pad) / tol), x1 = Math.floor((Math.max(c.a.x, c.b.x) + pad) / tol)
-      const dx = c.b.x - c.a.x, dy = c.b.y - c.a.y
       for (let x = x0; x <= x1; x++) {
         const column = buckets.get(x)
         if (!column) continue
@@ -200,18 +224,20 @@ export function* closedRegularPolygonSearch(f: BoundaryInput, sides: number[]): 
       }
       candidates.sort((a, b) => a - b)
     }
+    // Perpendicular distance to the supporting line is a lower bound on
+    // ray distance. Pad for roundoff, then use the exact bounded predicate.
+    const slack = indexed ? INK_EPS + 1e-9 * (1 + domain + Math.abs(origin.x) + Math.abs(origin.y)) : Infinity
     for (let at = 0, count = candidates?.length ?? N; at < count; at++) {
       if (++work % 2048 === 0) yield
       const i = candidates ? candidates[at] : at
       const p = pts[i]
-      if (bounds && (p.x < bounds[0] - INK_EPS || p.y < bounds[1] - INK_EPS || p.x > bounds[2] + INK_EPS || p.y > bounds[3] + INK_EPS)) continue
+      if (c.t === 'ray') {
+        if (!candidates && Math.abs(nx * (p.x - origin.x) + ny * (p.y - origin.y)) > slack) continue
+      } else if (bounds && (p.x < bounds[0] - INK_EPS || p.y < bounds[1] - INK_EPS || p.x > bounds[2] + INK_EPS || p.y > bounds[3] + INK_EPS)) continue
       if (distToCurve(p, c) <= INK_EPS) on.push(i)
     }
     const index = sharedLines.length
-    const origin = c.t === 'seg' ? c.a : c.o
-    const dx = c.t === 'seg' ? c.b.x - c.a.x : c.d.x, dy = c.t === 'seg' ? c.b.y - c.a.y : c.d.y
-    const length = Math.hypot(dx, dy)
-    sharedLines.push({ on, owners, origin, nx: length ? -dy / length : 0, ny: length ? dx / length : 0 })
+    sharedLines.push({ on, owners, origin, nx, ny })
     for (const i of on) pointLines[i].push(index)
   }
   for (let i = 0; i < lines.length; i++) yield* addLine(lines[i].c, () => [lines[i].id], boxes[i])
@@ -287,7 +313,6 @@ export function* closedRegularPolygonSearch(f: BoundaryInput, sides: number[]): 
     // radius and generous domain-scaled roundoff; never reject near-parallel or
     // non-finite cases. Component bounds only discard edges longer than every
     // possible next-line/turn bound; final acquisition/coverage stays unchanged.
-    const domain = pts.reduce((m, p) => Math.max(m, Math.abs(p.x) + Math.abs(p.y)), 0)
     const origin = sharedLines.reduce((m, l) => Math.max(m, Math.abs(l.origin.x) + Math.abs(l.origin.y)), 0)
     const slack = tol + 8 * INK_EPS + 1e-8 * (1 + 8 * domain + origin)
     edgeBounds = []
