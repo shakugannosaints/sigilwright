@@ -3,6 +3,7 @@ const { existsSync, mkdirSync, readFileSync, writeFileSync } = require('node:fs'
 const { isAbsolute, join, relative, resolve } = require('node:path')
 const { homedir } = require('node:os')
 const { pathToFileURL } = require('node:url')
+const { version } = require('../package.json')
 const { createSteamBridge } = require('./steam.cjs')
 const { createCloud } = require('./cloud.cjs')
 const { messages, isLocale, systemLocale } = require('./locale.cjs')
@@ -67,7 +68,21 @@ else app.whenReady().then(async () => {
   let contents, activeView
   const trusted = event => event.sender === contents && event.senderFrame?.url.startsWith(origin)
   let closing = false, closedCleanly = false, rendererReady = false, request = 0, settle
-  let switching = false
+  let switching = false, pendingExit
+  // A dead renderer cannot show the in-page recovery screen. Defer the native
+  // prompt until any close or Steam switch finishes and the active view is known.
+  async function recoverRenderer() {
+    if (!pendingExit || closing || switching || closedCleanly || win.isDestroyed()) return
+    const { source, reason, exitCode } = pendingExit
+    pendingExit = undefined
+    if (source !== contents || source.isDestroyed()) return
+    const copy = messages[locale]
+    const { response } = await dialog.showMessageBox(win, { type: 'error', message: copy.rendererExit,
+      detail: `${copy.rendererDetail}\n\n${reason} (${exitCode})`, buttons: copy.rendererButtons, defaultId: 0, cancelId: 0 })
+    if (win.isDestroyed() || source !== contents || source.isDestroyed()) return
+    if (response === 0) source.reload()
+    else win.close()
+  }
   function flushRenderer(stopping) {
     if (!rendererReady) return Promise.resolve(false)
     let timer
@@ -85,6 +100,7 @@ else app.whenReady().then(async () => {
     try {
       if (rendererReady) {
         const ok = await flushRenderer(true)
+        if (pendingExit) return
         if (!ok) {
           const copy = messages[locale]
           const result = await dialog.showMessageBox(win, { type: 'warning',
@@ -96,7 +112,7 @@ else app.whenReady().then(async () => {
       catch (error) { console.error(error) }
       closedCleanly = true
       win.close()
-    } finally { closing = false }
+    } finally { closing = false; void recoverRenderer() }
   })
   win.once('closed', () => contents?.close())
   app.on('second-instance', () => { if (win.isMinimized()) win.restore(); win.focus() })
@@ -153,7 +169,17 @@ else app.whenReady().then(async () => {
 
     contents.on('page-title-updated', (_event, title) => { if (contents === activeView?.webContents) win.setTitle(title) })
     contents.on('did-start-loading', () => { if (contents === activeView?.webContents) rendererReady = false })
-    contents.on('render-process-gone', () => { if (contents === activeView?.webContents) { rendererReady = false; settle?.(false) } })
+    contents.on('render-process-gone', (_event, { reason, exitCode }) => {
+      if (contents !== activeView?.webContents || closedCleanly || win.isDestroyed()) return
+      rendererReady = false
+      settle?.(false)
+      const report = { at: new Date().toISOString(), version, electron: process.versions.electron,
+        platform: process.platform, reason, exitCode }
+      try { writeFileSync(join(profile, 'last-renderer-exit.json'), JSON.stringify(report, null, 2)) }
+      catch (error) { console.error('[renderer exit]', report, error) }
+      pendingExit = { source: contents, reason, exitCode }
+      void recoverRenderer()
+    })
     return view
   }
 
@@ -238,7 +264,7 @@ else app.whenReady().then(async () => {
       } finally {
         if (!win.isDestroyed()) { win.setEnabled(true); contents?.focus() }
       }
-    } finally { switching = false }
+    } finally { switching = false; void recoverRenderer() }
   })
 
   let storage = {}

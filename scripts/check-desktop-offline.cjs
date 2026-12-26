@@ -8,7 +8,10 @@ function startFixture() {
   const { app, dialog, ipcMain } = require('electron')
   app.setPath('appData', process.env.SIGIL_TEST_PROFILE)
   const control = global.offlineTest = { account: null, answer: 0, rejectSave: false }
-  dialog.showMessageBox = async () => ({ response: control.answer })
+  dialog.showMessageBox = async (_win, options) => {
+    control.lastDialog = options
+    return { response: control.answer }
+  }
   dialog.showErrorBox = (_title, message) => { throw Error(message) }
 
   require('../desktop/steam.cjs').createSteamBridge = () => ({
@@ -90,7 +93,33 @@ async function verify() {
     assert.ok(restoredSlot.seq >= offlineSlot.seq)
     assert.ok(restoredSlot.playTime >= offlineSlot.playTime)
     assert.equal(await reconnect(resumed), 'unavailable')
-    console.log('Verified offline launch, failed retry, save failure, cancelled switch, account entry and offline profile persistence.')
+    const reportPath = join(profile, 'Sigilwright', 'last-renderer-exit.json')
+    assert.equal(fs.existsSync(reportPath), false)
+    // Playwright's Page stays crashed. Wait for the recovered game's title
+    // controls on the original WebContents before asking it to save and close.
+    const recovered = await electron.evaluate(({ BaseWindow }) => new Promise((resolve, reject) => {
+      const contents = BaseWindow.getAllWindows()[0].contentView.children[0].webContents
+      const partition = contents.session
+      const timer = setTimeout(() => reject(Error('Renderer did not reload')), 30000)
+      contents.once('did-finish-load', () => {
+        contents.executeJavaScript(`new Promise(resolve => {
+          const check = () => document.querySelector('.ts-go:enabled') ? resolve(!!window.sigilwrightDesktop.reconnectSteam) : setTimeout(check, 50)
+          check()
+        })`).then(offline => {
+          clearTimeout(timer)
+          resolve(offline && contents.session === partition)
+        }, reject)
+      })
+      contents.forcefullyCrashRenderer()
+    }))
+    assert.equal(recovered, true)
+    const report = JSON.parse(fs.readFileSync(reportPath, 'utf8'))
+    assert.equal(report.version, require('../package.json').version)
+    assert.ok(['crashed', 'killed'].includes(report.reason))
+    const prompt = await electron.evaluate(() => global.offlineTest.lastDialog)
+    assert.equal(prompt.type, 'error')
+    assert.ok(prompt.detail.includes(`${report.reason} (${report.exitCode})`))
+    console.log('Verified offline launch, failed retry, save failure, cancelled switch, account entry, offline persistence and renderer recovery.')
   } finally {
     try { await electron?.close() }
     finally { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 4 }) }
