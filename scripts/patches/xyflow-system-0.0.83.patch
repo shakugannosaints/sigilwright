@@ -1,0 +1,78 @@
+diff --git a/dist/esm/index.js b/dist/esm/index.js
+--- a/dist/esm/index.js
++++ b/dist/esm/index.js
+@@ -2145,4 +2145,12 @@
+     // we store the last drag event to be able to use it in the update function
+     let dragEvent = null;
++    // A cancelled drag skips the normal end handler. D3 can still deliver
++    // window mouse events after the node itself has been unmounted.
++    function abort() {
++        abortDrag = true;
++        dragStarted = false;
++        if (autoPanStarted) cancelAnimationFrame(autoPanId);
++        autoPanStarted = false;
++    }
+     // public functions
+     function update({ noDragClassName, handleSelector, domNode, isSelectable, nodeId, nodeClickDistance = 0, }) {
+@@ -2235,5 +2243,8 @@
+                 lastPos.x = (lastPos.x ?? 0) - xMovement / transform[2];
+                 lastPos.y = (lastPos.y ?? 0) - yMovement / transform[2];
+-                if (await panBy({ x: xMovement, y: yMovement })) {
++                const items = dragItems;
++                const moved = await panBy({ x: xMovement, y: yMovement });
++                if (!autoPanStarted || items !== dragItems) return;
++                if (moved) {
+                     updateNodes(lastPos);
+                 }
+@@ -2291,5 +2302,5 @@
+                 // if user deletes a node while dragging, we need to abort the drag to prevent errors
+                 (nodeId && !nodeLookup.has(nodeId))) {
+-                abortDrag = true;
++                abort();
+             }
+             if (abortDrag) {
+@@ -2357,4 +2368,5 @@
+     }
+     function destroy() {
++        abort();
+         d3Selection?.on('.drag', null);
+     }
+diff --git a/dist/esm/index.mjs b/dist/esm/index.mjs
+--- a/dist/esm/index.mjs
++++ b/dist/esm/index.mjs
+@@ -2145,4 +2145,12 @@
+     // we store the last drag event to be able to use it in the update function
+     let dragEvent = null;
++    // A cancelled drag skips the normal end handler. D3 can still deliver
++    // window mouse events after the node itself has been unmounted.
++    function abort() {
++        abortDrag = true;
++        dragStarted = false;
++        if (autoPanStarted) cancelAnimationFrame(autoPanId);
++        autoPanStarted = false;
++    }
+     // public functions
+     function update({ noDragClassName, handleSelector, domNode, isSelectable, nodeId, nodeClickDistance = 0, }) {
+@@ -2235,5 +2243,8 @@
+                 lastPos.x = (lastPos.x ?? 0) - xMovement / transform[2];
+                 lastPos.y = (lastPos.y ?? 0) - yMovement / transform[2];
+-                if (await panBy({ x: xMovement, y: yMovement })) {
++                const items = dragItems;
++                const moved = await panBy({ x: xMovement, y: yMovement });
++                if (!autoPanStarted || items !== dragItems) return;
++                if (moved) {
+                     updateNodes(lastPos);
+                 }
+@@ -2291,5 +2302,5 @@
+                 // if user deletes a node while dragging, we need to abort the drag to prevent errors
+                 (nodeId && !nodeLookup.has(nodeId))) {
+-                abortDrag = true;
++                abort();
+             }
+             if (abortDrag) {
+@@ -2357,4 +2368,5 @@
+     }
+     function destroy() {
++        abort();
+         d3Selection?.on('.drag', null);
+     }

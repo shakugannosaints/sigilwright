@@ -4,6 +4,11 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  '@xyflow/system@0.0.83':
+    hash: 0d87bcbe4b6fc89b2d7caae2dc3519a981770f720195077094b4cb0a449a6292
+    path: scripts/patches/xyflow-system-0.0.83.patch
+
 importers:
 
   .:
@@ -1650,7 +1655,7 @@ snapshots:
 
   '@xyflow/react@12.12.0(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)':
     dependencies:
-      '@xyflow/system': 0.0.83
+      '@xyflow/system': 0.0.83(patch_hash=0d87bcbe4b6fc89b2d7caae2dc3519a981770f720195077094b4cb0a449a6292)
       classcat: 5.0.5
       react: 19.3.0
       react-dom: 19.3.0(react@19.3.0)
@@ -1661,7 +1666,7 @@ snapshots:
     transitivePeerDependencies:
       - immer
 
-  '@xyflow/system@0.0.83':
+  '@xyflow/system@0.0.83(patch_hash=0d87bcbe4b6fc89b2d7caae2dc3519a981770f720195077094b4cb0a449a6292)':
     dependencies:
       '@types/d3-drag': 3.0.7
       '@types/d3-interpolate': 3.0.4

@@ -1,5 +1,7 @@
 # 技术交接
 
+- 蓝图拖动依赖 pnpm 在安装时应用 `scripts/patches/xyflow-system-0.0.83.patch`。原版 XYDrag 在拖动中删除节点、卸载或双指打断后，自动平移仍逐帧引用旧蓝图。升级依赖时用 `tests/blueprint-drag-cleanup.test.mjs` 检查上游是否已修复，也要覆盖松手后才完成的异步平移。补丁随 `scripts` 进入部署源码包。
+
 - 新增名词浮窗时复用 `definitionTargetForTerm`。帮助对应文章中的某段操作说明时，`WikiTarget.section` 可填写该段正文的翻译键；阅读器在目标文章内查找 `data-wiki-passage`，滚动到段落并移入键盘焦点。每周试炼入口分别指向 `weekly/requirements` 和 `weekly/scoring`。
 
 - 图录用阵图库摘要识别收录候选，即使关闭“阵图预览”也要请求摘要；缩略图由预览偏好控制。移动布局在点选格位时展开图录抽屉，主操作和首条未满足条件放在正文滚动区下方。条件清单以 `albumCheck` 的几何检查及当前付款能力为准。关闭预览后的收录与条件提示由 `tools/audits/mobile-experience.mjs` 覆盖。
