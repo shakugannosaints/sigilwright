@@ -84,7 +84,7 @@ export const localizeText = (source: string): string => {
   if (work) return t('project.workPrototype', { n: work[1] })
   const tuning = /^串联调谐 (\d+)$/.exec(source)
   if (tuning) return t('project.circuitTuning', { n: tuning[1] })
-  const efficiency = /^后续串联保留的倍率指数提高至 (\d+)%，立即增强已有增幅链；三种重置均保留。$/.exec(source)
+  const efficiency = /^后续串联保留的倍率指数提高到 (\d+)%，已有的增幅链也会立即获得加成。重铸、升阶和归一后都保留这项加成。$/.exec(source)
   if (efficiency) return t('project.circuitTuning.desc', { n: efficiency[1] })
   return source
 }

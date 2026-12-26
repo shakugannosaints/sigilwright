@@ -62,7 +62,7 @@ describe('startup recovery and hosting scripts',()=>{
     const guard=createStartupGuard();guard.phase('loading-game-module')
     vi.advanceTimersByTime(STARTUP_TIMEOUT_MS)
     expect(guard.failed).toBe(false);expect(panel.hidden).toBe(false)
-    expect(descendants(panel).some(child=>child.textContent.includes('资源仍在加载'))).toBe(true)
+    expect(descendants(panel).some(child=>child.textContent.includes('游戏资源还在加载'))).toBe(true)
     expect(stop).not.toHaveBeenCalled()
     vi.advanceTimersByTime(5000);guard.phase('game-module-loaded');guard.attach({stop,backup:async()=>({})});guard.ready()
     vi.advanceTimersByTime(120_000)
@@ -131,7 +131,7 @@ describe('startup recovery and hosting scripts',()=>{
   it('shows the exact warning and cancels clearing without touching storage',()=>{
     const guard=createStartupGuard();guard.fail(new Error('fixture'))
     const danger=descendants(panel).find(child=>child.tag==='section')!
-    expect(danger.children.find(child=>child.tag==='strong')!.textContent).toBe('该功能会彻底删除你的所有存档数据')
+    expect(danger.children.find(child=>child.tag==='strong')!.textContent).toBe('将永久删除所有存档数据')
     expect(descendants(panel).find(child=>child.tag==='p')!.textContent).toContain('诊断详情')
     danger.children.find(child=>child.tag==='button')!.listeners.get('click')!()
     expect(window.confirm).toHaveBeenCalled();expect(clearSiteData).not.toHaveBeenCalled();expect(location.reload).not.toHaveBeenCalled()
@@ -160,7 +160,7 @@ describe('startup recovery and hosting scripts',()=>{
     const danger=descendants(panel).find(child=>child.tag==='section')!
     const control=danger.children.find(child=>child.tag==='button')! as Element&{disabled:boolean}
     control.listeners.get('click')!()
-    await vi.waitFor(()=>expect(danger.children.filter(child=>child.tag==='p').at(-1)!.textContent).toContain('清理尚未结束'))
+    await vi.waitFor(()=>expect(danger.children.filter(child=>child.tag==='p').at(-1)!.textContent).toContain('数据库仍在等待删除'))
     expect(control.disabled).toBe(true);expect(location.reload).not.toHaveBeenCalled()
     finish();await vi.waitFor(()=>expect(control.disabled).toBe(false));expect(location.reload).not.toHaveBeenCalled()
   })

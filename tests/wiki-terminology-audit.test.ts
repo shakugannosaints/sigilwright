@@ -130,7 +130,7 @@ it.each(['zh-CN', 'en-US'] as const)('reuses live rule wording and canonical pai
   for(const law of ['core','coreRegion','ampCapacity','ampFollow','symmetry']){
     expect(coating.sections.find(section=>section.id==='law-'+law)!.blocks[0]).toEqual({kind:'text',key:'rs.coating.law.'+law+'.desc'})
   }
-  expect(term('offline').body).toMatch(locale==='zh-CN'?/自动化/:/automation/i)
+  expect(term('offline').body).toMatch(locale==='zh-CN'?/自动操作/:/automation/i)
   expect(term('paint.strength').body).not.toMatch(/球面|sphere/i)
   expect(term('paint.strength').body).toContain(term('paint.strength').name)
   expect(term('ascend').body).toContain(t('star.c2.keep'))

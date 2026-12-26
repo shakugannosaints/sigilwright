@@ -34,7 +34,7 @@ describe('available instant rewards and dormant permanent rights', () => {
     expect(g.curioFloors()[up]).toBe(floor.lv)
     const receipt = event.mock.calls.find(([e]) => e.id === n.id)![0].reward
     expect(receipt.floor).toEqual({ up, lv: floor.lv, levels: 0, skipped: 'locked' })
-    expect(curioGrantText(receipt)).toContain('已保留')
+    expect(curioGrantText(receipt)).toContain('解锁时和每次重置后至少为')
     expect(curioGrantText(receipt)).toContain('不会补发')
 
     const loaded = new Game(deserialize(serialize(g.state))), reward = vi.spyOn(loaded, 'grantCurio')
@@ -91,7 +91,7 @@ describe('available instant rewards and dormant permanent rights', () => {
     expect(rate).not.toHaveBeenCalled()
     expect(receipt.burst).toEqual({ res, amount: '0', skipped: 'locked' })
     expect(g.state.res[res].eq(before)).toBe(true)
-    expect(curioGrantText(receipt)).toContain('获取尚未开放')
+    expect(curioGrantText(receipt)).toContain('尚未解锁')
   })
 
   it('skips a zero-production burst permanently even when its tools are ready', () => {
@@ -189,8 +189,8 @@ describe('available instant rewards and dormant permanent rights', () => {
       const text = curioRewardText(reward)
       expect(text).not.toMatch(/\{\w+\}/)
       if ('burst' in reward || 'cut' in reward) {
-        expect(text).toContain('否则跳过')
-        expect(text).toContain('即时奖励仅在首次收录时结算')
+        expect(text).toContain('burst' in reward ? '未满足条件时不补发' : '否则不发放')
+        expect(text).toContain('首次收录时')
       }
       expect(curioGrantText(new Game(newState()).grantCurio(reward))).not.toMatch(/\{\w+\}/)
     }

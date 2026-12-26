@@ -5,6 +5,7 @@ import '../src/content'
 import { Game } from '../src/core/economy/game'
 import { emptyDoc } from '../src/core/sigil/types'
 import { addShape } from '../src/core/sigil/ops'
+import * as tips from '../src/ui/kit/Tip'
 import { t } from '../src/i18n'
 
 const curveStatus = vi.hoisted(() => ({ pending: false, error: false, retry: vi.fn() }))
@@ -94,10 +95,15 @@ describe('stable layout while recalculating', () => {
   it('keeps the effective bonus section present in the global tab while updating', () => {
     const doc = addShape(emptyDoc(), 'tri', { cx: 0, cy: 0, R: .7, rot: Math.PI / 2 }).doc
     const analysis = runtime.game.analyzeDoc(doc)
+    const help = vi.spyOn(tips, 'Help')
     for (const pending of [false, true]) {
+      help.mockClear()
       const html = renderToStaticMarkup(createElement(globalBonuses.GlobalBonuses, { analysis, pending }))
       expect(html).toContain(t('studio.bonuses.effective'))
-      expect(html.replace(/<[^>]*>/g, '')).toContain(t('studio.bonuses.effective.help'))
+      expect(html).toContain('data-wiki-section="studio.bonuses.effective.help"')
+      expect(help.mock.calls.map(([props]) => props)).toContainEqual(expect.objectContaining({
+        article: 'workshop-analysis', section: 'studio.bonuses.effective.help', children: t('studio.bonuses.effective.help'),
+      }))
     }
   })
 })

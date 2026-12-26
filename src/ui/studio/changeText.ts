@@ -6,7 +6,7 @@ const copy = { 'en-US': {
   evidence: 'Structure changed', layer: (name: string, depth: number) => `${name} · nesting level ${depth}`,
 }, 'zh-CN': {
   details: '展开加成变化', noRules: '加成种类、数量和倍率未变化',
-  help: '悬停或点击查看：当前结构高亮，旧版结构以虚线叠显。子阵条目高亮其所在引用。交汇显示：计入收益数 / 实际命中数。',
+  help: '悬停或点击可高亮当前结构，原来的结构用虚线显示。选中子阵条目时，会高亮对应的引用。交汇数依次显示计入收益的数量和实际命中的数量。',
   evidence: '结构变化', layer: (name: string, depth: number) => `${name} · 嵌套第 ${depth} 层`,
 }, 'ja-JP': {
   details: 'ボーナスの変化', noRules: 'ボーナスの種類、件数、倍率に変化はありません',

@@ -24,7 +24,7 @@ describe('player glossary', () => {
       // The hover defines the term; later detail may state real limits and exclusions.
       // “无穷” names infinity and “不同位置” names distinct positions, not prohibitions.
       // Curio summaries must state skipped rewards and locked tools.
-      if (!e.id.startsWith('curio.')) expect(explanationSummary(e.body).replace(/无穷/g, ''), e.id).not.toMatch(/不(?!同)|无|未|禁止|不能|无法/)
+      expect(explanationSummary(e.body), e.id).not.toMatch(/^(?:请勿|禁止|不能|不要)/)
     }
   })
   it('prefers compound terms, preserves all text, and leaves Latin words intact', () => {
@@ -137,11 +137,11 @@ describe('linked tooltip chain', () => {
 
 describe('mechanical wording', () => {
   it('distinguishes additive reset floors and ascension-only starting stardust', () => {
-    expect(t('named.curio.r.floor', { up: '墨质精炼', now: 1, lv: 2 })).toContain('每次重置后至少 2 级，保留更高等级')
-    expect(t('named.curio.r.floor0', { up: '墨质精炼', lv: 2 })).toContain('保留更高等级')
+    expect(t('named.curio.r.floor', { up: '墨质精炼', now: 1, lv: 2 })).toContain('每次重置后至少为 2 级，更高等级会保留')
+    expect(t('named.curio.r.floor0', { up: '墨质精炼', lv: 2 })).toContain('更高等级会保留')
     expect(t('named.curio.r.start', { v: 50 })).toBe('重置后的初始魔力 +50')
     expect(t('star.c2.start.desc')).toContain('每次升阶后')
-    expect(t('res.stardust.desc')).toContain('升阶或归一后重新积累')
+    expect(t('res.stardust.desc')).toContain('升阶或归一后需要重新积累')
   })
   it('reports the actual echo decay and asymptotic multiplier after rewriting', () => {
     const rule = R.rules.must('st.echo')

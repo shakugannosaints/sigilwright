@@ -11,6 +11,7 @@ it('restores the same skin before the module or its stylesheet is available', ()
   for (const value of [undefined, ...SKINS, 'unknown', '__proto__', null, 1]) {
     const root = { dataset: {} as { skin?: string } }
     runInNewContext(boot, {
+      navigator: { language: 'zh-CN' },
       document: { documentElement:root, querySelector:() => ({}) },
       localStorage: { getItem:(key: string) => key === SETTINGS_KEY ? JSON.stringify({skin:value}) : null },
       getComputedStyle:() => ({ getPropertyValue:() => '' }),

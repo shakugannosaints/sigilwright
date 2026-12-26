@@ -53,9 +53,9 @@ it.each(['zh-CN','en-US'] as const)('links shared cost help to the quota section
   const html=renderToStaticMarkup(<PaintAnalysis result={result}/>)
   const note = t('coating.usage.note')
   expect(html).toContain('data-paint-usage')
-  expect(html).toContain('data-wiki-section="quota"')
+  expect(html).toContain('data-wiki-section="coating.usage.note"')
   expect(help.mock.calls.map(([props]) => props)).toContainEqual(expect.objectContaining({
-    title: t('coating.usage'), article: 'coating', section: 'quota', children: note,
+    title: t('coating.usage'), article: 'coating', section: 'coating.usage.note', children: note,
   }))
   const quota = WIKI_ENTRIES.find(entry => entry.id === 'coating')?.sections.find(section => section.id === 'quota')
   expect(quota?.blocks.map(wikiBlockText).join('\n')).toContain(note)

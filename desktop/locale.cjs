@@ -1,11 +1,11 @@
 const messages = {
   'zh-CN': {
     title: '法阵工学', connecting: '正在连接 Steam',
-    saveUnconfirmed: '未能确认存档已写入', closeButtons: ['返回游戏', '仍然退出'],
-    reconnected: '已连接到 Steam。切换到该账号的存档并进入每周试炼？',
+    saveUnconfirmed: '尚未确认存档是否保存成功', closeButtons: ['返回游戏', '仍然退出'],
+    reconnected: '已连接到 Steam。要切换到这个账号的存档并进入每周试炼吗？',
     reconnectDetail: '本机离线存档将单独保留。', reconnectButtons: ['切换存档', '留在离线模式'],
     disconnected: '无法识别当前 Steam 账号',
-    offlineDetail: '离线模式使用独立的本机存档。每周试炼、排行榜、Steam 成就同步和云同步暂不可用。点击“每周试炼”可重新连接。',
+    offlineDetail: '离线模式使用单独的本机存档。每周试炼、排行榜、Steam 成就同步和云同步暂不可用。点击“每周试炼”可重新连接。',
     offlineButtons: ['进入离线模式', '重试连接'],
   },
   'en-US': {

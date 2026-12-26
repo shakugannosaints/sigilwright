@@ -216,11 +216,11 @@ describe('bonus descriptions follow settlement', () => {
     let doc = addShape(emptyDoc(), 'rose', { cx: 0, cy: 0, R: .98, rot: Math.PI / 2, n: 3 }).doc
     doc = addShape(doc, 'tri', { cx: 0, cy: .62, R: .07, rot: Math.PI / 2 }).doc
     doc = addShape(doc, 'tri', { cx: 0, cy: .82, R: .06, rot: Math.PI / 2 }).doc
-    expect(ruleDesc(rule, undefined, g.ctx())).toMatch(/(?:至多|at most) 1/)
+    expect(ruleDesc(rule, undefined, g.ctx())).toMatch(/(?:最多容纳|at most) 1/)
     expect(analyze(doc, g.ctx()).lines.find(l => l.rule === rule.id)?.active).toBeFalsy()
     buyUpgrade(g, 'rw.petal')
     const desc = ruleDesc(rule, undefined, g.ctx()), mul = Number(desc.match(/×(\d+(?:\.\d+)?)/)![1])
-    expect(desc).toMatch(/(?:至多|at most) 2/)
+    expect(desc).toMatch(/(?:最多容纳|at most) 2/)
     const cores = analyze(doc, g.ctx()).cores
     expect(cores).toHaveLength(2)
     for (const c of cores) expect(c.muls.find(m => m.rule === rule.id)!.mul).toBeCloseTo(mul)

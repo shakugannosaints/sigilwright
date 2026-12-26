@@ -151,7 +151,7 @@ export function evaluateProcessingSpatial(doc:SigilDoc,ctx:AnalyzeContext,recipe
   if(stage>=1)for(const p of base.evidence.pairs){
     const delta=axis(p.j)-axis(p.i)
     if(!corresponds(os[p.i],os[p.j],delta))continue
-    add('rooms',p.speed,[p.i,p.j],phase(p.i,p.j),'真实交织的相似工作轮廓及标记弧长对应')
+    add('rooms',p.speed,[p.i,p.j],phase(p.i,p.j),'相互交织的相似工作轮廓及标记弧长的对应关系')
   }
   if(stage>=3)for(const link of base.evidence.links){
     const parent=base.evidence.cycles[link.parent],child=base.evidence.cycles[link.child]
@@ -164,7 +164,7 @@ export function evaluateProcessingSpatial(doc:SigilDoc,ctx:AnalyzeContext,recipe
         for(const key of ['same','opposite','contrast','length'] as const)acc[key]+=p[key]*weight/total/child.ids.length
       }
     }
-    add('hole',link.strength,[...parent.ids,...child.ids],acc,'真实孔域承载内层；按几何方位分配对应，色带位置参与结算')
+    add('hole',link.strength,[...parent.ids,...child.ids],acc,'内层位于孔域内，按几何方位和色带位置计算加成')
   }
   // A woven circuit has a real empty centre, actual transverse neighbour
   // links, and two geometrically distinguishable repeated contour families.
@@ -174,7 +174,7 @@ export function evaluateProcessingSpatial(doc:SigilDoc,ctx:AnalyzeContext,recipe
     const cross=neighbours.filter(p=>!!os[p.i].circle!==!!os[p.j].circle)
     if(groups.some(xs=>xs.length<3)||cross.length<ring.length*.5)continue
     const matches=cross.map(p=>phase(p.i,p.j,cycle.center)),p={same:mean(matches.map(p=>p.same)),opposite:mean(matches.map(p=>p.opposite)),contrast:mean(matches.map(p=>p.contrast)),length:1}
-    add('weave',cycle.strength*cross.length/ring.length,ring,p,'同一真实孔域周围，两族轮廓有闭合交替横交')
+    add('weave',cycle.strength*cross.length/ring.length,ring,p,'两组轮廓在同一孔域周围交替相交，形成闭环')
   }
   const roots=base.evidence.cycles.filter((_,i)=>!base.evidence.links.some(l=>l.child===i))
   if(stage>=4&&roots.length>=2){
@@ -194,7 +194,7 @@ export function evaluateProcessingSpatial(doc:SigilDoc,ctx:AnalyzeContext,recipe
         const other=[...next.ids].sort((a,b)=>Math.abs(Math.atan2(Math.sin(axis(a,next.center)-theta),Math.cos(axis(a,next.center)-theta)))-Math.abs(Math.atan2(Math.sin(axis(b,next.center)-theta),Math.cos(axis(b,next.center)-theta))))[0]
         return compareProfiles(profile(id,theta),profile(other,axis(other,next.center)),recipe)
       }))
-      add('compound',quality,ids,{same:mean(comparisons.map(p=>p.same)),opposite:mean(comparisons.map(p=>p.opposite)),contrast:mean(comparisons.map(p=>p.contrast)),length:1},'共同边界围出的实际多孔区域组织多个完整工作单元')
+      add('compound',quality,ids,{same:mean(comparisons.map(p=>p.same)),opposite:mean(comparisons.map(p=>p.opposite)),contrast:mean(comparisons.map(p=>p.contrast)),length:1},'同一边界围出多个孔域，各自容纳完整的工作单元')
     }
   }
   const local=raw.faces.map(f=>{

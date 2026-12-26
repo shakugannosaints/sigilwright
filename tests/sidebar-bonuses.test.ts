@@ -72,7 +72,7 @@ describe('editor contribution coverage', () => {
       const def = R.stats.must(id)
       expect(html).toContain(t(def.nameKey!))
     }
-    for (const id of ['u.capacity', 'rw.fine', 'a.depth']) expect(html).toContain(t(R.upgrades.must(id).nameKey))
+    for (const id of ['u.capacity', 'rw.fine', 'a.depth']) expect(html.replace(/<[^>]+>/g, '')).toContain(t(R.upgrades.must(id).nameKey))
     // Inline term controls split the markup while preserving the visible explanation.
     expect(html.replace(/<[^>]+>/g, '')).toContain(t('studio.bonuses.precisionBest', { v: fmtPct(0.035) }))
     expect(html).toContain(fmtPct(g.ctx().precision))

@@ -13,18 +13,18 @@ import { analyze } from '../sigil/analyze'
 import type { AnalyzeContext } from '../sigil/types'
 
 export const METHODS = [
-  { id:'incircle', name:'内切', stage:1, speed:.9, yield:1.6, action:'在工作域内作与两段独立边界相切的圆' },
-  { id:'circum', name:'外接', stage:1, speed:1.1, yield:1.3, action:'让外缘实际承接至少三处工作轮廓的极点' },
-  { id:'partition', name:'分域', stage:1, speed:1.25, yield:.7, action:'用贯通边界的笔画分出均衡的工作间室' },
-  { id:'closed-tangent', name:'闭切', stage:2, speed:.5, yield:2.6, action:'让相切轮廓围出真实中央间室' },
-  { id:'annulus', name:'环域', stage:2, speed:.45, yield:2.2, action:'在工作域中保留宽度与位置合适的单孔环域' },
-  { id:'smooth', name:'平滑闭合', stage:2, speed:1.05, yield:1.2, action:'使实际工作边界的转接平顺' },
-  { id:'equiangular', name:'等角共点', stage:3, speed:1.1, yield:1.1, action:'让三条以上独立支持线在工作交点等角相交' },
-  { id:'multi-hole', name:'多孔围合', stage:3, speed:.55, yield:3, action:'把真实孔域的大小、间距与共同围合组织起来' },
-  { id:'relay', name:'边界承接', stage:4, speed:1.2, yield:2.4, action:'以同一边界内切外部工作域、外接内部工作轮廓' },
-  { id:'coaxial', name:'共轴列阵', stage:4, speed:1.4, yield:1.2, action:'使三个以上定向工作轮廓沿共同轴线排列' },
-  { id:'scaled', name:'缩比列阵', stage:4, speed:.8, yield:2.2, action:'沿真实导引笔画排列至少三个逐级缩小的相似轮廓' },
-  { id:'spiral', name:'旋纹', stage:4, speed:1.2, yield:1.8, action:'让孔域周围的定向轮廓形成一致的旋向与倾角' },
+  { id:'incircle', name:'内切', stage:1, speed:.9, yield:1.6, action:'在工作域内画一个与两段独立边界相切的圆' },
+  { id:'circum', name:'外接', stage:1, speed:1.1, yield:1.3, action:'让外缘接触工作轮廓的至少三个极点' },
+  { id:'partition', name:'分域', stage:1, speed:1.25, yield:.7, action:'画一笔贯穿边界，把工作域分成面积相近的间室' },
+  { id:'closed-tangent', name:'闭切', stage:2, speed:.5, yield:2.6, action:'让相切的轮廓在中央围出一个间室' },
+  { id:'annulus', name:'环域', stage:2, speed:.45, yield:2.2, action:'在工作域中留出一个孔域，调整环带的宽度和位置' },
+  { id:'smooth', name:'平滑闭合', stage:2, speed:1.05, yield:1.2, action:'让工作边界的接缝平滑' },
+  { id:'equiangular', name:'等角共点', stage:3, speed:1.1, yield:1.1, action:'让至少三条独立的支持线在工作点等角相交' },
+  { id:'multi-hole', name:'多孔围合', stage:3, speed:.55, yield:3, action:'用同一工作域围住多个孔域，调整孔域的大小和间距' },
+  { id:'relay', name:'边界承接', stage:4, speed:1.2, yield:2.4, action:'让同一条边界内切外部工作域，同时外接内部工作轮廓' },
+  { id:'coaxial', name:'共轴列阵', stage:4, speed:1.4, yield:1.2, action:'沿同一轴线排列至少三个定向工作轮廓' },
+  { id:'scaled', name:'缩比列阵', stage:4, speed:.8, yield:2.2, action:'沿导引笔画排列至少三个依次缩小的相似轮廓' },
+  { id:'spiral', name:'旋纹', stage:4, speed:1.2, yield:1.8, action:'让孔域周围的定向轮廓保持相同的旋向和倾角' },
 ] as const
 export type MethodId = typeof METHODS[number]['id']
 export interface MethodProof {
@@ -156,7 +156,7 @@ export function evaluateProcessingMethods(doc:SigilDoc,ctx:AnalyzeContext,recipe
       const ids=faces.filter(f=>parents.every(p=>f.members.includes(p))&&g.regions[f.id].edges.some(e=>outlineEdges[i].includes(e))).map(f=>f.id)
       const participation=clamp(Math.sqrt(o.area/Math.max(o.area,workOf(ids))))
       inc.set(i,{parents,score:participation,faces:ids})
-      add('incircle',1,ids,[...outlineEdges[i],...parents.flatMap(p=>outlineEdges[p])],[i,...parents],`${parents.length} 段独立工作边界内切`,participation)
+      add('incircle',1,ids,[...outlineEdges[i],...parents.flatMap(p=>outlineEdges[p])],[i,...parents],`与 ${parents.length} 段独立的工作边界内切`,participation)
     }
     const children=os.flatMap((p,j)=>j!==i&&active.has(j)&&dist(o.center,p.center)<o.radius-INK_EPS&&Math.abs((p.circle?dist(o.center,p.center)+p.radius:Math.max(...p.points.map(q=>dist(o.center,q))))-o.radius)<INK_EPS*2?[j]:[])
     // Complete containment, not just touching one convenient point.
@@ -165,11 +165,11 @@ export function evaluateProcessingMethods(doc:SigilDoc,ctx:AnalyzeContext,recipe
       const ids=faces.filter(f=>f.members.some(j=>valid.includes(j))).map(f=>f.id),q=angularOrder(valid.map(j=>angle(o.center,os[j].center)))
       const participation=clamp(Math.sqrt(workOf(ids)/o.area))
       circ.set(i,{children:valid,score:q*participation,faces:ids})
-      add('circum',q,ids,outlineEdges[i],[i,...valid],`${valid.length} 处真实极点外接`,participation)
+      add('circum',q,ids,outlineEdges[i],[i,...valid],`外接 ${valid.length} 个极点`,participation)
     }
   }
   for(const [i,a] of inc){const b=circ.get(i);if(!b)continue
-    add('relay',Math.sqrt(a.score*b.score),[...a.faces,...b.faces],outlineEdges[i],[i,...a.parents,...b.children],'同一边界的内切与外接均已证明')
+    add('relay',Math.sqrt(a.score*b.score),[...a.faces,...b.faces],outlineEdges[i],[i,...a.parents,...b.children],'同一条边界同时满足内切和外接条件')
   }
   // Only half-edge separators with two distinct working sides form rooms.
   // A dangling line, retracing or a decorative guide cannot claim a partition.
@@ -185,18 +185,18 @@ export function evaluateProcessingMethods(doc:SigilDoc,ctx:AnalyzeContext,recipe
     const cuts=separators.filter(e=>ids.includes(g.edges[e].left!)&&ids.includes(g.edges[e].right!)),areas=ids.map(i=>g.regions[i].area),a=mean(areas)
     const uniform=Math.exp(-mean(areas.map(x=>(x/a-1)**2))),forms=mean(ids.map(i=>Math.sqrt(clamp(4*Math.PI*g.regions[i].area/g.regions[i].perimeter**2))))
     const length=cuts.reduce((s,i)=>s+g.edges[i].length,0),outer=regionEdges(ids).filter(e=>!cuts.includes(e)).reduce((s,i)=>s+g.edges[i].length,0)
-    add('partition',uniform*forms*Math.min(1,4*length/Math.max(1e-9,outer)),ids,cuts,[],'真实贯通切分；以间室面积、形状与共界长度结算')
+    add('partition',uniform*forms*Math.min(1,4*length/Math.max(1e-9,outer)),ids,cuts,[],'笔画已贯穿边界，按间室的面积、形状和共用边界的长度计算加成')
   }
   for(const r of g.regions){
     if(r.holes.length===1&&working.has(r.id)){
       const outer=centroid(g,r.outerEdges,r.id),hole=centroid(g,r.holeEdges[0],r.id),t=Math.sqrt(hole.area/outer.area)
       const off=dist(hole.center,outer.center)/Math.sqrt(outer.area/Math.PI)
-      add('annulus',4*t*(1-t)/(1+8*off*off),[r.id],r.edges,[],'一个真实孔域；按宽度比例与偏心结算')
+      add('annulus',4*t*(1-t)/(1+8*off*off),[r.id],r.edges,[],'围住一个孔域，按宽度比例和偏心程度计算加成')
     }
     if(working.has(r.id)){
       const smooth=Math.min(boundarySmooth(g,r.outerEdges),...r.holeEdges.map(es=>boundarySmooth(g,es)))
       const form=Math.sqrt(clamp(4*Math.PI*(r.area+r.holeArea)/Math.max(1e-12,r.outerEdges.reduce((s,i)=>s+g.edges[i].length,0)**2)))
-      add('smooth',smooth*form,[r.id],r.edges,[],'实际闭合边界的最大接缝转角与紧致度')
+      add('smooth',smooth*form,[r.id],r.edges,[],'闭合边界的最大接缝转角和紧致度')
     }
     if(r.holes.length>=2&&working.has(r.id)){
       const hs=r.holeEdges.map(es=>centroid(g,es,r.id)),center={x:mean(hs.map(h=>h.center.x)),y:mean(hs.map(h=>h.center.y))},outer=centroid(g,r.outerEdges,r.id)
@@ -206,7 +206,7 @@ export function evaluateProcessingMethods(doc:SigilDoc,ctx:AnalyzeContext,recipe
       const order=angularOrder(hs.map(h=>angle(center,h.center))),off=dist(center,outer.center)/Math.sqrt(outer.area/Math.PI),fraction=r.holeArea/outer.area
       const q=order*Math.exp(-3*variance)/(1+8*off*off)*Math.sqrt(clamp(4*fraction*(1-fraction)))
       const insideFaces=edgeFaces(r.holeEdges.flat()).filter(i=>i!==r.id&&working.has(i))
-      add('multi-hole',q,[r.id,...insideFaces],r.edges,[],`${r.holes.length} 个实际孔域；大小、间距与围合共同结算`)
+      add('multi-hole',q,[r.id,...insideFaces],r.edges,[],`围住 ${r.holes.length} 个孔域，按大小、间距和围合情况计算加成`)
     }
   }
   for(const r of g.relations.filter(r=>r.kind==='tangent'&&r.closed)){
@@ -228,7 +228,7 @@ export function evaluateProcessingMethods(doc:SigilDoc,ctx:AnalyzeContext,recipe
     }
     if(axes.length<3)continue
     const ids=edgeFaces(v.edges),q=angularOrder(axes.flatMap(a=>[a,a+Math.PI]))
-    add('equiangular',q,ids,v.edges,[],`${axes.length} 条不同支持线；重复或相反射线不增计`)
+    add('equiangular',q,ids,v.edges,[],`共 ${axes.length} 条不同的支持线，方向相同或相反的射线只算一次`)
   }
   const directed=os.map(direction),long=os.flatMap((_,i)=>active.has(i)&&directed[i].anisotropy>.2?[i]:[])
   for(let i=0;i<long.length;i++)for(let j=i+1;j<long.length;j++){
@@ -245,7 +245,7 @@ export function evaluateProcessingMethods(doc:SigilDoc,ctx:AnalyzeContext,recipe
     const steps=positions.slice(1).map((p,i)=>p.t-positions[i].t);if(Math.min(...steps)<INK_EPS)continue
     const spacing=mean(steps),size=mean(ids.map(k=>os[k].size))
     const aligned=mean(ids.map(k=>Math.cos(2*(directed[k].axis-axis))**2)),regular=Math.exp(-2*(mean(steps.map(s=>(s/spacing-1)**2))+mean(ids.map(k=>(os[k].size/size-1)**2))))
-    add('coaxial',aligned*regular,faces.filter(f=>f.members.some(k=>ids.includes(k))).map(f=>f.id),ids.flatMap(k=>outlineEdges[k]),ids,'三个以上定向工作轮廓的真实共同反射轴')
+    add('coaxial',aligned*regular,faces.filter(f=>f.members.some(k=>ids.includes(k))).map(f=>f.id),ids.flatMap(k=>outlineEdges[k]),ids,'至少三个定向工作轮廓共用一条对称轴')
   }
   // This first version proves a straight physical guide and analytic circles.
   // General curved guide correspondence and arbitrary-shape similarity remain
@@ -275,14 +275,14 @@ export function evaluateProcessingMethods(doc:SigilDoc,ctx:AnalyzeContext,recipe
     const steps=ids.slice(1).map((id,i)=>os[id].size/os[ids[i]].size)
     if(steps.some(t=>t>=1-1e-5||t<.2))continue
     const ratio=mean(steps),regular=Math.exp(-5*mean(steps.map(t=>(t/ratio-1)**2))),spread=clamp(2*(1-os[ids.at(-1)!].size/os[ids[0]].size))
-    add('scaled',regular*spread,faces.filter(f=>f.members.some(k=>ids.includes(k))).map(f=>f.id),g.edges.flatMap((e,k)=>!e.outlines.length&&dist(e.a,closestOnCurve(e.a,guide))<INK_EPS&&dist(e.b,closestOnCurve(e.b,guide))<INK_EPS?[k]:[]),ids,'真实直线导引上的相似圆域缩比序列')
+    add('scaled',regular*spread,faces.filter(f=>f.members.some(k=>ids.includes(k))).map(f=>f.id),g.edges.flatMap((e,k)=>!e.outlines.length&&dist(e.a,closestOnCurve(e.a,guide))<INK_EPS&&dist(e.b,closestOnCurve(e.b,guide))<INK_EPS?[k]:[]),ids,'沿同一直线笔画按比例缩小的相似圆域')
   }
   for(const c of base.evidence.cycles){
     const ids=c.ids.filter(i=>directed[i].anisotropy>.2);if(ids.length<3)continue
     const tilts=ids.map(i=>2*(directed[i].axis-angle(c.center,os[i].center))),x=mean(tilts.map(Math.cos)),y=mean(tilts.map(Math.sin))
     const radii=ids.map(i=>dist(c.center,os[i].center)),d=mean(radii),regular=Math.exp(-4*mean(radii.map(r=>(r/d-1)**2)))
     const q=clamp(Math.abs(y)*Math.hypot(x,y))*regular*c.strength
-    add('spiral',q,faces.filter(f=>f.members.some(k=>ids.includes(k))).map(f=>f.id),ids.flatMap(i=>outlineEdges[i]),ids,'真实孔域周围的长轴倾角与一致旋向')
+    add('spiral',q,faces.filter(f=>f.members.some(k=>ids.includes(k))).map(f=>f.id),ids.flatMap(i=>outlineEdges[i]),ids,'孔域周围各轮廓的长轴倾角和旋向')
   }
   const local=faces.map(f=>{
     const methods=METHODS.map(m=>({id:m.id,score:Math.max(0,...proofs.filter(p=>p.method===m.id&&p.faces.includes(f.id)).map(p=>p.score)),speed:m.speed,yield:m.yield}))

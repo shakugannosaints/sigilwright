@@ -19,7 +19,7 @@ describe('ley terminology and explanations', () => {
       expect(glossaryParts(term.name).flatMap(part => part.entry ? [part.entry.id] : []), term.name).toEqual([term.id])
       const summary = explanationSummary(term.body)
       expect(summary, term.name).not.toContain('…')
-      expect(summary, term.name).toMatch(locale === 'zh-CN' ? /用于|提供|计算|增加|乘入/ : /support|multipl|benefit|appl|determines|settles/i)
+      expect(summary, term.name).toMatch(locale === 'zh-CN' ? /支撑|阵图|系数|直线|线段|圆弧/ : /support|multipl|benefit|appl|determines|settles/i)
       expect(term.body, term.name).not.toMatch(/不是|不会|不能|无需|并非|而非|\bnot\b|doesn’t|doesn't/i)
       const target = referenceTargetForTerm(term.id), article = WIKI_ENTRIES.find(entry => entry.id === target.id)!
       expect(article, term.id).toBeDefined()
