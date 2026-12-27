@@ -17,7 +17,6 @@ import { calculationText } from '../kit/calculations'
 import { GLOSSARY } from '../kit/glossary'
 import { WIKI_ENTRIES, WIKI_GROUPS, type WikiBlock, type WikiEntry } from './wikiCatalog'
 import { game } from '../runtime'
-import { commandAvailable, glossaryAvailable } from '../kit/contentVisibility'
 import { mechanismReferences, fusionRecipeRows, paintProgressRows, paintBranchRows } from './mechanismReference'
 import { PAINT_COEFFICIENTS, paintCoefficient } from '../../core/paint/types'
 import { LEY_SHARE_LINE_LIMIT } from '../../core/ley/share'
@@ -25,8 +24,7 @@ import { LEY_PRESET_LIMIT } from '../../core/ley/presets'
 import { exampleForRule, referenceExamples } from './referenceExamples'
 
 export const wikiGlossary = (ids?: readonly string[]) => (ids ? ids.map(id => GLOSSARY.find(entry => entry.id === id)!) : GLOSSARY)
-  .filter(entry => glossaryAvailable(game, entry))
-export const wikiCommands = () => R.commands.all().filter(command => commandAvailable(game, command.id))
+export const wikiCommands = () => R.commands.all()
 
 /** Only balance constants and reference text; browsing never asks Game to solve. */
 export function wikiText(key: string): string {

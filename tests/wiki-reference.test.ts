@@ -9,9 +9,7 @@ import zh from '../src/i18n/zh-CN.json'
 import { WIKI_ENTRIES,WIKI_GROUPS,type WikiBlock } from '../src/ui/codex/wikiCatalog'
 import { searchWiki,wikiBlockText,wikiEntryText } from '../src/ui/codex/wikiText'
 import { CALCULATION_TERMS,calculationText } from '../src/ui/kit/calculations'
-import { commandAvailable } from '../src/ui/kit/contentVisibility'
 import { PAINT_LAWS } from '../src/core/paint/types'
-import { game } from '../src/ui/runtime'
 
 const locale = getLocale()
 afterEach(() => setLocale(locale))
@@ -97,11 +95,8 @@ it('documents ley coefficients and caps from the same balance values used by rul
     expect(searchWiki(lang === 'zh-CN' ? '伙伴' : 'partner').map(e => e.id)).toContain('ley')
   }
 })
-it('documents available commands without exposing locked drawing instructions or testing codes', () => {
+it('documents all drawing commands without exposing testing codes', () => {
   const block: WikiBlock = { kind: 'commands' }, text = wikiBlockText(block)
-  for (const c of R.commands.all()) {
-    if (commandAvailable(game, c.id)) expect(text).toContain(c.syntax)
-    else expect(text).not.toContain(c.syntax)
-  }
+  for (const c of R.commands.all()) expect(text).toContain(c.syntax)
   expect(text).not.toMatch(/whosyourdaddy|thereisnospoon/)
 })

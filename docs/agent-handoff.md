@@ -183,7 +183,7 @@
 
 - “大书库”是与阵律典并列的顶层 `View = 'library'`，桌面顶部和手机底部导航共用 `TopBar` 的入口，手机导航可横向滚动并保持当前入口可见；`Calculations` 不再作为 Codex 页签挂载。`openWiki` 保留名词／问号上下文和精确锚点，经兼容的 `focusCodex('wiki:…')` 路由到大书库。`ui/codex/wikiCatalog.ts` 仅定义分类、稳定条目／章节 ID、类型化内容块与关联链接；正文在中英字典的 `wiki.*` 下。新增条目优先复用文本、提示、公式、表格、步骤和代码块，补齐两种语言及关联链接。原 13 项公式继续读取 `calculationText`，公开命令表读取 `R.commands`，循环预算与重叠参数从实际常量生成。目录与 Ctrl+F 都全文检索未挂载条目，知识库使用独立 `library` 搜索源。阅读只导航和复制代码，不解算、购买或执行示例。教程示例经 `tests/wiki-reference.test.ts` 执行验证；保存阵图引用例要求玩家提供合格源阵。浏览器回归 `node tools/audits/wiki-reference.mjs <Vite地址> <输出目录>` 使用隔离存档夹具，覆盖中英、100%／150% 字号、320～1440px、目录／搜索／复制和正文滚动。
 
-- `mechanismReference.ts` 逐项复用研究、阵律、升级、星辰、使魔、具名阵和生产节点的注册名称及说明；升级沿用 `visible`，星辰沿用 `skyOpen`／已购记录，使魔沿用 `hasGrant`。旧子阵层数升级 `a.depth`／`rw.depth` 仍只保留历史权益，不作为现行购买条目。增幅参数的规范见 `docs/terminology.md`：串联上限、完整增幅深度与已增幅次数分别表述，随流承载与异色环带的跟随吞吐增益上限分开计算。覆盖回归为 `tests/wiki-content-coverage.test.ts`；中英正文、公告、术语往返和 320／390px 阅读区检查使用 `node tools/audits/amplifier-copy.mjs <Vite地址> <输出目录>`。
+- `mechanismReference.ts` 逐项复用研究、阵律、升级、星辰、使魔、具名阵和生产节点的注册名称及说明；大书库的条目、示例、搜索和术语浮窗从新档起全部可查，包括未发现的阵律和隐藏具名阵。阵律典、收藏、绘图指令执行与补全仍按实际进度开放。旧子阵层数升级 `a.depth`／`rw.depth` 仍只保留历史权益，不作为现行购买条目。增幅参数的规范见 `docs/terminology.md`：串联上限、完整增幅深度与已增幅次数分别表述，随流承载与异色环带的跟随吞吐增益上限分开计算。覆盖回归为 `tests/wiki-content-coverage.test.ts`；中英正文、公告、术语往返和 320／390px 阅读区检查使用 `node tools/audits/amplifier-copy.mjs <Vite地址> <输出目录>`。
 
 - 控制台 `for i=0..5 { circle r=0.1+i*0.05 }` 为单层、含两端整数循环，支持递减；`commands/script.ts` 在执行前解析结构并检查每循环 100 次／1000 命令预算。循环变量仅在数值参数中替换，保留安全表达式求值和既有解锁门禁。循环使用本地文档执行，成功后一次 `apply`／撤销；错误、取消、新增超过 512 图元或期间编辑器文档变化时整循环丢弃，保留输入。循环内仅允许绘图命令，不执行 save/undo/redo/clear/fit 或测试代码；普通批量语句仍按原来的逐句提交。执行每 16 命令让出事件循环；回归在 `tests/command-script.test.ts`。
 

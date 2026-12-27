@@ -84,7 +84,7 @@ it.each(['zh-CN', 'en-US'] as const)('indexes public named figures, all curios a
   fresh(); setLocale(locale)
   const before = serialize(game.state)
   const named = mechanismReferences('named'), ley = mechanismReferences('ley')
-  expect(named.map(n => n.id).sort()).toEqual(R.named.all().filter(n=>!n.hidden).map(n=>'named-'+n.id).sort())
+  expect(named.map(n => n.id).sort()).toEqual(R.named.all().map(n=>'named-'+n.id).sort())
   expect(ley.filter(n=>n.id.startsWith('ley-named-'))).toHaveLength(R.leyNamed.all().length)
   const sample = vi.spyOn(R.named.must('named.seed'), 'sample')
   const text = wikiEntryText(WIKI_ENTRIES.find(e=>e.id==='named-reference')!)
@@ -96,10 +96,11 @@ it.each(['zh-CN', 'en-US'] as const)('indexes public named figures, all curios a
   expect(serialize(game.state)).toBe(before)
 })
 
-it('preserves the secret-entry boundary and reveals the corresponding text after recognition', () => {
+it('allows secret designs to be consulted without recording discovery', () => {
   fresh()
-  expect(mechanismReferences('named').some(n=>n.id==='named-named.gauss')).toBe(false)
-  expect(renderToStaticMarkup(<GlossaryText>{t('named.gauss')}</GlossaryText>)).not.toContain('glossary-term')
+  expect(mechanismReferences('named').some(n=>n.id==='named-named.gauss')).toBe(true)
+  expect(renderToStaticMarkup(<GlossaryText>{t('named.gauss')}</GlossaryText>)).toContain('glossary-term')
+  expect(game.namedDiscovered('named.gauss')).toBe(false)
   game.state.namedDiscoveries['named.gauss']=1; game.invalidate()
   expect(mechanismReferences('named').some(n=>n.id==='named-named.gauss')).toBe(true)
   expect(renderToStaticMarkup(<GlossaryText>{t('named.gauss')}</GlossaryText>)).toContain('glossary-term')

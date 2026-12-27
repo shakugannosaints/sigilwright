@@ -3,8 +3,6 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { t, useLocale } from '../../i18n'
 import { GlossaryText } from '../kit/Tip'
 import { glossaryTermForLabel } from '../kit/glossary'
-import { glossaryAvailable } from '../kit/contentVisibility'
-import { game } from '../runtime'
 import { Icon } from '../kit/Icon'
 import { usePageSearchSource } from '../kit/PageSearch'
 import { WIKI_ENTRIES, WIKI_GROUPS, type WikiBlock } from './wikiCatalog'
@@ -60,9 +58,9 @@ function Block({ block }: { block: WikiBlock }) {
       <p><GlossaryText>{item.description}</GlossaryText></p>
       {item.facts.map((fact,i)=><p key={i} className="dim"><GlossaryText>{fact}</GlossaryText></p>)}
       {item.related?.map(target=><button key={target.section??target.id} className="btn ghost sm" onClick={()=>openWiki(target)}>{t('wiki.ui.mechanism')} · {t('rule.'+target.section?.replace('rule-',''))}</button>)}
-      {item.available!==false&&item.id.startsWith('rule-')&&exampleForRule(item.id.slice(5))&&<WikiExample id={exampleForRule(item.id.slice(5))!.id} code={value=><CodeExample value={value}/>}/>}
+      {item.id.startsWith('rule-')&&exampleForRule(item.id.slice(5))&&<WikiExample id={exampleForRule(item.id.slice(5))!.id} code={value=><CodeExample value={value}/>}/>}
       {item.id.startsWith('tool-')&&exampleForTool(item.id.slice(5))&&<WikiExample id={exampleForTool(item.id.slice(5))!} code={value=><CodeExample value={value}/>}/>}
-      {item.available!==false&&referenceExamples().filter(e=>item.id==='named-'+e.named||e.leyRules?.some(r=>item.id==='ley-'+r)||item.id==='ley-named-'+e.leyNamed).map(e=><WikiExample key={e.id} id={e.id} code={value=><CodeExample value={value}/>}/>)}
+      {referenceExamples().filter(e=>item.id==='named-'+e.named||e.leyRules?.some(r=>item.id==='ley-'+r)||item.id==='ley-named-'+e.leyNamed).map(e=><WikiExample key={e.id} id={e.id} code={value=><CodeExample value={value}/>}/>)}
     </section>)}</div>
     case 'example': return <WikiExample id={block.id} code={value=><CodeExample value={value}/>}/>
     case 'leySpellcraft': return <LeySpellcraftExample id={block.id}/>
@@ -125,8 +123,7 @@ export function Calculations() {
   }, [entry.id, lastPosition])
   const group = WIKI_GROUPS.find(g => g.id === entry.group)!
   const matches = useMemo(() => searchWiki(query), [query, locale, progress, nf])
-  const exact = query.trim() ? glossaryTermForLabel(query.trim().normalize('NFKC')) : undefined
-  const exactTerm = exact && glossaryAvailable(game, exact) ? exact : undefined
+  const exactTerm = query.trim() ? glossaryTermForLabel(query.trim().normalize('NFKC')) : undefined
   const navigate = useCallback((id: string) => {
     clearSearch()
     useWikiReference.setState({ target: undefined })
@@ -163,7 +160,7 @@ export function Calculations() {
     items: [...WIKI_ENTRIES.map(e => ({ id: `wiki:${e.id}`, label: wikiText(e.title), detail: wikiText(WIKI_GROUPS.find(g => g.id === e.group)!.title),
       text: wikiEntryText(e), select: (search?: string) => openWiki({ id: e.id, search }) })),
       ...wikiGlossary().map(term => ({ id: `wiki:term:${term.id}`, label: term.name, detail: t('wiki.term-index.title'),
-        text: `${term.body} ${calculationText(term.id) ?? ''}`, select: (search?: string) => openWiki({ id: 'term-index', term: term.id, search }) }))],
+        text: `${term.body} ${calculationText(term.id) ?? ''}`, select: (search?: string) => openWiki({ ...definitionTargetForTerm(term.id), search }) }))],
   }), [locale, navigate, progress])
   usePageSearchSource(source)
   return <div className="wiki-library" onContextMenu={wikiContextMenu} onKeyDown={event => {

@@ -7,14 +7,14 @@ import { R } from '../src/core/registry'
 import { getLocale, setLocale, t } from '../src/i18n'
 import { mechanismReferences, type ReferenceSource } from '../src/ui/codex/mechanismReference'
 import { WIKI_ENTRIES } from '../src/ui/codex/wikiCatalog'
-import { referenceTargetForTerm, useWikiReference } from '../src/ui/codex/wikiReference'
+import { referenceTargetForTerm } from '../src/ui/codex/wikiReference'
 import { searchWiki, wikiEntryText } from '../src/ui/codex/wikiText'
 import { GLOSSARY, glossaryParts } from '../src/ui/kit/glossary'
 import { game } from '../src/ui/runtime'
 
 vi.hoisted(() => vi.stubGlobal('localStorage', { getItem: () => null, setItem: () => {}, removeItem: () => {} }))
 const state = game.state, locale = getLocale()
-afterEach(() => { game.state = state; game.invalidate(); setLocale(locale); useWikiReference.setState({ reading: undefined }) })
+afterEach(() => { game.state = state; game.invalidate(); setLocale(locale) })
 
 function unlocked() {
   game.state = new Game().state
@@ -74,14 +74,16 @@ it.each(['zh-CN', 'en-US'] as const)('keeps the amplifier parameter names search
   for (const key of ['stat.amp.chain', 'studio.amp.m.help', 'bp.amp.chain.help', 'bp.amp.efficiency.help', 'wiki.blueprint.flow.step.1', 'rs.amp.depth.desc', 'rs.amp.final.desc']) expect(t(key, { d: 3 }), key).not.toMatch(/串联深度|chain.depth/i)
 })
 
-it('keeps catalog visibility aligned with gameplay and never reveals unavailable upgrades or charts', () => {
+it('lists the same entries on fresh and advanced saves, including research prerequisites', () => {
   game.state = new Game().state; game.invalidate()
-  expect(mechanismReferences('upgrades').map(e => e.id).sort()).toEqual(R.upgrades.all().filter(u => u.visible(game.state)).map(u => 'upgrade-' + u.id).sort())
-  const stars = mechanismReferences('stars')
-  expect(stars.some(s => s.id === 'star-' + R.stars.all().find(s => s.sky === 'crown')!.id)).toBe(false)
-  expect(mechanismReferences('familiars')).toEqual([])
-  game.state.life.ascensions = 1; game.invalidate()
-  expect(mechanismReferences('stars').length).toBeGreaterThan(stars.length)
+  const sources: ReferenceSource[] = ['rules', 'research', 'upgrades', 'stars', 'familiars', 'nodes', 'named']
+  const ids = () => sources.map(source => mechanismReferences(source).map(item => item.id))
+  const fresh = ids()
+  const research = mechanismReferences('research')
+  expect(research.some(item => item.description === t('codex.description.locked'))).toBe(false)
+  expect(research.flatMap(item => item.related ?? [])).toContainEqual({ id: 'law-reference', section: 'rule-st.harmony' })
+  unlocked()
+  expect(ids()).toEqual(fresh)
 })
 
 it.each(['zh-CN', 'en-US'] as const)('shows the minimum required grade of a prerequisite course in %s', lang => {

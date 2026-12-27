@@ -84,14 +84,14 @@ export function definitionTargetForTerm(id: string): WikiTarget {
   return definitionsInArticles.get(id) ?? { id: 'term-index', term: id }
 }
 /** Ephemeral reading context, never written to a game save or display preferences. */
-export const useWikiReference = create<{ target?: WikiTarget; reading?:WikiTarget; detail?: WikiDetail; nonce: number }>(() => ({ nonce: 0 }))
+export const useWikiReference = create<{ target?: WikiTarget; detail?: WikiDetail; nonce: number }>(() => ({ nonce: 0 }))
 export function openWiki(target: WikiTarget, detail?: WikiDetail) {
-  useWikiReference.setState(s => ({ target, reading:target, detail: target.id === 'context' ? detail : s.detail, nonce: s.nonce + 1 }))
+  useWikiReference.setState(s => ({ target, detail: target.id === 'context' ? detail : s.detail, nonce: s.nonce + 1 }))
   useUI.getState().setModal(null)
   useUI.getState().focusCodex(`wiki:${target.id}`)
 }
 useUI.subscribe((state, previous) => {
-  if (state.gameNonce !== previous.gameNonce) useWikiReference.setState({ target: undefined, reading:undefined, detail: undefined })
+  if (state.gameNonce !== previous.gameNonce) useWikiReference.setState({ target: undefined, detail: undefined })
 })
 /** Keep the full first sentence so conditions, numbers and units stay together. */
 export function explanationSummary(text: string): string {

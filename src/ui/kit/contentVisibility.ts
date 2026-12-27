@@ -26,18 +26,6 @@ export function researchExplanationAvailable(g: Game, id: string): boolean {
     || (g.researchReady(id) && !(R.research.must(id).unlocks.prims?.length))
 }
 
-/** Share one policy between tooltip definitions, WIKI rendering and search indexing. */
-export function glossaryAvailable(g: Game, entry: { nameKey: string }): boolean {
-  if (entry.nameKey === 'node.splitter' || entry.nameKey === 'node.merger') return g.isUnlocked('node', entry.nameKey.slice(5))
-  const named = R.named.all().find(n => n.nameKey === entry.nameKey)
-  if (named) return !named.hidden || g.namedDiscovered(named.id)
-  const rule = R.rules.all().find(r => r.nameKey === entry.nameKey)
-  if (rule) return ruleRevealed(g, rule.id)
-  const primitive = R.primitives.all().find(p => p.nameKey === entry.nameKey)
-  return !primitive || g.isUnlocked('prim', primitive.id)
-    || (!!primitive.unlock && g.researchDiscovered(primitive.unlock))
-}
-
 export function commandAvailable(g: Game, id: string): boolean {
   if (id === 'cmd.outline') return g.consoleUnlocked('prim', 'segment')
   if(id==='cmd.paint'||id==='cmd.fill')return canPaintTool(g.ctx().paint,id==='cmd.fill'?'fill':'stroke')

@@ -8,8 +8,6 @@ import { GLOSSARY, glossaryParts, glossaryTermForLabel, type GlossaryEntry } fro
 import { definitionTargetForTerm, explanationSummary, openWiki, type WikiDetail, type WikiTarget } from '../codex/wikiReference'
 import { WIKI_ENTRIES } from '../codex/wikiCatalog'
 import { inTipRect, inTipTransit, type TipPoint, type TipRect } from './tipTransit'
-import { glossaryAvailable } from './contentVisibility'
-import { game } from '../runtime'
 
 interface TipWindow { id: number; owner: string; content: ReactNode; x: number; y: number; sticky: boolean; parentId?: number }
 interface TipState {
@@ -178,7 +176,6 @@ export function Tip({ content, children, delay = 320, label, target }: { content
 
 function Term({ entry, children }: { entry: GlossaryEntry; children: string }) {
   useLocale()
-  if (!glossaryAvailable(game, entry)) return children
   const target = definitionTargetForTerm(entry.id)
   const body = <TermTipBody id={entry.id} />
   const open = () => { useTipStore.getState().clear(); openWiki(target) }
@@ -312,8 +309,7 @@ function textOf(node: ReactNode): string {
 }
 function termForTitle(title: ReactNode): GlossaryEntry | undefined {
   if (typeof title !== 'string') return undefined
-  const term = glossaryTermForLabel(title)
-  return term && glossaryAvailable(game, term) ? term : undefined
+  return glossaryTermForLabel(title)
 }
 export function TipBody({ title, body, extra, facts = extra, target, detail, exclude = [] }: { title: ReactNode; body?: ReactNode; extra?: ReactNode; facts?: ReactNode; target?: WikiTarget; detail?: WikiDetail; exclude?: readonly string[] }) {
   useLocale()

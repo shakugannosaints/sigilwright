@@ -11,13 +11,13 @@ import { mechanismReferences } from '../src/ui/codex/mechanismReference'
 import * as exampleModule from '../src/ui/codex/referenceExamples'
 import { exampleDrawing } from '../src/ui/codex/referenceExamples'
 import { WikiExample, WikiExampleContent } from '../src/ui/codex/WikiExample'
-import { referenceTargetForResearch,referenceTargetForRule,useWikiReference } from '../src/ui/codex/wikiReference'
+import { referenceTargetForResearch,referenceTargetForRule } from '../src/ui/codex/wikiReference'
 import { setSigilPreviews } from '../src/ui/kit/PreviewPolicy'
 import { game } from '../src/ui/runtime'
 
 vi.hoisted(()=>vi.stubGlobal('localStorage',{getItem:()=>null,setItem:()=>{},removeItem:()=>{}}))
 const state=game.state,locale=getLocale()
-afterEach(()=>{game.state=state;game.invalidate();setLocale(locale);setSigilPreviews(true);useWikiReference.setState({reading:undefined});vi.restoreAllMocks()})
+afterEach(()=>{game.state=state;game.invalidate();setLocale(locale);setSigilPreviews(true);vi.restoreAllMocks()})
 function unlocked(){
   game.state=new Game().state;game.state.ward=6;game.state.flags.ending=1
   game.state.research=R.research.all().filter(r=>!r.disabled&&!r.retired).map(r=>r.id)
