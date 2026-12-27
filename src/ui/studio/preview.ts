@@ -1,7 +1,6 @@
 import { measureMainThread } from '../../core/performance'
 import '../../content'
 import { Game } from '../../core/economy/game'
-import { deserialize } from '../../core/save/save'
 import { resonanceSteps, type ResonanceHint } from '../../core/sigil/resonance'
 import type { SigilAnalysis, SigilDoc } from '../../core/sigil/types'
 import { R } from '../../core/registry'
@@ -117,7 +116,7 @@ export class PreviewEngine {
   private game?: Game
   private load(request: PreviewRequest): Game {
     if (request.snapshot !== undefined) {
-      const next = new Game(deserialize(request.snapshot))
+      const next = Game.fromRuntimeSnapshot(request.snapshot)
       if (this.game) next.reuseAnalysisCaches(this.game)
       this.game = next
     }

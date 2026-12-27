@@ -486,6 +486,8 @@ Shell 几何交接使用 native structured clone 与 `packPreview` 新分配的�
 
 首次几何分析中的区域事实复用见 [区域缓存基准](reviews/2026-10-12/region-cache/README.md)。`regionGeometry` 在不同 Features／品质及经济上下文之间复用完整物理区域与对应关系，键包含实际边界、有效来源及别名、原稿正文和已证明反射轴；不使用 ID／rev 或坐标量化值替代正文，也不复用品质、阵核奖励或 Decimal 收益。上色继续按 `paintDoc` 独立挂接来源，消费者须把区域事实当作只读结果。每个 JS realm 最多保留 64 条、32MiB JSON 文本计量预算（不等于实际堆内存上限），按重算耗时／计量大小优先保留昂贵事实，等成本沿用 LRU 次序；单项超预算不保留。只用普通 LRU 会使复杂叶阵的区域结果在经济阶段前被大而便宜的图逐出，重新触发约十秒的对应证明。规则查询与引用深度仍分别结算，不能将固定品质和 `localSubLoad` 经济分析直接合并。
 
+运行中的分析和在线结算 Worker 使用 `Game.fromRuntimeSnapshot` 读取游戏内部快照，保留当前字段及开关状态。外部存档、兼容恢复和入场离线结算仍走原有校验与迁移。对分析快照重新执行读档修复，会为刚放置的未解算阵图补写 `resumeAfterSolve` 或合并旧版使魔偏好，导致蓝图与星图拒收结果。在线增量结算将置为 `undefined` 的顶层字段列入 `removed`，避免 JSON 丢失自动研究清除的追踪目标。回归见 `tests/analysis-snapshot.test.ts` 和 `tests/online-preparation.test.ts`。
+
 后台快照的序列化片段复用见 [快照基准](reviews/2026-10-12/snapshot-fragments/README.md)。`analysisSnapshot` 为每个 Game／state owner 保存弱引用的图库与图录 JSON 片段；图稿正文沿用 `SavePartsBuilder` 的不可变正文／修订契约，字段签名还比较标量元数据和小型数组当前内容。不能直接原地修改正文后不更新 rev；同版本换正文引用会重编，换 owner 清空全部片段。撤销历史始终清空，草稿与速通记录仍排除；钱包、研究、蓝图、图录列表顺序等每次读取当前值，不能把整份快照按 Game／几何键缓存。工作格式仍是完整旧式 JSON，只改变序列化方式，不改变持久化存档或 Worker 协议。大幅改动一份图稿时仍需编译其新片段；未缓存的根字段与完整文本传递仍有成本。
 
 缩略图 raster 的 PNG 编码见 [编码迁移验收](reviews/2026-10-13/png-encoding/README.md)：`pngEncoder` 只转移新读回的 RGBA 缓冲，保留原画布供回退，不得转移分析缓存。共享暖 Worker 空闲 30 秒释放，取消会终止当前任务；无能力／失败／超时／输入超过 32MiB 回退 `toBlob`。Blob 仍由主线程 FileReader 转为自包含 data URL，像素与 SVG 叠加语义不变。主线程仍生成 SVG、绘制并读回像素，此迁移没有消除首屏约一秒的长帧。测启动时必须同时等待主线程及 PNG Worker 编码安静，不能仅追踪 HTMLCanvasElement.toBlob。输入缓冲预算不等于全部堆内存上限。

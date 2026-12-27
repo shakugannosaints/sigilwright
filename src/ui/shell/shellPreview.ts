@@ -2,7 +2,6 @@ import Decimal from 'break_eternity.js'
 import type { Game, ProductionCacheEntry, GeometryCacheEntry, CurveScoreResult, ProcessingCacheEntry } from '../../core/economy/game'
 import type { GameState } from '../../core/economy/types'
 import type { ResetLayer } from '../../core/economy/reset'
-import { deserialize } from '../../core/save/save'
 import { pinInfo, type PinInfo } from '../../core/economy/pin'
 import { blueprintPreviewKey, computeBlueprintPreview, unpackBlueprintPreview, type BlueprintDisplay } from '../blueprint/blueprintPreview'
 import { packPreview, unpackPreview, pointTransfers, type PreviewResult } from '../studio/preview'
@@ -126,7 +125,7 @@ export class ShellPreviewEngine {
     const cold = !this.game
     const timings: Record<string, number> = {}
     const timed = <T>(stage: string, work: () => T): T => { const start = performance.now(); try { return work() } finally { timings[stage] = performance.now() - start } }
-    const g = timed('load', () => request.snapshot ? new (this.Game)(deserialize(request.snapshot)) : this.game)
+    const g = timed('load', () => request.snapshot ? this.Game.fromRuntimeSnapshot(request.snapshot) : this.game)
     if (!g) throw new Error('Shell display requires an initial snapshot')
     if (request.inventory) {
       const { queued, ...frame } = unpackShell<ShellFrame>(request.inventory)

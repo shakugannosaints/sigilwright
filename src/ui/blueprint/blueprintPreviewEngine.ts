@@ -1,5 +1,4 @@
 import { Game } from '../../core/economy/game'
-import { deserialize } from '../../core/save/save'
 import Decimal from 'break_eternity.js'
 import { blueprintPreviewKey, computeBlueprintPreview, type BlueprintPreview } from './blueprintPreview'
 
@@ -9,7 +8,7 @@ export interface BlueprintPreviewReply { seq: number; key: string; preview?: Blu
 export class BlueprintPreviewEngine {
   private game?: Game
   evaluate(request: BlueprintPreviewRequest): BlueprintPreviewReply {
-    const next = request.snapshot !== undefined ? new Game(deserialize(request.snapshot)) : this.game
+    const next = request.snapshot !== undefined ? Game.fromRuntimeSnapshot(request.snapshot) : this.game
     if (!next) throw new Error('Blueprint preview requires an initial snapshot')
     if (request.inventory) {
       next.state.res = Object.fromEntries(Object.entries(request.inventory.resources).map(([id, n]) => [id, new Decimal(n)]))

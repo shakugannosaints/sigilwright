@@ -1,5 +1,4 @@
 import { Game, PREPARED_PRODUCTION_BYTES, type ProductionCacheEntry } from '../core/economy/game'
-import { restoreSaveSnapshot } from '../core/save/save'
 import { serialize } from '../core/save/save'
 import type { GameState } from '../core/economy/types'
 import { designLibraryKey } from '../core/save/parts'
@@ -57,8 +56,7 @@ export class OnlinePreparationEngine {
   private savedDesigns?: string
   prepare(request: OnlinePreparationRequest): OnlinePreparationReply {
     if (!Number.isFinite(request.horizon) || request.horizon <= 0 || request.horizon > 5) throw new Error('Invalid preparation interval')
-    const start = performance.now(), g = new Game()
-    g.state = restoreSaveSnapshot(request.raw)
+    const start = performance.now(), g = Game.fromRuntimeSnapshot(request.raw)
     if (request.reuseDesigns) {
       if (!this.savedDesigns) throw new Error('Missing online drawing library')
       g.state.designs = JSON.parse(this.savedDesigns)
@@ -66,7 +64,6 @@ export class OnlinePreparationEngine {
       // Keep the original input even if automation edits the speculative Game.
       this.savedDesigns = JSON.stringify(g.state.designs)
     }
-    g.invalidate()
     if (this.previous) g.reuseAnalysisCaches(this.previous)
     if (request.seed) adoptShellCaches(g, unpackShell<ShellDisplay>(request.seed))
     if (request.kind === 'tick') return this.tick(g, request, start)

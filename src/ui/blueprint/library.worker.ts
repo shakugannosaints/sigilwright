@@ -1,6 +1,5 @@
 import '../../content'
 import { Game } from '../../core/economy/game'
-import { deserialize } from '../../core/save/save'
 import { computeSummary, type SummaryRequest } from './librarySummaries'
 import { observePerformance } from '../../core/performance'
 
@@ -11,7 +10,7 @@ export function installLibraryWorker() {
   self.onmessage = (event: MessageEvent<{ seq: number; snapshot?: string; requests: SummaryRequest[] }>) => {
     seq = event.data.seq
     try {
-      const g = event.data.snapshot === undefined ? game : new Game(deserialize(event.data.snapshot))
+      const g = event.data.snapshot === undefined ? game : Game.fromRuntimeSnapshot(event.data.snapshot)
       if (!g) throw new Error('Library requires an initial snapshot')
       if (game && game !== g) g.reuseAnalysisCaches(game)
       game = g

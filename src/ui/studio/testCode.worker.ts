@@ -1,6 +1,6 @@
 import '../../content'
 import { Game } from '../../core/economy/game'
-import { deserialize, restoreSaveSnapshot, serialize } from '../../core/save/save'
+import { deserialize, serialize } from '../../core/save/save'
 import { executeTestCode } from '../../content/testing/cheats'
 import { packShell, shellTransfers, type ShellPayload } from '../shell/shellPreview'
 import { packPreview } from './preview'
@@ -13,7 +13,7 @@ export function computeTestCode(request: TestCodeRequest): TestCodeReply {
   const realDate = Date.now
   Date.now = () => request.now
   try {
-    const g = code === 'fkxqsvivo50' ? Game.fromPreparedSave(restoreSaveSnapshot(request.raw)) : new Game(deserialize(request.raw))
+    const g = code === 'fkxqsvivo50' ? Game.fromRuntimeSnapshot(request.raw) : new Game(deserialize(request.raw))
     executeTestCode(g, code)
     void g.produce
     const geometry = g.geometryCacheEntries().map(({ analysis, ...row }) => ({ ...row, preview: packPreview(0, analysis) }))

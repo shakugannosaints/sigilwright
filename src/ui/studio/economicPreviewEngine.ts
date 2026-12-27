@@ -1,5 +1,5 @@
 import { Game, type GeometryCacheEntry } from '../../core/economy/game'
-import { deserialize, serialize } from '../../core/save/save'
+import { restoreSaveSnapshot, serialize } from '../../core/save/save'
 import { applyPaintStar, paintStar } from '../../core/paint/stars'
 import type { SigilDoc } from '../../core/sigil/types'
 import { economicDetail, economicDetailSteps, economicPreview, type EconomicDetail, type EconomicPreview } from '../sigil/economicPreview'
@@ -19,7 +19,7 @@ export class EconomicPreviewEngine {
   private game?: Game
   private load(request: EconomicPreviewRequest): Game {
     if (request.snapshot !== undefined) {
-      const next = new Game(deserialize(request.snapshot))
+      const next = Game.fromRuntimeSnapshot(request.snapshot)
       if (this.game) next.reuseAnalysisCaches(this.game)
       this.game = next
     }
@@ -52,7 +52,7 @@ export class EconomicPreviewEngine {
         const after=economicPreview(g,request.doc,request.id)
         if(!before||!after||before.paint?.complete===false||after.paint?.complete===false)throw new Error('coating.unfinished')
         return {seq:request.seq,marginal:{before:rate(before),after:rate(after),kind}}
-      }finally{if(snapshot)g.state=deserialize(snapshot);else{g.state.researchLv[id]=level;if(level===0)g.state.research=g.state.research.filter(r=>r!==id)}g.invalidate()}
+      }finally{if(snapshot)g.state=restoreSaveSnapshot(snapshot);else{g.state.researchLv[id]=level;if(level===0)g.state.research=g.state.research.filter(r=>r!==id)}g.invalidate()}
     }
     return request.inspect ? { seq: request.seq, ...economicDetail(g, request.doc, request.id, request.compare) }
       : { seq: request.seq, economy: economicPreview(g, request.doc, request.id) }

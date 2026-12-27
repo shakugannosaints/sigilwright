@@ -1,6 +1,5 @@
 import '../../content'
 import { Game } from '../../core/economy/game'
-import { deserialize } from '../../core/save/save'
 import { packPreview, pointTransfers } from './preview'
 import { libraryAnalysis } from '../sigil/presentation'
 import { savedEconomicPreview } from '../sigil/economicPreview'
@@ -11,7 +10,7 @@ export function installImportWorker() {
   const post = (data: ImportReply, transfer: Transferable[] = []) => self.postMessage(data, { transfer })
   self.onmessage = ({ data }: MessageEvent<ImportRequest>) => {
     try {
-      const g = new Game(deserialize(data.snapshot))
+      const g = Game.fromRuntimeSnapshot(data.snapshot)
       const prepared = { context: g.geometryContextKey(), economy: g.economicContextKey(), research: g.state.research.join(','),
         version: g.designsKey(), nextId: g.state.nextId, curves: [] as typeof data.curves }
       for (const curve of data.curves) g.rememberCurveScore(curve)

@@ -2,10 +2,13 @@ import Decimal from 'break_eternity.js'
 import { afterEach,expect,it,vi } from 'vitest'
 import '../src/content'
 import { Game } from '../src/core/economy/game'
-import { serialize } from '../src/core/save/save'
+import { deserialize, serialize } from '../src/core/save/save'
 import { addShape } from '../src/core/sigil/ops'
 import { emptyDoc } from '../src/core/sigil/types'
 import { analysisSnapshot } from '../src/ui/sigil/analysisSnapshot'
+import { BlueprintPreviewEngine } from '../src/ui/blueprint/blueprintPreviewEngine'
+import { blueprintPreviewKey, unpackBlueprintPreview } from '../src/ui/blueprint/blueprintPreview'
+import { ShellPreviewEngine, shellPreviewKey, unpackShell, type ShellDisplay } from '../src/ui/shell/shellPreview'
 afterEach(()=>vi.restoreAllMocks())
 function setup(){
   const g=new Game(),doc=addShape(emptyDoc(),'circle',{cx:0,cy:0,r:.5}).doc
@@ -13,6 +16,33 @@ function setup(){
   g.state.album.push({id:'entry',did:id,name:'album',doc:structuredClone(doc),P:20,sig:['core.circle'],named:[],at:1,stage:1})
   return {g,id,other}
 }
+it.each(['place', 'replace'])('keeps a staged drawing disabled without changing the preview context on %s', action => {
+  const { g, id } = setup()
+  const waiting = g.createDesign('waiting', emptyDoc(), undefined, true)
+  const node = g.addNode('sigil', 0, 0, action === 'place' ? waiting : id)!
+  if (action === 'replace') expect(g.replaceNode(node, 'sigil', waiting)).toBeTruthy()
+  const snapshot = analysisSnapshot(g)
+  const bp = new BlueprintPreviewEngine().evaluate({ seq: 1, key: blueprintPreviewKey(g), snapshot })
+  expect(unpackBlueprintPreview(bp.preview!).nodes.get(node)?.active).toBe(false)
+  const result = new ShellPreviewEngine(Game).evaluate({ seq: 1, key: shellPreviewKey(g), snapshot })
+  const display = unpackShell<ShellDisplay>(result.preview)
+  expect(display.blueprint?.display.nodes.get(node)?.active).toBe(false)
+  expect(display.reforge).toBeDefined()
+  expect(display.ascend).toBeDefined()
+})
+it('does not apply the legacy shared crown preference to a live forecast', () => {
+  const g = new Game()
+  g.setFamiliarEnabled('fam.ascend', true)
+  expect(g.familiarEnabled('fam.crown')).toBe(false)
+  expect(Game.fromRuntimeSnapshot(analysisSnapshot(g)).familiarEnabled('fam.crown')).toBe(false)
+  expect(new Game(deserialize(serialize(g.state))).familiarEnabled('fam.crown')).toBe(true)
+  const result = new ShellPreviewEngine(Game).evaluate({ seq: 1, key: shellPreviewKey(g), snapshot: analysisSnapshot(g) })
+  expect(unpackShell<ShellDisplay>(result.preview).forecasts.ascend).toBeDefined()
+})
+it('rejects incompatible runtime snapshots instead of migrating them', () => {
+  const g = new Game()
+  expect(() => Game.fromRuntimeSnapshot(serialize({ ...g.state, schema: g.state.schema - 1 }))).toThrow('Snapshot version mismatch')
+})
 it('reuses unchanged records across channels while reading every dynamic root update',()=>{
   const {g,id}=setup(),spy=vi.spyOn(JSON,'stringify')
   analysisSnapshot(g);spy.mockClear()

@@ -1,6 +1,5 @@
 import '../../content'
 import { completeDesignSolve, Game } from '../../core/economy/game'
-import { deserialize } from '../../core/save/save'
 import { economicDetail, type EconomicDetail } from '../sigil/economicPreview'
 import { solvedProduction } from './metrics'
 import { packPreview, pointTransfers, type PreviewResult } from './preview'
@@ -32,7 +31,7 @@ export type DependencyReply = DependencyResult | { error: string }
 export function installDependencyWorker() {
   self.onmessage = ({ data }: MessageEvent<{ snapshot: string; ids: string[] }>) => {
     try {
-      const g = new Game(deserialize(data.snapshot))
+      const g = Game.fromRuntimeSnapshot(data.snapshot)
       for (const result of prepareDependencies(g, data.ids)) self.postMessage(result, { transfer: pointTransfers(result.preview.points) })
     } catch (error) { self.postMessage({ error: String(error) }) }
   }

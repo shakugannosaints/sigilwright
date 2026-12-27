@@ -2,7 +2,7 @@ import Decimal from 'break_eternity.js'
 import { Game } from '../../core/economy/game'
 import { elementBases, elementResearch, TERNARY_FUSIONS } from '../../core/elements'
 import { R } from '../../core/registry'
-import { deserialize, serialize } from '../../core/save/save'
+import { serialize } from '../../core/save/save'
 import { EPS } from '../../core/math/vec'
 import { addShape } from '../../core/sigil/ops'
 import { ELEMENTS, emptyDoc, type ElementId, type SigilDoc } from '../../core/sigil/types'
@@ -318,7 +318,7 @@ export function* recommendSigils(g: Game, requested: RecommendationTarget, progr
   return { context, target, candidates, tested, elapsedMs: performance.now() - start }
 }
 
-export function recommendationGame(snapshot: string): Game { return new Game(deserialize(snapshot)) }
+export function recommendationGame(snapshot: string): Game { return Game.fromRuntimeSnapshot(snapshot) }
 
 /** Copies only a currently usable, independently editable drawing through the ordinary save API. */
 export function copyRecommendation(g: Game, result: RecommendationResult, index: number, name: string): string | undefined {

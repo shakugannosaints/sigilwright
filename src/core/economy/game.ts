@@ -28,7 +28,7 @@ import { plus, type FlowAmount, type BPNode, type Blueprint, type Flow } from '.
 import { ELEMENTS } from '../sigil/types'
 import { normalizeMergerInputs } from '../graph/routing'
 import { newState } from './state'
-import { deserialize, serialize } from '../save/save'
+import { deserialize, restoreSaveSnapshot, serialize } from '../save/save'
 import { isRetiredInfinityResearch, retireInfinityState } from '../save/retiredInfinity'
 import { needsGraduationMigration } from '../save/retiredStage'
 import { CAPABILITIES, chartPermanent, resetRateLog, type ResetLayer } from './reset'
@@ -203,6 +203,12 @@ export class Game {
 
   /** Only use after the save loader has completed validation and constructor repairs. */
   static fromPreparedSave(state:GameState):Game {return new Game(state,PREPARED_SAVE)}
+
+  /** Only for serialized live game state. Loading a player save must still
+   * validate and migrate it before any worker takes a runtime snapshot. */
+  static fromRuntimeSnapshot(raw: string): Game {
+    return Game.fromPreparedSave(restoreSaveSnapshot(raw))
+  }
 
   constructor(state?: GameState, prepared?:typeof PREPARED_SAVE) {
     this.state = state ?? newState()
