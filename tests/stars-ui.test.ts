@@ -48,9 +48,22 @@ function tooltip(star: string) {
 const button = () => html().match(/<button[^>]*class="[^"]*st-lightall[^"]*"[^>]*>/)?.[0]
 
 describe('persistent star bulk action', () => {
-  it('shows three currency skies and shares the natural field of the main constellation with its coloring branch',()=>{
+  it('only opens currency charts as their skies become available', () => {
+    const g = runtime.game
+    const charts = () => Array.from(html().matchAll(/data-star-chart="([^"]+)"/g), m => m[1])
+    expect(charts()).toEqual(['stardust'])
+    ui.useUI.setState({ starSky: 'paintSeal' })
+    expect(html()).toContain('data-star-field="stardust"')
+    g.state.life.ascensions = 1
+    expect(charts()).toEqual(['stardust', 'crown'])
+    g.state.life.unities = 1
+    expect(charts()).toEqual(['stardust', 'crown', 'seal'])
+    ui.useUI.setState({ starSky: 'paintSeal' })
+    expect(html()).toContain('data-star-field="seal"')
+  })
+  it('shares the natural field of the main constellation with its coloring branch',()=>{
+    runtime.game.state.res.crown = new Decimal(1)
     const markup=html()
-    expect(markup.match(/data-star-chart=/g)).toHaveLength(3)
     expect(markup).toContain('data-guide="star-s.dawn"')
     expect(markup).toContain('data-guide="star-s.paintDust.entry"')
     expect(markup).not.toContain('data-paint-chart')

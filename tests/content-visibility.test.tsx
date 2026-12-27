@@ -54,6 +54,14 @@ it('keeps locked rule effects out of progression details and codex search, even 
   expect(codexSearchItems(game, 'rules', () => {}, () => {}).some(e => e.id === `rule:${r.id}`)).toBe(true)
 })
 
+it('only links to the purchase chart once unlocked while keeping the wiki link', () => {
+  const detail = () => renderToStaticMarkup(<RuleDetail id="paint.boundary" onResearch={() => undefined} />)
+  expect(detail()).toContain('data-wiki-rule="paint.boundary"')
+  expect(detail()).not.toContain(t('coating.starLink'))
+  game.state.life.ascensions = 1
+  expect(detail()).toContain(t('coating.starLink'))
+})
+
 it('preserves actionable exploration hints in the current tier without revealing future hints', () => {
   expect(rule('st.incircle')).toContain(t('hint.rule.st.incircle'))
   expect(rule('st.concur')).not.toContain(t('hint.rule.st.concur'))

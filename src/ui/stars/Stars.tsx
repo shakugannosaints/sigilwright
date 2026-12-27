@@ -289,7 +289,9 @@ export function Stars() {
   const pick = useUI(s => s.starSky)
   const focus = useUI(s => s.starFocus)
   const work = DUST_CONSTELLATIONS.filter(k=>game.skyOpen(k))
-  const chart = pick ? chartForSky(pick) : 'stardust'
+  const charts = STAR_CHARTS.filter(k => game.skyOpen(CHART_PAINT[k]))
+  const requested = pick ? chartForSky(pick) : 'stardust'
+  const chart = charts.includes(requested) ? requested : 'stardust'
   const sky:Sky=chart==='stardust'?(work.find(k=>k===pick)??work[work.length-1]??'I'):chart==='crown'?'crown':'paintSeal'
   const paintSky=CHART_PAINT[chart]
   const reduced = useUI(s => s.settings.reduceMotion)
@@ -404,7 +406,7 @@ export function Stars() {
         </div>
         <div className="st-header">
           <div className="st-primary-skies" role="group" aria-label={t('stars.chart.choose')}>
-            {STAR_CHARTS.map(k=><Tip key={k} content={t(`stars.chart.${k}`)}><button className={`tab ${k===chart?'on':''}`} data-star-chart={k} onClick={()=>selectChart(k)}>{t(`res.${k}`)}</button></Tip>)}
+            {charts.map(k=><Tip key={k} content={t(`stars.chart.${k}`)}><button className={`tab ${k===chart?'on':''}`} data-star-chart={k} onClick={()=>selectChart(k)}>{t(`res.${k}`)}</button></Tip>)}
           </div>
           {chart==='stardust'&&<div className="st-skies" ref={tabs} role="group" aria-label={t('stars.constellation.choose')}>
             {work.map(k=><Tip key={k} content={t(`stars.sky.${k}`)}><button className={`tab ${k===sky?'on':''}`} aria-label={t(`stars.sky.${k}`)} data-star-constellation={k} onClick={()=>{music.reset();useUI.setState({starSky:k,starFocus:undefined});sfx('tap')}}>{k}</button></Tip>)}
