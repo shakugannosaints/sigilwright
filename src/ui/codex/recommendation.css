@@ -25,4 +25,5 @@
 .recommend-metrics>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .recommend-metrics dt{display:flex;align-items:center;gap:5px;color:var(--text-2)}.recommend-metrics dd{margin:0;overflow-wrap:anywhere}
 .recommend-card-actions{padding:12px 14px;border-top:1px solid var(--line-soft);display:flex;align-items:center;gap:8px;flex-wrap:wrap}.recommend-card-actions>.btn{flex:1 1 130px}.recommend-saved{display:flex;align-items:center;gap:5px;color:var(--gold);font-size:.75rem;flex-basis:100%}
+.recommend-saved>svg{flex-shrink:0}
 @media(max-width:760px){.wiki-library-tools{display:flex;align-items:stretch;gap:10px;margin-top:8px}.wiki-library-tools>.wiki-recommend-entry,.wiki-library-tools>.wiki-catalog-toggle{flex:1;min-width:0;width:auto;min-height:44px;margin:0;padding:6px;justify-content:center}.wiki-library-tools>.wiki-catalog-toggle>svg:last-child{margin-left:0}.wiki-library-tools svg{flex:none}}

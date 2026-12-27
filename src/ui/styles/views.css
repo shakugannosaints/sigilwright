@@ -213,7 +213,7 @@
 .reforge { flex: 0 1 560px; min-width: 0; }
 .st-panels .reforge.ascend { flex-basis: 520px; }
 .as-req { display: flex; align-items: center; gap: 6px; font-size: .75rem; color: var(--text-2); }
-.as-req > svg { flex-shrink: 0; }
+.as-req > svg, .wp-req-text > svg { flex-shrink: 0; }
 .as-req.ok { color: var(--text-1); }
 .as-req.ok svg { color: var(--ok); }
 .rf-num.crown, .st-dust.crown { color: var(--crown); }
@@ -511,6 +511,7 @@ body.has-goal .pin-pill { top: calc(var(--guide-bar-bottom, calc(var(--topbar-h)
 .project-steps .done { background: var(--ley); }
 .project-kicker { font-size: .75rem; letter-spacing: .08em; color: var(--text-2); }
 .project-title { display: flex; align-items: center; gap: 8px; margin: 4px 0 0; font-size: 1.45rem; font-weight: 600; line-height: 1.4; letter-spacing: .045em; color: var(--text-0); }
+.project-title > svg, .stage-projects > summary > svg { flex-shrink: 0; }
 .project-facts { display: grid; grid-template-columns: fit-content(40%) minmax(0, 1fr); align-items: baseline; gap: 6px 12px; margin: 16px 0 0; line-height: 1.6; }
 .project-facts dt { color: var(--text-2); font-size: .75rem; }
 .project-facts dd { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; min-width: 0; margin: 0; color: var(--text-0); font-size: .8125rem; }
