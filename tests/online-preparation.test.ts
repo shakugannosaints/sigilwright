@@ -8,7 +8,8 @@ import { executeTestCode } from '../src/content/testing/cheats'
 import { newSpeedrun } from '../src/core/economy/speedrun'
 import { OnlinePreparationEngine, unpackOnlinePreparation, onlinePreparationWire, applyOnlineTick, type OnlinePreparationRequest } from '../src/ui/onlinePreparation'
 import { OnlinePreparationClient, ONLINE_PREPARATION_TIMEOUT } from '../src/ui/onlinePreparationClient'
-import { packShell } from '../src/ui/shell/shellPreview'
+import { packShell, ShellPreviewEngine, shellPreviewKey } from '../src/ui/shell/shellPreview'
+import { analysisSnapshot } from '../src/ui/sigil/analysisSnapshot'
 import Decimal from 'break_eternity.js'
 
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); vi.useRealTimers() })
@@ -63,6 +64,23 @@ it.each([[false, false], [true, false], [false, true], [true, true]])('keeps com
   if (speedrun) expect(b.state.speedrun!.steps).toBe(steps)
   expect(observed[1]).toEqual(observed[0])
 }, 30000)
+it('clears a completed research pin across an online tick so the star forecast still matches', () => {
+  const g = source(), id = 'r.sub.depth2'
+  g.state.ward = 3
+  g.state.stars.push('s2.scribe')
+  g.state.familiars['fam.scribe'] = true
+  g.state.research.push('r.pent', 'r.sub', 'r.sub.bandwidth')
+  g.state.flags['ability.subSource'] = 1
+  g.state.pin = id
+  g.state.res.aether = new Decimal('1e22')
+  g.invalidate()
+  const reply = new OnlinePreparationEngine().prepare({ id: 1, raw: serialize(g.state), kind: 'tick', horizon: .5, onlineSeconds: .5 })
+  applyOnlineTick(g, reply.tick!, unpackOnlinePreparation(reply.wire!))
+  expect(g.researchMaxed(id)).toBe(true)
+  expect(g.state.pin).toBeUndefined()
+  const request = { seq: 1, key: shellPreviewKey(g), snapshot: analysisSnapshot(g) }
+  expect(() => new ShellPreviewEngine(Game).evaluate(request)).not.toThrow()
+})
 it('rejects changed same-revision bodies and always clears scoped preparation after an exception', () => {
   const g = source(), id = g.state.designOrder[0]
   const rows = g.collectProductionCaches(() => { g.productionShape(id) })

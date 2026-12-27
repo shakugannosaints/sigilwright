@@ -86,7 +86,12 @@ export class OnlinePreparationEngine {
     g.invalidate = (what = 'stats', notify = true) => { if (what === 'stats' || !invalidation) invalidation = what; return invalidate(what, notify) }
     const rows = g.collectProductionCaches(() => { g.tick(request.horizon, request.onlineSeconds); void g.produce })
     const changed: TickPatch['changed'] = {}, removed = [...before.keys()].filter(key => key !== 'lastSeen' && !(key in g.state))
-    for (const [key, value] of Object.entries(g.state)) if (key !== 'lastSeen' && before.get(key) !== fieldKey(key, value)) changed[key] = value
+    for (const [key, value] of Object.entries(g.state)) {
+      if (key === 'lastSeen' || before.get(key) === fieldKey(key, value)) continue
+      // JSON omits undefined properties, including a pin cleared by auto-research.
+      if (value === undefined) removed.push(key)
+      else changed[key] = value
+    }
     let speedrun: TickPatch['speedrun']
     if (initialRun && g.state.speedrun && g.state.speedrun.steps.length >= initialSteps) {
       const { steps, ...meta } = g.state.speedrun
