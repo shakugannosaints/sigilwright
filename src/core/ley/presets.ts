@@ -1,7 +1,8 @@
 import type { LeyPoint, LeyState, LeyVec } from './ley'
 import { validStroke } from './geometry'
 
-export interface LeyPreset { id: string; name: string; layout: LeyState }
+export type LeyRole = 'generator' | 'amplifier' | 'unknown'
+export interface LeyPreset { id: string; name: string; layout: LeyState; roles?: Record<string, LeyRole> }
 export const LEY_PRESET_LIMIT = 12
 export const cloneLey = (s: LeyState): LeyState => ({
   pos: Object.fromEntries(Object.entries(s.pos).map(([id, p]) => [id, { ...p }])),
@@ -34,6 +35,10 @@ export function cleanLeyPresets(raw: unknown): LeyPreset[] {
       !p.layout || !p.layout.pos || typeof p.layout.pos !== 'object' || Array.isArray(p.layout.pos) || !Array.isArray(p.layout.lines)) return []
     if (!Object.values(p.layout.pos).every(vec) || p.layout.lines.some(l => !l || typeof l.id !== 'string' || !vec(l.a) || !vec(l.b) || (l.kind && !validStroke(l)))) return []
     ids.add(p.id)
-    return [{ id: p.id, name: p.name.trim().slice(0, 40), layout: cloneLey(p.layout) }]
+    const roles = p.roles && Object.fromEntries(Object.keys(p.layout.pos).map((id): [string, LeyRole] => {
+      const role = p.roles?.[id]
+      return [id, role === 'generator' || role === 'amplifier' ? role : 'unknown']
+    }))
+    return [{ id: p.id, roles, name: p.name.trim().slice(0, 40), layout: cloneLey(p.layout) }]
   }).slice(0, LEY_PRESET_LIMIT)
 }

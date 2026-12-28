@@ -1,6 +1,6 @@
 import { elementResearch } from '../elements'
 import { analyzeLey, type LeyAnalysis, type LeyCtx, type LeyPoint, type LeyState } from '../ley/ley'
-import { captureLey, LEY_PRESET_LIMIT } from '../ley/presets'
+import { captureLey, LEY_PRESET_LIMIT, type LeyRole } from '../ley/presets'
 import Decimal from 'break_eternity.js'
 import { R } from '../registry'
 import { EventBus } from '../events/bus'
@@ -1920,11 +1920,21 @@ export class Game {
     this.recordAction('ley', { layout: this.state.ley })
     this.invalidate('flow')
   }
+  /** Standby generators are still generators for layout matching. */
+  leyRoles(): Record<string, LeyRole> {
+    return Object.fromEntries(this.state.blueprint.nodes.filter(n => n.type === 'sigil').map(n => {
+      const kind = n.design && this.productionShape(n.design)?.kind
+      return [n.id, kind === 'generator' || kind === 'amplifier' ? kind : 'unknown']
+    }))
+  }
   saveLeyPreset(name: string, replaceId?: string): string | null {
     const label = name.trim().slice(0, 40)
     const old = replaceId ? this.state.leyPresets.find(p => p.id === replaceId) : undefined
     if (!label || (replaceId && !old) || (!old && this.state.leyPresets.length >= LEY_PRESET_LIMIT)) return null
-    const preset = { id: old?.id ?? this.uid('lp'), name: label, layout: captureLey(this.state.ley, this.leyPoints()) }
+    const layout = captureLey(this.state.ley, this.leyPoints())
+    const roles = this.leyRoles()
+    const preset = { id: old?.id ?? this.uid('lp'), name: label, layout,
+      roles: Object.fromEntries(Object.keys(layout.pos).map(id => [id, roles[id]])) }
     this.state.leyPresets = old ? this.state.leyPresets.map(p => p === old ? preset : p) : [...this.state.leyPresets, preset]
     this.bus.emit('change', undefined)
     return preset.id
