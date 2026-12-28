@@ -271,11 +271,12 @@
 
 /* ── Ley map (chapter V) ───────────────────────────────── */
 .ley-view { position: absolute; inset: 0; display: flex; align-items: stretch; }
-.ley-tools { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 2px; padding: 6px; z-index: 3; }
+.ley-tools { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 2px; padding: 6px; z-index: 3; max-height: calc(100% - 12px); overflow-y: auto; }
+.ley-tools > * { flex-shrink: 0; }
+.ley-tools .tool[aria-haspopup="dialog"] { color: var(--ley); }
 .ley-tools .tool:disabled { opacity: 0.35; pointer-events: none; }
 .ley-tool-slot { display: flex; }
 .ley-mean-label { color: var(--text-2); font-size: var(--fs-func); margin-bottom: 6px; }
-.ley-fold > summary { cursor: var(--cursor-pointer, pointer); padding: 8px 0; }
 .ley-node-result > summary { cursor: var(--cursor-pointer, pointer); gap: 6px; list-style: none; }
 .ley-node-result > summary::-webkit-details-marker { display: none; }
 .ley-node-result > summary:hover, .ley-node-result > summary:focus-visible { background: var(--ley-a1); color: var(--ley); }
@@ -319,12 +320,20 @@
 .ley-panel { position: absolute; right: 14px; top: 14px; bottom: 14px; width: 300px; display: flex; flex-direction: column; overflow: hidden; }
 .ley-count { margin-top: 6px; font-size: var(--fs-func); color: var(--text-2); }
 .ley-foot { padding: 10px 14px; border-top: 1px solid var(--line-soft); display: flex; justify-content: flex-end; }
-.ley-presets .field { margin-bottom: 7px; }
-.ley-line-sharing textarea { width: 100%; min-height: 4.5rem; resize: vertical; margin: 8px 0; font-size: .75rem; }
-.ley-line-sharing .an-sub { line-height: 1.6; }
-.ley-presets option { background: var(--bg-1); }
-.ley-preset-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 7px; }
-.ley-presets .an-sub { line-height: 1.6; }
+.ley-layouts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; font-size: .8125rem; color: var(--text-1); }
+.ley-layouts .field { width: 100%; min-width: 0; }
+.ley-layouts option { background: var(--bg-1); }
+.ley-layouts textarea { min-height: 5rem; resize: vertical; font-size: .75rem; overflow-wrap: anywhere; }
+.ley-layouts .modal-acts { margin-top: 0; }
+.ley-layouts p { margin: 0; line-height: 1.65; }
+.ley-layouts .btn { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.ley-layouts .btn > svg { flex: none; }
+.ley-layout-options { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.ley-layouts > .ley-layout-options:first-child { padding-bottom: 10px; border-bottom: 1px solid var(--line-soft); }
+.ley-layout-row { display: grid; grid-template-columns: min(30%, 136px) minmax(0, 1fr); align-items: center; gap: 16px; overflow-wrap: anywhere; }
+.ley-layout-row > div { display: grid; gap: 8px; }
+.ley-layout-preview { display: block; width: 100%; }
+.ley-layout-match { color: var(--ley); }
 .ley-construction { position: absolute; left: 80px; top: 14px; width: min(330px, calc(100% - 420px)); padding: 12px 14px; z-index: 3; font-size: .8125rem; }
 .ley-construction-head, .ley-construction-actions { display: flex; gap: 8px; align-items: center; }
 .ley-construction p { margin: 8px 0; color: var(--text-1); line-height: 1.6; }

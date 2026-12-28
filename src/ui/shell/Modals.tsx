@@ -553,6 +553,8 @@ function SaveRecoveryModal({onClose}:{onClose:()=>void}) {
   return <Shell title={t('save.recovery.title')} onClose={onClose} acknowledgeOnly={clearing}><SaveRecoveryPanel key={activeSaveSlot()} onClose={onClose} onClearing={setClearing}/></Shell>
 }
 
+const LeyLayouts = lazy(() => import('../ley/LeyLayouts'))
+
 export function Modals() {
   useLocale()
   const m = useUI(s => s.modal)
@@ -592,6 +594,9 @@ export function Modals() {
   </Shell>
   if (m.kind === 'speedrun') return <Shell title={t('speedrun.name')} onClose={close} wide><SpeedrunPanel /></Shell>
   if (m.kind === 'offline') return <OfflineModal onClose={close} />
+  if (m.kind === 'ley-layout') return <Shell title={t('ley.presets')} onClose={close} wide className="ley-layout-modal">
+    <Suspense fallback={<p role="status">{t('nav.loading')}</p>}><LeyLayouts onApply={layout => { m.onApply(layout); close() }} /></Suspense>
+  </Shell>
   if (m.kind === 'share') return <Shell title={t('share.title')} onClose={close} wide className="share-modal"><DesignShare key={m.designId} target={{ designId: m.designId }} /></Shell>
   if (m.kind === 'share-album') return <Shell title={t('share.title')} onClose={close} wide className="share-modal"><DesignShare key={m.albumId} target={{ albumId: m.albumId }} /></Shell>
   if (m.kind === 'share-folder') return <ShareModal folderId={m.folderId} onClose={close} />

@@ -14,7 +14,6 @@ import { openWiki } from '../codex/wikiReference'
 import { defaultLeyPos } from '../../core/economy/game'
 import { t, useLocale } from '../../i18n'
 import { game, saveNow } from '../runtime'
-import { LEY_PRESET_LIMIT, restoreLey } from '../../core/ley/presets'
 import { useGameChange, useUI } from '../store'
 import { Help, TermTipBody, Tip, TipBody } from '../kit/Tip'
 import { Icon } from '../kit/Icon'
@@ -25,10 +24,8 @@ import { sfx } from '../audio/sfx'
 import { buildLeySnapIndex, LEY_DISK_LIMIT as LIMIT, snap } from './snap'
 import { leyRuleDesc } from '../kit/ruleText'
 import { wheelGesture } from '../kit/wheelGesture'
-import { LeyLineSharing } from './LeyLineSharing'
 import { TouchSelection } from '../kit/TouchSelection'
 import { TouchNavigation } from '../kit/touchNavigation'
-import { useDevice } from '../kit/device'
 
 type Tool = 'move' | 'line' | 'segment' | 'tangent' | 'arc' | 'pan'
 const clone = (s: LeyState): LeyState => JSON.parse(JSON.stringify(s))
@@ -67,7 +64,6 @@ export function LeyMap() {
   const panelStyle = usePanelLayout('ley')
   useLocale()
   const change = useGameChange()
-  const mobile = useDevice(d => d.mobile)
   const fontScale = useUI(s => s.settings.fontScale)
   const thumbPrefix = `ley${useId().replace(/[^a-zA-Z0-9]/g, '')}`
   const thumbId = (id: string) => `${thumbPrefix}-${id}`
@@ -104,9 +100,6 @@ export function LeyMap() {
     }
   }, [])
   const [thumbSize, setThumbSize] = useState(40)
-  const [presetId, setPresetId] = useState('')
-  const [presetName, setPresetName] = useState('')
-  const [presetNote, setPresetNote] = useState('')
 
   useEffect(() => {
     const el = svg.current!
@@ -215,6 +208,7 @@ export function LeyMap() {
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (useUI.getState().modal) return
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes((e.target as HTMLElement)?.tagName)) return
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); step(!e.shiftKey) }
       else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); step(false) }
@@ -420,10 +414,6 @@ export function LeyMap() {
     ...(['tangent', 'orbit', 'junction'] as const).map(id => ({ id, nameKey: `ley.spellcraft.${id}` })),
     ...namedAll.map(n => ({ id: `named.${n.id}`, nameKey: n.nameKey })),
   ]
-  const sharing = <LeyLineSharing standalone={mobile} onApply={lines => {
-    commit({ ...game.state.ley, lines }); setSel([]); setDrag(null)
-  }} />
-
   return (
     <div className="ley-view" data-panel-layout="ley" style={panelStyle}>
       <div className="ley-tools panel">
@@ -455,6 +445,15 @@ export function LeyMap() {
         </Tip>
         <Tip content={<TipBody title={t('keys.s.fit')} body={t('ley.camera.fit.help')} target={{ id: 'ley', section: 'controls' }} />}>
           <button className="tool" aria-label={t('keys.s.fit')} onClick={() => setView({ x: 0, y: 0, k: 1 })}><Icon name="fit" /></button>
+        </Tip>
+        <span className="tool-sep" />
+        <Tip content={t('ley.share.title')}>
+          <button className="tool" aria-label={t('ley.share.title')} aria-haspopup="dialog" onClick={() => {
+            clearDraft()
+            useUI.getState().setModal({ kind: 'ley-layout', onApply: layout => {
+              commit(layout); setSel([]); setDrag(null); sfx('tap')
+            } })
+          }}><Icon name="share" /></button>
         </Tip>
       </div>
 
@@ -674,40 +673,6 @@ export function LeyMap() {
             {unknown > 0 && <div className="an-line hint"><span className="an-ico"><Icon name="junction" size={14} /></span><span className="an-name faint">{t('ley.named.more', { n: unknown })}</span></div>}
           </div>
 
-          {!mobile && sharing}
-          <details className="an-group ley-presets ley-fold">
-            <summary className="an-eyebrow eyebrow">{t('ley.presets')} <Help title={t('ley.presets')} article="ley" section="layouts">{t('ley.preset.help', { n: LEY_PRESET_LIMIT })}</Help></summary>
-            <select className="field" aria-label={t('ley.presets')} value={presetId} onChange={e => {
-              const id = e.target.value
-              setPresetId(id)
-              setPresetName(game.state.leyPresets.find(p => p.id === id)?.name ?? '')
-              setPresetNote('')
-            }}>
-              <option value="">{t('ley.preset.new')}</option>
-              {game.state.leyPresets.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
-            </select>
-            <input className="field" aria-label={t('ley.preset.name')} placeholder={t('ley.preset.name')} maxLength={40} value={presetName} onChange={e => setPresetName(e.target.value)} />
-            <div className="ley-preset-actions">
-              <button className="btn sm" disabled={!presetName.trim() || (!presetId && game.state.leyPresets.length >= LEY_PRESET_LIMIT)} onClick={() => {
-                const id = game.saveLeyPreset(presetName, presetId || undefined)
-                if (id) { setPresetId(id); setPresetNote(t('ley.preset.saved')); saveNow(); sfx('tap') }
-              }}>{t(presetId ? 'ley.preset.update' : 'ley.preset.save')}</button>
-              <button className="btn sm" disabled={!presetId} onClick={() => {
-                const preset = game.state.leyPresets.find(p => p.id === presetId)
-                if (!preset) return
-                const restored = restoreLey(preset, game.leyPoints())
-                commit(restored.layout)
-                setSel([]); setDrag(null)
-                setPresetNote(t('ley.preset.restored', { missing: restored.missing, added: restored.added }))
-                sfx('tap')
-              }}>{t('ley.preset.restore')}</button>
-              <button className="btn sm ghost" disabled={!presetId} onClick={() => {
-                game.removeLeyPreset(presetId); saveNow()
-                setPresetId(''); setPresetName(''); setPresetNote(''); sfx('tap')
-              }}>{t('ley.preset.delete')}</button>
-            </div>
-            {presetNote && <div className="an-sub" role="status">{presetNote}</div>}
-          </details>
         </div>
         <div className="ley-foot">
           <button className="btn sm ghost" onClick={() => {
@@ -718,7 +683,6 @@ export function LeyMap() {
           }}>{t('ley.reset.pos')}</button>
         </div>
         </aside> },
-        ...(mobile ? [{ id: 'sharing', label: t('ley.share.title'), content: sharing }] : []),
       ]} /></SidePanel>
     </div>
   )
