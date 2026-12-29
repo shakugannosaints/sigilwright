@@ -1,6 +1,12 @@
 const { contextBridge, ipcRenderer } = require('electron')
 
+// The inline menu is complete at "interactive", before deferred modules run.
+const menuReady = new Promise(resolve => {
+  document.addEventListener('readystatechange', () => resolve(ipcRenderer.invoke('game:menu')), { once: true })
+})
+
 contextBridge.exposeInMainWorld('sigilwrightDesktop', {
+  menuReady,
   steamLocale: process.argv.find(arg => arg.startsWith('--sigilwright-steam-locale='))?.split('=')[1],
   ...(process.argv.includes('--sigilwright-offline') ? {
     reconnectSteam: () => ipcRenderer.invoke('game:reconnect-steam'),

@@ -55,7 +55,7 @@ export function Title({onDepart}: {onDepart?: (destination: EntryDestination) =>
         <p className="entry-tag">{t('flavor.title.tagline')}</p>
       </header>
       <div className="entry-controls">
-        <button type="button" className="ts-go" autoFocus disabled={entering||!playable} onClick={enter}>
+        <button type="button" className="ts-go entry-start" autoFocus disabled={entering||!playable} onClick={enter}>
           <span className="entry-pointer" aria-hidden="true"/>{t(saved?'title.continue':'title.start')}
         </button>
         <div className="entry-save">

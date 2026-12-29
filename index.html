@@ -74,32 +74,40 @@
         window.removeEventListener('error', entryFailed, true)
       }, true)
     </script>
-    <script>if (location.protocol === 'sigilwright:') document.documentElement.dataset.desktop = ''</script>
+    <script>
+      if (location.protocol === 'sigilwright:') document.documentElement.dataset.desktop = ''
+      if (window.sigilwrightDesktop?.steam || window.sigilwrightDesktop?.reconnectSteam) document.documentElement.dataset.steam = ''
+    </script>
     <!-- entry-scene-style -->
     <style id="startup-initial-theme">
       body { margin:0 }
       #startup-status { position:fixed; inset:0; z-index:100000; }
       #startup-status[hidden], .entry-error, .native-retry { display:none }
-      .startup-initial [data-native-language] { display:none }
-      html:lang(zh) .startup-initial [data-native-language="zh"],
-      html:lang(en) .startup-initial [data-native-language="en"],
-      html:lang(ja) .startup-initial [data-native-language="ja"],
-      html:lang(ru) .startup-initial [data-native-language="ru"] { display:inline }
-      html:lang(zh) .startup-initial [data-native-language="international"] { display:none }
-      .startup-initial [data-native-language="international"] { display:inline }
+      #startup-status [data-native-language] { display:none }
+      html:lang(zh) #startup-status [data-native-language="zh"],
+      html:lang(en) #startup-status [data-native-language="en"],
+      html:lang(ja) #startup-status [data-native-language="ja"],
+      html:lang(ru) #startup-status [data-native-language="ru"] { display:inline }
+      html:not(:lang(zh)) #startup-status [data-native-language="international"] { display:inline }
+      html:not([data-steam]) .entry-weekly, html:not([data-desktop]) .entry-quit { display:none }
       html[data-entry-failed] .entry-wait { display:none }
       html[data-entry-failed] .entry-error, html[data-entry-failed] .native-retry { display:block }
       .startup-initial { color:var(--entry-muted); }
-      .startup-initial p { margin:.6em 0; }
+      .startup-initial .entry-error { margin:.6em 0; }
       .startup-initial a { color:var(--entry-gold); display:inline-flex; align-items:center; min-height:44px; }
-      .native-meter { width:72px; height:3px; background:repeating-linear-gradient(to right,var(--entry-gold) 0 12px,transparent 12px 18px); }
+      .native-meter { width:82px; height:3px; background:repeating-linear-gradient(to right,var(--entry-gold) 0 16px,transparent 16px 21px); }
+      #startup-message { display:flex; align-items:center; flex-wrap:wrap; gap:4px .75em; margin-top:10px; color:var(--entry-ink); font-size:max(1em,1.02vw); }
+      :where(.entry-wait button) { appearance:none; box-sizing:border-box; border:0; background:none; font:inherit; cursor:wait; }
+      .entry-wait .entry-menu button { color:var(--entry-muted); }
+      @media(min-aspect-ratio:6/5) { html:not([data-steam]) .entry-weekly + button { padding-left:0; } }
+      html:not([data-steam]) .entry-weekly + button::before { display:none; }
       .startup-initial .native-retry { display:none; }
       html[data-entry-failed] .startup-initial .native-retry { display:inline-flex; }
       .entry-wait .native-meter { animation:native-wait 1.8s ease-in-out infinite alternate; }
       @keyframes native-wait { to { opacity:.36 } }
       @media(prefers-reduced-motion:reduce) { .entry-wait .native-meter { animation:none } }
       html[data-entry-still] .entry-wait .native-meter { animation:none }
-      @media(max-aspect-ratio:6/5) { .native-meter { margin-inline:auto } }
+      @media(max-aspect-ratio:6/5) { #startup-message { justify-content:center } }
     </style>
   </head>
   <body>
@@ -116,7 +124,16 @@
           <p class="entry-tag"><span data-native-language="zh">以几何为文，以星辰为墨</span><span data-native-language="en">Geometry as script, stars as ink</span><span data-native-language="ja">幾何学を文字に、星々をインクに</span><span data-native-language="ru">Геометрия — письмена, звёзды — чернила</span></p>
         </header>
         <div class="entry-controls">
-          <div class="entry-wait"><div class="native-meter"></div><p><span data-native-language="zh">正在载入启动脚本</span><span data-native-language="en">Loading the startup script</span><span data-native-language="ja">起動スクリプトを読み込んでいます</span><span data-native-language="ru">Загрузка скрипта запуска</span></p></div>
+          <div id="startup-actions" class="entry-wait" aria-busy="true">
+            <button type="button" disabled class="entry-start"><span class="entry-pointer" aria-hidden="true"></span><!-- entry-label:title.start --></button>
+            <div id="startup-message"><div class="native-meter"></div><span data-native-language="zh">正在启动游戏</span><span data-native-language="en">Starting the game</span><span data-native-language="ja">ゲームを起動しています</span><span data-native-language="ru">Запуск игры</span></div>
+            <nav class="entry-menu">
+              <button type="button" disabled class="entry-weekly"><!-- entry-label:weekly.title --></button>
+              <button type="button" disabled><!-- entry-label:settings.slots.title --></button>
+              <button type="button" disabled><!-- entry-label:settings.title --></button>
+              <button type="button" disabled class="entry-quit"><!-- entry-label:desktop.quit --></button>
+            </nav>
+          </div>
           <p class="entry-error" role="alert"><span data-native-language="zh">启动脚本加载失败。</span><span data-native-language="en">The startup script failed to load.</span><span data-native-language="ja">起動スクリプトを読み込めませんでした。</span><span data-native-language="ru">Не удалось загрузить скрипт запуска.</span></p>
           <a class="native-retry" href=""><span data-native-language="zh">重新载入</span><span data-native-language="en">Reload</span><span data-native-language="ja">再読み込み</span><span data-native-language="ru">Перезагрузить</span></a>
         </div>

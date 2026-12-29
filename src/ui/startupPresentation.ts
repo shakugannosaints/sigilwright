@@ -46,7 +46,12 @@ export function createStartupPresentation(panel: HTMLElement, language: Locale, 
   const waiting=el('p','startup-waiting'), description=el('p','startup-description'), footer=el('div','startup-footer')
   metrics.append(count,elapsed); more.append(metrics,waiting,description,footer)
   more.hidden=true
-  body.append(meter,title,more); frame.append(word,body); panel.replaceChildren(frame)
+  const actions=document.getElementById('startup-actions'), message=document.getElementById('startup-message')
+  if (actions && message) {
+    message.replaceChildren(meter,el('span','',w.heading),title)
+    body.append(actions,more)
+  } else body.append(meter,title,more)
+  frame.append(word,body); panel.replaceChildren(frame)
   const assetName=(a:StartupAsset)=>a.kind==='stylesheet'?w.style:/\/mount-/.test(a.url)?w.module:/\/vendor-/.test(a.url)?w.vendor:/\/releases-/.test(a.url)?w.release:/\/index-/.test(a.url)||/\/main\.ts/.test(a.url)?w.entry:w.other
   const stageOf=(phase:string)=>phase==='interface-mounted'?4:phase==='render-requested'?3:phase==='runtime-attached'?2:phase==='game-module-loaded'?1:0
   const clock=(ms:number)=>[Math.floor(ms/60000),Math.floor(ms/1000)%60].map(v=>String(v).padStart(2,'0')).join(':')
@@ -57,6 +62,7 @@ export function createStartupPresentation(panel: HTMLElement, language: Locale, 
       const stage=stageOf(phase)
       if(previous!==stage){
         previous=stage; desk?.setAttribute('data-step',String(stage))
+        if(stage===4)actions?.remove()
         title.textContent=stage===4?w.ready:w.stages[stage]
         meter.setAttribute('aria-valuenow',String(stage))
         segments.forEach((seg,j)=>{seg.className=j<stage?'complete':j===stage?'current':''})

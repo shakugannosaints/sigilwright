@@ -2,6 +2,8 @@
 #startup-status[hidden], .startup-screen [hidden] { display:none; }
 .startup-screen *, .startup-screen *::before, .startup-screen *::after { box-sizing:border-box; }
 .startup-current { margin:12px 0 0; font:400 clamp(1.05em,1.45vw,1.65em)/1.5 var(--entry-sans,system-ui); }
+#startup-message .startup-current { margin:0; color:var(--entry-muted); font-size:.9em; }
+#startup-message .startup-meter { margin:0; }
 .startup-meter { display:flex; gap:5px; width:82px; height:3px; }
 .startup-meter span { flex:1; position:relative; overflow:hidden; background:#b49b7536; }
 .startup-meter .complete,.startup-meter .current::after { background:var(--entry-gold,#e8c47a); }
@@ -38,7 +40,4 @@
   .startup-error .startup-report summary { margin-inline:0; }
 }
 @media (prefers-reduced-motion:reduce) { .startup-meter .current::after { animation:none; } }
-@media (max-height:650px) and (max-aspect-ratio:6/5) {
-  .startup-screen .startup-frame { padding-top: min(32vh,165px); }
-}
 .boot-reduce-motion .startup-meter .current::after { animation:none; }

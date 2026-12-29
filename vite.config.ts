@@ -16,6 +16,15 @@ export default defineConfig(({ mode }) => {
       transformIndexHtml: { order: 'pre', handler(html) {
         if (!html.includes('<!-- entry-scene-style -->')) return html
         const read = (file: string) => readFileSync(new URL(`./src/ui/title/${file}`, import.meta.url), 'utf8')
+        // Only the title buttons need translations before the game catalogs load.
+        if (html.includes('<!-- entry-label:')) {
+          const labels = ['zh-CN', 'en-US', 'ja-JP', 'ru-RU'].map(locale => ({
+            lang: locale.slice(0, 2),
+            copy: JSON.parse(read(`../../i18n/${locale}.json`)) as Record<string, string>,
+          }))
+          html = html.replace(/<!-- entry-label:([\w.]+) -->/g, (_, key: string) =>
+            labels.map(({ lang, copy }) => `<span data-native-language="${lang}">${copy[key].replaceAll('&','&amp;').replaceAll('<','&lt;')}</span>`).join(''))
+        }
         return html.replace('<!-- entry-scene-style -->', () => `<style id="entry-scene-style">${read('entryScene.css')}</style>`)
           .replace('<!-- entry-dial -->', () => read('entryDial.svg'))
       } },

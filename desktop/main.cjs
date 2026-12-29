@@ -59,13 +59,11 @@ else app.whenReady().then(async () => {
   const identifyAccount = steam && !profileArg && launchedBySteam
   let locale = isLocale(saved.locale) ? saved.locale : systemLocale(app.getLocale())
   const initialCopy = messages[locale]
-  // Show the native window while Steam identifies the save partition. Only the
-  // game view needs to wait for the account, and it uses this same window.
   const win = new BaseWindow({ width, height, x, y, minWidth: Math.min(840, width), minHeight: Math.min(540, height),
     title: identifyAccount ? `${initialCopy.title} · ${initialCopy.connecting}` : initialCopy.title,
     backgroundColor: '#0b0e1a', show: false, icon: join(__dirname, 'icon.png'),
   })
-  let contents, activeView
+  let contents, activeView, startupView
   const trusted = event => event.sender === contents && event.senderFrame?.url.startsWith(origin)
   let closing = false, closedCleanly = false, rendererReady = false, request = 0, settle
   let switching = false, pendingExit
@@ -114,12 +112,17 @@ else app.whenReady().then(async () => {
       win.close()
     } finally { closing = false; void recoverRenderer() }
   })
-  win.once('closed', () => contents?.close())
+  win.once('closed', () => {
+    startupView?.webContents.close()
+    contents?.close()
+  })
   app.on('second-instance', () => { if (win.isMinimized()) win.restore(); win.focus() })
   if (steam) app.once('will-quit', () => steam.close())
-  if (saved.maximized) win.maximize()
-  if (saved.fullscreen) win.setFullScreen(true)
-  win.show()
+  function showWindow() {
+    if (saved.maximized) win.maximize()
+    if (saved.fullscreen) win.setFullScreen(true)
+    win.show()
+  }
 
   // The first Steam account inherits the existing desktop profile. Later
   // accounts use separate storage partitions and Auto-Cloud directories.
@@ -190,9 +193,54 @@ else app.whenReady().then(async () => {
 
   const fitGame = () => {
     const [width, height] = win.getContentSize()
+    startupView?.setBounds({ x: 0, y: 0, width, height })
     activeView?.setBounds({ x: 0, y: 0, width, height })
   }
   win.on('resize', fitGame)
+  // A hidden BaseWindow can suspend painting. Subscribe for just one frame
+  // to start the compositor, without making launch depend on frame delivery.
+  function waitForMenuFrame(source) {
+    return new Promise(resolve => {
+      const finish = () => {
+        clearTimeout(timer)
+        if (!source.isDestroyed()) source.endFrameSubscription()
+        resolve()
+      }
+      const timer = setTimeout(finish, 2000)
+      source.beginFrameSubscription(finish)
+    })
+  }
+  async function showStartupMenu() {
+    // No player partition is safe to open yet. Use only the self-contained
+    // first frame, with scripts disabled and no preload or persistent storage.
+    startupView = new WebContentsView({ webPreferences: {
+      partition: 'startup', sandbox: true, javascript: false,
+    } })
+    startupView.setBackgroundColor('#0b0e1a')
+    win.contentView.addChildView(startupView)
+    fitGame()
+    const html = readFileSync(join(root, 'index.html'), 'utf8')
+      .replace('<html lang="zh-CN">', `<html lang="${locale}" data-desktop data-steam>`)
+    await startupView.webContents.loadURL('data:text/html;charset=utf-8,' + encodeURIComponent(html))
+    await waitForMenuFrame(startupView.webContents)
+    if (!win.isDestroyed()) showWindow()
+  }
+  async function revealGameMenu() {
+    await waitForMenuFrame(contents)
+    if (win.isDestroyed()) return
+    if (startupView) {
+      win.contentView.removeChildView(startupView)
+      startupView.webContents.close()
+      startupView = undefined
+    } else showWindow()
+  }
+  // Only the first navigation needs to open the window. Reloads and Steam
+  // reconnects reuse it without restoring the initial window bounds.
+  let menuShown
+  const showGameMenu = () => menuShown ??= revealGameMenu()
+  ipcMain.handle('game:menu', event => {
+    if (trusted(event)) return showGameMenu()
+  })
   async function loadGame(storage, weekly = false) {
     const previous = activeView
     const previousCloud = cloud
@@ -204,9 +252,11 @@ else app.whenReady().then(async () => {
       activeView = createGameView(storage)
       contents = activeView.webContents
       rendererReady = false
-      if (!previous) win.contentView.addChildView(activeView)
+      if (!previous) win.contentView.addChildView(activeView, 0)
       fitGame()
       await contents.loadURL(weekly ? origin + '#weekly' : origin)
+      // Also expose the static error page if the preload didn't run.
+      await showGameMenu()
     } catch (error) {
       if (activeView !== previous && !activeView.webContents.isDestroyed()) activeView.webContents.close()
       activeView = previous
@@ -275,6 +325,7 @@ else app.whenReady().then(async () => {
 
   let storage = {}
   if (identifyAccount) {
+    await showStartupMenu()
     while (!win.isDestroyed()) {
       const account = await readSteamAccount()
       if (win.isDestroyed()) return

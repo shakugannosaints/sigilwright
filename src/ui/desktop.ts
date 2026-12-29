@@ -2,6 +2,7 @@ import type { SteamWeekly } from './weekly/steamWeekly'
 import type { Locale } from '../i18n/locales'
 
 interface DesktopHost {
+  menuReady?: Promise<void>
   steamLocale?: Locale
   reconnectSteam?: () => Promise<'unavailable' | 'cancelled' | 'saveFailed' | 'switching'>
   steam?: SteamWeekly & { achievements(major: number, curios: number, extraCurios: number, melody: boolean): Promise<void> }

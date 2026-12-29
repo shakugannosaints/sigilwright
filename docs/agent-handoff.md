@@ -8,7 +8,7 @@
 
 - 启动和主菜单共用静态绘图台。Vite 把 `ui/title/entryScene.css` 和 `entryDial.svg` 内联到 HTML，原生启动守护按实际阶段描线，React 接手操作区。游戏视图在自己的 Suspense 边界内挂载并完成布局后，`ui/title/entryMotion.ts` 让纸面从刻度盘中心展开，对齐工坊界环或蓝图可见绘图区。转场复用已挂载的画布，落定后恢复预览订阅与引导气泡。离线结算保留进度和取消操作，减少动态时直接切换。
 - 菜单作品在当前位可操作并绘制一帧后才读取。最多检查最近八幅，简单矢量限十八个基础图元。复杂作品以图纸角落的署名小样展示，复用阵图库已经完成的 PNG 缩略图，每位一张，独立于玩家存档。子阵版本、作品版本或皮肤失配时回退到合格的小图或默认图；关闭阵图预览时直接使用默认图。
-- 桌面壳先显示原生窗口，Steam 账号确认后才在同一窗口内创建绑定正确存档分区的游戏视图。窗口关闭时由桌面壳显式销毁游戏渲染器。
+- 桌面壳在识别 Steam 账号前，用无持久分区、无预加载桥、禁用脚本的临时视图展示内联主菜单。此时语言取上次窗口语言或系统语言。账号确认或玩家选择离线后，才创建对应存档分区的游戏视图。普通桌面版直接创建游戏视图。预加载在 HTML 解析完毕时通知主进程，主进程订阅一帧后展示或交接窗口。隐藏的 BaseWindow 可能暂停绘制，只等网页的首次绘制事件会导致窗口一直隐藏。窗口关闭时必须显式销毁两个视图的渲染器。
 - 桌面版运行中只剩窗口底色时，先核对用户数据目录下 `last-renderer-exit.json` 的时间。主进程在渲染进程退出时记录最近一次退出原因、退出码和运行版本，并提供原分区重载。页面内的“游戏运行中断”另有诊断报告。可用 `node scripts/check-desktop-offline.cjs` 在隔离分区验证重载。
 
 - Steam Windows x64 游戏目录用 `pnpm desktop:package` 生成。打包器使用同一份 `dist`、仓库图标和 Electron Windows x64 运行时，终端会打印输出目录。Steam 的启动项指向目录中的 `Sigilwright.exe`。本地资源由固定的 `sigilwright://game/` 来源提供，用于保持 IndexedDB、Worker 与更新后的存档来源一致。桌面数据在 `%APPDATA%/Sigilwright`，测试可加 `--user-data-dir=<绝对路径>` 隔离。退出由桌面壳请求渲染器保存并确认，再关闭窗口；系统强杀由既有日志与自动保存恢复。不要改变分发版本的存档来源或目录名。桌面和 Web 共享存档格式，正常窗口缩放与全屏模式由桌面壳管理。
@@ -552,6 +552,8 @@ Shell 首次启动现在通过 `shellCacheSeed` 将入场已准备的缓存交�
 - `ResizeObserver loop completed with undelivered notifications.`／`ResizeObserver loop limit exceeded` 是浏览器布局递送通知；全局 error 守护仅在消息精确匹配且没有 `event.error` 抛出值时跳过致命处理，原生报告保持。Chromium 的 filename 可为页面 URL，不能以 filename 为空作为必要条件；其他异常及同文本真实 Error 仍须恢复。不要因使魔／报价变化触发此通知而隐藏游戏或停止保存；也不要把本次分类修复说成已解决所有布局抖动。见 [运行期通知复核](reviews/2026-10-19/startup-guard/README.md#运行期补充使魔与魔力操作后的-resizeobserver-通知)。
 - 全局 `error`／`unhandledrejection` 按首个堆栈帧识别浏览器扩展来源，兼容跨 realm 错误对象与 Firefox 栈；无可识别帧时才用明确扩展 filename。不能对整段 stack／message 搜扩展 URL，否则会吞掉“游戏抛错、扩展调用”的真实故障。来自入口 import、React 边界等显式 `guard.fail` 不过滤；未知来源仍恢复，忽略扩展错误不取消启动超时，不阻止浏览器原生报告。隔离 Edge 验证：`node tools/audits/startup-extension-browser.mjs`（Vite 固定 3214）。
 # Steam 云存档与成就
+
+Steam 账号识别的同一次 `info` 请求带回游戏语言和客户端语言。优先使用游戏语言，未提供时采用客户端语言。渲染器在首帧、启动守护和词库加载时共用此选择。没有有效语言偏好时默认跟随 Steam，旧版已有语言保留。手选语言或恢复“跟随 Steam”时更新分区内的 `sigilwright.settings.v1.followSteamLanguage`。调节音量等设置时即使写入当前语言也不会退出跟随。构建后用 `node scripts/check-desktop-offline.cjs` 在隔离环境测试慢启动、切换语言和离线重连。
 
 正式 App ID 为 `5797700`。Steam 构建仍用 IndexedDB 保存游戏，正常退出时把已提交的各槽快照压缩写入 `Sigilwright/SteamCloud/{64BitSteamID}/slot-*.json.gz`。Auto-Cloud 跨平台根为 Windows 的 AppData Roaming，macOS 的 Application Support 和 Linux 的 XDG Data Home。Steam 启动后只恢复比本机数据库新的有效快照。槽位删除以带版本的空快照同步，设备设置不在同步范围内。
 
