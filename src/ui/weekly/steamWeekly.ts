@@ -10,7 +10,7 @@ export interface SteamWeeklyRow extends WeeklyScoreKey {
 }
 
 export interface SteamWeekly {
-  info(): Promise<{ appId: number; steamId: string; time: number }>
+  info(): Promise<{ appId: number; steamId: string; time: number; gameLanguage?: string; uiLanguage?: string }>
   list(board: string, from: number, to: number): Promise<{ total: number; rows: SteamWeeklyRow[] }>
   mine(board: string): Promise<SteamWeeklyRow | null>
   submit(board: string, score: number, details: number[], work: string): Promise<boolean>

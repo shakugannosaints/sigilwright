@@ -52,4 +52,16 @@ const messages = {
 const isLocale = value => typeof value === 'string' && Object.hasOwn(messages, value)
 const systemLocale = value => ({ zh: 'zh-CN', ja: 'ja-JP', ru: 'ru-RU' })[value.split('-')[0]] ?? 'en-US'
 
-module.exports = { messages, isLocale, systemLocale }
+function steamLocale({ gameLanguage, uiLanguage }) {
+  const language = gameLanguage || uiLanguage
+  if (!language) return undefined
+  switch (language) {
+    case 'schinese':
+    case 'tchinese': return 'zh-CN'
+    case 'japanese': return 'ja-JP'
+    case 'russian': return 'ru-RU'
+    default: return 'en-US'
+  }
+}
+
+module.exports = { messages, isLocale, systemLocale, steamLocale }

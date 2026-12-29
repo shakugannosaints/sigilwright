@@ -139,12 +139,21 @@ void storeAchievements(const std::vector<std::string>& args) {
     if (stored.result != k_EResultOK) throw std::runtime_error("Steam could not confirm achievement progress");
 }
 
+// Steam API language codes are lowercase ASCII words. Keep malformed values
+// out of the JSON response without losing the account ID or server time.
+std::string languageCode(const char* code) {
+    const std::string value = code ? code : "";
+    return value.find_first_not_of("abcdefghijklmnopqrstuvwxyz") == std::string::npos ? value : "";
+}
+
 std::string execute(const std::vector<std::string>& args) {
     const auto& op = args.at(0);
     auto storage = SteamRemoteStorage();
     if (op == "info") {
         return "{\"appId\":" + std::to_string(SteamUtils()->GetAppID())
             + ",\"steamId\":\"" + std::to_string(SteamUser()->GetSteamID().ConvertToUint64())
+            + "\",\"gameLanguage\":\"" + languageCode(SteamApps()->GetCurrentGameLanguage())
+            + "\",\"uiLanguage\":\"" + languageCode(SteamUtils()->GetSteamUILanguage())
             + "\",\"time\":" + std::to_string(SteamUtils()->GetServerRealTime()) + "}";
     }
     if (op == "achievements") {
