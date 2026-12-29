@@ -12,7 +12,7 @@ const dictionary = (value: Locale): Record<string, string> => value === 'zh-CN' 
 let locale: Locale = 'zh-CN'
 if (typeof window !== 'undefined') {
   locale = initialLocale()
-  try { locale = initialLocale(JSON.parse(localStorage.getItem('sigilwright.settings.v1') || '{}')?.locale) } catch { /* Storage is unavailable. */ }
+  try { locale = initialLocale(JSON.parse(localStorage.getItem('sigilwright.settings.v1') || '{}') ?? {}) } catch { /* Storage is unavailable. */ }
 }
 const listeners = new Set<() => void>()
 const subscribeLocale = (listener: () => void) => { listeners.add(listener); return () => { listeners.delete(listener) } }

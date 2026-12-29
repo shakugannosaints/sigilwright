@@ -45,7 +45,7 @@ export function createStartupGuard(timeout=STARTUP_TIMEOUT_MS):StartupGuard {
   let observedFailure=false,settings:Record<string,unknown>={}
   let backupControl:HTMLButtonElement|undefined,backupNote:HTMLParagraphElement|undefined
   try {settings=JSON.parse(localStorage.getItem('sigilwright.settings.v1')??'{}')??{}} catch(error){observations.record(error,'settings-read',undefined,'settings-unavailable')}
-  const locale=initialLocale(settings.locale)
+  const locale=initialLocale(settings)
   let words=recoveryCopy(locale,!!desktop)
   const panel=document.getElementById('startup-status')??document.body.appendChild(document.createElement('section'))
   panel.id='startup-status'

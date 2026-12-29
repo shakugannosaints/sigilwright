@@ -39,6 +39,17 @@ const diagnostic=()=>JSON.parse(descendants(panel).find(child=>child.tag==='text
 
 describe('startup recovery and hosting scripts',()=>{
   it.each([
+    [{}, 'ja-JP'],
+    [{locale:'unknown'}, 'ja-JP'],
+    [{locale:'en-US'}, 'en-US'],
+    [{locale:'en-US',followSteamLanguage:true}, 'ja-JP'],
+    [{locale:'ru-RU',followSteamLanguage:false}, 'ru-RU'],
+  ] as const)('selects the Steam language before loading the catalog with %j',(settings,expected)=>{
+    Object.assign(window,{sigilwrightDesktop:{steamLocale:'ja-JP'}})
+    vi.stubGlobal('localStorage',{getItem:()=>JSON.stringify(settings)})
+    expect(createStartupGuard().locale).toBe(expected)
+  })
+  it.each([
     ['ja', undefined, 'ja-JP'], ['ru-RU', undefined, 'ru-RU'],
     ['ja-JP', 'en-US', 'en-US'], ['ru-RU', 'zh-CN', 'zh-CN'],
     ['ru-RU', 'unknown', 'zh-CN'], ['en-GB', undefined, 'zh-CN'],

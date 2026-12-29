@@ -2758,6 +2758,7 @@
   "rs.boundary.anchor": "境界の固定",
   "rs.boundary.anchor.desc": "陣核からの実際の寄与がある再帰ループを安定させます。構築と保存は引き続き作図工房で行います。",
   "settings.language": "言語",
+  "settings.followSteamLanguage": "Steam の言語を使う",
   "ui.text.b6e1099fcc": "モジュールを複製",
   "ui.text.a542a2d2dc": "モジュールの複製数",
   "ui.text.e78844eb6f": "接続線と設定も複製します",

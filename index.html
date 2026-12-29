@@ -49,9 +49,12 @@
         const skin = settings.skin
         const root = document.documentElement
         const osLanguage = navigator.language?.split('-')[0].toLowerCase()
-        const language = settings.locale ?? (osLanguage === 'ja' ? 'ja-JP' : osLanguage === 'ru' ? 'ru-RU' : 'zh-CN')
-        if (['en-US', 'ja-JP', 'ru-RU'].includes(language)) root.lang = language
-        if (root.lang === 'ja-JP' || root.lang === 'ru-RU') document.title = 'Sigilwright'
+        const supported = ['zh-CN', 'en-US', 'ja-JP', 'ru-RU']
+        const steam = globalThis.sigilwrightDesktop?.steamLocale
+        const follow = settings.followSteamLanguage === true || !supported.includes(settings.locale)
+        const language = supported.includes(steam) && follow ? steam : settings.locale ?? (osLanguage === 'ja' ? 'ja-JP' : osLanguage === 'ru' ? 'ru-RU' : 'zh-CN')
+        if (supported.includes(language)) root.lang = language
+        if (root.lang !== 'zh-CN') document.title = 'Sigilwright'
         if (settings.reduceMotion === true) root.setAttribute('data-entry-still', '')
         if (typeof settings.fontScale === 'number') root.style.setProperty('--entry-scale', String(Math.min(1.5, Math.max(1, settings.fontScale))))
         if (['brass', 'blueprint', 'obsidian'].includes(skin)) {

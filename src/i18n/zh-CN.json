@@ -2758,6 +2758,7 @@
  "rs.boundary.anchor": "界锚定型",
  "rs.boundary.anchor.desc": "递归闭环中有阵核提供产出时，闭环可稳定存在。构造和保存仍在阵图工坊完成。",
  "settings.language": "语言",
+ "settings.followSteamLanguage": "跟随 Steam",
  "ui.text.b6e1099fcc": "复制模块",
  "ui.text.a542a2d2dc": "模块复制数量",
  "ui.text.e78844eb6f": "连线与配置一起复制",

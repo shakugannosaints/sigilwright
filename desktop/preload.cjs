@@ -1,6 +1,7 @@
 const { contextBridge, ipcRenderer } = require('electron')
 
 contextBridge.exposeInMainWorld('sigilwrightDesktop', {
+  steamLocale: process.argv.find(arg => arg.startsWith('--sigilwright-steam-locale='))?.split('=')[1],
   ...(process.argv.includes('--sigilwright-offline') ? {
     reconnectSteam: () => ipcRenderer.invoke('game:reconnect-steam'),
   } : {}),

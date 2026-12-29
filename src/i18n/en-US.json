@@ -205,6 +205,7 @@
  "prim.sub": "Sub-sigil",
  "prim.tri": "Equilateral triangle",
  "settings.language": "Language",
+ "settings.followSteamLanguage": "Use Steam language",
  "settings.audio": "Audio",
  "settings.offline.precise": "Precise offline simulation",
  "settings.offline.precise.help": "Uses finer timing for automation and can take substantially longer. The default batches automatic actions, which can change purchases, resets, and final gains.",

@@ -16,7 +16,7 @@ import { normalizeReadingZoom, type ReadingZoom } from './kit/wheelGesture'
 import { applySkin, normalizeSkin, SETTINGS_KEY, type Skin } from './skin'
 import { desktop } from './desktop'
 import { loadExtendedCatalog } from '../i18n/extendedCatalogs'
-import { initialLocale } from '../i18n/locales'
+import { followsSteamLanguage, initialLocale } from '../i18n/locales'
 
 export type View = 'title' | 'blueprint' | 'studio' | 'ley' | 'album' | 'codex' | 'library' | 'stars'
 export type SettingsTab = 'general' | 'visuals' | 'play' | 'controls' | 'save' | 'stats' | 'about' | 'speedrun'
@@ -27,6 +27,7 @@ export type Modal = null
 
 export interface Settings {
   locale: Locale
+  followSteamLanguage?: boolean
   skin: Skin
   music: number
   sfx: number
@@ -94,11 +95,13 @@ function loadSettings(): Settings {
     const raw = localStorage.getItem(SETTINGS_KEY)
     if (raw) {
       const parsed = JSON.parse(raw)
-      return { ...defaults, ...parsed, skin: normalizeSkin(parsed.skin), locale: initialLocale(parsed.locale), cursorStyle: parsed.cursorStyle === 'system' ? 'system' : 'sigil', fontScale: normalizeFontScale(parsed.fontScale), wikiPreviews: parsed.wikiPreviews !== false, resourceBarCollapsed: parsed.resourceBarCollapsed === true, panels: normalizePanels(parsed.panels), readingZoom: normalizeReadingZoom(parsed.readingZoom) }
+      return { ...defaults, ...parsed, skin: normalizeSkin(parsed.skin), locale: initialLocale(parsed),
+        followSteamLanguage: desktop && followsSteamLanguage(parsed),
+        cursorStyle: parsed.cursorStyle === 'system' ? 'system' : 'sigil', fontScale: normalizeFontScale(parsed.fontScale), wikiPreviews: parsed.wikiPreviews !== false, resourceBarCollapsed: parsed.resourceBarCollapsed === true, panels: normalizePanels(parsed.panels), readingZoom: normalizeReadingZoom(parsed.readingZoom) }
     }
   } catch { /* defaults */ }
   const prefersReduced = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
-  return { ...defaults, locale: initialLocale(), reduceMotion: prefersReduced }
+  return { ...defaults, locale: initialLocale(), followSteamLanguage: desktop && followsSteamLanguage(), reduceMotion: prefersReduced }
 }
 
 interface UIState {
@@ -227,10 +230,10 @@ useUI.subscribe((s, prev) => {
 
 setLocale(useUI.getState().settings.locale)
 
-export async function changeLanguage(locale: Locale): Promise<void> {
+export async function changeLanguage(locale: Locale, followSteamLanguage = false): Promise<void> {
   const request = ++languageRequest
   await loadExtendedCatalog(locale)
-  if (request === languageRequest) useUI.getState().setSettings({ locale })
+  if (request === languageRequest) useUI.getState().setSettings({ locale, followSteamLanguage: desktop && followSteamLanguage })
 }
 setNumberFormat(useUI.getState().settings.numberFormat)
 useUI.subscribe(s => setNumberFormat(s.settings.numberFormat))

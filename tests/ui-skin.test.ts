@@ -7,6 +7,21 @@ import { studioColor } from '../src/ui/sigil/appearance'
 const html = readFileSync('index.html', 'utf8')
 const boot = html.match(/<script id="skin-before-paint">([\s\S]*?)<\/script>/)![1]
 
+it.each([
+  [{}, 'ja-JP'],
+  [{ locale: 'ru-RU' }, 'ru-RU'],
+  [{ locale: 'en-US', followSteamLanguage: true }, 'ja-JP'],
+] as const)('applies the Steam language preference before first paint with %j', (settings, expected) => {
+  const root = { lang: 'zh-CN' }
+  runInNewContext(boot, {
+    sigilwrightDesktop: { steamLocale: 'ja-JP' },
+    navigator: { language: 'zh-CN' },
+    document: { documentElement: root },
+    localStorage: { getItem: () => JSON.stringify(settings) },
+  })
+  expect(root.lang).toBe(expected)
+})
+
 it('restores the same skin before the module or its stylesheet is available', () => {
   for (const value of [undefined, ...SKINS, 'unknown', '__proto__', null, 1]) {
     const root = { dataset: {} as { skin?: string } }

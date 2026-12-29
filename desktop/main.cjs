@@ -6,7 +6,7 @@ const { pathToFileURL } = require('node:url')
 const { version } = require('../package.json')
 const { createSteamBridge } = require('./steam.cjs')
 const { createCloud } = require('./cloud.cjs')
-const { messages, isLocale, systemLocale } = require('./locale.cjs')
+const { messages, isLocale, systemLocale, steamLocale } = require('./locale.cjs')
 
 const origin = 'sigilwright://game/'
 const root = join(__dirname, '..', 'dist')
@@ -124,14 +124,15 @@ else app.whenReady().then(async () => {
   // The first Steam account inherits the existing desktop profile. Later
   // accounts use separate storage partitions and Auto-Cloud directories.
   let cloud, offline = false
-  async function readSteamId() {
+  async function readSteamAccount() {
     try {
-      const { steamId } = await steam.run('info')
-      if (typeof steamId === 'string' && /^\d{17}$/.test(steamId)) return steamId
+      const info = await steam.run('info')
+      if (typeof info.steamId === 'string' && /^\d{17}$/.test(info.steamId)) return info
     } catch (error) { console.warn('[steam account]', error.message) }
     return null
   }
-  function accountStorage(steamId) {
+  function accountStorage(info) {
+    const { steamId } = info
     const ownerPath = join(profile, 'steam-profile-owner')
     try { writeFileSync(ownerPath, steamId, { flag: 'wx' }) }
     catch (error) { if (error.code !== 'EEXIST') throw error }
@@ -140,14 +141,18 @@ else app.whenReady().then(async () => {
     const cloudProfile = process.platform === 'linux'
       ? join(dataHome && isAbsolute(dataHome) ? dataHome : join(homedir(), '.local', 'share'), 'Sigilwright')
       : profile
-    return { partition, cloud: createCloud(join(cloudProfile, 'SteamCloud', steamId)) }
+    return { partition, cloud: createCloud(join(cloudProfile, 'SteamCloud', steamId)), locale: steamLocale(info) }
   }
-  function createGameView(partition) {
+  function createGameView({ partition, locale }) {
     const gameSession = partition ? session.fromPartition(partition) : session.defaultSession
     if (!gameSession.protocol.isProtocolHandled('sigilwright')) gameSession.protocol.handle('sigilwright', serveGame)
     const view = new WebContentsView({ webPreferences: {
         preload: join(__dirname, 'preload.cjs'), session: gameSession,
-        additionalArguments: [...(offline ? ['--sigilwright-offline'] : steam ? ['--sigilwright-steam'] : []), ...(cloud ? ['--sigilwright-cloud'] : [])],
+        additionalArguments: [
+          ...(offline ? ['--sigilwright-offline'] : steam ? ['--sigilwright-steam'] : []),
+          ...(cloud ? ['--sigilwright-cloud'] : []),
+          ...(locale ? ['--sigilwright-steam-locale=' + locale] : []),
+        ],
         sandbox: true, contextIsolation: true, nodeIntegration: false,
       },
     })
@@ -196,7 +201,7 @@ else app.whenReady().then(async () => {
     cloud = storage.cloud
     offline = storage.partition === 'persist:steam-offline'
     try {
-      activeView = createGameView(storage.partition)
+      activeView = createGameView(storage)
       contents = activeView.webContents
       rendererReady = false
       if (!previous) win.contentView.addChildView(activeView)
@@ -248,8 +253,8 @@ else app.whenReady().then(async () => {
     if (!trusted(event) || !offline || switching || closing) return 'cancelled'
     switching = true
     try {
-      const id = await readSteamId()
-      if (!id) return 'unavailable'
+      const account = await readSteamAccount()
+      if (!account) return 'unavailable'
       if (!await flushRenderer(false)) return 'saveFailed'
       const copy = messages[locale]
       const answer = await dialog.showMessageBox(win, { type: 'question',
@@ -257,9 +262,10 @@ else app.whenReady().then(async () => {
       if (answer.response !== 0) return 'cancelled'
       win.setEnabled(false)
       try {
-        if (await readSteamId() !== id) return 'unavailable'
+        const current = await readSteamAccount()
+        if (current?.steamId !== account.steamId) return 'unavailable'
         if (!await flushRenderer(false)) return 'saveFailed'
-        await loadGame(accountStorage(id), true)
+        await loadGame(accountStorage(current), true)
         return 'switching'
       } finally {
         if (!win.isDestroyed()) { win.setEnabled(true); contents?.focus() }
@@ -270,9 +276,9 @@ else app.whenReady().then(async () => {
   let storage = {}
   if (identifyAccount) {
     while (!win.isDestroyed()) {
-      const id = await readSteamId()
+      const account = await readSteamAccount()
       if (win.isDestroyed()) return
-      if (id) { storage = accountStorage(id); break }
+      if (account) { storage = accountStorage(account); break }
       const copy = messages[locale]
       const answer = await dialog.showMessageBox(win, { type: 'warning',
         message: copy.disconnected, detail: copy.offlineDetail, buttons: copy.offlineButtons, defaultId: 0, cancelId: 0 })
